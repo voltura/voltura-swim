@@ -1345,6 +1345,30 @@ function parseTumlaren($, _venue, source) {
   };
 }
 
+function parseSmogensHafvsbad($, _venue, source, today) {
+  const paragraph = $("p").filter((_, node) => /spaavdelning har öppet/iu.test($(node).text())).first();
+  const schedule = lines($, paragraph);
+  const ordinary = schedule.find(row => /sön\s*[-–]\s*tors.*fre\s*&\s*lör/iu.test(row));
+  const times = ordinary && clockRanges(ordinary.replace(/(\d{1,2}[.:]\d{2}) och (\d{1,2}[.:]\d{2})/u, "$1–$2"));
+  if (times?.length !== 2) throw new Error("Missing published Smögens Hafvsbad hours");
+  const booked = interval => ({ ...interval, restricted: true, note: "Förbokning krävs" });
+  const week = weekdays.map((_, day) => [booked(times[day === 4 || day === 5 ? 1 : 0])]);
+  const group = makeGroup({ label: "Bokningsbart bad", kind: "swim", poolKind: "leisure" }, week, source);
+  const summer = schedule.find(row => /^Sommaren/iu.test(row));
+  const weeks = summer?.match(/v\s*(\d+)\s*[-–]\s*v\s*(\d+)\s+Alla dagar/iu);
+  const summerHours = summer && clockRanges(summer);
+  if (summer && (!weeks || summerHours?.length !== 1)) throw new Error("Unrecognized Smögens Hafvsbad summer hours");
+  const year = Number(today.slice(0, 4));
+  const exceptions = weeks ? [year, year + 1].map(value => ({
+    from: isoWeekStart(value, Number(weeks[1])),
+    to: addDays(isoWeekStart(value, Number(weeks[2])), 6),
+    label: group.label,
+    kind: group.kind,
+    intervals: summerHours.map(booked),
+  })) : [];
+  return { hours: [group], exceptions };
+}
+
 function parseLidkopingsBadhus($, _venue, source, today) {
   const special = $("p").filter((_, node) => /^Avvikande öppettider:?$/iu.test(normal($(node).text()))).first();
   const ordinary = lines($, special.prev("p"));
@@ -7072,6 +7096,7 @@ const parsers = {
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   tumlaren: parseTumlaren,
+  smogensHafvsbad: parseSmogensHafvsbad,
   lidkopingsBadhus: parseLidkopingsBadhus,
   datedFramnasbadet: parseFramnasbadet,
   mariestadsBadhus: parseMariestadsBadhus,
@@ -7269,6 +7294,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     amenities: Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key =>
       [key, { available: venue.amenities?.includes(key) || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
     statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
+    ...(venue.reservationOnly && { reservationOnly: true }),
     schedules: venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [],
     booking: venue.booking ?? [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },

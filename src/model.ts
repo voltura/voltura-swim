@@ -80,6 +80,7 @@ export type Section = {
   sources: { hours: Source; facts: Source; status?: Source; details?: Source; directory?: Source };
   outdoorStatusRequired?: boolean;
   statusRequired?: boolean;
+  reservationOnly?: boolean;
 };
 export type Facility = {
   id: string;

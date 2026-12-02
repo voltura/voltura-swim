@@ -7027,6 +7027,65 @@
     ]
   },
   {
+    "id": "smogens-hafvsbad",
+    "name": "Smögens Hafvsbad",
+    "municipalityCode": "1427",
+    "operator": "Smögens Hafvsbad",
+    "format": "smogensHafvsbad",
+    "reservationOnly": true,
+    "url": "https://www.smogenshafvsbad.se/spa/",
+    "hoursUrl": "https://www.smogenshafvsbad.se/spa/oppettider/",
+    "factsUrl": "https://www.smogenshafvsbad.se/faq/",
+    "address": "Hotellgatan 26",
+    "district": "Smögen",
+    "location": [
+      58.357071,
+      11.221032
+    ],
+    "contact": {
+      "phone": "0523-66 84 50",
+      "email": "info@smogenshafvsbad.se"
+    },
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub"
+    ],
+    "visit": {
+      "notes": [
+        "Badentré kan bokas utan hotellövernattning. Ring eller mejla för plats och bokning.",
+        "Barn till och med 13 år badar på särskilda tider tillsammans med målsman."
+      ],
+      "links": [
+        {
+          "title": "Badentré och bokning",
+          "url": "https://www.smogenshafvsbad.se/faq/"
+        },
+        {
+          "title": "Spatider och villkor",
+          "url": "https://www.smogenshafvsbad.se/allmanna-villkor/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/",
+        "images": [
+          {
+            "url": "https://www.smogenshafvsbad.se/wp-content/uploads/2024/03/sm_spa_innepool.jpg",
+            "preview": "https://www.smogenshafvsbad.se/wp-content/uploads/2024/03/sm_spa_innepool-768x512.jpg",
+            "caption": "Inomhuspoolen på Smögens Hafvsbad"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "skultunabadet",
     "name": "Skultunabadet",
     "municipalityCode": "1980",
