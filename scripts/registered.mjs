@@ -8040,6 +8040,36 @@ function parseHoorSwim($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseArildSummer($, venue, source, today) {
+  const text = normal($("main").text());
+  const regular = text.match(/ordinarie drift\s*[-–]\s*midsommar\s*[-–]\s*mitten av augusti\s*kl\s*([\d.:]+\s*[-–]\s*[\d.:]+)/iu)?.[1];
+  const school = text.match(/under simskoleperioden\s*[-–]\s*de 3 första veckorna i juli\s*kl\s*([\d.:]+\s*[-–]\s*[\d.:]+)/iu)?.[1];
+  if (!regular || !school || !clockRanges(regular)?.length || !clockRanges(school)?.length) {
+    throw new Error("Missing Arild’s published summer swimming hours");
+  }
+  const time = value => value.replace(/\./g, ":").replace(/\s*[-–]\s*/u, "–").replace(/^\d:/u, "0$&");
+  const visit = { ...venue.visit, notes: [
+    `Ordinarie öppettider från midsommar till mitten av augusti är ${time(regular)}.`,
+    `Under simskoleperioden de tre första veckorna i juli är bassängen öppen ${time(school)}.`,
+    ...(venue.visit?.notes ?? []),
+  ] };
+  const year = Number(today.slice(0, 4));
+  const outsideSeason = today < `${year}-06-01` ? { to: `${year}-05-31` }
+    : today > `${year}-08-31` ? { from: `${year}-09-01`, to: `${year + 1}-05-31` } : undefined;
+  return { visit, ...(outsideSeason && { closure: { ...outsideSeason, text: "Stängt för säsongen", url: source.url } }) };
+}
+
+function parseMolleSummer($, _venue, source, today) {
+  const published = lines($, $("main li")).find(line => /^Bassängen som enbart är för barn/iu.test(line));
+  const season = published?.match(/öppen alla dagar mellan klockan\s+(\d{1,2})\s*[-–]\s*(\d{1,2})\s+från den\s+(\d{1,2} \p{L}+)\s+(?:och|till)\s+(\d{1,2} \p{L}+)/iu);
+  if (!season) throw new Error("Missing Solviken’s published summer swimming hours");
+  const [, startHour, endHour, first, last] = season;
+  const intervals = clockRanges(`${startHour}.00–${endHour}.00`);
+  const year = Number(today.slice(0, 4));
+  return publishedSummer([{ from: dateOf(first, today, year), to: dateOf(last, today, year), week: Array(7).fill(intervals) }],
+    year, today, source);
+}
+
 function parseHoganasHours($, venue, source, today) {
   const table = $("main table").first();
   const specs = [
@@ -10264,6 +10294,8 @@ const parsers = {
   haparandaHours: parseHaparandaHours,
   vellingeHours: parseVellingeHours,
   hoganasHours: parseHoganasHours,
+  arildSummer: parseArildSummer,
+  datedMolleSummer: parseMolleSummer,
   burlovsbadet: parseBurlovsbadet,
   skurupOutdoor: parseSkurupOutdoor,
   sjoboIndoor: parseSjoboIndoor,
@@ -10333,7 +10365,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const missingOptionalHours = venue.hoursOptional && !opening;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = missingOptionalHours
     ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
-  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer"].includes(venue.format);
+  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer"].includes(venue.format);
   const scheduleMayBeUnpublished = ["vastervikResort", "solvikenPool", "blackstadPool", "summerHalf"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;

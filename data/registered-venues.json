@@ -9074,6 +9074,57 @@
     ]
   },
   {
+    "id": "arilds-utebassang",
+    "name": "Arilds utebassäng",
+    "operator": "Arilds Byalag",
+    "municipalityCode": "1284",
+    "format": "arildSummer",
+    "environment": "outdoor",
+    "url": "https://arild.se/bassangen/",
+    "directory": "https://www.hoganas.se/besok--upplev/badplatser-och-strander/har-kan-du-bada.html",
+    "address": "Badstigen",
+    "district": "Arild",
+    "location": [56.2728797, 12.5804762],
+    "pools": [{ "name": "Utomhusbassängen", "kind": "leisure", "length": 16 }],
+    "visit": {
+      "notes": ["Dagsbiljett kan köpas med Swish eller i hamnkiosken. Kontrollera säsongens exakta datum med Arilds Byalag."],
+      "links": [{ "title": "Biljetter och öppettider", "url": "https://arild.se/bassangen/" }]
+    },
+    "photoSources": [{
+      "url": "https://arild.se/bassangen/",
+      "images": [{
+        "url": "https://www-static.arild.se/wp-content/uploads/2020/06/AB_Bassangen_1200x300px_NY_2.jpg",
+        "caption": "Utomhusbassängen vid Klötet i Arild"
+      }]
+    }]
+  },
+  {
+    "id": "solvikens-barnbassang",
+    "name": "Solvikens barnbassäng",
+    "operator": "Mölle By- och Kulturförening",
+    "municipalityCode": "1284",
+    "format": "datedMolleSummer",
+    "environment": "outdoor",
+    "url": "https://www.hoganas.se/besok--upplev/badplatser-och-strander/har-kan-du-bada.html#SolvikeniMolle",
+    "hoursUrl": "https://www.hoganas.se/besok--upplev/badplatser-och-strander/har-kan-du-bada.html",
+    "directory": "https://www.hoganas.se/besok--upplev/badplatser-och-strander/har-kan-du-bada.html",
+    "address": "Norra Strandvägen",
+    "district": "Mölle",
+    "location": [56.289158, 12.4857802],
+    "pools": [{ "name": "Barnbassängen", "kind": "leisure" }],
+    "visit": {
+      "notes": ["Bassängen är avsedd för barn. Den är ouppvärmd och 0,5 meter djup."],
+      "links": [{ "title": "Mölle By- och Kulturförening", "url": "https://xn--mlle-5qa.se/" }]
+    },
+    "photoSources": [{
+      "url": "https://xn--mlle-5qa.se/aktuellt/solvikenbassangen/",
+      "images": [{
+        "url": "https://xn--mlle-5qa.se/wp-content/uploads/2024/07/IMG_0968-1024x599.jpeg",
+        "caption": "Barnbassängen i Solviken"
+      }]
+    }]
+  },
+  {
     "id": "gullmarsborgs-simhall",
     "name": "Gullmarsborgs simhall",
     "municipalityCode": "1484",
