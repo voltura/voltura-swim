@@ -274,7 +274,7 @@ const operatorLogos = new Map([
     ["Burlövs kommun", "burlovs-kommun.png", 293, 126],
     ["Hörby kommun", "horby-kommun.svg", 173.3, 81.9],
     ["Brålandabadet", "bralandabadet.png", 388, 126],
-    ["Gotlands idrottscenter", "gotlands-idrottscenter.png", 180, 146],
+    ["Gotlands Idrottscenter", "gotlands-idrottscenter.png", 180, 146],
     ["Halmstads kommun", "halmstads-kommun.svg", 134, 58],
     ["Hässleholms kommun", "hassleholms-kommun.svg", 159.13, 59.67],
     ["Kneippbyn Resort", "kneippbyn-resort.png", 302, 92],
