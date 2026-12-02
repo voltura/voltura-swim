@@ -243,6 +243,8 @@ const operatorLogos = new Map([
   ["Pite Havsbad", { src: `${base}operators/pite-havsbad.png`, kind: "local operator-logo-local-dark", width: 259, height: 84 }],
   ["Filborna Arena", { src: `${base}operators/filborna-arena.png`, kind: "local operator-logo-local-dark", width: 600, height: 218 }],
   ["First Camp", { src: `${base}operators/first-camp.svg`, kind: "local operator-logo-local-dark", width: 210, height: 43 }],
+  ["Hällefors kommun", { src: `${base}operators/hallefors-kommun.svg`, kind: "local", width: 195, height: 83 }],
+  ["Kristinehamn Arena", { src: `${base}operators/kristinehamn-arena.png`, kind: "local operator-logo-local-dark", width: 319, height: 155 }],
   ["Mullsjö kommun", { src: `${base}operators/mullsjo-kommun.svg`, kind: "local operator-logo-local-dark", width: 171, height: 56 }],
   ["Ursand Resort & Camping", { src: `${base}operators/ursand.png`, kind: "local operator-logo-local-dark", width: 320, height: 138 }],
   ["Falu kommun", { src: `${base}operators/falu-kommun.svg`, kind: "local operator-logo-local-dark", width: 676, height: 222 }],

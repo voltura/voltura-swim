@@ -18848,5 +18848,69 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hallefors-badhus",
+    "name": "Hällefors badhus",
+    "municipalityCode": "1863",
+    "operator": "Hällefors kommun",
+    "format": "halleforsHours",
+    "url": "https://www.hellefors.se/badhuset.html",
+    "hoursUrl": "https://www.hellefors.se/open_badhus.html",
+    "factsUrl": "https://www.hellefors.se/kontakt_badhus.html",
+    "address": "Idrottsvägen 5",
+    "location": [59.7863615, 14.516221],
+    "amenities": ["sauna", "classes"],
+    "groups": [
+      { "label": "Allmänhetens bad", "kind": "swim" },
+      { "label": "Soft sim, pensionärsbad och babysim", "kind": "swim" },
+      { "label": "Entré", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 4 },
+      { "name": "Undervisnings- och rehabbassängen", "kind": "teaching", "length": 12 }
+    ],
+    "visit": {
+      "notes": ["Badhuset är stängt för allmänheten på sommaren."],
+      "links": [{ "url": "https://www.hellefors.se/om_badhus.html", "label": "Bassänger och tillgänglighet" }]
+    },
+    "photoSources": [{
+      "url": "https://www.hellefors.se/stammoansokan.html",
+      "images": [{ "url": "/images/18.48dddef4188bdb2af6dbf7a6/1691654985002/H%C3%A4llefors%20badhus%20800x600.jpg", "caption": "Hällefors badhus" }]
+    }]
+  },
+  {
+    "id": "kristinehamn-arena",
+    "name": "Kristinehamn Arena simhall",
+    "municipalityCode": "1781",
+    "operator": "Kristinehamn Arena",
+    "format": "kristinehamnHours",
+    "url": "https://kristinehamnarena.se/bad/",
+    "hoursUrl": "https://kristinehamnarena.se/ppettider/",
+    "directory": "https://www.kristinehamn.se/kultur-och-fritid/bad-och-skargard/badhus/",
+    "address": "Arenavägen 3",
+    "location": [59.31135, 14.08949],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "groups": [
+      { "label": "Allmänt bad", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Undervisningsbassängen", "kind": "swim", "poolKind": "teaching" }
+    ],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [27.5, 27.5] },
+      { "name": "Familjebassängen", "kind": "leisure", "temperature": [34, 34] },
+      { "name": "Plaskpölen", "kind": "leisure" },
+      { "name": "Terapibassängen", "kind": "teaching", "temperature": [34, 34] },
+      { "name": "Bubbelpoolen", "kind": "leisure", "temperature": [37, 37] }
+    ],
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/varmlands-lan/badhus-kristinehamn-arena",
+      "publisher": "Visit Kristinehamn",
+      "images": [{
+        "url": "https://uploads.naturkartan-cdn.se/8b97669a9b849b67fe48ccdc0523a3bd.jpg?optimizer=image&quality=90&width=960",
+        "preview": "https://uploads.naturkartan-cdn.se/8b97669a9b849b67fe48ccdc0523a3bd.jpg?optimizer=image&quality=90&width=480",
+        "caption": "Pool i Kristinehamn Arena"
+      }]
+    }]
   }
 ]

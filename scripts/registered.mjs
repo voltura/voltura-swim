@@ -4781,6 +4781,109 @@ function tableRows($, table) {
   return $(table).find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => lines($, cell).join(" ")));
 }
 
+function parseHalleforsHours($, venue, source, today) {
+  const [publicPool, specialSwim, entry] = venue.groups;
+  const publicWeek = emptyWeek();
+  const specialWeek = weekdays.map(() => []);
+  let day = -1;
+  for (const row of tableRows($, $("main table").first())) {
+    const [weekday, time, activity] = row.length === 2 ? ["", ...row] : row;
+    if (weekday) day = weekdays.indexOf(weekday.toLowerCase());
+    if (day < 0) continue;
+    if (/^Allmänhetens bad/iu.test(activity)) publicWeek[day] = clockRanges(time);
+    if (/babysim|soft sim/iu.test(activity)) {
+      for (const interval of clockRanges(time) ?? []) {
+        specialWeek[day].push({ ...interval, restricted: true, note: activity });
+      }
+    }
+  }
+  const text = lines($, $("main p, main li")).join(" ");
+  if (/söndagar är det stängt/iu.test(text)) publicWeek[6] = [];
+  const lead = Number(text.match(/Kassan stänger (\d+) minuter innan badtidens slut/iu)?.[1]);
+  if (!Number.isFinite(lead) || publicWeek.some(day => day === null)) throw new Error("Missing Hällefors public swim hours");
+  const entryWeek = publicWeek.map((day, index) => combineSwimWindows([...day, ...specialWeek[index]].map(interval =>
+    ({ ...interval, end: interval.end - lead })).filter(interval => interval.end > interval.start)));
+  const hours = [makeGroup(publicPool, publicWeek, source), makeGroup(specialSwim, specialWeek, source), makeGroup(entry, entryWeek, source)];
+  const holidays = /och alla röda dagar/iu.test(text)
+    ? [...publicHolidays, "midsommarafton", "julafton", "nyårsafton"].map(name => ({ name, kind: "closed" })) : [];
+  const lastDay = text.match(/Sista baddag är [^.!?]*?(\d{1,2} juni)/iu)?.[1];
+  const firstDay = text.match(/Badhuset öppnar igen [^.!?]*?(\d{1,2} augusti)/iu)?.[1];
+  const year = text.match(/inför hösten (20\d{2})/iu)?.[1];
+  const last = lastDay && year && dateOf(lastDay, today, year);
+  const first = firstDay && year && dateOf(firstDay, today, year);
+  const closure = last && first && last < first ? {
+    from: addDays(last, 1), to: addDays(first, -1), text: "Stängt för allmänheten under sommaren", url: source.url,
+  } : undefined;
+  return { hours, holidays, closure };
+}
+
+function parseKristinehamnHours($, venue, source, today) {
+  const [family, lap, teaching] = venue.groups;
+  const tables = new Map();
+  let title = "";
+  for (const node of $("h1,h2,h3,h4,table")) {
+    if (node.name !== "table") title = normal($(node).text()).toLowerCase();
+    else tables.set(title, node);
+  }
+  const weekFor = name => {
+    const table = tables.get(name);
+    if (!table) throw new Error("Missing Kristinehamn schedule: " + name);
+    const week = emptyWeek();
+    for (const [label, published] of tableRows($, table)) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      if (day >= 0) week[day] = clockRanges(published);
+    }
+    if (week.some(day => day === null)) throw new Error("Incomplete Kristinehamn schedule: " + name);
+    return week;
+  };
+  const familyWeek = weekFor("allmänt bad");
+  const lapWeek = weekFor("motionssim").map((day, index) => day.flatMap(window => {
+    const publicWindow = familyWeek[index][0];
+    const restricted = { restricted: true, note: "18-årsgräns för motionssim utanför allmänhetens bad" };
+    if (!publicWindow || window.end <= publicWindow.start || window.start >= publicWindow.end) return [{ ...window, ...restricted }];
+    return [
+      ...(window.start < publicWindow.start ? [{ start: window.start, end: publicWindow.start, ...restricted }] : []),
+      { start: Math.max(window.start, publicWindow.start), end: Math.min(window.end, publicWindow.end) },
+      ...(window.end > publicWindow.end ? [{ start: publicWindow.end, end: window.end, ...restricted }] : []),
+    ];
+  }));
+  const teachingWeek = weekFor("bassäng");
+  const hours = [makeGroup(family, familyWeek, source), makeGroup(lap, lapWeek, source), makeGroup(teaching, teachingWeek, source)];
+  const exceptions = [];
+  let year;
+  let date;
+  let previousMonth = 0;
+  for (const node of $("h1,h2,h3,h4,p")) {
+    const text = lines($, node).join(" ");
+    if (/^h[1-4]$/.test(node.name)) {
+      if (year) break;
+      year = Number(text.match(/^Avvikande öppettider\s+(20\d{2})/iu)?.[1]);
+      continue;
+    }
+    if (!year) continue;
+    const match = text.match(/^\d{1,2}\/(\d{1,2})(?:\/(20\d{2}))?$/u);
+    if (match) {
+      const month = Number(match[1]);
+      if (match[2]) year = Number(match[2]);
+      else if (previousMonth === 12 && month === 1) year += 1;
+      previousMonth = month;
+      date = dateOf(text, today, year);
+      continue;
+    }
+    if (!date || !/^bad\s*(?:stängt|\d)/iu.test(text)) continue;
+    const intervals = clockRanges(text);
+    if (intervals === null) throw new Error("Invalid Kristinehamn holiday hours: " + text);
+    addOverride(exceptions, family, date, intervals);
+    addOverride(exceptions, lap, date, intervals);
+    const regular = teachingWeek[(new Date(date + "T12:00:00Z").getUTCDay() + 6) % 7];
+    addOverride(exceptions, teaching, date, regular.flatMap(window => intervals.map(interval =>
+      ({ start: Math.max(interval.start, window.start), end: Math.min(interval.end, window.end) }))
+      .filter(interval => interval.start < interval.end)));
+    date = undefined;
+  }
+  return { hours, exceptions };
+}
+
 function parseOrnahallenHours($, _venue, source, today) {
   const table = title => {
     const accordion = $("main .sv-collapsible-content").filter((_, node) =>
@@ -9939,6 +10042,8 @@ const parsers = {
   datedBergslagenOutdoor: parseBergslagenOutdoor,
   mullsjoHours: parseMullsjoHours,
   jonkopingHours: parseJönköpingHours,
+  halleforsHours: parseHalleforsHours,
+  kristinehamnHours: parseKristinehamnHours,
   ornahallenHours: parseOrnahallenHours,
   datedOrnskoldsvik: parseOrnskoldsvik,
   datedParadiset: parseParadiset,

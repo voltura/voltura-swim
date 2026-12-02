@@ -804,6 +804,37 @@
     ]
   },
   {
+    "municipalityCode": "1862",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://degerfors.se/uppleva-och-gora/idrott-motion-och-friluftsliv.html",
+      "https://degerfors.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser.html",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-degerfors-kommun.html"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
+    "municipalityCode": "1863",
+    "status": "in review",
+    "sources": [
+      "https://www.hellefors.se/badhuset.html",
+      "https://www.hellefors.se/open_badhus.html",
+      "https://www.hellefors.se/om_badhus.html",
+      "https://www.hellefors.se/19487.html",
+      "https://www.hellefors.se/bada.html"
+    ]
+  },
+  {
+    "municipalityCode": "1781",
+    "status": "in review",
+    "sources": [
+      "https://www.kristinehamn.se/kultur-och-fritid/bad-och-skargard/badhus/",
+      "https://kristinehamnarena.se/bad/",
+      "https://kristinehamnarena.se/ppettider/",
+      "https://www.kristinehamn.se/kultur-och-fritid/bad-och-skargard/badplatser/"
+    ]
+  },
+  {
     "municipalityCode": "1861",
     "status": "in review",
     "sources": [
