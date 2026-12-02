@@ -240,6 +240,27 @@
     }]
   },
   {
+    "id": "skogs-simhall",
+    "name": "Skogs simhall",
+    "municipalityCode": "2282",
+    "operator": "Skogs IF",
+    "format": "kramforsPoolHours",
+    "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/skogs-simhall.html",
+    "directory": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar.html",
+    "factsSelector": ".pagecontent",
+    "sparseDays": true,
+    "address": "Storsjövägen 8",
+    "district": "Herrskog",
+    "location": [62.915131, 18.023162],
+    "contact": { "phone": "076-778 41 06" },
+    "groups": [{ "heading": "Öppettider", "label": "Simhall", "kind": "swim" }],
+    "pools": [{ "name": "Simbassängen", "kind": "leisure" }],
+    "visit": {
+      "links": [{ "title": "Skogs IF – ändringar i öppettiderna", "url": "https://www.facebook.com/groups/167202873332899" }]
+    },
+    "photoSources": []
+  },
+  {
     "id": "flogstabadet",
     "name": "Flogstabadet",
     "municipalityCode": "2282",
