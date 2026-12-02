@@ -300,6 +300,7 @@ const operatorLogos = new Map([
     ["Jörns Bad & Sport AB", "jorns-bad-och-sport.png", 1014, 423],
     ["Lövångers Folkets Hus", "folkets-hus-lovanger.png", 247, 77],
     ["Lillpite IF", "lillpite-if.png", 224, 122],
+    ["Rockhammars IK", "rockhammars-ik.jpg", 712, 720],
     ["Södertörns Simsällskap", "sodertorns-simsallskap.png", 224, 224],
     ["Simklubben Ran", "simklubben-ran.webp", 472, 600],
     ["Svenska Livräddningssällskapet Göteborg", "sls-goteborg.webp", 900, 219],
