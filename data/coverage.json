@@ -1026,6 +1026,37 @@
     "reviewedAt": "2026-12-02"
   },
   {
+    "municipalityCode": "1960",
+    "status": "in review",
+    "sources": [
+      "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset.html",
+      "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/oppettider-och-priser.html",
+      "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/om-badhuset.html",
+      "https://kungsor.se/nyheter/nyheter---uppleva-och-gora/2026-11-02-badhuset-stangt-tills-vidare.html"
+    ]
+  },
+  {
+    "municipalityCode": "1907",
+    "status": "in review",
+    "sources": [
+      "https://surahammar.se/kultur-fritid-och-turism/ekangsbadet.html",
+      "https://surahammar.se/kultur-fritid-och-turism/ekangsbadet/oppettider-pa-ekangsbadet.html",
+      "https://surahammar.se/kultur-fritid-och-turism/turist/aktiviteter/anlaggningar.html"
+    ]
+  },
+  {
+    "municipalityCode": "1904",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.skinnskatteberg.se/gora-och-uppleva/idrott-och-friluftsliv/",
+      "https://www.skinnskatteberg.se/app/uploads/2025/01/bilaga-utredning-av-tillsynsbehovet-for-ar-2025-2027.pdf#page=13",
+      "https://upplevskinnskatteberg.se/badplatser/",
+      "https://farnaherrgard.se/spa/",
+      "https://farnaherrgard.se/aktiviteter/traningskort/"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "1980",
     "status": "in review",
     "sources": [

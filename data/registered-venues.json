@@ -10635,6 +10635,93 @@
     ]
   },
   {
+    "id": "kungsors-badhus",
+    "name": "Kungsörs badhus",
+    "municipalityCode": "1960",
+    "operator": "Kungsörs kommun",
+    "format": "kungsorPoolHours",
+    "url": "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset.html",
+    "hoursUrl": "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/oppettider-och-priser.html",
+    "factsUrl": "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/om-badhuset.html",
+    "address": "Villagatan 4",
+    "location": [
+      59.423145,
+      16.094327
+    ],
+    "contact": {
+      "phone": "+46227600445",
+      "email": "badhuset@kungsor.se"
+    },
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "lap",
+        "length": 16,
+        "temperature": [
+          26,
+          27
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/200.4255b09c193955c45b43eba6/1733685061791/Badhuset.webp",
+            "caption": "Bassängen i Kungsörs badhus"
+          },
+          {
+            "url": "/images/18.788c56f5190890493e71de04/1720440731728/Badhuset_utsida.jpg",
+            "caption": "Kungsörs badhus utifrån"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ekangsbadet",
+    "name": "Ekängsbadet",
+    "municipalityCode": "1907",
+    "operator": "Surahammars kommun",
+    "format": "ekangsbadetHours",
+    "url": "https://surahammar.se/kultur-fritid-och-turism/ekangsbadet.html",
+    "hoursUrl": "https://surahammar.se/kultur-fritid-och-turism/ekangsbadet/oppettider-pa-ekangsbadet.html",
+    "address": "Ekängsvägen 25",
+    "location": [
+      59.71531,
+      16.21934
+    ],
+    "contact": {
+      "phone": "+4622039080"
+    },
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://surahammar.se/nyheter/2026-03-30-ekangsbadet-ar-oppet-igen.html",
+        "images": [
+          {
+            "url": "/images/200.acb99cb19d24f21c665967/1774858941601/badbild-badhus-ekangsbadet-mindre.webp",
+            "caption": "Ekängsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "tillbergabadet",
     "name": "Tillbergabadet",
     "municipalityCode": "1980",

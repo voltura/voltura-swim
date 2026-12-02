@@ -2944,6 +2944,100 @@ function parseSitevisionPoolWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseKungsorPoolHours($, _venue, source) {
+  const page = $(".pagecontent,main");
+  const scope = page.length ? page : $("body");
+  if (/badhuset är stängt tills vidare/iu.test(normal(scope.text()))) {
+    return { closure: { text: "Badhuset är tillfälligt stängt. Kommunen har ännu inte meddelat något öppningsdatum.", url: source.url } };
+  }
+  const published = lines($, scope.find("p,li,tr")).filter(row => weekdayStart.test(row));
+  const week = parseWeek(published);
+  if (!week.some(day => day?.length)) throw new Error("Missing Kungsörs badhus public hours");
+  const groups = [
+    { label: "Insläpp", kind: "entry", cutoff: 60 },
+    { label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 16, cutoff: 30 },
+  ];
+  return { hours: groups.map(group => makeGroup(group, week.map(day => (day ?? [])
+    .map(({ start, end }) => ({ start, end: end - group.cutoff })).filter(({ start, end }) => start < end)), source)) };
+}
+
+function parseEkangsbadetHours($, _venue, source, today) {
+  const scope = heading($, "^Öppettider på badet$").closest(".pagecontent");
+  const rows = tableRows($, scope.find("table").first());
+  const swimming = emptyWeek();
+  const admission = emptyWeek();
+  const sessions = emptyWeek();
+  const lunchStarts = normal(scope.text()).match(/insläpp för lu[nc]*ch?sim och hydrohex sker (\d{1,2})[:.](\d{2})/iu);
+  const lunchStart = lunchStarts ? minutes(lunchStarts[1], lunchStarts[2]) : undefined;
+  const toHours = windows => {
+    const combined = combineSwimWindows(windows.map(({ start, end }) => ({ start, end })));
+    return {
+      swim: windows.map(({ lunch, ...window }) => {
+        const opening = combined.find(slot => slot.start <= window.start && slot.end >= window.end);
+        return { ...window, end: lunch ? window.end : Math.min(window.end, opening.end - 30) };
+      }).filter(({ start, end }) => start < end),
+      entry: combined.map(({ start, end }) => {
+        const lunch = windows.find(window => window.lunch && window.start === start && window.end === end);
+        return lunch && lunchStart < start ? { start: lunchStart, end: start } : { start, end: end - 60 };
+      }).filter(({ start, end }) => start < end),
+    };
+  };
+  if (!/sista insläpp 1 timme före stängning/iu.test(normal(scope.text()))) throw new Error("Missing Ekängsbadet admission cutoff");
+  for (const [label, ...cells] of rows) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    const published = cells.join(" ").trim();
+    const windows = clockRanges(published);
+    if (!windows?.length) throw new Error("Missing Ekängsbadet hours for " + label);
+    const notes = published.split(/\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2}/u).slice(1);
+    sessions[day] = windows.map((window, index) => {
+      const session = normal(notes[index] ?? "");
+      const ageRestricted = /vuxensim|kandelabersim/iu.test(session);
+      return { ...window, lunch: /lunchsim/iu.test(session),
+        ...(ageRestricted ? { note: session + " 16+", restricted: true } : session ? { note: session } : {}) };
+    });
+    const parsed = toHours(sessions[day]);
+    swimming[day] = parsed.swim;
+    admission[day] = parsed.entry;
+  }
+  if (sessions.some(day => day === null)) throw new Error("Incomplete Ekängsbadet weekly hours");
+  const hours = [
+    makeGroup({ label: "Insläpp", kind: "entry" }, admission, source),
+    makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 25 }, swimming, source),
+  ];
+  const exceptions = [];
+  const updateText = lines($, $("p")).find(row => /^Senast uppdaterad:/iu.test(row));
+  const publishedAt = dateOf(updateText ?? "", today);
+  const closures = lines($, heading($, "^Avv?ikande öppettider$").closest(".sv-text-portlet").find("p"));
+  for (const row of closures) {
+    const closure = row.match(/^(\d{1,2}\/\d{1,2})(?:\s*[-–]\s*(\d{1,2}\/\d{1,2}))?\s+stängt\b/iu);
+    if (closure) {
+      const from = dateOf(closure[1], publishedAt ?? today);
+      const to = dateOf(closure[2] ?? closure[1], from ?? publishedAt ?? today);
+      if (!from || !to || from > to) throw new Error("Invalid Ekängsbadet closure dates");
+      for (const group of hours) exceptions.push({ from, to, kind: group.kind, label: group.label, intervals: [] });
+      continue;
+    }
+    const holiday = row.match(/^Under vecka (\d{1,2})(?:\s*[-–]\s*(\d{1,2}))? är det inget morgonsim, lunchsim/iu);
+    if (!holiday || !publishedAt) continue;
+    const year = Number(publishedAt.slice(0, 4));
+    const from = isoWeekStart(year, Number(holiday[1]));
+    const lastWeek = Number(holiday[2] ?? holiday[1]);
+    const to = isoWeekStart(year + (lastWeek < Number(holiday[1]) ? 1 : 0), lastWeek);
+    if (!from || !to) throw new Error("Invalid Ekängsbadet holiday week");
+    for (let date = from; date <= addDays(to, 6); date = addDays(date, 1)) {
+      if (exceptions.some(exception => exception.from <= date && date <= exception.to)) continue;
+      const day = (new Date(date).getUTCDay() + 6) % 7;
+      const windows = sessions[day].filter(window => !window.lunch && window.start >= 9 * 60);
+      if (windows.length === sessions[day].length) continue;
+      const parsed = toHours(windows);
+      addOverride(exceptions, hours[0], date, parsed.entry);
+      addOverride(exceptions, hours[1], date, parsed.swim);
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseHallsbergIndoor($, _venue, source, today) {
   const regular = lines($, heading($, "^Öppettider badet$").next(".sv-text-portlet").find("p"));
   const admissionLead = regular.join(" ").match(/Sista insläpp är (\d+) minuter innan badet stänger/iu);
@@ -12400,6 +12494,8 @@ const parsers = {
   sollefteaAquarena: parseSollefteaAquarena,
   sollefteaLocalPool: parseSollefteaLocalPool,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
+  kungsorPoolHours: parseKungsorPoolHours,
+  ekangsbadetHours: parseEkangsbadetHours,
   hallsbergIndoor: parseHallsbergIndoor,
   datedHallsbergOutdoor: parseHallsbergOutdoor,
   datedTimra: parseTimra,

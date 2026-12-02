@@ -322,6 +322,8 @@ const operatorLogos = new Map([
   ["Ovanåkers kommun", { src: `${base}operators/ovanakers-kommun.png`, kind: "local", width: 200, height: 50 }],
   ["Nordanstigs kommun", { src: `${base}operators/nordanstigs-kommun.svg`, kind: "local", width: 1170, height: 338 }],
   ["Hassela Ski Resort", { src: `${base}operators/hassela-ski-resort.svg`, kind: "local operator-logo-local-dark", width: 423, height: 427 }],
+  ["Kungsörs kommun", { src: `${base}operators/kungsors-kommun.svg`, kind: "local", width: 371.05, height: 283.5 }],
+  ["Surahammars kommun", { src: `${base}operators/surahammars-kommun.png`, kind: "local", width: 200, height: 50 }],
   ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
   ["Gustavsbergsbadet AB", { src: `${base}operators/gustavsbergsbadet.png`, kind: "local operator-logo-gustavsberg", width: 135, height: 71 }],
   ["Föreningen Kvarnparksbadets Vänner", { src: `${base}operators/kvarnparksbadet.png`, kind: "local operator-logo-kvarnparksbadet", width: 880, height: 125 }],
