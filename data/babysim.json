@@ -11,6 +11,10 @@
     "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20251113142156558",
     "evidence": "babysim"
   },
+  "kristianstads-badrike": {
+    "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/babysimochminisim.4848.html",
+    "evidence": "kursperioder babysim"
+  },
   "valhallabadet": {
     "url": "https://boka.aquabarn.se/bokning/kurstyper/7",
     "evidence": "Valhallabadet.{0,30}Varmbadet"

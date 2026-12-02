@@ -67,6 +67,8 @@ const operatorLogos = new Map([
     ["Norrköpings kommun", "norrkopings-kommun.svg", 65, 62],
     ["Leda Teamet AB", "leda-teamet.png", 300, 300],
     ["Bjuvs kommun", "bjuvs-kommun.webp", 179, 71],
+    ["AB Kristianstadsbyggen", "ab-kristianstadsbyggen.png", 80, 76],
+    ["Kristianstads badrike", "kristianstads-badrike.webp", 2436, 812],
     ["Gävle kommun", "gavle-kommun.svg", 110, 60],
     ["Borås Stad", "boras-stad.svg", 286, 50],
     ["Marks kommun", "marks-kommun.svg", 154, 40],
@@ -132,6 +134,7 @@ const facilityBrands = new Map([
   ["lugnets-badhus", "Lugnet"],
   ["himlabadet", "Himlabadet"],
   ["sundstabadet", "Sundstabadet"],
+  ["kristianstads-badrike", "Kristianstads badrike"],
   ["storsjobadet", "Storsjöbadet"],
   ["vattnets-hus-kalmar", "Vattnets Hus Kalmar"],
 ]);

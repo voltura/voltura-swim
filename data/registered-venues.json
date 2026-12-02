@@ -4159,6 +4159,400 @@
     "visit": { "notes": ["Under allmänhetens bad på lördagar måste barn under 18 år ha en vuxen med sig."] }
   },
   {
+    "id": "kristianstads-badrike",
+    "name": "Kristianstads badrike",
+    "municipalityCode": "1290",
+    "operator": "Kristianstads kommun",
+    "format": "kristianstadBadrike",
+    "url": "https://www.kristianstad.se/kristianstadsbadrike.html",
+    "hoursUrl": "https://www.kristianstad.se/kristianstadsbadrike/oppettiderpriserbokning.4869.html",
+    "factsUrl": "https://www.kristianstad.se/kristianstadsbadrike/infordittbesok.44692.html",
+    "directory": "https://www.kristianstad.se/kristianstadsbadrike.html",
+    "address": "Stridsvagnsvägen 16",
+    "district": "Näsby",
+    "location": [56.045769, 14.145245],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Vattenlandet",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      },
+      {
+        "name": "Varmvattenbassänger",
+        "kind": "teaching",
+        "quantity": 2
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Självservice vid tidigt motionssim. Ytterdörren låses när receptionen stänger."
+      ],
+      "links": [
+        {
+          "title": "Öppettider, priser och bokning",
+          "url": "https://www.kristianstad.se/kristianstadsbadrike/oppettiderpriserbokning.4869.html"
+        },
+        {
+          "title": "Babysim och minisim",
+          "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/babysimochminisim.4848.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
+        "images": [
+          {
+            "url": "/images/18.5a94cc93199a31ff5dc28605/1759827465896/Badriket_03.webp",
+            "preview": "https://www.kristianstad.se/images/18.5a94cc93199a31ff5dc28605/1759827465896/x480p/Badriket_03.webp",
+            "caption": "Vattenlandet i Kristianstads badrike"
+          }
+        ]
+      },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/motionssim.4851.html",
+        "images": [
+          {
+            "url": "/images/18.16835e921a1ce612ad4424b8/1795163124132/Badriket_24.webp",
+            "preview": "https://www.kristianstad.se/images/18.16835e921a1ce612ad4424b8/1795163124132/x480p/Badriket_24.webp",
+            "caption": "Motionsbassängen i Kristianstads badrike"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arkelstorpsbadet",
+    "name": "Arkelstorpsbadet",
+    "municipalityCode": "1290",
+    "operator": "Kristianstads kommun",
+    "format": "datedKristianstadOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/arkelstorpsbadet.4925.html",
+    "directory": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+    "address": "Spängervägen 8",
+    "district": "Arkelstorp",
+    "location": [56.172503, 14.286688],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/arkelstorpsbadet.4925.html",
+        "images": [
+          {
+            "url": "/images/18.30b33d1c199373f92d025e07/1758024453710/Arkelstorp_IMG_2699.webp",
+            "preview": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025e07/1758024453710/x480p/Arkelstorp_IMG_2699.webp",
+            "caption": "Barnbassängen vid Arkelstorpsbadet"
+          }
+        ],
+        "publisher": "Kristianstads kommun"
+      }
+    ]
+  },
+  {
+    "id": "forsakarsbadet",
+    "name": "Forsakarsbadet",
+    "municipalityCode": "1290",
+    "operator": "Kristianstads kommun",
+    "format": "datedKristianstadOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/forsakarsbadet.4926.html",
+    "directory": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+    "address": "Forsakarsvägen 32",
+    "district": "Degeberga",
+    "location": [55.826481, 14.075894],
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+        "images": [
+          {
+            "url": "/images/18.30b33d1c199373f92d025e4c/1758024816778/Degeberga%20friluftsbad.webp",
+            "preview": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025e4c/1758024816778/x480p/Degeberga%20friluftsbad.webp",
+            "caption": "Forsakarsbadet i Degeberga"
+          }
+        ],
+        "publisher": "Kristianstads kommun"
+      }
+    ]
+  },
+  {
+    "id": "gamlegardsbadet",
+    "name": "Gamlegårdsbadet",
+    "municipalityCode": "1290",
+    "operator": "AB Kristianstadsbyggen",
+    "format": "datedKristianstadOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/gamlegardsbadet.4927.html",
+    "directory": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+    "address": "Bjäregatan 47",
+    "district": "Gamlegården",
+    "location": [56.059346, 14.156878],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Fri entré."
+      ],
+      "links": [
+        {
+          "title": "Information från AB Kristianstadsbyggen",
+          "url": "https://www.abk.se/hyresgast/formaner-och-aktiviteter/gamlegardsbadet---gratis-for-alla"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/gamlegardsbadet.4927.html",
+        "images": [
+          {
+            "url": "/images/18.30b33d1c199373f92d025dca/1758024073093/ABK_Gamleg%C3%A5rdsbadet_2.webp",
+            "preview": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025dca/1758024073093/x480p/ABK_Gamleg%C3%A5rdsbadet_2.webp",
+            "caption": "Bad i Gamlegårdsbadets utomhusbassäng"
+          }
+        ],
+        "publisher": "AB Kristianstadsbyggen"
+      }
+    ]
+  },
+  {
+    "id": "huarodsbadet",
+    "name": "Huarödsbadet",
+    "municipalityCode": "1290",
+    "operator": "Huaröds byalag",
+    "format": "datedKristianstadOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
+    "directory": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+    "address": "Skönabäcksvägen 22",
+    "district": "Huaröd",
+    "location": [55.843319, 13.975338],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
+        "images": [
+          {
+            "url": "/images/18.30b33d1c199373f92d025d63/1758023850402/bada%20i%20pool.webp",
+            "preview": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025d63/1758023850402/x480p/bada%20i%20pool.webp",
+            "caption": "Simning i bassäng"
+          }
+        ],
+        "publisher": "Kristianstads kommun"
+      }
+    ]
+  },
+  {
+    "id": "kantarellbadet",
+    "name": "Kantarellbadet",
+    "municipalityCode": "1290",
+    "operator": "Kristianstads kommun",
+    "format": "datedKristianstadOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/kantarellbadet.4929.html",
+    "directory": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+    "address": "Badvägen 9",
+    "district": "Åhus",
+    "location": [55.936633, 14.317763],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/kantarellbadet.4929.html",
+        "images": [
+          {
+            "url": "/images/18.30b33d1c199373f92d025d48/1758023682458/IMG_0195.webp",
+            "preview": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025d48/1758023682458/x480p/IMG_0195.webp",
+            "caption": "Lekbassängen vid Kantarellbadet"
+          }
+        ],
+        "publisher": "Kristianstads kommun"
+      }
+    ]
+  },
+  {
+    "id": "tollarpsbadet",
+    "name": "Tollarpsbadet",
+    "municipalityCode": "1290",
+    "operator": "Kristianstads kommun",
+    "format": "datedKristianstadOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/tollarpsbadet.4931.html",
+    "directory": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+    "address": "Borgaregatan 15",
+    "district": "Tollarp",
+    "location": [55.930763, 13.965025],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      }
+    ],
+    "seasonStart": {
+      "2026": "6 juni"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/tollarpsbadet.4931.html",
+        "images": [
+          {
+            "url": "/images/18.30b33d1c199373f92d025d0b/1758023351410/Friluftsbadet%20i%20Tollarp.webp",
+            "preview": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025d0b/1758023351410/x480p/Friluftsbadet%20i%20Tollarp.webp",
+            "caption": "Tollarpsbadets utomhusbassäng"
+          }
+        ],
+        "publisher": "Kristianstads kommun"
+      }
+    ]
+  },
+  {
+    "id": "torsebrobadet",
+    "name": "Torsebrobadet",
+    "municipalityCode": "1290",
+    "operator": "Torsebro Friluftsbad ekonomisk förening",
+    "format": "datedKristianstadOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/torsebrobadet.4930.html",
+    "directory": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+    "address": "Björnekullavägen 254-18",
+    "district": "Torsebro",
+    "location": [56.106839, 14.133724],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/torsebrobadet.4930.html",
+        "images": [
+          {
+            "url": "/images/18.30b33d1c199373f92d025d1a/1758023418475/bada%20i%20pool.webp",
+            "preview": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025d1a/1758023418475/x480p/bada%20i%20pool.webp",
+            "caption": "Simning i bassäng"
+          }
+        ],
+        "publisher": "Kristianstads kommun"
+      }
+    ]
+  },
+  {
+    "id": "vabadet",
+    "name": "Väbadet",
+    "municipalityCode": "1290",
+    "operator": "Kristianstads kommun",
+    "format": "datedKristianstadOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/vabadet.4932.html",
+    "directory": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+    "address": "Saxiska vägen 14",
+    "district": "Vä",
+    "location": [56.002824, 14.080434],
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/vabadet.4932.html",
+        "images": [
+          {
+            "url": "/images/18.30b33d1c199373f92d025bd5/1758023232151/Friluftsbadet%20i%20V%C3%A4.webp",
+            "preview": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025bd5/1758023232151/x480p/Friluftsbadet%20i%20V%C3%A4.webp",
+            "caption": "Barnbassängen vid Väbadet"
+          }
+        ],
+        "publisher": "Kristianstads kommun"
+      }
+    ]
+  },
+  {
     "id": "citadellbadet",
     "name": "Citadellbadet",
     "municipalityCode": "1282",
