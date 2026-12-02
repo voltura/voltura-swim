@@ -10,6 +10,10 @@ on:
         description: Refresh requested by the Lenovo timer
         type: boolean
         default: false
+      source_handoff:
+        description: Optional public source pages collected by the Lenovo
+        type: string
+        required: false
 
 permissions:
   contents: read

@@ -8,6 +8,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
 import { parseLanePdf } from "./lanes.mjs";
 import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
+import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
@@ -34,6 +35,8 @@ async function priorPublished() {
     return data;
   } catch (error) { console.warn("Previous published catalogue unavailable:", error.message); }
 }
+const lenovoSources = await readSourceHandoff(process.env.GITHUB_EVENT_PATH);
+if (lenovoSources.size) console.log("Using", lenovoSources.size, "public source pages collected by the Lenovo");
 const requests = new Map();
 const hostDownloads = new Map();
 const pendingDownloads = [];
@@ -90,6 +93,9 @@ function fetchOfficial(url, format = "text", init = {}) {
   const source = new URL(url);
   source.hash = "";
   const cacheable = Object.keys(init).length === 0;
+  if (cacheable && format === "text" && lenovoSources.has(source.href)) {
+    return Promise.resolve(lenovoSources.get(source.href));
+  }
   const key = format + " " + source.href;
   if (cacheable && requests.has(key)) return requests.get(key);
   const host = source.hostname.replace(/^www\./u, "");
