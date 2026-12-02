@@ -1856,6 +1856,13 @@ function parseHeadedWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseMoreHotell($, _venue, source) {
+  const region = heading($, "^Öppettider$").closest("[class*='Preview_column']");
+  const rows = lines($, region.find("h2,h3,p")).filter(row => weekdayStart.test(row));
+  const week = parseWeek(rows.map(fullClock));
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source)] };
+}
+
 function parseStromstadSimhall($, _venue, source) {
   const header = heading($, "^Öppettider$");
   const list = header.closest(".qode-advanced-pricing-list");
@@ -8359,6 +8366,7 @@ const parsers = {
   datedFalkopingOutdoors: parseFalkopingOutdoors,
   headedWeek: parseHeadedWeek,
   stromstadSimhall: parseStromstadSimhall,
+  moreHotell: parseMoreHotell,
   stromstadRehab: parseStromstadRehab,
   tanumstrand: parseTanumstrand,
   sollefteaAquarena: parseSollefteaAquarena,

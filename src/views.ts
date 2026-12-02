@@ -176,6 +176,7 @@ const operatorLogos = new Map([
     ["Hörby kommun", "horby-kommun.svg", 173.3, 81.9],
     ["Himnabadets stödförening", "himnabadet.png", 120, 64],
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
+    ["Möre Hotell & Konferens", "more-hotell.png", 420, 168],
     ["Växjö kommun", "vaxjo-kommun.svg", 468, 226],
     ["Destination Sikfors", "destination-sikfors.png", 121, 48],
     ["Hydrotrim", "hydrotrim.jpg", 435, 54],

@@ -4978,6 +4978,33 @@
     }]
   },
   {
+    "id": "more-bad-och-simhall",
+    "name": "Möre bad & simhall",
+    "municipalityCode": "0834",
+    "operator": "Möre Hotell & Konferens",
+    "format": "moreHotell",
+    "url": "https://morehotell.com/simhall-relax",
+    "directory": "https://visittorsas.se/produktlista/more-bad-simhall/",
+    "address": "Motellvägen 1",
+    "district": "Söderåkra",
+    "location": [56.4503125, 16.0718068],
+    "contact": { "phone": "0486-214 55", "email": "info@morehotell.com" },
+    "pools": [{ "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 4 }],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "links": [
+        { "title": "Dagsbiljetter och simlektioner", "url": "https://morehotell.com/simhall-relax" }
+      ]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://morehotell.com/onewebmedia/Simhallen%202.png",
+        "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/morehotell.com/media/morehotell.com/onewebmedia/Simhallen%202.png?etag=W%2F%223690cf-191940e3dd8%22&sourceContentType=image%2Fpng&quality=85&progressive&resize=640%2B453",
+        "caption": "25-metersbassängen i Möre bad & simhall"
+      }]
+    }]
+  },
+  {
     "id": "arena-oskarshamn-simhall",
     "name": "Arena Oskarshamn simhall",
     "operator": "Oskarshamns kommun",
