@@ -60,6 +60,7 @@ const operatorLogos = new Map([
     ["Falköpings kommun", "falkopings-kommun.svg", 2364, 742],
     ["Göteborgs Stad", "goteborgs-stad.svg", 211, 70],
     ["Lidköpings kommun", "lidkopings-kommun.png", 90, 96],
+    ["Eksjö kommun", "eksjo-kommun.svg", 945.74, 532.74],
     ["Trollhättans Stad", "trollhattans-stad.png", 1180, 416],
     ["Alingsås kommun", "alingsas-kommun.webp", 298, 79],
     ["Lunds kommun", "lunds-kommun.svg", 488, 247],

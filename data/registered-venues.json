@@ -4537,6 +4537,34 @@
     }]
   },
   {
+    "id": "eksjo-simhall",
+    "name": "Eksjö simhall",
+    "operator": "Eksjö kommun",
+    "municipalityCode": "0686",
+    "format": "eksjoHours",
+    "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
+    "factsUrl": "https://visiteksjo.se/upplev/artikelarkiv/upplev/2025-06-11-prastangshallens-simhall",
+    "address": "Storegårdsgatan 3B",
+    "district": "Eksjö",
+    "location": [57.6657577, 14.9833921],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Plaskpool", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://visiteksjo.se/upplev/artikelarkiv/upplev/2025-06-11-prastangshallens-simhall",
+        "publisher": "Visit Eksjö",
+        "images": [
+          { "url": "/images/200.125a99701a186a35a1e178a/1793344422520/Simhallen-9683.jpg", "caption": "Prästängshallens simhall" },
+          { "url": "/images/200.591f70d4196f163618ce86/1747904628721/Simhallen-9660.jpg", "caption": "Prästängshallens simhall" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",

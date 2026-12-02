@@ -1265,6 +1265,69 @@ function parseSitevisionPoolWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseEksjoHours($, _venue, source, today) {
+  const regular = $("main strong").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first();
+  const rows = lines($, regular.closest(".sv-text-portlet-content"));
+  const text = rows.join(" ");
+  const season = text.match(/öppen mellan vecka (\d{1,2})\s*[-–]\s*(\d{1,2})/iu);
+  const cutoff = text.match(/stänger inträdet (\d+) minuter innan stängningstiden/iu);
+  if (!season || !cutoff) throw new Error("Missing Eksjö pool season or admission cutoff");
+  const [, startWeek, endWeek] = season.map(Number);
+  if (endWeek < 1 || startWeek <= endWeek || startWeek > 53) throw new Error("Invalid Eksjö pool season");
+
+  const weekly = emptyWeek();
+  let day = -1;
+  for (const row of rows) {
+    const weekday = row.toLowerCase().replace(/ar$/u, "");
+    if (weekdays.includes(weekday)) {
+      day = weekdays.indexOf(weekday);
+      weekly[day] = [];
+    } else if (day >= 0 && /^Klockan\s/iu.test(row)) {
+      weekly[day].push(...(clockRanges(row.replace(/\.$/u, "")) ?? []));
+    }
+  }
+  if (weekly.some(windows => !windows?.length)) throw new Error("Incomplete Eksjö regular opening hours");
+  const lead = Number(cutoff[1]);
+  const entry = windows => windows.map(({ start, end }) => ({ start, end: end - lead })).filter(window => window.start < window.end);
+  const swimming = makeGroup({ label: "Simhall", kind: "swim" }, weekly, source);
+  const admission = makeGroup({ label: "Insläpp", kind: "entry" }, weekly.map(entry), source);
+  const year = Number(today.slice(0, 4));
+  const holidayNames = { "långfredag": "långfredagen", "1 maj": "första maj", "sveriges nationaldag": "nationaldagen" };
+  const holidays = (text.match(/Helgdagar som (.*?) är simhallen stängd/iu)?.[1] ?? "").toLowerCase().split(/,\s*|\s+och\s+/u)
+    .map(name => holidayNames[name] ?? name)
+    .filter(name => Object.hasOwn(holidayDates(year), name)).map(name => ({ name, kind: "closed" }));
+  const exceptions = [year - 1, year, year + 1].map(calendarYear => ({
+    from: addDays(isoWeekStart(calendarYear, endWeek), 7),
+    to: addDays(isoWeekStart(calendarYear, startWeek), -1),
+    intervals: [],
+  }));
+  const notices = [];
+  const relevant = date => date && date >= addDays(today, -30) && date <= addDays(today, 120);
+  const updates = heading($, "^Aktuellt$").parent().add(regular.closest(".cybercom-toggle__content"));
+  for (const row of lines($, updates)) {
+    const closure = row.match(/^Simhallen är stängd (\d{1,2})\s*(?:till|[-–])\s*(\d{1,2}\s+\p{L}+(?:\s+20\d{2})?)\b/iu);
+    if (closure) {
+      const [, start, last] = closure;
+      const to = dateOf(last, today);
+      const from = to && dateOf(last.replace(/^\d{1,2}/u, start), to);
+      if (relevant(to) && from && from <= to) {
+        exceptions.push({ from, to, intervals: [] });
+        notices.push({ from, to, text: row, url: source.url });
+      }
+      continue;
+    }
+    const early = row.match(/^\p{L}+\s+(?:den\s+)?(\d{1,2}\s+\p{L}+(?:\s+20\d{2})?)\s+stänger vi simhallen klockan (\d{1,2})[.:](\d{2})/iu);
+    if (early) {
+      const date = dateOf(early[1], today);
+      if (!relevant(date)) continue;
+      const cap = minutes(early[2], early[3]);
+      exceptions.push({ from: date, to: date, kind: "swim", cap }, { from: date, to: date, kind: "entry", cap: cap - lead });
+      notices.push({ from: date, to: date, text: row, url: source.url });
+    }
+  }
+  return { hours: [swimming, admission], exceptions, holidays, notices };
+}
+
 function parseStrandbadetHours($, venue, source, today) {
   const exceptions = [];
   const year = Number(today.slice(0, 4));
@@ -4246,6 +4309,7 @@ const parsers = {
   headedWeek: parseHeadedWeek,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
   datedTimra: parseTimra,
+  eksjoHours: parseEksjoHours,
   strandbadetHours: parseStrandbadetHours,
   iksuHours: parseIksuHours,
   kokpunktenHours: parseKokpunktenHours,
