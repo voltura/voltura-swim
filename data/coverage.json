@@ -1115,6 +1115,27 @@
     ]
   },
   {
+    "municipalityCode": "1060",
+    "status": "in review",
+    "sources": [
+      "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
+      "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/oppettider",
+      "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/simundervisning",
+      "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser"
+    ]
+  },
+  {
+    "municipalityCode": "1083",
+    "status": "in review",
+    "sources": [
+      "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser.html",
+      "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html",
+      "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/utomhusbassanger.html",
+      "https://valjeviken.se/victoriabadet/",
+      "https://www.halleviksbadet.se/"
+    ]
+  },
+  {
     "municipalityCode": "1081",
     "status": "in review",
     "sources": [

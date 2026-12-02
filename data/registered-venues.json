@@ -14668,6 +14668,110 @@
     ]
   },
   {
+    "id": "holjebadet",
+    "name": "Holjebadet",
+    "municipalityCode": "1060",
+    "operator": "Olofströms kommun",
+    "format": "datedHoljebadet",
+    "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
+    "hoursUrl": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/oppettider",
+    "directory": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallen-holjebadet",
+    "address": "Olsgatan 1",
+    "district": "Olofström",
+    "location": [56.275766, 14.530335],
+    "contact": { "phone": "0454-937 00", "email": "holjebadet@olofstrom.se" },
+    "pools": [
+      { "name": "25-metersbassäng", "kind": "lap", "length": 25, "lanes": 6 },
+      { "name": "Lekland", "kind": "leisure" },
+      { "name": "Varmvattenbassäng", "kind": "teaching", "temperature": [34, 34] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://olofstrom.se/uppleva-och-gora",
+        "images": [{
+          "url": "/images/18.15f826f517451451be7719f6/1698740496122/holjebadet-olofstrom.webp",
+          "caption": "Motionsbassängen i Holjebadet"
+        }]
+      },
+      {
+        "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
+        "images": [{
+          "url": "/images/200.5765ada618f37976ded57cb/1715343561864/holjebadets-entre-ute.webp",
+          "caption": "Holjebadets huvudentré"
+        }]
+      }
+    ],
+    "visit": {
+      "notes": ["Endagsbiljetter kan köpas i terminalerna när receptionen är stängd."],
+      "links": [{ "title": "Badentré", "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/priser" }]
+    }
+  },
+  {
+    "id": "victoriabadet",
+    "name": "Victoriabadet",
+    "municipalityCode": "1083",
+    "operator": "Stiftelsen Valjeviken",
+    "format": "datedVictoriabadet",
+    "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html",
+    "exceptionsUrl": "https://valjeviken.se/victoriabadet/",
+    "directory": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser.html",
+    "address": "Herrgårdsvägen 97",
+    "district": "Valjeviken",
+    "location": [56.04822, 14.5548],
+    "contact": { "phone": "0456-329 62" },
+    "pools": [
+      { "name": "25-metersbassäng", "kind": "lap", "length": 25, "temperature": [27, 27] },
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Varmbassänger", "kind": "teaching", "quantity": 2, "temperature": [34, 34] }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "photoSources": [{
+      "url": "https://valjeviken.se/victoriabadet/",
+      "images": [
+        { "url": "/wp-content/uploads/2024/01/Victoriabadet-25m-1200x675-1.jpg", "caption": "25-metersbassängen i Victoriabadet" },
+        { "url": "/wp-content/uploads/2024/01/Victoriabadet-Barnpool-1.jpg", "caption": "Barnbassängen i Victoriabadet" }
+      ]
+    }],
+    "visit": {
+      "notes": ["Kommunen har avtal med Stiftelsen Valjeviken om tider för allmänbad."],
+      "links": [{ "title": "Badentré", "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html" }]
+    }
+  },
+  {
+    "id": "halleviksbadet",
+    "name": "Hälleviksbadet",
+    "municipalityCode": "1083",
+    "operator": "Hälleviksbadet AB",
+    "environment": "outdoor",
+    "format": "datedHalleviksbadet",
+    "url": "https://www.halleviksbadet.se/",
+    "factsUrl": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/utomhusbassanger.html",
+    "directory": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser.html",
+    "address": "Campingvägen 75",
+    "district": "Hällevik",
+    "location": [56.012377, 14.7135306],
+    "contact": { "phone": "0456-572 50", "email": "info@halleviksbadet.se" },
+    "pools": [
+      { "name": "50-metersbassäng", "kind": "lap", "length": 50, "temperature": [26, 26] },
+      { "name": "Mellanbassäng", "kind": "leisure", "temperature": [26, 26] },
+      { "name": "Plaskbassäng", "kind": "leisure", "temperature": [26, 26] }
+    ],
+    "amenities": ["sauna"],
+    "photoSources": [{
+      "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/utomhusbassanger.html",
+      "images": [
+        { "url": "/images/18.3c29846118529de0a7b11af0/1672930320876/960x540_H%C3%A4lleviksbadet_DSC08756.jpg", "caption": "Stora utomhusbassängen på Hälleviksbadet", "preview": "/images/18.3c29846118529de0a7b11af0/1672930320876/960x540_H%C3%A4lleviksbadet_DSC08756.jpg?width=640" },
+        { "url": "/images/200.32046af3198e609c4a0119c8/1756449274513/960x540_H%C3%A4lleviksbadet_DSC08684.jpg", "caption": "Bassängområdet på Hälleviksbadet" }
+      ],
+      "publisher": "Sölvesborgs kommun"
+    }],
+    "visit": {
+      "notes": ["Sölvesborgs kommun äger badet. Badets öppettider kan påverkas av vädret."],
+      "links": [{ "title": "Badentré", "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/utomhusbassanger.html#h-PriserHalleviksbadet" }]
+    }
+  },
+  {
     "id": "ronneby-simhall",
     "name": "Ronneby simhall",
     "municipalityCode": "1081",
