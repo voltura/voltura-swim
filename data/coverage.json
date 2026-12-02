@@ -2391,6 +2391,17 @@
     "note": "Bergsjö simhall, Badpalatset och Hassela Äventyrsland har verifierad offentlig badentré. Nuvarande offentlig badentré vid Harmångers tidigare campingbassäng är obekräftad."
   },
   {
+    "municipalityCode": "1438",
+    "status": "reviewed with no eligible pool",
+    "reviewedAt": "2026-12-02",
+    "sources": [
+      "https://www.dalsed.se/uppleva-och-gora/kommunala-badplatser/",
+      "https://www.dalsed.se/media/t0jbkgga/protokoll-kf-2023-10-18.pdf#page=10",
+      "https://www.dalsed.se/nyheter/nyhetsarkiv-2026/sommarsimskola-2026/",
+      "https://www.vastsverige.com/dalsed/produkter/hotell-dalsland/"
+    ]
+  },
+  {
     "municipalityCode": "1444",
     "status": "in review",
     "sources": [
