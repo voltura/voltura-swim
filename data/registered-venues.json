@@ -5478,6 +5478,68 @@
     ]
   },
   {
+    "id": "arena-moliden-simhall",
+    "name": "Simhall Arena Moliden",
+    "municipalityCode": "1446",
+    "operator": "Karlsborgs kommun",
+    "format": "datedMoliden",
+    "url": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/",
+    "directory": "https://karlsborg.se/kultur--fritid/arena-moliden",
+    "hoursUrl": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/simhallens-oppettider/",
+    "factsUrl": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/simhallens-oppettider/jullov/",
+    "factsSelector": "main h1",
+    "address": "Flottiljvägen 1",
+    "district": "Karlsborg",
+    "location": [
+      58.527,
+      14.516
+    ],
+    "contact": {
+      "phone": "0505-17204",
+      "email": "fritid@karlsborg.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Vid allmänt bad finns en bana för motionssim i mån av plats."
+      ],
+      "links": [
+        {
+          "title": "Information om simhallen",
+          "url": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/regler-for-simhallen/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/",
+        "images": [
+          {
+            "url": "/contentassets/c9c2cae1467f401896078f738a848f7b/12.jpg",
+            "caption": "Molidens simbassäng"
+          },
+          {
+            "url": "/contentassets/ae971d69b0a24b2dad39691d736a00c9/20.jpg",
+            "caption": "Simhallen på Arena Moliden"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lundbybadet",
     "name": "Lundbybadet",
     "municipalityCode": "1480",
