@@ -2719,6 +2719,98 @@
     }]
   },
   {
+    "id": "billesholms-simhall",
+    "name": "Billesholms simhall",
+    "municipalityCode": "1260",
+    "operator": "Bjuvs kommun",
+    "format": "billesholmWeek",
+    "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/simhallen-i-billesholm.html",
+    "directory": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar.html",
+    "address": "Västervångsvägen 1",
+    "district": "Billesholm",
+    "location": [56.064347, 12.974536],
+    "pools": [{ "name": "Simbassäng" }],
+    "visit": { "notes": ["Kassan stänger 30 minuter före slutet av varje badpass."] }
+  },
+  {
+    "id": "bjuvs-friluftsbad",
+    "name": "Friluftsbadet i Bjuv",
+    "municipalityCode": "1260",
+    "operator": "Bjuvs kommun",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/friluftsbadet-i-bjuv.html",
+    "directory": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar.html",
+    "address": "Bangatan 14",
+    "district": "Bjuv",
+    "pools": [{ "name": "Utomhusbassäng" }],
+    "closedPattern": "Friluftsbadet har stängt för säsongen",
+    "photoSources": [{
+      "url": "https://www.bjuv.se/om-bjuv.se/nyhetsarkiv/artiklar/2022-04-01-hogre-staket-runt-friluftsbadet-ska-oka-sakerheten.html",
+      "images": [{ "url": "/images/18.b4feee317fb5c0374bd2be6/1648815421027/FriluftsbadetStaket1.jpg", "caption": "Friluftsbadet i Bjuv" }]
+    }]
+  },
+  {
+    "id": "landskrona-tillfalliga-simhall",
+    "name": "Tillfälliga simhallen i Landskrona",
+    "municipalityCode": "1282",
+    "operator": "Landskrona stad",
+    "format": "landskronaTables",
+    "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/",
+    "hoursUrl": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/oppettider-i-tillfalliga-simhallen/",
+    "directory": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/",
+    "address": "Arne Jacobsens plats 16",
+    "district": "Karlslund",
+    "amenities": ["classes"],
+    "groups": [
+      { "caption": "motionssim", "label": "Motionssim", "kind": "swim", "poolKind": "lap" },
+      { "caption": "allmänhetens bad", "label": "Allmänhetens bad", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [{ "name": "25-metersbassäng", "kind": "lap", "length": 25, "lanes": 7 }],
+    "visit": { "notes": ["Under allmänhetens bad på lördagar måste barn under 18 år ha en vuxen med sig."] }
+  },
+  {
+    "id": "citadellbadet",
+    "name": "Citadellbadet",
+    "municipalityCode": "1282",
+    "operator": "Landskrona Simsällskap",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/",
+    "directory": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/",
+    "address": "Badhusgatan 36",
+    "district": "Landskrona",
+    "location": [55.8694454, 12.8209664],
+    "pools": [
+      { "name": "50-metersbassäng", "kind": "lap", "length": 50, "temperature": [25, 25] },
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Hoppbassäng", "kind": "diving" }
+    ],
+    "closedPattern": "Stängt för säsongen",
+    "visit": { "notes": ["Insläpp senast en timme före stängning. Vattnet stänger 30 minuter före anläggningen."] }
+  },
+  {
+    "id": "harslovsbadet",
+    "name": "Härslövsbadet",
+    "municipalityCode": "1282",
+    "operator": "Landskrona Simsällskap",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/harslovsbadet/",
+    "directory": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/",
+    "address": "Mejerivägen 20",
+    "district": "Härslöv",
+    "location": [55.9320515, 12.8687961],
+    "amenities": ["sauna"],
+    "pools": [
+      { "name": "Badbassäng", "kind": "leisure" },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "closedPattern": "Stängt för säsongen",
+    "visit": { "notes": ["Insläpp senast en timme före stängning. Vattnet stänger 30 minuter före anläggningen."] }
+  },
+  {
     "id": "raa-vallar",
     "name": "Råå Vallars utomhusbad",
     "municipalityCode": "1283",

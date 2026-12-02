@@ -314,6 +314,25 @@
     ]
   },
   {
+    "municipalityCode": "1260",
+    "status": "in review",
+    "sources": [
+      "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar.html",
+      "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/simhallen-i-billesholm.html",
+      "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/friluftsbadet-i-bjuv.html"
+    ]
+  },
+  {
+    "municipalityCode": "1282",
+    "status": "in review",
+    "sources": [
+      "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/",
+      "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/oppettider-i-tillfalliga-simhallen/",
+      "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/",
+      "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/harslovsbadet/"
+    ]
+  },
+  {
     "municipalityCode": "1283",
     "status": "in review",
     "sources": [

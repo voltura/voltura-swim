@@ -525,6 +525,37 @@ test("First Camp's swimming schedule keeps day-visitor admission unconfirmed dur
   assert.equal(publicHoursFor(section, section.hours[0], "2026-06-20"), null);
 });
 
+test("Billesholm applies separate morning and afternoon admission cutoffs and closes on public holidays", () => {
+  const venue = { id: "billesholm", name: "Billesholm", municipalityCode: "1260", operator: "Bjuvs kommun",
+    url: "https://example.com/", format: "billesholmWeek" };
+  const html = `<main><div><h2>Ordinarie öppettider:</h2><p>Måndag: Stängt</p>
+    <p>Tisdag: Motionssim kl 06:15–08:00 och kl 15:00–20:00</p>
+    <p>Torsdag: Motionssim kl 06:15–08:00, bad för alla kl 15:00–20:00</p>
+    <p>Fredag: Bad för alla kl 14:00–20:00</p><p>Lördag: Bad för alla kl 09:00–13:30</p><p>Söndag: Stängt</p>
+    <p>Kassan stänger 30 min före simhallens stängning. Dag före röd dag har badet öppet klockan 13.00–17.00. Röd dag är badet stängt.</p></div></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-08"), [{ start: 375, end: 450 }, { start: 900, end: 1170 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[1], "2026-12-24"), [{ start: 780, end: 990 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[1], "2026-12-25"), []);
+});
+
+test("Landskrona separates the lap timetable from family swim, pool cutoff and a dated competition closure", () => {
+  const venue = { id: "temp", name: "Temporary pool", municipalityCode: "1282", operator: "Landskrona stad",
+    url: "https://example.com/", format: "landskronaTables", groups: [
+      { caption: "motionssim", label: "Motionssim", kind: "swim", poolKind: "lap" },
+      { caption: "allmänhetens bad", label: "Allmänhetens bad", kind: "swim", poolKind: "leisure" },
+    ] };
+  const html = `<main><table><caption>Öppettider – motionssim</caption><tr><th>Dag</th><th>Tid</th></tr>
+    <tr><td>Måndag-fredag</td><td>06.00-07.30</td></tr><tr><td>Onsdag</td><td>19.00-20.30 (insläpp 18.45)</td></tr></table>
+    <table><caption>Öppettider – allmänhetens bad</caption><tr><th>Dag</th><th>Tid</th></tr><tr><td>Lördag</td><td>13.00-16.00</td></tr>
+    <tr><td>19 december</td><td>Stängt på grund av simtävling</td></tr></table><p>Bassängen stänger 30 minuter innan stängning.</p></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-09"), [{ start: 360, end: 450 },
+    { start: 1140, end: 1230, note: "insläpp 18.45" }]);
+  assert.deepEqual(hoursFor(section, section.hours[1], "2026-12-12"), [{ start: 780, end: 930 }]);
+  assert.deepEqual(hoursFor(section, section.hours[1], "2026-12-19"), []);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);

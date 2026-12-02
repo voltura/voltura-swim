@@ -182,6 +182,85 @@ function parseZoeziPoolHours($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseBillesholmWeek($, _venue, source, today) {
+  const paragraphs = lines($, $("main p"));
+  if (paragraphs.some(line => /^Simhallen i Billesholm (?:har |är )?stängt? för säsongen\b/iu.test(line))) {
+    return { closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const region = heading($, "^Ordinarie öppettider").parent();
+  const rows = lines($, region.children("p"));
+  const cutoff = rows.join(" ").match(/Kassan stänger (\d+) min före/iu);
+  const eve = rows.join(" ").match(/Dag före röd dag har badet öppet klockan (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+  const eveHours = eve && clockRanges(eve[1]);
+  if (!cutoff || !eveHours?.length || !/röd dag är badet stängt/iu.test(rows.join(" "))) {
+    throw new Error("Missing Billesholm admission policy");
+  }
+  const groups = [{ label: "Motionssim", kind: "swim", poolKind: "lap" },
+    { label: "Bad för alla", kind: "swim", poolKind: "leisure" }];
+  const regular = groups.map(() => Array.from({ length: 7 }, () => []));
+  const listed = new Set();
+  for (const row of rows) {
+    const weekday = row.match(weekdayStart)?.[0].toLowerCase();
+    if (!weekday) continue;
+    const day = weekdays.indexOf(weekday);
+    listed.add(day);
+    if (/:\s*stängt$/iu.test(row)) continue;
+    const sessions = [...row.matchAll(/(motionssim|bad för alla)\s+kl\s*(.+?)(?=,\s*(?:motionssim|bad för alla)|$)/giu)];
+    if (!sessions.length) throw new Error("Unrecognized Billesholm session");
+    for (const [, label, times] of sessions) {
+      const windows = clockRanges(times);
+      if (!windows?.length) throw new Error("Unrecognized Billesholm hours");
+      regular[groups.findIndex(group => group.label.toLowerCase() === label.toLowerCase())][day].push(...windows);
+    }
+  }
+  if (listed.size < 6) throw new Error("Incomplete Billesholm timetable");
+  const admission = intervals => intervals.map(interval => ({ ...interval, end: interval.end - Number(cutoff[1]) }))
+    .filter(interval => interval.start < interval.end);
+  const [lap, family] = groups.map((group, index) => makeGroup(group, regular[index], source));
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, weekdays
+    .map((_, day) => admission(regular.flatMap(week => week[day])).sort((a, b) => a.start - b.start)), source);
+  const hours = [lap, family, entry];
+  const holidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
+    "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
+  const exceptions = [];
+  const year = Number(today.slice(0, 4));
+  for (const holidayYear of [year, year + 1]) {
+    const dates = holidayDates(holidayYear);
+    const closed = new Set(holidays.map(name => dates[name]));
+    for (const date of closed) {
+      for (const group of hours) addOverride(exceptions, group, date, []);
+      const before = addDays(date, -1);
+      if (before < today || closed.has(before)) continue;
+      addOverride(exceptions, lap, before, []);
+      addOverride(exceptions, family, before, eveHours);
+      addOverride(exceptions, entry, before, admission(eveHours));
+    }
+  }
+  return { hours, exceptions };
+}
+
+function parseLandskronaTables($, venue, source, today) {
+  const exceptions = [];
+  const hours = venue.groups.map(spec => {
+    const table = $("table").filter((_, node) => new RegExp(spec.caption, "iu").test(normal($(node).children("caption").text()))).first();
+    if (!table.length) throw new Error("Missing Landskrona pool timetable");
+    const rows = tableRows($, table).slice(1);
+    const week = parseWeek(rows.filter(([day]) => weekdayStart.test(day)).map(([day, time]) => day + " " + time)).map(day => day ?? []);
+    if (!week.some(day => day.length)) throw new Error("Missing regular Landskrona swimming hours");
+    if (spec.poolKind === "leisure") {
+      const delay = lines($, $("main p")).map(line => line.match(/^Bassängen stänger (\d+) minuter/iu)).find(Boolean);
+      if (!delay) throw new Error("Missing Landskrona family swim cutoff");
+      for (const day of week) for (const window of day) window.end -= Number(delay[1]);
+    }
+    const group = makeGroup(spec, week, source);
+    for (const [label, time = ""] of rows) {
+      if (/^stängt\b/iu.test(time) && /^\d{1,2}\s/u.test(label)) addOverride(exceptions, group, dateOf(label, today), []);
+    }
+    return group;
+  });
+  return { hours, exceptions };
+}
+
 function parseOsmo($, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
   const split = rows => {
@@ -1297,6 +1376,8 @@ const parsers = {
   acticTabs: (page, venue, source, today) => parseActic(page, venue, source, today),
   acticCarousel: (page, venue, source, today) => parseActic(page, venue, source, today),
   zoeziPoolHours: parseZoeziPoolHours,
+  billesholmWeek: parseBillesholmWeek,
+  landskronaTables: parseLandskronaTables,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   headedWeek: parseHeadedWeek,
