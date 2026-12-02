@@ -5794,6 +5794,138 @@
     ]
   },
   {
+    "id": "vitbergsbadet",
+    "name": "Vitbergsbadet",
+    "municipalityCode": "2482",
+    "operator": "Skellefteå kommun",
+    "environment": "outdoor",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad",
+    "district": "Skellefteå",
+    "address": "Slalomvägen 6",
+    "location": [
+      64.76264,
+      20.97024
+    ],
+    "format": "datedSitevision",
+    "groups": [
+      {
+        "calendar": "Vitbergsbadet",
+        "label": "Badentré",
+        "kind": "swim"
+      }
+    ],
+    "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/vitbergsbadet",
+    "amenities": [
+      "hotTub",
+      "sauna"
+    ],
+    "pools": [
+      {
+        "name": "Vågbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpoolen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varmvattenbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.visitskelleftea.se/sv/verksamheter/vitbergsbadet/",
+        "publisher": "Visit Skellefteå",
+        "images": [
+          {
+            "url": "https://recommendation-assets.fra1.cdn.digitaloceanspaces.com/7826165/7826165-ygzxas2i7_jfif",
+            "caption": "Vågbassängen på Vitbergsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "byske-utebad",
+    "name": "Byske utebad",
+    "municipalityCode": "2482",
+    "operator": "Skellefteå kommun",
+    "environment": "outdoor",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad",
+    "district": "Byske",
+    "address": "Bäckgatan 40",
+    "location": [
+      64.947767,
+      21.236364
+    ],
+    "format": "datedSitevision",
+    "groups": [
+      {
+        "calendar": "Byske utebad",
+        "label": "Badentré",
+        "kind": "swim"
+      }
+    ],
+    "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/byske-utebad",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/18.47f757611a1ce522752f9ac/1795014148414/mfp_09cc575ba94449538785be65e8868f66_JW_260702_123056.webp",
+            "caption": "Barnbassängen på Byske utebad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kagebadet",
+    "name": "Kågebadet",
+    "municipalityCode": "2482",
+    "operator": "Kågebadets vänner",
+    "environment": "outdoor",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad",
+    "district": "Kåge",
+    "address": "Holmforsvägen 7",
+    "location": [
+      64.832951,
+      20.984157
+    ],
+    "format": "factsOnly",
+    "url": "https://www.facebook.com/kagebadet/",
+    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad",
+    "factsUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad",
+    "requiredText": "föreningen Kågebadets vänner",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Småbarnsbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Föreningsdrivet tempererat sommarbad. Föreningen publicerar information om säsong och öppettider på sin webbplats."
+      ]
+    }
+  },
+  {
     "id": "byske-badhus",
     "name": "Byske badhus",
     "operator": "Skellefteå kommun",

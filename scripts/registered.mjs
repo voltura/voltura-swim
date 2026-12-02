@@ -7945,7 +7945,8 @@ function parseSitevisionCalendar($, venue, source, today) {
       if (writtenDay !== (new Date(date).getUTCDay() + 6) % 7) throw new Error("Calendar weekday and date disagree: " + row.date);
       const ranges = normal(row.time).split(/,\s*(?=[a-zåäö])/iu).filter(text => !/^(?:dusch|bastu|vattenträning)/iu.test(text));
       const intervals = ranges.length ? clockRanges(ranges.join(", ")) : [];
-      const closed = /^(?:[-–—]\s*$|endast (?:för )?bokade grupper\b)/iu.test(normal(row.time));
+      const closed = /^(?:[-–—]\s*$|endast (?:för )?bokade grupper\b)/iu.test(normal(row.time)) ||
+        (!normal(row.time) && /^stängt för säsongen\b/iu.test(normal(row.info ?? "")));
       if (intervals === null && !closed) throw new Error("Unrecognized calendar hours: " + row.time);
       const lead = (row.info ?? "").match(/bassänger stänger (\d+) minuter före/iu);
       const windows = (intervals ?? []).map(interval => lead ? { ...interval, end: interval.end - Number(lead[1]) } : interval)
