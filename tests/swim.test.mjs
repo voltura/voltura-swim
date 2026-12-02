@@ -5,7 +5,7 @@ import test from "node:test";
 import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices } from "../scripts/stockholm.mjs";
 import { medleyHours } from "../scripts/medley.mjs";
-import { parseRegistered } from "../scripts/registered.mjs";
+import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
 
@@ -209,6 +209,22 @@ test("geography uses physical municipalities and a radius matches one qualifying
   assert.equal(results.length, 2);
   assert.deepEqual(results.find(result => result.facility.id === b.id).sections.map(section => section.id), ["fixture-uppsala-near"]);
   assert.deepEqual(findFacilities(all, near, "name", undefined, now, true), []);
+});
+
+test("official pool galleries retain supplied originals and accept verified photos with blank alt text", () => {
+  const page = "https://example.com/swim/";
+  const markup = `<div class="gallery">
+    <a href="/pools/pool-original.jpg"><img src="/pools/pool-display.jpg" srcset="/pools/pool-small.jpg 640w, /pools/pool-display.jpg 1200w" alt=""></a>
+    <img src="/pools/logo.svg" alt="">
+  </div>`;
+  const photos = registeredImages(page, markup, { selector: ".gallery img", match: "^pool-",
+    images: [{ url: "/pools/pool-exterior.jpg", caption: "Pool exterior" }] }, { name: "Fixture pool", operator: "A pool operator" });
+  assert.equal(photos.length, 2);
+  assert.equal(photos[0].url, "https://example.com/pools/pool-exterior.jpg");
+  assert.equal(photos[1].url, "https://example.com/pools/pool-original.jpg");
+  assert.equal(photos[1].preview, "https://example.com/pools/pool-small.jpg");
+  assert.equal(photos[1].caption, "Fixture pool");
+  assert.equal(photos[1].source, page);
 });
 
 test("registered, dated public hours do not repeat and missing required sources stay unconfirmed", () => {

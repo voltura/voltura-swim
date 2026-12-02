@@ -411,7 +411,7 @@ function parsedFacts($, venue, url) {
     if (!/badhus|bassäng|simhall|simning|sydpool|mörbybad|motionssim|utebad/iu.test(alt)) return [];
     const href = new URL(src, url);
     if (href.protocol !== "https:") return [];
-    const preview = advertisedPreview($, node, url);
+    const preview = advertisedPreview($, node, new URL(url).origin);
     return [{ url: href.href, ...(preview ? { preview } : {}), source: url, caption: alt, publisher: venue.operator }];
   }).slice(0, 5);
   return { address: structured?.address.streetAddress || venue.address, location,
@@ -472,6 +472,54 @@ function registeredExceptions(venue, html, today, hours) {
   return { exceptions, notices: [] };
 }
 
+function photoRecord(url, source, venue, caption, preview, publisher) {
+  return { url: url.href, source, publisher: publisher || venue.operator || new URL(source).hostname,
+    caption: caption || venue.name, ...(preview && preview !== url.href ? { preview } : {}) };
+}
+
+export function registeredImages(source, html, rule, venue) {
+  const links = (rule.images ?? []).map(image => photoRecord(new URL(image.url, source), source, venue, image.caption, image.preview, rule.publisher));
+  if (!rule.selector) return links;
+  const $ = load(html);
+  const pattern = rule.match ? new RegExp(rule.match, "iu") : undefined;
+  for (const element of $(rule.selector).toArray()) {
+    const node = $(element);
+    const raw = node.attr("data-src") ?? node.attr("src");
+    if (!raw) continue;
+    const displayed = new URL(raw, source);
+    if (displayed.protocol !== "https:" || !/\.(?:avif|jpe?g|png|webp)$/iu.test(displayed.pathname)) continue;
+    const name = decodeURIComponent(displayed.pathname.split("/").at(-1));
+    if (pattern && !pattern.test(name)) continue;
+    const possibleOriginal = node.closest("a[href]").attr("href");
+    const parent = possibleOriginal ? new URL(possibleOriginal, source) : undefined;
+    const original = parent?.origin === displayed.origin && /\.(?:avif|jpe?g|png|webp)$/iu.test(parent.pathname) ? parent : displayed;
+    const advertised = advertisedPreview($, element, new URL(source).origin);
+    links.push(photoRecord(original, source, venue, normal(node.attr("alt") ?? ""), advertised ?? displayed.href, rule.publisher));
+  }
+  return links;
+}
+
+async function registeredPhotos(venue, previous, fetchOfficial, trySource) {
+  const groups = await Promise.all(venue.photoSources.map(async rule => {
+    const source = new URL(rule.url ?? venue.url, venue.url).href;
+    const verified = await trySource("Photos for " + venue.name, async () => {
+      const photos = registeredImages(source, rule.selector ? await fetchOfficial(source) : "", rule, venue);
+      if (!photos.length) throw new Error("No facility photos matched " + source);
+      return photos;
+    });
+    return verified ?? (previous?.photos ?? []).filter(photo => photo.source === source);
+  }));
+  const unique = new Map();
+  for (const photo of groups.flat()) {
+    const url = new URL(photo.url);
+    const key = url.origin + "/" + url.pathname.split("/").at(-1).toLowerCase();
+    const existing = unique.get(key);
+    if (!existing) unique.set(key, photo);
+    else if (!existing.preview && photo.preview && photo.preview !== existing.url) existing.preview = photo.preview;
+  }
+  return [...unique.values()].slice(0, 9);
+}
+
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
@@ -485,7 +533,16 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const [openingHtml, factsHtml, special] = await Promise.all([opening,
           facts === hours ? opening : trySource(facts, () => fetchOfficial(facts)),
           venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchOfficial(venue.exceptionsUrl)) : undefined]);
-        return parseRegistered(venue, openingHtml, factsHtml, today, stamp, special, old.get(venue.id)?.sections[0]);
+        const prior = old.get(venue.id)?.sections[0];
+        const facility = parseRegistered(venue, openingHtml, factsHtml, today, stamp, special, prior);
+        if (venue.photoSources) {
+          const photos = await registeredPhotos(venue, prior, fetchOfficial, trySource);
+          if (photos.length) {
+            photos[0] = { ...photos[0], cover: true };
+            facility.sections[0].photos = photos;
+          }
+        }
+        return facility;
       });
       return verified ?? old.get(venue.id);
     }));

@@ -25,11 +25,11 @@ const operatorLogos = new Map([
     ["Botkyrka kommun", "botkyrka-kommun.svg", 514, 109],
     ["Haninge kommun", "haninge-kommun.svg", 264, 82],
     ["Upplands-Bro kommun", "upplands-bro-kommun.svg", 385, 99],
-    ["Vallentuna kommun", "vallentuna-kommun.svg", 170, 52],
     ["Sundbybergs stad", "sundbybergs-stad.svg", 200, 200],
     ["Huddinge kommun", "huddinge-kommun.svg", 192, 54],
     ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
   ] as const).map(([name, file, width, height]) => [name, { src: `${base}operators/${file}`, kind: "local", width, height }] as const),
+  ["Vallentuna kommun", { src: `${base}operators/vallentuna-kommun.svg`, kind: "local operator-logo-vallentuna", width: 170, height: 52 }],
   ["Sports Club Vallentuna", { src: `${base}operators/sports-club-vallentuna.png`, kind: "local operator-logo-local-dark", width: 971, height: 1014 }],
 ]);
 
@@ -114,7 +114,7 @@ export function facilityThumbnails(facilities: Facility[]) {
   for (const facility of facilities) for (const section of facility.sections) {
     const candidates = (section.photos ?? []).filter(photo => owners.get(photoIdentity(photo))?.size === 1
       && !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
-    const photo = candidates.find(photo => /simbassäng|simhall|inomhuspool|utomhusbad|utomhuspool|fasad|entré|anläggning|byggnad/iu.test(photo.caption))
+    const photo = candidates.find(photo => photo.cover) ?? candidates.find(photo => /simbassäng|simhall|inomhuspool|utomhusbad|utomhuspool|fasad|entré|anläggning|byggnad/iu.test(photo.caption))
       ?? candidates.find(photo => !photo.caption || facility.operator === stockholmOperator);
     if (photo) bySection.set(section.id, photo);
   }

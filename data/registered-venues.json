@@ -24,6 +24,13 @@
       "sauna",
       "gym",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+        "match": "^simhallen\\.jpg$",
+        "selector": "img"
+      }
     ]
   },
   {
@@ -40,6 +47,23 @@
         "length": 25,
         "kind": "lap"
       }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
+        "images": [
+          {
+            "url": "https://www.actic.se/wp-content/uploads/2024/05/morbybadet_motionssimning.jpg",
+            "caption": "Motionssimning på Mörbybadet",
+            "preview": "https://www.actic.se/wp-content/uploads/2024/05/morbybadet_motionssimning-300x185.jpg"
+          }
+        ]
+      },
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
+        "match": "morbybadet|mörbybadet",
+        "selector": ".page-component-center-top-slider-item img"
+      }
     ]
   },
   {
@@ -53,6 +77,20 @@
     "amenities": [
       "gym",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/",
+        "match": "sydpoolen",
+        "selector": ".page-component-center-top-slider-item img",
+        "images": [
+          {
+            "url": "https://www.actic.se/wp-content/uploads/2021/04/sydpoolen_aventyrsbad.jpg",
+            "caption": "Äventyrsbadet på Sydpoolen",
+            "preview": "https://www.actic.se/wp-content/uploads/2021/04/sydpoolen_aventyrsbad-300x169.jpg"
+          }
+        ]
+      }
     ]
   },
   {
@@ -77,6 +115,13 @@
       "sauna",
       "gym",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/",
+        "match": "^(?:simning|torvalla-simhall-pm-(?:11|21))\\.jpg$",
+        "selector": "main img"
+      }
     ]
   },
   {
@@ -99,6 +144,23 @@
     "location": [
       59.27943,
       17.79205
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus",
+        "images": [
+          {
+            "url": "https://www.ekero.se/images/18.40abfd3119b353ba06714344/1766405955884/Bild%20p%C3%A5%20badhuset%20utifr%C3%A5n%20.jpg",
+            "caption": "Ekerö badhus utifrån",
+            "preview": "https://www.ekero.se/images/18.40abfd3119b353ba06714344/1766405955884/x320p/Bild%20p%C3%A5%20badhuset%20utifr%C3%A5n%20.jpg"
+          }
+        ]
+      },
+      {
+        "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus",
+        "match": "^Simhallen02\\.jpg$",
+        "selector": "main img"
+      }
     ]
   },
   {
@@ -118,6 +180,22 @@
     "location": [
       59.246977,
       17.866377
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/fittjabadet",
+        "images": [
+          {
+            "url": "https://www.botkyrka.se/images/200.2594eb8c198bb7fe2558895/1755611786068/image00001.jpg",
+            "caption": "Fittjabadet",
+            "preview": "https://www.botkyrka.se/images/200.2594eb8c198bb7fe2558895/1755611786068/x320p/image00001.jpg"
+          },
+          {
+            "url": "https://www.botkyrka.se/images/200.2594eb8c198bb7fe2558aba/1755612702342/image00006.jpg",
+            "caption": "Fittjabadet"
+          }
+        ]
+      }
     ]
   },
   {
@@ -137,6 +215,17 @@
     "location": [
       59.193115,
       17.847386
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet",
+        "images": [
+          {
+            "url": "https://www.botkyrka.se/images/18.5cb91406192b7a17c2ec8be/1729845489283/badbild_vuxenbarnPUFF.jpg",
+            "caption": "Storvretsbadet"
+          }
+        ]
+      }
     ]
   },
   {
@@ -179,6 +268,23 @@
     "amenities": [
       "gym",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.varmdo.se/gustavsbergsbadet",
+        "images": [
+          {
+            "url": "https://www.varmdo.se/images/18.7babd5319807384bbb34e/1781784015427/Gustavsbergs%20%C3%A4ventyrsbad.webp",
+            "caption": "Äventyrsbadet på Gustavsbergsbadet",
+            "preview": "https://www.varmdo.se/images/200.5e596bbf19ed4536d5e1ff/1781784046879/Gustavsbergs%20%C3%A4ventyrsbad.webp"
+          }
+        ]
+      },
+      {
+        "url": "https://www.varmdo.se/gustavsbergsbadet",
+        "match": "^Simma_Träna\\.jpg$",
+        "selector": "img"
+      }
     ]
   },
   {
@@ -209,6 +315,13 @@
         "heading": "^Kaféet och receptionens öppettider$",
         "label": "Reception",
         "kind": "entry"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym",
+        "match": "^mutibassäng\\.webp$",
+        "selector": "img"
       }
     ]
   },
@@ -262,6 +375,20 @@
     "location": [
       59.508833333333335,
       17.637833333333333
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/vara-bassanger.html",
+        "match": "^Simhallen (?:stora|Lilla|Lagunen)",
+        "selector": "main img",
+        "images": [
+          {
+            "url": "https://www.upplands-bro.se/images/18.7df5c6ed182e8f937ad3a09/1662198482784/Simhallen%20stora%20bass%C3%A4ngen2.%20Foto%20Susanne%20Lindqvist.JPG",
+            "caption": "Stora bassängen i Bro simhall · Foto: Susanne Lindqvist",
+            "preview": "https://www.upplands-bro.se/images/18.7df5c6ed182e8f937ad3a09/1662198482784/x320p/Simhallen%20stora%20bass%C3%A4ngen2.%20Foto%20Susanne%20Lindqvist.JPG"
+          }
+        ]
+      }
     ]
   },
   {
@@ -295,6 +422,13 @@
     "location": [
       59.53299,
       18.06588
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/utebad-kvarnbadet",
+        "match": "^Kvarnbadet_2026\\.jpg$",
+        "selector": "img"
+      }
     ]
   },
   {
@@ -322,6 +456,28 @@
     "location": [
       59.404763,
       18.021803
+    ],
+    "photoSources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Kvarnparken_Danderyd_maj_2013.jpg",
+        "publisher": "Wikimedia Commons",
+        "images": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Kvarnparken_Danderyd_maj_2013.jpg",
+            "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Kvarnparken_Danderyd_maj_2013.jpg/960px-Kvarnparken_Danderyd_maj_2013.jpg",
+            "caption": "Kvarnparken och Kvarnparksbadet, 2013 · Foto: Janders, CC BY-SA 3.0"
+          }
+        ]
+      },
+      {
+        "url": "https://www.kvarnparksbadet.org/?p=514",
+        "images": [
+          {
+            "url": "https://www.kvarnparksbadet.org/wp-content/uploads/2023/06/pool-dome-for-winter-8-768x576.jpg",
+            "caption": "Illustration till föreningens förslag om ett bassängtält"
+          }
+        ]
+      }
     ]
   },
   {
@@ -353,7 +509,20 @@
       59.1400751,
       18.1368219
     ],
-    "address": "Höglundaparken"
+    "address": "Höglundaparken",
+    "photoSources": [
+      {
+        "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/hoglundabadet/",
+        "match": "^simskola_hoglundabadet",
+        "selector": "main img",
+        "images": [
+          {
+            "url": "https://www.haninge.se/contentassets/bb9c1652720049fea1a1286a25d9ea85/simskola_hoglundabadet_180802_0918.jpg?mode=crop&width=800&height=450&bgcolor=black&scale=both&quality=70",
+            "caption": "Vattenrutschkanan på Höglundabadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "norrtalje-badhus",
@@ -389,6 +558,13 @@
         "kind": "swim",
         "poolKind": "leisure"
       }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+        "match": "^(?:221116norrtaljebadhus3|221017norrtalje(?:15|4|2|3))\\.jpg$",
+        "selector": "main img"
+      }
     ]
   },
   {
@@ -416,6 +592,22 @@
         "label": "Simhall",
         "kind": "swim"
       }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/",
+        "images": [
+          {
+            "url": "https://www.norrtalje.se/contentassets/f06d92f4efe44913b1e59d233c0186cc/20230816_1156122.jpg",
+            "caption": "Rimbo badhus"
+          }
+        ]
+      },
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/",
+        "match": "^221017rimbo5\\.jpg$",
+        "selector": "main img"
+      }
     ]
   },
   {
@@ -442,6 +634,22 @@
         "label": "Simhall",
         "kind": "swim"
       }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/",
+        "images": [
+          {
+            "url": "https://www.norrtalje.se/contentassets/a98e7b3b8b4244c29f03e0012cb35383/221017hallstavik2.jpg",
+            "caption": "Hallstavik badhus · Foto: Per Groth"
+          }
+        ]
+      },
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/",
+        "match": "^221017hallstavik1\\.jpg$",
+        "selector": "main img"
+      }
     ]
   },
   {
@@ -459,7 +667,20 @@
       60.040442,
       18.5923539
     ],
-    "district": "Hallstavik"
+    "district": "Hallstavik",
+    "photoSources": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/",
+        "match": "^ch_bad_0[34]\\.jpg$",
+        "selector": "main img",
+        "images": [
+          {
+            "url": "https://www.norrtalje.se/contentassets/9cd0be5a584748db83851cb580f3eb83/ch_bad_03.jpg",
+            "caption": "Hallstavik utomhusbad"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "huddingehallen",
@@ -499,6 +720,13 @@
     "location": [
       59.242568,
       17.996665
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.huddinge.se/huddingehallen",
+        "match": "^huddigehallen bred\\.jpg$",
+        "selector": "main img"
+      }
     ]
   },
   {
@@ -533,6 +761,22 @@
         "length": 25,
         "kind": "lap"
       }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet.html",
+        "images": [
+          {
+            "url": "https://www.sigtuna.se/images/18.6e531cf419dd3d0e6d8165a/1777380002314/Midg%C3%A5rdsbadet_foto%20Rosie%20Alm-2.jpg",
+            "caption": "Midgårdsbadet utifrån · Foto: Rosie Alm"
+          }
+        ]
+      },
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/inomhusbad.html",
+        "match": "^(?:Inomhusbad_[12]|Barnpool_1|Undervisningsbassäng_1)_Webb_850_567\\.jpg$",
+        "selector": "main img"
+      }
     ]
   },
   {
@@ -550,6 +794,13 @@
     "location": [
       59.62376,
       17.82716
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/utomhusbad.html",
+        "match": "^Utomhusbad_[123]_Webb_850_567\\.jpg$",
+        "selector": "main img"
+      }
     ]
   },
   {
@@ -582,6 +833,20 @@
         "length": 25,
         "kind": "lap"
       }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bassanger.html",
+        "match": "^(?:Simhall_2_Webb_850_567|Barnpool_1_Webb_850_567|0T5A8203)\\.jpg$",
+        "selector": "main img",
+        "images": [
+          {
+            "url": "https://www.sigtuna.se/images/200.1df01d918ec639224d20957/1713530737314/Simhall_2_Webb_850_567.jpg",
+            "caption": "Motionsbassängen på Sigtuna Fritidscenter",
+            "preview": "https://www.sigtuna.se/images/200.1df01d918ec639224d20957/1713530737314/x320p/Simhall_2_Webb_850_567.jpg"
+          }
+        ]
+      }
     ]
   },
   {
@@ -605,6 +870,19 @@
         "length": 25,
         "kind": "lap"
       }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.sodertornsim.se/start/?ID=495740",
+        "match": "^f12a694d.*_L\\.webp$",
+        "selector": "img",
+        "images": [
+          {
+            "url": "https://cdn.sportadmin.se/845/f12a694d7338f877bec23d956d74053a8cd4c2e8532f28c432793bc853d4d44d_L.webp",
+            "caption": "Motionsbassängen i Skogås simhall"
+          }
+        ]
+      }
     ]
   },
   {
@@ -621,6 +899,19 @@
     "location": [
       59.26478,
       17.88131
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.sodertornsim.se/sida/?ID=91165",
+        "match": "^289735fe.*_L\\.webp$",
+        "selector": "img",
+        "images": [
+          {
+            "url": "https://cdn.sportadmin.se/845/289735fea3f6c2e1feb40efd847d2922bd52350bac34f0ea3eae6bcb950971ce_L.webp",
+            "caption": "Bassängen i Vårby simhall"
+          }
+        ]
+      }
     ]
   },
   {
@@ -648,6 +939,13 @@
     "location": [
       59.5336077,
       18.084411
+    ],
+    "photoSources": [
+      {
+        "url": "https://sportsclubvallentuna.se/vart-utbud/simhall/",
+        "match": "^(?:DSC_0(?:031|261)-SIMHALL|IMG_0460-PLASKPOOL)",
+        "selector": ".swiper-slide-inner img"
+      }
     ]
   },
   {
@@ -664,6 +962,18 @@
     ],
     "district": "Salem",
     "closedPattern": "Anläggningen är nedstängd",
-    "closureText": "Stängt för renovering"
+    "closureText": "Stängt för renovering",
+    "photoSources": [
+      {
+        "url": "https://salem.se/byggaboochmiljo/planerochprojekt/pagaendeplanochbyggprojekt/byggprojekt/sabysimochsporthall.4.1d24c383194d8521899113d2.html",
+        "images": [
+          {
+            "url": "https://salem.se/images/18.1526584f195b2462c7411a4/1742561892694/S%C3%A4by%20simhall%20och%20sporthall.jpg",
+            "caption": "Simbassängen före renoveringen",
+            "preview": "https://salem.se/images/18.1526584f195b2462c7411a4/1742561892694/x320p/S%C3%A4by%20simhall%20och%20sporthall.jpg"
+          }
+        ]
+      }
+    ]
   }
 ]
