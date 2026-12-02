@@ -9584,7 +9584,7 @@ function parseFirstCampSummer($, _venue, source, today) {
     const [range, time] = lines($, paragraph).filter(line => !/^Öppettider 20\d{2}$/iu.test(line));
     const dates = range?.match(/^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/u);
     if (!dates) return [];
-    const everyDay = time?.match(/^Alla dagar:\s*(.+)$/iu)?.[1];
+    const everyDay = time?.match(/^(?:Alla dagar|Varje dag):?\s*(?:kl\.?\s*)?(.+)$/iu)?.[1];
     if (!everyDay) throw new Error("Missing First Camp pool hours for " + range);
     const windows = clockRanges(everyDay.replace(/^(\d{1,2})\s*[-–]\s*(\d{1,2})$/u, "$1:00–$2:00"));
     return [{ from: dateOf(dates[1], today, year), to: dateOf(dates[2], today, year), week: Array(7).fill(windows) }];

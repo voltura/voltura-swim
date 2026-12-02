@@ -2445,6 +2445,79 @@
     ]
   },
   {
+    "id": "first-camp-sommarvik-utomhusbad",
+    "name": "First Camp Sommarvik utomhusbad",
+    "operator": "First Camp",
+    "municipalityCode": "1765",
+    "format": "datedFirstCampSummer",
+    "environment": "outdoor",
+    "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
+    "factsUrl": "https://firstcamp.se/destinationer/sommarvik-arjang",
+    "directory": "https://firstcamp.se/aktiviteter/pool",
+    "address": "Sommarvik Strand",
+    "district": "Årjäng",
+    "location": [
+      59.367081,
+      12.141597
+    ],
+    "contact": {
+      "phone": "0573-120 60",
+      "email": "sommarvik@firstcamp.se"
+    },
+    "pools": [
+      {
+        "name": "Infinitypoolen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          20,
+          25
+        ]
+      },
+      {
+        "name": "Utomhuspoolen",
+        "kind": "leisure",
+        "temperature": [
+          20,
+          25
+        ]
+      },
+      {
+        "name": "Barnpoolen",
+        "kind": "leisure",
+        "temperature": [
+          20,
+          25
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
+        "images": [
+          {
+            "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2025/08/5.10-IMG_9886-Redigera-2.jpg",
+            "preview": "/_next/image?url=https%3A%2F%2Ffirstcamp.fra1.digitaloceanspaces.com%2Fcms-public%2F2025%2F08%2F5.10-IMG_9886-Redigera-2-1024x683.jpg&w=384&q=75",
+            "caption": "25-metersbassängen på First Camp Sommarvik"
+          },
+          {
+            "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2025/08/Poolomrade-First-Camp-Sommarvik-Arjang-Camping-15.jpg",
+            "preview": "/_next/image?url=https%3A%2F%2Ffirstcamp.fra1.digitaloceanspaces.com%2Fcms-public%2F2025%2F08%2FPoolomrade-First-Camp-Sommarvik-Arjang-Camping-15-1024x683.jpg&w=384&q=75",
+            "caption": "Poolområdet vid Västra Silen"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Badentré och öppettider",
+          "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool"
+        }
+      ]
+    }
+  },
+  {
     "id": "kvarnparksbadet",
     "name": "Kvarnparksbadet",
     "municipalityCode": "0162",
