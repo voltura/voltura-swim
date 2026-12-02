@@ -811,6 +811,36 @@
     }]
   },
   {
+    "id": "veddige-simhall",
+    "name": "Veddige simhall",
+    "operator": "Varbergs kommun",
+    "municipalityCode": "1383",
+    "format": "factsOnly",
+    "url": "https://varberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+    "requiredText": "Veddige simhall",
+    "closedPattern": "simhallen stängd i väntan på renovering|Veddige simhall[^.]{0,80}stängd för renovering",
+    "closureText": "Stängt för renovering",
+    "factsSelector": "main",
+    "address": "Vidhögehallen, Skolgatan",
+    "district": "Veddige",
+    "location": [57.264234, 12.324443],
+    "pools": [{ "name": "25-metersbassängen", "length": 25, "kind": "lap" }],
+    "visit": {
+      "links": [{
+        "title": "Om renoveringen och återöppningen",
+        "url": "https://varberg.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/fritid-och-lekplatser/veddige-simhall-och-vidhogehallen"
+      }]
+    },
+    "photoSources": [{
+      "url": "https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/veddige-simhall-vidhogehallen",
+      "publisher": "Varbergs Fastighets AB",
+      "images": [{
+        "url": "https://varbergsfastighets.se/images/18.27cf452819fe1d375f588701/1786707489847/veddige_spadtag_gr%C3%A4vmaskin.jpg",
+        "caption": "Renovering av Veddige simhall och Vidhögehallen"
+      }]
+    }]
+  },
+  {
     "id": "actic-friskvagen-varberg",
     "name": "Varmbadhuset Friskvågen",
     "municipalityCode": "1383",
