@@ -3924,6 +3924,101 @@
     }]
   },
   {
+    "id": "vattenpalatset-vanersborg",
+    "name": "Vattenpalatset",
+    "municipalityCode": "1487",
+    "operator": "Vattenpalatset Vänerparken AB",
+    "format": "vattenpalatsetHours",
+    "url": "https://vattenpalatset.com/",
+    "hoursUrl": "https://vattenpalatset.com/uppleva-och-gora/vattenpalatset/startsida/bad/priser-och-oppettider",
+    "factsUrl": "https://vattenpalatset.com/uppleva-och-gora/vattenpalatset/startsida/om-vattenpalatset",
+    "directory": "https://vanersborg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+    "address": "Vänerparken 1",
+    "district": "Vänersborg",
+    "location": [58.3757384, 12.3171425],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
+      { "name": "Äventyrsbad", "kind": "leisure" },
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Utebassäng i äventyrsbadet", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Efter badets stängning finns 30 minuter för dusch och ombyte."],
+      "links": [
+        { "title": "Hitta hit och kontakt", "url": "https://vattenpalatset.com/uppleva-och-gora/vattenpalatset/startsida/om-vattenpalatset/hitta-hit" },
+        { "title": "Badentré och öppettider", "url": "https://vattenpalatset.com/uppleva-och-gora/vattenpalatset/startsida/bad/priser-och-oppettider" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.vastsverige.com/visittrollhattanvanersborg/produkter/vattenpalatset/",
+      "publisher": "Vattenpalatset",
+      "images": [{
+        "url": "https://www.vastsverige.com/globalassets/migratedresources/trollhattanvanersborg/thumbnail_vattenpalats1.jpg",
+        "preview": "https://www.vastsverige.com/globalassets/migratedresources/trollhattanvanersborg/thumbnail_vattenpalats1.jpg?w=720&h=525&m=Crop&f=webp&q=75",
+        "caption": "Äventyrsbadet på Vattenpalatset"
+      }]
+    }]
+  },
+  {
+    "id": "bralandabadet",
+    "name": "Brålandabadet",
+    "municipalityCode": "1487",
+    "operator": "Brålandabadet",
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://www.bralandacamping.se/badet.htm",
+    "factsUrl": "https://vanersborg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+    "directory": "https://vanersborg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+    "requiredText": "motionssimma",
+    "address": "Skolgatan 1",
+    "district": "Brålanda",
+    "location": [58.564685, 12.357119],
+    "amenities": ["classes"],
+    "pools": [{ "name": "Tempererad 25-metersbassäng", "kind": "lap", "length": 25 }],
+    "visit": {
+      "notes": ["Motionssim erbjuds under sommaren utan föranmälan. Kontakta badet för aktuella tider."],
+      "links": [{ "title": "Simskola och kontakt", "url": "https://www.bralandacamping.se/simskola.htm" }]
+    },
+    "photoSources": [{
+      "url": "https://vanersborg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+      "publisher": "Vänersborgs kommun",
+      "images": [{
+        "url": "https://vanersborg.se/images/200.4d3acf5419ddcc59a6ee64f6/1778137578757/(2)%20(2)%20Br%C3%A5landabadet.jpeg",
+        "caption": "Brålandabadets utomhusbassäng"
+      }]
+    }]
+  },
+  {
+    "id": "ursands-poolomrade",
+    "name": "Ursands poolområde",
+    "municipalityCode": "1487",
+    "operator": "Ursand Resort & Camping",
+    "environment": "outdoor",
+    "format": "ursandSeason",
+    "url": "https://www.ursand.se/pooler",
+    "factsUrl": "https://www.ursand.se/kontakta-oss",
+    "directory": "https://vanersborg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser",
+    "address": "Djupedalen 520",
+    "district": "Ursand",
+    "location": [58.413975, 12.322508],
+    "pools": [
+      { "name": "Uppvärmd äventyrspool", "kind": "leisure" },
+      { "name": "Babypool", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Dagbesökare är välkomna i mån av plats. Inträde köps i glasscaféet."],
+      "links": [{ "title": "Hitta till Ursand", "url": "https://www.ursand.se/hitta-till-ursand" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://static.wixstatic.com/media/449682_80b1b8940923437e90ce2319568f04fc~mv2.jpg",
+        "preview": "https://static.wixstatic.com/media/449682_80b1b8940923437e90ce2319568f04fc~mv2.jpg/v1/fit/w_640,h_640,q_88/ursands-poolomrade.jpg",
+        "caption": "Ursands poolområde med vattenrutschbanor"
+      }]
+    }]
+  },
+  {
     "id": "vivallabadet",
     "name": "Vivallabadet",
     "municipalityCode": "1880",
