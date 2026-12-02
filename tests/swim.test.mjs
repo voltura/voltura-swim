@@ -23,6 +23,7 @@ const { english, languages, resolveLanguage, translate } = await import("../src/
 const { englishForSource } = await import("../src/source-english.ts");
 const { formatDistance, formatLengths, installGuidance, languageFlags } = await import("../src/preferences.ts");
 const { reviewedSource } = await import("../src/source-reviewed.ts");
+const { readLocationFix, refineLocation } = await import("../src/location.ts");
 const { facilityAmenity } = await import("../src/model.ts");
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
@@ -46,6 +47,34 @@ function openTestVenue(date) {
     }],
   };
 }
+
+test("location refinement keeps the newest more accurate fix and stops at ten metres", () => {
+  const now = Date.now();
+  const reading = (accuracy, timestamp = now, latitude = 59.32) =>
+    ({ coords: { latitude, longitude: 18.07, accuracy }, timestamp });
+  assert.equal(readLocationFix(reading(10, now - 60_000), now), undefined);
+  assert.equal(readLocationFix(reading(10, now, 91), now), undefined);
+  let deliver, options;
+  const cleared = [];
+  const geo = {
+    watchPosition(callback, _error, settings) { deliver = callback; options = settings; return 42; },
+    clearWatch(id) { cleared.push(id); },
+  };
+  const accepted = [];
+  const stop = refineLocation(geo, readLocationFix(reading(150), now), fix => accepted.push(fix));
+  try {
+    assert.equal(options.enableHighAccuracy, true);
+    assert.equal(options.maximumAge, 0);
+    deliver(reading(60, now + 1));
+    deliver(reading(15, now - 1));
+    deliver(reading(90, now + 2));
+    deliver(reading(8, now + 3, 59.31));
+    deliver(reading(5, now + 4));
+    assert.deepEqual(accepted.map(fix => fix.accuracy), [60, 8]);
+    assert.deepEqual(accepted[1].point, [59.31, 18.07]);
+    assert.deepEqual(cleared, [42]);
+  } finally { stop(); }
+});
 
 test("Stockholm wall clock crosses summer and winter correctly", () => {
   assert.deepEqual(localClock(new Date("2026-03-29T00:50Z")), { date: "2026-03-29", minute: 110 });
@@ -508,6 +537,7 @@ test("visit notices separate today's swimming disruptions from music and future 
 });
 
 test("distance uses compact local units and pool lengths keep their own scale", () => {
+  assert.equal(formatLengths([12.5], "sv", "metric"), "12,5 m");
   assert.equal(formatDistance(0.35, "en", "metric"), "350 m");
   assert.equal(formatDistance(2.13, "en", "metric"), "2.13 km");
   assert.equal(formatDistance(14.376, "sv", "metric"), "1,44 mil");

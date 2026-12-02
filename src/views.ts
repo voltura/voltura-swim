@@ -175,8 +175,9 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     aria-label="${e(t("favoritePool", { name: facility.name }))}" title="${e(t(favorite ? "favoriteRemove" : "favoriteAdd"))}">${icon("heart", 20)}</button>`;
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming, summarizeWindow: !compact });
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
-    <div class="compact-title identity">${title}${favoriteButton}
+    <div class="compact-title identity">${title}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
+      ${favoriteButton}
       ${distancePill}
     </div>
     <div class="compact-facts">${cardStatus.badge}

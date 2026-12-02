@@ -2,11 +2,12 @@ import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, isTheme, themeIds, type Theme } from "./appearance";
 import { coveragePage, coveragePath, coverageView, readDirectoryArea } from "./coverage-view";
-import { directions, findFacilities, initialFilters, type Point, type Sort } from "./directory";
+import { directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { counties, countyName, municipalities, municipalityCode, municipalityName } from "./geography";
 import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
+import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
 import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
@@ -34,7 +35,9 @@ let locale = resolveLanguage(settings.language, navigator.languages);
 let catalogue: Catalog | undefined;
 let thumbnails = new Map<string, Photo>();
 let loading = true, locationPending = false, locationError = false, fetchFailed = false;
-let point: Point | undefined;
+let locationFix: LocationFix | undefined;
+let locationRequest = 0;
+let stopLocationRefinement: (() => void) | undefined;
 let locationPermission: PermissionStatus | undefined;
 let map: SwimMap | undefined, mapSequence = 0;
 let installEvent: InstallEvent | undefined;
@@ -395,6 +398,7 @@ function renderResults() {
     featuresFilterKey = filterKey;
   }
   const facilities = catalogue?.facilities ?? [];
+  const point = locationFix?.point;
   const results = findFacilities(facilities, filters, sort, point, now, online);
   const pinned = view === "list" && favorites.size
     ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), sort, point, now, online)
@@ -414,9 +418,6 @@ function renderResults() {
   }
   if (locationError || (sort === "nearest" || filters.radius) && locationPending) {
     locationState.textContent = t(locationPending ? "locating" : "locationFailed");
-    locationState.hidden = false;
-  } else if (view === "list" && point && [...results, ...pinned].some(result => Number.isFinite(result.km))) {
-    locationState.textContent = t("straightDistance");
     locationState.hidden = false;
   } else locationState.hidden = true;
   count.textContent = !catalogue ? "" : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
@@ -504,7 +505,7 @@ function fitFeatures(row: HTMLElement) {
 
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) {
   const current = ctx();
-  active.update(results, point, t("yourLocation"), (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
+  active.update(results, locationFix?.point, t("yourLocation"), (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
     const status = result.sectionStatuses.get(section.id) ?? result.status;
     return { kind: status.kind, label: statusText(status, current, Boolean(filters.plan), result.facility.upcoming),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
@@ -734,36 +735,63 @@ function togglePlanner() {
   renderResults();
 }
 
-function useLocation() {
-  const grantedAtStart = locationPermission?.state === "granted";
-  locationError = false;
-  const rememberFailure = () => {
-    locationPending = false;
-    if (sort !== "nearest" && !filters.radius) return;
+function finishLocationFailure() {
+  locationPending = false;
+  if (!locationFix && (sort === "nearest" || filters.radius)) {
     locationError = true;
     filters.radius = 0;
     if (sort === "nearest") sort = defaultSort;
     const select = root.querySelector<HTMLSelectElement>("#sort");
     if (select) select.value = sort;
     syncFilters();
-    renderResults();
+  }
+  renderResults();
+}
+
+function useLocation() {
+  if (locationPending) return;
+  const geo = navigator.geolocation;
+  const request = ++locationRequest;
+  const grantedAtStart = locationPermission?.state === "granted";
+  const allowed = () => request === locationRequest && locationPermission?.state !== "denied"
+    && (!grantedAtStart || locationPermission?.state === "granted");
+  stopLocationRefinement?.();
+  locationError = false;
+  const rememberFailure = (error?: GeolocationPositionError) => {
+    if (request !== locationRequest) return;
+    if (error?.code === 1) locationFix = undefined;
+    finishLocationFailure();
   };
-  if (!navigator.geolocation) { rememberFailure(); return; }
-  locationPending = true;
-  navigator.geolocation.getCurrentPosition(position => {
-    if (locationPermission?.state === "denied" || grantedAtStart && locationPermission?.state !== "granted") {
-      rememberFailure();
-      return;
-    }
-    point = [position.coords.latitude, position.coords.longitude];
+  if (!geo) { rememberFailure(); return; }
+  const receive = (position: GeolocationPosition) => {
+    const fix = readLocationFix(position);
+    if (!fix || !allowed()) { rememberFailure(); return; }
+    locationFix = fix;
     if (filters.radius) { filters.county = ""; filters.municipality = ""; syncFilters(); }
     locationPending = false;
     renderResults();
-  }, rememberFailure, { timeout: 8000, maximumAge: 60_000 });
+    if (document.visibilityState === "visible") {
+      stopLocationRefinement = refineLocation(geo, fix, improved => {
+        if (!allowed()) return;
+        locationFix = improved;
+        renderResults();
+      });
+    }
+  };
+  locationPending = true;
+  geo.getCurrentPosition(receive, error => {
+    if (error.code === 1 || !allowed()) rememberFailure(error);
+    else geo.getCurrentPosition(receive, rememberFailure, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });
+  }, { timeout: 8000, maximumAge: locationRefreshAge });
+}
+
+function locationNeedsRefresh() {
+  return !locationFix || Date.now() - locationFix.timestamp > locationRefreshAge;
 }
 
 function refreshGrantedLocation() {
-  if (locationPermission?.state === "granted" && document.visibilityState === "visible" && !locationPending) useLocation();
+  if ((locationPermission?.state === "granted" || !locationPermission && locationFix)
+    && document.visibilityState === "visible" && locationNeedsRefresh()) useLocation();
 }
 
 async function observeLocationPermission() {
@@ -771,11 +799,12 @@ async function observeLocationPermission() {
     locationPermission = await navigator.permissions?.query({ name: "geolocation" });
     locationPermission?.addEventListener("change", () => {
       if (locationPermission?.state === "granted") refreshGrantedLocation();
-      else if (point) {
-        point = undefined;
-        filters.radius = 0;
-        syncFilters();
-        selectSort(sort === "nearest" ? defaultSort : sort);
+      else if (locationFix || locationPending) {
+        ++locationRequest;
+        stopLocationRefinement?.();
+        stopLocationRefinement = undefined;
+        locationFix = undefined;
+        finishLocationFailure();
       }
     });
     refreshGrantedLocation();
@@ -789,7 +818,7 @@ function selectSort(next: Sort) {
   locationError = false;
   const select = root.querySelector<HTMLSelectElement>("#sort");
   if (select) select.value = sort;
-  if (sort === "nearest" && !point && !locationPending) useLocation();
+  if (sort === "nearest" && locationNeedsRefresh()) useLocation();
   renderResults();
 }
 
@@ -899,9 +928,9 @@ document.addEventListener("click", event => {
   if (action === "near-me") {
     filters.radius = filters.radius ? 0 : 50;
     if (filters.radius) {
-      if (point) { filters.county = ""; filters.municipality = ""; }
+      if (locationFix) { filters.county = ""; filters.municipality = ""; }
       locationError = false;
-      if (!point && !locationPending) useLocation();
+      if (locationNeedsRefresh()) useLocation();
     }
     syncFilters();
     renderResults();
@@ -1143,8 +1172,9 @@ window.setInterval(() => {
   else renderResults();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
+window.addEventListener("pagehide", () => stopLocationRefinement?.());
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible") return;
+  if (document.visibilityState !== "visible") { stopLocationRefinement?.(); return; }
   refreshGrantedLocation();
   void loadCatalogue(false);
 });

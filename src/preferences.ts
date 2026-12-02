@@ -8,8 +8,8 @@ export const languageFlags: Record<Language, string> = {
 export type DistanceUnits = "metric" | "imperial";
 
 export function formatLengths(metres: readonly number[], locale: Language, units: DistanceUnits) {
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
   const imperial = units === "imperial";
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: imperial ? 0 : 2 });
   return metres.map(length => number.format(imperial ? length / 0.3048 : length)).join("/") + (imperial ? " ft" : " m");
 }
 
