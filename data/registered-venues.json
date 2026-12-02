@@ -3252,6 +3252,48 @@
     ]
   },
   {
+    "id": "vindelns-simhall",
+    "name": "Vindelns simhall",
+    "operator": "Vindelns kommun",
+    "municipalityCode": "2404",
+    "format": "vindelnHours",
+    "url": "https://www.vindeln.se/uppleva-och-gora/idrottsanlaggningar/simhall",
+    "address": "Storvägen 40",
+    "district": "Vindeln",
+    "location": [
+      64.2059427,
+      19.7164856
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 4
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "contact": {
+      "email": "simhallen@vindeln.se"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vindeln.se/uppleva-och-gora/idrottsanlaggningar/simhall",
+        "publisher": "Vindelns kommun",
+        "images": [
+          {
+            "url": "/images/18.161977621a087da18d7ef/1789545394246/Simhall%20Vindeln%20kv%C3%A4llstid.jpg",
+            "preview": "/images/18.161977621a087da18d7ef/1789545394246/x480p/Simhall%20Vindeln%20kv%C3%A4llstid.jpg",
+            "caption": "Vindelns simhall kvällstid"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "hallstavik-badhus",
     "name": "Hallstavik badhus",
     "municipalityCode": "0188",

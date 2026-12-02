@@ -1131,6 +1131,15 @@
     ]
   },
   {
+    "municipalityCode": "2404",
+    "status": "in review",
+    "sources": [
+      "https://www.vindeln.se/uppleva-och-gora/idrottsanlaggningar/simhall",
+      "https://vindeln.se/nyheter/nyhetsartiklar/2026-11-16-tillfalligt-andrade-oppettider-i-simhallen",
+      "https://www.visitvindeln.se/sv/smultronstallen-bad"
+    ]
+  },
+  {
     "municipalityCode": "2422",
     "status": "in review",
     "sources": [

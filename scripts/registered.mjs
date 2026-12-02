@@ -7179,6 +7179,45 @@ function parseServiceGuide(calendars, venue, source, today) {
   return { hours, exceptions, closure };
 }
 
+function parseVindelnHours($, venue, source, today) {
+  const starts = $("main h2").filter((_, node) => /^öppettider \d{1,2}\s/iu.test(normal($(node).text())));
+  if (!starts.length) throw new Error("Missing Vindeln seasonal schedules");
+  const definitions = [
+    { label: "Allmänhetens bad", kind: "swim" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { label: "Småbarnsbad", kind: "swim", poolKind: "teaching" },
+  ];
+  const hours = [];
+  for (const header of starts.toArray()) {
+    const dates = normal($(header).text()).match(/^öppettider\s+(\d{1,2}\s+\p{L}+\s+20\d{2})\s*[-–]\s*(\d{1,2}\s+\p{L}+\s+20\d{2})/iu);
+    if (!dates) throw new Error("Unrecognized Vindeln schedule dates");
+    const from = dateOf(dates[1], today);
+    const to = dateOf(dates[2], today);
+    if (!from || !to || from > to) throw new Error("Invalid Vindeln schedule dates");
+    const weeks = definitions.map(() => emptyWeek().map(() => []));
+    let day = -1;
+    for (const row of lines($, $(header).nextUntil("h2,h3"))) {
+      const currentDay = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+      if (currentDay >= 0) day = currentDay;
+      if (day < 0 || !/\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2}/u.test(row)) continue;
+      const group = /småbarnsfamiljer/iu.test(row) ? 2 : /motionssim/iu.test(row) ? 1 : /allmänheten/iu.test(row) ? 0 : -1;
+      if (group < 0) continue;
+      const times = clockRanges(row.replace(/(?<=\d):(?=\s|$)/gu, ""));
+      if (!times?.length) throw new Error("Unrecognized Vindeln swimming times: " + row);
+      const note = group === 2 ? row.match(/barn upp till \d+ år/iu)?.[0] : undefined;
+      weeks[group][day].push(...times.map(interval => note ? { ...interval, note } : interval));
+    }
+    if (!weeks[0].some(day => day.length) || !weeks[1].some(day => day.length)) throw new Error("Incomplete Vindeln swimming schedule");
+    definitions.forEach((group, index) => {
+      if (!weeks[index].some(day => day.length)) return;
+      hours.push({ ...makeGroup(group, weeks[index], source), validFrom: from, validTo: to });
+    });
+  }
+  const cutoff = lines($, $("main p")).find(row => /kassan stänger för insläpp 30 minuter/iu.test(row));
+  const visit = cutoff ? { ...venue.visit, notes: [cutoff] } : venue.visit;
+  return { hours, visit };
+}
+
 function parsePublishedWeeks($, venue, source, today) {
   const title = heading($, "^Motionssim$");
   const rows = lines($, title.nextUntil("h1,h2,h3,h4", "p,div"));
@@ -11989,6 +12028,7 @@ const parsers = {
   datedNorsjo: parseNorsjoHours,
   datedServiceGuide: parseServiceGuide,
   datedPublishedWeeks: parsePublishedWeeks,
+  vindelnHours: parseVindelnHours,
   datedSeasonWeeks: parseSeasonWeeks,
   datedSjoviken: parseSjoviken,
   datedLedaSummer: parseLedaSummer,
