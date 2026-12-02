@@ -168,6 +168,7 @@ const operatorLogos = new Map([
   ["Strömstads Badanstalt", { src: `${base}operators/stromstads-badanstalt.png`, kind: "local operator-logo-local-dark", width: 715, height: 352 }],
   ["Tomelilla kommun", { src: `${base}operators/tomelilla-kommun.svg`, kind: "local operator-logo-local-dark", width: 216, height: 60 }],
   ["Piteå kommun", { src: `${base}operators/pitea-kommun.png`, kind: "local operator-logo-local-dark", width: 296, height: 100 }],
+  ["Tranås kommun", { src: `${base}operators/tranas-kommun.svg`, kind: "local operator-logo-local-dark", width: 180, height: 78 }],
   ["Pite Havsbad", { src: `${base}operators/pite-havsbad.png`, kind: "local operator-logo-local-dark", width: 259, height: 84 }],
   ["Filborna Arena", { src: `${base}operators/filborna-arena.png`, kind: "local operator-logo-local-dark", width: 600, height: 218 }],
   ["First Camp", { src: `${base}operators/first-camp.svg`, kind: "local operator-logo-local-dark", width: 210, height: 43 }],

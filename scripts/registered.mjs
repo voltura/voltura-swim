@@ -5431,6 +5431,56 @@ function parsePublicPoolTables($, venue, source, today) {
   return { hours, holidays, exceptions };
 }
 
+function parseTranasHours($, venue, source, today) {
+  const regular = heading($, "^Ordinarie öppettider$").nextUntil("h2");
+  const tableFor = (region, spec) => region.filter("details").filter((_, node) =>
+    new RegExp(spec.heading, "iu").test(normal($(node).children("summary").text()))).find("table").first();
+  const intervals = (text, spec) => {
+    const times = text.replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1.00–$2.00");
+    const note = /hinderbana/iu.test(text) ? "Hinderbana" : text.includes("*") ? "Halv eller delad bassäng" : undefined;
+    return (clockRanges(times) ?? []).map(window => ({
+      ...window, ...(note && { note }), ...(spec.restricted && { restricted: true }),
+    }));
+  };
+  const readRows = table => $(table).find("tr").toArray().slice(1).map(row =>
+    $(row).children("td,th").toArray().map(cell => lines($, cell)));
+  const hours = venue.groups.map(spec => {
+    const table = tableFor(regular, spec);
+    if (!table.length) throw new Error("Missing Tranås swimming hours for " + spec.label);
+    const week = weekdays.map(() => []);
+    for (const [label, times] of readRows(table)) {
+      const day = weekdays.indexOf(label.join(" ").toLowerCase());
+      if (day >= 0) week[day] = times.flatMap(text => intervals(text, spec));
+    }
+    return makeGroup(spec, week, source);
+  });
+  const exceptions = [];
+  const deviations = $("main h2").filter((_, node) => /^Öppettider\s+(?:jullov|sportlov|påsklov|höstlov)/iu.test(normal($(node).text())));
+  for (const node of deviations.toArray()) {
+    const region = $(node).nextUntil("h2");
+    const dates = normal(region.filter("p").text()).match(/perioden\s+(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})/iu);
+    if (!dates) throw new Error("Missing Tranås holiday timetable dates");
+    const season = normal($(node).text()).match(/\b(?:20)?(\d{2})(?:\/(?:20)?(\d{2}))?$/u);
+    const year = season ? 2000 + Number(season[1]) : Number(today.slice(0, 4));
+    const from = dateOf(dates[1], today, year);
+    const to = dateOf(dates[2], today, season?.[2] ? 2000 + Number(season[2]) : year);
+    if (!from || !to || from > to || Date.parse(to) - Date.parse(from) > 31 * 86400000) {
+      throw new Error("Invalid Tranås holiday timetable period");
+    }
+    for (const [index, group] of hours.entries()) {
+      const spec = venue.groups[index];
+      const windows = new Map();
+      for (const [, publishedDate, times] of readRows(tableFor(region, spec))) {
+        const key = [Number(from.slice(0, 4)), Number(to.slice(0, 4))]
+          .map(value => dateOf(publishedDate.join(" "), today, value)).find(date => date && date >= from && date <= to);
+        if (key) windows.set(key, times.flatMap(text => intervals(text, spec)));
+      }
+      for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, windows.get(date) ?? []);
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseVarnamoIndoor($, venue, source, today) {
   const tables = $("table").toArray();
   const captions = tables.map(table => normal($(table).children("caption").text()).toLowerCase());
@@ -6412,6 +6462,7 @@ const parsers = {
   oasenHours: parseOasenHours,
   datedKungalvUtebad: parseKungalvUtebad,
   varnamoIndoor: parseVarnamoIndoor,
+  tranasHours: parseTranasHours,
   datedForsheda: parseForshedaSeason,
   datedVarnamobadet: parseVarnamobadetSeason,
   kristianstadBadrike: parseKristianstadBadrike,

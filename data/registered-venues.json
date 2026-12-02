@@ -1546,6 +1546,56 @@
     ]
   },
   {
+    "id": "tranas-simhall",
+    "name": "Tranås simhall",
+    "operator": "Tranås kommun",
+    "municipalityCode": "0687",
+    "format": "tranasHours",
+    "url": "https://tranas.se/uppleva-och-gora/simhallen/",
+    "hoursUrl": "https://tranas.se/uppleva-och-gora/simhallen/oppettider-i-simhallen/",
+    "factsUrl": "https://tranas.se/uppleva-och-gora/simhallen/information-om-tranas-simhall/",
+    "address": "Frejavägen 2",
+    "district": "Tranås",
+    "location": [58.031809, 14.988314],
+    "contact": { "phone": "0140-684 01", "email": "simhallen@tranas.se" },
+    "groups": [
+      { "heading": "^Motionssim$", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Familjebad$", "label": "Familjebad", "kind": "swim", "poolKind": "leisure" },
+      { "heading": "^Crawl/snabbsim$", "label": "Crawl och snabbsim", "kind": "swim", "poolKind": "lap", "poolLength": 25, "restricted": true },
+      { "heading": "^Minibad (?:och|/) intygsbad$", "label": "Minibad och intygsbad", "kind": "swim", "poolKind": "teaching", "restricted": true },
+      { "heading": "^Seniorbad$", "label": "Seniorbad", "kind": "swim", "restricted": true }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "length": 12.5, "kind": "teaching" },
+      { "name": "Plaskdammen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Minibad och intygsbad", "url": "https://tranas.se/uppleva-och-gora/simhallen/minibad-och-intygsbad/" },
+        { "title": "Aktuellt från simhallen", "url": "https://tranas.se/uppleva-och-gora/simhallen/aktuellt-fran-simhallen/" }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-tranas/tranas-simhallen/",
+        "publisher": "Actic",
+        "images": [
+          { "url": "/wp-content/uploads/2020/12/tranassimhall.jpg", "caption": "Bassängen i Tranås simhall" }
+        ]
+      },
+      {
+        "url": "https://www.tranasbostader.se/fastighet/idrotts-och-simhall/",
+        "publisher": "Tranåsbostäder",
+        "images": [
+          { "url": "/wp-content/uploads/idrottshus_200921_154.jpg", "caption": "Entrén till Tranås simhall och idrottshall" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kvarnparksbadet",
     "name": "Kvarnparksbadet",
     "municipalityCode": "0162",
