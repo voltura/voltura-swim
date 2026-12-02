@@ -24560,5 +24560,205 @@
         ]
       }
     ]
+  },
+  {
+    "id": "stromsunds-simhall",
+    "name": "Strömsunds simhall",
+    "municipalityCode": "2313",
+    "operator": "Strömsunds kommun",
+    "district": "Strömsund",
+    "address": "Myrgatan 4",
+    "location": [
+      63.849913,
+      15.561742
+    ],
+    "directory": "https://www.stromsund.se/bad",
+    "format": "datedStromsundIndoor",
+    "url": "https://www.stromsund.se/bad",
+    "factsSelector": ".sv-decoration-content",
+    "contact": {
+      "phone": "+4667016406",
+      "email": "kommun@stromsund.se"
+    },
+    "visit": {
+      "notes": [
+        "Fri entré till allmänbadet."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.stromsund.se/bad",
+        "images": [
+          {
+            "url": "/images/18.772e40ba163863cbf083428d/1528980802712/Simning.jpg",
+            "caption": "Genrebild från Strömsunds kommuns simhallsinformation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotings-simhall",
+    "name": "Hotings simhall",
+    "municipalityCode": "2313",
+    "operator": "Strömsunds kommun",
+    "district": "Hoting",
+    "address": "Storgatan 37",
+    "location": [
+      64.110131,
+      16.203127
+    ],
+    "directory": "https://www.stromsund.se/bad",
+    "format": "datedStromsundIndoor",
+    "url": "https://www.stromsund.se/bad",
+    "factsSelector": ".sv-decoration-content",
+    "contact": {
+      "phone": "+4667016406",
+      "email": "kommun@stromsund.se"
+    },
+    "visit": {
+      "notes": [
+        "Fri entré till allmänbadet."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.stromsund.se/bad",
+        "images": [
+          {
+            "url": "/images/18.772e40ba163863cbf083428d/1528980802712/Simning.jpg",
+            "caption": "Genrebild från Strömsunds kommuns simhallsinformation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hammerdals-simhall",
+    "name": "Hammerdals simhall",
+    "municipalityCode": "2313",
+    "operator": "Strömsunds kommun",
+    "district": "Hammerdal",
+    "address": "Häradsvägen 33",
+    "location": [
+      63.583027,
+      15.357534
+    ],
+    "directory": "https://www.stromsund.se/bad",
+    "format": "datedStromsundIndoor",
+    "url": "https://www.stromsund.se/bad",
+    "factsSelector": ".sv-decoration-content",
+    "contact": {
+      "phone": "+4667016406",
+      "email": "kommun@stromsund.se"
+    },
+    "visit": {
+      "notes": [
+        "Fri entré till allmänbadet."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.stromsund.se/bad",
+        "images": [
+          {
+            "url": "/images/18.772e40ba163863cbf083428d/1528980802712/Simning.jpg",
+            "caption": "Genrebild från Strömsunds kommuns simhallsinformation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gaddede-simhall",
+    "name": "Gäddede simhall",
+    "municipalityCode": "2313",
+    "operator": "Strömsunds kommun",
+    "district": "Gäddede",
+    "address": "Skolvägen 10",
+    "location": [
+      64.50346,
+      14.138267
+    ],
+    "directory": "https://www.stromsund.se/bad",
+    "format": "datedStromsundIndoor",
+    "url": "https://www.stromsund.se/bad",
+    "factsSelector": ".sv-decoration-content",
+    "contact": {
+      "phone": "+4667016406",
+      "email": "kommun@stromsund.se"
+    },
+    "visit": {
+      "notes": [
+        "Fri entré till allmänbadet."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.stromsund.se/bad",
+        "images": [
+          {
+            "url": "/images/18.772e40ba163863cbf083428d/1528980802712/Simning.jpg",
+            "caption": "Genrebild från Strömsunds kommuns simhallsinformation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stromsunds-camping-friluftsbad",
+    "name": "Strömsunds camping friluftsbad",
+    "municipalityCode": "2313",
+    "operator": "Strömsunds kommun",
+    "district": "Strömsund",
+    "address": "Näsviken",
+    "location": [
+      63.847399,
+      15.533179
+    ],
+    "directory": "https://www.stromsund.se/bad",
+    "environment": "outdoor",
+    "format": "datedStromsundOutdoor",
+    "url": "https://www.stromsund.se/1790.html",
+    "hoursUrl": "https://www.stromsund.se/1617.html",
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "17,5-metersbassängen",
+        "kind": "leisure",
+        "length": 17.5
+      },
+      {
+        "name": "Barnpoolen",
+        "kind": "leisure"
+      }
+    ],
+    "contact": {
+      "phone": "+4667016410"
+    },
+    "visit": {
+      "notes": [
+        "Fri entré. Badvärd finns från klockan 12 under den publicerade sommarsäsongen."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.stromsund.se/1790.html",
+        "images": [
+          {
+            "url": "/images/18.172c128190dd1ce018399c9/1724141085294/(2)%20(3)%20IMG_2831.JPEG",
+            "caption": "Strömsunds camping friluftsbad"
+          },
+          {
+            "url": "/images/18.60ee05216fac9530b624fd3/1579610071401/Badbild.png",
+            "caption": "Utomhusbadet vid Strömsunds camping"
+          }
+        ]
+      }
+    ]
   }
 ]

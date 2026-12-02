@@ -1219,6 +1219,17 @@
     ]
   },
   {
+    "municipalityCode": "2313",
+    "status": "in review",
+    "sources": [
+      "https://www.stromsund.se/bad",
+      "https://www.stromsund.se/1666.html",
+      "https://www.stromsund.se/1617.html",
+      "https://www.stromsund.se/1790.html",
+      "https://www.stromsund.se/3400.html"
+    ]
+  },
+  {
     "municipalityCode": "2480",
     "status": "in review",
     "sources": [

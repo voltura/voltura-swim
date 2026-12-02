@@ -277,6 +277,7 @@ const operatorLogos = new Map([
   ["Holiday Club", { src: `${base}operators/holiday-club-are.png`, kind: "local operator-logo-local-dark", width: 2152, height: 166 }],
   ["Arena Älvhögsborg", { src: `${base}operators/arena-alvhogsborg.png`, kind: "local operator-logo-local-dark", width: 400, height: 77 }],
   ["Laholms kommun", { src: `${base}operators/laholms-kommun.png`, kind: "local", width: 145, height: 59 }],
+  ["Strömsunds kommun", { src: `${base}operators/stromsunds-kommun.svg`, kind: "local", width: 142.89, height: 59.81 }],
   ["Sala kommun", { src: `${base}operators/sala-kommun.png`, kind: "local operator-logo-local-dark", width: 147, height: 63 }],
   ["Oskarshamns kommun", { src: `${base}operators/oskarshamns-kommun.png`, kind: "local operator-logo-local-dark", width: 3075, height: 897 }],
   ["Emmaboda kommun", { src: `${base}operators/emmaboda-bad-och-traningscenter.png`, kind: "local operator-logo-local-dark", width: 320, height: 98 }],
