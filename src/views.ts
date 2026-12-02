@@ -76,6 +76,8 @@ const operatorLogos = new Map([
     ["Borås Stad", "boras-stad.svg", 286, 50],
     ["Marks kommun", "marks-kommun.svg", 154, 40],
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
+    ["Örnsköldsviks kommun", "ornskoldsviks-kommun.svg", 600, 159],
+    ["Mellansels IF", "mellansels-if.png", 155, 155],
     ["Himlabadet", "himlabadet.png", 265, 62],
     ["Karlstads kommun", "karlstads-kommun.svg", 325, 64],
     ["Sundstabadet", "sundstabadet.svg", 308, 64],

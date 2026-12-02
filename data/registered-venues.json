@@ -264,6 +264,216 @@
     }]
   },
   {
+    "id": "bjorna-simhall",
+    "name": "Björna simhall",
+    "municipalityCode": "2284",
+    "operator": "Örnsköldsviks kommun",
+    "format": "datedOrnskoldsvik",
+    "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    "address": "Villagatan 19",
+    "district": "Björna",
+    "location": [
+      63.547243,
+      18.602178
+    ]
+  },
+  {
+    "id": "bredbyns-simhall",
+    "name": "Bredbyns simhall",
+    "municipalityCode": "2284",
+    "operator": "Örnsköldsviks kommun",
+    "format": "datedOrnskoldsvik",
+    "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    "address": "Köpmangatan 68",
+    "district": "Bredbyn",
+    "location": [
+      63.444216,
+      18.11558
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 20,
+        "kind": "lap"
+      }
+    ]
+  },
+  {
+    "id": "husums-simhall",
+    "name": "Husums simhall",
+    "municipalityCode": "2284",
+    "operator": "Örnsköldsviks kommun",
+    "format": "datedOrnskoldsvik",
+    "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    "address": "Bruksvägen 169",
+    "district": "Husum",
+    "location": [
+      63.331293,
+      19.164472
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 20,
+        "kind": "lap"
+      }
+    ]
+  },
+  {
+    "id": "kopmanholmens-simhall",
+    "name": "Köpmanholmens simhall",
+    "municipalityCode": "2284",
+    "operator": "Örnsköldsviks kommun",
+    "format": "datedOrnskoldsvik",
+    "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    "address": "Hummelviksvägen 8C",
+    "district": "Köpmanholmen",
+    "location": [
+      63.172173,
+      18.564051
+    ]
+  },
+  {
+    "id": "paradiset-ornskoldsvik",
+    "name": "Paradiset",
+    "municipalityCode": "2284",
+    "operator": "Örnsköldsviks kommun",
+    "format": "datedParadiset",
+    "url": "https://paradisetornskoldsvik.se/",
+    "hoursUrl": "https://paradisetornskoldsvik.se/om-oss/oppettider-och-priser",
+    "factsUrl": "https://paradisetornskoldsvik.se/om-oss/kontakt",
+    "directory": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    "address": "Lasarettsgatan 15",
+    "district": "Örnsköldsvik",
+    "location": [
+      63.290433,
+      18.709756
+    ],
+    "groups": [
+      {
+        "heading": "Äventyrsbad",
+        "label": "Äventyrsbad",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "heading": "Motionssim",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "Reception",
+        "label": "Insläpp",
+        "kind": "entry"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbadet",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Äventyrsbadet har drop-in i mån av plats. Förbokning är möjlig.",
+        "Äventyrsbadet öppnar kl. 10.00 under lokala skollov."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och priser",
+          "url": "https://paradisetornskoldsvik.se/om-oss/oppettider-och-priser"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://paradisetornskoldsvik.se/aventyrsbad",
+        "images": [
+          {
+            "url": "/images/18.37043bf819d0486d2fb741a/1774345776847/Lilla%20banan.webp",
+            "preview": "https://paradisetornskoldsvik.se/images/18.37043bf819d0486d2fb741a/1774345776847/x480p/Lilla%20banan.webp",
+            "caption": "Äventyrsbadet på Paradiset"
+          }
+        ]
+      },
+      {
+        "url": "https://paradisetornskoldsvik.se/traning",
+        "images": [
+          {
+            "url": "/images/18.5869319419ddc957988aa893/1778596190403/Simhall%20Paradiset.jpg",
+            "preview": "https://paradisetornskoldsvik.se/images/18.5869319419ddc957988aa893/1778596190403/x480p/Simhall%20Paradiset.jpg",
+            "caption": "Simhallen på Paradiset"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mellanselsbadet",
+    "name": "Mellanselsbadet",
+    "municipalityCode": "2284",
+    "operator": "Mellansels IF",
+    "format": "datedMellanselsbadet",
+    "environment": "outdoor",
+    "url": "https://mellansel.se/badet/",
+    "factsSelector": "footer",
+    "directory": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    "address": "Badhusvägen 1",
+    "district": "Mellansel",
+    "location": [
+      63.426553,
+      18.315046
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Mellanbassängen",
+        "length": 12.5,
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://mellansel.se/badet/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2021/06/Badet.jpg",
+            "caption": "Mellanselsbadet"
+          },
+          {
+            "url": "/wp-content/uploads/2021/06/P6295412.jpg",
+            "caption": "Utomhusbadet i Mellansel"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "himlabadet",
     "name": "Himlabadet",
     "municipalityCode": "2281",
