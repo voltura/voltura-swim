@@ -488,13 +488,13 @@
     ],
     "booking": [
       {
-        "title": "Hyr hela bassängen",
+        "title": "Boka familjesim eller hyr bassängen",
         "url": "https://trampoolin.on-courze.app/sv/schedule?facilities=120"
       }
     ],
     "visit": {
       "notes": [
-        "Bassängen kan bokas för privat bad med familj eller vänner."
+        "Bassängen kan bokas för privat bad med familj eller vänner. Förbokningsbart familjesim erbjuds vid vissa tillfällen."
       ]
     },
     "photoSources": [
