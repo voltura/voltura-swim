@@ -6456,6 +6456,95 @@
     ]
   },
   {
+    "id": "gislebadet",
+    "name": "Gislebadet",
+    "operator": "Gislaveds kommun",
+    "municipalityCode": "0662",
+    "format": "gisleHours",
+    "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/simhall-gislebadet",
+    "hoursUrl": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/oppettider-och-priser-gislebadet-och-horsjobadet",
+    "directory": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus",
+    "address": "Gislegatan",
+    "district": "Gislaved",
+    "location": [57.29447, 13.531939],
+    "contact": { "phone": "0371-812 62" },
+    "groups": [
+      { "heading": "^Öppettider Gislebadet - stora bassängen$", "label": "Stora bassängen", "kind": "swim", "poolKind": "lap", "poolLength": 50 },
+      { "heading": "^Öppettider Gislebadet - lilla bassängen$", "label": "Lilla bassängen", "kind": "swim", "poolKind": "teaching" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 50, "kind": "lap" },
+      { "name": "Lilla bassängen", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus",
+        "publisher": "Gislaveds kommun",
+        "images": [
+          { "url": "/images/200.3c88385719cbe6fac3a1096/1772805807521/Stora%20bass%C3%A4ngen.webp", "caption": "Stora bassängen i Gislebadet" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "horsjobadet",
+    "name": "Hörsjöbadet",
+    "operator": "Gislaveds kommun",
+    "municipalityCode": "0662",
+    "environment": "outdoor",
+    "format": "datedHorsjobadet",
+    "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/utomhusbad-horsjobadet",
+    "hoursUrl": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/oppettider-och-priser-gislebadet-och-horsjobadet",
+    "directory": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus",
+    "address": "Hörsjögatan 39",
+    "district": "Smålandsstenar",
+    "location": [57.167882, 13.422925],
+    "contact": { "phone": "0371-818 56" },
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Plaskbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["classes"],
+    "photoSources": [
+      {
+        "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus",
+        "publisher": "Gislaveds kommun",
+        "images": [
+          { "url": "/images/200.3c88385719cbe6fac3a1273/1772809498634/H%C3%B6rsj%C3%B6badet-beskuren.webp", "caption": "Hörsjöbadets utomhusbassäng och trampoliner" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anderstorps-simhall",
+    "name": "Anderstorps simhall",
+    "operator": "Anderstorp Simhall & Gym",
+    "municipalityCode": "0662",
+    "format": "anderstorpSwim",
+    "url": "https://anderstorpsimhall.se/simhallen/",
+    "directory": "https://www.visitisabergsregionen.se/se-gora/natur-friluftsliv/bada-badhus/",
+    "address": "Skolgatan 3",
+    "district": "Anderstorp",
+    "location": [57.281527, 13.637117],
+    "contact": { "phone": "070-259 88 88", "email": "info@anderstorpsimhall.se" },
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Barnbassängen", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://anderstorpsimhall.se/simhallen/",
+        "publisher": "Anderstorp Simhall & Gym",
+        "images": [
+          { "url": "/wp-content/uploads/2019/10/bildspel_stora-kopia.jpg", "caption": "Stora bassängen i Anderstorps simhall" },
+          { "url": "/wp-content/uploads/2019/10/bidspel_lilla.jpg", "caption": "Barnbassängen i Anderstorps simhall" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "valbobadet",
     "name": "Valbobadet",
     "municipalityCode": "2180",

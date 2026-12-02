@@ -5077,6 +5077,135 @@ function parseVarnamobadetSeason($, _venue, source, today) {
   return result;
 }
 
+function gislavedHolidayName(name) {
+  const aliases = {
+    "långfredag": "långfredagen",
+    "1 maj": "första maj",
+    "6 juni": "nationaldagen",
+    "nationaldag": "nationaldagen",
+    "kristihimmelfärdsdag": "kristi himmelsfärd",
+    "pingsafton": "pingstafton",
+    "alla helgonsdag": "alla helgons dag",
+  };
+  const key = name.toLowerCase();
+  return aliases[key] ?? key;
+}
+
+function gislavedTable($, title) {
+  return $("main table").filter((_, node) =>
+    title.test(normal($(node).closest(".sv-text-portlet").prev().text()))).first();
+}
+
+function parseGisleHours($, venue, source, today) {
+  const lead = Number(normal($("main li").text()).match(/insläppet stänger (\d+) minuter/iu)?.[1]);
+  if (!lead) throw new Error("Missing Gislebadet admission cutoff");
+  const swimming = venue.groups.map(spec => {
+    const table = gislavedTable($, new RegExp(spec.heading, "iu"));
+    const week = emptyWeek();
+    for (const [label, time = ""] of tableRows($, table).slice(1)) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      if (day < 0) continue;
+      const intervals = clockRanges(time);
+      const note = time.match(/\(([^()]*)\)/u)?.[1];
+      const [limit] = note ? clockRanges(note) ?? [] : [];
+      week[day] = intervals && limit ? intervals.flatMap(window => {
+        const start = Math.max(window.start, limit.start), end = Math.min(window.end, limit.end);
+        if (start >= end) return [window];
+        const isToddlerSession = /endast småbarnsbad/iu.test(note);
+        return [
+          { start: window.start, end: start },
+          { start, end, note: isToddlerSession ? "Endast småbarnsbad" : "Begränsat antal motionsbanor",
+            ...(isToddlerSession && { restricted: true }) },
+          { start: end, end: window.end },
+        ].filter(span => span.start < span.end);
+      }) : intervals;
+    }
+    return makeGroup(spec, week, source);
+  });
+  const entry = windows => {
+    const ranges = [];
+    for (const { start, end } of windows.sort((a, b) => a.start - b.start)) {
+      const last = ranges.at(-1);
+      if (last && last.end >= start) last.end = Math.max(last.end, end);
+      else ranges.push({ start, end });
+    }
+    return ranges.map(({ start, end }) => ({ start, end: end - lead })).filter(window => window.start < window.end);
+  };
+  const admission = makeGroup({ label: "Insläpp", kind: "entry" },
+    weekdays.map((_, day) => entry(swimming.flatMap(group => group.week[day] ?? []))), source);
+  const hours = [...swimming, admission];
+  const changes = gislavedTable($, /^Öppettider storhelger Gislebadet och Hörsjöbadet$/iu);
+  if (!changes.length) throw new Error("Missing Gislebadet holiday hours");
+  const exceptions = [];
+  const year = Number(today.slice(0, 4));
+  for (const [label, time] of tableRows($, changes).slice(1)) {
+    const intervals = clockRanges(time);
+    if (intervals === null) continue;
+    for (const value of [year, year + 1]) {
+      const date = holidayDates(value)[gislavedHolidayName(label)];
+      for (const group of hours) addOverride(exceptions, group, date, group === admission ? entry(intervals) : intervals);
+    }
+  }
+  return { hours, exceptions };
+}
+
+function parseHorsjobadet($, _venue, source, today) {
+  const table = gislavedTable($, /^Öppettider Hörsjöbadet(?: 20\d{2})?$/iu);
+  const rows = tableRows($, table);
+  if (!rows.length) throw new Error("Missing Hörsjöbadet seasonal hours");
+  const headingText = normal(table.closest(".sv-text-portlet").prev().text());
+  const season = rows[0][1].match(/^(\d{1,2}\/\d{1,2})(?:\s*[-–]\s*)(\d{1,2}\/\d{1,2})\s*(20\d{2})?/u);
+  const year = Number(season?.[3] ?? headingText.match(/\b20\d{2}\b/u)?.[0]);
+  if (season && year) {
+    const week = emptyWeek();
+    for (const [label, time] of rows.slice(1)) {
+      const day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
+      if (day < 0 || !time) continue;
+      week[day] = clockRanges(time);
+      if (/^lördag\s*[-–]\s*söndag/iu.test(label)) week[6] = week[5];
+    }
+    const from = dateOf(season[1], today, year), to = dateOf(season[2], today, year);
+    const result = publishedSummer([{ from, to, week }], year, today, source);
+    if (result.exceptions) {
+      const changes = gislavedTable($, /^Öppettider storhelger Gislebadet och Hörsjöbadet$/iu);
+      for (const [label, , time] of tableRows($, changes).slice(1)) {
+        const date = holidayDates(year)[gislavedHolidayName(label)];
+        if (date && date >= from && date <= to) addOverride(result.exceptions, result.hours[0], date, clockRanges(time));
+      }
+    }
+    return result;
+  }
+  const text = normal($("main").text());
+  if (!/öppet under sommarperioden/iu.test(text)) throw new Error("Missing Hörsjöbadet season notice");
+  const currentYear = Number(today.slice(0, 4));
+  const winterYear = today < currentYear + "-06-01" ? currentYear - 1 : currentYear;
+  const from = winterYear + "-09-01", to = (winterYear + 1) + "-05-31";
+  const closure = today >= from && today <= to ? { from, to, text: "Stängt för säsongen", url: source.url } : undefined;
+  return { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)], closure };
+}
+
+function parseAnderstorpSwim($, _venue, source, today) {
+  const schedule = heading($, "^Öppettider i simhallen$").closest(".et_pb_text_inner");
+  const lead = Number(normal(schedule.text()).match(/Kassan stänger (\d+) minuter före/iu)?.[1]);
+  if (!lead) throw new Error("Missing Anderstorp admission cutoff");
+  const week = emptyWeek();
+  for (const row of lines($, schedule.find("p").first())) {
+    const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) continue;
+    const times = row.replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1.00–$2.00");
+    week[day] = clockRanges(times);
+  }
+  const swimming = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  const admission = makeGroup({ label: "Insläpp", kind: "entry" }, week.map(windows =>
+    windows?.map(({ start, end }) => ({ start, end: end - lead })).filter(window => window.start < window.end) ?? null), source);
+  const body = lines($, $(".et_pb_text_inner p")).join(" ");
+  const closures = body.match(/Stängda dagar under året:\s*([^.]+)\./iu)?.[1];
+  const dates = holidayDates(Number(today.slice(0, 4)));
+  const holidays = (closures ?? "").split(/,\s*|\s+och\s+/u).map(gislavedHolidayName)
+    .filter(name => Object.hasOwn(dates, name)).map(name => ({ name, kind: "closed" }));
+  return { hours: [swimming, admission], holidays };
+}
+
 function parsePoolHoursSentence($, venue, source, today) {
   const paragraphs = lines($, $("main, article").first().find("p"));
   const closurePattern = new RegExp(venue.closedPattern, "iu");
@@ -5361,6 +5490,9 @@ const parsers = {
   vattenpalatsetHours: parseVattenpalatsetHours,
   ursandSeason: parseUrsandSeason,
   publicPoolTables: parsePublicPoolTables,
+  gisleHours: parseGisleHours,
+  datedHorsjobadet: parseHorsjobadet,
+  anderstorpSwim: parseAnderstorpSwim,
   poolHoursSentence: parsePoolHoursSentence,
   ronnebyTable: parseRonnebyTable,
   laholmIndoor: parseLaholmIndoor,
