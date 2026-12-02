@@ -1,4 +1,8 @@
 {
+  "hagadal-simhall": {
+    "url": "https://www.hultsfred.se/artikel/babysim/",
+    "evidence": "babysim"
+  },
   "arena-oskarshamn-simhall": {
     "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
     "evidence": "erbjuds bland annat:\\s*babysim"

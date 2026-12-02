@@ -966,6 +966,15 @@
     ]
   },
   {
+    "municipalityCode": "0860",
+    "status": "in review",
+    "sources": [
+      "https://www.hultsfred.se/kategori/invanare/kultur-fritid/hagadal-sim-och-sporthall/",
+      "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+      "https://www.hultsfred.se/artikel/virserums-badhus/"
+    ]
+  },
+  {
     "municipalityCode": "1981",
     "status": "in review",
     "sources": [

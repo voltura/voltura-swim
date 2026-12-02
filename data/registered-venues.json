@@ -4634,6 +4634,60 @@
     ]
   },
   {
+    "id": "hagadal-simhall",
+    "name": "Hagadal sim- och sporthall",
+    "operator": "Hultsfreds kommun",
+    "municipalityCode": "0860",
+    "format": "datedHagadal",
+    "url": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+    "factsUrl": "https://www.hultsfred.se/artikel/kontakt/hagadal/",
+    "factsSelector": "article",
+    "address": "Sågdammsvägen 1",
+    "district": "Hultsfred",
+    "location": [57.4867, 15.83397],
+    "contact": { "phone": "0495-24 05 30", "email": "hagadal@hultsfred.se" },
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Mellanbassängen", "length": 10, "kind": "teaching", "temperature": [32, 33] },
+      { "name": "Trollgölen", "kind": "leisure", "temperature": [32, 33] }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "visit": {
+      "notes": ["Lovtider kan avvika. Se Hagadals webbplats för aktuella besked."],
+      "links": [{ "title": "Badentré", "url": "https://www.hultsfred.se/artikel/simhallens-priser/" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "/files/2012/10/simhalls%C3%B6versikt-1210x706.jpg",
+        "preview": "/files/2012/10/simhalls%C3%B6versikt-605x353.jpg",
+        "caption": "Hagadals 25-metersbassäng"
+      }, {
+        "url": "/files/2013/02/Hinderbana-Hagadal-1210x706.jpg",
+        "preview": "/files/2013/02/Hinderbana-Hagadal-605x353.jpg",
+        "caption": "Hinderbanan i Hagadal"
+      }]
+    }]
+  },
+  {
+    "id": "virserums-badhus",
+    "name": "Virserums badhus",
+    "operator": "Hultsfreds kommun",
+    "municipalityCode": "0860",
+    "format": "hultsfredWeekly",
+    "url": "https://www.hultsfred.se/artikel/virserums-badhus/",
+    "factsUrl": "https://www.hultsfred.se/artikel/kontakt/virserums-badhus/",
+    "factsSelector": "article",
+    "address": "Skolgatan 3",
+    "district": "Virserum",
+    "location": [57.31525, 15.58213],
+    "contact": { "phone": "010-354 24 52", "email": "virserumsbadhus@hultsfred.se" },
+    "pools": [{ "name": "Varmbassängen", "length": 12.5, "kind": "leisure", "temperature": [30, 30] }],
+    "amenities": ["sauna"],
+    "photoSources": [{
+      "selector": "article.single img[src*='/bassang-605x353.jpg']"
+    }]
+  },
+  {
     "id": "larkans-familjebad",
     "name": "Lärkans familjebad",
     "operator": "Sala kommun",

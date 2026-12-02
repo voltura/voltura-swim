@@ -861,6 +861,46 @@ function parseSjuntorp($, _venue, source) {
   return { hours: [swim, entry] };
 }
 
+function parseHultsfredHours($, venue, source, today) {
+  const article = $("article.single").first();
+  const table = article.find("table").first();
+  if (!table.length) throw new Error("Missing Hultsfred swimming timetable");
+  const week = Array.from({ length: 7 }, () => []);
+  let weekday = -1;
+  for (const [label, clocks, note] of tableRows($, table)) {
+    if (label) weekday = weekdays.indexOf(label.toLowerCase());
+    if (weekday < 0 || !clocks || /^stängt/iu.test(note ?? "")) continue;
+    const windows = clockRanges(clocks);
+    if (windows === null) throw new Error("Unrecognized Hultsfred swimming hours: " + clocks);
+    const restricted = /\b(?:damer|herrar|ålders?gräns|från 16 år)\b/iu.test(note ?? "");
+    week[weekday].push(...windows.map(window => ({ ...window, ...(note && { note }), ...(restricted && { restricted }) })));
+  }
+  if (!week.some(day => day.length)) throw new Error("No Hultsfred swimming hours found");
+  const swimming = { label: "Bad", kind: "swim" };
+  if (venue.id === "virserums-badhus") return { hours: [makeGroup(swimming, week, source)] };
+  const period = article.find("h2,h3").toArray().map(node =>
+    normal($(node).text()).match(/^Öppettider i simhallen\s+(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)/iu)).find(Boolean);
+  const updated = $('meta[property="article:modified_time"]').attr("content")?.slice(0, 10);
+  const lead = Number(article.text().match(/kassan stänger (\d+) minuter före/iu)?.[1]);
+  if (!period || !updated || !lead) throw new Error("Missing Hagadal schedule edition or admission cutoff");
+  const years = Number(updated.slice(0, 4));
+  const from = dateOf(period[1], updated, years);
+  const startsPreviousYear = from > addDays(updated, 60);
+  const start = startsPreviousYear ? dateOf(period[1], updated, years - 1) : from;
+  const sameYearEnd = dateOf(period[2], updated, Number(start.slice(0, 4)));
+  const end = sameYearEnd < start ? dateOf(period[2], updated, Number(start.slice(0, 4)) + 1) : sameYearEnd;
+  const swim = makeGroup(swimming, emptyWeek(), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const exceptions = [];
+  for (let date = start > addDays(today, -7) ? start : addDays(today, -7); date <= end && date <= addDays(today, 90); date = addDays(date, 1)) {
+    const day = (new Date(date).getUTCDay() + 6) % 7;
+    addOverride(exceptions, swim, date, week[day]);
+    addOverride(exceptions, entry, date, week[day].map(window => ({ ...window, end: window.end - lead }))
+      .filter(window => window.start < window.end));
+  }
+  return { hours: [swim, entry], exceptions };
+}
+
 function parseSalaSwim($, _venue, source, today) {
   const region = heading($, "^Öppettider$").nextUntil("h2,h3,h4");
   const items = region.filter("p").toArray().map(node => lines($, node));
@@ -6862,6 +6902,8 @@ const parsers = {
   oskarshamnSwim: parseOskarshamnSwim,
   salaSwim: parseSalaSwim,
   datedTarnabadet: parseTarnabadet,
+  datedHagadal: parseHultsfredHours,
+  hultsfredWeekly: parseHultsfredHours,
   acticCarousel: (page, venue, source, today) => parseActic(page, venue, source, today),
   zoeziPoolHours: parseZoeziPoolHours,
   billesholmWeek: parseBillesholmWeek,
