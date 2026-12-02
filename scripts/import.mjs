@@ -33,7 +33,8 @@ async function fetchOfficial(url, format = "text") {
 async function trySource(name, run) {
   try { return await run(); }
   catch (error) {
-    console.warn(`${name}: ${error.message}`);
+    const reason = error.cause?.code || error.cause?.name;
+    console.warn(`${name}: ${error.message}${reason ? ` (${reason})` : ""}`);
     return undefined;
   }
 }

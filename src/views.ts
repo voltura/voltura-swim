@@ -60,18 +60,19 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, displayD
   const shortOwner = facility.operator === "Medley" ? ` · ${e(facility.operator)}` : "";
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   return `<article class="card" data-facility="${e(facility.id)}">
-    <div class="identity"><div class="lane-art" aria-hidden="true">${artwork}</div><div>
+    <div class="lane-art" aria-hidden="true">${artwork}</div>
+    <div class="card-info"><div class="identity">
       <h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>
       ${found.address ? `<p>${icon("map", 17)}${e(found.address)}</p>` : ""}
       ${found.district ? `<p>${icon("district", 17)}${e(found.district)}${shortOwner}${distance ? `<span class="distance">${e(distance)}</span>` : ""}</p>` : ""}
-    </div></div>
+    </div>
     <div class="features">
       <div class="tags">${lengths.map(length => `<span class="feature length">${icon("length", 17)}${length} m</span>`).join("")}
         ${[...new Set(sections.map(section => section.environment))].map(kind => `<span class="feature kind">${icon(kind, 16)}${e(t(kind))}</span>`).join("")}
       </div>
       ${facilities.length ? `<div class="tags">${facilities.map(key => `<span class="feature">${icon(key, 16)}${e(t(key))}</span>`).join("")}</div>` : ""}
       ${disruption ? `<a class="notice-link" href="${link}#notices" data-nav="detail">${icon("info", 15)}${e(t("notices"))}</a>` : ""}
-    </div>
+    </div></div>
     <div class="card-status"><div class="status-stack">${statusBadge(status, ctx, Boolean(planned), facility.upcoming)}</div>
       ${status.today.length ? `<div class="today-line"><span>${e(hoursLabel)}</span>${intervals(status.today, t)}</div>` : ""}
       ${laneInfo.length ? `<div class="today-line">${laneInfo.map(item => `<span>${item.length ? item.length + " m · " : ""}${e(t("publicLanes", { count: item.count }))}</span>`).join("")}</div>` : ""}
@@ -255,12 +256,12 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
   return `<div class="detail">
     <div class="detail-tools"><a href="${base}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
-    <div class="detail-identity"><div class="lane-art" aria-hidden="true">${artwork}</div><div><h1>${e(facility.name)}</h1>
+    <div class="detail-identity"><h1>${e(facility.name)}</h1>
       ${main.address ? `<p>${icon("map", 17)} ${e(main.address)}</p>` : ""}
       ${main.district ? `<p>${icon("district", 17)} ${e([...new Set([main.district, facility.municipality, facility.operator])].join(" · "))}</p>` : ""}
-    </div></div>
+    </div>
     <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, false, facility.upcoming)}</div>
-      <div class="detail-links"><a class="button subtle" href="${href(main.website ?? main.sources.hours.url)}" target="_blank" rel="noopener">${e(t("website"))}</a>
+      <div class="detail-links"><a class="button subtle" href="${href(main.website ?? main.sources.hours.url)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
         ${directionsButton(facility, t, area?.id)}</div></div>
     ${alternate ? `<p class="alternative">${e(t("alternative"))} <a href="${facilityPath(alternate.id)}" data-nav="detail">${e(alternate.name)} ${icon("chevron", 16)}</a></p>` : ""}
     ${!alternate && online && status.kind !== "open" ? `<button class="text-button fallback" data-action="alternative">${e(t("findAlternative"))} ${icon("chevron", 16)}</button>` : ""}

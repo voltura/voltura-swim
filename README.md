@@ -10,7 +10,7 @@ Voltura Swim makes it easier to find a pool in Greater Stockholm and decide when
 - Use **Plan a swim** to find public entry at a future date and time in Stockholm. Combine it with a pool length or amenity and look for published lane counts where a schedule supports them.
 - Switch between the list and map, sort by distance or closing time, and open the correct entrance in Apple Maps or Google Maps. Nearest sorting uses location on the device.
 - Open a facility for weekly and holiday hours, pool details, disruption notices, class booking, official timetables and published photos. The official website, phone, email and Facebook links are available where the operator publishes them. At Eriksdalsbadet, the app also reads its published 25 m and 50 m lane timetables.
-- Install from Safari’s **Add to Home Screen** or Chrome’s **Install app** menu. The installed app can show the last catalogue offline. Choose from 16 interface languages, System, Light or Dark, and three themes in Settings.
+- Install from Safari’s **Add to Home Screen** or Chrome’s **Install app** menu. The installed app can show the last catalogue offline. Choose from 16 interface languages, System, Light or Dark, and three themes in Settings. The browser icon and install assets follow the selected appearance.
 
 ## Run locally
 

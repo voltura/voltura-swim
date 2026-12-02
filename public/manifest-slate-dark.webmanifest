@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Voltura Swim",
+  "short_name": "Swim",
+  "description": "Stockholm swimming pools, opening hours and directions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "en",
+  "background_color": "#171f30",
+  "theme_color": "#171f30",
+  "icons": [
+    { "src": "icons/slate-dark/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/slate-dark/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/slate-dark/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -57,6 +57,25 @@ function applySettings() {
   documentRoot.dataset.theme = settings.theme;
   documentRoot.dataset.mode = settings.mode === "system" ? dark.matches ? "dark" : "light" : settings.mode;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(documentRoot).getPropertyValue("--background").trim());
+  const { dir, manifest } = appearanceAssets();
+  const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  const touchIcon = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+  const appManifest = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+  if (favicon) favicon.href = dir + "icon.svg";
+  if (touchIcon) touchIcon.href = dir + "apple-touch-icon.png";
+  if (appManifest && appManifest.getAttribute("href") !== manifest) {
+    appManifest.href = manifest;
+    installEvent = undefined;
+  }
+  const mark = root.querySelector<HTMLImageElement>(".brand img");
+  if (mark) mark.src = dir + "icon.svg";
+}
+
+function appearanceAssets() {
+  const mode = document.documentElement.dataset.mode ?? "light";
+  const variant = `${settings.theme}-${mode}`;
+  return variant === "baltic-light" ? { dir: base, manifest: base + "manifest.webmanifest" }
+    : { dir: `${base}icons/${variant}/`, manifest: `${base}manifest-${variant}.webmanifest` };
 }
 
 function saveSettings() {
@@ -66,7 +85,7 @@ function saveSettings() {
 
 function shell(content: string) {
   return `<header class="topbar"><div class="topbar-inner">
-    <a class="brand" href="${base}" data-nav="home"><img src="${base}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
+    <a class="brand" href="${base}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
@@ -111,8 +130,8 @@ function catalogueView() {
     <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${e(filters.query)}"></label>
     <div class="controls"><div class="quick-filters">
        <button class="button open-filter" data-action="open-filter" aria-pressed="${filters.open}">${icon("clock", 20)}${tHtml("openNow")}</button>
-       <button class="button" data-action="filters" aria-expanded="${extraOpen}" aria-controls="extra-filters">${icon("filter", 20)}${tHtml("filters")}</button>
-       <button class="button open-filter plan-button" data-action="plan" aria-expanded="${Boolean(filters.plan)}" aria-controls="planner">${icon("clock", 20)}${tHtml("plan")}</button>
+       <button class="button" data-action="filters" aria-expanded="${extraOpen}" aria-controls="extra-filters">${icon("sliders", 19)}${tHtml("filters")}${icon("down", 14)}</button>
+       <button class="button plan-button" data-action="plan" aria-expanded="${Boolean(filters.plan)}" aria-controls="planner">${icon("calendar", 19)}${tHtml("plan")}${icon("down", 14)}</button>
     </div><div class="tabs view-switch">
       <button data-view="list" aria-pressed="${view === "list"}">${icon("list", 20)}${tHtml("list")}</button>
       <button data-view="map" aria-pressed="${view === "map"}">${icon("map", 20)}${tHtml("map")}</button>

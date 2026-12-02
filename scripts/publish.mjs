@@ -25,6 +25,9 @@ await writeFile(new URL("404.html", dist), root);
 const assets = (await readdir(new URL("assets/", dist))).sort().map(path => "assets/" + path);
 const worker = await readFile(new URL("sw.template.js", import.meta.url), "utf8");
 const branding = ["icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable.png", "lane-card.webp", "manifest.webmanifest"];
+for (const variant of ["baltic-dark", "slate-light", "slate-dark", "sand-light", "sand-dark"]) {
+  branding.push(`manifest-${variant}.webmanifest`, ...branding.slice(0, 5).map(file => `icons/${variant}/${file}`));
+}
 const source = createHash("sha256").update(assets.join("\n") + worker + base + root);
 for (const path of branding) source.update(await readFile(new URL(path, dist)));
 const revision = source.digest("hex").slice(0, 12);
