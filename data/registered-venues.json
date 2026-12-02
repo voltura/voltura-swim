@@ -14467,5 +14467,132 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ormobadet",
+    "name": "Örmobadet",
+    "municipalityCode": "0763",
+    "operator": "Konga SK",
+    "format": "datedOrmobadet",
+    "environment": "outdoor",
+    "url": "https://tingsryd.se/badplatser/ormobadet/",
+    "hoursUrl": "https://www.laget.se/KongaSK/Page/259486",
+    "directory": "https://tingsryd.se/badplatser/",
+    "address": "Skolgränden 3",
+    "district": "Konga",
+    "location": [
+      56.501472,
+      15.126673
+    ],
+    "pools": [
+      {
+        "name": "Tempererad utomhusbassäng",
+        "length": 16,
+        "kind": "lap"
+      },
+      {
+        "name": "Mindre bassäng",
+        "kind": "leisure"
+      }
+    ],
+    "contact": {
+      "phone": "+46736762779"
+    },
+    "visit": {
+      "links": [
+        {
+          "title": "Öppettider och priser",
+          "url": "https://www.laget.se/KongaSK/Page/259486"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "publisher": "Tingsryds kommun",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2025/10/ormobadet-webb-334400-1440x959.webp",
+            "preview": "https://tingsryd.se/wp-content/uploads/2025/10/ormobadet-webb-334400-768x512.webp",
+            "caption": "Den stora bassängen på Örmobadet"
+          },
+          {
+            "url": "/wp-content/uploads/2025/10/ormobadet-webb-522285-1440x959.webp",
+            "preview": "https://tingsryd.se/wp-content/uploads/2025/10/ormobadet-webb-522285-768x512.webp",
+            "caption": "Bad i Örmobadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattenpalatset-kaskad",
+    "name": "Vattenpalatset Kaskad",
+    "municipalityCode": "0763",
+    "operator": "Tingsryds kommun",
+    "format": "seasonNotice",
+    "environment": "indoor",
+    "url": "https://tingsryd.se/nyheter/vattenpalatset-kaskad-stanger-den-30-juni/",
+    "directory": "https://tingsryd.se/badplatser/",
+    "factsSelector": "main h1",
+    "closedPattern": "Vattenpalatset Kaskad har stängt för renovering",
+    "closureText": "Stängt för renovering",
+    "address": "Södra Storgatan 90B",
+    "district": "Tingsryd",
+    "location": [
+      56.522,
+      14.9812
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "lanes": 3,
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbad",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Kommunen planerar att öppna igen i början av 2028."
+      ],
+      "links": [
+        {
+          "title": "Kommunens information om planerad återöppning",
+          "url": "https://tingsryd.se/nyheter/hur-vill-du-bada-och-trana-i-framtiden-besvara-var-enkat-om-vattenpalatset-kaskad/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://tingsryd.se/badplatser/medley-vattenpalatset-kaskad/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2025/10/kaskadrutschkana-1440x958-1-1440x800.webp",
+            "preview": "https://tingsryd.se/wp-content/uploads/2025/10/kaskadrutschkana-1440x958-1-768x427.webp",
+            "caption": "Vattenrutschkanan på Vattenpalatset Kaskad före renoveringen"
+          }
+        ]
+      },
+      {
+        "images": [
+          {
+            "url": "/wp-content/uploads/2025/11/kaskad-original-3305681-760x428-1-800x451.webp",
+            "caption": "Vattenpalatset Kaskad från utsidan"
+          }
+        ]
+      }
+    ]
   }
 ]

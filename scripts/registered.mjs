@@ -6742,6 +6742,58 @@ function parseDatedImageSchedule($, venue, source) {
   return { hours: [{ ...group, validFrom: from, validTo: to }] };
 }
 
+function parseOrmobadet($, _venue, source, today) {
+  const rows = lines($, $(".box").filter((_, node) =>
+    normal($(node).children(".box__heading").text()) === "Örmobadet").children(".customContent"));
+  const start = rows.findIndex(row => /^Öppettider 20\d{2}$/iu.test(row));
+  const end = rows.findIndex((row, index) => index > start && /^Avgifter$/iu.test(row));
+  if (start < 0 || end < 0) throw new Error("Missing Örmobadet summer schedule");
+  const year = Number(rows[start].slice(-4));
+  const calendar = new Map();
+  const specificDates = [];
+  let weeks = [];
+  for (const row of rows.slice(start + 1, end)) {
+    const numbered = row.match(/^vecka\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?$/iu);
+    if (numbered) {
+      const first = Number(numbered[1]);
+      const last = Number(numbered[2] ?? numbered[1]);
+      if (first < 1 || last < first || last > 53) throw new Error("Invalid Örmobadet schedule weeks");
+      weeks = Array.from({ length: last - first + 1 }, (_, index) => isoWeekStart(year, first + index));
+      continue;
+    }
+    const dates = row.match(/^(?:midsommarhelgen\s+)?(?:(\d{1,2})(?:\/(\d{1,2}))?\s*[-–]\s*)?(\d{1,2})\/(\d{1,2})\s+(.+)$/iu);
+    if (dates) {
+      const [, firstDay, firstMonth, lastDay, lastMonth, time] = dates;
+      const from = dateOf((firstDay ?? lastDay) + "/" + (firstMonth ?? lastMonth), today, year);
+      const to = dateOf(lastDay + "/" + lastMonth, today, year);
+      const intervals = clockRanges(time);
+      if (!from || !to || from > to || intervals === null) throw new Error("Invalid Örmobadet date or time");
+      specificDates.push({ from, to, intervals });
+      continue;
+    }
+    const weekdays = parseWeek([row]);
+    if (!weeks.length || weekdays.every(day => day === null)) throw new Error("Invalid Örmobadet weekly hours: " + row);
+    for (const monday of weeks) weekdays.forEach((value, day) => {
+      if (value !== null) calendar.set(addDays(monday, day), value);
+    });
+  }
+  for (const { from, to, intervals } of specificDates) {
+    for (let date = from; date <= to; date = addDays(date, 1)) calendar.set(date, intervals);
+  }
+  const sorted = [...calendar.keys()].sort();
+  const first = sorted[0];
+  const last = sorted.at(-1);
+  if (!first || !last || ![...calendar.values()].some(day => day.length)) throw new Error("Empty Örmobadet summer schedule");
+  if (today < first || today > last) {
+    const dates = today < first ? { to: addDays(first, -1) } : { from: addDays(last, 1) };
+    return { closure: { ...dates, text: "Stängt för säsongen", url: source.url } };
+  }
+  const swim = makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source);
+  const exceptions = [];
+  for (let date = first; date <= last; date = addDays(date, 1)) addOverride(exceptions, swim, date, calendar.get(date) ?? []);
+  return { hours: [swim], exceptions };
+}
+
 function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
@@ -7444,6 +7496,7 @@ const parsers = {
   datedRorholmsbadet: parseRorholmsbadet,
   summer: parseSeason,
   seasonNotice: parseSeason,
+  datedOrmobadet: parseOrmobadet,
   osterasbadet: parseOsterasbadet,
   factsOnly: parseSeason,
 };

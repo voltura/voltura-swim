@@ -1229,5 +1229,17 @@
       "https://www.smogenshafvsbad.se/faq/",
       "https://www.smogenshafvsbad.se/spa/oppettider/"
     ]
+  },
+  {
+    "municipalityCode": "0763",
+    "status": "in review",
+    "sources": [
+      "https://tingsryd.se/badplatser/",
+      "https://tingsryd.se/badplatser/ormobadet/",
+      "https://www.laget.se/KongaSK/Page/259486",
+      "https://tingsryd.se/nyheter/vattenpalatset-kaskad-stanger-den-30-juni/",
+      "https://tingsryd.se/nyheter/hur-vill-du-bada-och-trana-i-framtiden-besvara-var-enkat-om-vattenpalatset-kaskad/",
+      "https://tingsryd.se/wp-content/blogs.dir/1/files_mf/1647418967Kallelsekommunstyrelsen20220321%C3%A4rende3855.pdf#page=84"
+    ]
   }
 ]
