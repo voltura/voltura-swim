@@ -2692,5 +2692,350 @@
         ]
       }
     ]
+  },
+  {
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "id": "hammarbadet",
+    "name": "Hammarbadet",
+    "format": "datedServiceGuide",
+    "url": "https://goteborg.se/hammarbadet",
+    "factsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131690244",
+    "hoursUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A2015711052442",
+    "district": "Hammarkullen",
+    "address": "Hammarkulletorget 63",
+    "location": [
+      57.78113,
+      12.0347129
+    ],
+    "pools": [
+      {
+        "name": "Bassäng",
+        "length": 17,
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym"
+    ],
+    "groups": [
+      {
+        "label": "Bad",
+        "kind": "swim",
+        "calendar": "6270f64c6b2555335d7cf4c7"
+      },
+      {
+        "label": "Reception",
+        "kind": "entry",
+        "calendar": "6284c6af6b2555335d6abf3c"
+      },
+      {
+        "label": "Gym",
+        "kind": "gym",
+        "calendar": "6270f59b6b2555335d7ce132"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen har både tider för allmänheten och tider för särskilda grupper. Se respektive tid i schemat."
+      ],
+      "links": [
+        {
+          "title": "Besöksinformation",
+          "url": "https://goteborg.se/hammarbadet"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://goteborg.se/hammarbadet",
+        "images": [
+          {
+            "url": "/dx/api/dam/v1/collections/80ba84bd-fa68-4023-b238-77e168ff6c5e/items/b362b289-cdfd-44be-bafe-ec7d054cece0/renditions/88a852ca-9c09-4ba2-a635-a958db1cdf41?binary=true",
+            "caption": "Bassängen på Hammarbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "id": "lilla-amundons-bad",
+    "name": "Lilla Amundöns bad",
+    "format": "datedServiceGuide",
+    "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20262209242750",
+    "factsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A2026324141842626",
+    "hoursUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202631171313178",
+    "district": "Askim",
+    "address": "Lillövägen 10",
+    "location": [
+      57.5969377,
+      11.9128116
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "temperature": [
+          32,
+          32
+        ],
+        "kind": "lap"
+      }
+    ],
+    "groups": [
+      {
+        "label": "25-metersbassäng",
+        "kind": "swim",
+        "restricted": true,
+        "calendar": "627ccae16b2555335dd4773a",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Reception",
+        "kind": "entry",
+        "calendar": "62823a9c6b2555335d0fc54d"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Badet är till för personer med funktionsnedsättning. Intyg och en passertagg krävs för tillträde."
+      ],
+      "links": [
+        {
+          "title": "Vem får besöka badet?",
+          "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20262209242750"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A2026324141842626",
+        "images": [
+          {
+            "url": "/dx/api/dam/v1/collections/2b599d87-963b-437a-9c70-d39a54024432/items/448a6c80-dc5e-4598-b5bb-64ac3685d07f/renditions/d1a3092c-7ae1-41be-8b26-f52baa4fbf28?binary=true",
+            "caption": "Utomhusbassängen på Lilla Amundön"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "id": "styrso-simhall",
+    "name": "Styrsö simhall",
+    "format": "factsOnly",
+    "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048",
+    "district": "Styrsö",
+    "address": "Svante Orells Väg 14",
+    "location": [
+      57.6076967,
+      11.7902527
+    ],
+    "requiredText": "endast går att boka i förväg",
+    "pools": [
+      {
+        "name": "Bassäng",
+        "length": 12,
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Simhallen hyrs ut efter förbokning. Den är stängd under juni, juli och augusti."
+      ],
+      "links": [
+        {
+          "title": "Boka Styrsö simhall",
+          "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048",
+        "images": [
+          {
+            "url": "https://s3.eu-north-1.amazonaws.com/gbg.serviceguiden/61e0a379cfc4d247ccaa59c4_69d7f3e9db84197117fbcf4c_large.jpg",
+            "caption": "Styrsö simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1480",
+    "operator": "Kristinedals Träningscenter",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "id": "kristinedals-simhall",
+    "name": "Kristinedals Träningscenters simhall",
+    "format": "poolHoursByHeading",
+    "url": "https://kristinedal.nu/var-traning/simhall",
+    "hoursUrl": "https://kristinedal.nu/oppettider",
+    "district": "Gamlestaden",
+    "address": "Byfogdegatan 4",
+    "location": [
+      57.726827,
+      12.0093148
+    ],
+    "pools": [
+      {
+        "name": "25-meters saltvattensbassäng",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "groups": [
+      {
+        "label": "Simhall",
+        "kind": "swim",
+        "heading": "Simhall",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Insläpp",
+        "kind": "entry",
+        "heading": "Simhall"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Ett träningskort krävs. Dagkort kan köpas. Du måste vara simkunnig och använder de banor som är lediga."
+      ],
+      "links": [
+        {
+          "title": "Besöksinformation och bassängschema",
+          "url": "https://kristinedal.nu/var-traning/simhall"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://kristinedal.nu/var-traning/simhall",
+        "images": [
+          {
+            "url": "/sites/default/files/styles/free_scale_0960/public/2025-11/Simhall-29_beskuren.jpg.webp?h=c5287a64&itok=J-V6Hx2E",
+            "caption": "25-metersbassängen på Kristinedals Träningscenter"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1480",
+    "operator": "Svenska Livräddningssällskapet Göteborg",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "id": "sorredsbadet",
+    "name": "Sörredsbadet",
+    "format": "datedPublishedWeeks",
+    "url": "https://www.slsgoteborg.se/sorredsbadet/",
+    "district": "Sörred",
+    "address": "Sörredsbacken 20",
+    "location": [
+      57.7198516,
+      11.8498673
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "groups": [
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.slsgoteborg.se/artiklar-nyheter/sorredsbadet-ar-nu-en-hjartsaker-zon/",
+        "images": [
+          {
+            "url": "https://www.slsgoteborg.se/wp-content/uploads/2025/09/nyhet-hjartsaker-zon-3.webp",
+            "caption": "Bassängen på Sörredsbadet, som är en Hjärtsäker zon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "segevangsbadet",
+    "name": "Segevångsbadet",
+    "municipalityCode": "1280",
+    "operator": "Simklubben Ran",
+    "format": "datedSeasonWeeks",
+    "url": "https://www.skran.se/sida/?ID=281670",
+    "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Segevangsbadet.html",
+    "district": "Segevång",
+    "address": "Segesvängen 1",
+    "location": [
+      55.618139,
+      13.065142
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "length": 50,
+        "lanes": 8,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskdamm"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Bassänger",
+        "kind": "swim"
+      },
+      {
+        "label": "Insläpp",
+        "kind": "entry"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Badet kan stänga vid dåligt väder."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och besöksinformation",
+          "url": "https://www.skran.se/sida/?ID=281670"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.skran.se/sida/?ID=281670",
+        "images": [
+          {
+            "url": "https://cdn.sportadmin.se/763/b97070d695d20e5781c1caae4205372b7886aea0396e840bbf268a4e0ca2998d_L.webp",
+            "caption": "Utomhusbassängerna på Segevångsbadet"
+          },
+          {
+            "url": "https://cdn.sportadmin.se/763/fe6025280b12af7d0f18f0a0596583ddd9c17e1e28c1aad645397c4e2bb0fa6f_L.webp",
+            "caption": "Segevångsbadet sett från entrésidan"
+          }
+        ]
+      }
+    ]
   }
 ]

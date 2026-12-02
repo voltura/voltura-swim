@@ -307,19 +307,51 @@ test("Gothenburg calendars preserve dates, admission and age-restricted sessions
   const feeds = {
     pool: calendar([{ start: "07:00", end: "09:00", comment: "Motionssim" },
       { start: "09:00", end: "10:00", comment: "STÄNGT för städning" },
-      { start: "10:00", end: "11:00", comment: "Vuxenkväll 18-årsgräns" }]),
-    reception: calendar([{ start: "08:00", end: "10:30", comment: "" }]),
+      { start: "10:00", end: "11:00", comment: "Vuxenkväll 18-årsgräns" },
+      { start: "11:00", end: "12:00", comment: "För personer med funktionsnedsättning" },
+      { start: "12:00", end: "13:00", comment: "Endast kvinnor" }]),
+    reception: calendar([{ start: "08:00", end: "12:30", comment: "" }]),
   };
   const pool = parseRegistered(venue, feeds, "", today, checkedAt);
   const [section] = pool.sections;
   assert.deepEqual(publicHoursFor(section, section.hours[0], today), [
     { start: 480, end: 540, note: "Motionssim" },
-    { start: 600, end: 630, note: "Vuxenkväll 18-årsgräns", restricted: true },
+    { start: 600, end: 660, note: "Vuxenkväll 18-årsgräns", restricted: true },
+    { start: 660, end: 720, note: "För personer med funktionsnedsättning", restricted: true },
+    { start: 720, end: 750, note: "Endast kvinnor", restricted: true },
   ]);
   assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-03"), []);
   assert.equal(publicHoursFor(section, section.hours[0], "2026-12-09"), null);
   feeds.pool.entries[2].date = "2026-12-06";
   assert.throws(() => parseRegistered(venue, feeds, "", today, checkedAt), /Unrecognized calendar entry/u);
+});
+
+test("numbered public swimming weeks cross New Year without repeating unpublished times", () => {
+  const venue = { id: "club", name: "Club", municipalityCode: "1480", operator: "Club",
+    url: "https://example.com/", format: "datedPublishedWeeks", groups: [{ label: "Motionssim", kind: "swim" }] };
+  const html = `<main><h2>Motionssim</h2><p>Följande tider</p><div>
+    <p><strong>v.53</strong><br>Måndag 06:30–13:00<br><strong>v.1</strong><br>Måndag 08:00–09:00, 11:00–14:00</p>
+    </div><h2>Vattengympa</h2><p>v.2<br>Måndag 16:00–18:00</p></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-30", "2026-12-30T10:00Z").sections;
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-28"), [{ start: 390, end: 780 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-04"), [{ start: 480, end: 540 }, { start: 660, end: 840 }]);
+  assert.equal(hoursFor(section, section.hours[0], "2027-01-11"), null);
+});
+
+test("outdoor season applies dated holiday hours and separate entry and pool cutoffs", () => {
+  const venue = { id: "outdoor", name: "Outdoor", municipalityCode: "1280", operator: "Club",
+    url: "https://example.com/", format: "datedSeasonWeeks",
+    groups: [{ label: "Bassänger", kind: "swim" }, { label: "Insläpp", kind: "entry" }] };
+  const html = `<main><p>Öppettider</p><p>15 juni – 16 augusti 2026:</p><ul>
+    <li>Måndag – Fredag 10.00–20.00</li><li>Lördag/Söndag 10.00–18.00</li>
+    <li>Midsommarafton kl. 10:00–14:00</li></ul><p>Priser</p><table></table>
+    <p>Entrén stänger 1 tim innan och bassängerna stänger 30 minuter.</p></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-06-19", "2026-06-19T10:00Z").sections;
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-06-19"), [{ start: 600, end: 810 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-06-19"), [{ start: 600, end: 780 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-06-20"), [{ start: 600, end: 1050 }]);
+  const [winter] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.equal(winter.closure.from, "2026-08-17");
 });
 
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {

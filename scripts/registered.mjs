@@ -583,10 +583,131 @@ function parseServiceGuide(calendars, venue, source, today) {
         if (/\bstäng[dt]\b/iu.test(note)) return [];
         const parsed = clockRanges(`${start}–${end}`);
         if (parsed?.length !== 1) throw new Error("Invalid hours for " + spec.label + " on " + row.date);
-        const restricted = /vuxen\s*kväll|vuxensim|ungdomsbad|åldersgräns|år\s*[-–]?\s*gräns|intygsbad|endast (?:bok|för förening)/iu.test(note);
+        const restricted = spec.restricted || /vuxen\s*kväll|vuxensim|ungdomsbad|åldersgräns|år\s*[-–]?\s*gräns|intygsbad|personer med funktionsneds|endast (?:kvinnor|bok|för förening)/iu.test(note);
         return [{ ...parsed[0], ...(note && { note }), ...(restricted && { restricted }) }];
       }) : [];
       addOverride(exceptions, group, row.date, windows);
+    }
+    return group;
+  });
+  const firstPool = venue.groups.find(group => group.kind === "swim");
+  const entry = calendars[firstPool?.calendar]?.entries[0]?.entries[0];
+  const period = entry?.deviatingPeriod;
+  const closure = entry?.visit.open === false && /^stängt för säsongen$/iu.test(period?.name ?? "") &&
+    period.start <= today && today <= period.end && venue.groups.filter(group => group.kind === "swim").length === 1
+    ? { from: period.start, to: period.end, text: period.name, url: source.url } : undefined;
+  return { hours, exceptions, closure };
+}
+
+function parsePublishedWeeks($, venue, source, today) {
+  const title = heading($, "^Motionssim$");
+  const rows = lines($, title.nextUntil("h1,h2,h3,h4", "p,div"));
+  const schedules = new Map();
+  let week;
+  for (const row of rows) {
+    const number = row.match(/^v(?:ecka|\.)\s*(\d{1,2})$/iu);
+    if (number) {
+      week = Number(number[1]);
+      if (week < 1 || week > 53 || schedules.has(week)) throw new Error("Invalid published week: " + row);
+      schedules.set(week, []);
+    } else if (week && weekdayStart.test(row)) {
+      schedules.get(week).push(row);
+    }
+  }
+  const monday = addDays(today, -(new Date(today).getUTCDay() + 6) % 7);
+  const group = makeGroup(venue.groups[0], emptyWeek(), source);
+  const exceptions = [];
+  for (let offset = -7; offset <= 28; offset += 7) {
+    const first = addDays(monday, offset);
+    const thursday = new Date(addDays(first, 3));
+    const number = Math.ceil((thursday - Date.UTC(thursday.getUTCFullYear(), 0, 1) + 86_400_000) / (7 * 86_400_000));
+    const published = schedules.get(number);
+    if (!published) continue;
+    if (!published.length || published.some(row => !clockRanges(row))) throw new Error("Invalid public swimming hours for week " + number);
+    parseWeek(published).forEach((value, day) => addOverride(exceptions, group, addDays(first, day), value ?? []));
+  }
+  if (!exceptions.some(entry => entry.to >= today)) throw new Error("No current published swimming weeks");
+  return { hours: [group], exceptions };
+}
+
+function parseSeasonWeeks($, venue, source, today) {
+  const header = $("p").filter((_, node) => /^Öppettider$/iu.test(normal($(node).text()))).first();
+  const rows = header.nextUntil("p:has(+ table)").filter("p:has(+ ul)").toArray();
+  const dates = rows.map(node => normal($(node).text()).match(
+    /^(\d{1,2} \p{L}+(?: \d{4})?)\s*[-–]\s*(\d{1,2} \p{L}+(?: \d{4})?)\s*:?$/u));
+  const year = Number(dates.find(date => date?.[0].match(/\b20\d{2}\b/u))?.[0].match(/\b20\d{2}\b/u)?.[0]);
+  if (!year || dates.some(date => !date)) throw new Error("Unrecognized seasonal swimming periods");
+  const blocks = rows.map((node, index) => {
+    const [, first, last] = dates[index];
+    const from = dateOf(first, today, year);
+    const to = dateOf(last, today, year);
+    const schedule = lines($, $(node).next("ul").children("li"));
+    const week = parseWeek(schedule.map(row => row.replace(/(?<=\p{L})\/(?=\p{L})/gu, " och ")));
+    if (!from || !to || from > to || week.some(day => day === null)) throw new Error("Incomplete seasonal swimming period");
+    const holidays = holidayDates(year);
+    const overrides = new Map(schedule.flatMap(row => {
+      const name = row.match(/^(.+?)\s+kl\./iu)?.[1].toLowerCase();
+      return name && holidays[name] ? [[holidays[name], clockRanges(row)]] : [];
+    }));
+    return { from, to, week, overrides };
+  });
+  if (blocks.some((block, index) => index > 0 && addDays(blocks[index - 1].to, 1) !== block.from)) {
+    throw new Error("Published seasonal periods must be consecutive");
+  }
+  const first = blocks[0].from;
+  const last = blocks.at(-1).to;
+  if (today < first || today > last) {
+    if (Number(today.slice(0, 4)) > year) throw new Error("No dates published for the new season");
+    const [from, to] = today < first ? [today, addDays(first, -1)] : [addDays(last, 1), year + "-12-31"];
+    return { closure: { from, to, text: "Stängt för säsongen", url: source.url } };
+  }
+  const cutoff = normal(header.parent().text()).match(/entrén stänger (\d+) tim\b.*?bassängerna stänger (\d+) minuter/iu);
+  if (!cutoff) throw new Error("Missing outdoor bath admission cutoff");
+  const hours = venue.groups.map(spec => makeGroup(spec, emptyWeek(), source));
+  const exceptions = [];
+  for (const { from, to, week, overrides } of blocks) {
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      const intervals = overrides.get(date) ?? week[(new Date(date).getUTCDay() + 6) % 7];
+      hours.forEach(group => {
+        const lead = group.kind === "entry" ? Number(cutoff[1]) * 60 : Number(cutoff[2]);
+        addOverride(exceptions, group, date, intervals.map(({ start, end }) => ({ start, end: end - lead })).filter(value => value.end > value.start));
+      });
+    }
+  }
+  return { hours, exceptions };
+}
+
+function parsePoolHoursByHeading($, venue, source, today) {
+  const title = pattern => $("h3").filter((_, node) => pattern.test(normal($(node).text()))).first();
+  const block = (section, label) => {
+    const group = section.nextUntil("h3", "h6").filter((_, node) => normal($(node).text()) === label).first();
+    return lines($, group.nextUntil("h3,h6", "p"));
+  };
+  const regular = title(/^Ordinarie öppettider$/iu);
+  const special = title(/^Avvikande öppettider/iu);
+  const admission = normal(regular.parent().text()).match(/sista insläpp[^.]+?(\d+) min(?:uter)? före simhallens stängning/iu);
+  if (!admission) throw new Error("Missing Kristinedal last admission");
+  const normalizeRange = row => row.replace(/(?<=:\s|[–-])\d{1,2}(?=\s*[–-]|$)/gu, hour => hour + ":00");
+  const year = Number(today.slice(0, 4));
+  const holidayCalendars = [year - 1, year, year + 1].map(holidayDates);
+  const exceptions = [];
+  const hours = venue.groups.map(spec => {
+    const cap = intervals => intervals.map(interval => ({ ...interval, end: interval.end - (spec.kind === "entry" ? Number(admission[1]) : 0) }))
+      .filter(interval => interval.end > interval.start);
+    const weekly = block(regular, spec.heading).map(row => normalizeRange(row.replace(/\btill\b/iu, "–")));
+    const week = parseWeek(weekly);
+    const group = makeGroup(spec, week.map(day => day && cap(day)), source);
+    for (const row of block(special, spec.heading)) {
+      const delimiter = row.indexOf(":");
+      if (delimiter < 0) continue;
+      const label = row.slice(0, delimiter).toLowerCase().replace(/^trettondedag jul$/u, "trettondagen");
+      const dates = holidayCalendars.map(calendar => calendar[label]).filter(Boolean)
+        .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(today)) - Math.abs(Date.parse(b) - Date.parse(today)));
+      const date = dates[0] ?? dateOf(label, today);
+      if (!date) continue;
+      const intervals = clockRanges(normalizeRange(row).slice(delimiter + 1));
+      if (intervals === null) throw new Error("Unrecognized special pool hours: " + row);
+      addOverride(exceptions, group, date, cap(intervals));
     }
     return group;
   });
@@ -726,6 +847,9 @@ const parsers = {
   datedList: parseDated,
   datedSitevision: parseSitevisionCalendar,
   datedServiceGuide: parseServiceGuide,
+  datedPublishedWeeks: parsePublishedWeeks,
+  datedSeasonWeeks: parseSeasonWeeks,
+  poolHoursByHeading: parsePoolHoursByHeading,
   facilityHoursList: parseFacilityHoursList,
   publicPoolTables: parsePublicPoolTables,
   poolHoursSentence: parsePoolHoursSentence,
