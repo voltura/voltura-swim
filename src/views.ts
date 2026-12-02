@@ -91,6 +91,8 @@ const operatorLogos = new Map([
     ["Vårgårda kommun", "vargarda-kommun.jpg", 1366, 576],
     ["Essunga kommun", "essunga-kommun.png", 414, 80],
     ["Bengtsfors kommun", "bengtsfors-kommun.png", 1550, 357],
+    ["Melleruds kommun", "melleruds-kommun.jpg", 154, 48],
+    ["Vita Sandars Camping AB", "vita-sandars-camping.png", 384, 166],
   ["Grästorps kommun", "grastorps-kommun.png", 285, 100],
     ["Mariestads kommun", "mariestads-kommun.webp", 200, 236],
     ["Markaryds kommun", "markaryds-kommun.svg", 651, 214.5],

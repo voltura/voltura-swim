@@ -3944,6 +3944,125 @@
     ]
   },
   {
+    "id": "radahallen",
+    "name": "Rådahallen",
+    "municipalityCode": "1461",
+    "operator": "Melleruds kommun",
+    "format": "radahallenWeek",
+    "url": "https://www.radahallen.se/",
+    "factsUrl": "https://www.radahallen.se/kontakta-oss/",
+    "exceptionsUrl": "https://www.radahallen.se/",
+    "directory": "https://mellerud.se/uppleva-och-gora/bad-och-simhall/",
+    "factsSelector": ".container[role=main]",
+    "address": "Bergsgatan 28",
+    "district": "Mellerud",
+    "location": [
+      58.70358,
+      12.46008
+    ],
+    "contact": {
+      "phone": "0530-183 00"
+    },
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Varmvattenbassäng",
+        "temperature": 35,
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnlandskap",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Öppettider och besöksregler",
+          "url": "https://www.radahallen.se/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://mellerud.se/uppleva-och-gora/bad-och-simhall/",
+        "images": [
+          {
+            "url": "/media/qy4bteyr/r%C3%A5dahallen1200x600.jpg",
+            "preview": "/media/qy4bteyr/r%C3%A5dahallen1200x600.jpg?width=600",
+            "caption": "Rådahallens simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vita-sandars-poolbad",
+    "name": "Vita Sandars poolbad",
+    "municipalityCode": "1461",
+    "operator": "Vita Sandars Camping AB",
+    "format": "datedVitaSandarsPool",
+    "environment": "outdoor",
+    "url": "https://vitasandarscamping.se/aktiviteter-pa-anlaggningen-och-i-dalsland/poolomrade/",
+    "hoursUrl": "https://vitasandarscamping.se/camping-med-pool/",
+    "directory": "https://mellerud.se/uppleva-och-gora/bad-och-simhall/",
+    "factsSelector": "main h1",
+    "address": "Vita Sannar Campingen 1",
+    "district": "Mellerud",
+    "location": [
+      58.689335,
+      12.517117
+    ],
+    "contact": {
+      "phone": "0530-122 60",
+      "email": "mail@vitasandarscamping.se"
+    },
+    "pools": [
+      {
+        "name": "Stora utomhusbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpool med rutschkanor",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Säsongsöppet. Poolentré säljs separat; se anläggningens webbplats för datum och tider."
+      ],
+      "links": [
+        {
+          "title": "Köp poolentré",
+          "url": "https://upplevelse.gotobooking.io/sv/adventure/775-pool-entry---vita-sandars-camping"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vitasandarscamping.se/aktiviteter-pa-anlaggningen-och-i-dalsland/poolomrade/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2020/03/MG_1057.jpg",
+            "preview": "/wp-content/uploads/2020/03/MG_1057-768x467.jpg",
+            "caption": "Poolområdet på Vita Sandars Camping"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "oasen-sim-och-ishall",
     "name": "Oasen sim- och ishall",
     "municipalityCode": "1482",
