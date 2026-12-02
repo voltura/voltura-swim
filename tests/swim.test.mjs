@@ -291,6 +291,24 @@ test("a missing Stockholm status feed keeps only its closures and prefers fresh 
   assert.deepEqual(hoursFor(section, publicSwim, "2026-07-10"), []);
 });
 
+test("Stockholm status recognizes date-prefixed closures without extending partial closures to the whole venue", () => {
+  const now = new Date("2026-12-02T10:00:00Z");
+  const cases = [
+    ["9 december–11 december: Simhallen är stängd för tävling.", "2026-12-09", "2026-12-11"],
+    ["Den 9 december är simhallen stängd för tävling.", "2026-12-09", "2026-12-09"],
+    ["Lördag 12 december håller simhallen stängt för tävling.", "2026-12-12", "2026-12-12"],
+    ["Den 9 december är en del av simhallen stängd för tävling."],
+  ];
+  for (const [notice, from, to] of cases) {
+    const venue = openTestVenue(now);
+    const [section] = venue.sections;
+    const entries = indoorNotices(new Map([["aby", [notice]]]), venue, 2026);
+    applyIndoorStatus(section, entries, now.toISOString());
+    assert.deepEqual(section.exceptions, from ? [{ from, to, intervals: [] }] : [], notice);
+    assert.equal(section.notices.length, 1, notice);
+  }
+});
+
 test("official contact details strip email obfuscation and exclude booking links", () => {
   const $ = load(`<main><a href="mailto:booking@stockholm.se">Boka</a><dl><dt>Telefon</dt><dd><a href="tel:0850840250">Telefon 08-508 40 250</a></dd>
     <dt>E-post</dt><dd><a href="mailto:eriksdalsbadet@%E2%80%8Bstockholm.se">E-post</a></dd></dl>

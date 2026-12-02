@@ -506,9 +506,15 @@ export function parseIndoorStatus(html) {
   return records;
 }
 
+const indoorStatusMonths = [...new Set(months.flatMap(month => [month, month.slice(0, 3)]))].join("|");
+const indoorStatusDate = "(?:20\\d{2}-\\d{2}-\\d{2}|(?:\\d{1,2}\\s*[-–—]\\s*)?\\d{1,2} (?:" + indoorStatusMonths + ")\\b\\.?(?: 20\\d{2})?)";
+const indoorStatusDatePrefix = new RegExp("^(?:(?:" + days.join("|") + ") )?(?:den )?" + indoorStatusDate
+  + "(?:\\s*[-–—]\\s*" + indoorStatusDate + ")?\\s*[-–—:]?\\s*", "iu");
+
 function wholeIndoorClosure(text) {
-  const message = text.replace(/^(?:20\d{2}-\d{2}-\d{2}|(?:\p{L}+ )?\d{1,2} \p{L}+(?: 20\d{2})?)\s*[-–—:]?\s*/iu, "");
-  return message.match(/^(?:hela )?(?:simhallen|anläggningen|badet) (?:är |har )?stäng[td]\b([^.!?]*)/iu)?.[1];
+  const afterDate = text.replace(indoorStatusDatePrefix, "");
+  const message = afterDate === text ? text : afterDate.replace(/^(?:är|har|håller) /iu, "");
+  return message.match(/^(?:hela )?(?:simhallen|anläggningen|badet) (?:är |har |håller )?stäng[td]\b([^.!?]*)/iu)?.[1];
 }
 
 export function applyIndoorStatus(section, entries, checkedAt, prior) {
