@@ -5969,6 +5969,216 @@
     ]
   },
   {
+    "id": "odenbadet",
+    "name": "Odenbadet",
+    "operator": "Falköpings kommun",
+    "municipalityCode": "1499",
+    "format": "odenbadet",
+    "url": "https://www.falkoping.se/odenbadet",
+    "hoursUrl": "https://www.falkoping.se/odenbadet/oppettider-och-priser-pa-odenbadet",
+    "factsUrl": "https://www.falkoping.se/odenbadet/kontakta-odenbadet",
+    "directory": "https://www.falkoping.se/uppleva--gora/idrott-motion-och-bad/bad",
+    "address": "Götavägen 30",
+    "district": "Falköping",
+    "location": [
+      58.16565,
+      13.56401
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6
+      },
+      {
+        "name": "Virvelbassäng med rutschkana",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Under skolbad får allmänheten bada i motionsbassängen i mån av plats."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.falkoping.se/odenbadet/oppettider-och-priser-pa-odenbadet"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/18.7a5b34f719a3573d2b82324/1763471686614/Herobild%20odenbadet.webp",
+            "caption": "Familjebad på Odenbadet"
+          }
+        ]
+      },
+      {
+        "url": "https://www.falkoping.se/odenbadet/traning-och-motionssim",
+        "images": [
+          {
+            "url": "/images/18.41b4e09b199811459ae1be79/1761818795773/Motionssim.webp",
+            "caption": "Motionssim på Odenbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "odenbadet-utebad",
+    "facilityId": "odenbadet",
+    "name": "Odenbadets utebad",
+    "operator": "Falköpings kommun",
+    "municipalityCode": "1499",
+    "format": "datedFalkopingOutdoors",
+    "environment": "outdoor",
+    "url": "https://www.falkoping.se/odenbadet/utebad-pa-odenbadet",
+    "address": "Götavägen 30",
+    "district": "Falköping",
+    "location": [
+      58.16565,
+      13.56401
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.falkoping.se/odenbadet/utebad-pa-odenbadet"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/18.538abe0919e0227e509149/1778241976904/Utebad%20p%C3%A5%20Odenbadet.webp",
+            "caption": "Utomhusbassängerna på Odenbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flobybadet",
+    "name": "Flobybadet",
+    "operator": "Falköpings kommun",
+    "municipalityCode": "1499",
+    "format": "datedFalkopingOutdoors",
+    "environment": "outdoor",
+    "url": "https://www.falkoping.se/odenbadet/flobybadet",
+    "directory": "https://www.falkoping.se/uppleva--gora/idrott-motion-och-bad/bad",
+    "address": "Kungsgatan",
+    "district": "Floby",
+    "location": [
+      58.131601,
+      13.333808
+    ],
+    "pools": [
+      {
+        "name": "Utomhusbassäng med plaskdel",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.falkoping.se/odenbadet/flobybadet"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/18.538abe0919e0227e509ef/1778225350319/Flobybadet.webp",
+            "caption": "Utomhusbassängen på Flobybadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stenstorpsbadet",
+    "name": "Stenstorpsbadet",
+    "operator": "Falköpings kommun",
+    "municipalityCode": "1499",
+    "format": "datedFalkopingOutdoors",
+    "environment": "outdoor",
+    "url": "https://www.falkoping.se/odenbadet/stenstorpsbadet",
+    "directory": "https://www.falkoping.se/uppleva--gora/idrott-motion-och-bad/bad",
+    "address": "Vegagatan 13",
+    "district": "Stenstorp",
+    "location": [
+      58.272957,
+      13.706462
+    ],
+    "pools": [
+      {
+        "name": "Utomhusbassänger",
+        "kind": "leisure",
+        "quantity": 2
+      },
+      {
+        "name": "Babypool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.falkoping.se/odenbadet/stenstorpsbadet"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/18.538abe0919e0227e509db/1778219230334/Stenstorpsbadet%20.webp",
+            "caption": "Utomhusbassängen på Stenstorpsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "municipalityCode": "1480",
     "operator": "Kristinedals Träningscenter",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",

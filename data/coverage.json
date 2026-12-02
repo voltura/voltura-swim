@@ -331,6 +331,17 @@
     ]
   },
   {
+    "municipalityCode": "1499",
+    "status": "in review",
+    "sources": [
+      "https://www.falkoping.se/uppleva--gora/idrott-motion-och-bad/bad",
+      "https://www.falkoping.se/odenbadet/oppettider-och-priser-pa-odenbadet",
+      "https://www.falkoping.se/odenbadet/utebad-pa-odenbadet",
+      "https://www.falkoping.se/odenbadet/flobybadet",
+      "https://www.falkoping.se/odenbadet/stenstorpsbadet"
+    ]
+  },
+  {
     "municipalityCode": "1260",
     "status": "in review",
     "sources": [
