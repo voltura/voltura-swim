@@ -1877,5 +1877,15 @@
       "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
       "https://vara.se/varabadhus/oppettiderochpriser.1168.html"
     ]
+  },
+  {
+    "municipalityCode": "2463",
+    "status": "in review",
+    "sources": [
+      "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/simhall/",
+      "https://www.asele.se/nyheter/badhuset-uppdatering/",
+      "https://www.asele.se/nyheter/simhallen-ar-fortsatt-stangd/",
+      "https://aseleturism.se/produkter/ata/fredrika-camping/"
+    ]
   }
 ]
