@@ -72,6 +72,7 @@ const operatorLogos = new Map([
     ["Skrea Camping", "skrea-camping.png", 1000, 895],
     ["Göteborgs Stad", "goteborgs-stad.svg", 211, 70],
     ["Hultsfreds kommun", "hultsfreds-kommun.png", 178, 43],
+    ["Vaggeryds kommun", "vaggeryds-kommun.webp", 410, 102],
     ["Gnosjö kommun", "gnosjo-kommun.svg", 190, 50],
     ["Ljungby kommun", "ljungby-kommun.svg", 383.06, 141.48],
     ["Värnamo kommun", "varnamo-kommun.png", 151, 55],

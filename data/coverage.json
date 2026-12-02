@@ -400,6 +400,18 @@
     ]
   },
   {
+    "municipalityCode": "0665",
+    "status": "in review",
+    "sources": [
+      "https://www.vaggeryd.se/uppleva-och-gora/upplev-vaggeryds--kommun/simhallar-i-vaggeryds-kommun.html",
+      "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd.html",
+      "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-skillingaryd.html",
+      "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd/simskola-babysim-vattengympa.html",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-vaggeryds-kommun/rolstorpasjon.html",
+      "https://www.hooksherrgard.se/spa/dagspa/"
+    ]
+  },
+  {
     "municipalityCode": "0682",
     "status": "in review",
     "sources": [

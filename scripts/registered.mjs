@@ -2691,6 +2691,48 @@ function parseValhalla($, _venue, source, today) {
   return { hours: [group], exceptions };
 }
 
+function parseVaggerydWeek($, _venue, source, today) {
+  const table = $("main caption").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first().parent("table");
+  const rule = lines($, $("main p")).find(line => /får du vara kvar i bassängen i \d+ minuter/iu.test(line));
+  const afterEntry = Number(rule?.match(/bassängen i (\d+) minuter/iu)?.[1]);
+  if (!table.length || !Number.isInteger(afterEntry)) throw new Error("Missing Vaggeryd swim timetable or checkout rule");
+
+  const entryWeek = Array.from({ length: 7 }, () => []);
+  const seasonal = [];
+  let weekday = -1;
+  for (const [label, text] of tableRows($, table).slice(1)) {
+    const newDay = weekdays.indexOf(label.toLowerCase());
+    if (newDay >= 0) weekday = newDay;
+    if (!text?.trim()) continue;
+    const intervals = clockRanges(text);
+    if (weekday < 0 || !intervals) throw new Error("Unrecognized Vaggeryd opening hours: " + label + " " + text);
+    const weeks = [...label.matchAll(/\bvecka\s+(\d{1,2})\s*[-–]\s*(\d{1,2})/giu)].map(([, from, to]) => [Number(from), Number(to)]);
+    if (/\bvecka\b/iu.test(label) && !weeks.length) throw new Error("Unrecognized Vaggeryd seasonal weeks: " + label);
+    if (weeks.length) seasonal.push({ weekday, weeks, intervals });
+    else entryWeek[weekday].push(...intervals);
+  }
+  if (!entryWeek.some(day => day.length)) throw new Error("No public swim sessions found for Vaggeryd");
+  const swimming = intervals => combineSwimWindows(intervals).map(window => ({ ...window, end: Math.min(1440, window.end + afterEntry) }));
+  const swim = makeGroup({ label: "Simhall", kind: "swim" }, entryWeek.map(swimming), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek.map(combineSwimWindows), source);
+  const exceptions = [];
+  const year = Number(today.slice(0, 4));
+  for (const { weekday, weeks, intervals } of seasonal) {
+    for (const candidate of [year, year + 1]) {
+      for (const [from, to] of weeks) {
+        if (from < 1 || to > 53 || from > to) throw new Error("Invalid Vaggeryd seasonal weeks");
+        for (let week = from; week <= to; week++) {
+          const date = addDays(isoWeekStart(candidate, week), weekday);
+          const admissions = [...entry.week[weekday], ...intervals];
+          addOverride(exceptions, entry, date, combineSwimWindows(admissions));
+          addOverride(exceptions, swim, date, swimming(admissions));
+        }
+      }
+    }
+  }
+  return { hours: [swim, entry], exceptions };
+}
+
 function parseGullmarsborgHours($, venue, source, today) {
   const definitions = [
     { match: /^Kassa(?:\/entré)?$/iu, label: "Kassa", kind: "entry" },
@@ -7183,6 +7225,7 @@ const parsers = {
   parkbadetTables: parseParkbadetTables,
   pepparrotsbadetLists: parsePepparrotsbadetLists,
   poolScheduleTable: parsePoolScheduleTable,
+  vaggerydWeek: parseVaggerydWeek,
   gullmarsborgHours: parseGullmarsborgHours,
   lundbyMjolbyTables: parseLundbyMjolbyTables,
   weekdayAdmission: parseWeekdayAdmission,

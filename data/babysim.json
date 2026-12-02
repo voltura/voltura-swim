@@ -51,6 +51,14 @@
     "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/simskola-och-babysim",
     "evidence": "Babysim och minisim från 3 månader till 4 år"
   },
+  "vaggeryds-simhall": {
+    "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd/simskola-babysim-vattengympa.html",
+    "evidence": "Babysim är en ledarledd grupp.{0,300}\\(Vaggeryd och Skillingaryd\\)"
+  },
+  "skillingaryds-simhall": {
+    "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd/simskola-babysim-vattengympa.html",
+    "evidence": "Babysim är en ledarledd grupp.{0,300}\\(Vaggeryd och Skillingaryd\\)"
+  },
   "lundbybadet": {
     "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20251113142156558",
     "evidence": "babysim"

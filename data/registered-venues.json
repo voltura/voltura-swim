@@ -7857,6 +7857,63 @@
     ]
   },
   {
+    "id": "vaggeryds-simhall",
+    "name": "Vaggeryds simhall",
+    "municipalityCode": "0665",
+    "operator": "Vaggeryds kommun",
+    "directory": "https://www.vaggeryd.se/uppleva-och-gora/upplev-vaggeryds--kommun/simhallar-i-vaggeryds-kommun.html",
+    "format": "vaggerydWeek",
+    "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd.html",
+    "address": "Sveavägen 2",
+    "district": "Vaggeryd",
+    "location": [57.4992066, 14.1406234],
+    "contact": { "phone": "0393-67 86 92", "email": "sporthall.vgd@vaggeryd.se" },
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 4 },
+      { "name": "Lilla bassängen", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "links": [
+        { "title": "Simskola, babysim och vattengympa", "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd/simskola-babysim-vattengympa.html" }
+      ]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://www.vaggeryd.se/images/200.4d28c54619a0f43f56942/1762978674480/pojke%20simmar%20820x320.jpg",
+        "preview": "https://www.vaggeryd.se/images/200.4d28c54619a0f43f56942/1762978674480/x320p/pojke%20simmar%20820x320.jpg",
+        "caption": "Illustrationsbild: Simning"
+      }]
+    }]
+  },
+  {
+    "id": "skillingaryds-simhall",
+    "name": "Skillingaryds simhall",
+    "municipalityCode": "0665",
+    "operator": "Vaggeryds kommun",
+    "directory": "https://www.vaggeryd.se/uppleva-och-gora/upplev-vaggeryds--kommun/simhallar-i-vaggeryds-kommun.html",
+    "format": "vaggerydWeek",
+    "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-skillingaryd.html",
+    "address": "Skolgatan 34",
+    "district": "Skillingaryd",
+    "location": [57.4339714, 14.0898451],
+    "contact": { "phone": "0370-67 82 12", "email": "sporthall.sryd@vaggeryd.se" },
+    "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 16.7 }],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "links": [
+        { "title": "Simskola, babysim och vattengympa", "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd/simskola-babysim-vattengympa.html" }
+      ]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://www.vaggeryd.se/images/200.4d28c54619a0f43f56928/1762978560480/kvinna%20simmar%20820x320.jpg",
+        "preview": "https://www.vaggeryd.se/images/200.4d28c54619a0f43f56928/1762978560480/x320p/kvinna%20simmar%20820x320.jpg",
+        "caption": "Illustrationsbild: Simning"
+      }]
+    }]
+  },
+  {
     "id": "bjursasbadet",
     "name": "Bjursåsbadet",
     "municipalityCode": "2080",
