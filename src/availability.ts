@@ -59,11 +59,29 @@ export function holidayDates(year: number): Record<string, string> {
   };
 }
 
+// Older catalogues stored closed holidays as bare names.
+export function normalizeHolidayRules(rules: readonly unknown[]): HolidayRule[] {
+  if (!Array.isArray(rules)) return [];
+  return rules.flatMap((rule): HolidayRule[] => {
+    if (typeof rule === "string") {
+      return rule.trim() ? [{ name: rule.trim(), kind: "closed" }] : [];
+    }
+    if (!rule || typeof rule !== "object" || !("name" in rule) || typeof rule.name !== "string" ||
+      !rule.name.trim() || !("kind" in rule)) return [];
+    const name = rule.name.trim();
+    if (rule.kind === "closed" || rule.kind === "regular") return [{ name, kind: rule.kind }];
+    if (rule.kind === "cap" && "end" in rule && typeof rule.end === "number" && Number.isFinite(rule.end)) {
+      return [{ name, kind: "cap", end: rule.end }];
+    }
+    return [];
+  });
+}
+
 export function upcomingHolidays(rules: HolidayRule[], date: string) {
   const year = Number(date.slice(0, 4));
   return [year, year + 1].flatMap(value => {
     const dates = holidayDates(value);
-    return rules.map(rule => ({ ...rule, date: dates[rule.name.toLowerCase()] }))
+    return normalizeHolidayRules(rules).map(rule => ({ ...rule, date: dates[rule.name.toLowerCase()] }))
       .filter(rule => rule.date && rule.date >= date);
   }).sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -88,7 +106,7 @@ export function hoursFor(section: Section, hours: Hours, date: string): Interval
   const inPeriod = (!hours.validFrom || hours.validFrom <= date) && (!hours.validTo || date <= hours.validTo);
   const regular = exact ?? (inPeriod ? hours.week[weekday(date)] : null);
   const dates = holidayDates(Number(date.slice(0, 4)));
-  const rules = section.holidays.filter(rule => dates[rule.name.toLowerCase()] === date);
+  const rules = normalizeHolidayRules(section.holidays).filter(rule => dates[rule.name.toLowerCase()] === date);
   if (!exact && rules.some(rule => rule.kind === "closed")) return [];
   const earliestCap = Math.min(...rules.filter(rule => !exact && rule.kind === "cap").map(rule => rule.end ?? 1440),
     ...published.flatMap(override => override.cap ?? []));

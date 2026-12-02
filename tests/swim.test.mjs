@@ -16,7 +16,7 @@ registerHooks({
   },
 });
 
-const { availability, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, visitDisruption } = await import("../src/availability.ts");
+const { availability, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, upcomingHolidays, visitDisruption } = await import("../src/availability.ts");
 const { counties, municipalities } = await import("../src/geography.ts");
 const { findFacilities, initialFilters, directions } = await import("../src/directory.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
@@ -720,4 +720,13 @@ test("Medley classes use Stockholm time across the clock change and reject wrong
   assert.deepEqual(medleyClassSessions(body, "1", date), [{ name: "Vattengympa", start: 110, end: 200 }]);
   assert.throws(() => medleyClassSessions(body, "2", date), /Unexpected Medley timetable facility/u);
   assert.throws(() => medleyClassSessions(body, "1", "2026-03-30"), /Unrecognized class title or Stockholm time/u);
+});
+
+test("older catalogues keep named holiday closures without breaking availability", () => {
+  const { sections: [section] } = openTestVenue(new Date("2026-12-24T12:00:00Z"));
+  section.holidays = ["julafton", null, { kind: "closed" }, { name: "juldagen", kind: "cap", end: 720 }];
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-25"), [{ start: 360, end: 720 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-26"), [{ start: 360, end: 1020 }]);
+  assert.equal(upcomingHolidays(section.holidays, "2026-12-24")[0].date, "2026-12-24");
 });
