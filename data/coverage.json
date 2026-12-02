@@ -957,6 +957,18 @@
     ]
   },
   {
+    "municipalityCode": "1765",
+    "status": "in review",
+    "sources": [
+      "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter.8550.html",
+      "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/oppettider.8551.html",
+      "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/bassangomradet.8640.html",
+      "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/idrottmotionochfriluftsliv/kommunalabadplatser.4020.html",
+      "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
+      "https://www.visitvarmland.com/arjang/en/boende/camping/tocksfors-camping/"
+    ]
+  },
+  {
     "municipalityCode": "2080",
     "status": "in review",
     "sources": [

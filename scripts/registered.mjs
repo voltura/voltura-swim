@@ -7732,6 +7732,27 @@ function parsePoolHoursByHeading($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseArjang($, _venue, source) {
+  const week = emptyWeek();
+  let day = -1;
+  for (const row of lines($, $("main"))) {
+    const weekday = weekdays.indexOf(row.toLowerCase());
+    if (weekday >= 0) {
+      day = weekday;
+      week[day] = [];
+      continue;
+    }
+    if (day < 0 || !/allmänhetens bad|motionssim|funktionsvarierad|rehabträning|pensionär/iu.test(row)) continue;
+    const ranges = /^\d/u.test(row) && clockRanges(row);
+    if (!ranges?.length) continue;
+    const note = row.match(/motionssim från \d+ år|funktionsvarierad, rehabträning, pensionär/iu)?.[0];
+    week[day].push(...ranges.map(interval => note ? { ...interval, restricted: true, note } : interval));
+  }
+  if (week.slice(0, 6).some(value => value === null)) throw new Error("Incomplete Årjäng swimming schedule");
+  week[6] ??= [];
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
+}
+
 function parseHorbyIndoor($, _venue, source) {
   const table = $("main table").filter((_, node) => /Öppettider Allmänt Bad/iu.test($(node).text())).first();
   const ordinaryWeek = emptyWeek();
@@ -10646,6 +10667,7 @@ function parseRonnebyTable($, venue, source) {
 }
 
 const parsers = {
+  arjangWeek: parseArjang,
   datedHoljebadet: parseHoljebadet,
   datedVictoriabadet: parseVictoriabadet,
   datedHalleviksbadet: parseHalleviksbadet,

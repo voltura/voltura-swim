@@ -11445,6 +11445,46 @@
     }
   },
   {
+    "id": "arjangs-bad-och-friskvardscenter",
+    "name": "Årjängs bad- och friskvårdscenter",
+    "municipalityCode": "1765",
+    "operator": "Årjängs kommun",
+    "format": "arjangWeek",
+    "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter.8550.html",
+    "hoursUrl": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/oppettider.8551.html",
+    "factsUrl": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/oppettider.8551.html",
+    "address": "Kvarnåsgatan 10",
+    "district": "Årjäng",
+    "location": [59.394353, 12.132952],
+    "contact": { "phone": "0573-142 80", "email": "arjangsbadofriskvardscenter@arjang.se" },
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "temperature": [28, 28] },
+      { "name": "Leklandet", "kind": "leisure", "temperature": [34, 34] },
+      { "name": "Multibassängen", "kind": "teaching", "length": 10, "temperature": [33, 33] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/bassangomradet.8640.html",
+        "images": [{
+          "url": "/images/18.180fb71e19ed4285b0118cff/1784278616608/Stora%20bass%C3%A4ngen.jpg",
+          "preview": "/images/18.180fb71e19ed4285b0118cff/1784278616608/x480p/Stora%20bass%C3%A4ngen.jpg",
+          "caption": "Stora bassängen i Årjängs simhall"
+        }]
+      },
+      {
+        "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter.8550.html",
+        "images": [{
+          "url": "/images/18.180fb71e19ed4285b0118cd7/1784277782945/%C3%85rj%C3%A4ngs%20simhall%20nybyggd%20februari%202024,.jpg",
+          "caption": "Årjängs bad- och friskvårdscenter utifrån"
+        }]
+      }
+    ],
+    "visit": {
+      "links": [{ "title": "Badentré", "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/priser.8554.html" }]
+    }
+  },
+  {
     "id": "furuviks-aventyrspool",
     "name": "Furuviks Äventyrspool",
     "municipalityCode": "2180",
