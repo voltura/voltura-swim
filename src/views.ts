@@ -1,9 +1,11 @@
 import { availability, fresh, hoursFor, localClock, minutesUntilLocalTime, publicHoursFor, time, upcomingHolidays, visitDisruption, zone } from "./availability";
+import medleyLogo from "./assets/operators/medley.svg";
+import stockholmLogo from "./assets/operators/stockholms-stad.svg";
 import type { DirectoryResult } from "./directory";
 import { areaPath, base, escape as e, facilityPath, href } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
-import { amenityKeys, facilityAmenity, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
+import { amenityKeys, facilityAmenity, stockholmOperator, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
 import { formatDistance, formatLengths, type DistanceUnits } from "./preferences";
 import { localizedSource, sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
@@ -13,8 +15,14 @@ export type ViewContext = { t: Translate; locale: Language; now: Date; online: b
 export type DetailTab = "hours" | "pools" | "photos" | "classes";
 export type Photo = NonNullable<Section["photos"]>[number];
 
-export function operatorName(operator: string, t: Translate) {
-  return operator === "Stockholms stad" ? t("citySource") : operator;
+const operatorLogos = new Map([
+  [stockholmOperator, { src: stockholmLogo, kind: "stockholm", width: 141, height: 48 }],
+  ["Medley", { src: medleyLogo, kind: "medley", width: 215, height: 25 }],
+]);
+
+export function operatorLogo(operator: string) {
+  const logo = operatorLogos.get(operator);
+  return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : e(operator);
 }
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
@@ -94,7 +102,7 @@ export function facilityThumbnails(facilities: Facility[]) {
     const candidates = (section.photos ?? []).filter(photo => owners.get(photoIdentity(photo))?.size === 1
       && !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
     const photo = candidates.find(photo => /simbassäng|simhall|inomhuspool|utomhusbad|utomhuspool|fasad|entré|anläggning|byggnad/iu.test(photo.caption))
-      ?? candidates.find(photo => !photo.caption || facility.operator === "Stockholms stad");
+      ?? candidates.find(photo => !photo.caption || facility.operator === stockholmOperator);
     if (photo) bySection.set(section.id, photo);
   }
   return bySection;
@@ -124,12 +132,12 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="compact-facts">${cardStatus.badge}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
+      ${operatorLogo(facility.operator)}
     </div>
   </article>`;
   const facilities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
   const orderedAmenities = [...facilities.filter(key => selectedAmenities.has(key)), ...facilities.filter(key => !selectedAmenities.has(key))];
   const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(t(key))}</span>`;
-  const venueArea = [found.district, operatorName(facility.operator, t)].filter(Boolean).join(" · ");
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
   const preview = photo?.preview && photo.preview !== photo.url && !previewsToSkip.has(photo.preview) ? photo.preview : undefined;
@@ -142,7 +150,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-info"><div class="identity">
       ${title}
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
-      ${venueArea ? `<p>${icon("district", 17)}${e(venueArea)}</p>` : ""}
+      <p class="card-operator">${icon("district", 17)}${found.district ? `<span>${e(found.district)}</span>` : ""}${operatorLogo(facility.operator)}</p>
     </div>
     <div class="tags card-features"${expanded ? " data-expanded" : ""}>
       ${lengths.map(length => `<span class="feature length" data-pill>${icon("length", 17)}${e(formatLengths([length], locale, units))}</span>`).join("")}
@@ -298,7 +306,7 @@ function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>
   const published = schedule && schedule.date === date && online && fresh(schedule.source, now);
   const sessions = schedule?.sessions.filter(session => session.end > minute) ?? [];
   const bookingLink = links.find(link => /aktivitetsbokningen\.stockholm\.se|\/(?:boka-pass)\//iu.test(link.url));
-  const official = schedule?.source.url ?? (bookingLink && facility.operator === "Stockholms stad"
+  const official = schedule?.source.url ?? (bookingLink && facility.operator === stockholmOperator
     ? "https://etjanster.stockholm.se/Aktivitetsbokningen/exercise" : bookingLink?.url);
   const otherLinks = links.filter(link => link.url !== official && link !== bookingLink);
   return `<section class="panel classes-panel"><h2>${icon("classes")} ${e(t("todayClasses"))}</h2>
@@ -326,7 +334,7 @@ function photosView(facility: Facility, ctx: ViewContext) {
       <img src="${href(photo.url)}" loading="lazy" decoding="async" alt="${e(copy.text)}" referrerpolicy="no-referrer">
       <span class="photo-error" hidden>${icon("photo")}${e(t("photoError"))}</span></button>
       <figcaption>${photo.caption ? sourceSpan(photo.caption, locale) : ""}
-        <a href="${href(photo.source)}" target="_blank" rel="noopener">${e(t("photoBy"))} · ${e(photo.publisher ?? t("citySource"))}</a></figcaption></figure>`; }).join("")}
+        <a href="${href(photo.source)}" target="_blank" rel="noopener">${e(t("photoBy"))} · ${e(photo.publisher ?? facility.operator)}</a></figcaption></figure>`; }).join("")}
     </div></section>`;
 }
 
@@ -394,7 +402,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
     <div class="detail-identity"><h1>${e(facility.name)}</h1>
       ${main.address ? `<p>${icon("map", 17)} ${e(main.address)}</p>` : ""}
-      ${main.district ? `<p>${icon("district", 17)} ${e([...new Set([main.district, facility.municipality, operatorName(facility.operator, t)])].join(" · "))}</p>` : ""}
+      <p class="detail-operator">${icon("district", 17)} <span>${e([...new Set([main.district, facility.municipality].filter(Boolean))].join(" · "))}</span>${operatorLogo(facility.operator)}</p>
     </div>
     <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, { upcoming: facility.upcoming }).markup}</div>
       <div class="detail-links"><a class="button subtle" href="${href(main.website ?? main.sources.hours.url)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
@@ -407,9 +415,9 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
     <nav class="tabs detail-tabs${tabs.length === 4 ? " four-tabs" : ""}" aria-label="${e(t("section"))}">${tabs.map(value =>
       `<button data-tab="${value}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : ""}${e(t(value))}</button>`).join("")}</nav>
     ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx)).join("")}${notices.other}
-      ${facility.operator === "Stockholms stad" && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
-        ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText"))}</p>
-        <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice"))}</a></aside>` : ""}`
+      ${facility.operator === stockholmOperator && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
+        ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText", { operator: stockholmOperator }))}</p>
+        <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice", { operator: stockholmOperator }))}</a></aside>` : ""}`
       : tab === "pools" ? shown.map(section => poolDetails(section, ctx)).join("") + amenitiesDetails(facility, ctx) + gymDetails(facility, ctx)
       : tab === "classes" ? classesDetails(facility, booking, ctx) : photosView(facility, ctx)}
     ${visitInformation(shown, ctx)}${contactInformation(shown, t)}${sources(facility, ctx)}

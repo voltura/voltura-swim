@@ -1,3 +1,5 @@
+export const stockholmOperator = "Stockholms stad";
+
 export type Source = { url: string; checkedAt: string };
 export type Interval = {
   start: number;

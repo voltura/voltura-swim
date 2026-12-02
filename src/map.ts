@@ -2,6 +2,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { DirectoryResult } from "./directory";
 import type { Section } from "./model";
+import { operatorLogo } from "./views";
 
 export type SwimMap = ReturnType<typeof createMap>;
 
@@ -20,10 +21,10 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
   let markerSignature = "";
   return {
     update(results: DirectoryResult[], link: (id: string, area?: string) => string, directions: string,
-      describe: (result: DirectoryResult, section: Section) => { kind: string; label: string; hours: string; operator: string }) {
+      describe: (result: DirectoryResult, section: Section) => { kind: string; label: string; hours: string }) {
       const items = results.flatMap(result => result.sections.map(section => ({ result, section, status: describe(result, section) })));
       const signature = JSON.stringify([directions, items.map(({ result, section, status }) =>
-        [section.id, section.location, status, link(result.facility.id, section.id)])]);
+        [section.id, section.location, status, result.facility.operator, link(result.facility.id, section.id)])]);
       if (signature === markerSignature) return;
       markerSignature = signature;
       markers.clearLayers();
@@ -40,7 +41,7 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
           detail.textContent = section.name;
           const operator = document.createElement("span");
           operator.className = "popup-operator";
-          operator.textContent = status.operator;
+          operator.innerHTML = operatorLogo(facility.operator);
           popup.append(detail, operator);
           const statusLine = document.createElement("p");
           statusLine.textContent = status.label;

@@ -5,13 +5,13 @@ import { directions, findFacilities, initialFilters, type Point, type Sort } fro
 import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
-import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
+import { amenityKeys, stockholmOperator, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
 import { localizedSource, refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { watchForAppUpdates } from "./updates";
-import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, operatorName, statusText, type DetailTab, type Photo } from "./views";
+import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits };
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -147,7 +147,7 @@ function filtersForm() {
       </select></label>
       <label>${tHtml("length")}<select name="length">${lengthOptions()}</select></label>
       <label>${tHtml("temperature")}<select name="temperature">${ordinalOptions([[0, t("any")], ...[27, 28, 29, 30, 32].map(value => [value, `≥ ${value} °C`] as [number, string])], filters.temperature)}</select></label>
-      <label>${tHtml("operator")}<select name="operator">${ordinalOptions([["", t("allOperators")], ["Stockholms stad", t("citySource")], ["Medley", "Medley"]], filters.operator)}</select></label>
+      <label>${tHtml("operator")}<select name="operator">${ordinalOptions([["", t("allOperators")], [stockholmOperator, stockholmOperator], ["Medley", "Medley"]], filters.operator)}</select></label>
     </div>
     <fieldset><legend>${tHtml("amenity")}</legend><div class="amenity-choices">
     ${amenityKeys.map(key => `<label class="choice"><input name="amenities" type="checkbox" value="${key}" ${filters.amenities.has(key) ? "checked" : ""}>${icon(key, 17)}${tHtml(key)}</label>`).join("")}</div></fieldset>
@@ -302,7 +302,7 @@ function renderChips() {
     environment: filters.environment ? t(filters.environment) : "",
     length: filters.length ? formatLengths([filters.length], locale, settings.units) : "",
     temperature: filters.temperature ? `≥ ${filters.temperature} °C` : "",
-    operator: filters.operator ? filters.operator === "Medley" ? "Medley" : t("citySource") : "",
+    operator: filters.operator,
     plan: filters.plan ? `${formattedDate(filters.plan.date, locale, { day: "numeric", month: "short" })} · ${time(filters.plan.minute)}` : "",
     exclude: filters.exclude ? t("alternative") : "",
     ...Object.fromEntries([...filters.amenities].map(key => [key, t(key)])),
@@ -428,7 +428,6 @@ function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) 
   active.update(results, (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
     const status = result.sectionStatuses.get(section.id) ?? result.status;
     return { kind: status.kind, label: statusText(status, current, Boolean(filters.plan), result.facility.upcoming),
-      operator: operatorName(result.facility.operator, current.t),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
   });
 }
@@ -519,7 +518,7 @@ function showPhoto(venue: Facility, index: number, focus?: string) {
     <img src="${href(item.url)}" alt="${e(copy.text)}" lang="${copy.lang}" referrerpolicy="no-referrer">
     <span class="photo-error" hidden>${icon("photo")}${tHtml("photoError")}</span>
     ${item.caption ? `<p lang="${copy.lang}">${e(copy.text)}</p>` : ""}
-    <div class="photo-links"><a href="${href(item.source)}" target="_blank" rel="noopener">${tHtml("photoBy")} · ${e(item.publisher ?? t("citySource"))}</a>
+    <div class="photo-links"><a href="${href(item.source)}" target="_blank" rel="noopener">${tHtml("photoBy")} · ${e(item.publisher ?? venue.operator)}</a>
     <a href="${href(item.url)}" target="_blank" rel="noopener">${tHtml("original")}</a></div>
     ${items.length > 1 ? `<div class="photo-nav"><button class="button" data-action="photo-prev">${tHtml("previous")}</button>
        <span role="status">${activePhoto + 1} / ${items.length}</span><button class="button" data-action="photo-next">${tHtml("next")}</button></div>` : ""}

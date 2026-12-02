@@ -1,6 +1,6 @@
 # Voltura Swim
 
-Find a pool in Greater Stockholm and see when you can get in. Voltura Swim is a free, installable web app for Stockholm City and Medley pools.
+Find a pool in Greater Stockholm and see when you can get in. Voltura Swim is a free, installable web app for pools run by Stockholms stad and Medley.
 
 **[Open Voltura Swim](https://swim.voltura.se/)**
 
@@ -48,6 +48,6 @@ To generate source translations locally, use Python 3.13, install the dependenci
 
 ## License
 
-The app code uses the [MIT license](LICENSE). Official source content, operator photos, map data and flag artwork retain their own attribution and terms. [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) · [flag-icons license](public/flags/LICENSE.txt)
+The app code uses the [MIT license](LICENSE). Official source content, operator photos and logos, map data and flag artwork retain their own attribution and terms. The logos identify the facility operators. [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) · [flag-icons license](public/flags/LICENSE.txt)
 
 Made by [Voltura](https://voltura.se/). You can support the project on [Ko-fi](https://ko-fi.com/voltura).
