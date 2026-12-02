@@ -1,6 +1,6 @@
 # Voltura Swim
 
-Find swimming pools and public entry hours in Sweden. Voltura Swim is a free, installable web app. Coverage starts in Stockholms län and expands as official sources are verified.
+Find swimming pools and public entry hours in Sweden. Voltura Swim is a free, installable web app. The catalogue covers all 21 counties and takes opening hours from official sources.
 
 **[Open Voltura Swim](https://swim.voltura.se/)**
 

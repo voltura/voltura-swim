@@ -6,6 +6,7 @@ import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
+import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
@@ -26,8 +27,7 @@ async function priorPublished() {
   if (!process.env.SWIM_PREVIOUS_CATALOG) return undefined;
   try {
     const data = await fetchOfficial(process.env.SWIM_PREVIOUS_CATALOG, "json");
-    if (data.version !== 1 || !Array.isArray(data.directories) || !Array.isArray(data.facilities)
-      || data.facilities.length < 19 || data.facilities.some(facility => !Array.isArray(facility?.sections))) {
+    if (!isCatalogSnapshot(data)) {
       throw new Error("Published catalogue has an invalid structure");
     }
     return data;
@@ -175,9 +175,9 @@ for (let index = 0; index < inputs.length; index += 5) {
         if (![25, 50].includes(schedule.length) || !schedule.to || schedule.to < today
           || !schedule.url.startsWith(city + "/siteassets/") || !schedule.url.endsWith(".pdf")) continue;
         const windows = await trySource(schedule.title, () => fetchOfficial(schedule.url, "bytes").then(bytes => parseLanePdf(bytes, schedule)));
-        const old = prior?.schedules.find(entry => entry.url === schedule.url);
+        const old = prior?.schedules.find(entry => entry.url === schedule.url && entry.from === schedule.from && entry.to === schedule.to);
         if (windows) Object.assign(schedule, { windows, checkedAt: stamp });
-        else if (old?.windows) schedule.checkedAt = old.checkedAt;
+        else if (old?.windows) Object.assign(schedule, { windows: old.windows, checkedAt: old.checkedAt });
         if (windows || old?.windows) {
           const pool = updated.pools.find(entry => entry.length === schedule.length);
           if (pool) pool.lanes = 10; // All recognized editions are validated against the official 0–9 header.
@@ -293,7 +293,9 @@ if (medley.source) directories.push(medley.source);
 const freshHours = facilities.filter(facility => facility.sections.some(section => section.sources.hours.checkedAt === stamp)).length;
 await mkdir(new URL(".", target), { recursive: true });
 const temp = new URL("catalog.v1.tmp", target);
-await writeFile(temp, JSON.stringify({ version: 1, generatedAt: stamp, directories, facilities, coverage }));
+const catalogue = { version: 1, generatedAt: stamp, directories, facilities, coverage };
+if (!isCatalogSnapshot(catalogue)) throw new Error("The refreshed catalogue is invalid.");
+await writeFile(temp, JSON.stringify(catalogue));
 await rename(temp, target);
 console.log("Published " + facilities.length + " facilities, " + freshHours + " with opening-hours sources checked this run, "
   + registered.length + " registered venues, " + sourceFailures.size + " source failures and "

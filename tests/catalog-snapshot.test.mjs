@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { isCatalogSnapshot, newerCompatibleSnapshot } from "../scripts/catalog-snapshot.mjs";
+
+const checkedIn = JSON.parse(readFileSync(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
+
+test("recovery requires a newer catalogue with the same facility and source inventory", () => {
+  const published = structuredClone(checkedIn);
+  published.generatedAt = new Date(Date.parse(checkedIn.generatedAt) + 60_000).toISOString();
+  published.facilities.reverse();
+  const section = published.facilities[0].sections[0];
+  section.sources.hours.checkedAt = published.generatedAt;
+  assert.equal(newerCompatibleSnapshot(checkedIn, published), true);
+  assert.equal(newerCompatibleSnapshot(checkedIn, checkedIn), false);
+  section.sources.hours.url = "https://example.com/other-hours";
+  assert.equal(newerCompatibleSnapshot(checkedIn, published), false);
+  published.facilities.pop();
+  assert.equal(newerCompatibleSnapshot(checkedIn, published), false);
+});
+
+test("snapshots with duplicate facilities or missing section data are rejected", () => {
+  assert.equal(isCatalogSnapshot(checkedIn), true);
+  const invalid = structuredClone(checkedIn);
+  const section = invalid.facilities[0].sections[0];
+  const hours = section.hours;
+  delete section.hours;
+  assert.equal(isCatalogSnapshot(invalid), false);
+  section.hours = hours;
+  invalid.facilities[1].id = invalid.facilities[0].id;
+  assert.equal(isCatalogSnapshot(invalid), false);
+});

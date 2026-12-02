@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { colorModes, themeIds } from "../src/appearance.ts";
+import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
 
 const dist = new URL("../dist/", import.meta.url);
 const base = process.env.SWIM_BASE || "/";
@@ -9,11 +10,11 @@ const site = process.env.SWIM_SITE_URL?.replace(/^http:/u, "https:").replace(/\/
 const rootPath = new URL("index.html", dist);
 const root = (await readFile(rootPath, "utf8")).replaceAll(canonical, site);
 const catalogue = JSON.parse(await readFile(new URL("data/catalog.v1.json", dist), "utf8"));
+if (!isCatalogSnapshot(catalogue)) throw new Error("Cannot publish an invalid catalogue.");
 const html = value => String(value).replace(/[&<>"']/gu, character =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 
 for (const facility of catalogue.facilities) {
-  if (!/^[a-z0-9-]+$/u.test(facility.id)) throw new Error("Invalid facility ID");
   const path = `bad/${facility.id}/`;
   const title = html(`${facility.name} · Voltura Swim`);
   const description = html(`${facility.name} in ${facility.municipality}. See swimming hours, pools and directions.`);

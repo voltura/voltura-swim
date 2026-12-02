@@ -23,6 +23,7 @@ jobs:
       pages: read
     outputs:
       artifact_name: ${{ steps.artifact.outputs.name }}
+      refresh_outcome: ${{ steps.refresh.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,6 +36,7 @@ jobs:
       - run: npm test
       - name: Install browser for Medley’s public timetable
         continue-on-error: true
+        timeout-minutes: 5
         run: npx playwright install --with-deps chromium
       - name: Refresh swimming pool catalogue
         id: refresh
@@ -44,11 +46,11 @@ jobs:
         env:
           SWIM_PREVIOUS_CATALOG: ${{ steps.pages.outputs.base_url }}/data/catalog.v1.json
           SWIM_PREFER_PUBLISHED: "1"
-      - name: Report catalogue refresh fallback
+      - name: Recover after a failed catalogue refresh
         if: steps.refresh.outcome == 'failure'
-        run: |
-          echo "::warning title=Catalogue refresh failed::Building with the checked-in catalogue. See the refresh step for the error."
-          printf '%s\n' '### Catalogue refresh failed' '' 'The build is using the checked-in catalogue and its original source timestamps. See the refresh step log for the error.' >> "$GITHUB_STEP_SUMMARY"
+        run: node scripts/catalog-snapshot.mjs
+        env:
+          SWIM_PREVIOUS_CATALOG: ${{ steps.pages.outputs.base_url }}/data/catalog.v1.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -81,6 +83,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'schedule' || needs.build.outputs.refresh_outcome != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:

@@ -649,6 +649,7 @@ async function submitReport(form: HTMLFormElement) {
   delete response.dataset.error;
   try {
     const data = Object.fromEntries(new FormData(form));
+    if (typeof data.website === "string" && data.website) data.website = new URL(data.website).href;
     const reply = await fetch(reportUrl, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
       signal: AbortSignal.timeout(15_000),
@@ -1103,6 +1104,7 @@ document.addEventListener("input", event => {
 
 document.addEventListener("change", event => {
   const control = event.target as HTMLInputElement | HTMLSelectElement;
+  if (control.form?.id === "pool-report") return;
   if (control.id === "sort") {
     selectSort(control.value as Sort);
   } else if (control.name === "travel-mode" && modal === "directions") {
