@@ -130,6 +130,7 @@ const operatorLogos = new Map([
     ["Umeå Simsällskap", "umea-simsallskap.png", 1280, 1280],
     ["IKSU", "iksu.svg", 120, 41],
     ["Föreningen Valkebobadet", "valkebobadet.png", 440, 100],
+    ["Burlövs kommun", "burlovs-kommun.png", 293, 126],
     ["Himnabadets stödförening", "himnabadet.png", 120, 64],
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
     ["Växjö kommun", "vaxjo-kommun.svg", 468, 226],

@@ -4737,6 +4737,50 @@ function parseKungalvUtebad($, _venue, source, today) {
   return { hours: [group], exceptions, closure };
 }
 
+function parseBurlovsbadet($, _venue, source, today) {
+  const swimWeek = emptyWeek();
+  const entryWeek = emptyWeek();
+  const [header, ...rows] = tableRows($, $("main table").first());
+  if (header?.[0] !== "Dag" || header[1] !== "Öppettider") throw new Error("Unrecognized Burlövsbadet hours table");
+  for (const [label, value] of rows) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    const [opening, reception] = value?.split(/\breception(?:en)?\b/iu) ?? [];
+    if (day < 0 || !opening) continue;
+    swimWeek[day] = clockRanges(opening);
+    entryWeek[day] = reception ? clockRanges(reception) : swimWeek[day];
+  }
+  if ([...swimWeek, ...entryWeek].some(day => day === null) || !swimWeek.some(day => day.length)) {
+    throw new Error("Incomplete Burlövsbadet opening or reception hours");
+  }
+  const hours = [
+    makeGroup({ label: "Bad", kind: "swim" }, swimWeek, source),
+    makeGroup({ label: "Reception", kind: "entry" }, entryWeek, source),
+  ];
+  const exceptions = [];
+  const limited = lines($, heading($, "^Begränsade öppettider$").nextUntil("h1,h2,h3,h4", "p,ul"));
+  const holidaysLine = limited.findIndex(line => /^Röda helgdagar\b/iu.test(line));
+  if (holidaysLine >= 0) {
+    const intervals = clockRanges(limited.slice(holidaysLine, holidaysLine + 2).join(" "));
+    if (!intervals) throw new Error("Unrecognized Burlövsbadet holiday hours");
+    const year = Number(today.slice(0, 4));
+    for (const holidayYear of [year, year + 1]) {
+      const dates = holidayDates(holidayYear);
+      for (const day of [...publicHolidays, "pingstdagen"]) {
+        for (const group of hours) addOverride(exceptions, group, dates[day], intervals);
+      }
+    }
+  }
+  const published = $("main time[datetime]").first().attr("datetime")?.slice(0, 10) ?? today;
+  for (const line of limited) {
+    const date = dateOf(line, published);
+    if (!date) continue;
+    const intervals = clockRanges(line);
+    if (!intervals) throw new Error("Unrecognized Burlövsbadet special hours: " + line);
+    for (const group of hours) addOverride(exceptions, group, date, intervals);
+  }
+  return { hours, exceptions };
+}
+
 function parseFacilityHoursList($, venue, source) {
   const rows = title => heading($, title).next("ul").children("li").toArray().map(node =>
     $(node).children("div").toArray().map(cell => normal($(cell).text())));
@@ -5656,6 +5700,7 @@ const parsers = {
   anderstorpSwim: parseAnderstorpSwim,
   poolHoursSentence: parsePoolHoursSentence,
   vellingeHours: parseVellingeHours,
+  burlovsbadet: parseBurlovsbadet,
   ronnebyTable: parseRonnebyTable,
   laholmIndoor: parseLaholmIndoor,
   datedLaholmOutdoors: parseLaholmOutdoors,

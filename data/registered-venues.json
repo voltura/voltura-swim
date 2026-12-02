@@ -5449,6 +5449,88 @@
     ]
   },
   {
+    "id": "burlovsbadet",
+    "name": "Burlövsbadet",
+    "operator": "Burlövs kommun",
+    "municipalityCode": "1231",
+    "format": "burlovsbadet",
+    "url": "https://burlov.se/kulturfritid/burlovsbadet",
+    "hoursUrl": "https://burlov.se/kulturfritid/burlovsbadet/oppettiderburlovsbadet.4.603ee50b17f449e15a65adab.html",
+    "directory": "https://burlov.se/kulturfritid/burlovsbadet",
+    "address": "Badhusvägen 31",
+    "district": "Arlöv",
+    "location": [
+      55.644031,
+      13.088153
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "kind": "lap",
+        "length": 50,
+        "lanes": 8
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 25
+      },
+      {
+        "name": "Multibassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "contact": {
+      "phone": "040-625 61 84",
+      "email": "burlovsbadet@burlov.se"
+    },
+    "schedule": "https://burlov.se/kulturfritid/burlovsbadet/oppettiderburlovsbadet/bassangernastider.4.424c1dc18414765ecf83d13.html",
+    "visit": {
+      "notes": [
+        "Engångsentré köps under receptionens bemannade tider."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://burlov.se/kulturfritid/burlovsbadet/prislistaforburlovsbadet.4.5261febd17e2ec582e87f9f0.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://burlov.se/kulturfritid/burlovsbadet/oppettiderburlovsbadet/bassangernastider.4.424c1dc18414765ecf83d13.html",
+        "publisher": "Burlövs kommun",
+        "images": [
+          {
+            "url": "/images/18.3c23f5471841449fc94e3a42/1668001205003/50-meter-Burlovsbadet.jpg",
+            "preview": "https://burlov.se/images/18.3c23f5471841449fc94e3a42/1668001205003/x480p/50-meter-Burlovsbadet.jpg",
+            "caption": "Burlövsbadets 50-metersbassäng"
+          }
+        ]
+      },
+      {
+        "url": "https://burlov.se/kulturfritid/burlovsbadet/oppettiderburlovsbadet.4.603ee50b17f449e15a65adab.html",
+        "publisher": "Burlövs kommun",
+        "images": [
+          {
+            "url": "/images/18.2a54744617f44b13a27e43d1/1647426269897/burlo%CC%88vsbadet-fasad.jpg",
+            "preview": "https://burlov.se/images/18.2a54744617f44b13a27e43d1/1647426269897/x480p/burlo%CC%88vsbadet-fasad.jpg",
+            "caption": "Burlövsbadets entré och fasad"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "tobisviksbadet",
     "name": "Tobisviksbadet",
     "operator": "Simrishamns kommun",
