@@ -1200,7 +1200,7 @@ dialog.addEventListener("close", () => {
   modal = "";
   activePhotoFacility = undefined;
   restoreFocus?.focus();
-  showWaitingUpdate();
+  if (!appUpdates?.resumeReload()) showWaitingUpdate();
 });
 dialog.addEventListener("submit", event => {
   const form = event.target;
@@ -1294,4 +1294,4 @@ document.addEventListener("visibilitychange", () => {
 const appUpdates = watchForAppUpdates(base + "sw.js", worker => {
   waitingUpdate = worker;
   showWaitingUpdate(checkingForAppUpdate);
-});
+}, () => !(dialog.open && modal === "report"));

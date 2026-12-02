@@ -1,19 +1,26 @@
-export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker) => void) {
+export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker) => void, canReload = () => true) {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
   type UpdateState = "ready" | "current" | "checking" | "offline";
   const workers = navigator.serviceWorker;
   let controller = workers.controller;
+  let reloadPending = false;
   let reloading = false;
-  const reload = () => {
-    if (reloading) return;
+  const resumeReload = () => {
+    if (!reloadPending || reloading || !canReload()) return false;
     reloading = true;
     location.reload();
+    return true;
+  };
+  const requestReload = () => {
+    reloadPending = true;
+    resumeReload();
   };
   workers.addEventListener("controllerchange", () => {
     const next = workers.controller;
     if (!next) return;
-    if (controller && controller !== next) reload();
+    const changed = controller && controller !== next;
     controller = next;
+    if (changed) requestReload();
   });
 
   async function register() {
@@ -66,7 +73,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
       const worker = registration.waiting ?? (registration.active === offered ? offered : null);
       if (!worker) throw new Error("App update is no longer available");
       await activateUpdate(worker);
-      reload();
+      requestReload();
     };
     return { check, apply };
   }
@@ -80,6 +87,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
   return {
     check: async (): Promise<UpdateState> => navigator.onLine ? (await ready).check(true) : "offline",
     apply: async (worker: ServiceWorker) => (await ready).apply(worker),
+    resumeReload,
   };
 }
 
