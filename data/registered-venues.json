@@ -5813,6 +5813,76 @@
     ]
   },
   {
+    "id": "skurups-friluftsbad",
+    "name": "Skurups friluftsbad",
+    "municipalityCode": "1264",
+    "operator": "Kunskapsporten AB",
+    "environment": "outdoor",
+    "format": "skurupOutdoor",
+    "url": "https://www.vattnetshusskurup.se/services/",
+    "hoursUrl": "https://www.vattnetshusskurup.se/ppettider",
+    "factsUrl": "https://www.vattnetshusskurup.se/about/",
+    "directory": "https://www.skurup.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsbadet",
+    "address": "Vaktgatan 10",
+    "district": "Skurup",
+    "location": [
+      55.476054,
+      13.504357
+    ],
+    "requiredText": "Våra öppettider",
+    "closedPattern": "Friluftsbadet är stängt för säsongen",
+    "closureText": "Stängt för säsongen",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 12.5
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "contact": {
+      "phone": "0411-10640",
+      "email": "info@vattnetshusskurup.se"
+    },
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.vattnetshusskurup.se/services/priser"
+        },
+        {
+          "title": "Sommarsimskola",
+          "url": "https://www.vattnetshusskurup.se/simskola-2027"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.skurup.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsbadet",
+        "publisher": "Skurups kommun",
+        "images": [
+          {
+            "url": "/images/18.110defe1188bd8d55c0d2966/1697698255672/Friliuftsbadet.webp",
+            "preview": "https://www.skurup.se/images/18.110defe1188bd8d55c0d2966/1697698255672/x480p/Friliuftsbadet.webp",
+            "caption": "Friluftsbadets utomhusbassäng i Skurup"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "valkebobadet",
     "name": "Valkebobadet",
     "municipalityCode": "0580",

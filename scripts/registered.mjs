@@ -6438,6 +6438,17 @@ function parseLjungbyOutdoor($, venue, source, today) {
   return { hours: [group] };
 }
 
+function parseSkurupOutdoor($, venue, source, today) {
+  const seasonal = parseSeason($, venue, source, today);
+  if (seasonal.closure) return seasonal;
+  const rows = tableRows($, $("table").first()).map(([label, range = ""]) => label + " " + range);
+  const week = parseWeek(rows);
+  if (week.some(day => day === null) || !week.some(day => day.length)) {
+    throw new Error("Missing Skurup public outdoor timetable");
+  }
+  return { hours: [makeGroup({ label: "Friluftsbad", kind: "swim" }, week, source)] };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -6600,6 +6611,7 @@ const parsers = {
   kalixSportCity: parseKalixSportCity,
   vellingeHours: parseVellingeHours,
   burlovsbadet: parseBurlovsbadet,
+  skurupOutdoor: parseSkurupOutdoor,
   ronnebyTable: parseRonnebyTable,
   virdaHours: parseVirdaHours,
   datedVislandabadet: parseVislandabadet,
