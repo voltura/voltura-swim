@@ -899,6 +899,17 @@
     ]
   },
   {
+    "municipalityCode": "1715",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://kil.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus",
+      "https://kil.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser",
+      "https://kil.se/uppleva-och-gora/sommarsimskola",
+      "https://www.visitvarmland.com/kil/boende/camping/frykenbadens-camping"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "1980",
     "status": "in review",
     "sources": [
