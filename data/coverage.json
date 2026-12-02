@@ -1763,5 +1763,16 @@
       "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/bassanger.html",
       "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/badplatser.html"
     ]
+  },
+  {
+    "municipalityCode": "1730",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://eda.se/badplatser/kommunala-badplatser__2449",
+      "https://eda.se/turism",
+      "https://eda.se/UserFiles/Filarkiv/842/Kommunstyrelsen/2024/2024-10-30.pdf#page=33",
+      "https://www.visitvarmland.com/eda/aktiviteter/valfjallet/"
+    ],
+    "reviewedAt": "2026-12-02"
   }
 ]
