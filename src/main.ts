@@ -575,7 +575,7 @@ function renderResults() {
       : results.length || filters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
     const resultsSection = pinned.length && (matchingCards || filtering) ? `<section class="matching-results" aria-labelledby="matching-results-heading">
-      <h2 id="matching-results-heading" tabindex="-1">${tHtml(filtering ? "filteredResults" : "otherPools")}</h2>
+      <h2 id="matching-results-heading" tabindex="-1">${icon(filtering ? "filter" : "list", 19)}${tHtml(filtering ? "filteredResults" : "otherPools")}</h2>
       ${matchingCards || (matchingFavorites?.size ? `<p class="muted">${tHtml("matchesInFavorites")}</p>` : "")}</section>` : matchingCards;
     target.innerHTML = favoriteCards + resultsSection;
     initializeCards(target);
