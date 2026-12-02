@@ -116,7 +116,8 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const facilities = amenityKeys.filter(key => sections.some(section => section.amenities[key].available === true));
   const secondary = facilities.filter(key => (key === "gym" || key === "classes") && !selectedAmenities.has(key));
   const featureTag = (key: AmenityKey) => `<span class="feature">${icon(key, 16)}${e(t(key))}</span>`;
-  const shortOwner = facility.operator === "Medley" ? ` · ${e(facility.operator)}` : "";
+  const operator = facility.operator === "Stockholms stad" ? t("citySource") : facility.operator;
+  const venueArea = [found.district, operator].filter(Boolean).join(" · ");
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
   const thumb = photo ? `<img src="${href(photo.preview ?? photo.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
@@ -127,7 +128,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-info"><div class="identity">
       ${title}
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
-      ${found.district ? `<p>${icon("district", 17)}${e(found.district)}${shortOwner}</p>` : ""}
+      ${venueArea ? `<p>${icon("district", 17)}${e(venueArea)}</p>` : ""}
     </div>
     <div class="features">
       <div class="tags">${lengths.map(length => `<span class="feature length">${icon("length", 17)}${length} m</span>`).join("")}
