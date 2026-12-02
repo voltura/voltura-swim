@@ -2382,5 +2382,16 @@
       "https://sporthallen.se/",
       "https://dialog.hallstahammar.se/%C3%B6versiktsplan-2050-granskning/154/"
     ]
+  },
+  {
+    "municipalityCode": "2321",
+    "status": "in review",
+    "sources": [
+      "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma",
+      "https://www.rojsmohallen.se/badhuset/",
+      "https://kallsbadhus.se/",
+      "https://www.holidayclub.se/bad",
+      "https://www.holidayclub.se/footer/one/oppettider/"
+    ]
   }
 ]

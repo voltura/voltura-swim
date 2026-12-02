@@ -4113,6 +4113,66 @@ function parseKrokomCalendar($, venue, source, today) {
   return { hours: [group], exceptions };
 }
 
+function parseAreMunicipal($, _venue, source) {
+  const table = $("main table").filter((_, node) => /^badtider på /iu.test(normal($(node).text()))).first();
+  const week = Array.from({ length: 7 }, () => []);
+  for (const row of table.find("tr")) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+    if (day < 0) continue;
+    week[day] = lines($, cells.eq(1)).flatMap(value => {
+      const note = value.split(/\s+[–—]\s+/u)[1];
+      return (clockRanges(value) ?? []).map(interval => note ? {
+        ...interval, note, ...(/funktionshindrade|röda korset/iu.test(note) ? { restricted: true } : {}),
+      } : interval);
+    });
+  }
+  if (!week.some(intervals => intervals.length)) throw new Error("Missing Åre public swimming hours");
+  return { hours: [makeGroup({ label: "Allmänbad", kind: "swim" }, week, source)] };
+}
+
+function parseJarpen($, _venue, source) {
+  const section = heading($, "^öppettider$").parent();
+  const daysText = lines($, section.find("p")).find(text => weekdayStart.test(text)) ?? "";
+  const dayPattern = new RegExp(weekdays.join("|"), "giu");
+  const days = new Set((daysText.match(dayPattern) ?? []).map(day => day.toLowerCase()));
+  const intervals = lines($, section.find("ul").first()).flatMap(text => {
+    const note = text.replace(/^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}\s*/u, "").replace(/\.$/u, "");
+    return (clockRanges(text) ?? []).map(interval => ({ ...interval, note }));
+  });
+  if (!days.size || !intervals.length) throw new Error("Missing Röjsmohallen public swimming hours");
+  const week = weekdays.map(day => days.has(day) ? intervals : []);
+  return { hours: [makeGroup({ label: "Allmänbad och motionssim", kind: "swim" }, week, source)] };
+}
+
+function parseKall($, _venue, source) {
+  const section = heading($, "^öppettider$").next("ul");
+  const hours = [];
+  for (const row of lines($, section)) {
+    const entry = row.match(/^(allmänbad|motionssim):\s*(.+)$/iu);
+    if (!entry) continue;
+    const week = parseWeek([entry[2].replace(/dagar\b/gu, "dag")]).map(value => value ?? []);
+    if (!week.some(value => value.length)) throw new Error("Invalid Kallbadet public swimming hours");
+    hours.push(makeGroup({ label: entry[1], kind: "swim" }, week, source));
+  }
+  if (!hours.length) throw new Error("Missing Kallbadet public swimming hours");
+  return { hours };
+}
+
+function parseHolidayClubAre($, _venue, source) {
+  const labels = ["Aktivitetsbadet", "Morgonsim i horisontpoolen"];
+  const hours = labels.map(label => {
+    const heading = $("p strong").filter((_, node) => normal($(node).text()) === label).first();
+    const rows = lines($, heading.parent());
+    const daily = rows[rows.indexOf(label) + 1];
+    const intervals = daily && /^alla dagar\b/iu.test(daily) && clockRanges(daily);
+    if (!intervals?.length) throw new Error("Missing Holiday Club Åre daily hours: " + label);
+    return makeGroup({ label, kind: "swim", poolKind: label.startsWith("Morgonsim") ? "lap" : "leisure" },
+      Array(7).fill(intervals), source);
+  });
+  return { hours };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -12766,6 +12826,10 @@ const parsers = {
   overkalixWeek: parseOverkalixIndoor,
   overkalixSummer: parseOverkalixSummer,
   malmoHours: parseMalmoHours,
+  areMunicipalHours: parseAreMunicipal,
+  jarpenSwim: parseJarpen,
+  kallSwim: parseKall,
+  holidayClubAreSwim: parseHolidayClubAre,
   maserhallen: parseMaserhallen,
   hogevallHours: parseHogevall,
   valhallaHours: parseValhalla,
