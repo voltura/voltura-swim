@@ -3494,6 +3494,30 @@ function parseLundbyMjolbyTables($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseEmmabodaHours($, _venue, source) {
+  const closure = lines($, $("p,h2,h3")).find(row =>
+    /^(?:badet|simhallen|badverksamheten)\s+(?:är\s+|håller\s+)?(?:fortsatt\s+)?(?:tillfälligt\s+)?stäng[dt](?:\s+tills vidare)?[.!]?$/iu.test(row));
+  if (closure) return { closure: { text: closure, url: source.url } };
+
+  const table = $("table").filter((_, node) =>
+    $(node).find("th").toArray().some(cell => /^Bad(?:,|$)/iu.test(normal($(cell).text())))).first();
+  const [headers, ...rows] = tableRows($, table);
+  if (!headers) throw new Error("Missing Emmaboda swim timetable");
+  const group = (title, kind, pattern) => {
+    const column = headers.findIndex(label => pattern.test(label));
+    if (column < 0) return null;
+    const week = emptyWeek();
+    for (const row of rows) {
+      const day = weekdays.indexOf(row[0]?.toLowerCase());
+      if (day >= 0) week[day] = clockRanges(row[column] ?? "");
+    }
+    return makeGroup({ label: title, kind }, week, source);
+  };
+  const swim = group("Simhall", "swim", /^Bad(?:,|$)/iu);
+  if (swim.week.every(day => day?.length === 0)) return { closure: { text: "Badet är stängt.", url: source.url } };
+  return { hours: [swim, group("Reception", "entry", /^Reception\b/iu), group("Gym", "gym", /^Gym\b/iu)].filter(Boolean) };
+}
+
 function parseWeekdayAdmission($, _venue, source) {
   const paragraph = $("p").toArray().map(node => normal($(node).text())).find(text =>
     /motionssim för privatpersoner mellan klockan .* på vardagar/iu.test(text));
@@ -8410,6 +8434,7 @@ const parsers = {
   gullmarsborgHours: parseGullmarsborgHours,
   lundbyMjolbyTables: parseLundbyMjolbyTables,
   weekdayAdmission: parseWeekdayAdmission,
+  emmabodaHours: parseEmmabodaHours,
   trelleborgBadhusWeek: parseTrelleborgBadhus,
   datedAnderslovSummer: parseAnderslövSummer,
   nolhagaAccordions: parseNolhagaAccordions,

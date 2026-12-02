@@ -4840,6 +4840,36 @@
     "municipalityCode": "1281",
     "operator": "Lunds kommun",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "id": "emmaboda-simhall",
+    "name": "Emmaboda bad- och träningscenter",
+    "municipalityCode": "0862",
+    "operator": "Emmaboda kommun",
+    "format": "emmabodaHours",
+    "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/bad.html",
+    "directory": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter.html",
+    "hoursUrl": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/oppettider.html",
+    "address": "Fritidsvägen",
+    "district": "Emmaboda",
+    "location": [56.6285154, 15.5561149],
+    "contact": { "phone": "010-353 11 60", "email": "badochtraningscenter@emmaboda.se" },
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [28, 28] },
+      { "name": "Barnbassängen", "kind": "teaching", "temperature": [28, 28] },
+      { "name": "Hoppbassängen", "kind": "leisure", "temperature": [28, 28] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "links": [
+        { "title": "Badpriser", "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/priser.html" },
+        { "title": "Nyheter från Bad- och träningscenter", "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/nyheter-for-bad--traningscenter.html" }
+      ]
+    },
+    "photoSources": [{
+      "selector": "img[alt='Simbassäng'][src*='vattenbild']",
+      "publisher": "Emmaboda kommun"
+    }]
+  },
+  {
     "id": "kallbybadet",
     "name": "Källbybadet",
     "district": "Klostergården",

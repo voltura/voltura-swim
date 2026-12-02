@@ -197,6 +197,7 @@ const operatorLogos = new Map([
   ["Laholms kommun", { src: `${base}operators/laholms-kommun.png`, kind: "local", width: 145, height: 59 }],
   ["Sala kommun", { src: `${base}operators/sala-kommun.png`, kind: "local operator-logo-local-dark", width: 147, height: 63 }],
   ["Oskarshamns kommun", { src: `${base}operators/oskarshamns-kommun.png`, kind: "local operator-logo-local-dark", width: 3075, height: 897 }],
+  ["Emmaboda kommun", { src: `${base}operators/emmaboda-bad-och-traningscenter.png`, kind: "local operator-logo-local-dark", width: 320, height: 98 }],
   ["Varbergs kommun", { src: `${base}operators/varbergs-kommun.svg`, kind: "local operator-logo-local-dark", width: 188, height: 60 }],
   ["Ätrans Turist & Fritid", { src: `${base}operators/atrans-turist-fritid.svg`, kind: "local operator-logo-local-dark", width: 433, height: 191 }],
   ["Strömstads Badanstalt", { src: `${base}operators/stromstads-badanstalt.png`, kind: "local operator-logo-local-dark", width: 715, height: 352 }],
