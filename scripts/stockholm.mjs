@@ -50,7 +50,11 @@ export function parseContact($, scope, source, social = []) {
     .match(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/iu)?.[0];
   const facebook = [...social, ...scope.find("a[href*='facebook.com/']").toArray().map(node => $(node).attr("href"))]
     .filter(Boolean).find(value => {
-      try { const url = new URL(value); return url.protocol === "https:" && /^(?:www\.)?facebook\.com$/u.test(url.hostname) && url.pathname.length > 1; }
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" && /^(?:www\.)?facebook\.com$/u.test(url.hostname)
+          && url.pathname.length > 1 && !/^\/(?:sharer(?:\.php|\/)|share\.php)/iu.test(url.pathname);
+      }
       catch { return false; }
     });
   return phone || email || facebook ? { phone, email, facebook, source } : undefined;

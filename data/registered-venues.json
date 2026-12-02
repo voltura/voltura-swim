@@ -41,6 +41,49 @@
     }
   },
   {
+    "id": "klaralvsbadet",
+    "name": "Klarälvsbadet",
+    "municipalityCode": "1763",
+    "operator": "Forshaga kommun",
+    "format": "klaralvsbadetWeek",
+    "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet.4.2125f62918bcc1d23309fa6.html",
+    "hoursUrl": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/klaralvsbadetsoppettider.4.1a345d4018bcc05b9a96a42.html",
+    "factsUrl": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/kontaktaosshittatillklaralvsbadet.4.7829a82a18bf5ffb15d2923.html",
+    "address": "Bruksvägen 1 I",
+    "district": "Deje",
+    "location": [59.61185, 13.469697],
+    "contact": { "phone": "0552-446 70", "email": "klaralvsbadet@forshaga.se" },
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [28, 28] },
+      { "name": "Multibassängen", "kind": "teaching", "length": 12.5, "temperature": [32, 33] },
+      { "name": "Lekrummets bassäng", "kind": "leisure", "temperature": [34, 34] }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "photoSources": [
+      {
+        "url": "https://www.visitvarmland.com/forshaga/tips-och-guider/klaralvsbadet/",
+        "publisher": "Visit Värmland",
+        "images": [{
+          "url": "https://www.visitvarmland.com/app/uploads/sites/6/2026/04/badhus-42-Linn-scaled.jpg",
+          "preview": "https://www.visitvarmland.com/app/uploads/sites/6/2026/04/badhus-42-Linn-768x457.jpg",
+          "caption": "Bad i stora bassängen på Klarälvsbadet"
+        }]
+      },
+      {
+        "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet.4.2125f62918bcc1d23309fa6.html",
+        "images": [{
+          "url": "/images/200.723a81d4195643cbd61b4ec4/1741609038948/badhus%2049%20Linnea.webp",
+          "preview": "/images/200.723a81d4195643cbd61b4ec4/1741609038948/x480p/badhus%2049%20Linnea.webp",
+          "caption": "Lekbassängen på Klarälvsbadet"
+        }]
+      }
+    ],
+    "visit": {
+      "notes": ["Sista insläpp är 30 minuter före badtidens slut."],
+      "links": [{ "title": "Badentré", "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/klaralvsbadetbadpriser.4.1a345d4018bcc05b9a910c5b.html" }]
+    }
+  },
+  {
     "id": "sundstabadet",
     "name": "Sundstabadet",
     "municipalityCode": "1780",

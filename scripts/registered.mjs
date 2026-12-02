@@ -6283,6 +6283,52 @@ function parseForsnasbadet($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
 }
 
+function parseKlaralvsbadet($, _venue, source, today) {
+  const publicArea = heading($, "^Allmänhetens bad$").closest(".sv-collapsible-content");
+  const motionArea = heading($, "^Motionssim$").closest(".sv-collapsible-content");
+  const rows = (area, title) => lines($, area.find("h2").filter((_, node) =>
+    title.test(normal($(node).text()))).first().nextUntil("h2", "p,ul"));
+  const weeklyRows = area => rows(area, /^Öppettider$/iu).filter(row => weekdayStart.test(row));
+  const publicWeek = parseWeek(weeklyRows(publicArea).map(fullClock));
+  const motionWeek = parseWeek(weeklyRows(motionArea).map(fullClock));
+  const limit = lines($, publicArea).find(row => /insläpp stänger.*före badtidens slut/iu.test(row));
+  const lead = /en halvtimme/iu.test(limit ?? "") ? 30 : Number(limit?.match(/(\d+) minuter/iu)?.[1]);
+  if (!Number.isFinite(lead) || publicWeek.filter(day => day?.length).length < 5
+    || !motionWeek.some(day => day?.length)) throw new Error("Incomplete Klarälvsbadet hours");
+  const yearMatch = normal($("main").text()).match(/sidan uppdaterad:\s*(20\d{2})-(\d{2})-\d{2}/iu);
+  const decemberYear = yearMatch && Number(yearMatch[1]) - (Number(yearMatch[2]) <= 2 ? 1 : 0);
+  const specialRows = rows(publicArea, /^Öppettider under högtider/iu);
+  const christmasRows = rows(publicArea, /^Öppettider under jullovet$/iu);
+  if (christmasRows.length && !decemberYear) throw new Error("Missing Klarälvsbadet Christmas schedule year");
+  const specialDate = row => dateOf(row, today, decemberYear
+    ? decemberYear + (/\bjanuari\b/iu.test(row) ? 1 : 0) : undefined);
+  const published = new Map([...specialRows, ...christmasRows].flatMap(row => {
+    const time = row.match(/^\d+\s+\p{L}+(?:\s+\([^)]*\))?\s+öppet(?: kl\.?)?\s+(.+)$/iu)?.[1];
+    const date = time && specialDate(row);
+    const windows = time && clockRanges(fullClock(time));
+    return date && windows?.length ? [[date, windows]] : [];
+  }));
+  const christmasStart = specialDate(christmasRows.find(row => /^\d+ december öppet/iu.test(row)) ?? "");
+  const resume = specialDate(christmasRows.find(row => /^från den \d+ januari/iu.test(row)) ?? "");
+  if (christmasStart && resume && christmasStart < resume) {
+    for (let date = christmasStart; date < resume; date = addDays(date, 1)) {
+      if (!published.has(date)) published.set(date, []);
+    }
+  }
+  const week = publicWeek.map((day, index) => [...(day ?? []), ...(motionWeek[index] ?? [])
+    .map(interval => ({ ...interval, restricted: true, note: "Motionssim från 14 år" }))]);
+  const admission = intervals => intervals.map(interval => ({ ...interval, end: interval.end - lead }))
+    .filter(({ start, end }) => start < end);
+  const swim = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week.map(admission), source);
+  const exceptions = [];
+  for (const [date, intervals] of published) {
+    addOverride(exceptions, swim, date, intervals);
+    addOverride(exceptions, entry, date, admission(intervals));
+  }
+  return { hours: [swim, entry], exceptions };
+}
+
 function parseClub($, _venue, source) {
   const scope = $("main").length ? $("main") : $("body");
   const week = emptyWeek();
@@ -11405,6 +11451,7 @@ const parsers = {
   grumsWeek: parseGrums,
   forsnasbadetWeek: parseForsnasbadet,
   hagforsWeek: parseHagfors,
+  klaralvsbadetWeek: parseKlaralvsbadet,
   datedHoljebadet: parseHoljebadet,
   datedVictoriabadet: parseVictoriabadet,
   datedHalleviksbadet: parseHalleviksbadet,

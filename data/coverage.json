@@ -804,6 +804,16 @@
     ]
   },
   {
+    "municipalityCode": "1763",
+    "status": "in review",
+    "sources": [
+      "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet.4.2125f62918bcc1d23309fa6.html",
+      "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/klaralvsbadetsoppettider.4.1a345d4018bcc05b9a96a42.html",
+      "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/motioneralekochrelaxapaklaralvsbadet.4.1a345d4018bcc05b9a9213c4.html",
+      "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatser.4.70c52033121865b13988000402.html"
+    ]
+  },
+  {
     "municipalityCode": "1487",
     "status": "in review",
     "sources": [
