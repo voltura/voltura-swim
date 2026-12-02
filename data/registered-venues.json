@@ -20148,5 +20148,40 @@
       "sauna",
       "gym"
     ]
+  },
+  {
+    "id": "grums-bad-och-sport",
+    "name": "Grums bad och sport",
+    "municipalityCode": "1764",
+    "operator": "Grums kommun",
+    "format": "grumsWeek",
+    "url": "https://www.grums.se/upplevagora/badochsporthall.5831.html",
+    "hoursUrl": "https://www.grums.se/upplevagora/badochsporthall/oppettiderbad.5807.html",
+    "exceptionsUrl": "https://www.grums.se/nyheter/startsida/godjulochgottnyttarharhittarduvaraoppettiderunderjulen.12691.html",
+    "address": "Åsgatan 26",
+    "district": "Grums",
+    "location": [59.35425, 13.10588],
+    "contact": { "phone": "0555-422 14", "email": "bad-sport@grums.se" },
+    "pools": [
+      { "name": "Stora simbassängen", "kind": "lap", "length": 25, "temperature": [27.5, 28] },
+      { "name": "Lilla bassängen", "kind": "teaching", "length": 10, "temperature": [33, 34] },
+      { "name": "Trollbassängen", "kind": "leisure", "temperature": [33, 33] }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [{
+      "url": "https://www.grums.se/upplevagora/badochsporthall/oppettiderbad.5807.html",
+      "images": [{
+        "url": "/images/18.3e9ba604179f5fc737d904c/1623920488550/badhus2.jpg",
+        "preview": "/images/18.3e9ba604179f5fc737d904c/1623920488550/x480p/badhus2.jpg",
+        "caption": "Bad i Grums bad- och sporthall"
+      }]
+    }],
+    "visit": {
+      "notes": ["Stora och lilla bassängen kan ha olika tider. Kommunens schema visar tiderna för respektive bassäng."],
+      "links": [
+        { "title": "Badentré", "url": "https://www.grums.se/upplevagora/badochsporthall/priserbadochsport.5812.html" },
+        { "title": "Bassängtider", "url": "https://www.grums.se/upplevagora/badochsporthall/oppettiderbad.5807.html" }
+      ]
+    }
   }
 ]

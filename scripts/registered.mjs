@@ -6232,6 +6232,56 @@ function parseArvika($, _venue, source, today) {
   return { hours: [group], holidays, exceptions };
 }
 
+function parseGrums($, _venue, source) {
+  const title = heading($, "^Motionssim och bad$");
+  if (!title.length) throw new Error("Missing Grums swimming schedule");
+  const week = emptyWeek();
+  let day = -1;
+  for (const row of lines($, title.parent().children("p,ul"))) {
+    const weekday = weekdays.indexOf(row.toLowerCase());
+    if (weekday >= 0) {
+      day = weekday;
+      week[day] = [];
+      continue;
+    }
+    if (day < 0 || !/^\d/u.test(row)) continue;
+    const ranges = clockRanges(row.split(/\bobs\b/iu)[0]) ?? [];
+    const note = row.match(/babybad(?: \d+-\d+ år)?|rehab-bad|pensionärsbad/iu)?.[0];
+    week[day].push(...ranges.map(interval => note ? { ...interval, restricted: true, note } : interval));
+  }
+  if (week.slice(0, 6).some(value => value === null)) throw new Error("Incomplete Grums swimming schedule");
+  week[6] ??= [];
+  const mergedWeek = week.map(day => day
+    .sort((a, b) => a.start - b.start || b.end - a.end).reduce((merged, interval) => {
+      const previous = merged.find(window => window.note === interval.note && window.end >= interval.start);
+      if (previous) previous.end = Math.max(previous.end, interval.end);
+      else merged.push(interval);
+      return merged;
+    }, []));
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, mergedWeek, source)] };
+}
+
+function grumsHolidayHours(venue, html, today, hours) {
+  const $ = load(html);
+  const title = heading($, "^Grums bad- och sporthall$");
+  const year = Number($("main").text().match(/\b(20\d{2})-12-\d{2}\b/u)?.[1]);
+  if (!title.length || !year) throw new Error("Missing published Grums holiday schedule");
+  const exceptions = [];
+  const group = hours.find(group => group.kind === "swim");
+  for (const row of lines($, title.nextUntil("h2", "ul"))) {
+    if (/ordinarie öppettider/iu.test(row)) continue;
+    const date = dateOf(row, today, /\bjanuari\b/iu.test(row) ? year + 1 : year);
+    if (/stängt/iu.test(row)) addOverride(exceptions, group, date, []);
+    else {
+      const bath = [...row.matchAll(/\b(?:morgonbad|bad)\s+([^,]+)/giu)]
+        .flatMap(([, times]) => clockRanges(times) ?? []);
+      if (bath.length) addOverride(exceptions, group, date, bath);
+    }
+  }
+  if (!exceptions.length) throw new Error("Missing Grums holiday exceptions: " + venue.exceptionsUrl);
+  return { exceptions, notices: [] };
+}
+
 function parseDated($, venue, source, today) {
   const exceptions = [];
   const hours = venue.groups.map(spec => {
@@ -10668,6 +10718,7 @@ function parseRonnebyTable($, venue, source) {
 
 const parsers = {
   arjangWeek: parseArjang,
+  grumsWeek: parseGrums,
   datedHoljebadet: parseHoljebadet,
   datedVictoriabadet: parseVictoriabadet,
   datedHalleviksbadet: parseHalleviksbadet,
@@ -11004,6 +11055,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 
 function registeredExceptions(venue, html, today, hours) {
   if (venue.format === "hudikSwim") return hudikChristmas(venue, html, today, hours);
+  if (venue.format === "grumsWeek") return grumsHolidayHours(venue, html, today, hours);
   if (venue.format === "noraHours") return noraSchoolHolidays(html, today, hours);
   if (venue.format === "abybadetMolndal") return abybadetNotices(venue, html, today, hours);
   if (venue.format === "arjeplogWeek") return arjeplogClosureNews(venue, html, today, hours);
