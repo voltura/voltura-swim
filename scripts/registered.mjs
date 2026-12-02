@@ -1257,6 +1257,59 @@ function parseSjuntorp($, _venue, source) {
   return { hours: [swim, entry] };
 }
 
+function parseBollnasSwim($, venue, source, today) {
+  const town = venue.id === "bollnas-simhall";
+  const table = $("main table").filter((_, node) => /(?:från )?\d{1,2} \p{L}+ 20\d{2}/iu.test($(node).find("caption").text())).first();
+  const caption = normal(table.find("caption").text());
+  const dates = [...caption.matchAll(/\d{1,2} \p{L}+ 20\d{2}/gu)].map(match => dateOf(match[0], today));
+  const [validFrom, validTo] = dates;
+  if (!table.length || !validFrom) throw new Error("Missing Bollnäs public swim schedule edition");
+  const groups = [
+    { label: "Allmänt bad", kind: "swim", poolKind: "leisure" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: venue.pools[0].length },
+  ];
+  const weeks = groups.map(() => emptyWeek());
+  const classified = (clocks, notes) => {
+    const publicSwim = [];
+    const laps = [];
+    for (const value of clocks) {
+      const row = value.trim();
+      const intervals = clockRanges(row);
+      if (!intervals) continue;
+      if (town && /\*{2}/u.test(row) && /endast bastu/iu.test(notes)) continue;
+      const lapOnly = /\bmotionssim\b/iu.test(row) || /\*(?!\*)$/u.test(row) && /motionssim/iu.test(notes);
+      if (lapOnly) laps.push(...intervals.map(interval => ({ ...interval,
+        ...(/18 år/iu.test(notes) && { restricted: true, note: "Motionssim, 18-årsgräns" }) })));
+      else publicSwim.push(...intervals);
+    }
+    return [publicSwim, laps];
+  };
+  table.find("tr").slice(1).each((_, node) => {
+    const cells = $(node).children("td");
+    const day = weekdays.indexOf(normal(cells.eq(0).text()).toLowerCase());
+    if (day < 0) return;
+    const [regular, lap] = classified(lines($, cells.eq(1)), normal(cells.eq(2).text()));
+    weeks[0][day] = regular;
+    weeks[1][day] = lap;
+  });
+  if (weeks.some(week => week.includes(null))) throw new Error("Incomplete Bollnäs public swim timetable");
+  const hours = groups.map((group, index) => ({ ...makeGroup(group, weeks[index], source), validFrom,
+    ...(validTo && { validTo }) }));
+  const exceptions = [];
+  const holiday = $("main table").filter((_, node) => /DagDatumÖppet/iu.test($(node).find("tr").first().text().replace(/\s/gu, ""))).first();
+  holiday.find("tr").slice(1).each((_, node) => {
+    const cells = $(node).children("td");
+    const label = normal(cells.eq(1).text());
+    const year = Number(validFrom.slice(0, 4)) + (label.endsWith("/1") ? 1 : 0);
+    const date = dateOf(label, today, year);
+    if (!date) return;
+    const [regular, lap] = classified(lines($, cells.eq(2)), "");
+    addOverride(exceptions, hours[0], date, regular);
+    addOverride(exceptions, hours[1], date, lap);
+  });
+  return { hours, exceptions };
+}
+
 function hudikAdmission(windows, lead) {
   const merged = [];
   for (const window of [...windows].sort((a, b) => a.start - b.start)) {
@@ -10339,6 +10392,7 @@ const parsers = {
   monsterasHours: parseMonsterasHours,
   datedUlricehamnSimhall: parseUlricehamnSimhall,
   datedTarnabadet: parseTarnabadet,
+  bollnasSwim: parseBollnasSwim,
   hudikSwim: parseHudikSwim,
   datedKarlskronaSwim: parseKarlskronaSwim,
   vaggaIndoor: parseVaggaIndoor,

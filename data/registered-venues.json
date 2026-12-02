@@ -19340,5 +19340,180 @@
         ]
       }
     ]
+  },
+  {
+    "id": "bollnas-simhall",
+    "name": "Bollnäs simhall",
+    "operator": "Bollnäs kommun",
+    "municipalityCode": "2183",
+    "directory": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar",
+    "district": "Bollnäs",
+    "address": "Hedgatan 10",
+    "location": [
+      61.35047,
+      16.381585
+    ],
+    "format": "bollnasSwim",
+    "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
+    "contact": {
+      "phone": "0278-250 79",
+      "email": "sporthall.bollnas@bollnas.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "depth": [
+          1.2,
+          3.5
+        ]
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "teaching",
+        "length": 12.5
+      },
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Vissa motionspass har 18-årsgräns. Lilla bassängens tider påverkas av simskola och aktiviteter."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och badentré",
+          "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://bollnas.se/arkiv/nyheter/nyhetsarkiv/arkiverade-nyheter-bollnas-vaxer/2023-10-24-vi-utreder-bollnas-simhall",
+        "images": [
+          {
+            "url": "/images/18.2a0b4cc118b37bb8afe164ec/1698052976198/bollnas-simhall.webp",
+            "preview": "/images/18.2a0b4cc118b37bb8afe164ec/1698052976198/x480p/bollnas-simhall.webp",
+            "caption": "Bollnäs simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arbra-simhall",
+    "name": "Arbrå simhall",
+    "operator": "Bollnäs kommun",
+    "municipalityCode": "2183",
+    "directory": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar",
+    "district": "Arbrå",
+    "address": "Elevvägen 5",
+    "location": [
+      61.479223,
+      16.380756
+    ],
+    "format": "bollnasSwim",
+    "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall",
+    "contact": {
+      "phone": "0278-252 28",
+      "email": "sporthall.arbra@bollnas.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 16.67,
+        "depth": [
+          1.2,
+          3.4
+        ]
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "teaching",
+        "length": 7,
+        "temperature": [
+          32,
+          33
+        ],
+        "depth": [
+          0.6,
+          0.9
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "De markerade motionspassen har 18-årsgräns. Under delar av vårterminen är lilla bassängen bokad vissa torsdagar."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och badentré",
+          "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall"
+        },
+        {
+          "title": "Bildlicens CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Arbr%C3%A5_sim-_och_sporthall_220813.jpg",
+        "publisher": "Språka / Wikimedia Commons, CC BY-SA 4.0",
+        "images": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Arbr%C3%A5_sim-_och_sporthall_220813.jpg",
+            "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Arbr%C3%A5_sim-_och_sporthall_220813.jpg/330px-Arbr%C3%A5_sim-_och_sporthall_220813.jpg",
+            "caption": "Ingången till Arbrå sim- och sporthall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kilafors-simhall",
+    "name": "Kilafors simhall",
+    "operator": "Bollnäs kommun",
+    "municipalityCode": "2183",
+    "directory": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar",
+    "district": "Kilafors",
+    "address": "Skolgatan 1",
+    "location": [
+      61.228496,
+      16.569843
+    ],
+    "format": "seasonNotice",
+    "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall",
+    "closedPattern": "Kilafors simhall är stängd för tillfället",
+    "closureText": "Bassängen är stängd i väntan på åtgärder. Bastun är öppen.",
+    "contact": {
+      "phone": "0278-252 38",
+      "email": "sporthall.kilafors@bollnas.se"
+    },
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "teaching",
+        "length": 12
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym"
+    ]
   }
 ]
