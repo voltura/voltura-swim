@@ -17498,5 +17498,82 @@
         ]
       }
     ]
+  },
+  {
+    "id": "moga-fritid-simhall",
+    "name": "Moga Fritid simhall",
+    "municipalityCode": "1465",
+    "operator": "Svenljunga kommun",
+    "format": "factsOnly",
+    "url": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/simhall-badhus",
+    "directory": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv",
+    "address": "Simmaregatan",
+    "district": "Svenljunga",
+    "location": [
+      57.491121,
+      13.1213986
+    ],
+    "contact": {
+      "phone": "0325-181 92"
+    },
+    "factsSelector": "main .sv-contact2-portlet:has(#Kontaktperson)",
+    "closedPattern": "Moga Fritid har stängt på grund av omfattande renovering",
+    "closureText": "Stängt för renovering. Planerad återöppning våren 2028.",
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          27,
+          27
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "length": 12.5,
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "teaching"
+      },
+      {
+        "name": "Träningsbassäng",
+        "length": 12.5,
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Renovering och återöppning",
+          "url": "https://www.svenljunga.se/ovrigt/kontakta-oss/driftstatus/driftkommunikation/pagaende-arbeten/2026-10-15-moga-fritid-simhall-stangd-for-renovering"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.svenljunga.se/ovrigt/nyheter/nyheter/2025-10-27-moga-fritid-fyller-50-ar",
+        "images": [
+          {
+            "url": "https://www.svenljunga.se/images/18.2b1190f19a0db8de071aa/1761569296703/Moga%20fritid%20simhall%20nyhet.webp",
+            "preview": "https://www.svenljunga.se/images/18.2b1190f19a0db8de071aa/1761569296703/x480p/Moga%20fritid%20simhall%20nyhet.webp",
+            "caption": "Simbassängen i Moga Fritid före renoveringen"
+          }
+        ]
+      }
+    ]
   }
 ]
