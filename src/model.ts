@@ -59,7 +59,7 @@ export type Schedule = {
 export type Section = {
   id: string;
   name: string;
-  environment: "indoor" | "outdoor";
+  environment: "indoor" | "outdoor" | "mixed";
   address?: string;
   district?: string;
   website?: string;

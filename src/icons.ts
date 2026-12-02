@@ -44,6 +44,6 @@ const marks = {
   indoor: '<path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-6h6v6"/>',
 } as const;
 
-export function icon(name: keyof typeof marks, size = 20) {
-  return `<svg width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">${marks[name]}</svg>`;
+export function icon(name: keyof typeof marks | "mixed", size = 20) {
+  return `<svg width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">${marks[name === "mixed" ? "swim" : name]}</svg>`;
 }

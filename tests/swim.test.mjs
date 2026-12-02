@@ -299,6 +299,16 @@ test("the public swim sentence keeps regular hours, restrictions and seasonal cl
   assert.throws(() => parseRegistered(venue, closure, undefined, "2026-09-02", "2026-09-02T12:00Z"), /after closure/u);
 });
 
+test("a section with indoor and outdoor pools matches either setting", () => {
+  const now = new Date("2026-12-02T18:00:00Z");
+  const mixed = openTestVenue(now);
+  mixed.sections[0].environment = "mixed";
+  for (const environment of ["indoor", "outdoor"]) {
+    assert.equal(findFacilities([mixed], { ...initialFilters(), environment }, "name", undefined, now, true).length, 1);
+  }
+  assert.equal(translate("sv", "mixed"), "Inomhus och utomhus");
+});
+
 test("geography uses physical municipalities and a radius matches one qualifying entrance across counties", () => {
   assert.equal(counties.length, 21);
   assert.equal(municipalities.length, 290);

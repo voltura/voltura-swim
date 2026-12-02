@@ -5,7 +5,7 @@ import type { PoolRatings } from "./ratings";
 
 export type Point = [number, number];
 export type Filters = {
-  query: string; open: boolean; environment: "" | Section["environment"];
+  query: string; open: boolean; environment: "" | Exclude<Section["environment"], "mixed">;
   length: number; temperature: number; amenities: Set<AmenityKey>; operator: string; plan?: { date: string; minute: number };
   county: string; municipality: string; radius: number;
   exclude?: string;
@@ -43,7 +43,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     });
     const sections = facility.sections.filter(section => {
       if (filters.radius && location && (!section.location || distance(location, section.location) > filters.radius)) return false;
-      if (filters.environment && section.environment !== filters.environment) return false;
+      if (filters.environment && section.environment !== filters.environment && section.environment !== "mixed") return false;
       if (filters.length || filters.temperature) {
         const pools = matchingPools(section);
         const blocked = currentWindows(section).filter(item => item.length && item.window.publicLanes === 0)

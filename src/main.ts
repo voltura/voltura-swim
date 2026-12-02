@@ -1043,8 +1043,9 @@ document.addEventListener("click", event => {
     const cards = root.querySelector<HTMLElement>("#filtered-cards");
     if (cards) {
       const firstAdded = visibleCards;
-      visibleCards = Math.min(visibleCards + listPageSize, listResults.length);
-      cards.insertAdjacentHTML("beforeend", resultCards(listResults, firstAdded, visibleCards));
+      const nextVisibleCards = Math.min(visibleCards + listPageSize, listResults.length);
+      cards.insertAdjacentHTML("beforeend", resultCards(listResults, firstAdded, nextVisibleCards));
+      visibleCards = nextVisibleCards;
       const added = [...cards.children].slice(firstAdded);
       for (const card of added) initializeCards(card);
       if (visibleCards === listResults.length) clicked.remove();

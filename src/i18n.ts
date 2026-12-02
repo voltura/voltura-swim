@@ -25,7 +25,7 @@ export const english = {
   closed: "Closed", unconfirmed: "Hours unconfirmed", today: "Today", directions: "Directions",
   travelMode: "Travel mode", routeDefault: "Maps default", driving: "Driving", walking: "Walking", transit: "Public transport", cycling: "Cycling",
   settings: "Settings", clear: "Clear filters", close: "Close", remove: "Remove {filter}",
-  indoor: "Indoor", outdoor: "Outdoor", environment: "Pool setting", any: "Any",
+  indoor: "Indoor", outdoor: "Outdoor", mixed: "Indoor and outdoor", environment: "Pool setting", any: "Any",
   length: "Pool length", temperature: "Water temperature", limited: "Restricted access",
   sauna: "Sauna", hotTub: "Hot tub", gym: "Gym", classes: "Classes", babysim: "Baby swimming", present: "Available",
   absent: "Unavailable", unpublished: "Unpublished", countUnpublished: "Count unpublished",
