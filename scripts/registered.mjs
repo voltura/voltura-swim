@@ -11295,6 +11295,35 @@ function parseAkersbadetSwim($, venue, source) {
   ] };
 }
 
+function parseKatrineholmSwim($, venue, source, today) {
+  const regular = heading($, "^Ordinarie öppettider i simhallen$");
+  const week = parseWeek(lines($, regular.next("ul")).map(row => row.replace(/\s+klockan/iu, "")));
+  const text = normal($("main").text());
+  const extra = Number(text.match(/När kassan stänger har du ytterligare (\d+) min/iu)?.[1]);
+  if (!Number.isFinite(extra)) throw new Error("Missing Katrineholm swimming cutoff");
+  const poolHours = intervals => intervals.map(interval => ({ ...interval, end: interval.end + extra }))
+    .filter(interval => interval.end <= 1440);
+  const hours = venue.groups.map(group => makeGroup(group, week.map(day =>
+    group.kind === "entry" || day === null ? day : poolHours(day)), source));
+  const christmas = heading($, "^Julens öppettider i simhallen");
+  const published = text.match(/Senast uppdaterad:\s*(\d{1,2} \p{L}+ 20\d{2})/iu)?.[1];
+  const datedUpdate = published && dateOf(published, today);
+  const exceptions = [];
+  if (christmas.length && datedUpdate) {
+    const updateYear = Number(datedUpdate.slice(0, 4));
+    const christmasYear = datedUpdate.slice(5, 7) === "01" ? updateYear - 1 : updateYear;
+    for (const row of lines($, christmas.next("ul"))) {
+      const holiday = row.match(/^(julafton|juldagen|annandag jul|nyårsafton|nyårsdagen|trettondagsafton|trettondagen)\b/iu)?.[1].toLowerCase();
+      const year = /^(nyårsdagen|tretton)/u.test(holiday ?? "") ? christmasYear + 1 : christmasYear;
+      const date = holidayDates(year)[holiday];
+      const intervals = clockRanges(row);
+      if (!date || intervals === null) continue;
+      for (const group of hours) addOverride(exceptions, group, date, group.kind === "entry" ? intervals : poolHours(intervals));
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -11697,6 +11726,7 @@ const parsers = {
   flenSwim: parseFlenSwim,
   larslundaSwim: parseLarslundaSwim,
   akersbadetSwim: parseAkersbadetSwim,
+  katrineholmSwim: parseKatrineholmSwim,
   ronnebyTable: parseRonnebyTable,
   gustavsvikCalendar: parseGustavsvikCalendar,
   datedGustavsvikSummer: parseGustavsvikSummer,

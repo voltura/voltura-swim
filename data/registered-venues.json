@@ -300,6 +300,40 @@
     }]
   },
   {
+    "id": "duveholmshallens-simhall",
+    "name": "Duveholmshallens simhall",
+    "municipalityCode": "0483",
+    "operator": "Katrineholms kommun",
+    "format": "katrineholmSwim",
+    "url": "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sportcentrum-anlaggningar-och-hallar/simhallen.html",
+    "address": "Västgötagatan 39",
+    "location": [58.9801189, 16.1967782],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "groups": [
+      { "label": "Äventyrsbad och familjebad", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Entré", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25, "lanes": 8 },
+      { "name": "Hoppbassängen", "kind": "leisure" },
+      { "name": "Bubbelpoolen", "kind": "leisure" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Äventyrsbad med barnlagun", "kind": "leisure" }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-katrineholm/katrineholm-duveholmshallen/",
+        "publisher": "Actic",
+        "images": [{ "url": "/wp-content/uploads/2020/12/actic_katrineholm_sim.jpg", "caption": "25-metersbassängen i Duveholmshallen" }]
+      },
+      {
+        "url": "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sportcentrum-anlaggningar-och-hallar.html",
+        "images": [{ "url": "/images/200.3ac74c221715da0b51052/1586414059041/x800p/simbass%C3%A4ngen_ljus_simhallen.jpg", "caption": "Simbassängen i Duveholmshallen" }]
+      }
+    ]
+  },
+  {
     "id": "karlsrobadet",
     "name": "Karlsrobadet",
     "municipalityCode": "1285",

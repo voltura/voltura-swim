@@ -291,6 +291,7 @@ const operatorLogos = new Map([
   ["Kristinedals Träningscenter", { src: `${base}operators/kristinedals-traningscenter.svg`, kind: "local operator-logo-local-dark", width: 209, height: 44 }],
   ["Filipstads kommun", { src: `${base}operators/filipstads-kommun.svg`, kind: "local", width: 261.46, height: 115.2 }],
   ["Storfors kommun", { src: `${base}operators/storfors-kommun.png`, kind: "local", width: 200, height: 51 }],
+  ["Katrineholms kommun", { src: `${base}operators/katrineholms-kommun.svg`, kind: "local operator-logo-local-dark", width: 688.9, height: 136.5 }],
   ["Strängnäs kommun", { src: `${base}operators/strangnas-kommun.svg`, kind: "local", width: 245, height: 46 }],
   ["Flens kommun", { src: `${base}operators/flens-kommun.png`, kind: "local", width: 476, height: 208 }],
   ["Ljusdals kommun", { src: `${base}operators/ljusdals-kommun.svg`, kind: "local", width: 987, height: 165 }],
