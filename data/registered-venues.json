@@ -2292,6 +2292,37 @@
     ]
   },
   {
+    "id": "nassjo-simhall",
+    "name": "Nässjö simhall",
+    "operator": "Nässjö kommun",
+    "municipalityCode": "0682",
+    "format": "nassjoHours",
+    "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall.html",
+    "hoursUrl": "https://nassjo.se/kultur-och-fritid/fritid/simhall/simhallens-oppettider.html",
+    "factsUrl": "https://nassjo.se/uppleva-och-gora/aktivitet/nassjo-simhall.html",
+    "address": "Anneforsvägen 22",
+    "district": "Nässjö",
+    "location": [57.65860, 14.69986],
+    "contact": { "phone": "0380-51 82 01", "email": "simhallen@nassjo.se" },
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Lilla bassängen", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "photoSources": [
+      {
+        "url": "https://nassjo.se/uppleva-och-gora/aktivitet/nassjo-simhall.html",
+        "publisher": "Nässjö kommun",
+        "images": [
+          {
+            "url": "/images/18.10e76864165add3787c1160/1711553326903/simhall%20badhus%20n%C3%A4ssj%C3%B6%201000x650.webp",
+            "caption": "Nässjö simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "bolidens-badhus",
     "name": "Bolidens badhus",
     "operator": "Skellefteå kommun",

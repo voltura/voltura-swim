@@ -2050,6 +2050,42 @@ function parseNolhagaAccordions($, _venue, source) {
   ] };
 }
 
+function parseNassjoHours($, _venue, source, today) {
+  const table = $("main table").filter((_, node) => /^Öppettider Simhallen$/iu.test(normal($(node).children("caption").text()))).first();
+  const swimming = emptyWeek();
+  const entry = emptyWeek();
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.eq(0).text()).toLowerCase());
+    if (day < 0) continue;
+
+    const publicTimes = lines($, cells.eq(1));
+    const intervals = clockRanges(publicTimes.join(" "));
+    if (intervals === null) continue;
+    swimming[day] = publicTimes.flatMap(line => (clockRanges(line) ?? []).map(interval =>
+      /\b18\s*\+/u.test(line) ? { ...interval, restricted: true, note: "18-årsgräns" } : interval));
+
+    const cutoff = lines($, cells.eq(2)).join(" ").match(/(\d{1,2})[.:](\d{2})\s+Kassan stänger/iu);
+    const end = cutoff ? minutes(cutoff[1], cutoff[2]) : 1440;
+    entry[day] = swimming[day].map(window => ({ start: window.start, end: Math.min(end, window.end) }))
+      .filter(window => window.start < window.end);
+  }
+  const hours = [
+    makeGroup({ label: "Simhall", kind: "swim" }, swimming, source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, entry, source),
+  ];
+  const exceptions = [];
+  for (const line of lines($, heading($, "^Ändrade öppettider$").parent())) {
+    const day = line.match(weekdayStart)?.[1].toLowerCase();
+    const date = day && dateOf(line, today);
+    if (!date || (new Date(date).getUTCDay() + 6) % 7 !== weekdays.indexOf(day)) continue;
+
+    const intervals = clockRanges(line.replace(/\.$/u, ""));
+    for (const group of hours) addOverride(exceptions, group, date, intervals);
+  }
+  return { hours, exceptions };
+}
+
 function tableRows($, table) {
   return $(table).find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => lines($, cell).join(" ")));
 }
@@ -3936,6 +3972,7 @@ const parsers = {
   iksuHours: parseIksuHours,
   kokpunktenHours: parseKokpunktenHours,
   tillbergaHours: parseTillbergaHours,
+  nassjoHours: parseNassjoHours,
   jonkopingHours: parseJönköpingHours,
   datedOrnskoldsvik: parseOrnskoldsvik,
   datedParadiset: parseParadiset,

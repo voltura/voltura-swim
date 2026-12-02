@@ -71,6 +71,7 @@ const operatorLogos = new Map([
     ["Västerås Simsällskap", "vasteras-simsallskap.jpg", 200, 160],
     ["Norrköpings kommun", "norrkopings-kommun.svg", 65, 62],
     ["Motala kommun", "motala-kommun.webp", 250, 137],
+    ["Nässjö kommun", "nassjo-kommun.svg", 469.5, 223.7],
     ["Leda Teamet AB", "leda-teamet.png", 300, 300],
     ["Bjuvs kommun", "bjuvs-kommun.webp", 179, 71],
     ["Uddevalla kommun", "uddevalla-kommun.webp", 200, 200],

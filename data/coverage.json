@@ -305,6 +305,17 @@
     ]
   },
   {
+    "municipalityCode": "0682",
+    "status": "in review",
+    "sources": [
+      "https://nassjo.se/kultur-och-fritid/fritid/simhall.html",
+      "https://nassjo.se/kultur-och-fritid/fritid/simhall/simhallens-oppettider.html",
+      "https://nassjo.se/barn-och-utbildning/simundervisning.html",
+      "https://nassjo.se/kultur-och-fritid/natur-och-friluftsliv/kommunens-badplatser.html",
+      "https://nassjo.se/nassjo-vaxer/utveckling-i-nassjo/utveckling-i-nassjo/simhallsprojektet/bakgrund-simhallsprojektet.html"
+    ]
+  },
+  {
     "municipalityCode": "0780",
     "status": "in review",
     "sources": [
