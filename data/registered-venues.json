@@ -5277,6 +5277,80 @@
     }]
   },
   {
+    "id": "ystad-arena-bad",
+    "name": "Ystad Arena Bad",
+    "operator": "Ystads kommun",
+    "municipalityCode": "1286",
+    "format": "ystadArenaWeek",
+    "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad",
+    "hoursUrl": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/oppettider-ystad-arena-bad",
+    "directory": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad",
+    "address": "Fridhemsgatan 27",
+    "district": "Ystad",
+    "location": [55.433401, 13.834013],
+    "groups": [
+      { "table": "^Ordinarie öppettider$", "columns": [1], "label": "Insläpp via reception", "kind": "entry" },
+      { "table": "^Ordinarie öppettider$", "columns": [2], "label": "Motionsbassäng", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "table": "^Ordinarie öppettider$", "columns": [3], "label": "Familjebad", "kind": "swim", "poolKind": "leisure" },
+      { "table": "^Ordinarie öppettider$", "columns": [4], "label": "Multibassäng", "kind": "swim", "poolKind": "teaching" }
+    ],
+    "pools": [
+      { "name": "25-metersbassäng", "length": 25, "kind": "lap", "lanes": 8, "temperature": [28, 28] },
+      { "name": "Multibassäng", "kind": "teaching", "temperature": [30, 34] },
+      { "name": "Familjebad", "kind": "leisure" },
+      { "name": "Plaskbassäng", "kind": "leisure", "temperature": [32, 32] }
+    ],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "notes": ["Förboka familjebadet under helger och lov för garanterad plats."],
+      "links": [
+        { "title": "Förbokning", "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/forbokning" },
+        { "title": "Priser", "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/priser" }
+      ]
+    },
+    "photoSources": [{
+      "images": [
+        {
+          "url": "/images/200.6eaa8f7f19545e0c62230b7c/1741611954889/_MG_0399.webp",
+          "preview": "https://ystad.se/images/200.6eaa8f7f19545e0c62230b7c/1741611954889/x480p/_MG_0399.webp",
+          "caption": "Hopptornet på Ystad Arena Bad"
+        },
+        {
+          "url": "/images/200.5e0f78b192bd39b23237b6/1730189672860/_MG_0161.JPG",
+          "preview": "https://ystad.se/images/200.5e0f78b192bd39b23237b6/1730189672860/x480p/_MG_0161.JPG",
+          "caption": "Familjebadet på Ystad Arena Bad"
+        }
+      ]
+    }]
+  },
+  {
+    "id": "nybrostrandsbadet",
+    "name": "Nybrostrandsbadet",
+    "operator": "Ystads kommun",
+    "municipalityCode": "1286",
+    "format": "datedNybrostrand",
+    "environment": "outdoor",
+    "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/nybrostrandsbadet",
+    "directory": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad",
+    "address": "Bassängvägen 9",
+    "district": "Nybrostrand",
+    "location": [55.432031, 13.94446],
+    "pools": [
+      { "name": "25-metersbassäng", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "classes"],
+    "visit": { "notes": ["För att bada utan en vuxen krävs att du har fyllt 12 år och är simkunnig."] },
+    "photoSources": [{
+      "images": [{
+        "url": "/images/18.443f02ed19c9877de2532dd7/1773139172093/DJI_20250623085501_0041_D.jpg",
+        "preview": "https://ystad.se/images/18.443f02ed19c9877de2532dd7/1773139172093/x480p/DJI_20250623085501_0041_D.jpg",
+        "caption": "Nybrostrandsbadet sett ovanifrån"
+      }]
+    }]
+  },
+  {
     "id": "nybobadet",
     "name": "Nybobadet",
     "operator": "Nybo samhällsförening",

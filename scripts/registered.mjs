@@ -3004,6 +3004,87 @@ function parseWeeklyTables($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseYstadArena($, venue, source, today) {
+  const { hours, exceptions } = parseWeeklyTables($, venue, source, today);
+  for (const table of $("main table").toArray()) {
+    const caption = normal($(table).find("caption").text());
+    const period = caption.match(/(\d{1,2} \p{L}+ 20\d{2})\s*[-–]\s*(\d{1,2} \p{L}+ 20\d{2})/u);
+    if (!period) continue;
+    const from = dateOf(period[1], today);
+    const to = dateOf(period[2], today);
+    if (!from || !to || from > to) throw new Error("Unrecognized Ystad holiday dates");
+
+    const holidayDate = label => [Number(from.slice(0, 4)), Number(to.slice(0, 4))]
+      .map(year => dateOf(label, today, year)).find(date => date && date >= from && date <= to);
+    const [header, ...rows] = tableRows($, table);
+    for (const [label, ...cells] of rows) {
+      const date = holidayDate(label);
+      for (const [index, group] of hours.entries()) {
+        const column = venue.groups[index].columns[0];
+        if (column < header.length) addOverride(exceptions, group, date, clockRanges(cells[column - 1] ?? ""));
+      }
+    }
+
+    const extra = $("main [data-ystad-holiday] table").first();
+    const [extraHeader, ...extraRows] = tableRows($, extra);
+    const multiColumn = extraHeader?.findIndex(label => /^multibassängen$/iu.test(label)) ?? -1;
+    const multi = hours.find(group => group.label === "Multibassäng");
+    if (multi && multiColumn >= 0) {
+      for (const row of extraRows) {
+        addOverride(exceptions, multi, holidayDate(row[0]), clockRanges(row[multiColumn] ?? ""));
+      }
+    }
+  }
+  return { hours, exceptions };
+}
+
+async function fetchYstadArenaHours(url, venue, fetchOfficial, trySource) {
+  const opening = await fetchOfficial(url);
+  const $ = load(opening);
+  const announced = $("main table caption").toArray().map(node =>
+    normal($(node).text()).match(/^(\p{L}+lov)\b/iu)?.[1]).find(Boolean);
+  if (!announced) return opening;
+  const homepage = await trySource(venue.url, () => fetchOfficial(venue.url));
+  if (!homepage) return opening;
+  const details = load(homepage);
+  const source = details("main a[href*='/nyhetsarkiv/']").toArray().find(link =>
+    normal(details(link).text()).toLowerCase().startsWith(announced.toLowerCase()));
+  const href = source && details(source).attr("href");
+  if (!href) return opening;
+  const requested = new URL(href, url);
+  if (requested.origin !== new URL(url).origin) return opening;
+  const article = await trySource(requested.href, () => fetchOfficial(requested.href));
+  if (!article) return opening;
+  const news = load(article);
+  const table = news("main table").filter((_, node) => /multibassängen/iu.test(news(node).find("thead").text())).first();
+  if (!table.length) return opening;
+  $("main").append(`<div data-ystad-holiday>${news.html(table)}</div>`);
+  return $.html();
+}
+
+function parseNybrostrand($, _venue, source, today) {
+  const text = normal($("main").text());
+  const reopen = text.match(/stängt för säsongen\.\s*Välkomna åter (\d{1,2} \p{L}+ 20\d{2})/iu);
+  const nextOpening = reopen && dateOf(reopen[1], today);
+  if (nextOpening && today < nextOpening) {
+    return { closure: { from: today, to: addDays(nextOpening, -1), text: "Stängt för säsongen", url: source.url } };
+  }
+  const title = heading($, "^Öppettider");
+  const closed = { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)] };
+  const dates = normal(title.text()).match(/^Öppettider (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)(?: (20\d{2}))?/iu);
+  if (!dates) return closed;
+  const year = Number(dates[3] ?? $("meta[name='DC.modified']").attr("content")?.slice(0, 4));
+  if (!Number.isInteger(year) || year < 2000) return closed;
+  const body = title.closest(".sv-text-portlet").nextUntil(".sv-text-portlet:has(h2,h3)");
+  const weekdayLines = [...lines($, body.find("p,li")), ...body.find("table").toArray()
+    .flatMap(table => tableRows($, table).map(row => row.join(" ")))];
+  const week = parseWeek(weekdayLines);
+  if (week.some(day => day === null)) return closed;
+  const from = dateOf(dates[1], today, year);
+  const to = dateOf(dates[2], today, year);
+  return publishedSummer([{ from, to, week }], year, today, source);
+}
+
 function listedExceptions(html, url, today, hours) {
   const $ = load(html);
   const notices = [];
@@ -4557,6 +4638,8 @@ const parsers = {
   kustparksbadet: parseKustparksbadet,
   datedKneippbyn: parseKneippbyn,
   weeklyTables: parseWeeklyTables,
+  ystadArenaWeek: parseYstadArena,
+  datedNybrostrand: parseNybrostrand,
   datedTables: parseDated,
   datedList: parseDated,
   datedMotalaCalendar: parseMotalaCalendar,
@@ -4759,7 +4842,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const limepark = venue.format === "datedLimeparkCalendar";
         const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
-          : venue.format === "datedMotalaCalendar" ? fetchMotalaCalendar(venue, hours, fetchOfficial) : venue.hoursWordPress
+          : venue.format === "datedMotalaCalendar" ? fetchMotalaCalendar(venue, hours, fetchOfficial)
+          : venue.format === "ystadArenaWeek" ? fetchYstadArenaHours(hours, venue, fetchOfficial, trySource) : venue.hoursWordPress
           ? fetchOfficial(venue.hoursWordPress, "json").then(page => {
             if (page.status !== "publish" || !page.content?.rendered) throw new Error("Missing published WordPress swimming page");
             return "<main>" + page.content.rendered + "</main>";

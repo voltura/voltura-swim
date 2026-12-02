@@ -91,6 +91,7 @@ const operatorLogos = new Map([
     ["Föreningen Eljarödsbadet", "foreningen-eljarodsbadet.png", 710, 90],
     ["Spjutstorps Idrottsförening", "spjutstorps-if.png", 200, 216],
     ["Tosselilla Sommarland", "tosselilla.png", 600, 200],
+    ["Ystads kommun", "ystads-kommun.svg", 100, 58],
     ["Borås Stad", "boras-stad.svg", 286, 50],
     ["Marks kommun", "marks-kommun.svg", 154, 40],
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
