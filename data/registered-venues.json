@@ -21242,5 +21242,241 @@
     "photoSources": [{
       "images": [{ "url": "/images/18.63c2878d19c47c88a144a9e6/1771405528961/akersbadet_ny_balja2.jpg", "caption": "Bassängen i Åkersbadet" }]
     }]
+  },
+  {
+    "id": "aquarena-soderhamn",
+    "name": "Aquarena Hällåsen",
+    "municipalityCode": "2182",
+    "operator": "Söderhamns kommun",
+    "format": "soderhamnAquarena",
+    "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
+    "hoursUrl": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen/oppettider-aquarena.html",
+    "factsUrl": "https://www.soderhamn.se/sidor/forskola-skola-och-utbildning/grundskola/lov-ledighet-och-lasarstider.html",
+    "directory": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar.html",
+    "address": "Hällåsen 606",
+    "district": "Söderhamn",
+    "location": [
+      61.288906,
+      17.070951
+    ],
+    "contact": {
+      "phone": "0270-751 23",
+      "email": "aquarena@soderhamn.se"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Simning",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      }
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          26,
+          27
+        ],
+        "lanes": 7
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 12.5,
+        "temperature": [
+          32,
+          33
+        ]
+      },
+      {
+        "name": "Lagunen",
+        "kind": "leisure",
+        "temperature": [
+          33,
+          33
+        ]
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Torsdag kväll är vuxenbad utanför skollov. Lagunen är för barn upp till nio år med eventuell medföljande vuxen."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och helgdagar",
+          "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen/oppettider-aquarena.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
+        "images": [
+          {
+            "url": "/images/18.5fe532cc18511e1bcfb250/1712664007520/hinderbana-aquarena.webp",
+            "caption": "Hinderbana i Aquarenas stora bassäng",
+            "preview": "/images/18.5fe532cc18511e1bcfb250/1712664007520/x480p/hinderbana-aquarena.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ljusne-inomhusbad",
+    "name": "Ljusne inomhusbad",
+    "municipalityCode": "2182",
+    "operator": "Söderhamns Babysim",
+    "format": "factsOnly",
+    "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-inomhusbad.html",
+    "hoursUrl": "https://www.svenskalag.se/soderhamnsbabysim",
+    "directory": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar.html",
+    "address": "Hagavägen 1",
+    "district": "Ljusne",
+    "location": [
+      61.213595,
+      17.129692
+    ],
+    "reservationOnly": true,
+    "contact": {
+      "email": "ljusnesimhall@outlook.com"
+    },
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 12.5
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Privatpersoner från 18 år kan boka bassängen. Omklädningsrum och duschar delas med idrottshallen."
+      ],
+      "links": [
+        {
+          "title": "Hyra och priser",
+          "url": "https://www.svenskalag.se/soderhamnsbabysim"
+        }
+      ]
+    },
+    "booking": [
+      {
+        "title": "Boka bassängen",
+        "url": "https://soderhamn.rbok.se/#/KundBokaResurser"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.svenskalag.se/soderhamnsbabysim",
+        "images": [
+          {
+            "url": "https://images.svenskalag.se/b7079d71-4fed-4d20-9188-e379b5d62a07/Ljusne%20simhall.jpg?0",
+            "caption": "Varmvattenbassängen i Ljusne"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "farila-sim-och-sporthall",
+    "name": "Färila sim- och sporthall",
+    "municipalityCode": "2161",
+    "operator": "Ljusdals kommun",
+    "format": "farilaSwim",
+    "url": "https://www.ljusdal.se/simhall",
+    "hoursUrl": "https://www.ljusdal.se/upplevagora/farilasimochsporthall/oppettiderochpriser.4.555fd9db14d4cc293a9606b0.html",
+    "exceptionsUrl": "https://www.ljusdal.se/upplevagora/farilasimochsporthall/oppettiderochpriser/oppettiderunderjullovet.4.4a6a521d158d2b49b87a5380.html",
+    "directory": "https://www.ljusdal.se/upplevagora/idrottmotionochfriluftsliv/sportochidrottshallar.4.21da8e0f14e9137d21456a7.html",
+    "address": "Skolvägen 3",
+    "district": "Färila",
+    "location": [
+      61.799626,
+      15.842844
+    ],
+    "contact": {
+      "phone": "0651-186 30",
+      "email": "simhallen@ljusdal.se"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 16
+      }
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 16,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 8,
+        "temperature": [
+          33,
+          33
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Medtag eget hänglås. Omklädningsrum, bastu och dusch stänger 30 minuter efter badet."
+      ],
+      "links": [
+        {
+          "title": "Julens öppettider",
+          "url": "https://www.ljusdal.se/upplevagora/farilasimochsporthall/oppettiderochpriser/oppettiderunderjullovet.4.4a6a521d158d2b49b87a5380.html"
+        },
+        {
+          "title": "Simskola och babysim",
+          "url": "https://www.ljusdal.se/upplevagora/farilasimochsporthall/simskolorochbabysim.4.7f93c22214d12a7aed430d45.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ljusdal.se/simhall",
+        "images": [
+          {
+            "url": "/images/18.eabd7d819190d0320e83fa6/1724941416204/Simhallen%20ljusdal.se.JPG",
+            "caption": "Färila simhall",
+            "preview": "/images/18.eabd7d819190d0320e83fa6/1724941416204/x480p/Simhallen%20ljusdal.se.JPG"
+          }
+        ]
+      }
+    ]
   }
 ]

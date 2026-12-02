@@ -1,4 +1,12 @@
 {
+  "ljusne-inomhusbad": {
+    "url": "https://www.svenskalag.se/soderhamnsbabysim",
+    "evidence": "kursstarter i Ljusne[\\s\\S]*Anmälan Babysim"
+  },
+  "farila-sim-och-sporthall": {
+    "url": "https://www.ljusdal.se/upplevagora/farilasimochsporthall/simskolorochbabysim.4.7f93c22214d12a7aed430d45.html",
+    "evidence": "Babysim[\\s\\S]*(?:månader|anmälan)"
+  },
   "forshallen": {
     "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/aktiviteterochkurser.1166.html",
     "evidence": "Vid babysim för nybörjare"

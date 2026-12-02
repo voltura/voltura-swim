@@ -2032,5 +2032,28 @@
       "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
       "https://www.vastsverige.com/tidaholm/produkter/forshallen-tidaholms-simhall/"
     ]
+  },
+  {
+    "municipalityCode": "2182",
+    "status": "coverage verified",
+    "sources": [
+      "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
+      "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen/oppettider-aquarena.html",
+      "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-inomhusbad.html",
+      "https://www.svenskalag.se/soderhamnsbabysim",
+      "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar.html",
+      "https://www.soderhamn.se/download/18.485bbcc199c9184068c5a2/1760362290026/Protokoll%20KPR%20pension%C3%A4rsr%C3%A5det%20%C2%A7%C2%A7%2025-33%202025-09-22.pdf#page=9"
+    ],
+    "note": "Aquarena erbjuder drop-in och Ljusne inomhusbad bokas för privat bad. Det tidigare utomhusbadet i Ljusne är avspärrat och kommunen planerar annan användning av platsen."
+  },
+  {
+    "municipalityCode": "2161",
+    "status": "in review",
+    "sources": [
+      "https://www.ljusdal.se/simhall",
+      "https://www.ljusdal.se/upplevagora/farilasimochsporthall/oppettiderochpriser.4.555fd9db14d4cc293a9606b0.html",
+      "https://www.ljusdal.se/upplevagora/farilasimochsporthall/oppettiderochpriser/oppettiderunderjullovet.4.4a6a521d158d2b49b87a5380.html",
+      "https://www.ljusdal.se/upplevagora/idrottmotionochfriluftsliv/sportochidrottshallar.4.21da8e0f14e9137d21456a7.html"
+    ]
   }
 ]
