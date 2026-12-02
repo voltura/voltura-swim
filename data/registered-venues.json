@@ -1570,6 +1570,50 @@
     ]
   },
   {
+    "id": "nolhaga-parkbad",
+    "name": "Nolhaga Parkbad",
+    "municipalityCode": "1489",
+    "operator": "Alingsås kommun",
+    "format": "nolhagaAccordions",
+    "url": "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/",
+    "hoursUrl": "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/oppettiderpriser/",
+    "address": "Nolhaga allé 12",
+    "location": [57.9327515, 12.5211489],
+    "pools": [
+      { "name": "Mjörn", "length": 25, "lanes": 6, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Färgen", "length": 25, "lanes": 4, "kind": "teaching", "temperature": [32, 32] },
+      { "name": "Köllerna upplevelsebad", "kind": "leisure" },
+      { "name": "Badgallerians varmbassäng", "kind": "leisure", "temperature": [30, 30] },
+      { "name": "Terrassens utomhusbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "visit": {
+      "notes": ["Motionssim har drop-in. Förboka upplevelsebad, relax och träningspass för garanterad plats."],
+      "links": [
+        { "title": "Boka upplevelsebad eller relax", "url": "https://alingsas.actorsmartbook.se/" },
+        { "title": "Tillgänglighet", "url": "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/besok/" }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/motionssim/",
+        "images": [{
+          "url": "https://municipio.alingsas.se/wp-content/uploads/networks/1/sites/2/2025/10/ak1_1052-1920x1282.webp",
+          "preview": "https://municipio.alingsas.se/wp-content/uploads/networks/1/sites/2/2025/10/ak1_1052-425x284.webp",
+          "caption": "Bassäng för motionssim"
+        }]
+      },
+      {
+        "url": "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/upplevelsebad/",
+        "images": [{
+          "url": "https://municipio.alingsas.se/wp-content/uploads/networks/1/sites/2/2020/04/topbild_bada-scaled-1920x1280.webp",
+          "preview": "https://municipio.alingsas.se/wp-content/uploads/networks/1/sites/2/2020/04/topbild_bada-scaled-425x283.webp",
+          "caption": "Vattenrutschkanan i upplevelsebadet"
+        }]
+      }
+    ]
+  },
+  {
     "id": "sports-club-vallentuna",
     "name": "Sports Club Vallentuna",
     "operator": "Sports Club Vallentuna",

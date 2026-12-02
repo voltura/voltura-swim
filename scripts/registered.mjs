@@ -1398,6 +1398,43 @@ function parseWeekdayAdmission($, _venue, source) {
   ] };
 }
 
+function parseNolhagaAccordions($, _venue, source) {
+  const entry = emptyWeek(), lap = emptyWeek(), extra = emptyWeek(), leisure = emptyWeek();
+  const hoursCard = heading($, "^Öppettider$").closest(".c-card");
+  const windows = row => clockRanges(fullClock(row));
+  for (const accordion of hoursCard.find("details").toArray()) {
+    const details = $(accordion);
+    const day = weekdays.indexOf(normal(details.children("summary").text()).toLowerCase());
+    if (day < 0) continue;
+    const paragraphs = details.children(".c-accordion__item__content").children("p").toArray().map(node => lines($, node));
+    const reception = paragraphs.find(([row]) => /^Reception\s*:/iu.test(row));
+    const experience = paragraphs.find(([row]) => /^Upplevelsebad(?: och relax)?\s*:/iu.test(row));
+    const motionIndex = paragraphs.findIndex(([row]) => /^Motionssim\b/iu.test(row));
+    if (!reception || !experience || motionIndex < 0 || entry[day] !== null) throw new Error("Unrecognized Nolhaga timetable for " + weekdays[day]);
+    entry[day] = windows(reception[0]);
+    leisure[day] = windows(experience[0]);
+    const motion = paragraphs[motionIndex];
+    const next = paragraphs[motionIndex + 1] ?? [];
+    const publicRows = [
+      ...(/Endast för dig med årskort/iu.test(motion.join(" ")) ? [] : motion),
+      ...(/^kl\./iu.test(next[0] ?? "") ? next : []),
+    ];
+    lap[day] = combineSwimWindows(publicRows.filter(row => /stora bassängen Mjörn\b/iu.test(row)).flatMap(row => windows(row) ?? []));
+    extra[day] = publicRows.filter(row => /kombibassängen Färgen\b/iu.test(row)).flatMap(row => windows(row) ?? []);
+    const family = paragraphs.find(([row]) => /^Kombibassängen Färgen\b/iu.test(row));
+    if (family) extra[day].push(...(windows(family[0]) ?? []));
+    if (!lap[day].length && !extra[day].length && !motion.some(row => /\bstäng[dt]\b/iu.test(row))) {
+      throw new Error("Missing public Nolhaga swimming hours for " + weekdays[day]);
+    }
+  }
+  return { hours: [
+    makeGroup({ label: "Reception", kind: "entry" }, entry, source),
+    makeGroup({ label: "Mjörn", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
+    makeGroup({ label: "Färgen", kind: "swim", poolKind: "teaching", poolLength: 25 }, extra, source),
+    makeGroup({ label: "Upplevelsebad", kind: "swim", poolKind: "leisure" }, leisure, source),
+  ] };
+}
+
 function tableRows($, table) {
   return $(table).find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => lines($, cell).join(" ")));
 }
@@ -3022,6 +3059,7 @@ const parsers = {
   valhallaHours: parseValhalla,
   poolScheduleTable: parsePoolScheduleTable,
   weekdayAdmission: parseWeekdayAdmission,
+  nolhagaAccordions: parseNolhagaAccordions,
   weekSpans: parseWeekSpans,
   clubWeek: parseClub,
   botkyrkaTable: (page, _venue, source, today) => parseBotkyrka(page, source, today),
