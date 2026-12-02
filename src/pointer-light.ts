@@ -1,6 +1,6 @@
 export function installPointerLight() {
   const root = document.documentElement;
-  const enabled = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+  const forcedColors = matchMedia("(forced-colors: active)");
   const pointer = { x: 0, y: 0 };
   const beam = { x: 0, y: 0, vx: 0, vy: 0 };
   let frame = 0;
@@ -44,7 +44,7 @@ export function installPointerLight() {
   }
 
   window.addEventListener("pointermove", event => {
-    if (!enabled.matches) return;
+    if (forcedColors.matches) return;
     if (event.pointerType !== "mouse") {
       clear();
       return;
@@ -67,5 +67,5 @@ export function installPointerLight() {
   root.addEventListener("pointerleave", clear);
   window.addEventListener("pointercancel", clear);
   window.addEventListener("blur", clear);
-  enabled.addEventListener("change", clear);
+  forcedColors.addEventListener("change", clear);
 }

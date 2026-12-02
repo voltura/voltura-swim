@@ -48,11 +48,20 @@ let plannerOpen = false;
 let lastDetailMarkup = "";
 let feedbackTimer = 0;
 const expandedFeatures = new Set<string>();
+const previewsToSkip = new Set<string>();
 let featuresFilterKey = "";
 const featureWidths = new WeakMap<HTMLElement, number>();
 const featureResize = new ResizeObserver(entries => {
   for (const { target } of entries) fitFeatures(target as HTMLElement);
 });
+const thumbnailPreload = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting && target instanceof HTMLImageElement) {
+      target.loading = "eager";
+      thumbnailPreload?.unobserve(target);
+    }
+  }
+}, { rootMargin: "400px 0px 1800px" }) : undefined;
 
 window.addEventListener("pointerdown", () => { document.documentElement.dataset.input = "pointer"; }, { capture: true, passive: true });
 window.addEventListener("keydown", event => {
@@ -208,6 +217,7 @@ function catalogueView() {
 function render() {
   const { hash } = location;
   featureResize.disconnect();
+  thumbnailPreload?.disconnect();
   ++mapSequence;
   map?.destroy();
   map = undefined;
@@ -306,6 +316,7 @@ function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
   featureResize.disconnect();
+  thumbnailPreload?.disconnect();
   const context = ctx();
   const { now, online } = context;
   if (filters.plan) refreshPlanDates(localClock(now).date);
@@ -346,13 +357,17 @@ function renderResults() {
     const focusDirections = Boolean(focused?.dataset.directions);
     const focusFeatures = focused?.matches(".more-features, [data-pill]");
     target.innerHTML = results.length
-      ? `<div class="cards${settings.compact ? " compact-list" : ""}">${results.map(result =>
-        facilityCard(result, context, thumbnails, filters.amenities, settings.compact, expandedFeatures.has(result.facility.id))).join("")}</div>`
+      ? `<div class="cards${settings.compact ? " compact-list" : ""}">${results.map((result, index) =>
+        facilityCard(result, context, thumbnails, filters.amenities, { compact: settings.compact,
+          expanded: expandedFeatures.has(result.facility.id), index, previewsToSkip })).join("")}</div>`
       : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
     for (const row of target.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")) {
       fitFeatures(row);
       featureResize.observe(row);
+    }
+    for (const thumb of target.querySelectorAll<HTMLImageElement>('.lane-art img[loading="lazy"]')) {
+      if (!thumb.complete) thumbnailPreload?.observe(thumb);
     }
     if (focusFacility) {
       const card = target.querySelector<HTMLElement>(`[data-facility="${focusFacility}"]`);
@@ -811,11 +826,30 @@ document.addEventListener("change", event => {
   }
 });
 
+document.addEventListener("load", event => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.matches(".lane-art img")) return;
+  img.dataset.loaded = "";
+  if (img.dataset.failedPreview) {
+    previewsToSkip.add(img.dataset.failedPreview);
+    delete img.dataset.failedPreview;
+  }
+}, true);
+
 document.addEventListener("error", event => {
   const img = event.target;
   if (!(img instanceof HTMLImageElement)) return;
+  if (img.matches(".lane-art img")) {
+    if (img.dataset.original) {
+      const original = img.dataset.original;
+      img.dataset.failedPreview = img.src;
+      delete img.dataset.original;
+      img.src = original;
+    } else img.hidden = true;
+    return;
+  }
   const fallback = img.nextElementSibling;
-  if (fallback instanceof HTMLElement && (fallback.classList.contains("photo-error") || fallback.classList.contains("thumb-fallback"))) {
+  if (fallback instanceof HTMLElement && fallback.classList.contains("photo-error")) {
     img.hidden = true;
     fallback.hidden = false;
   }

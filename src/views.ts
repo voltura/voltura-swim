@@ -96,7 +96,8 @@ export function facilityThumbnails(facilities: Facility[]) {
   return bySection;
 }
 
-export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>, compact = false, expanded = false) {
+export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
+  { compact, expanded, index, previewsToSkip }: { compact: boolean; expanded: boolean; index: number; previewsToSkip: ReadonlySet<string> }) {
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo } = result;
   const { t, locale, now, units } = ctx;
   const today = localClock(now).date;
@@ -128,11 +129,13 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const venueArea = [found.district, operator].filter(Boolean).join(" · ");
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
-  const thumb = photo ? `<img src="${href(photo.preview ?? photo.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
+  const preview = photo?.preview && photo.preview !== photo.url && !previewsToSkip.has(photo.preview) ? photo.preview : undefined;
+  const thumb = photo ? `<img src="${href(preview ?? photo.url)}" alt="" loading="${index < 3 ? "eager" : "lazy"}"${index === 0 ? ' fetchpriority="high"' : ""}
+    ${preview ? `data-original="${href(photo.url)}"` : ""} decoding="async" referrerpolicy="no-referrer">` : "";
   const cutoff = entry.end;
   const remainingHours = cardStatus.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;
   return `<article class="card" data-facility="${e(facility.id)}">
-    <div class="lane-art" aria-hidden="true">${thumb}<span class="thumb-fallback"${thumb ? " hidden" : ""}>${icon("swim", 30)}</span></div>
+    <div class="lane-art" aria-hidden="true"><span class="thumb-fallback">${icon("swim", 30)}</span>${thumb}</div>
     <div class="card-info"><div class="identity">
       ${title}
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
