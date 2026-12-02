@@ -5008,7 +5008,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
     [section.id, { ...facility, sections: [section] }])));
   const results = new Array(venues.length);
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(venues.length, 4) }, async () => {
+  // The shared importer still caps concurrent requests to each source host.
+  await Promise.all(Array.from({ length: Math.min(venues.length, 8) }, async () => {
     while (next < venues.length) {
       const index = next++;
       const venue = venues[index];
