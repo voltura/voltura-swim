@@ -10620,6 +10620,158 @@
     ]
   },
   {
+    "id": "broby-simhall",
+    "name": "Broby simhall",
+    "operator": "Östra Göinge kommun",
+    "municipalityCode": "1256",
+    "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+    "directory": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+    "address": "Pappersbruksvägen 4",
+    "district": "Broby",
+    "location": [
+      56.2590901,
+      14.0764461
+    ],
+    "format": "goingeIndoor",
+    "contact": {
+      "phone": "0709-53 61 30",
+      "email": "brobysimhall@ostragoinge.se"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "temperature": [
+          28.5,
+          28.5
+        ],
+        "lanes": 4,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Simhallen är kontantfri. Kort eller Swish gäller."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+        "images": [
+          {
+            "url": "/images/18.68eb143f1997f604aece60f4/1759138780033/(2)%20SS%20Delfin%204%20k.webp",
+            "preview": "/images/18.68eb143f1997f604aece60f4/1759138780033/x480p/(2)%20SS%20Delfin%204%20k.webp",
+            "caption": "Startpallen i Broby simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trollabadet",
+    "name": "Trollabadet",
+    "operator": "Östra Göinge kommun",
+    "municipalityCode": "1256",
+    "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+    "factsUrl": "https://www.ostragoinge.se/forskola-skola-och-utbildning/aktiviteter-for-unga",
+    "directory": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+    "address": "Trollavägen 1",
+    "district": "Glimåkra",
+    "location": [
+      56.316919,
+      14.154908
+    ],
+    "format": "datedGoingeSummer",
+    "environment": "outdoor",
+    "factsSelector": "main #h-Friluftsbad",
+    "contact": {
+      "phone": "0708-72 64 60"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap"
+      },
+      {
+        "name": "Övriga bassänger",
+        "quantity": 2,
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utomhusbadet är säsongsöppet under sommaren."
+      ],
+      "links": [
+        {
+          "title": "Trollabadet hos Glimåkra Utveckling",
+          "url": "https://www.glimakra.org/trollabadet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.glimakra.org/trollabadet/",
+        "publisher": "Glimåkra Utveckling",
+        "images": [
+          {
+            "url": "/ws/media-library/bd5a1bb9ab6542b39f6db6a754d2649c/trollabadet.jpg",
+            "caption": "Trollabadet i Glimåkra"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hanaskogsbadet",
+    "name": "Hanaskogsbadet",
+    "operator": "Östra Göinge kommun",
+    "municipalityCode": "1256",
+    "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+    "factsUrl": "https://www.ostragoinge.se/forskola-skola-och-utbildning/aktiviteter-for-unga",
+    "directory": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+    "address": "Cederborgs väg 12",
+    "district": "Hanaskog",
+    "location": [
+      56.159464,
+      14.098721
+    ],
+    "format": "datedGoingeSummer",
+    "environment": "outdoor",
+    "factsSelector": "main #h-Friluftsbad",
+    "contact": {
+      "phone": "0709-53 65 98"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utomhusbadet är säsongsöppet under sommaren."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+        "images": [
+          {
+            "url": "/images/200.1dbcaa6919819be1c558ad2e/1753349578954/Hanaskogsbadet%201.webp",
+            "preview": "/images/200.1dbcaa6919819be1c558ad2e/1753349578954/x480p/Hanaskogsbadet%201.webp",
+            "caption": "Hanaskogsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "valbobadet-utomhus",
     "facilityId": "valbobadet",
     "name": "Valbobadets utomhusbad",
