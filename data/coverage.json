@@ -1446,6 +1446,21 @@
     ]
   },
   {
+    "municipalityCode": "2021",
+    "status": "coverage verified",
+    "sources": [
+      "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym.html",
+      "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/oppettider-simhall.html",
+      "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/om-simhallen.html",
+      "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/priser.html",
+      "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/plasket-utomhusbassang.html",
+      "https://vansbrosimningen.se/om-oss/plasket/",
+      "https://www.visitdalarna.se/gora/aktiviteter/plasket",
+      "https://www.vansbro.se/uppleva-och-gora/friluftsliv/badplatser.html"
+    ],
+    "note": "Vansbro simhall och Plasket har olika adresser. Badplatserna i naturen ingår inte."
+  },
+  {
     "municipalityCode": "0980",
     "status": "in review",
     "sources": [

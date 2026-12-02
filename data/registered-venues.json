@@ -6643,6 +6643,131 @@
     }]
   },
   {
+    "id": "vansbro-simhall",
+    "name": "Vansbro simhall",
+    "municipalityCode": "2021",
+    "operator": "Vansbro kommun",
+    "format": "datedVansbroSwim",
+    "url": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym.html",
+    "hoursUrl": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/oppettider-simhall.html",
+    "factsUrl": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/om-simhallen.html",
+    "directory": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym.html",
+    "address": "Norra Allégatan 30",
+    "district": "Vansbro",
+    "location": [
+      60.51037,
+      14.22271
+    ],
+    "contact": {
+      "phone": "0281-750 49",
+      "email": "simhallen@vansbro.se"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/om-simhallen.html",
+        "images": [
+          {
+            "url": "/images/200.c3fc19f199781b106ec11c/1758715341351/simhall.webp",
+            "preview": "/images/200.c3fc19f199781b106ec11c/1758715341351/x480p/simhall.webp",
+            "caption": "25-metersbassängen i Vansbro simhall"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/priser.html"
+        },
+        {
+          "title": "Bassänger",
+          "url": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/om-simhallen.html"
+        }
+      ]
+    }
+  },
+  {
+    "id": "plasket-vansbro",
+    "name": "Plasket",
+    "municipalityCode": "2021",
+    "operator": "Vansbrosimningen",
+    "format": "datedPlasket",
+    "environment": "outdoor",
+    "url": "https://vansbrosimningen.se/om-oss/plasket/",
+    "hoursUrl": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/plasket-utomhusbassang.html",
+    "factsUrl": "https://vansbrosimningen.se/om-oss/plasket/",
+    "directory": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym.html",
+    "address": "Lerbäcksvägen",
+    "district": "Vansbro",
+    "location": [
+      60.505116,
+      14.229162
+    ],
+    "contact": {
+      "phone": "0281-106 22",
+      "email": "info@vansbrosimningen.se"
+    },
+    "pools": [
+      {
+        "name": "Utomhusbassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/plasket-utomhusbassang.html",
+        "publisher": "Vansbro kommun",
+        "images": [
+          {
+            "url": "/images/200.48af5a4e18fe7c6217677dd/1717744698502/Plasket.webp",
+            "preview": "/images/200.48af5a4e18fe7c6217677dd/1717744698502/x480p/Plasket.webp",
+            "caption": "Utomhusbassängen Plasket"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Fri entré. Badet kan stänga vid kraftigt oväder."
+      ],
+      "links": [
+        {
+          "title": "Hitta hit",
+          "url": "https://www.visitdalarna.se/gora/aktiviteter/plasket"
+        },
+        {
+          "title": "Säsongens öppettider",
+          "url": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/plasket-utomhusbassang.html"
+        }
+      ]
+    }
+  },
+  {
     "id": "tarnabadet",
     "name": "Tärnabadet",
     "operator": "Kumla-Tärna Bygdeutveckling",

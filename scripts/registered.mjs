@@ -7461,6 +7461,56 @@ function parseMotalaCalendar($, venue, source, today) {
   return { hours: [...hours, entry], exceptions };
 }
 
+
+function parseVansbroSwim($, _venue, source, today) {
+  const table = $("table").toArray().map(node => tableRows($, node))
+    .find(([header]) => header.some(cell => /^Mer information$/iu.test(cell)));
+  if (!table) throw new Error("Missing Vansbro dated swimming schedule");
+  const groups = [
+    { label: "Allmänhetens bad", kind: "swim" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { label: "Pensionärstid", kind: "swim" },
+  ].map(spec => makeGroup(spec, emptyWeek(), source));
+  const exceptions = [];
+  let previous;
+  for (const [weekday, label, schedule, activities] of table.slice(1)) {
+    const date = dateOf(label, today);
+    if (!date) throw new Error("Missing Vansbro schedule date");
+    if (previous && date !== addDays(previous, 1)) throw new Error("Noncontiguous Vansbro swimming schedule");
+    const day = weekdays.indexOf(weekday.toLowerCase());
+    if (day >= 0 && day !== (new Date(date).getUTCDay() + 6) % 7) throw new Error("Vansbro weekday differs from schedule date");
+    const times = schedule.split(/,\s*/u);
+    const descriptions = activities.split(/,\s*/u);
+    if (times.length !== descriptions.length) throw new Error("Unrecognized Vansbro activity labels");
+    const windows = groups.map(() => []);
+    times.forEach((value, index) => {
+      const interval = clockRanges(value.replace(/[()]/gu, ""));
+      if (!interval) throw new Error("Unrecognized Vansbro date hours: " + value);
+      const activity = descriptions[index];
+      const isSenior = /pensionär/iu.test(activity);
+      const group = isSenior ? 2 : /(?:motions|morgon)sim/iu.test(activity) ? 1 : 0;
+      windows[group].push(...interval.map(item => isSenior ? { ...item, restricted: true, note: "Pensionärstid" } : item));
+    });
+    groups.forEach((group, index) => addOverride(exceptions, group, date, windows[index]));
+    previous = date;
+  }
+  if (!exceptions.length) throw new Error("No Vansbro calendar dates");
+  return { hours: groups, exceptions };
+}
+
+function parsePlasket($, _venue, source, _today, factsPage) {
+  const text = normal($("main").text() || $("body").text());
+  if (!/tempererad 25-meters utomhusbassäng/iu.test(text)) throw new Error("Unrecognized Plasket pool page");
+  if (/plasket har nu stängt för säsongen/iu.test(text)) {
+    return { closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const swim = { label: "Bad", kind: "swim", poolKind: "lap", poolLength: 25 };
+  const operatorText = factsPage && normal(factsPage("main").text() || factsPage("body").text());
+  const posted = operatorText?.match(/(\d{1,2}(?:[.:]\d\d)?\s*[-–]\s*\d{1,2}(?:[.:]\d\d)?)\s+alla dagar/iu);
+  return { hours: [makeGroup(swim, /\bplasket är (?:nu )?öppet/iu.test(text) && posted
+    ? weekdays.map(() => clockRanges(fullClock(posted[1]))) : emptyWeek(), source)] };
+}
+
 function parseNorsjoHours($, venue, source) {
   const reference = $("meta[property='article:modified_time']").attr("content")?.slice(0, 10);
   if (!reference || !Number.isFinite(Date.parse(reference))) throw new Error("Missing Norsjö schedule date");
@@ -13092,6 +13142,8 @@ const parsers = {
   katrineholmSwim: parseKatrineholmSwim,
   gnestaSwim: parseGnestaSwim,
   vingakerSwim: parseVingakerSwim,
+  datedVansbroSwim: parseVansbroSwim,
+  datedPlasket: parsePlasket,
   ronnebyTable: parseRonnebyTable,
   gustavsvikCalendar: parseGustavsvikCalendar,
   datedGustavsvikSummer: parseGustavsvikSummer,
@@ -13154,7 +13206,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const source = { url: hoursUrl, checkedAt };
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
-  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedStorforsSwim", "soderhamnAquarena", "datedToreboda", "datedMoliden", "datedHasselaSwim", "arbogaWeek"].includes(venue.format) ? parsedFactsPage : specialHours;
+  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedStorforsSwim", "soderhamnAquarena", "datedToreboda", "datedMoliden", "datedHasselaSwim", "arbogaWeek", "datedPlasket"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = missingOptionalHours
     ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
