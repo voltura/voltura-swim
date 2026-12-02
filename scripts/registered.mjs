@@ -1703,6 +1703,26 @@ function parseSeason($, venue, source, today) {
   return {};
 }
 
+function parseRonnebyTable($, venue, source) {
+  const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
+  const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
+    .find(table => table[0]?.join("|") === "Dag|Aktivitet|Tid");
+  if (!rows || rows.length < 2) throw new Error("Missing Ronneby public swimming timetable");
+  const week = Array.from({ length: 7 }, () => []);
+  let day = -1;
+  for (const [label, activity, time] of rows.slice(1)) {
+    if (label) day = weekdays.indexOf(label.toLowerCase().replace(/ar$/u, ""));
+    if (day < 0) throw new Error("Unrecognized weekday in Ronneby swimming timetable");
+    const senior = /^pensionärsbad$/iu.test(activity);
+    if (!senior && !/^(?:motionssim|morgonbad|allmänbad)$/iu.test(activity)) continue;
+    const intervals = clockRanges(time);
+    if (!intervals?.length) throw new Error("Invalid swimming interval in Ronneby timetable");
+    week[day].push(...intervals.map(window => ({ ...window, note: activity, ...(senior && { restricted: true }) })));
+  }
+  if (!week.some(day => day.length)) throw new Error("No recognized swim sessions in Ronneby timetable");
+  return { hours: [makeGroup({ label: venue.swimLabel ?? "Bad", kind: "swim" }, week, source)] };
+}
+
 const parsers = {
   acticTabs: (page, venue, source, today) => parseActic(page, venue, source, today),
   acticCarousel: (page, venue, source, today) => parseActic(page, venue, source, today),
@@ -1747,6 +1767,7 @@ const parsers = {
   facilityHoursList: parseFacilityHoursList,
   publicPoolTables: parsePublicPoolTables,
   poolHoursSentence: parsePoolHoursSentence,
+  ronnebyTable: parseRonnebyTable,
   summer: parseSeason,
   seasonNotice: parseSeason,
   factsOnly: parseSeason,

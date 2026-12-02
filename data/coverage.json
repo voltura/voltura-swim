@@ -456,5 +456,14 @@
     "sources": [
       "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus"
     ]
+  },
+  {
+    "municipalityCode": "1081",
+    "status": "in review",
+    "sources": [
+      "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html",
+      "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
+      "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/oppettider.html"
+    ]
   }
 ]

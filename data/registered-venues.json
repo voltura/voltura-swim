@@ -4864,5 +4864,88 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ronneby-simhall",
+    "name": "Ronneby simhall",
+    "municipalityCode": "1081",
+    "operator": "Ronneby kommun",
+    "format": "ronnebyTable",
+    "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Ronnebysimhall",
+    "hoursUrl": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
+    "directory": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html",
+    "address": "Blasius Königsgatan 29",
+    "district": "Ronneby",
+    "location": [56.203481, 15.27457],
+    "pools": [{ "name": "Simbassäng", "length": 25, "kind": "lap" }],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "notes": ["Använd huvudingången till Ronneby sporthall. Kontantfri betalning med kort eller Swish."],
+      "links": [{ "title": "Priser", "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html" }]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.visitblekinge.se/allmanbad-ronneby-och-kallinge-simhall",
+        "publisher": "Visit Blekinge",
+        "images": [{
+          "url": "https://www.visitblekinge.se/sites/cb_blekinge/files/styles/cbis_teaser/http/images.citybreak.com/7039769.jpeg.webp?itok=F1w43f6l",
+          "caption": "Simbassäng i Ronneby"
+        }]
+      }
+    ]
+  },
+  {
+    "id": "kallinge-simhall",
+    "name": "Kallinge simhall",
+    "municipalityCode": "1081",
+    "operator": "Ronneby kommun",
+    "format": "ronnebyTable",
+    "swimLabel": "Pensionärsbad",
+    "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Kallingesimhall",
+    "hoursUrl": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
+    "directory": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html",
+    "address": "Skolvägen 5",
+    "district": "Kallinge",
+    "location": [56.2453, 15.2801],
+    "pools": [{ "name": "Simbassäng", "length": 16, "kind": "lap" }],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": ["Kommunen publicerar endast badtider för pensionärer här. Betalning med kort eller Swish."],
+      "links": [{ "title": "Priser", "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html" }]
+    }
+  },
+  {
+    "id": "brunnsbadet",
+    "name": "Brunnsbadet",
+    "municipalityCode": "1081",
+    "operator": "Ronneby kommun",
+    "format": "seasonNotice",
+    "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/brunnsbadet.html",
+    "hoursUrl": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/oppettider.html",
+    "directory": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html",
+    "address": "Ronneby Brunn Brunnsbadet",
+    "district": "Brunnsparken",
+    "location": [56.19477, 15.28875],
+    "environment": "outdoor",
+    "closedPattern": "Brunnsbadet (?:är|har) stängt för säsongen",
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "temperature": [27, 27], "kind": "lap" },
+      { "name": "Äventyrsbad och lagun", "temperature": [27, 27], "kind": "leisure" },
+      { "name": "Småbarnsbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["hotTub"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Biljetter och priser", "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/biljetter-och-priser.html" }]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/oppettider.html",
+        "images": [{
+          "url": "/images/18.28f8bac3187eae26bb987506/1683895359794/Brunnsbadet%20vy.jpg",
+          "caption": "Brunnsbadet"
+        }]
+      }
+    ]
   }
 ]
