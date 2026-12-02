@@ -3943,36 +3943,45 @@ function parseSitevisionCalendar($, venue, source, today) {
 }
 
 function parseLimeparkCalendar(pages, venue, source, today) {
-  const group = makeGroup({ label: venue.name, kind: "swim" }, emptyWeek(), source);
+  const specs = venue.groups ?? [{ label: venue.name, kind: "swim", calendarId: venue.calendarId, calendar: venue.name }];
+  const hours = specs.map(spec => makeGroup(spec, emptyWeek(), source));
   const exceptions = [];
-  let todayFound = false;
+  const currentGroups = new Set();
   for (const html of pages) {
     const $ = load(html);
-    const module = $("script").toArray().map(node => $(node).text())
-      .find(text => text.startsWith("AppRegistry.registerInitialState('" + venue.calendarId + "',"));
-    if (!module) continue;
-    const data = JSON.parse(module.slice(module.indexOf("{"), module.lastIndexOf("}") + 1));
+    const scripts = $("script").toArray().map(node => $(node).text());
     const morningNote = lines($, $(venue.factsSelector).find("p")).find(text => /^\*Morgonbad klockan/iu.test(text));
-    for (const [date, { items }] of Object.entries(data.daysMap ?? {})) {
-      if (!/^20\d{2}-\d{2}-\d{2}$/u.test(date) || exceptions.some(entry => entry.from === date)) continue;
-      const item = items.find(row => row.name === venue.name);
-      if (!item) continue;
-      const { opens, closes, isOpen } = item.currentRule;
-      const descriptions = opens.map((open, index) => closes[index] ? open + "–" + closes[index] : open).join(", ");
-      const regular = isOpen ? clockRanges(descriptions) ?? [] : [];
-      const limited = [...descriptions.matchAll(/\(([^)]+)\)/gu)].flatMap(([, text]) =>
-        (clockRanges(text) ?? []).map(interval => ({ ...interval, restricted: true, note: text.split(/\s+(?=\d{1,2}[.:]\d{2})/u)[0].replace(/\*$/u, "") })));
-      const morning = morningNote && /\*\s*$/u.test(descriptions)
-        ? (clockRanges(morningNote.replace(/(?<=\d)\.(?=\s)/gu, "")) ?? [])
-          .map(interval => ({ ...interval, note: morningNote.replace(/^\*/, "") }))
-        : [];
-      if (isOpen && !regular.length && !limited.length && !morning.length) continue;
-      addOverride(exceptions, group, date, [...morning, ...limited, ...regular]);
-      if (date === today && item.isToday) todayFound = true;
+    for (const [index, spec] of specs.entries()) {
+      const group = hours[index];
+      const module = scripts.find(text => text.startsWith("AppRegistry.registerInitialState('" + spec.calendarId + "',"));
+      if (!module) continue;
+      const data = JSON.parse(module.slice(module.indexOf("{"), module.lastIndexOf("}") + 1));
+      for (const [date, { items }] of Object.entries(data.daysMap ?? {})) {
+        if (!/^20\d{2}-\d{2}-\d{2}$/u.test(date) || exceptions.some(entry => entry.label === group.label && entry.from === date)) continue;
+        const item = items.find(row => row.name === spec.calendar);
+        if (!item) continue;
+        const { opens, closes, isOpen } = item.currentRule;
+        const descriptions = opens.map((open, index) => closes[index] ? open + "–" + closes[index] : open).join(", ");
+        const regular = isOpen ? clockRanges(descriptions) ?? [] : [];
+        const limited = [...descriptions.matchAll(/\(([^)]+)\)/gu)].flatMap(([, text]) =>
+          (clockRanges(text) ?? []).map(interval => ({ ...interval, restricted: true, note: text.split(/\s+(?=\d{1,2}[.:]\d{2})/u)[0].replace(/\*$/u, "") })));
+        const morning = morningNote && /\*\s*$/u.test(descriptions)
+          ? (clockRanges(morningNote.replace(/(?<=\d)\.(?=\s)/gu, "")) ?? [])
+            .map(interval => ({ ...interval, note: morningNote.replace(/^\*/, "") }))
+          : [];
+        if (isOpen && !regular.length && !limited.length && !morning.length) continue;
+        const intervals = [...morning, ...limited, ...regular];
+        addOverride(exceptions, group, date, spec.note || spec.restricted ? intervals.map(interval => ({
+          ...interval,
+          ...(spec.note ? { note: spec.note } : {}),
+          ...(spec.restricted ? { restricted: true } : {}),
+        })) : intervals);
+        if (date === today && item.isToday) currentGroups.add(group);
+      }
     }
   }
-  if (!todayFound) throw new Error("Missing current public calendar for " + venue.name);
-  return { hours: [group], exceptions };
+  if (currentGroups.size !== hours.length) throw new Error("Missing current public calendar for " + venue.name);
+  return { hours, exceptions };
 }
 
 async function fetchLimeparkCalendar(venue, url, today, fetchOfficial) {
@@ -3983,7 +3992,9 @@ async function fetchLimeparkCalendar(venue, url, today, fetchOfficial) {
     const year = thursday.getUTCFullYear();
     const week = Math.ceil((thursday - Date.UTC(year, 0, 1) + 86_400_000) / (7 * 86_400_000));
     const page = new URL(url);
-    for (const id of venue.calendarIds) page.searchParams.set("date" + id.replace(".", "_"), week + "-" + year);
+    for (const id of venue.calendarIds ?? venue.groups.map(spec => spec.calendarId)) {
+      page.searchParams.set("date" + id.replace(".", "_"), week + "-" + year);
+    }
     return fetchOfficial(page.href).catch(() => undefined);
   }));
   return [first, ...future.filter(Boolean)];

@@ -51,6 +51,7 @@ const operatorLogos = new Map([
     ["Actic", "actic.svg", 90, 23],
     ["Ekerö kommun", "ekero-kommun.png", 261, 50],
     ["Alvesta kommun", "alvesta-kommun.svg", 254, 106],
+    ["Älmhults kommun", "almhults-kommun.svg", 175, 61],
     ["Botkyrka kommun", "botkyrka-kommun.svg", 514, 109],
     ["Haninge kommun", "haninge-kommun.svg", 264, 82],
     ["Upplands-Bro kommun", "upplands-bro-kommun.svg", 385, 99],

@@ -9196,6 +9196,48 @@
     }]
   },
   {
+    "id": "haganasbadet",
+    "name": "Haganäsbadet",
+    "municipalityCode": "0765",
+    "operator": "Älmhults kommun",
+    "format": "datedLimeparkCalendar",
+    "url": "https://www.almhult.se/haganasbadet.3357.html",
+    "hoursUrl": "https://www.almhult.se/haganasbadet/oppettiderochvarabassanger.2985.html",
+    "directory": "https://www.almhult.se/upplevgora.3084.html",
+    "address": "Östra Esplanaden 15",
+    "district": "Älmhult",
+    "location": [56.552444, 14.156603],
+    "groups": [
+      { "label": "Motionssim", "calendar": "Stora bassängen (Motionssim)", "calendarId": "12.a777de9182e93debbe4cd1c", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Lunchsim", "calendar": "Stora bassängen (Lunchsim endast 1 bana)", "calendarId": "12.a777de9182e93debbe4fdd3", "kind": "swim", "poolKind": "lap", "poolLength": 25, "note": "Endast en bana" },
+      { "label": "Allmänt bad", "calendar": "Stora bassängen (Allmänt bad)", "calendarId": "12.a777de9182e93debbe4fdd5", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Leklandet", "calendar": "Leklandet", "calendarId": "12.a777de9182e93debbe4cd16", "kind": "swim", "poolKind": "leisure", "note": "Barn upp till 8 år i vuxens sällskap" },
+      { "label": "Multibassängen, 80 cm", "calendar": "Multibassängen (80 cm djup)", "calendarId": "12.a777de9182e93debbe4cd19", "kind": "swim", "poolKind": "teaching", "poolLength": 12.5 },
+      { "label": "Multibassängen, 130 cm", "calendar": "Multibassängen (Endast för vuxna, 130 cm djup)", "calendarId": "12.a777de9182e93debbe4fdd1", "kind": "swim", "poolKind": "teaching", "poolLength": 12.5, "restricted": true, "note": "Endast för vuxna" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Multibassängen", "length": 12.5, "kind": "teaching", "temperature": [33, 34] },
+      { "name": "Leklandet", "kind": "leisure" },
+      { "name": "Bubbelpoolen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "contact": { "phone": "+4647655250", "email": "haganasbadet@almhult.se" },
+    "visit": {
+      "notes": ["Bubbelpoolen är öppen samtidigt som multibassängen. Ta med eget hänglås till omklädningsskåpet."],
+      "links": [
+        { "title": "Badentré och biljettpriser", "url": "https://www.almhult.se/haganasbadet/inforbesoket.2984.html#Priser" },
+        { "title": "Kurser och träning", "url": "https://www.almhult.se/haganasbadet/kurserochtraning.2986.html" }
+      ]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/images/200.9dd02d2184b91be42518c3f/1670594494420/Simhall,%20vatten%20bass%C3%A4ng,%20simma%20-%20original%20(240448).webp", "caption": "Simbassängen på Haganäsbadet" },
+        { "url": "/images/200.277156bf1851504f7a4261/1671101389517/multibass%C3%A4ngen.webp", "caption": "Multibassängen på Haganäsbadet" }
+      ]
+    }]
+  },
+  {
     "id": "virda-bad-och-sportcenter",
     "name": "Virda bad- och sportcenter",
     "municipalityCode": "0764",

@@ -397,6 +397,16 @@
     ]
   },
   {
+    "municipalityCode": "0765",
+    "status": "in review",
+    "sources": [
+      "https://www.almhult.se/haganasbadet.3357.html",
+      "https://www.almhult.se/haganasbadet/oppettiderochvarabassanger.2985.html",
+      "https://www.almhult.se/haganasbadet/inforbesoket.2984.html",
+      "https://www.almhult.se/upplevgora/badplatser.1316.html"
+    ]
+  },
+  {
     "municipalityCode": "0764",
     "status": "in review",
     "sources": [
