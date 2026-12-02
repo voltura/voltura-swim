@@ -10714,7 +10714,9 @@
     ],
     "amenities": [
       "sauna",
-      "gym"
+      "gym",
+      "hotTub",
+      "classes"
     ],
     "photoSources": [
       {
@@ -10747,6 +10749,10 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
       }
     ],
     "groups": [
@@ -10769,7 +10775,9 @@
     ],
     "amenities": [
       "sauna",
-      "gym"
+      "gym",
+      "hotTub",
+      "classes"
     ],
     "photoSources": [
       {
@@ -10803,6 +10811,10 @@
         "name": "16 m",
         "length": 16,
         "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
       }
     ],
     "groups": [
@@ -10825,7 +10837,8 @@
     ],
     "amenities": [
       "sauna",
-      "gym"
+      "gym",
+      "classes"
     ],
     "photoSources": [
       {
@@ -10844,7 +10857,7 @@
     "name": "Gustavsvik",
     "municipalityCode": "1880",
     "operator": "Gustavsvik Resorts AB",
-    "format": "seasonNotice",
+    "format": "gustavsvikCalendar",
     "url": "https://gustavsvik.se/",
     "hoursUrl": "https://gustavsvik.se/avvikelser/",
     "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
@@ -10864,8 +10877,6 @@
         "kind": "leisure"
       }
     ],
-    "closedPattern": "håller Lost City, motionsbadet och Relaxen stängt för ett större underhållsarbete",
-    "closureText": "Stängt för underhåll. Planerad öppning i början av 2027.",
     "photoSources": [
       {
         "url": "https://gustavsvik.se/",
@@ -10873,6 +10884,47 @@
           {
             "url": "/wp-content/uploads/2019/02/lostcity-bron-e1724061221926.jpg",
             "caption": "Äventyrsbadet Lost City på Gustavsvik"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gustavsvik-sommarbadet",
+    "facilityId": "gustavsvik",
+    "name": "Sommarbadet",
+    "municipalityCode": "1880",
+    "operator": "Gustavsvik Resorts AB",
+    "environment": "outdoor",
+    "format": "datedGustavsvikSummer",
+    "url": "https://gustavsvik.se/camping/utebad/",
+    "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+    "address": "Stenbackevägen 4",
+    "location": [
+      59.25971,
+      15.192934
+    ],
+    "pools": [
+      {
+        "name": "Utepooler",
+        "kind": "leisure"
+      },
+      {
+        "name": "Vattenlekbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://gustavsvik.se/camping/utebad/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2025/03/finemanget_gustavsvik_camping_sommarbad_2024-13-e1742977847860-1920x762.jpg",
+            "caption": "Sommarbadet på Gustavsvik"
+          },
+          {
+            "url": "/wp-content/uploads/2025/03/finemanget_gustavsvik_camping_sommarbad_2023-083-e1742978299771-1920x973.jpg",
+            "caption": "Utomhusbad på Gustavsvik"
           }
         ]
       }

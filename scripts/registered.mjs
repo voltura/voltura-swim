@@ -7473,6 +7473,65 @@ function parseMarkarydOutdoor($, _venue, source, today) {
   return { hours: [{ ...group, validFrom: start, validTo: end }] };
 }
 
+function parseGustavsvikCalendar($, _venue, source, today) {
+  const script = $("script").toArray().map(node => $(node).text())
+    .map(text => text.match(/^\s*var calendarData\s*=\s*(\{[^\r\n]+\});?\s*$/mu)?.[1]).find(Boolean);
+  if (!script) throw new Error("Missing Gustavsvik opening calendar");
+  const calendar = JSON.parse(script).hours;
+  const dayKeys = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+  const definitions = [
+    { key: "motionsbad", label: "Motionsbadet", kind: "swim", poolKind: "lap", poolLength: 50 },
+    { key: "lostcity", label: "Lost City", kind: "swim", poolKind: "leisure" },
+  ];
+  const closedDates = new Map();
+  const exceptions = [];
+  const hours = definitions.map(spec => {
+    const schedule = calendar?.[spec.key];
+    if (!schedule?.default_hours || !schedule.special_hours) throw new Error("Missing Gustavsvik swimming hours for " + spec.key);
+    const group = makeGroup(spec, dayKeys.map(day => clockRanges(schedule.default_hours[day] ?? "")), source);
+    if (group.week.some(day => day === null)) throw new Error("Incomplete Gustavsvik weekly swimming hours for " + spec.key);
+    for (const [key, value] of Object.entries(schedule.special_hours).sort(([a], [b]) => a.localeCompare(b))) {
+      const match = key.match(/^(20\d{2})(\d{2})(\d{2})$/u);
+      if (!match) continue;
+      const date = match.slice(1).join("-");
+      if (date < today) continue;
+      const intervals = clockRanges(value || "");
+      if (intervals === null && !group.validTo) group.validTo = addDays(date, -1);
+      addOverride(exceptions, group, date, intervals);
+      if (intervals?.length === 0) closedDates.set(date, (closedDates.get(date) ?? 0) + 1);
+    }
+    return group;
+  });
+  const page = normal(($("main").length ? $("main") : $("body")).text());
+  const maintenance = /håller Lost City, motionsbadet och Relaxen stängt för ett större underhållsarbete/iu.test(page);
+  let to = today;
+  while (closedDates.get(to) === hours.length) to = addDays(to, 1);
+  const closure = maintenance && to > today ? {
+    from: today, to: addDays(to, -1), text: "Stängt för planerat underhåll", url: source.url,
+  } : undefined;
+  return { hours, exceptions, closure };
+}
+
+function parseGustavsvikSummer($, _venue, source, today) {
+  const text = lines($, ($("main").length ? $("main") : $("body")).find("p,h2,h3"));
+  const season = text.map(line => line.match(/Sommarbadet (?:är öppet|öppnar)(?: från)? (\d{1,2} \p{L}+(?: 20\d{2})?) (?:till och med|till|[-–]) (\d{1,2} \p{L}+ (20\d{2}))/iu)).find(Boolean);
+  if (!season) throw new Error("Missing published Gustavsvik Sommarbadet season");
+  const from = dateOf(season[1], today, Number(season[3]));
+  const to = dateOf(season[2], today);
+  if (!from || !to || from > to) throw new Error("Invalid Gustavsvik Sommarbadet season");
+  const daily = text.map(line => line.match(/Sommarbadet (?:är öppet|har öppet) alla dagar(?: kl\.?)? (\d{1,2}[:.]\d{2}\s*[-–]\s*\d{1,2}[:.]\d{2})/iu)?.[1]).find(Boolean);
+  const week = daily ? weekdays.map(() => clockRanges(daily)) : emptyWeek();
+  const group = { ...makeGroup({ label: "Utomhusbad", kind: "swim" }, week, source), validFrom: from, validTo: to };
+  const year = season[3];
+  const closed = today.startsWith(year) && (today < from || today > to);
+  const closure = closed ? {
+    from: today < from ? year + "-01-01" : addDays(to, 1),
+    to: today < from ? addDays(from, -1) : year + "-12-31",
+    text: "Stängt för säsongen", url: source.url,
+  } : undefined;
+  return { hours: [group], closure };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -7657,6 +7716,8 @@ const parsers = {
   datedEslovOutdoor: parseEslovOutdoor,
   hoorSwim: parseHoorSwim,
   ronnebyTable: parseRonnebyTable,
+  gustavsvikCalendar: parseGustavsvikCalendar,
+  datedGustavsvikSummer: parseGustavsvikSummer,
   virdaHours: parseVirdaHours,
   datedVislandabadet: parseVislandabadet,
   ljungbyIndoor: parseLjungbyIndoor,

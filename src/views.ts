@@ -94,6 +94,7 @@ const operatorLogos = new Map([
     ["Motala kommun", "motala-kommun.webp", 250, 137],
     ["Nässjö kommun", "nassjo-kommun.svg", 469.5, 223.7],
     ["Leda Teamet AB", "leda-teamet.png", 300, 300],
+    ["Gustavsvik Resorts AB", "gustavsvik.svg", 300, 84.5852],
     ["Bjuvs kommun", "bjuvs-kommun.webp", 179, 71],
     ["Konga SK", "konga-sk.png", 300, 300],
     ["Tingsryds kommun", "tingsryds-kommun.svg", 151.24, 47.03],
