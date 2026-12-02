@@ -85,6 +85,8 @@ const operatorLogos = new Map([
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
     ["Hydrotrim", "hydrotrim.jpg", 435, 54],
     ["Parken Zoo", "parken-zoo.png", 512, 512],
+    ["Östersunds kommun", "ostersunds-kommun.png", 600, 148],
+    ["Storsjöbadet", "storsjobadet.svg", 522, 64],
     ["Jörns Bad & Sport AB", "jorns-bad-och-sport.png", 1014, 423],
     ["Lövångers Folkets Hus", "folkets-hus-lovanger.png", 247, 77],
     ["Södertörns Simsällskap", "sodertorns-simsallskap.png", 224, 224],
@@ -115,6 +117,7 @@ const facilityBrands = new Map([
   ["gottsundabadet", "Gottsundabadet"],
   ["himlabadet", "Himlabadet"],
   ["sundstabadet", "Sundstabadet"],
+  ["storsjobadet", "Storsjöbadet"],
 ]);
 
 export function facilityOperatorLogo(facility: Facility, decorative = false) {

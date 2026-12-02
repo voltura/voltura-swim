@@ -5603,5 +5603,252 @@
         ]
       }
     ]
+  },
+  {
+    "id": "brunflobadet",
+    "name": "Brunflobadet",
+    "municipalityCode": "2380",
+    "operator": "Östersunds kommun",
+    "format": "datedLimeparkCalendar",
+    "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-OppettiderBrunflobadet",
+    "hoursUrl": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+    "factsUrl": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+    "factsSelector": ".lp-collapsable-container:has(#h-OppettiderBrunflobadet)",
+    "calendarId": "12.6f3d68671920a23aa054671",
+    "calendarIds": [
+      "12.6f3d68671920a23aa054671",
+      "12.6f3d68671920a23aa0546dd"
+    ],
+    "address": "Åkrevägen 2",
+    "district": "Brunflo",
+    "location": [
+      63.084733,
+      14.827992
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Lilla bassängen",
+        "length": 12,
+        "kind": "teaching",
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+        "images": [
+          {
+            "url": "/images/18.7da469241501635415112ee9/1597991352117/Brunflobadet.jpg",
+            "caption": "Brunflobadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "litsbadet",
+    "name": "Litsbadet",
+    "municipalityCode": "2380",
+    "operator": "Östersunds kommun",
+    "format": "datedLimeparkCalendar",
+    "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Litsbadet",
+    "hoursUrl": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+    "factsUrl": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+    "factsSelector": ".lp-collapsable-container:has(#h-Litsbadet)",
+    "calendarId": "12.6f3d68671920a23aa0546dd",
+    "calendarIds": [
+      "12.6f3d68671920a23aa054671",
+      "12.6f3d68671920a23aa0546dd"
+    ],
+    "address": "Skolvägen 8",
+    "district": "Lit",
+    "location": [
+      63.317852,
+      14.850641
+    ],
+    "pools": [
+      {
+        "name": "Simhallen",
+        "length": 16,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Fri entré."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+        "images": [
+          {
+            "url": "/images/18.7da4692415016354151128b8/1597991345277/Trealvbadet.jpg",
+            "caption": "Litsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "storsjobadet",
+    "name": "Storsjöbadet",
+    "municipalityCode": "2380",
+    "operator": "Östersunds kommun",
+    "format": "storsjobadet",
+    "url": "https://www.storsjobadet.se/",
+    "hoursUrl": "https://www.storsjobadet.se/priser-oppettider/",
+    "factsUrl": "https://www.storsjobadet.se/om-oss/hitta-till-oss/",
+    "directory": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+    "address": "Krondikesvägen 95 A",
+    "district": "Odensala",
+    "location": [
+      63.160848,
+      14.673781
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Äventyrsbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "groups": [
+      {
+        "heading": "Äventyrsbad",
+        "label": "Äventyrsbad",
+        "kind": "swim",
+        "poolKind": "leisure",
+        "facilityClosing": true
+      },
+      {
+        "heading": "Motionsbassäng",
+        "label": "Motionsbassäng",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "Undervisningsbassäng",
+        "label": "Undervisningsbassäng",
+        "kind": "swim",
+        "poolKind": "teaching"
+      },
+      {
+        "heading": "Morgonbad",
+        "label": "Morgonbad",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25,
+        "restricted": true,
+        "closedDays": [
+          5,
+          6
+        ]
+      },
+      {
+        "heading": "Receptionen",
+        "label": "Insläpp",
+        "kind": "entry"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Sista insläpp till badet är en timme innan anläggningen stänger."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.storsjobadet.se/priser-oppettider/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+        "images": [
+          {
+            "url": "/images/200.1db930c3196e99b9fa02ba5c/1753877456641/Vattenpisten-700x346.jpg",
+            "caption": "Storsjöbadets äventyrsbad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "storsjobadet-sommarbad",
+    "facilityId": "storsjobadet",
+    "name": "Sommarbadet",
+    "municipalityCode": "2380",
+    "operator": "Östersunds kommun",
+    "format": "seasonNotice",
+    "url": "https://www.storsjobadet.se/upplev/sommarbadet/",
+    "address": "Krondikesvägen 95 A",
+    "district": "Odensala",
+    "location": [
+      63.160848,
+      14.673781
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "Utomhusbassängen",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Hoppbassängen",
+        "kind": "diving"
+      },
+      {
+        "name": "Lekbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "closedPattern": "Sommarbadet\\s*Stängt för säsongen",
+    "photoSources": [
+      {
+        "url": "https://www.storsjobadet.se/upplev/sommarbadet/",
+        "images": [
+          {
+            "url": "https://www.storsjobadet.se/wp-content/uploads/2013/11/D3S5169-copy.jpg",
+            "caption": "Storsjöbadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
   }
 ]

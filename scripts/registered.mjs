@@ -1389,6 +1389,90 @@ function parseSitevisionCalendar($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseLimeparkCalendar(pages, venue, source, today) {
+  const group = makeGroup({ label: venue.name, kind: "swim" }, emptyWeek(), source);
+  const exceptions = [];
+  let todayFound = false;
+  for (const html of pages) {
+    const $ = load(html);
+    const module = $("script").toArray().map(node => $(node).text())
+      .find(text => text.startsWith("AppRegistry.registerInitialState('" + venue.calendarId + "',"));
+    if (!module) continue;
+    const data = JSON.parse(module.slice(module.indexOf("{"), module.lastIndexOf("}") + 1));
+    const morningNote = lines($, $(venue.factsSelector).find("p")).find(text => /^\*Morgonbad klockan/iu.test(text));
+    for (const [date, { items }] of Object.entries(data.daysMap ?? {})) {
+      if (!/^20\d{2}-\d{2}-\d{2}$/u.test(date) || exceptions.some(entry => entry.from === date)) continue;
+      const item = items.find(row => row.name === venue.name);
+      if (!item) continue;
+      const { opens, closes, isOpen } = item.currentRule;
+      const descriptions = opens.map((open, index) => closes[index] ? open + "–" + closes[index] : open).join(", ");
+      const regular = isOpen ? clockRanges(descriptions) ?? [] : [];
+      const limited = [...descriptions.matchAll(/\(([^)]+)\)/gu)].flatMap(([, text]) =>
+        (clockRanges(text) ?? []).map(interval => ({ ...interval, restricted: true, note: text.split(/\s+(?=\d{1,2}[.:]\d{2})/u)[0].replace(/\*$/u, "") })));
+      const morning = morningNote && /\*\s*$/u.test(descriptions)
+        ? (clockRanges(morningNote.replace(/(?<=\d)\.(?=\s)/gu, "")) ?? [])
+          .map(interval => ({ ...interval, note: morningNote.replace(/^\*/, "") }))
+        : [];
+      if (isOpen && !regular.length && !limited.length && !morning.length) continue;
+      addOverride(exceptions, group, date, [...morning, ...limited, ...regular]);
+      if (date === today && item.isToday) todayFound = true;
+    }
+  }
+  if (!todayFound) throw new Error("Missing current public calendar for " + venue.name);
+  return { hours: [group], exceptions };
+}
+
+async function fetchLimeparkCalendar(venue, url, today, fetchOfficial) {
+  const first = await fetchOfficial(url);
+  const monday = addDays(today, -((new Date(today).getUTCDay() + 6) % 7));
+  const future = await Promise.all([7, 14, 21, 28, 35].map(offset => {
+    const thursday = new Date(addDays(monday, offset + 3));
+    const year = thursday.getUTCFullYear();
+    const week = Math.ceil((thursday - Date.UTC(year, 0, 1) + 86_400_000) / (7 * 86_400_000));
+    const page = new URL(url);
+    for (const id of venue.calendarIds) page.searchParams.set("date" + id.replace(".", "_"), week + "-" + year);
+    return fetchOfficial(page.href).catch(() => undefined);
+  }));
+  return [first, ...future.filter(Boolean)];
+}
+
+function parseStorsjobadet($, venue, source) {
+  const exceptions = [];
+  const rules = normal($(".elementor-widget-theme-post-content").first().text());
+  const entryLead = Number(rules.match(/Sista insläppet för bad är (\d+) min/iu)?.[1]);
+  const swimLead = Number(rules.match(/bassängerna stänger (\d+) min/iu)?.[1]);
+  if (!entryLead || !swimLead || entryLead < swimLead) throw new Error("Missing Storsjöbadet admission rules");
+  const hours = venue.groups.map(spec => {
+    const section = $(".sb-open-section").filter((_, node) => normal($(node).children("h3").text()) === spec.heading).first();
+    const rows = tableRows($, section.find("table").first());
+    const week = parseWeek(rows.filter(([, value]) => value).map(([label, value]) => label + " " + value));
+    const cap = intervals => intervals.map(interval => ({
+      ...interval,
+      end: interval.end - (spec.kind === "entry" ? entryLead - swimLead : spec.facilityClosing ? swimLead : 0),
+      ...(spec.restricted ? { restricted: true, note: "Värdekort eller abonnemang krävs." } : {}),
+    })).filter(interval => interval.end > interval.start);
+    const group = makeGroup(spec, week.map((intervals, day) => intervals ? cap(intervals) : spec.closedDays?.includes(day) ? [] : null), source);
+    for (const [label, value] of section.find("table").slice(1).toArray().flatMap(table => tableRows($, table))) {
+      const date = label.match(/\b20\d{2}-\d{2}-\d{2}\b/u)?.[0];
+      const windows = clockRanges(value ?? "");
+      if (date && windows !== null) addOverride(exceptions, group, date, cap(windows));
+    }
+    return group;
+  });
+  const morning = hours.find(group => group.label === "Morgonbad");
+  const entry = hours.find(group => group.kind === "entry");
+  if (morning && entry) entry.week = entry.week.map((intervals, day) =>
+    intervals ? [...(morning.week[day] ?? []), ...intervals] : null);
+  const notices = $(".sb-attraction-item").toArray().flatMap(node => {
+    const status = normal($(node).find(".sb-status-message").text());
+    const name = normal($(node).find(".sb-attraction-name").text());
+    return name && /\b(?:ur funktion|avstängd)\b/iu.test(status)
+      ? [{ text: name + " – " + status, url: source.url, ongoing: true }]
+      : [];
+  });
+  return { hours, exceptions, notices };
+}
+
 const serviceGuideDays = 32;
 
 function parseServiceGuide(calendars, venue, source, today) {
@@ -1972,6 +2056,7 @@ const parsers = {
   weeklyTables: parseWeeklyTables,
   datedTables: parseDated,
   datedList: parseDated,
+  datedLimeparkCalendar: parseLimeparkCalendar,
   datedSitevision: parseSitevisionCalendar,
   datedServiceGuide: parseServiceGuide,
   datedPublishedWeeks: parsePublishedWeeks,
@@ -1979,6 +2064,7 @@ const parsers = {
   datedLedaSummer: parseLedaSummer,
   datedSundsvallOutdoors: parseSundsvallOutdoors,
   datedImageSchedule: parseDatedImageSchedule,
+  storsjobadet: parseStorsjobadet,
   himlabadet: parseHimlabadet,
   halmstadArena: parseHalmstadArena,
   halmstadOutdoors: parseHalmstadOutdoors,
@@ -1996,7 +2082,7 @@ const parsers = {
 };
 
 function parsedFacts($, venue, url) {
-  const region = $("main").length ? $("main") : $("body");
+  const region = venue.factsSelector ? $(venue.factsSelector).first() : $("main").length ? $("main") : $("body");
   const structured = $("script[type='application/ld+json']").toArray().flatMap(node => {
     try { return [JSON.parse($(node).text())]; } catch { return []; }
   }).find(entry => entry?.geo && entry.address);
@@ -2021,7 +2107,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const hoursUrl = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
-  const published = venue.format === "datedServiceGuide" ? opening : load(opening);
+  const published = venue.format === "datedLimeparkCalendar" || venue.format === "datedServiceGuide" ? opening : load(opening);
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today);
   const seasonal = ["summer", "seasonNotice", "factsOnly"].includes(venue.format);
   if (seasonal && !closure) source.checkedAt = "";
@@ -2136,7 +2222,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const hours = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
         const facts = new URL(venue.factsUrl ?? venue.url, venue.url).href;
         const serviceGuide = venue.format === "datedServiceGuide";
-        const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial) : venue.hoursWordPress
+        const limepark = venue.format === "datedLimeparkCalendar";
+        const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
+          : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial) : venue.hoursWordPress
           ? fetchOfficial(venue.hoursWordPress, "json").then(page => {
             if (page.status !== "publish" || !page.content?.rendered) throw new Error("Missing published WordPress swimming page");
             return "<main>" + page.content.rendered + "</main>";
@@ -2146,7 +2234,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return "<main>" + text.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</main>";
           }) : fetchOfficial(hours);
         const [openingHtml, factsHtml, special] = await Promise.all([opening,
-          facts === hours && !serviceGuide ? opening : trySource(facts, () => fetchOfficial(facts)),
+          facts === hours && !serviceGuide ? limepark ? opening.then(pages => pages[0]) : opening : trySource(facts, () => fetchOfficial(facts)),
           venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchOfficial(venue.exceptionsUrl)) : undefined]);
         const prior = old.get(venue.id)?.sections[0];
         const facility = parseRegistered(venue, openingHtml, factsHtml, today, stamp, special, prior);
