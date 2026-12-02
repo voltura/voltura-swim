@@ -6266,6 +6266,93 @@ function parseKalixStrandangsbadet($, _venue, source, today) {
     Number(year), today, source);
 }
 
+function parseOvertorneaWeek($, venue, source, today) {
+  const outdoor = venue.environment === "outdoor";
+  const title = heading($, outdoor ? "^ekobadet" : "^simhallen övertorneå");
+  if (!title.length) throw new Error("Missing Övertorneå pool heading");
+  if (outdoor && /stängt för säsongen/iu.test(normal(title.text()))) {
+    return { closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const season = normal(heading($, "^simhallen hedenäset").text()).match(/stängt (\d{1,2}\s+\p{L}+)\s*[-–]\s*(\d{1,2}\s+\p{L}+)/iu);
+  const year = Number(today.slice(0, 4));
+  if (!outdoor && season) {
+    const from = dateOf(season[1], today, year);
+    const to = dateOf(season[2], today, year);
+    if (from && to && today >= from && today <= to) return { closure: { from, to, text: "Sommarstängt", url: source.url } };
+  }
+  const timetable = $("main table").filter((_, node) =>
+    (outdoor ? /sista insläpp/iu : /allmänbad.*motionssim/iu).test(normal($(node).text()))
+  ).first();
+  const week = emptyWeek();
+  timetable.find("tr").each((_, node) => {
+    const cells = $(node).children("th,td");
+    const label = normal(cells.first().text());
+    const day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) return;
+    const rows = lines($, cells.eq(1));
+    for (const row of rows) {
+      const windows = clockRanges(row);
+      if (windows === null) continue;
+      const note = row.match(/^(?:morgonsim|motionssim|allmänbad)\b/iu)?.[0]
+        ?? (outdoor && rows.some(line => /^motionssim$/iu.test(line)) && row === rows[0] ? "Motionssim" : undefined);
+      week[day] = [...(week[day] ?? []), ...windows.map(interval => note ? { ...interval, note } : interval)];
+    }
+  });
+  if (week.some(value => value === null)) throw new Error("Incomplete Övertorneå swimming schedule");
+  const group = makeGroup({ label: outdoor ? "Utomhusbad" : "Simhall", kind: "swim" }, week, source);
+  const exceptions = [];
+  const pageYear = Number($("meta[property='article:modified_time']").attr("content")?.slice(0, 4));
+  if (!pageYear) throw new Error("Missing date on Övertorneå schedule");
+  const opens = outdoor
+    ? $("main p").filter((_, node) => /^ekobadet öppnar /iu.test(normal($(node).text()))).first().text()
+    : lines($, title).find(line => /öppnar /iu.test(line)) ?? "";
+  const firstDay = dateOf(opens, today, pageYear);
+  if (firstDay && today < firstDay) {
+    return { hours: [group], closure: { to: addDays(firstDay, -1), text: "Öppet från " + firstDay, url: source.url } };
+  }
+  if (!outdoor) {
+    const holidayList = $("main p").filter((_, node) => /^vi har stängt följande helgdagar/iu.test(normal($(node).text())));
+    for (const [, start, end, month, explicitYear] of normal(holidayList.text()).matchAll(/(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+(\p{L}+)(?:\s*[-–]?\s*(20\d{2}))?/giu)) {
+      for (let day = Number(start); day <= Number(end ?? start); day += 1) {
+        const date = dateOf(day + " " + month, today, Number(explicitYear) || pageYear);
+        if (date && date >= today) addOverride(exceptions, group, date, []);
+      }
+    }
+  } else {
+    const opening = opens.match(/kl\.\s*(\d{1,2})[:.](\d{2})/iu);
+    if (firstDay && firstDay >= today && opening) {
+      const day = (new Date(firstDay).getUTCDay() + 6) % 7;
+      const start = minutes(opening[1], opening[2]);
+      addOverride(exceptions, group, firstDay, week[day].map(interval => ({ ...interval, start: Math.max(interval.start, start) }))
+        .filter(interval => interval.start < interval.end));
+    }
+  }
+  const lastEntry = outdoor && timetable.find("tr").toArray().find(node => /sista insläpp/iu.test(normal($(node).text())));
+  const time = lastEntry && normal($(lastEntry).children("td").last().text()).match(/^\d{1,2}[:.]\d{2}$/u)?.[0];
+  const visit = time ? { notes: ["Sista insläpp " + time], links: [] } : undefined;
+  return { hours: [group], exceptions, visit };
+}
+
+function parseHedenasetStatus($, _venue, _source, today) {
+  if (!$("h2").toArray().some(node => /sökresultat bland nyheter/iu.test(normal($(node).text())))) {
+    throw new Error("Unrecognized Övertorneå municipal news search");
+  }
+  const updates = $("h3").toArray().flatMap(node => {
+    const headline = normal($(node).text());
+    if (!/hedenäset/iu.test(headline) || !/simhall/iu.test(headline)) return [];
+    const article = $(node).parent();
+    const date = normal(article.find(".search-result-date").text());
+    const url = $(node).find("a").attr("href");
+    if (!/^\d{4}-\d{2}-\d{2}$/u.test(date) || date > today || !url) return [];
+    const message = normal(article.find("p").text());
+    if (/tillfälligt stängd/iu.test(headline) && /tekniska problem/iu.test(message)) return [{ date, url, closed: true }];
+    if (/öppnar|öppen igen/iu.test(headline + " " + message) && !/stäng(?:d|t)/iu.test(headline)) return [{ date, url, closed: false }];
+    return [];
+  }).sort((a, b) => b.date.localeCompare(a.date));
+  const latest = updates[0];
+  return latest?.closed ? { closure: { from: latest.date, text: "Tillfälligt stängt enligt kommunen", url: latest.url } } : {};
+}
+
 function parseKalixSportCity($, _venue, source) {
   const tables = $("main table").toArray().map(table => tableRows($, table));
   const swimRows = tables.find(rows => rows[0]?.[1] === "Allmänhet");
@@ -9370,6 +9457,8 @@ const parsers = {
   harnosand: parseHarnosand,
   halledal: parseHalledal,
   arjeplogWeek: parseArjeplogWeek,
+  overtorneaWeek: parseOvertorneaWeek,
+  overtorneaBooking: parseHedenasetStatus,
   datedPajalaWeeks: parsePajalaWeeks,
   arvidsjaurWeek: parseArvidsjaur,
   datedAlvsbynWeeks: parseAlvsbynWeeks,

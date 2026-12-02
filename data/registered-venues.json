@@ -2507,6 +2507,101 @@
     }]
   },
   {
+    "id": "overtornea-sim-och-sporthall",
+    "name": "Övertorneå sim- och sporthall",
+    "operator": "Övertorneå kommun",
+    "municipalityCode": "2518",
+    "directory": "https://overtornea.se/kultur-fritid/fritid-idrott-och-anlaggningar/",
+    "format": "overtorneaWeek",
+    "url": "https://overtornea.se/oppettider/#simhallar",
+    "address": "Skolvägen 15",
+    "district": "Övertorneå",
+    "location": [
+      66.386672,
+      23.650127
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 25
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "contact": {
+      "email": "halltider@overtornea.se"
+    }
+  },
+  {
+    "id": "hedenaset-simhall",
+    "name": "Hedenäset simhall",
+    "operator": "Övertorneå kommun",
+    "municipalityCode": "2518",
+    "directory": "https://overtornea.se/kultur-fritid/fritid-idrott-och-anlaggningar/",
+    "format": "overtorneaBooking",
+    "url": "https://overtornea.se/oppettider/#simhallar",
+    "hoursUrl": "https://overtornea.se/?s=Heden%C3%A4set+simhall",
+    "address": "Skolbacken",
+    "district": "Hedenäset",
+    "location": [
+      66.224962,
+      23.685597
+    ],
+    "reservationOnly": true,
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 16
+      }
+    ],
+    "contact": {
+      "email": "halltider@overtornea.se"
+    },
+    "booking": [
+      {
+        "title": "Bokningsinformation",
+        "url": "https://overtornea.se/oppettider/#simhallar"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Simhallen hyrs ut för privata bokningar september–maj."
+      ]
+    }
+  },
+  {
+    "id": "ekobadet-overtornea",
+    "name": "Ekobadet",
+    "operator": "Övertorneå kommun",
+    "municipalityCode": "2518",
+    "directory": "https://overtornea.se/kultur-fritid/fritid-idrott-och-anlaggningar/",
+    "format": "overtorneaWeek",
+    "url": "https://overtornea.se/oppettider/#ekobadet",
+    "environment": "outdoor",
+    "address": "Matarengivägen 62",
+    "district": "Övertorneå",
+    "location": [
+      66.3945657,
+      23.6419636
+    ],
+    "pools": [
+      {
+        "name": "Utebassäng med barndel",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ]
+  },
+  {
     "id": "norrtalje-badhus",
     "name": "Norrtälje badhus",
     "municipalityCode": "0188",

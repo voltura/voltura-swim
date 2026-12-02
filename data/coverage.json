@@ -988,6 +988,17 @@
     ]
   },
   {
+    "municipalityCode": "2518",
+    "status": "in review",
+    "sources": [
+      "https://overtornea.se/oppettider/",
+      "https://overtornea.se/kultur-fritid/fritid-idrott-och-anlaggningar/",
+      "https://overtornea.se/nyheter/simhallen-i-hedenaset-ar-tillfalligt-stangd/",
+      "https://overtornea.se/nyheter/ekobadet-oppnar/",
+      "https://www.destinationovertornea.se/vattenaktiviteter"
+    ]
+  },
+  {
     "municipalityCode": "2521",
     "status": "in review",
     "sources": [

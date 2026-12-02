@@ -179,6 +179,7 @@ const operatorLogos = new Map([
     ["Hotell Valhall Kalix", "hotell-valhall-kalix.png", 156, 54],
     ["Haparanda stad", "haparanda-stad.svg", 161, 48],
     ["Pajala kommun", "pajala-kommun.jpg", 431, 210],
+    ["Övertorneå kommun", "overtornea-kommun.png", 1180, 835],
     ["Kangos IK", "kangos-ik.jpg", 139, 160],
     ["Gällivare kommun", "gallivare-kommun.png", 1016, 374],
     ["Vattenpalatset i Mönsterås AB", "vattenpalatset-monsteras.png", 280, 144],
