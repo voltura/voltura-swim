@@ -15578,5 +15578,110 @@
     "amenities": [
       "classes"
     ]
+  },
+  {
+    "id": "hargebadets-utomhuspool",
+    "name": "Hargebadets utomhuspool",
+    "municipalityCode": "1882",
+    "operator": "Harge Resort AB",
+    "format": "datedHargePool",
+    "environment": "outdoor",
+    "url": "https://hargeresort.se/poolomrade/",
+    "directory": "https://www.visitaskersund.se/gora/for-familjen/bada/utomhuspool--badhus/utomhuspool",
+    "district": "Hammar",
+    "address": "Hargebadsvägen 74",
+    "location": [
+      58.783019,
+      14.970366
+    ],
+    "contact": {
+      "phone": "0583-77 01 23",
+      "email": "info@hargeresort.se"
+    },
+    "amenities": [
+      "sauna"
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://hargeresort.se/poolomrade/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2026/05/2025-07-Ut-mot-vatten-16-scaled-e1782823775653-2379x1350-c-center.webp",
+            "preview": "https://hargeresort.se/wp-content/uploads/2026/05/2025-07-Ut-mot-vatten-16-scaled-e1782823775653-720x434-c-center.webp",
+            "caption": "Poolområdet vid Hargebaden"
+          },
+          {
+            "url": "/wp-content/uploads/2025/01/File-3-1-scaled-1300x750-c-center.webp",
+            "preview": "https://hargeresort.se/wp-content/uploads/2025/01/File-3-1-scaled-650x375-c-center.webp",
+            "caption": "Utomhuspoolen vid Hargebaden"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sannabadet",
+    "name": "Sannabadet",
+    "municipalityCode": "1814",
+    "operator": "Delfinens Simskola",
+    "format": "datedSannabadet",
+    "environment": "outdoor",
+    "url": "https://sannabadet.se/",
+    "hoursUrl": "https://sannabadet.se/priser",
+    "factsUrl": "https://sannabadet.se/kontakt",
+    "directory": "https://lekeberg.se/upplevaochgora/idrottmotionochfriluftsliv/sannabadet.4.2b4693b316ed5ae1adf8cb3d.html",
+    "district": "Fjugesta",
+    "address": "Bergavägen 1",
+    "location": [
+      59.175374,
+      14.859959
+    ],
+    "contact": {
+      "phone": "072-224 17 99",
+      "email": "info@sannabadet.se"
+    },
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Rutschkanebassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://lekeberg.se/upplevaochgora/idrottmotionochfriluftsliv/sannabadet.4.2b4693b316ed5ae1adf8cb3d.html",
+        "publisher": "Lekebergs kommun",
+        "images": [
+          {
+            "url": "/images/18.429309bd179cf0d29a78125/1622722009666/x1280p/P1001613.png",
+            "preview": "https://lekeberg.se/images/18.429309bd179cf0d29a78125/1622722009666/x480p/P1001613.png",
+            "caption": "Barnpoolen och vattenrutschbanorna på Sannabadet"
+          }
+        ]
+      }
+    ]
   }
 ]

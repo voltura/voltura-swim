@@ -1344,5 +1344,36 @@
       "https://kostalodge.eu/",
       "https://destinationkosta.se/sv/KostaLodge"
     ]
+  },
+  {
+    "municipalityCode": "1814",
+    "status": "in review",
+    "sources": [
+      "https://lekeberg.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatser.4.711bc06b14820d116bc1468.html",
+      "https://lekeberg.se/upplevaochgora/idrottmotionochfriluftsliv/sannabadet.4.2b4693b316ed5ae1adf8cb3d.html",
+      "https://sannabadet.se/priser"
+    ]
+  },
+  {
+    "municipalityCode": "1860",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.laxa.se/Kultur-och-fritid/Badplatser.html",
+      "https://www.laxa.se/Kultur-och-fritid/Fritidsanlaggningar.html",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-laxa-kommun.html",
+      "https://www.tiveden.se/boenden/tivedsbadet/",
+      "https://www.revelbadetscamping.se/"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
+    "municipalityCode": "1882",
+    "status": "in review",
+    "sources": [
+      "https://www.askersund.se/uppleva--gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhall",
+      "https://www.askersund.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser",
+      "https://www.visitaskersund.se/gora/for-familjen/bada/utomhuspool--badhus/utomhuspool",
+      "https://hargeresort.se/poolomrade/"
+    ]
   }
 ]

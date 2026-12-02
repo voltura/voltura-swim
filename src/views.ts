@@ -107,6 +107,8 @@ const operatorLogos = new Map([
     ["Tingsryds kommun", "tingsryds-kommun.svg", 151.24, 47.03],
     ["Uddevalla kommun", "uddevalla-kommun.webp", 200, 200],
     ["Hafsten Resort", "hafsten-resort.svg", 558, 197],
+    ["Harge Resort AB", "harge-resort.svg", 74, 54],
+    ["Delfinens Simskola", "delfinens-simskola.png", 348, 348],
     ["Lysekils kommun", "lysekils-kommun.png", 254, 143],
     ["Mjölby kommun", "mjolby-kommun.webp", 324, 80],
     ["Kungälvs kommun", "kungalvs-kommun.png", 619, 319],

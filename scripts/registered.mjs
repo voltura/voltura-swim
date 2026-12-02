@@ -7146,6 +7146,50 @@ function parseGisleHours($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseHargePool($, _venue, source, today) {
+  const schedule = heading($, "^Öppettider och entré till poolområdet$").nextUntil("h2,h3");
+  const rows = lines($, schedule.filter("p").add(schedule.find("p")));
+  const season = rows.map(row => row.match(/^Säsong(?:en)? (20\d{2}):\s*(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/iu)).find(Boolean);
+  const daily = rows.find(row => /^Öppettider:\s*Alla dagar /iu.test(row));
+  if (!season || !daily) throw new Error("Missing published Harge outdoor pool season or hours");
+  const year = Number(season[1]);
+  const from = dateOf(season[2], today, year);
+  const to = dateOf(season[3], today, year);
+  const intervals = clockRanges(daily);
+  if (!intervals?.length) throw new Error("Invalid Harge daily swimming hours");
+  return publishedSummer([{ from, to, week: weekdays.map(() => intervals) }], year, today, source);
+}
+
+function parseSannabadet($, _venue, source, today) {
+  const title = $("p").filter((_, node) => /^Öppettider:?$/iu.test(normal($(node).text()))).first();
+  const rows = lines($, title.nextAll("p"));
+  const editions = new Set();
+  const blocks = [];
+  let active;
+  for (const row of rows) {
+    const dateRange = row.match(/^(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})\s*[-– ]\s*(20\d{2})$/u);
+    if (dateRange) {
+      const year = Number(dateRange[3]);
+      editions.add(year);
+      active = { from: dateOf(dateRange[1], today, year), to: dateOf(dateRange[2], today, year), rows: [] };
+      blocks.push(active);
+    } else {
+      active?.rows.push(row);
+    }
+  }
+  if (editions.size !== 1) throw new Error("Missing or mixed Sannabadet seasonal editions");
+  const [year] = editions;
+  const result = publishedSummer(blocks.map(({ from, to, rows }) => ({ from, to, week: parseWeek(rows) })), year, today, source);
+  const midsummer = holidayDates(year).midsommarafton;
+  const special = rows.find(row => /^Midsommarafton:/iu.test(row));
+  if (special && result.exceptions && blocks.some(block => block.from <= midsummer && midsummer <= block.to)) {
+    const hours = clockRanges(special);
+    if (!hours) throw new Error("Invalid Sannabadet midsummer opening hours");
+    addOverride(result.exceptions, result.hours[0], midsummer, hours);
+  }
+  return result;
+}
+
 function parseHorsjobadet($, _venue, source, today) {
   const table = gislavedTable($, /^Öppettider Hörsjöbadet(?: 20\d{2})?$/iu);
   const rows = tableRows($, table);
@@ -8193,6 +8237,8 @@ const parsers = {
   savsjoHours: parseSavsjoHours,
   gisleHours: parseGisleHours,
   datedHorsjobadet: parseHorsjobadet,
+  datedHargePool: parseHargePool,
+  datedSannabadet: parseSannabadet,
   anderstorpSwim: parseAnderstorpSwim,
   poolHoursSentence: parsePoolHoursSentence,
   datedKalixStrandangsbadet: parseKalixStrandangsbadet,
