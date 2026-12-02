@@ -512,6 +512,16 @@
     ]
   },
   {
+    "municipalityCode": "0980",
+    "status": "in review",
+    "sources": [
+      "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar",
+      "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
+      "https://kneippbyn.se/oppettider-priser-2027/",
+      "https://www.aminnefritid.se/aktiviteter.html"
+    ]
+  },
+  {
     "municipalityCode": "1081",
     "status": "in review",
     "sources": [

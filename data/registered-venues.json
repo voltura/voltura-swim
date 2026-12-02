@@ -1433,6 +1433,138 @@
     ]
   },
   {
+    "id": "hemsebadet",
+    "name": "Hemsebadet",
+    "operator": "Region Gotland",
+    "municipalityCode": "0980",
+    "format": "gotlandCalendar",
+    "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
+    "directory": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar",
+    "address": "Norrgatan 12",
+    "district": "Hemse",
+    "location": [57.240044, 18.38336],
+    "groups": [
+      { "calendar": "12.19b2182518e5fcf57f3171d4", "label": "Simhall", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "calendar": "12.3cb1a9af18e5fb2f8e7185e6", "label": "Rehabbassäng", "kind": "swim", "poolKind": "teaching" }
+    ],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Barnbassänger", "quantity": 2, "kind": "leisure", "temperature": [34, 34] },
+      { "name": "Rehabbassäng", "kind": "teaching", "temperature": [34, 34] }
+    ],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljettpriser", "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet" }]
+    },
+    "photoSources": [{
+      "publisher": "Philip Gil / Region Gotland",
+      "images": [{ "url": "https://gotland.se/images/18.4e055e201917884c4a117d1d/1724664984795/Hemsebadet._Foto_Philip_Gil_badvaktmastare.jpg", "caption": "Bassängerna i Hemsebadet" }]
+    }]
+  },
+  {
+    "id": "solbergabadet",
+    "name": "Solbergabadet",
+    "operator": "Region Gotland",
+    "municipalityCode": "0980",
+    "format": "gotlandCalendar",
+    "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
+    "directory": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar",
+    "address": "Skolportsgatan 10",
+    "district": "Visby",
+    "location": [57.63567, 18.30056],
+    "groups": [
+      { "calendar": "12.2a31ecad18df246f1198c7af", "label": "Simhall", "kind": "swim", "poolKind": "lap", "poolLength": 25 }
+    ],
+    "pools": [{ "name": "Motionsbassäng med hopptorn", "length": 25, "kind": "lap", "temperature": [28, 28] }],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljettpriser", "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet" }]
+    },
+    "photoSources": [{
+      "publisher": "Astrid Skarin / Region Gotland",
+      "images": [{ "url": "https://gotland.se/images/18.443e786e19d2501e2dac837/1774527999054/Solbergabadet%203%20Foto%20Astrid%20Skarin.webp", "caption": "Solbergabadet i Visby" }]
+    }]
+  },
+  {
+    "id": "kustparksbadet",
+    "name": "Kustparksbadet",
+    "operator": "Gotlands Idrottscenter",
+    "municipalityCode": "0980",
+    "format": "kustparksbadet",
+    "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
+    "directory": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar",
+    "address": "Kustparksvägen 10",
+    "district": "Fårösund",
+    "location": [57.865438, 19.040766],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 18, "kind": "lap", "temperature": [26, 28] },
+      { "name": "Barnbassäng", "length": 7, "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljettpriser", "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://h24-original.s3.amazonaws.com/174583/15004341-fMj7Q.jpg",
+        "preview": "https://dst15js82dk7j.cloudfront.net/174583/40259972-c7skZ.jpg",
+        "caption": "Bassängen i Kustparksbadet"
+      }]
+    }]
+  },
+  {
+    "id": "kneippbyn-vattenland",
+    "name": "Kneippbyn Vattenland",
+    "operator": "Kneippbyn Resort",
+    "municipalityCode": "0980",
+    "format": "datedKneippbyn",
+    "url": "https://kneippbyn.se/aventyrsparker/vattenland/",
+    "hoursUrl": "https://kneippbyn.se/oppettider-priser-2027/",
+    "address": "Kneippbyn 15",
+    "district": "Vibble",
+    "location": [57.610306, 18.245278],
+    "environment": "outdoor",
+    "pools": [{ "name": "Vattenland med bassänger och rutschkanor", "kind": "leisure" }],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljetter", "url": "https://kneippbyn.se/biljetter/" }]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "https://kneippbyn.se/wp-content/uploads/2021/06/bad-lekpoolen-495x400.jpg", "caption": "Bad- och lekpoolen på Kneippbyn Vattenland" },
+        { "url": "https://kneippbyn.se/wp-content/uploads/2021/06/Skeppspoolen-495x400.jpg", "caption": "Skeppspoolen på Kneippbyn Vattenland" }
+      ]
+    }]
+  },
+  {
+    "id": "aminne-bassang",
+    "name": "Åminne utomhusbassäng",
+    "operator": "Åminne Fritid & Havsbad",
+    "municipalityCode": "0980",
+    "format": "factsOnly",
+    "url": "https://www.aminnefritid.se/aktiviteter.html",
+    "factsUrl": "https://www.aminnefritid.se/kontakt.html",
+    "requiredText": "Poolen ligger",
+    "address": "Gothem Åminnevägen 2",
+    "district": "Åminne",
+    "location": [57.613908, 18.756644],
+    "environment": "outdoor",
+    "pools": [{ "name": "Utomhusbassäng", "kind": "leisure" }],
+    "visit": {
+      "notes": ["Dagsgäster betalar vid kiosken. Kontrollera säsongens öppettider hos operatören."],
+      "links": [{ "title": "Bad och aktiviteter", "url": "https://www.aminnefritid.se/aktiviteter.html" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://www.aminnefritid.se/images/gallery/pool3.jpg",
+        "preview": "https://www.aminnefritid.se/images/gallery/pool3_s.jpg",
+        "caption": "Utomhusbassängen i Åminne"
+      }]
+    }]
+  },
+  {
     "id": "gottsundabadet",
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",

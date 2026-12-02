@@ -1492,6 +1492,107 @@ function parseBotkyrka($, source, today) {
   return { hours, exceptions };
 }
 
+function gotlandWeekStart(year, week) {
+  const fourth = year + "-01-04";
+  return addDays(fourth, (week - 1) * 7 - (new Date(fourth).getUTCDay() + 6) % 7);
+}
+
+function parseGotlandCalendar($, venue, source, today) {
+  const states = new Map($("script").toArray().flatMap(node =>
+    [...$(node).text().matchAll(/registerInitialState\('([^']+)',\s*(\{"openHours":.*?)\);/gsu)]
+      .map(([, id, payload]) => [id, payload])));
+  const interval = ({ open, close, text }) => {
+    const windows = clockRanges(open + "–" + close);
+    if (!windows?.length) throw new Error("Invalid Region Gotland calendar time");
+    const note = normal(text ?? "").replace(/\*+$/u, "");
+    return { ...windows[0], ...(note && { note }), ...(/\d+[-– ]årsgräns|endast|bokad|pensionär/iu.test(note) && { restricted: true }) };
+  };
+  const exceptions = [];
+  const hours = venue.groups.map(spec => {
+    const payload = states.get(spec.calendar);
+    if (!payload) throw new Error("Missing Region Gotland calendar " + spec.calendar);
+    const { openHours, deviantHours, currentWeek, nextWeeks } = JSON.parse(payload);
+    if (openHours?.length !== 7 || !openHours.every(Array.isArray) || !Array.isArray(deviantHours) || !nextWeeks?.length) {
+      throw new Error("Incomplete Region Gotland calendar");
+    }
+    const group = makeGroup(spec, openHours.map(day => day.map(interval)), source);
+    const checkedWeek = new Date(currentWeek?.timestamp).getTime();
+    const lastWeek = nextWeeks.at(-1);
+    group.validTo = addDays(gotlandWeekStart(lastWeek.year, lastWeek.week), 6);
+    const earliest = addDays(today, -7);
+    const latest = addDays(today, 90);
+    for (const row of deviantHours.filter(({ date }) => /^\d{4}-\d{2}-\d{2}$/u.test(date) && date >= earliest && date <= latest)) {
+      const windows = row.closed ? [] : ["", 2, 3, 4, 5].flatMap(suffix => {
+        const open = row["open" + suffix];
+        const close = row["close" + suffix];
+        return open || close ? [interval({ open, close, text: row["text" + suffix] })] : [];
+      });
+      if (!row.closed && !windows.length && !/stäng[dt]/iu.test(row.title ?? "")) {
+        throw new Error("Missing times in Region Gotland calendar exception");
+      }
+      addOverride(exceptions, group, row.date, windows);
+    }
+    if (!Number.isFinite(checkedWeek) || checkedWeek < Date.parse(earliest) || group.validTo < today) {
+      throw new Error("Stale Region Gotland calendar");
+    }
+    return group;
+  });
+  return { hours, exceptions };
+}
+
+function parseKustparksbadet($, _venue, source, today) {
+  const title = $("b").filter((_, node) => /^Badets öppettider\s+v\./iu.test(normal($(node).text()))).first();
+  const season = normal(title.text()).match(/v\.\s*(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu);
+  if (!season) throw new Error("Missing Kustparksbadet season weeks");
+  const week = weekdays.map(() => []);
+  const rows = lines($, title.parent().parent());
+  for (const row of rows.slice(rows.findIndex(text => text === normal(title.text())) + 1)) {
+    const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    if (day >= 0) week[day] = clockRanges(row);
+  }
+  if (week.some(value => value === null) || !week.some(value => value.length)) throw new Error("Missing Kustparksbadet bathing hours");
+  const startWeek = Number(season[1]);
+  const endWeek = Number(season[2]);
+  if (startWeek <= endWeek || startWeek > 53 || endWeek < 1) throw new Error("Invalid Kustparksbadet winter season");
+  const year = Number(today.slice(0, 4));
+  const currentEnd = addDays(gotlandWeekStart(year, endWeek), 6);
+  const endYear = today <= currentEnd ? year : year + 1;
+  const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  return { hours: [{ ...group, validFrom: gotlandWeekStart(endYear - 1, startWeek), validTo: addDays(gotlandWeekStart(endYear, endWeek), 6) }] };
+}
+
+function parseKneippbyn($, _venue, source, today) {
+  const rows = $("main h2, main h3, main p").toArray().map(node => normal($(node).text()));
+  const title = rows.find(text => /^Sommarens roligaste dagar på Gotland 20\d{2}$/u.test(text));
+  const year = Number(title?.match(/20\d{2}/u)?.[0]);
+  if (!year) throw new Error("Missing Kneippbyn season year");
+  const dateRange = /(\d{1,2})(?:\s+(\p{L}+))?\s*[-–]\s*(\d{1,2})\s+(\p{L}+)/u;
+  const blocks = [];
+  let highSeason;
+  for (const text of rows) {
+    if (/^Högsommar\b/iu.test(text)) highSeason = text.match(dateRange);
+    if (!/^Sommar\s*&\s*Vattenland öppet/iu.test(text)) continue;
+    const dates = text.match(/under perioden\s+(.+)/iu)?.[1].match(dateRange) ?? highSeason;
+    highSeason = undefined;
+    const intervals = clockRanges(text);
+    if (!dates || !intervals?.length) throw new Error("Incomplete Kneippbyn schedule period");
+    const [, firstDay, firstMonth, lastDay, lastMonth] = dates;
+    const from = dateOf(firstDay + " " + (firstMonth ?? lastMonth), today, year);
+    const to = dateOf(lastDay + " " + lastMonth, today, year);
+    blocks.push({ from, to, week: weekdays.map(() => intervals) });
+  }
+  const schedule = publishedSummer(blocks, year, today, source);
+  if (schedule.closure && today < schedule.closure.from) schedule.closure.from = today;
+  if (schedule.exceptions) {
+    for (let index = 1; index < blocks.length; index++) {
+      for (let date = addDays(blocks[index - 1].to, 1); date < blocks[index].from; date = addDays(date, 1)) {
+        addOverride(schedule.exceptions, schedule.hours[0], date, []);
+      }
+    }
+  }
+  return schedule;
+}
+
 function weeklyCell(text) {
   if (!text || /^[-–—]$/u.test(text)) return [];
   const windows = clockRanges(text);
@@ -2391,6 +2492,9 @@ const parsers = {
   weekSpans: parseWeekSpans,
   clubWeek: parseClub,
   botkyrkaTable: (page, _venue, source, today) => parseBotkyrka(page, source, today),
+  gotlandCalendar: parseGotlandCalendar,
+  kustparksbadet: parseKustparksbadet,
+  datedKneippbyn: parseKneippbyn,
   weeklyTables: parseWeeklyTables,
   datedTables: parseDated,
   datedList: parseDated,
