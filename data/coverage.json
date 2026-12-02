@@ -2343,5 +2343,14 @@
       "https://ale.se/uppleva-och-gora/idrott-motion-och-fritid/simhall.html",
       "https://www.t-d.se/sv/TD4/Avtal/Ale-kommun/Skepplanda-Simhall/"
     ]
+  },
+  {
+    "municipalityCode": "1443",
+    "status": "reviewed with no eligible pool",
+    "reviewedAt": "2026-12-02",
+    "sources": [
+      "https://bollebygd.se/bygga-bo-och-miljo/parker-och-natur/badplatser",
+      "https://meeting.bollebygd.se/committees/kommunstyrelsen/mote-2025-06-17/protocol/protokoll-ks-2025-06-17pdf?downloadMode=open#page=29"
+    ]
   }
 ]
