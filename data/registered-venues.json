@@ -3715,6 +3715,182 @@
     "photoSources": []
   },
   {
+    "id": "korsavads-simhall",
+    "name": "Korsavads simhall",
+    "operator": "Simrishamns kommun",
+    "municipalityCode": "1291",
+    "format": "korsavadHours",
+    "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/korsavads-simhall",
+    "directory": "https://www.simrishamn.se/kultur/fritid-och-forening/bad",
+    "address": "Backgatan 50",
+    "district": "Simrishamn",
+    "location": [55.555174, 14.336224],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Sista insläpp i simhallen är en timme innan stängning. Bassängerna stänger 30 minuter före stängning."
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/200.403166311a01f5f1aa81c2ca/1787552701193/Korsavadshallen_Simrishamn_fotograf_Kentaroo_Tryman.jpg",
+            "preview": "https://www.simrishamn.se/images/200.403166311a01f5f1aa81c2ca/1787552701193/x480p/Korsavadshallen_Simrishamn_fotograf_Kentaroo_Tryman.jpg",
+            "caption": "Bassängen i Korsavads simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tobisviksbadet",
+    "name": "Tobisviksbadet",
+    "operator": "Simrishamns kommun",
+    "municipalityCode": "1291",
+    "environment": "outdoor",
+    "directory": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+    "format": "seasonNotice",
+    "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_46efd5d5196c8e877443a167",
+    "hoursUrl": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+    "address": "Tobisvägen 1",
+    "district": "Simrishamn",
+    "location": [55.56649, 14.33934],
+    "requiredText": "Tobisviksbadet",
+    "closedPattern": "som för närvarande har stängt för säsongen",
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/18.1a8d942a19b3565a7561c97/1766146659923/Tobisviksbadet_foto_fritidsenheten_2024.jpg",
+            "preview": "https://www.simrishamn.se/images/18.1a8d942a19b3565a7561c97/1766146659923/x480p/Tobisviksbadet_foto_fritidsenheten_2024.jpg",
+            "caption": "Utomhusbassängen vid Tobisviksbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hammenhogsbadet",
+    "name": "Hammenhögsbadet",
+    "operator": "Simrishamns kommun",
+    "municipalityCode": "1291",
+    "environment": "outdoor",
+    "directory": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+    "format": "seasonNotice",
+    "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd14859",
+    "hoursUrl": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+    "address": "Flisens väg 9",
+    "district": "Hammenhög",
+    "location": [55.500569, 14.157481],
+    "requiredText": "Hammenhögsbadet",
+    "closedPattern": "som för närvarande har stängt för säsongen",
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsdel",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/200.681bdec619d24ddff5bdce1/1774600638083/Hammenh%C3%B6gs%20friluftsbad%20Foto%20Angelica%20Mujkovic.jpg",
+            "preview": "https://www.simrishamn.se/images/200.681bdec619d24ddff5bdce1/1774600638083/x480p/Hammenh%C3%B6gs%20friluftsbad%20Foto%20Angelica%20Mujkovic.jpg",
+            "caption": "Utomhusbassängen vid Hammenhögsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sankt-olofsbadet",
+    "name": "Sankt Olofsbadet",
+    "operator": "Sankt Olofs IF",
+    "municipalityCode": "1291",
+    "environment": "outdoor",
+    "directory": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+    "format": "datedSanktOlofSummer",
+    "url": "https://www.svenskalag.se/sanktolofsif/sida/15119/sankt-olofsbadet",
+    "address": "Österlenvägen 17",
+    "district": "Sankt Olof",
+    "location": [55.641386, 14.123806],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "De särskilda motionssimpassen är för vuxna och simkunniga ungdomar."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+        "publisher": "Simrishamns kommun",
+        "images": [
+          {
+            "url": "/images/18.1a8d942a19b3565a7561c7f/1766146569583/Sankt_Olofsbadet_sett_fran_Lunkendevagen_Foto_Jonny_Stridsberg_2024.jpg",
+            "preview": "https://www.simrishamn.se/images/18.1a8d942a19b3565a7561c7f/1766146569583/x480p/Sankt_Olofsbadet_sett_fran_Lunkendevagen_Foto_Jonny_Stridsberg_2024.jpg",
+            "caption": "Sankt Olofsbadet från Lunkendevägen"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kristiansborgsbadet",
     "name": "Kristiansborgsbadet",
     "municipalityCode": "1980",

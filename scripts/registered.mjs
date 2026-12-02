@@ -3104,6 +3104,113 @@ function parsePoolHoursByHeading($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseKorsavad($, _venue, source, today) {
+  const table = $("main table").toArray().find(node => tableRows($, node)[0]?.[1] === "Enbart motionssimning");
+  if (!table) throw new Error("Missing Korsavad public swim timetable");
+  const familyWeek = emptyWeek();
+  const lapWeek = emptyWeek();
+  const entryWeek = emptyWeek();
+  const trimEnd = (intervals, minutes) => intervals.map(interval => ({ ...interval, end: interval.end - minutes }))
+    .filter(interval => interval.start < interval.end);
+  for (const [label, exclusive = "", regular = ""] of tableRows($, table).slice(1)) {
+    const weekday = weekdays.indexOf(label.toLowerCase());
+    if (weekday < 0) continue;
+    const family = regular ? clockRanges(regular) : [];
+    const lapOnly = exclusive ? clockRanges(exclusive) : [];
+    if (!family || !lapOnly) throw new Error("Unrecognized Korsavad hours for " + label);
+    const merged = [];
+    for (const interval of [...lapOnly, ...family].sort((a, b) => a.start - b.start)) {
+      const last = merged.at(-1);
+      if (last && last.end >= interval.start) last.end = Math.max(last.end, interval.end);
+      else merged.push({ ...interval });
+    }
+    familyWeek[weekday] = family.map(interval => merged.some(window => window.end === interval.end)
+      ? { ...interval, end: interval.end - 30 } : interval).filter(interval => interval.start < interval.end);
+    lapWeek[weekday] = trimEnd(merged, 30);
+    entryWeek[weekday] = trimEnd(merged, 60);
+  }
+  const hours = [
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source),
+    makeGroup({ label: "Allmänt bad", kind: "swim", poolKind: "leisure" }, familyWeek, source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source),
+  ];
+  const exceptions = [];
+  const addHours = (date, intervals) => hours.forEach(group =>
+    addOverride(exceptions, group, date, trimEnd(intervals, group.kind === "entry" ? 60 : 30)));
+  const regular = heading($, "^Avvikande öppettider och stängda dagar").nextUntil("h2", "p");
+  const named = new Map([
+    ["annandag", "annandag jul"], ["nyårsdag", "nyårsdagen"], ["långfredag", "långfredagen"], ["påskdag", "påskdagen"],
+  ]);
+  const currentYear = Number(today.slice(0, 4));
+  for (const year of [currentYear, currentYear + 1]) {
+    const dates = holidayDates(year);
+    for (const line of lines($, regular)) {
+      const [label, ...time] = line.split(": ");
+      const key = label.toLowerCase();
+      const fixed = label.match(/^\d{1,2} \p{L}+/u)?.[0];
+      const date = /kristi himmelfärd/iu.test(label) ? dates["kristi himmelsfärd"]
+        : fixed ? dateOf(fixed, today, year) : dates[named.get(key) ?? key];
+      const intervals = clockRanges(time.join(": "));
+      if (date && intervals) addHours(date, intervals);
+    }
+  }
+  const schoolHolidays = $("main h2,main h3").filter((_, node) =>
+    /^Ändrade öppettider.*(?:lov|vecka)/iu.test(normal($(node).text()))).toArray();
+  for (const title of schoolHolidays) {
+    let year;
+    const region = $(title).closest(".sv-script-portlet").next(".env-collapse");
+    const rows = lines($, region.find("p"));
+    for (const row of rows) {
+      const publishedYear = row.match(/^(20\d{2}), vecka /u)?.[1];
+      if (publishedYear) year = Number(publishedYear);
+      const fixed = row.match(/^\d{1,2}(?: \p{L}+|\/\d{1,2})/u)?.[0];
+      const date = fixed && dateOf(fixed, today, year);
+      const intervals = clockRanges(row);
+      if (date && intervals) addHours(date, intervals);
+    }
+  }
+  const springEnd = normal(heading($, "^Stänger").text()).match(/^Stänger (\d{1,2} \p{L}+) för säsongen/iu)?.[1];
+  if (springEnd) {
+    const seasonEnd = dateOf(springEnd, today);
+    hours.forEach(group => { group.validTo = seasonEnd; });
+  }
+  return { hours, exceptions };
+}
+
+function parseSanktOlofSummer($, _venue, source, today) {
+  const rows = lines($, $(".template-text p"));
+  const season = rows.map(row => row.match(/öppnar\s+säsong\s+(20\d{2})\s+den\s+(\d{1,2} \p{L}+)\s+och\s+har\s+öppet\s+till\s+den\s+(\d{1,2} \p{L}+)/iu)).find(Boolean);
+  if (!season) throw new Error("Missing Sankt Olofsbadet season dates");
+  const [, published, first, last] = season;
+  const year = Number(published);
+  const from = dateOf(first, today, year);
+  const to = dateOf(last, today, year);
+  const week = parseWeek(rows);
+  const result = publishedSummer([{ from, to, week }], year, today, source);
+  if (!result.exceptions) return result;
+  const laps = rows.find(row => /^Motionssim /iu.test(row));
+  const early = laps?.match(/måndag\s*[-–]\s*fredag kl\.?\s+([^.]*)\./iu)?.[1];
+  const late = laps?.match(/måndagar och torsdag kvällar kl\.?\s+([^.]*)\./iu)?.[1];
+  const weekend = laps?.match(/lördagar och söndagar kl\.?\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu)?.[1];
+  const extra = window => window && clockRanges(window.replace(/,/gu, "."));
+  const lapWindows = [extra(early), extra(late), extra(weekend)];
+  if (lapWindows.every(Boolean)) {
+    const lap = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
+    result.hours.push(lap);
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      const weekday = (new Date(date).getUTCDay() + 6) % 7;
+      const extraHours = weekday < 5 ? lapWindows[0] : lapWindows[2];
+      const lateHours = weekday === 0 || weekday === 3 ? lapWindows[1] : [];
+      addOverride(result.exceptions, lap, date, [...extraHours, ...week[weekday], ...lateHours]);
+    }
+  }
+  if (rows.some(row => /midsommarafton.*stäng[dt]/iu.test(row))) {
+    const midsummer = holidayDates(year).midsommarafton;
+    if (from <= midsummer && midsummer <= to) result.hours.forEach(group => addOverride(result.exceptions, group, midsummer, []));
+  }
+  return result;
+}
+
 async function fetchServiceGuide(venue, today, fetchOfficial) {
   const calendars = await Promise.all(venue.groups.map(async ({ calendar }) => {
     const params = new URLSearchParams({ functionId: calendar, daysForward: String(serviceGuideDays), date: today });
@@ -3492,6 +3599,8 @@ const parsers = {
   datedFirstCampSummer: parseFirstCampSummer,
   datedOutdoorCalendar: parseOutdoorCalendar,
   poolHoursByHeading: parsePoolHoursByHeading,
+  korsavadHours: parseKorsavad,
+  datedSanktOlofSummer: parseSanktOlofSummer,
   facilityHoursList: parseFacilityHoursList,
   kristianstadBadrike: parseKristianstadBadrike,
   datedKristianstadOutdoor: parseKristianstadOutdoor,
