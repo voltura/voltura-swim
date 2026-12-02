@@ -126,8 +126,9 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const title = `<h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>`;
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming, summarizeWindow: !compact });
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
-    <div class="compact-title identity">${title}${distancePill}
+    <div class="compact-title identity">${title}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
+      ${distancePill}
     </div>
     <div class="compact-facts">${cardStatus.badge}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
