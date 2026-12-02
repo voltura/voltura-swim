@@ -20219,5 +20219,228 @@
         { "title": "Bassängtider", "url": "https://www.grums.se/upplevagora/badochsporthall/oppettiderbad.5807.html" }
       ]
     }
+  },
+  {
+    "municipalityCode": "1470",
+    "operator": "Vara kommun",
+    "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
+    "format": "datedLimeparkCalendar",
+    "id": "vara-badhus",
+    "name": "Vara badhus",
+    "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html",
+    "address": "Allégatan 45",
+    "district": "Vara",
+    "location": [
+      58.2649866,
+      12.9652282
+    ],
+    "contact": {
+      "phone": "0512-311 82"
+    },
+    "factsUrl": "https://vara.se/varabadhus/kontaktaoss.1320.html",
+    "factsSelector": "main #h-KontaktVarabadhus + p",
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Motionssim",
+        "calendar": "Vara badhus motionssim",
+        "calendarId": "12.1b59cfd0188282c10a2af4d",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "kind": "swim",
+        "label": "Upplevelsebad",
+        "calendar": "Vara badhus upplevelsebad",
+        "calendarId": "12.5e0c9df1884c50f68e10574",
+        "poolKind": "leisure"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          28,
+          28
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "temperature": [
+          34,
+          34
+        ],
+        "kind": "teaching"
+      },
+      {
+        "name": "Upplevelsebad",
+        "temperature": [
+          31,
+          31
+        ],
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassänger",
+        "quantity": 3,
+        "temperature": [
+          31,
+          31
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Öppettider och priser",
+          "url": "https://vara.se/varabadhus/oppettiderochpriser.1168.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vara.se/varabadhus/varabadhus/varabadhus/upplevelsebadet.1309.html",
+        "images": [
+          {
+            "url": "/images/200.2358a69d1a1c508ca9d511f/1794909544999/25%20metersbass%C3%A4ngen%201540x800.jpg",
+            "preview": "/images/200.2358a69d1a1c508ca9d511f/1794909544999/x480p/25%20metersbass%C3%A4ngen%201540x800.jpg",
+            "caption": "Vara badhus 25-metersbassäng"
+          },
+          {
+            "url": "/images/18.2358a69d1a1c508ca9d4eb6/1794898819724/Varmbass%C3%A4ng%201540x800.jpg",
+            "preview": "/images/18.2358a69d1a1c508ca9d4eb6/1794898819724/x480p/Varmbass%C3%A4ng%201540x800.jpg",
+            "caption": "Varmbassängen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1470",
+    "operator": "Vara kommun",
+    "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
+    "format": "datedLimeparkCalendar",
+    "id": "nastegardsbadet",
+    "name": "Nästegårdsbadet",
+    "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
+    "hoursUrl": "https://vara.se/varabadhus/oppettiderochpriser/oppettidernastegardsbadet.1350.html",
+    "address": "Götgatan 9",
+    "district": "Kvänum",
+    "location": [
+      58.3034806,
+      13.1846175
+    ],
+    "contact": {
+      "phone": "0512-316 49"
+    },
+    "factsUrl": "https://vara.se/varabadhus/kontaktaoss.1320.html",
+    "factsSelector": "main #h-KontaktNastegardsbadet + p",
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Bassäng",
+        "calendar": "Nästegårdsbadet",
+        "calendarId": "12.5e0c9df1884c50f68e10d86"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 17,
+        "lanes": 4,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Tisdag och torsdag kl. 19–20 är bassängen reserverad för motionssim. Se schemat för övriga aktiviteter."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
+        "images": [
+          {
+            "url": "/images/18.aecfdbe1a133ebd20d1ebe/1791976564291/N%C3%A4steg%C3%A5rdsbadet_1512x400.jpg",
+            "preview": "/images/18.aecfdbe1a133ebd20d1ebe/1791976564291/x480p/N%C3%A4steg%C3%A5rdsbadet_1512x400.jpg",
+            "caption": "Simbassängen i Nästegårdsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1470",
+    "operator": "Vara kommun",
+    "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
+    "format": "datedLimeparkCalendar",
+    "id": "vara-utomhusbad",
+    "name": "Vara utomhusbad",
+    "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
+    "hoursUrl": "https://vara.se/varabadhus/oppettiderochpriser/oppettiderutomhusbadet.1351.html",
+    "environment": "outdoor",
+    "address": "Johan Brinks gata 21",
+    "district": "Vara",
+    "location": [
+      58.2628073,
+      12.9729116
+    ],
+    "contact": {
+      "phone": "0512-314 57"
+    },
+    "factsUrl": "https://vara.se/varabadhus/kontaktaoss.1320.html",
+    "factsSelector": "main #h-KontaktVarautomhusbad + p",
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Bassäng",
+        "calendar": "Vara utomhusbad",
+        "calendarId": "12.5e0c9df1884c50f68e10d70"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "lanes": 4,
+        "kind": "lap"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Vid ihållande regn håller utomhusbadet stängt."
+      ],
+      "links": [
+        {
+          "title": "Aktuella besked från Vara badhus",
+          "url": "https://www.facebook.com/varabadhus/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vara.se/varabadhus/varabadhus.1186.html",
+        "images": [
+          {
+            "url": "/images/18.1b59cfd0188282c10a2a92e/1685337592433/Vara%20utomhusbad.jpg",
+            "preview": "/images/18.1b59cfd0188282c10a2a92e/1685337592433/x480p/Vara%20utomhusbad.jpg",
+            "caption": "Vara utomhusbad"
+          }
+        ]
+      }
+    ]
   }
 ]

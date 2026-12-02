@@ -1866,5 +1866,16 @@
       "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall",
       "https://bollnas.se/turism/upplev-bollnas/se--gora/natur--friluftsliv/fiske-bad-och-sjoliv/badplatser"
     ]
+  },
+  {
+    "municipalityCode": "1470",
+    "status": "in review",
+    "sources": [
+      "https://vara.se/varabadhus/varabadhus.1186.html",
+      "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html",
+      "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
+      "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
+      "https://vara.se/varabadhus/oppettiderochpriser.1168.html"
+    ]
   }
 ]
