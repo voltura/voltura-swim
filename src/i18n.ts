@@ -1,12 +1,20 @@
-import { plannerTranslations, translations } from "./translations";
+import { placesThemeNames } from "./appearance";
+import { placesThemeTranslations, plannerTranslations, translations } from "./translations";
 
 export const english = {
   heading: "Find a place to swim", intro: "Swimming pools in Stockholm",
   search: "Search by name, address or district", openNow: "Open now", filters: "Filters",
   list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
+  compactList: "Compact list",
   sort: "Sort by", name: "Name (A–Z)", nearest: "Nearest", closing: "Closing soon",
+  availability: "Availability", straightDistance: "Distances are measured in a straight line.",
   openUntil: "Open until {time}", opensAt: "Opens {day} at {time}", opensToday: "Opens at {time}",
+  openWindow: "Open · {hours}",
+  laterToday: "Later today",
+  opensIn: "Opens in {duration}",
+  lastEntryIn: "Last entry in {duration}", moreAmenities: "+{count} more",
   closed: "Closed", unconfirmed: "Hours unconfirmed", today: "Today", directions: "Directions",
+  travelMode: "Travel mode", routeDefault: "Maps default", walking: "Walking", transit: "Public transport",
   settings: "Settings", clear: "Clear filters", close: "Close", remove: "Remove {filter}",
   indoor: "Indoor", outdoor: "Outdoor", environment: "Pool setting", any: "Any",
   length: "Pool length", temperature: "Water temperature", limited: "Restricted access",
@@ -26,7 +34,10 @@ export const english = {
   booking: "Classes & booking", share: "Share", copied: "Link copied", alternative: "Nearby alternative",
   language: "Language", automatic: "Automatic", appearance: "Color mode", theme: "Theme",
   system: "System", light: "Light", dark: "Dark", baltic: "Baltic", slate: "Slate", sand: "Sand",
+  ...placesThemeNames,
   install: "Install app", ios: "In Safari, open Share, then Add to Home Screen and choose Open as Web App.",
+  updateReady: "An update is ready", updateNow: "Update now", updateLater: "Later", updateHint: "Your preferences will stay saved.",
+  checkUpdates: "Check for updates", updateChecking: "Checking for updates…", updateCurrent: "You’re up to date", updateOffline: "Connect to check for updates.", updateFailed: "Could not check for updates. Try again.",
   android: "In Chrome, open the menu and choose Install app or Add to Home screen.",
   mapUnavailable: "Map tiles are unavailable. You can still browse the list or open directions.",
   section: "Pool area", all: "All", mapLabel: "Map of swimming pools", sourceNotice: "Stockholm City source",
@@ -35,6 +46,7 @@ export const english = {
   stale: "Information may be out of date.", asOf: "Last checked {date}", scheduled: "Scheduled, subject to change",
   todayHours: "Today’s entry", citySource: "Stockholm City", lastEntry: "Last entry", poolSeason: "Seasonal pool",
   plan: "Plan a swim", arrival: "Arrival time", plannedEntry: "Public entry scheduled",
+  planIntro: "Choose when you want to arrive to find pools admitting swimmers at that time.",
   plannedHours: "Entry hours for {day}", planNote: "Stockholm time. Published hours and schedules may change.",
   comingSoon: "Opening soon", operator: "Operator", allOperators: "All operators",
   website: "Official website",
@@ -68,7 +80,7 @@ export function resolveLanguage(preference: string, browser: readonly string[]):
 }
 
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}) {
-  const text = locale === "en" ? english[message] : plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
+  const text = locale === "en" ? english[message] : placesThemeTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
   return text.replace(/\{(\w+)\}/gu, (token, key: string) => {
     const value = values[key];
     return typeof value === "number" ? new Intl.NumberFormat(locale).format(value) : value ?? token;

@@ -42,6 +42,7 @@ jobs:
         run: npm run build
         env:
           SWIM_BASE: ${{ steps.pages.outputs.base_path }}/
+          SWIM_SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

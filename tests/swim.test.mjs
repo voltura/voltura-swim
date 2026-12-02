@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
-import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact } from "../scripts/stockholm.mjs";
+import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices } from "../scripts/stockholm.mjs";
 import { medleyHours } from "../scripts/medley.mjs";
 
 registerHooks({
@@ -13,7 +13,7 @@ registerHooks({
   },
 });
 
-const { availability, hoursFor, holidayDates, localClock, publicHoursFor } = await import("../src/availability.ts");
+const { availability, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor } = await import("../src/availability.ts");
 const { findFacilities, initialFilters, directions } = await import("../src/directory.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
@@ -48,6 +48,13 @@ test("Stockholm wall clock crosses summer and winter correctly", () => {
   assert.equal(holidayDates(2026)["alla helgons dag"], "2026-10-31");
 });
 
+test("same-day opening countdown uses elapsed minutes across Stockholm clock changes", () => {
+  assert.equal(minutesUntilLocalTime(new Date("2026-12-02T18:29:53Z"), "2026-12-02", 20 * 60), 31);
+  assert.equal(minutesUntilLocalTime(new Date("2026-03-29T00:50Z"), "2026-03-29", 3 * 60 + 10), 20);
+  assert.equal(minutesUntilLocalTime(new Date("2026-10-25T00:50Z"), "2026-10-25", 3 * 60 + 10), 80);
+  assert.equal(minutesUntilLocalTime(new Date("2026-12-02T18:29:53Z"), "2026-12-03", 8 * 60), undefined);
+});
+
 test("weekday parsing handles ranges, split and restricted hours without interpreting prose as public entry", () => {
   const week = parseWeek([
     "Måndag–onsdag, fredag–söndag 10:00–18:00",
@@ -67,6 +74,7 @@ test("public entry stops at admission cutoff, and stale or offline data is uncon
   const now = new Date("2026-12-02T14:30Z");
   const venue = openTestVenue(now);
   assert.equal(availability(venue, now, true).end, 960);
+  assert.equal(availability(venue, now, true).start, 360);
   assert.equal(availability(venue, now, false).kind, "unconfirmed");
   assert.equal(availability(venue, new Date("2026-12-02T18:00Z"), true).kind, "unconfirmed");
   assert.equal(availability(venue, now, true, venue.sections, { date: "2026-12-02", minute: 975 }).kind, "opens");
@@ -95,6 +103,9 @@ test("future plans combine the exact pool, entry time and scoped amenities", () 
   assert.equal(findFacilities([venue], filters, "name", undefined, date, true).length, 1);
   filters.length = 25;
   assert.equal(findFacilities([venue], filters, "name", undefined, date, true).length, 0);
+  const [outsideLapHours] = findFacilities([venue], { ...filters, plan: undefined }, "name", undefined, new Date("2026-12-02T12:30Z"), true);
+  assert.equal(outsideLapHours.status.kind, "opens");
+  assert.equal(outsideLapHours.sectionStatuses.get(section.id).kind, "opens");
   filters.plan.minute = 680;
   filters.environment = "outdoor";
   filters.amenities.add("gym");
@@ -105,11 +116,49 @@ test("future plans combine the exact pool, entry time and scoped amenities", () 
   assert.equal(findFacilities([venue], filters, "name", undefined, date, false).length, 0);
 });
 
+test("availability puts public admission first and future openings in time order", () => {
+  const now = new Date("2026-12-02T12:00Z");
+  const opensAt = (name, start) => {
+    const venue = openTestVenue(now);
+    venue.name = name;
+    for (const group of venue.sections[0].hours) group.week = group.week.map(() => [{ start, end: 1260 }]);
+    return venue;
+  };
+  const venues = [opensAt("A later", 1080), opensAt("B soon", 840), opensAt("C open", 360)];
+  assert.deepEqual(findFacilities(venues, initialFilters(), "availability", undefined, now, true).map(result => result.facility.name),
+    ["C open", "B soon", "A later"]);
+});
+
+test("distance follows a matching entrance across sorts and public entry filtering", () => {
+  const now = new Date("2026-12-02T12:00Z");
+  const venue = openTestVenue(now);
+  const [section] = venue.sections;
+  section.location = [59.33, 18.07];
+  venue.sections.push({ ...section, id: "closed", location: [59.32, 18.07], closure: { text: "Closed", url: "https://example.com/" } });
+  for (const sort of ["nearest", "availability", "name", "closing"]) for (const open of [false, true]) {
+    const [result] = findFacilities([venue], { ...initialFilters(), open }, sort, [59.32, 18.07], now, true);
+    assert.equal(result.nearestSection.id, "fixture");
+    assert.equal(result.sectionStatuses.get("fixture").kind, "open");
+    assert.ok(result.km > 1 && result.km < 1.2);
+  }
+});
+
 test("Stockholm source parsers decode the seasonal alert and recognize plain-text status names", () => {
   assert.match(outdoorLandingClosure("<main><p>Nu &auml;r alla v&aring;ra utomhusbass&auml;nger st&auml;ngda.</p></main>"), /alla våra/u);
   const names = ["Nälstabadet", "Vanadisbadet", "Nytorpsbadet", "Järvabadet", "Älvsjöbadet", "Kampementsbadet", "Hägerstensbadet"];
   const rows = names.map(name => `<section><h2>${name}</h2></section><section><p>Inga rapporterade driftstörningar</p></section>`).join("");
   assert.equal(parseOutdoorStatus(rows).get("nalstabadet"), "Inga rapporterade driftstörningar");
+});
+
+test("list notice dates preserve separate events and the published maintenance duration", () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const html = `<main><h1>Forsgrénska badet</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>
+    <h2>Vi stänger tidigare den 9 och 13 december</h2><p>Onsdagen 9 och söndagen 13 december stänger hela vår anläggning redan klockan 16.00 på grund av ett evenemang.</p></main>`;
+  const { notices } = parseSection(html, { id: "forsgrenska-badet", name: "Forsgrénska badet", url: "https://motionera.stockholm/forsgrenska-badet/" }, "2026-12-02T08:00:00Z");
+  assert.deepEqual(notices.map(({ from, to }) => [from, to]), [["2026-12-09", "2026-12-09"], ["2026-12-13", "2026-12-13"]]);
+  const entries = indoorNotices(new Map([["eriksdalsbadet", ["2026-11-13 Hiss upp till switch-sal avstängd ca 2 veckor."]]]), { name: "Eriksdalsbadet" }, 2026);
+  assert.deepEqual(entries.map(({ from, to }) => [from, to]), [["2026-11-13", "2026-11-26"]]);
 });
 
 test("official contact details strip email obfuscation and exclude booking links", () => {

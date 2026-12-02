@@ -1,23 +1,26 @@
 import "./style.css";
-import { addDays, availability, localClock, time } from "./availability";
+import { addDays, localClock, time } from "./availability";
+import { applyPalette, isTheme, themeIds, type Theme } from "./appearance";
 import { directions, findFacilities, initialFilters, type Point, type Sort } from "./directory";
 import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
 import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
+import { watchForAppUpdates } from "./updates";
 import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
-type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: "baltic" | "slate" | "sand" };
+type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
-const fallbackSettings: Settings = { language: "auto", mode: "system", theme: "baltic" };
+const fallbackSettings: Settings = { language: "auto", mode: "system", theme: "baltic", compact: false };
 const localKey = "voltura-swim-settings";
 const root = document.querySelector<HTMLElement>("#app")!;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
 const catalogUrl = base + "data/catalog.v1.json";
 let filters = initialFilters();
-let sort: Sort = "name", view: "list" | "map" = "list", detailTab: DetailTab = "hours";
+const defaultSort: Sort = "availability";
+let sort: Sort = defaultSort, view: "list" | "map" = "list", detailTab: DetailTab = "hours";
 let settings = restoreSettings();
 let locale = resolveLanguage(settings.language, navigator.languages);
 let catalogue: Catalog | undefined;
@@ -29,7 +32,9 @@ let installEvent: InstallEvent | undefined;
 let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
-let modal: "settings" | "photo" | "directions" | "" = "";
+let modal: "settings" | "photo" | "directions" | "update" | "" = "";
+let waitingUpdate: ServiceWorker | undefined;
+let deferredUpdate: ServiceWorker | undefined;
 let activePhotoFacility: Facility | undefined;
 let selectedFacility = facilityId();
 let extraOpen = false;
@@ -46,17 +51,17 @@ function restoreSettings(): Settings {
     return {
       language: stored.language && (stored.language === "auto" || Object.hasOwn(languages, stored.language)) ? stored.language : "auto",
       mode: stored.mode === "dark" || stored.mode === "light" ? stored.mode : "system",
-      theme: stored.theme === "slate" || stored.theme === "sand" ? stored.theme : "baltic",
+      theme: isTheme(stored.theme) ? stored.theme : fallbackSettings.theme,
+      compact: stored.compact === true,
     };
-  } catch { return fallbackSettings; }
+  } catch { return { ...fallbackSettings }; }
 }
 
 function applySettings() {
   locale = resolveLanguage(settings.language, navigator.languages);
   const documentRoot = document.documentElement;
   documentRoot.lang = locale;
-  documentRoot.dataset.theme = settings.theme;
-  documentRoot.dataset.mode = settings.mode === "system" ? dark.matches ? "dark" : "light" : settings.mode;
+  applyPalette(documentRoot, settings.theme, settings.mode === "system" ? dark.matches ? "dark" : "light" : settings.mode);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(documentRoot).getPropertyValue("--background").trim());
   const { dir, manifest } = appearanceAssets();
   const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
@@ -119,6 +124,7 @@ function planner() {
   const { date, minute } = filters.plan ?? localClock(new Date());
   const today = localClock(new Date()).date;
   return `<div class="extra-filters planner" id="planner"${filters.plan ? "" : " hidden"}>
+    <p class="plan-intro">${tHtml("planIntro")}</p>
     <div class="field-selects"><label>${tHtml("date")}<input type="date" name="plan-date" min="${today}" max="${addDays(today, 31)}" value="${date}" required></label>
     <label>${tHtml("arrival")}<input name="plan-time" type="time" value="${time(minute)}" required></label></div>
     <p class="muted">${tHtml("planNote")}</p></div>`;
@@ -131,17 +137,19 @@ function catalogueView() {
     <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${e(filters.query)}"></label>
     <div class="controls"><div class="quick-filters">
        <button class="button open-filter" data-action="open-filter" aria-pressed="${filters.open}">${icon("clock", 20)}${tHtml("openNow")}</button>
-       <button class="button" data-action="filters" aria-expanded="${extraOpen}" aria-controls="extra-filters">${icon("sliders", 19)}${tHtml("filters")}${icon("down", 14)}</button>
+       <button class="button" data-action="filters" aria-expanded="${extraOpen}" aria-controls="extra-filters">${icon("sliders", 19)}${tHtml("filters")}<span class="filter-count" hidden></span>${icon("down", 14)}</button>
        <button class="button plan-button" data-action="plan" aria-expanded="${Boolean(filters.plan)}" aria-controls="planner">${icon("calendar", 19)}${tHtml("plan")}${icon("down", 14)}</button>
-    </div><div class="tabs view-switch">
+    </div><div class="view-options"><div class="tabs view-switch">
       <button data-view="list" aria-pressed="${view === "list"}">${icon("list", 20)}${tHtml("list")}</button>
       <button data-view="map" aria-pressed="${view === "map"}">${icon("map", 20)}${tHtml("map")}</button>
-    </div></div>
+    </div><button class="button density-toggle" data-action="density" aria-controls="results" aria-pressed="${settings.compact}"${view === "map" ? " hidden" : ""}>${icon("compact", 17)}${tHtml("compactList")}</button></div></div>
     ${filtersForm()}
     ${planner()}
     <div id="chips" class="chips"></div>
-    <div class="result-bar"><p id="result-count" role="status"></p><label>${tHtml("sort")} <select id="sort">
-    ${ordinalOptions([["name", t("name")], ["nearest", t("nearest")], ["closing", t("closing")]], sort)}</select></label></div>
+    <div class="result-bar"><div class="result-summary"><p id="result-count" role="status"></p>
+      <button class="button nearest-sort" data-action="nearest-sort" aria-pressed="${sort === "nearest"}">${icon("nearby", 17)}${tHtml("nearest")}</button>
+    </div><label>${tHtml("sort")} <select id="sort">
+    ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")], ["closing", t("closing")]], sort)}</select></label></div>
     <p id="location-state" class="muted" role="status" hidden></p>
     <div id="results"></div>
   </div>`;
@@ -221,6 +229,10 @@ function syncFilters() {
 
 function renderChips() {
   const chips = root.querySelector<HTMLElement>("#chips")!;
+  const badge = root.querySelector<HTMLElement>(".filter-count")!;
+  const filterCount = [filters.environment, filters.length, filters.temperature, filters.operator].filter(Boolean).length + filters.amenities.size;
+  badge.hidden = !filterCount;
+  badge.textContent = filterCount ? new Intl.NumberFormat(locale).format(filterCount) : "";
   const items = Object.entries({
     query: filters.query.trim(), open: filters.open ? t("openNow") : "",
     environment: filters.environment ? t(filters.environment) : "",
@@ -239,18 +251,28 @@ function renderChips() {
 function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
-  const { now, online } = ctx();
+  const context = ctx();
+  const { now, online } = context;
   const results = findFacilities(catalogue?.facilities ?? [], filters, sort, point, now, online);
   const count = root.querySelector<HTMLElement>("#result-count")!;
   const locationState = root.querySelector<HTMLElement>("#location-state")!;
+  root.querySelector('[data-action="nearest-sort"]')?.setAttribute("aria-pressed", String(sort === "nearest"));
+  const density = root.querySelector<HTMLButtonElement>('[data-action="density"]');
+  if (density) {
+    density.hidden = view === "map";
+    density.setAttribute("aria-pressed", String(settings.compact));
+  }
   if (locationError || sort === "nearest" && locationPending) {
     locationState.textContent = t(locationPending ? "locating" : "locationFailed");
+    locationState.hidden = false;
+  } else if (view === "list" && point && results.some(result => Number.isFinite(result.km))) {
+    locationState.textContent = t("straightDistance");
     locationState.hidden = false;
   } else locationState.hidden = true;
   count.textContent = !catalogue ? "" : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
   renderChips();
   if (!catalogue) {
-    target.innerHTML = `<div class="empty">${e(t(loading ? "loading" : "failed"))}${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
+    target.innerHTML = `<div class="empty"><p class="empty-message" role="status">${icon(loading ? "swim" : "info", 22)}${e(t(loading ? "loading" : "failed"))}</p>${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
     return;
   }
   if (view === "list" || !results.length) {
@@ -261,15 +283,21 @@ function renderResults() {
     const focusFacility = focused?.closest<HTMLElement>("[data-facility]")?.dataset.facility;
     const focusUrl = focused instanceof HTMLAnchorElement ? focused.getAttribute("href") : null;
     const focusDirections = Boolean(focused?.dataset.directions);
+    const focusFeatures = focused?.matches(".more-features summary");
+    const expanded = new Set([...target.querySelectorAll(".more-features[open]")].map(item => item.closest<HTMLElement>("[data-facility]")?.dataset.facility));
     target.innerHTML = results.length
-      ? `<div class="cards">${results.map(result => facilityCard(result, ctx(), sort === "nearest", thumbnails)).join("")}</div>`
-      : `<div class="empty"><p>${tHtml("noResults")}</p>${filters.open && !online ? `<p>${tHtml("offline")}</p>` : ""}
+      ? `<div class="cards${settings.compact ? " compact-list" : ""}">${results.map(result => facilityCard(result, context, thumbnails, filters.amenities, settings.compact)).join("")}</div>`
+      : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
+    for (const item of target.querySelectorAll<HTMLDetailsElement>(".more-features")) {
+      if (expanded.has(item.closest<HTMLElement>("[data-facility]")?.dataset.facility)) item.open = true;
+    }
     if (focusFacility) {
       const card = target.querySelector<HTMLElement>(`[data-facility="${focusFacility}"]`);
       const next = focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
-        : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl) ?? card?.querySelector<HTMLElement>("h2 a");
-      (next ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+        : focusFeatures ? card?.querySelector<HTMLElement>(".more-features summary")
+        : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
+      (next ?? card?.querySelector<HTMLElement>("h2 a") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
     }
     return;
   }
@@ -296,9 +324,8 @@ function renderResults() {
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) {
   const current = ctx();
   active.update(results, (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
-    const status = filters.plan ? result.status : availability(result.facility, current.now, current.online, [section]);
-    const text = statusText(status, current, Boolean(filters.plan), result.facility.upcoming);
-    return { kind: status.kind, label: [text.translation, text.detail].filter(Boolean).join(" · "),
+    const status = result.sectionStatuses.get(section.id) ?? result.status;
+    return { kind: status.kind, label: statusText(status, current, Boolean(filters.plan), result.facility.upcoming),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
   });
 }
@@ -311,36 +338,58 @@ function toast(key: Message) {
   feedbackTimer = window.setTimeout(() => { box.hidden = true; }, 2500);
 }
 
-function modalContent(kind: typeof modal, title: string, content: string) {
+function modalContent(kind: typeof modal, title: string, content: string, closeLabel = t("close")) {
   if (!dialog.open) restoreFocus = document.activeElement as HTMLElement;
   modal = kind;
   dialog.setAttribute("aria-labelledby", "dialog-title");
   dialog.innerHTML = `<div class="dialog-frame"><div class="dialog-head"><h2 id="dialog-title">${e(title)}</h2>
-    <button class="icon-button" autofocus data-action="close" aria-label="${tHtml("close")}">${icon("close", 24)}</button></div>${content}</div>`;
+    <button class="icon-button" autofocus data-action="close" aria-label="${e(closeLabel)}">${icon("close", 24)}</button></div>${content}</div>`;
   if (!dialog.open) dialog.showModal();
+}
+
+function showWaitingUpdate(fromSettings = false) {
+  if ((dialog.open && !(fromSettings && modal === "settings")) || !waitingUpdate || waitingUpdate === deferredUpdate || waitingUpdate.state !== "installed") return;
+  modalContent("update", t("updateReady"), `<p class="update-hint">${tHtml("updateHint")}</p>
+    <div class="update-actions"><button class="button update-primary" data-action="update-now">${tHtml("updateNow")}</button>
+    <button class="button" data-action="close">${tHtml("updateLater")}</button></div>`, t("updateLater"));
+}
+
+async function checkUpdates() {
+  const message = dialog.querySelector<HTMLElement>("#update-check-state");
+  if (!message) return;
+  message.textContent = t("updateChecking");
+  try {
+    const result = await checkForAppUpdate?.();
+    if (modal === "settings" && result === "ready") {
+      deferredUpdate = undefined;
+      showWaitingUpdate(true);
+    } else message.textContent = t(result === "current" ? "updateCurrent" : result === "offline" ? "updateOffline" : "updateChecking");
+  } catch { message.textContent = t("updateFailed"); }
 }
 
 function showSettings(showInstall = false) {
   const modes = (["system", "light", "dark"] as const).map(key => [key, t(key)] as [string, string]);
-  const themes = (["baltic", "slate", "sand"] as const).map(key => [key, t(key)] as [string, string]);
+  const themes = themeIds.map(key => [key, t(key)] as [string, string]);
   const installation = `<details${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml("ios")}</p><p>${tHtml("android")}</p>
     ${installEvent ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
   modalContent("settings", t("settings"), `<div class="settings-fields">
     <label>${tHtml("language")}<select name="preference-language">${ordinalOptions([["auto", t("automatic")], ...Object.entries(languages)], settings.language)}</select></label>
     <label>${tHtml("appearance")}<select name="preference-mode">${ordinalOptions(modes, settings.mode)}</select></label>
     <label>${tHtml("theme")}<select name="preference-theme">${ordinalOptions(themes, settings.theme)}</select></label>
-    ${installation}</div>`);
+    ${installation}${checkForAppUpdate ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button><p class="muted" id="update-check-state" role="status"></p>` : ""}</div>`);
 }
 
 function showDirections(venue: Facility, area?: string) {
   const areas = area ? venue.sections.filter(section => section.id === area) : venue.sections;
-  modalContent("directions", t("directions"), `<div class="directions-options">${areas
+  const modes: [string, string][] = [["", t("routeDefault")], ["walking", t("walking")], ["transit", t("transit")]];
+  modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select name="travel-mode">${ordinalOptions(modes, "")}</select></label>
+    <div class="directions-options">${areas
     .filter(section => section.location || section.address).map(section => {
       const { location, address } = section;
       return `<section><h3>${e(venue.sections.length > 1 ? t(section.environment) : venue.name)}</h3>
         ${address ? `<p>${e(address)}</p>` : ""}
-        <a class="button" href="${href(directions("apple", location, address))}" target="_blank" rel="noopener">${icon("directions", 17)} Apple Maps</a>
-        <a class="button" href="${href(directions("google", location, address))}" target="_blank" rel="noopener">${icon("directions", 17)} Google Maps</a></section>`;
+        <a class="button" data-provider="apple" href="${href(directions("apple", location, address))}" target="_blank" rel="noopener">${icon("directions", 17)} Apple Maps</a>
+        <a class="button" data-provider="google" href="${href(directions("google", location, address))}" target="_blank" rel="noopener">${icon("directions", 17)} Google Maps</a></section>`;
     }).join("")}</div>`);
 }
 
@@ -408,8 +457,9 @@ function useLocation() {
   locationError = false;
   const rememberFailure = () => {
     locationPending = false;
+    if (sort !== "nearest") return;
     locationError = true;
-    sort = "name";
+    sort = defaultSort;
     const select = root.querySelector<HTMLSelectElement>("#sort");
     if (select) select.value = sort;
     renderResults();
@@ -421,6 +471,33 @@ function useLocation() {
     locationPending = false;
     renderResults();
   }, rememberFailure, { timeout: 8000, maximumAge: 60_000 });
+}
+
+function selectSort(next: Sort) {
+  sort = next;
+  locationError = false;
+  const select = root.querySelector<HTMLSelectElement>("#sort");
+  if (select) select.value = sort;
+  if (sort === "nearest" && !point && !locationPending) useLocation();
+  renderResults();
+}
+
+function toggleListDensity() {
+  const visible = [...root.querySelectorAll<HTMLElement>("#results [data-facility]")].find(card => {
+    const bounds = card.getBoundingClientRect();
+    return bounds.bottom > 0 && bounds.top < innerHeight;
+  });
+  const offset = visible?.getBoundingClientRect().top;
+  settings.compact = !settings.compact;
+  saveSettings();
+  renderResults();
+  if (visible && offset !== undefined) {
+    const next = root.querySelector<HTMLElement>(`#results [data-facility="${visible.dataset.facility}"]`);
+    if (next) {
+      const bounds = next.getBoundingClientRect();
+      scrollBy(0, bounds.top - Math.max(offset, 1 - bounds.height));
+    }
+  }
 }
 
 async function share() {
@@ -480,9 +557,13 @@ document.addEventListener("click", event => {
     renderResults();
   }
   if (action === "plan") setPlan(!filters.plan);
+  if (action === "density" && view === "list") toggleListDensity();
+  if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") clearFilters();
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "close") dialog.close();
+  if (action === "check-update") void checkUpdates();
+  if (action === "update-now") waitingUpdate?.postMessage({ type: "SKIP_WAITING" });
   if (action === "native-install" && installEvent) {
     void installEvent.prompt();
     installEvent = undefined;
@@ -526,10 +607,15 @@ document.addEventListener("input", event => {
 document.addEventListener("change", event => {
   const control = event.target as HTMLInputElement | HTMLSelectElement;
   if (control.id === "sort") {
-    sort = control.value as Sort;
-    locationError = false;
-    if (sort === "nearest" && !point && !locationPending) useLocation();
-    renderResults();
+    selectSort(control.value as Sort);
+  } else if (control.name === "travel-mode" && modal === "directions") {
+    for (const link of dialog.querySelectorAll<HTMLAnchorElement>("[data-provider]")) {
+      const url = new URL(link.href);
+      const parameter = link.dataset.provider === "apple" ? "mode" : "travelmode";
+      if (control.value) url.searchParams.set(parameter, control.value);
+      else url.searchParams.delete(parameter);
+      link.href = url.href;
+    }
   } else if (control.name === "plan-date" || control.name === "plan-time") {
     updatePlanInputs(true);
   } else if (control.name === "operator") { filters.operator = control.value; renderResults(); }
@@ -542,7 +628,7 @@ document.addEventListener("change", event => {
   } else if (control.name.startsWith("preference-")) {
     if (control.name === "preference-language") settings.language = control.value as LanguagePreference;
     if (control.name === "preference-mode") settings.mode = control.value as Settings["mode"];
-    if (control.name === "preference-theme") settings.theme = control.value as Settings["theme"];
+    if (control.name === "preference-theme" && isTheme(control.value)) settings.theme = control.value;
     saveSettings();
     if (control.name === "preference-language") {
       render();
@@ -569,7 +655,13 @@ document.addEventListener("error", event => {
   }
 }, true);
 
-dialog.addEventListener("close", () => { modal = ""; activePhotoFacility = undefined; restoreFocus?.focus(); });
+dialog.addEventListener("close", () => {
+  if (modal === "update") deferredUpdate = waitingUpdate;
+  modal = "";
+  activePhotoFacility = undefined;
+  restoreFocus?.focus();
+  showWaitingUpdate();
+});
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener("keydown", event => {
   if (modal === "photo" && activePhotoFacility && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
@@ -626,6 +718,7 @@ window.setInterval(() => {
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") void loadCatalogue(false); });
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  window.addEventListener("load", () => { void navigator.serviceWorker.register(base + "sw.js").catch(() => {}); });
-}
+const checkForAppUpdate = watchForAppUpdates(base + "sw.js", worker => {
+  waitingUpdate = worker;
+  showWaitingUpdate(dialog.querySelector("#update-check-state")?.textContent === t("updateChecking"));
+});

@@ -134,7 +134,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   if (!online || !eligible.length) return { kind: "unconfirmed", today };
   const verified = at(date, eligible);
   const current = verified.find(interval => minute >= interval.start && minute < interval.end);
-  if (current) return { kind: "open", end: current.end, today };
+  if (current) return { kind: "open", start: current.start, end: current.end, today: verified };
   if (eligible.length < sections.length || eligible.some(section => !(section.closure && noticeApplies(section.closure, date)) && (
     !section.hours.some(group => group.kind === "swim" && includeHours(section, group)) ||
     section.hours.filter(group => group.kind === "swim" && includeHours(section, group)).some(group => publicHoursFor(section, group, date) === null)
@@ -149,4 +149,19 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
 
 export function time(minute: number) {
   return `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+}
+
+export function minutesUntilLocalTime(now: Date, date: string, target: number) {
+  const clock = localClock(now);
+  if (date !== clock.date || target <= clock.minute) return undefined;
+  const minuteMs = 60_000;
+  const estimatedMinute = Math.floor(now.getTime() / minuteMs) + target - clock.minute;
+  // Stockholm changes its UTC offset by one hour at the daylight-saving transitions.
+  for (const adjustment of [-60, 0, 60]) {
+    const candidate = new Date((estimatedMinute + adjustment) * minuteMs);
+    if (candidate <= now) continue;
+    const local = localClock(candidate);
+    if (local.date === date && local.minute === target) return Math.ceil((candidate.getTime() - now.getTime()) / minuteMs);
+  }
+  return undefined;
 }

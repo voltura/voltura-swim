@@ -1,9 +1,9 @@
-import { availability, fresh, hoursFor, localClock, noticeApplies, publicHoursFor, time, upcomingHolidays, zone } from "./availability";
+import { availability, fresh, hoursFor, localClock, minutesUntilLocalTime, noticeApplies, publicHoursFor, time, upcomingHolidays, zone } from "./availability";
 import type { DirectoryResult } from "./directory";
 import { areaPath, base, escape as e, facilityPath, href } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
-import { amenityKeys, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
+import { amenityKeys, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;
 export type ViewContext = { t: Translate; locale: Language; now: Date; online: boolean };
@@ -23,20 +23,38 @@ function intervals(entries: Interval[] | null, t: Translate, showNotes = false) 
 
 export function statusText(status: DirectoryResult["status"], ctx: ViewContext, planned = false, upcoming = false) {
   const { t, locale, now } = ctx;
-  const translation = upcoming ? t("comingSoon") : status.kind === "open" ? t(planned ? "plannedEntry" : "openNow")
-    : status.kind === "unconfirmed" ? t("unconfirmed") : t("closed");
-  let detail = "";
-  if (status.kind === "open" && status.end !== undefined) detail = t("openUntil", { time: time(status.end) });
+  if (upcoming) return t("comingSoon");
+  if (status.kind === "open") {
+    if (planned) return t("plannedEntry");
+    return status.end === undefined ? t("openNow") : t("openUntil", { time: time(status.end) });
+  }
   if (status.kind === "opens" && status.date && status.start !== undefined) {
-    detail = status.date === localClock(now).date ? t("opensToday", { time: time(status.start) })
+    return status.date === localClock(now).date ? t("opensToday", { time: time(status.start) })
       : t("opensAt", { day: formattedDate(status.date, locale, { weekday: "long" }), time: time(status.start) });
   }
-  return { translation, detail };
+  return t(status.kind === "unconfirmed" ? "unconfirmed" : "closed");
 }
 
-function statusBadge(status: DirectoryResult["status"], ctx: ViewContext, planned = false, upcoming = false) {
-  const { translation, detail } = statusText(status, ctx, planned, upcoming);
-  return `<span class="badge ${status.kind}"><span></span>${e(translation)}</span>${detail ? `<span class="status-time">${e(detail)}</span>` : ""}`;
+function statusBadge(status: DirectoryResult["status"], ctx: ViewContext, { planned = false, upcoming = false, summarizeWindow = false } = {}) {
+  const kind = upcoming ? "opens" : status.kind;
+  const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info" } as const;
+  const exact = statusText(status, ctx, planned, upcoming);
+  const target = kind === "opens" ? status.start : kind === "open" ? status.end : undefined;
+  const minutes = !planned && !upcoming && target !== undefined
+    ? minutesUntilLocalTime(ctx.now, status.date ?? localClock(ctx.now).date, target) : undefined;
+  const showCountdown = minutes !== undefined && (kind === "opens" || minutes <= 180);
+  let label = exact;
+  if (showCountdown) {
+    const units: string[] = [];
+    if (minutes >= 60) units.push(new Intl.NumberFormat(ctx.locale, { style: "unit", unit: "hour" }).format(Math.floor(minutes / 60)));
+    if (minutes % 60) units.push(new Intl.NumberFormat(ctx.locale, { style: "unit", unit: "minute" }).format(minutes % 60));
+    label = ctx.t(kind === "opens" ? "opensIn" : "lastEntryIn", { duration: new Intl.ListFormat(ctx.locale, { type: "unit", style: "short" }).format(units) });
+  }
+  const hours = summarizeWindow && showCountdown && kind === "open" && status.start !== undefined && status.end !== undefined
+    ? `${time(status.start)}–${time(status.end)}` : undefined;
+  const secondary = hours ? ctx.t("openWindow", { hours }) : exact;
+  const badge = `<span class="badge ${kind}"${showCountdown ? ` title="${e(exact)}"` : ""}>${icon(mark[kind], 15)}${e(label)}</span>`;
+  return { badge, markup: badge + (showCountdown ? `<span class="status-clock">${e(secondary)}</span>` : ""), summarized: Boolean(hours) };
 }
 
 function directionsButton(facility: Facility, t: Translate, area?: string) {
@@ -70,39 +88,59 @@ export function facilityThumbnails(facilities: Facility[]) {
   return bySection;
 }
 
-export function facilityCard(result: DirectoryResult, ctx: ViewContext, displayDistance: boolean, thumbnails: Map<string, Photo>) {
-  const { facility, status, sections, km, planned, laneInfo } = result;
+export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>, compact = false) {
+  const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo } = result;
   const { t, locale, now } = ctx;
   const today = localClock(now).date;
-  const found = sections.find(section => section.address) ?? sections[0];
+  const found = nearest ?? sections.find(section => section.address) ?? sections[0];
+  const entry = nearest ? result.sectionStatuses.get(nearest.id) ?? status : status;
   const lengths = [...new Set(sections.flatMap(section => section.pools.map(pool => pool.length).filter(length => length === 25 || length === 50)))].sort();
-  const facilities = amenityKeys.filter(key => sections.some(section => section.amenities[key].available === true));
-  const disruption = sections.some(section => section.notices.some(notice => noticeApplies(notice, today)) || section.closure && noticeApplies(section.closure, today));
-  const distance = displayDistance && Number.isFinite(km) ? `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(km)} km` : "";
+  const settings = [...new Set(sections.map(section => section.environment))];
+  const disruption = sections.some(({ closure, notices }) => closure && noticeApplies(closure, today)
+    || notices.some(notice => (notice.from || notice.to || notice.ongoing) && noticeApplies(notice, today)));
+  const distance = nearest ? new Intl.NumberFormat(locale, { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(km) : "";
+  const distancePill = distance ? `<span class="distance">${e(distance)}</span>` : "";
   const area = sections.length === 1 && facility.sections.length > 1 ? sections[0].id : undefined;
   const link = areaPath(facility.id, area, planned);
+  const title = `<h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>`;
+  const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming, summarizeWindow: !compact });
+  if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
+    <div class="compact-title identity">${title}${distancePill}
+      ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
+    </div>
+    <div class="compact-facts">${cardStatus.badge}
+      ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(lengths.join("/"))} m</span>` : ""}
+      ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
+    </div>
+  </article>`;
+  const facilities = amenityKeys.filter(key => sections.some(section => section.amenities[key].available === true));
+  const secondary = facilities.filter(key => (key === "gym" || key === "classes") && !selectedAmenities.has(key));
+  const featureTag = (key: AmenityKey) => `<span class="feature">${icon(key, 16)}${e(t(key))}</span>`;
   const shortOwner = facility.operator === "Medley" ? ` · ${e(facility.operator)}` : "";
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
-  const photo = sections.map(section => thumbnails.get(section.id)).find(Boolean);
+  const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
   const thumb = photo ? `<img src="${href(photo.preview ?? photo.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
+  const cutoff = entry.end;
+  const remainingHours = cardStatus.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;
   return `<article class="card" data-facility="${e(facility.id)}">
     <div class="lane-art" aria-hidden="true">${thumb}<span class="thumb-fallback"${thumb ? " hidden" : ""}>${icon("swim", 30)}</span></div>
     <div class="card-info"><div class="identity">
-      <h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>
-      ${found.address ? `<p>${icon("map", 17)}${e(found.address)}</p>` : ""}
-      ${found.district ? `<p>${icon("district", 17)}${e(found.district)}${shortOwner}${distance ? `<span class="distance">${e(distance)}</span>` : ""}</p>` : ""}
+      ${title}
+      ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
+      ${found.district ? `<p>${icon("district", 17)}${e(found.district)}${shortOwner}</p>` : ""}
     </div>
     <div class="features">
       <div class="tags">${lengths.map(length => `<span class="feature length">${icon("length", 17)}${length} m</span>`).join("")}
-        ${[...new Set(sections.map(section => section.environment))].map(kind => `<span class="feature kind">${icon(kind, 16)}${e(t(kind))}</span>`).join("")}
+        ${settings.map(kind => `<span class="feature kind">${icon(kind, 16)}${e(t(kind))}</span>`).join("")}
       </div>
-      ${facilities.length ? `<div class="tags">${facilities.map(key => `<span class="feature">${icon(key, 16)}${e(t(key))}</span>`).join("")}</div>` : ""}
-      ${disruption ? `<a class="notice-link" href="${link}#notices" data-nav="detail">${icon("info", 15)}${e(t("notices"))}</a>` : ""}
+      ${facilities.filter(key => !secondary.includes(key)).map(featureTag).join("")}
+      ${secondary.length ? `<details class="more-features"><summary>${e(t("moreAmenities", { count: secondary.length }))}${icon("down", 13)}</summary><div class="tags">${secondary.map(featureTag).join("")}</div></details>` : ""}
     </div></div>
-    <div class="card-status"><div class="status-stack">${statusBadge(status, ctx, Boolean(planned), facility.upcoming)}</div>
-      ${status.today.length ? `<div class="today-line"><span>${e(hoursLabel)}</span>${intervals(status.today, t)}</div>` : ""}
+    <div class="card-status">${cardStatus.markup}
+      ${remainingHours.length ? `<div class="today-line"><span>${e(cardStatus.summarized ? t("laterToday") : hoursLabel)}</span>${intervals(remainingHours, t)}</div>` : ""}
       ${laneInfo.length ? `<div class="today-line">${laneInfo.map(item => `<span>${item.length ? item.length + " m · " : ""}${e(t("publicLanes", { count: item.count }))}</span>`).join("")}</div>` : ""}
-      ${directionsButton(facility, t, area)}
+      ${disruption ? `<a class="notice-link" href="${link}#notices" data-nav="detail">${icon("warning", 16)}${e(t("notices"))}</a>` : ""}
+      ${directionsButton(facility, t, area ?? nearest?.id)}
     </div>
   </article>`;
 }
@@ -177,7 +215,7 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
   const date = localClock(now).date;
   const overrides = [...new Set(section.exceptions.filter(item => item.to >= date).flatMap(item => [item.from, item.to]))].sort().slice(0, 7);
   return `<section class="panel"><div class="panel-title"><h2>${icon(section.environment)}${e(t(section.environment))}</h2>
-    <div class="status-stack">${statusBadge(status, ctx)}</div></div>
+    <div class="status-stack">${statusBadge(status, ctx).markup}</div></div>
     ${section.address ? `<p class="muted">${e(section.address)}</p>` : ""}
     <div class="section-today"><strong>${e(t("todayHours"))}</strong>${intervals(publicToday, t)}</div>
     ${section.hours.some(group => group.kind === "entry") ? `<details class="entry"><summary>${e(t("publicHours"))}</summary>${section.hours.filter(group => group.kind === "entry").map(group => weekly(section, group, ctx)).join("")}</details>` : ""}
@@ -286,7 +324,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
       ${main.address ? `<p>${icon("map", 17)} ${e(main.address)}</p>` : ""}
       ${main.district ? `<p>${icon("district", 17)} ${e([...new Set([main.district, facility.municipality, facility.operator])].join(" · "))}</p>` : ""}
     </div>
-    <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, false, facility.upcoming)}</div>
+    <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, { upcoming: facility.upcoming }).markup}</div>
       <div class="detail-links"><a class="button subtle" href="${href(main.website ?? main.sources.hours.url)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
         ${directionsButton(facility, t, area?.id)}</div></div>
     ${alternate ? `<p class="alternative">${e(t("alternative"))} <a href="${facilityPath(alternate.id)}" data-nav="detail">${e(alternate.name)} ${icon("chevron", 16)}</a></p>` : ""}

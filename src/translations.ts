@@ -1,4 +1,29 @@
+import { placesThemes } from "./appearance";
 import type { Language, Message } from "./i18n";
+
+const placesLabels: Record<Exclude<Language, "en">, string> = {
+  sv: "Skog|Retroträ|Modern Metall|Modern Svart|Midnatt|Matrix|Blodröd|Bränd Orange|Gyllene Gud|Rosa Pantern",
+  da: "Skov|Retrotræ|Moderne metal|Moderne sort|Midnat|Matrix|Blodrød|Brændt orange|Gylden gud|Den lyserøde panter",
+  de: "Wald|Retroholz|Modernes Metall|Modernes Schwarz|Mitternacht|Matrix|Blutrot|Gebranntes Orange|Goldener Gott|Rosa Panther",
+  es: "Bosque|Madera retro|Metal moderno|Negro moderno|Medianoche|Matrix|Rojo sangre|Naranja quemado|Dios dorado|Pantera Rosa",
+  fr: "Forêt|Bois rétro|Métal moderne|Noir moderne|Minuit|Matrix|Rouge sang|Orange brûlé|Dieu doré|Panthère rose",
+  is: "Skógur|Retróviður|Nútímamálmur|Nútímasvart|Miðnætti|Matrix|Blóðrautt|Brennt appelsínugult|Gullinn guð|Bleiki pardusinn",
+  it: "Foresta|Legno retrò|Metallo moderno|Nero moderno|Mezzanotte|Matrix|Rosso sangue|Arancione bruciato|Dio dorato|Pantera Rosa",
+  ja: "フォレスト|レトロウッド|モダンメタリック|モダンブラック|ミッドナイト|マトリックス|ブラッドレッド|バーントオレンジ|ゴールデンゴッド|ピンクパンサー",
+  nl: "Bos|Retrohout|Modern metaal|Modern zwart|Middernacht|Matrix|Bloedrood|Gebrand oranje|Gouden god|Roze panter",
+  nb: "Skog|Retrotre|Moderne metall|Moderne svart|Midnatt|Matrix|Blodrød|Brent oransje|Gyllen gud|Den rosa panteren",
+  pl: "Las|Drewno retro|Nowoczesny metal|Nowoczesna czerń|Północ|Matrix|Krwista czerwień|Spalony pomarańcz|Złoty bóg|Różowa Pantera",
+  fi: "Metsä|Retropuu|Moderni metalli|Moderni musta|Keskiyö|Matrix|Verenpunainen|Poltettu oranssi|Kultainen jumala|Vaaleanpunainen pantteri",
+  "pt-BR": "Floresta|Madeira retrô|Metal moderno|Preto moderno|Meia-noite|Matrix|Vermelho-sangue|Laranja queimado|Deus dourado|Pantera Cor-de-Rosa",
+  "pt-PT": "Floresta|Madeira retro|Metal moderno|Preto moderno|Meia-noite|Matrix|Vermelho-sangue|Laranja queimado|Deus dourado|Pantera Cor-de-Rosa",
+  "zh-TW": "森林|復古木紋|現代金屬|現代黑|午夜|矩陣|血紅|焦橘|金色神祇|粉紅豹",
+};
+
+export const placesThemeTranslations = Object.fromEntries(Object.entries(placesLabels).map(([locale, labels]) => {
+  const names = labels.split("|");
+  if (names.length !== placesThemes.length) throw new Error(`Incomplete theme translation for ${locale}`);
+  return [locale, Object.fromEntries(placesThemes.map((theme, index) => [theme, names[index]]))];
+})) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
 
 const keys = [
   "heading", "intro", "search", "openNow", "filters", "list", "map", "results", "oneResult", "sort", "name", "nearest", "closing",
@@ -200,6 +225,81 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     nl: "Contact|Telefoon|E-mail", nb: "Kontakt|Telefon|E-post", pl: "Kontakt|Telefon|E-mail", fi: "Yhteystiedot|Puhelin|Sähköposti",
     "pt-BR": "Contato|Telefone|E-mail", "pt-PT": "Contactos|Telefone|E-mail", "zh-TW": "聯絡方式|電話|電子郵件",
   } as Record<string, string>)[locale].split("|");
+  const [availability, straightDistance, planIntro] = ({
+    sv: "Öppetläge|Avstånden mäts fågelvägen.|Välj när du vill komma för att hitta bad som släpper in besökare då.",
+    da: "Åbningstilstand|Afstande måles i luftlinje.|Vælg, hvornår du vil ankomme, og find bassiner med adgang på det tidspunkt.",
+    de: "Öffnungsstatus|Die Entfernungen sind Luftlinien.|Wähle deine Ankunftszeit, um Bäder mit Einlass zu dieser Zeit zu finden.",
+    es: "Disponibilidad|Las distancias se miden en línea recta.|Elige cuándo quieres llegar para ver qué piscinas admiten bañistas a esa hora.",
+    fr: "Disponibilité|Les distances sont mesurées à vol d’oiseau.|Choisissez votre heure d’arrivée pour trouver les piscines qui accueillent le public à cette heure-là.",
+    is: "Framboð|Vegalengdir eru mældar í beinni línu.|Veldu hvenær þú vilt mæta til að finna laugar sem taka á móti gestum á þeim tíma.",
+    it: "Disponibilità|Le distanze sono misurate in linea d’aria.|Scegli quando vuoi arrivare per trovare le piscine che consentono l’ingresso a quell’ora.",
+    ja: "利用状況|距離は直線距離です。|到着日時を選ぶと、その時間に一般入場できるプールが見つかります。",
+    nl: "Beschikbaarheid|Afstanden worden hemelsbreed gemeten.|Kies wanneer je wilt aankomen om zwembaden te vinden waar je dan naar binnen kunt.",
+    nb: "Tilgjengelighet|Avstandene måles i luftlinje.|Velg når du vil komme, så finner du bassenger som slipper inn badende på det tidspunktet.",
+    pl: "Dostępność|Odległości są mierzone w linii prostej.|Wybierz godzinę przyjścia, aby znaleźć pływalnie, które wtedy wpuszczają gości.",
+    fi: "Aukiolotilanne|Etäisyydet mitataan linnuntietä.|Valitse saapumisaika, niin näet, mihin altaisiin pääsee uimaan silloin.",
+    "pt-BR": "Disponibilidade|As distâncias são medidas em linha reta.|Escolha quando quer chegar para encontrar piscinas que recebem banhistas nesse horário.",
+    "pt-PT": "Disponibilidade|As distâncias são medidas em linha reta.|Escolha a hora a que quer chegar para encontrar piscinas que permitem a entrada a essa hora.",
+    "zh-TW": "開放狀態|距離以直線計算。|選擇抵達時間，查看當時開放公眾入場的泳池。",
+  } as Record<string, string>)[locale].split("|");
+  const opensIn = ({
+    sv: "Öppnar om {duration}", da: "Åbner om {duration}", de: "Öffnet in {duration}", es: "Abre en {duration}",
+    fr: "Ouvre dans {duration}", is: "Opnar eftir {duration}", it: "Apre tra {duration}", ja: "{duration}後に開館",
+    nl: "Opent over {duration}", nb: "Åpner om {duration}", pl: "Otwarcie za {duration}", fi: "Aukeaa {duration} kuluttua",
+    "pt-BR": "Abre em {duration}", "pt-PT": "Abre em {duration}", "zh-TW": "{duration}後開放",
+  } as Record<string, string>)[locale];
+  const openWindow = ({
+    sv: "Öppet · {hours}", da: "Åbent · {hours}", de: "Geöffnet · {hours}", es: "Abierto · {hours}",
+    fr: "Ouvert · {hours}", is: "Opið · {hours}", it: "Aperto · {hours}", ja: "開館中 · {hours}",
+    nl: "Open · {hours}", nb: "Åpent · {hours}", pl: "Otwarte · {hours}", fi: "Auki · {hours}",
+    "pt-BR": "Aberto · {hours}", "pt-PT": "Aberto · {hours}", "zh-TW": "開放中 · {hours}",
+  } as Record<string, string>)[locale];
+  const laterToday = ({
+    sv: "Senare i dag", da: "Senere i dag", de: "Später heute", es: "Más tarde hoy", fr: "Plus tard aujourd’hui",
+    is: "Síðar í dag", it: "Più tardi oggi", ja: "今日このあと", nl: "Later vandaag", nb: "Senere i dag",
+    pl: "Później dzisiaj", fi: "Myöhemmin tänään", "pt-BR": "Mais tarde hoje", "pt-PT": "Mais tarde hoje", "zh-TW": "今天稍後",
+  } as Record<string, string>)[locale];
+  const compactList = ({
+    sv: "Kompakt lista", da: "Kompakt liste", de: "Kompakte Liste", es: "Lista compacta", fr: "Liste compacte",
+    is: "Þéttur listi", it: "Elenco compatto", ja: "コンパクト表示", nl: "Compacte lijst", nb: "Kompakt liste",
+    pl: "Lista kompaktowa", fi: "Tiivis lista", "pt-BR": "Lista compacta", "pt-PT": "Lista compacta", "zh-TW": "精簡清單",
+  } as Record<string, string>)[locale];
+  const [updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed] = ({
+    sv: "En uppdatering är klar|Uppdatera nu|Senare|Dina inställningar finns kvar.|Sök efter uppdateringar|Söker efter uppdateringar…|Du har den senaste versionen|Anslut för att söka efter uppdateringar.|Det gick inte att söka efter uppdateringar. Försök igen.",
+    da: "En opdatering er klar|Opdater nu|Senere|Dine indstillinger gemmes.|Søg efter opdateringer|Søger efter opdateringer…|Du har den nyeste version|Opret forbindelse for at søge efter opdateringer.|Kunne ikke søge efter opdateringer. Prøv igen.",
+    de: "Ein Update ist bereit|Jetzt aktualisieren|Später|Deine Einstellungen bleiben gespeichert.|Nach Updates suchen|Suche nach Updates…|Du bist auf dem neuesten Stand|Verbinde dich, um nach Updates zu suchen.|Updates konnten nicht geprüft werden. Versuche es erneut.",
+    es: "Hay una actualización lista|Actualizar ahora|Más tarde|Se conservarán tus preferencias.|Buscar actualizaciones|Buscando actualizaciones…|Tienes la versión más reciente|Conéctate para buscar actualizaciones.|No se pudieron buscar actualizaciones. Inténtalo de nuevo.",
+    fr: "Une mise à jour est prête|Mettre à jour maintenant|Plus tard|Vos préférences seront conservées.|Rechercher des mises à jour|Recherche de mises à jour…|Vous êtes à jour|Connectez-vous pour rechercher des mises à jour.|La recherche a échoué. Réessayez.",
+    is: "Uppfærsla er tilbúin|Uppfæra núna|Síðar|Stillingarnar þínar varðveitast.|Leita að uppfærslum|Leita að uppfærslum…|Þú ert með nýjustu útgáfuna|Tengstu til að leita að uppfærslum.|Ekki tókst að leita að uppfærslum. Reyndu aftur.",
+    it: "È pronto un aggiornamento|Aggiorna ora|Più tardi|Le preferenze verranno conservate.|Cerca aggiornamenti|Ricerca aggiornamenti…|Hai la versione più recente|Connettiti per cercare aggiornamenti.|Impossibile cercare aggiornamenti. Riprova.",
+    ja: "アップデートの準備ができました|今すぐ更新|あとで|設定は保存されたままです。|更新を確認|更新を確認しています…|最新バージョンです|更新を確認するには接続してください。|更新を確認できませんでした。もう一度お試しください。",
+    nl: "Er staat een update klaar|Nu bijwerken|Later|Je voorkeuren blijven opgeslagen.|Controleren op updates|Zoeken naar updates…|Je hebt de nieuwste versie|Maak verbinding om op updates te controleren.|Controleren op updates is mislukt. Probeer het opnieuw.",
+    nb: "En oppdatering er klar|Oppdater nå|Senere|Innstillingene dine beholdes.|Se etter oppdateringer|Ser etter oppdateringer…|Du har den nyeste versjonen|Koble til for å se etter oppdateringer.|Kunne ikke se etter oppdateringer. Prøv igjen.",
+    pl: "Aktualizacja jest gotowa|Zaktualizuj teraz|Później|Twoje ustawienia zostaną zachowane.|Sprawdź aktualizacje|Sprawdzanie aktualizacji…|Masz najnowszą wersję|Połącz się, aby sprawdzić aktualizacje.|Nie udało się sprawdzić aktualizacji. Spróbuj ponownie.",
+    fi: "Päivitys on valmis|Päivitä nyt|Myöhemmin|Asetuksesi säilyvät.|Tarkista päivitykset|Tarkistetaan päivityksiä…|Käytössäsi on uusin versio|Muodosta yhteys tarkistaaksesi päivitykset.|Päivitysten tarkistus epäonnistui. Yritä uudelleen.",
+    "pt-BR": "Uma atualização está pronta|Atualizar agora|Mais tarde|Suas preferências serão mantidas.|Verificar atualizações|Verificando atualizações…|Você está na versão mais recente|Conecte-se para verificar atualizações.|Não foi possível verificar atualizações. Tente novamente.",
+    "pt-PT": "Está disponível uma atualização|Atualizar agora|Mais tarde|As suas preferências serão mantidas.|Procurar atualizações|A procurar atualizações…|Tem a versão mais recente|Ligue-se para procurar atualizações.|Não foi possível procurar atualizações. Tente novamente.",
+    "zh-TW": "更新已準備就緒|立即更新|稍後|你的偏好設定將會保留。|檢查更新|正在檢查更新…|目前已是最新版本|連上網路以檢查更新。|無法檢查更新，請再試一次。",
+  } as Record<string, string>)[locale].split("|");
+  const [lastEntryIn, moreAmenities, travelMode, routeDefault, walking, transit] = ({
+    sv: "Sista inpassering om {duration}|+{count} till|Färdsätt|Kartappens standard|Till fots|Kollektivtrafik",
+    da: "Sidste indgang om {duration}|+{count} mere|Transportform|Kortappens standard|Til fods|Offentlig transport",
+    de: "Letzter Einlass in {duration}|+{count} weitere|Verkehrsmittel|Kartenstandard|Zu Fuß|Öffentliche Verkehrsmittel",
+    es: "Última entrada en {duration}|+{count} más|Medio de transporte|Predeterminado del mapa|A pie|Transporte público",
+    fr: "Dernière entrée dans {duration}|+{count} de plus|Mode de déplacement|Par défaut dans Plans|À pied|Transports en commun",
+    is: "Síðasti aðgangur eftir {duration}|+{count} í viðbót|Ferðamáti|Sjálfgefið í korti|Gangandi|Almenningssamgöngur",
+    it: "Ultimo ingresso tra {duration}|+{count} altri|Mezzo di trasporto|Predefinito della mappa|A piedi|Trasporto pubblico",
+    ja: "最終入場まで{duration}|ほか{count}件|移動手段|地図アプリの既定|徒歩|公共交通機関",
+    nl: "Laatste toegang over {duration}|+{count} meer|Vervoer|Standaard van de kaart|Te voet|Openbaar vervoer",
+    nb: "Siste innslipp om {duration}|+{count} til|Reisemåte|Kartappens standard|Til fots|Kollektivtransport",
+    pl: "Ostatnie wejście za {duration}|+{count} więcej|Środek transportu|Domyślny w mapach|Pieszo|Transport publiczny",
+    fi: "Viimeinen sisäänpääsy {duration} kuluttua|+{count} lisää|Kulkutapa|Karttasovelluksen oletus|Kävellen|Joukkoliikenne",
+    "pt-BR": "Última entrada em {duration}|+{count} a mais|Modo de transporte|Padrão do mapa|A pé|Transporte público",
+    "pt-PT": "Última entrada em {duration}|+{count} mais|Modo de transporte|Predefinição do mapa|A pé|Transportes públicos",
+    "zh-TW": "距最後入場還有{duration}|另有 {count} 項|交通方式|地圖預設|步行|大眾運輸",
+  } as Record<string, string>)[locale].split("|");
   return [locale, { ...Object.fromEntries(plannerKeys.map((key, index) => [key, values[index]])),
-    website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email }];
+    website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, openWindow, laterToday, compactList,
+    lastEntryIn, moreAmenities, travelMode, routeDefault, walking, transit,
+    updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

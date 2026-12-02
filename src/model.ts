@@ -34,6 +34,7 @@ export type Notice = {
   url: string;
   from?: string;
   to?: string;
+  ongoing?: true;
 };
 export type LaneWindow = {
   date: string;

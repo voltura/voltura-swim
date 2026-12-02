@@ -8,7 +8,7 @@ export type Filters = {
   exclude?: string;
 };
 export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", length: 0, temperature: 0, amenities: new Set(), operator: "" });
-export type Sort = "name" | "nearest" | "closing";
+export type Sort = "availability" | "name" | "nearest" | "closing";
 
 const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const radians = (value: number) => value * Math.PI / 180;
@@ -57,20 +57,35 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       return !section.hours.some(hours => hours.kind === "swim" &&
         pools.some(pool => hours.poolLength === pool.length && Boolean(pool.length) || hours.poolKind === pool.kind && Boolean(pool.kind)));
     };
-    const status = availability(facility, now, online, sections, filters.plan, includeHours);
+    const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], filters.plan, includeHours)]));
+    const status = sections.length === 1 ? sectionStatuses.get(sections[0].id)!
+      : availability(facility, now, online, sections, filters.plan, includeHours);
     const availableSections = (filters.open || filters.plan)
-      ? sections.filter(section => availability(facility, now, online, [section], filters.plan, includeHours).kind === "open")
+      ? sections.filter(section => sectionStatuses.get(section.id)?.kind === "open")
       : sections;
     if ((filters.open || filters.plan) && (status.kind !== "open" || !availableSections.length)) return [];
     const laneInfo = filters.plan ? availableSections.flatMap(section => currentWindows(section).flatMap(({ length, window }) =>
       (!filters.length || length === filters.length) && window.publicLanes !== null ? [{ length, count: window.publicLanes }] : [])) : [];
-    const km = location ? Math.min(...sections.flatMap(section => section.location ? [distance(location, section.location)] : [])) : Infinity;
-    return [{ facility, sections: availableSections, status, km, planned: filters.plan, laneInfo }];
+    const entrances = location ? availableSections.filter(section => sectionStatuses.get(section.id)?.kind === status.kind).map(section => ({
+      section, km: section.location ? distance(location, section.location) : Infinity,
+    })).sort((a, b) => a.km - b.km) : [];
+    const closest = entrances[0];
+    return [{ facility, sections: availableSections, sectionStatuses, status, km: closest?.km ?? Infinity,
+      nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: filters.plan, laneInfo }];
   });
   const compareName = (a: Facility, b: Facility) => a.name.localeCompare(b.name, "sv");
+  const rank = { open: 0, opens: 1, closed: 2, unconfirmed: 3 };
   return result.sort((a, b) => {
     if (sort === "nearest") return (a.km - b.km) || compareName(a.facility, b.facility);
     if (sort === "closing") return ((a.status.end ?? Infinity) - (b.status.end ?? Infinity)) || compareName(a.facility, b.facility);
+    if (sort === "availability") {
+      const byStatus = rank[a.status.kind] - rank[b.status.kind];
+      if (byStatus) return byStatus;
+      if (a.status.kind === "opens") {
+        const byOpening = (a.status.date ?? "").localeCompare(b.status.date ?? "") || (a.status.start ?? 0) - (b.status.start ?? 0);
+        if (byOpening) return byOpening;
+      }
+    }
     return compareName(a.facility, b.facility);
   });
 }

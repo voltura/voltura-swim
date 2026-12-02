@@ -354,8 +354,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       }
       if (from && to && /alla bassänger stängda/iu.test(text)) alertDetails.push({ from, to, kind: "swim", intervals: [] });
       if (!/driftstörning i äventyrsbadet/iu.test(title) || /stängd|stänger|stängda/iu.test(text)) {
-        notices.unshift({ text, url: item.url, ...(exactDates.length ? { from: exactDates[0], to: exactDates.at(-1) }
-          : from && to ? { from, to } : {}) });
+        const notice = { text, url: item.url };
+        if (exactDates.length) notices.unshift(...exactDates.map(date => ({ ...notice, from: date, to: date })));
+        else if (from && to) notices.unshift({ ...notice, from, to });
+        else notices.unshift({ ...notice, ...(/pågående underhåll|driftstörning i|stäng[dt] för renovering/iu.test(title) ? { ongoing: true } : {}) });
       }
     }
   }
@@ -505,8 +507,23 @@ export function indoorNotices(status, item, year) {
   if (!entries) return undefined;
   return entries.map(text => {
     const [from, to] = dateSpan(text, year);
-    const datedClosure = /\b(?:simhallen|anläggningen|badet) (?:är )?stäng[td]\b/iu.test(text)
+    const entireVenue = /\b(?:simhallen|anläggningen|badet) (?:är )?stäng[td]\b/iu.test(text);
+    const datedClosure = entireVenue
       && !/(?:tills vidare|tillsvidare|fram till|ca \d|fr\.o\.m\.)/iu.test(text);
-    return { text, url: indoorStatus, ...(datedClosure && from ? { from, to } : {}) };
+    const notice = { text, url: indoorStatus };
+    const dated = text.match(/^20\d{2}-\d{2}-\d{2}\b/u)?.[0] ?? from;
+    const weeks = Number(text.match(/\bca\.?\s+(\d{1,2})\s+veck(?:or|a)\b/iu)?.[1]);
+    if (!entireVenue && dated && weeks > 0) {
+      const end = new Date(dated + "T00:00:00Z");
+      if (Number.isFinite(end.getTime())) {
+        end.setUTCDate(end.getUTCDate() + weeks * 7 - 1);
+        return { ...notice, from: dated, to: end.toISOString().slice(0, 10) };
+      }
+    }
+    if (datedClosure && from) return { ...notice, from, to };
+    if (!entireVenue && from && !/(?:fram till|fr\.o\.m\.|tillsvidare|tills vidare)/iu.test(text)) return { ...notice, from, to };
+    if (/\btills ?vidare\b/iu.test(text)) return { ...notice, ...(dated ? { from: dated } : {}), ongoing: true };
+    if (!dated && /\b(?:pågår|är stäng[td]|är avstäng[td]|är ur funktion)\b/iu.test(text)) return { ...notice, ongoing: true };
+    return notice;
   });
 }

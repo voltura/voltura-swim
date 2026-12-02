@@ -7,10 +7,12 @@ Voltura Swim makes it easier to find a pool in Greater Stockholm and decide when
 ## Find your swim
 
 - Check today’s public entry hours or choose **Open now**. Filter by indoor or outdoor pools, 25 m and 50 m pools, water temperature, sauna, hot tubs, gym and classes.
+- Use **Compact list** to scan availability, distance and pool lengths with less scrolling. The app remembers your choice. Both list styles flag disruptions that apply today.
 - Use **Plan a swim** to find public entry at a future date and time in Stockholm. Combine it with a pool length or amenity and look for published lane counts where a schedule supports them.
-- Switch between the list and map, sort by distance or closing time, and open the correct entrance in Apple Maps or Google Maps. Nearest sorting uses location on the device.
+- The list opens with pools admitting swimmers now, followed by those opening soonest. Switch to the map or sort by name, distance or closing time. Choose Nearest to show straight-line distance on the cards, then switch to any sort. The distance is calculated on the device. The Directions menu can open a walking or public transport route to the entrance in Apple Maps or Google Maps.
 - Open a facility for weekly and holiday hours, pool details, disruption notices, class booking, official timetables and published photos. The official website, phone, email and Facebook links are available where the operator publishes them. At Eriksdalsbadet, the app also reads its published 25 m and 50 m lane timetables.
-- Install from Safari’s **Add to Home Screen** or Chrome’s **Install app** menu. The installed app can show the last catalogue offline. Choose from 16 interface languages, System, Light or Dark, and three themes in Settings. The browser icon and install assets follow the selected appearance.
+- Install from Safari’s **Add to Home Screen** or Chrome’s **Install app** menu. The installed app can show the last catalogue offline. Settings offer 16 interface languages, independent System, Light and Dark modes, and 13 themes including all ten from Voltura Places. The browser icon and install assets follow the selected appearance.
+- When a new app version is ready, choose **Update now** or **Later**. You can also check for updates in Settings. Catalogue refreshes arrive independently.
 
 ## Run locally
 

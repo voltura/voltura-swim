@@ -1,17 +1,30 @@
-const prefix = "voltura-swim-";
+const base = __BASE__;
+const prefix = `voltura-swim:${base}:`;
 const cacheName = prefix + "__REVISION__";
 const assets = __ASSETS__;
-const base = __BASE__;
+const optionalIcons = new Set(__APP_ICONS__);
 const catalog = base + "data/catalog.v1.json";
+const shellAssets = assets.filter(asset => asset.includes("/assets/index-"));
+const matchesShell = html => shellAssets.every(asset => html.includes(asset));
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(assets.map(asset => new Request(asset, { cache: "reload" })));
+    const root = await cache.match(base, { ignoreVary: true });
+    if (!root || !matchesShell(await root.text())) throw new Error("App shell and update files do not match");
+  })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith(prefix) && name !== cacheName).map(name => caches.delete(name)));
+    await Promise.all(names.filter(name => name !== cacheName &&
+      (name.startsWith(prefix) || base === "/" && /^voltura-swim-[\da-f]{12}$/u.test(name))).map(name => caches.delete(name)));
     await self.clients.claim();
   })());
 });
@@ -29,7 +42,7 @@ self.addEventListener("fetch", event => {
           await cache.put(event.request, response.clone());
         } else if (response.headers.get("content-type")?.includes("text/html")) {
           const html = await response.clone().text();
-          if (assets.filter(asset => asset.includes("/assets/index-")).every(asset => html.includes(asset))) {
+          if (matchesShell(html)) {
             await cache.put(event.request, response.clone());
           }
         }
@@ -41,8 +54,14 @@ self.addEventListener("fetch", event => {
       }
     };
     event.respondWith(preserve());
-  } else if (assets.includes(url.pathname)) {
-    event.respondWith(caches.open(cacheName).then(cache => cache.match(url.pathname, { ignoreVary: true }))
-      .then(cached => cached ?? fetch(event.request)));
+  } else if (assets.includes(url.pathname) || optionalIcons.has(url.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(cacheName);
+      const cached = await cache.match(url.pathname, { ignoreVary: true });
+      if (cached) return cached;
+      const response = await fetch(event.request);
+      if (response.ok && optionalIcons.has(url.pathname)) await cache.put(url.pathname, response.clone());
+      return response;
+    })());
   }
 });

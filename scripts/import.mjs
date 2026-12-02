@@ -143,7 +143,7 @@ for (let index = 0; index < inputs.length; index += 5) {
       if (record) {
         updated.sources.status = { url: outdoorStatus, checkedAt: stamp };
         if (!/inga rapporterade drift(?:stör|strö)ningar/iu.test(record)) {
-          updated.notices.push({ text: record, url: outdoorStatus });
+          updated.notices.push({ text: record, url: outdoorStatus, ongoing: true });
         }
         if (/^(?:anläggningen|badet|utomhusbadet) (?:är|har) stäng[td]\b/iu.test(record)) {
           updated.closure ??= { text: record, url: outdoorStatus };
