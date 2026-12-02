@@ -1704,6 +1704,39 @@
   },
 
   {
+    "id": "bjorbo-utebassang",
+    "name": "Björbo utebassäng",
+    "municipalityCode": "2026",
+    "operator": "Gagnefs kommun",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.gagnef.se/kultur-och-fritid/fritid-och-idrott/anlaggningar-friluftsliv-och-foreningar/",
+    "directory": "https://www.gagnef.se/kultur-och-fritid/fritid-och-idrott/anlaggningar-friluftsliv-och-foreningar/",
+    "address": "Rimgattu 6 G",
+    "district": "Björbo",
+    "location": [
+      60.4572,
+      14.7345
+    ],
+    "requiredText": "I Björbo finns en utebassäng som har öppet under sommaren",
+    "contact": {
+      "phone": "0241-151 00",
+      "email": "kommun@gagnef.se"
+    },
+    "pools": [
+      {
+        "name": "Uppvärmd utebassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [],
+    "visit": {
+      "notes": [
+        "Utomhusbassängen ligger vid Björbo skola och är öppen under sommaren."
+      ]
+    }
+  },
+  {
     "id": "cape-east-utomhuspool",
     "name": "Cape East utomhuspool",
     "operator": "Cape East",

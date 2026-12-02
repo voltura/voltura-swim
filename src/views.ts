@@ -92,6 +92,7 @@ const operatorLogos = new Map([
   ["Grästorps kommun", "grastorps-kommun.png", 285, 100],
     ["Mariestads kommun", "mariestads-kommun.webp", 200, 236],
     ["Markaryds kommun", "markaryds-kommun.svg", 651, 214.5],
+    ["Gagnefs kommun", "gagnefs-kommun.png", 900, 168],
     ["Salems kommun", "salems-kommun.svg", 145, 64],
     ["Vansbro kommun", "vansbro-kommun.svg", 182.44, 59.16],
     ["Vansbrosimningen", "vansbrosimningen.png", 192, 192],

@@ -2255,6 +2255,17 @@
     ]
   },
   {
+    "municipalityCode": "2026",
+    "status": "coverage verified",
+    "sources": [
+      "https://www.gagnef.se/kultur-och-fritid/fritid-och-idrott/anlaggningar-friluftsliv-och-foreningar/",
+      "https://www.gagnef.se/utebassangen-i-bjorbo-oppnar-fredagen-den-31-maj/",
+      "https://utbildningsguiden.skolverket.se/skolenhet?schoolUnitID=39921667",
+      "https://gagnefsbostader.se/omrade/bjorbo/"
+    ],
+    "note": "Björbo har en utebassäng. Kommunens aktuella anläggningssida bekräftar sommaröppet men anger inga tider eller datum."
+  },
+  {
     "municipalityCode": "2460",
     "status": "in review",
     "sources": [
