@@ -2480,6 +2480,32 @@
     }]
   },
   {
+    "id": "actic-uppsala-centralbadet",
+    "name": "Actic Centralbadet Uppsala",
+    "municipalityCode": "0380",
+    "operator": "Actic",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/",
+    "factsUrl": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/",
+    "factsSelector": "main .page-component-center-info-contact",
+    "address": "S:t Persgatan 4",
+    "district": "Uppsala",
+    "location": [59.85916, 17.6367],
+    "groups": [{ "heading": "Bad", "label": "Bad", "kind": "swim", "poolKind": "lap", "poolLength": 25 }],
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "kind": "lap" },
+      { "name": "Varmbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "visit": {
+      "notes": ["Badet har 16-årsgräns och kräver simkunnighet motsvarande 200 meter."],
+      "links": [{ "title": "Badentré", "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/#priser" }]
+    },
+    "photoSources": [{
+      "selector": "main img[src*='centralbadet_bassang' i]"
+    }]
+  },
+  {
     "id": "gottsundabadet",
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",
