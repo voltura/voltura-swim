@@ -130,6 +130,8 @@ const operatorLogos = new Map([
     ["Enköpings kommun", "enkopings-kommun.svg", 371, 152],
     ["Luleå kommun", "lulea-kommun.svg", 400, 276],
     ["Kiruna kommun", "kiruna-kommun.png", 472, 385],
+    ["Kalix kommun", "kalix-kommun.svg", 952, 595],
+    ["Hotell Valhall Kalix", "hotell-valhall-kalix.png", 156, 54],
     ["Gällivare kommun", "gallivare-kommun.png", 1016, 374],
     ["Bodens kommun", "bodens-kommun.svg", 125, 44],
     ["Edefors Utveckling AB", "edeforsbygden.png", 1024, 461],

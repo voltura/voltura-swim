@@ -4150,6 +4150,44 @@ function parseSjoviken($, _venue, source, today) {
   return result;
 }
 
+function parseKalixStrandangsbadet($, _venue, source, today) {
+  const rows = lines($, heading($, "^Strandängsbadets öppettider$").nextUntil("h1,h2,h3,h4", "p,ul"));
+  const period = rows.map(row => row.match(/^Öppet (\d{1,2} \p{L}+)\s*(?:till|[-–])\s*(\d{1,2} \p{L}+) (20\d{2})\.?$/iu)).find(Boolean);
+  if (!period) throw new Error("Missing Strandängsbadet season");
+  const [, from, to, year] = period;
+  const schedule = rows.map(row => row.replace(/\s+klockan\s+/iu, " "));
+  const general = parseWeek(schedule);
+  const morning = parseWeek(schedule.filter(row => /^Morgonsim /iu.test(row)).map(row => row.replace(/^Morgonsim /iu, "")));
+  const week = general.map((day, index) => day && combineSwimWindows([...(morning[index] ?? []), ...day]));
+  return publishedSummer([{ from: dateOf(from, today, year), to: dateOf(to, today, year), week }],
+    Number(year), today, source);
+}
+
+function parseKalixSportCity($, _venue, source) {
+  const tables = $("main table").toArray().map(table => tableRows($, table));
+  const swimRows = tables.find(rows => rows[0]?.[1] === "Allmänhet");
+  const gymRows = tables.find(rows => rows[0]?.[1] === "Öppet");
+  if (!swimRows || !gymRows) throw new Error("Missing Kalix SportCity hours");
+  const general = parseWeek(swimRows.slice(1).map(([day, time]) => day + " " + time));
+  const motion = emptyWeek().map(() => []);
+  for (const [label, , activities = ""] of swimRows.slice(1)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    for (const [, activity, time] of activities.matchAll(/(Morgonsim|Kvällssim)\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/giu)) {
+      motion[day].push(...clockRanges(time).map(window => ({ ...window, note: activity })));
+    }
+  }
+  const gym = parseWeek(gymRows.slice(1).map(([day, time]) => day + " " + time));
+  const hours = [
+    makeGroup({ label: "Simhall", kind: "swim" }, general, source),
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, motion, source),
+    makeGroup({ label: "Gym", kind: "gym" }, gym, source),
+  ];
+  const notices = lines($, $("main h2,main h3,main h4,main p")).filter(row => /rutschkanan.*stängd/iu.test(row))
+    .map(row => ({ text: row, url: source.url, ongoing: true }));
+  return { hours, notices };
+}
+
 function parseStorviksbadet($, _venue, source, today) {
   const region = heading($, "^Öppettider$").closest(".sv-text-portlet");
   const rows = lines($, region.find("p"));
@@ -6100,6 +6138,8 @@ const parsers = {
   datedHorsjobadet: parseHorsjobadet,
   anderstorpSwim: parseAnderstorpSwim,
   poolHoursSentence: parsePoolHoursSentence,
+  datedKalixStrandangsbadet: parseKalixStrandangsbadet,
+  kalixSportCity: parseKalixSportCity,
   vellingeHours: parseVellingeHours,
   burlovsbadet: parseBurlovsbadet,
   ronnebyTable: parseRonnebyTable,

@@ -12329,5 +12329,155 @@
         ]
       }
     ]
+  },
+  {
+    "id": "kalix-sportcity",
+    "name": "Kalix SportCity",
+    "municipalityCode": "2514",
+    "operator": "Kalix kommun",
+    "format": "kalixSportCity",
+    "url": "https://www.kalix.se/Uppleva/SportCity/",
+    "hoursUrl": "https://www.kalix.se/Uppleva/SportCity/Oppettider/",
+    "directory": "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Idrott--och-motionshallar/",
+    "address": "Centrumvägen 74",
+    "district": "Kalix",
+    "location": [
+      65.85024,
+      23.16256
+    ],
+    "contact": {
+      "phone": "0923-651 28"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "temperature": [
+          28,
+          28
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassängen",
+        "temperature": [
+          32,
+          32
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Babybad på fredagar är drop-in utan ledare."
+      ],
+      "links": [
+        {
+          "title": "Öppettider för bad och motionssim",
+          "url": "https://www.kalix.se/Uppleva/SportCity/Oppettider/"
+        },
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.kalix.se/Uppleva/SportCity/Avgifter/"
+        },
+        {
+          "title": "Bassänger och badregler",
+          "url": "https://www.kalix.se/Uppleva/SportCity/Bad/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.kalix.se/Uppleva/SportCity/",
+        "images": [
+          {
+            "url": "/contentassets/a6d83b18a355443187ad118a1411820e/bad-foto-petra-nilsson.jpg",
+            "preview": "https://www.kalix.se/contentassets/a6d83b18a355443187ad118a1411820e/bad-foto-petra-nilsson.jpg?width=520&mode=crop&format=webp",
+            "caption": "Simbassängen i Kalix SportCity",
+            "publisher": "Kalix kommun"
+          }
+        ],
+        "publisher": "Kalix kommun, foto Petra Nilsson"
+      }
+    ]
+  },
+  {
+    "id": "strandangsbadet",
+    "name": "Strandängsbadet",
+    "municipalityCode": "2514",
+    "operator": "Hotell Valhall Kalix",
+    "format": "datedKalixStrandangsbadet",
+    "environment": "outdoor",
+    "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
+    "directory": "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Badplatser/",
+    "address": "Älvängsvägen",
+    "district": "Kalix",
+    "location": [
+      65.852555,
+      23.142664
+    ],
+    "contact": {
+      "phone": "0923-659 10"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Säsongsöppet. Mobil bassänglyft finns."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och badregler",
+          "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/"
+        },
+        {
+          "title": "Hitta till Strandängsbadet",
+          "url": "https://visitkalix.se/aktivitet/strandangsbadet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
+        "images": [
+          {
+            "url": "/globalassets/uppleva/strandangarna/5-strandangarna-strandangsbadet.jpg",
+            "preview": "https://www.kalix.se/globalassets/uppleva/strandangarna/5-strandangarna-strandangsbadet.jpg?width=520&mode=crop&format=webp",
+            "caption": "Utomhusbadet på Strandängarna",
+            "publisher": "Kalix kommun"
+          }
+        ],
+        "publisher": "Kalix kommun"
+      },
+      {
+        "url": "https://www.kalix.se/Uppleva/Strandangsbadet/",
+        "images": [
+          {
+            "url": "/contentassets/0cc68ef2a18d412e814b251fcb6409c5/strandangsbadet.jpg",
+            "preview": "https://www.kalix.se/contentassets/0cc68ef2a18d412e814b251fcb6409c5/strandangsbadet.jpg?width=520&mode=crop&format=webp",
+            "caption": "Simbassängen vid Kalixälven",
+            "publisher": "Kalix kommun"
+          }
+        ],
+        "publisher": "Kalix kommun"
+      }
+    ]
   }
 ]

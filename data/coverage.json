@@ -788,6 +788,18 @@
     ]
   },
   {
+    "municipalityCode": "2514",
+    "status": "in review",
+    "sources": [
+      "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Idrott--och-motionshallar/",
+      "https://www.kalix.se/Uppleva/SportCity/Oppettider/",
+      "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Badplatser/",
+      "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
+      "https://visitkalix.se/aktivitet/strandangsbadet/",
+      "https://www.hotellvalhall.com/"
+    ]
+  },
+  {
     "municipalityCode": "2580",
     "status": "in review",
     "sources": [
