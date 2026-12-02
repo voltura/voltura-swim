@@ -11820,6 +11820,36 @@ function parseRamundbergetSwim($, _venue, source, today) {
       if (date && validFrom <= date && date <= validTo) addOverride(exceptions, group, date, []);
     }
   }
+}
+
+function parseVattufjall($, _venue, source, today) {
+  const title = heading($, "^säsongen 20\\d{2}/20\\d{2} är");
+  const season = normal(title.text()).match(/(20\d{2})\/(20\d{2})\s+är\s+(\d{1,2}\s+\p{L}+)\s*[–-]\s*(\d{1,2}\s+\p{L}+)/iu);
+  const validFrom = season && dateOf(season[3], today, Number(season[1]));
+  const validTo = season && dateOf(season[4], today, Number(season[2]));
+  const week = emptyWeek();
+  const exceptions = [];
+  const group = makeGroup({ label: "Badentré", kind: "swim" }, week, source);
+  for (const [label, day, value] of tableRows($, $("table"))) {
+    if (!/^bad och café(?:$|\s)/iu.test(label ?? "") || !day || !value) continue;
+    const intervals = clockRanges(value.replace(/[()]/gu, ""));
+    if (intervals === null) throw new Error("Unrecognized Vattufjäll opening times");
+    if (/avvikande öppettider/iu.test(label)) {
+      const date = dateOf(value, today);
+      if (date && validFrom && validTo && validFrom <= date && date <= validTo) addOverride(exceptions, group, date, intervals);
+      continue;
+    }
+    const days = day.toLowerCase().split(/\s*[–-]\s*/u).map(name => weekdays.indexOf(name));
+    const first = days[0];
+    const last = days.at(-1);
+    if (first < 0 || last < first) throw new Error("Unrecognized Vattufjäll opening days");
+    for (let index = first; index <= last; index++) week[index] = intervals;
+  }
+  if (!validFrom || !validTo || validTo < validFrom || week.some(day => day === null)) {
+    throw new Error("Incomplete Vattufjäll swimming season");
+  }
+  const closure = today < validFrom ? { from: today, to: addDays(validFrom, -1), text: "Stängt fram till vintersäsongen", url: source.url }
+    : today > validTo ? { from: addDays(validTo, 1), text: "Stängt för säsongen", url: source.url } : undefined;
   return { hours: [{ ...group, validFrom, validTo }], exceptions, closure };
 }
 
@@ -13886,6 +13916,7 @@ const parsers = {
   overkalixWeek: parseOverkalixIndoor,
   overkalixSummer: parseOverkalixSummer,
   malmoHours: parseMalmoHours,
+  datedVattufjall: parseVattufjall,
   areMunicipalHours: parseAreMunicipal,
   jarpenSwim: parseJarpen,
   kallSwim: parseKall,

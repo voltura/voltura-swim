@@ -59,6 +59,7 @@ const operatorLogos = new Map([
     ["Björnrike Ski Club", "bjornrike-ski-club.png", 512, 512],
     ["Hede Camping", "hede-camping.png", 815, 240],
     ["Björkbacken", "bjorkbacken.png", 1548, 424],
+    ["Stöten i Sälen", "stoten-i-salen.svg", 131.93, 82],
     ["Munkfors kommun", "munkfors-kommun.svg", 190, 67],
     ["Arvika kommun", "arvika-kommun.svg", 174, 78],
     ["Årjängs kommun", "arjangs-kommun.svg", 99, 108],

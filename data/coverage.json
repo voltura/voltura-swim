@@ -2378,6 +2378,17 @@
     ]
   },
   {
+    "municipalityCode": "2023",
+    "status": "in review",
+    "sources": [
+      "https://malung-salen.se/kultur-och-fritid/simhallen",
+      "https://malung-salen.se/kultur-och-fritid/badplatser",
+      "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
+      "https://www.stoten.se/att-gora/bad-bastu/",
+      "https://www.stoten.se/oppettider/"
+    ]
+  },
+  {
     "municipalityCode": "2026",
     "status": "coverage verified",
     "sources": [

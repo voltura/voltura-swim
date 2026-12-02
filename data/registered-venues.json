@@ -14253,6 +14253,61 @@
     }]
   },
   {
+    "id": "vattufjall-stoten",
+    "name": "Vattufjäll Stöten",
+    "operator": "Stöten i Sälen",
+    "municipalityCode": "2023",
+    "format": "datedVattufjall",
+    "url": "https://www.stoten.se/att-gora/bad-bastu/",
+    "hoursUrl": "https://www.stoten.se/oppettider/",
+    "directory": "https://www.stoten.se/eventkalender/",
+    "address": "Stötentorget",
+    "district": "Stöten",
+    "location": [
+      61.265834,
+      12.890777
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub"
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpoolen",
+        "kind": "leisure"
+      }
+    ],
+    "contact": {
+      "email": "info@stoten.se"
+    },
+    "visit": {
+      "notes": [
+        "Badet är kontantfritt. Kontrollera veckoprogrammet för dagsspecifika avvikelser."
+      ],
+      "links": [
+        {
+          "title": "Veckoprogram",
+          "url": "https://www.stoten.se/eventkalender/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/wp-content/uploads/2025/06/Aktiviteter-vattufjall_7501082-1000x667.jpg",
+            "preview": "/wp-content/uploads/2025/06/Aktiviteter-vattufjall_7501082-500x500.jpg",
+            "caption": "Vattufjälls stora inomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "experium-aventyrsbad",
     "name": "Experium äventyrsbad",
     "operator": "SkiStar",
