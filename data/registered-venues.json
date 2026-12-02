@@ -5842,6 +5842,42 @@
     ]
   },
   {
+    "id": "tollstorpshallen",
+    "name": "Töllstorpshallens simhall",
+    "operator": "Gnosjö kommun",
+    "municipalityCode": "0617",
+    "format": "tollstorpsHours",
+    "url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall",
+    "directory": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen",
+    "address": "Fritidsvägen 6",
+    "district": "Gnosjö",
+    "location": [57.360791, 13.753093],
+    "contact": { "phone": "0370-33 11 11", "email": "badkontoret.tollstorp@gnosjo.se" },
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Tider och information för rehabbassängen", "url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/tollstorps-rehab-och-relax/rehab" },
+        { "title": "Boka relaxavdelningen", "url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/tollstorps-rehab-och-relax/relax" }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.naturkartan.se/sv/jonkopings-lan/tollstorpshallen-simhallen",
+        "publisher": "Gnosjö kommun",
+        "images": [
+          { "url": "https://uploads.naturkartan-cdn.se/c6d8468ec71d60e0e9884aba9b3d0bbd.jpg?width=960&quality=90&optimizer=image", "caption": "Töllstorpshallens simhall. Foto Johan Svedberg." },
+          { "url": "https://uploads.naturkartan-cdn.se/aff4970db0f0bd6d17ff4d89988f37a5.jpg?width=960&quality=90&optimizer=image", "caption": "Töllstorpshallens simhall. Foto Johan Svedberg." }
+        ]
+      }
+    ]
+  },
+  {
     "id": "tillbergabadet",
     "name": "Tillbergabadet",
     "municipalityCode": "1980",

@@ -2557,6 +2557,49 @@ function parseWeekdayAdmission($, _venue, source) {
   ] };
 }
 
+function parseTollstorpsHours($, _venue, source, today) {
+  const texts = lines($, $("main li"));
+  const admissionLead = Number(texts.join(" ").match(/Kassan stänger (\d+) minuter före/iu)?.[1]);
+  const swimLead = Number(texts.join(" ").match(/stiga upp ur bassängen (\d+) minuter innan/iu)?.[1]);
+  const family = texts.find(text => /^Familjebad: Fredagar efter/iu.test(text))?.match(/efter (\d{1,2})[.:](\d{2})/iu);
+  if (!admissionLead || !swimLead || !family) throw new Error("Missing Töllstorpshallen swim and entry rules");
+  const familyStart = minutes(family[1], family[2]);
+  const table = $("main table").filter((_, node) =>
+    weekdays.includes(normal($(node).find("tr").first().children("th,td").first().text()).toLowerCase())).first();
+  const weekly = parseWeek(tableRows($, table).map(row => row.join(" ")));
+  const adjustEnd = (intervals, lead) => intervals?.map(({ start, end }) => ({ start, end: end - lead }))
+    .filter(window => window.start < window.end) ?? null;
+  const swimming = (intervals, day) => {
+    const windows = adjustEnd(intervals, swimLead);
+    if (day !== 4 || !windows) return windows;
+    return windows.flatMap(({ start, end }) => [
+      { start, end: Math.min(end, familyStart) },
+      { start: Math.max(start, familyStart), end, restricted: true, note: "Familjebad för barn under 16 år med målsman" },
+    ]).filter(window => window.start < window.end);
+  };
+  const swim = makeGroup({ label: "Simhall", kind: "swim" }, weekly.map(swimming), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, weekly.map(day => adjustEnd(day, admissionLead)), source);
+  const exceptions = [];
+  const notices = [];
+  const updates = $("main h2,h3").filter((_, node) => /^Ändrade öppettider\b/iu.test(normal($(node).text())));
+  for (const node of updates.toArray()) {
+    const text = lines($, $(node).parent()).join(" ");
+    const date = dateOf(text.match(/\d{1,2}\s+\p{L}+\s+20\d{2}/u)?.[0] ?? normal($(node).text()), today);
+    if (!date || date < addDays(today, -7) || date > addDays(today, 180)) continue;
+    const day = (new Date(date).getUTCDay() + 6) % 7;
+    const delayed = text.match(/Simhallen öppnar (?:först )?(?:vid|klockan|kl\.)\s*(\d{1,2})[.:](\d{2})/iu);
+    const closed = /\bSimhallen (?:är|håller) stängd\b/iu.test(text);
+    if (!closed && !delayed) continue;
+    const start = delayed ? minutes(delayed[1], delayed[2]) : 0;
+    const exact = closed ? [] : weekly[day]?.map(window => ({ ...window, start: Math.max(window.start, start) }))
+      .filter(window => window.start < window.end) ?? [];
+    addOverride(exceptions, swim, date, swimming(exact, day));
+    addOverride(exceptions, entry, date, adjustEnd(exact, admissionLead));
+    notices.push({ from: date, to: date, text: normal($(node).text()), url: source.url });
+  }
+  return { hours: [swim, entry], exceptions, notices };
+}
+
 function parseTrelleborgBadhus($, _venue, source, today) {
   const region = heading($, "^Ordinarie öppettider").closest(".c-card");
   if (!region.length) throw new Error("Missing Trelleborg badhus timetable");
@@ -5614,6 +5657,7 @@ const parsers = {
   kokpunktenHours: parseKokpunktenHours,
   tillbergaHours: parseTillbergaHours,
   nassjoHours: parseNassjoHours,
+  tollstorpsHours: parseTollstorpsHours,
   jonkopingHours: parseJönköpingHours,
   datedOrnskoldsvik: parseOrnskoldsvik,
   datedParadiset: parseParadiset,

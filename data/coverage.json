@@ -932,5 +932,15 @@
       "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html",
       "https://www.rorholmsbadet.se/services/pool/"
     ]
+  },
+  {
+    "municipalityCode": "0617",
+    "status": "in review",
+    "sources": [
+      "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen",
+      "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall",
+      "https://www.gnosjo.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser",
+      "https://www.naturkartan.se/sv/jonkopings-lan/tollstorpshallen-simhallen"
+    ]
   }
 ]
