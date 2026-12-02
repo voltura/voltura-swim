@@ -1152,6 +1152,74 @@ function parseOsterasbadet($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseTimra($, venue, source, today) {
+  const tables = $("main table").toArray().map(node => ({ node, rows: tableRows($, node) }));
+  const regular = tables.find(({ rows }) => rows[0]?.includes("Simhall") && rows[1]?.includes("Måndag"));
+  const booked = tables.find(({ rows }) => rows[0]?.includes("Relax") && rows[0]?.includes("Stora multi"));
+  const holidays = tables.find(({ rows }) => rows[0]?.includes("Multi") && rows[0]?.includes("Simhall"));
+  if (!regular || !booked || !holidays) throw new Error("Missing Timrå swimming tables");
+  const period = $(regular.node).prevAll("p").first().text().match(/(\d{1,2}\/\d{1,2})\s*[-–—]\s*(\d{1,2}\/\d{1,2})/u);
+  if (!period) throw new Error("Missing Timrå regular schedule period");
+  const [first, last] = period.slice(1);
+  const currentYear = Number(today.slice(0, 4));
+  const startsThisYear = dateOf(first, today, currentYear);
+  const endsThisYear = dateOf(last, today, currentYear);
+  const crossesNewYear = endsThisYear < startsThisYear;
+  const startYear = currentYear - Number(crossesNewYear && today <= endsThisYear);
+  const validFrom = dateOf(first, today, startYear);
+  const validTo = dateOf(last, today, startYear + Number(crossesNewYear));
+  const details = lines($, $(regular.node).parent().find("li"));
+  const cutoff = Number(details.find(line => /^Kassan\//iu.test(line))?.match(/(\d+) min/iu)?.[1]);
+  if (!Number.isFinite(cutoff)) throw new Error("Missing Timrå ticket cutoff");
+  const lastEntry = spans => spans.map(span => ({ ...span, end: span.end - cutoff })).filter(span => span.end > span.start);
+  const subtract = (spans, pauses) => pauses.reduce((available, pause) => available.flatMap(span => [
+    { start: span.start, end: Math.min(span.end, pause.start) },
+    { start: Math.max(span.start, pause.end), end: span.end },
+  ].filter(window => window.end > window.start)), spans);
+  const hours = venue.groups.map(spec => {
+    const column = regular.rows[0].findIndex(name => name === spec.column);
+    const bookingColumn = booked.rows[0].indexOf(spec.booking);
+    if (column < 0) throw new Error("Missing Timrå swimming column " + spec.column);
+    const week = weekdays.map(day => {
+      const regularRow = regular.rows.find(row => row[1]?.toLowerCase() === day);
+      const cell = regularRow?.[column] ?? "";
+      const spans = /^simskola$/iu.test(cell) ? [] : clockRanges(cell);
+      if (spans === null) throw new Error("Incomplete Timrå swimming times for " + day);
+      if (spec.kind === "entry") return lastEntry(spans);
+      const bookedRow = booked.rows.find(row => row[0]?.toLowerCase() === day);
+      return subtract(spans, clockRanges(bookedRow?.[bookingColumn] ?? "") ?? []);
+    });
+    return { ...makeGroup(spec, week, source), validFrom, validTo };
+  });
+  const morningLine = details.find(line => /^Morgonsim/iu.test(line));
+  const morning = morningLine && clockRanges(morningLine.replace(/\.$/u, ""));
+  if (morning) for (const day of morningLine.toLowerCase().matchAll(/(\p{L}+dag)ar\b/gu)) {
+    const index = weekdays.indexOf(day[1]);
+    if (index < 0) continue;
+    for (const group of hours.filter(group => group.kind === "entry" || group.poolLength === 25)) group.week[index].unshift(...morning);
+  }
+  const exceptions = [];
+  const aliases = { "långfredag": "långfredagen", "1:a maj": "första maj", "kristi himmelsfärds dag": "kristi himmelsfärd",
+    "alla helgonsdag": "alla helgons dag", "sveriges nationaldag": "nationaldagen" };
+  const calendars = [currentYear - 1, currentYear, currentYear + 1].map(holidayDates);
+  for (const [when, label, simhall, , multi] of holidays.rows.slice(1)) {
+    if (!when || !label) continue;
+    const name = label.toLowerCase();
+    const normalDate = dateOf(when, today);
+    const namedDates = calendars.flatMap(calendar => calendar[aliases[name] ?? name] ?? []);
+    const date = !namedDates.length || namedDates.includes(normalDate) ? normalDate
+      : namedDates.find(candidate => candidate.slice(5) === normalDate?.slice(5)
+        && Math.abs(Date.parse(candidate) - Date.parse(today)) < 366 * 86400000);
+    if (!date) continue;
+    const swimming = clockRanges(simhall ?? "");
+    const multipool = clockRanges(multi ?? "");
+    if (swimming === null || multipool === null) throw new Error("Incomplete Timrå holiday hours for " + when);
+    for (const group of hours) addOverride(exceptions, group, date, group.kind === "entry" ? lastEntry(swimming)
+      : group.poolLength === 25 ? swimming : multipool);
+  }
+  return { hours, exceptions };
+}
+
 function parseSitevisionPoolWeek($, venue, source, today) {
   const main = $("main").length ? $("main") : $("body");
   if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(normal(main.text()))) {
@@ -3968,6 +4036,7 @@ const parsers = {
   datedFalkopingOutdoors: parseFalkopingOutdoors,
   headedWeek: parseHeadedWeek,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
+  datedTimra: parseTimra,
   strandbadetHours: parseStrandbadetHours,
   iksuHours: parseIksuHours,
   kokpunktenHours: parseKokpunktenHours,

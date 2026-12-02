@@ -209,6 +209,50 @@
     }]
   },
   {
+    "id": "timra-simhall",
+    "name": "Timrå simhall",
+    "municipalityCode": "2262",
+    "operator": "Timrå kommun",
+    "format": "datedTimra",
+    "url": "https://www.timra.se/simhall",
+    "directory": "https://timra.se/upplevagora/idrottsochfriluftsliv/idrottsanlaggningar.4.714dad16d46439ef936f4.html",
+    "address": "Lill-Strimmas väg 9",
+    "district": "Sörberge",
+    "location": [62.507848, 17.353219],
+    "groups": [
+      { "column": "Simhall", "label": "25-metersbassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "column": "Stora multi", "booking": "Stora multi", "label": "Stora multibassängen", "kind": "swim", "poolKind": "teaching" },
+      { "column": "Lilla multi/ Hydrohex", "booking": "Lilla multi", "label": "Lilla multibassängen", "kind": "swim", "poolKind": "teaching" },
+      { "column": "Simhall", "label": "Insläpp", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "lanes": 8, "kind": "lap" },
+      { "name": "Stora multibassängen", "kind": "teaching" },
+      { "name": "Lilla multibassängen", "kind": "teaching" },
+      { "name": "Familjepoolen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": ["Sommartider publiceras av Timrå kommun. Hydrohexpass och bokningar kan påverka multibassängernas tider."],
+      "links": [{ "title": "Öppettider och priser", "url": "https://www.timra.se/simhall" }]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.timra.se/simhall",
+        "images": [
+          { "url": "/images/18.4aaf5c8b1853bb4b0f5b2/1672345528562/Timr%C3%A5%20simhall.jpg", "preview": "https://www.timra.se/images/18.4aaf5c8b1853bb4b0f5b2/1672345528562/x480p/Timr%C3%A5%20simhall.jpg", "caption": "Timrå simhall" }
+        ]
+      },
+      {
+        "url": "https://www.ncc.se/vara-projekt/timra-nya-badhus/",
+        "publisher": "Erik Mårtensson / NCC",
+        "images": [
+          { "url": "https://res.cloudinary.com/adaptiveimages-ncc/image/upload/f_auto,dpr_auto,q_auto,fl_progressive/w_1920,h_1440,c_fill,g_auto/optimizely/00004043-b892-431a-bedf-7226e2ceddcb/16451-en-timra_simhall_em59_5356.jpg", "preview": "https://res.cloudinary.com/adaptiveimages-ncc/image/upload/f_auto,dpr_auto,q_auto,fl_progressive/w_1920,h_1440,c_fill,g_auto/w_414,h_310,c_auto/optimizely/00004043-b892-431a-bedf-7226e2ceddcb/16451-en-timra_simhall_em59_5356.jpg", "caption": "Motionsbassängen i Timrå simhall" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "stodehuset",
     "name": "Stödehuset",
     "municipalityCode": "2281",
