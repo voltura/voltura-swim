@@ -125,3 +125,34 @@ test("operator logos are cached on demand and a missing logo cannot prevent inst
   logoAvailable = false;
   assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
 });
+
+test("detail navigations use the verified shell if the network is offline or serves a different revision", async () => {
+  const absentDetail = "/bad/unvisited/";
+  const cachedDetail = "/bad/visited/";
+  const oldDetail = '<title>Visited pool</title>' + shell;
+  const newDetail = '<script src="/assets/index-new.js"></script>';
+  const html = page => new Response(page, { headers: { "Content-Type": "text/html" } });
+  const stored = new Map([["/", html(shell)], [cachedDetail, html(oldDetail)]]);
+  const mixed = worker(() => html(newDetail), stored);
+  assert.equal(await (await mixed.fetch(cachedDetail, "navigate")).text(), oldDetail);
+  assert.equal(await (await mixed.fetch(absentDetail, "navigate")).text(), shell);
+  assert.ok(!stored.has(absentDetail));
+
+  const uncached = worker(() => html(newDetail));
+  assert.equal(await (await uncached.fetch(absentDetail, "navigate")).text(), newDetail);
+  const offline = worker(() => { throw new Error("Offline"); }, stored);
+  assert.equal(await (await offline.fetch(absentDetail, "navigate")).text(), shell);
+});
+
+test("a successful detail route is usable and an online 404 stays a 404 with a cached stale copy", async () => {
+  const detail = "/bad/visited/";
+  const stored = new Map();
+  const live = worker(() => new Response(shell, { headers: { "Content-Type": "text/html" } }), stored);
+  assert.equal((await live.fetch(detail, "navigate")).status, 200);
+  assert.ok(stored.has(detail));
+
+  const missing = worker(() => new Response("Not found", { status: 404 }), stored);
+  const response = await missing.fetch(detail, "navigate");
+  assert.equal(response.status, 404);
+  assert.equal(await response.text(), "Not found");
+});
