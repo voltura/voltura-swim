@@ -3098,6 +3098,80 @@ function parseEkangsbadetHours($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseSkantzoSummer($, _venue, source, today) {
+  const title = heading($, "^Skantzöbadets öppettider$");
+  if (!title.length) throw new Error("Missing Skantzöbadet opening times");
+  const rows = lines($, title.closest(".sv-layout").find("p,li"));
+  const text = rows.join(" ");
+  const upcoming = text.match(/stängt för säsongen\.\s*Öppnar åter i (\p{L}+) (20\d{2})/iu);
+  if (upcoming) {
+    const opens = dateOf("1 " + upcoming[1], today, Number(upcoming[2]));
+    if (opens && today < opens) {
+      return { closure: { to: addDays(opens, -1), text: "Stängt för säsongen", url: source.url } };
+    }
+  }
+  const season = text.match(/(\d{1,2} \p{L}+)\s*(?:[-–]|till)\s*(\d{1,2} \p{L}+)\s+(20\d{2})/iu);
+  const daily = text.match(/(?:alla dagar|varje dag|dagligen)\s*(?:kl\.?|klockan)?\s*:?\s*(\d{1,2}(?:[.:]\d{2})?\s*[-–]\s*\d{1,2}(?:[.:]\d{2})?)/iu);
+  if (!season || !daily) throw new Error("No complete public Skantzöbadet summer hours published");
+  const year = Number(season[3]);
+  const intervals = clockRanges(daily[1].replace(/^(\d{1,2})\s*[-–]\s*(\d{1,2})$/u, "$1:00–$2:00"));
+  return publishedSummer([{ from: dateOf(season[1], today, year), to: dateOf(season[2], today, year), week: Array(7).fill(intervals) }],
+    year, today, source);
+}
+
+function parseVallmobadetHours($, _venue, source, today) {
+  const title = heading($, "^Ordinarie öppettider$");
+  if (!title.length && /Vallmobadet är stängt för säsongen/iu.test(normal($("main").text()))) {
+    return { closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const building = emptyWeek();
+  const exceptions = [];
+  const updated = lines($, $("main p")).map(row => row.match(/^Sidan uppdaterades den (.+)$/iu)).find(Boolean)?.[1];
+  const year = updated && Number(dateOf(updated, today)?.slice(0, 4));
+  const modifications = [];
+  for (const item of title.nextUntil("h2,h3").filter("ul,ol").children("li").toArray()) {
+    const [label, ...slots] = lines($, item);
+    const day = weekdays.indexOf(label.toLowerCase().replace(/ar$/u, ""));
+    if (day < 0) continue;
+    building[day] = slots.flatMap(row => {
+      if (/enbart för bokade grupper|^stängt$/iu.test(row)) return [];
+      const times = clockRanges(row);
+      if (!times?.length) throw new Error("Missing Vallmobadet times for " + label);
+      const note = row.split(/\s*\(/u)[0].replace(/^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}\s*/u, "").trim();
+      const different = row.match(/tillfällig ändring\s+([\d,\s]+(?:och\s+\d{1,2})?)\s+(\p{L}+):\s*([^)]+)/iu);
+      if (different && year) {
+        const times = clockRanges(different[3]);
+        if (!times?.length) throw new Error("Unrecognized Vallmobadet exception time");
+        for (const date of different[1].match(/\d{1,2}/gu)) {
+          const local = dateOf(date + " " + different[2], today, year);
+          if (!local) throw new Error("Unrecognized Vallmobadet exception date");
+          modifications.push({ local, day, original: times[0], note });
+        }
+      }
+      return times.map(interval => ({ ...interval, note }));
+    });
+  }
+  if (building.some(day => day === null)) throw new Error("Incomplete Vallmobadet weekly hours");
+  const trimPools = windows => {
+    const combined = combineSwimWindows(windows);
+    return windows.map(window => ({ ...window, end: Math.min(window.end,
+      combined.find(span => span.start <= window.start && span.end >= window.end).end - 30) }))
+      .filter(({ start, end }) => start < end);
+  };
+  const rehabOnly = windows => windows.filter(window => /rehab/iu.test(window.note));
+  const swimming = makeGroup({ label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 16 },
+    building.map(trimPools), source);
+  const rehab = makeGroup({ label: "Rehabbassäng", kind: "swim" }, building.map(day => rehabOnly(trimPools(day))), source);
+  for (const { local, day, original, note } of modifications) {
+    const matching = building[day].findLastIndex(window => window.note === note);
+    const windows = building[day].map((window, index) => index === matching ? { ...original, note } : window);
+    const corrected = trimPools(windows);
+    addOverride(exceptions, swimming, local, corrected);
+    addOverride(exceptions, rehab, local, rehabOnly(corrected));
+  }
+  return { hours: [swimming, rehab], exceptions };
+}
+
 function parseHallsbergIndoor($, _venue, source, today) {
   const regular = lines($, heading($, "^Öppettider badet$").next(".sv-text-portlet").find("p"));
   const admissionLead = regular.join(" ").match(/Sista insläpp är (\d+) minuter innan badet stänger/iu);
@@ -12635,6 +12709,8 @@ const parsers = {
   sitevisionPoolWeek: parseSitevisionPoolWeek,
   kungsorPoolHours: parseKungsorPoolHours,
   ekangsbadetHours: parseEkangsbadetHours,
+  vallmobadetHours: parseVallmobadetHours,
+  datedSkantzoSummer: parseSkantzoSummer,
   hallsbergIndoor: parseHallsbergIndoor,
   datedHallsbergOutdoor: parseHallsbergOutdoor,
   datedTimra: parseTimra,

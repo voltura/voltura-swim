@@ -23714,5 +23714,150 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vallmobadet",
+    "name": "Vallmobadet",
+    "municipalityCode": "1961",
+    "directory": "https://www.hallstahammar.se/kultur-och-fritid/bad",
+    "operator": "Hallstahammars kommun",
+    "format": "vallmobadetHours",
+    "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet",
+    "hoursUrl": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/oppettider",
+    "address": "Vallmogatan 21",
+    "district": "Kolbäck",
+    "location": [
+      59.570947,
+      16.231291
+    ],
+    "contact": {
+      "phone": "+4622024299",
+      "email": "vallmobadet@hallstahammar.se"
+    },
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 16
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Rehabbassäng"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.hallstahammar.se/kultur-och-fritid/bad",
+        "images": [
+          {
+            "url": "/images/18.490404d319f3b6c8a13e8d1/1783511461200/Vallmobadet.jpg",
+            "caption": "Vallmobadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skantzobadet",
+    "name": "Skantzöbadet",
+    "municipalityCode": "1961",
+    "directory": "https://www.hallstahammar.se/kultur-och-fritid/bad",
+    "operator": "Hallstahammars kommun",
+    "format": "datedSkantzoSummer",
+    "environment": "outdoor",
+    "url": "https://skantzocamping.se/skantzobadet",
+    "address": "Sörkvarnsvägen 10",
+    "location": [
+      59.611557,
+      16.21626
+    ],
+    "contact": {
+      "phone": "+4622024305",
+      "email": "skantzo@hallstahammar.se"
+    },
+    "visit": {
+      "notes": [
+        "Anläggningen har tre tempererade bassänger och vattenrutschbana. Aktuella sommardatum och badtider publiceras på anläggningens webbplats."
+      ]
+    },
+    "pools": [
+      {
+        "name": "Utomhusbassänger",
+        "kind": "leisure",
+        "temperature": [
+          25,
+          26
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://skantzocamping.se/skantzobadet",
+        "images": [
+          {
+            "url": "/images/200.140fbf8f19ed44d0c4423b9f/1783604298394/IM2_7129_Foto-Henrik-Mill-WEBB.jpg",
+            "caption": "Friluftsbadet vid Skantzö"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sporthallens-simhall-hallstahammar",
+    "name": "Sporthallens simhall",
+    "municipalityCode": "1961",
+    "directory": "https://www.hallstahammar.se/kultur-och-fritid/bad",
+    "operator": "Sporthallen i Hallstahammar",
+    "format": "sitevisionPoolWeek",
+    "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/sporthallen",
+    "address": "Skantzgatan 1",
+    "location": [
+      59.615598,
+      16.211143
+    ],
+    "contact": {
+      "phone": "+4622016769",
+      "email": "info@sporthallen.se"
+    },
+    "closedPattern": "Sporthallen är för tillfället stängd",
+    "closureText": "Tillfälligt stängt. Inget öppningsdatum har meddelats.",
+    "amenities": [
+      "sauna",
+      "gym"
+    ],
+    "groups": [
+      {
+        "label": "Simhall",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25,
+        "heading": "Öppettider"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/sporthallen",
+        "images": [
+          {
+            "url": "/images/200.490404d319f3b6c8a13eee2/1783513900350/sporthallen4.jpg",
+            "caption": "Sporthallen"
+          }
+        ]
+      }
+    ]
   }
 ]
