@@ -645,6 +645,14 @@ test("catalogue includes both operators, verified entrances, schedules and the r
   assert.match(directions("apple", eriks.sections[0].location), /^https:\/\/maps.apple.com\/directions/u);
 });
 
+test("registered and published visit links have nonempty titles", async () => {
+  const registered = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const sections = [...registered, ...fixture.facilities.flatMap(entry => entry.sections)];
+  for (const section of sections) for (const link of section.visit?.links ?? []) {
+    assert.ok(typeof link.title === "string" && link.title.trim(), section.id + " has an untitled visit link");
+  }
+});
+
 test("all 16 locales cover every UI key and preserve replacement fields", () => {
   assert.equal(Object.keys(languages).length, 16);
   assert.equal(resolveLanguage("auto", ["pt-PT"]), "pt-PT");

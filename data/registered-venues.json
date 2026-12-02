@@ -410,7 +410,7 @@
       "notes": ["Filipstads simklubb ordnar motionssim för vuxna under skolterminen. Bassängen kan även hyras."],
       "links": [{
         "url": "https://www.storfors.se/upplevaochgora/bokalokaler.4.55cd3a5d147583335eb18ee.html",
-        "label": "Boka bassängen"
+        "title": "Boka bassängen"
       }]
     },
     "photoSources": [{
@@ -9587,11 +9587,11 @@
       ],
       "links": [
         {
-          "label": "Prislista",
+          "title": "Prislista",
           "url": "https://kockumfritid.se/information/prislista/"
         },
         {
-          "label": "Avvikande öppettider",
+          "title": "Avvikande öppettider",
           "url": "https://kockumfritid.se/information/infor-ditt-besok/"
         }
       ]
@@ -9700,7 +9700,7 @@
       ],
       "links": [
         {
-          "label": "Öppet bad och priser",
+          "title": "Öppet bad och priser",
           "url": "https://aquasund.se/aktiviteter/oppet-bad/"
         }
       ]
@@ -13862,7 +13862,7 @@
       "notes": ["Sommaröppet. Kontakta Höljesbadets IF för aktuella öppettider."],
       "links": [{
         "url": "https://www.facebook.com/H%C3%B6ljesbadet-243156223123121/",
-        "label": "Höljesbadets IF"
+        "title": "Höljesbadets IF"
       }]
     },
     "photoSources": [{
@@ -13899,7 +13899,7 @@
       "notes": ["Kommunens motionssim vid Kolsnäs har separat entré bakom Sunne Krog & Bowling."],
       "links": [{
         "url": "https://www.sunne.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus/",
-        "label": "Motionssim vid Kolsnäs"
+        "title": "Motionssim vid Kolsnäs"
       }]
     },
     "photoSources": [{
@@ -24969,7 +24969,7 @@
     ],
     "visit": {
       "notes": ["Badhuset är stängt för allmänheten på sommaren."],
-      "links": [{ "url": "https://www.hellefors.se/om_badhus.html", "label": "Bassänger och tillgänglighet" }]
+      "links": [{ "url": "https://www.hellefors.se/om_badhus.html", "title": "Bassänger och tillgänglighet" }]
     },
     "photoSources": [{
       "url": "https://www.hellefors.se/stammoansokan.html",
@@ -26205,7 +26205,7 @@
     "visit": {
       "links": [{
         "url": "https://vingaker.se/kommun--politik/kommuninformation/projekt",
-        "label": "Följ renoveringen"
+        "title": "Följ renoveringen"
       }]
     },
     "photoSources": [{

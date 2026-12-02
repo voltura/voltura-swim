@@ -784,7 +784,10 @@ function visitInformation(sections: Section[], { t, locale }: ViewContext) {
   if (!notes.length && !links.length) return "";
   return `<details class="panel"><summary>${e(t("beforeYouGo"))}</summary>
     ${notes.length ? `<ul class="plain-notes">${notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
-    ${links.length ? `<ul class="links">${links.map(link => `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : ""}
+    ${links.length ? `<ul class="links">${links.map(link => {
+      const title = link.title ?? ("label" in link && typeof link.label === "string" ? link.label : link.url);
+      return `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(title, locale)}</a></li>`;
+    }).join("")}</ul>` : ""}
     </details>`;
 }
 
