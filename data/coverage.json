@@ -694,5 +694,14 @@
       "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd14859",
       "https://www.svenskalag.se/sanktolofsif/sida/15119/sankt-olofsbadet"
     ]
+  },
+  {
+    "municipalityCode": "2280",
+    "status": "in review",
+    "sources": [
+      "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser.html",
+      "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall.html",
+      "https://harnosandssimhall.se/oppettider-priser/"
+    ]
   }
 ]

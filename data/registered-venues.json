@@ -88,6 +88,78 @@
     }]
   },
   {
+    "id": "harnosands-simhall",
+    "name": "Härnösands Simhall",
+    "municipalityCode": "2280",
+    "operator": "Hernö Gin Hotell",
+    "format": "harnosand",
+    "url": "https://harnosandssimhall.se/",
+    "hoursUrl": "https://harnosandssimhall.se/oppettider-priser/",
+    "factsUrl": "https://harnosandssimhall.se/kontakt/",
+    "directory": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser.html",
+    "address": "Kanaludden 4",
+    "district": "Härnösand",
+    "location": [62.628435, 17.941079],
+    "groups": [
+      { "column": "bad", "label": "Bad", "kind": "swim" },
+      { "column": "reception", "label": "Insläpp", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "lanes": 7, "kind": "lap", "temperature": [27, 27] },
+      { "name": "Mellanbassängen", "kind": "teaching", "temperature": [32, 34] },
+      { "name": "Plasken", "quantity": 3, "kind": "leisure", "temperature": [34, 34] }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "visit": {
+      "notes": ["Morgon- och kvällssim kan ha andra tider under lov och sommaren.", "På söndagar 12.00–14.30 är hopptornet öppet och motionssimmet pausat."],
+      "links": [
+        { "title": "Öppettider och priser", "url": "https://harnosandssimhall.se/oppettider-priser/" },
+        { "title": "Bassänger och motionssim", "url": "https://harnosandssimhall.se/bassanger/" }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://harnosandssimhall.se/bassanger/",
+        "images": [
+          { "url": "/wp-content/uploads/2022/12/simskola.jpg", "caption": "Stora bassängen i Härnösands Simhall" },
+          { "url": "/wp-content/uploads/2022/12/plasken.jpg", "preview": "https://harnosandssimhall.se/wp-content/uploads/2022/12/plasken-480x253.jpg", "caption": "Äventyrslandet Plasken" }
+        ]
+      },
+      {
+        "url": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser.html",
+        "publisher": "Härnösands kommun",
+        "images": [
+          { "url": "/images/18.27f7b30516eac6356c91d40/1574854789755/Simhallen-sommarbild.jpg", "preview": "https://harnosand.se/images/18.27f7b30516eac6356c91d40/1574854789755/x480p/Simhallen-sommarbild.jpg", "caption": "Simhallen vid Kanaludden" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "halledals-sport-och-simhall",
+    "name": "Hälledals sport- och simhall",
+    "municipalityCode": "2280",
+    "operator": "Härnösands kommun",
+    "format": "halledal",
+    "url": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall.html",
+    "directory": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser.html",
+    "address": "Folketshusvägen 9",
+    "district": "Hälledal",
+    "location": [62.806359, 17.862409],
+    "groups": [
+      { "column": "bad", "label": "Bad", "kind": "swim", "poolKind": "lap", "poolLength": 16.67 },
+      { "column": "kassa", "label": "Insläpp", "kind": "entry" }
+    ],
+    "pools": [{ "name": "Simbassängen", "length": 16.67, "kind": "lap" }],
+    "amenities": ["gym"],
+    "photoSources": [{
+      "url": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall.html",
+      "images": [
+        { "url": "/images/18.3b6a16b21670afbdb4b42146/1542126528978/Bredbildhlledalbad01.jpg", "caption": "Bassängen i Hälledals simhall" },
+        { "url": "/images/18.724ab7261756870412094fc/1603803260811/Halledal_01.jpg", "preview": "https://harnosand.se/images/18.724ab7261756870412094fc/1603803260811/x480p/Halledal_01.jpg", "caption": "Hälledals sport- och simhall" }
+      ]
+    }]
+  },
+  {
     "id": "alnobadet",
     "name": "Alnöbadet",
     "municipalityCode": "2281",

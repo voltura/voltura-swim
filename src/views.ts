@@ -82,6 +82,8 @@ const operatorLogos = new Map([
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
     ["Örnsköldsviks kommun", "ornskoldsviks-kommun.svg", 600, 159],
     ["Mellansels IF", "mellansels-if.png", 155, 155],
+    ["Härnösands kommun", "harnosands-kommun.png", 310, 106],
+    ["Hernö Gin Hotell", "herno-gin-hotell.svg", 163, 163],
     ["Himlabadet", "himlabadet.png", 265, 62],
     ["Karlstads kommun", "karlstads-kommun.svg", 325, 64],
     ["Sundstabadet", "sundstabadet.svg", 308, 64],
