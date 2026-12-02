@@ -111,7 +111,7 @@ function parseSkepplandaWeek($, _venue, source, today) {
       }
     }
   }
-  return { hours, exceptions, holidays: /stäng[dt][^.]*röda dagar/iu.test(page) ? publicHolidays : [] };
+  return { hours, exceptions, holidays: /stäng[dt][^.]*röda dagar/iu.test(page) ? publicHolidays.map(name => ({ name, kind: "closed" })) : [] };
 }
 
 function parseVargardaWeek($, _venue, source, today) {
@@ -143,7 +143,7 @@ function parseVargardaWeek($, _venue, source, today) {
       makeGroup({ label: "Motionssim och varmbad", kind: "swim", poolKind: "lap", poolLength: 16.5 }, lap, source),
       makeGroup({ label: "Babybad", kind: "swim" }, baby, source),
     ].filter(group => group.week.some(day => day.length)),
-    holidays: /stängt alla röda dagar/iu.test(page) ? publicHolidays : [],
+    holidays: /stängt alla röda dagar/iu.test(page) ? publicHolidays.map(name => ({ name, kind: "closed" })) : [],
   };
 }
 
