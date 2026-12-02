@@ -299,6 +299,8 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
   return `<section class="panel"><div class="panel-title"><h2>${icon(section.environment)}${e(t(section.environment))}</h2>
     <div class="status-stack">${statusBadge(status, ctx, { reservationOnly }).markup}</div></div>
     ${section.address ? `<p class="muted">${e(section.address)}</p>` : ""}
+    ${section.sources.hours.referenceDate ? `<p class="muted">${e(t("checked", { date: formattedDate(section.sources.hours.referenceDate, locale) }))} ·
+      <a href="${href(section.sources.hours.url)}" target="_blank" rel="noopener">${e(t("currentHours"))}</a></p>` : ""}
     ${reservationOnly ? (section.booking?.length ? `<ul class="links">${section.booking.map(link =>
       `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : "")
       : `<div class="section-today"><strong>${e(t("todayHours"))}</strong>${intervals(publicToday, t)}</div>`}

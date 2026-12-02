@@ -340,6 +340,9 @@ button.map-fullscreen-toggle:hover { background:var(--tint); }
 .pool-marker.open::before { background:#327340; }
 .pool-marker.unconfirmed::before { background:#936825; }
 .detail { max-width:800px; margin:0 auto; }
+.nearby-pools { margin-block-start:24px; }
+.nearby-pools > h2 { font-size:1.15rem; margin-block-end:9px; }
+.nearby-pools > .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:8px; }
 .detail-tools, .detail-action, .panel-title { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; }
 .detail-tools { margin-bottom:15px; }
 .back { display:inline-flex; gap:6px; align-items:center; font-weight:710; min-height:44px; }

@@ -308,9 +308,23 @@ function selectedArea() {
 
 function detailMarkup(venue: Facility) {
   const summary = ratings.get(venue.id) ?? (ratingsChecked ? { count: 0, average: 0 } : undefined);
-  return facilityDetail(venue, catalogue!.facilities, detailTab, ctx(), selectedArea(), location.hash === "#notices", plannedVisit(), {
+  const context = ctx();
+  const area = selectedArea();
+  const facilities = catalogue!.facilities;
+  const detail = facilityDetail(venue, facilities, detailTab, context, area, location.hash === "#notices", plannedVisit(), {
     summary, vote: myPoolRating(venue.id), pending: savingRating, unavailable: ratingsFailed,
   });
+  const point = venue.sections.find(section => section.id === area)?.location ?? venue.sections.find(section => section.location)?.location;
+  if (!point) return detail;
+  const nearbyFilters = { ...initialFilters(), exclude: venue.id, radius: 50 };
+  const nearby = findFacilities(facilities, nearbyFilters, "nearest", point, context.now, context.online).slice(0, 4);
+  if (!nearby.length) return detail;
+  return detail + `<section class="detail nearby-pools" aria-labelledby="nearby-pools-heading">
+    <h2 id="nearby-pools-heading">${tHtml("nearbyPools")}</h2>
+    <div class="cards compact-list">${nearby.map((result, index) =>
+      facilityCard(result, context, thumbnails, nearbyFilters.amenities, {
+        compact: true, expanded: false, favorite: favorites.has(result.facility.id), reorderable: false, index, previewsToSkip,
+      })).join("")}</div></section>`;
 }
 
 async function loadRatings() {
@@ -992,8 +1006,11 @@ document.addEventListener("click", event => {
   const { nav, action, view: nextView, remove, directions: destination, tab, photo, filterOperator } = clicked.dataset;
   if (filterOperator) {
     filters.operator = filterOperator;
-    syncFilters();
-    renderResults();
+    if (selectedFacility) openPage(base);
+    else {
+      syncFilters();
+      renderResults();
+    }
     root.querySelector<HTMLButtonElement>('#chips [data-remove="operator"]')?.focus();
     return;
   }
@@ -1045,7 +1062,10 @@ document.addEventListener("click", event => {
     const wasSaved = favorites.delete(id);
     if (!wasSaved) favorites.add(id);
     saveFavorites();
-    renderResults();
+    if (selectedFacility) {
+      clicked.setAttribute("aria-pressed", String(!wasSaved));
+      clicked.title = t(wasSaved ? "favoriteAdd" : "favoriteRemove");
+    } else renderResults();
     toast(wasSaved ? "favoriteRemoved" : "favoriteAdded");
   }
   if (action === "more-features") {

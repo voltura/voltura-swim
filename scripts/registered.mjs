@@ -1804,11 +1804,15 @@ function hudikChristmas(venue, html, today, hours) {
 function parseKarlskronaSwim($, venue, source, today) {
   const offset = Number(normal($("main").text()).match(/stänger (\d+) minuter innan stängning/iu)?.[1]);
   if (!offset) throw new Error("Missing Karlskrona admission cutoff");
-  const rodeby = venue.id === "rodeby-simhall";
   const tables = $("main table").toArray().map(node => tableRows($, $(node)));
-  const header = rodeby ? /Gym och bord\s*tennis/iu : /Barnbassäng/iu;
+  const header = venue.id === "rodeby-simhall" ? /Gym och bord\s*tennis/iu : /Barnbassäng/iu;
   const rows = tables.find(table => header.test(table[0]?.join(" ").replaceAll("\u00ad", "") ?? ""));
   if (!rows) throw new Error("Missing municipal pool timetable");
+  return karlskronaHours(rows.slice(1), venue, source, today, offset);
+}
+
+function karlskronaHours(rows, venue, source, today, offset) {
+  const rodeby = venue.id === "rodeby-simhall";
   const specs = [
     { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
     { label: "Familjebad", kind: "swim", poolKind: "leisure", poolLength: 25 },
@@ -1817,7 +1821,7 @@ function parseKarlskronaSwim($, venue, source, today) {
   ];
   const hours = specs.map(spec => makeGroup(spec, emptyWeek(), source));
   const exceptions = [];
-  for (const [label, ...cells] of rows.slice(1)) {
+  for (const [label, ...cells] of rows) {
     const day = weekdays.indexOf(label?.match(weekdayStart)?.[0].toLowerCase());
     if (day < 0 || cells.length < 3) continue;
     const windows = cells.slice(0, 3).map(cell => {
@@ -14421,8 +14425,14 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const parsedFactsPage = facts ? load(facts) : undefined;
   const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedStorforsSwim", "soderhamnAquarena", "datedToreboda", "datedMoliden", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikPublicWeek", "skonvikWarmWeek"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
-  const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = missingOptionalHours
-    ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
+  const reference = missingOptionalHours && venue.format === "datedKarlskronaSwim" && venue.referenceHours;
+  if (reference) {
+    source.checkedAt = "";
+    source.referenceDate = reference.date;
+  }
+  const timetable = reference ? karlskronaHours(reference.rows, venue, source, reference.date, reference.admissionOffset)
+    : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
+  const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = timetable;
   const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "ratansSeason"].includes(venue.format);
   const scheduleMayBeUnpublished = ["vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
@@ -14572,7 +14582,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const facts = new URL(venue.factsUrl ?? venue.url, venue.url).href;
         const serviceGuide = venue.format === "datedServiceGuide";
         const limepark = venue.format === "datedLimeparkCalendar";
-        const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
+        const opening = venue.referenceHours ? Promise.resolve(undefined)
+          : serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
           : venue.format === "datedFalkenbergCalendar" ? fetchFalkenbergCalendar(venue.calendarUrl, today, fetchOfficial)
           : venue.format === "datedPirateIslandCalendar" ? fetchPirateIslandCalendar(hours, today, fetchOfficial)
@@ -14582,7 +14593,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             if (page.status !== "publish" || !page.content?.rendered) throw new Error("Missing published WordPress swimming page");
             const year = String(page.modified ?? "").match(/^20\d{2}/u)?.[0] ?? "";
             return '<main data-published-year="' + year + '">' + page.content.rendered + "</main>";
-          }) : venue.factsPdf
+          }).catch(() => fetchOfficial(hours)) : venue.factsPdf
           ? fetchOfficial(hours, "bytes").then(async bytes => {
             const { text } = await extractText(bytes, { mergePages: true });
             return "<main>" + text.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</main>";
@@ -14597,7 +14608,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return parsed;
           }) : undefined]);
         const prior = old.get(venue.id)?.sections[0];
-        if (!openingHtml && venue.hoursOptional && prior?.hours.length) return old.get(venue.id);
+        if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return old.get(venue.id);
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
         if (gymUrl) {
           const gymSchedule = gym ?? prior;

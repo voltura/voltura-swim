@@ -86,7 +86,7 @@ export const english = {
   reportWebsite: "Official website (optional)", reportDetails: "Additional details (optional)", reportSend: "Send report",
   reportSending: "Sending…", reportSent: "Thanks! We received your report.",
   reportFailed: "The report could not be sent. Please try again.", reportRateLimit: "Too many attempts. Please wait a moment and try again.",
-  website: "Official website",
+  website: "Official website", currentHours: "Current hours on the official website", nearbyPools: "Other pools nearby",
   beforeYouGo: "Before you go", findAlternative: "Find another open pool",
   contact: "Contact", phone: "Phone", email: "Email",
 } as const;

@@ -7383,7 +7383,7 @@
     "format": "hogevallHours",
     "url": "https://lund.se/hogevall",
     "hoursUrl": "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall",
-    "address": "Högevallsgatan 1",
+    "address": "Högevallsgatan 3",
     "district": "Lund",
     "location": [
       55.700229,
@@ -24254,6 +24254,31 @@
     "hoursUrl": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/",
     "factsUrl": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
     "hoursOptional": true,
+    "referenceHours": {
+      "date": "2026-12-03",
+      "admissionOffset": 30,
+      "rows": [
+        ["Torsdag 3 december 2026", "06.00-08.00 10.30-12.30", "Stängt", "08.00-14.00"],
+        ["Fredag 4 december 2026", "06.00-08.00", "16.00-20.30", "12.30-20.30"],
+        ["Lördag 5 december 2026", "Stängt", "12.30-16.30", "12.30-16.30"],
+        ["Söndag 6 december 2026", "Stängt", "12.00-15.30", "12.00-15.30"],
+        ["Måndag 7 december 2026", "06.00-08.00 20.00-22.00", "Stängt", "12.30-16.00"],
+        ["Tisdag 8 december 2026", "07.30-11.00", "16.00-19.00", "08.00-19.00"],
+        ["Onsdag 9 december 2026", "06.00-11.00 19.30-22.00", "Stängt", "10.30-16.00"],
+        ["Torsdag 10 december 2026", "06.00-08.00 10.30-12.30", "Stängt", "08.00-14.00"],
+        ["Fredag 11 december 2026", "06.00-08.00", "16.00-20.30", "12.30-20.30"],
+        ["Lördag 12 december 2026", "Stängt", "12.30-16.30", "12.30-16.30"],
+        ["Söndag 13 december 2026", "Stängt", "12.00-15.30", "12.00-15.30"],
+        ["Måndag 14 december 2026", "06.00-08.00 20.00-22.00", "Stängt", "12.30-16.00"],
+        ["Tisdag 15 december 2026", "07.30-12.30", "16.00-19.00", "08.00-19.00"],
+        ["Onsdag 16 december 2026", "06.00-11.00 19.30-22.00", "Stängt", "10.30-16.00"],
+        ["Torsdag 17 december 2026", "06.00-08.00 10.30-12.30", "Stängt", "08.00-14.00"],
+        ["Fredag 18 december 2026", "06.00-08.00", "16.00-20.30", "12.30-20.30"],
+        ["Lördag 19 december 2026", "Stängt", "Stängt", "Stängt"],
+        ["Söndag 20 december 2026", "Stängt", "12.00-15.30", "12.00-15.30"],
+        ["Måndag 21 december 2026", "06.00-08.00 20.00-22.00", "12.30-17.00", "12.30-17.00"]
+      ]
+    },
     "pools": [
       {
         "name": "Motionsbassängen",
@@ -24370,6 +24395,19 @@
     "hoursUrl": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/",
     "factsUrl": "https://www.visitkarlskrona.se/sv/rodeby-simhall",
     "hoursOptional": true,
+    "referenceHours": {
+      "date": "2026-12-03",
+      "admissionOffset": 30,
+      "rows": [
+        ["Måndagar", "19.00-21.30", "16.00-19.00", "16.00-21.30"],
+        ["Tisdagar", "Stängt", "Stängt", "Stängt"],
+        ["Onsdagar", "20.00-21.30", "18.30-20.00", "16.00-21.30"],
+        ["Torsdagar", "Stängt", "Stängt", "Stängt"],
+        ["Fredagar", "Stängt", "16.00-20.00", "16.00-20.00"],
+        ["Lördagar", "Stängt", "Stängt", "Stängt"],
+        ["Söndagar", "Stängt", "09.00-14.00", "09.00-14.00"]
+      ]
+    },
     "pools": [
       {
         "name": "Motionsbassängen",
