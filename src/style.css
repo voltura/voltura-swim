@@ -253,6 +253,8 @@ legend { padding:0; font-weight:680; }
 .operator-logo img { width:108px; height:auto; }
 .operator-logo-stockholm, .operator-logo-local { background:#ffffff; border-color:#ddd8d7; color:#231f20; }
 .operator-logo-local-dark { background:#202020; border-color:#202020; }
+.operator-logo-energikallan { background:#5e6d48; border-color:#5e6d48; }
+.operator-logo-hallsberg { background:#00617f; border-color:#00617f; }
 .operator-logo-vallentuna { background:#122a3f; border-color:#122a3f; }
 .operator-logo-norrtalje { background:#253151; border-color:#253151; }
 .operator-logo-huddinge { background:#1c1c1d; border-color:#1c1c1d; }
