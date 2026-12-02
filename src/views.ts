@@ -371,6 +371,7 @@ const operatorLogos = new Map([
   ["Ragunda kommun", { src: `${base}operators/ragunda-kommun.svg`, kind: "local", width: 281.2, height: 69.1 }],
   ["Rätans Camping", { src: `${base}operators/ratans-camping.jpg`, kind: "local", width: 100, height: 60 }],
   ["Storhogna Högfjällshotell & Spa", { src: `${base}operators/storhogna.png`, kind: "local", width: 596, height: 600 }],
+  ["Förvaltning i Skönvik AB", { src: `${base}operators/forvaltning-i-skonvik.png`, kind: "local", width: 85, height: 95 }],
   ["Säters kommun", { src: `${base}operators/saters-kommun.svg`, kind: "local operator-logo-local-dark", width: 644, height: 253 }],
   ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
   ["Gustavsbergsbadet AB", { src: `${base}operators/gustavsbergsbadet.png`, kind: "local operator-logo-gustavsberg", width: 135, height: 71 }],

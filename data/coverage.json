@@ -1557,15 +1557,15 @@
   },
   {
     "municipalityCode": "2083",
-    "status": "reviewed with no eligible pool",
+    "status": "in review",
     "sources": [
       "https://hedemora.se/se-och-uppleva/motion-och-idrott/vasahallen/",
       "https://hedemora.se/vasahallens-simhall-forblir-stangd/",
       "https://hedemora.se/wp-content/uploads/2025/12/protokoll-ks-2025-12-09-212-233.pdf#page=20",
       "https://hedemora.se/se-och-uppleva/natur/badplatser/",
-      "https://fisab.se/lediga-lokaler/hagg%C3%A5rdsbadet-42066979"
-    ],
-    "reviewedAt": "2026-12-02"
+      "https://fisab.se/lediga-lokaler/hagg%C3%A5rdsbadet-42066979",
+      "https://fisab.se/v%C3%A5ra-fastigheter-41028105"
+    ]
   },
   {
     "municipalityCode": "2021",

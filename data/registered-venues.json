@@ -12910,6 +12910,61 @@
     }
   },
   {
+    "id": "haggardsbadet",
+    "name": "Haggårdsbadet",
+    "municipalityCode": "2083",
+    "operator": "Förvaltning i Skönvik AB",
+    "format": "factsOnly",
+    "url": "https://fisab.se/lediga-lokaler/hagg%C3%A5rdsbadet-42066979",
+    "directory": "https://fisab.se/v%C3%A5ra-fastigheter-41028105",
+    "address": "Dalvägen, Haggårdsområdet",
+    "district": "Hedemora",
+    "location": [
+      60.266525,
+      15.98359
+    ],
+    "requiredText": "bokas av privatpersoner",
+    "reservationOnly": true,
+    "contact": {
+      "phone": "+46225595970",
+      "email": "marina@fisab.se"
+    },
+    "amenities": [
+      "sauna"
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "booking": [
+      {
+        "title": "Kontakta Haggårdsbadet för bokning",
+        "url": "https://fisab.se/kontakt-41026233"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Privatpersoner kan boka hela bassängen vid enstaka tillfällen. Priser och lediga tider lämnas av operatören."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://fisab.se/",
+        "images": [
+          {
+            "url": "https://files.builder.misssite.com/48/75/4875aa41-5ba2-4e59-b304-cb41ce91fa07.jpg",
+            "caption": "Varmvattenbassängen i Haggårdsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "saffle-simhall",
     "name": "Säffle simhall",
     "municipalityCode": "1785",
