@@ -772,6 +772,82 @@ function parsePublishedWeeks($, venue, source, today) {
   return { hours: [group], exceptions };
 }
 
+function parseOutdoorCalendar($, venue, source, today) {
+  const section = $(venue.calendar).first();
+  const year = Number($(venue.calendarYear).first().text().match(/\b20\d{2}\b/u)?.[0]);
+  const currentYear = Number(today.slice(0, 4));
+  if (!year || currentYear > year) throw new Error("No dates published for the new outdoor season");
+  const period = /(?<!\d)(\d{1,2})(?:\/(\d{1,2})| (\p{L}+))?\s*[-–]\s*(\d{1,2})(?:\/(\d{1,2})| (\p{L}+))/iu;
+  const span = text => {
+    const found = text.match(period);
+    if (!found) return;
+    const [, first, firstNumber, firstMonth, last, lastNumber, lastMonth] = found;
+    const localDate = (day, number, month) => dateOf(day + (number ? "/" + number : " " + month), today, year);
+    const from = localDate(first, firstNumber ?? (firstMonth ? undefined : lastNumber), firstMonth ?? lastMonth);
+    const to = localDate(last, lastNumber, lastMonth);
+    if (!from || !to || from > to) throw new Error("Invalid dates in outdoor calendar");
+    return [from, to];
+  };
+  const timeRange = text => text.replace(/(?<![\d.:/])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:/])/gu, "$1:00–$2:00");
+  const overrides = new Map();
+  const addException = line => {
+    const dates = span(line);
+    const from = dates?.[0] ?? dateOf(line, today, year);
+    if (!from) return;
+    const times = clockRanges(timeRange(line.replace(period, " ").replace(/\b\d{1,2}\/\d{1,2}\b/gu, "")));
+    if (times === null) return;
+    for (let day = from; day <= (dates?.[1] ?? from); day = addDays(day, 1)) overrides.set(day, times);
+  };
+  const blocks = [];
+  for (const paragraph of section.children("p").toArray()) {
+    const title = normal($(paragraph).children("strong,b").text());
+    const dates = span(title);
+    if (!dates) {
+      if (/^Avvikande öppettider/iu.test(title)) lines($, paragraph).forEach(addException);
+      continue;
+    }
+    const [from, to] = dates;
+    const rows = lines($, paragraph);
+    rows[0] = rows[0].slice(title.length).trim();
+    const weekly = rows.flatMap(line => line.split(/,\s*(?=helger)/iu)).filter(Boolean).map(line => timeRange(line)
+      .replace(/^vardagar\s*:?\s*/iu, "Måndag–fredag ")
+      .replace(/^helger\s*:?\s*/iu, "Lördag–söndag ")
+      .replace(/^alla dagar\s*:?\s*/iu, "Måndag–söndag ")
+      .replace(/^(?=\d{1,2}[.:]\d{2})/u, "Måndag–söndag "));
+    const week = parseWeek(weekly);
+    if (week.some(value => value === null)) throw new Error("Incomplete weekly outdoor hours");
+    rows.forEach(addException);
+    blocks.push({ from, to, week });
+  }
+  if (!blocks.length || blocks.some((block, index) => index > 0 && blocks[index - 1].to >= block.from)) {
+    throw new Error("Missing or overlapping outdoor swimming periods");
+  }
+  const first = blocks[0].from;
+  const last = blocks.at(-1).to;
+  if (today < first || today > last) {
+    return { closure: { from: today < first ? today : addDays(last, 1),
+      to: today < first ? addDays(first, -1) : year + "-12-31", text: "Stängt för säsongen", url: source.url } };
+  }
+  const text = lines($, section).join(" ");
+  const entryLead = text.match(/entr(?:én|ékassa) stänger (\d+) min/iu)?.[1];
+  const swimLead = text.match(/(\d+) minuter innan badet stänger.*upp ur vattnet/iu)?.[1];
+  if (!entryLead || swimLead === undefined && !/vid stängningstid skall alla badgäster ha lämnat området/iu.test(text)) {
+    throw new Error("Missing published outdoor admission or pool cutoff");
+  }
+  const hours = [makeGroup({ label: "Bassänger", kind: "swim" }, emptyWeek(), source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source)];
+  const exceptions = [];
+  for (let date = first; date <= last; date = addDays(date, 1)) {
+    const block = blocks.find(block => date >= block.from && date <= block.to);
+    const intervals = overrides.get(date) ?? block?.week[(new Date(date).getUTCDay() + 6) % 7] ?? [];
+    for (const group of hours) {
+      const lead = group.kind === "entry" ? Number(entryLead) : Number(swimLead ?? 0);
+      addOverride(exceptions, group, date, intervals.map(({ start, end }) => ({ start, end: end - lead })).filter(value => value.end > value.start));
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseSeasonWeeks($, venue, source, today) {
   const header = $("p").filter((_, node) => /^Öppettider$/iu.test(normal($(node).text()))).first();
   const rows = header.nextUntil("p:has(+ table)").filter("p:has(+ ul)").toArray();
@@ -994,6 +1070,7 @@ const parsers = {
   datedServiceGuide: parseServiceGuide,
   datedPublishedWeeks: parsePublishedWeeks,
   datedSeasonWeeks: parseSeasonWeeks,
+  datedOutdoorCalendar: parseOutdoorCalendar,
   poolHoursByHeading: parsePoolHoursByHeading,
   facilityHoursList: parseFacilityHoursList,
   publicPoolTables: parsePublicPoolTables,
@@ -1145,7 +1222,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchOfficial(venue.exceptionsUrl)) : undefined]);
         const prior = old.get(venue.id)?.sections[0];
         const facility = parseRegistered(venue, openingHtml, factsHtml, today, stamp, special, prior);
-        if (venue.photoSources) {
+        if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
+        else if (venue.photoSources) {
           const photos = await registeredPhotos(venue, prior, fetchOfficial, trySource);
           if (photos.length) {
             photos[0] = { ...photos[0], cover: true };

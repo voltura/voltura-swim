@@ -37,6 +37,8 @@ const operatorLogos = new Map([
     ["Umeå kommun", "umea-kommun.png", 500, 207],
     ["Umeå Simsällskap", "umea-simsallskap.png", 1280, 1280],
     ["IKSU", "iksu.svg", 120, 41],
+    ["Föreningen Valkebobadet", "valkebobadet.png", 440, 100],
+    ["Himnabadets stödförening", "himnabadet.png", 120, 64],
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
     ["Jörns Bad & Sport AB", "jorns-bad-och-sport.png", 1014, 423],
     ["Lövångers Folkets Hus", "folkets-hus-lovanger.png", 247, 77],
@@ -151,7 +153,7 @@ export function facilityThumbnails(facilities: Facility[]) {
 }
 
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
-  { compact, expanded, index, previewsToSkip }: { compact: boolean; expanded: boolean; index: number; previewsToSkip: ReadonlySet<string> }) {
+  { compact, expanded, favorite, index, previewsToSkip }: { compact: boolean; expanded: boolean; favorite: boolean; index: number; previewsToSkip: ReadonlySet<string> }) {
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo } = result;
   const { t, locale, now, units } = ctx;
   const today = localClock(now).date;
@@ -169,9 +171,11 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const area = sections.length === 1 && facility.sections.length > 1 ? sections[0].id : undefined;
   const link = areaPath(facility.id, area, planned);
   const title = `<h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>`;
+  const favoriteButton = `<button type="button" class="favorite-button" data-action="favorite" aria-pressed="${favorite}"
+    aria-label="${e(t("favoritePool", { name: facility.name }))}" title="${e(t(favorite ? "favoriteRemove" : "favoriteAdd"))}">${icon("heart", 20)}</button>`;
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming, summarizeWindow: !compact });
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
-    <div class="compact-title identity">${title}
+    <div class="compact-title identity">${title}${favoriteButton}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
       ${distancePill}
     </div>
@@ -196,7 +200,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-overview">
     <div class="lane-art" aria-hidden="true"><span class="thumb-fallback">${icon("swim", 30)}</span>${thumb}</div>
     <div class="card-info"><div class="identity">
-      ${title}
+      <div class="card-title">${title}${favoriteButton}</div>
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
       <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${facilityOperatorLogo(facility)}</p>
     </div>

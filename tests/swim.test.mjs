@@ -365,6 +365,23 @@ test("outdoor season applies dated holiday hours and separate entry and pool cut
   assert.equal(winter.closure.from, "2026-08-17");
 });
 
+test("a dated outdoor calendar preserves season gaps, holiday closures and separate cutoffs", () => {
+  const venue = { id: "outdoor-calendar", name: "Outdoor calendar", municipalityCode: "0580", operator: "Club",
+    url: "https://example.com/", format: "datedOutdoorCalendar", calendar: "article", calendarYear: "h1" };
+  const html = '<h1>Öppettider 2026</h1><article>' +
+    '<p><strong>Premiär (23–24/5):</strong> 12–18</p>' +
+    '<p><strong>30 maj – 21 juni</strong><br>Vardagar 15:00–19:00, helger 10:00–18:00' +
+    '<br>19–20/6 (Midsommar): stängt</p>' +
+    '<p>Entrén stänger 30 min innan badet stänger. 15 minuter innan badet stänger ska gäster upp ur vattnet.</p></article>';
+  const [section] = parseRegistered(venue, html, undefined, "2026-06-02", "2026-06-02T10:00Z").sections;
+  const [swimming, entry] = section.hours;
+  assert.deepEqual(hoursFor(section, swimming, "2026-05-23"), [{ start: 720, end: 1065 }]);
+  assert.deepEqual(hoursFor(section, entry, "2026-05-23"), [{ start: 720, end: 1050 }]);
+  assert.deepEqual(hoursFor(section, swimming, "2026-05-25"), []);
+  assert.deepEqual(hoursFor(section, swimming, "2026-06-20"), []);
+  assert.throws(() => parseRegistered(venue, html, undefined, "2027-01-02", "2027-01-02T10:00Z"), /new outdoor season/u);
+});
+
 test("Sitevision hours distinguish lap swimming from other pools during dated maintenance", () => {
   const venue = { id: "sitevision", name: "Sitevision pool", municipalityCode: "2480", operator: "Club",
     url: "https://example.com/", format: "sitevisionPoolWeek", groups: [

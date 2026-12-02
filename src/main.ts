@@ -19,6 +19,7 @@ type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark
 type InstallEvent = Event & { prompt(): Promise<void> };
 const fallbackSettings: Settings = { language: "auto", mode: "system", theme: "baltic", compact: false, units: "metric" };
 const localKey = "voltura-swim-settings";
+const favoritesKey = "voltura-swim-favorites";
 const root = document.querySelector<HTMLElement>("#app")!;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
@@ -28,6 +29,7 @@ let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea
 const defaultSort: Sort = "availability";
 let sort: Sort = defaultSort, view: "list" | "map" = "list", detailTab: DetailTab = "hours";
 let settings = restoreSettings();
+let favorites = restoreFavorites();
 let locale = resolveLanguage(settings.language, navigator.languages);
 let catalogue: Catalog | undefined;
 let thumbnails = new Map<string, Photo>();
@@ -79,6 +81,13 @@ const t = (message: Message, values?: Record<string, string | number>) => transl
 const tHtml = (message: Message) => e(t(message));
 const ctx = () => ({ t, locale, now: new Date(), online: navigator.onLine, units: settings.units });
 const isInstalled = () => installedHere || matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+function restoreFavorites(): Set<string> {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
+    return new Set(Array.isArray(saved) ? saved.filter((id): id is string => typeof id === "string") : []);
+  } catch { return new Set(); }
+}
 
 function restoreSettings(): Settings {
   try {
@@ -354,7 +363,7 @@ function resultCards(results: ReturnType<typeof findFacilities>, start: number, 
   const context = ctx();
   return results.slice(start, end).map((result, index) =>
     facilityCard(result, context, thumbnails, filters.amenities, { compact: settings.compact,
-      expanded: expandedFeatures.has(result.facility.id), index: start + index, previewsToSkip })).join("");
+      expanded: expandedFeatures.has(result.facility.id), favorite: favorites.has(result.facility.id), index: start + index, previewsToSkip })).join("");
 }
 
 function initializeCards(parent: ParentNode) {
@@ -385,7 +394,11 @@ function renderResults() {
     expandedFeatures.clear();
     featuresFilterKey = filterKey;
   }
-  const results = findFacilities(catalogue?.facilities ?? [], filters, sort, point, now, online);
+  const facilities = catalogue?.facilities ?? [];
+  const results = findFacilities(facilities, filters, sort, point, now, online);
+  const pinned = view === "list" && favorites.size
+    ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), sort, point, now, online)
+    : [];
   const nextListKey = JSON.stringify([filterKey, sort]);
   if (nextListKey !== listResultKey) {
     visibleCards = listPageSize;
@@ -402,7 +415,7 @@ function renderResults() {
   if (locationError || (sort === "nearest" || filters.radius) && locationPending) {
     locationState.textContent = t(locationPending ? "locating" : "locationFailed");
     locationState.hidden = false;
-  } else if (view === "list" && point && results.some(result => Number.isFinite(result.km))) {
+  } else if (view === "list" && point && [...results, ...pinned].some(result => Number.isFinite(result.km))) {
     locationState.textContent = t("straightDistance");
     locationState.hidden = false;
   } else locationState.hidden = true;
@@ -413,7 +426,7 @@ function renderResults() {
     return;
   }
   if (view === "list" || !results.length && !point) {
-    listResults = results;
+    listResults = pinned.length ? results.filter(result => !favorites.has(result.facility.id)) : results;
     ++mapSequence;
     map?.destroy();
     map = undefined;
@@ -422,15 +435,22 @@ function renderResults() {
     const focusUrl = focused instanceof HTMLAnchorElement ? focused.getAttribute("href") : null;
     const focusDirections = Boolean(focused?.dataset.directions);
     const focusFeatures = focused?.matches(".more-features, [data-pill]");
-    target.innerHTML = results.length
-      ? `<div class="cards${settings.compact ? " compact-list" : ""}">${resultCards(results, 0, visibleCards)}</div>
-          ${results.length > visibleCards ? `<div class="more-results"><button class="button" data-action="more-results">${tHtml("showMore")}</button></div>` : ""}`
-      : filters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
+    const focusFavorite = focused?.matches(".favorite-button");
+    const cardClass = settings.compact ? "cards compact-list" : "cards";
+    const favoriteCards = pinned.length ? `<section class="favorites" aria-labelledby="favorites-title">
+      <h2 id="favorites-title">${icon("heart", 19)}${tHtml("favorites")}</h2>
+      <div class="${cardClass}">${resultCards(pinned, 0, pinned.length)}</div></section>` : "";
+    const matchingCards = listResults.length
+      ? `<div class="${cardClass}" id="filtered-cards">${resultCards(listResults, 0, visibleCards)}</div>
+          ${listResults.length > visibleCards ? `<div class="more-results"><button class="button" data-action="more-results">${tHtml("showMore")}</button></div>` : ""}`
+      : results.length || filters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
+    target.innerHTML = favoriteCards + matchingCards;
     initializeCards(target);
     if (focusFacility) {
       const card = target.querySelector<HTMLElement>(`[data-facility="${focusFacility}"]`);
-      const next = focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
+      const next = focusFavorite ? card?.querySelector<HTMLElement>(".favorite-button")
+        : focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
         : focusFeatures ? card?.querySelector<HTMLElement>(".more-features:not([hidden])")
         : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
       (next ?? card?.querySelector<HTMLElement>("h2 a") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
@@ -803,6 +823,12 @@ async function share() {
   }
 }
 
+window.addEventListener("storage", event => {
+  if (event.key !== favoritesKey && event.key !== null) return;
+  favorites = restoreFavorites();
+  renderResults();
+});
+
 document.addEventListener("click", event => {
   const clicked = (event.target as Element).closest<HTMLElement>("button, a[data-nav]");
   if (!clicked) return;
@@ -849,6 +875,15 @@ document.addEventListener("click", event => {
   }
   if (action === "plan") togglePlanner();
   if (action === "density" && view === "list") toggleListDensity();
+  if (action === "favorite") {
+    const id = clicked.closest<HTMLElement>("[data-facility]")?.dataset.facility;
+    if (!id) return;
+    const wasSaved = favorites.delete(id);
+    if (!wasSaved) favorites.add(id);
+    try { localStorage.setItem(favoritesKey, JSON.stringify([...favorites])); } catch {}
+    renderResults();
+    toast(wasSaved ? "favoriteRemoved" : "favoriteAdded");
+  }
   if (action === "more-features") {
     const row = clicked.closest<HTMLElement>(".card-features")!;
     const id = row.closest<HTMLElement>("[data-facility]")!.dataset.facility!;
@@ -872,7 +907,7 @@ document.addEventListener("click", event => {
     renderResults();
   }
   if (action === "more-results") {
-    const cards = root.querySelector<HTMLElement>("#results .cards");
+    const cards = root.querySelector<HTMLElement>("#filtered-cards");
     if (cards) {
       const firstAdded = visibleCards;
       visibleCards = Math.min(visibleCards + listPageSize, listResults.length);

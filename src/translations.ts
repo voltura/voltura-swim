@@ -60,6 +60,25 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
 }).map(([locale, copy]) => [locale, Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label]))])) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
 
 
+const favoriteKeys = ["favorites", "favoritePool", "favoriteAdd", "favoriteRemove", "favoriteAdded", "favoriteRemoved"] as const satisfies readonly Message[];
+export const favoriteTranslations = Object.fromEntries(Object.entries({
+  "sv": "Favoriter|Favoritmarkering för {name}|Lägg till som favorit|Ta bort från favoriter|Sparat som favorit|Borttaget från favoriter",
+  "da": "Favoritter|Favoritmarkering for {name}|Føj til favoritter|Fjern fra favoritter|Føjet til favoritter|Fjernet fra favoritter",
+  "de": "Favoriten|Favorit für {name}|Zu Favoriten hinzufügen|Aus Favoriten entfernen|Zu Favoriten hinzugefügt|Aus Favoriten entfernt",
+  "es": "Favoritos|Marcar {name} como favorito|Añadir a favoritos|Quitar de favoritos|Añadido a favoritos|Quitado de favoritos",
+  "fr": "Favoris|Marquer {name} comme favori|Ajouter aux favoris|Retirer des favoris|Ajouté aux favoris|Retiré des favoris",
+  "is": "Uppáhaldsstaðir|Merkja {name} sem uppáhaldsstað|Bæta við uppáhaldsstaði|Fjarlægja úr uppáhaldsstöðum|Bætt við uppáhaldsstaði|Fjarlægt úr uppáhaldsstöðum",
+  "it": "Preferiti|Segna {name} come preferito|Aggiungi ai preferiti|Rimuovi dai preferiti|Aggiunto ai preferiti|Rimosso dai preferiti",
+  "ja": "お気に入り|{name}をお気に入りにする|お気に入りに追加|お気に入りから削除|お気に入りに追加しました|お気に入りから削除しました",
+  "nl": "Favorieten|Markeer {name} als favoriet|Toevoegen aan favorieten|Verwijderen uit favorieten|Toegevoegd aan favorieten|Verwijderd uit favorieten",
+  "nb": "Favoritter|Favorittmarkering for {name}|Legg til i favoritter|Fjern fra favoritter|Lagt til i favoritter|Fjernet fra favoritter",
+  "pl": "Ulubione|Oznacz {name} jako ulubione|Dodaj do ulubionych|Usuń z ulubionych|Dodano do ulubionych|Usunięto z ulubionych",
+  "fi": "Suosikit|Merkitse {name} suosikiksi|Lisää suosikkeihin|Poista suosikeista|Lisätty suosikkeihin|Poistettu suosikeista",
+  "pt-BR": "Favoritos|Marcar {name} como favorito|Adicionar aos favoritos|Remover dos favoritos|Adicionado aos favoritos|Removido dos favoritos",
+  "pt-PT": "Favoritos|Marcar {name} como favorito|Adicionar aos favoritos|Remover dos favoritos|Adicionado aos favoritos|Removido dos favoritos",
+  "zh-TW": "最愛|將{name}標為最愛|加入最愛|從最愛移除|已加入最愛|已從最愛移除",
+}).map(([locale, copy]) => [locale, Object.fromEntries(copy.split("|").map((label, index) => [favoriteKeys[index], label]))])) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
+
 const reportKeys = ["reportMissing", "reportName", "reportChooseMunicipality", "reportWebsite", "reportDetails", "reportSend", "reportSending", "reportSent", "reportFailed", "reportRateLimit"] as const satisfies readonly Message[];
 export const reportTranslations = Object.fromEntries(Object.entries({
   "sv": "Tipsa om ett bad som saknas|Badets namn|Välj kommun|Officiell webbplats (valfritt)|Övrig information (valfritt)|Skicka tips|Skickar…|Tack! Vi har fått ditt tips.|Tipset kunde inte skickas. Försök igen.|För många försök. Vänta en stund och försök igen.",

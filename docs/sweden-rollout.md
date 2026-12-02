@@ -58,6 +58,7 @@ Actic is viable for the first batch. Mörbybadet publishes separate cashier, poo
 | --- | ---: | ---: | --- |
 | Jönköping | 6 | 5 | The municipal directory also has Kumlabybadet and Stadsgårdsbadet. Public access at the comparator's Simhall Rödjorna remains unverified. [Municipal directory](https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger) · [Cross-check](https://simhallar.se/jonkoping/) |
 | Umeå | 9 | 8 | Aquarena and Storsjöhallen share one venue and admission. IKSU sport and IKSU spa publish day admission. The municipality's swimming strategy says Hemgårdens bad och gym is closed to the general public. [Municipal directory](https://www.umea.se/bad) · [Swimming strategy](https://www.umea.se/download/18.279221f819c8853474c8aafc/1773832488625/FN_2026-03-18_m%C3%B6tesbok.pdf#page=195) · [Cross-check](https://simhallar.se/umea/) |
+| Linköping | 5 | 4 | All four comparison entries are listed. Municipal sources also identify Valkebobadet. Himnabadet and Valkebobadet refresh from their dated calendars. Glyttingebadet's next public season remains unconfirmed. [Municipal directory](https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html) · [Cross-check](https://simhallar.se/linkoping/) |
 
 ## Stockholm County checklist
 

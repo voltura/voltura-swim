@@ -2348,23 +2348,158 @@
     "municipalityCode": "0580",
     "operator": "Föreningen Valkebobadet",
     "environment": "outdoor",
-    "format": "seasonNotice",
+    "format": "datedOutdoorCalendar",
     "url": "https://www.valkebobadet.se/Start",
     "directory": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
     "address": "Odlaregatan 4",
     "district": "Vikingstad",
     "location": [
-      58.383191,
-      15.423479
+      58.3827142,
+      15.4235134
     ],
     "pools": [
       {
-        "name": "50 m",
-        "length": 50,
-        "kind": "lap"
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Mellanbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
       }
     ],
-    "closedPattern": "Badet är stängt för säsongen"
+    "hoursUrl": "https://valkebobadet.se/Information/%C3%96ppettider",
+    "calendar": "article",
+    "calendarYear": ".breadcrumbs_item.current",
+    "photoSources": [
+      {
+        "url": "https://visitlinkoping.se/se-och-gora/valkebobadet/",
+        "publisher": "Visit Linköping & Co",
+        "images": [
+          {
+            "url": "https://visitlinkoping.se/wp-content/uploads/se/2023/11/valkebobadet-utomhus-pool-i-linkoping-scaled-aspect-ratio-1200-628.jpg",
+            "caption": "Valkebobadets utomhuspooler"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Säsongens öppettider",
+          "url": "https://valkebobadet.se/Information/%C3%96ppettider"
+        }
+      ],
+      "notes": [
+        "Motionssim före ordinarie öppning är för medlemmar."
+      ]
+    }
+  },
+  {
+    "municipalityCode": "0580",
+    "directory": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
+    "environment": "outdoor",
+    "id": "himnabadet",
+    "name": "Himnabadet",
+    "operator": "Himnabadets stödförening",
+    "format": "datedOutdoorCalendar",
+    "url": "https://himnabadet.se/",
+    "hoursUrl": "https://himnabadet.se/oppettider/",
+    "calendar": "main",
+    "calendarYear": "main h1",
+    "district": "Linghem",
+    "address": "Himnabadet 1",
+    "location": [
+      58.433414,
+      15.778513
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://visitlinkoping.se/se-och-gora/himnabadet/",
+        "publisher": "Visit Linköping & Co",
+        "images": [
+          {
+            "url": "https://visitlinkoping.se/wp-content/uploads/se/2023/12/himnabadet-i-linkoping-scaled-aspect-ratio-1200-630-scaled.jpeg",
+            "caption": "Himnabadets utomhusbad i Linghem"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Vid dåligt väder kan badet stänga tidigare."
+      ],
+      "links": [
+        {
+          "title": "Säsongens öppettider",
+          "url": "https://himnabadet.se/oppettider/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "0580",
+    "directory": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
+    "environment": "outdoor",
+    "id": "glyttingebadet",
+    "name": "Glyttingebadet",
+    "operator": "Glyttingebadets vänner",
+    "format": "factsOnly",
+    "url": "https://digitaltmuseum.se/0210116903185/barnbassang-cirkular-bassang-for-barn-utomhusbadet-glyttingebadet-i-linkoping",
+    "requiredText": "föreningen Glyttingebadets vänner",
+    "district": "Ryd",
+    "address": "Berggårdsvägen 2",
+    "location": [
+      58.422846,
+      15.564619
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Mellanbassäng",
+        "kind": "leisure",
+        "length": 12.5
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Badet öppnade tillfälligt sommaren 2026. Aktuella öppettider är ännu inte bekräftade."
+      ],
+      "links": [
+        {
+          "title": "Glyttingebadets vänner",
+          "url": "https://www.facebook.com/glyttingebadetlkpg/"
+        }
+      ]
+    },
+    "photoSources": []
   },
   {
     "id": "kristiansborgsbadet",

@@ -1,12 +1,14 @@
 import { placesThemeNames } from "./appearance";
 import { preferenceTranslations } from "./preference-translations";
-import { geographyTranslations, placesThemeTranslations, plannerTranslations, reportTranslations, translations } from "./translations";
+import { favoriteTranslations, geographyTranslations, placesThemeTranslations, plannerTranslations, reportTranslations, translations } from "./translations";
 
 export const english = {
   heading: "Find a place to swim", intro: "Swimming pools in Sweden",
   search: "Search by name, address or district", openNow: "Open now", filters: "Filters",
   list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
   compactList: "Compact list",
+  favorites: "Favorites", favoritePool: "Favorite {name}", favoriteAdd: "Add to favorites",
+  favoriteRemove: "Remove from favorites", favoriteAdded: "Added to favorites", favoriteRemoved: "Removed from favorites",
   sort: "Sort by", name: "Name (A–Z)", nearest: "Nearest",
   availability: "Open first", straightDistance: "Distances are measured in a straight line.",
   openUntil: "Open until {time}", opensAt: "Opens {day} at {time}", opensToday: "Opens at {time}",
@@ -111,7 +113,7 @@ export function resolveLanguage(preference: string, browser: readonly string[]):
 }
 
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}) {
-  const text = locale === "en" ? english[message] : reportTranslations[locale][message] ?? geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
+  const text = locale === "en" ? english[message] : reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ?? geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
   return text.replace(/\{(\w+)\}/gu, (token, key: string) => {
     const value = values[key];
     return typeof value === "number" ? new Intl.NumberFormat(locale).format(value) : value ?? token;

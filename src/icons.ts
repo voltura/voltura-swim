@@ -4,6 +4,7 @@ const marks = {
   map: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   district: '<path d="M3 21h18M5 21V10h5v11m0 0V4h5v17m0 0v-8h4v8M7 13h.01m0 3h.01m5-9h.01m0 4h.01m0 4h.01m5 1h.01"/>',
   list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  heart: '<path d="M20.8 5.8a5.3 5.3 0 0 0-7.5 0L12 7.1l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5l1.3 1.3 7.5 7.5 7.5-7.5 1.3-1.3a5.3 5.3 0 0 0 0-7.5Z"/>',
   compact: '<path d="M8 5h12M8 10h12M8 15h12M8 20h12M4 5h.01M4 10h.01M4 15h.01M4 20h.01"/>',
   filter: '<path d="M3 4h18l-7 8v7l-4 2v-9Z"/>',
   sliders: '<path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h2m4 0h12"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>',
