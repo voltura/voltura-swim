@@ -5,7 +5,7 @@ import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates } from "../src/availability.ts";
 import { visitorAmenityKeys } from "../src/model.ts";
-import { visitorAmenities } from "./visitor-amenities.mjs";
+import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
@@ -14451,7 +14451,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     address: previousSection?.address ?? venue.address, location: previousSection?.location ?? venue.location,
     contact: previousSection?.contact, photos: previousSection?.photos,
   };
-  const descriptions = parsedFactsPage ? lines(parsedFactsPage, parsedFactsPage("main").find("p, li, dd")) : [];
+  const descriptions = parsedFactsPage ? visitorInfoLines(parsedFactsPage) : [];
   const supplementalAmenities = facts ? visitorAmenities(descriptions) : Object.fromEntries(
     visitorAmenityKeys.filter(key => previousSection?.amenities[key]).map(key => [key, previousSection.amenities[key]]));
   const reviewedAmenities = visitorAmenities([
@@ -14629,6 +14629,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           section.hours.push(...gymSchedule?.hours.filter(group => group.kind === "gym") ?? []);
           section.exceptions.push(...gymSchedule?.exceptions.filter(override => override.kind === "gym") ?? []);
         }
+        await addLinkedVisitorAmenities(facility.sections[0], factsHtml, facts, prior, fetchOfficial, trySource);
         if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
         else if (venue.photoSources) {
           const photos = await registeredPhotos(venue, prior, fetchOfficial, trySource);

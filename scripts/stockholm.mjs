@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import proj4 from "proj4";
-import { visitorAmenities } from "./visitor-amenities.mjs";
+import { visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 
 export const city = "https://motionera.stockholm";
 export const indoorDirectory = city + "/trana-gymma-simma/simhallarna/";
@@ -402,7 +402,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
   const scopeEvidence = [...facts, ...poolDetails, ...(item.id === "vallingby-simhall" ? [] : lead)];
   const amenities = {
-    ...visitorAmenities(scopeEvidence),
+    ...visitorAmenities([...scopeEvidence, ...visitorInfoLines($), ...(detail ? visitorInfoLines(detail) : [])]),
     sauna: amenity(scopeEvidence, /\b(?:torr|ång)?bastu(?:r|n|ar)?\b/iu),
     hotTub: amenity(scopeEvidence, /\bbubbelpool(?:er|en)?\b|\bbubbelbad\b/iu),
     gym: hours.some(group => group.kind === "gym") ? { available: true } : amenity(scopeEvidence, /\bgym(?:met)?\b/iu),

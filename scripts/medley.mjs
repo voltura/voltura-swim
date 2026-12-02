@@ -1,9 +1,22 @@
 import { load } from "cheerio";
-import { visitorAmenities } from "./visitor-amenities.mjs";
+import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sourceAddress } from "./stockholm.mjs";
 
 const medley = "https://www.medley.se";
 export const medleyDirectory = medley + "/vara-anlaggningar/";
+const medleySitemap = medley + "/sitemap-0.xml";
+
+function accessibilityLinks(xml) {
+  const links = new Map();
+  const $ = load(xml, { xml: true });
+  for (const node of $("url > loc")) {
+    const url = $(node).text().trim();
+    const venue = /^https:\/\/www\.medley\.se\/(\w[\w-]*)\/tillg(?:a|ae)nglighetsinformation(?:-[\w-]+)?\/$/u.exec(url)?.[1];
+    if (venue && !links.has(venue)) links.set(venue, { title: "Tillgänglighetsinformation", url });
+  }
+  return links;
+}
+
 const municipalSwimming = new Set(["alvsbyns-sportcenter", "balsta-simhall", "orjanshallen", "vattenpalatset-kaskad"]);
 const outdoor = new Set(["norskogsbadet", "svedenbadet", "huvudstabadet", "simstadion"]);
 const municipalities = {
@@ -420,7 +433,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     : /1 familjebastu och separata dam- och herrbastur/iu.test(venueText) ? 3 : undefined;
   const has = (pattern, count) => ({ available: pattern.test(venueText) ? true : null, ...(count !== undefined ? { count } : {}) });
   const amenities = {
-    ...visitorAmenities(details.text),
+    ...visitorAmenities([...details.text, ...visitorInfoLines($), ...visitorInfoLines(factsPage)]),
     sauna: has(/\b(?:ång|familje|herr|dam)?bastu(?:n|r)?\b/iu, saunaCount),
     hotTub: has(/\bbubbelpool(?:ar|en)?\b|\bjacuzzi\b/iu),
     gym: hours.some(group => group.kind === "gym") ? { available: true } : { available: null },
@@ -467,8 +480,12 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
 
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley" && !municipalSwimming.has(facility.id.replace(/^medley-/u, ""))).map(facility => [facility.id, facility]));
-  const roster = await trySource(medleyDirectory, async () => medleyRoster(await fetchOfficial(medleyDirectory)));
+  const [roster, sitemap] = await Promise.all([
+    trySource(medleyDirectory, async () => medleyRoster(await fetchOfficial(medleyDirectory))),
+    trySource(medleySitemap, () => fetchOfficial(medleySitemap)),
+  ]);
   if (!roster) return { venues: [...old.values()], source: previous?.directories.find(item => item.url === medleyDirectory) };
+  const officialLinks = sitemap ? accessibilityLinks(sitemap) : new Map();
   const venues = [];
   for (let index = 0; index < roster.length; index += 4) {
     const batch = await Promise.all(roster.slice(index, index + 4).map(async venue => {
@@ -492,6 +509,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
+        const access = officialLinks.get(venue.id);
+        await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource,
+          access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? []);
         return updated;
       });
       return result ?? prior;

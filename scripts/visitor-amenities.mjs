@@ -1,13 +1,74 @@
+import { load } from "cheerio";
+
 const patterns = {
-  divingTower: /\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet)\b/iu,
-  cafe: /^(?:café|kafé|cafeteria)$|\b(?:finns (?:också )?|har )(?:(?:ett|en) )?(?:café|kafé|cafeteria)(?!\p{L})|\b(?:caféet|kaféet|kafeterian) (?:har öppet|är öppet|serverar)\b/iu,
-  accessible: /\b(?:simhallen|badhuset|anläggningen|lokalerna) är (?:handikappanpassad\p{L}*|tillgänglighetsanpassad\p{L}*|anpassad\p{L}* för (?:dig|personer) med (?:funktions|rörelse)nedsättning\p{L}*)/iu,
-  relaxArea: /^(?:boka )?relaxavdelning(?:en)?$|\b(?:en|vår|med) relax(?:avdelning|område)\b|\brelaxavdelningen (?:har|är öppen)\b|\b(?:åldersgräns|åldersgränsen) för relaxavdelningen\b/iu,
+  divingTower: [/\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet)\b/iu],
+  cafe: [
+    /^(?:café|kafé|cafeteria|caféet|kaféet|kafeterian)(?:\s*(?:&|och)\s*restaurang)?$/iu,
+    /\b(?:finns (?:också |även )?|har )(?:(?:ett|en) )?(?:café|kafé|cafeteria)(?!\p{L})/iu,
+    /(?:caféet|kaféet|kafeterian|i vårt café|i vårt kafé|i vår cafeteria) (?:har öppet|är öppet|serverar|erbjuder|kan du köpa|finns)/iu,
+    /^(?:café|kafé|cafeteria)\s+[^.!?]{1,60}\s+(?:serverar|erbjuder|har öppet)\b/iu,
+    /(?:handla|köpa|serveras)\s+[^.!?]{0,80}(?:i|på)\s+(?:vårt\s+)?(?:kaf[eé]|caf[eé]|cafeteria)\p{L}*/iu,
+  ],
+  accessible: [
+    /\b(?:simhallen|badhuset|anläggningen|lokalerna) är (?:handikappanpassad\p{L}*|tillgänglighetsanpassad\p{L}*|anpassad\p{L}* för (?:dig|personer) med (?:funktions|rörelse)nedsättning\p{L}*)/iu,
+    /(?:tillgänglig(?:hetsanpassad)?|rullstolsanpassad|handikappanpassad)\s+(?:entré\p{L}*|toalett|dusch|omklädningsrum|bassäng)|(?:entré\p{L}*|toalett|dusch|omklädningsrum|bassäng).{0,55}tillgänglig för rullstol/iu,
+    /\b(?:finns|låna|med|har)\s+(?:(?:en|ett|mobil|portabel)\s+){0,3}(?:bassäng(?:lift|lyft)|bad(?:lift|lyft|rullstol\p{L}*)|duschstol\p{L}*|RWC)\b/iu,
+    /(?:bassäng(?:lift|lyft)|bad(?:lift|lyft|rullstol\p{L}*)|duschstol\p{L}*|RWC)\s+(?:finns|kan lånas)|(?:ramp|lift|lyft)\s+[^.!?]{0,80}(?:ner|ned) (?:i|till) (?:vattnet|bassäng\p{L}*)/iu,
+    /(?:ramp|entré|omklädningsrum)\s+[^.!?]{0,55}(?:anpassad för [^.!?]{0,50}rullstol|med plats för [^.!?]{0,25}rullstol)/iu,
+    /(?:\bWC och |\bsamt )RWC\b|\b(?:med|har) (?:en |ett )?(?:rullstolsramp|handikapptoalett|tillgänglighetsanpassat omklädningsrum)\b/iu,
+  ],
+  relaxArea: [/^(?:boka )?relaxavdelning(?:en)?$|\b(?:en|vår|med) relax(?:avdelning|område)\b|\brelaxavdelningen (?:har|är öppen)\b|\b(?:åldersgräns|åldersgränsen) för relaxavdelningen\b/iu],
 };
-const unavailable = /\b(?:ingen|inget|inga|saknar|utan|tillfälligt stängd\p{L}*|permanent stängd\p{L}*|stängd tills vidare|finns inte)\b/iu;
+const relatedPageTitles = {
+  accessible: /^(?:tillgänglighet|för dig (?:som har|med) (?:en )?funktionsnedsättning)|och tillgänglighet$/iu,
+  cafe: /^(?:(?:café|kafé)(?:et)?|cafeterian?|mat (?:&|och) dryck)(?!\p{L})/iu,
+  relaxArea: /^(?:boka )?relax(?:avdelning(?:en)?|område(?:t)?)?(?:$|\s+p[åa]|\s+(?:&|och)\s+spa)/iu,
+};
+const unavailable = /\b(?:ingen|inget|inga|saknar|utan|tillfälligt stäng[td]\p{L}*|permanent stäng[td]\p{L}*|stäng[td] tills vidare|finns inte|är inte tillgänglig|får inte)\b/iu;
+const normalize = text => text.replace(/\s+/gu, " ").trim();
 
 export function visitorAmenities(entries) {
-  const available = entries.filter(entry => typeof entry === "string" && !unavailable.test(entry));
-  return Object.fromEntries(Object.entries(patterns).flatMap(([key, pattern]) =>
-    available.some(entry => pattern.test(entry.trim())) ? [[key, { available: true }]] : []));
+  const available = entries.filter(entry => typeof entry === "string" && !unavailable.test(entry)).map(normalize);
+  return Object.fromEntries(Object.entries(patterns).flatMap(([key, expressions]) =>
+    available.some(entry => expressions.some(pattern => pattern.test(entry))) ? [[key, { available: true }]] : []));
+}
+
+export function visitorInfoLines($) {
+  const region = $("main").length ? $("main") : $("article").first().length ? $("article").first() : $("body");
+  return region.find("p, li, dd, td, h1, h2, h3, h4").toArray().filter(node => !$(node).closest("header, footer, nav").length)
+    .map(node => normalize($(node).text()));
+}
+
+export async function addLinkedVisitorAmenities(section, html, url, previous, fetchOfficial, trySource, officialLinks = []) {
+  const missing = Object.entries(relatedPageTitles).filter(([key]) => !section.amenities[key]);
+  if (!missing.length || !html) return;
+  const $ = load(html);
+  const source = new URL(url);
+  const links = [...officialLinks, ...(section.visit?.links ?? []), ...$(source.hostname === "www.medley.se" ? "a[href]" : "main a[href], article a[href]").toArray().map(node =>
+    ({ title: normalize($(node).text()), url: $(node).attr("href") }))];
+  const checked = new Set();
+  for (const [key, titlePattern] of missing) {
+    if (section.amenities[key]) continue;
+    const link = links.find(entry => {
+      if (!titlePattern.test(entry.title) || typeof entry.url !== "string" || !URL.canParse(entry.url, source)) return false;
+      const target = new URL(entry.url, source);
+      return target.protocol === "https:" && target.hostname === source.hostname && !target.port &&
+        !target.username && !target.password && target.pathname !== source.pathname &&
+        !/redog.relse|deklaration|\.pdf$/iu.test(target.pathname) && !checked.has(target.href) &&
+        (source.hostname !== "www.medley.se" || target.pathname.startsWith("/" + source.pathname.split("/")[1] + "/"));
+    });
+    if (!link) continue;
+    const target = new URL(link.url, source).href;
+    checked.add(target);
+    const evidence = await trySource(target, () => fetchOfficial(target));
+    const confirmed = evidence ? visitorAmenities(visitorInfoLines(load(evidence))) :
+      previous?.visit?.links.some(item => item.url === target) && previous.amenities;
+    const additions = Object.entries(confirmed || {}).filter(([name, value]) => name in patterns && !section.amenities[name] && value.available === true);
+    if (!additions.length) continue;
+    Object.assign(section.amenities, Object.fromEntries(additions));
+    const visit = section.visit ?? { notes: [], links: [] };
+    if (!visit.links.some(item => item.url === target)) section.visit = {
+      ...visit, links: [...visit.links, { title: link.title, url: target }],
+    };
+  }
 }

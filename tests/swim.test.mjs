@@ -8,6 +8,7 @@ import { medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
+import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -28,6 +29,23 @@ const { facilityAmenity, normalizeCatalogueTemperatures } = await import("../src
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
+
+test("visitor amenities require evidence in the venue content or a related official page", async () => {
+  const homepage = `<main><nav><h2>Café</h2></nav><p>Här finns ingen cafeteria.</p>
+    <a href="/webb/tillganglighetsdeklaration/">Tillgänglighetsdeklaration</a>
+    <a href="https://elsewhere.example/cafe/">Café</a></main>`;
+  assert.deepEqual(visitorAmenities(visitorInfoLines(load(homepage))), {});
+
+  const section = { amenities: {} };
+  const url = "https://www.medley.se/centralbadet/tillganglighetsinformation/";
+  await addLinkedVisitorAmenities(section, homepage, "https://www.medley.se/centralbadet/", undefined,
+    async target => {
+      assert.equal(target, url);
+      return "<main><p>Här finns en bassänglift.</p><p>Café Jacky's erbjuder mat och fika.</p></main>";
+    }, (_name, run) => run(), [{ title: "Tillgänglighetsinformation", url }]);
+  assert.deepEqual(section.amenities, { accessible: { available: true }, cafe: { available: true } });
+  assert.equal(section.visit.links[0].url, url);
+});
 
 function openTestVenue(date) {
   const source = stamp(date);
