@@ -58,6 +58,7 @@ const operatorLogos = new Map([
     ["Gullringens simhallsförening", "gullringens-simhall.png", 360, 134],
     ["Alvesta kommun", "alvesta-kommun.svg", 254, 106],
     ["Älmhults kommun", "almhults-kommun.svg", 175, 61],
+    ["Köpings kommun", "kopings-kommun.png", 1453, 541],
     ["Botkyrka kommun", "botkyrka-kommun.svg", 514, 109],
     ["Haninge kommun", "haninge-kommun.svg", 264, 82],
     ["Forshaga kommun", "forshaga-kommun.webp", 212, 72],

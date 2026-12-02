@@ -4968,6 +4968,98 @@ function tableRows($, table) {
   return $(table).find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => lines($, cell).join(" ")));
 }
 
+
+function kopingAdjustedHours(intervals, lead) {
+  return intervals.map(interval => ({ ...interval, end: interval.end - lead }))
+    .filter(interval => interval.end > interval.start);
+}
+
+function parseKopingIndoor($, venue, source, today) {
+  const malma = venue.format === "kopingMalma";
+  const table = $("table").toArray().map(node => tableRows($, node))
+    .find(([header]) => header.some(cell => (malma ? /^Morgon\/kvällssim/iu : /^Innebadet$/iu).test(cell)));
+  const text = lines($, $(".sv-text-portlet"));
+  const admissionRule = text.some(row => /(?:kassan|reception och café) stänger (?:en|1) timme (?:innan|före)/iu.test(row));
+  const poolRule = text.some(row => /bassänger?n?a? (?:och relaxen )?stänger 30 minuter (?:innan|före)/iu.test(row));
+  if (!table || !admissionRule || !poolRule) throw new Error("Missing Köping swimming hours or admission cutoff");
+  const regular = emptyWeek(), entry = emptyWeek(), lap = weekdays.map(() => []);
+  for (const [label, publicTime, dedicatedTime] of table.slice(1)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    const publicIntervals = clockRanges(publicTime ?? "");
+    if (day < 0 || !publicIntervals) continue;
+    const dedicated = (clockRanges(malma ? dedicatedTime ?? "" : publicTime.match(/\(([^)]*endast motionssim[^)]*)\)/iu)?.[1] ?? "") ?? [])[0];
+    const swim = kopingAdjustedHours(publicIntervals, 30);
+    const admission = kopingAdjustedHours(publicIntervals, 60);
+    if (dedicated) {
+      const overlapsPublic = publicIntervals.some(({ start, end }) => dedicated.start >= start && dedicated.start < end);
+      const note = malma && overlapsPublic ? "Motionssim för vuxna" : "Endast motionssim";
+      const lapInterval = { ...dedicated, note, ...(malma && overlapsPublic ? { restricted: true } : {}) };
+      if (overlapsPublic) {
+        lap[day] = kopingAdjustedHours([lapInterval], 30);
+        swim.forEach(window => { window.end = Math.min(window.end, dedicated.start); });
+        if (malma) admission.forEach(window => { window.end = Math.min(window.end, dedicated.start); });
+        if (malma) admission.push(...kopingAdjustedHours([lapInterval], 60));
+      } else {
+        lap[day] = [lapInterval];
+        admission.unshift(lapInterval);
+      }
+    }
+    regular[day] = swim.filter(window => window.end > window.start);
+    entry[day] = admission.filter(window => window.end > window.start);
+  }
+  if (regular.some(value => value === null)) throw new Error("Incomplete Köping swimming week");
+  const hours = [
+    makeGroup({ label: "Allmänt bad", kind: "swim" }, regular, source),
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, entry, source),
+  ];
+  const holidays = malma && text.some(row => /stängt röda dagar/iu.test(row))
+    ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
+  const exceptions = [];
+  const year = Number($("time[datetime]").first().attr("datetime")?.slice(0, 4));
+  const updates = lines($, heading($, "^Avvikande öppettider$").parent());
+  for (const row of updates) {
+    const dates = [...row.matchAll(/\b(\d{1,2}\s+(?:jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)\p{L}*)\b/giu)];
+    if (!year || !dates.length || dates.length > 2 || !/^(?:Badet stängt|(?:\p{L}{2,3}\s+)?\d)/iu.test(row)) continue;
+    const from = dateOf(dates[0][1], today, year);
+    let to = dateOf(dates.at(-1)[1], today, year);
+    if (from && to && to < from) to = dateOf(dates.at(-1)[1], today, year + 1);
+
+    if (!from || !to || to < from || to > addDays(from, 30)) continue;
+    if (/stäng[dt]/iu.test(row)) {
+      exceptions.push({ from, to, intervals: [] });
+      continue;
+    }
+    const published = clockRanges(row);
+    if (!published?.length || from !== to) continue;
+    const morning = /morgonsim/iu.test(row) ? published.filter(interval => interval.end <= 600) : [];
+    const publicSwim = published.filter(interval => !morning.includes(interval));
+    addOverride(exceptions, hours[0], from, kopingAdjustedHours(publicSwim, 30));
+    addOverride(exceptions, hours[1], from, morning.map(interval => ({ ...interval, note: "Endast motionssim" })));
+    addOverride(exceptions, hours[2], from, [...morning, ...kopingAdjustedHours(publicSwim, 60)]);
+  }
+  return { hours, exceptions, holidays };
+}
+
+function parseKopingOutdoor($, _venue, source, today) {
+  const year = Number(heading($, "^Sommarlovsprogram").text().match(/\b20\d{2}\b/u)?.[0]);
+  const start = heading($, "^Utomhusbadet:");
+  const season = normal(start.text()).match(/från (\d{1,2} \p{L}+) till vecka (\d{1,2})/iu);
+  if (!year || !season) throw new Error("Missing Köpings Bad & Sport outdoor season");
+  const from = dateOf(season[1], today, year);
+  const to = addDays(isoWeekStart(year, Number(season[2]) + 1), -1);
+  const week = parseWeek(lines($, start.nextUntil("h4", "ul").first().find("li"))
+    .map(row => row.replace(/\s+till\s+/giu, "–").replace(/:\s*/u, " ")));
+  const result = publishedSummer([{ from, to, week }], year, today, source);
+  const policy = lines($, $(".sv-text-portlet")).find(row => /kassan stänger 1 timme.*bassängerna 30 minuter/iu.test(row));
+  if (!policy) throw new Error("Missing Köpings Bad & Sport summer admission cutoff");
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  return { ...result, hours: [...result.hours, entry], exceptions: result.exceptions.flatMap(override => [
+    { ...override, intervals: kopingAdjustedHours(override.intervals, 30) },
+    { ...override, label: entry.label, kind: entry.kind, intervals: kopingAdjustedHours(override.intervals, 60) },
+  ]) };
+}
+
 function parseHalleforsHours($, venue, source, today) {
   const [publicPool, specialSwim, entry] = venue.groups;
   const publicWeek = emptyWeek();
@@ -12008,6 +12100,9 @@ const parsers = {
   nassjoHours: parseNassjoHours,
   balstaHours: parseBalstaHours,
   tollstorpsHours: parseTollstorpsHours,
+  kopingIndoor: parseKopingIndoor,
+  kopingMalma: parseKopingIndoor,
+  datedKopingOutdoor: parseKopingOutdoor,
   noraHours: parseNoraHours,
   energikallanTables: parseEnergikallan,
   datedBergslagenOutdoor: parseBergslagenOutdoor,

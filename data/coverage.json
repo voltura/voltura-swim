@@ -475,6 +475,22 @@
     ]
   },
   {
+    "municipalityCode": "1983",
+    "status": "in review",
+    "sources": [
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/",
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport.html",
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/infor-ditt-besok-hos-oss/oppettider.html",
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/bassanger-och-vattenrutchkanor.html",
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/utebadet-sommartid.html",
+      "https://koping.se/kultur-fritid--natur/barn-och-ungdomar/sommarlovsprogram-2026.html",
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/vi-erbjuder-dig-aktiviteter/babysim.html",
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet.html",
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/infor-ditt-badbesok/priser-och-oppettider.html",
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/bassang-och-omkladning.html"
+    ]
+  },
+  {
     "municipalityCode": "0765",
     "status": "in review",
     "sources": [
