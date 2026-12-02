@@ -1599,5 +1599,18 @@
       "https://www.svenljunga.se/ovrigt/kontakta-oss/driftstatus/driftkommunikation/pagaende-arbeten/2026-10-15-moga-fritid-simhall-stangd-for-renovering",
       "https://www.svenljunga.se/uppleva--gora/turism-besok-svenljunga/husbil-och-camping"
     ]
+  },
+  {
+    "municipalityCode": "1080",
+    "status": "in review",
+    "sources": [
+      "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/",
+      "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/",
+      "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
+      "https://www.visitkarlskrona.se/sv/rodeby-simhall",
+      "https://www.visitkarlskrona.se/sv/karlskrona-varmbadhus",
+      "https://karlskrona.actorsmartbook.se/Default.aspx",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-karlskrona-kommun/saltosand.html"
+    ]
   }
 ]

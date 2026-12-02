@@ -17593,7 +17593,8 @@
       "email": "badet@karlshamn.se"
     },
     "facilityId": "vaggabadet",
-    "format": "vaggaOutdoor",
+    "format": "summerHalf",
+    "requiredText": "50 meters bassäng som är öppen under sommarhalvåret",
     "environment": "outdoor",
     "url": "https://vaggabadet.karlshamn.se/om-oss/",
     "pools": [
@@ -17714,5 +17715,231 @@
         ]
       }
     ]
+  },
+  {
+    "id": "karlskrona-simhall",
+    "name": "Karlskrona simhall",
+    "operator": "Karlskrona kommun",
+    "municipalityCode": "1080",
+    "facilityId": "karlskrona-simhall",
+    "address": "Norra Kungsgatan 32",
+    "district": "Karlskrona",
+    "location": [
+      56.16585,
+      15.58757
+    ],
+    "contact": {
+      "phone": "0455-30 34 11",
+      "email": "simhall@karlskrona.se"
+    },
+    "format": "datedKarlskronaSwim",
+    "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/",
+    "hoursUrl": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/",
+    "factsUrl": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
+    "hoursOptional": true,
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "lanes": 8,
+        "kind": "lap",
+        "temperature": [
+          26.5,
+          27.5
+        ]
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "teaching",
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "gym"
+    ],
+    "visit": {
+      "notes": [
+        "Enkelbiljetter säljs på plats. Se kommunens schema för datum och simtider."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och sista insläpp",
+          "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/"
+        },
+        {
+          "title": "Förbokning med badkort",
+          "url": "https://karlskrona.actorsmartbook.se/Default.aspx"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
+        "images": [
+          {
+            "url": "/sites/cb_visitkarlskrona/files/styles/slide_large/http/images.citybreak.com/5439940.jpeg.webp?itok=pXB8o5OP",
+            "preview": "/sites/cb_visitkarlskrona/files/styles/cbis_product_large/http/images.citybreak.com/5439940.jpeg.webp?itok=yA7Tc2g9",
+            "caption": "Karlskrona simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "karlskrona-varmbadhus",
+    "name": "Karlskrona varmbadhus",
+    "operator": "Karlskrona kommun",
+    "municipalityCode": "1080",
+    "facilityId": "karlskrona-simhall",
+    "address": "Norra Kungsgatan 32",
+    "district": "Karlskrona",
+    "location": [
+      56.16585,
+      15.58757
+    ],
+    "contact": {
+      "phone": "0455-30 34 11",
+      "email": "simhall@karlskrona.se"
+    },
+    "format": "seasonNotice",
+    "url": "https://www.visitkarlskrona.se/sv/karlskrona-varmbadhus",
+    "requiredText": "Varmbadhuset",
+    "closedPattern": "stängd?\\s+tillsvidare|stängs\\s+tillsvidare",
+    "closureText": "Varmbadhuset är stängt tills vidare för renovering.",
+    "pools": [
+      {
+        "name": "Varmbadhusets bassänger",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.visitkarlskrona.se/sv/karlskrona-varmbadhus",
+        "images": [
+          {
+            "url": "/sites/cb_visitkarlskrona/files/styles/slide_large/http/images.citybreak.com/1438971.jpeg.webp?itok=XCToCjxe",
+            "preview": "/sites/cb_visitkarlskrona/files/styles/cbis_product_large/http/images.citybreak.com/1438971.jpeg.webp?itok=CLUJKZFe",
+            "caption": "Karlskrona varmbadhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rodeby-simhall",
+    "name": "Rödeby simhall",
+    "operator": "Karlskrona kommun",
+    "municipalityCode": "1080",
+    "facilityId": "rodeby-simhall",
+    "address": "Rödebyvägen 42 D",
+    "district": "Rödeby",
+    "location": [
+      56.26495,
+      15.62122
+    ],
+    "contact": {
+      "phone": "0455-30 34 01",
+      "email": "simhall@karlskrona.se"
+    },
+    "format": "datedKarlskronaSwim",
+    "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/",
+    "hoursUrl": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/",
+    "factsUrl": "https://www.visitkarlskrona.se/sv/rodeby-simhall",
+    "hoursOptional": true,
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "kind": "lap",
+        "temperature": [
+          28,
+          29
+        ]
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "gym"
+    ],
+    "visit": {
+      "notes": [
+        "Enkelbiljetter säljs på plats. Se kommunens schema för datum och simtider."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och sista insläpp",
+          "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/"
+        },
+        {
+          "title": "Förbokning med badkort",
+          "url": "https://karlskrona.actorsmartbook.se/Default.aspx"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.visitkarlskrona.se/sv/rodeby-simhall",
+        "images": [
+          {
+            "url": "/sites/cb_visitkarlskrona/files/styles/slide_large/http/images.citybreak.com/1443752.jpeg.webp?itok=ovUlc03k",
+            "preview": "/sites/cb_visitkarlskrona/files/styles/cbis_product_large/http/images.citybreak.com/1443752.jpeg.webp?itok=EbseRg6o",
+            "caption": "Rödeby simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rodeby-utebad",
+    "name": "Rödeby utebad",
+    "operator": "Karlskrona kommun",
+    "municipalityCode": "1080",
+    "facilityId": "rodeby-simhall",
+    "address": "Rödebyvägen 42 D",
+    "district": "Rödeby",
+    "location": [
+      56.26495,
+      15.62122
+    ],
+    "contact": {
+      "phone": "0455-30 34 01",
+      "email": "simhall@karlskrona.se"
+    },
+    "format": "summerHalf",
+    "requiredText": "tempererat utebad under sommaren",
+    "environment": "outdoor",
+    "url": "https://www.visitkarlskrona.se/sv/rodeby-simhall",
+    "pools": [
+      {
+        "name": "Utomhusbassängen",
+        "length": 25,
+        "kind": "lap",
+        "temperature": [
+          26,
+          26
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utebadet är säsongsöppet. Se kommunens aktuella besked från anläggningen."
+      ],
+      "links": [
+        {
+          "title": "Öppettider",
+          "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/"
+        }
+      ]
+    }
   }
 ]
