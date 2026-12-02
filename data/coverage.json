@@ -2258,6 +2258,16 @@
     "note": "Aquarena erbjuder drop-in och Ljusne inomhusbad bokas för privat bad. Det tidigare utomhusbadet i Ljusne är avspärrat och kommunen planerar annan användning av platsen."
   },
   {
+    "municipalityCode": "2061",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.smedjebacken.se/uppleva-och-gora/motion-och-friluftsliv/badplatser.html",
+      "https://www.smedjebacken.se/arbete-och-naringsliv/tillstand-regler-och-tillsyn/provtagning-pa-allmanna-badplatser.html",
+      "https://www.smedjebacken.se/download/18.6876748b1764c6eeaae72305/1608200444002/LIS-plan.pdf#page=38"
+    ],
+    "note": "Åsmansbo är ett friluftsbad vid sjön Bersen. Ingen annan allmänt tillgänglig bassäng har kunnat verifieras."
+  },
+  {
     "municipalityCode": "2161",
     "status": "in review",
     "sources": [
