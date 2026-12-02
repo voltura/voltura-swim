@@ -4886,6 +4886,51 @@ function parseGrodis($, _venue, source, today) {
   return { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)] };
 }
 
+function parseSorseleHours($, _venue, source, today) {
+  const table = $("main table").filter((_, node) => /allmänt bad.*motionssim.*minibad/iu.test(normal($(node).text()))).first();
+  const columns = [
+    { label: "Allmänt bad", kind: "swim" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap" },
+    { label: "Minibad", kind: "swim", poolKind: "teaching" },
+  ];
+  const hours = columns.map(column => makeGroup(column, emptyWeek().fill([]), source));
+  const exceptions = [];
+  const days = new Set();
+  const year = Number(today.slice(0, 4));
+  const end = addDays(today, 120);
+  table.find("tr").each((_, row) => {
+    const cells = $(row).children("th,td");
+    const name = normal(cells.first().text());
+    const day = weekdays.indexOf(name.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) return;
+    if (cells.length !== columns.length + 1 || days.has(day)) throw new Error("Unrecognized Sorsele swimming schedule row");
+    days.add(day);
+    const parity = name.toLowerCase().match(/\b(jämna|udda)\s+veckor\b/u)?.[1];
+    for (const [index, group] of hours.entries()) {
+      const ranges = lines($, cells.eq(index + 1)).flatMap(line => {
+        const intervals = clockRanges(line);
+        if (intervals === null) throw new Error("Unrecognized Sorsele swimming time");
+        return intervals;
+      });
+      if (!parity) {
+        group.week[day] = ranges;
+        continue;
+      }
+      if (!ranges.length) continue;
+      for (const scheduleYear of [year - 1, year, year + 1]) {
+        for (let week = parity === "udda" ? 1 : 2; week <= 53; week += 2) {
+          const weekStart = isoWeekStart(scheduleYear, week);
+          if (weekStart >= isoWeekStart(scheduleYear + 1, 1)) break;
+          const date = addDays(weekStart, day);
+          if (date >= today && date <= end) addOverride(exceptions, group, date, ranges);
+        }
+      }
+    }
+  });
+  if (days.size < 6) throw new Error("Incomplete Sorsele swimming schedule");
+  return { hours, exceptions };
+}
+
 function parseGotlandCalendar($, venue, source, today) {
   const states = new Map($("script").toArray().flatMap(node =>
     [...$(node).text().matchAll(/registerInitialState\('([^']+)',\s*(\{"openHours":.*?)\);/gsu)]
@@ -9383,6 +9428,7 @@ const parsers = {
   ursandSeason: parseUrsandSeason,
   publicPoolTables: parsePublicPoolTables,
   savsjoHours: parseSavsjoHours,
+  sorseleHours: parseSorseleHours,
   gisleHours: parseGisleHours,
   datedHorsjobadet: parseHorsjobadet,
   datedHargePool: parseHargePool,

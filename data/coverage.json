@@ -941,6 +941,16 @@
     ]
   },
   {
+    "municipalityCode": "2422",
+    "status": "in review",
+    "sources": [
+      "https://www.sorsele.se/kultur-och-fritid/simhall/",
+      "https://www.sorsele.se/kultur-och-fritid/simhall/avvikande-oeppettider/",
+      "https://www.sorsele.se/kommun-och-politik/lokaler-oeppettider-och-bokning/simhallen/",
+      "https://sorsele.e-serve.se/facilities/Sorselebadochidrottshall"
+    ]
+  },
+  {
     "municipalityCode": "2480",
     "status": "in review",
     "sources": [

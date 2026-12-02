@@ -13741,6 +13741,59 @@
     ]
   },
   {
+    "id": "sorsele-simhall",
+    "name": "Sorsele simhall",
+    "operator": "Sorsele kommun",
+    "municipalityCode": "2422",
+    "format": "sorseleHours",
+    "url": "https://www.sorsele.se/kultur-och-fritid/simhall/",
+    "address": "Skolgatan 20",
+    "district": "Sorsele",
+    "location": [
+      65.53592,
+      17.518667
+    ],
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "lap",
+        "length": 16.6
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "contact": {
+      "phone": "+4695214238",
+      "email": "simhallen@sorsele.se"
+    },
+    "visit": {
+      "notes": [
+        "Minibad är för barn upp till fyra år tillsammans med en vuxen. Tiderna kan ändras under skollov och helger."
+      ],
+      "links": [
+        {
+          "label": "Avvikande öppettider",
+          "url": "https://www.sorsele.se/kultur-och-fritid/simhall/avvikande-oeppettider/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.sorsele.se/kultur-och-fritid/simhall/",
+        "publisher": "Sorsele kommun",
+        "images": [
+          {
+            "url": "/media/wfnfs2ot/sorsele_kommun_juni23_2160px_cjutsi-692.jpg?width=890&height=450&v=1d9c5ee32579830",
+            "preview": "/media/wfnfs2ot/sorsele_kommun_juni23_2160px_cjutsi-692.jpg?width=480",
+            "caption": "Bad i Sorsele simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "municipalityCode": "2480",
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
