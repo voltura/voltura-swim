@@ -9586,6 +9586,48 @@ function nordpoolenLapNotices(venue, html, today, hours) {
   return { exceptions, notices };
 }
 
+
+function parseFirstCampMolle($, _venue, source, today) {
+  const title = $("strong").filter((_, node) => /^Öppettider 20\d{2}$/iu.test(normal($(node).text()))
+    && /barnpoolen/iu.test($(node).closest("p").parent().text())).first();
+  const year = Number(normal(title.text()).slice(-4));
+  const section = title.closest("p").parent();
+  const dateRange = /(?:^|\s)(\d{1,2})\s+(\p{L}+)\s*[-–]\s*(\d{1,2})\s+(\p{L}+)$/iu;
+  const guestWeeks = lines($, section).map(row => row.match(/^Vecka\s+(\d{1,2})\s*[-–]\s*(\d{1,2}).*endast.*gäster som bor på campingen/iu)).find(Boolean);
+  if (!year || !guestWeeks) throw new Error("Missing First Camp Mölle season or guest-only weeks");
+  const closedFrom = isoWeekStart(year, Number(guestWeeks[1]));
+  const closedTo = addDays(isoWeekStart(year, Number(guestWeeks[2]) + 1), -1);
+  if (closedTo < closedFrom || !closedFrom.startsWith(year + "-") || !closedTo.startsWith(year + "-")) {
+    throw new Error("Invalid guest-only weeks for First Camp Mölle");
+  }
+  const shortDay = { "mån": "måndag", "tis": "tisdag", "ons": "onsdag", "tors": "torsdag", "fre": "fredag", "lör": "lördag", "sön": "söndag" };
+  const blocks = section.children("p").toArray().flatMap(node => {
+    const [label, ...rows] = lines($, node);
+    const dates = label?.match(dateRange);
+    if (!dates || !rows.length) return [];
+    const from = dateOf(dates[1] + " " + dates[2], today, year);
+    const to = dateOf(dates[3] + " " + dates[4], today, year);
+    const daily = rows.find(row => /^(?:varje dag|alla dagar)\b/iu.test(row));
+    let week;
+    if (daily) {
+      week = weekdays.map(() => clockRanges(fullClock(daily)));
+    } else {
+      week = parseWeek(rows.map(row => {
+        const divider = row.indexOf(":");
+        if (divider < 0) return row;
+        const days = row.slice(0, divider);
+        const times = row.slice(divider + 1);
+        const longDays = days.replace(/\b(mån|tis|ons|tors|fre|lör|sön)\b/giu, day => shortDay[day.toLowerCase()]);
+        return longDays + " " + fullClock(normal(times ?? "").replace(/^kl\.?\s*/iu, ""));
+      }));
+    }
+    return [{ from, to, week }];
+  });
+  const result = publishedSummer(blocks, year, today, source);
+  return { ...result, exceptions: (result.exceptions ?? []).map(window => window.from >= closedFrom && window.to <= closedTo
+    ? { ...window, intervals: [] } : window) };
+}
+
 function parseFirstCampSummer($, _venue, source, today) {
   const title = $("strong").filter((_, node) => /^Öppettider 20\d{2}$/iu.test(normal($(node).text()))
     && /pool/iu.test($(node).closest("p").parent().text())).last();
@@ -14018,6 +14060,7 @@ const parsers = {
   datedSummerSentence: parseSummerSentence,
   datedFirstCampSummer: parseFirstCampSummer,
   ugglebadetIndoor: parseUgglebadetIndoor,
+  datedFirstCampMolle: parseFirstCampMolle,
   datedFirstCampPoolCard: parseFirstCampPoolCard,
   datedFirstCampDailyPool: parseFirstCampDailyPool,
   orkelljungaPool: parseOrkelljungaPool,

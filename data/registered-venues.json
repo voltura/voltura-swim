@@ -12609,6 +12609,64 @@
     }]
   },
   {
+    "id": "first-camp-molle-utebad",
+    "name": "First Camp Mölle utebad",
+    "operator": "First Camp",
+    "municipalityCode": "1284",
+    "format": "datedFirstCampMolle",
+    "environment": "outdoor",
+    "url": "https://firstcamp.se/destinationer/molle-hoganas/aktiviteter",
+    "factsUrl": "https://firstcamp.se/destinationer/molle-hoganas",
+    "directory": "https://firstcamp.se/aktiviteter/pool",
+    "address": "Kullabergsvägen 286",
+    "district": "Mölle",
+    "location": [
+      56.2704679,
+      12.5303906
+    ],
+    "contact": {
+      "phone": "042-34 73 84",
+      "email": "molle@firstcamp.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://firstcamp.se/destinationer/molle-hoganas/aktiviteter",
+        "images": [
+          {
+            "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/06/Molle-Hoganas-2026-2-1024x683.jpg",
+            "preview": "/_next/image?url=https%3A%2F%2Ffirstcamp.fra1.digitaloceanspaces.com%2Fcms-public%2F2022%2F06%2FMolle-Hoganas-2026-2-1024x683.jpg&w=384&q=75",
+            "caption": "Utomhusbadet på First Camp Mölle"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Under vissa högsommarveckor är poolområdet reserverat för boende gäster. Kolla aktuella datum och villkor inför dagbesöket."
+      ],
+      "links": [
+        {
+          "title": "Badets öppettider",
+          "url": "https://firstcamp.se/destinationer/molle-hoganas/aktiviteter"
+        },
+        {
+          "title": "Dagbesök på First Camp",
+          "url": "https://firstcamp.se/bra-att-veta/faq"
+        }
+      ]
+    }
+  },
+  {
     "id": "solvikens-barnbassang",
     "name": "Solvikens barnbassäng",
     "operator": "Mölle By- och Kulturförening",
