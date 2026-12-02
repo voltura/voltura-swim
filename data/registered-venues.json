@@ -3880,6 +3880,48 @@
     ]
   },
   {
+    "id": "sjoparksbadet",
+    "name": "Sjöparksbadet",
+    "municipalityCode": "2523",
+    "operator": "Gällivare kommun",
+    "format": "gallivareSwim",
+    "url": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+    "factsSelector": "main",
+    "address": "Hellebergsvägen 2",
+    "district": "Gällivare",
+    "location": [67.136523, 20.666792],
+    "contact": { "phone": "0970-81 86 71" },
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" }
+    ],
+    "amenities": ["sauna"],
+    "schedule": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus/veckoscheman-sjoparksbadet",
+    "visit": {
+      "notes": ["En vuxen får ta med högst tre barn under tio år. Se veckoschemat för bokningar i stora bassängen."],
+      "links": [
+        { "title": "Badentré", "url": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus/badpriser-sjoparksbadet" },
+        { "title": "Besöksinformation", "url": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus/innan-du-besoker-sjoparksbadet" }
+      ]
+    },
+    "photoSources": [{ "selector": "img[src*='Kontaktkort_simhall']" }]
+  },
+  {
+    "id": "hakkas-simhall",
+    "name": "Hakkas simhall",
+    "municipalityCode": "2523",
+    "operator": "Gällivare kommun",
+    "format": "gallivareSwim",
+    "url": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+    "factsUrl": "https://gallivare.se/turismen/languages/visit-gallivare-english/companies---list/2024-01-17-hakkas-simhall",
+    "factsSelector": "main",
+    "address": "980 41 Hakkas",
+    "district": "Hakkas",
+    "location": [66.915256, 21.574199],
+    "contact": { "phone": "0970-818 477" },
+    "amenities": ["sauna"]
+  },
+  {
     "id": "midnattssolsbadet",
     "name": "Midnattssolsbadet",
     "municipalityCode": "2584",

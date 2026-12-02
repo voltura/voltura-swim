@@ -804,6 +804,36 @@ function parseSjuntorp($, _venue, source) {
   return { hours: [swim, entry] };
 }
 
+function parseGallivareSwim($, venue, source, today) {
+  const normalizeTimes = text => text.replace(/(\d),(\d{2})/gu, "$1:$2");
+  if (venue.id === "hakkas-simhall") {
+    const block = $("#h-Hakkassimhall").closest(".sv-text-portlet").nextAll(".sv-text-portlet");
+    const rows = lines($, block.find("p,li"));
+    const closed = rows.find(row => /^stängt tills\s*vidare/iu.test(row));
+    if (closed) return { closure: { text: closed, url: source.url } };
+    const week = parseWeek(rows.map(normalizeTimes));
+    return { hours: [makeGroup({ label: "Bad", kind: "swim" }, week, source)] };
+  }
+  const rows = lines($, $("#h-Oppettider").next("p")).map(normalizeTimes);
+  const week = parseWeek(rows);
+  const hours = makeGroup({ label: "Bad", kind: "swim" }, week, source);
+  const exceptions = [];
+  for (const row of lines($, $("#h-OBS")).map(normalizeTimes)) {
+    const weekday = row.match(new RegExp("\\b(" + weekdays.join("|") + ")\\b", "iu"));
+    const date = dateOf(row, today);
+    if (!weekday || !date || date < today || date > addDays(today, 30) || !/\bstängt\b/iu.test(row)) continue;
+    const index = (new Date(date).getUTCDay() + 6) % 7;
+    if (weekdays[index] !== weekday[1].toLowerCase() || !week[index]) continue;
+    const changes = clockRanges(row);
+    const windows = (changes ?? []).reduce((intervals, closure) => intervals.flatMap(interval => [
+      { ...interval, end: Math.min(interval.end, closure.start) },
+      { ...interval, start: Math.max(interval.start, closure.end) },
+    ].filter(interval => interval.start < interval.end)), week[index]);
+    addOverride(exceptions, hours, date, changes?.length ? windows : []);
+  }
+  return { hours: [hours], exceptions };
+}
+
 function parseKirunaSwim($, venue, source, today) {
   const main = $("main");
   const advertisedWeek = emptyWeek().map(() => []);
@@ -5144,6 +5174,7 @@ function parseRonnebyTable($, venue, source) {
 
 const parsers = {
   acticTabs: (page, venue, source, today) => parseActic(page, venue, source, today),
+  gallivareSwim: parseGallivareSwim,
   acticCarousel: (page, venue, source, today) => parseActic(page, venue, source, today),
   zoeziPoolHours: parseZoeziPoolHours,
   billesholmWeek: parseBillesholmWeek,
