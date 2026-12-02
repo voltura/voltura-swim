@@ -12046,6 +12046,18 @@ function parseKostaCamping($, _venue, source, today) {
   return publishedSummer([{ from, to, week: Array(7).fill(intervals) }], year, today, source);
 }
 
+
+function parseGylleneHornetHours($, _venue, source) {
+  const section = heading($, "^Öppettider för pool och relax$");
+  const daily = lines($, section.nextUntil("h2,h3", "p")).find(row => /^Alla dagar:/iu.test(row));
+  const intervals = daily && clockRanges(daily);
+  if (!intervals?.length || !heading($, "^Entré till pool och relax för dagsgäster$").length) {
+    throw new Error("Missing published public swimming hours for Gyllene Hornet");
+  }
+  return { hours: [makeGroup({ label: "Inomhuspoolen", kind: "swim", poolKind: "lap", poolLength: 20 },
+    weekdays.map(() => intervals), source)] };
+}
+
 function parseKostaLodge($, _venue, source, today) {
   const pool = $("p").filter((_, node) => /^Öppettider för pool(?:område|,|$)/iu.test(normal($(node).text()))).first();
   if (!pool.length) throw new Error("Missing Kosta Lodge pool hours section");
@@ -13925,6 +13937,7 @@ const parsers = {
   datedTierp: parseTierpHours,
   datedRorholmsbadet: parseRorholmsbadet,
   datedKostaCamping: parseKostaCamping,
+  gylleneHornetWeek: parseGylleneHornetHours,
   datedKostaLodge: parseKostaLodge,
   summer: parseSeason,
   seasonNotice: parseSeason,

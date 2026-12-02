@@ -11644,6 +11644,105 @@
     }
   },
   {
+    "id": "gyllene-hornet-pool",
+    "name": "Gyllene Hornets pool",
+    "municipalityCode": "2029",
+    "operator": "Gyllene Hornet",
+    "format": "gylleneHornetWeek",
+    "url": "https://www.gyllenehornet.se/sv/spa",
+    "address": "Tällbergsvägen 28",
+    "district": "Tällberg",
+    "location": [
+      60.825084,
+      15.000973
+    ],
+    "contact": {
+      "phone": "0247-512 00",
+      "email": "info@gyllenehornet.se"
+    },
+    "pools": [
+      {
+        "name": "Inomhuspoolen",
+        "kind": "lap",
+        "length": 20
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.gyllenehornet.se/sv/spa",
+        "images": [
+          {
+            "url": "/sites/cb_gyllenehornet/files/styles/w1280/public/210608_Gyllene_Hornet_229.jpg.webp?itok=250oW_hv",
+            "preview": "/sites/cb_gyllenehornet/files/styles/w767/public/210608_Gyllene_Hornet_229.jpg.webp?itok=-vGxKWBC",
+            "caption": "Inomhuspoolen på Gyllene Hornet"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Badentré för dagsgäster",
+          "url": "https://www.gyllenehornet.se/sv/spa"
+        }
+      ]
+    }
+  },
+  {
+    "id": "siljansnas-hotell-pool",
+    "name": "Siljansnäs Hotells pool",
+    "municipalityCode": "2029",
+    "operator": "Siljansnäs Hotell",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://siljansnashotell.se/om-oss/",
+    "address": "Buffils Annas väg 18",
+    "district": "Siljansnäs",
+    "location": [
+      60.78574,
+      14.86261
+    ],
+    "contact": {
+      "phone": "0247-233 00",
+      "email": "info@siljansnashotell.se"
+    },
+    "requiredText": "Dagspass pool / gym",
+    "closedPattern": "Poolen är nu stängd för säsongen",
+    "pools": [
+      {
+        "name": "Utomhuspoolen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.visitdalarna.se/boende/anlaggning/siljansnas-hotell",
+        "publisher": "Visit Dalarna",
+        "images": [
+          {
+            "url": "https://images.citybreak.com/image.aspx?ImageId=14576155&fitaspect=1&width=750&height=460",
+            "preview": "https://images.citybreak.com/image.aspx?ImageId=14576155&fitaspect=1&width=360&height=221",
+            "caption": "Utomhuspoolen på Siljansnäs Hotell"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Dagspass för bad",
+          "url": "https://siljansnashotell.se/om-oss/"
+        }
+      ],
+      "notes": [
+        "Dagspass för pool och gym säljs även till besökare som inte bor på hotellet."
+      ]
+    }
+  },
+  {
     "id": "maserhallen",
     "name": "Maserhallen och Aqua Nova",
     "municipalityCode": "2081",
