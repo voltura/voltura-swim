@@ -6259,6 +6259,33 @@ function parseClub($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)], holidays };
 }
 
+function parseHagfors($, _venue, source) {
+  const title = heading($, "^Öppettider$");
+  const rows = lines($, title.nextUntil("h2", "p"));
+  const cutoff = rows.find(row => /uppstigning ur bassängen/iu.test(row))?.match(/(\d+) minuter innan/iu)?.[1];
+  if (!cutoff) throw new Error("Missing Hagfors swimming cutoff");
+  const week = emptyWeek();
+  for (const row of rows) {
+    const weekday = row.match(weekdayStart)?.[0].toLowerCase();
+    if (!weekday) continue;
+    const day = weekdays.indexOf(weekday);
+    const windows = clockRanges(row);
+    if (windows === null) continue;
+    const relax = row.match(/\((Relaxkväll[^)]*)\)/iu)?.[1];
+    const adult = relax && clockRanges(relax)?.[0];
+    week[day] = windows.flatMap(({ start, end }) => {
+      const finish = end - Number(cutoff);
+      if (finish <= start) return [];
+      if (!adult) return [{ start, end: finish }];
+      if (adult.start < start || adult.end !== end || adult.start >= finish) throw new Error("Invalid Hagfors relax schedule");
+      return [...(adult.start > start ? [{ start, end: adult.start }] : []),
+        { start: adult.start, end: finish, restricted: true, note: "Relaxkväll från 18 år" }];
+    });
+  }
+  if (week.some(value => value === null)) throw new Error("Incomplete Hagfors opening hours");
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
+}
+
 function parseArvika($, _venue, source, today) {
   const rows = lines($, $("main"));
   const schedule = rows.filter(row => weekdayStart.test(row) && /:\s*kl\.?\s*\d/iu.test(row));
@@ -11195,6 +11222,7 @@ const parsers = {
   arjangWeek: parseArjang,
   grumsWeek: parseGrums,
   forsnasbadetWeek: parseForsnasbadet,
+  hagforsWeek: parseHagfors,
   datedHoljebadet: parseHoljebadet,
   datedVictoriabadet: parseVictoriabadet,
   datedHalleviksbadet: parseHalleviksbadet,

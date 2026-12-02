@@ -1,4 +1,8 @@
 {
+  "hagfors-badhus": {
+    "url": "https://www.visitvarmland.com/hagfors/aktiviteter/hagforsbadet/",
+    "evidence": "crawlkurs, babysim"
+  },
   "spangbergshallen-bad": {
     "url": "https://www.filipstad.se/simhall",
     "evidence": "Babysimskola 3 månader"

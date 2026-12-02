@@ -5861,6 +5861,38 @@
     ]
   },
   {
+    "id": "hagfors-badhus",
+    "name": "Hagfors badhus",
+    "municipalityCode": "1783",
+    "operator": "Gräsbergs fastigheter",
+    "format": "hagforsWeek",
+    "url": "https://www.hagfors.se/uppleva-och-gora/bad-simhall-och-strand/hagfors-badhus---oppettider-och-priser",
+    "directory": "https://www.hagfors.se/uppleva-och-gora/bad-simhall-och-strand",
+    "address": "Älvstrandsvägen 2",
+    "district": "Hagfors",
+    "location": [60.03699, 13.70044],
+    "contact": { "email": "hagforsbadhus@gmail.com" },
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25 },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Plaskbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "photoSources": [{
+      "url": "https://www.visitvarmland.com/hagfors/aktiviteter/hagforsbadet/",
+      "publisher": "Visit Värmland",
+      "images": [{
+        "url": "https://img.turid.visitvarmland.com/1fd0265a-b5d5-4c6e-810c-28cd35517e35/-q2q3209.jpg?q=80&fit=crop&w=1200&h=627&v=1",
+        "preview": "https://img.turid.visitvarmland.com/1fd0265a-b5d5-4c6e-810c-28cd35517e35/-q2q3209.jpg?q=80&fit=crop&w=600&h=314&v=1",
+        "caption": "Bassängområdet på Hagfors badhus"
+      }]
+    }],
+    "visit": {
+      "notes": ["Badhuset är stängt under sommarlovet. Kontrollera säsongsdatum med badhuset."],
+      "links": [{ "title": "Badentré", "url": "https://www.hagfors.se/uppleva-och-gora/bad-simhall-och-strand/hagfors-badhus---oppettider-och-priser" }]
+    }
+  },
+  {
     "id": "hagadal-simhall",
     "name": "Hagadal sim- och sporthall",
     "operator": "Hultsfreds kommun",

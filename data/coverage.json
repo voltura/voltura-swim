@@ -2011,5 +2011,16 @@
       "https://www.vannasfastigheter.se/artikel/vannasbadet",
       "https://www.vannascamping.se/camping/"
     ]
+  },
+  {
+    "municipalityCode": "1783",
+    "status": "in review",
+    "sources": [
+      "https://www.hagfors.se/uppleva-och-gora/bad-simhall-och-strand",
+      "https://www.hagfors.se/uppleva-och-gora/bad-simhall-och-strand/hagfors-badhus---oppettider-och-priser",
+      "https://www.hagfors.se/uppleva-och-gora/bad-simhall-och-strand/badplatser-och-vattenkvalitet",
+      "https://www.hagfors.se/download/18.5195c32617990a6c2fc84416/1622632913933/Protokoll%20KLU%202021-06-01.pdf#page=24",
+      "https://www.visitvarmland.com/hagfors/aktiviteter/hagforsbadet/"
+    ]
   }
 ]
