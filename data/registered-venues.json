@@ -13364,6 +13364,10 @@
     "url": "https://tillberga.se/verksamhet/tillbergabadet/",
     "directory": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
     "address": "Norra Klintvägen 15",
+    "location": [
+      59.681749,
+      16.623519
+    ],
     "district": "Tillberga",
     "amenities": ["sauna", "classes"],
     "groups": [
@@ -19556,6 +19560,10 @@
     "factsUrl": "https://umesim.web.sportadmin.se/sida/?ID=592051",
     "requiredText": "aktuella öppettider",
     "address": "Trattgränd 1E",
+    "location": [
+      63.856988,
+      20.312737
+    ],
     "district": "Ersboda",
     "pools": [
       {
