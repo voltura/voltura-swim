@@ -340,6 +340,7 @@ const operatorLogos = new Map([
   ["Herrljunga kommun", { src: `${base}operators/herrljunga-kommun.svg`, kind: "local operator-logo-local-dark", width: 535, height: 170 }],
   ["Åstorps kommun", { src: `${base}operators/astorps-kommun.svg`, kind: "local operator-logo-local-dark", width: 107, height: 155 }],
   ["Got Event", { src: `${base}operators/got-event.png`, kind: "local operator-logo-local-dark", width: 412, height: 64 }],
+  ["Kockum Fritid", { src: `${base}operators/kockum-fritid.png`, kind: "local", width: 409, height: 45 }],
   ["Malmö stad", { src: `${base}operators/malmo-stad.png`, kind: "local operator-logo-local-dark", width: 178, height: 27 }],
   ["Jönköpings kommun", { src: `${base}operators/jonkopings-kommun.png`, kind: "local operator-logo-local-dark", width: 197, height: 52 }],
   ["Kristinedals Träningscenter", { src: `${base}operators/kristinedals-traningscenter.svg`, kind: "local operator-logo-local-dark", width: 209, height: 44 }],

@@ -9292,6 +9292,78 @@
   },
   {
     "municipalityCode": "1280",
+    "operator": "Kockum Fritid",
+    "directory": "https://malmo.se/Malmonyckeln/Simning-och-ishall.html",
+    "id": "kockum-fritid-simhall",
+    "name": "Kockum Fritid simhall",
+    "format": "datedKockumSwim",
+    "url": "https://kockumfritid.se/aktiviteter/simhall/",
+    "hoursUrl": "https://kockumfritid.se/aktiviteter/simhall/simhallens-oppettider/",
+    "address": "Västra Varvsgatan 8",
+    "district": "Malmö",
+    "location": [
+      55.60825,
+      12.97748
+    ],
+    "contact": {
+      "phone": "040-30 40 80",
+      "email": "info@kockumfritid.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6
+      },
+      {
+        "name": "Lekbassäng",
+        "kind": "family"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "kids"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes",
+      "gym"
+    ],
+    "visit": {
+      "notes": [
+        "Söndag före kl. 11 är stora bassängen endast öppen för motionssim.",
+        "Simskola och vattengympa kan begränsa antalet banor."
+      ],
+      "links": [
+        {
+          "label": "Prislista",
+          "url": "https://kockumfritid.se/information/prislista/"
+        },
+        {
+          "label": "Avvikande öppettider",
+          "url": "https://kockumfritid.se/information/infor-ditt-besok/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://kockumfritid.se/aktiviteter/simhall/",
+        "images": [
+          {
+            "url": "https://kockumfritid.se/wp-content/uploads/2023/08/0O1A8732-scaled.jpg",
+            "caption": "Simhallen på Kockum Fritid"
+          },
+          {
+            "url": "https://kockumfritid.se/wp-content/uploads/2023/02/simhall6.jpg",
+            "caption": "Kockum Fritids simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1280",
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "lindangsbadet",

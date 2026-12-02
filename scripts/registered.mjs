@@ -4488,6 +4488,41 @@ function parseHolidayClubAre($, _venue, source) {
   return { hours };
 }
 
+function parseKockumSwim($, _venue, source, today) {
+  const openingHeading = heading($, "^Öppettider kommande sju dagar$");
+  const aquaHeading = heading($, "^Tider vattengympa$");
+  const schedule = title => tableRows($, title.closest(".rc__main").find("table").first())
+    .map(([label, range = ""]) => ({ day: weekdays.indexOf(label.toLowerCase()), range }));
+  const opening = schedule(openingHeading);
+  const aqua = schedule(aquaHeading);
+  const firstDay = opening[0]?.day;
+  const todayDay = (new Date(today).getUTCDay() + 6) % 7;
+  if (firstDay !== todayDay || opening.length !== 7 || opening.some(({ day }, index) => day !== (firstDay + index) % 7)) {
+    throw new Error("Missing current seven-day Kockum Fritid swimming schedule");
+  }
+  if (aqua.length !== 7 || aqua.some(({ day }, index) => day !== opening[index].day)) {
+    throw new Error("Missing current Kockum Fritid water aerobics schedule");
+  }
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const swim = makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
+  const exceptions = [];
+  for (const [index, { range }] of opening.entries()) {
+    const date = addDays(today, index);
+    const windows = /^[-–—]$/u.test(range) ? [] : clockRanges(range);
+    if (!windows) throw new Error("Invalid Kockum Fritid swimming hours for " + date);
+    const fullPool = [...aqua[index].range.matchAll(/([0-9:.]+\s*[-–—]\s*[0-9:.]+)\s*\*/gu)]
+      .flatMap(([, match]) => clockRanges(match) ?? []);
+    const available = lead => fullPool.reduce((intervals, reserved) => intervals.flatMap(interval => [
+      { start: interval.start, end: Math.min(interval.end, reserved.start - lead) },
+      { start: Math.max(interval.start, reserved.end), end: interval.end },
+    ].filter(({ start, end }) => start < end)),
+    windows.map(({ start, end }) => ({ start, end: end - lead })).filter(({ start, end }) => start < end));
+    addOverride(exceptions, entry, date, available(30));
+    addOverride(exceptions, swim, date, available(0));
+  }
+  return { hours: [entry, swim], exceptions };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -14015,6 +14050,7 @@ const parsers = {
   datedAlvsbynWeeks: parseAlvsbynWeeks,
   overkalixWeek: parseOverkalixIndoor,
   overkalixSummer: parseOverkalixSummer,
+  datedKockumSwim: parseKockumSwim,
   malmoHours: parseMalmoHours,
   datedVattufjall: parseVattufjall,
   areMunicipalHours: parseAreMunicipal,
