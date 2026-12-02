@@ -9533,6 +9533,53 @@
   },
   {
     "municipalityCode": "1280",
+    "operator": "Aquasund",
+    "directory": "https://aquasund.se/",
+    "id": "aquasund-malmo",
+    "name": "Aquasund Malmö",
+    "format": "aquasundOpenSwim",
+    "url": "https://aquasund.se/malmo/",
+    "hoursUrl": "https://aquasund.se/aktiviteter/oppet-bad/",
+    "address": "Hantverkaregatan 5",
+    "district": "Malmö",
+    "location": [
+      55.598637,
+      13.010955
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Öppet bad på fredagar med drop-in i mån av plats."
+      ],
+      "links": [
+        {
+          "label": "Öppet bad och priser",
+          "url": "https://aquasund.se/aktiviteter/oppet-bad/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://aquasund.se/malmo/",
+        "images": [
+          {
+            "url": "https://aquasund.se/wp-content/uploads/2026/07/mpool2-aspect-ratio-2160-1200.png",
+            "caption": "Varmvattenbassängen på Aquasund Malmö"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1280",
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "lindangsbadet",

@@ -17,6 +17,7 @@
     "url": "https://www.svenskalag.se/soderhamnsbabysim",
     "evidence": "kursstarter i Ljusne[\\s\\S]*Anmälan Babysim"
   },
+  "aquasund-malmo": { "url": "https://aquasund.se/malmo/", "evidence": "erbjuder allt från babysim" },
   "leksandshallen": {
     "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simskola",
     "evidence": "Babysim är för barn yngre än 2 år"

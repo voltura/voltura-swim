@@ -4523,6 +4523,15 @@ function parseKockumSwim($, _venue, source, today) {
   return { hours: [entry, swim], exceptions };
 }
 
+function parseAquasundOpenSwim($, _venue, source) {
+  const rows = lines($, $("p")).filter(row => /Öppet för alla som vill/iu.test(row));
+  const week = weekdays.map(day => rows
+    .filter(row => row.toLowerCase().startsWith("alla " + day + "ar "))
+    .flatMap(row => clockRanges(row) ?? []));
+  if (!week.some(day => day.length)) throw new Error("Missing Aquasund public swim hours");
+  return { hours: [makeGroup({ label: "Öppet bad", kind: "swim", poolKind: "teaching" }, week, source)] };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -14087,6 +14096,7 @@ const parsers = {
   overkalixWeek: parseOverkalixIndoor,
   overkalixSummer: parseOverkalixSummer,
   datedKockumSwim: parseKockumSwim,
+  aquasundOpenSwim: parseAquasundOpenSwim,
   malmoHours: parseMalmoHours,
   datedVattufjall: parseVattufjall,
   areMunicipalHours: parseAreMunicipal,
