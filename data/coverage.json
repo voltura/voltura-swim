@@ -838,5 +838,14 @@
       "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/oppettider-och-priser-badhuset",
       "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/oppettider-och-priser-ekuddens-utebassanger"
     ]
+  },
+  {
+    "municipalityCode": "1441",
+    "status": "in review",
+    "sources": [
+      "https://lerum.se/kultur-och-fritid/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar",
+      "https://lerum.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/pagaende-projekt/renovering-av-badet-i-vattenpalatset",
+      "https://www.actic.se/hitta-gym/gym-och-trana-i-lerum/gym-i-lerum-vattenpalatset/"
+    ]
   }
 ]

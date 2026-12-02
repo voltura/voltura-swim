@@ -4675,6 +4675,38 @@
     }]
   },
   {
+    "id": "vattenpalatset-lerum",
+    "name": "Vattenpalatset Lerum",
+    "municipalityCode": "1441",
+    "operator": "Actic",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/gym-och-trana-i-lerum/gym-i-lerum-vattenpalatset/",
+    "directory": "https://lerum.se/kultur-och-fritid/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar",
+    "address": "Häradsvägen 3",
+    "district": "Lerum",
+    "location": [57.77274, 12.26933],
+    "closedPattern": "badet är (?:nu )?stängt för en längre(?: tids)? renovering",
+    "closureText": "Stängt för renovering",
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
+      { "name": "Äventyrsbad", "kind": "leisure" }
+    ],
+    "visit": {
+      "links": [
+        { "title": "Projektinformation från Lerums kommun", "url": "https://lerum.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/pagaende-projekt/renovering-av-badet-i-vattenpalatset" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.moelven.com/se/inspiration-och-koncept/limtra-massivtra-lvl/vattenpalatset-lerum/",
+      "publisher": "Moelven",
+      "images": [{
+        "url": "https://www.moelven.com/globalassets/moelven-toreboda/referenser/sh_moelven_vattenpalatset_lerum3610.jpg",
+        "caption": "Vattenpalatset före renoveringen"
+      }]
+    }]
+  },
+  {
     "id": "vattenpalatset-vanersborg",
     "name": "Vattenpalatset",
     "municipalityCode": "1487",

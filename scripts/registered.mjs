@@ -70,6 +70,9 @@ function addOverride(exceptions, group, date, intervals) {
 }
 
 function parseActic($, venue, source, today) {
+  if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(normal($("main").text()))) {
+    return { closure: { text: venue.closureText, url: source.url } };
+  }
   const tabs = venue.format === "acticTabs";
   const lists = $(tabs ? "#oppettider .page-component-center-open-hours-item" : ".list-opening-hours").toArray();
   const entry = [];
