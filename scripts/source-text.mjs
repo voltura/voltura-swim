@@ -30,7 +30,7 @@ export function sourceTexts(catalogue) {
         schedule.windows?.forEach(window => window.activities.forEach(addOperational));
       }
       for (const link of [...section.booking, ...(section.visit?.links ?? [])]) add(link.title);
-      section.visit?.notes.forEach(addOperational);
+      section.visit?.notes?.forEach(addOperational);
       section.photos?.forEach(photo => add(photo.caption));
     }
   }

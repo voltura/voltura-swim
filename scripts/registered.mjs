@@ -5260,7 +5260,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     schedules: venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [],
     booking: [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
-    ...(visit && { visit }),
+    ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
   if (venue.exceptionsUrl && venue.format !== "datedArenaSkovde" && !specialHours && previousStatus) {
     section.exceptions = previousSection.exceptions;
