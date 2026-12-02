@@ -195,6 +195,7 @@ const operatorLogos = new Map([
     ["Mölle By- och Kulturförening", "molle-by-och-kulturforening.svg", 244, 49, "#14243e"],
     ["Enköpings kommun", "enkopings-kommun.svg", 371, 152],
     ["Luleå kommun", "lulea-kommun.svg", 400, 276],
+    ["Ludvika kommun", "ludvika-kommun.svg", 102.38, 33.93],
     ["Osby kommun", "osby-kommun.png", 545, 215],
     ["Älvsbyns kommun", "alvsbyns-kommun.png", 233, 81],
     ["Kiruna kommun", "kiruna-kommun.png", 472, 385],

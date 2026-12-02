@@ -5866,7 +5866,8 @@ function parseWeeklyTables($, venue, source, today) {
     for (const [label, ...cells] of tableRows($, table).slice(1)) {
       const day = weekdays.indexOf(label.toLowerCase());
       if (day < 0 || !spec.columns.every(column => column <= cells.length)) continue;
-      const windows = spec.columns.map(column => weeklyCell(cells[column - 1]));
+      const windows = spec.columns.map(column => weeklyCell(spec.stripFootnotes
+        ? cells[column - 1].replace(/\*/gu, "") : cells[column - 1]));
       if (windows.every(value => value !== null)) week[day] = windows.flat();
     }
     return makeGroup(spec, week, source);

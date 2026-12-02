@@ -11019,6 +11019,58 @@
     ]
   },
   {
+    "id": "ludvikabadet",
+    "name": "Ludvikabadet",
+    "operator": "Ludvika kommun",
+    "municipalityCode": "2085",
+    "format": "weeklyTables",
+    "url": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/vi-finns-i-sporthallen/simhall-och-familjebad",
+    "hoursUrl": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/sporthallen-och-badets-oppettider-och-priser",
+    "directory": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika",
+    "address": "Tingshusgatan 18",
+    "district": "Ludvika",
+    "location": [60.1510534, 15.1923703],
+    "contact": { "phone": "0240-862 83", "email": "kultur.samhallsutveckling@ludvika.se" },
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 6 },
+      { "name": "Mellanbassängen", "kind": "teaching" },
+      { "name": "Barnpoolen", "kind": "leisure" },
+      { "name": "Familjebadets badlagun", "kind": "leisure" }
+    ],
+    "groups": [
+      { "label": "Stora bassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25, "table": "^Stora bassängen$", "columns": [1], "stripFootnotes": true },
+      { "label": "Mellanbassängen", "kind": "swim", "poolKind": "teaching", "table": "^Stora bassängen$", "columns": [2] },
+      { "label": "Familjebadet", "kind": "swim", "poolKind": "leisure", "table": "^Stora bassängen$", "columns": [3] },
+      { "label": "Receptionen", "kind": "entry", "table": "^Stora bassängen$", "columns": [5] }
+    ],
+    "visit": {
+      "notes": [
+        "På lördagar, söndagar och helgdagar släpps högst 100 besökare in per badpass. Ingen tidsbokning.",
+        "Under skolterminerna har motionssimmare två banor på vardagar kl. 08.30–13.45. På torsdagskvällen är sista timmen avsedd för lugnt bröstsim eller ryggsim."
+      ],
+      "links": [
+        { "title": "Badpass, entré och priser", "url": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/sporthallen-och-badets-oppettider-och-priser" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.visitdalarna.se/gora/aktiviteter/simhallen-sporthallen-ludvika",
+      "publisher": "Visit Dalarna",
+      "images": [{
+        "url": "https://www.visitdalarna.se/sites/cb_dalarna/files/styles/slide_large/http/images.citybreak.com/6658090.jpeg.webp",
+        "preview": "https://www.visitdalarna.se/sites/cb_dalarna/files/styles/cbis_product_large/http/images.citybreak.com/6658090.jpeg.webp",
+        "caption": "Ludvikabadet i Sporthallen"
+      }]
+    }, {
+      "url": "https://www.actic.se/hitta-gym/gym-i-ludvika/ludvika-sporthall/",
+      "publisher": "Actic",
+      "images": [{
+        "url": "https://www.actic.se/wp-content/uploads/2020/12/bubbelpool_ludvikasimhall.jpg",
+        "caption": "Bubbelpoolen vid Ludvikabadet"
+      }]
+    }]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",

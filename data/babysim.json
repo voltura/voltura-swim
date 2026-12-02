@@ -1,4 +1,8 @@
 {
+  "ludvikabadet": {
+    "url": "https://www.ludvika.se/uppleva-och-gora/hitta-aktiviteter-i-ludvika-kommun/bad-simning-och-simskola-i-ludvikabadet",
+    "pattern": "regelbundet babysim"
+  },
   "hagfors-badhus": {
     "url": "https://www.visitvarmland.com/hagfors/aktiviteter/hagforsbadet/",
     "evidence": "crawlkurs, babysim"
