@@ -442,6 +442,15 @@
     ]
   },
   {
+    "municipalityCode": "0767",
+    "status": "in review",
+    "sources": [
+      "https://www.markaryd.se/sidor/uppleva-och-gora/bad.html",
+      "https://www.markaryd.se/sidor/uppleva-och-gora/bad/hannabadet.html",
+      "https://www.markaryd.se/sidor/uppleva-och-gora/bad/stromsnasbadet.html"
+    ]
+  },
+  {
     "municipalityCode": "0780",
     "status": "in review",
     "sources": [

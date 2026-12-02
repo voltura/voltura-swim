@@ -62,6 +62,7 @@ const operatorLogos = new Map([
     ["Skövde Simsällskap", "skovde-simsallskap.webp", 319, 329],
     ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
     ["Mariestads kommun", "mariestads-kommun.webp", 200, 236],
+    ["Markaryds kommun", "markaryds-kommun.svg", 651, 214.5],
     ["Salems kommun", "salems-kommun.svg", 145, 64],
     ["Vellinge kommun", "vellinge-kommun.svg", 114, 68],
     ["Vellinge-Näsets Simklubb", "vellinge-nasets-simklubb.png", 229, 240],

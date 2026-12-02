@@ -6913,6 +6913,85 @@ function parseSkurupOutdoor($, venue, source, today) {
   return { hours: [makeGroup({ label: "Friluftsbad", kind: "swim" }, week, source)] };
 }
 
+function parseMarkarydIndoor($, _venue, source, today) {
+  const title = normal($("main h1").first().text());
+  const rows = lines($, $("main p"));
+  const closed = [title, ...rows.slice(0, 2)].find(row =>
+    /^Hannabadet (?:är (?:tillfälligt |för närvarande )?stängt|stängt för)/iu.test(row));
+  if (closed) return { closure: { text: closed, url: source.url } };
+
+  const week = parseWeek(rows);
+  const weekdayRange = rows.find(row => /^tisdag\s*[-–]\s*fredag\b/iu.test(row));
+  if (weekdayRange) for (const day of [1, 2, 3, 4]) week[day] = clockRanges(weekdayRange);
+  if (week.slice(1).some(day => day === null)) throw new Error("Missing Hannabadet public opening hours");
+  week[0] ??= [];
+
+  for (const row of rows.filter(row => /^morgonsim\b/iu.test(row))) {
+    const windows = clockRanges(row);
+    if (!windows) continue;
+    for (const [day, name] of weekdays.entries()) {
+      if (row.toLowerCase().includes(name)) week[day].unshift(...windows.map(window => ({ ...window, note: "Morgonsim" })));
+    }
+  }
+  for (const row of rows.filter(row => /^(?:simskola|vattengympa)\b.*båda bassängerna/iu.test(row))) {
+    const day = weekdays.findIndex(name => row.toLowerCase().includes(name));
+    const pause = brahogsbadetRanges(row)?.[0];
+    if (day < 0 || !pause) continue;
+    week[day] = week[day].flatMap(window => [
+      { ...window, end: Math.min(window.end, pause.start) },
+      { ...window, start: Math.max(window.start, pause.end) },
+    ].filter(span => span.start < span.end));
+  }
+  const adults = rows.find(row => /endast vuxna efter\s+\d{1,2}[.:]\d{2}/iu.test(row));
+  const cutoff = adults?.match(/efter\s+(\d{1,2})[.:](\d{2})/iu);
+  if (cutoff) {
+    const after = minutes(cutoff[1], cutoff[2]);
+    for (const [day, name] of weekdays.entries()) {
+      if (!adults.toLowerCase().includes(name)) continue;
+      week[day] = week[day].flatMap(window => [
+        { ...window, end: Math.min(window.end, after) },
+        { start: Math.max(window.start, after), end: window.end, restricted: true, note: "Endast vuxna" },
+      ].filter(span => span.start < span.end));
+    }
+  }
+
+  const group = makeGroup({ label: "Bassäng", kind: "swim" }, week, source);
+  const month = title.match(/^Hannabadet\s+(\p{L}+)(?:\s+(20\d{2}))?$/iu);
+  if (month && months.includes(month[1].slice(0, 3).toLowerCase())) {
+    const updated = lines($, $("span:has(> strong)")).find(row => /^Senast uppdaterad:/iu.test(row));
+    const publication = updated && dateOf(updated, today);
+    if (!month[2] && !publication) throw new Error("Missing Hannabadet timetable publication date");
+    group.validFrom = dateOf("1 " + month[1], publication ?? today, Number(month[2]) || undefined);
+    const nextMonth = new Date(group.validFrom);
+    nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
+    group.validTo = addDays(nextMonth.toISOString().slice(0, 10), -1);
+  }
+  return { hours: [group] };
+}
+
+function parseMarkarydOutdoor($, _venue, source, today) {
+  const title = normal($("main h1").first().text());
+  const published = lines($, $("main p")).find(row => /öppettider.*20\d{2}-\d{2}-\d{2}/iu.test(row));
+  const period = published?.match(/(20\d{2}-\d{2}-\d{2}).*till(?: och med)?.*?(20\d{2}-\d{2}-\d{2})/iu);
+  const closes = title.match(/stänger för säsongen den (\d{1,2}\/\d{1,2})[-/](\d{2}|\d{4})$/iu);
+  const closeYear = closes && Number(closes[2]) + (closes[2].length === 2 ? 2000 : 0);
+  const end = period?.[2] ?? (closes && dateOf(closes[1], today, closeYear));
+  if ((end && today > end) || /stängt för säsongen/iu.test(title)) {
+    return { closure: { ...(end ? { from: addDays(end, 1) } : {}), text: "Stängt för säsongen", url: source.url } };
+  }
+  const opens = title.match(/öppnar för säsongen(?: den)? (20\d{2}-\d{2}-\d{2}|\d{1,2} \p{L}+(?: 20\d{2})?)/iu)?.[1];
+  const start = period?.[1] ?? (opens && (/^20\d{2}-/u.test(opens) ? opens : dateOf(opens, today)));
+  if (!start) return { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)] };
+  const rows = $("main table").toArray().map(table => tableRows($, table)).find(table => table[0]?.[0] === "Dag");
+  const week = weekdays.map(day => {
+    const time = rows?.find(([name]) => name.toLowerCase() === day)?.[1];
+    return time ? clockRanges(time.replace(/^(\d{1,2}:\d{2})\s+(\d{1,2}:\d{2})$/u, "$1–$2")) : null;
+  });
+  if (week.some(value => value === null)) throw new Error("Missing Strömsnäsbadet opening hours");
+  const group = makeGroup({ label: "Bassäng", kind: "swim" }, week, source);
+  return { hours: [{ ...group, validFrom: start, validTo: end }] };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -6953,6 +7032,8 @@ const parsers = {
   sundstabadet: parseSundstabadet,
   sundstaActivity: parseSundstaActivity,
   markKaskad: parseMarkKaskad,
+  datedMarkarydIndoor: parseMarkarydIndoor,
+  datedMarkarydOutdoor: parseMarkarydOutdoor,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   lidkopingsBadhus: parseLidkopingsBadhus,

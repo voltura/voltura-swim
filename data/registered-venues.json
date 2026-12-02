@@ -9917,6 +9917,58 @@
     }]
   },
   {
+    "id": "hannabadet",
+    "name": "Hannabadet",
+    "municipalityCode": "0767",
+    "operator": "Markaryds kommun",
+    "format": "datedMarkarydIndoor",
+    "environment": "indoor",
+    "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/hannabadet.html",
+    "directory": "https://www.markaryd.se/sidor/uppleva-och-gora/bad.html",
+    "address": "Hannabadsvägen 2",
+    "district": "Markaryd",
+    "location": [56.455549, 13.588476],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
+      { "name": "Rehabbassäng", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "contact": { "phone": "+4643372099" },
+    "photoSources": [{
+      "images": [{
+        "url": "/images/200.44f414b916699f299a98224f/1540751330136/(2)%20Hannabadet.JPG",
+        "preview": "https://www.markaryd.se/images/200.44f414b916699f299a98224f/1540751330136/x640p/(2)%20Hannabadet.JPG",
+        "caption": "Hannabadet"
+      }]
+    }]
+  },
+  {
+    "id": "stromsnasbadet",
+    "name": "Strömsnäsbadet",
+    "municipalityCode": "0767",
+    "operator": "Markaryds kommun",
+    "format": "datedMarkarydOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/stromsnasbadet.html",
+    "directory": "https://www.markaryd.se/sidor/uppleva-och-gora/bad.html",
+    "address": "Idrottsvägen 23",
+    "district": "Strömsnäsbruk",
+    "location": [56.540331, 13.732547],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
+      { "name": "Mindre bassäng", "kind": "teaching" },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "contact": { "phone": "+4643372099" },
+    "photoSources": [{
+      "images": [{
+        "url": "/images/18.45dfa33a19e62f25f464b230/1780476800552/Str%C3%B6msn%C3%A4sbadet2.jpg",
+        "preview": "https://www.markaryd.se/images/18.45dfa33a19e62f25f464b230/1780476800552/x640p/Str%C3%B6msn%C3%A4sbadet2.jpg",
+        "caption": "Strömsnäsbadets utomhusbassänger"
+      }]
+    }]
+  },
+  {
     "id": "lammhultsbadet",
     "name": "Lammhultsbadet",
     "municipalityCode": "0780",
