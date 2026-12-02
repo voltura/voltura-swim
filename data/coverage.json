@@ -394,6 +394,16 @@
     ]
   },
   {
+    "municipalityCode": "0684",
+    "status": "in review",
+    "sources": [
+      "https://savsjo.se/kultur-och-fritid/familjebadet.html",
+      "https://savsjo.se/kultur-och-fritid/familjebadet/oppettider.html",
+      "https://savsjo.se/kultur-och-fritid/friluftsliv-och-motion/badplatser.html",
+      "https://www.bestwestern.se/hotell/best-western-hotel-vrigstad-88107"
+    ]
+  },
+  {
     "municipalityCode": "0685",
     "status": "in review",
     "sources": [

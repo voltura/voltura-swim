@@ -5176,6 +5176,58 @@ function parseKristianstadOutdoor($, venue, source, today) {
   return result;
 }
 
+function parseSavsjoHours($, _venue, source, today) {
+  const tables = $("main table");
+  const titleOf = table => normal($(table).closest(".sv-text-portlet").prev().text());
+  const timetable = tables.filter((_, table) => /^Ordinarie öppettider$/iu.test(titleOf(table))).first();
+  const rows = table => $(table).find("tr").toArray().map(row => {
+    const cells = $(row).children("th,td");
+    const label = normal(cells.eq(0).text());
+    const datedSessions = lines($, cells.eq(1)).map(text => ({ text, windows: clockRanges(text.replace(/\.$/u, "")) }))
+      .filter(({ windows }) => windows !== null);
+    const sessions = datedSessions.length ? datedSessions.flatMap(({ text, windows }) =>
+      windows.map(window => ({
+        ...window,
+        lapOnly: /endast motionssim/iu.test(text),
+        relaxOnly: /relax|bokning krävs/iu.test(text),
+      }))) : null;
+    return { label, sessions };
+  });
+  const ranges = (sessions, area) => sessions.filter(session => {
+    if (area === "relax") return session.relaxOnly;
+    return !session.relaxOnly && (area === "lap" || !session.lapOnly);
+  }).map(({ start, end }) => area === "relax"
+    ? { start, end, restricted: true, note: "18-årsgräns. Bokning krävs." } : { start, end });
+  const week = emptyWeek();
+  for (const { label, sessions } of rows(timetable)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day >= 0) week[day] = sessions;
+  }
+  if (week.some(value => value === null)) throw new Error("Missing Sävsjö public swimming timetable");
+  const groups = [
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25, area: "lap" },
+    { label: "Äventyrsbad", kind: "swim", poolKind: "leisure", area: "adventure" },
+    { label: "Relax", kind: "swim", area: "relax" },
+  ];
+  const hours = groups.map(spec => makeGroup(spec, week.map(sessions => ranges(sessions, spec.area)), source));
+  const exceptions = [];
+  for (const table of tables.not(timetable).toArray()) {
+    const title = titleOf(table);
+    if (!/^Öppettider\b/iu.test(title)) continue;
+    const years = [...title.matchAll(/20\d{2}/gu)].map(match => Number(match[0]));
+    for (const { label, sessions } of rows(table)) {
+      const day = label.match(weekdayStart)?.[0]?.toLowerCase();
+      if (!day) continue;
+      const date = (years.length ? years : [undefined]).map(year => dateOf(label, today, year))
+        .find(value => value && (new Date(value).getUTCDay() + 6) % 7 === weekdays.indexOf(day));
+      if (!date) continue;
+      if (!sessions) throw new Error("Unrecognized Sävsjö opening hours on " + date);
+      for (const [index, group] of hours.entries()) addOverride(exceptions, group, date, ranges(sessions, groups[index].area));
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parsePublicPoolTables($, venue, source, today) {
   const exceptions = [];
   const hours = venue.groups.map(spec => {
@@ -5992,6 +6044,7 @@ const parsers = {
   vattenpalatsetHours: parseVattenpalatsetHours,
   ursandSeason: parseUrsandSeason,
   publicPoolTables: parsePublicPoolTables,
+  savsjoHours: parseSavsjoHours,
   gisleHours: parseGisleHours,
   datedHorsjobadet: parseHorsjobadet,
   anderstorpSwim: parseAnderstorpSwim,

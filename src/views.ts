@@ -167,6 +167,7 @@ const operatorLogos = new Map([
   ["Ursand Resort & Camping", { src: `${base}operators/ursand.png`, kind: "local operator-logo-local-dark", width: 320, height: 138 }],
   ["Falu kommun", { src: `${base}operators/falu-kommun.svg`, kind: "local operator-logo-local-dark", width: 676, height: 222 }],
   ["Gislaveds kommun", { src: `${base}operators/gislaveds-kommun.svg`, kind: "local operator-logo-local-dark", width: 256, height: 71.97 }],
+  ["Sävsjö kommun", { src: `${base}operators/savsjo-kommun.svg`, kind: "local operator-logo-local-dark", width: 791.87, height: 293.36 }],
   ["Anderstorp Simhall & Gym", { src: `${base}operators/anderstorp-simhall-gym.png`, kind: "local operator-logo-local-dark", width: 400, height: 156 }],
   ["Lugnet", { src: `${base}operators/lugnet.png`, kind: "local operator-logo-local-dark", width: 198, height: 64 }],
   ["Uddevalla Sim", { src: `${base}operators/uddevalla-sim.webp`, kind: "local operator-logo-local-dark", width: 1280, height: 800 }],

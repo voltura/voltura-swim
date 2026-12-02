@@ -12056,5 +12056,82 @@
         "selector": "main img[alt='Flicka som badar i inomhuspool']"
       }
     ]
+  },
+  {
+    "id": "familjebadet-savsjo",
+    "name": "Familjebadet Sävsjö",
+    "operator": "Sävsjö kommun",
+    "municipalityCode": "0684",
+    "format": "savsjoHours",
+    "url": "https://savsjo.se/kultur-och-fritid/familjebadet.html",
+    "hoursUrl": "https://savsjo.se/kultur-och-fritid/familjebadet/oppettider.html",
+    "address": "Hägnevägen",
+    "district": "Sävsjö",
+    "location": [
+      57.394991,
+      14.678733
+    ],
+    "contact": {
+      "phone": "0382-153 01",
+      "email": "familjebadet@savsjo.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "temperature": [
+          28,
+          29
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbassängen",
+        "temperature": [
+          32,
+          33
+        ],
+        "kind": "leisure"
+      },
+      {
+        "name": "Bebispoolen",
+        "temperature": [
+          32,
+          33
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://savsjo.se/kultur-och-fritid/familjebadet/aventyrsbadet.html",
+        "publisher": "Sävsjö kommun",
+        "images": [
+          {
+            "url": "/images/18.4abad6b172a33d421213567/1596784141647/familjebadet_fran_balkongen.jpg",
+            "caption": "Äventyrsbassängen på Familjebadet"
+          },
+          {
+            "url": "/images/18.6d1d6b7f18417f3cca414b9d/1669209103529/familjebadet_bebispool.jpg",
+            "caption": "Bebispoolen på Familjebadet"
+          }
+        ]
+      },
+      {
+        "url": "https://savsjo.se/kultur-och-fritid/familjebadet.html",
+        "publisher": "Sävsjö kommun",
+        "images": [
+          {
+            "url": "/images/18.5661cdf17ed80a2d4f14e5/1644397070317/DSC_3541.jpg",
+            "caption": "Motionsbassängen på Familjebadet"
+          }
+        ]
+      }
+    ]
   }
 ]
