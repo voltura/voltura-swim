@@ -1,0 +1,14 @@
+[Unit]
+Description=Trigger the Voltura Swim catalogue refresh on GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+LoadCredential=github-curl.conf:/etc/voltura-swim/github-curl.conf
+ExecStart=/usr/bin/curl --disable --silent --show-error --fail-with-body --connect-timeout 10 --max-time 30 --proto =https --config %d/github-curl.conf --header "Accept: application/vnd.github+json" --header "X-GitHub-Api-Version: 2026-03-10" --json '{"ref":"main","inputs":{"lenovo_timer":true}}' https://api.github.com/repos/voltura/voltura-swim/actions/workflows/refresh-and-deploy.yml/dispatches

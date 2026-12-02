@@ -72,7 +72,7 @@ export function newerCompatibleSnapshot(checkedIn, published) {
 
 async function recover() {
   let summary = "The scheduled refresh failed. The last deployed catalogue remains live.";
-  if (process.env.GITHUB_EVENT_NAME !== "schedule") {
+  if (process.env.GITHUB_EVENT_NAME !== "schedule" && process.env.SWIM_LENOVO_TIMER !== "true") {
     const target = new URL("../public/data/catalog.v1.json", import.meta.url);
     const checkedIn = JSON.parse(await readFile(target, "utf8"));
     if (!isCatalogSnapshot(checkedIn)) throw new Error("The checked-in catalogue is invalid.");

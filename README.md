@@ -38,7 +38,9 @@ The [coverage plan](docs/sweden-rollout.md) records the source strategy and the 
 
 The catalogue imports official hours, notices and schedules. Each facility page links to its sources and shows the latest successful checks. Opening status becomes unconfirmed three hours after the last successful check of a required source. **Open now** excludes unconfirmed results. [Swimming halls from Stockholms stad](https://motionera.stockholm/trana-gymma-simma/simhallarna/) · [Outdoor pools from Stockholms stad](https://motionera.stockholm/hitta-utomhusbassang/) · [Medley facilities](https://www.medley.se/vara-anlaggningar/)
 
-The **Refresh and deploy** workflow is scheduled at 8 and 38 minutes past each hour and runs on pushes to `main`. It builds the static site for GitHub Pages and leaves the previous deployment live if a build fails. You can also run it manually. [Workflow configuration](.github/workflows/refresh-and-deploy.yml)
+The **Refresh and deploy** workflow runs on pushes to `main`, manual dispatches, and automatic dispatches from the Lenovo at 8 and 38 minutes past each hour. It builds the static site for GitHub Pages and leaves the previous deployment live if an automatic import or a build fails. Automatic runs are labelled **Automatic catalogue refresh (Lenovo)**. [Workflow configuration](.github/workflows/refresh-and-deploy.yml)
+
+On the Lenovo, install or renew the timer with `sudo bash deploy/lenovo-refresh/install.sh` from the checkout. The installer prompts privately for a fine-grained GitHub token restricted to `voltura/voltura-swim` with repository **Actions: Read and write** permission. The token stays in a root-only file on the Lenovo. A newly started timer makes its first request after one minute. Check the next run with `systemctl list-timers voltura-swim-refresh.timer`.
 
 The [missing-pool endpoint](hosting/swim-report.php) runs at `https://voltura.se/swim-report.php` on one.com. The app posts directly from `https://swim.voltura.se`, and the PHP endpoint sends reports to `swim@voltura.se` using the host’s mail function. The endpoint is deployed separately from the GitHub Pages build.
 
