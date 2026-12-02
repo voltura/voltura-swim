@@ -3509,6 +3509,132 @@
     ]
   },
   {
+    "id": "badet-vargarda",
+    "name": "Badet – Vårgårda simhall",
+    "municipalityCode": "1442",
+    "operator": "Vårgårda kommun",
+    "format": "datedVargardaWeek",
+    "url": "https://vargarda.se/fritid-natur-och-kultur/simhall---badet.html",
+    "hoursUrl": "https://vargarda.se/fritid-natur-och-kultur/simhall---badet/oppettider-och-priser.html",
+    "factsUrl": "https://vargarda.se/fritid-natur-och-kultur/simhall---badet/om-badet-simhallen.html",
+    "factsSelector": "main h1",
+    "address": "Kungsgatan 45",
+    "district": "Vårgårda",
+    "location": [
+      58.03242,
+      12.80776
+    ],
+    "contact": {
+      "phone": "0322-600 681",
+      "email": "badet@vargarda.se"
+    },
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 16.5,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Omklädningsrummen stänger 30 minuter efter bassängtiden."
+      ],
+      "links": [
+        {
+          "title": "Babysim och babybad",
+          "url": "https://vargarda.se/fritid-natur-och-kultur/simhall---badet/babysim-och-babybad.html"
+        },
+        {
+          "title": "Öppettider och priser",
+          "url": "https://vargarda.se/fritid-natur-och-kultur/simhall---badet/oppettider-och-priser.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vargarda.se/fritid-natur-och-kultur/simhall---badet/om-badet-simhallen.html",
+        "images": [
+          {
+            "url": "/images/18.21dbf225188f7747a537c1/1708596644794/Badande%20skolbarn.%20webb.webp",
+            "preview": "/images/18.21dbf225188f7747a537c1/1708596644794/x480p/Badande%20skolbarn.%20webb.webp",
+            "caption": "Badbild från Vårgårda kommuns simhallssida"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tangabadet",
+    "name": "Tångabadet",
+    "municipalityCode": "1442",
+    "operator": "Tånga Hed",
+    "environment": "outdoor",
+    "format": "datedTangaSeason",
+    "url": "https://www.tangahed.se/aktiviteter/pool/",
+    "factsSelector": "article h1",
+    "address": "Campingvägen 2",
+    "district": "Vårgårda",
+    "location": [
+      58.0299352,
+      12.8286195
+    ],
+    "contact": {
+      "phone": "0322-62 43 11",
+      "email": "info@tangahed.se"
+    },
+    "pools": [
+      {
+        "name": "Utomhusbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Entrén betalas i campingens reception. Kontrollera arrangörens webbplats vid evenemang."
+      ],
+      "links": [
+        {
+          "title": "Kommunens badinformation",
+          "url": "https://www.vargarda.se/fritid-natur-och-kultur/idrott-motion-och-natur/badplatser-i-vargarda/tangabadet.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/vargarda/produkter/tangabadet/",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/ghfz90lpyhk89vhiuehy/t-ngabadet_vy.jpg",
+            "preview": "https://images.vastsverige.com/publishedmedia/ghfz90lpyhk89vhiuehy/t-ngabadet_vy.jpg?w=600&f=webp",
+            "caption": "Utomhusbassängerna vid Tångabadet"
+          }
+        ]
+      },
+      {
+        "url": "https://www.tangahed.se/aktiviteter/pool/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2014/04/pool2.jpg",
+            "caption": "Badområdet på Tånga Hed"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "oasen-sim-och-ishall",
     "name": "Oasen sim- och ishall",
     "municipalityCode": "1482",

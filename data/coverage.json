@@ -2393,5 +2393,16 @@
       "https://www.holidayclub.se/bad",
       "https://www.holidayclub.se/footer/one/oppettider/"
     ]
+  },
+  {
+    "municipalityCode": "1442",
+    "status": "in review",
+    "sources": [
+      "https://vargarda.se/fritid-natur-och-kultur/simhall---badet.html",
+      "https://vargarda.se/fritid-natur-och-kultur/simhall---badet/oppettider-och-priser.html",
+      "https://www.vargarda.se/fritid-natur-och-kultur/idrott-motion-och-natur/badplatser-i-vargarda/tangabadet.html",
+      "https://www.tangahed.se/aktiviteter/pool/",
+      "https://www.vastsverige.com/vargarda/produkter/tangabadet/"
+    ]
   }
 ]
