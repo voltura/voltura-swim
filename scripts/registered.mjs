@@ -111,7 +111,7 @@ function parseSkepplandaWeek($, _venue, source, today) {
       }
     }
   }
-  return { hours, exceptions, holidays: /stäng[dt][^.]*röda dagar/iu.test(page) ? publicHolidays : [] };
+  return { hours, exceptions, holidays: /stäng[dt][^.]*röda dagar/iu.test(page) ? publicHolidays.map(name => ({ name, kind: "closed" })) : [] };
 }
 
 function parseJokkmokkWeek($, _venue, source, today) {
