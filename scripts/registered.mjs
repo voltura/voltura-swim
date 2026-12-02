@@ -8767,6 +8767,51 @@ function parseTomelillaOutdoor($, venue, source, today) {
   return result;
 }
 
+function parseSunnePark($, venue, source, today, townPage) {
+  const [leisure, lap] = venue.groups;
+  const published = heading($, "^Våra öppettider och priser (20\\d{2})$").text();
+  const year = Number(published.match(/20\d{2}/u)?.[0]);
+  if (!year) throw new Error("Missing Sunne Sommarland season year");
+  const hours = [];
+  const exceptions = [];
+  for (const row of lines($, $("strong"))) {
+    const period = row.match(/^(\d{1,2})(?:\s+(\p{L}+))?\s*[-–]\s*(\d{1,2})\s+(\p{L}+)\s+kl\.?\s*(.+)$/iu);
+    if (period) {
+      const [, firstDay, firstMonth, lastDay, lastMonth, time] = period;
+      const validFrom = dateOf(firstDay + " " + (firstMonth ?? lastMonth), today, year);
+      const validTo = dateOf(lastDay + " " + lastMonth, today, year);
+      const intervals = clockRanges(time);
+      if (!validFrom || !validTo || validFrom > validTo || !intervals?.length) throw new Error("Invalid Sunne Sommarland season");
+      hours.push({ ...makeGroup(leisure, weekdays.map(() => intervals), source), validFrom, validTo });
+    }
+    if (/^\d{1,2}\s+\p{L}+\s*:\s*stängt$/iu.test(row)) addOverride(exceptions, leisure, dateOf(row, today, year), []);
+  }
+  if (!hours.length) throw new Error("Missing Sunne Sommarland water park hours");
+  if (townPage) {
+    const rows = lines(townPage, townPage("body p"));
+    const season = rows.map(row => row.match(/Datum för säsongen (20\d{2}):\s*vecka\s*(\d{1,2})\s*[-–]\s*(\d{1,2})/iu)).find(Boolean);
+    if (season) {
+      const [, lapYear, firstWeek, lastWeek] = season.map(Number);
+      const validFrom = isoWeekStart(lapYear, firstWeek);
+      const validTo = addDays(isoWeekStart(lapYear, lastWeek), 6);
+      const lapRows = rows.filter(row => /^(?:Morgon|Kvälls)sim:/iu.test(row))
+        .map(row => row.replace(/^(?:Morgon|Kvälls)sim:\s*/iu, "").replace(/\s+klockan/iu, ""));
+      if (validFrom && validTo >= today && lapRows.length) {
+        const normalWeek = parseWeek(lapRows).map(day => day ?? []);
+        if (normalWeek.some(day => day.length)) hours.push({
+          ...makeGroup(lap, normalWeek, { ...source, url: venue.factsUrl }), validFrom, validTo,
+        });
+      }
+    }
+  }
+  const from = hours.map(group => group.validFrom).sort()[0];
+  const to = hours.map(group => group.validTo).sort().at(-1);
+  const offSeason = today < from ? [today, addDays(from, -1)]
+    : today > to && today <= year + "-12-31" ? [addDays(to, 1), year + "-12-31"] : undefined;
+  const closure = offSeason && { from: offSeason[0], to: offSeason[1], text: "Stängt för säsongen", url: source.url };
+  return { hours, exceptions, closure };
+}
+
 function parseTosselillaSeason($, _venue, source, today) {
   const rows = $("p").toArray().map(node => lines($, node).join(" "));
   const premiere = rows.map(row => row.match(/^Premiärhelg på Tosselilla\s*(\d{1,2})\s*[-–]\s*\d{1,2} (\p{L}+) (20\d{2})$/iu)).find(Boolean);
@@ -10749,6 +10794,7 @@ const parsers = {
   facilityHoursList: parseFacilityHoursList,
   osterlenbadetHours: parseÖsterlenbadet,
   datedTomelillaOutdoor: parseTomelillaOutdoor,
+  datedSunnePark: parseSunnePark,
   datedTosselillaSeason: parseTosselillaSeason,
   oasenHours: parseOasenHours,
   datedKungalvUtebad: parseKungalvUtebad,
@@ -10849,7 +10895,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const source = { url: hoursUrl, checkedAt };
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
-  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours"].includes(venue.format) ? parsedFactsPage : specialHours;
+  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = missingOptionalHours
     ? {} : parsers[venue.format](published, venue, source, today, supportingPage);

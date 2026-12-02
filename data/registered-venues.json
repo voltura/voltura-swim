@@ -9842,6 +9842,42 @@
     }]
   },
   {
+    "id": "sunne-sommarland",
+    "name": "Sunne Sommarland",
+    "municipalityCode": "1766",
+    "operator": "First Camp",
+    "format": "datedSunnePark",
+    "url": "https://www.sunnesommarland.se/",
+    "hoursUrl": "https://www.sunnesommarland.se/oppettider-och-priser/",
+    "factsUrl": "https://www.sunne.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus/",
+    "environment": "outdoor",
+    "address": "Kolsnäsvägen 4",
+    "location": [59.82626, 13.14374],
+    "amenities": ["sauna"],
+    "groups": [
+      { "label": "Vattenlandet", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim vid Kolsnäs", "kind": "swim", "poolKind": "lap" }
+    ],
+    "pools": [
+      { "name": "Utomhusbassänger", "kind": "leisure" },
+      { "name": "Barnpoolen", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Kommunens motionssim vid Kolsnäs har separat entré bakom Sunne Krog & Bowling."],
+      "links": [{
+        "url": "https://www.sunne.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus/",
+        "label": "Motionssim vid Kolsnäs"
+      }]
+    },
+    "photoSources": [{
+      "url": "https://www.sunnesommarland.se/attraktioner/",
+      "images": [
+        { "url": "/wp-content/uploads/2024/09/pooler-600x375.jpg", "caption": "Poolerna på Sunne Sommarland" },
+        { "url": "/wp-content/uploads/2024/09/barnpool-600x375.jpg", "caption": "Barnpoolen på Sunne Sommarland" }
+      ]
+    }]
+  },
+  {
     "id": "fredriksbergsbadet",
     "name": "Fredriksbergsbadet",
     "municipalityCode": "1980",
