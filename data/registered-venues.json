@@ -8309,6 +8309,68 @@
     }]
   },
   {
+    "id": "virda-bad-och-sportcenter",
+    "name": "Virda bad- och sportcenter",
+    "municipalityCode": "0764",
+    "operator": "Alvesta kommun",
+    "format": "virdaHours",
+    "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/virda-bad-och-sportcenter-2/",
+    "directory": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/",
+    "address": "Grönkullavägen 10",
+    "district": "Alvesta",
+    "location": [56.901804, 14.543240],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Varmbassängen", "kind": "teaching" },
+      { "name": "Barnbassängen", "kind": "leisure" },
+      { "name": "Bubbelpoolen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "contact": { "phone": "+4647215243" },
+    "visit": {
+      "notes": ["Anläggningen är kontantfri. Alla besökare betalar entréavgift."],
+      "links": [{ "title": "Badentré och biljettpriser", "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/virda-bad-och-sportcenter-2/#priser-bad-3d4a222d-e236-4f37-b11f-b69fbdacae23" }]
+    },
+    "photoSources": [{
+      "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/virda-bad-och-sportcenter/",
+      "images": [
+        { "url": "/wp-content/uploads/2025/03/storbassang8.webp", "caption": "Stora bassängen på Virda bad- och sportcenter" },
+        { "url": "/wp-content/uploads/2025/03/varmvattenbassang2.webp", "caption": "Varmbassängen på Virda bad- och sportcenter" },
+        { "url": "/wp-content/uploads/2025/03/babypool6.webp", "caption": "Barnbassängen på Virda bad- och sportcenter" }
+      ]
+    }]
+  },
+  {
+    "id": "vislandabadet",
+    "name": "Vislandabadet",
+    "municipalityCode": "0764",
+    "operator": "Alvesta kommun",
+    "format": "datedVislandabadet",
+    "environment": "outdoor",
+    "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/vislandabadet/",
+    "directory": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/",
+    "address": "Ängsvägen 1",
+    "district": "Vislanda",
+    "location": [56.785107, 14.445253],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "lanes": 4, "kind": "lap" },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Småbarnsbassäng", "kind": "leisure" }
+    ],
+    "contact": { "phone": "+4647215221" },
+    "visit": {
+      "notes": ["Utomhusbadet är öppet under sommarsäsongen."],
+      "links": [{ "title": "Öppettider och priser", "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/vislandabadet/" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "/wp-content/uploads/2024/02/Vislandabadet-2.webp",
+        "preview": "/wp-content/uploads/2024/02/Vislandabadet-2-768x512.webp",
+        "caption": "Motionsbassängen på Vislandabadet"
+      }]
+    }]
+  },
+  {
     "id": "actic-vaxjo-simhall",
     "name": "Actic Växjö Simhall",
     "municipalityCode": "0780",
