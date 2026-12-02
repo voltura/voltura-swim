@@ -648,7 +648,11 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
   const onError = (failed: boolean) => { target.querySelector<HTMLElement>(".map-error")!.hidden = !failed; };
   void import("./map").then(({ createMap }) => {
     if (sequence !== mapSequence || !container.isConnected) return;
-    map = createMap(container, surface, onError, { open: t("fullscreenMap"), close: t("exitFullscreenMap") });
+    map = createMap(container, surface, onError, {
+      fullscreen: { open: t("fullscreenMap"), close: t("exitFullscreenMap") },
+      locateLabel: t("mapLocate"), locateError: t("mapLocationUnavailable"),
+      requestLocation: useLocation, fitPoolAndLocation: target.id === "detail-map",
+    });
     updateMap(map, results);
     map.resize();
     afterMount(map);
@@ -688,7 +692,7 @@ function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) 
     return { kind: status.kind, label: statusText(status, current, { planned: Boolean(plan), upcoming: result.facility.upcoming,
       reservationOnly: section.reservationOnly }),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
-  });
+  }, locationPending);
 }
 
 function toast(key: Message) {
@@ -939,7 +943,7 @@ function finishLocationFailure() {
   renderLocationResults();
 }
 
-function useLocation() {
+function useLocation(complete?: (found: boolean) => void) {
   if (locationPending) return;
   const geo = navigator.geolocation;
   const request = ++locationRequest;
@@ -949,9 +953,11 @@ function useLocation() {
   stopLocationRefinement?.();
   locationError = false;
   const rememberFailure = (error?: GeolocationPositionError) => {
-    if (request !== locationRequest) return;
-    if (error?.code === 1) locationFix = undefined;
-    finishLocationFailure();
+    if (request === locationRequest) {
+      if (error?.code === 1) locationFix = undefined;
+      finishLocationFailure();
+    }
+    complete?.(false);
   };
   if (!geo) { rememberFailure(); return; }
   const receive = (position: GeolocationPosition) => {
@@ -961,6 +967,7 @@ function useLocation() {
     if (filters.radius) { filters.county = ""; filters.municipality = ""; syncFilters(); }
     locationPending = false;
     renderLocationResults();
+    complete?.(true);
     if (document.visibilityState === "visible") {
       stopLocationRefinement = refineLocation(geo, fix, improved => {
         if (!allowed()) return;
@@ -970,6 +977,7 @@ function useLocation() {
     }
   };
   locationPending = true;
+  if (complete) renderLocationResults();
   geo.getCurrentPosition(receive, error => {
     if (error.code === 1 || !allowed()) rememberFailure(error);
     else geo.getCurrentPosition(receive, rememberFailure, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });

@@ -112,9 +112,10 @@ function addFullscreenToggle(map: L.Map, surface: HTMLDialogElement, labels: { o
 }
 
 export function createMap(container: HTMLElement, surface: HTMLDialogElement, onError: (failed: boolean) => void,
-  fullscreenLabels: { open: string; close: string }) {
+  controls: { fullscreen: { open: string; close: string }; locateLabel: string; locateError: string;
+    requestLocation: (complete: (found: boolean) => void) => void; fitPoolAndLocation: boolean }) {
   const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false }).setView([59.33, 18.02], 11);
-  addFullscreenToggle(map, surface, fullscreenLabels);
+  addFullscreenToggle(map, surface, controls.fullscreen);
   const attribution = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const base = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution, maxZoom: 19, minZoom: 4, referrerPolicy: "strict-origin-when-cross-origin",
@@ -128,11 +129,50 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   let userLocation: L.Marker | undefined;
   let lastIds = "";
   let markerSignature = "";
+  const locateControl = document.createElement("div");
+  locateControl.className = "map-location-control";
+  const locate = document.createElement("button");
+  locate.type = "button";
+  locate.className = "icon-button map-location-toggle";
+  locate.title = controls.locateLabel;
+  locate.setAttribute("aria-label", controls.locateLabel);
+  locate.innerHTML = icon("nearby", 22);
+  const locateMessage = document.createElement("span");
+  locateMessage.className = "map-location-message";
+  locateMessage.setAttribute("role", "status");
+  locateMessage.hidden = true;
+  locateMessage.textContent = controls.locateError;
+  locateControl.append(locate, locateMessage);
+  L.DomEvent.disableClickPropagation(locateControl);
+  locate.addEventListener("click", () => {
+    locateMessage.hidden = true;
+    const restoreFocus = document.activeElement === locate;
+    controls.requestLocation(found => {
+      if (!locateControl.isConnected) return;
+      if (!found || !userLocation) {
+        locateMessage.hidden = false;
+        if (restoreFocus) locate.focus({ preventScroll: true });
+        return;
+      }
+      if (!controls.fitPoolAndLocation) {
+        map.setView(userLocation.getLatLng(), Math.max(map.getZoom(), 12), { animate: false });
+      }
+      if (restoreFocus) userLocation.getElement()?.focus({ preventScroll: true });
+    });
+  });
+  const control = new L.Control({ position: "bottomleft" });
+  control.onAdd = () => locateControl;
+  control.addTo(map);
   return {
     update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (id: string, area?: string) => string, directions: string,
-      describe: (result: DirectoryResult, section: Section) => MarkerStatus) {
+      describe: (result: DirectoryResult, section: Section) => MarkerStatus, locating = false) {
       const positionChanged = Boolean(position) !== Boolean(userLocation);
+      const positionMovedOut = controls.fitPoolAndLocation && position && userLocation &&
+        !userLocation.getLatLng().equals(position) && !map.getBounds().contains(position);
+      locate.disabled = locating;
+      locate.hidden = Boolean(position);
       if (position) {
+        locateMessage.hidden = true;
         if (!userLocation) {
           userLocation = L.marker(position, { title: positionLabel, alt: positionLabel, zIndexOffset: 1000,
             icon: L.divIcon({ className: "user-location-marker", iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
@@ -155,7 +195,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         return [{ facility, section, location, status, detailUrl, payload }];
       })).sort((a, b) => a.section.id.localeCompare(b.section.id));
       const signature = JSON.stringify(items.map(item => item.payload));
-      if (signature === markerSignature && !positionChanged) return;
+      if (signature === markerSignature && !positionChanged && !positionMovedOut) return;
       markerSignature = signature;
       const bounds = L.latLngBounds([]);
       const visibleIds = new Set(items.map(item => item.section.id));
@@ -182,8 +222,10 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         }
       }
       const ids = [...visibleIds].join("|");
-      if (position && (!bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
-      if ((ids !== lastIds || positionChanged) && bounds.isValid()) map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
+      if (position && (controls.fitPoolAndLocation || !bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
+      if ((ids !== lastIds || positionChanged || positionMovedOut) && bounds.isValid()) {
+        map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
+      }
       lastIds = ids;
     },
     viewport() {
