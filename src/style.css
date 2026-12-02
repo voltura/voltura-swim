@@ -339,8 +339,8 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
 .class-sessions li { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline; gap:10px; padding:9px 0; border-top:1px solid var(--line); }
 .class-sessions li > span { color:var(--subtle); font-variant-numeric:tabular-nums; }
 .footer { max-width:1120px; margin:0 auto; padding:8px 26px max(16px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; font-size:.87rem; }
-.footer div { display:flex; gap:15px; }
-.footer a { padding-block:12px; color:var(--subtle); }
+.footer div { display:flex; flex-wrap:wrap; align-items:center; gap:0 15px; }
+.footer a, .footer [data-action="report"] { padding-block:12px; color:var(--subtle); }
 .toast { z-index:5; border-radius:9px; position:fixed; bottom:max(20px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:var(--accent-strong); color:var(--on-accent); padding:11px 16px; box-shadow:var(--shadow); max-width:90vw; pointer-events:none; }
 .toast:empty { padding:0; box-shadow:none; }
 dialog { padding:0; color:var(--ink); background:var(--surface); width:min(520px,calc(100% - 26px)); max-height:88dvh; border:1px solid var(--edge); border-radius:13px; box-shadow:var(--shadow); }
@@ -351,6 +351,14 @@ dialog::backdrop { background:#0a1e2bb0; }
 .update-hint { color:var(--subtle); line-height:1.45; }
 .update-actions { display:grid; gap:8px; margin-top:14px; }
 .button.update-primary { background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); }
+.report-form { display:grid; gap:12px; }
+.report-form label { display:grid; gap:4px; font-size:.92rem; font-weight:650; }
+.report-form :is(input, select, textarea) { min-width:0; width:100%; min-height:44px; padding:8px 10px; font:inherit; font-weight:500; color:var(--ink); background:var(--surface); border:1px solid var(--edge); border-radius:8px; }
+.report-form textarea { resize:vertical; }
+.report-form .report-company { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.report-form button { justify-self:start; }
+.report-response { padding:9px 11px; color:var(--open-ink); background:var(--open-bg); border-radius:8px; }
+.report-response[data-error] { color:var(--closed-ink); background:var(--closed-bg); }
 .direction-mode { display:grid; gap:5px; margin-bottom:12px; font-size:.92rem; font-weight:650; }
 .direction-mode option { gap:8px; align-items:center; }
 .direction-mode option svg { color:var(--accent-strong); }

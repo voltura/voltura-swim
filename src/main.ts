@@ -22,6 +22,7 @@ const root = document.querySelector<HTMLElement>("#app")!;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
 const catalogUrl = base + "data/catalog.v1.json";
+const reportUrl = "https://voltura.se/swim-report.php";
 let filters = initialFilters();
 const defaultSort: Sort = "availability";
 let sort: Sort = defaultSort, view: "list" | "map" = "list", detailTab: DetailTab = "hours";
@@ -38,7 +39,7 @@ let installedHere = false;
 let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
-let modal: "settings" | "photo" | "directions" | "update" | "" = "";
+let modal: "settings" | "photo" | "directions" | "update" | "report" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
@@ -129,7 +130,7 @@ function shell(content: string) {
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a></div>
+  <footer class="footer"><div><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button></div>
     <p id="catalogue-age">${catalogue ? e(t("updated", { date: formattedDate(catalogue.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) })) : ""}</p>
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
@@ -497,6 +498,54 @@ function modalContent(kind: typeof modal, title: string, content: string, closeL
   else if (kind === "update") dialog.querySelector<HTMLElement>('[data-action="update-now"]')?.focus();
 }
 
+function showReportForm() {
+  const suggested = filters.municipality || municipalityCode(catalogue?.facilities.find(facility => facility.id === selectedFacility)
+    ?? { municipality: "" });
+  const areas = municipalities.map(({ name }): [string, string] => [name, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"));
+  modalContent("report", t("reportMissing"), `<form id="pool-report" class="report-form">
+    <label>${tHtml("reportName")}<input name="name" required maxlength="120" autocomplete="off"></label>
+    <label>${tHtml("municipality")}<select name="municipality" required>
+      <option value="" disabled${suggested ? "" : " selected"}>${tHtml("reportChooseMunicipality")}</option>${ordinalOptions(areas, municipalityName(suggested))}</select></label>
+    <label>${tHtml("reportWebsite")}<input name="website" type="url" pattern="https?://.+" maxlength="500" inputmode="url" autocomplete="url"></label>
+    <label>${tHtml("reportDetails")}<textarea name="details" maxlength="1200" rows="3"></textarea></label>
+    <label class="report-company" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+    <div class="report-response" role="status" tabindex="-1" hidden></div>
+    <button class="button update-primary" type="submit">${tHtml("reportSend")}</button>
+  </form>`);
+}
+
+async function submitReport(form: HTMLFormElement) {
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const response = form.querySelector<HTMLElement>(".report-response")!;
+  if (submit.disabled) return;
+  submit.disabled = true;
+  submit.textContent = t("reportSending");
+  response.hidden = true;
+  delete response.dataset.error;
+  try {
+    const data = Object.fromEntries(new FormData(form));
+    const reply = await fetch(reportUrl, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+      signal: AbortSignal.timeout(15_000),
+    });
+    response.hidden = false;
+    if (reply.ok && (await reply.json()).ok === true) {
+      response.textContent = t("reportSent");
+      for (const control of Array.from(form.elements)) (control as HTMLElement).hidden = true;
+      for (const label of form.querySelectorAll("label")) label.hidden = true;
+      response.focus();
+      return;
+    }
+    response.textContent = t(reply.status === 429 ? "reportRateLimit" : "reportFailed");
+  } catch {
+    response.hidden = false;
+    response.textContent = t("reportFailed");
+  }
+  response.dataset.error = "";
+  submit.disabled = false;
+  submit.textContent = t("reportSend");
+}
+
 function showWaitingUpdate(fromSettings = false) {
   if ((dialog.open && !(fromSettings && modal === "settings")) || !waitingUpdate || waitingUpdate === deferredUpdate || waitingUpdate.state !== "installed") return;
   modalContent("update", t("updateReady"), `<p class="update-hint">${tHtml("updateHint")}</p>
@@ -808,6 +857,7 @@ document.addEventListener("click", event => {
   }
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") clearFilters();
+  if (action === "report") showReportForm();
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "close") dialog.close();
   if (action === "check-update") void checkUpdates();
@@ -948,6 +998,13 @@ dialog.addEventListener("close", () => {
   activePhotoFacility = undefined;
   restoreFocus?.focus();
   showWaitingUpdate();
+});
+dialog.addEventListener("submit", event => {
+  const form = event.target;
+  if (form instanceof HTMLFormElement && form.id === "pool-report") {
+    event.preventDefault();
+    void submitReport(form);
+  }
 });
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener("keydown", event => {

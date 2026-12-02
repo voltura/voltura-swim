@@ -39,6 +39,8 @@ The catalogue imports official hours, notices and schedules. Each facility page 
 
 The **Refresh and deploy** workflow is scheduled twice an hour and runs on pushes to `main`. It builds the static site for GitHub Pages and leaves the previous deployment live if a build fails. You can also run it manually. [Workflow configuration](.github/workflows/pages.yml)
 
+The [missing-pool endpoint](hosting/swim-report.php) runs at `https://voltura.se/swim-report.php` on one.com. The app posts directly from `https://swim.voltura.se`, and the PHP endpoint sends reports to `swim@voltura.se` using the host’s mail function. The endpoint is deployed separately from the GitHub Pages build.
+
 <details>
 <summary>Source translations and offline data</summary>
 

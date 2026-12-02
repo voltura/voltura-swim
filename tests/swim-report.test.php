@@ -1,0 +1,49 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../hosting/swim-report.php';
+
+function checkReport(bool $condition, string $reason): void
+{
+    if (!$condition) {
+        throw new RuntimeException($reason);
+    }
+}
+
+$body = ['name' => 'Åby simhall', 'municipality' => 'Mölndal', 'website' => 'https://www.molndal.se/',
+    'details' => "Publikt bad\nMed motionssim.", 'company' => ''];
+$report = reportPayload(json_encode($body, JSON_THROW_ON_ERROR));
+checkReport($report !== null && $report['name'] === 'Åby simhall', 'Valid report keeps Swedish text.');
+checkReport(reportPayload('{"name":"a"}') === null, 'Municipality is required.');
+checkReport(reportPayload(str_repeat('x', REPORT_MAX_BYTES + 1)) === null, 'Oversize request rejected.');
+checkReport(reportPayload(json_encode(array_replace($body, ['company' => 'spam']))) === null, 'Honeypot rejected.');
+checkReport(reportPayload(json_encode(array_replace($body, ['website' => 'ftp://example.com/']))) === null, 'Non-web scheme rejected.');
+checkReport(reportPayload(json_encode(array_replace($body, ['name' => "bad\nheader"]))) === null, 'Control character rejected.');
+
+$storage = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'voltura-swim-test-' . bin2hex(random_bytes(6));
+$sent = 0;
+$send = static function (array $current) use (&$sent): bool {
+    $sent++;
+    return $current['name'] !== 'Unavailable transport';
+};
+try {
+    $now = 1_798_000_000;
+    checkReport(deliverPoolReport($report, '192.0.2.1', $send, $storage, $now) === 200, 'Valid report delivered.');
+    checkReport(deliverPoolReport($report, '192.0.2.1', $send, $storage, $now + 5) === 200 && $sent === 1,
+        'Retry does not deliver another copy.');
+    foreach (['Pool 2', 'Pool 3'] as $name) {
+        checkReport(deliverPoolReport(array_replace($report, ['name' => $name]), '192.0.2.1', $send, $storage, $now) === 200,
+            'Early reports accepted.');
+    }
+    checkReport(deliverPoolReport(array_replace($report, ['name' => 'Pool 4']), '192.0.2.1', $send, $storage, $now) === 429 && $sent === 3,
+        'Limit avoids extra delivery.');
+    checkReport(deliverPoolReport(array_replace($report, ['name' => 'Unavailable transport']), '192.0.2.2', $send, $storage, $now) === 503,
+        'Transport failure reported to client.');
+    checkReport(deliverPoolReport($report, '192.0.2.1', $send, $storage, $now + 901) === 200, 'Limit expires.');
+    echo "Missing-pool validation, retry and delivery checks passed.\n";
+} finally {
+    if (is_dir($storage)) {
+        unlink($storage . DIRECTORY_SEPARATOR . 'delivery.json');
+        rmdir($storage);
+    }
+}
