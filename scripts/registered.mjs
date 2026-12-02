@@ -1679,6 +1679,15 @@ function parsePoolHoursSentence($, venue, source, today) {
   return { hours: [group] };
 }
 
+function parseDatedImageSchedule($, venue, source) {
+  const { url, from, to, daily } = venue.reviewedSchedule;
+  const confirmed = $("a[href]").toArray().some(node => $(node).attr("href") === url);
+  const week = confirmed ? parseWeek(daily) : emptyWeek();
+  if (confirmed && week.some(day => day === null)) throw new Error("Missing days in reviewed swimming schedule");
+  const group = makeGroup({ label: venue.scheduleLabel, kind: "swim" }, week, source);
+  return { hours: [{ ...group, validFrom: from, validTo: to }] };
+}
+
 function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
@@ -1759,6 +1768,7 @@ const parsers = {
   datedSeasonWeeks: parseSeasonWeeks,
   datedLedaSummer: parseLedaSummer,
   datedSundsvallOutdoors: parseSundsvallOutdoors,
+  datedImageSchedule: parseDatedImageSchedule,
   himlabadet: parseHimlabadet,
   datedSummerSentence: parseSummerSentence,
   datedFirstCampSummer: parseFirstCampSummer,

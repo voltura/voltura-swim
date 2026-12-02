@@ -46,5 +46,9 @@
   "navet-umea": {
     "url": "https://www.umeplurret.se/",
     "evidence": "Navet multibassäng.{0,55}Babysim"
+  },
+  "hydrotrim-eskilstuna": {
+    "url": "https://www.hydrotrim.nu/babysim",
+    "evidence": "När barnet är minst 3 månader kan man börja på babysim"
   }
 }

@@ -4947,5 +4947,125 @@
         }]
       }
     ]
+  },
+  {
+    "municipalityCode": "0484",
+    "operator": "Parken Zoo",
+    "directory": "https://www.eskilstuna.se/kultur-och-fritid/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/icke-kommunala-idrottsanlaggningar-och-hallar",
+    "id": "parkenbadet",
+    "name": "Parkenbadet",
+    "format": "seasonNotice",
+    "url": "https://parkenzoo.se/att-gora/parkenbadet/",
+    "address": "Flackstavägen 13B",
+    "district": "Eskilstuna",
+    "location": [
+      59.3728164,
+      16.4800555
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "Tempererad simbassäng",
+        "kind": "lap"
+      },
+      {
+        "name": "Familje- och barnbassänger",
+        "kind": "leisure",
+        "quantity": 2
+      }
+    ],
+    "requiredText": "Parkenbadet",
+    "closedPattern": "Parkenbadet är (?:nu )?stängt för säsongen",
+    "photoSources": [
+      {
+        "url": "https://parkenzoo.se/att-gora/parkenbadet/",
+        "images": [
+          {
+            "url": "https://parkenzoo.se/app/uploads/parkenbadet.png",
+            "caption": "Parkenbadets utomhusbassäng"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Säsongsöppet. Parkens kalender visar badets tider separat från djurparken och tivolit."
+      ],
+      "links": [
+        {
+          "title": "Parkenbadets kalender",
+          "url": "https://parkenzoo.se/kalender/"
+        },
+        {
+          "title": "Entré och biljetter",
+          "url": "https://parkenzoo.se/infor-besoket/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "0484",
+    "operator": "Hydrotrim",
+    "directory": "https://visiteskilstuna.se/se--gora/aktiviteter--idrott/bad-badplatser--simning/hydrotrim",
+    "id": "hydrotrim-eskilstuna",
+    "name": "Hydrotrim",
+    "format": "datedImageSchedule",
+    "url": "https://www.hydrotrim.nu/drop-in-bad",
+    "factsUrl": "https://www.hydrotrim.nu/kontakt",
+    "address": "Gillbergavägen 1",
+    "district": "Eskilstuna",
+    "location": [
+      59.36164,
+      16.50961
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "scheduleLabel": "Drop-in-bad",
+    "schedule": "https://www.hydrotrim.nu/drop-in-bad",
+    "photoSources": [
+      {
+        "url": "https://www.hydrotrim.nu/babysim",
+        "images": [
+          {
+            "url": "https://irp.cdn-website.com/76b6b044/dms3rep/multi/opt/babysim-hydrotrim-1920w.png",
+            "caption": "Babysim i Hydrotrims varmvattenbassäng"
+          }
+        ]
+      }
+    ],
+    "reviewedSchedule": {
+      "url": "https://irp.cdn-website.com/76b6b044/files/uploaded/Bassa-ngschema-Ho-sten-2026-vecka-33-50-4d59d159.jpg",
+      "from": "2026-08-10",
+      "to": "2026-12-13",
+      "daily": [
+        "Måndag 11.30–13.30 (Vuxenbad, över 15 år)",
+        "Tisdag stängt",
+        "Onsdag 08.00–09.00 (Vuxenbad, över 15 år)",
+        "Torsdag stängt",
+        "Fredag 11.15–13.00 (Vuxenbad, över 15 år) 13.00–15.00 (Familjebad)",
+        "Lördag stängt",
+        "Söndag 14.00–16.00 (Familjebad)"
+      ]
+    },
+    "visit": {
+      "notes": [
+        "Övriga tider kan vara bokade för kurser eller privata sällskap. Se Hydrotrims bassängschema för aktuellt drop-in-bad."
+      ],
+      "links": [
+        {
+          "title": "Drop-in-bad och priser",
+          "url": "https://www.hydrotrim.nu/drop-in-bad"
+        }
+      ]
+    }
   }
 ]
