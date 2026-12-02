@@ -2064,6 +2064,47 @@
     }]
   },
   {
+    "id": "motala-simhall",
+    "name": "Motala simhall",
+    "municipalityCode": "0583",
+    "operator": "Motala kommun",
+    "format": "datedMotalaCalendar",
+    "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/",
+    "hoursUrl": "https://www.motala.se/uppleva-och-gora/motala-simhall/oppettider-i-motala-simhall/",
+    "factsUrl": "https://www.motala.se/uppleva-och-gora/motala-simhall/oppettider-i-motala-simhall/",
+    "factsSelector": "main .block-textblock-inner:has(a[href='mailto:simhallen@motala.se'])",
+    "address": "Östermalmsgatan 40",
+    "location": [58.5422, 15.04992],
+    "groups": [
+      { "heading": "^Lilla bassängen$", "label": "Lilla bassängen", "kind": "swim", "poolKind": "teaching", "poolLength": 12.5 },
+      { "heading": "^Motionssim i stora bassängen$", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Lek i stora bassängen$", "label": "Lek i stora bassängen", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap", "temperature": [27.6, 27.6] },
+      { "name": "Lilla bassängen", "length": 12.5, "kind": "teaching", "temperature": [32, 32] }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "visit": {
+      "notes": ["Fredag–söndag är badtiden högst två timmar."],
+      "links": [
+        { "title": "Badentré och tillgänglighet", "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/besoka-motala-simhall/" },
+        { "title": "Relaxens öppettider", "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/relaxen/" }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://motalasjostad.se/gora/bada-i-simhallen/",
+        "publisher": "Motala Sjöstad",
+        "images": [{
+          "url": "https://motalasjostad.se/wp-content/uploads/2022/02/simhall.png",
+          "preview": "https://motalasjostad.se/wp-content/uploads/2022/02/simhall-214x300.png",
+          "caption": "Bad vid Motala simhall"
+        }]
+      }
+    ]
+  },
+  {
     "id": "aminne-bassang",
     "name": "Åminne utomhusbassäng",
     "operator": "Åminne Fritid & Havsbad",

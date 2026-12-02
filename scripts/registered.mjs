@@ -2597,6 +2597,55 @@ function parseDated($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function motalaWidget($, spec) {
+  return heading($, spec.heading).nextUntil("h2", ".mk_opening_hours_js").first();
+}
+
+async function fetchMotalaCalendar(venue, url, fetchOfficial) {
+  const $ = load(await fetchOfficial(url));
+  await Promise.all(venue.groups.map(async spec => {
+    const widget = motalaWidget($, spec);
+    const link = widget.find("a[rel='next']").attr("href");
+    if (!link || !link.startsWith("/ajax/mk_opening_hours/")) return;
+    const next = await fetchOfficial(new URL(link, url).href).catch(() => undefined);
+    if (!next) return;
+    const $next = load(next);
+    widget.find(".mabel-bhi-businesshours-inline").append($next(".mbhi-row:has(.mabel-bhi-day)").toArray()
+      .map(row => $next(row).prop("outerHTML")).join(""));
+  }));
+  return $.html();
+}
+
+function parseMotalaCalendar($, venue, source, today) {
+  const lead = Number(normal($("main li").text()).match(/stänger\s+(\d{1,2})\s+minuter före badtidens slut/iu)?.[1]);
+  if (!Number.isFinite(lead)) throw new Error("Missing Motala cashier cutoff");
+  const schedules = venue.groups.map(spec => {
+    const days = new Map();
+    const rows = motalaWidget($, spec).find(".mbhi-row:has(.mabel-bhi-day)");
+    for (const row of rows.toArray()) {
+      const label = normal($(row).find(".mabel-bhi-day").text());
+      const date = dateOf(label, today);
+      const intervals = clockRanges(normal($(row).children("div").eq(1).text()));
+      if (!date || intervals === null || label.toLowerCase().split(" ")[0] !== weekdays[(new Date(date).getUTCDay() + 6) % 7]) continue;
+      if (date >= today && date <= addDays(today, 13)) days.set(date, intervals);
+    }
+    return days;
+  });
+  if (schedules.some(days => !days.has(today))) throw new Error("Missing current Motala pool hours");
+  const hours = venue.groups.map(spec => makeGroup(spec, emptyWeek(), source));
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const exceptions = [];
+  for (const date of schedules[0].keys()) {
+    if (!schedules.every(days => days.has(date))) continue;
+    const windows = schedules.map(days => days.get(date));
+    hours.forEach((group, index) => addOverride(exceptions, group, date, windows[index]));
+    const admission = combineSwimWindows(windows.flat()).map(window => ({ ...window, end: window.end - lead }))
+      .filter(window => window.end > window.start);
+    addOverride(exceptions, entry, date, admission);
+  }
+  return { hours: [...hours, entry], exceptions };
+}
+
 function parseSitevisionCalendar($, venue, source, today) {
   const items = $("main script[type='application/json'][data-id^='app_data_']").toArray().flatMap(node => {
     const data = JSON.parse($(node).text());
@@ -3819,6 +3868,7 @@ const parsers = {
   weeklyTables: parseWeeklyTables,
   datedTables: parseDated,
   datedList: parseDated,
+  datedMotalaCalendar: parseMotalaCalendar,
   datedLimeparkCalendar: parseLimeparkCalendar,
   datedSitevision: parseSitevisionCalendar,
   datedServiceGuide: parseServiceGuide,
@@ -4012,7 +4062,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const serviceGuide = venue.format === "datedServiceGuide";
         const limepark = venue.format === "datedLimeparkCalendar";
         const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
-          : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial) : venue.hoursWordPress
+          : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
+          : venue.format === "datedMotalaCalendar" ? fetchMotalaCalendar(venue, hours, fetchOfficial) : venue.hoursWordPress
           ? fetchOfficial(venue.hoursWordPress, "json").then(page => {
             if (page.status !== "publish" || !page.content?.rendered) throw new Error("Missing published WordPress swimming page");
             return "<main>" + page.content.rendered + "</main>";
