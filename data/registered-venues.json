@@ -17438,6 +17438,53 @@
     }]
   },
   {
+    "id": "akerbobadet",
+    "name": "Åkerbobadet",
+    "municipalityCode": "0885",
+    "operator": "Borgholms kommun",
+    "format": "akerbobadetHours",
+    "url": "https://www.borgholm.se/akerbobadet/",
+    "factsSelector": ".page-content",
+    "directory": "https://www.borgholm.se/badhus",
+    "address": "Byrumsvägen 14",
+    "district": "Löttorp",
+    "location": [57.166479, 17.004777],
+    "contact": { "phone": "0485-881 49", "email": "akerbobadet@borgholm.se" },
+    "pools": [{ "name": "Inomhusbassängen", "kind": "leisure", "length": 12.5, "temperature": [33, 33] }],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "links": [
+        { "title": "Badets öppettider och priser", "url": "https://www.borgholm.se/akerbobadet/" },
+        { "title": "Boka vattengympa", "url": "https://service.borgholm.se/Serviceintroduction.aspx?Service=KLF_vattengympa_akerbo" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.borgholm.se/akerbobadet/",
+      "images": [{ "url": "https://www.borgholm.se/wp-content/uploads/2026/08/ALEX0268-980x400.jpg", "caption": "Badande på Åkerbobadet" }]
+    }]
+  },
+  {
+    "id": "akerbobadet-utomhus",
+    "facilityId": "akerbobadet",
+    "name": "Åkerbobadets utomhusbad",
+    "municipalityCode": "0885",
+    "operator": "Borgholms kommun",
+    "format": "datedAkerbobadetOutdoor",
+    "url": "https://www.borgholm.se/akerbobadet/",
+    "directory": "https://www.borgholm.se/badhus",
+    "address": "Byrumsvägen 14",
+    "district": "Löttorp",
+    "location": [57.16649, 17.00468],
+    "environment": "outdoor",
+    "contact": { "phone": "0485-881 49", "email": "akerbobadet@borgholm.se" },
+    "pools": [
+      { "name": "Utomhusbassängen", "kind": "lap", "length": 25 },
+      { "name": "Plaskpoolen", "kind": "leisure" }
+    ],
+    "amenities": ["classes"],
+    "photoSources": []
+  },
+  {
     "id": "nybro-simhall",
     "name": "Nybro simhall",
     "municipalityCode": "0881",

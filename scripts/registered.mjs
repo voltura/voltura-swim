@@ -1860,6 +1860,35 @@ function borgholmNotices(venue, html) {
   return { notices, exceptions: [] };
 }
 
+function parseAkerbobadetHours($, _venue, source, today) {
+  const rows = heading($, "^Öppettider$").nextUntil("h2,h3,h4", "p,ul");
+  const text = lines($, rows);
+  const notice = text.find(row => /^Från och med .+ kommer badet att vara stängt på grund av reparation/iu.test(row));
+  const closure = notice && { from: dateOf(notice, today), text: notice.split(".")[0] + ".", url: source.url };
+  if (closure?.from && today >= closure.from) return { closure };
+  const cutoff = text.map(row => row.match(/poolen och kiosken stänger (\d+) minuter innan stängningstid/iu)?.[1]).find(Boolean);
+  const week = parseWeek(text.map(row => row.replace(/,?\s+klockan\s*/iu, " ").replace(/(\d{1,2})\s*[-–]\s*(\d{1,2})$/u, "$1:00–$2:00")));
+  if (!week.some(Boolean)) throw new Error("Missing Åkerbobadet public timetable");
+  const swim = week.map(windows => (windows ?? []).map(({ start, end }) => ({ start, end: end - Number(cutoff ?? 0) }))
+    .filter(window => window.end > window.start));
+  return { hours: [makeGroup({ label: "Inomhusbassäng", kind: "swim" }, swim, source)], ...(closure?.from && { closure }) };
+}
+
+function parseAkerbobadetOutdoor($, _venue, source, today) {
+  const text = normal(heading($, "^Utomhusbassäng$").next("p").text());
+  if (!/^Sommartid har vi en uppvärmd utomhusbassäng/iu.test(text)) throw new Error("Missing Åkerbobadet seasonal pool details");
+  const year = Number(today.slice(0, 4));
+  const lastWeek = Number(text.match(/öppen till och med vecka (\d{1,2})/iu)?.[1]);
+  const end = lastWeek ? addDays(isoWeekStart(year, lastWeek), 6) : year + "-08-31";
+  if (today < year + "-06-01") {
+    return { closure: { to: year + "-05-31", text: "Stängt för säsongen", url: source.url } };
+  }
+  if (today > end) {
+    return { closure: { from: addDays(end, 1), to: (year + 1) + "-05-31", text: "Stängt för säsongen", url: source.url } };
+  }
+  return { hours: [makeGroup({ label: "Utomhusbassäng", kind: "swim" }, emptyWeek(), source)] };
+}
+
 function parseMonsterasHours($, venue, source) {
   const hours = venue.groups.map(group => {
     const timetable = heading($, "^" + group.heading + "$").nextUntil("h2,h3,h4", "ul").first();
@@ -12258,6 +12287,8 @@ const parsers = {
   datedMoliden: parseMoliden,
   lunnevibadet: parseLunnevibadet,
   borgholmHours: parseBorgholmHours,
+  akerbobadetHours: parseAkerbobadetHours,
+  datedAkerbobadetOutdoor: parseAkerbobadetOutdoor,
   datedToreboda: parseToreboda,
   datedArdalabadet: parseArdalabadet,
   datedVilanOutdoor: parseVilanOutdoor,

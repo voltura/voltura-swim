@@ -313,6 +313,7 @@ const operatorLogos = new Map([
   ["Ljusdals kommun", { src: `${base}operators/ljusdals-kommun.svg`, kind: "local", width: 987, height: 165 }],
   ["Söderhamns kommun", { src: `${base}operators/soderhamns-kommun.svg`, kind: "local operator-logo-local-dark", width: 202, height: 65 }],
   ["Söderhamns Babysim", { src: `${base}operators/soderhamns-babysim.png`, kind: "local", width: 200, height: 216 }],
+  ["Borgholms kommun", { src: `${base}operators/borgholms-kommun.svg`, kind: "local operator-logo-local-dark", width: 128.83, height: 43.93 }],
   ["Gnesta kommun", { src: `${base}operators/gnesta-kommun.png`, kind: "local operator-logo-local-dark", width: 360, height: 121 }],
   ["Vingåkers kommun", { src: `${base}operators/vingakers-kommun.svg`, kind: "local", width: 385.51, height: 143.82 }],
   ["Ockelbo kommun", { src: `${base}operators/ockelbo-kommun.svg`, kind: "local", width: 664, height: 244 }],
