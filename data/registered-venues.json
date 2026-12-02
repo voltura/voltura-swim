@@ -3456,6 +3456,59 @@
     ]
   },
   {
+    "id": "skepplanda-simhall",
+    "name": "Skepplanda simhall",
+    "municipalityCode": "1440",
+    "operator": "Ale kommun",
+    "format": "skepplandaWeek",
+    "url": "https://ale.se/uppleva-och-gora/idrott-motion-och-fritid/simhall.html",
+    "factsSelector": "main #h-KontaktaSkepplandasimhall",
+    "address": "Albotorget 9",
+    "district": "Skepplanda",
+    "location": [
+      57.9814,
+      12.21271
+    ],
+    "contact": {
+      "phone": "0303-70 35 09"
+    },
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Insläppet stänger 30 minuter före bassängen.",
+        "Badtemperaturen varierar med aktivitet. Se kommunens schema."
+      ],
+      "links": [
+        {
+          "title": "Tillgänglighet",
+          "url": "https://www.t-d.se/sv/TD4/Avtal/Ale-kommun/Skepplanda-Simhall/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://ale.se/uppleva-och-gora/idrott-motion-och-fritid/simhall.html",
+        "images": [
+          {
+            "url": "/images/200.4cfe54b619a7bbe05e22846/1763041448415/Simhallen.webp",
+            "preview": "/images/200.4cfe54b619a7bbe05e22846/1763041448415/x480p/Simhallen.webp",
+            "caption": "Bassängen i Skepplanda simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "oasen-sim-och-ishall",
     "name": "Oasen sim- och ishall",
     "municipalityCode": "1482",

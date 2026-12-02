@@ -70,6 +70,50 @@ function addOverride(exceptions, group, date, intervals) {
   if (date && intervals !== null) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, intervals });
 }
 
+function parseSkepplandaWeek($, _venue, source, today) {
+  const page = normal($("main").text());
+  const table = $("main table").filter((_, node) =>
+    /badtemperatur/iu.test($(node).find("tr").first().text())).first();
+  const entry = emptyWeek().map(() => []);
+  const lap = emptyWeek().map(() => []);
+  const family = emptyWeek().map(() => []);
+  const covered = new Set();
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+    if (day < 0) continue;
+    covered.add(day);
+    for (const slot of lines($, cells.eq(1)).flatMap(line => line.split(/(?=kl\s*\d)/iu))) {
+      const times = clockRanges(slot) ?? [];
+      if (/motionssim/iu.test(slot)) lap[day].push(...times);
+      if (/bad oc[hk]+ lek/iu.test(slot)) family[day].push(...times);
+    }
+    entry[day] = combineSwimWindows([...lap[day], ...family[day]]).map(({ start, end }) => ({ start, end: end - 30 }))
+      .filter(({ start, end }) => start < end);
+  }
+  if (covered.size < 5 || !entry.some(day => day.length) || !/insläpp[^.]*30 minuter/iu.test(page)) {
+    throw new Error("Missing Skepplanda swimming timetable or admission cutoff");
+  }
+  const hours = [
+    makeGroup({ label: "Insläpp", kind: "entry" }, entry, source),
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
+    makeGroup({ label: "Bad och lek", kind: "swim" }, family, source),
+  ];
+  const exceptions = [];
+  if (/stängt i maj månad/iu.test(table.text())) {
+    const year = Number(today.slice(0, 4));
+    for (const candidate of [year, year + 1]) {
+      for (let day = 1; day <= 31; day++) {
+        const date = new Date(Date.UTC(candidate, 4, day));
+        if (date.getUTCDay() !== 6) continue;
+        const iso = date.toISOString().slice(0, 10);
+        if (iso >= today) hours.forEach(group => addOverride(exceptions, group, iso, []));
+      }
+    }
+  }
+  return { hours, exceptions, holidays: /stäng[dt][^.]*röda dagar/iu.test(page) ? publicHolidays : [] };
+}
+
 function parseJokkmokkWeek($, _venue, source, today) {
   const rows = lines($, ($("main").length ? $("main") : $("body")).find("p"));
   const regular = rows.map(row => row.match(/öppet för allmänheten\s+([^.!]+?)\s+kl(?:ockan)?\.?\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu)).find(Boolean);
@@ -12504,6 +12548,7 @@ const parsers = {
   datedBergsjoSwim: parseBergsjoSwim,
   datedHasselaSwim: parseHasselaSwim,
   datedKrokomCalendar: parseKrokomCalendar,
+  skepplandaWeek: parseSkepplandaWeek,
   soderhamnAquarena: parseSoderhamnAquarena,
   farilaSwim: parseFarilaSwim,
   arjangWeek: parseArjang,
