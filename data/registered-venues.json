@@ -11353,6 +11353,75 @@
     ]
   },
   {
+    "id": "metropoolen",
+    "name": "Metropoolen",
+    "operator": "Avesta kommun",
+    "municipalityCode": "2084",
+    "format": "avestaPool",
+    "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/",
+    "directory": "https://www.avesta.se/gora-och-uppleva/aktivitet-och-friluftsliv/sport-motion-och-bad/",
+    "address": "Engelbrektsgatan 17",
+    "district": "Avesta",
+    "location": [60.1398983, 16.178747],
+    "contact": { "phone": "0226-64 51 50", "email": "metropoolen@avesta.se" },
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 6 },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "temperature": [33, 34] },
+      { "name": "Nöjesbassängen", "kind": "leisure" },
+      { "name": "Barnplaskbassängen", "kind": "leisure" }
+    ],
+    "groups": [{ "label": "Badhuset", "kind": "swim", "column": 1 }],
+    "visit": {
+      "notes": ["På tisdagskvällar under terminerna är badlandskapet och bastun reserverade för gäster från 18 år kl. 18–21."],
+      "links": [
+        { "title": "Undervisningsbassängens tider", "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/undervisningsbassangen/" },
+        { "title": "Simskola och babysim", "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/simskola/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.visitdalarna.se/gora/aktiviteter/metropoolen-avesta",
+      "publisher": "Visit Dalarna",
+      "images": [{
+        "url": "https://www.visitdalarna.se/sites/cb_dalarna/files/styles/slide_large/http/images.citybreak.com/5979701.jpeg.webp",
+        "preview": "https://www.visitdalarna.se/sites/cb_dalarna/files/styles/cbis_product_large/http/images.citybreak.com/5979701.jpeg.webp",
+        "caption": "Motionsbassängen och badlandskapet på Metropoolen"
+      }]
+    }]
+  },
+  {
+    "id": "horndals-badhus",
+    "name": "Horndals badhus",
+    "operator": "Avesta kommun",
+    "municipalityCode": "2084",
+    "format": "avestaPool",
+    "url": "https://www.avesta.se/gora-och-uppleva/horndals-badhus2/",
+    "directory": "https://www.avesta.se/gora-och-uppleva/aktivitet-och-friluftsliv/sport-motion-och-bad/",
+    "address": "Kyrkbacksvägen 5",
+    "district": "Horndal",
+    "location": [60.2905705, 16.4041626],
+    "contact": { "phone": "0226-64 59 64" },
+    "amenities": ["gym", "classes"],
+    "pools": [{ "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 4 }],
+    "groups": [
+      { "label": "Bassäng", "kind": "swim", "poolKind": "lap", "poolLength": 25, "column": 1 },
+      { "label": "Kassa", "kind": "entry", "column": 2 }
+    ],
+    "visit": {
+      "notes": ["Onsdag och fredag kl. 19–20 är bassängen öppen enbart för motionssim."],
+      "links": [
+        { "title": "Planerade reparationsarbeten", "url": "https://www.avesta.se/-/nyheter/uppleva-och-gora/horndals-badhus/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.avesta.se/gora-och-uppleva/horndals-badhus2/",
+      "images": [{
+        "url": "/globalassets/for-alla-sidor/gora-och-uppleva/sport-motion-och-bad/bilder/horndal-simhall.jpeg",
+        "caption": "Simbassängen i Horndals badhus"
+      }]
+    }]
+  },
+  {
     "id": "ludvikabadet",
     "name": "Ludvikabadet",
     "operator": "Ludvika kommun",

@@ -5967,6 +5967,42 @@ function parseWeeklyTables($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseAvestaPool($, venue, source, today) {
+  const content = $(".page-content-main").first();
+  const table = tableRows($, content.find("table").first());
+  const expected = venue.groups.length === 1 ? weekdays : weekdays.slice(0, 5);
+  const rows = table.filter(([day]) => weekdays.includes(day.toLowerCase()));
+  if (expected.some(day => !rows.some(([key]) => key.toLowerCase() === day))) throw new Error("Missing Avesta pool weekdays");
+  const hours = venue.groups.map(spec => {
+    const week = Array.from({ length: 7 }, () => []);
+    for (const [label, ...cells] of rows) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      const value = cells[spec.column - 1];
+      const ordinary = value?.split(/(?<=\d)\.\s+|\s+Mellan\s+\d/iu)[0];
+      const windows = ordinary && clockRanges(ordinary);
+      if (!windows) throw new Error("Invalid Avesta pool time: " + label);
+      const note = /pensionärsbad/iu.test(cells[0]) ? "Pensionärsbad" : /endast motionssim/iu.test(value) ? value.split(/(?<=\d)\.\s+/u)[1] : undefined;
+      week[day].push(...windows.map(interval => note ? { ...interval, note, ...(/pensionärsbad/iu.test(note) && { restricted: true }) } : interval));
+    }
+    return makeGroup(spec, week, source);
+  });
+  const notices = [];
+  const exceptions = [];
+  for (const row of lines($, content.find("p"))) {
+    if (/reparationsarbete/iu.test(row) && /badhus och gym håller stängt/iu.test(row)) {
+      const period = row.match(/stängt (?:från och med |från )?(\d{1,2} \p{L}+(?: 20\d{2})?)\s*(?:[-–]|till och med|till)\s*(\d{1,2} \p{L}+(?: 20\d{2})?)/iu);
+      const from = period && dateOf(period[1], today);
+      const to = period && dateOf(period[2], today);
+      if (from && to && from <= to) exceptions.push({ from, to, intervals: [] });
+      notices.push({ ...(from && to && { from, to }), text: row, url: source.url });
+    } else if (/fjärrvärmen/iu.test(row) && /kallvatten i duschar/iu.test(row)) {
+      const date = dateOf(row, today);
+      if (date) notices.push({ from: date, to: date, text: row, url: source.url });
+    }
+  }
+  return { hours, exceptions, notices };
+}
+
 function knivstaHolidayHours(html, venue, today, hours) {
   const $ = load(html);
   const rows = $("main table").toArray().map(node => tableRows($, node))
@@ -11771,6 +11807,7 @@ const parsers = {
   kustparksbadet: parseKustparksbadet,
   datedKneippbyn: parseKneippbyn,
   weeklyTables: parseWeeklyTables,
+  avestaPool: parseAvestaPool,
   storumanHours: parseStorumanHours,
   malaHours: parseMalaHours,
   knivstaWeek: parseWeeklyTables,

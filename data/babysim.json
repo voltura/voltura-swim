@@ -1,4 +1,8 @@
 {
+  "metropoolen": {
+    "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/simskola/",
+    "pattern": "Boka plats till simskola och babysim"
+  },
   "ljusne-inomhusbad": {
     "url": "https://www.svenskalag.se/soderhamnsbabysim",
     "evidence": "kursstarter i Ljusne[\\s\\S]*Anmälan Babysim"
