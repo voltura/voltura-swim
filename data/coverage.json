@@ -509,5 +509,16 @@
       "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad",
       "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/oppettider-badhuset-kaskad"
     ]
+  },
+  {
+    "municipalityCode": "0880",
+    "status": "in review",
+    "sources": [
+      "https://kalmar.se/uppleva-och-gora/idrott-och-motion/vattnets-hus/om-vattnets-hus.html",
+      "https://www.vattnetshuskalmar.se/ppettider/",
+      "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+      "https://www.openstreetmap.org/way/1424934174",
+      "https://kalmar.se/download/18.6cbb5a7a17943ac39c62c03/1621250099006/01-hyresupphandling-ny-bad-och-friskvardsanlaggning.PDF"
+    ]
   }
 ]

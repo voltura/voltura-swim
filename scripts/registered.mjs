@@ -1707,6 +1707,61 @@ function parseLedaSummer($, _venue, source, today) {
   return publishedSummer(blocks, year, today, source);
 }
 
+function parseParydSummer($, _venue, source, today) {
+  const rows = lines($, $(".template-text p"));
+  const schedule = rows.flatMap((row, index) => {
+    const heading = row.match(/^Öppettider v\s*([\d,\s–-]+):?$/iu);
+    if (!heading) return [];
+    const next = rows.findIndex((value, i) => i > index && /^(?:Öppettider|Undantag)/iu.test(value));
+    const week = parseWeek(rows.slice(index + 1, next < 0 ? undefined : next));
+    return heading[1].split(",").map(value => {
+      const [first, last = first] = value.trim().split(/\s*[-–]\s*/u).map(Number);
+      return { first, last, week: week.map(day => day ?? []) };
+    });
+  }).sort((a, b) => a.first - b.first);
+  if (!schedule.length || schedule.some(block => block.first < 1 || block.last > 53 || block.last < block.first
+    || !block.week.some(day => day.length))) throw new Error("Unrecognized Pårydsbadet summer schedule");
+  const year = Number(today.slice(0, 4));
+  const jan4 = year + "-01-04";
+  const weekOne = addDays(jan4, -(new Date(jan4).getUTCDay() + 6) % 7);
+  const result = publishedSummer(schedule.map(({ first, last, week }) => ({
+    from: addDays(weekOne, (first - 1) * 7), to: addDays(weekOne, last * 7 - 1), week,
+  })), year, today, source);
+  if (rows.some(row => /midsommarafton stängt/iu.test(row))) {
+    addOverride(result.exceptions, result.hours[0], holidayDates(year).midsommarafton, []);
+  }
+  return result;
+}
+
+function parseVattnetsHus($, venue, source, today) {
+  const { label, poolKind, poolLength } = venue.hoursGroup;
+  const panel = heading($, "^" + label + "$").parent();
+  const rows = lines($, panel.children("p"));
+  const week = parseWeek(rows.flatMap((row, index) => weekdayStart.test(row) ? [row + " " + (rows[index + 1] ?? "")] : []));
+  const admissionCutoff = $("p").toArray().map(node => normal($(node).text()))
+    .map(row => row.match(/Receptionen stänger (\d+) minuter före bassängerna/iu)).find(Boolean);
+  if (!admissionCutoff || week.some(day => day === null)) throw new Error("Incomplete Vattnets Hus day or last entry");
+  const lead = Number(admissionCutoff[1]);
+  const entryHours = windows => windows.map(({ start, end }) => ({ start, end: end - lead })).filter(window => window.end > window.start);
+  const swim = makeGroup({ label, kind: "swim", poolKind, poolLength }, week, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week.map(entryHours), source);
+  const exceptions = [];
+  const irregular = $("#Avvikande");
+  if (!irregular.length) throw new Error("Missing Vattnets Hus irregular hours section");
+  const service = label === "Motionssim" ? /^motionss?im$/iu : /^vattenlandet$/iu;
+  irregular.find("h3").each((_, node) => {
+    const date = dateOf(normal($(node).text()), today);
+    if (!date) return;
+    const entries = lines($, $(node).nextUntil("h3", "p"));
+    const index = entries.findIndex(item => service.test(item));
+    const windows = clockRanges(entries[index + 1] ?? "");
+    if (index < 0 || windows === null) return;
+    addOverride(exceptions, swim, date, windows);
+    addOverride(exceptions, entry, date, entryHours(windows));
+  });
+  return { hours: [swim, entry], exceptions };
+}
+
 function parseSundsvallOutdoors($, venue, source, today) {
   const place = $(venue.outdoorHeading).filter("h2").first();
   const block = place.nextUntil("h2");
@@ -2062,6 +2117,8 @@ const parsers = {
   datedPublishedWeeks: parsePublishedWeeks,
   datedSeasonWeeks: parseSeasonWeeks,
   datedLedaSummer: parseLedaSummer,
+  datedParydSummer: parseParydSummer,
+  vattnetsHus: parseVattnetsHus,
   datedSundsvallOutdoors: parseSundsvallOutdoors,
   datedImageSchedule: parseDatedImageSchedule,
   storsjobadet: parseStorsjobadet,

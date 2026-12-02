@@ -72,6 +72,9 @@ const operatorLogos = new Map([
     ["Himlabadet", "himlabadet.png", 265, 62],
     ["Karlstads kommun", "karlstads-kommun.svg", 325, 64],
     ["Sundstabadet", "sundstabadet.svg", 308, 64],
+    ["Kunskapsporten AB", "kunskapsporten.png", 641, 226],
+    ["Vattnets Hus Kalmar", "vattnets-hus-kalmar.png", 658, 148],
+    ["IFK Påryd", "ifk-paryd.png", 200, 216],
     ["Furuvik", "furuvik.png", 1281, 536],
     ["Landskrona stad", "landskrona-stad.svg", 242, 55],
     ["Landskrona Simsällskap", "landskrona-simsallskap.png", 1693, 2425],
@@ -118,6 +121,7 @@ const facilityBrands = new Map([
   ["himlabadet", "Himlabadet"],
   ["sundstabadet", "Sundstabadet"],
   ["storsjobadet", "Storsjöbadet"],
+  ["vattnets-hus-kalmar", "Vattnets Hus Kalmar"],
 ]);
 
 export function facilityOperatorLogo(facility: Facility, decorative = false) {

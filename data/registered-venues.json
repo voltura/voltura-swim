@@ -5850,5 +5850,199 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vattnets-hus-kalmar",
+    "name": "Vattnets Hus Kalmar",
+    "operator": "Kunskapsporten AB",
+    "municipalityCode": "0880",
+    "format": "vattnetsHus",
+    "url": "https://vattnetshuskalmar.se/simhall/",
+    "hoursUrl": "https://www.vattnetshuskalmar.se/ppettider/",
+    "directory": "https://kalmar.se/uppleva-och-gora/idrott-och-motion/vattnets-hus/om-vattnets-hus.html",
+    "address": "Lotusvägen 11",
+    "district": "Snurrom",
+    "location": [
+      56.71187,
+      16.31799
+    ],
+    "hoursGroup": {
+      "label": "Motionssim",
+      "poolKind": "lap"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassäng (justerbar till 23, 25 eller 50 meter)",
+        "length": 50,
+        "temperature": [
+          28,
+          28
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassänger",
+        "quantity": 2,
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Bassängens längd varierar. Kontrollera bassängschemat inför besöket, särskilt för 50-meterssim."
+      ],
+      "links": [
+        {
+          "title": "Entrépriser",
+          "url": "https://www.vattnetshuskalmar.se/priser"
+        },
+        {
+          "title": "Bassängschema och entréregler",
+          "url": "https://vattnetshuskalmar.se/simhall/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattnetshuskalmar.se/simhall/",
+        "images": [
+          {
+            "url": "https://vattnetshuskalmar.se/onewebmedia/IMG_9681.JPG",
+            "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/vattnetshuskalmar.se/media/vattnetshuskalmar.se/onewebmedia/IMG_9681.JPG?withoutEnlargement&resize=550,320&quality=85",
+            "caption": "Motionsbassängen i Vattnets Hus Kalmar"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattnets-hus-kalmar-vattenlandet",
+    "facilityId": "vattnets-hus-kalmar",
+    "name": "Vattenlandet",
+    "operator": "Kunskapsporten AB",
+    "municipalityCode": "0880",
+    "format": "vattnetsHus",
+    "url": "https://vattnetshuskalmar.se/simhall/",
+    "hoursUrl": "https://www.vattnetshuskalmar.se/ppettider/",
+    "directory": "https://kalmar.se/uppleva-och-gora/idrott-och-motion/vattnets-hus/om-vattnets-hus.html",
+    "address": "Lotusvägen 11",
+    "district": "Snurrom",
+    "location": [
+      56.71187,
+      16.31799
+    ],
+    "hoursGroup": {
+      "label": "Vattenlandet",
+      "poolKind": "leisure"
+    },
+    "pools": [
+      {
+        "name": "Aktivitetspool",
+        "temperature": [
+          30,
+          30
+        ],
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpool",
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "leisure"
+      },
+      {
+        "name": "Babypool",
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "hotTub"
+    ],
+    "visit": {
+      "notes": [
+        "Barn under 12 år måste komma med en simkunnig vuxen."
+      ],
+      "links": [
+        {
+          "title": "Entrépriser",
+          "url": "https://www.vattnetshuskalmar.se/priser"
+        },
+        {
+          "title": "Ordningsregler",
+          "url": "https://vattnetshuskalmar.se/om-oss/regler-s-kerhet"
+        }
+      ]
+    }
+  },
+  {
+    "id": "parydsbadet",
+    "name": "Pårydsbadet",
+    "operator": "IFK Påryd",
+    "municipalityCode": "0880",
+    "format": "datedParydSummer",
+    "environment": "outdoor",
+    "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+    "address": "Järnvägen 5",
+    "district": "Påryd",
+    "location": [
+      56.5717,
+      15.93064
+    ],
+    "pools": [
+      {
+        "name": "Tempererad utomhusbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Säsongsöppet. Enkel entré från 15 år 60 kr, barn 40 kr enligt IFK Påryd.",
+        "När simskola pågår kan den grunda delen vara avstängd."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och entré",
+          "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+        "images": [
+          {
+            "url": "https://images.svenskalag.se/e959a5b2-4a36-4049-943d-db9ce2c3a219/20130817_140922%20i%20kollage%202.jpg?0",
+            "caption": "Pårydsbadets utebassänger"
+          }
+        ]
+      }
+    ]
   }
 ]
