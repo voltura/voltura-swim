@@ -217,7 +217,9 @@
     "municipalityCode": "0380",
     "status": "in review",
     "sources": [
-      "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/"
+      "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/",
+      "https://fyrishov.se/infor-besoket/oppettider/",
+      "https://www.simkraften.se/balingebadet"
     ]
   },
   {
@@ -252,7 +254,9 @@
     "municipalityCode": "0580",
     "status": "in review",
     "sources": [
-      "https://www.medley.se/vara-anlaggningar/"
+      "https://www.medley.se/vara-anlaggningar/",
+      "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
+      "https://www.valkebobadet.se/Start"
     ]
   },
   {
@@ -274,7 +278,9 @@
     "status": "in review",
     "sources": [
       "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
-      "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger.html"
+      "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger.html",
+      "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
+      "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet.html"
     ]
   },
   {
@@ -284,6 +290,14 @@
       "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
       "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall",
       "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/"
+    ]
+  },
+  {
+    "municipalityCode": "1283",
+    "status": "in review",
+    "sources": [
+      "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/",
+      "https://helsingborgshem.se/artikel/drottninghogsbadet"
     ]
   },
   {
@@ -316,10 +330,21 @@
     ]
   },
   {
+    "municipalityCode": "1880",
+    "status": "in review",
+    "sources": [
+      "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+      "https://gustavsvik.se/avvikelser/"
+    ]
+  },
+  {
     "municipalityCode": "1980",
     "status": "in review",
     "sources": [
-      "https://www.medley.se/vara-anlaggningar/"
+      "https://www.medley.se/vara-anlaggningar/",
+      "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
+      "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/kristiansborgsbadet.html",
+      "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html"
     ]
   },
   {

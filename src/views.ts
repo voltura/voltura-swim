@@ -30,6 +30,8 @@ const operatorLogos = new Map([
     ["Salems kommun", "salems-kommun.svg", 145, 64],
     ["Göteborgs Stad", "goteborgs-stad.svg", 211, 70],
     ["Lunds kommun", "lunds-kommun.svg", 488, 247],
+    ["Örebro kommun", "orebro-kommun.png", 96, 154],
+    ["Västerås stad", "vasteras-stad.svg", 337, 208],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],

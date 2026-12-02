@@ -75,8 +75,8 @@ function parseActic($, venue, source, today) {
   for (const list of lists) {
     const rows = tabs ? $(list).find("ul").first().children("li") : $(list).children("li").slice(1);
     const header = $(list).children("li").first();
-    const label = normal(header.find("span").first().text() || header.text()).replace(/\s+idag.*$/iu, "");
-    const kind = /^Kassan$/iu.test(label) ? "entry" : /^(?:Bassängen|Bad|Äventyrsbad|Simhall öppen)$/iu.test(label) ? "swim" : /^Gym$/iu.test(label) ? "gym" : "";
+    const label = normal(header.find("span").first().text() || header.text()).replace(/\s+idag.*$/iu, "").replace(/^Öppettider\s+/iu, "");
+    const kind = /^Kassan$/iu.test(label) ? "entry" : /^(?:Bassäng(?:en)?|Bad|Äventyrsbad|Simhall öppen)$/iu.test(label) ? "swim" : /^Gym$/iu.test(label) ? "gym" : "";
     if (!kind) {
       if (/^Avvikande tider$/iu.test(label)) exceptionLists.push(rows.toArray());
       continue;
@@ -299,6 +299,48 @@ function parseValhalla($, _venue, source, today) {
     if (date && date >= today) addOverride(exceptions, group, date, clockRanges(value));
   }
   return { hours: [group], exceptions };
+}
+
+function parsePoolScheduleTable($, venue, source) {
+  const table = $("main table").filter((_, node) => {
+    const header = tableRows($, node)[0] ?? [];
+    return header[0] === "Dag" && venue.groups.every(spec => header.some(label => new RegExp(spec.column, "iu").test(label)));
+  }).first();
+  if (!table.length) throw new Error("Missing public pool timetable");
+  const header = tableRows($, table)[0];
+  const hours = venue.groups.map(spec => {
+    const column = header.findIndex(label => new RegExp(spec.column, "iu").test(label));
+    const week = emptyWeek();
+    table.find("tbody tr").each((_, row) => {
+      const cells = $(row).children("th,td");
+      const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+      if (day < 0) return;
+      const written = lines($, cells.eq(column));
+      const schedule = (spec.firstLineOnly ? written.slice(0, 1) : written).filter(line =>
+        !/^(?:skolsim|simskola|vattenträning|bokning|omklädningsrum|\*)/iu.test(line));
+      const windows = schedule.map(line => clockRanges(fullClock(line)));
+      if (schedule.length && windows.every(value => value !== null)) week[day] = windows.flat();
+    });
+    return makeGroup(spec, week, source);
+  });
+  return { hours };
+}
+
+function parseWeekdayAdmission($, _venue, source) {
+  const paragraph = $("p").toArray().map(node => normal($(node).text())).find(text =>
+    /motionssim för privatpersoner mellan klockan .* på vardagar/iu.test(text));
+  const hoursText = paragraph?.match(/mellan klockan (.+?) på vardagar/iu)?.[1];
+  const cutoff = paragraph?.match(/Receptionen stänger klockan (\d{1,2})[.:](\d{2})/iu);
+  const intervals = hoursText && clockRanges(hoursText);
+  if (intervals?.length !== 1 || !cutoff) throw new Error("Missing weekday public swimming or last admission");
+  const [window] = intervals;
+  const end = minutes(cutoff[1], cutoff[2]);
+  if (!(window.start < end && end <= window.end)) throw new Error("Invalid public swimming cutoff");
+  const week = span => weekdays.map((_, day) => day < 5 ? [span] : []);
+  return { hours: [
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap" }, week(window), source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, week({ start: window.start, end }), source),
+  ] };
 }
 
 function tableRows($, table) {
@@ -674,6 +716,8 @@ const parsers = {
   malmoHours: parseMalmoHours,
   hogevallHours: parseHogevall,
   valhallaHours: parseValhalla,
+  poolScheduleTable: parsePoolScheduleTable,
+  weekdayAdmission: parseWeekdayAdmission,
   weekSpans: parseWeekSpans,
   clubWeek: parseClub,
   botkyrkaTable: (page, _venue, source, today) => parseBotkyrka(page, source, today),
@@ -741,6 +785,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     schedules: venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [],
     booking: [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
+    ...(venue.visit && { visit: venue.visit }),
   };
   if (venue.exceptionsUrl && !specialHours && previousStatus) {
     section.exceptions = previousSection.exceptions;

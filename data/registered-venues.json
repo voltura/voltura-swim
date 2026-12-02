@@ -2188,5 +2188,509 @@
         ]
       }
     ]
+  },
+  {
+    "municipalityCode": "1280",
+    "operator": "Malmö stad",
+    "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
+    "id": "simhallsbadet-malmo",
+    "name": "Simhallsbadet",
+    "format": "weekdayAdmission",
+    "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
+    "address": "Regementsgatan 24",
+    "district": "Malmö",
+    "location": [
+      55.59944,
+      12.99278
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Motionssim för privatpersoner. Månadskort säljs i receptionen."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
+        "images": [
+          {
+            "url": "/images/18.1f0286941718bf2e8bf1179/1587464932189/IMG_0985n.jpg",
+            "caption": "Simhallsbadet i Malmö"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1280",
+    "operator": "Malmö stad",
+    "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
+    "id": "lindangsbadet",
+    "name": "Lindängsbadet",
+    "environment": "outdoor",
+    "format": "seasonNotice",
+    "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet.html",
+    "hoursUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Besoka-Lindangsbadet.html",
+    "address": "Koralgatan 51",
+    "district": "Lindängen",
+    "location": [
+      55.563084,
+      13.016463
+    ],
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      }
+    ],
+    "seasonPattern": "håller öppet för allmänheten (\\d{1,2} \\p{L}+)\\s*[-–]\\s*(\\d{1,2} \\p{L}+)",
+    "photoSources": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet.html",
+        "images": [
+          {
+            "url": "/images/18.437d186119ed4baa5965aa5/1785929941164/Sommarsimskola%202026%20-%20Lind%C3%A4ngsbadet%20(5)%20-%20puffbild.jpg",
+            "caption": "Simskola på Lindängsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fyrishov",
+    "name": "Fyrishov",
+    "municipalityCode": "0380",
+    "operator": "Uppsala kommun arenor och fastigheter AB",
+    "format": "seasonNotice",
+    "url": "https://fyrishov.se/bada/",
+    "hoursUrl": "https://fyrishov.se/infor-besoket/oppettider/",
+    "directory": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/",
+    "address": "Idrottsgatan 2",
+    "district": "Svartbäcken",
+    "location": [
+      59.870846,
+      17.62284
+    ],
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbad",
+        "kind": "leisure"
+      }
+    ],
+    "closedPattern": "Hela badet är stängt tills vidare",
+    "closureText": "Hela badet är stängt tills vidare.",
+    "photoSources": [
+      {
+        "url": "https://fyrishov.se/bada/",
+        "publisher": "Fyrishov",
+        "images": [
+          {
+            "url": "/content/uploads/2015/05/700x384_%C3%84ventyrsbad_Vattenrutsch.jpg",
+            "caption": "Fyrishovs äventyrsbad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "balingebadet",
+    "name": "Bälingebadet",
+    "municipalityCode": "0380",
+    "operator": "Simkraften AB",
+    "environment": "outdoor",
+    "format": "seasonNotice",
+    "url": "https://www.simkraften.se/balingebadet",
+    "directory": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/",
+    "address": "Kyrkvägen 28",
+    "district": "Bälinge",
+    "location": [
+      59.94886,
+      17.54135
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "closedPattern": "Badet är stängt för säsongen|Badsäsongen 20\\d{2} är avslutad",
+    "photoSources": [
+      {
+        "url": "https://www.simkraften.se/balingebadet",
+        "images": [
+          {
+            "url": "https://cdn.prod.website-files.com/67d1596b0a607838d1f95f3f/6866272c72c269a309e85470_IMG_5838.avif",
+            "caption": "Bälingebadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valkebobadet",
+    "name": "Valkebobadet",
+    "municipalityCode": "0580",
+    "operator": "Föreningen Valkebobadet",
+    "environment": "outdoor",
+    "format": "seasonNotice",
+    "url": "https://www.valkebobadet.se/Start",
+    "directory": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
+    "address": "Odlaregatan 4",
+    "district": "Vikingstad",
+    "location": [
+      58.383191,
+      15.423479
+    ],
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      }
+    ],
+    "closedPattern": "Badet är stängt för säsongen"
+  },
+  {
+    "id": "kristiansborgsbadet",
+    "name": "Kristiansborgsbadet",
+    "municipalityCode": "1980",
+    "operator": "Actic",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/",
+    "factsUrl": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/bad/",
+    "directory": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
+    "address": "Vallgatan 8",
+    "district": "Kristiansborg",
+    "location": [
+      59.621335,
+      16.542634
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/bad/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2020/12/bassang-actic-kristiansborgsbadet.jpg",
+            "caption": "Kristiansborgsbadets bassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skultunabadet",
+    "name": "Skultunabadet",
+    "municipalityCode": "1980",
+    "operator": "Västerås stad",
+    "environment": "outdoor",
+    "format": "seasonNotice",
+    "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
+    "directory": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
+    "address": "Vallonvägen 10",
+    "district": "Skultuna",
+    "location": [
+      59.721387,
+      16.430542
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "closedPattern": "Vi har nu stängt för säsongen",
+    "photoSources": [
+      {
+        "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
+        "images": [
+          {
+            "url": "/images/18.2ed49cf3180bcd03e7234edb/1704280511348/Skultunabadet.webp",
+            "caption": "Skultunabadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drottninghogsbadet",
+    "name": "Drottninghögsbadet",
+    "municipalityCode": "1283",
+    "operator": "Helsingborgshem",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://helsingborgshem.se/artikel/drottninghogsbadet",
+    "directory": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/",
+    "address": "Rökullagatan",
+    "district": "Drottninghög",
+    "location": [
+      56.065795,
+      12.72382
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "seasonPattern": "Säsongsöppning (\\d{1,2} \\p{L}+) 20\\d{2}.*?15 augusti\\s*[-–]\\s*(\\d{1,2} augusti)",
+    "photoSources": [
+      {
+        "url": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/drottninghogsbadet/",
+        "publisher": "Helsingborgs stad",
+        "images": [
+          {
+            "url": "https://media.helsingborg.se/uploads/networks/1/2023/05/drottninghogsbadet-700x320-1-800x366.webp",
+            "caption": "Drottninghögsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eyrabadet",
+    "name": "Eyrabadet",
+    "municipalityCode": "1880",
+    "operator": "Örebro kommun",
+    "format": "poolScheduleTable",
+    "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+    "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+    "address": "Eyragatan 3",
+    "district": "Öster",
+    "location": [
+      59.26563368606398,
+      15.218403982761837
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "length": 12,
+        "kind": "leisure"
+      }
+    ],
+    "groups": [
+      {
+        "column": "^Simhallen$",
+        "label": "Simhall",
+        "kind": "swim",
+        "poolKind": "lap",
+        "firstLineOnly": true
+      },
+      {
+        "column": "^Lilla bassängen$",
+        "label": "Lilla bassängen",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "column": "^Reception",
+        "label": "Reception",
+        "kind": "entry"
+      },
+      {
+        "column": "^Gym$",
+        "label": "Gym",
+        "kind": "gym"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.orebro.se/kultur--fritid/kultur--sevardheter/offentlig-konst/konstverk/kakelvagg.html",
+        "images": [
+          {
+            "url": "/images/18.14c099e8187082663aa358/1679488807369/Kakelvagg_FotoSusanneFlink.jpg",
+            "caption": "Eyrabadets simbassäng. Foto Susanne Flink."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hagabadet-orebro",
+    "name": "Hagabadet",
+    "municipalityCode": "1880",
+    "operator": "Örebro kommun",
+    "format": "poolScheduleTable",
+    "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
+    "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+    "address": "Vaktelvägen 2",
+    "district": "Haga",
+    "location": [
+      59.27533219985329,
+      15.164323299765321
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "groups": [
+      {
+        "column": "^Simhall$",
+        "label": "Simhall",
+        "kind": "swim",
+        "poolKind": "lap"
+      },
+      {
+        "column": "^Reception$",
+        "label": "Reception",
+        "kind": "entry"
+      },
+      {
+        "column": "^Gym$",
+        "label": "Gym",
+        "kind": "gym"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-orebro/orebro-hagabadet/",
+        "publisher": "Actic",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2020/12/actic_hagabadet_sim2.jpg",
+            "caption": "Simbassängen på Hagabadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brickebackens-bad",
+    "name": "Brickebackens bad",
+    "municipalityCode": "1880",
+    "operator": "Örebro kommun",
+    "format": "poolScheduleTable",
+    "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
+    "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+    "address": "Björkrisvägen 18",
+    "district": "Brickebacken",
+    "location": [
+      59.23976526728775,
+      15.242333186886198
+    ],
+    "pools": [
+      {
+        "name": "16 m",
+        "length": 16,
+        "kind": "lap"
+      }
+    ],
+    "groups": [
+      {
+        "column": "^Simhall$",
+        "label": "Simhall",
+        "kind": "swim",
+        "poolKind": "lap"
+      },
+      {
+        "column": "^Reception$",
+        "label": "Reception",
+        "kind": "entry"
+      },
+      {
+        "column": "^Gym$",
+        "label": "Gym",
+        "kind": "gym"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.mynewsdesk.com/se/orebro_kommun/tag/brickebackens-bad",
+        "images": [
+          {
+            "url": "https://mnd-assets.mynewsdesk.com/image/upload/c_fill,f_jpg,w_800/keyjjbkzjcruoq8x2frc",
+            "caption": "Simbassängen på Brickebackens bad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gustavsvik",
+    "name": "Gustavsvik",
+    "municipalityCode": "1880",
+    "operator": "Gustavsvik Resorts AB",
+    "format": "seasonNotice",
+    "url": "https://gustavsvik.se/",
+    "hoursUrl": "https://gustavsvik.se/avvikelser/",
+    "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+    "address": "Stenbackevägen 4",
+    "location": [
+      59.25971,
+      15.192934
+    ],
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbad",
+        "kind": "leisure"
+      }
+    ],
+    "closedPattern": "håller Lost City, motionsbadet och Relaxen stängt för ett större underhållsarbete",
+    "closureText": "Stängt för underhåll. Planerad öppning i början av 2027.",
+    "photoSources": [
+      {
+        "url": "https://gustavsvik.se/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2019/02/lostcity-bron-e1724061221926.jpg",
+            "caption": "Äventyrsbadet Lost City på Gustavsvik"
+          }
+        ]
+      }
+    ]
   }
 ]
