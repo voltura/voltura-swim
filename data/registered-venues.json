@@ -5867,6 +5867,37 @@
     ]
   },
   {
+    "id": "ornahallens-halsocenter",
+    "name": "Örnahallens Hälsocenter",
+    "municipalityCode": "1315",
+    "operator": "Hylte kommun",
+    "format": "ornahallenHours",
+    "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+    "directory": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter",
+    "hoursUrl": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/kontakt-och-oppettider",
+    "address": "Dalgatan 1",
+    "district": "Hyltebruk",
+    "location": [57.0072, 13.23697],
+    "contact": { "phone": "0345-180 97", "email": "ornahallen@hylte.se" },
+    "amenities": ["sauna", "gym", "classes"],
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 4, "temperature": [27, 27] },
+      { "name": "Lilla bassängen", "kind": "teaching", "temperature": [33, 34] },
+      { "name": "Örnagrottan", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Enkelentré gäller under receptionens öppettider. Vissa badkort ger tillgång utanför receptionens öppettider."],
+      "links": [
+        { "title": "Priser och badkort", "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/priser" },
+        { "title": "Simskola och babysim", "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall/simskola-for-barn" }
+      ]
+    },
+    "photoSources": [{
+      "selector": "main img[src*='ornahallens-halsocenter-2023-14.jpg'], main img[src*='ornahallens-halsocenter-2023-22.jpg'], main img[src*='ornahallens-halsocenter-2023-23.jpg']",
+      "publisher": "Hylte kommun"
+    }]
+  },
+  {
     "id": "klitterbadet",
     "name": "Klitterbadet",
     "municipalityCode": "1382",

@@ -572,6 +572,17 @@
     ]
   },
   {
+    "municipalityCode": "1315",
+    "status": "in review",
+    "sources": [
+      "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter",
+      "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+      "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/kontakt-och-oppettider",
+      "https://www.hylte.se/visit-hylte/natur-och-friluftsliv/bada",
+      "https://www.hylte.se/visit-hylte/overnattning/camping-och-stallplatser"
+    ]
+  },
+  {
     "municipalityCode": "1381",
     "status": "in review",
     "sources": [

@@ -3388,6 +3388,68 @@ function tableRows($, table) {
   return $(table).find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => lines($, cell).join(" ")));
 }
 
+function parseOrnahallenHours($, _venue, source, today) {
+  const table = title => {
+    const accordion = $("main .sv-collapsible-content").filter((_, node) =>
+      normal($(node).children("p").first().text()).toLowerCase() === title.toLowerCase()).first();
+    return accordion.find("table").first();
+  };
+  const term = normal(heading($, "^Öppettider .*terminen").text());
+  const endText = term.match(/till och med (.+)/iu)?.[1];
+  const validTo = endText && dateOf(endText, today);
+  if (endText && !validTo) throw new Error("Unrecognized Örnahallen term end: " + endText);
+  const weekly = (label, kind) => {
+    const week = emptyWeek();
+    for (const [day, text] of tableRows($, table(label)).slice(1)) {
+      const name = day.match(weekdayStart)?.[0];
+      if (!name) continue;
+      const note = day.slice(name.length).trim();
+      const intervals = clockRanges(text ?? "");
+      if (intervals) week[weekdays.indexOf(name.toLowerCase())] = intervals.map(window => ({ ...window, ...(note && { note }) }));
+    }
+    return { ...makeGroup({ label, kind }, week, source), ...(validTo && { validTo }) };
+  };
+  const swim = weekly("Simhall", "swim");
+  const entry = weekly("Reception", "entry");
+  const gym = weekly("Gym", "gym");
+  const exceptions = [];
+  const anchor = validTo || today;
+  const termYear = Number(term.match(/\b20\d{2}\b/u)?.[0]);
+  const autumnTerm = term ? /höstterminen/iu.test(term) : Number(anchor.slice(5, 7)) >= 7;
+  const springYear = (termYear || Number(anchor.slice(0, 4))) + Number(autumnTerm);
+  const aliases = {
+    långfredag: "långfredagen", "dag före trettondag jul": "trettondagsafton", "trettondag jul": "trettondagen",
+    kristihimmelfärdsdag: "kristi himmelsfärd", "dag före kristihimmelfärdsdag": "dag före kristi himmelsfärd",
+    "sveriges nationaldag": "nationaldagen",
+  };
+  for (const [label, text] of tableRows($, table("Avvikande öppettider")).slice(1)) {
+    const provisional = dateOf(label, today, springYear);
+    if (!provisional || !text) continue;
+    const date = Number(provisional.slice(5, 7)) >= 7 && !/\b20\d{2}\b/u.test(label)
+      ? dateOf(label, today, springYear - 1) : provisional;
+    if (!date || date < addDays(today, -7)) continue;
+    const dates = holidayDates(Number(date.slice(0, 4)));
+    const name = label.split(/\s+[-–]\s+/u)[1]?.toLowerCase() ?? "";
+    const holidayDate = name === "dag före midsommarafton" ? addDays(dates.midsommarafton, -1) :
+      name === "dag före pingstafton" ? addDays(dates.pingstafton, -1) : dates[aliases[name] ?? name];
+    const expectedDay = label.match(weekdayStart)?.[0].toLowerCase();
+    const actualDay = weekdays[(new Date(date).getUTCDay() + 6) % 7];
+    // The operator sometimes leaves outdated weekday or holiday labels next to the written dates.
+    if ((holidayDate && date !== holidayDate) || (expectedDay && expectedDay !== actualDay)) continue;
+    const closed = /^stäng[dt]$/iu.test(text);
+    for (const group of [swim, entry]) {
+      const parts = [...text.matchAll(/\b(reception|simhall)\s*(.*?)(?=\b(?:reception|simhall)\b|$)/giu)]
+        .filter(([, label]) => label.toLowerCase() === group.label.toLowerCase());
+      const intervals = parts.flatMap(([, , range]) => clockRanges(range) ?? []);
+      if (!closed && !intervals.length && !parts.some(([, , range]) => /^stäng[dt]$/iu.test(range.trim()))) {
+        throw new Error("Unrecognized Örnahallen special hours: " + text);
+      }
+      addOverride(exceptions, group, date, closed ? [] : intervals);
+    }
+  }
+  return { hours: [swim, entry, gym], exceptions };
+}
+
 function parseJönköpingHours($, venue, source, today) {
   const weekdaysShort = weekdays.map(day => day.slice(0, 3));
   const dayIndex = line => weekdaysShort.indexOf(line.toLowerCase().slice(0, 3));
@@ -7405,6 +7467,7 @@ const parsers = {
   tollstorpsHours: parseTollstorpsHours,
   mullsjoHours: parseMullsjoHours,
   jonkopingHours: parseJönköpingHours,
+  ornahallenHours: parseOrnahallenHours,
   datedOrnskoldsvik: parseOrnskoldsvik,
   datedParadiset: parseParadiset,
   datedMellanselsbadet: parseMellanselsbadet,

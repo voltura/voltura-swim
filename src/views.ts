@@ -69,6 +69,7 @@ const operatorLogos = new Map([
     ["Vellinge-Näsets Simklubb", "vellinge-nasets-simklubb.png", 229, 240],
     ["Falköpings kommun", "falkopings-kommun.svg", 2364, 742],
     ["Falkenbergs kommun", "falkenbergs-kommun.svg", 166, 58],
+    ["Hylte kommun", "hylte-kommun.svg", 152, 40],
     ["Skrea Camping", "skrea-camping.png", 1000, 895],
     ["Göteborgs Stad", "goteborgs-stad.svg", 211, 70],
     ["Hultsfreds kommun", "hultsfreds-kommun.png", 178, 43],
