@@ -7876,7 +7876,7 @@
     "district": "Falkenberg",
     "location": [56.8828, 12.5151],
     "environment": "outdoor",
-    "closedPattern": "poolen är stängd för säsongen",
+    "closedPattern": "(?:är poolen|poolen är) stängd för säsongen",
     "pools": [
       { "name": "Utomhusbassäng", "kind": "leisure" },
       { "name": "Barnbassäng", "kind": "leisure" }
@@ -9411,6 +9411,102 @@
             "url": "https://images.vastsverige.com/publishedmedia/advlh150kmhvw8o2c2ox/grims-s_bass-ng.png",
             "preview": "https://images.vastsverige.com/publishedmedia/advlh150kmhvw8o2c2ox/grims-s_bass-ng.png?w=600&f=webp",
             "caption": "Grimsås utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toreboda-simhall",
+    "name": "Töreboda simhall",
+    "municipalityCode": "1473",
+    "operator": "Töreboda kommun",
+    "format": "datedToreboda",
+    "url": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun/simhallen",
+    "directory": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun",
+    "hoursUrl": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun/simhallen/oppettider-och-priser-simhallen",
+    "factsUrl": "https://toreboda.se/forskola-skola-och-utbildning/grundskola-och-fritidshem/lasarstider-och-lov",
+    "factsSelector": "main h3",
+    "address": "Kilsgatan 17",
+    "district": "Töreboda",
+    "location": [
+      58.711076,
+      14.121833
+    ],
+    "contact": {
+      "phone": "0506-182 53",
+      "email": "simhallen@toreboda.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "lanes": 4,
+        "temperature": [
+          27.5,
+          27.5
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Lilla bassängen",
+        "temperature": [
+          27.5,
+          27.5
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "classes",
+      "sauna"
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "toreboda-camping-bad",
+    "name": "Töreboda Camping & Bad",
+    "municipalityCode": "1473",
+    "operator": "Töreboda Camping & Bad",
+    "format": "seasonNotice",
+    "url": "https://www.torebodacamping.se/bad/",
+    "directory": "https://www.torebodacamping.se/",
+    "factsUrl": "https://www.torebodacamping.se/kontakta-oss/",
+    "address": "Haddebodavägen 21",
+    "district": "Töreboda",
+    "location": [
+      58.714856,
+      14.129823
+    ],
+    "environment": "outdoor",
+    "contact": {
+      "phone": "0506-101 01",
+      "email": "torebodacamping@gmail.com"
+    },
+    "closedPattern": "(?:är poolen|poolen är) stängd för säsongen",
+    "pools": [
+      {
+        "name": "Tempererad utomhusbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskdamm",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagbiljetter säljs till alla besökare. Vädret kan påverka öppettiderna."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.torebodacamping.se/bad/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2023/07/Pool02.jpg",
+            "preview": "/wp-content/uploads/2023/07/Pool02-768x512.jpg",
+            "caption": "Utomhusbassängen vid Töreboda Camping & Bad"
           }
         ]
       }

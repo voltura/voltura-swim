@@ -6774,6 +6774,62 @@ function parseSitevisionCalendar($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseToreboda($, _venue, source, today, school) {
+  const title = heading($, "^Öppettider (höst|vår)terminen 20[0-9]{2}$");
+  const term = normal(title.text()).replace(/^Öppettider /iu, "");
+  const year = Number(term.match(/20\d{2}/u)?.[0]);
+  const schedule = title.next("ul");
+  const conditions = normal(schedule.next("p").text());
+  if (!year || !/kassan stänger 30 minuter före badtidens slut/iu.test(conditions) ||
+      !/stängt alla aftnar, helgdagar och röda dagar/iu.test(conditions)) {
+    throw new Error("Missing Töreboda simhall season or admission rules");
+  }
+  const schoolTerm = school ? heading(school, "^" + term + "$") : undefined;
+  const period = schoolTerm && lines(school, schoolTerm.next("p"))[0]?.match(/(\d{1,2} \p{L}+)\s*[-–]\s*\p{L}+\s+(\d{1,2} \p{L}+)/u);
+  const from = period && dateOf(period[1], today, year);
+  const to = period && dateOf(period[2], today, year);
+  if (!from || !to || from > to) throw new Error("Missing official Töreboda term dates");
+  const week = Array.from({ length: 7 }, () => []);
+  const cancellations = new Map();
+  for (const row of lines($, schedule.find("li"))) {
+    const day = weekdays.indexOf(row.split(":")[0].toLowerCase());
+    const intervals = outdoorClockRanges(row);
+    if (day < 0 || !intervals?.length) throw new Error("Unrecognized Töreboda simhall hours: " + row);
+    if (/pensionärsbad/iu.test(row)) {
+      Object.assign(intervals[0], { restricted: true, note: "Pensionärsbad" });
+      const cancelled = row.match(/inställt vecka (\d{1,2})/iu);
+      if (cancelled) cancellations.set(day, Number(cancelled[1]));
+    }
+    if (/motionssim\.\*$/iu.test(row) && /åldersgräns 15 år/iu.test(conditions)) {
+      Object.assign(intervals.at(-1), { restricted: true, note: "Motionssim (15+)" });
+    }
+    week[day] = intervals;
+  }
+  const swim = makeGroup({ label: "Simhallen", kind: "swim" }, emptyWeek(), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const exceptions = [];
+  const closed = new Set([year, year + 1].flatMap(value => Object.entries(holidayDates(value))
+    .filter(([name]) => !name.startsWith("dag före "))
+    .map(([, date]) => date)));
+  for (let offset = 0; offset < 42; offset++) {
+    const date = addDays(today, offset);
+    const day = (new Date(date).getUTCDay() + 6) % 7;
+    const cancelled = cancellations.get(day);
+    const cancelledDate = cancelled && addDays(isoWeekStart(year, cancelled), day);
+    if (closed.has(date) || date === cancelledDate) {
+      addOverride(exceptions, swim, date, []);
+      addOverride(exceptions, entry, date, []);
+    } else if (from <= date && date <= to) {
+      const slots = week[day];
+      const gates = combineSwimWindows(slots.map(({ start, end }) => ({ start, end })))
+        .map(({ start, end }) => ({ start, end: end - 30 })).filter(interval => interval.start < interval.end);
+      addOverride(exceptions, swim, date, slots);
+      addOverride(exceptions, entry, date, gates);
+    }
+  }
+  return { hours: [entry, swim], exceptions };
+}
+
 function parseVilanOutdoor($, venue, source, today) {
   const headingPortlet = heading($, "^Utomhusbadet$").closest(".sv-text-portlet");
   const outdoor = headingPortlet.nextUntil(".sv-text-portlet:has(h2)");
@@ -11590,6 +11646,7 @@ const parsers = {
   oskarshamnSwim: parseOskarshamnSwim,
   salaSwim: parseSalaSwim,
   monsterasHours: parseMonsterasHours,
+  datedToreboda: parseToreboda,
   datedArdalabadet: parseArdalabadet,
   datedVilanOutdoor: parseVilanOutdoor,
   datedAmalSimhall: parseAmalSimhall,
@@ -11890,7 +11947,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const source = { url: hoursUrl, checkedAt };
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
-  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedStorforsSwim", "soderhamnAquarena"].includes(venue.format) ? parsedFactsPage : specialHours;
+  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedStorforsSwim", "soderhamnAquarena", "datedToreboda"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = missingOptionalHours
     ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
