@@ -21271,6 +21271,57 @@
     ]
   },
   {
+    "id": "ostbergsbadet",
+    "name": "Östbergsbadet",
+    "municipalityCode": "2380",
+    "operator": "Östersunds kommun",
+    "format": "factsOnly",
+    "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#ostbergsbadet",
+    "directory": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+    "factsSelector": ".lp-collapsable-container:has(#ostbergsbadet)",
+    "requiredText": "Privatpersoner kan endast hyra badet.",
+    "address": "Fritzhemsgatan 29",
+    "district": "Frösön",
+    "location": [
+      63.17863,
+      14.60962
+    ],
+    "reservationOnly": true,
+    "pools": [
+      {
+        "name": "Bassäng",
+        "length": 16,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Privatpersoner kan boka hela badet. Sällskapet ska ha en ledare med livräddarutbildning. Lokalen rymmer högst 30 personer."
+      ]
+    },
+    "booking": [
+      {
+        "title": "Boka Östbergsbadet",
+        "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/boka-idrottsanlaggningar-och-hallar.html"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+        "images": [
+          {
+            "url": "/images/18.7da469241501635415112b99/1597991353839/%C3%96stbergsbadet.jpg",
+            "preview": "/images/18.7da469241501635415112b99/1597991353839/x320p/%C3%96stbergsbadet.jpg",
+            "caption": "16-metersbassängen i Östbergsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "storsjobadet",
     "name": "Storsjöbadet",
     "municipalityCode": "2380",
