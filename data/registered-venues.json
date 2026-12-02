@@ -401,6 +401,100 @@
     ]
   },
   {
+    "id": "hoors-bad-och-sportcentrum",
+    "name": "Höörs Bad och Sportcentrum",
+    "operator": "Höörs kommun",
+    "municipalityCode": "1267",
+    "format": "hoorSwim",
+    "directory": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/",
+    "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/",
+    "hoursUrl": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/oppettider/",
+    "factsUrl": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/",
+    "address": "Friluftsvägen 11",
+    "district": "Höör",
+    "location": [
+      55.936194,
+      13.550289
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 5,
+        "temperature": [
+          27,
+          27
+        ]
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "temperature": [
+          32,
+          32
+        ]
+      },
+      {
+        "name": "Varmvattenbassängen",
+        "kind": "leisure",
+        "temperature": [
+          32,
+          32
+        ]
+      },
+      {
+        "name": "Barnlagunen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "contact": {
+      "phone": "0413-280 80",
+      "email": "bad@hoor.se"
+    },
+    "schedule": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/bokning-av-simhall/",
+    "visit": {
+      "notes": [
+        "Om receptionen är obemannad under badets öppettider kan du kalla på personal med knappen vid disken."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/priser/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/oppettider/",
+        "publisher": "Höörs kommun",
+        "images": [
+          {
+            "url": "https://www.hoor.se/app/uploads/25-an-rektangular.jpg",
+            "preview": "https://www.hoor.se/app/uploads/25-an-rektangular-768x432.jpg",
+            "caption": "25-metersbassängen på Höörs Bad och Sportcentrum"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/bokning-av-simhall/",
+        "publisher": "Höörs kommun",
+        "images": [
+          {
+            "url": "https://www.hoor.se/app/uploads/69055788_532881247480044_5012402580198785024_n.jpg",
+            "preview": "https://www.hoor.se/app/uploads/69055788_532881247480044_5012402580198785024_n-768x576.jpg",
+            "caption": "Undervisningsbassängen på Höörs Bad och Sportcentrum"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "stodehuset",
     "name": "Stödehuset",
     "municipalityCode": "2281",

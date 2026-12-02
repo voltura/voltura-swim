@@ -5749,6 +5749,33 @@ function parseKungalvUtebad($, _venue, source, today) {
   return { hours: [group], exceptions, closure };
 }
 
+function parseHoorSwim($, _venue, source, today) {
+  const specs = [
+    { heading: "^Simhallen$", label: "Simhallen", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { heading: "^Upplevelsedelen$", label: "Upplevelsedelen", kind: "swim", poolKind: "leisure" },
+  ];
+  const hours = specs.map(spec => {
+    const rows = lines($, heading($, spec.heading).nextUntil("h2,h3,h4", "p,ul")).filter(line => weekdayStart.test(line));
+    const week = parseWeek(rows).map(day => day?.map(interval => /årsgräns/iu.test(interval.note ?? "")
+      ? { ...interval, restricted: true } : interval) ?? null);
+    return makeGroup(spec, week, source);
+  });
+  const special = lines($, heading($, "^Avvikande öppettider$").nextUntil("h2,h3,h4", "p,ul"));
+  const updated = normal($("main time").first().text()).replace(",", "");
+  const published = dateOf(updated, today) ?? today;
+  const exceptions = [];
+  for (const line of special) {
+    const date = dateOf(line, published);
+    if (!date) continue;
+    const intervals = clockRanges(line);
+    if (!intervals) continue;
+    const targets = /upplevelsedelen/iu.test(line) ? [hours[1]]
+      : /simhall/iu.test(line) || intervals.length ? [hours[0]] : hours;
+    for (const group of targets) addOverride(exceptions, group, date, intervals);
+  }
+  return { hours, exceptions };
+}
+
 function parseBurlovsbadet($, _venue, source, today) {
   const swimWeek = emptyWeek();
   const entryWeek = emptyWeek();
@@ -7484,6 +7511,7 @@ const parsers = {
   datedSjoboOutdoor: parseSjoboOutdoor,
   karlsrobadet: parseKarlsrobadet,
   datedEslovOutdoor: parseEslovOutdoor,
+  hoorSwim: parseHoorSwim,
   ronnebyTable: parseRonnebyTable,
   virdaHours: parseVirdaHours,
   datedVislandabadet: parseVislandabadet,
