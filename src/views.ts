@@ -94,6 +94,7 @@ const operatorLogos = new Map([
     ["Kristianstads badrike", "kristianstads-badrike.webp", 2436, 812],
     ["Heby kommun", "heby-kommun.webp", 473, 160],
     ["Vattenpalatset Vänerparken AB", "vattenpalatset-vanersborg.svg", 842, 360],
+    ["Hjortviken Country Club", "hjortviken-country-club.png", 589, 423],
     ["Simrishamns kommun", "simrishamns-kommun.svg", 423, 130],
     ["Sankt Olofs IF", "sankt-olofs-if.png", 200, 216],
     ["Gävle kommun", "gavle-kommun.svg", 110, 60],

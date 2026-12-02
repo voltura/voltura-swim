@@ -6854,6 +6854,58 @@
     }]
   },
   {
+    "id": "hjortviken-pool-club",
+    "name": "Hjortviken Pool Club",
+    "municipalityCode": "1401",
+    "operator": "Hjortviken Country Club",
+    "format": "factsOnly",
+    "requiredText": "Du behöver inte stanna",
+    "url": "https://hjortviken.se/pool-club/",
+    "hoursUrl": "https://booking.hjortviken.se/extras?category=POOL+CLUB+SESSION",
+    "directory": "https://www.vastsverige.com/harryda/hindas/",
+    "address": "Hotellvägen 1",
+    "district": "Hindås",
+    "location": [57.70645112, 12.46735199],
+    "amenities": ["sauna", "gym"],
+    "pools": [{ "name": "Inomhusbassäng", "kind": "leisure" }],
+    "visit": {
+      "notes": ["Dagpass kan bokas utan övernattning. Se bokningen för lediga tider och åldersgräns."],
+      "links": [{ "title": "Se lediga tider och boka dagpass", "url": "https://booking.hjortviken.se/extras?category=POOL+CLUB+SESSION" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://media.essgroup.se/hjortviken/media/baybay-hjortviken-poolclub-2.jpg",
+        "preview": "https://hjortviken.se/_next/image/?url=https%3A%2F%2Fmedia.essgroup.se%2Fhjortviken%2Fmedia%2Fbaybay-hjortviken-poolclub-2.jpg%3F2026-10-28T10%253A40%253A28.331Z&w=640&q=75",
+        "caption": "Inomhusbassängen på Hjortviken Pool Club"
+      }]
+    }]
+  },
+  {
+    "id": "hjortviken-pool-club-utomhus",
+    "facilityId": "hjortviken-pool-club",
+    "name": "Hjortviken Pool Club utomhus",
+    "municipalityCode": "1401",
+    "operator": "Hjortviken Country Club",
+    "format": "factsOnly",
+    "requiredText": "Du behöver inte stanna",
+    "url": "https://hjortviken.se/pool-club/",
+    "hoursUrl": "https://booking.hjortviken.se/extras?category=POOL+CLUB+SESSION",
+    "directory": "https://www.vastsverige.com/harryda/hindas/",
+    "address": "Hotellvägen 1",
+    "district": "Hindås",
+    "location": [57.70645112, 12.46735199],
+    "environment": "outdoor",
+    "amenities": ["sauna", "gym"],
+    "pools": [{ "name": "Uppvärmd utomhusbassäng", "kind": "leisure" }],
+    "photoSources": [{
+      "images": [{
+        "url": "https://media.essgroup.se/hjortviken/media/baybay-hjortviken-poolclub-1.jpg",
+        "preview": "https://hjortviken.se/_next/image/?url=https%3A%2F%2Fmedia.essgroup.se%2Fhjortviken%2Fmedia%2Fbaybay-hjortviken-poolclub-1.jpg%3F2026-10-28T10%253A40%253A32.006Z&w=640&q=75",
+        "caption": "Utomhusbassängen vid Hjortviken Pool Club"
+      }]
+    }]
+  },
+  {
     "id": "fjarran-hojderbadet",
     "name": "Fjärran Höjderbadet",
     "municipalityCode": "2180",

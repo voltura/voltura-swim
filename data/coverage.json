@@ -577,6 +577,19 @@
     ]
   },
   {
+    "municipalityCode": "1401",
+    "status": "in review",
+    "sources": [
+      "https://www.harryda.se/byggaboochmiljo/samhallsutveckling/detaljplaner/landvetter/landvettersodradetaljplan1.4.7a6ddd5e196b0206d37818e.html",
+      "https://www.harryda.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatser.4.42a851691818a5d975f2322.html",
+      "https://hindasgarden.se/spa/",
+      "https://hjortviken.se/pool-club/",
+      "https://booking.hjortviken.se/extras?category=POOL+CLUB+SESSION",
+      "https://www.mynewsdesk.com/se/haellsnaes-hotell-and-restaurang/pressreleases/haellsnaes-oeppnar-spa-vill-bli-sveriges-foersta-gastronomiska-resort-3443037",
+      "https://active.nu/tjanster/rehabgrupper/bassangtraning/"
+    ]
+  },
+  {
     "municipalityCode": "1487",
     "status": "in review",
     "sources": [
