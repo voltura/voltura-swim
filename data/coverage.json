@@ -425,6 +425,17 @@
     ]
   },
   {
+    "municipalityCode": "1883",
+    "status": "in review",
+    "sources": [
+      "https://karlskoga.se/uppleva--gora/strandbadet.html",
+      "https://karlskoga.se/uppleva--gora/strandbadet/strandbadets-oppettider.html",
+      "https://karlskoga.se/uppleva--gora/strandbadet/strandbadets-utbud.html",
+      "https://karlskoga.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser.html",
+      "https://karlskoga.se/bygga-bo--miljo/karlskoga-vaxer/sa-vaxer-karlskoga/pagaende-projekt/nytt-badhus---nobelbadet.html"
+    ]
+  },
+  {
     "municipalityCode": "1980",
     "status": "in review",
     "sources": [

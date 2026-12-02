@@ -948,6 +948,59 @@ function parseSitevisionPoolWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseStrandbadetHours($, venue, source, today) {
+  const exceptions = [];
+  const year = Number(today.slice(0, 4));
+  const hours = venue.groups.map(spec => {
+    const portlet = heading($, spec.heading).closest(".sv-text-portlet");
+    const table = portlet.find("table").add(portlet.next(".sv-text-portlet").find("table")).first();
+    if (!table.length) throw new Error("Missing Strandbadet timetable for " + spec.label);
+    const week = spec.extraHours ? weekdays.map(() => []) : emptyWeek();
+    const group = makeGroup(spec, week, source);
+    for (const [label, time = ""] of tableRows($, table).slice(1)) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      const intervals = clockRanges(time);
+      if (day < 0 || !intervals) throw new Error("Unrecognized Strandbadet timetable row: " + label);
+      const term = time.match(/\(under v\.\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\)/iu);
+      if (!term) {
+        if (time.includes("(")) throw new Error("Unrecognized Strandbadet timetable period: " + time);
+        week[day] = intervals;
+        continue;
+      }
+      const [, first, last] = term.map(Number);
+      if (first < 1 || last < first || last > 53) throw new Error("Invalid Strandbadet timetable weeks");
+      for (let index = first; index <= last; index++) {
+        addOverride(exceptions, group, addDays(isoWeekStart(year, index), day), intervals);
+      }
+    }
+    return group;
+  });
+  const holidayList = heading($, "^Avvikande öppettider$").closest(".sv-text-portlet").next(".sv-text-portlet").find("li");
+  if (!holidayList.length) throw new Error("Missing Strandbadet holiday and summer information");
+  const rows = lines($, holidayList);
+  const holidays = rows.flatMap(row => (row.match(/^(.+?)\s*[-–]\s*stängt\.?$/iu)?.[1] ?? "").split(/\s*(?:&|\boch\b)\s*/iu)
+    .map(name => name.toLowerCase()).filter(name => Object.hasOwn(holidayDates(year), name)).map(name => ({ name, kind: "closed" })));
+  const summer = rows.find(row => /^sommarstängt\b/iu.test(row));
+  if (summer) {
+    const closure = summer.match(/^Sommarstängt vecka (\d{1,2})\s*[-–]\s*(\d{1,2})/iu);
+    if (!closure) throw new Error("Unrecognized Strandbadet summer closure");
+    const [, firstClosed, lastClosed] = closure.map(Number);
+    const reduced = (summer.match(/begränsade öppettider vecka (.+)/iu)?.[1].match(/\d{1,2}/gu) ?? []).map(Number);
+    const allWeeks = [firstClosed, lastClosed, ...reduced];
+    if (allWeeks.some(week => week < 1 || week > 53) || firstClosed > lastClosed) throw new Error("Invalid Strandbadet summer weeks");
+    const summerStart = Math.min(...allWeeks), summerEnd = Math.max(...allWeeks);
+    const periodYear = today < isoWeekStart(year, summerStart) ? year - 1 : year;
+    for (const group of hours) {
+      group.validFrom = addDays(isoWeekStart(periodYear, summerEnd), 7);
+      group.validTo = addDays(isoWeekStart(periodYear + 1, summerStart), -1);
+    }
+    for (const target of [year, year + 1]) {
+      exceptions.push({ from: isoWeekStart(target, firstClosed), to: addDays(isoWeekStart(target, lastClosed), 6), intervals: [] });
+    }
+  }
+  return { hours, holidays, exceptions };
+}
+
 function parseKokpunktenHours($, venue, source, today) {
   const ordinary = lines($, heading($, "^Vardagar kl"))
     .map(line => line.replace(/^Vardagar kl:\s*/iu, "Måndag–fredag ").replace(/^Helger kl:\s*/iu, "Lördag–söndag "));
@@ -1689,7 +1742,7 @@ function parseBotkyrka($, source, today) {
   return { hours, exceptions };
 }
 
-function gotlandWeekStart(year, week) {
+function isoWeekStart(year, week) {
   const fourth = year + "-01-04";
   return addDays(fourth, (week - 1) * 7 - (new Date(fourth).getUTCDay() + 6) % 7);
 }
@@ -1715,7 +1768,7 @@ function parseGotlandCalendar($, venue, source, today) {
     const group = makeGroup(spec, openHours.map(day => day.map(interval)), source);
     const checkedWeek = new Date(currentWeek?.timestamp).getTime();
     const lastWeek = nextWeeks.at(-1);
-    group.validTo = addDays(gotlandWeekStart(lastWeek.year, lastWeek.week), 6);
+    group.validTo = addDays(isoWeekStart(lastWeek.year, lastWeek.week), 6);
     const earliest = addDays(today, -7);
     const latest = addDays(today, 90);
     for (const row of deviantHours.filter(({ date }) => /^\d{4}-\d{2}-\d{2}$/u.test(date) && date >= earliest && date <= latest)) {
@@ -1752,10 +1805,10 @@ function parseKustparksbadet($, _venue, source, today) {
   const endWeek = Number(season[2]);
   if (startWeek <= endWeek || startWeek > 53 || endWeek < 1) throw new Error("Invalid Kustparksbadet winter season");
   const year = Number(today.slice(0, 4));
-  const currentEnd = addDays(gotlandWeekStart(year, endWeek), 6);
+  const currentEnd = addDays(isoWeekStart(year, endWeek), 6);
   const endYear = today <= currentEnd ? year : year + 1;
   const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
-  return { hours: [{ ...group, validFrom: gotlandWeekStart(endYear - 1, startWeek), validTo: addDays(gotlandWeekStart(endYear, endWeek), 6) }] };
+  return { hours: [{ ...group, validFrom: isoWeekStart(endYear - 1, startWeek), validTo: addDays(isoWeekStart(endYear, endWeek), 6) }] };
 }
 
 function parseKneippbyn($, _venue, source, today) {
@@ -2829,6 +2882,7 @@ const parsers = {
   arenaAlvhogsborg: parseArenaAlvhogsborg,
   headedWeek: parseHeadedWeek,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
+  strandbadetHours: parseStrandbadetHours,
   iksuHours: parseIksuHours,
   kokpunktenHours: parseKokpunktenHours,
   tillbergaHours: parseTillbergaHours,
@@ -2902,8 +2956,8 @@ function parsedFacts($, venue, url) {
     const preview = advertisedPreview($, node, new URL(url).origin);
     return [{ url: href.href, ...(preview ? { preview } : {}), source: url, caption: alt, publisher: venue.operator }];
   }).slice(0, 5);
-  return { address: structured?.address.streetAddress || venue.address, location,
-    contact: parseContact($, region, url), photos };
+  const contact = parseContact($, region, url) ?? (venue.contact && { ...venue.contact, source: url });
+  return { address: structured?.address.streetAddress || venue.address, location, contact, photos };
 }
 
 export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection) {

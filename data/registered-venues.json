@@ -3977,6 +3977,45 @@
     }]
   },
   {
+    "id": "strandbadet-karlskoga",
+    "name": "Strandbadet",
+    "municipalityCode": "1883",
+    "operator": "Karlskoga kommun",
+    "format": "strandbadetHours",
+    "url": "https://karlskoga.se/uppleva--gora/strandbadet.html",
+    "hoursUrl": "https://karlskoga.se/uppleva--gora/strandbadet/strandbadets-oppettider.html",
+    "address": "Hertig Carls Allé 46–52",
+    "district": "Karlskoga",
+    "location": [59.322331, 14.525256],
+    "contact": { "phone": "0586-612 20", "email": "strandbadet@karlskoga.se" },
+    "amenities": ["sauna", "gym", "classes"],
+    "groups": [
+      { "heading": "^Öppettider Allmänhetens bad$", "label": "Allmänhetens bad", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Öppettider Djungelbadet$", "label": "Djungelbadet", "kind": "swim", "poolKind": "leisure" },
+      { "heading": "^Öppettider Motionssim utan allmänhetens bad$", "label": "Motionssim utan allmänhetens bad", "kind": "swim", "poolKind": "lap", "poolLength": 25, "extraHours": true },
+      { "heading": "^Gym/träningspassets ordinarie öppettider$", "label": "Träningspasset", "kind": "gym" }
+    ],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
+      { "name": "Bassäng med hopptorn", "kind": "diving", "length": 25 },
+      { "name": "Undervisningsbassäng", "kind": "teaching", "temperature": [31, 32] },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Djungelbadet behöver bokas under kortare lov och helger.", "En manuell badhiss finns till simbassängen."],
+      "links": [
+        { "title": "Boka plats i Djungelbadet", "url": "https://karlskoga.actorsmartbook.se/" },
+        { "title": "Entré och priser", "url": "https://karlskoga.se/uppleva--gora/strandbadet/strandbadets-priser.html" },
+        { "title": "Bassänger och aktiviteter", "url": "https://karlskoga.se/uppleva--gora/strandbadet/strandbadets-utbud.html" }
+      ]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/images/18.2843619018a6197a0c57bd/1694071255580/simbassang-strandbadet-1650x800.jpg", "caption": "Strandbadets simbassäng" }
+      ]
+    }]
+  },
+  {
     "id": "fjarran-hojderbadet",
     "name": "Fjärran Höjderbadet",
     "municipalityCode": "2180",
