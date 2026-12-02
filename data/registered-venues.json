@@ -11489,6 +11489,161 @@
     ]
   },
   {
+    "id": "leksandshallen",
+    "name": "Leksandshallen",
+    "municipalityCode": "2029",
+    "operator": "Leksands kommun",
+    "format": "datedLeksandSwim",
+    "url": "https://leksand.se/uppleva-och-gora/leksandshallen",
+    "hoursUrl": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall",
+    "factsUrl": "https://leksand.se/uppleva-och-gora/leksandshallen/kontakta-oss",
+    "directory": "https://leksand.se/uppleva-och-gora/leksandshallen",
+    "address": "Parkgatan 7",
+    "district": "Leksand",
+    "location": [
+      60.734507,
+      14.988186
+    ],
+    "contact": {
+      "phone": "0247-802 60",
+      "email": "leksandshallen@leksand.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Lilla bassängen",
+        "kind": "teaching",
+        "temperature": [
+          31,
+          31
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall",
+        "images": [
+          {
+            "url": "/images/18.c3cd1d0199370e861311406/1757689587537/DSCF8877.webp",
+            "preview": "/images/18.c3cd1d0199370e861311406/1757689587537/x480p/DSCF8877.webp",
+            "caption": "Stora bassängen på Leksandshallen"
+          },
+          {
+            "url": "/images/18.5bc6f7f8199c8e9c0f7250b9/1760442148927/DSCF8323.webp",
+            "preview": "/images/18.5bc6f7f8199c8e9c0f7250b9/1760442148927/x480p/DSCF8323.webp",
+            "caption": "Simträning på Leksandshallen"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall"
+        },
+        {
+          "title": "Simskola och babysim",
+          "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simskola"
+        },
+        {
+          "title": "Relaxavdelning",
+          "url": "https://leksand.se/uppleva-och-gora/leksandshallen/relaxavdelning"
+        }
+      ]
+    }
+  },
+  {
+    "id": "leksand-sommarland",
+    "name": "Leksand Sommarland",
+    "municipalityCode": "2029",
+    "operator": "Leksand Sommarland",
+    "format": "datedLeksandSommarland",
+    "environment": "outdoor",
+    "url": "https://leksandsommarland.se/upplev/?kategori=i-vatten",
+    "hoursUrl": "https://leksandsommarland.se/oppettider/",
+    "factsUrl": "https://leksandsommarland.se/fragor-och-svar/",
+    "directory": "https://leksandsommarland.se/",
+    "address": "Siljansvägen 75",
+    "district": "Leksand",
+    "location": [
+      60.7563012,
+      14.9710809
+    ],
+    "contact": {
+      "phone": "0247-138 00",
+      "email": "info@leksandsommarland.se"
+    },
+    "pools": [
+      {
+        "name": "Strandpoolen",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Aktivitetspoolen",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Djuppoolen",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://leksandsommarland.se/attraktioner/strandpoolen/",
+        "images": [
+          {
+            "url": "/app/uploads/2026/02/Strandpoolen.jpg",
+            "preview": "/app/uploads/2026/02/Strandpoolen-300x169.jpg",
+            "caption": "Strandpoolen på Leksand Sommarland"
+          },
+          {
+            "url": "/app/uploads/2026/02/Leksand_Sommarland_low-17-1024x683.jpg",
+            "preview": "/app/uploads/2026/02/Leksand_Sommarland_low-17-300x200.jpg",
+            "caption": "Vattenlandet på Leksand Sommarland"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Vattenlandet ingår i entrén till Leksand Sommarland."
+      ],
+      "links": [
+        {
+          "title": "Öppettider",
+          "url": "https://leksandsommarland.se/oppettider/"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://leksandsommarland.se/hitta-hit/"
+        }
+      ]
+    }
+  },
+  {
     "id": "maserhallen",
     "name": "Maserhallen och Aqua Nova",
     "municipalityCode": "2081",

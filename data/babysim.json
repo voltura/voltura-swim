@@ -16,6 +16,10 @@
     "url": "https://www.svenskalag.se/soderhamnsbabysim",
     "evidence": "kursstarter i Ljusne[\\s\\S]*Anmälan Babysim"
   },
+  "leksandshallen": {
+    "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simskola",
+    "evidence": "Babysim är för barn yngre än 2 år"
+  },
   "farila-sim-och-sporthall": {
     "url": "https://www.ljusdal.se/upplevagora/farilasimochsporthall/simskolorochbabysim.4.7f93c22214d12a7aed430d45.html",
     "evidence": "Babysim[\\s\\S]*(?:månader|anmälan)"

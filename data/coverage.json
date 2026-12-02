@@ -1117,6 +1117,22 @@
     ]
   },
   {
+    "municipalityCode": "2029",
+    "status": "in review",
+    "sources": [
+      "https://leksand.se/uppleva-och-gora/leksandshallen",
+      "https://leksand.se/uppleva-och-gora/leksandshallen/simhall",
+      "https://leksand.se/uppleva-och-gora/leksandshallen/kontakta-oss",
+      "https://leksand.se/uppleva-och-gora/leksandshallen/simskola",
+      "https://leksand.se/uppleva-och-gora/leksandshallen/relaxavdelning",
+      "https://leksandsommarland.se/oppettider/",
+      "https://leksandsommarland.se/fragor-och-svar/",
+      "https://leksandsommarland.se/upplev/?kategori=i-vatten",
+      "https://leksandsommarland.se/hitta-hit/",
+      "https://leksand.se/uppleva-och-gora/natur-och-friluftsliv/badplatser"
+    ]
+  },
+  {
     "municipalityCode": "2080",
     "status": "in review",
     "sources": [
