@@ -1113,6 +1113,35 @@ function parseSummerSentence($, _venue, source, today) {
     year, today, source, minutes(end[1], end[2]));
 }
 
+function parseFirstCampSummer($, _venue, source, today) {
+  const title = $("strong").filter((_, node) => /^Öppettider 20\d{2}$/iu.test(normal($(node).text()))
+    && /pool/iu.test($(node).closest("p").parent().text())).last();
+  const year = Number(normal(title.text()).slice(-4));
+  if (!year) throw new Error("Missing First Camp season year");
+  const container = title.closest("p").parent();
+  const blocks = container.children("p").toArray().flatMap(paragraph => {
+    const [range, time] = lines($, paragraph).filter(line => !/^Öppettider 20\d{2}$/iu.test(line));
+    const dates = range?.match(/^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/u);
+    if (!dates) return [];
+    const everyDay = time?.match(/^Alla dagar:\s*(.+)$/iu)?.[1];
+    if (!everyDay) throw new Error("Missing First Camp pool hours for " + range);
+    const windows = clockRanges(everyDay.replace(/^(\d{1,2})\s*[-–]\s*(\d{1,2})$/u, "$1:00–$2:00"));
+    return [{ from: dateOf(dates[1], today, year), to: dateOf(dates[2], today, year), week: Array(7).fill(windows) }];
+  });
+  const result = publishedSummer(blocks, year, today, source);
+  const policy = lines($, container).find(line => /reserverat för våra boende gäster/iu.test(line));
+  if (!policy) return result;
+  const dates = policy.match(/under perioden (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)/iu);
+  const from = dates && dateOf(dates[1], today, year);
+  const to = dates && dateOf(dates[2], today, year);
+  if (!from || !to || from > to) throw new Error("Unrecognized period for First Camp visitor restrictions");
+  const admission = makeGroup({ label: "Insläpp för dagbesök", kind: "entry" }, emptyWeek(), source);
+  const exceptions = result.exceptions ?? [];
+  const confirmedDates = exceptions.filter(window => window.from < from || window.from > to);
+  return { ...result, hours: [...result.hours, admission], exceptions: [...exceptions,
+    ...confirmedDates.map(window => ({ ...window, label: admission.label, kind: admission.kind }))] };
+}
+
 function parsePoolHoursByHeading($, venue, source, today) {
   const title = pattern => $("h3").filter((_, node) => pattern.test(normal($(node).text()))).first();
   const block = (section, label) => {
@@ -1293,6 +1322,7 @@ const parsers = {
   datedSeasonWeeks: parseSeasonWeeks,
   datedLedaSummer: parseLedaSummer,
   datedSummerSentence: parseSummerSentence,
+  datedFirstCampSummer: parseFirstCampSummer,
   datedOutdoorCalendar: parseOutdoorCalendar,
   poolHoursByHeading: parsePoolHoursByHeading,
   facilityHoursList: parseFacilityHoursList,

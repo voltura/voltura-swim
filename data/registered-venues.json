@@ -2719,6 +2719,32 @@
     }]
   },
   {
+    "id": "raa-vallar",
+    "name": "Råå Vallars utomhusbad",
+    "municipalityCode": "1283",
+    "operator": "First Camp",
+    "format": "datedFirstCampSummer",
+    "environment": "outdoor",
+    "url": "https://firstcamp.se/destinationer/raa-vallar-helsingborg/aktiviteter",
+    "directory": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/",
+    "address": "Kustgatan 95",
+    "district": "Råå",
+    "location": [56.0031984, 12.7298384],
+    "pools": [
+      { "name": "50-metersbassäng", "kind": "lap", "length": 50, "lanes": 6 },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Vid hög beläggning under sommaren kan poolområdet reserveras för boende gäster. Kontrollera tillträde med First Camp före dagbesök. Öppettiderna kan ändras vid dåligt väder."]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/04/13363115_16-328-16_photo_web-1024x682.jpg", "caption": "Utomhusbassängen på Råå Vallar" },
+        { "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/11/raa-vallar_poolomrade-768x512-klassificiering.jpg", "caption": "Poolområdet på Råå Vallar" }
+      ]
+    }]
+  },
+  {
     "id": "filborna-arena",
     "name": "Filborna Arena",
     "municipalityCode": "1283",

@@ -514,6 +514,17 @@ test("Zoezi swimming schedules keep split sessions and distinguish pool-only hol
     [{ start: 420, end: 540 }, { start: 780, end: 900 }]);
 });
 
+test("First Camp's swimming schedule keeps day-visitor admission unconfirmed during the restricted period", () => {
+  const venue = { id: "summer-pool", name: "Summer pool", municipalityCode: "1283", operator: "First Camp",
+    url: "https://example.com/", format: "datedFirstCampSummer" };
+  const html = `<div><p>Poolentré</p><p><strong>Öppettider 2026</strong><br>15 juni – 25 juni<br>Alla dagar: 10-18</p>
+    <p>Under perioden 19 juni – 22 juni kan poolområdet vara reserverat för våra boende gäster.</p></div>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-06-20", "2026-06-20T13:00Z").sections;
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-06-18"), [{ start: 600, end: 1080 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-06-20"), [{ start: 600, end: 1080 }]);
+  assert.equal(publicHoursFor(section, section.hours[0], "2026-06-20"), null);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);
