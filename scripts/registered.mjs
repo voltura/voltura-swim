@@ -674,6 +674,33 @@ function borasSpecialHours(venue, html, today, hours) {
   return { exceptions, notices };
 }
 
+function parseMarkKaskad($, _venue, source) {
+  const content = $(".pagecontent");
+  const table = content.find("table").first();
+  const week = emptyWeek();
+  const cutoff = lines($, content.find("li")).join(" ").match(/uppstigning ur bassängen[^.]*?(\d+) minuter före badhusets stängning/iu);
+  if (!cutoff) throw new Error("Missing Kaskad pool cutoff");
+  const lead = Number(cutoff[1]);
+  for (const [label, time] of tableRows($, table)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    const windows = clockRanges(time ?? "");
+    if (day < 0 || windows === null) continue;
+    const adult = time.match(/\(([^()]*(?:vuxenkväll|vuxensim)[^()]*)\)/iu)?.[1];
+    const restricted = adult && clockRanges(adult)?.[0];
+    const intervals = borasAdjustIntervals(windows, lead);
+    week[day] = restricted ? intervals.flatMap(window => {
+      if (restricted.start >= window.end || restricted.end <= window.start) return [window];
+      return [
+        { start: window.start, end: Math.min(restricted.start, window.end) },
+        { start: Math.max(window.start, restricted.start), end: Math.min(window.end, restricted.end), restricted: true, note: adult },
+        { start: Math.max(window.start, restricted.end), end: window.end },
+      ].filter(interval => interval.end > interval.start);
+    }) : intervals;
+  }
+  const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  return { hours: [group] };
+}
+
 function parseOsmo($, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
   const split = rows => {
@@ -1925,6 +1952,7 @@ const parsers = {
   valberg: parseValberg,
   sundstabadet: parseSundstabadet,
   sundstaActivity: parseSundstaActivity,
+  markKaskad: parseMarkKaskad,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   headedWeek: parseHeadedWeek,

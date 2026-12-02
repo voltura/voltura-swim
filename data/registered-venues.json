@@ -5446,5 +5446,162 @@
         ]
       }
     ]
+  },
+  {
+    "id": "badhuset-kaskad",
+    "name": "Badhuset Kaskad",
+    "municipalityCode": "1463",
+    "operator": "Marks kommun",
+    "format": "markKaskad",
+    "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad",
+    "hoursUrl": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/oppettider-badhuset-kaskad",
+    "directory": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
+    "address": "Varbergsvägen 4",
+    "district": "Skene",
+    "location": [
+      57.498149,
+      12.666457
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Lekbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Terapibassänger",
+        "kind": "teaching",
+        "quantity": 2
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badavgifter",
+          "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/oppettider-badhuset-kaskad"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad",
+        "images": [
+          {
+            "url": "/images/200.5066d17419ddcab880019e1b/1777554927088/(2)%20IMG_8257.jpg",
+            "caption": "Motionsbassängen i Badhuset Kaskad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "backagardsbadet",
+    "name": "Backagårdsbadet",
+    "municipalityCode": "1463",
+    "operator": "Marks kommun",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
+    "directory": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
+    "closedPattern": "Backagårdsbadet och Kungabergsbadet är stängda för säsongen",
+    "requiredText": "Backagårdsbadet ligger på Snickaregatan",
+    "address": "Snickaregatan 21",
+    "district": "Kinna",
+    "location": [
+      57.513748,
+      12.701886
+    ],
+    "pools": [
+      {
+        "name": "Utomhusbassäng",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är obemannad."
+      ],
+      "links": [
+        {
+          "title": "Säsongens öppettider",
+          "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/mark/produkter/backagardsbadet/",
+        "publisher": "Västsverige",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/ofaboumpaz6awpvh6zex/Simbassang-1.jpg",
+            "caption": "Backagårdsbadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kungabergsbadet",
+    "name": "Kungabergsbadet",
+    "municipalityCode": "1463",
+    "operator": "Marks kommun",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
+    "directory": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
+    "closedPattern": "Backagårdsbadet och Kungabergsbadet är stängda för säsongen",
+    "requiredText": "Kungabergsbadet ligger på Idrottsvägen",
+    "address": "Idrottsvägen 10",
+    "district": "Fritsla",
+    "location": [
+      57.552045,
+      12.792696
+    ],
+    "pools": [
+      {
+        "name": "Utomhusbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Vattenlek",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är obemannad."
+      ],
+      "links": [
+        {
+          "title": "Säsongens öppettider",
+          "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/mark/produkter/kungabergsbadet/",
+        "publisher": "Västsverige",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/6hcklcd0lbrqc2jyhz2g/Simbassang-2.jpg",
+            "caption": "Kungabergsbadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
   }
 ]
