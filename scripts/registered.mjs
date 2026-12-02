@@ -493,6 +493,108 @@ function parseSundstaActivity($, _venue, source, today) {
   return { hours: [group], exceptions };
 }
 
+const borasWeekday = /^(mån(?:dag)?|tis(?:dag)?|ons(?:dag)?|tor(?:sdag)?|fre(?:dag)?|lör(?:dag)?|sön(?:dag)?)(?:\s*:\s*|\s+)(?:kl\.?\s*)?(.+)$/iu;
+
+function borasClosingLead(body, group) {
+  const phrase = group.kind === "entry" ? "Kassan(?: och insläppet)? stänger" : "Bassängerna[^.]*?stänger";
+  const closing = body.match(new RegExp(phrase + "\\s+(\\d+)\\s*(tim\\w*|min\\w*)", "iu"));
+  return closing ? Number(closing[1]) * (/^tim/iu.test(closing[2]) ? 60 : 1) : 0;
+}
+
+function borasAdjustIntervals(intervals, minutes) {
+  return intervals.map(interval => ({ ...interval, end: interval.end - minutes })).filter(window => window.end > window.start);
+}
+
+function parseBorasWeek($, venue, source, today) {
+  const content = $(".pagecontent");
+  const body = lines($, content).join(" ");
+  const season = body.match(/stängt för säsongen\.\s*öppnar åter i ([\p{L}]+ 20\d{2})/iu);
+  const renovation = body.match(/stäng\p{L}* på\s*grund av reno\p{L}* fram till (hösten 20\d{2})/iu);
+  if (season || renovation) {
+    const text = season ? "Stängt för säsongen. Öppnar i " + season[1] + "." : "Stängt för renovering fram till " + renovation[1] + ".";
+    return { closure: { text, url: source.url } };
+  }
+  const week = emptyWeek();
+  for (const row of lines($, content.find("li"))) {
+    const match = row.match(borasWeekday);
+    if (!match) continue;
+    const day = weekdays.findIndex(weekday => weekday.startsWith(match[1].toLowerCase()));
+    const schedule = match[2].replace(/\s+stängt.*\bden\s+\d+.*$/iu, "").trim();
+    const windows = clockRanges(schedule.replace(/\.$/u, ""));
+    if (windows === null) continue;
+    week[day] = windows.map(interval => {
+      const ending = schedule.match(new RegExp(`\\b${Math.floor(interval.end / 60)}[.:]${String(interval.end % 60).padStart(2, "0")}\\s*\\((morgonsim|endast motionskväll)\\)`, "iu"));
+      return ending ? { ...interval, note: ending[1] } : interval;
+    });
+  }
+  for (const index of venue.closedDays ?? []) {
+    if (week[index] === null) week[index] = [];
+  }
+  const swimming = { label: "Simhall", kind: "swim" };
+  const swimLead = borasClosingLead(body, swimming);
+  const group = makeGroup(swimming, week.map(windows => windows && borasAdjustIntervals(windows, swimLead)), source);
+  const entry = { label: "Insläpp", kind: "entry" };
+  const entryLead = borasClosingLead(body, entry);
+  const hours = entryLead
+    ? [group, makeGroup(entry, week.map(windows => windows && borasAdjustIntervals(windows, entryLead)), source)]
+    : [group];
+  const exceptions = [];
+  for (const row of lines($, content.find("li"))) {
+    const date = dateOf(row, today);
+    if (!date || !/är badet stängt/iu.test(row)) continue;
+    const closures = clockRanges(row);
+    if (closures === null) continue;
+    const day = (new Date(date).getUTCDay() + 6) % 7;
+    for (const service of hours) {
+      const open = closures.reduce((previous, closed) => previous.flatMap(window => {
+        if (window.end <= closed.start || window.start >= closed.end) return [window];
+        return [
+          { ...window, end: closed.start },
+          { ...window, start: closed.end },
+        ].filter(interval => interval.start < interval.end);
+      }), closures.length ? service.week[day] ?? [] : []);
+      addOverride(exceptions, service, date, open);
+    }
+  }
+  return { hours, exceptions };
+}
+
+function borasSpecialHours(venue, html, today, hours) {
+  const $ = load(html);
+  const content = $(".pagecontent");
+  const body = lines($, content).join(" ");
+  const exceptions = [];
+  const notices = [];
+  if (!content.length) throw new Error("Unrecognized Borås exception schedule");
+  const apply = (from, to, windows, text) => {
+    for (const group of hours) {
+      const minutes = borasClosingLead(body, group) || venue.exceptionClosingLead?.[group.kind] || 0;
+      exceptions.push({ from, to, kind: group.kind, label: group.label, intervals: borasAdjustIntervals(windows, minutes) });
+    }
+    if (text) notices.push({ from, to, text, url: venue.exceptionsUrl });
+  };
+  for (const row of lines($, content.find("li"))) {
+    const value = row.match(/^(\d{1,2}\s+[\p{L}]+(?:\s+20\d{2})?)\s*:\s*(.+)$/u);
+    if (!value) continue;
+    const date = dateOf(value[1], today);
+    const windows = clockRanges(value[2]);
+    if (date && windows !== null) apply(date, date, windows);
+  }
+  const year = Number($("p").toArray().map(node => normal($(node).text()))
+    .find(text => /^Senast ändrad:/u.test(text))?.match(/\b20\d{2}\b/u)?.[0]);
+  for (const row of tableRows($, content.find("table"))) {
+    const [label, , activity, schedule] = row;
+    if (!label || !schedule) continue;
+    const dates = label.match(/^(\d{1,2})\s*[-–]\s*(\d{1,2})\s+([\p{L}]+)$/u);
+    const from = dateOf(dates ? dates[1] + " " + dates[3] : label, today, year);
+    const to = dates ? dateOf(dates[2] + " " + dates[3], today, year) : from;
+    const windows = clockRanges(schedule);
+    if (from && to && windows !== null) apply(from, to, windows, activity);
+  }
+  if (!exceptions.length) throw new Error("No recognized Borås exception dates");
+  return { exceptions, notices };
+}
+
 function parseOsmo($, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
   const split = rows => {
@@ -1740,6 +1842,7 @@ const parsers = {
   landskronaTables: parseLandskronaTables,
   gavleOpeningLists: parseGavleOpeningLists,
   sundsvallAccordions: parseSundsvallAccordions,
+  borasWeek: parseBorasWeek,
   valberg: parseValberg,
   sundstabadet: parseSundstabadet,
   sundstaActivity: parseSundstaActivity,
@@ -1847,6 +1950,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "borasWeek") return borasSpecialHours(venue, html, today, hours);
   if (venue.format === "himlabadet") return himlabadetCalendar(venue, html, today, hours);
   if (venue.format !== "weekSpans") {
     if (!/avvikande\s+öppettider/iu.test(html)) throw new Error("Unrecognized exception schedule");

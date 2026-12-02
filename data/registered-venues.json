@@ -5067,5 +5067,267 @@
         }
       ]
     }
+  },
+  {
+    "id": "stadsparksbadet",
+    "name": "Stadsparksbadet",
+    "municipalityCode": "1490",
+    "operator": "Borås Stad",
+    "format": "borasWeek",
+    "directory": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar.4.3cc917c815870110c12a29bd.html",
+    "url": "https://www.boras.se/stadsparksbadet",
+    "hoursUrl": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/oppettiderstadsparksbadet.4.3a190f22158fdcf7b0c8edbd.html",
+    "exceptionsUrl": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/oppettiderstadsparksbadet/avvikandeoppettider.4.1b18b62f1872c9af49a8012d.html",
+    "address": "Sven Eriksonsgatan 29",
+    "district": "Borås",
+    "location": [
+      57.718002,
+      12.939462
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Lagun och äventyrsbad",
+        "kind": "leisure"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/priserstadsparksbadet.4.3a190f22158fdcf7b0c8fbe6.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet.4.3cc917c815870110c12a29c6.html",
+        "images": [
+          {
+            "url": "/images/18.6b1fc46d188b9cbde9c85277/1703240393735/Puff_%C3%B6ppettider.webp",
+            "caption": "Stadsparksbadets bassänger"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boras-simarena",
+    "name": "Borås Simarena",
+    "municipalityCode": "1490",
+    "operator": "Borås Stad",
+    "format": "borasWeek",
+    "directory": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar.4.3cc917c815870110c12a29bd.html",
+    "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena.4.3cc917c815870110c12a29d1.html",
+    "hoursUrl": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/oppettiderborassimarena.4.3a190f22158fdcf7b0c92642.html",
+    "exceptionsUrl": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/oppettiderborassimarena/oppettidervidrodadagarsimtavlingar.4.1ceb26651663c1f96ec2d4e5.html",
+    "address": "Alidelundsgatan 12",
+    "district": "Borås",
+    "location": [
+      57.739249,
+      12.942841
+    ],
+    "closedDays": [
+      6
+    ],
+    "exceptionClosingLead": {
+      "swim": 30,
+      "entry": 60
+    },
+    "pools": [
+      {
+        "name": "Tävlings- och motionsbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Tävlingsbassängen delas upp i 25-metersbanor ungefär från mitten av oktober till mitten av december."
+      ],
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/priserborassimarena.4.4594961516078acac0223863.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/oppettiderborassimarena.4.3a190f22158fdcf7b0c92642.html",
+        "images": [
+          {
+            "url": "/images/18.17eac3cd19dd2802e43d4d09/1778659886780/Boras%20simarena5.webp",
+            "caption": "Motionsbassängen i Borås Simarena"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sandaredsbadet",
+    "name": "Sandaredsbadet",
+    "municipalityCode": "1490",
+    "operator": "Borås Stad",
+    "format": "borasWeek",
+    "directory": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar.4.3cc917c815870110c12a29bd.html",
+    "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet.4.3cc917c815870110c12a29e3.html",
+    "hoursUrl": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet/oppettidersandaredsbadet.4.3a190f22158fdcf7b0c93996.html",
+    "address": "Alingsåsvägen 9",
+    "district": "Sandared",
+    "location": [
+      57.712226,
+      12.791032
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6
+      },
+      {
+        "name": "Liten varm bassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet/prisersandaredsbadet.4.3a190f22158fdcf7b0c93de7.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet.4.3cc917c815870110c12a29e3.html",
+        "images": [
+          {
+            "url": "/images/18.4bd8ae47188b3a7a66b4482/1703240718234/Puff_%C3%B6ppettider.webp",
+            "caption": "Sandaredsbadets bassänger"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alidebergsbadet",
+    "name": "Alidebergsbadet",
+    "municipalityCode": "1490",
+    "operator": "Borås Stad",
+    "format": "borasWeek",
+    "directory": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar.4.3cc917c815870110c12a29bd.html",
+    "environment": "outdoor",
+    "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/alidebergsbadet.4.3cc917c815870110c12a29da.html",
+    "address": "Alidelundsgatan 12",
+    "district": "Borås",
+    "location": [
+      57.739824,
+      12.942557
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/alidebergsbadet.4.3cc917c815870110c12a29da.html",
+        "images": [
+          {
+            "url": "/images/18.3a190f22158fdcf7b0c935c6/1703241177227/Alidebergsbadet_stor.webp",
+            "caption": "Alidebergsbadets utomhusbassänger"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dalsjobadet",
+    "name": "Dalsjöbadet",
+    "municipalityCode": "1490",
+    "operator": "Borås Stad",
+    "format": "borasWeek",
+    "directory": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar.4.3cc917c815870110c12a29bd.html",
+    "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/dalsjobadet.4.3cc917c815870110c12a2a00.html",
+    "hoursUrl": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/dalsjobadet/oppettiderdalsjobadet.4.3a190f22158fdcf7b0c93b64.html",
+    "address": "Bollvägen 8",
+    "district": "Dalsjöfors",
+    "location": [
+      57.716112,
+      13.094793
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Renovering av Dalsjöbadet",
+          "url": "https://www.boras.se/bobyggaochtrafik/byggprojektochsamhallsplanering/borasbygger/projekt/renoveringavdalsjobadet.5.4a016e7a19c47b642ba2857f.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/dalsjobadet.4.3cc917c815870110c12a2a00.html",
+        "images": [
+          {
+            "url": "/images/18.4427dcf718a66a86f4ac6cf/1703240910018/dalsj%C3%B6badet%20puff5.webp",
+            "caption": "Dalsjöbadets simbassäng"
+          }
+        ]
+      }
+    ]
   }
 ]

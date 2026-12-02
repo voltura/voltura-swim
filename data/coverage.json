@@ -469,5 +469,17 @@
       "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
       "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/oppettider.html"
     ]
+  },
+  {
+    "municipalityCode": "1490",
+    "status": "in review",
+    "sources": [
+      "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar.4.3cc917c815870110c12a29bd.html",
+      "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/oppettiderstadsparksbadet.4.3a190f22158fdcf7b0c8edbd.html",
+      "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/oppettiderborassimarena.4.3a190f22158fdcf7b0c92642.html",
+      "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet/oppettidersandaredsbadet.4.3a190f22158fdcf7b0c93996.html",
+      "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/alidebergsbadet.4.3cc917c815870110c12a29da.html",
+      "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/dalsjobadet/oppettiderdalsjobadet.4.3a190f22158fdcf7b0c93b64.html"
+    ]
   }
 ]

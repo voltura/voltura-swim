@@ -66,6 +66,7 @@ const operatorLogos = new Map([
     ["Leda Teamet AB", "leda-teamet.png", 300, 300],
     ["Bjuvs kommun", "bjuvs-kommun.webp", 179, 71],
     ["Gävle kommun", "gavle-kommun.svg", 110, 60],
+    ["Borås Stad", "boras-stad.svg", 286, 50],
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
     ["Himlabadet", "himlabadet.png", 265, 62],
     ["Karlstads kommun", "karlstads-kommun.svg", 325, 64],
