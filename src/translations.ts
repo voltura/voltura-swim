@@ -348,6 +348,23 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     "pt-PT": "Está disponível uma atualização|Atualizar agora|Mais tarde|As suas preferências serão mantidas.|Procurar atualizações|A procurar atualizações…|Tem a versão mais recente|Ligue-se para procurar atualizações.|Não foi possível procurar atualizações. Tente novamente.",
     "zh-TW": "更新已準備就緒|立即更新|稍後|你的偏好設定將會保留。|檢查更新|正在檢查更新…|目前已是最新版本|連上網路以檢查更新。|無法檢查更新，請再試一次。",
   } as Record<string, string>)[locale].split("|");
+  const [updateInstalling, updateApplyFailed] = ({
+    sv: "Installerar uppdateringen…|Det gick inte att installera uppdateringen. Försök igen eller ladda om sidan.",
+    da: "Installerer opdateringen…|Kunne ikke installere opdateringen. Prøv igen, eller genindlæs siden.",
+    de: "Das Update wird installiert…|Das Update konnte nicht installiert werden. Versuche es erneut oder lade die Seite neu.",
+    es: "Instalando la actualización…|No se pudo instalar la actualización. Inténtalo de nuevo o recarga la página.",
+    fr: "Installation de la mise à jour…|Impossible d’installer la mise à jour. Réessayez ou rechargez la page.",
+    is: "Set upp uppfærsluna…|Ekki tókst að setja upp uppfærsluna. Reyndu aftur eða endurhladdu síðuna.",
+    it: "Installazione dell’aggiornamento…|Impossibile installare l’aggiornamento. Riprova o ricarica la pagina.",
+    ja: "アップデートを適用しています…|アップデートを適用できませんでした。もう一度試すか、ページを再読み込みしてください。",
+    nl: "Update installeren…|De update kon niet worden geïnstalleerd. Probeer het opnieuw of laad de pagina opnieuw.",
+    nb: "Installerer oppdateringen…|Kunne ikke installere oppdateringen. Prøv igjen eller last inn siden på nytt.",
+    pl: "Instalowanie aktualizacji…|Nie udało się zainstalować aktualizacji. Spróbuj ponownie lub odśwież stronę.",
+    fi: "Asennetaan päivitystä…|Päivityksen asennus epäonnistui. Yritä uudelleen tai lataa sivu uudelleen.",
+    "pt-BR": "Instalando a atualização…|Não foi possível instalar a atualização. Tente novamente ou recarregue a página.",
+    "pt-PT": "A instalar a atualização…|Não foi possível instalar a atualização. Tente novamente ou recarregue a página.",
+    "zh-TW": "正在安裝更新…|無法安裝更新。請再試一次，或重新載入頁面。",
+  } as Record<string, string>)[locale].split("|");
   const [lastEntryIn, moreAmenities, travelMode, routeDefault, walking, transit] = ({
     sv: "Sista inpassering om {duration}|+{count} till|Färdsätt|Kartappens standard|Till fots|Kollektivtrafik",
     da: "Sidste indgang om {duration}|+{count} mere|Transportform|Kortappens standard|Til fods|Offentlig transport",
@@ -369,5 +386,5 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, openWindow, laterToday, compactList,
     lastEntryIn, moreAmenities, travelMode, routeDefault, driving, walking, transit, cycling,
     todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed,
-    updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed }];
+    updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed, updateInstalling, updateApplyFailed }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

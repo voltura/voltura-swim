@@ -4,13 +4,16 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
   const workers = navigator.serviceWorker;
   let controller = workers.controller;
   let reloading = false;
+  const reload = () => {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  };
   workers.addEventListener("controllerchange", () => {
-    const previous = controller;
-    controller = workers.controller;
-    if (previous && controller && previous !== controller && !reloading) {
-      reloading = true;
-      location.reload();
-    }
+    const next = workers.controller;
+    if (!next) return;
+    if (controller && controller !== next) reload();
+    controller = next;
   });
 
   async function register() {
@@ -59,16 +62,48 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     document.addEventListener("visibilitychange", foreground);
     window.setInterval(foreground, 60_000);
     foreground();
-    return check;
+    const apply = async (offered: ServiceWorker) => {
+      const worker = registration.waiting ?? (registration.active === offered ? offered : null);
+      if (!worker) throw new Error("App update is no longer available");
+      await activateUpdate(worker);
+      reload();
+    };
+    return { check, apply };
   }
 
-  const ready = new Promise<(force?: boolean) => Promise<UpdateState>>((resolve, reject) => {
+  const ready = new Promise<Awaited<ReturnType<typeof register>>>((resolve, reject) => {
     const start = () => { void register().then(resolve, reject); };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
   });
   void ready.catch(() => {});
-  return async () => navigator.onLine ? (await ready)(true) : "offline";
+  return {
+    check: async (): Promise<UpdateState> => navigator.onLine ? (await ready).check(true) : "offline",
+    apply: async (worker: ServiceWorker) => (await ready).apply(worker),
+  };
+}
+
+function activateUpdate(worker: ServiceWorker) {
+  return new Promise<void>((resolve, reject) => {
+    const finish = (error?: Error) => {
+      window.clearTimeout(timeout);
+      worker.removeEventListener("statechange", check);
+      if (error) reject(error);
+      else resolve();
+    };
+    const check = () => {
+      if (worker.state === "activated") finish();
+      if (worker.state === "redundant") finish(new Error("App update was replaced or failed to activate"));
+    };
+    const timeout = window.setTimeout(() => finish(new Error("App update timed out")), 12_000);
+    worker.addEventListener("statechange", check);
+    try {
+      if (worker.state === "installed") worker.postMessage({ type: "SKIP_WAITING" });
+      check();
+    } catch (error) {
+      finish(error instanceof Error ? error : new Error("App update did not start"));
+    }
+  });
 }
 
 function waitForInstallation(worker: ServiceWorker) {

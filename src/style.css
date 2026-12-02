@@ -369,6 +369,7 @@ dialog::backdrop { background:#0a1e2bb0; }
 .dialog-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:9px; }
 .dialog-head h2 { font-size:1.3rem; letter-spacing:-.025em; }
 .update-hint { color:var(--subtle); line-height:1.45; }
+.update-status:not(:empty) { margin-top:8px; }
 .update-actions { display:grid; gap:8px; margin-top:14px; }
 .button.update-primary { background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); }
 .report-form { display:grid; gap:12px; }

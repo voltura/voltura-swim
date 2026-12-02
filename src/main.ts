@@ -549,8 +549,23 @@ async function submitReport(form: HTMLFormElement) {
 function showWaitingUpdate(fromSettings = false) {
   if ((dialog.open && !(fromSettings && modal === "settings")) || !waitingUpdate || waitingUpdate === deferredUpdate || waitingUpdate.state !== "installed") return;
   modalContent("update", t("updateReady"), `<p class="update-hint">${tHtml("updateHint")}</p>
+    <p class="update-hint update-status" role="status"></p>
     <div class="update-actions"><button class="button update-primary" data-action="update-now">${tHtml("updateNow")}</button>
     <button class="button" data-action="close">${tHtml("updateLater")}</button></div>`, t("updateLater"));
+}
+
+async function applyUpdate() {
+  const button = dialog.querySelector<HTMLButtonElement>('[data-action="update-now"]');
+  const status = dialog.querySelector<HTMLElement>(".update-status");
+  if (!button || !status || button.disabled || !waitingUpdate || !appUpdates) return;
+  button.disabled = true;
+  status.textContent = t("updateInstalling");
+  try {
+    await appUpdates.apply(waitingUpdate);
+  } catch {
+    status.textContent = t("updateApplyFailed");
+    button.disabled = false;
+  }
 }
 
 async function checkUpdates() {
@@ -558,7 +573,7 @@ async function checkUpdates() {
   checkingForAppUpdate = true;
   toast("updateChecking");
   try {
-    const result = await checkForAppUpdate?.();
+    const result = await appUpdates?.check();
     if (modal === "settings" && result === "ready") {
       deferredUpdate = undefined;
       showWaitingUpdate(true);
@@ -582,7 +597,7 @@ function showSettings(showInstall = false) {
       <label><span>${tHtml("theme")}</span><select name="preference-theme">${ordinalOptions(themes, settings.theme)}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${flags}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
-    </div>${installation}${checkForAppUpdate ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}</div>`);
+    </div>${installation}${appUpdates ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}</div>`);
 }
 
 function showDirections(venue: Facility, area?: string) {
@@ -861,7 +876,7 @@ document.addEventListener("click", event => {
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "close") dialog.close();
   if (action === "check-update") void checkUpdates();
-  if (action === "update-now") waitingUpdate?.postMessage({ type: "SKIP_WAITING" });
+  if (action === "update-now") void applyUpdate();
   if (action === "native-install" && installEvent) {
     void installEvent.prompt().catch(() => toast("installFailed"));
     installEvent = undefined;
@@ -1076,7 +1091,7 @@ document.addEventListener("visibilitychange", () => {
   refreshGrantedLocation();
   void loadCatalogue(false);
 });
-const checkForAppUpdate = watchForAppUpdates(base + "sw.js", worker => {
+const appUpdates = watchForAppUpdates(base + "sw.js", worker => {
   waitingUpdate = worker;
   showWaitingUpdate(checkingForAppUpdate);
 });
