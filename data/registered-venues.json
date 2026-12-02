@@ -665,6 +665,28 @@
     }]
   },
   {
+    "id": "actic-halmstad-simhallsbadet",
+    "name": "Actic Simhallsbadet Halmstad",
+    "municipalityCode": "1380",
+    "operator": "Actic",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/bad/",
+    "factsUrl": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/",
+    "factsSelector": "main .page-component-center-info-contact",
+    "address": "Karlsbergsvägen 2A",
+    "district": "Halmstad",
+    "location": [56.679352, 12.85562],
+    "groups": [{ "heading": "BAD", "label": "Bad", "kind": "swim", "poolKind": "lap", "poolLength": 25 }],
+    "pools": [{ "name": "25-metersbassängen", "length": 25, "kind": "lap" }],
+    "amenities": ["sauna", "gym", "classes"],
+    "schedule": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/#bassangschema",
+    "visit": {
+      "notes": ["Engångsentré från 16 år. Helgens familjesim är för barn som deltar i anläggningens simskola, tillsammans med en vuxen."],
+      "links": [{ "title": "Renovering och återöppning", "url": "https://www.actic.se/renovering-actic-halmstad-simhallsbadet/" }]
+    },
+    "photoSources": [{ "selector": "main img[src*='halmstad_simhallsbadet_bassang']" }]
+  },
+  {
     "id": "halmstad-arena-bad",
     "name": "Halmstad Arena Bad",
     "municipalityCode": "1380",
