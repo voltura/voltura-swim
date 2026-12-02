@@ -17085,6 +17085,153 @@
     }
   },
   {
+    "id": "ekbacksbadet",
+    "name": "Ekbacksbadet",
+    "municipalityCode": "1984",
+    "operator": "Arboga kommun",
+    "directory": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet.html",
+    "address": "Vinbäcksleden 7",
+    "district": "Arboga",
+    "location": [
+      59.386199,
+      15.830161
+    ],
+    "contact": {
+      "phone": "0589-871 70"
+    },
+    "format": "arbogaWeek",
+    "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet.html",
+    "hoursUrl": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/oppettider.html",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          29,
+          29
+        ]
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
+        "images": [
+          {
+            "url": "/images/18.1d59a8601a0c7c282e342055/1790170891161/IMG_1498.jpg",
+            "preview": "/images/18.1d59a8601a0c7c282e342055/1790170891161/x480p/IMG_1498.jpg",
+            "caption": "Inomhusbassängen och rutschbanan på Ekbacksbadet"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/priser.html"
+        },
+        {
+          "title": "Bassänger",
+          "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html"
+        },
+        {
+          "title": "Simkurser",
+          "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/kurser.html"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ekbacksbadet-utebad",
+    "facilityId": "ekbacksbadet",
+    "name": "Ekbacksbadet utomhus",
+    "municipalityCode": "1984",
+    "operator": "Arboga kommun",
+    "directory": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet.html",
+    "address": "Vinbäcksleden 7",
+    "district": "Arboga",
+    "location": [
+      59.386199,
+      15.830161
+    ],
+    "contact": {
+      "phone": "0589-871 70"
+    },
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html#h-Utomhusbadet",
+    "requiredText": "Utomhusbadet har stora bassänger",
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hoppbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
+        "images": [
+          {
+            "url": "/images/18.1d59a8601a0c7c282e34221d/1790170988451/utebadet3.jpg",
+            "preview": "/images/18.1d59a8601a0c7c282e34221d/1790170988451/x480p/utebadet3.jpg",
+            "caption": "Utomhusbassängen på Ekbacksbadet"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utomhusbadet är öppet under sommarsäsongen."
+      ],
+      "links": [
+        {
+          "title": "Öppettider",
+          "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/oppettider.html"
+        },
+        {
+          "title": "Badentré",
+          "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/priser.html"
+        }
+      ]
+    }
+  },
+  {
     "id": "victoriabadet",
     "name": "Victoriabadet",
     "municipalityCode": "1083",

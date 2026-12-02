@@ -6707,6 +6707,41 @@ function parseHagfors($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
 }
 
+
+function parseArbogaHours($, venue, source, today, factsPage) {
+  const title = heading($, "^Öppettider inomhusbadet$");
+  const rows = lines($, title.nextUntil("h2,h3", "p"));
+  const clean = row => row.replace(/,\s*/gu, " och ").replace(/:\s*/u, " ");
+  const weekly = parseWeek(rows.map(clean));
+  const lapRows = lines($, heading($, "^Motionssim$").nextUntil("h2,h3", "p"));
+  const laps = parseWeek(lapRows.map(clean)).map(day => day ?? []);
+  const lead = Number(lapRows.join(" ").match(/Kassan stänger (\d+) min(?:uter)? innan/iu)?.[1]);
+  if (weekly.some(day => day === null) || !laps.some(day => day.length) || !Number.isInteger(lead)) {
+    throw new Error("Missing Ekbacksbadet pool or admission hours");
+  }
+  const entry = weekly.map(day => day.map(({ start, end }) => ({ start, end: end - lead })).filter(item => item.start < item.end));
+  const hours = [
+    makeGroup({ label: "Allmänt bad", kind: "swim" }, weekly, source),
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, laps, source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, entry, source),
+  ];
+  const notices = [];
+  if (factsPage) {
+    const poolUpdate = factsPage(".sv-channel-item a").filter((_, item) => {
+      const title = normal(factsPage(item).find("h2,h3").text());
+      return /plaskpool\p{L}*\b.*(?:avstängd|stängd|öpp)/iu.test(title);
+    }).first();
+    const updateTitle = normal(poolUpdate.find("h2,h3").text());
+    const detail = normal(poolUpdate.find(".startpage__article-ingress2").text());
+    const publication = poolUpdate.attr("href")?.match(/\/(20\d{2})-\d{2}-\d{2}-/u);
+    const from = publication && dateOf(detail, today, Number(publication[1]));
+    if (from && /avstängd|stängd/iu.test(updateTitle) && /tillsvidare/iu.test(detail)) {
+      notices.push({ from, ongoing: true, text: updateTitle, url: new URL(poolUpdate.attr("href"), venue.url).href });
+    }
+  }
+  return { hours, notices };
+}
+
 function parseArvika($, _venue, source, today) {
   const rows = lines($, $("main"));
   const schedule = rows.filter(row => weekdayStart.test(row) && /:\s*kl\.?\s*\d/iu.test(row));
@@ -12544,6 +12579,7 @@ const parsers = {
   klippanHours: parseKlippanHours,
   datedLjungbyhedSummer: parseLjungbyhedSummer,
   hoorSwim: parseHoorSwim,
+  arbogaWeek: parseArbogaHours,
   nybroHours: parseNybroHours,
   datedTorsbyIndoor: parseTorsbyIndoor,
   sysslebacksHours: parseSysslebacksHours,
@@ -12618,7 +12654,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const source = { url: hoursUrl, checkedAt };
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
-  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedStorforsSwim", "soderhamnAquarena", "datedToreboda", "datedMoliden", "datedHasselaSwim"].includes(venue.format) ? parsedFactsPage : specialHours;
+  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedStorforsSwim", "soderhamnAquarena", "datedToreboda", "datedMoliden", "datedHasselaSwim", "arbogaWeek"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = missingOptionalHours
     ? {} : parsers[venue.format](published, venue, source, today, supportingPage);

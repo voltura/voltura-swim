@@ -79,6 +79,7 @@ const operatorLogos = new Map([
     ["Hjo kommun", "hjo-kommun.png", 125, 50],
     ["Tibro kommun", "tibro-kommun.png", 171, 50],
     ["Svenljunga kommun", "svenljunga-kommun.jpg", 1020, 308],
+    ["Arboga kommun", "arboga-kommun.svg", 1012.82, 466],
     ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
     ["Sotenäs kommun", "sotenas-kommun.svg", 673.44, 137.92],
     ["Karlsborgs kommun", "karlsborgs-kommun.png", 4077, 877],

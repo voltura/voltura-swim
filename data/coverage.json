@@ -1413,6 +1413,18 @@
     ]
   },
   {
+    "municipalityCode": "1984",
+    "status": "in review",
+    "sources": [
+      "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet.html",
+      "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/oppettider.html",
+      "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
+      "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/priser.html",
+      "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/kurser.html",
+      "https://arboga.se/uppleva-och-gora/simma-och-bada/badplatser.html"
+    ]
+  },
+  {
     "municipalityCode": "1083",
     "status": "in review",
     "sources": [
