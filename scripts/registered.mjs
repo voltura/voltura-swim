@@ -6018,6 +6018,45 @@ function parsePoolHoursByHeading($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseHorbyIndoor($, _venue, source) {
+  const table = $("main table").filter((_, node) => /Öppettider Allmänt Bad/iu.test($(node).text())).first();
+  const ordinaryWeek = emptyWeek();
+  const lapWeek = emptyWeek();
+  for (const [label, general, lapOnly, access] of tableRows($, table).slice(1)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    const ageAfter = (general ?? "").match(/(\d{1,2})\s*[- ]?års\s*gräns efter kl\.?\s*(\d{1,2})[.:](\d{2})/iu);
+    const ordinary = clockRanges(general ?? "");
+    if (ordinary === null) throw new Error("Unrecognized Hörby hours for " + label);
+    const cutoff = ageAfter ? minutes(ageAfter[2], ageAfter[3]) : 1440;
+    ordinaryWeek[day] = ageAfter ? ordinary.flatMap(window => [
+      { start: window.start, end: Math.min(window.end, cutoff) },
+      { start: Math.max(window.start, cutoff), end: window.end, restricted: true, note: ageAfter[1] + "-årsgräns" },
+    ].filter(interval => interval.start < interval.end)) : ordinary;
+    const minimumAge = access?.match(/(\d{1,2})\s*[- ]?års\s*gräns/iu)?.[1];
+    const lap = (clockRanges(lapOnly ?? "") ?? []).map(interval =>
+      minimumAge ? { ...interval, restricted: true, note: minimumAge + "-årsgräns" } : interval);
+    lapWeek[day] = combineSwimWindows([...lap, ...ordinaryWeek[day]]);
+  }
+  if (ordinaryWeek.includes(null) || !ordinaryWeek.some(day => day.length)) throw new Error("Missing Hörby public opening hours");
+  const closed = normal(heading($, "^Stängt$").nextAll("p").first().text()).split(".")[0] ?? "";
+  const holidays = [
+    ["midsommarafton", /midsommarafton/iu],
+    ["midsommardagen", /midsommardag/iu],
+    ["julafton", /julafton/iu],
+    ["juldagen", /juldagen/iu],
+    ["nyårsafton", /nyårsafton/iu],
+    ["nyårsdagen", /nyårsdag/iu],
+  ].filter(([, pattern]) => pattern.test(closed)).map(([name]) => ({ name, kind: "closed" }));
+  return {
+    hours: [
+      makeGroup({ label: "Allmänt bad", kind: "swim", poolKind: "leisure" }, ordinaryWeek, source),
+      makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source),
+    ],
+    holidays,
+  };
+}
+
 function parseOsthammarPools($, venue, source, today) {
   const title = heading($, "^Ordinarie öppettider$");
   const table = title.next("dl");
@@ -8217,6 +8256,7 @@ const parsers = {
   datedOutdoorCalendar: parseOutdoorCalendar,
   poolHoursByHeading: parsePoolHoursByHeading,
   korsavadHours: parseKorsavad,
+  horbyIndoor: parseHorbyIndoor,
   osthammarPools: parseOsthammarPools,
   datedSanktOlofSummer: parseSanktOlofSummer,
   facilityHoursList: parseFacilityHoursList,

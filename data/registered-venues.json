@@ -5622,6 +5622,139 @@
     }]
   },
   {
+    "id": "lagedammsbadet",
+    "name": "Lågedammsbadet",
+    "operator": "Hörby kommun",
+    "municipalityCode": "1266",
+    "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/",
+    "hoursUrl": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/oppettider/",
+    "directory": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/",
+    "address": "Byggmästaregatan 6",
+    "district": "Hörby",
+    "location": [
+      55.857317,
+      13.65438
+    ],
+    "format": "horbyIndoor",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "temperature": [
+          28,
+          28
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Hoppbassängen",
+        "temperature": [
+          27,
+          28
+        ],
+        "kind": "diving"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Övningsbassängen",
+        "length": 10,
+        "kind": "teaching"
+      },
+      {
+        "name": "Varmpoolen",
+        "temperature": [
+          38,
+          38
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är kontantfri. Kort eller Swish gäller."
+      ],
+      "links": [
+        {
+          "title": "Biljetter och priser",
+          "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/biljetterochpriser/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/hoppbassangen-905x509.png",
+            "preview": "/wp-content/uploads/hoppbassangen-590x332.png",
+            "caption": "Hoppbassängen på Lågedammsbadet"
+          },
+          {
+            "url": "/wp-content/uploads/oppettiderbild-1440x809.webp",
+            "preview": "/wp-content/uploads/oppettiderbild-768x432.webp",
+            "caption": "Simhallen på Lågedammsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lagedammsbadet-utomhus",
+    "facilityId": "lagedammsbadet",
+    "name": "50-metersbassängen utomhus",
+    "operator": "Hörby kommun",
+    "municipalityCode": "1266",
+    "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/",
+    "format": "factsOnly",
+    "requiredText": "Under utomhussäsongen erbjuder vi motionssimning utomhus",
+    "environment": "outdoor",
+    "address": "Byggmästaregatan 6",
+    "district": "Hörby",
+    "location": [
+      55.857317,
+      13.65438
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "length": 50,
+        "lanes": 8,
+        "kind": "lap"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utomhusbassängen är öppen under sommarsäsongen."
+      ],
+      "links": [
+        {
+          "title": "Kontrollera aktuella öppettider",
+          "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/oppettider/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/50m-bassangen-905x509.png",
+            "preview": "/wp-content/uploads/50m-bassangen-590x332.png",
+            "caption": "Lågedammsbadets 50-metersbassäng utomhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ranea-badhus",
     "name": "Råneå badhus",
     "municipalityCode": "2580",
