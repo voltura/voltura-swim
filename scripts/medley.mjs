@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { advertisedPreview, minute, normal, parseContact, parsePools, slug } from "./stockholm.mjs";
+import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sourceAddress } from "./stockholm.mjs";
 
 const medley = "https://www.medley.se";
 export const medleyDirectory = medley + "/vara-anlaggningar/";
@@ -446,7 +446,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   const contact = officialContact ? parseContact(officialContact, officialContact("main"), venue.url + "hitta-hit/", jsonLd.sameAs)
     : parseContact($, $("main"), venue.url, jsonLd.sameAs);
   const section = {
-    id, name, environment: venue.environment, address: jsonLd.address.streetAddress, website: venue.url, contact,
+    id, name, environment: venue.environment, address: sourceAddress(jsonLd.address.streetAddress), website: venue.url, contact,
     location: [Number(jsonLd.geo.latitude), Number(jsonLd.geo.longitude)], district,
     hours, exceptions, notices, holidays: [], amenities,
     pools: isSimstadion ? simstadion.pools : outdoorConfig?.outdoorOnlyLength
@@ -481,6 +481,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           Object.hasOwn(outdoorSections, venue.id) ? trySource(outdoorUrl, () => fetchOfficial(outdoorUrl)) : undefined,
         ]);
         const updated = parseMedley(venue, home, hours, facts, today, stamp, contact, outdoorFacts, prior?.sections[1]);
+        updated.sections[0].address ??= prior?.sections[0].address;
         if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
         if (!facts && prior) Object.assign(updated.sections[0], {
           pools: outdoorSections[venue.id]?.outdoorOnlyLength

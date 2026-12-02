@@ -24,6 +24,8 @@ const days = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "s�
 const months = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
 const sweref = "+proj=tmerc +lat_0=0 +lon_0=18 +k=1 +x_0=150000 +y_0=0 +ellps=GRS80 +units=m +no_defs";
 export const normal = (value) => value.replace(/\s+/gu, " ").trim();
+export const sourceAddress = value => typeof value === "string" && value.length <= 300 && value.isWellFormed()
+  ? normal(value) || undefined : undefined;
 const folded = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/gu, "");
 export const slug = url => new URL(url, city).pathname.split("/").filter(Boolean).at(-1);
 export const minute = value => {
@@ -120,7 +122,7 @@ export function outdoorRoster(response) {
       id: path === yearRound ? "nalstabadet-outdoor-directory" : path,
       facilityId, name, url: outdoorDirectory + "utomhusbassang/" + path + "/",
       directory: outdoorDirectory, environment: "outdoor",
-      address: address?.street, district: districts[facilityId],
+      address: sourceAddress(address?.street), district: districts[facilityId],
       location: coordinates([location?.east, location?.north]),
     };
   });

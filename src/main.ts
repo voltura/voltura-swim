@@ -40,6 +40,7 @@ let catalogue: Catalog | undefined;
 let ratings: PoolRatings = new Map();
 let ratingsChecked = 0, ratingsLoading = false, ratingsFailed = false;
 let savingRating = false, ratingRevision = 0;
+let ratingsNeedRevalidation = false;
 let thumbnails = new Map<string, Photo>();
 let loading = true, locationPending = false, locationError = false, fetchFailed = false;
 let locationFix: LocationFix | undefined;
@@ -317,10 +318,11 @@ async function loadRatings() {
   ratingsLoading = true;
   const revision = ratingRevision;
   try {
-    const updated = await fetchPoolRatings();
+    const updated = await fetchPoolRatings(ratingsNeedRevalidation);
     if (revision !== ratingRevision) return;
     ratings = updated;
     ratingsChecked = Date.now();
+    ratingsNeedRevalidation = false;
     ratingsFailed = false;
   } catch {
     if (revision !== ratingRevision) return;
@@ -342,6 +344,7 @@ async function updateRating(id: string, stars: number | null) {
   try {
     const saved = await savePoolRating(id, stars);
     ratings = new Map(ratings).set(id, saved);
+    ratingsNeedRevalidation = true;
     feedback = stars === null ? "ratingRemoved" : "ratingSaved";
   } catch {
     feedback = "ratingFailed";

@@ -4,7 +4,7 @@ import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates } from "../src/availability.ts";
-import { advertisedPreview, normal, parseContact, parseWeek } from "./stockholm.mjs";
+import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
@@ -14367,9 +14367,7 @@ function parsedFacts($, venue, url) {
     .map(link => link?.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/u)).find(Boolean);
   const location = publishedCoordinates(structured?.geo.latitude, structured?.geo.longitude)
     ?? publishedCoordinates(maps?.[1], maps?.[2]) ?? venue.location;
-  const streetAddress = structured?.address.streetAddress;
-  const address = typeof streetAddress === "string" && streetAddress.length <= 300 && streetAddress.isWellFormed()
-    ? normal(streetAddress) || venue.address : venue.address;
+  const address = sourceAddress(structured?.address.streetAddress) ?? venue.address;
   const photos = region.find("img[src]").toArray().flatMap(node => {
     const src = $(node).attr("src");
     const alt = normal($(node).attr("alt") ?? "");

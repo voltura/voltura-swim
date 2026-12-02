@@ -12,8 +12,8 @@ function isRating(value: unknown): value is PoolRating {
     typeof average === "number" && (count === 0 ? average === 0 : average >= 1 && average <= 5);
 }
 
-export async function fetchPoolRatings(): Promise<PoolRatings> {
-  const response = await fetch(endpoint, { signal: AbortSignal.timeout(9000) });
+export async function fetchPoolRatings(revalidate = false): Promise<PoolRatings> {
+  const response = await fetch(endpoint, { cache: revalidate ? "reload" : "default", signal: AbortSignal.timeout(9000) });
   if (!response.ok) throw new Error("Ratings unavailable");
   const { ratings } = await response.json() as { ratings?: unknown };
   if (!ratings || typeof ratings !== "object" || Array.isArray(ratings)) throw new Error("Invalid ratings");
