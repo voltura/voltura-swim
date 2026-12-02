@@ -7,6 +7,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
+import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
@@ -98,14 +99,17 @@ async function downloadOfficial(url, format, init) {
   const temporary = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
   const request = async (attempt = 0) => {
     try {
-      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(16_000) });
+      const response = await fetchSourceResponse(url, { ...options, signal: AbortSignal.timeout(16_000) });
       if (attempt < 2 && [408, 429, 500, 502, 503, 504].includes(response.status)) {
         await response.body?.cancel();
         const retryAfter = Number(response.headers.get("retry-after"));
         await delay(retryAfter > 0 ? Math.min(retryAfter, 15) * 1000 : 500 * (attempt + 1));
         return request(attempt + 1);
       }
-      if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+      if (!response.ok) {
+        await response.body?.cancel();
+        throw new Error(`HTTP ${response.status} for ${url}`);
+      }
       return response;
     } catch (error) {
       if (attempt >= 2 || !temporary.has(error.cause?.code) && error.name !== "TimeoutError") throw error;
@@ -113,18 +117,17 @@ async function downloadOfficial(url, format, init) {
       return request(attempt + 1);
     }
   };
-  const response = await request();
-  if (format === "bytes") return new Uint8Array(await response.arrayBuffer());
-  return format === "json" ? response.json() : response.text();
+  return readSourceResponse(await request(), format);
 }
 
 async function trySource(name, run) {
   try { return await run(); }
   catch (error) {
     const cause = error?.cause?.code || error?.cause?.name;
-    const reason = (error?.message ?? String(error)) + (cause ? " (" + cause + ")" : "");
-    sourceFailures.set(name, reason);
-    console.warn(name + ": " + reason);
+    const reason = sourceDiagnostic((error?.message ?? String(error)) + (cause ? " (" + cause + ")" : ""));
+    const source = sourceDiagnostic(name);
+    sourceFailures.set(source, reason);
+    console.warn("Source refresh: " + source + ": " + reason);
     return undefined;
   }
 }
@@ -300,7 +303,7 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   ];
   if (sourceFailures.size) {
     console.log(`::warning title=Partial catalogue refresh::Some sources could not be refreshed. See the run summary for details.`);
-    const escape = value => String(value).replace(/[\r\n]/gu, " ").slice(0, 400)
+    const escape = value => sourceDiagnostic(value)
       .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("`", "&#96;");
     summary.push("The refresh continued and reused previously verified data where available.", "",
       "<details><summary>Sources that could not be refreshed</summary>", "");

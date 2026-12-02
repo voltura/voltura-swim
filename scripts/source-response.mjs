@@ -1,0 +1,48 @@
+const redirectStatuses = new Set([301, 302, 303, 307, 308]);
+const sourceHost = url => url.hostname.replace(/^www\./u, "");
+const officialUrl = url => url.protocol === "https:" && !url.port && !url.username && !url.password;
+
+export async function fetchSourceResponse(url, options, request = fetch) {
+  const source = new URL(url);
+  let destination = source;
+  for (let hop = 0; hop < 6; hop++) {
+    if (!officialUrl(destination) || sourceHost(destination) !== sourceHost(source)) {
+      throw new Error("Unapproved official source destination: " + destination.origin);
+    }
+    const response = await request(destination, { ...options, redirect: "manual" });
+    if (!redirectStatuses.has(response.status)) return response;
+    await response.body?.cancel();
+    const location = response.headers.get("location");
+    if (!location) throw new Error("Official source redirect is missing a destination");
+    if (options.method && options.method !== "GET") throw new Error("Unexpected redirect for a source write");
+    destination = new URL(location, destination);
+  }
+  throw new Error("Too many redirects for the official source");
+}
+
+export async function readSourceResponse(response, format) {
+  const limit = format === "bytes" ? 10_000_000 : 12_000_000;
+  const reader = response.body?.getReader();
+  const chunks = [];
+  let total = 0;
+  if (reader) {
+    try {
+      for (let result = await reader.read(); !result.done; result = await reader.read()) {
+        total += result.value.byteLength;
+        if (total > limit) {
+          await reader.cancel();
+          throw new Error("Official source response exceeds its size limit");
+        }
+        chunks.push(result.value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  }
+  const bytes = Buffer.concat(chunks, total);
+  if (format === "bytes") return new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const text = new TextDecoder().decode(bytes);
+  return format === "json" ? JSON.parse(text) : text;
+}
+
+export const sourceDiagnostic = value => String(value).replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, " ").slice(0, 400);

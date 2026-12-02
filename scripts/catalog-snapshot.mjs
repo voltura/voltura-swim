@@ -13,6 +13,7 @@ const notice = value => text(value?.url) && text(value.text);
 
 function isSection(section) {
   return typeof section?.id === "string" && typeof section.name === "string"
+    && (section.address === undefined || text(section.address))
     && ["indoor", "outdoor", "mixed"].includes(section.environment)
     && source(section.sources?.hours) && source(section.sources?.facts)
     && list(section.hours, group => text(group?.label) && source(group.source) && list(group.notes, text)

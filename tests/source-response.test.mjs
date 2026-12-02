@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "../scripts/source-response.mjs";
+
+test("official HTTPS redirects can use relative paths and a www alias", async () => {
+  const requested = [];
+  const response = await fetchSourceResponse("https://example.com/old", {}, async (destination, options) => {
+    assert.equal(options.redirect, "manual");
+    requested.push(destination.href);
+    if (requested.length === 1) return Response.redirect("https://www.example.com/old", 301);
+    if (requested.length === 2) return new Response(null, { status: 302, headers: { location: "/hours" } });
+    return Response.json({ open: true });
+  });
+  assert.deepEqual(requested, ["https://example.com/old", "https://www.example.com/old", "https://www.example.com/hours"]);
+  assert.deepEqual(await readSourceResponse(response, "json"), { open: true });
+});
+
+test("an unreviewed host cannot become the destination of a source request", async () => {
+  let requests = 0;
+  await assert.rejects(fetchSourceResponse("https://example.com/hours", {}, async () => {
+    requests++;
+    return Response.redirect("https://other.example/hours");
+  }), /Unapproved official source destination/u);
+  assert.equal(requests, 1);
+});
+
+test("PDF download stops once the decoded size budget is reached", async () => {
+  const chunk = new Uint8Array(2_000_001);
+  let canceled = false;
+  const response = new Response(new ReadableStream({
+    pull(controller) { controller.enqueue(chunk); },
+    cancel() { canceled = true; },
+  }));
+  await assert.rejects(readSourceResponse(response, "bytes"), /size limit/u);
+  assert.equal(canceled, true);
+  assert.deepEqual(await readSourceResponse(new Response(Uint8Array.of(1, 2, 3)), "bytes"), Uint8Array.of(1, 2, 3));
+});
+
+test("operator diagnostics stay on one bounded plain text line", () => {
+  assert.equal(sourceDiagnostic("Heading\r\nBody\u2028Next"), "Heading  Body Next");
+  assert.equal(sourceDiagnostic("x".repeat(900)).length, 400);
+});
