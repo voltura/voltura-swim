@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
@@ -2933,6 +2934,88 @@ function parseNolhagaAccordions($, _venue, source) {
     makeGroup({ label: "Färgen", kind: "swim", poolKind: "teaching", poolLength: 25 }, extra, source),
     makeGroup({ label: "Upplevelsebad", kind: "swim", poolKind: "leisure" }, leisure, source),
   ] };
+}
+
+function parseBalstaHours($, venue, source, today) {
+  const tables = $("main table").toArray().map(node => ({ node, rows: tableRows($, node) }));
+  const hours = venue.groups.map(spec => {
+    const table = tables.find(({ rows }) => new RegExp(spec.heading, "iu").test(rows[0]?.[1] ?? ""));
+    if (!table) throw new Error("Missing Bålsta schedule: " + spec.label);
+    const week = emptyWeek();
+    for (const [label, published] of table.rows.slice(1)) {
+      const index = weekdays.indexOf(label.toLowerCase());
+      if (index < 0) continue;
+      const window = published.match(/^(?:\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}|stängt)/iu)?.[0];
+      if (!window) throw new Error("Unrecognized Bålsta swimming hours: " + published);
+      week[index] = clockRanges(window);
+    }
+    return makeGroup(spec, week, source);
+  });
+  const special = tables.find(({ rows }) => rows[0]?.slice(0, 3).join("|") === "Dag|Tid|Information");
+  if (!special) return { hours };
+  const entry = hours.find(group => group.kind === "entry");
+  const lap = hours.find(group => group.poolKind === "lap");
+  const calendar = $(special.node).closest(".sv-collapsible-content");
+  const years = [...normal(calendar.children("p").first().text()).matchAll(/\b20\d{2}\b/gu)].map(match => Number(match[0]));
+  const currentYear = Number(today.slice(0, 4));
+  if (!years.length) years.push(currentYear, currentYear + 1, currentYear - 1);
+  const cutoff = Number($(special.node).prev("p").text().match(/Sista insläpp\s+(\d+)\s+minuter/iu)?.[1] ?? 0);
+  const exceptions = [];
+  const notices = [];
+  for (const [label, time, information] of special.rows.slice(1)) {
+    if (!label || !time) continue;
+    const weekday = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
+    const explicit = label.match(/\b20\d{2}\b/u);
+    const date = (explicit ? [Number(explicit[0])] : years).map(year => dateOf(label, today, year))
+      .find(day => day && (weekday < 0 || (new Date(day).getUTCDay() + 6) % 7 === weekday));
+    if (!date) throw new Error("Unrecognized date in Bålsta special timetable: " + label);
+    const intervals = clockRanges(time);
+    if (!intervals) throw new Error("Unrecognized interval in Bålsta special timetable: " + time);
+    addOverride(exceptions, entry, date, intervals.map(item => ({ ...item, end: item.end - cutoff })).filter(item => item.start < item.end));
+    addOverride(exceptions, lap, date, intervals);
+    if (!intervals.length) {
+      for (const group of hours.filter(group => group.kind === "swim" && group !== lap)) addOverride(exceptions, group, date, []);
+    }
+    if (information) notices.push({ from: date, to: date, text: information, url: source.url });
+  }
+  return { hours, exceptions, notices };
+}
+
+function balstaClosureNews(html, url, today, hours) {
+  const $ = load(html);
+  if (!$("main h1").length) throw new Error("Unrecognized Bålsta venue news page");
+  const closures = [];
+  const extensions = [];
+  $("main a[href*='/nyhetsarkiv-balsta-simhall/']").each((_, node) => {
+    const route = $(node).attr("href");
+    const published = route.match(/\b20\d{2}-\d{2}-\d{2}\b/u)?.[0];
+    if (!published || published > today || published < addDays(today, -180)) return;
+    const title = normal($(node).text());
+    const date = dateText => dateOf(dateText, published);
+    const range = title.match(/stäng[dt]\s+(?:från\s+)?(\d{1,2}\s+[\p{L}]+)\s+(?:till|[-–])\s+(\d{1,2}\s+[\p{L}]+)/iu);
+    const extension = /förlängd stängning av simhallen/iu.test(title) &&
+      title.match(/stängt för allmänheten till och med (?:[\p{L}]+\s+)?(?:den\s+)?(\d{1,2}\s+[\p{L}]+)/iu);
+    const to = date(range?.[2] ?? extension?.[1] ?? "");
+    if (!to || to < published) return;
+    const source = new URL(route, url).href;
+    if (range) {
+      const from = date(range[1]);
+      if (from && from <= to && addDays(from, 90) >= to) closures.push({ from, to, url: source });
+    } else {
+      extensions.push({ from: published, to, url: source });
+    }
+  });
+  for (const extension of extensions) {
+    const existing = closures.find(period => period.from <= extension.from && extension.from <= addDays(period.to, 1));
+    if (existing && extension.to > existing.to) Object.assign(existing, { to: extension.to, url: extension.url });
+    else if (!existing) closures.push(extension);
+  }
+  const inWindow = closures.filter(period => period.to >= addDays(today, -30));
+  return {
+    exceptions: inWindow.flatMap(period => hours.filter(group => group.kind !== "gym")
+      .map(group => ({ from: period.from, to: period.to, label: group.label, kind: group.kind, intervals: [] }))),
+    notices: inWindow.map(period => ({ ...period, text: "Simhallen är stängd på grund av underhåll" })),
+  };
 }
 
 function parseNassjoHours($, _venue, source, today) {
@@ -6523,6 +6606,7 @@ const parsers = {
   kokpunktenHours: parseKokpunktenHours,
   tillbergaHours: parseTillbergaHours,
   nassjoHours: parseNassjoHours,
+  balstaHours: parseBalstaHours,
   tollstorpsHours: parseTollstorpsHours,
   jonkopingHours: parseJönköpingHours,
   datedOrnskoldsvik: parseOrnskoldsvik,
@@ -6691,7 +6775,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       [key, { available: venue.amenities?.includes(key) || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
     statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
     schedules: venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [],
-    booking: [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
+    booking: venue.booking ?? [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
@@ -6706,6 +6790,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "balstaHours") return balstaClosureNews(html, venue.exceptionsUrl, today, hours);
   if (venue.format === "varnamoIndoor") return varnamoNotices(venue, html, today);
   if (venue.format === "nordpoolen") return nordpoolenLapNotices(venue, html, today, hours);
   if (venue.format === "piteaIndoor") return piteaHolidayHours(venue, html, today, hours);
@@ -6805,11 +6890,23 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             const { text } = await extractText(bytes, { mergePages: true });
             return "<main>" + text.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</main>";
           }) : fetchOfficial(hours);
-        const [openingHtml, factsHtml, special] = await Promise.all([opening,
+        const gymUrl = venue.medleyGymUrl && new URL("oppettider/", venue.medleyGymUrl).href;
+        const [openingHtml, factsHtml, special, gym] = await Promise.all([opening,
           facts === hours && !serviceGuide ? limepark ? opening.then(pages => pages[0]) : opening : trySource(facts, () => fetchOfficial(facts)),
-          venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchOfficial(venue.exceptionsUrl)) : undefined]);
+          venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchOfficial(venue.exceptionsUrl)) : undefined,
+          gymUrl ? trySource(gymUrl, async () => {
+            const parsed = medleyHours(load(await fetchOfficial(gymUrl)), { id: venue.id, url: venue.medleyGymUrl }, today, stamp);
+            if (!parsed.hours.some(group => group.kind === "gym")) throw new Error("Missing Medley gym opening hours");
+            return parsed;
+          }) : undefined]);
         const prior = old.get(venue.id)?.sections[0];
         const facility = parseRegistered(venue, openingHtml, factsHtml, today, stamp, special, prior);
+        if (gymUrl) {
+          const gymSchedule = gym ?? prior;
+          const section = facility.sections[0];
+          section.hours.push(...gymSchedule?.hours.filter(group => group.kind === "gym") ?? []);
+          section.exceptions.push(...gymSchedule?.exceptions.filter(override => override.kind === "gym") ?? []);
+        }
         if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
         else if (venue.photoSources) {
           const photos = await registeredPhotos(venue, prior, fetchOfficial, trySource);

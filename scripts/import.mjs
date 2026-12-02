@@ -11,7 +11,7 @@ import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
-import { importCityClasses, importMedleyClasses } from "./classes.mjs";
+import { importCityClasses, importMedleyClasses, medleyClassesLink } from "./classes.mjs";
 
 const target = new URL("../public/data/catalog.v1.json", import.meta.url);
 const stamp = new Date().toISOString();
@@ -263,8 +263,9 @@ const [cityClasses, medleyClasses] = await Promise.all([
 ]);
 const previousClasses = new Map((previous?.facilities ?? []).flatMap(facility => facility.classes?.date === today ? [[facility.id, facility.classes]] : []));
 for (const facility of facilities) {
-  const provider = facility.operator === "Medley" ? medleyClasses : cityClasses;
-  const failed = !provider || facility.operator === "Medley" && provider.has(facility.id) && !provider.get(facility.id);
+  const usesMedley = facility.operator === "Medley" || medleyClassesLink(facility);
+  const provider = usesMedley ? medleyClasses : cityClasses;
+  const failed = !provider || usesMedley && provider.has(facility.id) && !provider.get(facility.id);
   const classes = failed ? previousClasses.get(facility.id) : provider.get(facility.id);
   if (classes) facility.classes = classes;
 }

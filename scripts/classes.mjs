@@ -82,9 +82,13 @@ export function medleyClassSessions(body, unit, today) {
   }));
 }
 
+export function medleyClassesLink(venue) {
+  return venue.sections.flatMap(section => section.booking).find(item => /^https:\/\/www\.medley\.se\/[a-z0-9-]+\/boka-pass\/?$/u.test(item.url));
+}
+
 export async function importMedleyClasses(fetchOfficial, trySource, facilities, today, checkedAt) {
-  const records = facilities.filter(venue => venue.operator === "Medley").flatMap(venue => {
-    const link = venue.sections.flatMap(section => section.booking).find(item => /^https:\/\/www\.medley\.se\/[a-z0-9-]+\/boka-pass\/?$/u.test(item.url));
+  const records = facilities.flatMap(venue => {
+    const link = medleyClassesLink(venue);
     return link ? [{ id: venue.id, url: link.url }] : [];
   });
   if (!records.length) return new Map();

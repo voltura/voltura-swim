@@ -8868,6 +8868,126 @@
     "visit": { "notes": ["Insläpp senast en timme före stängning. Vattnet stänger 30 minuter före anläggningen."] }
   },
   {
+    "id": "medley-balsta-simhall",
+    "name": "Bålsta simhall",
+    "operator": "Håbo kommun",
+    "municipalityCode": "0305",
+    "format": "balstaHours",
+    "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall.html",
+    "directory": "https://www.habo.se/uppleva-och-gora/balsta-simhall.html",
+    "hoursUrl": "https://www.habo.se/uppleva-och-gora/balsta-simhall/oppettider-och-priser/oppettider.html",
+    "exceptionsUrl": "https://www.habo.se/uppleva-och-gora/balsta-simhall.html",
+    "address": "Badhusvägen 1",
+    "district": "Bålsta",
+    "location": [
+      59.566568,
+      17.52578
+    ],
+    "factsSelector": ".ws-contact-information-blurb",
+    "amenities": [
+      "sauna",
+      "gym",
+      "hotTub",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 8
+      },
+      {
+        "name": "Multibassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Småbarnsbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Rehabbassängen",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "heading": "^Reception$",
+        "label": "Reception",
+        "kind": "entry"
+      },
+      {
+        "heading": "^Stora bassängen",
+        "label": "25-metersbassängen",
+        "kind": "swim",
+        "poolLength": 25,
+        "poolKind": "lap"
+      },
+      {
+        "heading": "^Multibassängen",
+        "label": "Multibassängen",
+        "kind": "swim",
+        "poolKind": "teaching"
+      },
+      {
+        "heading": "^Barnbadet",
+        "label": "Småbarnsbassängen",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ],
+    "schedule": "https://www.habo.se/uppleva-och-gora/balsta-simhall/oppettider-och-priser/oppettider.html",
+    "booking": [
+      {
+        "title": "Boka gruppträning hos Medley",
+        "url": "https://www.medley.se/balsta-simhall/boka-pass/"
+      },
+      {
+        "title": "Boka simskola",
+        "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/boka-simskola-och-simkurser-tester/simskola-for-barn-och-vuxna.html"
+      }
+    ],
+    "medleyGymUrl": "https://www.medley.se/balsta-simhall/",
+    "visit": {
+      "notes": [
+        "Rehabbassängen har separata tider för olika åldersgrupper. Medley driver gymmet i samma byggnad."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/infor-besoket/vara-avdelningar.html",
+        "publisher": "Håbo kommun",
+        "images": [
+          {
+            "url": "/images/200.2155509219c47a6f2f0a1e0/1770792860629/9836%20035.jpg",
+            "caption": "25-metersbassängen i Bålsta simhall"
+          },
+          {
+            "url": "/images/200.2155509219c47a6f2f0a236/1770792913925/9836%20026.jpg",
+            "caption": "Multibassängen"
+          },
+          {
+            "url": "/images/200.2155509219c47a6f2f0a181/1770792672277/9836%20038.jpg",
+            "caption": "Rehabbassängen"
+          }
+        ]
+      },
+      {
+        "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall.html",
+        "publisher": "Håbo kommun",
+        "images": [
+          {
+            "url": "/images/18.5157765118f3843912643708/1715082327365/Ny%20simhall%20bl%C3%A5%20himmel.jpg",
+            "caption": "Entrén till Bålsta simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "harslovsbadet",
     "name": "Härslövsbadet",
     "municipalityCode": "1282",

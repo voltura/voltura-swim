@@ -3,6 +3,7 @@ import { advertisedPreview, minute, normal, parseContact, parsePools, slug } fro
 
 const medley = "https://www.medley.se";
 export const medleyDirectory = medley + "/vara-anlaggningar/";
+const municipalSwimming = new Set(["balsta-simhall"]);
 const outdoor = new Set(["norskogsbadet", "svedenbadet", "huvudstabadet", "simstadion"]);
 const municipalities = {
   jarfallabadet: "Järfälla", "nacka-simhall": "Nacka", nackenbadet: "Nacka",
@@ -17,7 +18,7 @@ const nationalMunicipalities = {
   hjortensbergsbadet: "Nyköping", "ramdalens-sportcenter": "Oxelösund", munktellbadet: "Eskilstuna", safiren: "Trosa",
   logarangsbadet: "Västerås", tinnerbacksbadet: "Linköping", "ljungsbro-fritidscenter": "Linköping",
   centralbadet: "Norrköping", skarblackabadet: "Norrköping", abybadet: "Norrköping", rasslabadet: "Norrköping",
-  harjagersbadet: "Kävlinge", "balsta-simhall": "Håbo", goco: "Mölndal",
+  harjagersbadet: "Kävlinge", goco: "Mölndal",
 };
 const weekdays = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
 const poolFactsUrl = venue => venue.url + (venue.id === "goco" ? "simning/" : "bad/");
@@ -163,7 +164,7 @@ export function medleyRoster(html) {
     const url = new URL($(item).attr("href"), medley);
     const id = slug(url);
     if (url.origin !== medley || !/^\/[a-z0-9-]+\/?$/u.test(url.pathname)) return [];
-    if (!stockholmLinks.has(item) && !Object.hasOwn(nationalMunicipalities, id)) return [];
+    if (municipalSwimming.has(id) || !stockholmLinks.has(item) && !Object.hasOwn(nationalMunicipalities, id)) return [];
     const name = normal($(item).text());
     if (!name) return [];
     return [{ id, name, url: medley + "/" + id + "/",
@@ -375,7 +376,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
 }
 
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
-  const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley").map(facility => [facility.id, facility]));
+  const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley" && !municipalSwimming.has(facility.id.replace(/^medley-/u, ""))).map(facility => [facility.id, facility]));
   const roster = await trySource(medleyDirectory, async () => medleyRoster(await fetchOfficial(medleyDirectory)));
   if (!roster) return { venues: [...old.values()], source: previous?.directories.find(item => item.url === medleyDirectory) };
   const venues = [];
