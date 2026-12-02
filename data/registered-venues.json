@@ -12256,7 +12256,7 @@
     "name": "Orsa simhall",
     "operator": "Orsa kommun",
     "municipalityCode": "2034",
-    "format": "datedOrsaSwim",
+    "format": "datedSitevisionSwimCalendar",
     "url": "https://www.orsa.se/uppleva-och-gora/idrott-motion-och-aktiviteter/simhallar-badhus.html",
     "address": "Maklinsgatan 2B",
     "district": "Orsa",
@@ -12305,6 +12305,86 @@
       }, {
         "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2024/08/12891999_4-328-16_photo_web-1024x682.jpg",
         "caption": "Piratskeppet och vattenrutschbanan på First Camp Orsa"
+      }]
+    }]
+  },
+  {
+    "id": "alvdalens-simhall",
+    "name": "Älvdalens simhall",
+    "operator": "Älvdalens kommun",
+    "municipalityCode": "2039",
+    "format": "datedSitevisionSwimCalendar",
+    "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",
+    "directory": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar.html",
+    "address": "Ribbholmsvägen 27",
+    "district": "Älvdalen",
+    "location": [61.2274364, 14.0293136],
+    "contact": { "phone": "0251-312 83", "email": "simhall.ishall@alvdalen.se" },
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 50, "temperature": [27, 27] },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "temperature": [30, 30] },
+      { "name": "Barnbassängen", "kind": "leisure", "temperature": [30, 30] }
+    ],
+    "visit": {
+      "notes": ["Simhallen har en 60 meter lång vattenrutschbana. Ta med hänglås till klädskåpet."],
+      "links": [{ "title": "Badentré och kursverksamhet", "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html" }]
+    },
+    "photoSources": [{
+      "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",
+      "images": [{
+        "url": "/images/200.166aa05167c62dff5df0d8e/1551987890731/Siml%C3%A4ger%20i%20%C3%84lvdalens%20simhall.jpg",
+        "caption": "50-metersbassängen i Älvdalens simhall"
+      }]
+    }]
+  },
+  {
+    "id": "idre-simhall",
+    "name": "Idre simhall",
+    "operator": "Älvdalens kommun",
+    "municipalityCode": "2039",
+    "format": "datedSitevisionSwimCalendar",
+    "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/idre-simhall.html",
+    "directory": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar.html",
+    "address": "Framgårdsvägen 4",
+    "district": "Idre",
+    "location": [61.856312, 12.720064],
+    "contact": { "phone": "0251-313 00", "email": "kommun@alvdalen.se" },
+    "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 16 }],
+    "visit": {
+      "notes": ["Simhallen ligger vid Strandskolan. Besökare får inte parkera på skolgården."],
+      "links": [{ "title": "Badentré och öppettider", "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/idre-simhall.html" }]
+    },
+    "photoSources": [{
+      "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/idre-simhall.html",
+      "images": [{
+        "url": "/images/18.464f1e6517dc281eb1237720/1640781263041/Barn_under_vatten.jpg",
+        "caption": "Badande barn, Älvdalens kommuns bild för Idre simhall"
+      }]
+    }]
+  },
+  {
+    "id": "sarna-simhall",
+    "name": "Särna simhall",
+    "operator": "Älvdalens kommun",
+    "municipalityCode": "2039",
+    "format": "datedSitevisionSwimCalendar",
+    "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/sarna-simhall.html",
+    "directory": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar.html",
+    "address": "Sjukstugevägen 16",
+    "district": "Särna",
+    "location": [61.690869, 13.126373],
+    "contact": { "phone": "0251-313 00", "email": "kommun@alvdalen.se" },
+    "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 16 }],
+    "visit": {
+      "notes": ["Simhallen ligger intill Särna vårdcentral."],
+      "links": [{ "title": "Badentré och öppettider", "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/sarna-simhall.html" }]
+    },
+    "photoSources": [{
+      "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/sarna-simhall.html",
+      "images": [{
+        "url": "/images/200.166aa05167c62dff5df09d4/1551982104607/Mamma%20och%20barn%20i%20simhallen.jpg",
+        "caption": "Badande mamma och barn, Älvdalens kommuns bild för Särna simhall"
       }]
     }]
   },

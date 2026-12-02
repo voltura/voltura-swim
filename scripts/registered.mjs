@@ -6422,22 +6422,25 @@ function parseVenjanSwim($, _venue, source, today) {
   return { hours: [swim], exceptions, holidays };
 }
 
-function parseOrsaSwim($, _venue, source, today) {
-  const rows = tableRows($, $("main .sol-opening-hours table"));
+function parseSitevisionSwimCalendar($, venue, source, today) {
+  const rows = tableRows($, $("main .sol-opening-hours table").first());
   if (rows[0]?.slice(0, 3).join("|") !== "Dag|Datum|Öppettider" || rows.length < 2) {
-    throw new Error("Missing Orsa pool calendar");
+    throw new Error("Missing public pool calendar");
   }
-  const swim = makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 16.67 }, emptyWeek(), source);
+  const pool = venue.pools.find(({ kind }) => kind === "lap");
+  const swim = makeGroup({ label: "Simhall", kind: "swim", poolKind: pool?.kind, poolLength: pool?.length }, emptyWeek(), source);
   const exceptions = [];
   for (const [, when, text, note] of rows.slice(1)) {
     const date = dateOf(when, today);
     const windows = clockRanges(text ?? "");
-    if (!date || windows === null) throw new Error("Invalid Orsa pool calendar row");
+    if (!date || windows === null) throw new Error("Invalid public pool calendar row");
     const labels = note?.split(/,\s*/u) ?? [];
+    if (windows.length < 2 || labels.length !== windows.length) {
+      addOverride(exceptions, swim, date, moraSwimWindows(text, note));
+      continue;
+    }
     addOverride(exceptions, swim, date, windows.map((window, index) => {
-      const label = labels.length === windows.length
-        ? labels[index].replace(/^vuxen-$/iu, "Vuxenbad").replace(/^pensionär-$/iu, "Pensionärsbad")
-        : note;
+      const label = labels[index].replace(/^vuxen-$/iu, "Vuxenbad").replace(/^pensionär-$/iu, "Pensionärsbad");
       return label ? { ...window, note: label } : window;
     }));
   }
@@ -12703,7 +12706,7 @@ const parsers = {
   weeklyTables: parseWeeklyTables,
   avestaPool: parseAvestaPool,
   moraSwim: parseMoraSwim,
-  datedOrsaSwim: parseOrsaSwim,
+  datedSitevisionSwimCalendar: parseSitevisionSwimCalendar,
   venjanSwim: parseVenjanSwim,
   storumanHours: parseStorumanHours,
   malaHours: parseMalaHours,

@@ -1,7 +1,7 @@
 {
   "metropoolen": {
     "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/simskola/",
-    "pattern": "Boka plats till simskola och babysim"
+    "evidence": "Boka plats till simskola och babysim"
   },
   "ljusne-inomhusbad": {
     "url": "https://www.svenskalag.se/soderhamnsbabysim",
@@ -17,7 +17,7 @@
   },
   "ludvikabadet": {
     "url": "https://www.ludvika.se/uppleva-och-gora/hitta-aktiviteter-i-ludvika-kommun/bad-simning-och-simskola-i-ludvikabadet",
-    "pattern": "regelbundet babysim"
+    "evidence": "regelbundet babysim"
   },
   "hagfors-badhus": {
     "url": "https://www.visitvarmland.com/hagfors/aktiviteter/hagforsbadet/",
@@ -95,7 +95,10 @@
     "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/babysim-och-minisim/",
     "evidence": "Babysim\\s+2-12\\s*månader\\s+nybörjare"
   },
-  "vasterviks-simhall": {"url":"https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/simskola-och-babysim/","evidence":"Kommunen publicerar babysim i Västerviks simhall."},
+  "vasterviks-simhall": {
+    "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/simskola-och-babysim/",
+    "evidence": "Kommunen publicerar babysim i Västerviks simhall."
+  },
   "arjangs-bad-och-friskvardscenter": {
     "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/babysim.9257.html",
     "evidence": "Babysim nybörjare"
@@ -491,5 +494,9 @@
   "hagabadet-orebro": {
     "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
     "evidence": "barnsimskola, babysim och minisim"
+  },
+  "alvdalens-simhall": {
+    "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",
+    "evidence": "babysim pågår|märk anmälan med babysim|anmälan (?:till|för) (?:vårens |höstens )?babysim"
   }
 }
