@@ -160,6 +160,7 @@ const operatorLogos = new Map([
   ["Stiftelsen Forshedabadet", { src: `${base}operators/forshedabadet.png`, kind: "local operator-logo-local-dark", width: 300, height: 90 }],
   ["Arena Älvhögsborg", { src: `${base}operators/arena-alvhogsborg.png`, kind: "local operator-logo-local-dark", width: 400, height: 77 }],
   ["Laholms kommun", { src: `${base}operators/laholms-kommun.png`, kind: "local", width: 145, height: 59 }],
+  ["Oskarshamns kommun", { src: `${base}operators/oskarshamns-kommun.png`, kind: "local operator-logo-local-dark", width: 3075, height: 897 }],
   ["Varbergs kommun", { src: `${base}operators/varbergs-kommun.svg`, kind: "local operator-logo-local-dark", width: 188, height: 60 }],
   ["Ätrans Turist & Fritid", { src: `${base}operators/atrans-turist-fritid.svg`, kind: "local operator-logo-local-dark", width: 433, height: 191 }],
   ["Tomelilla kommun", { src: `${base}operators/tomelilla-kommun.svg`, kind: "local operator-logo-local-dark", width: 216, height: 60 }],

@@ -860,6 +860,48 @@ function parseSjuntorp($, _venue, source) {
   return { hours: [swim, entry] };
 }
 
+function parseOskarshamnSwim($, _venue, source, today) {
+  const tables = $("main table");
+  const weekFor = name => parseWeek(tableRows($, tables.filter((_, table) => name.test(normal($(table).find("caption").text()))))
+    .map(([day, time]) => day.replace(/&/gu, "och") + " " + (time ?? "")));
+  const lapWeek = weekFor(/^Ordinarie öppettider$/iu);
+  const adventureWeek = weekFor(/^Öppettider äventyrsdelen/iu);
+  const visitRules = lines($, $("main p, main li")).join(" ");
+  const lead = Number(visitRules.match(/receptionen stänger (\d+) minuter/iu)?.[1]);
+  const holidayAdventureStart = visitRules.match(/under skollov och studiedagar.*?öppnar äventyrsbadet klockan (\d{1,2})[.:](\d{2})/iu);
+  if (!lead || !holidayAdventureStart) throw new Error("Missing Oskarshamn admission or school holiday rule");
+  const admission = intervals => intervals.map(interval => ({ ...interval, end: interval.end - lead }))
+    .filter(interval => interval.start < interval.end);
+  const lap = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source);
+  const adventure = makeGroup({ label: "Äventyrsbad", kind: "swim", poolKind: "leisure" }, adventureWeek, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, lapWeek.map(day => day && admission(day)), source);
+  const hours = [lap, adventure, entry];
+  const exceptions = [];
+  const changed = tables.filter((_, table) => tableRows($, $(table))[0]?.[1] === "Datum").first();
+  for (const [weekday, date, clocks, reason] of tableRows($, changed).slice(1)) {
+    if (!date) continue;
+    const [first, last] = date.split(/\s*[-–]\s*/u);
+    const from = dateOf(first, today);
+    const to = last ? dateOf(last, today) : from;
+    const published = clockRanges(clocks ?? "");
+    if (!from || !to || to < from || from < addDays(today, -30) || to > addDays(today, 90) || published === null) continue;
+    for (let day = from; day <= to; day = addDays(day, 1)) {
+      const index = (new Date(day).getUTCDay() + 6) % 7;
+      if (weekday && weekday.toLowerCase() !== weekdays[index]) continue;
+      addOverride(exceptions, lap, day, published);
+      addOverride(exceptions, entry, day, admission(published));
+      const holidayOpening = index < 4 && /(?:lov|studiedag)/iu.test(reason ?? "")
+        ? minutes(holidayAdventureStart[1], holidayAdventureStart[2]) : undefined;
+      const adventureTimes = (adventureWeek[index] ?? []).flatMap(interval => published.map(visit => ({
+        start: Math.max(holidayOpening ?? interval.start, visit.start),
+        end: Math.min(interval.end, visit.end),
+      })).filter(interval => interval.start < interval.end));
+      addOverride(exceptions, adventure, day, adventureTimes);
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseGallivareSwim($, venue, source, today) {
   const normalizeTimes = text => text.replace(/(\d),(\d{2})/gu, "$1:$2");
   if (venue.id === "hakkas-simhall") {
@@ -6125,6 +6167,7 @@ function parseRonnebyTable($, venue, source) {
 const parsers = {
   acticTabs: (page, venue, source, today) => parseActic(page, venue, source, today),
   gallivareSwim: parseGallivareSwim,
+  oskarshamnSwim: parseOskarshamnSwim,
   acticCarousel: (page, venue, source, today) => parseActic(page, venue, source, today),
   zoeziPoolHours: parseZoeziPoolHours,
   billesholmWeek: parseBillesholmWeek,

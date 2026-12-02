@@ -4412,6 +4412,37 @@
     ]
   },
   {
+    "id": "arena-oskarshamn-simhall",
+    "name": "Arena Oskarshamn simhall",
+    "operator": "Oskarshamns kommun",
+    "municipalityCode": "0882",
+    "format": "oskarshamnSwim",
+    "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/",
+    "hoursUrl": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/oppettider-i-simhallen/",
+    "address": "Döderhultsvägen 5",
+    "district": "Oskarshamn",
+    "location": [57.26389, 16.43545],
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "lanes": 8, "kind": "lap" },
+      { "name": "Barnlagunen", "kind": "leisure" },
+      { "name": "Strandbassängen", "kind": "leisure" },
+      { "name": "Spacebowlbassängen", "kind": "leisure" },
+      { "name": "Träningsbassängen", "kind": "teaching", "temperature": [33, 33] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "schedule": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
+    "visit": {
+      "links": [
+        { "title": "Badentré", "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/entreavgifter-simhall/" },
+        { "title": "Aktuellt i simhallen", "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/aktuellt-simhallen2/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
+      "selector": "main img[src*='1100x770px']"
+    }]
+  },
+  {
     "id": "sjoparksbadet",
     "name": "Sjöparksbadet",
     "municipalityCode": "2523",
