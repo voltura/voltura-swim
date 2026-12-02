@@ -33,6 +33,8 @@ test("snapshots with duplicate facilities or missing section data are rejected",
   assert.equal(isCatalogSnapshot(checkedIn), true);
   const invalid = structuredClone(checkedIn);
   const section = invalid.facilities[0].sections[0];
+  section.visit = { notes: ["Legacy venue note"] };
+  assert.equal(isCatalogSnapshot(invalid), true);
   const hours = section.hours;
   delete section.hours;
   assert.equal(isCatalogSnapshot(invalid), false);

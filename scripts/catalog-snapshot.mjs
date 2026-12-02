@@ -26,7 +26,7 @@ function isSection(section) {
     && list(section.pools, pool => text(pool?.name))
     && list(section.schedules, value => link(value) && (!value.windows || list(value.windows, bounds)))
     && list(section.booking, link)
-    && (!section.visit || (list(section.visit.notes, text) && list(section.visit.links, link)))
+    && (!section.visit || (list(section.visit.notes ?? [], text) && list(section.visit.links ?? [], link)))
     && (!section.photos || list(section.photos, photo => text(photo?.url) && text(photo.caption)))
     && ["sauna", "hotTub", "gym", "classes"].every(key => {
       const available = section.amenities?.[key]?.available;
