@@ -233,10 +233,12 @@ test("Medley entry rows and dated exceptions keep swim-closing time distinct", (
 test("Medley's national directory includes reviewed pools and skips gyms and municipally run pools", () => {
   const links = Array.from({ length: 12 }, (_, index) => '<a href="/stockholm-' + index + '">Test pool</a>').join("");
   const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + links + '</div>' +
-    '<div class="region"><h4>Other regions</h4><a href="/balsta-simhall">Bålsta Simhall</a>' +
+    '<div class="region"><h4>Other regions</h4><a href="/simstadion">Simstadion</a><a href="/balsta-simhall">Bålsta Simhall</a>' +
     '<a href="/eskilstuna-gym">Eskilstuna Gym</a><a href="/orjanshallen">Örjanshallen</a></div>';
-  assert.equal(medleyRoster(directory).length, 13);
-  assert.equal(medleyRoster(directory).at(-1).url, "https://www.medley.se/balsta-simhall/");
+  const roster = medleyRoster(directory);
+  assert.equal(roster.length, 13);
+  assert.equal(roster.at(-1).url, "https://www.medley.se/simstadion/");
+  assert(!roster.some(venue => venue.id === "balsta-simhall"));
 });
 
 test("dated municipal calendars retain public hours and never repeat them the following week", () => {
