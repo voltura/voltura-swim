@@ -4216,6 +4216,47 @@
     }]
   },
   {
+    "id": "gullmarsborgs-simhall",
+    "name": "Gullmarsborgs simhall",
+    "municipalityCode": "1484",
+    "operator": "Lysekils kommun",
+    "format": "gullmarsborgHours",
+    "url": "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall/simhall",
+    "directory": "https://www.lysekil.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada",
+    "address": "Skolgatan 13",
+    "district": "Lysekil",
+    "location": [58.2771945, 11.4369584],
+    "contact": { "phone": "0523-61 32 11", "email": "bokning@lysekil.se" },
+    "amenities": ["sauna", "gym", "classes"],
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [27.5, 27.5] },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "length": 12.5, "temperature": [31.5, 31.5] },
+      { "name": "Plaskbassängen", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Skolan har företräde vardagar klockan 11.00–15.30. Minst en bana är öppen för motionssim."],
+      "links": [
+        { "title": "Biljetter och pass", "url": "https://lysekil.actorsmartbook.se/" },
+        { "title": "Information om renoveringen", "url": "https://lysekil.se/bygga-bo-och-miljo/projekt/gullmarsborgs-simhall" }
+      ]
+    },
+    "photoSources": [
+      {
+        "selector": "img[src*='Rutschkana']",
+        "match": "simhallen"
+      },
+      {
+        "url": "https://www.vastsverige.com/lysekil/produkter/gullmarsborg/",
+        "publisher": "Visit Lysekil",
+        "images": [{
+          "url": "https://www.vastsverige.com/contentassets/a789379e4bab48faad6d007cdefc1e9c/gullmarsborg-utsida.webp",
+          "preview": "https://www.vastsverige.com/contentassets/a789379e4bab48faad6d007cdefc1e9c/gullmarsborg-utsida.webp?w=720&h=525&m=Crop",
+          "caption": "Gullmarsborgs simhall från utsidan"
+        }]
+      }
+    ]
+  },
+  {
     "id": "tillbergabadet",
     "name": "Tillbergabadet",
     "municipalityCode": "1980",

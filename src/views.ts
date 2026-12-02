@@ -76,6 +76,7 @@ const operatorLogos = new Map([
     ["Bjuvs kommun", "bjuvs-kommun.webp", 179, 71],
     ["Uddevalla kommun", "uddevalla-kommun.webp", 200, 200],
     ["Hafsten Resort", "hafsten-resort.svg", 558, 197],
+    ["Lysekils kommun", "lysekils-kommun.png", 254, 143],
     ["AB Kristianstadsbyggen", "ab-kristianstadsbyggen.png", 80, 76],
     ["Kristianstads badrike", "kristianstads-badrike.webp", 2436, 812],
     ["Vattenpalatset Vänerparken AB", "vattenpalatset-vanersborg.svg", 842, 360],

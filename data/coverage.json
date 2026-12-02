@@ -418,6 +418,17 @@
     ]
   },
   {
+    "municipalityCode": "1484",
+    "status": "in review",
+    "sources": [
+      "https://www.lysekil.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada",
+      "https://lysekil.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar",
+      "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall/simhall",
+      "https://lysekil.se/bygga-bo-och-miljo/projekt/gullmarsborgs-simhall",
+      "https://www.lysekil.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser"
+    ]
+  },
+  {
     "municipalityCode": "1480",
     "status": "in review",
     "sources": [

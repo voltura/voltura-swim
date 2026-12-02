@@ -1897,6 +1897,63 @@ function parseValhalla($, _venue, source, today) {
   return { hours: [group], exceptions };
 }
 
+function parseGullmarsborgHours($, venue, source, today) {
+  const definitions = [
+    { match: /^Kassa(?:\/entré)?$/iu, label: "Kassa", kind: "entry" },
+    { match: /^(?:Simhall\b(?!\s+stängd)|Lek\b)/iu, label: "Simhall", kind: "swim", poolLength: 25 },
+    { match: /^(?:Morgon|Kvälls|Motions)sim\b/iu, label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { match: /^(?:Gym(?:met)?|Simhall\s*&\s*gym)\b/iu, label: "Gym", kind: "gym" },
+  ];
+  const regularHeading = heading($, "^Ordinarie öppettider$").closest(".sv-text-portlet");
+  const regular = regularHeading.next(".sv-vertical");
+  if (!regular.length) throw new Error("Missing Gullmarsborg ordinary timetable");
+  const weeks = definitions.map(() => emptyWeek());
+  const dayLabels = label => label.toLowerCase().split(/\s*(?:,|&|\boch\b)\s*/u)
+    .map(day => weekdays.indexOf(day.replace(/ar$/u, "")));
+  const values = rows => definitions.map(spec => rows.filter(([label]) => spec.match.test(label)).flatMap(([, time]) => {
+    const intervals = clockRanges(time ?? "");
+    if (!intervals) throw new Error("Unrecognized Gullmarsborg opening hours: " + time);
+    return intervals;
+  }));
+  for (const table of regular.find("table").toArray()) {
+    const rows = tableRows($, table);
+    const header = rows[0]?.[0];
+    const nearby = $(table).closest(".sv-text-portlet").prevAll(".sv-text-portlet").find("h2,h3").first().text();
+    const [day] = dayLabels(rows[0]?.[1] ? nearby : header ?? "");
+    if (day < 0 || weeks[0][day] !== null) throw new Error("Unrecognized Gullmarsborg weekly timetable day");
+    values(rows).forEach((intervals, index) => { weeks[index][day] = intervals; });
+  }
+  if (weeks.some(week => week.some(day => day === null)) || weeks[0].some(day => !day.length)) {
+    throw new Error("Incomplete Gullmarsborg weekly timetable");
+  }
+  const paragraphs = lines($, $("p"));
+  const validFrom = dateOf(paragraphs.find(row => /^Tiderna gäller från/iu.test(row)) ?? "", today);
+  const hours = definitions.map((spec, index) => ({
+    ...makeGroup(spec, weeks[index], source), ...(validFrom ? { validFrom } : {}),
+  }));
+
+  const special = heading($, "^Avvikande öppettider").closest(".sv-text-portlet").parent();
+  const publishedWeek = normal(special.find("h3").text()).match(/\bvecka (\d{1,2}) (20\d{2})\b/iu);
+  const monday = publishedWeek && isoWeekStart(Number(publishedWeek[2]), Number(publishedWeek[1]));
+  const exceptions = [];
+  for (const table of special.find("table").toArray()) {
+    const rows = tableRows($, table);
+    const label = rows[0]?.[0] ?? "";
+    const statedDate = dateOf(label, today);
+    const dates = statedDate && !monday ? [statedDate] : monday
+      ? dayLabels(label).filter(day => day >= 0).map(day => addDays(monday, day)) : [];
+    for (const date of dates) {
+      values(rows.slice(1)).forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
+    }
+  }
+  const proposal = paragraphs.map(row => row.match(/^Omgång 2 \(([^)]*\b20\d{2})\)/iu)).find(Boolean);
+  const visit = proposal ? {
+    ...venue.visit,
+    notes: [...venue.visit.notes, "Renovering planeras under " + proposal[1].replace(/\s*-\s*/u, "–") + "."],
+  } : venue.visit;
+  return { hours, exceptions, visit };
+}
+
 function parsePoolScheduleTable($, venue, source) {
   const table = $("main table").filter((_, node) => {
     const header = tableRows($, node)[0] ?? [];
@@ -4054,6 +4111,7 @@ const parsers = {
   valhallaHours: parseValhalla,
   parkbadetTables: parseParkbadetTables,
   poolScheduleTable: parsePoolScheduleTable,
+  gullmarsborgHours: parseGullmarsborgHours,
   weekdayAdmission: parseWeekdayAdmission,
   nolhagaAccordions: parseNolhagaAccordions,
   rimnersbadetHours: parseRimnersbadet,
