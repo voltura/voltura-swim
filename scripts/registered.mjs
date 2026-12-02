@@ -11107,6 +11107,16 @@ function parseKristinebergSeason($, _venue, source, today) {
   return {};
 }
 
+function parseLuftabadet($, _venue, source, today) {
+  const page = normal($("main").text() || $("body").text());
+  if (!/poolområdet/iu.test(page)) throw new Error("Missing Luftabadet operator page");
+  const closedYear = page.match(/hålls (?:tyvärr )?stängt (20\d{2})/iu)?.[1];
+  if (closedYear && today <= closedYear + "-12-31") {
+    return { closure: { to: closedYear + "-12-31", text: "Stängt enligt operatören under " + closedYear, url: source.url } };
+  }
+  return { hours: [makeGroup({ label: "Utomhusbad", kind: "swim" }, emptyWeek(), source)] };
+}
+
 function parseAnsiaSeason($, _venue, source, today) {
   const year = Number($("h2").toArray().map(node => normal($(node).text()))
     .find(title => /^öppettider 20\d{2}$/iu.test(title))?.match(/\d{4}/u)?.[0]);
@@ -12082,6 +12092,7 @@ const parsers = {
   lyckseleHours: parseLyckseleHours,
   lyckseleKristineberg: parseKristinebergSeason,
   datedAnsia: parseAnsiaSeason,
+  datedLuftabadet: parseLuftabadet,
   lapplandPoolHours: parseLapplandPoolHours,
   virdaHours: parseVirdaHours,
   datedVislandabadet: parseVislandabadet,

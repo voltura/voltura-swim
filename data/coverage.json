@@ -1630,6 +1630,16 @@
     ]
   },
   {
+    "municipalityCode": "2409",
+    "status": "in review",
+    "sources": [
+      "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/idrottsanlaggningar/badhus.868.html",
+      "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/badplatser.843.html",
+      "https://www.luftacamping.se/-/poolomradet/",
+      "https://www.visitrobertsfors.nu/sv/luftabadet"
+    ]
+  },
+  {
     "municipalityCode": "2262",
     "status": "in review",
     "sources": [

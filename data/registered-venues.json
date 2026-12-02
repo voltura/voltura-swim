@@ -3072,6 +3072,90 @@
     ]
   },
   {
+    "id": "robertsfors-badhus",
+    "name": "Robertsfors badhus",
+    "operator": "Robertsfors kommun",
+    "municipalityCode": "2409",
+    "format": "factsOnly",
+    "url": "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/idrottsanlaggningar/badhus.868.html",
+    "directory": "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/idrottsanlaggningar.838.html",
+    "address": "Parkgatan 7",
+    "district": "Robertsfors",
+    "location": [
+      64.1914318,
+      20.8572409
+    ],
+    "requiredText": "Bassängstorlek",
+    "closedPattern": "tills\\s*vidare är badhuset stängt för allmänheten",
+    "closureText": "Stängt för allmänheten tills vidare",
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 16.5
+      }
+    ],
+    "amenities": [
+      "babysim",
+      "classes"
+    ],
+    "contact": {
+      "phone": "+4693414155"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/idrottsanlaggningar/badhus.868.html",
+        "publisher": "Robertsfors kommun",
+        "images": [
+          {
+            "url": "/images/18.4735ebb818a25f9962d3ef36/1703229548092/Badhus%20bass%C3%A4ng%20770x400.webp",
+            "preview": "/images/18.4735ebb818a25f9962d3ef36/1703229548092/x480p/Badhus%20bass%C3%A4ng%20770x400.webp",
+            "caption": "Bassängen i Robertsfors badhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "luftabadet",
+    "name": "Luftabadet",
+    "operator": "Lufta Camping",
+    "municipalityCode": "2409",
+    "format": "datedLuftabadet",
+    "url": "https://www.luftacamping.se/-/poolomradet/",
+    "directory": "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/badplatser.843.html",
+    "address": "Galgbacken 1",
+    "district": "Ånäset",
+    "environment": "outdoor",
+    "location": [
+      64.2691,
+      21.04275
+    ],
+    "pools": [
+      {
+        "name": "Tempererade utomhusbassänger",
+        "kind": "leisure",
+        "quantity": 2
+      }
+    ],
+    "contact": {
+      "phone": "+4693420488"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/badplatser.843.html",
+        "publisher": "Robertsfors kommun",
+        "images": [
+          {
+            "url": "/images/18.2d628a5318a2603b0434f12/1703230017035/Luftabadet,%20bass%C3%A4ngerna3.webp",
+            "preview": "/images/18.2d628a5318a2603b0434f12/1703230017035/x480p/Luftabadet,%20bass%C3%A4ngerna3.webp",
+            "caption": "Bassängerna vid Luftabadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ansia-badpark",
     "name": "Ansia Badpark",
     "operator": "Lycksele kommun",

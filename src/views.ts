@@ -166,6 +166,8 @@ const operatorLogos = new Map([
     ["Klippans kommun", "klippans-kommun.svg", 298.18, 89.37],
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
     ["Sollefteå kommun", "solleftea-kommun.webp", 366, 140],
+    ["Robertsfors kommun", "robertsfors-kommun.svg", 151, 42],
+    ["Lufta Camping", "lufta-camping.webp", 399, 240],
     ["Junsele IF", "junsele-if.jpg", 180, 180],
     ["Ramsele Camping", "ramsele-camping.png", 1284, 1159],
     ["Örnsköldsviks kommun", "ornskoldsviks-kommun.svg", 600, 159],
