@@ -3951,6 +3951,212 @@
     }]
   },
   {
+    "id": "osterasbadet",
+    "name": "Österåsbadet",
+    "municipalityCode": "1293",
+    "operator": "Hässleholms kommun",
+    "format": "osterasbadet",
+    "hoursUrl": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser/aktuella-oppettider",
+    "factsUrl": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/ditt-besok",
+    "directory": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad",
+    "address": "Hövdingegatan 22B",
+    "district": "Österås",
+    "location": [
+      56.14788,
+      13.78352
+    ],
+    "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet",
+    "groups": [
+      {
+        "heading": "Motionsbassängen",
+        "label": "Motionsbassängen",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "Familjebadet",
+        "label": "Familjebadet",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "lanes": 10,
+        "kind": "lap"
+      },
+      {
+        "name": "Familjebadet",
+        "kind": "leisure"
+      },
+      {
+        "name": "Undervisningsbassängen (bokade aktiviteter)",
+        "length": 25,
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Undervisningsbassängen används för lektioner och bokade aktiviteter."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och entrépriser",
+          "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser"
+        },
+        {
+          "title": "Ordningsföreskrifter",
+          "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/ordningsforeskrifter-for-simhall-och-friluftsbad"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/bad/motionsbassangen",
+        "images": [
+          {
+            "url": "/images/200.56edf6c519babf9b95e8c1ad/1769364576575/113A3673.jpg",
+            "preview": "/images/200.56edf6c519babf9b95e8c1ad/1769364576575/x320p/113A3673.jpg",
+            "caption": "Motionsbassängen på Österåsbadet"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/bad/familjebadet",
+        "images": [
+          {
+            "url": "/images/200.56edf6c519babf9b95e8b7f5/1769357736433/113A3048.jpg",
+            "preview": "/images/200.56edf6c519babf9b95e8b7f3/1769357735079/113A3048.jpg",
+            "caption": "Barnbassängen i Familjebadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "osterasbadet-utebadet",
+    "facilityId": "osterasbadet",
+    "name": "Österåsbadets utebad",
+    "municipalityCode": "1293",
+    "operator": "Hässleholms kommun",
+    "format": "osterasbadet",
+    "hoursUrl": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser/aktuella-oppettider",
+    "factsUrl": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/ditt-besok",
+    "directory": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad",
+    "address": "Hövdingegatan 22B",
+    "district": "Österås",
+    "location": [
+      56.14788,
+      13.78352
+    ],
+    "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/bad/familjebadet",
+    "environment": "outdoor",
+    "groups": [
+      {
+        "heading": "Familjebadet",
+        "label": "Familjebadet",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Uteterrassens varmpool",
+        "temperature": [
+          37,
+          37
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub"
+    ],
+    "visit": {
+      "notes": [
+        "Varmpoolen ingår i familjebadet året runt. Den svalare sommarpoolen och vattenleken är säsongsöppna."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och entrépriser",
+          "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/bad/familjebadet",
+        "images": [
+          {
+            "url": "/images/200.1da3c62819ed43181c6551d2/1782422808206/113A7580.jpg",
+            "preview": "/images/200.1da3c62819ed43181c6551d2/1782422808206/x480p/113A7580.jpg",
+            "caption": "Sommarbadets vattenlek"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vinslovs-friluftsbad",
+    "name": "Vinslövs friluftsbad",
+    "municipalityCode": "1293",
+    "operator": "Hässleholms kommun",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad",
+    "directory": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad",
+    "address": "Troed Nelsongatan 15",
+    "district": "Vinslöv",
+    "location": [
+      56.10991,
+      13.91153
+    ],
+    "requiredText": "25-metersbassäng",
+    "closedPattern": "stängt för säsongen",
+    "pools": [
+      {
+        "name": "Utomhusbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är säsongsöppen. Kassan stänger 30 minuter före annonserad stängning."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och entrépriser",
+          "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad",
+        "images": [
+          {
+            "url": "/images/200.1870c3c518f384b837288ca6/1716206556773/Vinsl%C3%B6vs%20friluftsbad.jpg",
+            "preview": "/images/200.1870c3c518f384b837288ca6/1716206556773/x480p/Vinsl%C3%B6vs%20friluftsbad.jpg",
+            "caption": "Vinslövs friluftsbad"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "filborna-arena",
     "name": "Filborna Arena",
     "municipalityCode": "1283",

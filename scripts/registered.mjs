@@ -784,6 +784,51 @@ function parseHeadedWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function osterasDateSpans(label, today) {
+  const dateList = label.match(/^([\d,\s–-]+(?:och [\d\s]+)?)\s+(\p{L}+)(?:\s+(20\d{2}))?$/iu);
+  if (!dateList) return [];
+  const [, days, month, year] = dateList;
+  return days.split(/\s*(?:,|\boch\b)\s*/u).flatMap(part => {
+    const [first, last = first] = part.trim().split(/\s*[-–]\s*/u);
+    if (!/^\d{1,2}$/u.test(first) || !/^\d{1,2}$/u.test(last)) return [];
+    const from = dateOf(first + " " + month, today, year);
+    const to = dateOf(last + " " + month, today, year);
+    return from && to && from <= to ? [{ from, to }] : [];
+  });
+}
+
+function parseOsterasbadet($, venue, source, today) {
+  const general = lines($, heading($, "^Aktuellt på badet$").nextUntil("h2,h3", "p"))
+    .filter(row => /hela badet|hela anläggningen/iu.test(row));
+  const exceptions = [];
+  const hours = venue.groups.map(spec => {
+    const box = heading($, "^Ordinarie öppettider: " + spec.heading + "$").closest(".sv-collapsible-content");
+    const week = emptyWeek();
+    const table = box.find("table").first();
+    for (const [label, time = ""] of tableRows($, table)) {
+      const day = weekdays.indexOf(label.replace(/\*$/u, "").toLowerCase());
+      if (day >= 0) week[day] = clockRanges(time);
+    }
+    const group = makeGroup(spec, week, source);
+    const local = lines($, table.children("caption"));
+    for (const row of [...local, ...general]) {
+      const deviation = row.match(/^(\d[^:]+):\s*(.+)$/u);
+      if (!deviation) continue;
+      const [, label, message] = deviation;
+      const spans = osterasDateSpans(label, today);
+      const earlier = message.match(/stänger\s+(\d{1,2})[:.](\d{2})/iu);
+      const intervals = clockRanges(message);
+      for (const span of spans) {
+        const ref = { ...span, label: group.label, kind: group.kind };
+        if (earlier) exceptions.push({ ...ref, cap: minutes(earlier[1], earlier[2]) });
+        else if (intervals !== null) exceptions.push({ ...ref, intervals });
+      }
+    }
+    return group;
+  });
+  return { hours, exceptions };
+}
+
 function parseSitevisionPoolWeek($, venue, source, today) {
   const main = $("main").length ? $("main") : $("body");
   if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(normal(main.text()))) {
@@ -2527,6 +2572,7 @@ const parsers = {
   ronnebyTable: parseRonnebyTable,
   summer: parseSeason,
   seasonNotice: parseSeason,
+  osterasbadet: parseOsterasbadet,
   factsOnly: parseSeason,
 };
 

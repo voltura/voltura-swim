@@ -561,5 +561,17 @@
       "https://www.openstreetmap.org/way/1424934174",
       "https://kalmar.se/download/18.6cbb5a7a17943ac39c62c03/1621250099006/01-hyresupphandling-ny-bad-och-friskvardsanlaggning.PDF"
     ]
+  },
+  {
+    "municipalityCode": "1293",
+    "status": "in review",
+    "sources": [
+      "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad",
+      "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser/aktuella-oppettider",
+      "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/ditt-besok",
+      "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad",
+      "https://www.hassleholm.se/alla-nyheter/nyheter/2026-01-05-tyringe-bjarnum-och-qpoolens-simhall-stanger-den-7-januari",
+      "https://www.hassleholm.se/alla-nyheter/nyheter/2026-06-22-vinslovs-friluftsbad-oppnar-for-sasongen"
+    ]
   }
 ]
