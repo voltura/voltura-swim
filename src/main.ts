@@ -244,8 +244,7 @@ function planner() {
 function catalogueView() {
   return `<div class="directory">
     <div class="title"><h1>${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
-    ${catalogue ? `<p class="coverage-note">${e(t("coverage", { count: new Set(catalogue.facilities.map(municipalityCode).filter(Boolean)).size, total: municipalities.length }))}
-      <a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a></p>` : ""}</div>
+    <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a></p></div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${e(filters.query)}"></label>
     <div class="controls"><div class="quick-filters">

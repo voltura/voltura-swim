@@ -159,7 +159,7 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .field-selects select { width:100%; }
 .geography-fields .button { align-self:end; justify-self:start; }
 .title p.coverage-note { font-size:0.875rem; margin-top:5px; }
-.coverage-note a { display:inline-block; padding-block:5px; margin-inline-start:.35em; }
+.coverage-note a { display:inline-block; padding-block:5px; }
 .coverage-nav { display:flex; flex-wrap:wrap; gap:0 20px; margin-bottom:12px; }
 .coverage-nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
 .coverage-list { list-style:none; padding:0; margin:0; max-width:760px; display:grid; gap:7px; }
