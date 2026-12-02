@@ -20742,5 +20742,120 @@
         ]
       }
     ]
+  },
+  {
+    "municipalityCode": "1472",
+    "operator": "Tibro kommun",
+    "directory": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar",
+    "reservationOnly": true,
+    "id": "tibro-badhus",
+    "name": "Tibro badhus",
+    "format": "factsOnly",
+    "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+    "address": "Nybogatan 5",
+    "district": "Tibro",
+    "location": [
+      58.418409,
+      14.168139
+    ],
+    "contact": {
+      "phone": "0504-18269",
+      "email": "marten.gustafsson@tibro.se"
+    },
+    "pools": [
+      {
+        "name": "Bassäng",
+        "length": 16,
+        "temperature": [
+          29,
+          29
+        ],
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen kan hyras av privatpersoner. Bokning krävs och nyckel samt passerkort hämtas hos biblioteket."
+      ],
+      "links": [
+        {
+          "title": "Så hittar du till badhuset",
+          "url": "https://www.tibro.se/kommun-och-politik/om-tibro/Vagbeskrivningar/Badhuset/"
+        }
+      ]
+    },
+    "booking": [
+      {
+        "title": "Boka Tibro badhus",
+        "url": "https://tibro.rbok.se/#/KommunBokaResurser"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+        "images": [
+          {
+            "url": "/contentassets/ecaa0417b4c648b9ae8f760a949aabfd/badhuset_240313_linneagardberg.jpg",
+            "caption": "16-metersbassängen i Tibro badhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1472",
+    "operator": "Tibro kommun",
+    "directory": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar",
+    "reservationOnly": true,
+    "id": "tibro-varmbadhus",
+    "name": "Varmbadhuset i Tibro",
+    "format": "datedTibroWarm",
+    "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
+    "address": "Gymnasiegatan 29",
+    "district": "Tibro",
+    "location": [
+      58.418293,
+      14.168235
+    ],
+    "contact": {
+      "phone": "0504-18138",
+      "email": "elisabeth.ransveden@tibro.se"
+    },
+    "pools": [
+      {
+        "name": "Varmbassäng",
+        "length": 10,
+        "temperature": [
+          34,
+          34
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Hela bassängen förbokas per timme via e-post eller telefon. Upp till tio badande per bokning."
+      ]
+    },
+    "booking": [
+      {
+        "title": "Boka Varmbadhuset",
+        "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
+        "images": [
+          {
+            "url": "/contentassets/11175515ec314342826d36719326f2eb/varmbadet_hanserikalin_190215.jpg",
+            "caption": "Varmbassängen i Tibro"
+          }
+        ]
+      }
+    ]
   }
 ]

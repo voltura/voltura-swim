@@ -1105,6 +1105,27 @@ function molndalWeek($, pattern, select = row => clockRanges(row)) {
     }, emptyWeek());
 }
 
+function parseTibroWarm($, _venue, source, today) {
+  const booking = normal(heading($, "^Bokning$").next("p").text());
+  const range = booking.match(/mellan (\d{1,2} \p{L}+) och (\d{1,2} \p{L}+) (20\d{2})/iu);
+  const window = booking.match(/helgfri måndag till fredag kl\.\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+  if (!range || !window) throw new Error("Missing Tibro Varmbadhuset booking schedule");
+  const year = Number(range[3]);
+  const from = dateOf(range[1], today, year);
+  const to = dateOf(range[2], today, year);
+  if (!from || !to || from > to) throw new Error("Invalid Tibro Varmbadhuset booking dates");
+  const holidays = holidayDates(year);
+  const closed = new Set(publicHolidays.map(name => holidays[name]));
+  const hours = makeGroup({ label: "Bokningsbara tider", kind: "swim", poolKind: "teaching" }, emptyWeek(), source);
+  const intervals = clockRanges(window[1]).map(interval => ({ ...interval, restricted: true, note: "Förbokning krävs" }));
+  const exceptions = [];
+  for (let date = today < from ? from : today; date <= to && date <= addDays(today, 42); date = addDays(date, 1)) {
+    const weekday = new Date(date).getUTCDay();
+    addOverride(exceptions, hours, date, !closed.has(date) && weekday >= 1 && weekday <= 5 ? intervals : []);
+  }
+  return { hours: [hours], exceptions };
+}
+
 function parseAbybadetMolndal($, _venue, source) {
   const lapWeek = molndalWeek($, "^50-metersbassängen$");
   const shortLap = molndalWeek($, "^25-metersbassängen$", row =>
@@ -11174,6 +11195,7 @@ const parsers = {
   datedFalkenbergCalendar: parseFalkenbergCalendar,
   datedSaxnasSummer: parseSaxnasSummer,
   datedPirateIslandCalendar: parsePirateIslandCalendar,
+  datedTibroWarm: parseTibroWarm,
   datedLimeparkCalendar: parseLimeparkCalendar,
   datedSitevision: parseSitevisionCalendar,
   datedServiceGuide: parseServiceGuide,

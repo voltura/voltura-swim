@@ -1949,5 +1949,15 @@
       "https://www.bjurholm.se/uppleva-och-gora/simhall",
       "https://www.bjurholm.se/barn-och-utbildning/grundskola-och-anpassad-grundskola/lasarstider-och-lov"
     ]
+  },
+  {
+    "municipalityCode": "1472",
+    "status": "in review",
+    "sources": [
+      "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar",
+      "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+      "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
+      "https://www.tibro.se/kommun-och-politik/om-tibro/Vagbeskrivningar/Badhuset/"
+    ]
   }
 ]
