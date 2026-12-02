@@ -21,6 +21,12 @@ const nationalMunicipalities = {
 };
 const weekdays = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
 const poolFactsUrl = venue => venue.url + (venue.id === "goco" ? "simning/" : "bad/");
+const hjortensbergsbadet = {
+  id: "hjortensbergsbadet",
+  name: "Hjortensbergsbadet",
+  municipalSource: "https://www.nykoping.se/uppleva--gora/idrott-motion-och-friluftsliv/badhus-simhall-pool",
+};
+const outdoorHoursPattern = /^(?:ute(?:bad|bassäng)|utomhus(?:bad|bassäng)|50\s*[-– ]*m(?:eters?)?\b.*utomhus)/iu;
 const skarblackaPhoto = {
   url: "https://images.svenskalag.se/ea7f9356-8aab-4239-a23c-802a1bad0551/IMG_5047.jpg?0",
   source: "https://www.svenskalag.se/norrkopingtriathlon/nyheter/2200084/simtraning-i-skarblacka-simhall",
@@ -70,7 +76,8 @@ export function medleyHours($, venue, today, checkedAt) {
   const groups = $("table tbody tr").toArray().flatMap(row => {
     const cells = $(row).children("td").toArray();
     const label = normal($(cells[0]).text());
-    const kind = rowKind(label, venue.environment === "outdoor");
+    const kind = venue.id === hjortensbergsbadet.id && outdoorHoursPattern.test(label)
+      ? "swim" : rowKind(label, venue.environment === "outdoor");
     if (!kind || cells.length !== 8) return [];
     const restricted = /kvinnosim|bokad aktivitet|endast motionssim från/iu.test(label) || venue.id === "solskiftesbadet";
     const week = cells.slice(1).map(cell => {
@@ -231,7 +238,44 @@ function medleyPhotos($, facts, venue) {
   return [...assets.values()].slice(0, 10);
 }
 
-export function parseMedley(venue, home, opening, swimming, today, checkedAt, contactHtml) {
+function hjortensbergsOutdoorSection(section, opening, outdoorHtml, prior, today, checkedAt) {
+  const website = section.website + "utomhusbad/";
+  const photos = outdoorHtml ? photosFor(load(outdoorHtml), website, "main img") : prior?.photos ?? [];
+  const hours = opening.hours.filter(group => group.kind === "swim" && outdoorHoursPattern.test(group.label));
+  // The municipality confirms a summer-only pool. Keep unpublished shoulder-season dates unknown.
+  const year = Number(today.slice(0, 4));
+  const month = Number(today.slice(5, 7));
+  const winterYear = month < 4 ? year - 1 : year;
+  const closure = !hours.length && (month <= 3 || month >= 11) ? {
+    from: winterYear + "-11-01", to: winterYear + 1 + "-03-31",
+    text: "Stängt för säsongen", url: hjortensbergsbadet.municipalSource,
+  } : undefined;
+  return {
+    id: section.id + "-utomhusbad", name: "Utomhusbadet", environment: "outdoor",
+    address: section.address, website, contact: section.contact, location: section.location, district: section.district,
+    hours, closure,
+    exceptions: opening.exceptions.filter(exception => outdoorHoursPattern.test(exception.label)),
+    notices: opening.notices.filter(notice => outdoorHoursPattern.test(notice.text)),
+    holidays: [],
+    pools: [
+      { name: "50-metersbassäng", kind: "lap", length: 50 },
+      { name: "Hoppbassäng", kind: "diving" },
+      { name: "Plaskpool", kind: "leisure" },
+    ],
+    poolCount: 3,
+    amenities: { sauna: { available: null }, hotTub: { available: null }, gym: { available: true }, classes: { available: null } },
+    booking: [], schedules: [],
+    photos: [...new Map(photos.map(photo => [photo.url, photo])).values()].slice(0, 10),
+    visit: {
+      notes: ["Utomhusbadet är öppet under sommarsäsongen."],
+      links: [{ title: "Om badet hos Nyköpings kommun", url: hjortensbergsbadet.municipalSource }],
+    },
+    sources: { ...section.sources, hours: opening.source, facts: outdoorHtml ? { url: website, checkedAt }
+      : prior?.sources.facts ?? { url: hjortensbergsbadet.municipalSource, checkedAt: "2026-12-02T00:00:00.000Z" } },
+  };
+}
+
+export function parseMedley(venue, home, opening, swimming, today, checkedAt, contactHtml, outdoorHtml, priorOutdoor) {
   const $ = load(home), hoursPage = load(opening);
   const factsPage = load(swimming ?? "");
   const jsonLd = $("script[type='application/ld+json']").toArray().flatMap(element => {
@@ -240,7 +284,15 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   if (!jsonLd || !Number.isFinite(Number(jsonLd.geo.latitude)) || !Number.isFinite(Number(jsonLd.geo.longitude))) {
     throw new Error("Medley venue address or map pin missing");
   }
-  const { hours, exceptions, notices, source } = medleyHours(hoursPage, venue, today, checkedAt);
+  const openingData = medleyHours(hoursPage, venue, today, checkedAt);
+  const hasOutdoorSection = venue.id === hjortensbergsbadet.id;
+  const name = hasOutdoorSection ? hjortensbergsbadet.name : venue.name;
+  const { hours, exceptions, notices, source } = hasOutdoorSection ? {
+    hours: openingData.hours.filter(group => !outdoorHoursPattern.test(group.label)),
+    exceptions: openingData.exceptions.filter(exception => !outdoorHoursPattern.test(exception.label)),
+    notices: openingData.notices.filter(notice => !outdoorHoursPattern.test(notice.text)),
+    source: openingData.source,
+  } : openingData;
   const upcomingHeading = $("main h1, main h2").toArray().map(element => normal($(element).text())).find(text => /snart öppnar/iu.test(text));
   const upcoming = venue.id === "myrsjo-badhus" && !hours.some(group => group.kind === "swim");
   if (upcoming && upcomingHeading) notices.push({ text: upcomingHeading, url: venue.url });
@@ -283,13 +335,15 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   const contact = officialContact ? parseContact(officialContact, officialContact("main"), venue.url + "hitta-hit/", jsonLd.sameAs)
     : parseContact($, $("main"), venue.url, jsonLd.sameAs);
   const section = {
-    id, name: venue.name, environment: venue.environment, address: jsonLd.address.streetAddress, website: venue.url, contact,
+    id, name, environment: venue.environment, address: jsonLd.address.streetAddress, website: venue.url, contact,
     location: [Number(jsonLd.geo.latitude), Number(jsonLd.geo.longitude)], district,
     hours, exceptions, notices, holidays: [], pools: details.pools, poolCount: details.count, amenities,
     photos: medleyPhotos($, factsPage, venue), booking, schedules, visit,
     sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
   };
-  return { id, name: venue.name, sections: [section], directory: medleyDirectory,
+  const sections = hasOutdoorSection ? [section, hjortensbergsOutdoorSection(section, openingData, outdoorHtml, priorOutdoor, today, checkedAt)]
+    : [section];
+  return { id, name, sections, directory: medleyDirectory,
     operator: "Medley", municipality: municipalities[venue.id] ?? nationalMunicipalities[venue.id] ?? district,
     ...(upcoming ? { upcoming: true } : {}) };
 }
@@ -304,12 +358,14 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
       const prior = old.get("medley-" + venue.id);
       const result = await trySource(venue.url, async () => {
         const factsUrl = poolFactsUrl(venue);
-        const [home, hours, facts, contact] = await Promise.all([
+        const outdoorUrl = venue.url + "utomhusbad/";
+        const [home, hours, facts, contact, outdoorFacts] = await Promise.all([
           fetchOfficial(venue.url), fetchOfficial(venue.url + "oppettider/"),
           trySource(factsUrl, () => fetchOfficial(factsUrl)),
           trySource(venue.url + "hitta-hit/", () => fetchOfficial(venue.url + "hitta-hit/")),
+          venue.id === hjortensbergsbadet.id ? trySource(outdoorUrl, () => fetchOfficial(outdoorUrl)) : undefined,
         ]);
-        const updated = parseMedley(venue, home, hours, facts, today, stamp, contact);
+        const updated = parseMedley(venue, home, hours, facts, today, stamp, contact, outdoorFacts, prior?.sections[1]);
         if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
         if (!facts && prior) Object.assign(updated.sections[0], {
           pools: prior.sections[0].pools, poolCount: prior.sections[0].poolCount, amenities: prior.sections[0].amenities,
