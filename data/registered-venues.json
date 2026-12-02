@@ -11750,5 +11750,60 @@
         ]
       }
     ]
+  },
+  {
+    "id": "heby-arena",
+    "name": "Heby Arena",
+    "municipalityCode": "0331",
+    "operator": "Heby kommun",
+    "format": "hebyArena",
+    "url": "https://www.heby.se/kultur-och-fritid/idrott-motion-och-lek/heby-arena",
+    "directory": "https://www.heby.se/kultur-och-fritid/badplatser",
+    "address": "Littersbovägen 2",
+    "district": "Heby",
+    "location": [
+      59.9354783,
+      16.854212
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "temperature": [
+          32,
+          32
+        ]
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure",
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.heby.se/kultur-och-fritid/idrott-motion-och-lek/heby-arena",
+        "publisher": "Heby kommun",
+        "selector": "main img[alt='Flicka som badar i inomhuspool']"
+      }
+    ]
   }
 ]

@@ -253,6 +253,56 @@ function parseBillesholmWeek($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseHebySwimWeek(rows) {
+  const week = emptyWeek();
+  for (const row of rows) {
+    const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) continue;
+    const intervals = clockRanges(row);
+    if (!intervals) throw new Error("Unrecognized Heby Arena swimming hours: " + row);
+    const adult = clockRanges(row.match(/\(vuxensim\*?\s+([^)]*)\)/iu)?.[1] ?? "")?.[0];
+    const morning = clockRanges(row.match(/\((?:morgonsim|motionssim|morgonbad)\*?\s+([^)]*)\)/iu)?.[1] ?? "")?.[0];
+    if (adult && intervals[0] && adult.end === intervals[0].end && adult.start > intervals[0].start) {
+      intervals[0].end = adult.start;
+      intervals.push({ ...adult, restricted: true, note: "Vuxensim 18+" });
+    }
+    if (morning) intervals.unshift(morning);
+    week[day] = intervals;
+  }
+  if (week.some(day => day === null)) throw new Error("Incomplete Heby Arena swimming hours");
+  return week;
+}
+
+function parseHebyArena($, _venue, source, today) {
+  const regular = heading($, "^Ordinarie öppettider$");
+  const block = regular.next("h3").filter((_, node) => /^Simhall$/iu.test(normal($(node).text()))).next("p");
+  const rows = lines($, block);
+  const swimming = makeGroup({ label: "Simhall", kind: "swim" }, parseHebySwimWeek(rows), source);
+  const hours = [swimming];
+  const exceptions = [];
+  const sunday = rows.find(row => /^söndag\b/iu.test(row));
+  const monthlyBreak = sunday?.match(/\bgäller ej under\s+([\p{L}]+)\s*[-–]\s*([\p{L}]+)/iu);
+  if (monthlyBreak) {
+    const first = months.indexOf(monthlyBreak[1].toLowerCase().slice(0, 3));
+    const last = months.indexOf(monthlyBreak[2].toLowerCase().slice(0, 3));
+    if (first < 0 || last < first) throw new Error("Unrecognized Heby Arena Sunday closure months");
+    const year = Number(today.slice(0, 4));
+    for (const summer of [year, year + 1]) {
+      for (let date = new Date(Date.UTC(summer, first, 1)); date.getUTCMonth() <= last && date.getUTCFullYear() === summer; date.setUTCDate(date.getUTCDate() + 1)) {
+        if (date.getUTCDay() === 0) addOverride(exceptions, swimming, date.toISOString().slice(0, 10), []);
+      }
+    }
+  }
+  const autumn = heading($, "^Öppettider under höstlovet 20\\d{2}$");
+  if (autumn.length) {
+    const year = Number(normal(autumn.text()).slice(-4));
+    const monday = isoWeekStart(year, 44);
+    const autumnWeek = parseHebySwimWeek(lines($, autumn.nextUntil("h2", "p,ul")));
+    autumnWeek.forEach((intervals, day) => addOverride(exceptions, swimming, addDays(monday, day), intervals));
+  }
+  return { hours, exceptions };
+}
+
 function parseLandskronaTables($, venue, source, today) {
   const exceptions = [];
   const hours = venue.groups.map(spec => {
@@ -5732,6 +5782,7 @@ const parsers = {
   zoeziPoolHours: parseZoeziPoolHours,
   billesholmWeek: parseBillesholmWeek,
   landskronaTables: parseLandskronaTables,
+  hebyArena: parseHebyArena,
   gavleOpeningLists: parseGavleOpeningLists,
   sundsvallAccordions: parseSundsvallAccordions,
   borasWeek: parseBorasWeek,

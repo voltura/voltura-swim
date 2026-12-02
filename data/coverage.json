@@ -214,6 +214,14 @@
     ]
   },
   {
+    "municipalityCode": "0331",
+    "status": "in review",
+    "sources": [
+      "https://www.heby.se/kultur-och-fritid/badplatser",
+      "https://www.heby.se/kultur-och-fritid/idrott-motion-och-lek/heby-arena"
+    ]
+  },
+  {
     "municipalityCode": "0381",
     "status": "in review",
     "sources": [
