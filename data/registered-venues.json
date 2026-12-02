@@ -22381,5 +22381,367 @@
         "caption": "Vingåkersbadet före renoveringen"
       }]
     }]
+  },
+  {
+    "id": "ockelbo-simhall",
+    "name": "Ockelbo simhall",
+    "municipalityCode": "2101",
+    "operator": "Ockelbo kommun",
+    "format": "ockelboSwim",
+    "url": "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
+    "directory": "https://ockelbo.se/kultur--fritid/idrott--motion",
+    "address": "Torggatan 9",
+    "district": "Ockelbo",
+    "location": [
+      60.890312,
+      16.71604
+    ],
+    "contact": {
+      "phone": "0297-555 90",
+      "email": "simhallen@ockelbo.se"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Bad",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      }
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub"
+    ],
+    "photoSources": [
+      {
+        "url": "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
+        "images": [
+          {
+            "url": "/images/200.3aa5db8c18b37bd9b6bea6d/1698237765673/ockelbosimhall.webp",
+            "preview": "/images/200.3aa5db8c18b37bd9b6bea6d/1698237765673/x480p/ockelbosimhall.webp",
+            "caption": "Simbassängen i Ockelbo simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoforshallens-simhall",
+    "name": "Hoforshallen simhall",
+    "municipalityCode": "2104",
+    "operator": "Hofors kommun",
+    "format": "hoforsSwim",
+    "url": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall.html",
+    "directory": "https://hofors.se/kultur--fritid/idrottsanlaggningar.html",
+    "address": "Göklundsvägen 8",
+    "district": "Hofors",
+    "location": [
+      60.54606,
+      16.26891
+    ],
+    "contact": {
+      "phone": "0290-77 15 61"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Bad",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      }
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym"
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen har separata tider för motionssim och allmänt bad."
+      ],
+      "links": [
+        {
+          "title": "Hyr simhallen",
+          "url": "https://www.hofors.se/kultur--fritid/lokalbokning.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://hofors.se/nyheter/2026-03-24-hoforshallen-fyller-60-ar.html",
+        "images": [
+          {
+            "url": "/images/18.26f1055d154e1c4fab62cf6/1464610582911/hk_fritid_hoforshallen_%C3%B6versikt.jpg",
+            "preview": "/images/18.26f1055d154e1c4fab62cf6/1464610582911/x480p/hk_fritid_hoforshallen_%C3%B6versikt.jpg",
+            "caption": "Hoforshallen utifrån"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "edsbyns-simhall",
+    "name": "Edsbyns simhall",
+    "municipalityCode": "2121",
+    "operator": "Ovanåkers kommun",
+    "format": "edsbynSwim",
+    "url": "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html",
+    "directory": "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
+    "address": "Sporthallsvägen 9",
+    "district": "Edsbyn",
+    "location": [
+      61.378611,
+      15.809722
+    ],
+    "contact": {
+      "phone": "0271-572 06"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Bad",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      }
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Lilla bassängen",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Morgonsim är för vuxna och betalas med årskort, kupong eller Swish. Två banor är tillgängliga under skolans simundervisning."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html",
+        "images": [
+          {
+            "url": "/images/18.46b641141a042285fe712d93/1788955169529/Edsbyns_simhall_260901_24_webb.jpg",
+            "preview": "/images/18.46b641141a042285fe712d93/1788955169529/x480p/Edsbyns_simhall_260901_24_webb.jpg",
+            "caption": "Edsbyns simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alfta-sim-och-sporthall",
+    "name": "Alfta sim- och sporthall",
+    "municipalityCode": "2121",
+    "operator": "Ovanåkers kommun",
+    "format": "factsOnly",
+    "url": "https://www.ovanaker.se/kulturochfritid/simhallar/alftasimhallhosten2026.18788.html",
+    "hoursUrl": "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
+    "directory": "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
+    "address": "Långgatan 67",
+    "district": "Alfta",
+    "location": [
+      61.343848,
+      16.063583
+    ],
+    "contact": {
+      "phone": "0271-572 79"
+    },
+    "closedPattern": "Alfta endast är öppen för skolundervisning",
+    "closureText": "Stängt för allmänheten. Kommunen har ännu inte publicerat en tidtabell för återöppning.",
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap"
+      },
+      {
+        "name": "Liten bassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
+        "images": [
+          {
+            "url": "/images/18.5168d1e4165bc232b4a613e2/1537261722585/Alfta%20simhall%20beskuren.JPG",
+            "preview": "/images/18.5168d1e4165bc232b4a613e2/1537261722585/x480p/Alfta%20simhall%20beskuren.JPG",
+            "caption": "Alfta simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bergsjo-simhall",
+    "name": "Bergsjö simhall",
+    "municipalityCode": "2132",
+    "operator": "Nordanstigs kommun",
+    "format": "datedBergsjoSwim",
+    "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+    "directory": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad.html",
+    "address": "Lönnbergsvägen 16",
+    "district": "Bergsjö",
+    "location": [
+      61.98273,
+      17.05602
+    ],
+    "contact": {
+      "phone": "0652-367 70",
+      "email": "ulf.grans@nordanstig.se"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Bad",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 17
+      }
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 17,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Onsdag kväll är för simkunniga. Vårterminens öppettider visas när kommunen har publicerat dem."
+      ],
+      "links": [
+        {
+          "title": "Boka simhallen",
+          "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/boka-lokal-idrottsanlaggning/boka-idrottssalar-och-simhallen.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+        "images": [
+          {
+            "url": "/images/18.382f85051a0e74356b51d6/1790586846027/Simhall_bergsjo_200260918.jpg",
+            "preview": "/images/18.382f85051a0e74356b51d6/1790586846027/x480p/Simhall_bergsjo_200260918.jpg",
+            "caption": "Bassängen i Bergsjö simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hassela-badpalatset",
+    "name": "Badpalatset Hassela",
+    "municipalityCode": "2132",
+    "operator": "Hassela Ski Resort",
+    "format": "datedHasselaSwim",
+    "url": "https://hasselaski.se/badpalatset/",
+    "hoursUrl": "https://hasselaski.se/oppettider/",
+    "directory": "https://hasselaski.se/badpalatset/",
+    "address": "Älvåsen 1",
+    "district": "Hassela",
+    "location": [
+      62.076844,
+      16.726512
+    ],
+    "contact": {
+      "phone": "0652-56 56 00",
+      "email": "info@hasselaski.se"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Inomhusbad",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Badet säljer egna dagsbiljetter. Ta med eget hänglås."
+      ],
+      "links": [
+        {
+          "title": "Badpass och priser",
+          "url": "https://hasselaski.se/badpalatset/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://hasselaski.se/badpalatset/",
+        "images": [
+          {
+            "url": "/app/uploads/2019/05/web_header_1900x800_badpalatset-1900x800.jpg",
+            "preview": "/app/uploads/2019/05/web_header_1900x800_badpalatset-768x323.jpg",
+            "caption": "Inomhuspoolen på Badpalatset"
+          }
+        ]
+      }
+    ]
   }
 ]

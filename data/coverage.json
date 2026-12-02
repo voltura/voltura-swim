@@ -2209,5 +2209,44 @@
       "https://vingaker.se/kommun--politik/kommuninformation/projekt",
       "https://vingaker.se/visit-vingaker/badplatser"
     ]
+  },
+  {
+    "municipalityCode": "2101",
+    "status": "coverage verified",
+    "sources": [
+      "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
+      "https://ockelbo.se/kultur--fritid/idrott--motion",
+      "https://ockelbo.se/kultur--fritid/badplatser"
+    ]
+  },
+  {
+    "municipalityCode": "2104",
+    "status": "coverage verified",
+    "sources": [
+      "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall.html",
+      "https://hofors.se/nyheter/2026-03-24-hoforshallen-fyller-60-ar.html",
+      "https://hofors.se/kultur--fritid/badplatser.html"
+    ]
+  },
+  {
+    "municipalityCode": "2121",
+    "status": "coverage verified",
+    "sources": [
+      "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
+      "https://www.ovanaker.se/kulturochfritid/simhallar/alftasimhallhosten2026.18788.html",
+      "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html"
+    ],
+    "note": "Celsiushallen och Edsbyns simhall är delar av samma anläggning. Alfta är tillfälligt stängt för allmänheten."
+  },
+  {
+    "municipalityCode": "2132",
+    "status": "in review",
+    "sources": [
+      "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+      "https://nordanstig.se/startsida/sidor/uppleva-och-gora/boka-lokal-idrottsanlaggning/boka-idrottssalar-och-simhallen.html",
+      "https://hasselaski.se/badpalatset/",
+      "https://hasselaski.se/oppettider/"
+    ],
+    "note": "Bergsjö simhall och Badpalatset har verifierad offentlig badentré. Andra säsongsanläggningar utreds."
   }
 ]
