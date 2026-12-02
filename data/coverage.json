@@ -1887,5 +1887,16 @@
       "https://www.asele.se/nyheter/simhallen-ar-fortsatt-stangd/",
       "https://aseleturism.se/produkter/ata/fredrika-camping/"
     ]
+  },
+  {
+    "municipalityCode": "1471",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.gotene.se/upplevaochgora/friluftslivochmotion/idrottsochfritidsanlaggningar/utvecklingavvasterbyomradet/nyabadhuset.270914.html",
+      "https://www.gotene.se/byggaboochmiljo/utvecklingavvasterbyomradet.266133.html",
+      "https://www.gotene.se/upplevaochgora/friluftslivochmotion/badplatser.1040.html",
+      "https://www.lundsbrunn.se/paket/spaentre"
+    ],
+    "reviewedAt": "2026-12-02"
   }
 ]
