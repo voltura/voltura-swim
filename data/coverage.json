@@ -1276,5 +1276,18 @@
       "https://www.campa.se/kustcamp-gamleby/solviken/",
       "https://www.campa.se/kustcamp-gamleby/om-oss/oppettider-gamleby/"
     ]
+  },
+  {
+    "municipalityCode": "0761",
+    "status": "in review",
+    "sources": [
+      "https://www.lessebo.se/uppleva-och-gora/idrott-motion-och-friluftsliv.html",
+      "https://www.lessebo.se/uppleva-och-gora/hyr-vara-sportanlaggningar.html",
+      "https://www.lessebo.se/download/18.1a9a10e819a0f5043611456f/1762619140912/Protokoll%20SBN%202025-06-09.pdf#page=15",
+      "https://kostabadcamping.se/pool",
+      "https://destinationkosta.se/sv/KostaBadCamping",
+      "https://kostalodge.eu/",
+      "https://destinationkosta.se/sv/KostaLodge"
+    ]
   }
 ]

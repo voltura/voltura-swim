@@ -146,6 +146,7 @@ const operatorLogos = new Map([
     ["Glommersträsk-Lappträsk IF", "glommerstrask-lapptrask-if.png", 1024, 1024],
     ["Tierps kommun", "tierps-kommun.webp", 150, 27],
     ["Rörholmsbadet Camping", "rorholmsbadet-camping.svg", 979, 260],
+    ["Kosta Lodge", "kosta-lodge.png", 244, 256],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
     ["Enköpings kommun", "enkopings-kommun.svg", 371, 152],

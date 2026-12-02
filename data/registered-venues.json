@@ -9936,6 +9936,64 @@
     ]
   },
   {
+    "id": "kosta-bad-och-camping",
+    "name": "Kosta Bad & Camping",
+    "municipalityCode": "0761",
+    "operator": "Kosta Lodge",
+    "format": "datedKostaCamping",
+    "environment": "outdoor",
+    "url": "https://kostabadcamping.se/pool",
+    "hoursUrl": "https://destinationkosta.se/sv/KostaBadCamping",
+    "directory": "https://www.lessebo.se/uppleva-och-gora/idrott-motion-och-friluftsliv.html",
+    "address": "Rydvägen 9",
+    "district": "Kosta",
+    "location": [56.845041, 15.390973],
+    "pools": [
+      { "name": "Tempererad utomhusbassäng med hopptorn", "length": 25, "kind": "leisure", "temperature": [25, 28] }
+    ],
+    "contact": { "phone": "+46478590530", "email": "info@kostalodge.se" },
+    "visit": {
+      "notes": ["Besökare kan köpa badbiljett utan att bo på campingen."],
+      "links": [{ "title": "Badbiljetter och besöksinformation", "url": "https://kostabadcamping.se/pool" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://impro.usercontent.one/appid/oneComWsb/domain/kostabadcamping.se/media/kostabadcamping.se/onewebmedia/Bad-o-Camping-02.jpg?resize=1440,960&quality=85",
+        "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/kostabadcamping.se/media/kostabadcamping.se/onewebmedia/Bad-o-Camping-02.jpg?resize=640,426&quality=85",
+        "caption": "Utomhusbassängen på Kosta Bad & Camping"
+      }]
+    }]
+  },
+  {
+    "id": "kosta-lodge-poolomrade",
+    "name": "Kosta Lodge poolområde",
+    "municipalityCode": "0761",
+    "operator": "Kosta Lodge",
+    "format": "datedKostaLodge",
+    "environment": "outdoor",
+    "url": "https://kostalodge.eu/",
+    "directory": "https://www.lessebo.se/uppleva-och-gora/idrott-motion-och-friluftsliv.html",
+    "address": "Stora vägen 2",
+    "district": "Kosta",
+    "location": [56.833056, 15.400694],
+    "pools": [
+      { "name": "Tempererade utomhuspooler", "quantity": 2, "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub"],
+    "contact": { "phone": "+46478590530", "email": "info@kostalodge.se" },
+    "visit": {
+      "notes": ["Besökare kan köpa dagentré till poolområdet under badsäsongen."],
+      "links": [{ "title": "Poolområde och besöksinformation", "url": "https://destinationkosta.se/sv/KostaLodge" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://impro.usercontent.one/appid/oneComWsb/domain/kostalodge.eu/media/kostalodge.eu/onewebmedia/BILDER/Lodge-Pool-2019-06-26-08.jpg?resize=1440,960&quality=85",
+        "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/kostalodge.eu/media/kostalodge.eu/onewebmedia/BILDER/Lodge-Pool-2019-06-26-08.jpg?resize=640,426&quality=85",
+        "caption": "Utomhuspoolerna på Kosta Lodge"
+      }]
+    }]
+  },
+  {
     "id": "citadellbadet",
     "name": "Citadellbadet",
     "municipalityCode": "1282",

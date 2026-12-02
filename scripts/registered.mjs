@@ -7303,6 +7303,45 @@ function parseRorholmsbadet($, venue, source, today) {
   };
 }
 
+function parseKostaCamping($, _venue, source, today) {
+  const heading = $("h2,h3,h4").filter((_, node) => /^Öppettider Säsongen 20\d{2}$/iu.test(normal($(node).text()))).first();
+  const year = Number(normal(heading.text()).slice(-4));
+  const line = normal(heading.next("p").text());
+  const dates = line.match(/^Alla dagar\s*[-–]\s*(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)\s*[-–]\s*kl\.?\s*(.+)$/iu);
+  const intervals = dates && clockRanges(dates[3].replace(/\.$/u, ""));
+  if (!year || !intervals?.length) throw new Error("Missing Kosta Bad & Camping summer pool hours");
+  const from = dateOf(dates[1], today, year);
+  const to = dateOf(dates[2], today, year);
+  if (!from || !to || from > to) throw new Error("Invalid Kosta Bad & Camping swimming season");
+  if (today > to) return { closure: { from: addDays(to, 1), text: "Stängt för säsongen", url: source.url } };
+  return publishedSummer([{ from, to, week: Array(7).fill(intervals) }], year, today, source);
+}
+
+function parseKostaLodge($, _venue, source, today) {
+  const pool = $("p").filter((_, node) => /^Öppettider för pool(?:område|,|$)/iu.test(normal($(node).text()))).first();
+  if (!pool.length) throw new Error("Missing Kosta Lodge pool hours section");
+  const rows = lines($, pool.parent().children("p"));
+  const explicitClosure = rows.some(row => /pool(?:en|erna) (?:är )?stäng[dt]a? för säsongen/iu.test(row));
+  const winterOnly = /under vintersäsongen är endast badtunnor och bastu öppna/iu.test(rows.join(" "));
+  const winter = ["12", "01", "02"].includes(today.slice(5, 7));
+  if (explicitClosure || (winterOnly && winter)) {
+    return { closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const opened = rows.some(row => /pool(?:en|erna) är öpp(?:en|na)/iu.test(row));
+  const group = makeGroup({ label: "Utomhusbassänger", kind: "swim" }, emptyWeek(), source);
+  if (winterOnly && !opened) return { hours: [group] };
+  const normalizeDays = rows.map(row => row.replace(/^(\p{L}+)\s*[-–]\s*(\p{L}+)(?=\s+\d)/u, (range, begin, end) => {
+    const first = weekdays.findIndex(day => day.startsWith(begin.toLowerCase()));
+    const last = weekdays.findIndex(day => day.startsWith(end.toLowerCase()));
+    if (first < 0 || last < 0) return range;
+    return first <= last ? weekdays[first] + "–" + weekdays[last] : [...weekdays.slice(first), ...weekdays.slice(0, last + 1)].join(" och ");
+  }));
+  const daily = rows.find(row => /^alla dagar\b/iu.test(row));
+  group.week = daily ? Array(7).fill(clockRanges(daily)) : parseWeek(normalizeDays);
+  if (group.week.some(day => day === null)) throw new Error("Incomplete Kosta Lodge pool hours");
+  return { hours: [group] };
+}
+
 function parseVirdaHours($, _venue, source, today) {
   const table = $("main table").filter((_, node) => {
     const header = $(node).find("tr").first().text();
@@ -7847,6 +7886,8 @@ const parsers = {
   datedLaholmOutdoors: parseLaholmOutdoors,
   datedTierp: parseTierpHours,
   datedRorholmsbadet: parseRorholmsbadet,
+  datedKostaCamping: parseKostaCamping,
+  datedKostaLodge: parseKostaLodge,
   summer: parseSeason,
   seasonNotice: parseSeason,
   datedOrmobadet: parseOrmobadet,
