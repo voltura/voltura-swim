@@ -16,6 +16,8 @@ registerHooks({
 const { availability, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor } = await import("../src/availability.ts");
 const { findFacilities, initialFilters, directions } = await import("../src/directory.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
+const { englishForSource } = await import("../src/source-english.ts");
+const { formatLengths, installGuidance, languageFlags } = await import("../src/preferences.ts");
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
@@ -124,9 +126,13 @@ test("availability puts public admission first and future openings in time order
     for (const group of venue.sections[0].hours) group.week = group.week.map(() => [{ start, end: 1260 }]);
     return venue;
   };
-  const venues = [opensAt("A later", 1080), opensAt("B soon", 840), opensAt("C open", 360)];
+  const unavailable = opensAt("A unconfirmed", 360);
+  unavailable.sections[0].sources = [];
+  const closed = opensAt("A closed", 360);
+  closed.sections[0].closure = { text: "Closed", url: "https://example.com/" };
+  const venues = [opensAt("A later", 1080), opensAt("B soon", 840), opensAt("D open", 360), opensAt("C open", 600), closed, unavailable];
   assert.deepEqual(findFacilities(venues, initialFilters(), "availability", undefined, now, true).map(result => result.facility.name),
-    ["C open", "B soon", "A later"]);
+    ["C open", "D open", "B soon", "A later", "A closed", "A unconfirmed"]);
 });
 
 test("distance follows a matching entrance across sorts and public entry filtering", () => {
@@ -135,7 +141,7 @@ test("distance follows a matching entrance across sorts and public entry filteri
   const [section] = venue.sections;
   section.location = [59.33, 18.07];
   venue.sections.push({ ...section, id: "closed", location: [59.32, 18.07], closure: { text: "Closed", url: "https://example.com/" } });
-  for (const sort of ["nearest", "availability", "name", "closing"]) for (const open of [false, true]) {
+  for (const sort of ["nearest", "availability", "name"]) for (const open of [false, true]) {
     const [result] = findFacilities([venue], { ...initialFilters(), open }, sort, [59.32, 18.07], now, true);
     assert.equal(result.nearestSection.id, "fixture");
     assert.equal(result.sectionStatuses.get("fixture").kind, "open");
@@ -206,4 +212,36 @@ test("all 16 locales cover every UI key and preserve replacement fields", () => 
     const keys = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
     assert.deepEqual(keys(translated), keys(value), `${locale}: ${key}`);
   }
+});
+
+test("installation help follows the browser and device and preferences cover all supported languages", async () => {
+  const iosSafari = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148 Safari/604.1";
+  const chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/145.0.0.0 Safari/537.36";
+  const ipadSafari = iosSafari.replace(/iPhone[^)]*/, "Macintosh; Intel Mac OS X 10_15_7");
+  assert.equal(installGuidance({ userAgent: iosSafari, platform: "iPhone", maxTouchPoints: 5 }, false), "ios");
+  assert.equal(installGuidance({ userAgent: iosSafari.replace("Version/", "CriOS/"), platform: "iPhone", maxTouchPoints: 5 }, false), "installIOSChrome");
+  assert.equal(installGuidance({ userAgent: ipadSafari, platform: "MacIntel", maxTouchPoints: 5 }, false), "ios");
+  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, false), "installDesktop");
+  assert.equal(installGuidance({ userAgent: chrome + " Edg/145.0", platform: "Win32", maxTouchPoints: 0 }, false), "installEdge");
+  assert.equal(installGuidance({ userAgent: chrome.replace("Windows NT 10.0; Win64; x64", "Linux; Android 15"), platform: "Linux", maxTouchPoints: 5 }, false), "android");
+  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, true), "installInstalled");
+  assert.equal(formatLengths([25, 50], "en", "metric"), "25/50 m");
+  assert.equal(formatLengths([25, 50], "en", "imperial"), "82/164 ft");
+  const flagPaths = Object.keys(languages).map(language => new URL(`../public/flags/${languageFlags[language]}.svg`, import.meta.url));
+  for (const flag of await Promise.all(flagPaths.map(path => readFile(path, "utf8")))) assert.match(flag, /<svg[\s>]/u);
+  for (const language of Object.keys(languages).filter(language => language !== "en")) {
+    for (const key of ["availability", "installDesktop", "installIOSOther", "installAndroidOther", "installInstalled", "distanceUnits"]) {
+      assert.notEqual(translate(language, key), english[key], `${language}: ${key}`);
+    }
+  }
+});
+
+test("English source copy preserves access rules and leaves new notices available as originally published", () => {
+  assert.equal(englishForSource("bara öppet för personer med funktionsnedsättning"), "Open only to people with disabilities");
+  assert.match(englishForSource("Barn under 12 år måste, oavsett simkunnighet, alltid ha sällskap av ombytt, simkunnig och betalande vuxen. Läs igenom våra säkerhetsregler före ditt besök här hos oss."),
+    /paying adult who can swim and is wearing swimwear/u);
+  assert.equal(englishForSource("Priser"), "Prices");
+  assert.equal(englishForSource("En inomhusbarnpool med en rutschkana, fontäner och människor som leker i vattnet."),
+    "A children’s indoor pool with a slide, fountains and people playing in the water.");
+  assert.equal(englishForSource("Opåverkad bassäng öppnar först när felet har avhjälpts."), undefined);
 });

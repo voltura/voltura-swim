@@ -1,5 +1,6 @@
 const marks = {
   search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   map: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   district: '<path d="M3 21h18M5 21V10h5v11m0 0V4h5v17m0 0v-8h4v8M7 13h.01m0 3h.01m5-9h.01m0 4h.01m0 4h.01m5 1h.01"/>',
   list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -9,6 +10,10 @@ const marks = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   directions: '<path d="m21 3-7 18-3-8-8-3 18-7Z"/>',
+  car: '<path d="m5 11 2-5h10l2 5m-15 7v2m16-2v2"/><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M7 14.5h.01m10 0h.01"/>',
+  train: '<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14m-7-7v7m-4 8-2 3m10-3 2 3M9 14h.01m6 0h.01"/>',
+  walking: '<circle cx="14" cy="4" r="2"/><path d="m4 13 4-2 3-3 3 2 2 4h4m-9-5-2 7-4 5m5-7 4 3v4"/>',
+  bicycle: '<circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 4-7h6l4 7m-7-7 2-4h3m-8 4-2-3H5"/>',
   nearby: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
   length: '<path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/>',
   sauna: '<path d="M5 21c4-5-4-7 0-12m7 12c4-5-4-7 0-12m7 12c4-5-4-7 0-12"/>',

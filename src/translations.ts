@@ -26,7 +26,7 @@ export const placesThemeTranslations = Object.fromEntries(Object.entries(placesL
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
 
 const keys = [
-  "heading", "intro", "search", "openNow", "filters", "list", "map", "results", "oneResult", "sort", "name", "nearest", "closing",
+  "heading", "intro", "search", "openNow", "filters", "list", "map", "results", "oneResult", "sort", "name", "nearest",
   "openUntil", "opensAt", "opensToday", "closed", "unconfirmed", "today", "directions", "settings", "clear", "close", "remove",
   "indoor", "outdoor", "environment", "any", "length", "temperature", "limited", "sauna", "hotTub", "gym", "classes", "present",
   "absent", "unpublished", "countUnpublished", "amenity", "noResults", "offline", "updated", "failed", "retry", "loading", "locationFailed",
@@ -38,7 +38,7 @@ const keys = [
 ] as const satisfies readonly Message[];
 
 const catalogs: Record<Exclude<Language, "en">, string> = {
-  sv: `Hitta ett ställe att simma|Simhallar och bassängbad i Stockholm|Sök på namn, adress eller område|Öppet nu|Filter|Lista|Karta|{count} träffar|{count} träff|Sortera efter|Namn (A–Ö)|Närmast|Stänger snart
+  sv: `Hitta ett ställe att simma|Simhallar och bassängbad i Stockholm|Sök på namn, adress eller område|Öppet nu|Filter|Lista|Karta|{count} träffar|{count} träff|Sortera efter|Namn (A–Ö)|Närmast
 Öppet till {time}|Öppnar {day} kl. {time}|Öppnar kl. {time}|Stängt|Öppettider obekräftade|I dag|Vägbeskrivning|Inställningar|Rensa filter|Stäng|Ta bort {filter}
 Inomhus|Utomhus|Bassängmiljö|Alla|Bassänglängd|Vattentemperatur|Begränsad tillgång|Bastu|Bubbelpool|Gym|Gruppträning|Finns
 Saknas|Ej publicerat|Antal ej publicerat|Utbud|Inga bad matchar filtren.|Offline. Aktuellt öppetläge kan inte bekräftas.|Katalogen kontrollerad {date}|Katalogen kunde inte hämtas.|Försök igen|Hämtar simhallar…|Positionen är inte tillgänglig. Du kan söka på område.
@@ -47,7 +47,7 @@ Vanligtvis fler besökare|Stockholms stad uppger att fler besöker simhallarna p
 Alternativ i närheten|Språk|Automatiskt|Färgläge|Tema|System|Ljust|Mörkt|Östersjö|Skiffer|Sand
 Installera app|Öppna Dela i Safari, välj Lägg till på hemskärmen och aktivera Öppna som webbapp.|Öppna menyn i Chrome och välj Installera app eller Lägg till på startskärmen.|Kartbilden är inte tillgänglig. Du kan använda listan eller öppna vägbeskrivningen.|Bassängområde|Alla|Karta över simhallar|Källa från Stockholms stad|Tillträde|{count} bassänger|Badet hittades inte.
 Vägbeskrivning saknas|Datum|Simning|Kopiera länken från adressfältet.|Uppgifterna kan vara inaktuella.|Senast kontrollerad {date}|Schemalagt, ändringar kan förekomma|Dagens inpassering|Stockholms stad|Sista inpassering|Säsongsöppen bassäng`,
-  da: `Find et sted at svømme|Svømmehaller og bassiner i Stockholm|Søg efter navn, adresse eller område|Åbent nu|Filtre|Liste|Kort|{count} resultater|{count} resultat|Sortér efter|Navn (A–Å)|Nærmest|Lukker snart
+  da: `Find et sted at svømme|Svømmehaller og bassiner i Stockholm|Søg efter navn, adresse eller område|Åbent nu|Filtre|Liste|Kort|{count} resultater|{count} resultat|Sortér efter|Navn (A–Å)|Nærmest
 Åbent til {time}|Åbner {day} kl. {time}|Åbner kl. {time}|Lukket|Åbningstider ikke bekræftet|I dag|Rutevejledning|Indstillinger|Ryd filtre|Luk|Fjern {filter}
 Indendørs|Udendørs|Bassintype|Alle|Bassinlængde|Vandtemperatur|Begrænset adgang|Sauna|Spabad|Fitness|Holdtræning|Findes
 Findes ikke|Ikke offentliggjort|Antal ikke offentliggjort|Faciliteter|Ingen bassiner matcher filtrene.|Offline. Aktuel åbning kan ikke bekræftes.|Katalog kontrolleret {date}|Kataloget kunne ikke indlæses.|Prøv igen|Indlæser svømmehaller…|Placering er ikke tilgængelig. Du kan stadig søge efter område.
@@ -56,7 +56,7 @@ Normalt flere besøgende|Stockholms kommune melder om flere besøg om aftenen og
 Alternativ i nærheden|Sprog|Automatisk|Farvetilstand|Tema|System|Lys|Mørk|Østersø|Skifer|Sand
 Installer app|Åbn Del i Safari, vælg Føj til hjemmeskærm og Åbn som webapp.|Åbn menuen i Chrome og vælg Installer app eller Føj til startskærm.|Kortet er ikke tilgængeligt. Brug listen eller åbn rutevejledning.|Bassinområde|Alle|Kort over svømmehaller|Kilde fra Stockholms kommune|Adgang|{count} bassiner|Svømmehallen blev ikke fundet.
 Rutevejledning ikke tilgængelig|Dato|Svømning|Kopiér linket fra adresselinjen.|Oplysningerne kan være forældede.|Sidst kontrolleret {date}|Planlagt, med forbehold for ændringer|Adgang i dag|Stockholms kommune|Sidste adgang|Sæsonbassin`,
-  de: `Finde ein Schwimmbad|Schwimmbäder in Stockholm|Nach Name, Adresse oder Stadtteil suchen|Jetzt geöffnet|Filter|Liste|Karte|{count} Ergebnisse|{count} Ergebnis|Sortieren nach|Name (A–Z)|In der Nähe|Schließt bald
+  de: `Finde ein Schwimmbad|Schwimmbäder in Stockholm|Nach Name, Adresse oder Stadtteil suchen|Jetzt geöffnet|Filter|Liste|Karte|{count} Ergebnisse|{count} Ergebnis|Sortieren nach|Name (A–Z)|In der Nähe
 Geöffnet bis {time}|Öffnet {day} um {time}|Öffnet um {time}|Geschlossen|Öffnungszeiten unbestätigt|Heute|Route|Einstellungen|Filter zurücksetzen|Schließen|{filter} entfernen
 Hallenbad|Freibad|Beckenart|Beliebig|Beckenlänge|Wassertemperatur|Eingeschränkter Zugang|Sauna|Whirlpool|Fitnessraum|Kurse|Vorhanden
 Nicht vorhanden|Nicht veröffentlicht|Anzahl nicht veröffentlicht|Ausstattung|Keine Schwimmbäder entsprechen den Filtern.|Offline. Aktuelle Öffnung unbestätigt.|Verzeichnis geprüft {date}|Das Verzeichnis konnte nicht geladen werden.|Erneut versuchen|Schwimmbäder werden geladen…|Standort nicht verfügbar. Du kannst weiterhin nach Stadtteil suchen.
@@ -65,7 +65,7 @@ Meist stärker besucht|Die Stadt Stockholm meldet mehr Besuche am Abend und am W
 Alternative in der Nähe|Sprache|Automatisch|Farbmodus|Design|System|Hell|Dunkel|Ostsee|Schiefer|Sand
 App installieren|Öffne in Safari Teilen und wähle Zum Home-Bildschirm und Als Web-App öffnen.|Öffne das Menü in Chrome und wähle App installieren oder Zum Startbildschirm hinzufügen.|Karte nicht verfügbar. Du kannst die Liste oder die Route öffnen.|Beckenbereich|Alle|Karte der Schwimmbäder|Quelle der Stadt Stockholm|Zugangsdetails|{count} Becken|Schwimmbad nicht gefunden.
 Route nicht verfügbar|Datum|Schwimmen|Link aus der Adressleiste kopieren.|Die Angaben sind möglicherweise veraltet.|Zuletzt geprüft {date}|Laut Plan, Änderungen vorbehalten|Einlass heute|Stadt Stockholm|Letzter Einlass|Saisonbecken`,
-  es: `Encuentra dónde nadar|Piscinas en Estocolmo|Busca por nombre, dirección o barrio|Abierto ahora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar por|Nombre (A–Z)|Más cerca|Cierra pronto
+  es: `Encuentra dónde nadar|Piscinas en Estocolmo|Busca por nombre, dirección o barrio|Abierto ahora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar por|Nombre (A–Z)|Más cerca
 Abierto hasta las {time}|Abre {day} a las {time}|Abre a las {time}|Cerrado|Horario sin confirmar|Hoy|Cómo llegar|Ajustes|Borrar filtros|Cerrar|Quitar {filter}
 Cubierta|Al aire libre|Tipo de piscina|Cualquiera|Longitud de piscina|Temperatura del agua|Acceso restringido|Sauna|Hidromasaje|Gimnasio|Clases|Disponible
 No disponible|Sin publicar|Cantidad sin publicar|Servicios|Ninguna piscina coincide con los filtros.|Sin conexión. El estado actual no se puede confirmar.|Catálogo comprobado {date}|No se pudo cargar el catálogo.|Reintentar|Cargando piscinas…|Ubicación no disponible. Puedes buscar por barrio.
@@ -74,7 +74,7 @@ Suele haber más gente|El Ayuntamiento de Estocolmo registra más visitas por la
 Alternativa cercana|Idioma|Automático|Modo de color|Tema|Sistema|Claro|Oscuro|Báltico|Pizarra|Arena
 Instalar aplicación|En Safari, abre Compartir, Añadir a pantalla de inicio y Abrir como app web.|En Chrome, abre el menú y elige Instalar aplicación o Añadir a pantalla de inicio.|El mapa no está disponible. Puedes usar la lista o abrir la ruta.|Zona de piscinas|Todas|Mapa de piscinas|Fuente del Ayuntamiento de Estocolmo|Información de acceso|{count} piscinas|Piscina no encontrada.
 Ruta no disponible|Fecha|Natación|Copia el enlace de la barra de direcciones.|La información puede estar desactualizada.|Última comprobación {date}|Programado, sujeto a cambios|Acceso hoy|Ayuntamiento de Estocolmo|Última entrada|Piscina de temporada`,
-  fr: `Trouvez où nager|Piscines à Stockholm|Rechercher par nom, adresse ou quartier|Ouvert maintenant|Filtres|Liste|Carte|{count} résultats|{count} résultat|Trier par|Nom (A–Z)|Les plus proches|Ferme bientôt
+  fr: `Trouvez où nager|Piscines à Stockholm|Rechercher par nom, adresse ou quartier|Ouvert maintenant|Filtres|Liste|Carte|{count} résultats|{count} résultat|Trier par|Nom (A–Z)|Les plus proches
 Ouvert jusqu’à {time}|Ouvre {day} à {time}|Ouvre à {time}|Fermé|Horaires non confirmés|Aujourd’hui|Itinéraire|Paramètres|Effacer les filtres|Fermer|Retirer {filter}
 Intérieur|Extérieur|Type de bassin|Tous|Longueur du bassin|Température de l’eau|Accès restreint|Sauna|Bain à remous|Salle de sport|Cours|Disponible
 Indisponible|Non publié|Nombre non publié|Équipements|Aucune piscine ne correspond aux filtres.|Hors ligne. L’ouverture actuelle n’est pas confirmée.|Catalogue vérifié {date}|Impossible de charger le catalogue.|Réessayer|Chargement des piscines…|Localisation indisponible. Vous pouvez chercher par quartier.
@@ -83,7 +83,7 @@ Habituellement plus fréquenté|La Ville de Stockholm signale plus de visites le
 Autre piscine à proximité|Langue|Automatique|Mode de couleur|Thème|Système|Clair|Sombre|Baltique|Ardoise|Sable
 Installer l’application|Dans Safari, ouvrez Partager, choisissez Sur l’écran d’accueil et activez Ouvrir comme app web.|Dans Chrome, ouvrez le menu puis choisissez Installer l’application ou Ajouter à l’écran d’accueil.|Carte indisponible. Vous pouvez consulter la liste ou ouvrir l’itinéraire.|Espace de baignade|Tous|Carte des piscines|Source de la Ville de Stockholm|Conditions d’accès|{count} bassins|Piscine introuvable.
 Itinéraire indisponible|Date|Natation|Copiez le lien dans la barre d’adresse.|Les informations peuvent être périmées.|Dernière vérification {date}|D’après le planning, sous réserve de modification|Admission aujourd’hui|Ville de Stockholm|Dernière admission|Bassin saisonnier`,
-  is: `Finndu sundlaug|Sundlaugar í Stokkhólmi|Leitaðu eftir nafni, heimilisfangi eða hverfi|Opið núna|Síur|Listi|Kort|{count} niðurstöður|{count} niðurstaða|Raða eftir|Nafn (A–Ö)|Næst|Lokar brátt
+  is: `Finndu sundlaug|Sundlaugar í Stokkhólmi|Leitaðu eftir nafni, heimilisfangi eða hverfi|Opið núna|Síur|Listi|Kort|{count} niðurstöður|{count} niðurstaða|Raða eftir|Nafn (A–Ö)|Næst
 Opið til {time}|Opnar {day} kl. {time}|Opnar kl. {time}|Lokað|Opnunartími óstaðfestur|Í dag|Leiðarlýsing|Stillingar|Hreinsa síur|Loka|Fjarlægja {filter}
 Inni|Úti|Tegund laugar|Allar|Lengd laugar|Vatnshiti|Takmarkaður aðgangur|Gufubað|Heitur pottur|Líkamsrækt|Tímar|Í boði
 Ekki í boði|Ekki birt|Fjöldi ekki birtur|Aðstaða|Engar sundlaugar passa við síurnar.|Ótengt. Núverandi opnun er óstaðfest.|Skrá yfirfarin {date}|Ekki tókst að sækja skrána.|Reyna aftur|Sæki sundlaugar…|Staðsetning er ekki tiltæk. Hægt er að leita eftir hverfi.
@@ -92,7 +92,7 @@ Yfirleitt fleiri gestir|Stokkhólmsborg segir að fleiri komi á kvöldin og um 
 Annar kostur í nágrenninu|Tungumál|Sjálfvirkt|Litastilling|Þema|Kerfi|Ljóst|Dökkt|Eystrasalt|Skífa|Sandur
 Setja upp forrit|Opnaðu Deila í Safari, veldu Bæta við heimaskjá og Opna sem vefforrit.|Opnaðu valmyndina í Chrome og veldu Setja upp forrit eða Bæta við heimaskjá.|Kort er ótiltækt. Þú getur skoðað listann eða opnað leiðarlýsingu.|Laugarsvæði|Allar|Kort af sundlaugum|Heimild frá Stokkhólmsborg|Aðgangsupplýsingar|{count} laugar|Sundlaugin fannst ekki.
 Leiðarlýsing ótiltæk|Dagsetning|Sund|Afritaðu tengilinn úr veffangastikunni.|Upplýsingarnar kunna að vera úreltar.|Síðast yfirfarið {date}|Samkvæmt dagskrá, breytingar mögulegar|Aðgangur í dag|Stokkhólmsborg|Síðasti aðgangur|Árstíðabundin laug`,
-  it: `Trova dove nuotare|Piscine a Stoccolma|Cerca per nome, indirizzo o quartiere|Aperto ora|Filtri|Elenco|Mappa|{count} risultati|{count} risultato|Ordina per|Nome (A–Z)|Più vicino|Chiude presto
+  it: `Trova dove nuotare|Piscine a Stoccolma|Cerca per nome, indirizzo o quartiere|Aperto ora|Filtri|Elenco|Mappa|{count} risultati|{count} risultato|Ordina per|Nome (A–Z)|Più vicino
 Aperto fino alle {time}|Apre {day} alle {time}|Apre alle {time}|Chiuso|Orari non confermati|Oggi|Indicazioni|Impostazioni|Azzera filtri|Chiudi|Rimuovi {filter}
 Al coperto|All’aperto|Tipo di vasca|Tutti|Lunghezza vasca|Temperatura dell’acqua|Accesso limitato|Sauna|Idromassaggio|Palestra|Corsi|Disponibile
 Non disponibile|Non pubblicato|Numero non pubblicato|Servizi|Nessuna piscina corrisponde ai filtri.|Offline. L’apertura attuale non è confermata.|Catalogo verificato {date}|Impossibile caricare il catalogo.|Riprova|Caricamento piscine…|Posizione non disponibile. Puoi cercare per quartiere.
@@ -101,7 +101,7 @@ Solitamente più affollato|Il Comune di Stoccolma rileva più visite la sera e n
 Alternativa nelle vicinanze|Lingua|Automatica|Modalità colore|Tema|Sistema|Chiara|Scura|Baltico|Ardesia|Sabbia
 Installa app|In Safari apri Condividi, scegli Aggiungi alla schermata Home e Apri come app web.|In Chrome apri il menu e scegli Installa app o Aggiungi a schermata Home.|Mappa non disponibile. Puoi consultare l’elenco o aprire le indicazioni.|Area piscine|Tutte|Mappa delle piscine|Fonte del Comune di Stoccolma|Dettagli di accesso|{count} vasche|Piscina non trovata.
 Indicazioni non disponibili|Data|Nuoto|Copia il link dalla barra degli indirizzi.|Le informazioni potrebbero essere obsolete.|Ultima verifica {date}|In programma, soggetto a modifiche|Ingresso oggi|Comune di Stoccolma|Ultimo ingresso|Vasca stagionale`,
-  ja: `泳げる場所を探す|ストックホルムのプール|施設名・住所・地区で検索|営業中|絞り込み|一覧|地図|{count} 件|{count} 件|並べ替え|施設名順|近い順|閉館が近い順
+  ja: `泳げる場所を探す|ストックホルムのプール|施設名・住所・地区で検索|営業中|絞り込み|一覧|地図|{count} 件|{count} 件|並べ替え|施設名順|近い順
 {time} まで営業|{day} {time} に開館|{time} に開館|閉館中|営業時間未確認|今日|経路案内|設定|条件をクリア|閉じる|{filter} を削除
 屋内|屋外|プールの種類|指定なし|プールの長さ|水温|利用制限あり|サウナ|温水浴槽|ジム|教室|あり
 なし|未公表|数は未公表|設備|条件に一致するプールはありません。|オフラインです。現在の営業状況は未確認です。|施設情報を {date} に確認|施設情報を読み込めませんでした。|再試行|施設情報を読み込み中…|現在地を取得できません。地区名で検索できます。
@@ -110,7 +110,7 @@ Indicazioni non disponibili|Data|Nuoto|Copia il link dalla barra degli indirizzi
 近くの代替施設|言語|自動|配色モード|テーマ|端末の設定|ライト|ダーク|バルト海|スレート|砂
 アプリをインストール|Safari の共有メニューで「ホーム画面に追加」を選び、「Webアプリとして開く」を有効にします。|Chrome のメニューで「アプリをインストール」または「ホーム画面に追加」を選びます。|地図を表示できません。一覧または経路案内をご利用ください。|プールエリア|すべて|プールの地図|ストックホルム市の情報|利用条件|プール {count} 面|プールが見つかりませんでした。
 経路案内は利用できません|日付|水泳|アドレスバーからリンクをコピーしてください。|情報が古い可能性があります。|最終確認 {date}|予定表に基づく情報です。変更されることがあります。|今日の入場時間|ストックホルム市|最終入場|季節営業のプール`,
-  nl: `Vind een plek om te zwemmen|Zwembaden in Stockholm|Zoek op naam, adres of wijk|Nu open|Filters|Lijst|Kaart|{count} resultaten|{count} resultaat|Sorteren op|Naam (A–Z)|Dichtstbij|Sluit binnenkort
+  nl: `Vind een plek om te zwemmen|Zwembaden in Stockholm|Zoek op naam, adres of wijk|Nu open|Filters|Lijst|Kaart|{count} resultaten|{count} resultaat|Sorteren op|Naam (A–Z)|Dichtstbij
 Open tot {time}|Opent {day} om {time}|Opent om {time}|Gesloten|Openingstijden onbevestigd|Vandaag|Route|Instellingen|Filters wissen|Sluiten|{filter} verwijderen
 Binnen|Buiten|Type bad|Alle|Badlengte|Watertemperatuur|Beperkte toegang|Sauna|Bubbelbad|Fitness|Lessen|Beschikbaar
 Niet beschikbaar|Niet gepubliceerd|Aantal niet gepubliceerd|Voorzieningen|Geen zwembaden komen overeen met de filters.|Offline. Actuele openstelling onbevestigd.|Overzicht gecontroleerd {date}|Het overzicht kon niet worden geladen.|Opnieuw proberen|Zwembaden laden…|Locatie niet beschikbaar. Je kunt op wijk zoeken.
@@ -119,7 +119,7 @@ Meestal drukker|De gemeente Stockholm meldt meer bezoeken in de avond en in het 
 Alternatief in de buurt|Taal|Automatisch|Kleurmodus|Thema|Systeem|Licht|Donker|Oostzee|Leisteen|Zand
 App installeren|Open Deel in Safari en kies Zet op beginscherm en Open als webapp.|Open het menu in Chrome en kies App installeren of Toevoegen aan startscherm.|Kaart niet beschikbaar. Gebruik de lijst of open de route.|Badgedeelte|Alle|Kaart met zwembaden|Bron van de gemeente Stockholm|Toegangsgegevens|{count} baden|Zwembad niet gevonden.
 Route niet beschikbaar|Datum|Zwemmen|Kopieer de link uit de adresbalk.|De informatie kan verouderd zijn.|Laatst gecontroleerd {date}|Gepland, wijzigingen mogelijk|Toegang vandaag|Gemeente Stockholm|Laatste toegang|Seizoensbad`,
-  nb: `Finn et sted å svømme|Svømmehaller og basseng i Stockholm|Søk etter navn, adresse eller område|Åpent nå|Filtre|Liste|Kart|{count} treff|{count} treff|Sorter etter|Navn (A–Å)|Nærmest|Stenger snart
+  nb: `Finn et sted å svømme|Svømmehaller og basseng i Stockholm|Søk etter navn, adresse eller område|Åpent nå|Filtre|Liste|Kart|{count} treff|{count} treff|Sorter etter|Navn (A–Å)|Nærmest
 Åpent til {time}|Åpner {day} kl. {time}|Åpner kl. {time}|Stengt|Åpningstider ikke bekreftet|I dag|Veibeskrivelse|Innstillinger|Fjern filtre|Lukk|Fjern {filter}
 Innendørs|Utendørs|Bassengtype|Alle|Bassenglengde|Vanntemperatur|Begrenset adgang|Badstue|Boblebad|Treningsrom|Gruppetrening|Tilgjengelig
 Ikke tilgjengelig|Ikke publisert|Antall ikke publisert|Fasiliteter|Ingen basseng passer til filtrene.|Frakoblet. Åpentstatus er ubekreftet.|Katalog kontrollert {date}|Katalogen kunne ikke lastes.|Prøv igjen|Laster svømmehaller…|Posisjonen er utilgjengelig. Du kan søke på område.
@@ -128,7 +128,7 @@ Vanligvis travlere|Stockholm kommune melder om flere besøk om kvelden og i helg
 Alternativ i nærheten|Språk|Automatisk|Fargemodus|Tema|System|Lys|Mørk|Østersjøen|Skifer|Sand
 Installer app|Åpne Del i Safari, velg Legg til på Hjem-skjerm og Åpne som nettapp.|Åpne menyen i Chrome og velg Installer app eller Legg til på startskjermen.|Kartet er utilgjengelig. Se listen eller åpne veibeskrivelsen.|Bassengområde|Alle|Kart over svømmehaller|Kilde fra Stockholm kommune|Adgangsdetaljer|{count} basseng|Fant ikke svømmehallen.
 Veibeskrivelse utilgjengelig|Dato|Svømming|Kopier lenken fra adresselinjen.|Opplysningene kan være utdaterte.|Sist kontrollert {date}|Planlagt, med forbehold om endringer|Adgang i dag|Stockholm kommune|Siste innslipp|Sesongbasseng`,
-  pl: `Znajdź miejsce do pływania|Pływalnie w Sztokholmie|Szukaj według nazwy, adresu lub dzielnicy|Otwarte teraz|Filtry|Lista|Mapa|Wyniki: {count}|Wyniki: {count}|Sortuj według|Nazwa (A–Z)|Najbliższe|Wkrótce zamknięte
+  pl: `Znajdź miejsce do pływania|Pływalnie w Sztokholmie|Szukaj według nazwy, adresu lub dzielnicy|Otwarte teraz|Filtry|Lista|Mapa|Wyniki: {count}|Wyniki: {count}|Sortuj według|Nazwa (A–Z)|Najbliższe
 Otwarte do {time}|Otwarcie {day} o {time}|Otwarcie o {time}|Zamknięte|Godziny niepotwierdzone|Dzisiaj|Trasa|Ustawienia|Wyczyść filtry|Zamknij|Usuń {filter}
 Kryty|Odkryty|Rodzaj basenu|Dowolny|Długość basenu|Temperatura wody|Ograniczony dostęp|Sauna|Jacuzzi|Siłownia|Zajęcia|Dostępne
 Niedostępne|Brak publikacji|Liczba nieopublikowana|Udogodnienia|Żadna pływalnia nie pasuje do filtrów.|Offline. Aktualne otwarcie jest niepotwierdzone.|Katalog sprawdzony {date}|Nie udało się wczytać katalogu.|Spróbuj ponownie|Wczytywanie pływalni…|Lokalizacja niedostępna. Możesz szukać według dzielnicy.
@@ -137,7 +137,7 @@ Zwykle większy ruch|Miasto Sztokholm odnotowuje więcej wizyt wieczorami i w we
 Alternatywa w pobliżu|Język|Automatycznie|Tryb kolorów|Motyw|Systemowy|Jasny|Ciemny|Bałtyk|Łupek|Piasek
 Zainstaluj aplikację|W Safari wybierz Udostępnij, Dodaj do ekranu początkowego i Otwórz jako aplikację internetową.|W Chrome otwórz menu i wybierz Zainstaluj aplikację lub Dodaj do ekranu głównego.|Mapa niedostępna. Możesz użyć listy lub otworzyć trasę.|Strefa basenowa|Wszystkie|Mapa pływalni|Źródło miasta Sztokholm|Zasady dostępu|Baseny: {count}|Nie znaleziono pływalni.
 Brak trasy|Data|Pływanie|Skopiuj link z paska adresu.|Informacje mogą być nieaktualne.|Ostatnie sprawdzenie {date}|Według grafiku, możliwe zmiany|Wstęp dzisiaj|Miasto Sztokholm|Ostatnie wejście|Basen sezonowy`,
-  fi: `Löydä uimapaikka|Tukholman uimahallit ja altaat|Hae nimellä, osoitteella tai alueella|Auki nyt|Suodattimet|Luettelo|Kartta|{count} tulosta|{count} tulos|Lajittele|Nimi (A–Ö)|Lähin|Sulkeutuu pian
+  fi: `Löydä uimapaikka|Tukholman uimahallit ja altaat|Hae nimellä, osoitteella tai alueella|Auki nyt|Suodattimet|Luettelo|Kartta|{count} tulosta|{count} tulos|Lajittele|Nimi (A–Ö)|Lähin
 Auki klo {time} asti|Avautuu {day} klo {time}|Avautuu klo {time}|Suljettu|Aukioloaikaa ei ole vahvistettu|Tänään|Reittiohjeet|Asetukset|Tyhjennä suodattimet|Sulje|Poista {filter}
 Sisällä|Ulkona|Allastyyppi|Kaikki|Altaan pituus|Veden lämpötila|Rajoitettu pääsy|Sauna|Poreallas|Kuntosali|Ryhmätunnit|Saatavilla
 Ei saatavilla|Ei julkaistu|Määrää ei julkaistu|Palvelut|Yksikään uimala ei vastaa suodattimia.|Ei verkkoyhteyttä. Nykyistä aukioloa ei ole vahvistettu.|Luettelo tarkistettu {date}|Luetteloa ei voitu ladata.|Yritä uudelleen|Ladataan uimapaikkoja…|Sijainti ei ole käytettävissä. Voit hakea alueen mukaan.
@@ -146,7 +146,7 @@ Yleensä vilkkaampaa|Tukholman kaupunki ilmoittaa kävijöitä olevan enemmän i
 Vaihtoehto lähellä|Kieli|Automaattinen|Väritila|Teema|Järjestelmä|Vaalea|Tumma|Itämeri|Liuskekivi|Hiekka
 Asenna sovellus|Avaa Safarissa Jaa, valitse Lisää Koti-valikkoon ja avaa verkkosovelluksena.|Avaa Chromen valikko ja valitse Asenna sovellus tai Lisää aloitusnäyttöön.|Kartta ei ole käytettävissä. Voit avata luettelon tai reittiohjeet.|Allasalue|Kaikki|Uimapaikkojen kartta|Tukholman kaupungin lähde|Pääsyehdot|{count} allasta|Uimapaikkaa ei löytynyt.
 Reittiohje ei ole käytettävissä|Päivämäärä|Uinti|Kopioi linkki osoiteriviltä.|Tiedot voivat olla vanhentuneita.|Tarkistettu viimeksi {date}|Aikataulun mukaan. Muutokset mahdollisia.|Sisäänpääsy tänään|Tukholman kaupunki|Viimeinen sisäänpääsy|Kausiallas`,
-  "pt-BR": `Encontre um lugar para nadar|Piscinas em Estocolmo|Busque por nome, endereço ou bairro|Aberto agora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar por|Nome (A–Z)|Mais perto|Fecha em breve
+  "pt-BR": `Encontre um lugar para nadar|Piscinas em Estocolmo|Busque por nome, endereço ou bairro|Aberto agora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar por|Nome (A–Z)|Mais perto
 Aberto até {time}|Abre {day} às {time}|Abre às {time}|Fechado|Horário não confirmado|Hoje|Como chegar|Configurações|Limpar filtros|Fechar|Remover {filter}
 Coberta|Ao ar livre|Tipo de piscina|Qualquer|Comprimento da piscina|Temperatura da água|Acesso restrito|Sauna|Hidromassagem|Academia|Aulas|Disponível
 Indisponível|Não publicado|Quantidade não publicada|Instalações|Nenhuma piscina corresponde aos filtros.|Offline. O funcionamento atual não está confirmado.|Catálogo verificado {date}|Não foi possível carregar o catálogo.|Tentar novamente|Carregando piscinas…|Localização indisponível. Você pode buscar por bairro.
@@ -155,7 +155,7 @@ Geralmente mais movimentado|A Prefeitura de Estocolmo registra mais visitas à n
 Alternativa próxima|Idioma|Automático|Modo de cor|Tema|Sistema|Claro|Escuro|Báltico|Ardósia|Areia
 Instalar aplicativo|No Safari, abra Compartilhar, escolha Adicionar à Tela de Início e Abrir como App da Web.|No Chrome, abra o menu e escolha Instalar aplicativo ou Adicionar à tela inicial.|Mapa indisponível. Você pode usar a lista ou abrir a rota.|Área de piscinas|Todas|Mapa das piscinas|Fonte da Prefeitura de Estocolmo|Condições de acesso|{count} piscinas|Piscina não encontrada.
 Rota indisponível|Data|Natação|Copie o link da barra de endereços.|Os dados podem estar desatualizados.|Última verificação {date}|Conforme o horário, sujeito a alterações|Entrada hoje|Prefeitura de Estocolmo|Última entrada|Piscina sazonal`,
-  "pt-PT": `Encontre um local para nadar|Piscinas em Estocolmo|Pesquise por nome, morada ou bairro|Aberto agora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar por|Nome (A–Z)|Mais perto|Fecha em breve
+  "pt-PT": `Encontre um local para nadar|Piscinas em Estocolmo|Pesquise por nome, morada ou bairro|Aberto agora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar por|Nome (A–Z)|Mais perto
 Aberto até às {time}|Abre {day} às {time}|Abre às {time}|Fechado|Horário por confirmar|Hoje|Como chegar|Definições|Limpar filtros|Fechar|Remover {filter}
 Interior|Exterior|Tipo de piscina|Qualquer|Comprimento da piscina|Temperatura da água|Acesso restrito|Sauna|Jacúzi|Ginásio|Aulas|Disponível
 Indisponível|Não publicado|Quantidade não publicada|Instalações|Nenhuma piscina corresponde aos filtros.|Sem ligação. A abertura atual está por confirmar.|Catálogo verificado {date}|Não foi possível carregar o catálogo.|Tentar novamente|A carregar piscinas…|Localização indisponível. Pode pesquisar por bairro.
@@ -164,7 +164,7 @@ Normalmente mais movimentado|O município de Estocolmo indica mais visitas à no
 Alternativa próxima|Idioma|Automático|Modo de cor|Tema|Sistema|Claro|Escuro|Báltico|Ardósia|Areia
 Instalar aplicação|No Safari, abra Partilhar, escolha Adicionar ao ecrã principal e Abrir como aplicação web.|No Chrome, abra o menu e escolha Instalar aplicação ou Adicionar ao ecrã principal.|Mapa indisponível. Pode consultar a lista ou abrir o percurso.|Área de piscinas|Todas|Mapa de piscinas|Fonte do município de Estocolmo|Condições de acesso|{count} piscinas|Piscina não encontrada.
 Percurso indisponível|Data|Natação|Copie a ligação da barra de endereços.|As informações podem estar desatualizadas.|Última verificação {date}|De acordo com o horário, sujeito a alterações|Entrada hoje|Município de Estocolmo|Última entrada|Piscina sazonal`,
-  "zh-TW": `尋找游泳場所|斯德哥爾摩的游泳池|依名稱、地址或地區搜尋|目前開放|篩選|清單|地圖|{count} 筆結果|{count} 筆結果|排序方式|名稱順序|距離最近|即將關閉
+  "zh-TW": `尋找游泳場所|斯德哥爾摩的游泳池|依名稱、地址或地區搜尋|目前開放|篩選|清單|地圖|{count} 筆結果|{count} 筆結果|排序方式|名稱順序|距離最近
 開放至 {time}|{day} {time} 開放|{time} 開放|已關閉|開放時間未確認|今天|路線導航|設定|清除篩選|關閉|移除 {filter}
 室內|室外|泳池類型|不限|泳池長度|水溫|入場受限|桑拿|按摩浴池|健身房|課程|有提供
 未提供|未公布|數量未公布|設施|找不到符合篩選條件的泳池。|離線。目前的開放狀態未經確認。|場館資料於 {date} 查核|無法載入場館資料。|重試|正在載入泳池資料…|無法取得位置。你仍可按地區搜尋。
@@ -226,21 +226,21 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     "pt-BR": "Contato|Telefone|E-mail", "pt-PT": "Contactos|Telefone|E-mail", "zh-TW": "聯絡方式|電話|電子郵件",
   } as Record<string, string>)[locale].split("|");
   const [availability, straightDistance, planIntro] = ({
-    sv: "Öppetläge|Avstånden mäts fågelvägen.|Välj när du vill komma för att hitta bad som släpper in besökare då.",
-    da: "Åbningstilstand|Afstande måles i luftlinje.|Vælg, hvornår du vil ankomme, og find bassiner med adgang på det tidspunkt.",
-    de: "Öffnungsstatus|Die Entfernungen sind Luftlinien.|Wähle deine Ankunftszeit, um Bäder mit Einlass zu dieser Zeit zu finden.",
-    es: "Disponibilidad|Las distancias se miden en línea recta.|Elige cuándo quieres llegar para ver qué piscinas admiten bañistas a esa hora.",
-    fr: "Disponibilité|Les distances sont mesurées à vol d’oiseau.|Choisissez votre heure d’arrivée pour trouver les piscines qui accueillent le public à cette heure-là.",
-    is: "Framboð|Vegalengdir eru mældar í beinni línu.|Veldu hvenær þú vilt mæta til að finna laugar sem taka á móti gestum á þeim tíma.",
-    it: "Disponibilità|Le distanze sono misurate in linea d’aria.|Scegli quando vuoi arrivare per trovare le piscine che consentono l’ingresso a quell’ora.",
-    ja: "利用状況|距離は直線距離です。|到着日時を選ぶと、その時間に一般入場できるプールが見つかります。",
-    nl: "Beschikbaarheid|Afstanden worden hemelsbreed gemeten.|Kies wanneer je wilt aankomen om zwembaden te vinden waar je dan naar binnen kunt.",
-    nb: "Tilgjengelighet|Avstandene måles i luftlinje.|Velg når du vil komme, så finner du bassenger som slipper inn badende på det tidspunktet.",
-    pl: "Dostępność|Odległości są mierzone w linii prostej.|Wybierz godzinę przyjścia, aby znaleźć pływalnie, które wtedy wpuszczają gości.",
-    fi: "Aukiolotilanne|Etäisyydet mitataan linnuntietä.|Valitse saapumisaika, niin näet, mihin altaisiin pääsee uimaan silloin.",
-    "pt-BR": "Disponibilidade|As distâncias são medidas em linha reta.|Escolha quando quer chegar para encontrar piscinas que recebem banhistas nesse horário.",
-    "pt-PT": "Disponibilidade|As distâncias são medidas em linha reta.|Escolha a hora a que quer chegar para encontrar piscinas que permitem a entrada a essa hora.",
-    "zh-TW": "開放狀態|距離以直線計算。|選擇抵達時間，查看當時開放公眾入場的泳池。",
+    sv: "Öppna först|Avstånden mäts fågelvägen.|Välj när du vill komma för att hitta bad som släpper in besökare då.",
+    da: "Åbne først|Afstande måles i luftlinje.|Vælg, hvornår du vil ankomme, og find bassiner med adgang på det tidspunkt.",
+    de: "Geöffnete zuerst|Die Entfernungen sind Luftlinien.|Wähle deine Ankunftszeit, um Bäder mit Einlass zu dieser Zeit zu finden.",
+    es: "Abiertas primero|Las distancias se miden en línea recta.|Elige cuándo quieres llegar para ver qué piscinas admiten bañistas a esa hora.",
+    fr: "Piscines ouvertes d’abord|Les distances sont mesurées à vol d’oiseau.|Choisissez votre heure d’arrivée pour trouver les piscines qui accueillent le public à cette heure-là.",
+    is: "Opnar laugar fyrst|Vegalengdir eru mældar í beinni línu.|Veldu hvenær þú vilt mæta til að finna laugar sem taka á móti gestum á þeim tíma.",
+    it: "Prima le piscine aperte|Le distanze sono misurate in linea d’aria.|Scegli quando vuoi arrivare per trovare le piscine che consentono l’ingresso a quell’ora.",
+    ja: "営業中を優先|距離は直線距離です。|到着日時を選ぶと、その時間に一般入場できるプールが見つかります。",
+    nl: "Open zwembaden eerst|Afstanden worden hemelsbreed gemeten.|Kies wanneer je wilt aankomen om zwembaden te vinden waar je dan naar binnen kunt.",
+    nb: "Åpne først|Avstandene måles i luftlinje.|Velg når du vil komme, så finner du bassenger som slipper inn badende på det tidspunktet.",
+    pl: "Otwarte najpierw|Odległości są mierzone w linii prostej.|Wybierz godzinę przyjścia, aby znaleźć pływalnie, które wtedy wpuszczają gości.",
+    fi: "Avoinna olevat ensin|Etäisyydet mitataan linnuntietä.|Valitse saapumisaika, niin näet, mihin altaisiin pääsee uimaan silloin.",
+    "pt-BR": "Abertas primeiro|As distâncias são medidas em linha reta.|Escolha quando quer chegar para encontrar piscinas que recebem banhistas nesse horário.",
+    "pt-PT": "Abertas primeiro|As distâncias são medidas em linha reta.|Escolha a hora a que quer chegar para encontrar piscinas que permitem a entrada a essa hora.",
+    "zh-TW": "開放中的泳池優先|距離以直線計算。|選擇抵達時間，查看當時開放公眾入場的泳池。",
   } as Record<string, string>)[locale].split("|");
   const opensIn = ({
     sv: "Öppnar om {duration}", da: "Åbner om {duration}", de: "Öffnet in {duration}", es: "Abre en {duration}",
@@ -263,6 +263,14 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     sv: "Kompakt lista", da: "Kompakt liste", de: "Kompakte Liste", es: "Lista compacta", fr: "Liste compacte",
     is: "Þéttur listi", it: "Elenco compatto", ja: "コンパクト表示", nl: "Compacte lijst", nb: "Kompakt liste",
     pl: "Lista kompaktowa", fi: "Tiivis lista", "pt-BR": "Lista compacta", "pt-PT": "Lista compacta", "zh-TW": "精簡清單",
+  } as Record<string, string>)[locale];
+  const driving = ({
+    sv: "Bil", da: "Bil", de: "Mit dem Auto", es: "En coche", fr: "En voiture", is: "Akandi", it: "In auto", ja: "車",
+    nl: "Met de auto", nb: "Med bil", pl: "Samochodem", fi: "Autolla", "pt-BR": "De carro", "pt-PT": "De carro", "zh-TW": "開車",
+  } as Record<string, string>)[locale];
+  const cycling = ({
+    sv: "Cykel", da: "På cykel", de: "Mit dem Fahrrad", es: "En bicicleta", fr: "À vélo", is: "Hjólandi", it: "In bicicletta", ja: "自転車",
+    nl: "Met de fiets", nb: "På sykkel", pl: "Rowerem", fi: "Pyörällä", "pt-BR": "De bicicleta", "pt-PT": "De bicicleta", "zh-TW": "騎單車",
   } as Record<string, string>)[locale];
   const [updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed] = ({
     sv: "En uppdatering är klar|Uppdatera nu|Senare|Dina inställningar finns kvar.|Sök efter uppdateringar|Söker efter uppdateringar…|Du har den senaste versionen|Anslut för att söka efter uppdateringar.|Det gick inte att söka efter uppdateringar. Försök igen.",
@@ -300,6 +308,6 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
   } as Record<string, string>)[locale].split("|");
   return [locale, { ...Object.fromEntries(plannerKeys.map((key, index) => [key, values[index]])),
     website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, openWindow, laterToday, compactList,
-    lastEntryIn, moreAmenities, travelMode, routeDefault, walking, transit,
+    lastEntryIn, moreAmenities, travelMode, routeDefault, driving, walking, transit, cycling,
     updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

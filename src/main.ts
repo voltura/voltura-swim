@@ -7,12 +7,13 @@ import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
 import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
+import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { watchForAppUpdates } from "./updates";
-import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
+import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, localizedSource, statusText, type DetailTab, type Photo } from "./views";
 
-type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean };
+type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits };
 type InstallEvent = Event & { prompt(): Promise<void> };
-const fallbackSettings: Settings = { language: "auto", mode: "system", theme: "baltic", compact: false };
+const fallbackSettings: Settings = { language: "auto", mode: "system", theme: "baltic", compact: false, units: "metric" };
 const localKey = "voltura-swim-settings";
 const root = document.querySelector<HTMLElement>("#app")!;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
@@ -29,21 +30,30 @@ let loading = true, locationPending = false, locationError = false, fetchFailed 
 let point: Point | undefined;
 let map: SwimMap | undefined, mapSequence = 0;
 let installEvent: InstallEvent | undefined;
+let installedHere = false;
 let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let modal: "settings" | "photo" | "directions" | "update" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
+let checkingForAppUpdate = false;
 let activePhotoFacility: Facility | undefined;
 let selectedFacility = facilityId();
 let extraOpen = false;
+let plannerOpen = false;
 let lastDetailMarkup = "";
 let feedbackTimer = 0;
 
+window.addEventListener("pointerdown", () => { document.documentElement.dataset.input = "pointer"; }, { capture: true, passive: true });
+window.addEventListener("keydown", event => {
+  if (event.key === "Tab" || event.key.startsWith("Arrow")) delete document.documentElement.dataset.input;
+}, { capture: true });
+
 const t = (message: Message, values?: Record<string, string | number>) => translate(locale, message, values);
 const tHtml = (message: Message) => e(t(message));
-const ctx = () => ({ t, locale, now: new Date(), online: navigator.onLine });
+const ctx = () => ({ t, locale, now: new Date(), online: navigator.onLine, units: settings.units });
+const isInstalled = () => installedHere || matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
 function restoreSettings(): Settings {
   try {
@@ -53,6 +63,7 @@ function restoreSettings(): Settings {
       mode: stored.mode === "dark" || stored.mode === "light" ? stored.mode : "system",
       theme: isTheme(stored.theme) ? stored.theme : fallbackSettings.theme,
       compact: stored.compact === true,
+      units: stored.units === "imperial" ? "imperial" : "metric",
     };
   } catch { return { ...fallbackSettings }; }
 }
@@ -97,12 +108,17 @@ function shell(content: string) {
   <main id="main" class="page" tabindex="-1">${content}</main>
   <footer class="footer"><div><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a></div>
     <p id="catalogue-age">${catalogue ? e(t("updated", { date: formattedDate(catalogue.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) })) : ""}</p>
-    <button class="text-button" data-action="install">${tHtml("install")}</button></footer>
-  <div id="toast" role="status" class="toast" hidden></div>`;
+    ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
+  <div role="status" class="toast"></div>`;
 }
 
 function ordinalOptions(items: [string | number, string][], active: string | number) {
   return items.map(([value, name]) => `<option value="${e(value)}"${value === active ? " selected" : ""}>${e(name)}</option>`).join("");
+}
+
+function lengthOptions() {
+  return ordinalOptions([[0, t("any")], ...[25, 50].map(length =>
+    [length, formatLengths([length], locale, settings.units)] as [number, string])], filters.length);
 }
 
 function filtersForm() {
@@ -111,7 +127,7 @@ function filtersForm() {
       <label>${tHtml("environment")}<select name="environment">
       ${ordinalOptions([["", t("any")], ["indoor", t("indoor")], ["outdoor", t("outdoor")]], filters.environment)}
       </select></label>
-      <label>${tHtml("length")}<select name="length">${ordinalOptions([[0, t("any")], [25, "25 m"], [50, "50 m"]], filters.length)}</select></label>
+      <label>${tHtml("length")}<select name="length">${lengthOptions()}</select></label>
       <label>${tHtml("temperature")}<select name="temperature">${ordinalOptions([[0, t("any")], ...[27, 28, 29, 30, 32].map(value => [value, `≥ ${value} °C`] as [number, string])], filters.temperature)}</select></label>
       <label>${tHtml("operator")}<select name="operator">${ordinalOptions([["", t("allOperators")], ["Stockholms stad", t("citySource")], ["Medley", "Medley"]], filters.operator)}</select></label>
     </div>
@@ -120,12 +136,21 @@ function filtersForm() {
   </div>`;
 }
 
+function planDateOptions(today: string, selected: string) {
+  const dateLabel = new Intl.DateTimeFormat(locale, { timeZone:"UTC", weekday:"short", month:"short", day:"numeric" });
+  return ordinalOptions(Array.from({ length: 32 }, (_, offset) => {
+    const day = addDays(today, offset);
+    const label = dateLabel.format(new Date(day + "T12:00:00Z"));
+    return [day, offset === 0 ? t("today") + " · " + label : label];
+  }), selected);
+}
+
 function planner() {
   const { date, minute } = filters.plan ?? localClock(new Date());
   const today = localClock(new Date()).date;
-  return `<div class="extra-filters planner" id="planner"${filters.plan ? "" : " hidden"}>
+  return `<div class="extra-filters planner" id="planner"${plannerOpen ? "" : " hidden"}>
     <p class="plan-intro">${tHtml("planIntro")}</p>
-    <div class="field-selects"><label>${tHtml("date")}<input type="date" name="plan-date" min="${today}" max="${addDays(today, 31)}" value="${date}" required></label>
+    <div class="field-selects"><label>${tHtml("date")}<select name="plan-date" required>${planDateOptions(today, date)}</select></label>
     <label>${tHtml("arrival")}<input name="plan-time" type="time" value="${time(minute)}" required></label></div>
     <p class="muted">${tHtml("planNote")}</p></div>`;
 }
@@ -138,7 +163,7 @@ function catalogueView() {
     <div class="controls"><div class="quick-filters">
        <button class="button open-filter" data-action="open-filter" aria-pressed="${filters.open}">${icon("clock", 20)}${tHtml("openNow")}</button>
        <button class="button" data-action="filters" aria-expanded="${extraOpen}" aria-controls="extra-filters">${icon("sliders", 19)}${tHtml("filters")}<span class="filter-count" hidden></span>${icon("down", 14)}</button>
-       <button class="button plan-button" data-action="plan" aria-expanded="${Boolean(filters.plan)}" aria-controls="planner">${icon("calendar", 19)}${tHtml("plan")}${icon("down", 14)}</button>
+       <button class="button plan-button" data-action="plan" aria-expanded="${plannerOpen}" aria-controls="planner">${icon("calendar", 19)}${tHtml("plan")}${icon("down", 14)}</button>
     </div><div class="view-options"><div class="tabs view-switch">
       <button data-view="list" aria-pressed="${view === "list"}">${icon("list", 20)}${tHtml("list")}</button>
       <button data-view="map" aria-pressed="${view === "map"}">${icon("map", 20)}${tHtml("map")}</button>
@@ -149,7 +174,7 @@ function catalogueView() {
     <div class="result-bar"><div class="result-summary"><p id="result-count" role="status"></p>
       <button class="button nearest-sort" data-action="nearest-sort" aria-pressed="${sort === "nearest"}">${icon("nearby", 17)}${tHtml("nearest")}</button>
     </div><label>${tHtml("sort")} <select id="sort">
-    ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")], ["closing", t("closing")]], sort)}</select></label></div>
+    ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")]], sort)}</select></label></div>
     <p id="location-state" class="muted" role="status" hidden></p>
     <div id="results"></div>
   </div>`;
@@ -216,9 +241,9 @@ function syncFilters() {
   if (!input) return;
   input.value = filters.query;
   root.querySelector('[data-action="open-filter"]')?.setAttribute("aria-pressed", String(filters.open));
-  root.querySelector('[data-action="plan"]')?.setAttribute("aria-expanded", String(Boolean(filters.plan)));
+  root.querySelector('[data-action="plan"]')?.setAttribute("aria-expanded", String(plannerOpen));
   const planPanel = root.querySelector<HTMLElement>("#planner");
-  if (planPanel) planPanel.hidden = !filters.plan;
+  if (planPanel) planPanel.hidden = !plannerOpen;
   for (const select of root.querySelectorAll<HTMLSelectElement>("#extra-filters select")) {
     select.value = String(filters[select.name as "environment" | "length" | "temperature" | "operator"]);
   }
@@ -236,7 +261,7 @@ function renderChips() {
   const items = Object.entries({
     query: filters.query.trim(), open: filters.open ? t("openNow") : "",
     environment: filters.environment ? t(filters.environment) : "",
-    length: filters.length ? `${filters.length} m` : "",
+    length: filters.length ? formatLengths([filters.length], locale, settings.units) : "",
     temperature: filters.temperature ? `≥ ${filters.temperature} °C` : "",
     operator: filters.operator ? filters.operator === "Medley" ? "Medley" : t("citySource") : "",
     plan: filters.plan ? `${formattedDate(filters.plan.date, locale, { day: "numeric", month: "short" })} · ${time(filters.plan.minute)}` : "",
@@ -253,6 +278,7 @@ function renderResults() {
   if (!target) return;
   const context = ctx();
   const { now, online } = context;
+  if (filters.plan) refreshPlanDates(localClock(now).date);
   const results = findFacilities(catalogue?.facilities ?? [], filters, sort, point, now, online);
   const count = root.querySelector<HTMLElement>("#result-count")!;
   const locationState = root.querySelector<HTMLElement>("#location-state")!;
@@ -331,11 +357,13 @@ function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) 
 }
 
 function toast(key: Message) {
-  const box = root.querySelector<HTMLElement>("#toast")!;
+  const previous = root.querySelector<HTMLElement>(".toast");
+  const box = (dialog.open ? dialog : root).querySelector<HTMLElement>(".toast");
+  if (!box) return;
   clearTimeout(feedbackTimer);
+  if (previous && previous !== box) previous.textContent = "";
   box.textContent = t(key);
-  box.hidden = false;
-  feedbackTimer = window.setTimeout(() => { box.hidden = true; }, 2500);
+  feedbackTimer = window.setTimeout(() => { box.textContent = ""; }, 2500);
 }
 
 function modalContent(kind: typeof modal, title: string, content: string, closeLabel = t("close")) {
@@ -343,8 +371,9 @@ function modalContent(kind: typeof modal, title: string, content: string, closeL
   modal = kind;
   dialog.setAttribute("aria-labelledby", "dialog-title");
   dialog.innerHTML = `<div class="dialog-frame"><div class="dialog-head"><h2 id="dialog-title">${e(title)}</h2>
-    <button class="icon-button" autofocus data-action="close" aria-label="${e(closeLabel)}">${icon("close", 24)}</button></div>${content}</div>`;
+    <button class="icon-button" autofocus data-action="close" aria-label="${e(closeLabel)}">${icon("close", 24)}</button></div>${content}</div><div class="toast" role="status"></div>`;
   if (!dialog.open) dialog.showModal();
+  else if (kind === "update") dialog.querySelector<HTMLElement>('[data-action="update-now"]')?.focus();
 }
 
 function showWaitingUpdate(fromSettings = false) {
@@ -355,34 +384,43 @@ function showWaitingUpdate(fromSettings = false) {
 }
 
 async function checkUpdates() {
-  const message = dialog.querySelector<HTMLElement>("#update-check-state");
-  if (!message) return;
-  message.textContent = t("updateChecking");
+  if (checkingForAppUpdate) return;
+  checkingForAppUpdate = true;
+  toast("updateChecking");
   try {
     const result = await checkForAppUpdate?.();
     if (modal === "settings" && result === "ready") {
       deferredUpdate = undefined;
       showWaitingUpdate(true);
-    } else message.textContent = t(result === "current" ? "updateCurrent" : result === "offline" ? "updateOffline" : "updateChecking");
-  } catch { message.textContent = t("updateFailed"); }
+    } else if (result !== "ready") toast(result === "current" ? "updateCurrent" : result === "offline" ? "updateOffline" : "updateChecking");
+  } catch { toast("updateFailed"); }
+  finally { checkingForAppUpdate = false; }
 }
 
 function showSettings(showInstall = false) {
   const modes = (["system", "light", "dark"] as const).map(key => [key, t(key)] as [string, string]);
   const themes = themeIds.map(key => [key, t(key)] as [string, string]);
-  const installation = `<details${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml("ios")}</p><p>${tHtml("android")}</p>
-    ${installEvent ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
+  const units: [DistanceUnits, string][] = [["metric", t("metres")], ["imperial", t("feet")]];
+  const flagStart = (language: keyof typeof languages) => `<img class="language-flag" src="${base}flags/${languageFlags[language]}.svg" width="24" height="18" alt="">`;
+  const flags = `<option value="auto"${settings.language === "auto" ? " selected" : ""}>${icon("globe", 18)}<span>${tHtml("automatic")}</span></option>`
+    + Object.entries(languages).map(([key, name]) => `<option lang="${e(key)}" value="${e(key)}"${key === settings.language ? " selected" : ""}>${flagStart(key as keyof typeof languages)}<span>${e(name)}</span></option>`).join("");
+  const installation = `<details${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml(installGuidance(navigator, isInstalled()))}</p>
+    ${installEvent && !isInstalled() ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
   modalContent("settings", t("settings"), `<div class="settings-fields">
-    <label>${tHtml("language")}<select name="preference-language">${ordinalOptions([["auto", t("automatic")], ...Object.entries(languages)], settings.language)}</select></label>
-    <label>${tHtml("appearance")}<select name="preference-mode">${ordinalOptions(modes, settings.mode)}</select></label>
-    <label>${tHtml("theme")}<select name="preference-theme">${ordinalOptions(themes, settings.theme)}</select></label>
-    ${installation}${checkForAppUpdate ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button><p class="muted" id="update-check-state" role="status"></p>` : ""}</div>`);
+    <div class="preference-group">
+      <label><span>${tHtml("appearance")}</span><select name="preference-mode">${ordinalOptions(modes, settings.mode)}</select></label>
+      <label><span>${tHtml("theme")}</span><select name="preference-theme">${ordinalOptions(themes, settings.theme)}</select></label>
+      <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${flags}</select></label>
+      <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
+    </div>${installation}${checkForAppUpdate ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}</div>`);
 }
 
 function showDirections(venue: Facility, area?: string) {
   const areas = area ? venue.sections.filter(section => section.id === area) : venue.sections;
-  const modes: [string, string][] = [["", t("routeDefault")], ["walking", t("walking")], ["transit", t("transit")]];
-  modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select name="travel-mode">${ordinalOptions(modes, "")}</select></label>
+  const modes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
+    ["walking", "walking", "walking"], ["cycling", "cycling", "bicycle"]] as const;
+  const options = modes.map(([value, name, glyph]) => `<option value="${value}">${icon(glyph, 18)}<span>${tHtml(name)}</span></option>`).join("");
+  modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select name="travel-mode">${options}</select></label>
     <div class="directions-options">${areas
     .filter(section => section.location || section.address).map(section => {
       const { location, address } = section;
@@ -399,10 +437,11 @@ function showPhoto(venue: Facility, index: number, focus?: string) {
   activePhoto = (index + items.length) % items.length;
   const item = items[activePhoto];
   if (!item) return;
+  const copy = localizedSource(item.caption || venue.name, locale);
   modalContent("photo", t("photos"), `<div class="lightbox">
-    <img src="${href(item.url)}" alt="${e(item.caption || venue.name)}" referrerpolicy="no-referrer">
+    <img src="${href(item.url)}" alt="${e(copy.text)}" lang="${copy.lang}" referrerpolicy="no-referrer">
     <span class="photo-error" hidden>${icon("photo")}${tHtml("photoError")}</span>
-    ${item.caption ? `<p lang="sv">${e(item.caption)}</p>` : ""}
+    ${item.caption ? `<p lang="${copy.lang}">${e(copy.text)}</p>` : ""}
     <div class="photo-links"><a href="${href(item.source)}" target="_blank" rel="noopener">${tHtml("photoBy")} · ${e(item.publisher ?? t("citySource"))}</a>
     <a href="${href(item.url)}" target="_blank" rel="noopener">${tHtml("original")}</a></div>
     ${items.length > 1 ? `<div class="photo-nav"><button class="button" data-action="photo-prev">${tHtml("previous")}</button>
@@ -431,24 +470,44 @@ function openPage(url: string) {
 
 function clearFilters() {
   filters = initialFilters();
+  plannerOpen = false;
   syncFilters();
   renderResults();
   root.querySelector<HTMLElement>('[data-action="filters"]')?.focus();
 }
 
-function setPlan(enabled: boolean) {
-  if (!enabled) filters.plan = undefined;
-  else {
-    filters.open = false;
-    const clock = localClock(new Date());
-    const minute = Math.ceil((clock.minute + 1) / 30) * 30;
-    filters.plan = { date: minute >= 1440 ? addDays(clock.date, 1) : clock.date, minute: minute % 1440 };
-    const panel = root.querySelector<HTMLElement>("#planner");
-    const dateField = panel?.querySelector<HTMLInputElement>('[name="plan-date"]');
-    const timeField = panel?.querySelector<HTMLInputElement>('[name="plan-time"]');
-    if (dateField) dateField.value = filters.plan.date;
-    if (timeField) timeField.value = time(filters.plan.minute);
+function clearPlan() {
+  filters.plan = undefined;
+  plannerOpen = false;
+}
+
+function refreshPlanDates(today: string) {
+  if (!filters.plan) return;
+  if (filters.plan.date < today) {
+    clearPlan();
+    syncFilters();
+    return;
   }
+  const dateSelect = root.querySelector<HTMLSelectElement>('[name="plan-date"]');
+  if (dateSelect && dateSelect.options[0]?.value !== today) dateSelect.innerHTML = planDateOptions(today, filters.plan.date);
+}
+
+function togglePlanner() {
+  const clock = localClock(new Date());
+  refreshPlanDates(clock.date);
+  plannerOpen = !plannerOpen;
+  if (!plannerOpen || filters.plan) {
+    syncFilters();
+    return;
+  }
+  filters.open = false;
+  const minute = Math.ceil((clock.minute + 1) / 30) * 30;
+  filters.plan = { date: minute >= 1440 ? addDays(clock.date, 1) : clock.date, minute: minute % 1440 };
+  const panel = root.querySelector<HTMLElement>("#planner");
+  const dateField = panel?.querySelector<HTMLSelectElement>('[name="plan-date"]');
+  const timeField = panel?.querySelector<HTMLInputElement>('[name="plan-time"]');
+  if (dateField) dateField.innerHTML = planDateOptions(clock.date, filters.plan.date);
+  if (timeField) timeField.value = time(filters.plan.minute);
   syncFilters();
   renderResults();
 }
@@ -527,7 +586,7 @@ document.addEventListener("click", event => {
   }
   if (remove) {
     if (remove === "open") filters.open = false;
-    else if (remove === "plan") filters.plan = undefined;
+    else if (remove === "plan") clearPlan();
     else if (remove === "exclude") filters.exclude = undefined;
     else if (remove === "query" || remove === "environment" || remove === "operator") filters[remove] = "";
     else if (remove === "length" || remove === "temperature") filters[remove] = 0;
@@ -552,11 +611,11 @@ document.addEventListener("click", event => {
   }
   if (action === "open-filter") {
     filters.open = !filters.open;
-    if (filters.open) filters.plan = undefined;
+    if (filters.open) clearPlan();
     syncFilters();
     renderResults();
   }
-  if (action === "plan") setPlan(!filters.plan);
+  if (action === "plan") togglePlanner();
   if (action === "density" && view === "list") toggleListDensity();
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") clearFilters();
@@ -565,7 +624,7 @@ document.addEventListener("click", event => {
   if (action === "check-update") void checkUpdates();
   if (action === "update-now") waitingUpdate?.postMessage({ type: "SKIP_WAITING" });
   if (action === "native-install" && installEvent) {
-    void installEvent.prompt();
+    void installEvent.prompt().catch(() => toast("installFailed"));
     installEvent = undefined;
     dialog.close();
   }
@@ -583,7 +642,7 @@ document.addEventListener("click", event => {
 });
 
 function updatePlanInputs(restoreInvalid: boolean) {
-  const date = root.querySelector<HTMLInputElement>('[name="plan-date"]');
+  const date = root.querySelector<HTMLSelectElement>('[name="plan-date"]');
   const clock = root.querySelector<HTMLInputElement>('[name="plan-time"]');
   if (date?.checkValidity() && clock?.checkValidity() && /^\d{2}:\d{2}$/u.test(clock.value)) {
     const [hour, minute] = clock.value.split(":").map(Number);
@@ -601,7 +660,7 @@ function updatePlanInputs(restoreInvalid: boolean) {
 document.addEventListener("input", event => {
   const input = event.target as HTMLInputElement;
   if (input.id === "query") { filters.query = input.value; renderResults(); }
-  if (input.name === "plan-date" || input.name === "plan-time") updatePlanInputs(false);
+  if (input.name === "plan-time") updatePlanInputs(false);
 });
 
 document.addEventListener("change", event => {
@@ -612,7 +671,8 @@ document.addEventListener("change", event => {
     for (const link of dialog.querySelectorAll<HTMLAnchorElement>("[data-provider]")) {
       const url = new URL(link.href);
       const parameter = link.dataset.provider === "apple" ? "mode" : "travelmode";
-      if (control.value) url.searchParams.set(parameter, control.value);
+      const mode = control.value === "cycling" && parameter === "travelmode" ? "bicycling" : control.value;
+      if (mode) url.searchParams.set(parameter, mode);
       else url.searchParams.delete(parameter);
       link.href = url.href;
     }
@@ -629,19 +689,27 @@ document.addEventListener("change", event => {
     if (control.name === "preference-language") settings.language = control.value as LanguagePreference;
     if (control.name === "preference-mode") settings.mode = control.value as Settings["mode"];
     if (control.name === "preference-theme" && isTheme(control.value)) settings.theme = control.value;
+    if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
     saveSettings();
     if (control.name === "preference-language") {
       render();
       restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
       showSettings();
       dialog.querySelector<HTMLElement>(`[name="${control.name}"]`)?.focus();
+    } else if (control.name === "preference-units") {
+      if (selectedFacility) updateDetail();
+      else {
+        const lengths = root.querySelector<HTMLSelectElement>('select[name="length"]');
+        if (lengths) lengths.innerHTML = lengthOptions();
+        renderResults();
+      }
     }
   } else if (control.dataset.schedule) {
     const [sectionId, index] = control.dataset.schedule.split(":");
     const venue = catalogue?.facilities.find(item => item.id === selectedFacility);
     const data = venue?.sections.find(section => section.id === sectionId)?.schedules[Number(index)];
     const output = root.querySelector<HTMLElement>(`[data-windows="${control.dataset.schedule}"]`);
-    if (data?.windows && output) output.innerHTML = laneRows(control.value, data.windows, t);
+    if (data?.windows && output) output.innerHTML = laneRows(control.value, data.windows, ctx());
   }
 });
 
@@ -679,6 +747,7 @@ window.addEventListener("popstate", () => {
 window.addEventListener("online", () => { render(); void loadCatalogue(false); });
 window.addEventListener("offline", () => render());
 window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installEvent = event as InstallEvent; });
+window.addEventListener("appinstalled", () => { installedHere = true; installEvent = undefined; root.querySelector('[data-action="install"]')?.remove(); });
 dark.addEventListener("change", applySettings);
 
 async function loadCatalogue(showBusy = true) {
@@ -720,5 +789,5 @@ window.setInterval(() => { if (document.visibilityState === "visible") void load
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") void loadCatalogue(false); });
 const checkForAppUpdate = watchForAppUpdates(base + "sw.js", worker => {
   waitingUpdate = worker;
-  showWaitingUpdate(dialog.querySelector("#update-check-state")?.textContent === t("updateChecking"));
+  showWaitingUpdate(checkingForAppUpdate);
 });

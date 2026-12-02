@@ -8,7 +8,7 @@ export type Filters = {
   exclude?: string;
 };
 export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", length: 0, temperature: 0, amenities: new Set(), operator: "" });
-export type Sort = "availability" | "name" | "nearest" | "closing";
+export type Sort = "availability" | "name" | "nearest";
 
 const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const radians = (value: number) => value * Math.PI / 180;
@@ -77,7 +77,6 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   const rank = { open: 0, opens: 1, closed: 2, unconfirmed: 3 };
   return result.sort((a, b) => {
     if (sort === "nearest") return (a.km - b.km) || compareName(a.facility, b.facility);
-    if (sort === "closing") return ((a.status.end ?? Infinity) - (b.status.end ?? Infinity)) || compareName(a.facility, b.facility);
     if (sort === "availability") {
       const byStatus = rank[a.status.kind] - rank[b.status.kind];
       if (byStatus) return byStatus;

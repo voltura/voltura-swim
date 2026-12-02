@@ -33,10 +33,11 @@ const variants = themeIds.flatMap(theme => colorModes.map(mode => `${theme}-${mo
 const branding = ["icon.svg", "manifest.webmanifest", ...installIcons,
   ...variants.flatMap(variant => [`icons/${variant}/icon.svg`, `manifest-${variant}.webmanifest`])];
 const optionalIcons = variants.flatMap(variant => installIcons.map(file => `icons/${variant}/${file}`));
+const flags = (await readdir(new URL("flags/", dist))).filter(path => path.endsWith(".svg")).sort().map(path => `flags/${path}`);
 const source = createHash("sha256").update(assets.join("\n") + worker + base + root);
-for (const path of [...branding, ...optionalIcons]) source.update(await readFile(new URL(path, dist)));
+for (const path of [...branding, ...optionalIcons, ...flags]) source.update(await readFile(new URL(path, dist)));
 const revision = source.digest("hex").slice(0, 12);
-const initialAssets = ["", ...branding, "data/catalog.v1.json", ...assets].map(path => base + path);
+const initialAssets = ["", ...branding, ...flags, "data/catalog.v1.json", ...assets].map(path => base + path);
 await writeFile(new URL("sw.js", dist), worker
   .replace("__REVISION__", revision)
   .replace("__ASSETS__", JSON.stringify(initialAssets))

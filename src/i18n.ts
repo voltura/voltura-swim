@@ -1,4 +1,5 @@
 import { placesThemeNames } from "./appearance";
+import { preferenceTranslations } from "./preference-translations";
 import { placesThemeTranslations, plannerTranslations, translations } from "./translations";
 
 export const english = {
@@ -6,15 +7,15 @@ export const english = {
   search: "Search by name, address or district", openNow: "Open now", filters: "Filters",
   list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
   compactList: "Compact list",
-  sort: "Sort by", name: "Name (A–Z)", nearest: "Nearest", closing: "Closing soon",
-  availability: "Availability", straightDistance: "Distances are measured in a straight line.",
+  sort: "Sort by", name: "Name (A–Z)", nearest: "Nearest",
+  availability: "Open first", straightDistance: "Distances are measured in a straight line.",
   openUntil: "Open until {time}", opensAt: "Opens {day} at {time}", opensToday: "Opens at {time}",
   openWindow: "Open · {hours}",
   laterToday: "Later today",
   opensIn: "Opens in {duration}",
   lastEntryIn: "Last entry in {duration}", moreAmenities: "+{count} more",
   closed: "Closed", unconfirmed: "Hours unconfirmed", today: "Today", directions: "Directions",
-  travelMode: "Travel mode", routeDefault: "Maps default", walking: "Walking", transit: "Public transport",
+  travelMode: "Travel mode", routeDefault: "Maps default", driving: "Driving", walking: "Walking", transit: "Public transport", cycling: "Cycling",
   settings: "Settings", clear: "Clear filters", close: "Close", remove: "Remove {filter}",
   indoor: "Indoor", outdoor: "Outdoor", environment: "Pool setting", any: "Any",
   length: "Pool length", temperature: "Water temperature", limited: "Restricted access",
@@ -35,10 +36,21 @@ export const english = {
   language: "Language", automatic: "Automatic", appearance: "Color mode", theme: "Theme",
   system: "System", light: "Light", dark: "Dark", baltic: "Baltic", slate: "Slate", sand: "Sand",
   ...placesThemeNames,
-  install: "Install app", ios: "In Safari, open Share, then Add to Home Screen and choose Open as Web App.",
+  install: "Install app",
+  ios: "In Safari, tap Share. If Share is hidden, open the menu beside the address bar first. Choose Add to Home Screen, keep Open as Web App enabled if shown, then tap Add.",
+  installIOSChrome: "In Chrome on iPhone or iPad, tap Share to the right of the address bar. Choose Add to Home Screen, then tap Add.",
+  installIOSOther: "Open this page in Safari. Tap Share, choose Add to Home Screen, keep Open as Web App enabled if shown, then tap Add.",
+  installDesktop: "In Chrome on your computer, open More (⋮) → Cast, save, and share → Install page as app…, then confirm installation.",
+  installEdge: "In Microsoft Edge on your computer, open Settings and more (…) → More tools → Apps → Install this site as an app, then confirm installation.",
+  installMac: "In Safari on macOS Sonoma 14 or later, choose File → Add to Dock, then click Add.",
+  installAndroidOther: "Open this page in Chrome on Android. Tap More (⋮) → Install and create shortcut → Install and follow the on-screen instructions.",
+  installOther: "Open this page in desktop Chrome. Choose More (⋮) → Cast, save, and share → Install page as app…, then confirm installation.",
+  installInstalled: "You’re already using the installed app.",
+  installFailed: "The install prompt could not open. Try your browser’s installation menu.",
   updateReady: "An update is ready", updateNow: "Update now", updateLater: "Later", updateHint: "Your preferences will stay saved.",
   checkUpdates: "Check for updates", updateChecking: "Checking for updates…", updateCurrent: "You’re up to date", updateOffline: "Connect to check for updates.", updateFailed: "Could not check for updates. Try again.",
-  android: "In Chrome, open the menu and choose Install app or Add to Home screen.",
+  android: "In Chrome on Android, tap More (⋮) beside the address bar → Install and create shortcut → Install. Follow the on-screen instructions.",
+  distanceUnits: "Distance units", metres: "Metres (m)", feet: "Feet (ft)",
   mapUnavailable: "Map tiles are unavailable. You can still browse the list or open directions.",
   section: "Pool area", all: "All", mapLabel: "Map of swimming pools", sourceNotice: "Stockholm City source",
   restrictions: "Access details", poolCount: "{count} pools", unknownFacility: "Swimming pool not found.",
@@ -80,7 +92,7 @@ export function resolveLanguage(preference: string, browser: readonly string[]):
 }
 
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}) {
-  const text = locale === "en" ? english[message] : placesThemeTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
+  const text = locale === "en" ? english[message] : placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
   return text.replace(/\{(\w+)\}/gu, (token, key: string) => {
     const value = values[key];
     return typeof value === "number" ? new Intl.NumberFormat(locale).format(value) : value ?? token;

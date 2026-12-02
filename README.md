@@ -9,7 +9,7 @@ Voltura Swim makes it easier to find a pool in Greater Stockholm and decide when
 - Check today’s public entry hours or choose **Open now**. Filter by indoor or outdoor pools, 25 m and 50 m pools, water temperature, sauna, hot tubs, gym and classes.
 - Use **Compact list** to scan availability, distance and pool lengths with less scrolling. The app remembers your choice. Both list styles flag disruptions that apply today.
 - Use **Plan a swim** to find public entry at a future date and time in Stockholm. Combine it with a pool length or amenity and look for published lane counts where a schedule supports them.
-- The list opens with pools admitting swimmers now, followed by those opening soonest. Switch to the map or sort by name, distance or closing time. Choose Nearest to show straight-line distance on the cards, then switch to any sort. The distance is calculated on the device. The Directions menu can open a walking or public transport route to the entrance in Apple Maps or Google Maps.
+- **Open first** puts pools admitting swimmers now first, followed by the next confirmed openings. You can also sort by name or choose **Nearest** to calculate straight-line distances on your device. Settings switches distance and pool-length labels between metres and feet. The Directions menu supports driving, walking, cycling and public transport in Apple Maps and Google Maps.
 - Open a facility for weekly and holiday hours, pool details, disruption notices, class booking, official timetables and published photos. The official website, phone, email and Facebook links are available where the operator publishes them. At Eriksdalsbadet, the app also reads its published 25 m and 50 m lane timetables.
 - Install from Safari’s **Add to Home Screen** or Chrome’s **Install app** menu. The installed app can show the last catalogue offline. Settings offer 16 interface languages, independent System, Light and Dark modes, and 13 themes including all ten from Voltura Places. The browser icon and install assets follow the selected appearance.
 - When a new app version is ready, choose **Update now** or **Later**. You can also check for updates in Settings. Catalogue refreshes arrive independently.
@@ -36,4 +36,4 @@ Facility cards use photos from the operator’s own venue pages. A pool symbol r
 
 ## License
 
-The app code is [MIT licensed](LICENSE). Official source content, facility photos and map data retain their respective attribution and terms.
+The app code is [MIT licensed](LICENSE). Official source content, facility photos and map data retain their respective attribution and terms. Language flags include artwork from [flag-icons](https://github.com/lipis/flag-icons), distributed under its [MIT license](public/flags/LICENSE.txt).
