@@ -24870,5 +24870,260 @@
         ]
       }
     ]
+  },
+  {
+    "id": "boxholms-simhall",
+    "name": "Boxholms simhall",
+    "municipalityCode": "0560",
+    "operator": "Boxholms simhall",
+    "format": "boxholmSwim",
+    "url": "https://www.boxholmshus.se/boxholm-simhall",
+    "hoursUrl": "https://www.boxholmshus.se/boxholm-simhall/oppettider-priser/oppet",
+    "exceptionsUrl": "https://www.boxholmshus.se/boxholm-simhall/nyheter/2026-11-17-oppettider-jul-2026-nyar-2027",
+    "directory": "https://www.boxholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-anlaggningar",
+    "address": "Skolgatan 2",
+    "district": "Boxholm",
+    "location": [
+      58.201202,
+      15.052233
+    ],
+    "contact": {
+      "phone": "010-16 11 820",
+      "email": "simhall@boxholmshus.se"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Lek och familjebad",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Lilla bassängen",
+        "kind": "swim",
+        "poolKind": "teaching"
+      },
+      {
+        "label": "Gym med tagg",
+        "kind": "gym"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Lilla bassängen",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Anmäl dig i receptionen före bad. Ta med eget hänglås."
+      ],
+      "links": [
+        {
+          "title": "Öppettider jul och nyår",
+          "url": "https://www.boxholmshus.se/boxholm-simhall/nyheter/2026-11-17-oppettider-jul-2026-nyar-2027"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vadstena-simhall",
+    "name": "Vadstena simhall",
+    "municipalityCode": "0584",
+    "operator": "Vadstena kommun",
+    "format": "vadstenaSwim",
+    "url": "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/",
+    "directory": "https://www.vadstena.se/kultur-fritid/sportanlaggningar/",
+    "address": "Borgmästaregatan",
+    "district": "Vadstena",
+    "location": [
+      58.445351,
+      14.904033
+    ],
+    "contact": {
+      "phone": "010-234 71 10"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Lek och familjebad",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Lilla bassängen",
+        "kind": "swim",
+        "poolKind": "teaching"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 25,
+        "lanes": 6,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Kassan stänger 15 minuter före avslutad badtid. Två banor är reserverade för motionssim."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/",
+        "images": [
+          {
+            "url": "https://www.vadstena.se/wp-content/uploads/2022/09/simhallen_1-1440x960.webp",
+            "preview": "https://www.vadstena.se/wp-content/uploads/2022/09/simhallen_1-425x283.webp",
+            "caption": "Entrén till Vadstena simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gusums-simhall",
+    "name": "Gusums simhall",
+    "municipalityCode": "0563",
+    "operator": "Valdemarsviks kommun",
+    "format": "gusumSwim",
+    "url": "https://www.valdemarsvik.se/kommun/kultur-fritid/sport-idrottsanlaggningar/simhall/",
+    "directory": "https://www.valdemarsvik.se/kommun/kultur-fritid/sport-idrottsanlaggningar/simhall/",
+    "address": "Egnahemsvägen 46",
+    "district": "Gusum",
+    "location": [
+      58.269269,
+      16.494652
+    ],
+    "contact": {
+      "phone": "0123-194 44"
+    },
+    "groups": [
+      {
+        "label": "Entré",
+        "kind": "entry"
+      },
+      {
+        "label": "Simhall",
+        "kind": "swim"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng"
+      }
+    ],
+    "amenities": [],
+    "visit": {
+      "notes": [
+        "Olika pass är avsedda för familjer, kvinnor, män och pensionärer. Lördagar öppna oktober–april."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.valdemarsvik.se/kommun/kultur-fritid/sport-idrottsanlaggningar/simhall/",
+        "images": [
+          {
+            "url": "https://www.valdemarsvik.se/wp-content/uploads/2021/06/poolen.jpg",
+            "caption": "Bassängen i Gusums simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soderkopings-friluftsbad",
+    "name": "Söderköpings friluftsbad",
+    "municipalityCode": "0582",
+    "operator": "Söderköpings kommun",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "url": "https://www.soderkoping.se/friluftsbadet",
+    "directory": "https://www.soderkoping.se/turism/barnens-soderkoping/badplatser/?view=search",
+    "address": "Storängsparken 2",
+    "district": "Söderköping",
+    "location": [
+      58.473412,
+      16.328045
+    ],
+    "contact": {
+      "phone": "0121-182 77"
+    },
+    "closedPattern": "Friluftsbadet är stängt för säsongen",
+    "closureText": "Stängt för säsongen. Nästa säsong börjar i maj 2027, exakta tider är ännu inte publicerade.",
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Lekbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.soderkoping.se/friluftsbadet",
+        "images": [
+          {
+            "url": "/imagevault/publishedmedia/79ykyn2uaq72pd6mf8oa/Bild_49_-Friluftsbadet_fr-n_ovan-.jpg",
+            "caption": "Friluftsbadets utomhusbassänger från ovan"
+          }
+        ]
+      }
+    ]
   }
 ]

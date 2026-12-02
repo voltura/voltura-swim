@@ -2461,5 +2461,81 @@
       "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser/simhallsfakta",
       "https://www.vastsverige.com/herrljunga/produkter/herrljunga-sportcenter/"
     ]
+  },
+  {
+    "municipalityCode": "0560",
+    "status": "coverage verified",
+    "sources": [
+      "https://www.boxholmshus.se/boxholm-simhall",
+      "https://www.boxholmshus.se/boxholm-simhall/oppettider-priser/oppet",
+      "https://www.boxholmshus.se/boxholm-simhall/nyheter/2026-11-17-oppettider-jul-2026-nyar-2027",
+      "https://www.boxholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-anlaggningar",
+      "https://www.boxholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser"
+    ]
+  },
+  {
+    "municipalityCode": "0584",
+    "status": "coverage verified",
+    "sources": [
+      "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/",
+      "https://www.vadstena.se/kultur-fritid/sportanlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "0563",
+    "status": "coverage verified",
+    "sources": [
+      "https://www.valdemarsvik.se/kommun/kultur-fritid/sport-idrottsanlaggningar/simhall/",
+      "https://tonarsbarn.valdemarsvik.se/fritid/aktiviteter-i-gusum/",
+      "https://kaggebo.com/"
+    ],
+    "note": "Gusums simhall har offentlig entré. Kaggebos bassänger tillhör fritidshusområdets samfällighet och allmän badentré är obekräftad."
+  },
+  {
+    "municipalityCode": "0582",
+    "status": "coverage verified",
+    "sources": [
+      "https://www.soderkoping.se/friluftsbadet",
+      "https://www.soderkoping.se/turism/barnens-soderkoping/badplatser/?view=search",
+      "https://sbrunn.se/om/"
+    ],
+    "note": "Friluftsbadet är en offentlig bassänganläggning. Söderköpings Brunn erbjuder spa."
+  },
+  {
+    "municipalityCode": "0509",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.odeshog.se/upplevaochgora/nyheterupplevagora/sakraochkontrolleradebadplatserinforsommaren.5.3c6f16ed19eafe502daaa15.html",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-odeshogs-kommun.html"
+    ],
+    "note": "Kommunens badplatser ligger vid naturliga vatten. Inget publikt bassängbad kunde bekräftas."
+  },
+  {
+    "municipalityCode": "0512",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.ydre.se/destinationydre/badplatser",
+      "https://www.ydre.se/ydre-kommun/kommun-och-politik/demokrati/medborgarforslag-och-motioner"
+    ],
+    "note": "Kommunen har naturbad. Badhus eller pool i Österbymo finns som medborgarförslag."
+  },
+  {
+    "municipalityCode": "0513",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.kinda.se/upplevaochgora/friluftsliv/badplatser.4.15d59a7c151bb4254b7e7147.html",
+      "https://www.kindaturism.se/download/18.1e39366019e3979d24d37f/1779087636707/Sommar%20i%20Kinda%202026.pdf"
+    ],
+    "note": "Kommunens och turistinformationens badställen är sjöar och vattendrag."
+  },
+  {
+    "municipalityCode": "0561",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://foraldrawebben.atvidaberg.se/yngre-barn/fritid",
+      "https://sjalvservice.atvidaberg.se/forslag/show/15550",
+      "https://domarvik.se/"
+    ],
+    "note": "Kommunen bekräftar att den saknar simhall. Domarvik är en hembygdsgård."
   }
 ]
