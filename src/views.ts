@@ -78,6 +78,7 @@ const operatorLogos = new Map([
     ["Ölands Djur & Nöjespark", "olands-djurpark.svg", 234, 89],
     ["Olofströms kommun", "olofstroms-kommun.webp", 255, 60],
     ["Stiftelsen Valjeviken", "valjeviken.png", 351, 205],
+    ["Arilds Byalag", "arilds-byalag.png", 400, 204],
     ["Hälleviksbadet AB", "halleviksbadet.jpg", 300, 174],
     ["Håbo kommun", "habo-kommun.webp", 559, 218],
     ["Mölndals stad", "molndals-stad.svg", 109, 112],
