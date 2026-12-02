@@ -1,5 +1,93 @@
 [
   {
+    "id": "sundstabadet",
+    "name": "Sundstabadet",
+    "municipalityCode": "1780",
+    "operator": "Karlstads kommun",
+    "format": "sundstabadet",
+    "url": "https://karlstad.se/sundstabadet",
+    "hoursUrl": "https://karlstad.se/sundstabadet/oppettider",
+    "factsUrl": "https://karlstad.se/sundstabadet/kontakta-oss",
+    "directory": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang",
+    "address": "Drottning Kristinas väg 3",
+    "district": "Sundsta",
+    "location": [59.389684, 13.512562],
+    "pools": [
+      { "name": "Motionsbassänger", "length": 25, "kind": "lap" },
+      { "name": "Upplevelsebad", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljettpriser", "url": "https://karlstad.se/sundstabadet/priser" }]
+    },
+    "photoSources": [{
+      "url": "https://karlstad.se/sundstabadet/bada",
+      "images": [
+        { "url": "https://karlstad.imagevault.app/publishedmedia/5ul7df2fwsxnksho9wso/bad_6_Linn.webp", "caption": "Upplevelsebadet på Sundstabadet" },
+        { "url": "https://karlstad.imagevault.app/publishedmedia/r3y5ey8o4u2hv4vkdk4h/simning_15_Linn.webp", "caption": "Motionssim på Sundstabadet" }
+      ]
+    }]
+  },
+  {
+    "id": "sundstabadet-aktivitetsbassangen",
+    "facilityId": "sundstabadet",
+    "name": "Aktivitetsbassängen",
+    "municipalityCode": "1780",
+    "operator": "Karlstads kommun",
+    "format": "sundstaActivity",
+    "url": "https://karlstad.se/sundstabadet/oppettider/aktivitetsbassangen",
+    "address": "Drottning Kristinas väg 3",
+    "district": "Sundsta",
+    "location": [59.389684, 13.512562],
+    "pools": [{ "name": "Aktivitetsbassängen", "kind": "teaching", "temperature": [32, 33] }]
+  },
+  {
+    "id": "valbergs-simhall",
+    "name": "Vålbergs simhall",
+    "municipalityCode": "1780",
+    "operator": "Karlstads kommun",
+    "format": "valberg",
+    "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-Valbergssimhall",
+    "directory": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang",
+    "address": "Långgatan 23",
+    "district": "Vålberg",
+    "location": [59.389846, 13.187393],
+    "pools": [{ "name": "Motionsbassäng", "length": 25, "kind": "lap" }],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [{
+      "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang",
+      "images": [{
+        "url": "https://karlstad.imagevault.app/publishedmedia/lkybj3nkei440jn67mdt/valbergbad.webp",
+        "caption": "Vålbergs simhall"
+      }]
+    }]
+  },
+  {
+    "id": "parkbadet-kronan",
+    "name": "Parkbadet Kronan",
+    "municipalityCode": "1780",
+    "operator": "Karlstads kommun",
+    "format": "summer",
+    "environment": "outdoor",
+    "requiredText": "Parkbadet Kronan på Kronoparken",
+    "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-ParkbadetKronan",
+    "district": "Kronoparken",
+    "location": [59.402104, 13.571005],
+    "pools": [
+      { "name": "Huvudbassäng", "length": 25, "temperature": [28, 28], "kind": "lap" },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "photoSources": [{
+      "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang",
+      "images": [{
+        "url": "https://karlstad.imagevault.app/publishedmedia/ijqm20eaas3gvdvrgbra/HelaParkbadet2.webp",
+        "preview": "https://karlstad.imagevault.app/publishedmedia/u3s0ii2v101sluae7r5q/HelaParkbadet2.webp",
+        "caption": "Parkbadet Kronan"
+      }]
+    }]
+  },
+  {
     "id": "alnobadet",
     "name": "Alnöbadet",
     "municipalityCode": "2281",

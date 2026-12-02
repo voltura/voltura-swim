@@ -39,6 +39,10 @@
     "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
     "evidence": "Babysim.{0,30}Vänder sig till barn från 3 månaders ålder"
   },
+  "sundstabadet": {
+    "url": "https://karlstad.se/sundstabadet/kurser",
+    "evidence": "Babysim sker med utbildad babysiminstruktör"
+  },
   "navet-umea": {
     "url": "https://www.umeplurret.se/",
     "evidence": "Navet multibassäng.{0,55}Babysim"

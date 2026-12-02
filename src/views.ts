@@ -68,6 +68,8 @@ const operatorLogos = new Map([
     ["Gävle kommun", "gavle-kommun.svg", 110, 60],
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
     ["Himlabadet", "himlabadet.png", 265, 62],
+    ["Karlstads kommun", "karlstads-kommun.svg", 325, 64],
+    ["Sundstabadet", "sundstabadet.svg", 308, 64],
     ["Furuvik", "furuvik.png", 1281, 536],
     ["Landskrona stad", "landskrona-stad.svg", 242, 55],
     ["Landskrona Simsällskap", "landskrona-simsallskap.png", 1693, 2425],
@@ -105,9 +107,14 @@ export function operatorLogo(operator: string, decorative = false, inOption = fa
   return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${decorative ? "" : e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : inOption ? "" : e(operator);
 }
 
+const facilityBrands = new Map([
+  ["gottsundabadet", "Gottsundabadet"],
+  ["himlabadet", "Himlabadet"],
+  ["sundstabadet", "Sundstabadet"],
+]);
+
 export function facilityOperatorLogo(facility: Facility, decorative = false) {
-  const brands: Record<string, string> = { gottsundabadet: "Gottsundabadet", himlabadet: "Himlabadet" };
-  return operatorLogo(brands[facility.id] ?? facility.operator, decorative);
+  return operatorLogo(facilityBrands.get(facility.id) ?? facility.operator, decorative);
 }
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {

@@ -379,6 +379,16 @@
     ]
   },
   {
+    "municipalityCode": "1780",
+    "status": "in review",
+    "sources": [
+      "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang",
+      "https://karlstad.se/sundstabadet/oppettider",
+      "https://karlstad.se/sundstabadet/oppettider/aktivitetsbassangen",
+      "https://karlstad.se/uppleva-och-gora/friluftsliv-och-motion/badplatser/skutbergets-badplats"
+    ]
+  },
+  {
     "municipalityCode": "1880",
     "status": "in review",
     "sources": [
