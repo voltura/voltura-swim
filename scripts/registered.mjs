@@ -6052,6 +6052,37 @@ function parseMoraSwim($, venue, source, today, calendar) {
   return { hours: [swim, entry], exceptions };
 }
 
+function parseVenjanSwim($, _venue, source, today) {
+  const rows = lines($, $("p"));
+  const session = (row, label) => {
+    const time = rows.map(text => text.match(row)).find(Boolean);
+    if (!time) throw new Error("Missing Venjan swim session: " + label);
+    const start = minutes(time[1], time[2]);
+    const end = minutes(time[3], time[4]);
+    if (!(start < end)) throw new Error("Invalid Venjan swim session: " + label);
+    return [{ start, end, note: label }];
+  };
+  const women = session(/^Dambad:\s*Torsdag\p{L}*\s+(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?/iu, "Dambad");
+  const men = session(/^Herrbad:\s*Fredag\p{L}*\s+(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?/iu, "Herrbad");
+  const family = session(/^Familjebad:\s*första lördagen varje månad\s+(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?/iu, "Familjebad");
+  const year = Number(today.slice(0, 4));
+  if (today.startsWith(year + "-07-")) {
+    return { closure: { from: year + "-07-01", to: year + "-07-31", text: "Stängt under sommarlovet", url: source.url } };
+  }
+  const firstYear = today < year + "-06-01" ? year - 1 : year;
+  const validFrom = firstYear + "-09-01";
+  const validTo = firstYear + 1 + "-05-31";
+  const swim = { ...makeGroup({ label: "Simhall", kind: "swim" }, [[], [], [], women, men, [], []], source), validFrom, validTo };
+  const exceptions = [];
+  for (const month of [9, 10, 11, 12, 1, 2, 3, 4, 5]) {
+    const monthStart = (month < 9 ? firstYear + 1 : firstYear) + "-" + String(month).padStart(2, "0") + "-01";
+    const day = addDays(monthStart, (6 - new Date(monthStart).getUTCDay() + 7) % 7);
+    addOverride(exceptions, swim, day, family);
+  }
+  const holidays = publicHolidays.map(name => ({ name, kind: "closed" }));
+  return { hours: [swim], exceptions, holidays };
+}
+
 function knivstaHolidayHours(html, venue, today, hours) {
   const $ = load(html);
   const rows = $("main table").toArray().map(node => tableRows($, node))
@@ -11927,6 +11958,7 @@ const parsers = {
   weeklyTables: parseWeeklyTables,
   avestaPool: parseAvestaPool,
   moraSwim: parseMoraSwim,
+  venjanSwim: parseVenjanSwim,
   storumanHours: parseStorumanHours,
   malaHours: parseMalaHours,
   knivstaWeek: parseWeeklyTables,

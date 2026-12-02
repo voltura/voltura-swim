@@ -11508,6 +11508,40 @@
     }]
   },
   {
+    "id": "venjans-simhall",
+    "name": "Venjans simhall",
+    "operator": "Venjans AIK",
+    "municipalityCode": "2062",
+    "format": "venjanSwim",
+    "url": "https://www.svenskalag.se/venjansaik/sida/103374/simhallen",
+    "directory": "https://venjan.se/bo-leva/fritid-idrott/",
+    "address": "Limavägen 4",
+    "district": "Venjan",
+    "location": [60.9526799, 13.9084524],
+    "contact": { "email": "info@vaik.se" },
+    "amenities": ["sauna", "gym", "classes"],
+    "pools": [{ "name": "Simbassängen", "kind": "lap" }],
+    "visit": {
+      "notes": [
+        "Familjebad första lördagen i månaden. Engångsentré kan köpas på plats.",
+        "Simhallen stänger under sommarlovet. Föreningen annonserar ändrade tider och helgdagar."
+      ],
+      "links": [
+        { "title": "Venjans AIK:s aktuella information", "url": "https://www.svenskalag.se/venjansaik" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.svenskalag.se/venjansaik/sida/103374/simhallen",
+      "images": [{
+        "url": "https://images.svenskalag.se/23dbed58-39b5-4bc3-9640-83281d36b663/badande-barn.jpg?0",
+        "caption": "Bassängen i Venjans simhall"
+      }, {
+        "url": "https://images.svenskalag.se/04db886d-c1c9-4aa9-a51e-c1f25b8690e1/dsc_0567.jpg?0",
+        "caption": "Venjans simhall från utsidan"
+      }]
+    }]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",

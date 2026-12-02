@@ -203,6 +203,7 @@ const operatorLogos = new Map([
     ["Ludvika kommun", "ludvika-kommun.svg", 102.38, 33.93],
     ["Avesta kommun", "avesta-kommun.png", 935, 1257],
     ["Mora kommun", "mora-kommun.svg", 224.75, 81.32],
+    ["Venjans AIK", "venjans-aik.png", 200, 216],
     ["Osby kommun", "osby-kommun.png", 545, 215],
     ["Älvsbyns kommun", "alvsbyns-kommun.png", 233, 81],
     ["Kiruna kommun", "kiruna-kommun.png", 472, 385],
