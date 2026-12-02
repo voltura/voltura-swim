@@ -13870,5 +13870,110 @@
         ]
       }
     ]
+  },
+  {
+    "id": "halsohuset-knivsta",
+    "name": "Hälsohuset",
+    "operator": "Knivsta kommun",
+    "municipalityCode": "0330",
+    "format": "knivstaWeek",
+    "url": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/simhall",
+    "directory": "https://knivsta.se/uppleva-och-gora/idrott-och-motion/simhall",
+    "hoursUrl": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/om-halsohuset/oppettider",
+    "exceptionsUrl": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/om-halsohuset/roda-dagar",
+    "address": "Forsbyvägen 12",
+    "district": "Knivsta",
+    "location": [
+      59.72209,
+      17.79433
+    ],
+    "factsSelector": ".kniv-footer .sv-column-4:has(a[href='tel:018347730']):has(a[href='mailto:halsohuset@knivsta.se'])",
+    "contact": {
+      "phone": "018-34 77 30",
+      "email": "halsohuset@knivsta.se"
+    },
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          28,
+          28
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "table": "^Ytterdörr$",
+        "columns": [
+          5
+        ],
+        "label": "Ingång",
+        "kind": "entry"
+      },
+      {
+        "table": "^Gymmet$",
+        "columns": [
+          2
+        ],
+        "label": "Gym",
+        "kind": "gym"
+      },
+      {
+        "table": "^Motionssim",
+        "columns": [
+          4
+        ],
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "table": "^Allmänt bad",
+        "columns": [
+          3
+        ],
+        "label": "Allmänt bad",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      }
+    ],
+    "schedule": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/simhall/schema-for-simhallen",
+    "visit": {
+      "notes": [
+        "Under skolloven öppnar allmänt bad kl. 08.30. Se simhallens schema."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/simhall/schema-for-simhallen",
+        "publisher": "Knivsta kommun",
+        "images": [
+          {
+            "url": "/images/18.4e1a93b016d8b57a91374e0e/1682087041650/Spegelblank%20simhall.jpg",
+            "caption": "25-metersbassängen på Hälsohuset"
+          }
+        ]
+      },
+      {
+        "url": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/simhall",
+        "publisher": "Knivsta kommun",
+        "images": [
+          {
+            "url": "/images/18.39fca04516faedec8b24080e/1580663321351/simhall%20motionssim.png",
+            "caption": "Motionssim på Hälsohuset"
+          }
+        ]
+      }
+    ]
   }
 ]

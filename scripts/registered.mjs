@@ -3862,6 +3862,43 @@ function parseWeeklyTables($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function knivstaHolidayHours(html, venue, today, hours) {
+  const $ = load(html);
+  const rows = $("main table").toArray().map(node => tableRows($, node))
+    .find(table => table[0]?.slice(1).join("|") === "Reception|Gym|Simhall");
+  if (!rows) throw new Error("Missing Hälsohuset holiday hours");
+  const aliases = { "trettondag jul": "trettondagen", "skärtorsdag": "skärtorsdagen",
+    "långfredag": "långfredagen", "valborg": "valborgsmässoafton",
+    "kristi himmelsfärds dag": "kristi himmelsfärd" };
+  let year = Number(today.slice(0, 4));
+  const exceptions = [];
+  const notices = [];
+  for (const [label, reception, gym, swim] of rows.slice(1)) {
+    if (!label) continue;
+    const datePart = label.match(/\d{1,2}\s+[\p{L}]+(?:\s+(20\d{2}))?/u);
+    if (!datePart) throw new Error("Unrecognized Hälsohuset holiday date: " + label);
+    const title = normal(label.slice(0, datePart.index)).toLowerCase();
+    const knownHoliday = aliases[title] ?? title;
+    const years = datePart[1] ? [Number(datePart[1])] : [year, year - 1, year + 1];
+    const dates = years.map(candidate => dateOf(datePart[0], today, candidate)).filter(Boolean);
+    const date = dates.find(day => holidayDates(Number(day.slice(0, 4)))[knownHoliday] === day) ?? dates[0];
+    if (!date) throw new Error("Invalid Hälsohuset holiday date: " + label);
+    year = Number(date.slice(0, 4));
+    if (date < addDays(today, -30)) continue;
+    for (const [kind, value] of [["entry", reception], ["gym", gym], ["swim", swim]]) {
+      const first = value?.match(/^(?:\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}|stängt)/iu)?.[0];
+      if (!first) throw new Error("Unrecognized Hälsohuset holiday hours: " + label);
+      const intervals = clockRanges(first);
+      for (const group of hours.filter(group => group.kind === kind)) addOverride(exceptions, group, date, intervals);
+      if (kind === "swim" && /\bdisco\b/iu.test(value)) {
+        const description = normal(value.slice(first.length)).replace(/^\*+/u, "");
+        notices.push({ from: date, to: date, text: description, url: venue.exceptionsUrl });
+      }
+    }
+  }
+  return { exceptions, notices };
+}
+
 function parseYstadArena($, venue, source, today) {
   const { hours, exceptions } = parseWeeklyTables($, venue, source, today);
   for (const table of $("main table").toArray()) {
@@ -6979,6 +7016,7 @@ const parsers = {
   kustparksbadet: parseKustparksbadet,
   datedKneippbyn: parseKneippbyn,
   weeklyTables: parseWeeklyTables,
+  knivstaWeek: parseWeeklyTables,
   ystadArenaWeek: parseYstadArena,
   datedNybrostrand: parseNybrostrand,
   datedTables: parseDated,
@@ -7131,6 +7169,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 
 function registeredExceptions(venue, html, today, hours) {
   if (venue.format === "balstaHours") return balstaClosureNews(html, venue.exceptionsUrl, today, hours);
+  if (venue.format === "knivstaWeek") return knivstaHolidayHours(html, venue, today, hours);
   if (venue.format === "varnamoIndoor") return varnamoNotices(venue, html, today);
   if (venue.format === "nordpoolen") return nordpoolenLapNotices(venue, html, today, hours);
   if (venue.format === "piteaIndoor") return piteaHolidayHours(venue, html, today, hours);

@@ -49,6 +49,7 @@ const operatorLogos = new Map([
     ["Kumla-Tärna Bygdeutveckling", "tarnabadet.jpg", 105, 136],
     ["Nynäshamns kommun", "nynashamns-kommun.svg", 195, 59],
     ["Actic", "actic.svg", 90, 23],
+    ["Knivsta kommun", "knivsta-kommun.webp", 1422, 671],
     ["Ekerö kommun", "ekero-kommun.png", 261, 50],
     ["Alvesta kommun", "alvesta-kommun.svg", 254, 106],
     ["Älmhults kommun", "almhults-kommun.svg", 175, 61],
