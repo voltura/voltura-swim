@@ -2465,6 +2465,9 @@
     "operator": "Glyttingebadets vänner",
     "format": "factsOnly",
     "url": "https://digitaltmuseum.se/0210116903185/barnbassang-cirkular-bassang-for-barn-utomhusbadet-glyttingebadet-i-linkoping",
+    "hoursUrl": "https://sammantraden.linkoping.se/welcome-sv/namnder-styrelser/arbetsmarknadsnamnden/2023-04-19-arbetsmarknadsnamnden/agenda/bilaga-5-nulagesbild-ryd-211217pdf?downloadMode=download",
+    "factsUrl": "https://sammantraden.linkoping.se/welcome-sv/namnder-styrelser/arbetsmarknadsnamnden/2023-04-19-arbetsmarknadsnamnden/agenda/bilaga-5-nulagesbild-ryd-211217pdf?downloadMode=download",
+    "factsPdf": true,
     "requiredText": "föreningen Glyttingebadets vänner",
     "district": "Ryd",
     "address": "Berggårdsvägen 2",
@@ -2574,6 +2577,81 @@
         ]
       }
     ]
+  },
+  {
+    "id": "kokpunkten",
+    "name": "Kokpunkten",
+    "municipalityCode": "1980",
+    "operator": "Kokpunkten",
+    "format": "kokpunktenHours",
+    "url": "https://kokpunkten.se/infor-besoket/",
+    "hoursUrl": "https://kokpunkten.se/infor-besoket/oppettider/",
+    "directory": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
+    "address": "Kraftverksgatan 11",
+    "location": [59.6069999, 16.5668166],
+    "amenities": ["hotTub"],
+    "pools": [
+      { "name": "Actionbad", "kind": "leisure" },
+      { "name": "Barnlandet", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Förköp rekommenderas. Drop-in i mån av plats."]
+    },
+    "photoSources": [{
+      "url": "https://kokpunkten.se/",
+      "images": [{ "url": "/wp-content/uploads/2024/10/kokpunkten.jpg", "caption": "Kokpunkten" }]
+    }]
+  },
+  {
+    "id": "tillbergabadet",
+    "name": "Tillbergabadet",
+    "municipalityCode": "1980",
+    "operator": "Tillberga Grannskap",
+    "format": "tillbergaHours",
+    "url": "https://tillberga.se/verksamhet/tillbergabadet/",
+    "directory": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
+    "address": "Norra Klintvägen 15",
+    "district": "Tillberga",
+    "amenities": ["sauna", "classes"],
+    "groups": [
+      { "label": "Familjesim", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 16.66, "temperature": [31, 31] },
+      { "name": "Lilla bassängen", "kind": "leisure", "length": 16.66 }
+    ],
+    "photoSources": [{
+      "images": [{ "url": "/wp-content/uploads/2026/10/tillbergabadet.jpg", "caption": "Tillbergabadets bassäng" }]
+    }]
+  },
+  {
+    "id": "fredriksbergsbadet",
+    "name": "Fredriksbergsbadet",
+    "municipalityCode": "1980",
+    "operator": "Västerås Simsällskap",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.vasterassim.nu/fredriksbergsbadet/",
+    "factsUrl": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/fredriksbergsbadet.html",
+    "directory": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
+    "address": "Tornsvalegatan 61",
+    "district": "Råby",
+    "location": [59.605866, 16.493537],
+    "pools": [
+      { "name": "25-metersbassäng", "kind": "lap", "length": 25 },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Sommaröppet. Kontrollera årets datum och öppettider hos operatören."]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/explorer/images/image-20250501160225-1.jpeg", "caption": "Fredriksbergsbadet" },
+        { "url": "/explorer/images/image-20220613151646-15.jpeg", "caption": "Fredriksbergsbadet" },
+        { "url": "/explorer/images/image-20220613151646-16.jpeg", "caption": "Fredriksbergsbadet" }
+      ]
+    }]
   },
   {
     "id": "drottninghogsbadet",

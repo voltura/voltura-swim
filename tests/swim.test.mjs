@@ -454,6 +454,36 @@ test("IKSU applies every date in a published holiday range to swimming and admis
   assert.equal(section.exceptions.filter(entry => entry.kind === "entry").length, 3);
 });
 
+test("Kokpunkten applies a specific holiday closure within a winter schedule", () => {
+  const venue = { id: "action-pool", name: "Action pool", municipalityCode: "1980", operator: "Kokpunkten",
+    url: "https://example.com/", format: "kokpunktenHours" };
+  const row = (name, dates, hours) => '<div class="fusion-builder-row">' + [name, dates, hours]
+    .map(value => '<div class="fusion-layout-column"><p>' + value + '</p></div>').join("") + '</div>';
+  const html = '<main><h4>Vardagar kl: 14:00–20:00<br>Helger kl: 09:00–21:00</h4>' +
+    '<p>Lämna poolen senast 30 min före stängning.</p><div class="fusion-layout-column"><h3>Särskilda öppettider</h3>' +
+    row("Jullov", "21/12–6/1", "09:00–20:00") + row("Julafton", "24/12", "Stängt") + '</div></main>';
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-02"), [{ start: 540, end: 1170 }]);
+});
+
+test("Tillbergabadet applies the final admission cutoff across consecutive public swims", () => {
+  const venue = { id: "local-pool", name: "Local pool", municipalityCode: "1980", operator: "Tillberga Grannskap",
+    url: "https://example.com/", format: "tillbergaHours", groups: [
+      { kind: "swim", label: "Familjesim" }, { kind: "swim", label: "Motionssim" },
+    ] };
+  const html = `<main><section><h2>Öppettider</h2>
+    <div class="org-group"><h3>Familjesim</h3><div class="org-row"><span>Tisdag</span><span>16:00–20:00</span></div></div>
+    <div class="org-group"><h3>Motionssim</h3><div class="org-row"><span>Tisdag</span><span>20:00–21:30</span></div></div>
+    <div class="org-info"><p>Kassan stänger 1 timme innan badets stängningstid, bad &amp; bastu stänger 30 minuter innan badets stängningstid.</p>
+    <p>Badet håller stängt nyårsdagen, julafton.</p></div></section></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  const [family, lap, entry] = section.hours;
+  assert.deepEqual(family.week[1], [{ start: 960, end: 1200 }]);
+  assert.deepEqual(lap.week[1], [{ start: 1200, end: 1260 }]);
+  assert.deepEqual(entry.week[1], [{ start: 960, end: 1230 }]);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);

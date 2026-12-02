@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates } from "../src/availability.ts";
@@ -223,6 +224,91 @@ function parseSitevisionPoolWeek($, venue, source, today) {
     return group;
   });
   return { hours, exceptions };
+}
+
+function parseKokpunktenHours($, venue, source, today) {
+  const ordinary = lines($, heading($, "^Vardagar kl"))
+    .map(line => line.replace(/^Vardagar kl:\s*/iu, "Måndag–fredag ").replace(/^Helger kl:\s*/iu, "Lördag–söndag "));
+  const main = $("main");
+  const lead = normal(main.text()).match(/senast (\d+) min före stängning/iu)?.[1];
+  if (!lead) throw new Error("Missing Kokpunkten pool cutoff");
+  const beforeClosing = intervals => intervals?.map(({ start, end }) => ({ start, end: end - Number(lead) }))
+    .filter(interval => interval.end > interval.start) ?? null;
+  const week = parseWeek(ordinary);
+  const swimming = makeGroup({ label: "Actionbad", kind: "swim", poolKind: "leisure" }, week.map(beforeClosing), source);
+  const admission = makeGroup({ label: "Insläpp", kind: "entry" }, week, source);
+
+  const calendar = heading($, "^Särskilda öppettider$").closest(".fusion-layout-column");
+  if (!calendar.length) throw new Error("Missing Kokpunkten holiday timetable");
+  const entries = calendar.find(".fusion-builder-row").toArray().flatMap(row => {
+    const columns = $(row).children(".fusion-layout-column").toArray().map(node => lines($, $(node).find("p"))[0]);
+    if (columns.length !== 3 || columns.some(value => !value)) return [];
+    const [, dates, hours] = columns;
+    const days = dates.match(/\b\d{1,2}\/\d{1,2}\b/gu) ?? [];
+    const from = dateOf(days[0] ?? "", today);
+    const to = dateOf(days.at(-1) ?? "", today);
+    const intervals = clockRanges(hours);
+    if (!from || !to || from > to || intervals === null) throw new Error("Unrecognized Kokpunkten holiday interval");
+    return [{ from, to, intervals, duration: Date.parse(to) - Date.parse(from) }];
+  });
+  const calendarDays = new Map();
+  entries.sort((a, b) => b.duration - a.duration);
+  for (const { from, to, intervals } of entries) {
+    for (let day = from; day <= to; day = addDays(day, 1)) calendarDays.set(day, intervals);
+  }
+  const exceptions = [];
+  for (const [date, intervals] of calendarDays) {
+    addOverride(exceptions, swimming, date, beforeClosing(intervals));
+    addOverride(exceptions, admission, date, intervals);
+  }
+  return { hours: [swimming, admission], exceptions };
+}
+
+function parseTillbergaHours($, venue, source, today) {
+  const opening = heading($, "^Öppettider$").closest("section");
+  const content = lines($, opening.find(".org-info")).join(" ");
+  const cutoff = content.match(/Kassan stänger (\d+) timme.*bad & bastu stänger (\d+) minuter/iu);
+  if (!cutoff) throw new Error("Missing Tillbergabadet admission and pool cutoffs");
+  const raw = venue.groups.map(spec => {
+    const rows = opening.find(".org-group").filter((_, node) => normal($(node).find("h3").text()) === spec.label).find(".org-row");
+    if (!rows.length) throw new Error("Missing " + spec.label + " at Tillbergabadet");
+    return parseWeek(rows.toArray().map(node => $(node).find("span").map((_, span) => normal($(span).text())).get().join(" ")))
+      .map(value => value ?? []);
+  });
+  const gates = weekdays.map((_, day) => {
+    const intervals = raw.flatMap(week => week[day]).sort((a, b) => a.start - b.start);
+    const joined = [];
+    for (const interval of intervals) {
+      const current = joined.at(-1);
+      if (current && current.end >= interval.start) current.end = Math.max(current.end, interval.end);
+      else joined.push({ ...interval });
+    }
+    return joined;
+  });
+  const cutoffForDay = (day, delay) => (gates[day].at(-1)?.end ?? 0) - delay;
+  const shorten = (intervals, cap) => intervals.map(interval => ({ ...interval, end: Math.min(interval.end, cap) }))
+    .filter(interval => interval.end > interval.start);
+  const hours = venue.groups.map((spec, index) =>
+    makeGroup(spec, raw[index].map((intervals, day) => shorten(intervals, cutoffForDay(day, Number(cutoff[2])))), source));
+  hours.push(makeGroup({ label: "Insläpp", kind: "entry" },
+    gates.map((intervals, day) => shorten(intervals, cutoffForDay(day, 60 * Number(cutoff[1])))), source));
+  const closureList = content.match(/Badet håller stängt ([^.]+)/iu)?.[1];
+  if (!closureList) throw new Error("Missing Tillbergabadet holiday closure rules");
+  const holidayNames = holidayDates(Number(today.slice(0, 4)));
+  const aliases = { "trettondagen jul": "trettondagen", "alla helgon": "alla helgons dag" };
+  const names = closureList.toLowerCase().split(/\s*,\s*/u).map(name => aliases[name] ?? name);
+  if (names.some(name => !holidayNames[name])) throw new Error("Unrecognized Tillbergabadet holiday");
+  const holidays = names.map(name => ({ name, kind: "closed" }));
+  const exceptions = [];
+  for (const line of lines($, $("main .org-intro h3"))) {
+    const match = line.match(/kommer badet att hålla stängt/iu);
+    if (!match) continue;
+    const date = dateOf(line, today);
+    if (!date) throw new Error("Unrecognized Tillbergabadet closure date");
+    const day = weekdays[(new Date(date).getUTCDay() + 6) % 7];
+    if (line.toLowerCase().startsWith(day)) hours.forEach(group => addOverride(exceptions, group, date, []));
+  }
+  return { hours, holidays, exceptions };
 }
 
 function parseIksuHours($, venue, source, today) {
@@ -1054,6 +1140,8 @@ const parsers = {
   headedWeek: parseHeadedWeek,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
   iksuHours: parseIksuHours,
+  kokpunktenHours: parseKokpunktenHours,
+  tillbergaHours: parseTillbergaHours,
   jonkopingHours: parseJönköpingHours,
   malmoHours: parseMalmoHours,
   hogevallHours: parseHogevall,
@@ -1216,7 +1304,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const hours = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
         const facts = new URL(venue.factsUrl ?? venue.url, venue.url).href;
         const serviceGuide = venue.format === "datedServiceGuide";
-        const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial) : fetchOfficial(hours);
+        const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial) : venue.factsPdf
+          ? fetchOfficial(hours, "bytes").then(async bytes => {
+            const { text } = await extractText(bytes, { mergePages: true });
+            return "<main>" + text.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</main>";
+          }) : fetchOfficial(hours);
         const [openingHtml, factsHtml, special] = await Promise.all([opening,
           facts === hours && !serviceGuide ? opening : trySource(facts, () => fetchOfficial(facts)),
           venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchOfficial(venue.exceptionsUrl)) : undefined]);
