@@ -5136,6 +5136,318 @@
     }]
   },
   {
+    "id": "osterlenbadet",
+    "name": "Österlenbadet",
+    "operator": "Tomelilla kommun",
+    "municipalityCode": "1270",
+    "format": "osterlenbadetHours",
+    "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet.1156.html",
+    "hoursUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/oppettider.1158.html",
+    "directory": "https://tomelilla.se/upplevaochgora/badochsimskola.795.html",
+    "address": "Anders Perssons väg 9",
+    "district": "Tomelilla",
+    "location": [55.547645, 13.939424],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          26,
+          26
+        ]
+      },
+      {
+        "name": "Kombibassäng",
+        "length": 12.5,
+        "kind": "teaching",
+        "temperature": [
+          32.5,
+          32.5
+        ]
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure",
+        "temperature": [
+          32.5,
+          32.5
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Morgonsim kräver ett badkort eller förköpt dagsbiljett."
+      ],
+      "links": [
+        {
+          "title": "Avgifter och betalning",
+          "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/avgifterochbetalning.1159.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://tomelilla.se/jobbaitomelillakommun/saardetattarbetamedoss/motvaramedarbetare/perolledriftchefochbadmastare.11010.html",
+        "images": [
+          {
+            "url": "/images/18.7424f84f19e6418eba93f22c/1780471169262/peo-4_web.webp",
+            "preview": "https://tomelilla.se/images/18.7424f84f19e6418eba93f22c/1780471169262/x480p/peo-4_web.webp",
+            "caption": "Österlenbadets bassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eljarodsbadet",
+    "name": "Eljarödsbadet",
+    "operator": "Tomelilla kommun",
+    "municipalityCode": "1270",
+    "format": "datedTomelillaOutdoor",
+    "environment": "outdoor",
+    "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Eljarodsbadet",
+    "hoursUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+    "directory": "https://tomelilla.se/upplevaochgora/badochsimskola.795.html",
+    "factsUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+    "factsSelector": "#svid12_110defe1188bd8d55c03bc9b",
+    "address": "Eljaröd",
+    "district": "Eljaröd",
+    "location": [55.69846, 14.03753],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "För att bada utan en vuxen krävs att du har fyllt 12 år och kan simma 200 meter.",
+        "Drivs tillsammans med Föreningen Eljarödsbadet."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.eljarodsbadet.se/",
+        "publisher": "Föreningen Eljarödsbadet",
+        "images": [
+          {
+            "url": "https://www.eljarodsbadet.se/onewebmedia/DJI_0011%20CROP2.jpg",
+            "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/eljarodsbadet.se/media/eljarodsbadet.se/onewebmedia/DJI_0011%20CROP2.jpg?withoutEnlargement&resize=480,320",
+            "caption": "Eljarödsbadet sett ovanifrån"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smedstorpsbadet",
+    "name": "Smedstorpsbadet",
+    "operator": "Tomelilla kommun",
+    "municipalityCode": "1270",
+    "format": "datedTomelillaOutdoor",
+    "environment": "outdoor",
+    "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Smedstorpsbadet",
+    "hoursUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+    "directory": "https://tomelilla.se/upplevaochgora/badochsimskola.795.html",
+    "factsUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+    "factsSelector": "#svid12_110defe1188bd8d55c03bc9d",
+    "address": "Kommunalgatan 6",
+    "district": "Smedstorp",
+    "location": [55.552324, 14.116964],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "För att bada utan en vuxen krävs att du har fyllt 12 år och kan simma 200 meter.",
+        "Drivs tillsammans med Smedstorps Idrottsförening."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://ww2.smedstorp.se/index.php/smedstorp-badet",
+        "publisher": "Smedstorps webbplats",
+        "images": [
+          {
+            "url": "/images/topp-header/Badet-mobil.jpg",
+            "caption": "Smedstorpsbadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spjutstorpsbadet",
+    "name": "Spjutstorpsbadet",
+    "operator": "Spjutstorps Idrottsförening",
+    "municipalityCode": "1270",
+    "format": "datedTomelillaOutdoor",
+    "environment": "outdoor",
+    "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Spjutstorpsbadet",
+    "hoursUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+    "directory": "https://tomelilla.se/upplevaochgora/badochsimskola.795.html",
+    "factsUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+    "factsSelector": "#svid12_110defe1188bd8d55c03bc9f",
+    "address": "Onslundavägen 8",
+    "district": "Spjutstorp",
+    "location": [55.579396, 14.013236],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "För att bada utan en vuxen krävs att du har fyllt 12 år och kan simma 200 meter."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.spjutstorpsif.se/sida/13010/badet",
+        "images": [
+          {
+            "url": "https://images.svenskalag.se/5a205fa3-0f28-4dda-b07b-a9c5d4b568e0/Spjutstorps%20badet.jpg?0",
+            "caption": "Utomhusbassängen vid Spjutstorpsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valabadet",
+    "name": "Välabadet",
+    "operator": "Tomelilla kommun",
+    "municipalityCode": "1270",
+    "format": "datedTomelillaOutdoor",
+    "environment": "outdoor",
+    "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Valabadet",
+    "hoursUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+    "directory": "https://tomelilla.se/upplevaochgora/badochsimskola.795.html",
+    "factsUrl": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+    "factsSelector": "#svid12_110defe1188bd8d55c03bcaf",
+    "address": "Östergatan 21",
+    "district": "Tomelilla",
+    "location": [55.544568, 13.956771],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "För att bada utan en vuxen krävs att du har fyllt 12 år och kan simma 200 meter.",
+        "Drivs tillsammans med Tomelilla Idrottsförening."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+        "images": [
+          {
+            "url": "/images/18.2f44580b19e64248c616bccc/1781005757262/valabadet.webp",
+            "preview": "https://tomelilla.se/images/18.2f44580b19e64248c616bccc/1781005757262/x480p/valabadet.webp",
+            "caption": "Välabadets utomhusbassäng och hopptorn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tosselilla-vattenlandet",
+    "name": "Tosselilla Vattenlandet",
+    "operator": "Tosselilla Sommarland",
+    "municipalityCode": "1270",
+    "format": "datedTosselillaSeason",
+    "environment": "outdoor",
+    "url": "https://tosselilla.se/vattenland/",
+    "hoursUrl": "https://tosselilla.se/biljetter-priser/",
+    "directory": "https://tosselilla.se/vattenland/",
+    "factsUrl": "https://tosselilla.se/hitta-hit/",
+    "address": "Svampakorset",
+    "district": "Tomelilla",
+    "location": [55.554753, 13.90272],
+    "pools": [
+      {
+        "name": "Tossepoolen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Vattenlandet ingår i entrébiljetten till Tosselilla."
+      ],
+      "links": [
+        {
+          "title": "Öppettider",
+          "url": "https://tosselilla.se/oppettider/"
+        },
+        {
+          "title": "Biljetter och priser",
+          "url": "https://tosselilla.se/biljetter-priser/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "https://tosselilla.se/wp-content/uploads/2020/04/tosseplasket_bild.jpg",
+            "preview": "https://tosselilla.se/wp-content/uploads/2020/04/tosseplasket_bild-300x300.jpg",
+            "caption": "Tosselillas vattenland"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "valbobadet-utomhus",
     "facilityId": "valbobadet",
     "name": "Valbobadets utomhusbad",

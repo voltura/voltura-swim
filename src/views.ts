@@ -84,6 +84,9 @@ const operatorLogos = new Map([
     ["Simrishamns kommun", "simrishamns-kommun.svg", 423, 130],
     ["Sankt Olofs IF", "sankt-olofs-if.png", 200, 216],
     ["Gävle kommun", "gavle-kommun.svg", 110, 60],
+    ["Föreningen Eljarödsbadet", "foreningen-eljarodsbadet.png", 710, 90],
+    ["Spjutstorps Idrottsförening", "spjutstorps-if.png", 200, 216],
+    ["Tosselilla Sommarland", "tosselilla.png", 600, 200],
     ["Borås Stad", "boras-stad.svg", 286, 50],
     ["Marks kommun", "marks-kommun.svg", 154, 40],
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
@@ -125,6 +128,7 @@ const operatorLogos = new Map([
   ["Huddinge kommun", { src: `${base}operators/huddinge-kommun.svg`, kind: "local operator-logo-huddinge", width: 192, height: 54 }],
   ["Sandvikens kommun", { src: `${base}operators/sandvikens-kommun.svg`, kind: "local operator-logo-sandviken", width: 284, height: 71 }],
   ["Arena Älvhögsborg", { src: `${base}operators/arena-alvhogsborg.png`, kind: "local operator-logo-local-dark", width: 400, height: 77 }],
+  ["Tomelilla kommun", { src: `${base}operators/tomelilla-kommun.svg`, kind: "local operator-logo-local-dark", width: 216, height: 60 }],
   ["Piteå kommun", { src: `${base}operators/pitea-kommun.png`, kind: "local operator-logo-local-dark", width: 296, height: 100 }],
   ["Pite Havsbad", { src: `${base}operators/pite-havsbad.png`, kind: "local operator-logo-local-dark", width: 259, height: 84 }],
   ["Filborna Arena", { src: `${base}operators/filborna-arena.png`, kind: "local operator-logo-local-dark", width: 600, height: 218 }],
@@ -152,6 +156,7 @@ export function operatorLogo(operator: string, decorative = false, inOption = fa
 }
 
 const facilityBrands = new Map([
+  ["eljarodsbadet", "Föreningen Eljarödsbadet"],
   ["gottsundabadet", "Gottsundabadet"],
   ["lugnets-badhus", "Lugnet"],
   ["himlabadet", "Himlabadet"],

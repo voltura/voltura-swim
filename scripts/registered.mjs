@@ -3910,6 +3910,116 @@ function parseFacilityHoursList($, venue, source) {
   return { hours, holidays };
 }
 
+function parseÖsterlenbadet($, _venue, source, today) {
+  const table = $("main table").toArray().find(node => tableRows($, node)[0]?.[1]?.startsWith("25m"));
+  if (!table) throw new Error("Missing Österlenbadet weekly timetable");
+  const readRanges = row => clockRanges(row.replace(/‑/gu, "-"));
+  const extraWeek = title => parseWeek(lines($, heading($, title).closest(".sv-text-portlet").next().find("p")))
+    .map(intervals => intervals ?? []);
+  const early = extraWeek("^Morgonsim$");
+  const exclusive = extraWeek("^Motionssim$");
+  const lapWeek = emptyWeek();
+  const warmWeek = emptyWeek();
+  const entryWeek = emptyWeek();
+  for (const [label, lap, warm, reception] of tableRows($, table).slice(1)) {
+    const weekday = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
+    if (weekday < 0 || !lap || !warm || !reception) continue;
+    const pool = readRanges(lap);
+    const combo = readRanges(warm.replace(/\d{1,2}[.:]\d{2}\s*[-–‑]\s*\d{1,2}[.:]\d{2}\s*\(motionssim\)\s*,?/iu, ""));
+    const desk = readRanges(reception);
+    if (!pool || !combo || !desk) throw new Error("Unrecognized Österlenbadet timetable: " + label);
+    lapWeek[weekday] = [...early[weekday], ...pool, ...exclusive[weekday]].sort((a, b) => a.start - b.start);
+    warmWeek[weekday] = combo;
+    entryWeek[weekday] = [...early[weekday], ...desk].map(interval => ({ ...interval, end: interval.end - 30 }))
+      .filter(interval => interval.start < interval.end);
+  }
+  const hours = [
+    makeGroup({ label: "25-metersbassäng", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source),
+    makeGroup({ label: "Kombibassäng", kind: "swim", poolKind: "teaching", poolLength: 12.5 }, warmWeek, source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source),
+  ];
+  const warmThrough = $("main").text().match(/kombibassängens tider gäller till och med v\.\s*(\d{1,2})/iu);
+  const published = $("meta[name='DC.modified']").attr("content");
+  if (warmThrough && /^20\d{2}-\d{2}-\d{2}$/u.test(published ?? "")) {
+    const publishedYear = Number(published.slice(0, 4));
+    hours[1].validTo = [publishedYear, publishedYear + 1].map(candidate => {
+      const jan4 = candidate + "-01-04";
+      const weekday = (new Date(jan4).getUTCDay() + 6) % 7;
+      return addDays(jan4, Number(warmThrough[1]) * 7 - weekday - 1);
+    }).find(date => date >= published);
+  }
+  const year = Number(today.slice(0, 4));
+  const month = Number(today.slice(5, 7));
+  const summer = { from: year + "-06-01", to: year + "-08-31" };
+  const closure = month >= 6 && month <= 8 && { ...summer, text: "Stängt för sommaren", url: source.url };
+  const exceptions = [year, year + 1].flatMap(candidate => {
+    const season = [{ from: candidate + "-06-01", to: candidate + "-08-31", intervals: [] }];
+    if (/stängt alla söndagar i maj/iu.test($("main").text())) {
+      for (let date = candidate + "-05-01"; date <= candidate + "-05-31"; date = addDays(date, 1)) {
+        if (new Date(date).getUTCDay() === 0) season.push({ from: date, to: date, intervals: [] });
+      }
+    }
+    return season;
+  });
+  return { hours, exceptions, closure: closure || undefined };
+}
+
+function parseTomelillaOutdoor($, venue, source, today) {
+  const title = $("main h3").filter((_, node) => normal($(node).text()) === venue.name).first();
+  const section = title.closest(".sv-text-portlet");
+  const schedule = section.next();
+  const season = normal(schedule.find("h3").text()).match(/^Öppettider (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+) (20\d{2})$/iu);
+  const table = schedule.find("table").first();
+  if (!season || !table.length) throw new Error("Missing Tomelilla outdoor timetable for " + venue.name);
+  const [, first, last, published] = season;
+  const year = Number(published);
+  const from = dateOf(first, today, year);
+  const to = dateOf(last, today, year);
+  const closesPoolEarly = /bassängen stänger 30 minuter före/iu.test(schedule.text());
+  const trim = row => closesPoolEarly && row
+    ? row.map(interval => ({ ...interval, end: interval.end - 30 })).filter(interval => interval.start < interval.end) : row;
+  const [header, ...rows] = tableRows($, table);
+  const useMorning = header[2] === "Morgonsim";
+  const week = parseWeek(rows.map(([label, range]) => label + " " + range)).map(trim);
+  const morning = parseWeek(rows.map(([label, , range = ""]) => label + " " + range));
+  const result = publishedSummer([{ from, to, week }], year, today, source);
+  if (!result.exceptions) return result;
+  const lap = useMorning ? makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source) : undefined;
+  if (lap) {
+    result.hours[0].poolKind = "leisure";
+    result.hours.push(lap);
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      const weekday = (new Date(date).getUTCDay() + 6) % 7;
+      addOverride(result.exceptions, lap, date, [...(morning[weekday] ?? []), ...week[weekday]]);
+    }
+  }
+  for (const [label, time, early = ""] of rows) {
+    for (const name of ["midsommarafton", "midsommardagen"]) {
+      const date = holidayDates(year)[name];
+      if (!label.toLowerCase().includes(name) || date < from || date > to) continue;
+      const intervals = trim(clockRanges(time));
+      addOverride(result.exceptions, result.hours[0], date, intervals);
+      if (lap && intervals) addOverride(result.exceptions, lap, date, [...(clockRanges(early) ?? []), ...intervals]);
+    }
+  }
+  return result;
+}
+
+function parseTosselillaSeason($, _venue, source, today) {
+  const rows = $("p").toArray().map(node => lines($, node).join(" "));
+  const premiere = rows.map(row => row.match(/^Premiärhelg på Tosselilla\s*(\d{1,2})\s*[-–]\s*\d{1,2} (\p{L}+) (20\d{2})$/iu)).find(Boolean);
+  const peak = rows.map(row => row.match(/^Högsäsong\s*\d{1,2} \p{L}+\s*[-–]\s*(\d{1,2} \p{L}+) (20\d{2})$/iu)).find(Boolean);
+  if (!premiere || !peak || premiere[3] !== peak[2]) throw new Error("Missing Tosselilla season bounds");
+  const year = Number(peak[2]);
+  const from = dateOf(premiere[1] + " " + premiere[2], today, year);
+  const to = dateOf(peak[1], today, year);
+  if (!from || !to || from > to) throw new Error("Invalid Tosselilla season bounds");
+  const offSeason = today < from ? [today, addDays(from, -1)]
+    : today > to && today <= year + "-12-31" ? [addDays(to, 1), year + "-12-31"] : undefined;
+  const closure = offSeason && { from: offSeason[0], to: offSeason[1], text: "Stängt för säsongen", url: source.url };
+  return { hours: [makeGroup({ label: "Vattenlandet", kind: "swim", poolKind: "leisure" }, emptyWeek(), source)], closure };
+}
+
 function parseKristianstadBadrike($, _venue, source, today) {
   const readWeek = title => parseWeek(lines($, heading($, title).next("p")).map(line => line.replace(/\s+kl\.\s*/iu, " ")));
   const lapWeek = readWeek("^Motionssim$");
@@ -4200,6 +4310,9 @@ const parsers = {
   korsavadHours: parseKorsavad,
   datedSanktOlofSummer: parseSanktOlofSummer,
   facilityHoursList: parseFacilityHoursList,
+  osterlenbadetHours: parseÖsterlenbadet,
+  datedTomelillaOutdoor: parseTomelillaOutdoor,
+  datedTosselillaSeason: parseTosselillaSeason,
   kristianstadBadrike: parseKristianstadBadrike,
   datedKristianstadOutdoor: parseKristianstadOutdoor,
   vattenpalatsetHours: parseVattenpalatsetHours,
