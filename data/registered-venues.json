@@ -9178,6 +9178,83 @@
     ]
   },
   {
+    "id": "bromolla-simhall",
+    "name": "Bromölla simhall",
+    "operator": "Bromölla kommun",
+    "municipalityCode": "1272",
+    "url": "https://www.bromolla.se/simhallen/",
+    "directory": "https://www.bromolla.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser/",
+    "address": "Sjöstjärnegatan 1",
+    "district": "Bromölla",
+    "location": [
+      56.079406,
+      14.474287
+    ],
+    "format": "bromollaHours",
+    "contact": {
+      "phone": "0456-82 21 29",
+      "email": "simhallen@bromolla.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "temperature": [
+          27,
+          27
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassängen",
+        "temperature": [
+          32,
+          32
+        ],
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpoolen",
+        "temperature": [
+          37,
+          37
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Bassänger och bastu",
+          "url": "https://www.bromolla.se/uppleva-och-gora/fritid/simhallen/bassang-och-bastu/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.bromolla.se/simhallen/",
+        "publisher": "Precious People / Bromölla kommun",
+        "images": [
+          {
+            "url": "/globalassets/uppleva-och-gora/simhallen/simhall4.jpg",
+            "caption": "Bromölla simhall"
+          },
+          {
+            "url": "/globalassets/uppleva-och-gora/simhallen/simhall_1.jpg",
+            "caption": "Barnbassängen i Bromölla simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "stora-bla-tanumstrand",
     "name": "Stora Blå",
     "municipalityCode": "1435",

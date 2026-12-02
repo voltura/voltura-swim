@@ -6570,6 +6570,43 @@ function parseGoingeSummer($, venue, source, today, facts) {
   return { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)], closure };
 }
 
+function parseBromollaHours($, _venue, source) {
+  const title = $("#content article p").filter((_, node) => /^Öppettider simhallen$/iu.test(normal($(node).text()))).first();
+  const week = emptyWeek();
+  const lapWeek = emptyWeek();
+  const gymWeek = emptyWeek();
+  const toWeek = (rows, visit) => {
+    for (const row of rows) {
+      const match = row.match(/^(\p{L}+):\s*(.+)$/u);
+      const day = match && weekdays.indexOf(match[1].toLowerCase());
+      if (day === null || day < 0) continue;
+      const schedule = match[2].split(/\s+(?=[\p{L}(])/u, 1)[0].split(/\s*,\s*/u);
+      const parsed = schedule.map(time => clockRanges(fullClock(time)));
+      if (parsed.some(time => time === null)) throw new Error("Unrecognized Bromölla hours for " + match[1]);
+      visit(day, parsed.flat(), match[2]);
+    }
+  };
+
+  const bulletin = normal(heading($, "^Information om driftunderhåll i simhallen$").next().find("p").first().text());
+  const lapClosed = /besked om när stora bassängen kan öppnas|stora bassängen är stängd/iu.test(bulletin);
+  toWeek(lines($, title.next()), (day, intervals, label) => {
+    const adult = label.match(/vuxensim.*?från (\d+) år/iu);
+    week[day] = adult ? intervals.map(time => ({ ...time, restricted: true, note: adult[1] + "-årsgräns" })) : intervals;
+    lapWeek[day] = lapClosed || /inga motionsbanor/iu.test(label) ? [] : week[day];
+  });
+  const gym = heading($, "^Öppettider styrketräningen$");
+  if (gym.length) toWeek(lines($, gym.next("p")), (day, intervals) => { gymWeek[day] = intervals; });
+  if (week.some(value => value === null)) throw new Error("Incomplete Bromölla swimming hours");
+  return {
+    hours: [
+      makeGroup({ label: "Allmänbad", kind: "swim", poolKind: "leisure" }, week, source),
+      makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source),
+      ...(gymWeek.every(value => value !== null) ? [makeGroup({ label: "Styrketräning", kind: "gym" }, gymWeek, source)] : []),
+    ],
+    notices: lapClosed ? [{ text: "Stora bassängen är tillfälligt stängd. Övriga delar håller öppet.", url: source.url, ongoing: true }] : [],
+  };
+}
+
 function parseOsthammarPools($, venue, source, today) {
   const title = heading($, "^Ordinarie öppettider$");
   const table = title.next("dl");
@@ -9041,6 +9078,7 @@ const parsers = {
   poolHoursByHeading: parsePoolHoursByHeading,
   korsavadHours: parseKorsavad,
   horbyIndoor: parseHorbyIndoor,
+  bromollaHours: parseBromollaHours,
   osthammarPools: parseOsthammarPools,
   datedSanktOlofSummer: parseSanktOlofSummer,
   osbySwimmingTabs: parseOsbySwimmingTabs,
