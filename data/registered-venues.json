@@ -3344,6 +3344,222 @@
     }]
   },
   {
+    "id": "lugnets-badhus",
+    "name": "Lugnets badhus",
+    "municipalityCode": "2080",
+    "operator": "Falu kommun",
+    "directory": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
+    "format": "lugnetCalendar",
+    "url": "https://www.lugnet.se/aktiviteter/bad/badhuset.html",
+    "hoursUrl": "https://www.lugnet.se/om-lugnet/oppettider.html",
+    "exceptionsUrl": "https://www.lugnet.se/skid-vm-2027.html",
+    "address": "Lugnetvägen 11",
+    "district": "Lugnet",
+    "location": [
+      60.618763,
+      15.657852
+    ],
+    "pools": [
+      {
+        "name": "Tävlings- och träningsbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 8
+      },
+      {
+        "name": "Aktivitets- och lekbassäng",
+        "kind": "leisure",
+        "length": 25,
+        "temperature": [
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure",
+        "temperature": [
+          33,
+          33
+        ]
+      },
+      {
+        "name": "Multibassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Rehabbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Familjebadet",
+        "calendarTitle": "Familjebadet",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Tränings- och tävlingsbassäng",
+        "calendarTitle": "Tränings- och tävlingsbassäng",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Multibassäng",
+        "calendarTitle": "Multibassäng",
+        "kind": "swim",
+        "poolKind": "teaching"
+      },
+      {
+        "label": "Rehabbassäng",
+        "calendarTitle": "Rehabbassäng",
+        "kind": "swim",
+        "poolKind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Badhuset är kontantfritt."
+      ],
+      "links": [
+        {
+          "title": "Så funkar det",
+          "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/sa-funkar-det.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.lugnet.se/aktiviteter/bad/badhuset.html",
+        "images": [
+          {
+            "url": "/images/18.298fa98d184b9275af143f48/1670335851345/lugnet-badhus-badare.webp",
+            "preview": "https://www.lugnet.se/images/200.298fa98d184b9275af143f69/1670336113792/lugnet-badhus-badare.webp",
+            "caption": "Familjebadet i Lugnets badhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lugnets-utebad",
+    "facilityId": "lugnets-badhus",
+    "name": "Lugnets utebad",
+    "municipalityCode": "2080",
+    "operator": "Falu kommun",
+    "directory": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
+    "format": "lugnetCalendar",
+    "environment": "outdoor",
+    "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html",
+    "hoursUrl": "https://www.lugnet.se/om-lugnet/oppettider.html",
+    "district": "Lugnet",
+    "location": [
+      60.618517,
+      15.656125
+    ],
+    "address": "Lugnetvägen 11",
+    "pools": [
+      {
+        "name": "Utomhusbassäng",
+        "kind": "lap",
+        "length": 50,
+        "temperature": [
+          26,
+          26
+        ]
+      },
+      {
+        "name": "Lekbassäng",
+        "kind": "leisure",
+        "length": 25,
+        "temperature": [
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "label": "Utomhusbad",
+        "calendarTitle": "Utebad",
+        "kind": "swim"
+      }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Biljetter och priser för utebadet",
+          "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html",
+        "images": [
+          {
+            "url": "/images/18.fcde79d187eae776db2916b/1683708105726/20110610-_DSC1593%20(2).jpg",
+            "caption": "Lugnets utebad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bjursasbadet",
+    "name": "Bjursåsbadet",
+    "municipalityCode": "2080",
+    "operator": "Falu kommun",
+    "directory": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
+    "format": "bjursasWeek",
+    "url": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html#h-Bjursasbadet",
+    "hoursUrl": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
+    "exceptionsUrl": "https://www.falun.se/utbildning--barnomsorg/lov-och-ledigheter.html",
+    "address": "Skolgränd 3",
+    "district": "Bjursås",
+    "location": [
+      60.739,
+      15.453
+    ],
+    "pools": [
+      {
+        "name": "Tempererad bassäng",
+        "kind": "lap",
+        "length": 14
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Badhuset är stängt under skollov, röda dagar och dagen före röd dag om kommunen inte meddelar annat."
+      ],
+      "links": [
+        {
+          "title": "Priser och privatbokning",
+          "url": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html#h-Bjursasbadet"
+        }
+      ]
+    }
+  },
+  {
     "id": "lillhagsbadet",
     "name": "Lillhagsbadet",
     "municipalityCode": "2180",

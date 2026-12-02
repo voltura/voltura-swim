@@ -1334,6 +1334,130 @@ function parseLuleaSummer($, venue, source, today) {
   return result;
 }
 
+function lugnetSchedule($) {
+  const module = $(".sv-opening-hours").first().attr("id")?.replace(/^svid/u, "").replace("_", ".");
+  const script = $("script").toArray().map(node => $(node).text())
+    .find(text => text.includes(`registerInitialState('${module}',`) && text.includes('"landingPages"'));
+  if (!script) throw new Error("Missing registered Lugnet opening hours");
+  return JSON.parse(script.slice(script.indexOf("{"), script.lastIndexOf("}") + 1)).landingPages;
+}
+
+function parseLugnet($, venue, source, today) {
+  const published = lugnetSchedule($);
+  const exceptions = [];
+  let closure;
+  const hours = venue.groups.map(spec => {
+    const area = published.find(row => row.title === spec.calendarTitle);
+    if (area?.weekdays?.length !== 7 || !Array.isArray(area.daysOff)) throw new Error("Incomplete Lugnet calendar");
+    const week = [...area.weekdays.slice(1), area.weekdays[0]].map(time => clockRanges(normal(time ?? "")));
+    const group = makeGroup(spec, week, source);
+    const expires = area.openingHoursValidTo?.slice(0, 10);
+    if (/^20\d{2}-\d{2}-\d{2}$/u.test(expires ?? "")) group.validTo = expires;
+    for (const { date, time } of area.daysOff) {
+      if (!/^20\d{2}-\d{2}-\d{2}$/u.test(date) || date < addDays(today, -7)) continue;
+      const windows = clockRanges(normal(time ?? ""));
+      if (windows === null) throw new Error("Unrecognized Lugnet dated hours");
+      addOverride(exceptions, group, date, windows);
+    }
+    if (venue.environment === "outdoor" && area.weekdays.every(time => /stängt för säsongen/iu.test(time)) &&
+      !exceptions.some(item => item.to >= today && item.intervals.length)) {
+      closure = { text: normal(area.weekdays[0]), url: source.url };
+    }
+    return group;
+  });
+  return { hours, exceptions, closure };
+}
+
+function lugnetEventHours(venue, html, today) {
+  const $ = load(html);
+  const row = lines($, $(".pagecontent li")).find(line => /^badhuset är stängt\b/iu.test(line));
+  const period = row?.match(/(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})/u);
+  const year = Number(new URL(venue.exceptionsUrl).pathname.match(/20\d{2}/u)?.[0]);
+  if (!period || !year) throw new Error("Unrecognized Lugnet championship closure");
+  const from = dateOf(period[1], today, year);
+  const to = dateOf(period[2], today, year);
+  if (!from || !to || from > to) throw new Error("Invalid Lugnet championship dates");
+  return { exceptions: [{ from, to, intervals: [] }],
+    notices: [{ from, to, text: "Badhuset är stängt under skid-VM.", url: venue.exceptionsUrl }] };
+}
+
+function parseBjursas($, _venue, source, today) {
+  const content = $(".pagecontent");
+  const text = lines($, content).join(" ");
+  const season = text.match(/öppnar (\d{1,2} \p{L}+ 20\d{2}), stänger (\d{1,2} \p{L}+ 20\d{2})/iu);
+  if (!season) throw new Error("Missing Bjursåsbadet season dates");
+  const validFrom = dateOf(season[1], today);
+  const validTo = dateOf(season[2], today);
+  if (!validFrom || !validTo || validFrom > validTo) throw new Error("Invalid Bjursåsbadet season");
+  const week = Array.from({ length: 7 }, () => []);
+  const rows = lines($, content.find("li")).filter(line => /^(?:onsdagar|torsdagar|fredagar)\s*:/iu.test(line));
+  if (rows.length !== 3) throw new Error("Missing Bjursåsbadet public swimming sessions");
+  for (const row of rows) {
+    const day = weekdays.indexOf(row.toLowerCase().split(":")[0].replace(/ar$/u, ""));
+    const label = row.match(/:\s*(Familjebad|Damer|Herrar)\b/iu)?.[1];
+    const window = clockRanges(row.replace(/\.$/u, ""));
+    if (day < 0 || !label || window?.length !== 1) throw new Error("Unrecognized Bjursåsbadet public swim session");
+    week[day] = window.map(interval => ({ ...interval, note: label, ...(/^(?:damer|herrar)$/iu.test(label) && { restricted: true }) }));
+  }
+  const group = { ...makeGroup({ label: "Simhall", kind: "swim" }, week, source), validFrom, validTo };
+  const exceptions = [];
+  const notices = [];
+  const maintenance = text.match(/hålla stängt från och med (\d{1,2} \p{L}+)\s*[-–]?\s*(20\d{2}) till och med (\d{1,2} \p{L}+)\s*[-–]?\s*(20\d{2}) på grund av planerat underhållsarbete/iu);
+  if (maintenance) {
+    const from = dateOf(maintenance[1], today, Number(maintenance[2]));
+    const to = dateOf(maintenance[3], today, Number(maintenance[4]));
+    if (!from || !to || from > to) throw new Error("Invalid Bjursåsbadet maintenance dates");
+    exceptions.push({ from, to, intervals: [] });
+    notices.push({ from, to, text: "Bjursåsbadet är stängt för planerat underhåll.", url: source.url });
+  }
+  if (/dag före röd dag, röd dag eller skollov är badet stängt/iu.test(text)) {
+    for (const year of new Set([Number(validFrom.slice(0, 4)), Number(validTo.slice(0, 4))])) {
+      const dates = holidayDates(year);
+      for (const name of publicHolidays) {
+        const date = dates[name];
+        for (const closed of [addDays(date, -1), date]) {
+          if (closed >= validFrom && closed <= validTo) addOverride(exceptions, group, closed, []);
+        }
+      }
+    }
+  }
+  return { hours: [group], exceptions, notices };
+}
+
+function bjursasSchoolHolidayHours(venue, html, today, hours) {
+  const $ = load(html);
+  const group = hours[0];
+  const exceptions = [];
+  let inSchool = false;
+  let found = false;
+  let lastDay;
+  const close = (from, to) => {
+    if (!from || !to || from > to || to < group.validFrom || from > group.validTo) return;
+    exceptions.push({ from, to, intervals: [] });
+  };
+  for (const node of $(".pagecontent").find("h2,table").toArray()) {
+    if (node.name === "h2") inSchool = normal($(node).text()) === "Falu kommuns grundskolor";
+    if (!inSchool || node.name !== "table") continue;
+    const year = Number($(node).find("caption,h3").first().text().match(/20\d{2}/u)?.[0]);
+    if (!year) continue;
+    found = true;
+    for (const [label, event] of tableRows($, node)) {
+      if (/^(?:skolstart|terminsavslutning)/iu.test(event ?? "")) {
+        const date = dateOf(label, today, year);
+        if (date && lastDay && /^skolstart/iu.test(event)) close(addDays(lastDay, 1), addDays(date, -1));
+        lastDay = /^terminsavslutning/iu.test(event) ? date : undefined;
+      }
+      if (!/(?:sportlov|påsklov|höstlov|lovdag)/iu.test(event ?? "")) continue;
+      const range = label.match(/^(\d{1,2})(?:\s+(\p{L}+))?\s*[-–]\s*(\d{1,2})\s+(\p{L}+)/u);
+      const from = dateOf(range ? `${range[1]} ${range[2] ?? range[4]}` : label, today, year);
+      const to = range ? dateOf(`${range[3]} ${range[4]}`, today, year) : from;
+      close(from, to);
+    }
+  }
+  if (!found) throw new Error("Missing Falu school term calendar");
+  return { exceptions, notices: [] };
+}
+
 function parseBotkyrka($, source, today) {
   const specs = [
     { label: "Motionssim", kind: "swim", poolKind: "lap" },
@@ -2279,6 +2403,8 @@ const parsers = {
   datedParydSummer: parseParydSummer,
   vattnetsHus: parseVattnetsHus,
   datedLammhultSummer: parseLammhultSummer,
+  lugnetCalendar: parseLugnet,
+  bjursasWeek: parseBjursas,
   luleaIndoor: parseLuleaIndoor,
   datedLuleaSummer: parseLuleaSummer,
   datedSundsvallOutdoors: parseSundsvallOutdoors,
@@ -2364,6 +2490,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "lugnetCalendar") return lugnetEventHours(venue, html, today);
+  if (venue.format === "bjursasWeek") return bjursasSchoolHolidayHours(venue, html, today, hours);
   if (venue.format === "borasWeek") return borasSpecialHours(venue, html, today, hours);
   if (venue.format === "himlabadet") return himlabadetCalendar(venue, html, today, hours);
   if (venue.format !== "weekSpans") {

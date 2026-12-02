@@ -434,6 +434,18 @@
     ]
   },
   {
+    "municipalityCode": "2080",
+    "status": "in review",
+    "sources": [
+      "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
+      "https://www.lugnet.se/om-lugnet/oppettider.html",
+      "https://www.lugnet.se/aktiviteter/bad/utebad.html",
+      "https://www.lugnet.se/skid-vm-2027.html",
+      "https://www.falun.se/utbildning--barnomsorg/lov-och-ledigheter.html",
+      "https://www.falun.se/kommun--demokrati/politik-och-demokrati/sa-kan-du-paverka/medborgardialoger/om-slattaanlaggningen.html"
+    ]
+  },
+  {
     "municipalityCode": "2180",
     "status": "in review",
     "sources": [

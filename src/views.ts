@@ -101,6 +101,8 @@ const operatorLogos = new Map([
   ["Huddinge kommun", { src: `${base}operators/huddinge-kommun.svg`, kind: "local operator-logo-huddinge", width: 192, height: 54 }],
   ["Filborna Arena", { src: `${base}operators/filborna-arena.png`, kind: "local operator-logo-local-dark", width: 600, height: 218 }],
   ["First Camp", { src: `${base}operators/first-camp.svg`, kind: "local operator-logo-local-dark", width: 210, height: 43 }],
+  ["Falu kommun", { src: `${base}operators/falu-kommun.svg`, kind: "local operator-logo-local-dark", width: 676, height: 222 }],
+  ["Lugnet", { src: `${base}operators/lugnet.png`, kind: "local operator-logo-local-dark", width: 198, height: 64 }],
   ["Got Event", { src: `${base}operators/got-event.png`, kind: "local operator-logo-local-dark", width: 412, height: 64 }],
   ["Malmö stad", { src: `${base}operators/malmo-stad.png`, kind: "local operator-logo-local-dark", width: 178, height: 27 }],
   ["Jönköpings kommun", { src: `${base}operators/jonkopings-kommun.png`, kind: "local operator-logo-local-dark", width: 197, height: 52 }],
@@ -120,6 +122,7 @@ export function operatorLogo(operator: string, decorative = false, inOption = fa
 
 const facilityBrands = new Map([
   ["gottsundabadet", "Gottsundabadet"],
+  ["lugnets-badhus", "Lugnet"],
   ["himlabadet", "Himlabadet"],
   ["sundstabadet", "Sundstabadet"],
   ["storsjobadet", "Storsjöbadet"],
