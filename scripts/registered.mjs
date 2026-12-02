@@ -13350,6 +13350,42 @@ function parseStorhognaSwim($, _venue, source) {
   return { hours: [makeGroup({ label: "Bad & bastu", kind: "swim", poolKind: "leisure" }, weekdays.map(() => intervals), source)] };
 }
 
+function parseLangbrohallen($, _venue, source, today) {
+  const rows = lines($, $(".entry-content").first());
+  const start = rows.findIndex(row => /^öppettider simhallen allmänhetens bad/iu.test(row));
+  const end = rows.findIndex((row, index) => index > start && /^tider gäller för tillgången/iu.test(row));
+  if (start < 0 || end < 0) throw new Error("Missing Långbrohallen public swimming section");
+
+  const publicRows = rows.slice(start + 1, end);
+  const terms = publicRows.flatMap(row => Array.from(
+    row.matchAll(/\b(?:VT|HT)\s+(20\d{2})\s+(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})/giu),
+    ([, year, starts, ends]) => {
+      const from = dateOf(starts, today, Number(year));
+      const to = dateOf(ends, today, Number(year));
+      if (!from || !to || from > to) throw new Error("Invalid Långbrohallen term");
+      return { from, to };
+    }
+  ));
+  const week = weekdays.map(day => {
+    const row = publicRows.find(line => line.toLowerCase().startsWith(day.slice(0, 3) + ":"));
+    return row ? clockRanges(row) : [];
+  });
+  if (!terms.length || week.some(day => day === null) || !week.some(day => day.length)) {
+    throw new Error("Incomplete Långbrohallen schedule");
+  }
+
+  const pool = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
+  const exceptions = [];
+  const first = terms.map(term => term.from).sort()[0];
+  const last = terms.map(term => term.to).sort().at(-1);
+  for (let date = first; date <= last; date = addDays(date, 1)) {
+    const insideTerm = terms.some(term => term.from <= date && date <= term.to);
+    const day = (new Date(date).getUTCDay() + 6) % 7;
+    addOverride(exceptions, pool, date, insideTerm ? week[day] : []);
+  }
+  return { hours: [pool], exceptions };
+}
+
 function parseStugunTerms($, _venue, source, today) {
   const period = /^(\d{1,2} \p{L}+)\s+till och med\s+(\d{1,2} \p{L}+) (20\d{2})$/iu;
   const anchor = heading($, "^Inomhusbadet i Stugun$").closest(".sv-text-portlet");
@@ -14223,6 +14259,7 @@ const parsers = {
   bergPoolHours: parseBergPoolHours,
   ratansSeason: parseRatansSeason,
   storhognaSwim: parseStorhognaSwim,
+  datedLangbrohallen: parseLangbrohallen,
   datedStugunTerms: parseStugunTerms,
   enaPoolWeek: parseEnaPoolWeek,
   skonvikPublicWeek: parseSkonvikPublicWeek,

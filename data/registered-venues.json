@@ -1690,6 +1690,117 @@
     }]
   },
   {
+    "id": "langbrohallen",
+    "name": "Långbrohallen",
+    "operator": "Långbrohallen AB",
+    "municipalityCode": "0180",
+    "format": "datedLangbrohallen",
+    "url": "https://www.langbrohallen.se/",
+    "address": "Stora Kvinns väg 93",
+    "district": "Älvsjö",
+    "location": [
+      59.27818,
+      17.97638
+    ],
+    "contact": {
+      "phone": "08-88 11 00",
+      "email": "info@langbrohallen.se"
+    },
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          27,
+          27.5
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Enstaka bad betalas med Swish på plats. Du kan byta om och duscha cirka 15 minuter före angiven simtid."
+      ],
+      "links": [
+        {
+          "title": "Älvsjö AIK:s öppna simning för barn och ungdomar",
+          "url": "https://alvsjoaiksimning.se/oppet-hus"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://monasimskola.com/platser/simskola-stockholm/langbrohallen/",
+        "publisher": "Monas simskola",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2024/06/langbrohallen.jpg",
+            "caption": "Simbassängen i Långbrohallen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marieviksbadet",
+    "name": "Marieviksbadet",
+    "operator": "Stockholms stad",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "url": "https://parker.stockholm/hitta-badplats/badplats/marieviksbadet/",
+    "directory": "https://parker.stockholm/hitta-badplats/",
+    "requiredText": "Anläggningen är öppen året om",
+    "address": "Årstaängsvägen 11",
+    "district": "Marievik",
+    "location": [
+      59.309759,
+      18.031339
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Fri entré året om. Kajbadets bassänger fylls med sjövatten. Under vintern hålls en av bassängerna fri från is."
+      ],
+      "links": [
+        {
+          "title": "Aktuell badvattenkvalitet",
+          "url": "https://parker.stockholm/hitta-badplats/badvattenkvalitet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://parker.stockholm/hitta-badplats/badplats/marieviksbadet/",
+        "publisher": "Stockholms stad",
+        "images": [
+          {
+            "url": "/optimized/serviceunitspage/filer/hitta/8af2f0bc-a6f7-4e66-b02f-2fe4087f4981.jpg",
+            "caption": "Kajbadet och bryggorna vid Marieviksbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "furulundsbadet",
     "name": "Furulundsbadet",
     "municipalityCode": "1380",
