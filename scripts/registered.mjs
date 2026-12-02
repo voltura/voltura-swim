@@ -7807,23 +7807,41 @@ function parseSaxnasSummer($, _venue, source, today) {
   return data;
 }
 
+function pirateIslandCalendarQuery(today) {
+  const year = Number(today.slice(0, 4));
+  return { start_date: year + "-01-01", end_date: year + 1 + "-12-31", per_page: 100 };
+}
+
 async function fetchPirateIslandCalendar(hours, today, fetchOfficial) {
   const url = new URL("/wp-json/tribe/events/v1/events", hours);
-  const year = Number(today.slice(0, 4));
-  url.search = new URLSearchParams({ start_date: year + "-01-01", end_date: year + 1 + "-12-31", per_page: "100" });
+  url.search = new URLSearchParams(pirateIslandCalendarQuery(today));
   return fetchOfficial(url.href, "json");
 }
 
+function pirateIslandEventDate(value) {
+  if (typeof value !== "string") return;
+  const date = value.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(date)) return;
+  const parsed = new Date(date);
+  if (Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date) return date;
+}
+
 function parsePirateIslandCalendar(calendar, _venue, source, today) {
-  if (!Array.isArray(calendar?.events) || calendar.total_pages > 1) throw new Error("Incomplete Pirate Island calendar");
+  const { start_date: firstDate, end_date: lastDate, per_page: limit } = pirateIslandCalendarQuery(today);
+  if (!Array.isArray(calendar?.events) || calendar.events.length > limit || calendar.total_pages > 1) {
+    throw new Error("Incomplete Pirate Island calendar");
+  }
   const group = makeGroup({ label: "Vattenland", kind: "swim" }, emptyWeek(), source);
   const exceptions = [];
   let closure;
   for (const { title, start_date: starts, end_date: ends, description } of calendar.events) {
-    const from = starts?.slice(0, 10), to = ends?.slice(0, 10);
-    if (!from || !to || !Number.isFinite(Date.parse(from)) || !Number.isFinite(Date.parse(to)) || from > to) {
+    const start = pirateIslandEventDate(starts), end = pirateIslandEventDate(ends);
+    if (!start || !end || start > end) {
       throw new Error("Invalid Pirate Island calendar dates");
     }
+    if (end < firstDate || start > lastDate) continue;
+    const from = start < firstDate ? firstDate : start;
+    const to = end > lastDate ? lastDate : end;
     if (/stängt för säsongen/iu.test(title) && from <= today && to >= today) {
       closure = { from, to, text: "Stängt för säsongen", url: source.url };
     }
@@ -7831,7 +7849,7 @@ function parsePirateIslandCalendar(calendar, _venue, source, today) {
     const hours = lines($, $("body")).filter(row => /(?:äventyrsbad(?:et)?|vattenland(?:et)?)\s*(?:är\s+)?(?:öppet\s+)?kl\.?\s*\d/iu.test(row))
       .map(row => clockRanges(fullClock(row.replace(/\.$/u, "")))).find(value => value?.length);
     if (!hours) continue;
-    for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, hours);
+    exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: hours });
   }
   return { hours: [group], exceptions, closure };
 }
@@ -14334,6 +14352,12 @@ const parsers = {
   factsOnly: parseSeason,
 };
 
+function publishedCoordinates(latitude, longitude) {
+  const number = value => typeof value === "number" || typeof value === "string" && value.trim() ? Number(value) : NaN;
+  const lat = number(latitude), lon = number(longitude);
+  if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) return [lat, lon];
+}
+
 function parsedFacts($, venue, url) {
   const region = venue.factsSelector ? $(venue.factsSelector).first() : $("main").length ? $("main") : $("body");
   const structured = $("script[type='application/ld+json']").toArray().flatMap(node => {
@@ -14341,8 +14365,11 @@ function parsedFacts($, venue, url) {
   }).find(entry => entry?.geo && entry.address);
   const maps = region.find("a[href*='google']").toArray().map(node => $(node).attr("href"))
     .map(link => link?.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/u)).find(Boolean);
-  const coordinates = structured ? [structured.geo.latitude, structured.geo.longitude].map(Number) : maps?.slice(1).map(Number);
-  const location = coordinates?.every(Number.isFinite) ? coordinates : venue.location;
+  const location = publishedCoordinates(structured?.geo.latitude, structured?.geo.longitude)
+    ?? publishedCoordinates(maps?.[1], maps?.[2]) ?? venue.location;
+  const streetAddress = structured?.address.streetAddress;
+  const address = typeof streetAddress === "string" && streetAddress.length <= 300 && streetAddress.isWellFormed()
+    ? normal(streetAddress) || venue.address : venue.address;
   const photos = region.find("img[src]").toArray().flatMap(node => {
     const src = $(node).attr("src");
     const alt = normal($(node).attr("alt") ?? "");
@@ -14359,7 +14386,7 @@ function parsedFacts($, venue, url) {
     facebook: foundContact?.facebook ?? venue.contact.facebook,
     source: url,
   } : foundContact;
-  return { address: structured?.address.streetAddress || venue.address, location, contact, photos };
+  return { address, location, contact, photos };
 }
 
 export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection) {

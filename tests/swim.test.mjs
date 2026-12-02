@@ -487,6 +487,44 @@ test("registered, dated public hours do not repeat and missing required sources 
   assert.equal(availability(incomplete, at, true).kind, "unconfirmed");
 });
 
+test("registered facts accept structured addresses and coordinates and fall back when fields are invalid", () => {
+  const venue = { id: "facts-pool", name: "Facts pool", municipalityCode: "0192", operator: "Fixture",
+    url: "https://example.com/", format: "factsOnly", address: "Gatan 1", location: [59.3, 18.1] };
+  const markup = "<main><h1>Facts pool</h1></main>";
+  const facts = (streetAddress, latitude, longitude, link = "") => {
+    const data = JSON.stringify({ address: { streetAddress }, geo: { latitude, longitude } });
+    const page = `<script type="application/ld+json">${data}</script>${link}`;
+    const [section] = parseRegistered(venue, markup, page, "2026-12-02", "2026-12-02T10:00:00Z").sections;
+    return { address: section.address, location: section.location };
+  };
+  assert.deepEqual(facts("  Badvägen  3  ", "59.4", 18.2), { address: "Badvägen 3", location: [59.4, 18.2] });
+  assert.deepEqual(facts({ name: "Badvägen" }, null, true), { address: venue.address, location: venue.location });
+  const maps = '<a href="https://www.google.com/maps/place/!3d59.5!4d18.3">Karta</a>';
+  assert.deepEqual(facts(" ", 91, 18.2, maps), { address: venue.address, location: [59.5, 18.3] });
+});
+
+test("Pirate Island preserves dated admission and bounds its calendar to the requested years", () => {
+  const venue = { id: "pirate-pool", name: "Pirate pool", municipalityCode: "0840", operator: "Fixture",
+    url: "https://example.com/", format: "datedPirateIslandCalendar" };
+  const event = (start_date, end_date) => ({
+    title: "Badöppet", start_date, end_date, description: "<p>Vattenland öppet kl. 11:00–17:00.</p>",
+  });
+  const parse = events => parseRegistered(venue, { events, total_pages: 1 }, undefined,
+    "2026-12-02", "2026-12-02T10:00:00Z").sections[0];
+  const section = parse([
+    event("2025-12-30 11:00:00", "2026-01-03 17:00:00"),
+    event("2027-07-01", "2027-07-07"),
+    event("2028-07-01", "2028-07-07"),
+  ]);
+  assert.deepEqual(section.exceptions.map(({ from, to }) => [from, to]),
+    [["2026-01-01", "2026-01-03"], ["2027-07-01", "2027-07-07"]]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2027-07-04"), [{ start: 660, end: 1020 }]);
+  assert.equal(publicHoursFor(section, section.hours[0], "2027-07-08"), null);
+  assert.throws(() => parse([event("2027-02-29", "2027-03-03")]), /Invalid Pirate Island calendar dates/u);
+  assert.throws(() => parse(Array.from({ length: 101 }, () => event("2027-07-01", "2027-07-01"))),
+    /Incomplete Pirate Island calendar/u);
+});
+
 test("Gothenburg calendars preserve dates, admission and age-restricted sessions", () => {
   const today = "2026-12-02";
   const checkedAt = "2026-12-02T13:00:00Z";
