@@ -6003,6 +6003,55 @@ function parseAvestaPool($, venue, source, today) {
   return { hours, exceptions, notices };
 }
 
+function moraSwimWindows(text, note) {
+  const windows = clockRanges(text);
+  if (!windows || !note) return windows;
+  const restriction = clockRanges(note)?.[0];
+  if (!restriction) return windows.map(window => ({ ...window, note }));
+  return windows.flatMap(window => {
+    const start = Math.max(window.start, restriction.start);
+    const end = Math.min(window.end, restriction.end);
+    if (start >= end) return [window];
+    return [
+      ...(window.start < start ? [{ start: window.start, end: start }] : []),
+      { start, end, note },
+      ...(end < window.end ? [{ start: end, end: window.end }] : []),
+    ];
+  });
+}
+
+function parseMoraSwim($, venue, source, today, calendar) {
+  const regular = lines($, $("main p"));
+  const week = weekdays.map(day => {
+    const start = "öppettider " + day + ":";
+    const noteStart = "beskrivning " + day + ":";
+    const text = regular.find(row => row.toLowerCase().startsWith(start));
+    const note = regular.find(row => row.toLowerCase().startsWith(noteStart));
+    return text ? moraSwimWindows(text.slice(start.length), note?.slice(noteStart.length).trim()) : null;
+  });
+  if (week.some(value => value === null)) throw new Error("Missing Mora pool weekdays");
+  const gate = windows => combineSwimWindows(windows.map(({ start, end }) => ({ start, end })))
+    .map(interval => ({ ...interval, end: interval.end - venue.lastEntryMinutes })).filter(window => window.end > window.start);
+  const swim = makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week.map(gate), source);
+  const exceptions = [];
+  if (calendar) {
+    const special = load(calendar);
+    const panel = special("main a").filter((_, node) => /^Hitta till Mora simhall/iu.test(normal(special(node).text())))
+      .first().closest(".sv-decoration-content");
+    const days = tableRows(special, panel.find("table")).slice(1);
+    if (!days.length) throw new Error("Missing Mora pool calendar");
+    for (const [, when, text, note] of days) {
+      const date = dateOf(when, today);
+      const windows = moraSwimWindows(text ?? "", note);
+      if (!date || windows === null) throw new Error("Invalid Mora pool calendar row");
+      addOverride(exceptions, swim, date, windows);
+      addOverride(exceptions, entry, date, gate(windows));
+    }
+  }
+  return { hours: [swim, entry], exceptions };
+}
+
 function knivstaHolidayHours(html, venue, today, hours) {
   const $ = load(html);
   const rows = $("main table").toArray().map(node => tableRows($, node))
@@ -11808,6 +11857,7 @@ const parsers = {
   datedKneippbyn: parseKneippbyn,
   weeklyTables: parseWeeklyTables,
   avestaPool: parseAvestaPool,
+  moraSwim: parseMoraSwim,
   storumanHours: parseStorumanHours,
   malaHours: parseMalaHours,
   knivstaWeek: parseWeeklyTables,
@@ -11996,7 +12046,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     !datedOnly && hours.some(group => group.week.some(value => value === null)))) {
     throw new Error("Incomplete opening hours");
   }
-  const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim"].includes(venue.format)
+  const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim"].includes(venue.format)
     ? registeredExceptions(venue, specialHours, today, hours) : { exceptions: [], notices: [] };
   const previousStatus = previousSection?.sources.status;
   const factsData = parsedFactsPage ? parsedFacts(parsedFactsPage, venue, factsUrl) : {

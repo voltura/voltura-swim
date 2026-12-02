@@ -11474,6 +11474,40 @@
     }]
   },
   {
+    "id": "mora-simhall",
+    "name": "Mora simhall",
+    "operator": "Mora kommun",
+    "municipalityCode": "2062",
+    "format": "moraSwim",
+    "url": "https://morakommun.se/uppleva-och-gora/idrott-motion-och-aktiviteter/hallar-och-idrottsanlaggningar/mora-simhall/om-mora-simhall.html",
+    "hoursUrl": "https://morakommun.se/oppettider/mora-simhall/ordinarie-oppettider.html",
+    "exceptionsUrl": "https://morakommun.se/kommun-och-politik/oppettider-i-kommunens-verksamheter.html",
+    "directory": "https://morakommun.se/uppleva-och-gora/idrott-motion-och-aktiviteter/hallar-och-idrottsanlaggningar/mora-simhall.html",
+    "address": "Skeppshusvägen 4",
+    "district": "Mora",
+    "location": [61.0089249, 14.5283291],
+    "contact": { "phone": "0250-262 40", "email": "simhallen@mora.se" },
+    "lastEntryMinutes": 30,
+    "amenities": ["sauna", "hotTub", "classes"],
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [27.5, 27.5] },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "temperature": [27.5, 27.5] },
+      { "name": "Plaskbassängen", "kind": "leisure", "temperature": [27.5, 27.5] },
+      { "name": "Bubbelpoolen", "kind": "leisure", "temperature": [38, 38] }
+    ],
+    "visit": {
+      "notes": ["Ta med eget hänglås eller köp ett i kassan. Omklädningsrummen är öppna i 15 minuter efter att badet stängt."]
+    },
+    "photoSources": [{
+      "url": "https://morakommun.se/uppleva-och-gora/idrott-motion-och-aktiviteter/hallar-och-idrottsanlaggningar/mora-simhall/om-mora-simhall.html",
+      "images": [{
+        "url": "/images/18.4698e23c16faf150b5413b4e/1579625478334/Mora%20simhall.jpg",
+        "preview": "/images/18.4698e23c16faf150b5413b4e/1579625478334/x480p/Mora%20simhall.jpg",
+        "caption": "25-metersbassängen i Mora simhall"
+      }]
+    }]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",
