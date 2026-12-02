@@ -189,6 +189,7 @@ const operatorLogos = new Map([
     ["Rörholmsbadet Camping", "rorholmsbadet-camping.svg", 979, 260],
     ["Kosta Lodge", "kosta-lodge.png", 244, 256],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
+    ["Norsjö kommun", "norsjo-kommun.svg", 168.59, 57.3],
     ["Storumans kommun", "storumans-kommun.png", 200, 79],
     ["Malå kommun", "mala-kommun.svg", 104, 120],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],

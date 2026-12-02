@@ -6693,6 +6693,55 @@ function parseMotalaCalendar($, venue, source, today) {
   return { hours: [...hours, entry], exceptions };
 }
 
+function parseNorsjoHours($, venue, source) {
+  const reference = $("meta[property='article:modified_time']").attr("content")?.slice(0, 10);
+  if (!reference || !Number.isFinite(Date.parse(reference))) throw new Error("Missing Norsjö schedule date");
+  const year = Number(reference.slice(0, 4));
+  const groups = [
+    { label: "Simhall", kind: "swim" },
+    { label: "Babybad", kind: "swim", poolKind: "teaching" },
+  ];
+  const hours = groups.map(group => makeGroup(group, emptyWeek(), source));
+  const headers = $("main p").filter((_, node) => /^vecka \d{1,2}$/iu.test(normal($(node).text())));
+  if (!headers.length) throw new Error("Missing Norsjö weekly schedules");
+  const exceptions = [];
+  const weeks = new Set();
+  for (const header of headers.toArray()) {
+    const week = Number(normal($(header).text()).match(/\d{1,2}/u)?.[0]);
+    if (week < 1 || week > 53 || weeks.has(week)) throw new Error("Invalid Norsjö swimming week");
+    weeks.add(week);
+    const from = [year - 1, year, year + 1].map(candidate => isoWeekStart(candidate, week))
+      .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(reference)) - Math.abs(Date.parse(b) - Date.parse(reference)))[0];
+    const byGroup = groups.map(() => emptyWeek().map(() => []));
+    let day = -1;
+    const rows = [];
+    for (let paragraph = $(header).next(); paragraph.length; paragraph = paragraph.next()) {
+      if (/^vecka /iu.test(normal(paragraph.text()))) break;
+      if (paragraph.is("p")) rows.push(...lines($, paragraph));
+    }
+    for (const row of rows) {
+      const weekday = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+      if (weekday >= 0) {
+        day = weekday;
+        continue;
+      }
+      const times = day >= 0 && clockRanges(row);
+      if (!times?.length) continue;
+      const group = /babybad/iu.test(row) ? 1 : /allmänbad|barnpool|motionssim/iu.test(row) ? 0 : -1;
+      if (group < 0) continue;
+      const note = row.replace(/^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}\s*/u, "");
+      byGroup[group][day].push(...times.map(interval => note ? { ...interval, note } : interval));
+    }
+    if (!byGroup[0].some(day => day.length)) throw new Error("Missing Norsjö public swimming times");
+    for (const [index, group] of hours.entries()) {
+      byGroup[index].forEach((intervals, day) => addOverride(exceptions, group, addDays(from, day), intervals));
+    }
+  }
+  const cutoff = lines($, headers.first().parent()).find(row => /^obs: bassäng.*stänger 30 minuter/iu.test(row));
+  const visit = cutoff ? { ...venue.visit, notes: [cutoff] } : venue.visit;
+  return { hours, exceptions, visit };
+}
+
 function parseSitevisionCalendar($, venue, source, today) {
   const items = $("main script[type='application/json'][data-id^='app_data_']").toArray().flatMap(node => {
     const data = JSON.parse($(node).text());
@@ -11682,6 +11731,7 @@ const parsers = {
   datedTibroWarm: parseTibroWarm,
   datedLimeparkCalendar: parseLimeparkCalendar,
   datedSitevision: parseSitevisionCalendar,
+  datedNorsjo: parseNorsjoHours,
   datedServiceGuide: parseServiceGuide,
   datedPublishedWeeks: parsePublishedWeeks,
   datedSeasonWeeks: parseSeasonWeeks,
