@@ -9557,7 +9557,7 @@
     ],
     "visit": {
       "notes": [
-        "Öppet bad på fredagar med drop-in i mån av plats."
+        "Drop-in i mån av plats."
       ],
       "links": [
         {
@@ -9572,6 +9572,7 @@
         "images": [
           {
             "url": "https://aquasund.se/wp-content/uploads/2026/07/mpool2-aspect-ratio-2160-1200.png",
+            "preview": "https://aquasund.se/wp-content/uploads/2026/07/mpool2-aspect-ratio-2160-1200-768x427.png",
             "caption": "Varmvattenbassängen på Aquasund Malmö"
           }
         ]
