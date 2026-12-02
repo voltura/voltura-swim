@@ -29,6 +29,10 @@ const operatorLogos = new Map([
     ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
+    ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
+    ["Jörns Bad & Sport AB", "jorns-bad-och-sport.png", 1014, 423],
+    ["Lövångers Folkets Hus", "folkets-hus-lovanger.png", 247, 77],
+    ["Södertörns Simsällskap", "sodertorns-simsallskap.png", 224, 224],
   ] as const).map(([name, file, width, height]) => [name, { src: `${base}operators/${file}`, kind: "local", width, height }] as const),
   ["Huddinge kommun", { src: `${base}operators/huddinge-kommun.svg`, kind: "local operator-logo-huddinge", width: 192, height: 54 }],
   ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
@@ -41,6 +45,10 @@ const operatorLogos = new Map([
 export function operatorLogo(operator: string, decorative = false, inOption = false) {
   const logo = operatorLogos.get(operator);
   return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${decorative ? "" : e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : inOption ? "" : e(operator);
+}
+
+export function facilityOperatorLogo(facility: Facility) {
+  return operatorLogo(facility.id === "gottsundabadet" ? "Gottsundabadet" : facility.operator);
 }
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
@@ -151,7 +159,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="compact-facts">${cardStatus.badge}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
-      ${operatorLogo(facility.operator)}
+      ${facilityOperatorLogo(facility)}
     </div>
   </article>`;
   const facilities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
@@ -170,7 +178,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-info"><div class="identity">
       ${title}
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
-      <p class="card-operator">${icon("district", 17)}${found.district ? `<span>${e(found.district)}</span>` : ""}${operatorLogo(facility.operator)}</p>
+      <p class="card-operator">${icon("district", 17)}${found.district ? `<span>${e(found.district)}</span>` : ""}${facilityOperatorLogo(facility)}</p>
     </div>
     <div class="tags card-features"${expanded ? " data-expanded" : ""}>
       ${lengths.map(length => `<span class="feature length" data-pill>${icon("length", 17)}${e(formatLengths([length], locale, units))}</span>`).join("")}
@@ -423,7 +431,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
     <div class="detail-identity"><h1>${e(facility.name)}</h1>
       ${main.address ? `<p>${icon("map", 17)} ${e(main.address)}</p>` : ""}
-      <p class="detail-operator">${icon("district", 17)} <span>${e([...new Set([main.district, facility.municipality].filter(Boolean))].join(" · "))}</span>${operatorLogo(facility.operator)}</p>
+      <p class="detail-operator">${icon("district", 17)} <span>${e([...new Set([main.district, facility.municipality].filter(Boolean))].join(" · "))}</span>${facilityOperatorLogo(facility)}</p>
     </div>
     <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, { upcoming: facility.upcoming }).markup}</div>
       <div class="detail-links"><a class="button subtle" href="${href(main.website ?? main.sources.hours.url)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>

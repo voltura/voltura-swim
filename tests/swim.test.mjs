@@ -224,6 +224,20 @@ test("dated municipal calendars retain public hours and never repeat them the fo
   assert.throws(() => parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00Z"), /Missing current public calendar/u);
 });
 
+test("the public swim sentence keeps regular hours, restrictions and seasonal closure distinct", () => {
+  const venue = { id: "lovangers-badhus", name: "Lövångers badhus", operator: "Lövångers Folkets Hus", municipalityCode: "2482",
+    format: "poolHoursSentence", url: "https://example.com/", hoursPrefix: "^Böljan öppen\\s+", closedPattern: "^Böljan stängd till\\b" };
+  const html = "<main><p>Böljan öppen tisdag &amp; torsdag, söndag mellan 16-20</p><p>Barnfritt i poolen kl.19-20</p></main>";
+  const section = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T12:00Z").sections[0];
+  assert.deepEqual(section.hours[0].week, [[], [{ start: 960, end: 1200 }], [], [{ start: 960, end: 1200 }], [], [], [{ start: 960, end: 1200 }]]);
+  assert.deepEqual(section.hours[0].notes, ["Barnfritt i poolen kl.19-20"]);
+  const closure = "<main><p>Böljan stängd till 1/9.</p></main>";
+  const summer = parseRegistered(venue, closure, undefined, "2026-08-20", "2026-08-20T12:00Z").sections[0];
+  assert.equal(summer.closure.to, "2026-08-31");
+  assert.deepEqual(summer.hours, []);
+  assert.throws(() => parseRegistered(venue, closure, undefined, "2026-09-02", "2026-09-02T12:00Z"), /after closure/u);
+});
+
 test("geography uses physical municipalities and a radius matches one qualifying entrance across counties", () => {
   assert.equal(counties.length, 21);
   assert.equal(municipalities.length, 290);

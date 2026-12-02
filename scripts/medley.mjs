@@ -192,17 +192,30 @@ function medleyPools($, hours) {
   return { pools: unique, count: total ? ({ två: 2, tre: 3, fyra: 4, fem: 5 }[total[1].toLowerCase()] ?? Number(total[1])) : undefined, text };
 }
 
-function photosFor($, venue) {
-  const assets = $(".header-content img").toArray().flatMap(item => {
+function photosFor($, source, selector = ".header-content img") {
+  return $(selector).toArray().flatMap(item => {
     const raw = $(item).attr("src");
     if (!raw) return [];
     const url = new URL(raw, medley);
     const caption = normal($(item).attr("alt") ?? "").replace(/^null$/iu, "");
     const preview = advertisedPreview($, item, url.origin);
     return url.origin === "https://cdn.medley.se" && /\.(?:png|jpe?g|webp)$/iu.test(url.pathname)
-      ? [{ url: url.href, source: venue.url, caption, publisher: "Medley", ...(preview ? { preview } : {}) }] : [];
+      ? [{ url: url.href, source, caption, publisher: "Medley", ...(preview ? { preview } : {}) }] : [];
   });
-  return [...new Map(assets.map(asset => [asset.url, asset])).values()].slice(0, 10);
+}
+
+function medleyPhotos($, facts, venue) {
+  const home = photosFor($, venue.url);
+  if (venue.id !== "centralbadet") return [...new Map(home.map(asset => [asset.url, asset])).values()].slice(0, 10);
+  const source = venue.url + "bad/";
+  const pool = photosFor(facts, source);
+  const cover = photosFor(facts, source, "main img[src*='ad3e0f68-ec94-45fc-b8c5-df20bba50531__81a73f975d6671f76f8289edeef71503baded9a3']").at(0);
+  const assets = new Map();
+  for (const asset of [...(cover ? [{ ...cover, cover: true }] : []), ...pool, ...home]) {
+    const id = new URL(asset.url).pathname.split("/").at(-1).split(/__|\./u)[0];
+    if (!assets.has(id)) assets.set(id, asset);
+  }
+  return [...assets.values()].slice(0, 10);
 }
 
 export function parseMedley(venue, home, opening, swimming, today, checkedAt, contactHtml) {
@@ -260,7 +273,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     id, name: venue.name, environment: venue.environment, address: jsonLd.address.streetAddress, website: venue.url, contact,
     location: [Number(jsonLd.geo.latitude), Number(jsonLd.geo.longitude)], district,
     hours, exceptions, notices, holidays: [], pools: details.pools, poolCount: details.count, amenities,
-    photos: photosFor($, venue), booking, schedules, visit,
+    photos: medleyPhotos($, factsPage, venue), booking, schedules, visit,
     sources: { hours: source, facts: { url: swimming ? venue.url + "bad/" : venue.url, checkedAt }, directory: directorySource },
   };
   return { id, name: venue.name, sections: [section], directory: medleyDirectory,
@@ -286,6 +299,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
         if (!facts && prior) Object.assign(updated.sections[0], {
           pools: prior.sections[0].pools, poolCount: prior.sections[0].poolCount, amenities: prior.sections[0].amenities,
+          ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
         return updated;

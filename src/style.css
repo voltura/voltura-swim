@@ -233,8 +233,8 @@ legend { padding:0; font-weight:680; }
 .compact-card .operator-logo img { width:64px; }
 .operator-select .operator-logo img, .chip .operator-logo img { width:70px; }
 .operator-select .operator-logo { display:none; }
-.operator-logo-local img { width:auto; max-width:108px; max-height:29px; }
-:is(.card, .operator-select, .chip) .operator-logo-local img { width:auto; max-width:74px; max-height:19px; }
+.operator-logo-local img { flex:none; width:auto; max-width:108px; height:29px; object-fit:contain; }
+:is(.card, .operator-select, .chip) .operator-logo-local img { width:auto; max-width:74px; height:19px; }
 @supports (appearance: base-select) {
   @media (forced-colors: none) {
     .operator-select selectedcontent { min-width:0; }

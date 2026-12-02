@@ -452,6 +452,33 @@ function parsePublicPoolTables($, venue, source, today) {
   return { hours, holidays, exceptions };
 }
 
+function parsePoolHoursSentence($, venue, source, today) {
+  const paragraphs = lines($, $("main, article").first().find("p"));
+  const closurePattern = new RegExp(venue.closedPattern, "iu");
+  const closed = paragraphs.find(text => closurePattern.test(text));
+  if (closed) {
+    const reopening = dateOf(closed, today);
+    if (!reopening || reopening <= today) throw new Error("Missing current swimming hours after closure");
+    const to = new Date(Date.parse(reopening) - 86_400_000).toISOString().slice(0, 10);
+    return { closure: { from: today, to, text: closed, url: source.url } };
+  }
+  const prefix = new RegExp(venue.hoursPrefix, "iu");
+  const line = paragraphs.find(text => prefix.test(text));
+  const schedule = line?.replace(prefix, "").match(/^(.+?)\s+mellan\s+(\d{1,2})(?:[.:](\d{2}))?\s*[-–—]\s*(\d{1,2})(?:[.:](\d{2}))?\.?$/iu);
+  if (!schedule) throw new Error("Missing published public swimming hours");
+  const [, labels, fromHour, fromMinute, toHour, toMinute] = schedule;
+  const days = labels.toLowerCase().split(/\s*(?:,|&|\boch\b)\s*/u).map(label => weekdays.indexOf(label));
+  const start = minutes(fromHour, fromMinute);
+  const end = minutes(toHour, toMinute);
+  if (!days.length || days.some(day => day < 0) || !(start < end) || end > 1440) {
+    throw new Error("Invalid published public swimming hours");
+  }
+  const week = weekdays.map((_, day) => days.includes(day) ? [{ start, end }] : []);
+  const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  group.notes = paragraphs.filter(text => /barnfritt\s/i.test(text)).slice(0, 1);
+  return { hours: [group] };
+}
+
 function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
@@ -481,6 +508,7 @@ const parsers = {
   datedSitevision: parseSitevisionCalendar,
   facilityHoursList: parseFacilityHoursList,
   publicPoolTables: parsePublicPoolTables,
+  poolHoursSentence: parsePoolHoursSentence,
   summer: parseSeason,
   seasonNotice: parseSeason,
   factsOnly: parseSeason,
@@ -516,7 +544,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const seasonal = ["summer", "seasonNotice", "factsOnly"].includes(venue.format);
   if (seasonal && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated");
-  if (!seasonal && (!hours.some(group => group.kind === "swim") ||
+  if (!seasonal && !closure && (!hours.some(group => group.kind === "swim") ||
     !datedOnly && hours.some(group => group.week.some(value => value === null)))) {
     throw new Error("Incomplete opening hours");
   }

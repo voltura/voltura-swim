@@ -2,7 +2,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { DirectoryResult, Point } from "./directory";
 import type { Section } from "./model";
-import { operatorLogo } from "./views";
+import { facilityOperatorLogo } from "./views";
 
 export type SwimMap = ReturnType<typeof createMap>;
 
@@ -56,7 +56,7 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
           detail.textContent = section.name;
           const operator = document.createElement("span");
           operator.className = "popup-operator";
-          operator.innerHTML = operatorLogo(facility.operator);
+          operator.innerHTML = facilityOperatorLogo(facility);
           popup.append(detail);
           if (facility.operator) popup.append(operator);
           const statusLine = document.createElement("p");

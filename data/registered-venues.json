@@ -1169,6 +1169,18 @@
       "gym",
       "sauna",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+        "publisher": "Skellefteå kommun",
+        "images": [
+          {
+            "url": "/images/200.679bb0de199a31e39e81335/1759495551193/shutterstock_244172107.webp",
+            "caption": "Genrebild från Skellefteå kommuns badhusguide"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1203,6 +1215,18 @@
       "gym",
       "sauna",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+        "publisher": "Skellefteå kommun",
+        "images": [
+          {
+            "url": "/images/200.679bb0de199a31e39e81336/1759495551373/35828901-senior-man-swimming-in-swimming-pool.webp",
+            "caption": "Genrebild från Skellefteå kommuns badhusguide"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1237,6 +1261,18 @@
       "gym",
       "sauna",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+        "publisher": "Skellefteå kommun",
+        "images": [
+          {
+            "url": "/images/200.679bb0de199a31e39e81337/1759495551562/thumbnail_IMG_4722.webp",
+            "caption": "Bild från Skellefteå kommuns badhusguide"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1271,6 +1307,18 @@
       "gym",
       "sauna",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+        "publisher": "Skellefteå kommun",
+        "images": [
+          {
+            "url": "/images/200.679bb0de199a31e39e81338/1759495551669/22413032-young-dad-teaching-his-little-son-to-swim-indoors.webp",
+            "caption": "Genrebild från Skellefteå kommuns badhusguide"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1299,6 +1347,18 @@
       "gym",
       "sauna",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+        "publisher": "Skellefteå kommun",
+        "images": [
+          {
+            "url": "/images/200.679bb0de199a31e39e81339/1759495551854/41603258-child-underwater-in-swimming-pool-kids-swim-580.webp",
+            "caption": "Genrebild från Skellefteå kommuns badhusguide"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1333,6 +1393,113 @@
       "gym",
       "sauna",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+        "publisher": "Skellefteå kommun",
+        "images": [
+          {
+            "url": "/images/200.679bb0de199a31e39e8133b/1759495552183/mp18099032-young-man-swimming-the-front-crawl-freestyle-in-a-pool.webp",
+            "caption": "Genrebild från Skellefteå kommuns badhusguide"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jorns-badhus",
+    "name": "Jörns badhus",
+    "operator": "Jörns Bad & Sport AB",
+    "municipalityCode": "2482",
+    "format": "factsOnly",
+    "url": "https://jornsbadochsport.se/",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+    "address": "Badhusgatan 4",
+    "district": "Jörn",
+    "location": [
+      65.058787,
+      20.037527
+    ],
+    "requiredText": "16 meter lång simbassäng",
+    "pools": [
+      {
+        "name": "16 m",
+        "kind": "lap",
+        "length": 16
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "selector": "img[src*='/bassang-']",
+        "match": "^bassang-"
+      },
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+        "publisher": "Skellefteå kommun",
+        "images": [
+          {
+            "url": "/images/200.679bb0de199a31e39e8133a/1759495551981/6160987-swimming-girl.webp",
+            "caption": "Genrebild från Skellefteå kommuns badhusguide"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lovangers-badhus",
+    "name": "Lövångers badhus",
+    "operator": "Lövångers Folkets Hus",
+    "municipalityCode": "2482",
+    "format": "poolHoursSentence",
+    "url": "https://www.folketshuslovanger.se/badhus-lovanger/",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+    "address": "Skolvägen 6",
+    "district": "Lövånger",
+    "location": [
+      64.371967,
+      21.314458
+    ],
+    "hoursPrefix": "^Böljan öppen\\s+",
+    "closedPattern": "^Böljan stängd till\\b",
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "selector": "img[src$='/Badhus-Lovanger-Bad.jpeg']"
+      },
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+        "publisher": "Skellefteå kommun",
+        "images": [
+          {
+            "url": "/images/200.679bb0de199a31e39e81335/1759495551193/shutterstock_244172107.webp",
+            "caption": "Genrebild från Skellefteå kommuns badhusguide"
+          }
+        ]
+      }
     ]
   }
 ]
