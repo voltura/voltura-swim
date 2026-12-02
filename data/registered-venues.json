@@ -19572,6 +19572,106 @@
     ]
   },
   {
+    "id": "toftabadet",
+    "name": "Toftabadet",
+    "operator": "Ängelholms kommun",
+    "municipalityCode": "1292",
+    "format": "angelholmMunicipal",
+    "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171daf",
+    "hoursUrl": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html",
+    "directory": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html",
+    "address": "Lyckgatan 4",
+    "district": "Munka Ljungby",
+    "location": [56.257294, 12.9583363],
+    "contact": { "phone": "0431-468 961" },
+    "pools": [{ "name": "25-metersbassängen", "kind": "lap", "length": 25, "temperature": [28, 28] }],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "notes": ["På torsdagar efter kl. 17 gäller motionssim från 18 år. Under terminerna gäller endast motionssim tisdag–torsdag kl. 15.00–16.05 medan simskolan pågår."],
+      "links": [{ "title": "Simskolebokning", "url": "https://engelholm.rbok.se/boka-aktiviteter" }]
+    },
+    "photoSources": [{
+      "url": "https://commons.wikimedia.org/wiki/File:Munka_Ljungby,_Toftabadet_och_Toftahallen.jpg",
+      "publisher": "Kigsz (CC BY-SA 4.0)",
+      "images": [{
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Munka_Ljungby%2C_Toftabadet_och_Toftahallen.jpg",
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Munka_Ljungby%2C_Toftabadet_och_Toftahallen.jpg/960px-Munka_Ljungby%2C_Toftabadet_och_Toftahallen.jpg",
+        "caption": "Toftabadet och Toftahallen från Lyckgatan"
+      }]
+    }]
+  },
+  {
+    "id": "vejbybadet",
+    "name": "Vejbybadet",
+    "operator": "Ängelholms kommun",
+    "municipalityCode": "1292",
+    "format": "angelholmMunicipal",
+    "environment": "outdoor",
+    "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171ee1",
+    "hoursUrl": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html",
+    "directory": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html",
+    "address": "Kustvägen 17",
+    "district": "Vejbystrand",
+    "location": [56.3122608, 12.76416235],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25 },
+      { "name": "Träningsbassängen", "kind": "teaching", "length": 12.5 },
+      { "name": "Plaskbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "notes": ["Badet är öppet under sommarsäsongen. Betala med kort eller Swish."],
+      "links": [{ "title": "Sommarsimskola", "url": "https://engelholm.rbok.se/boka-aktiviteter" }]
+    },
+    "photoSources": [{
+      "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html",
+      "images": [{
+        "url": "/images/200.571b207719175234cb2515c/1728048035392/Vejbybadet%203.webp",
+        "preview": "/images/200.571b207719175234cb2515c/1728048035392/x480p/Vejbybadet%203.webp",
+        "caption": "Vejbybadets bassänger i Vejbystrand"
+      }]
+    }]
+  },
+  {
+    "id": "vattnets-hus-angelholm",
+    "name": "Vattnets Hus Ängelholm",
+    "operator": "Kunskapsporten AB",
+    "municipalityCode": "1292",
+    "format": "vattnetsHusAngelholm",
+    "url": "https://vattnetshusangelholm.se/bad/",
+    "hoursUrl": "https://vattnetshusangelholm.se/ppettider",
+    "directory": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html",
+    "address": "Landshövdingevägen 9",
+    "district": "Ängelholm",
+    "location": [56.24049, 12.85918],
+    "contact": { "phone": "0431-450 300", "email": "vattnetshus@kunskapsporten.nu" },
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 10 },
+      { "name": "Äventyrsbadet", "kind": "leisure" },
+      { "name": "Två undervisnings- och rehabbassänger", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "visit": {
+      "notes": ["Dagbiljett köps i receptionen. Medlemmar har också tillgång till anläggningen utanför receptionens öppettider."],
+      "links": [
+        { "title": "Entrépriser", "url": "https://vattnetshusangelholm.se/prislista" },
+        { "title": "Simskola och babysim", "url": "https://vattnetshusangelholm.se/bad/simskola-och-babysim" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://vattnetshusangelholm.se/bad/",
+      "images": [{
+        "url": "https://impro.usercontent.one/appid/oneComWsb/domain/vattnetshusangelholm.se/media/vattnetshusangelholm.se/onewebmedia/Vattnets%20Hus%20motionsbass%C3%A4ng%20br%C3%B6stsim.jpg?withoutEnlargement&resize=1100,700",
+        "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/vattnetshusangelholm.se/media/vattnetshusangelholm.se/onewebmedia/Vattnets%20Hus%20motionsbass%C3%A4ng%20br%C3%B6stsim.jpg?withoutEnlargement&resize=480,320",
+        "caption": "Motionsbassängen på Vattnets Hus i Ängelholm"
+      }, {
+        "url": "https://impro.usercontent.one/appid/oneComWsb/domain/vattnetshusangelholm.se/media/vattnetshusangelholm.se/onewebmedia/Vattnets%20Hus%20badande%20mamma%20och%20barn.jpg?withoutEnlargement&resize=1100,700",
+        "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/vattnetshusangelholm.se/media/vattnetshusangelholm.se/onewebmedia/Vattnets%20Hus%20badande%20mamma%20och%20barn.jpg?withoutEnlargement&resize=480,320",
+        "caption": "Mamma och barn badar på Vattnets Hus i Ängelholm"
+      }]
+    }]
+  },
+  {
     "id": "ljungbyheds-friluftsbad",
     "name": "Ljungbyheds friluftsbad",
     "operator": "Klippans kommun",

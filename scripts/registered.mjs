@@ -7468,6 +7468,106 @@ function parseOrkelljungaPool($, _venue, source, today, specialHours) {
   return { hours: [hours], exceptions };
 }
 
+function parseAngelholmMunicipal($, venue, source, today) {
+  const table = $("main table").filter((_, node) => normal($(node).children("caption").text()) === "Ordinarie öppettider för " + venue.name).first();
+  const scope = table.closest(".sv-collapsible-content");
+  if (!scope.length) throw new Error("Missing Ängelholm municipal pool timetable");
+  const year = Number(today.slice(0, 4));
+  const rows = lines($, scope.find("h3,h4,p,li"));
+  const seasonClosed = rows.some(row => /är stängt för (?:säsongen|sommaren)/iu.test(row));
+  if (seasonClosed || venue.environment !== "outdoor" && today >= `${year}-07-01` && today <= `${year}-08-31`) {
+    return { closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const lead = (pattern, unit) => {
+    const row = rows.find(text => pattern.test(text));
+    const time = row?.match(unit);
+    if (!time) throw new Error("Missing Ängelholm municipal pool or ticket cutoff");
+    return time[1] ? Number(time[1]) : /halvtimme/iu.test(time[0]) ? 30 : 60;
+  };
+  const entryLead = lead(/kassan stänger/iu, /en timme|(\d+) min(?:uter)? före/iu);
+  const swimLead = lead(/badtiden slutar/iu, /en halvtimme|(\d+) min(?:uter)? före/iu);
+  const week = parseWeek(table.find("tbody tr").map((_, row) =>
+    $(row).children("td").slice(0, 2).map((_, cell) => normal($(cell).text())).get().join(" ")).get());
+  if (week.some(value => value === null)) throw new Error("Incomplete Ängelholm municipal pool timetable");
+  const cap = (windows, minutes) => windows.map(interval => ({ ...interval, end: interval.end - minutes })).filter(window => window.end > window.start);
+  const swim = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 25 }, week.map(day => cap(day, swimLead)), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week.map(day => cap(day, entryLead)), source);
+  if (venue.environment === "outdoor") {
+    const season = rows.map(row => row.match(/öppet för sommarsäsongen (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)(?: (20\d{2}))?/iu)).find(Boolean);
+    if (!season) throw new Error("Missing Vejbybadet published summer dates");
+    const seasonYear = Number(season[3] ?? year);
+    const from = dateOf(season[1], today, seasonYear);
+    const to = dateOf(season[2], today, seasonYear);
+    if (!from || !to || from > to) throw new Error("Invalid Vejbybadet summer dates");
+    if (today < from || today > to) return { closure: { text: "Stängt för säsongen", url: source.url } };
+    Object.assign(swim, { validFrom: from, validTo: to });
+    Object.assign(entry, { validFrom: from, validTo: to });
+  }
+  const exceptions = [];
+  for (const row of rows.filter(text => /(?:\bhar stängt\b|\bstängt\b)/iu.test(text))) {
+    const date = dateOf(row, today, year);
+    if (!date) continue;
+    for (const group of [swim, entry]) addOverride(exceptions, group, date, []);
+  }
+  return { hours: [swim, entry], exceptions };
+}
+
+function angelholmPublicWeek(pool, reception) {
+  return pool.map(window => reception.map(gate => ({ start: Math.max(window.start, gate.start), end: Math.min(window.end, gate.end) })))
+    .flat().filter(window => window.end > window.start);
+}
+
+function parseVattnetsHusAngelholm($, _venue, source, today) {
+  const rows = table => new Map(table.find("tr").toArray().map(row => {
+    const cells = $(row).children("td");
+    return [normal(cells.first().text()).toLowerCase(), normal(cells.eq(1).text())];
+  }));
+  const week = name => {
+    const section = $("h3").filter((_, node) => normal($(node).text()) === name).first().closest("[id]");
+    const values = rows(section.find("table").eq(section.find("h3").toArray().findIndex(node => normal($(node).text()) === name)));
+    const result = weekdays.map(day => clockRanges(values.get(day) ?? ""));
+    if (result.some(day => day === null)) throw new Error("Missing Vattnets Hus Ängelholm schedule: " + name);
+    return result;
+  };
+  const reception = week("Reception");
+  const specs = [
+    { heading: "25 meters bassängen", label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { heading: "Äventyrsbad", label: "Äventyrsbad", kind: "swim", poolKind: "leisure" },
+  ];
+  const hours = specs.map(spec => makeGroup(spec, week(spec.heading).map((windows, day) => angelholmPublicWeek(windows, reception[day])), source));
+  const exceptions = [];
+  const irregular = $("#Avvikande");
+  if (!irregular.length) throw new Error("Missing Vattnets Hus Ängelholm holiday schedule");
+  const aliases = { "trettonsdagsafton": "trettondagsafton", "långfredag": "långfredagen",
+    "valborg": "valborgsmässoafton", "kristihimmelsfärdsdagen": "kristi himmelsfärd", "lilljulafton": "dag före julafton" };
+  const year = Number(today.slice(0, 4));
+  const calendars = [holidayDates(year), holidayDates(year + 1)];
+  let title = "";
+  irregular.find("h1,h2,h3,h4,p,table").each((_, node) => {
+    const el = $(node);
+    if (el.parents("table").length) return;
+    if (!el.is("table")) {
+      title = normal(el.text()).toLowerCase();
+      return;
+    }
+    const values = rows(el);
+    const names = title === "stängt" ? [...values.keys()] : title.split(/,\s*/u);
+    for (const name of names) {
+      for (const dates of calendars) {
+        const date = dates[aliases[name] ?? name];
+        if (!date) continue;
+        const gate = title === "stängt" ? [] : clockRanges(values.get("reception") ?? "");
+        for (const group of hours) {
+          const windows = title === "stängt" ? [] : clockRanges(values.get(group.label.toLowerCase()) ?? "");
+          if (!windows || !gate) throw new Error("Incomplete Vattnets Hus Ängelholm holiday hours: " + title);
+          addOverride(exceptions, group, date, angelholmPublicWeek(windows, gate));
+        }
+      }
+    }
+  });
+  return { hours, exceptions };
+}
+
 function piteaWindows(row, cutoff) {
   const clean = row.replace(/\([^)]*\)/gu, "");
   const ranges = clean.matchAll(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b([^\d]*)/gu);
@@ -11106,6 +11206,8 @@ const parsers = {
   datedFirstCampPoolCard: parseFirstCampPoolCard,
   datedFirstCampDailyPool: parseFirstCampDailyPool,
   orkelljungaPool: parseOrkelljungaPool,
+  angelholmMunicipal: parseAngelholmMunicipal,
+  vattnetsHusAngelholm: parseVattnetsHusAngelholm,
   datedEdeforsCalendar: parseEdeforsCalendar,
   nordpoolen: parseNordpoolen,
   datedOutdoorCalendar: parseOutdoorCalendar,

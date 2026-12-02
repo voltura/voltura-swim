@@ -316,6 +316,10 @@
     "url": "https://nordpoolen.com/kalender",
     "evidence": "Babysim, Bodens Simförening"
   },
+  "vattnets-hus-angelholm": {
+    "url": "https://vattnetshusangelholm.se/bad/simskola-och-babysim",
+    "pattern": "Babysim nivå 1"
+  },
   "vattnets-hus-kalmar": {
     "url": "https://vattnetshuskalmar.actorsmartbook.se/",
     "evidence": "simskolor och babysim"
