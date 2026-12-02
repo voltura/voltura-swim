@@ -572,6 +572,28 @@ test("Gävle opening lists preserve the evening access rule and apply holiday ho
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), [{ start: 390, end: 690 }]);
 });
 
+test("Sundsvall keeps swim and gym hours separate and stops using a past season", () => {
+  const venue = { id: "sundsvall", name: "Testbad", municipalityCode: "2281",
+    url: "https://example.com/", format: "sundsvallAccordions", swimHeadings: ["Bad"] };
+  const accordion = (heading, content) => `<div class="sundsvall-main__accordion"><h2>${heading}</h2>
+    <div class="sv-decoration-content">${content}</div></div>`;
+  const daily = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<h4>${day}</h4><ul><li>07.00–09.00: Motionssim</li><li>10.00–11.00 Pensionärsbad 65+</li></ul>`)
+    .join("");
+  const html = `<main>
+    ${accordion("Ordinarie öppettider 24 augusti 2026–5 juni 2027",
+      `<h3>Bad</h3>${daily}<h3>Gym</h3><h4>Måndag</h4><p>07.00–22.00</p>`)}
+    ${accordion("Öppettider skollov", "<h3>Jullov</h3><h4>24 december</h4><ul><li>Stängt.</li></ul>")}
+    <p>Badet är stängt lördagen 5 december på grund av simtävling.</p>
+   </main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  const hours = section.hours[0];
+  assert.deepEqual(hoursFor(section, hours, "2026-12-07"), [{ start: 420, end: 540 }]);
+  assert.deepEqual(hoursFor(section, hours, "2026-12-05"), []);
+  assert.deepEqual(hoursFor(section, hours, "2026-12-24"), []);
+  assert.equal(hoursFor(section, hours, "2027-06-07"), null);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);

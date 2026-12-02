@@ -1,5 +1,75 @@
 [
   {
+    "id": "alnobadet",
+    "name": "Alnöbadet",
+    "municipalityCode": "2281",
+    "operator": "Sundsvalls kommun",
+    "format": "sundsvallAccordions",
+    "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet",
+    "directory": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar",
+    "address": "Raholmsvägen 27 A",
+    "district": "Alnö",
+    "location": [62.426107, 17.419467],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
+      { "name": "Äventyrsplask", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/alnobadet",
+      "images": [
+        { "url": "https://uploads.naturkartan-cdn.se/4ccb97a477eded6f51286bee25e3dfc4.jpg", "preview": "https://uploads.naturkartan-cdn.se/4ccb97a477eded6f51286bee25e3dfc4.jpg?width=480&quality=90&optimizer=image", "caption": "Alnöbadets inomhusbassäng" },
+        { "url": "https://uploads.naturkartan-cdn.se/a8627dce21608bd23bd22dbf59ea896a.jpg", "caption": "Äventyrsplask i Alnöbadet" }
+      ]
+    }]
+  },
+  {
+    "id": "njurundahallen",
+    "name": "Njurundahallen",
+    "municipalityCode": "2281",
+    "operator": "Sundsvalls kommun",
+    "format": "sundsvallAccordions",
+    "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+    "directory": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar",
+    "address": "Centrumgatan 1",
+    "district": "Kvissleby",
+    "location": [62.295122, 17.380177],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Lilla bassängen", "kind": "teaching" }
+    ],
+    "swimHeadings": ["Stora bassängen", "Lilla bassängen"],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/njurundahallen-bad-och-idrottshall",
+      "images": [
+        { "url": "https://uploads.naturkartan-cdn.se/f7eae9e0ea6986ddbf50e415e3860e81.jpg", "preview": "https://uploads.naturkartan-cdn.se/f7eae9e0ea6986ddbf50e415e3860e81.jpg?width=480&quality=90&optimizer=image", "caption": "25-metersbassängen i Njurundahallen" },
+        { "url": "https://uploads.naturkartan-cdn.se/81b45388beb745bb1b08b24908df5677.jpg", "caption": "Simbassängen i Njurundahallen" }
+      ]
+    }]
+  },
+  {
+    "id": "stodehuset",
+    "name": "Stödehuset",
+    "municipalityCode": "2281",
+    "operator": "Sundsvalls kommun",
+    "format": "sundsvallAccordions",
+    "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+    "directory": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar",
+    "district": "Stöde",
+    "location": [62.415697, 16.571512],
+    "pools": [{ "name": "Inomhusbassäng", "length": 12.5, "kind": "lap" }],
+    "swimHeadings": ["Bad"],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/stodehuset",
+      "images": [
+        { "url": "https://uploads.naturkartan-cdn.se/5149996fe6d88b1cadd5158b66d3204a.jpg", "preview": "https://uploads.naturkartan-cdn.se/5149996fe6d88b1cadd5158b66d3204a.jpg?width=480&quality=90&optimizer=image", "caption": "Inomhusbassängen i Stödehuset" },
+        { "url": "https://uploads.naturkartan-cdn.se/91671a38eeff35b5d0646e1376e00b53.jpg", "caption": "Stödehuset" }
+      ]
+    }]
+  },
+  {
     "id": "osmo-simhall",
     "name": "Ösmo simhall",
     "municipalityCode": "0192",

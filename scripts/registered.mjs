@@ -294,6 +294,113 @@ function parseGavleOpeningLists($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function sundsvallRows($, block) {
+  const rows = [];
+  for (const node of block.find("h3,h4,p,li").toArray()) {
+    const item = $(node);
+    if (item.is("h3,h4")) rows.push({ title: normal(item.text()), level: node.name, lines: [] });
+    else if (!item.parents("li").length) rows.at(-1)?.lines.push(normal(item.text()));
+  }
+  return rows;
+}
+
+function combineSwimWindows(windows) {
+  const combined = [];
+  for (const window of [...windows].sort((a, b) => a.start - b.start)) {
+    const previous = combined.at(-1);
+    if (previous && previous.end >= window.start && previous.restricted === window.restricted) {
+      previous.end = Math.max(previous.end, window.end);
+    } else combined.push({ ...window });
+  }
+  return combined;
+}
+
+function sundsvallWindows(rows) {
+  const windows = rows.flatMap(row => {
+    if (/^(?:gym|fritidsgård|relax|reception)/iu.test(row)) return [];
+    if (/pensionärs\s*bad.*65\+/iu.test(row) && !/\bbad.*motionssim och pensionärs/iu.test(row)) return [];
+    const adult = /\bvuxensim\b/iu.test(row);
+    const text = row.replace(/(\d{1,2}) 00(?=\s+motionskväll)/iu, "$1.00")
+      .replace(/(\d[.:]\d{2})[.:](?=\s|$)/gu, "$1");
+    return (clockRanges(text) ?? [])
+      .map(window => adult ? { ...window, restricted: true, note: "Vuxensim i hela bassängen." } : window);
+  });
+  const combined = combineSwimWindows(windows);
+  return combined.length || rows.some(row => /^(?:bad:?\s*)?stängt\b/iu.test(row)) ? combined : null;
+}
+
+function parseSundsvallAccordions($, venue, source, today) {
+  const accordion = title => title.closest(".sundsvall-main__accordion").find(".sv-decoration-content").first();
+  const regular = heading($, "^Ordinarie öppettider");
+  const dates = regular.text().match(/(\d{1,2} \p{L}+ 20\d{2})\s*[-–]\s*(\d{1,2} \p{L}+ 20\d{2})/u);
+  if (!dates) throw new Error("Missing Sundsvall regular season dates");
+  const [validFrom, validTo] = dates.slice(1).map(text => dateOf(text, today));
+  if (!validFrom || !validTo || validFrom > validTo) throw new Error("Invalid Sundsvall regular season dates");
+  const regularRows = sundsvallRows($, accordion(regular));
+  const week = emptyWeek();
+  const groups = new Set(venue.swimHeadings ?? []);
+  let swimming = !groups.size;
+  for (const row of regularRows) {
+    const day = weekdays.indexOf(row.title.toLowerCase());
+    if (groups.size && row.level === "h3") swimming = groups.has(row.title);
+    if (swimming && day >= 0) {
+      const windows = sundsvallWindows(row.lines);
+      if (windows === null) throw new Error("Unrecognized Sundsvall regular swim hours: " + row.title + " " + row.lines.join(" / "));
+      week[day] = week[day] === null ? windows : combineSwimWindows([...week[day], ...windows]);
+    }
+  }
+  const group = { ...makeGroup({ label: "Simhall", kind: "swim" }, week, source), validFrom, validTo };
+  const overrides = new Map();
+  const startYear = Number(validFrom.slice(0, 4));
+  const endYear = Number(validTo.slice(0, 4));
+  const namedDate = (title, year) => holidayDates(year)[title.toLowerCase()
+    .replace(/^långfredag$/u, "långfredagen").replace(/^sista april$/u, "valborgsmässoafton")
+    .replace(/^1(?::a)? maj$/u, "första maj").replace(/^kristi himmels?färds?\s*(?:dag)?$/u, "kristi himmelsfärd")
+    .replace(/^nationaldagen.*$/u, "nationaldagen")];
+  const apply = (date, windows) => {
+    if (date && date >= validFrom && date <= validTo && windows !== null) overrides.set(date, windows);
+  };
+  for (const { title, lines: times } of sundsvallRows($, accordion(heading($, "^Öppettider helgdagar$")))) {
+    const windows = sundsvallWindows(times);
+    for (const year of new Set([startYear, endYear])) apply(namedDate(title, year), windows);
+  }
+  let schoolWeek;
+  for (const { title, lines: times } of sundsvallRows($, accordion(heading($, "^Öppettider skollov$")))) {
+    const school = title.match(/^(Sportlov|Höstlov) vecka (\d{1,2})/iu);
+    if (school) {
+      const jan4 = `${/^sportlov/iu.test(school[1]) ? endYear : startYear}-01-04`;
+      schoolWeek = addDays(jan4, (Number(school[2]) - 1) * 7 - (new Date(jan4).getUTCDay() + 6) % 7);
+    } else if (/^Påsklov/iu.test(title)) {
+      schoolWeek = holidayDates(endYear)["annandag påsk"];
+    }
+    const dated = title.match(/^(\d{1,2}) (december|januari)\b/iu);
+    const day = weekdays.indexOf(title.split(" ")[0].toLowerCase());
+    const date = dated ? dateOf(dated[0], today, dated[2].toLowerCase() === "januari" ? endYear : startYear)
+      : day >= 0 && schoolWeek ? addDays(schoolWeek, day) : namedDate(title, endYear);
+    apply(date, sundsvallWindows(times));
+  }
+  const notices = lines($, $("main p")).flatMap(text => {
+    if (!/^Badet.*stäng[dt].*simtävling/iu.test(text)) return [];
+    const date = dateOf(text, today);
+    if (!date) return [];
+    apply(date, []);
+    return [{ from: date, to: date, text, url: source.url }];
+  });
+  const exceptions = [];
+  for (const [date, windows] of overrides) addOverride(exceptions, group, date, windows);
+  const priceBlock = accordion(heading($, "^Priser$"));
+  const prices = sundsvallRows($, priceBlock);
+  const pool = prices.findIndex(row => /^bad$/iu.test(row.title));
+  const gym = prices.findIndex(row => /^gym$/iu.test(row.title));
+  const swimmingPrices = prices.slice(Math.max(pool, 0), gym > pool ? gym : undefined);
+  const price = swimmingPrices.filter(row => /^(?:bad|enkelbiljett(?: bad)?)$/iu.test(row.title))
+    .flatMap(row => row.lines).find(line => /^Vuxen:\s*\d+\s*kronor/iu.test(line));
+  const cashless = lines($, priceBlock.find("p")).find(line => /kontantfri anläggning/iu.test(line));
+  const notes = [price && "Entré, " + price.replace(/^Vuxen/u, "vuxen").replace(/\.?$/u, "."), cashless].filter(Boolean);
+  const visit = notes.length ? { notes, links: [{ title: "Priser och badregler", url: source.url }] } : undefined;
+  return { hours: [group], exceptions, notices, visit };
+}
+
 function parseOsmo($, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
   const split = rows => {
@@ -1415,6 +1522,7 @@ const parsers = {
   billesholmWeek: parseBillesholmWeek,
   landskronaTables: parseLandskronaTables,
   gavleOpeningLists: parseGavleOpeningLists,
+  sundsvallAccordions: parseSundsvallAccordions,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   headedWeek: parseHeadedWeek,
@@ -1478,7 +1586,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
   const published = venue.format === "datedServiceGuide" ? opening : load(opening);
-  const { hours = [], exceptions = [], closure, holidays = [] } = parsers[venue.format](published, venue, source, today);
+  const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today);
   const seasonal = ["summer", "seasonNotice", "factsOnly"].includes(venue.format);
   if (seasonal && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated");
@@ -1495,14 +1603,14 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const section = {
     id: venue.id, name: venue.name, environment: venue.environment ?? "indoor", website: venue.url,
     district: venue.district, ...factsData, hours, exceptions: [...exceptions, ...irregular.exceptions], closure, holidays,
-    notices: irregular.notices, pools: venue.pools ?? [],
+    notices: [...notices, ...irregular.notices], pools: venue.pools ?? [],
     amenities: Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key =>
       [key, { available: venue.amenities?.includes(key) || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
     statusRequired: Boolean(venue.exceptionsUrl),
     schedules: venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [],
     booking: [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
-    ...(venue.visit && { visit: venue.visit }),
+    ...(visit && { visit }),
   };
   if (venue.exceptionsUrl && !specialHours && previousStatus) {
     section.exceptions = previousSection.exceptions;

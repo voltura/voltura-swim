@@ -414,6 +414,16 @@
     ]
   },
   {
+    "municipalityCode": "2281",
+    "status": "in review",
+    "sources": [
+      "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar",
+      "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler",
+      "https://himlabadet.se/oppettider/",
+      "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/matforshallen"
+    ]
+  },
+  {
     "municipalityCode": "2480",
     "status": "in review",
     "sources": [

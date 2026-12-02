@@ -13,6 +13,8 @@ export type Hours = {
   poolKind?: Pool["kind"];
   poolLength?: number;
   week: (Interval[] | null)[];
+  validFrom?: string;
+  validTo?: string;
   notes: string[];
   source: Source;
 };
