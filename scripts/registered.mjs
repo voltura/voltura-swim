@@ -1825,6 +1825,41 @@ function parseSalaSwim($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseBorgholmHours($, venue, source, today) {
+  const exceptions = [];
+  const hours = venue.groups.map(group => {
+    const tables = $("h3").filter((_, node) => normal($(node).text()) === group.heading).first()
+      .parent().children("table.mabel-bhi-businesshours");
+    const week = emptyWeek();
+    tables.first().find("tr").each((_, node) => {
+      const cells = $(node).children("td");
+      const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+      if (day >= 0) week[day] = clockRanges(lines($, cells.last()).join(" "));
+    });
+    const schedule = makeGroup(group, week, source);
+    tables.eq(1).find("tr").each((_, node) => {
+      const cells = $(node).children("td");
+      if (!cells.length) return;
+      const label = normal(cells.first().text()).toLowerCase();
+      const date = dateOf(label, today) ?? holidayDates(Number(today.slice(0, 4)))[label];
+      const intervals = clockRanges(lines($, cells.last()).join(" "));
+      if (!date || !intervals) throw new Error("Unrecognized Borgholm special opening hours");
+      addOverride(exceptions, schedule, date, intervals);
+    });
+    return schedule;
+  });
+  return { hours, exceptions };
+}
+
+function borgholmNotices(venue, html) {
+  const $ = load(html);
+  const body = $(".wp-block-post-content").first();
+  if (!body.length) throw new Error("Missing Borgholm pool status");
+  const news = lines($, body.find("p")).filter(row => /^(?:bubbelpoolen|barnpoolen|vattenrutschkanan|rutschkanan)\b.+\b(?:ur funktion|ur drift|avstängd)\b/iu.test(row));
+  const notices = [...new Set(news)].map(text => ({ text, url: venue.exceptionsUrl, ongoing: true }));
+  return { notices, exceptions: [] };
+}
+
 function parseMonsterasHours($, venue, source) {
   const hours = venue.groups.map(group => {
     const timetable = heading($, "^" + group.heading + "$").nextUntil("h2,h3,h4", "ul").first();
@@ -12222,6 +12257,7 @@ const parsers = {
   monsterasHours: parseMonsterasHours,
   datedMoliden: parseMoliden,
   lunnevibadet: parseLunnevibadet,
+  borgholmHours: parseBorgholmHours,
   datedToreboda: parseToreboda,
   datedArdalabadet: parseArdalabadet,
   datedVilanOutdoor: parseVilanOutdoor,
@@ -12577,6 +12613,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "borgholmHours") return borgholmNotices(venue, html);
   if (venue.format === "gnestaSwim") return gnestaHolidaySwim(html, today, hours);
   if (venue.format === "hudikSwim") return hudikChristmas(venue, html, today, hours);
   if (venue.format === "grumsWeek") return grumsHolidayHours(venue, html, today, hours);

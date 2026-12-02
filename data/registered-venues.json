@@ -17396,6 +17396,48 @@
     }]
   },
   {
+    "id": "borgholms-badhus",
+    "name": "Borgholms Badhus",
+    "municipalityCode": "0885",
+    "operator": "Borgholms Badhus",
+    "format": "borgholmHours",
+    "url": "https://borgholmsbadhus.se/",
+    "hoursUrl": "https://borgholmsbadhus.se/oppettider/",
+    "exceptionsUrl": "https://borgholmsbadhus.se/driftstatus/",
+    "factsUrl": "https://borgholmsbadhus.se/bad-sim/badhuset/",
+    "factsSelector": "footer",
+    "directory": "https://www.borgholm.se/badhus",
+    "address": "Sandgatan 27",
+    "district": "Borgholm",
+    "location": [56.883127, 16.655765],
+    "contact": { "phone": "0485-88 700", "email": "info@borgholmsbadhus.se" },
+    "groups": [
+      { "heading": "Öppettider Bad & lek", "label": "Bad och lek", "kind": "swim", "poolKind": "leisure" },
+      { "heading": "Öppettider Motionssim", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "Öppettider Gym", "label": "Gym", "kind": "gym" }
+    ],
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "temperature": [28, 28] },
+      { "name": "Barnpoolen", "kind": "leisure" },
+      { "name": "Lek- och plaskhörnan", "kind": "leisure", "temperature": [35, 35] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": ["Motionssim utanför bad- och lektiderna är för dig över 16 år. Under bad och lek finns två motionsbanor."],
+      "links": [
+        { "title": "Badets priser", "url": "https://borgholmsbadhus.se/priser/" },
+        { "title": "Driftstatus", "url": "https://borgholmsbadhus.se/driftstatus/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://borgholmsbadhus.se/bad-sim/badhuset/",
+      "images": [
+        { "url": "https://borgholmsbadhus.se/wp-content/uploads/2024/01/vattenaktiviteter-oland.webp", "caption": "Bassängen på Borgholms Badhus" },
+        { "url": "https://borgholmsbadhus.se/wp-content/uploads/2024/02/barnpool-1024x1024.webp", "caption": "Barnpoolen på Borgholms Badhus" }
+      ]
+    }]
+  },
+  {
     "id": "nybro-simhall",
     "name": "Nybro simhall",
     "municipalityCode": "0881",

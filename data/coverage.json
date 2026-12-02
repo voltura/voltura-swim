@@ -1555,6 +1555,15 @@
     ]
   },
   {
+    "municipalityCode": "0885",
+    "status": "in review",
+    "sources": [
+      "https://www.borgholm.se/badhus",
+      "https://borgholmsbadhus.se/oppettider/",
+      "https://borgholmsbadhus.se/driftstatus/"
+    ]
+  },
+  {
     "municipalityCode": "0880",
     "status": "in review",
     "sources": [
