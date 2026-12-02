@@ -345,6 +345,15 @@
     ]
   },
   {
+    "municipalityCode": "0685",
+    "status": "in review",
+    "sources": [
+      "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar",
+      "https://vetlanda.se/kampanjsida/bad--gym/oppettider-och-priser",
+      "https://www.vetlanda.se/arkiv/nyhetsarkiv/nyheter/2026-10-22-nu-paborjas-projekteringen-av-en-ny-simhall"
+    ]
+  },
+  {
     "municipalityCode": "1261",
     "status": "in review",
     "sources": [

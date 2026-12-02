@@ -2836,6 +2836,77 @@ function parseGotlandCalendar($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseVetlandaHours($, venue, source, today) {
+  const section = heading($, "^" + venue.hoursHeading + "$").closest(".sv-collapsible-content");
+  const headingIn = pattern => section.find("h4").filter((_, node) => pattern.test(normal($(node).text()))).first();
+  const intervals = text => text.split(/,\s*/u).flatMap(part => {
+    const note = part.match(/\b(?:babybad|endast remiss\/intyg)\b/iu)?.[0];
+    const normalized = part.replace(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b/gu,
+      (_, start, startMinutes = "00", end, endMinutes = "00") => start + ":" + startMinutes + "–" + end + ":" + endMinutes);
+    return (clockRanges(normalized) ?? []).map(window => note ? { ...window, restricted: true, note } : window);
+  });
+  const rowsToWeek = rows => {
+    const week = emptyWeek();
+    for (const row of rows) {
+      const label = row.match(weekdayStart)?.[0];
+      const day = weekdays.indexOf(label?.toLowerCase());
+      if (day >= 0) week[day] = intervals(row.slice(label.length));
+    }
+    return week;
+  };
+  const weekly = rowsToWeek(lines($, headingIn(/^Ordinarie öppettider$/iu).next("ul")));
+  const hours = [makeGroup({ label: "Simhall", kind: "swim" }, weekly, source)];
+  const rehabHeading = headingIn(/^Rehabbassängen$/iu);
+  if (rehabHeading.length) {
+    const morning = normal(rehabHeading.next("p").text()).match(/^Morgonbad varje (.+?) klockan (.+?)(?:\.\s|$)/iu);
+    if (!morning) throw new Error("Missing Vetlanda morning rehabilitation pool schedule");
+    const scheduled = rowsToWeek(lines($, rehabHeading.nextAll("ul").first()));
+    const rehabWeek = weekdays.map((day, index) => [
+      ...(morning[1].toLowerCase().includes(day) ? intervals(morning[2]) : []),
+      ...(scheduled[index] ?? []),
+    ]);
+    hours.push(makeGroup({ label: "Rehabbassängen", kind: "swim", poolKind: "teaching" }, rehabWeek, source));
+  }
+  const state = section.find("script").toArray().map(node =>
+    $(node).text().match(/registerInitialState\('[^']+',\s*(\{"ordinaryHours":.*?)\);/su)?.[1]).find(Boolean);
+  const calendar = state && JSON.parse(state).deviantHours;
+  if (!Array.isArray(calendar)) throw new Error("Missing Vetlanda holiday schedule");
+  const exceptions = [];
+  const override = (date, windows) => {
+    addOverride(exceptions, hours[0], date, windows);
+    if (hours[1]) {
+      const day = (new Date(date).getUTCDay() + 6) % 7;
+      const rehab = hours[1].week[day].flatMap(window => windows.map(({ start, end }) =>
+        ({ ...window, start: Math.max(window.start, start), end: Math.min(window.end, end) })))
+        .filter(window => window.start < window.end);
+      addOverride(exceptions, hours[1], date, rehab);
+    }
+  };
+  const first = addDays(today, -30), last = addDays(today, 180);
+  const year = Number(today.slice(0, 4));
+  for (const title of section.find("h4").filter((_, node) => /lovstider|avvikande öppettider/iu.test(normal($(node).text()))).toArray()) {
+    const block = $(title).nextUntil("h4");
+    const week = Number(normal(block.filter("p").text()).match(/\bvecka\s+(\d{1,2})\b/iu)?.[1]);
+    if (!(week >= 1 && week <= 53)) continue;
+    const monday = [year - 1, year, year + 1].map(value => isoWeekStart(value, week))
+      .find(date => date >= first && date <= last);
+    if (!monday) continue;
+    rowsToWeek(lines($, block.filter("ul"))).forEach((windows, day) => {
+      if (windows !== null) override(addDays(monday, day), windows);
+    });
+  }
+  for (const row of calendar) {
+    if (!/^\d{4}-\d{2}-\d{2}$/u.test(row.date) || row.date < first || row.date > last) continue;
+    if (!row.closed && exceptions.some(entry => entry.from === row.date)) continue;
+    const windows = row.closed ? [] : [
+      ...intervals(row.open + "–" + row.close),
+      ...intervals(row.open2 + "–" + row.close2),
+    ];
+    if (row.closed || windows.length) override(row.date, windows);
+  }
+  return { hours, exceptions };
+}
+
 function parseKustparksbadet($, _venue, source, today) {
   const title = $("b").filter((_, node) => /^Badets öppettider\s+v\./iu.test(normal($(node).text()))).first();
   const season = normal(title.text()).match(/v\.\s*(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu);
@@ -4422,6 +4493,7 @@ const parsers = {
   clubWeek: parseClub,
   botkyrkaTable: (page, _venue, source, today) => parseBotkyrka(page, source, today),
   gotlandCalendar: parseGotlandCalendar,
+  vetlandaHours: parseVetlandaHours,
   kustparksbadet: parseKustparksbadet,
   datedKneippbyn: parseKneippbyn,
   weeklyTables: parseWeeklyTables,

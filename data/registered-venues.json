@@ -4919,6 +4919,63 @@
     }]
   },
   {
+    "id": "vetlanda-badhus",
+    "name": "Vetlanda badhus",
+    "operator": "Bad & Gym",
+    "municipalityCode": "0685",
+    "format": "vetlandaHours",
+    "hoursHeading": "Bad Vetlanda",
+    "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/vetlanda-badhus",
+    "hoursUrl": "https://vetlanda.se/kampanjsida/bad--gym/oppettider-och-priser",
+    "directory": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar",
+    "address": "Norra Esplanaden 18",
+    "district": "Vetlanda",
+    "location": [57.43199, 15.08584],
+    "pools": [
+      { "name": "Simbassängen", "length": 16, "kind": "lap" },
+      { "name": "Rehabbassängen", "temperature": [34, 34], "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/vetlanda-badhus",
+        "publisher": "Vetlanda kommun",
+        "images": [
+          { "url": "/images/18.6c3f8ef7197d32c7b9e86b/1751638556042/Misha_och_Mia_i_bubbelpoolen_985A6347.jpg", "caption": "Bubbelpoolen i Vetlanda badhus" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "myresjo-simhall",
+    "name": "Myresjö simhall",
+    "operator": "Bad & Gym",
+    "municipalityCode": "0685",
+    "format": "vetlandaHours",
+    "hoursHeading": "Bad Myresjö",
+    "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/myresjo-simhall",
+    "hoursUrl": "https://vetlanda.se/kampanjsida/bad--gym/oppettider-och-priser",
+    "directory": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar",
+    "address": "Vetlandavägen 12",
+    "district": "Myresjö",
+    "location": [57.385124, 14.967642],
+    "pools": [
+      { "name": "Simbassängen", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Plaskbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/myresjo-simhall",
+        "publisher": "Vetlanda kommun",
+        "images": [
+          { "url": "/images/18.6c3f8ef7197d32c7b9e884/1751638916481/Barn_leker_i_Myresjo_simhall_985A4994.jpg", "caption": "Simbassängen i Myresjö simhall" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "strandbadet-karlskoga",
     "name": "Strandbadet",
     "municipalityCode": "1883",
