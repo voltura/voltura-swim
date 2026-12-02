@@ -6027,6 +6027,49 @@ function parseParydSummer($, _venue, source, today) {
   return result;
 }
 
+function parsePilangenHours($, _venue, source) {
+  const panelFor = title => heading($, "^" + title + "$").closest("[class*='Preview_column__']");
+  const specifications = [
+    { title: "Stora bassängen", label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { title: "Lilla bassängen", label: "Lilla bassängen", kind: "swim", poolKind: "leisure" },
+    { title: "Reception", label: "Insläpp", kind: "entry" },
+  ];
+  const notes = new Map(lines($, panelFor("Stora bassängen").find("p")).flatMap(row => {
+    const match = row.match(/^(\*+)\s*(.+)$/u);
+    return match ? [[match[1], match[2]]] : [];
+  }));
+  const schedule = specifications.map(spec => {
+    const week = emptyWeek();
+    for (const [label, ...cells] of tableRows($, panelFor(spec.title).find("table").first())) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      if (day < 0) continue;
+      week[day] = cells.flatMap(cell => {
+        if (!cell) return [];
+        const times = clockRanges(cell);
+        if (times === null) throw new Error("Unrecognized Pilängsbadet hours: " + cell);
+        const rules = Array.from(cell.matchAll(/\*+/gu), match => notes.get(match[0]) ?? "");
+        const closed = rules.find(rule => /^Stora bassängen stängd/iu.test(rule));
+        const blocked = closed ? clockRanges(closed)?.[0] : undefined;
+        const open = blocked ? times.flatMap(({ start, end }) => [
+          { start, end: Math.min(end, blocked.start) },
+          { start: Math.max(start, blocked.end), end },
+        ].filter(slot => slot.start < slot.end)) : times;
+        const boundary = rules.map(rule => rule.match(/(endast vuxna|endast motionssim) efter (\d{1,2})[.:](\d{2})/iu)).find(Boolean);
+        if (!boundary) return open;
+        const cutoff = minutes(boundary[2], boundary[3]);
+        const adult = /vuxna/iu.test(boundary[1]);
+        return open.flatMap(({ start, end }) => [
+          { start, end: Math.min(end, cutoff) },
+          { start: Math.max(start, cutoff), end, ...(adult ? { restricted: true, note: "Endast vuxna" } : { note: "Endast motionssim" }) },
+        ].filter(slot => slot.start < slot.end));
+      });
+    }
+    if (week.some(value => value === null)) throw new Error("Incomplete Pilängsbadet timetable: " + spec.title);
+    return makeGroup(spec, week, source);
+  });
+  return { hours: schedule };
+}
+
 function parseVattnetsHus($, venue, source, today) {
   const { label, poolKind, poolLength } = venue.hoursGroup;
   const panel = heading($, "^" + label + "$").parent();
@@ -9051,6 +9094,7 @@ const parsers = {
   datedStorviksbadet: parseStorviksbadet,
   datedFjardhundra: parseFjardhundra,
   datedParydSummer: parseParydSummer,
+  pilangenHours: parsePilangenHours,
   vattnetsHus: parseVattnetsHus,
   datedLammhultSummer: parseLammhultSummer,
   piteaIndoor: parsePiteaIndoor,

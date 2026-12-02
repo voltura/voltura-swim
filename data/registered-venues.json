@@ -9725,6 +9725,75 @@
     ]
   },
   {
+    "id": "pilangsbadet",
+    "name": "Pilängsbadet",
+    "operator": "Kunskapsporten AB",
+    "municipalityCode": "1262",
+    "url": "https://pilangen.se/bad/",
+    "hoursUrl": "https://pilangen.se/ppettider",
+    "directory": "https://lomma.se/upplevaochgora/idrottmotionochfriluftsliv/simhall.933.html",
+    "address": "Ringvägen 11",
+    "district": "Lomma",
+    "location": [
+      55.670589,
+      13.081801
+    ],
+    "format": "pilangenHours",
+    "contact": {
+      "phone": "010-405 01 60",
+      "email": "receptionen.lomma@kunskapsporten.nu"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "temperature": [
+          27,
+          27
+        ],
+        "lanes": 4,
+        "kind": "lap"
+      },
+      {
+        "name": "Lilla bassängen",
+        "temperature": [
+          32,
+          32
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes",
+      "gym"
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är kontantfri. Kort eller Swish gäller."
+      ],
+      "links": [
+        {
+          "title": "Simskola och babysim",
+          "url": "https://pilangen.se/bad/simskola-babysim"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://pilangen.se/bad/",
+        "publisher": "Pilängens Sportcenter",
+        "images": [
+          {
+            "url": "https://impro.usercontent.one/appid/oneComWsb/domain/pilangen.se/media/pilangen.se/onewebmedia/Pil%C3%A4ngsbadet.jpg?sourceContentType=image%2Fjpeg",
+            "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/pilangen.se/media/pilangen.se/onewebmedia/Pil%C3%A4ngsbadet.jpg?sourceContentType=image%2Fjpeg&resize=520%2B400",
+            "caption": "Pilängsbadet i Lomma"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lillhagsbadet",
     "name": "Lillhagsbadet",
     "municipalityCode": "2180",
