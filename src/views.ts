@@ -76,6 +76,7 @@ const operatorLogos = new Map([
     ["Hylte kommun", "hylte-kommun.svg", 152, 40],
     ["Skrea Camping", "skrea-camping.png", 1000, 895],
     ["Göteborgs Stad", "goteborgs-stad.svg", 211, 70],
+    ["Karlshamns kommun", "karlshamns-kommun.svg", 565.2, 197.6],
     ["Västerviks kommun", "vasterviks-kommun.png", 1772, 608],
     ["Västervik Resort", "vastervik-resort.webp", 200, 88],
     ["KustCamp Gamleby", "kustcamp-gamleby.png", 812, 262],

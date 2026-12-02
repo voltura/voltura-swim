@@ -1504,5 +1504,15 @@
       "https://www.hogsby.se/content/download/10021/65805#page=9"
     ],
     "reviewedAt": "2026-12-02"
+  },
+  {
+    "municipalityCode": "1082",
+    "status": "in review",
+    "sources": [
+      "https://www.karlshamn.se/uppleva-och-gora/friluftsliv-och-motion/badplatser/",
+      "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/",
+      "https://vaggabadet.karlshamn.se/om-oss/",
+      "https://www.karlshamn.se/nyhetsarkiv/nu-saljer-vi-svangstabadet/"
+    ]
   }
 ]

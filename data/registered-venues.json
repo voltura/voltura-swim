@@ -16797,5 +16797,168 @@
         }
       ]
     }]
+  },
+  {
+    "id": "vaggabadet",
+    "name": "Väggabadet",
+    "operator": "Karlshamns kommun",
+    "municipalityCode": "1082",
+    "address": "Saltsjöbadsvägen 6",
+    "district": "Karlshamn",
+    "location": [
+      56.16151,
+      14.87927
+    ],
+    "contact": {
+      "phone": "0454-81 226",
+      "email": "badet@karlshamn.se"
+    },
+    "facilityId": "vaggabadet",
+    "format": "vaggaIndoor",
+    "url": "https://vaggabadet.karlshamn.se/",
+    "hoursUrl": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/",
+    "factsUrl": "https://vaggabadet.karlshamn.se/om-oss/",
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          27,
+          27
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "temperature": [
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Varmpool",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ]
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Varmpoolen är periodvis bokad för babysim. Se bassängschemat för aktuella tider."
+      ],
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/"
+        },
+        {
+          "title": "Bassängschema",
+          "url": "https://fritid.karlshamn.se/bokning/schema.aspx?obj=370%2c371%2c372%2c373%2c374%2c375%2c376&schema=V%C3%A4ggabadet+25m&sort=datum"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vaggabadet.karlshamn.se/om-oss/",
+        "images": [
+          {
+            "url": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad-Va%CC%88ggabdet-030-1200x800.jpg",
+            "preview": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad-Va%CC%88ggabdet-030-600x400.jpg",
+            "caption": "Väggabadets inomhusbassäng"
+          },
+          {
+            "url": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad_Vaggabdet_049-1200x579.jpeg",
+            "preview": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad_Vaggabdet_049-600x290.jpeg",
+            "caption": "Väggabadets inomhusdel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vaggabadet-utomhus",
+    "name": "Väggabadets utebad",
+    "operator": "Karlshamns kommun",
+    "municipalityCode": "1082",
+    "address": "Saltsjöbadsvägen 6",
+    "district": "Karlshamn",
+    "location": [
+      56.16151,
+      14.87927
+    ],
+    "contact": {
+      "phone": "0454-81 226",
+      "email": "badet@karlshamn.se"
+    },
+    "facilityId": "vaggabadet",
+    "format": "vaggaOutdoor",
+    "environment": "outdoor",
+    "url": "https://vaggabadet.karlshamn.se/om-oss/",
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utebadet är säsongsöppet. Se Väggabadets webbplats för datum och öppettider."
+      ],
+      "links": [
+        {
+          "title": "Öppettider",
+          "url": "https://vaggabadet.karlshamn.se/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.karlshamn.se/nyhetsarkiv/invigning-av-vaggabadets-nya-utomhusbassang/",
+        "images": [
+          {
+            "url": "https://www.karlshamn.se/wp-content/uploads/8-4_797x502_acf_cropped.png",
+            "caption": "Väggabadets 50-metersbassäng utomhus"
+          }
+        ]
+      }
+    ]
   }
 ]
