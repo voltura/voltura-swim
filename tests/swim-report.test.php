@@ -14,6 +14,9 @@ $body = ['name' => 'Åby simhall', 'municipality' => 'Mölndal', 'website' => 'h
     'details' => "Publikt bad\nMed motionssim.", 'company' => ''];
 $report = reportPayload(json_encode($body, JSON_THROW_ON_ERROR));
 checkReport($report !== null && $report['name'] === 'Åby simhall', 'Valid report keeps Swedish text.');
+$unicodeUrl = 'https://example.com/' . rawurlencode(str_repeat('å', 90));
+checkReport(reportPayload(json_encode(array_replace($body, ['website' => $unicodeUrl])))['website'] === $unicodeUrl,
+    'Website URLs remain valid after browser percent-encoding.');
 checkReport(reportPayload('{"name":"a"}') === null, 'Municipality is required.');
 checkReport(reportPayload(str_repeat('x', REPORT_MAX_BYTES + 1)) === null, 'Oversize request rejected.');
 checkReport(reportPayload(json_encode(array_replace($body, ['company' => 'spam']))) === null, 'Honeypot rejected.');

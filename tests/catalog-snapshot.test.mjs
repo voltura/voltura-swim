@@ -13,8 +13,14 @@ test("recovery requires a newer catalogue with the same facility and source inve
   section.sources.hours.checkedAt = published.generatedAt;
   assert.equal(newerCompatibleSnapshot(checkedIn, published), true);
   assert.equal(newerCompatibleSnapshot(checkedIn, checkedIn), false);
+  const hoursSource = section.sources.hours.url;
   section.sources.hours.url = "https://example.com/other-hours";
   assert.equal(newerCompatibleSnapshot(checkedIn, published), false);
+  section.sources.hours.url = hoursSource;
+  const pools = section.pools;
+  section.pools = [...pools, { name: "Older pool description" }];
+  assert.equal(newerCompatibleSnapshot(checkedIn, published), false);
+  section.pools = pools;
   published.facilities.pop();
   assert.equal(newerCompatibleSnapshot(checkedIn, published), false);
 });
@@ -27,6 +33,10 @@ test("snapshots with duplicate facilities or missing section data are rejected",
   delete section.hours;
   assert.equal(isCatalogSnapshot(invalid), false);
   section.hours = hours;
+  const exceptions = section.exceptions;
+  section.exceptions = [null];
+  assert.equal(isCatalogSnapshot(invalid), false);
+  section.exceptions = exceptions;
   invalid.facilities[1].id = invalid.facilities[0].id;
   assert.equal(isCatalogSnapshot(invalid), false);
 });

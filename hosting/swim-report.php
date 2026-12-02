@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 const REPORT_ORIGIN = 'https://swim.voltura.se';
 const REPORT_MAILBOX = 'swim@voltura.se';
-const REPORT_MAX_BYTES = 8192;
+const REPORT_MAX_BYTES = 10_240;
 
 function reportText(array $input, string $key, int $maxLength, bool $multiLine = false): ?string
 {
@@ -30,7 +30,8 @@ function reportPayload(string $body): ?array
     }
     $name = reportText($input, 'name', 120);
     $municipality = reportText($input, 'municipality', 90);
-    $website = reportText($input, 'website', 500);
+    // URL encoding can expand a 500-character input before it reaches PHP.
+    $website = reportText($input, 'website', 4600);
     $details = reportText($input, 'details', 1200, true);
     $company = reportText($input, 'company', 200);
     if (!$name || !$municipality || $website === null || $details === null || $company !== '') {

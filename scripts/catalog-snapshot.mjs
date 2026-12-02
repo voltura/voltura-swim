@@ -1,16 +1,31 @@
 import { appendFile, readFile, rename, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const source = value => typeof value?.url === "string" && typeof value.checkedAt === "string";
+const text = value => typeof value === "string";
+const list = (value, check) => Array.isArray(value) && value.every(check);
+const bounds = value => Number.isFinite(value?.start) && Number.isFinite(value?.end);
+const link = value => text(value?.url) && text(value.title ?? value.label);
+const notice = value => text(value?.url) && text(value.text);
 
 function isSection(section) {
   return typeof section?.id === "string" && typeof section.name === "string"
     && ["indoor", "outdoor", "mixed"].includes(section.environment)
     && source(section.sources?.hours) && source(section.sources?.facts)
-    && ["hours", "holidays", "exceptions", "notices", "pools", "schedules", "booking"]
-      .every(field => Array.isArray(section[field]))
-    && section.hours.every(group => typeof group?.label === "string" && Array.isArray(group.week))
+    && list(section.hours, group => text(group?.label) && source(group.source) && list(group.notes, text)
+      && list(group.week, day => day === null || list(day, bounds)) && group.week.length === 7)
+    && list(section.holidays, value => text(value?.name))
+    && list(section.exceptions, value => text(value?.from) && text(value.to)
+      && (value.intervals === undefined || list(value.intervals, bounds)))
+    && (!section.closure || notice(section.closure))
+    && list(section.notices, notice)
+    && list(section.pools, pool => text(pool?.name))
+    && list(section.schedules, value => link(value) && (!value.windows || list(value.windows, bounds)))
+    && list(section.booking, link)
+    && (!section.visit || (list(section.visit.notes, text) && list(section.visit.links, link)))
+    && (!section.photos || list(section.photos, photo => text(photo?.url) && text(photo.caption)))
     && ["sauna", "hotTub", "gym", "classes"].every(key => {
       const available = section.amenities?.[key]?.available;
       return typeof available === "boolean" || available === null;
@@ -26,17 +41,25 @@ export function isCatalogSnapshot(data) {
       && Array.isArray(facility.sections) && facility.sections.length && facility.sections.every(isSection));
 }
 
-function inventory(catalogue) {
-  return catalogue.facilities.map(facility => JSON.stringify([facility.id, facility.name, facility.operator,
-    facility.municipalityCode, facility.sections.map(section => JSON.stringify([
-      section.id, section.name, section.sources.hours.url, section.sources.facts.url,
-    ])).sort()])).sort().join("\n");
+const refreshedSectionFields = new Set(["hours", "holidays", "exceptions", "notices", "closure", "schedules", "sources"]);
+
+function reviewedFacts(catalogue) {
+  const facilities = new Map(catalogue.facilities.map(facility => {
+    const facts = Object.fromEntries(Object.entries(facility).filter(([key]) =>
+      key !== "sections" && key !== "classes" && key !== "babysim"));
+    const sections = new Map(facility.sections.map(section => {
+      const facts = Object.fromEntries(Object.entries(section).filter(([key]) => !refreshedSectionFields.has(key)));
+      return [section.id, { ...facts, hoursSource: section.sources.hours.url, factsSource: section.sources.facts.url }];
+    }));
+    return [facility.id, { ...facts, sections, babysimSource: facility.babysim?.url }];
+  }));
+  return { facilities, coverage: catalogue.coverage };
 }
 
 export function newerCompatibleSnapshot(checkedIn, published) {
   return isCatalogSnapshot(checkedIn) && isCatalogSnapshot(published)
     && Date.parse(published.generatedAt) > Date.parse(checkedIn.generatedAt)
-    && inventory(published) === inventory(checkedIn);
+    && isDeepStrictEqual(reviewedFacts(published), reviewedFacts(checkedIn));
 }
 
 async function recover() {
@@ -55,7 +78,7 @@ async function recover() {
           const temp = new URL("catalog.recovery.tmp", target);
           await writeFile(temp, published);
           await rename(temp, target);
-          summary = "The build is using the newer published catalogue with the same facilities and sources.";
+          summary = "The build is using the newer published catalogue with the same reviewed facility data.";
         }
       } catch (error) {
         console.warn("No compatible published catalogue restored:", error.message);
