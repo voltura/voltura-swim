@@ -6644,6 +6644,26 @@ function parseSitevisionSwimCalendar($, venue, source, today) {
   return { hours: [swim], exceptions };
 }
 
+function parseMalungHours($, venue, source, today) {
+  const rows = tableRows($, $("main table").first());
+  if (rows[0]?.join("|") !== "Veckodag|Öppet") throw new Error("Missing Malung public opening hours");
+  const week = weekdays.map(day => clockRanges(rows.find(([name]) => name.toLowerCase() === day)?.[1] ?? ""));
+  const swim = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  const exceptions = [];
+  const { image, dates } = venue.holidayHours;
+  if ($("main img").toArray().some(node => $(node).attr("src") === image)) {
+    for (const [date, text] of Object.entries(dates)) addOverride(exceptions, swim, date, clockRanges(text));
+  }
+  const notices = lines($, $("main p")).flatMap(text => {
+    const maintenance = text.match(/^Planerat underhåll (\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})[.] Multibassängen är stängd/iu);
+    if (!maintenance) return [];
+    const from = dateOf(maintenance[1], today);
+    const to = dateOf(maintenance[2], today);
+    return from && to && from <= to ? [{ from, to, text, url: source.url }] : [];
+  });
+  return { hours: [swim], exceptions, notices };
+}
+
 function knivstaHolidayHours(html, venue, today, hours) {
   const $ = load(html);
   const rows = $("main table").toArray().map(node => tableRows($, node))
@@ -12913,6 +12933,7 @@ const parsers = {
   avestaPool: parseAvestaPool,
   moraSwim: parseMoraSwim,
   datedSitevisionSwimCalendar: parseSitevisionSwimCalendar,
+  malungHours: parseMalungHours,
   venjanSwim: parseVenjanSwim,
   storumanHours: parseStorumanHours,
   malaHours: parseMalaHours,

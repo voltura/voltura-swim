@@ -12767,6 +12767,50 @@
     }]
   },
   {
+    "id": "malung-salens-simhall",
+    "name": "Malung-Sälens simhall",
+    "operator": "Malung-Sälens kommun",
+    "municipalityCode": "2023",
+    "format": "malungHours",
+    "url": "https://malung-salen.se/kultur-och-fritid/simhallen",
+    "directory": "https://malung-salen.se/kultur-och-fritid/badplatser",
+    "address": "Pell Annas väg 7B",
+    "district": "Malung",
+    "location": [60.6807327, 13.7308373],
+    "contact": { "phone": "0280-181 66", "email": "simhallen@malung-salen.se" },
+    "amenities": ["sauna", "classes"],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25 },
+      { "name": "Multibassängen", "kind": "teaching", "length": 12 },
+      { "name": "Barnlandskapet", "kind": "leisure" }
+    ],
+    "holidayHours": {
+      "image": "/images/200.566d7f961a217d31236397b4/1796041705016/Jul%2026-27.jpg",
+      "dates": {
+        "2026-12-24": "Stängt",
+        "2026-12-25": "Stängt",
+        "2026-12-29": "06:00–09:00, 13:00–20:00",
+        "2026-12-30": "09:00–15:00",
+        "2026-12-31": "Stängt",
+        "2027-01-01": "Stängt",
+        "2027-01-05": "06:00–16:00"
+      }
+    },
+    "visit": {
+      "notes": ["Bassängerna kan ha olika tider. Se schemat för motionssim, multibassäng och AquaCross före besöket."],
+      "links": [
+        { "title": "Badentré och bassängschema", "url": "https://malung-salen.se/kultur-och-fritid/simhallen" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://malung-salen.se/kultur-och-fritid/simhallen",
+      "images": [{
+        "url": "/images/200.6ed85a58192080e2362cc460/1727093985285/Simhall%20dronarvy.png",
+        "caption": "Malung-Sälens simhall från luften"
+      }]
+    }]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",
