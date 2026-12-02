@@ -2155,6 +2155,120 @@ function parseSitevisionPoolWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseHallsbergIndoor($, _venue, source, today) {
+  const regular = lines($, heading($, "^Öppettider badet$").next(".sv-text-portlet").find("p"));
+  const admissionLead = regular.join(" ").match(/Sista insläpp är (\d+) minuter innan badet stänger/iu);
+  if (!admissionLead) throw new Error("Missing Alléhallen admission cutoff");
+  const admission = intervals => combineSwimWindows(intervals)
+    .map(({ start, end }) => ({ start, end: end - Number(admissionLead[1]) })).filter(span => span.start < span.end);
+  const swimming = emptyWeek();
+  const family = emptyWeek();
+  let activeDays = [];
+  for (const row of regular) {
+    const day = weekdays.indexOf(row.toLowerCase());
+    if (day >= 0 || /^lördag och söndag$/iu.test(row)) {
+      activeDays = day >= 0 ? [day] : [5, 6];
+      for (const index of activeDays) {
+        swimming[index] = [];
+        family[index] = [];
+      }
+      continue;
+    }
+    const session = row.match(/[-–]\s*(Motionssim|Familjebad)$/iu)?.[1];
+    if (!session) continue;
+    const intervals = clockRanges(row);
+    for (const index of activeDays) {
+      swimming[index].push(...intervals.map(interval => ({ ...interval, note: session })));
+      if (session === "Familjebad") family[index].push(...intervals);
+    }
+  }
+  if (swimming.some(day => !day?.length)) throw new Error("Incomplete Alléhallen weekly swimming hours");
+  const lap = makeGroup({ label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 25 }, swimming, source);
+  const leisure = makeGroup({ label: "Familjebad", kind: "swim", poolKind: "leisure" }, family, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, swimming.map(admission), source);
+  const gymText = lines($, heading($, "^Öppettider gymmet$").next(".sv-text-portlet").find("p"));
+  const gymHours = clockRanges((gymText.find(row => /^Alla dagar /iu.test(row)) ?? "").replace(/\.$/u, ""));
+  if (!gymHours?.length) throw new Error("Missing Alléhallen gym hours");
+  const gym = makeGroup({ label: "Gym", kind: "gym" }, weekdays.map(() => gymHours), source);
+  const exceptions = [];
+  const headingNode = heading($, "^Avvikande öppettider 20");
+  const year = Number(headingNode.text().match(/20\d{2}/u)?.[0]);
+  if (!year) throw new Error("Missing Alléhallen holiday edition");
+  const edits = lines($, headingNode.next(".sv-text-portlet").find("h4,p"));
+  const holidayWindows = new Map();
+  const holidayStart = edits.join(" ").match(/under följande lov öppnar vi klockan (\d{1,2})(?:[.:](\d{2}))? alla dagar/iu);
+  if (holidayStart) {
+    for (const row of edits) {
+      const week = row.match(/lov, vecka (\d{1,2})$/iu);
+      const dates = row.match(/lov, (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)\.?$/iu);
+      const from = week ? isoWeekStart(year, Number(week[1])) : dates && dateOf(dates[1], today, year);
+      let to = week ? addDays(from, 6) : dates && dateOf(dates[2], today, year);
+      if (!from || !to) continue;
+      if (to < from) to = dateOf(dates[2], today, year + 1);
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        const index = (new Date(date).getUTCDay() + 6) % 7;
+        holidayWindows.set(date, [{ start: minutes(holidayStart[1], holidayStart[2]), end: swimming[index].at(-1).end }]);
+      }
+    }
+  }
+  const dated = new Map();
+  let monthsYear = year;
+  for (const row of edits) {
+    const headingYear = row.match(/^\p{L}+ (20\d{2})$/u);
+    if (headingYear) monthsYear = Number(headingYear[1]);
+    if (!/^\d{1,2} \p{L}+/u.test(row)) continue;
+    const date = dateOf(row, today, monthsYear);
+    if (date && date >= today) dated.set(date, row);
+  }
+  for (const date of new Set([...holidayWindows.keys(), ...dated.keys()])) {
+    if (date < today) continue;
+    const index = (new Date(date).getUTCDay() + 6) % 7;
+    const special = dated.get(date) ?? "";
+    const windows = clockRanges(special.replace(/(?<=\d)\.(?=\s|$)/gu, ""));
+    const boundary = special.match(/(?:stänger|öppnar)(?: klockan)? (\d{1,2})[.:](\d{2})/iu);
+    const lapOnly = /stora bassängen/iu.test(special);
+    const cap = (spans, from, to) => spans.map(span => ({ ...span, start: Math.max(span.start, from), end: Math.min(span.end, to) }))
+      .filter(span => span.start < span.end);
+    const update = spans => {
+      if (/\bstängt?\b|\bstängd\b/iu.test(special)) {
+        return windows?.length ? [...cap(spans, 0, windows[0].start), ...cap(spans, windows[0].end, 1440)] : [];
+      }
+      if (windows?.length) return windows;
+      if (!boundary) return spans;
+      const limit = minutes(boundary[1], boundary[2]);
+      return /stänger/iu.test(special) ? cap(spans, 0, limit) : cap(spans, limit, 1440);
+    };
+    const pool = update(holidayWindows.get(date) ?? swimming[index]);
+    const familyBase = holidayWindows.get(date) ?? family[index];
+    const play = lapOnly ? familyBase : update(familyBase);
+    addOverride(exceptions, lap, date, pool);
+    addOverride(exceptions, leisure, date, play);
+    addOverride(exceptions, entry, date, admission([...pool, ...play]));
+    if (/bad och gym/iu.test(special)) addOverride(exceptions, gym, date, update(gymHours));
+  }
+  if (gymText.some(row => /Under röda dagar.*gymmet är då stängt/iu.test(row))) {
+    for (const calendar of [holidayDates(Number(today.slice(0, 4))), holidayDates(Number(today.slice(0, 4)) + 1)]) {
+      for (const name of publicHolidays) {
+        const date = calendar[name];
+        if (date && date >= today) addOverride(exceptions, gym, date, []);
+      }
+    }
+  }
+  return { hours: [lap, leisure, entry, gym], exceptions };
+}
+
+function parseHallsbergOutdoor($, _venue, source, today) {
+  const headingNode = heading($, "^Utomhuspoolen$");
+  if (!lines($, headingNode.nextUntil("h2,h3", "p")).some(row => /utomhuspool är öppen under sommaren/iu.test(row))) {
+    throw new Error("Missing Alléhallen seasonal outdoor swimming information");
+  }
+  const year = Number(today.slice(0, 4));
+  const closure = today >= year + "-10-01" ? { from: year + "-10-01", to: year + 1 + "-04-30" }
+    : today <= year + "-04-30" ? { from: year - 1 + "-10-01", to: year + "-04-30" } : undefined;
+  const outdoor = makeGroup({ label: "Utomhuspool", kind: "swim", poolKind: "leisure", poolLength: 10 }, emptyWeek(), source);
+  return { hours: [outdoor], ...(closure && { closure: { ...closure, text: "Stängt för säsongen", url: source.url } }) };
+}
+
 function parseEksjoHours($, _venue, source, today) {
   const regular = $("main strong").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const rows = lines($, regular.closest(".sv-text-portlet-content"));
@@ -7966,6 +8080,8 @@ const parsers = {
   sollefteaAquarena: parseSollefteaAquarena,
   sollefteaLocalPool: parseSollefteaLocalPool,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
+  hallsbergIndoor: parseHallsbergIndoor,
+  datedHallsbergOutdoor: parseHallsbergOutdoor,
   datedTimra: parseTimra,
   eksjoHours: parseEksjoHours,
   strandbadetHours: parseStrandbadetHours,

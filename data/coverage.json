@@ -768,6 +768,16 @@
     ]
   },
   {
+    "municipalityCode": "1861",
+    "status": "in review",
+    "sources": [
+      "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym.html",
+      "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/oppettider-och-priser.html",
+      "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
+      "https://www.hallsberg.se/kultur-och-fritid/fritid-och-aktiviteter/kommunala-badplatser.html"
+    ]
+  },
+  {
     "municipalityCode": "1880",
     "status": "in review",
     "sources": [

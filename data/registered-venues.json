@@ -7808,6 +7808,102 @@
     ]
   },
   {
+    "id": "allehallen",
+    "name": "Alléhallen",
+    "municipalityCode": "1861",
+    "operator": "Hallsbergs kommun",
+    "directory": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym.html",
+    "address": "Södra Allén 6",
+    "location": [
+      59.063808,
+      15.105453
+    ],
+    "format": "hallsbergIndoor",
+    "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym.html",
+    "hoursUrl": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/oppettider-och-priser.html",
+    "factsUrl": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Aktivitetsbassängen",
+        "kind": "leisure",
+        "temperature": [
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
+        "images": [
+          {
+            "url": "/images/18.50e484e91693880495d1c9b/1697787341067/Toppbild%20webben%20-%20pool.webp",
+            "caption": "Aktivitetsbassängen på Alléhallen"
+          },
+          {
+            "url": "/images/18.50e484e91693880495d1d41/1697787364071/Toppbild%20webben%20-%20pool%202.webp",
+            "caption": "Undervisningsbassängen på Alléhallen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "allehallen-utomhuspool",
+    "facilityId": "allehallen",
+    "name": "Utomhuspoolen",
+    "municipalityCode": "1861",
+    "operator": "Hallsbergs kommun",
+    "directory": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym.html",
+    "address": "Södra Allén 6",
+    "location": [
+      59.063808,
+      15.105453
+    ],
+    "environment": "outdoor",
+    "format": "datedHallsbergOutdoor",
+    "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
+    "pools": [
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure",
+        "length": 10
+      }
+    ],
+    "photoSources": []
+  },
+  {
     "id": "tollstorpshallen",
     "name": "Töllstorpshallens simhall",
     "operator": "Gnosjö kommun",
