@@ -280,6 +280,8 @@ const operatorLogos = new Map([
   ["Malmö stad", { src: `${base}operators/malmo-stad.png`, kind: "local operator-logo-local-dark", width: 178, height: 27 }],
   ["Jönköpings kommun", { src: `${base}operators/jonkopings-kommun.png`, kind: "local operator-logo-local-dark", width: 197, height: 52 }],
   ["Kristinedals Träningscenter", { src: `${base}operators/kristinedals-traningscenter.svg`, kind: "local operator-logo-local-dark", width: 209, height: 44 }],
+  ["Filipstads kommun", { src: `${base}operators/filipstads-kommun.svg`, kind: "local", width: 261.46, height: 115.2 }],
+  ["Storfors kommun", { src: `${base}operators/storfors-kommun.png`, kind: "local", width: 200, height: 51 }],
   ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
   ["Gustavsbergsbadet AB", { src: `${base}operators/gustavsbergsbadet.png`, kind: "local operator-logo-gustavsberg", width: 135, height: 71 }],
   ["Föreningen Kvarnparksbadets Vänner", { src: `${base}operators/kvarnparksbadet.png`, kind: "local operator-logo-kvarnparksbadet", width: 880, height: 125 }],

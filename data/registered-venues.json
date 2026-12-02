@@ -201,6 +201,62 @@
     }]
   },
   {
+    "id": "spangbergshallen-bad",
+    "name": "Spångbergshallen Bad",
+    "municipalityCode": "1782",
+    "operator": "Filipstads kommun",
+    "format": "filipstadSwim",
+    "url": "https://www.filipstad.se/simhall",
+    "address": "Spångbergsvägen 1",
+    "location": [59.70871, 14.16521],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "groups": [
+      { "label": "Allmänt bad", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Rehab", "kind": "swim", "poolKind": "teaching" },
+      { "label": "Knattebad (0–5 år med vuxen)", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Vuxenbad och pensionärsbad", "kind": "swim" }
+    ],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [27, 28] },
+      { "name": "Multibassängen", "kind": "teaching", "temperature": [33, 34] },
+      { "name": "Leklandet", "kind": "leisure", "temperature": [33, 34] },
+      { "name": "Varmvattenpoolen", "kind": "leisure", "temperature": [38, 38] }
+    ],
+    "photoSources": [{
+      "url": "https://www.filipstad.se/nyheter/nyhetsarkiv/spangbergshallenbadfyller1ar.9477.html",
+      "images": [
+        { "url": "/images/18.54683cc6195f5ac61276b074/1743680478621/Leena%20Norman%20simmar%20simhall%2020250401_700.jpg", "caption": "25-metersbassängen i Spångbergshallen" },
+        { "url": "/images/18.54683cc6195f5ac6127600ac/1743670743467/Lekland%20simhall%2020250401_700.jpg", "caption": "Leklandet i Spångbergshallen" },
+        { "url": "/images/18.54683cc6195f5ac612763b69/1743674031497/Varmpool%20simhall%2020250401_700.jpg", "caption": "Varmpoolen i Spångbergshallen" }
+      ]
+    }]
+  },
+  {
+    "id": "storfors-simbassang",
+    "name": "Storfors simbassäng",
+    "municipalityCode": "1760",
+    "operator": "Storfors kommun",
+    "format": "datedStorforsSwim",
+    "url": "https://www.storfors.se/upplevaochgora/idrottsanlaggningar.4.55cd3a5d147583335eb1835.html",
+    "factsUrl": "https://www.storfors.se/barnochutbildning/lasarstider.4.77c9f5d914487e726e131f9.html",
+    "address": "Skolgatan 2",
+    "location": [59.544553, 14.280621],
+    "amenities": ["sauna", "classes"],
+    "groups": [{ "label": "Motionssim för vuxna", "kind": "swim", "poolKind": "lap", "poolLength": 12 }],
+    "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 12 }],
+    "visit": {
+      "notes": ["Filipstads simklubb ordnar motionssim för vuxna under skolterminen. Bassängen kan även hyras."],
+      "links": [{
+        "url": "https://www.storfors.se/upplevaochgora/bokalokaler.4.55cd3a5d147583335eb18ee.html",
+        "label": "Boka bassängen"
+      }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/images/18.7d72dbd418df2bd934228e3/1794824232818/(3)%20Simhall%20jessika%20i%20bakgrunden%20kopiera.webp", "caption": "Storfors simbassäng" }]
+    }]
+  },
+  {
     "id": "karlsrobadet",
     "name": "Karlsrobadet",
     "municipalityCode": "1285",
