@@ -11120,6 +11120,57 @@ function parseFlenSwim($, venue, source) {
   return { hours: [makeGroup(leisure, leisureWeek, source), makeGroup(lap, swimWeek, source), makeGroup(entry, entryWeek, source)] };
 }
 
+function parseLarslundaSwim($, venue, source) {
+  const [leisure, lap, entry] = venue.groups;
+  const tables = $("table").toArray().map(node => tableRows($, node));
+  const bathing = tables.find(rows => rows[0]?.[1] === "Motionssim" && rows[0]?.[2] === "Allmänbad");
+  const reception = tables.flat().find(row => row?.[0] === "Receptionen");
+  if (!bathing || !reception) throw new Error("Missing Larslunda swim and reception hours");
+  const lapWeek = emptyWeek();
+  const leisureWeek = emptyWeek();
+  for (const [label, exercise, family] of bathing.slice(1)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    lapWeek[day] = clockRanges(exercise);
+    leisureWeek[day] = clockRanges(family);
+  }
+  const entryWeek = weekdays.map((_, day) => clockRanges(reception[day < 5 ? 1 : 2]));
+  return { hours: [makeGroup(leisure, leisureWeek, source), makeGroup(lap, lapWeek, source), makeGroup(entry, entryWeek, source)] };
+}
+
+function parseAkersbadetSwim($, venue, source) {
+  const text = lines($, $("p, li")).join(" ");
+  const lead = Number(text.match(/Entrén\/kassan stänger (\d+) timme/iu)?.[1]) * 60;
+  const swimLead = Number(text.match(/uppstigning ur bassängen sker (\d+) min/iu)?.[1]);
+  const table = $("table").filter((_, node) => /^Ordinarie öppettider för Åkersbadet$/iu.test(normal($(node).find("caption").text()))).first();
+  if (!table.length || !Number.isFinite(lead) || !Number.isFinite(swimLead)) throw new Error("Missing Åkersbadet admission hours");
+  const publicWeek = weekdays.map(() => []);
+  const lapWeek = weekdays.map(() => []);
+  const seen = new Set();
+  let day = -1;
+  for (const [label, activity, time] of tableRows($, table)) {
+    if (label) day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    seen.add(day);
+    const intervals = clockRanges(time);
+    if (!intervals?.length) continue;
+    (/^motionssim$/iu.test(activity) ? lapWeek : publicWeek)[day].push(...intervals);
+  }
+  if (seen.size !== 7) throw new Error("Incomplete Åkersbadet swimming week");
+  const opening = weekdays.map((_, index) => combineSwimWindows([...publicWeek[index], ...lapWeek[index]]));
+  const endingBefore = (windows, hours, cutoff) => windows.flatMap(window => {
+    const containing = hours.find(interval => window.start >= interval.start && window.end <= interval.end);
+    const end = Math.min(window.end, containing.end - cutoff);
+    return end > window.start ? [{ ...window, end }] : [];
+  });
+  const [leisure, lap, entry] = venue.groups;
+  return { hours: [
+    makeGroup(leisure, publicWeek.map((windows, index) => endingBefore(windows, opening[index], swimLead)), source),
+    makeGroup(lap, lapWeek.map((windows, index) => endingBefore(windows, opening[index], swimLead)), source),
+    makeGroup(entry, opening.map(windows => endingBefore(windows, windows, lead)), source),
+  ] };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -11386,6 +11437,8 @@ const parsers = {
   filipstadSwim: parseFilipstadSwim,
   datedStorforsSwim: parseStorforsSwim,
   flenSwim: parseFlenSwim,
+  larslundaSwim: parseLarslundaSwim,
+  akersbadetSwim: parseAkersbadetSwim,
   ronnebyTable: parseRonnebyTable,
   gustavsvikCalendar: parseGustavsvikCalendar,
   datedGustavsvikSummer: parseGustavsvikSummer,
