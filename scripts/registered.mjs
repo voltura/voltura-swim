@@ -6442,6 +6442,114 @@ function parseBurlovsbadet($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function osbyPublishedDate(row, today) {
+  const match = row.match(/(måndag(?:en)?|tisdag(?:en)?|onsdag(?:en)?|torsdag(?:en)?|fredag(?:en)?|lördag(?:en)?|söndag(?:en)?)\s+(?:den\s+)?(\d{1,2}(?:\/\d{1,2}|\s+\p{L}+)(?:\s+20\d{2})?)/iu);
+  if (!match) return;
+  const weekday = weekdays.indexOf(match[1].toLowerCase().replace(/en$/u, ""));
+  const year = Number(today.slice(0, 4));
+  return [year - 1, year, year + 1]
+    .map(candidate => dateOf(match[2], today, candidate))
+    .filter(date => date && new Date(date).getUTCDay() === (weekday + 1) % 7)
+    .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(today)) - Math.abs(Date.parse(b) - Date.parse(today)))[0];
+}
+
+function parseOsbySwimmingTabs($, _venue, source, today) {
+  const panes = $("main .sv-tab-pane");
+  const regular = panes.filter((_, pane) => /Detta är våra ordinarie öppettider/iu.test($(pane).text())).first();
+  const ordinary = lines($, regular.find("p"));
+  const admissionText = ordinary.find(row => /^Kassan\/insläpp\w*\s+stänger/iu.test(row));
+  const lead = admissionText?.match(/(\d+)\s*timm/iu)?.[1];
+  if (!lead) throw new Error("Unrecognized Osby admission cutoff");
+  const groups = [
+    { label: "Allmänbad", kind: "swim", poolKind: "leisure" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { label: "Insläpp", kind: "entry" },
+  ];
+  const byDay = Array.from({ length: 7 }, () => []);
+  const weeklyEnd = ordinary.findIndex(row => /^stängt:/iu.test(row));
+  let day = -1;
+  for (const row of ordinary.slice(0, weeklyEnd < 0 ? undefined : weeklyEnd)) {
+    const headingDay = weekdays.indexOf(row.toLowerCase());
+    if (headingDay >= 0) day = headingDay;
+    else if (day >= 0 && /^\d{1,2}[.:]\d{2}/u.test(row)) byDay[day].push(row);
+  }
+  if (byDay.filter(rows => rows.length).length < 3) throw new Error("Incomplete Osby swimming timetable");
+
+  const windows = rows => {
+    const leisure = [];
+    const lap = [];
+    for (const row of rows) {
+      const startOfRow = row.match(/^\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2}/u)?.[0];
+      const interval = clockRanges(startOfRow ?? "")?.[0];
+      if (!interval) continue;
+      const isLeisure = /allmänbad|extraöppet/iu.test(row);
+      if (isLeisure) {
+        leisure.push(interval);
+        const blocked = clockRanges(row.match(/ingen motionsbana\s+(.+)/iu)?.[1] ?? "")?.[0];
+        lap.push(...(blocked ? [
+          { start: interval.start, end: Math.min(interval.end, blocked.start) },
+          { start: Math.max(interval.start, blocked.end), end: interval.end },
+        ].filter(slot => slot.start < slot.end) : [interval]));
+      } else if (/morgonsim|motionssim|motion och rehab/iu.test(row)) {
+        const note = row.match(/pensionärsbad\/motionssim|motion och rehab/iu)?.[0];
+        lap.push({ ...interval, ...(note && { note }) });
+      }
+    }
+    const gate = combineSwimWindows([...leisure, ...lap]).map(({ start, end }) => ({ start, end: end - Number(lead) * 60 }))
+      .filter(interval => interval.start < interval.end);
+    return [leisure, lap, gate];
+  };
+
+  const visits = byDay.map(windows);
+  const summerEnd = osbyPublishedDate(ordinary.find(row => /^Sista öppet innan sommaren/iu.test(row)) ?? "", today);
+  const hours = groups.map((group, index) => ({
+    ...makeGroup(group, visits.map(day => day[index]), source),
+    ...(summerEnd && { validTo: summerEnd }),
+  }));
+  const exceptions = [];
+  if (weeklyEnd >= 0) {
+    for (const row of ordinary.slice(weeklyEnd + 1).filter(row => /stängt/iu.test(row))) {
+      const [start, end] = row.split(/\s+[-–]\s+/u);
+      const from = osbyPublishedDate(start, today);
+      const to = end ? osbyPublishedDate(end, today) : from;
+      if (from && to && from <= to && to >= today && to <= addDays(from, 14)) exceptions.push({ from, to, intervals: [] });
+    }
+  }
+  const lastWeekend = osbyPublishedDate(ordinary.find(row => /^Sista helgöppet/iu.test(row)) ?? "", today);
+  for (let date = lastWeekend && addDays(lastWeekend, 1); date && summerEnd && date <= summerEnd && summerEnd <= addDays(lastWeekend, 100); date = addDays(date, 1)) {
+    if (date >= today && [0, 6].includes(new Date(date).getUTCDay())) exceptions.push({ from: date, to: date, intervals: [] });
+  }
+
+  for (const pane of panes.not(regular).toArray()) {
+    const dated = new Map();
+    for (const row of lines($, $(pane).find("p"))) {
+      const marker = row.match(/^(\p{L}+\s+\d{1,2}\/\d{1,2})(?:\s+20\d{2})?(?:\s+(STÄNGT))?$/iu);
+      if (marker) {
+        day = osbyPublishedDate(row, today);
+        if (day && day >= today && day <= addDays(today, 125)) dated.set(day, { rows: [], closed: Boolean(marker[2]) });
+      } else if (dated.has(day) && /^\d{1,2}[.:]\d{2}/u.test(row)) dated.get(day).rows.push(row);
+    }
+    for (const [date, schedule] of dated) {
+      if (!schedule.closed && !schedule.rows.length) continue;
+      windows(schedule.rows).forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
+    }
+  }
+  for (const row of lines($, panes.not(regular).find("p"))) {
+    const opening = row.match(/skjuta lite på öppningen.*från\s+(\d{1,2})[.:](\d{2})/iu);
+    if (!opening) continue;
+    const date = osbyPublishedDate(row, today);
+    if (!date || date < today || exceptions.some(override => override.from <= date && date <= override.to)) continue;
+    const index = (new Date(date).getUTCDay() + 6) % 7;
+    const laterOpen = minutes(opening[1], opening[2]);
+    for (const group of hours) {
+      addOverride(exceptions, group, date, group.week[index].map(window => ({
+        ...window, start: Math.max(window.start, laterOpen),
+      })).filter(window => window.start < window.end));
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseFacilityHoursList($, venue, source) {
   const rows = title => heading($, title).next("ul").children("li").toArray().map(node =>
     $(node).children("div").toArray().map(cell => normal($(cell).text())));
@@ -8259,6 +8367,7 @@ const parsers = {
   horbyIndoor: parseHorbyIndoor,
   osthammarPools: parseOsthammarPools,
   datedSanktOlofSummer: parseSanktOlofSummer,
+  osbySwimmingTabs: parseOsbySwimmingTabs,
   facilityHoursList: parseFacilityHoursList,
   osterlenbadetHours: parseÖsterlenbadet,
   datedTomelillaOutdoor: parseTomelillaOutdoor,

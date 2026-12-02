@@ -5780,6 +5780,131 @@
     }]
   },
   {
+    "id": "osby-simhall",
+    "name": "Osby simhall",
+    "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall.html",
+    "municipalityCode": "1273",
+    "operator": "Osby kommun",
+    "directory": "https://turism.osby.se/se--gora/motionsanlaggningar.html",
+    "address": "Skeingevägen 19",
+    "district": "Osby",
+    "location": [
+      56.3750704,
+      13.9843853
+    ],
+    "format": "osbySwimmingTabs",
+    "contact": {
+      "phone": "0479-52 82 12",
+      "email": "simhall.osby@osby.se"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          27,
+          27
+        ],
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Aktiviteter i simhallen",
+          "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall/aktiviteter-i-osby-simhall.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall.html",
+        "images": [
+          {
+            "url": "/images/200.323cf7981a0adb1190d2e0d2/1789976688663/DJI_0337.jpg",
+            "preview": "/images/200.323cf7981a0adb1190d2e0d2/1789976688663/x480p/DJI_0337.jpg",
+            "caption": "Osby simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lonsboda-simhall",
+    "name": "Lönsboda simhall",
+    "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html",
+    "municipalityCode": "1273",
+    "operator": "Osby kommun",
+    "directory": "https://turism.osby.se/se--gora/motionsanlaggningar.html",
+    "address": "Tosthultsvägen 19",
+    "district": "Lönsboda",
+    "location": [
+      56.4026479,
+      14.3262022
+    ],
+    "format": "osbySwimmingTabs",
+    "contact": {
+      "phone": "0479-52 84 78",
+      "email": "simhall.orkened@osby.se"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          28,
+          28
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Aktiviteter i simhallen",
+          "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall/aktiviteter-i-lonsboda-simhall.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html",
+        "images": [
+          {
+            "url": "/images/18.7e3d365215ec82458643fc92/1515578824012/L%C3%B6nsboda%20simhall.jpg",
+            "preview": "/images/18.7e3d365215ec82458643fc92/1515578824012/x480p/L%C3%B6nsboda%20simhall.jpg",
+            "caption": "Framsidan på Lönsboda simhall"
+          },
+          {
+            "url": "/images/200.e7ab4e1a1bf932fc0e72/1794227519986/DJI_0145.jpg",
+            "preview": "/images/200.e7ab4e1a1bf932fc0e72/1794227519986/x480p/DJI_0145.jpg",
+            "caption": "Lönsboda simhall från luften"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "aronsbadet",
     "name": "Aronsbadet",
     "municipalityCode": "2580",
