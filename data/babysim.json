@@ -16,6 +16,10 @@
     "url": "https://www.ljusdal.se/upplevagora/farilasimochsporthall/simskolorochbabysim.4.7f93c22214d12a7aed430d45.html",
     "evidence": "Babysim[\\s\\S]*(?:månader|anmälan)"
   },
+  "hede-simhall": {
+    "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-hede.html",
+    "evidence": "babysim[\\s\\S]*jämna veckor"
+  },
   "forshallen": {
     "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/aktiviteterochkurser.1166.html",
     "evidence": "Vid babysim för nybörjare"

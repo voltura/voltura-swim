@@ -11717,6 +11717,78 @@ function laholmIntervals($, cell) {
   });
 }
 
+function parseHarjedalenMunicipal($, venue, source, today) {
+  const ordinary = $("table").first();
+  const week = Array.from({ length: 7 }, () => []);
+  const notes = [];
+  for (const [label, raw] of tableRows($, ordinary)) {
+    const day = weekdays.indexOf(label?.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) continue;
+    if (/babysim/iu.test(label)) {
+      notes.push(label + " " + raw);
+      continue;
+    }
+    const intervals = clockRanges(raw ?? "");
+    if (intervals === null) throw new Error("Missing opening times for " + venue.name + ": " + label);
+    week[day].push(...intervals.map((interval, index) => {
+      if (/candle light/iu.test(label) && index === 1) return { ...interval, restricted: true, note: "Candle light swim (18 år)" };
+      if (/morgonsim/iu.test(raw) && index === 0) return { ...interval, note: "Morgonsim" };
+      return interval;
+    }));
+  }
+  if (!week.some(intervals => intervals.length)) throw new Error("Missing public opening times for " + venue.name);
+  const group = makeGroup({ label: "Allmänbad", kind: "swim" }, week, source);
+  const exceptions = [];
+  const holidayTable = $("table").filter((_, table) => /öppettider under helgdagar/iu.test($(table).find("caption").text())).first();
+  const aliases = { "skärtorsdagen": "skärtorsdag", "sista april": "valborgsmässoafton",
+    "kristi himmelfärds dag": "kristi himmelsfärd", "sveriges nationaldag": "nationaldagen", "nyrsdagen": "nyårsdagen" };
+  for (const year of [Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1]) {
+    const dates = { ...holidayDates(year), nyårsafton: year + "-12-31" };
+    for (const [label, time] of tableRows($, holidayTable).slice(1)) {
+      const key = label.toLowerCase();
+      const date = dates[aliases[key] ?? key];
+      if (date && date >= today) addOverride(exceptions, group, date, clockRanges(time ?? ""));
+    }
+  }
+
+  const closureRange = lines($, $("main p")).map(row => row.match(
+    /håller stängt från och med\s+(\d{1,2})(?::[ea])?\s+(\p{L}+\s+20\d{2}).*öppna igen\s+(\d{1,2})(?::[ea])?\s+(\p{L}+\s+20\d{2})/iu)).find(Boolean);
+  const from = closureRange && dateOf(closureRange[1] + " " + closureRange[2], today);
+  const opens = closureRange && dateOf(closureRange[3] + " " + closureRange[4], today);
+  const closure = from && opens && from < opens ? { from, to: addDays(opens, -1), text: "Stängt för juluppehåll", url: source.url } : undefined;
+  const visit = notes.length ? { ...venue.visit, notes: [...(venue.visit?.notes ?? []), ...notes] } : venue.visit;
+  return { hours: [group], exceptions, closure, visit };
+}
+
+function parseRamundbergetSwim($, _venue, source, today) {
+  const title = $("h2").filter((_, node) => /^pool, gym\s*&\s*bastu$/iu.test(normal($(node).text()))).first();
+  const scope = title.next("div");
+  const season = lines($, scope.find("p")).map(row => row.match(/^gäller\s+(\d{1,2}\s+\p{L}+\.?\s+20\d{2})\s*[–-]\s*(\d{1,2}\s+\p{L}+\.?\s+20\d{2})$/iu)).find(Boolean);
+  const validFrom = season && dateOf(season[1], today);
+  const validTo = season && dateOf(season[2], today);
+  const week = emptyWeek();
+  const rows = scope.find("li").toArray().map(node =>
+    $(node).find("p").toArray().map(p => normal($(p).text())).join(" "));
+  for (const row of rows) {
+    const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    if (day >= 0) week[day] = clockRanges(row);
+  }
+  if (!validFrom || !validTo || validFrom > validTo || week.some(day => day === null)) {
+    throw new Error("Incomplete Ramundberget pool season");
+  }
+  const closure = today < validFrom ? { from: today, to: addDays(validFrom, -1), text: "Stängt fram till publicerad säsongsöppning", url: source.url } : undefined;
+  const group = makeGroup({ label: "Poolentré", kind: "swim", poolLength: 15 }, week, source);
+  const exceptions = [];
+  for (const row of rows) {
+    if (!/stängt/iu.test(row)) continue;
+    for (const year of new Set([Number(validFrom.slice(0, 4)), Number(validTo.slice(0, 4))])) {
+      const date = dateOf(row, today, year);
+      if (date && validFrom <= date && date <= validTo) addOverride(exceptions, group, date, []);
+    }
+  }
+  return { hours: [{ ...group, validFrom, validTo }], exceptions, closure };
+}
+
 function parseDoroteaHours($, _venue, source) {
   const title = heading($, "^öppettider från");
   if (!title.length && /simhallen sommarstängt/iu.test(normal($("main").text()))) {
@@ -13435,6 +13507,8 @@ const parsers = {
   arvikaWeek: parseArvika,
   acticTabs: (page, venue, source, today) => parseActic(page, venue, source, today),
   gallivareSwim: parseGallivareSwim,
+  harjedalenMunicipalSwim: parseHarjedalenMunicipal,
+  datedRamundbergetSwim: parseRamundbergetSwim,
   oskarshamnSwim: parseOskarshamnSwim,
   salaSwim: parseSalaSwim,
   monsterasHours: parseMonsterasHours,

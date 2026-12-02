@@ -25780,5 +25780,269 @@
         ]
       }
     ]
+  },
+  {
+    "id": "svegsbadet",
+    "name": "Svegsbadet",
+    "municipalityCode": "2361",
+    "operator": "Härjedalens kommun",
+    "district": "Sveg",
+    "address": "Ulvkällagatan 4",
+    "location": [
+      62.031562,
+      14.359632
+    ],
+    "directory": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar.html",
+    "format": "harjedalenMunicipalSwim",
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
+    "contact": {
+      "phone": "+4668017710",
+      "email": "svegsbadet@herjedalen.se"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 5
+      },
+      {
+        "name": "Äventyrsbadet",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpoolen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
+        "publisher": "Morgan Grip / Härjedalens kommun",
+        "images": [
+          {
+            "url": "/images/18.e3927491764bdab241cac3/1608024221064/DSC01440.jpg",
+            "caption": "Simbassängen på Svegsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hede-simhall",
+    "name": "Simhallen i Hede",
+    "municipalityCode": "2361",
+    "operator": "Härjedalens kommun",
+    "district": "Hede",
+    "address": "Skolgatan 13",
+    "location": [
+      62.419331,
+      13.512672
+    ],
+    "directory": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar.html",
+    "format": "harjedalenMunicipalSwim",
+    "amenities": [
+      "sauna"
+    ],
+    "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-hede.html",
+    "contact": {
+      "email": "fritid@herjedalen.se"
+    }
+  },
+  {
+    "id": "lillhardals-simhall",
+    "name": "Simhallen i Lillhärdal",
+    "municipalityCode": "2361",
+    "operator": "Härjedalens kommun",
+    "district": "Lillhärdal",
+    "address": "Ängebyvägen 2",
+    "location": [
+      61.853284,
+      14.067075
+    ],
+    "directory": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar.html",
+    "format": "harjedalenMunicipalSwim",
+    "amenities": [
+      "sauna"
+    ],
+    "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhall-lillhardal.html",
+    "contact": {
+      "email": "fritid@herjedalen.se"
+    }
+  },
+  {
+    "id": "ytterhogdals-simhall",
+    "name": "Simhallen i Ytterhogdal",
+    "municipalityCode": "2361",
+    "operator": "Härjedalens kommun",
+    "district": "Ytterhogdal",
+    "address": "Svedjevägen 1A",
+    "location": [
+      62.178247,
+      14.945066
+    ],
+    "directory": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar.html",
+    "format": "harjedalenMunicipalSwim",
+    "amenities": [
+      "sauna"
+    ],
+    "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-ytterhogdal.html",
+    "contact": {
+      "email": "fritid@herjedalen.se"
+    }
+  },
+  {
+    "id": "ramundbergets-fjallgard-pool",
+    "name": "Ramundbergets Fjällgård pool",
+    "municipalityCode": "2361",
+    "operator": "Ramundberget",
+    "district": "Ramundberget",
+    "address": "Fjällgårdstorget",
+    "location": [
+      62.702361,
+      12.389056
+    ],
+    "directory": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar.html",
+    "format": "datedRamundbergetSwim",
+    "amenities": [
+      "sauna",
+      "gym"
+    ],
+    "url": "https://www.ramundberget.se/sv/boende/ramundbergets-fjallgard/pool-gym-och-bastu",
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 15
+      }
+    ],
+    "contact": {
+      "phone": "+46684668830"
+    },
+    "visit": {
+      "notes": [
+        "Poolentré kan bokas i receptionen även av dagsgäster. Under högsäsong kan tillgången vara begränsad på eftermiddag och kväll."
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "https://cdn.sanity.io/images/f77mfw2q/production/1650be71815467aa49d395445f0c163e88d735fa-4219x1494.jpg?w=1280&q=85&auto=format&fit=max",
+            "preview": "https://cdn.sanity.io/images/f77mfw2q/production/1650be71815467aa49d395445f0c163e88d735fa-4219x1494.jpg?w=600&q=80&auto=format&fit=max",
+            "caption": "Simbassängen på Fjällgården"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bjornbadet",
+    "name": "Björnbadet",
+    "municipalityCode": "2361",
+    "operator": "Björnrike Ski Club",
+    "district": "Björnrike",
+    "address": "Björnrike Björnvägen 100",
+    "location": [
+      62.423194,
+      13.954621
+    ],
+    "directory": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar.html",
+    "format": "harjedalenMunicipalSwim",
+    "amenities": [
+      "sauna"
+    ],
+    "environment": "mixed",
+    "url": "https://bjornrikeskiclub.se/pool-och-bastu/",
+    "hoursUrl": "https://boka.se/bjornrikeskiclub/om",
+    "pools": [
+      {
+        "name": "Inomhuspoolen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspoolen",
+        "kind": "leisure"
+      }
+    ],
+    "contact": {
+      "phone": "+46704949483",
+      "email": "info@bjornrikeskiclub.se"
+    },
+    "booking": [
+      {
+        "title": "Boka poolentré",
+        "url": "https://boka.se/bjornrikeskiclub"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Inträde kan bokas separat. Badet är obemannat och bad sker på egen risk. Kontrollera reglerna för barn och simkunnighet inför besöket."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://boka.se/bjornrikeskiclub/om",
+        "images": [
+          {
+            "url": "https://cdn.boka.se/cdn/NewCompanyImages/6cd0f7fe-c04c-4697-80e4-25c5e281059e_l_fullhd.jpg",
+            "caption": "Inomhuspoolen på Björnbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hede-camping-utomhusbad",
+    "name": "Hede Camping utomhusbad",
+    "municipalityCode": "2361",
+    "operator": "Hede Camping",
+    "district": "Hede",
+    "address": "Broder Tors väg 37",
+    "location": [
+      62.418331,
+      13.522768
+    ],
+    "directory": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar.html",
+    "format": "factsOnly",
+    "amenities": [],
+    "environment": "outdoor",
+    "requiredText": "Dagkort eller säsongskort löses",
+    "url": "https://www.hedecamping.com/",
+    "hoursUrl": "https://www.hedeinfo.se/att-g%C3%B6ra-i-hede",
+    "pools": [
+      {
+        "name": "Utomhusbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpoolen",
+        "kind": "leisure"
+      }
+    ],
+    "contact": {
+      "phone": "+46704102052"
+    },
+    "visit": {
+      "notes": [
+        "Tempererad sommarpool med vattenrutschkana. Dagkort och säsongskort säljs i receptionen. Kontakta campingen för aktuella badtider."
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "https://impro.usercontent.one/appid/oneComWsb/domain/hedecamping.com/media/hedecamping.com/onewebmedia/DJI_0027.JPG?withoutEnlargement&resize=1400,1400",
+            "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/hedecamping.com/media/hedecamping.com/onewebmedia/DJI_0027.JPG?withoutEnlargement&resize=600,600",
+            "caption": "Hede Camping från ovan"
+          }
+        ]
+      }
+    ]
   }
 ]
