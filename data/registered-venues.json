@@ -3768,6 +3768,182 @@
     ]
   },
   {
+    "id": "nossebrobadet",
+    "name": "Nossebrobadet",
+    "municipalityCode": "1445",
+    "operator": "Essunga kommun",
+    "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
+    "hoursUrl": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/oppettider.html",
+    "directory": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping.html",
+    "factsSelector": "main h1",
+    "address": "Marknadsgatan 4",
+    "district": "Nossebro",
+    "location": [
+      58.1916937,
+      12.721254
+    ],
+    "contact": {
+      "phone": "0512-570 43",
+      "email": "nossebrobadochcamping@essunga.se"
+    },
+    "format": "datedNossebroHours",
+    "pools": [
+      {
+        "name": "Inomhusbassäng",
+        "length": 12.5,
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Öppettider och priser",
+          "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/oppettider.html"
+        },
+        {
+          "title": "Simskola, babysim och minisim",
+          "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/simskola-babysim-och-minisim.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping.html",
+        "images": [
+          {
+            "url": "/images/18.1917e73b176272a9a2957/1607084288025/Nossebrobadet%20770x406px.jpg",
+            "preview": "/images/18.1917e73b176272a9a2957/1607084288025/x480p/Nossebrobadet%20770x406px.jpg",
+            "caption": "Nossebrobadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nossebrobadet-utebad",
+    "facilityId": "nossebrobadet",
+    "name": "Nossebrobadets utebad",
+    "municipalityCode": "1445",
+    "operator": "Essunga kommun",
+    "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
+    "hoursUrl": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/oppettider.html",
+    "directory": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping.html",
+    "factsSelector": "main h1",
+    "address": "Marknadsgatan 4",
+    "district": "Nossebro",
+    "location": [
+      58.1916937,
+      12.721254
+    ],
+    "contact": {
+      "phone": "0512-570 43",
+      "email": "nossebrobadochcamping@essunga.se"
+    },
+    "format": "datedNossebroHours",
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "Utomhusbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utomhusbadet är säsongsöppet. Se kommunens öppettider för aktuella datum."
+      ],
+      "links": [
+        {
+          "title": "Öppettider",
+          "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/oppettider.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping.html",
+        "images": [
+          {
+            "url": "/images/18.1917e73b176272a9a2957/1607084288025/Nossebrobadet%20770x406px.jpg",
+            "preview": "/images/18.1917e73b176272a9a2957/1607084288025/x480p/Nossebrobadet%20770x406px.jpg",
+            "caption": "Nossebrobadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jonslundsbadet",
+    "name": "Jonslundsbadet",
+    "municipalityCode": "1445",
+    "operator": "IK Elmer",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.vastsverige.com/essunga-nossebro/essunga/jonslundsbadet/",
+    "factsSelector": "main h1",
+    "address": "Cypressvägen",
+    "district": "Jonslund",
+    "location": [
+      58.1564906,
+      12.8292042
+    ],
+    "contact": {
+      "phone": "0512-461 60",
+      "facebook": "https://www.facebook.com/jonslundsbadet/"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Mindre bassäng",
+        "length": 10,
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Sommarbadet öppnar 6 juni enligt den regionala turistinformationen. Föreningen publicerar exakta tider inför sommaren."
+      ],
+      "links": [
+        {
+          "title": "Aktuella öppettider från IK Elmer",
+          "url": "https://www.facebook.com/jonslundsbadet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/essunga-nossebro/essunga/jonslundsbadet/",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/d0rtj26aiyqy0702f4ey/Jonslundsbadet_i_Nossebro.jpeg",
+            "preview": "https://images.vastsverige.com/publishedmedia/d0rtj26aiyqy0702f4ey/Jonslundsbadet_i_Nossebro.jpeg?w=600&f=webp",
+            "caption": "Utomhusbassängerna vid Jonslundsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "oasen-sim-och-ishall",
     "name": "Oasen sim- och ishall",
     "municipalityCode": "1482",

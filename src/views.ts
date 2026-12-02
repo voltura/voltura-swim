@@ -89,6 +89,7 @@ const operatorLogos = new Map([
     ["Töreboda kommun", "toreboda-kommun.jpg", 578, 560],
     ["Töreboda Camping & Bad", "toreboda-camping-bad.png", 368, 146],
     ["Vårgårda kommun", "vargarda-kommun.jpg", 1366, 576],
+    ["Essunga kommun", "essunga-kommun.png", 414, 80],
   ["Grästorps kommun", "grastorps-kommun.png", 285, 100],
     ["Mariestads kommun", "mariestads-kommun.webp", 200, 236],
     ["Markaryds kommun", "markaryds-kommun.svg", 651, 214.5],
