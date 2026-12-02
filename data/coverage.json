@@ -1616,6 +1616,18 @@
     ]
   },
   {
+    "municipalityCode": "1462",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://lillaedet.se/uppleva-och-gora/idrott-och-friluftsliv/badplatser",
+      "https://lillaedet.se/uppleva-och-gora/idrott-och-friluftsliv/idrottsanlaggningar-och-hallar",
+      "https://lillaedet.se/uppleva-och-gora/idrott-och-friluftsliv/simskola",
+      "https://www.riv-td.se/rivning-av-lilla-edet-badhus/",
+      "https://www.thorskogsslott.se/aktivitet/utomhusbaden-i-slottsparken/"
+    ],
+    "note": "Kommunens badplatser ligger vid sjöar och det gamla badhuset är rivet. Thorskogs Slott erbjuder sittpooler. Ingen allmänt tillgänglig simbassäng har kunnat verifieras."
+  },
+  {
     "municipalityCode": "1463",
     "status": "in review",
     "sources": [
