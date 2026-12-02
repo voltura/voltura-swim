@@ -20,7 +20,7 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
   let markerSignature = "";
   return {
     update(results: DirectoryResult[], link: (id: string, area?: string) => string, directions: string,
-      describe: (result: DirectoryResult, section: Section) => { kind: string; label: string; hours: string }) {
+      describe: (result: DirectoryResult, section: Section) => { kind: string; label: string; hours: string; operator: string }) {
       const items = results.flatMap(result => result.sections.map(section => ({ result, section, status: describe(result, section) })));
       const signature = JSON.stringify([directions, items.map(({ result, section, status }) =>
         [section.id, section.location, status, link(result.facility.id, section.id)])]);
@@ -38,7 +38,10 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
           detail.href = link(facility.id, facility.sections.length > 1 ? section.id : undefined);
           detail.dataset.nav = "detail";
           detail.textContent = section.name;
-          popup.append(detail);
+          const operator = document.createElement("span");
+          operator.className = "popup-operator";
+          operator.textContent = status.operator;
+          popup.append(detail, operator);
           const statusLine = document.createElement("p");
           statusLine.textContent = status.label;
           popup.append(statusLine);

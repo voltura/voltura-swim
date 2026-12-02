@@ -225,6 +225,7 @@ legend { padding:0; font-weight:680; }
 .empty-message svg { color:var(--accent-strong); }
 .offline { display:flex; align-items:center; gap:6px; padding:8px 10px; margin-bottom:12px; border-radius:8px; background:var(--warn-bg); color:var(--warn-ink); }
 .leaflet-shell { height: min(620px, 67vh); min-height: 330px; border:1px solid var(--edge); border-radius:12px; overflow:hidden; z-index:0; }
+.popup-operator { display:block; margin-top:3px; font-size:.92em; opacity:.82; }
 .pool-marker::before { content:""; display:block; background:#086675; width:25px; height:25px; border:2px solid white; box-shadow:0 2px 6px #0006; border-radius:50% 50% 50% 2px; transform:rotate(-45deg); }
 .pool-marker.open::before { background:#327340; }
 .pool-marker.unconfirmed::before { background:#936825; }

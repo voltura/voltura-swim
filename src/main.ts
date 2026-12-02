@@ -11,7 +11,7 @@ import { formatLengths, installGuidance, languageFlags, type DistanceUnits } fro
 import { installPointerLight } from "./pointer-light";
 import { localizedSource, refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { watchForAppUpdates } from "./updates";
-import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
+import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, operatorName, statusText, type DetailTab, type Photo } from "./views";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits };
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -428,6 +428,7 @@ function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) 
   active.update(results, (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
     const status = result.sectionStatuses.get(section.id) ?? result.status;
     return { kind: status.kind, label: statusText(status, current, Boolean(filters.plan), result.facility.upcoming),
+      operator: operatorName(result.facility.operator, current.t),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
   });
 }

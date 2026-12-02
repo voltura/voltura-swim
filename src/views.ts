@@ -13,6 +13,10 @@ export type ViewContext = { t: Translate; locale: Language; now: Date; online: b
 export type DetailTab = "hours" | "pools" | "photos" | "classes";
 export type Photo = NonNullable<Section["photos"]>[number];
 
+export function operatorName(operator: string, t: Translate) {
+  return operator === "Stockholms stad" ? t("citySource") : operator;
+}
+
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
   return new Intl.DateTimeFormat(locale, { timeZone: zone, ...options }).format(new Date(date.length === 10 ? date + "T12:00:00Z" : date));
 }
@@ -125,8 +129,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const facilities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
   const orderedAmenities = [...facilities.filter(key => selectedAmenities.has(key)), ...facilities.filter(key => !selectedAmenities.has(key))];
   const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(t(key))}</span>`;
-  const operator = facility.operator === "Stockholms stad" ? t("citySource") : facility.operator;
-  const venueArea = [found.district, operator].filter(Boolean).join(" · ");
+  const venueArea = [found.district, operatorName(facility.operator, t)].filter(Boolean).join(" · ");
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
   const preview = photo?.preview && photo.preview !== photo.url && !previewsToSkip.has(photo.preview) ? photo.preview : undefined;
@@ -391,7 +394,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
     <div class="detail-identity"><h1>${e(facility.name)}</h1>
       ${main.address ? `<p>${icon("map", 17)} ${e(main.address)}</p>` : ""}
-      ${main.district ? `<p>${icon("district", 17)} ${e([...new Set([main.district, facility.municipality, facility.operator === "Stockholms stad" ? t("citySource") : facility.operator])].join(" · "))}</p>` : ""}
+      ${main.district ? `<p>${icon("district", 17)} ${e([...new Set([main.district, facility.municipality, operatorName(facility.operator, t)])].join(" · "))}</p>` : ""}
     </div>
     <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, { upcoming: facility.upcoming }).markup}</div>
       <div class="detail-links"><a class="button subtle" href="${href(main.website ?? main.sources.hours.url)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
