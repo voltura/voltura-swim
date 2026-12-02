@@ -27,6 +27,7 @@ const operatorLogos = new Map([
     ["Upplands-Bro kommun", "upplands-bro-kommun.svg", 385, 99],
     ["Sundbybergs stad", "sundbybergs-stad.svg", 200, 200],
     ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
+    ["Salems kommun", "salems-kommun.svg", 145, 64],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
@@ -37,6 +38,7 @@ const operatorLogos = new Map([
   ["Huddinge kommun", { src: `${base}operators/huddinge-kommun.svg`, kind: "local operator-logo-huddinge", width: 192, height: 54 }],
   ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
   ["Gustavsbergsbadet AB", { src: `${base}operators/gustavsbergsbadet.png`, kind: "local operator-logo-gustavsberg", width: 135, height: 71 }],
+  ["Föreningen Kvarnparksbadets Vänner", { src: `${base}operators/kvarnparksbadet.png`, kind: "local operator-logo-kvarnparksbadet", width: 880, height: 125 }],
   ["Uppsala kommun arenor och fastigheter AB", { src: `${base}operators/uppsala-arenor-och-fastigheter.svg`, kind: "local operator-logo-uppsala-arenor", width: 273, height: 79 }],
   ["Vallentuna kommun", { src: `${base}operators/vallentuna-kommun.svg`, kind: "local operator-logo-vallentuna", width: 170, height: 52 }],
   ["Sports Club Vallentuna", { src: `${base}operators/sports-club-vallentuna.png`, kind: "local operator-logo-local-dark", width: 971, height: 1014 }],
@@ -164,6 +166,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   </article>`;
   const facilities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
   const orderedAmenities = [...facilities.filter(key => selectedAmenities.has(key)), ...facilities.filter(key => !selectedAmenities.has(key))];
+  const place = found.district || facility.municipality;
   const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(t(key))}</span>`;
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
@@ -178,7 +181,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-info"><div class="identity">
       ${title}
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
-      <p class="card-operator">${icon("district", 17)}${found.district ? `<span>${e(found.district)}</span>` : ""}${facilityOperatorLogo(facility)}</p>
+      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${facilityOperatorLogo(facility)}</p>
     </div>
     <div class="tags card-features"${expanded ? " data-expanded" : ""}>
       ${lengths.map(length => `<span class="feature length" data-pill>${icon("length", 17)}${e(formatLengths([length], locale, units))}</span>`).join("")}
