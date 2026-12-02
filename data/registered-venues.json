@@ -2878,6 +2878,278 @@
     ]
   },
   {
+    "id": "aspenbadet",
+    "name": "Aspenbadet",
+    "operator": "Tierps kommun",
+    "municipalityCode": "0360",
+    "directory": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+    "hoursUrl": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html",
+    "format": "datedTierp",
+    "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/aspenbadet.html",
+    "factsSelector": ".pagecontent",
+    "contact": {
+      "phone": "0293-21 90 90",
+      "email": "aspenbadet@tierp.se"
+    },
+    "address": "Palmgatan 16",
+    "district": "Tierp",
+    "location": [
+      60.34641,
+      17.50822
+    ],
+    "tierpSeasons": [
+      "våren",
+      "sommaren",
+      "hösten"
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure",
+        "length": 7,
+        "temperature": [
+          31,
+          31
+        ]
+      },
+      {
+        "name": "Småbarnsbassäng",
+        "kind": "leisure",
+        "length": 7,
+        "temperature": [
+          31,
+          31
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Om sommaren finns även en liten plaskbassäng utomhus."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+        "publisher": "Tierps kommun",
+        "images": [
+          {
+            "url": "/images/200.717095b118ee6f66f9f3f4c/1713861244242/Aspenbadet-interiort_0509.jpg",
+            "caption": "Bassängerna på Aspenbadet"
+          },
+          {
+            "url": "/images/200.717095b118ee6f66f9f4070/1713861517654/Aspenbadet_0324.jpg",
+            "caption": "Entrén till Aspenbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vendelbadet",
+    "name": "Vendelbadet",
+    "operator": "Tierps kommun",
+    "municipalityCode": "0360",
+    "directory": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+    "hoursUrl": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html",
+    "format": "datedTierp",
+    "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
+    "factsSelector": ".pagecontent",
+    "contact": {
+      "phone": "0293-21 96 30",
+      "email": "vendelbadet@tierp.se"
+    },
+    "address": "Uppsalavägen 7",
+    "district": "Örbyhus",
+    "location": [
+      60.225,
+      17.70393
+    ],
+    "swimLabel": "Inomhusbad",
+    "tierpSeasons": [
+      "våren",
+      "hösten"
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 16
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen är extra uppvärmd på torsdagar och fredagar."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+        "publisher": "Tierps kommun",
+        "images": [
+          {
+            "url": "/images/200.717095b118ee6f66f9f3f4d/1713861244317/Vendelbadet%20inne%20Hemsida.jpeg",
+            "caption": "Vendelbadets inomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vendelbadet-utomhus",
+    "facilityId": "vendelbadet",
+    "name": "Vendelbadet utomhusbad",
+    "operator": "Tierps kommun",
+    "municipalityCode": "0360",
+    "directory": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+    "hoursUrl": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html",
+    "format": "datedTierp",
+    "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
+    "factsSelector": ".pagecontent",
+    "contact": {
+      "phone": "0293-21 96 30",
+      "email": "vendelbadet@tierp.se"
+    },
+    "address": "Uppsalavägen 7",
+    "district": "Örbyhus",
+    "location": [
+      60.225,
+      17.70393
+    ],
+    "environment": "outdoor",
+    "swimLabel": "Utomhusbad",
+    "tierpSeasons": [
+      "sommaren"
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng med hopptorn",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Småbarnsbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+        "publisher": "Tierps kommun",
+        "images": [
+          {
+            "url": "/images/200.717095b118ee6f66f9f3f4f/1713861244506/vendelbadet.jpg",
+            "caption": "Vendelbadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bjorkangsbadet",
+    "name": "Björkängsbadet",
+    "operator": "Tierps kommun",
+    "municipalityCode": "0360",
+    "directory": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+    "hoursUrl": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html",
+    "format": "datedTierp",
+    "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/bjorkangsbadet.html",
+    "factsSelector": ".pagecontent",
+    "contact": {
+      "phone": "0293-21 80 88",
+      "email": "medborgarservice@tierp.se"
+    },
+    "address": "Korsnäsvägen 5",
+    "district": "Karlholmsbruk",
+    "location": [
+      60.52189,
+      17.62375
+    ],
+    "tierpSeasons": [
+      "våren",
+      "sommaren",
+      "hösten"
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "teaching",
+        "length": 12
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Björkängsbadet ligger i Björkängsskolan."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+        "publisher": "Tierps kommun",
+        "images": [
+          {
+            "url": "/images/200.717095b118ee6f66f9f3f4e/1713861244419/Bj%C3%B6rk%C3%A4ngsbadet_3844.jpg",
+            "caption": "Bassängen i Björkängsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rorholmsbadet",
+    "name": "Rörholmsbadet",
+    "operator": "Rörholmsbadet Camping",
+    "municipalityCode": "0360",
+    "directory": "https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta.html",
+    "format": "datedRorholmsbadet",
+    "environment": "outdoor",
+    "url": "https://www.rorholmsbadet.se/services/pool/",
+    "address": "Ängsbacksvägen 1",
+    "district": "Söderfors",
+    "location": [
+      60.38274,
+      17.23069
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspass finns för besökare som inte bor på campingen. Se campingens webbplats för entré och aktuella sommartider."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.rorholmsbadet.se/services/pool/",
+        "publisher": "Rörholmsbadet Camping",
+        "selector": "main img[src*='6810b3f1932a28a110bb3dfc_pool'], main img[src*='2000px-POOL-12']"
+      }
+    ]
+  },
+  {
     "id": "burea-badhus",
     "name": "Bureå badhus",
     "operator": "Skellefteå kommun",

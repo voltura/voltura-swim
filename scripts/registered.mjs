@@ -5414,6 +5414,105 @@ function parseLaholmOutdoors($, venue, source, today) {
   return result;
 }
 
+function tierpCalendarWeekMatches(text, week) {
+  const match = text.match(/v(?:eck(?:a|orna))?\.?\s*([\d,\s–-]*\d)(?:\s*\(ej\s*v?\.?\s*(\d+)\))?/iu);
+  return !match || Number(match[2]) !== week && [...match[1].matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?/gu)]
+    .some(([, from, to]) => week >= Number(from) && week <= Number(to ?? from));
+}
+
+function parseTierpHours($, venue, source, today) {
+  const group = makeGroup({ label: venue.swimLabel ?? "Bad", kind: "swim" }, emptyWeek(), source);
+  const dated = new Map();
+  let lastSummerDay;
+  let foundTable = false;
+  const title = venue.facilityId ? "Vendelbadet" : venue.name;
+  for (const header of $("main h2").toArray()) {
+    const season = normal($(header).text()).match(/^Öppettider (våren|sommaren|hösten) (20\d{2})$/iu);
+    if (!season || !venue.tierpSeasons.includes(season[1])) continue;
+    const year = Number(season[2]);
+    if (year < Number(today.slice(0, 4)) - 1) continue;
+    for (const section of $(header).closest(".lp-decoration-facts").find(".sv-collapsible-content").toArray()) {
+      const area = $(section);
+      const table = area.find("table").first();
+      if (normal(area.find("h3").first().text()) !== title || !table.length) continue;
+      const calendar = normal(area.text());
+      const dates = calendar.match(/Öppettiderna gäller\s+(?:från\s+)?(\d{1,2}\s+[\p{L}]+)(?:\s*[-–]\s*(\d{1,2}\s+[\p{L}]+))?/iu);
+      const from = dateOf(dates?.[1] ?? "", today, year);
+      const to = dates?.[2] ? dateOf(dates[2], today, year) : from && year + "-12-31";
+      if (!from || !to || from > to) throw new Error("Unrecognized Tierp swimming season dates");
+      const cutoff = Number(calendar.match(/Kassan och bassängerna stänger\s+(\d+)\s+min/iu)?.[1]);
+      if (!cutoff || cutoff > 60) throw new Error("Unrecognized Tierp pool closing time");
+      const rows = table.find("tr").toArray().flatMap(row => {
+        const cells = $(row).children("td");
+        const label = normal(lines($, cells.eq(0)).join(" "));
+        const weekDay = label.match(weekdayStart)?.[0].toLowerCase();
+        if (!weekDay || cells.length !== 2) return [];
+        const intervals = lines($, cells.eq(1)).flatMap(line => clockRanges(line) ?? []);
+        if (!intervals.length) return [];
+        const exactDays = [...label.matchAll(/\b\d{1,2}\/\d{1,2}\b/gu)].map(match => dateOf(match[0], today, year));
+        return [{ label, weekDay, intervals, exactDays }];
+      });
+      if (!rows.length) throw new Error("Unrecognized Tierp public swim table");
+      foundTable = true;
+      if (year < Number(today.slice(0, 4))) continue;
+      const specialDays = new Map([...calendar.matchAll(/(\d{1,2}\s+[\p{L}]+)\s+kl\.\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/gu)]
+        .map(([, date, range]) => [dateOf(date, today, year), clockRanges(range)]));
+      const swimSchool = calendar.match(/Under veck(?:a|orna)\s+([\d–-]+\s*\(ej\s*v?\.?\s*\d+\))[^.]*?reserverad för simskola kl\s*(\d{1,2}[.:]\d{2})[-–](\d{1,2}[.:]\d{2})/iu);
+      const springSchool = /under veckorna\s+([\d–-]+\s*\(ej\s*v?\.?\s*\d+\))\s+pågår simundervisning och hela bassängen är reserverad/iu.exec(calendar);
+      if (venue.environment === "outdoor" && (!lastSummerDay || to > lastSummerDay)) lastSummerDay = to;
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        const weekDay = weekdays[(new Date(date).getUTCDay() + 6) % 7];
+        const week = Math.floor((Date.parse(date) - Date.parse(isoWeekStart(year, 1))) / 604800000) + 1;
+        const regular = rows.find(row => row.weekDay === weekDay && (!row.exactDays.length || row.exactDays.includes(date)) &&
+          tierpCalendarWeekMatches(row.label, week))?.intervals ?? [];
+        const hours = specialDays.get(date) ?? regular;
+        const open = hours.flatMap((interval, index) => {
+          if (venue.id === "aspenbadet" && interval.end === 540) {
+            return /under juli månad erbjuder vi inget morgonsim/iu.test(calendar) && date.slice(5, 7) === "07" ? [] : [interval];
+          }
+          let end = interval.end - (index === hours.length - 1 ? cutoff : 0);
+          if (venue.id === "vendelbadet" && weekDay === "tisdag") {
+            if (index === 0 && swimSchool && tierpCalendarWeekMatches("vecka " + swimSchool[1], week)) {
+              end = Math.min(end, clockRanges(swimSchool[2] + "-" + swimSchool[3])[0].start);
+            }
+            if (index === 1 && springSchool && tierpCalendarWeekMatches("vecka " + springSchool[1], week)) return [];
+          }
+          return end > interval.start ? [{ start: interval.start, end }] : [];
+        });
+        dated.set(date, combineSwimWindows(open));
+      }
+    }
+  }
+  if (!foundTable) throw new Error("No recognized Tierp schedule found");
+  const exceptions = [];
+  for (const [date, intervals] of dated) addOverride(exceptions, group, date, intervals);
+  const closure = lastSummerDay && today > lastSummerDay ? {
+    from: addDays(lastSummerDay, 1), to: lastSummerDay.slice(0, 4) + "-12-31", text: "Stängt för säsongen", url: source.url,
+  } : undefined;
+  return { hours: [group], exceptions, closure };
+}
+
+function parseRorholmsbadet($, venue, source, today) {
+  const text = normal($("main").text());
+  if (!text.includes("Priser dagspass")) throw new Error("Unrecognized Rörholmsbadet public admission page");
+  const dates = text.match(/Poolen (?:är|håller) öppen från\s+(\d{1,2}\s+[\p{L}]+)\s+(?:till och med|till)\s+(?:den\s+)?(\d{1,2}\s+[\p{L}]+)\s+(20\d{2})/iu);
+  const daily = text.match(/Poolen är öppen varje dag kl\.?\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+  const intervals = daily && clockRanges(daily[1]);
+  const group = makeGroup({ label: "Utomhusbad", kind: "swim" }, emptyWeek(), source);
+  if (dates && intervals?.length) {
+    const validFrom = dateOf(dates[1], today, Number(dates[3]));
+    const validTo = dateOf(dates[2], today, Number(dates[3]));
+    if (!validFrom || !validTo || validFrom > validTo) throw new Error("Unrecognized Rörholmsbadet pool season dates");
+    return { hours: [{ ...group, validFrom, validTo, week: Array(7).fill(intervals) }] };
+  }
+  const closingNotice = /Poolen håller öppet till och med den \d{1,2}\s+[\p{L}]+\s+och öppnar igen till nästa sommar/iu.test(text);
+  return {
+    hours: [group],
+    ...(closingNotice && { closure: { text: "Stängt för säsongen", url: source.url } }),
+    ...(daily && { visit: { notes: [...venue.visit.notes, "Campingen anger kl. " + daily[1] + " under badsäsongen."] } }),
+  };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -5560,6 +5659,8 @@ const parsers = {
   ronnebyTable: parseRonnebyTable,
   laholmIndoor: parseLaholmIndoor,
   datedLaholmOutdoors: parseLaholmOutdoors,
+  datedTierp: parseTierpHours,
+  datedRorholmsbadet: parseRorholmsbadet,
   summer: parseSeason,
   seasonNotice: parseSeason,
   osterasbadet: parseOsterasbadet,
