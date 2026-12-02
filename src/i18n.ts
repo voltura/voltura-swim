@@ -7,6 +7,8 @@ export const english = {
   search: "Search by name, address or district", openNow: "Open now", filters: "Filters",
   list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
   compactList: "Compact list", fullscreenMap: "Open fullscreen map", exitFullscreenMap: "Exit fullscreen map",
+  filteredResults: "Filtered results", otherPools: "Other pools", jumpToResults: "Jump to results",
+  matchesInFavorites: "All matches are shown in Favorites.", matchesFilters: "Matches filters",
   favorites: "Favorites", favoritePool: "Favorite {name}", favoriteAdd: "Add to favorites",
   favoriteRemove: "Remove from favorites", favoriteAdded: "Added to favorites", favoriteRemoved: "Removed from favorites",
   reorderFavorite: "Move {name}", favoriteReorderHint: "Drag or use the up and down arrow keys.", favoriteMoved: "Favorite moved.",

@@ -135,8 +135,8 @@ export function facilityThumbnails(facilities: Facility[]) {
 }
 
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
-  { compact, expanded, favorite, reorderable, index, previewsToSkip, rating }: { compact: boolean; expanded: boolean; favorite: boolean;
-    reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string>; rating?: PoolRating }) {
+  { compact, expanded, favorite, reorderable, index, previewsToSkip, rating, matchesFilters }: { compact: boolean; expanded: boolean; favorite: boolean;
+    reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string>; rating?: PoolRating; matchesFilters?: boolean }) {
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo } = result;
   const { t, locale, now, units } = ctx;
   const today = localClock(now).date;
@@ -164,13 +164,14 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming,
     reservationOnly: sections.every(section => section.reservationOnly), summarizeWindow: !compact });
   const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
+  const matchBadge = matchesFilters ? `<span class="feature filter-match">${icon("check", 14)}${e(t("matchesFilters"))}</span>` : "";
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
     <div class="compact-title identity">${title}${grab}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
       ${favoriteButton}
       ${distancePill}
     </div>
-    <div class="compact-facts">${cardStatus.badge}
+    <div class="compact-facts">${cardStatus.badge}${matchBadge}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
       ${operatorFilter}${rated}
@@ -195,7 +196,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-info"><div class="identity">
       <div class="card-title">${title}${grab}${favoriteButton}</div>
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
-      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${operatorFilter}${rated}</p>
+      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${operatorFilter}${rated}${matchBadge}</p>
     </div>
     <div class="tags card-features"${expanded ? " data-expanded" : ""}>
       ${lengths.map(length => `<span class="feature length" data-pill>${icon("length", 17)}${e(formatLengths([length], locale, units))}</span>`).join("")}

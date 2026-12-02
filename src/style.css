@@ -197,9 +197,14 @@ legend { padding:0; font-weight:680; }
 .clear { text-decoration:underline; text-underline-offset:3px; }
 .cards { display:grid; gap:12px; }
 .cards.compact-list { gap:6px; }
-.favorites { margin-bottom:18px; }
-.favorites > h2 { display:flex; align-items:center; gap:7px; margin:0 0 8px; font-size:1.04rem; color:var(--ink); }
-.favorites > h2 svg { color:var(--accent-strong); }
+.favorites { margin-bottom:22px; }
+.pinned-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; margin-bottom:8px; }
+.pinned-heading h2 { display:flex; align-items:center; gap:7px; margin:0; font-size:1.04rem; color:var(--ink); }
+.pinned-heading h2 svg { color:var(--accent-strong); }
+.jump-to-results { display:inline-flex; align-items:center; gap:5px; font-size:.9rem; }
+.matching-results { border-top:1px solid var(--edge); padding-top:14px; }
+.matching-results > h2 { margin:0 0 10px; font-size:1.12rem; scroll-margin-top:16px; }
+.feature.filter-match { color:var(--accent-strong); background:var(--tint); }
 .card-title { display:flex; align-items:flex-start; justify-content:space-between; gap:4px; }
 .card-title h2 { flex:1; min-width:0; overflow-wrap:anywhere; }
 .favorite-button { position:relative; z-index:2; display:grid; place-items:center; flex:none; width:44px; height:44px; border:0; border-radius:8px; background:transparent; color:var(--accent-strong); }

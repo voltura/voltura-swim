@@ -462,14 +462,17 @@ function renderChips() {
   if (focusKey) [...chips.querySelectorAll("button")].find(button =>
     (button.dataset.remove ?? button.dataset.action) === focusKey)?.focus({ preventScroll: true });
   chips.hidden = items.length === 0;
+  return items.length > 0;
 }
 
-function resultCards(results: ReturnType<typeof findFacilities>, start: number, end: number, reorderable = false) {
+function resultCards(results: ReturnType<typeof findFacilities>, start: number, end: number, reorderable = false,
+  matchingFavorites?: ReadonlySet<string>) {
   const context = ctx();
   return results.slice(start, end).map((result, index) =>
     facilityCard(result, context, thumbnails, filters.amenities, { compact: settings.compact,
       expanded: expandedFeatures.has(result.facility.id), favorite: favorites.has(result.facility.id), reorderable, index: start + index,
-      previewsToSkip, rating: sort === "popular" ? ratings.get(result.facility.id) : undefined })).join("");
+      previewsToSkip, matchesFilters: matchingFavorites?.has(result.facility.id),
+      rating: sort === "popular" ? ratings.get(result.facility.id) : undefined })).join("");
 }
 
 function initializeCards(parent: ParentNode) {
@@ -536,7 +539,7 @@ function renderResults() {
   } else locationState.hidden = true;
   renderRatingsState();
   count.textContent = !catalogue ? "" : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
-  renderChips();
+  const filtering = renderChips();
   if (!catalogue) {
     target.innerHTML = `<div class="empty"><p class="empty-message" role="status">${icon(loading ? "swim" : "info", 22)}${e(t(loading ? "loading" : "failed"))}</p>${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
     return;
@@ -555,10 +558,13 @@ function renderResults() {
     const focusGrip = focused?.matches(".favorite-grip");
     const focusOperator = focused?.matches(".operator-filter");
     const pagingAction = focused?.matches(".more-results button") ? focused.dataset.action : undefined;
+    const resultNavigation = focused?.matches('[data-action="jump-to-results"], #matching-results-heading') ? focused : undefined;
     const cardClass = settings.compact ? "cards compact-list" : "cards";
+    const matchingFavorites = filtering ? new Set(results.filter(result => favorites.has(result.facility.id)).map(result => result.facility.id)) : undefined;
     const favoriteCards = pinned.length ? `<section class="favorites" aria-labelledby="favorites-title">
-      <h2 id="favorites-title">${icon("heart", 19)}${tHtml("favorites")}</h2>
-      <div class="${cardClass} favorite-cards">${resultCards(pinned, 0, pinned.length, pinned.length > 1)}</div></section>` : "";
+      <div class="pinned-heading"><h2 id="favorites-title">${icon("heart", 19)}${tHtml("favorites")}</h2>
+        ${filtering ? `<button type="button" class="text-button jump-to-results" data-action="jump-to-results">${tHtml("jumpToResults")}${icon("down", 16)}</button>` : ""}</div>
+      <div class="${cardClass} favorite-cards">${resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites)}</div></section>` : "";
     const listActions = view === "list" && listResults.length >= listPageSize ? `<div class="more-results">
       ${listResults.length > visibleCards ? `<button type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>` : ""}
       <button type="button" class="button" data-action="back-to-top">${icon("up", 16)}${tHtml("backToTop")}</button></div>` : "";
@@ -566,7 +572,10 @@ function renderResults() {
       ? `<div class="${cardClass}" id="filtered-cards">${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
       : results.length || filters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
-    target.innerHTML = favoriteCards + matchingCards;
+    const resultsSection = pinned.length && (matchingCards || filtering) ? `<section class="matching-results" aria-labelledby="matching-results-heading">
+      <h2 id="matching-results-heading" tabindex="-1">${tHtml(filtering ? "filteredResults" : "otherPools")}</h2>
+      ${matchingCards || (matchingFavorites?.size ? `<p class="muted">${tHtml("matchesInFavorites")}</p>` : "")}</section>` : matchingCards;
+    target.innerHTML = favoriteCards + resultsSection;
     initializeCards(target);
     const favoriteList = target.querySelector<HTMLElement>(".favorite-cards");
     if (favoriteList && pinned.length > 1) cancelFavoriteReorder = bindFavoriteReorder(favoriteList, reorderFavorites);
@@ -579,6 +588,9 @@ function renderResults() {
         : focusOperator ? card?.querySelector<HTMLElement>(".operator-filter")
         : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
       (next ?? card?.querySelector<HTMLElement>("h2 a") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+    } else if (resultNavigation) {
+      const selector = resultNavigation.id ? "#matching-results-heading" : '[data-action="jump-to-results"]';
+      target.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
     } else if (pagingAction) {
       (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]`) ??
         target.querySelector<HTMLElement>(".more-results button") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
@@ -1145,6 +1157,11 @@ document.addEventListener("click", event => {
       if (visibleCards === listResults.length) clicked.remove();
       added[0]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
     }
+  }
+  if (action === "jump-to-results") {
+    const heading = root.querySelector<HTMLElement>("#matching-results-heading");
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   if (action === "back-to-top") {
     root.querySelector<HTMLElement>("#directory-heading")?.focus({ preventScroll: true });
