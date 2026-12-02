@@ -293,6 +293,35 @@ test("registered, dated public hours do not repeat and missing required sources 
   assert.equal(availability(incomplete, at, true).kind, "unconfirmed");
 });
 
+test("Gothenburg calendars preserve dates, admission and age-restricted sessions", () => {
+  const today = "2026-12-02";
+  const checkedAt = "2026-12-02T13:00:00Z";
+  const venue = { id: "calendar-pool", name: "Calendar pool", municipalityCode: "1480", operator: "Göteborgs Stad",
+    url: "https://example.com/", format: "datedServiceGuide", groups: [
+      { calendar: "pool", label: "Simhall", kind: "swim" }, { calendar: "reception", label: "Reception", kind: "entry" },
+    ] };
+  const calendar = times => ({ entries: Array.from({ length: 7 }, (_, index) => ({
+    date: `2026-12-0${index + 2}`,
+    entries: [{ type: "function", visit: { open: index !== 1, times: index === 1 ? [] : times } }],
+  })) });
+  const feeds = {
+    pool: calendar([{ start: "07:00", end: "09:00", comment: "Motionssim" },
+      { start: "09:00", end: "10:00", comment: "STÄNGT för städning" },
+      { start: "10:00", end: "11:00", comment: "Vuxenkväll 18-årsgräns" }]),
+    reception: calendar([{ start: "08:00", end: "10:30", comment: "" }]),
+  };
+  const pool = parseRegistered(venue, feeds, "", today, checkedAt);
+  const [section] = pool.sections;
+  assert.deepEqual(publicHoursFor(section, section.hours[0], today), [
+    { start: 480, end: 540, note: "Motionssim" },
+    { start: 600, end: 630, note: "Vuxenkväll 18-årsgräns", restricted: true },
+  ]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-03"), []);
+  assert.equal(publicHoursFor(section, section.hours[0], "2026-12-09"), null);
+  feeds.pool.entries[2].date = "2026-12-06";
+  assert.throws(() => parseRegistered(venue, feeds, "", today, checkedAt), /Unrecognized calendar entry/u);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);

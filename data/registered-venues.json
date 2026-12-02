@@ -1501,5 +1501,692 @@
         ]
       }
     ]
+  },
+  {
+    "id": "angered-arena",
+    "name": "Angered Arena",
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "format": "datedServiceGuide",
+    "url": "https://goteborg.se/angeredarena",
+    "hoursUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3a20156301631430",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "district": "Angered",
+    "address": "Högaffelsgatan 15",
+    "location": [
+      57.7948247,
+      12.0546202
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "hotTub"
+    ],
+    "groups": [
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "calendar": "627117886b2555335da60a97",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Aktivitetsbad",
+        "kind": "swim",
+        "calendar": "62711a3e6b2555335da7a0d1",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Reception",
+        "kind": "entry",
+        "calendar": "6271267a6b2555335dbf229d"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5012",
+        "images": [
+          {
+            "url": "https://s3.eu-north-1.amazonaws.com/gbg.serviceguiden/61e0a23acfc4d247cca95907_694a57f660c46f2eeaf41559_large.jpg",
+            "caption": "Angered Arena"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "askims-simhall",
+    "name": "Askims simhall",
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "format": "datedServiceGuide",
+    "url": "https://goteborg.se/askimssimhall",
+    "hoursUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A20156301710382",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "district": "Askim",
+    "address": "Gärdesvägen 5",
+    "location": [
+      57.6184094,
+      11.9395699
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna"
+    ],
+    "groups": [
+      {
+        "label": "25-metersbassängen",
+        "kind": "swim",
+        "calendar": "627136986b2555335ddbe070",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Reception",
+        "kind": "entry",
+        "calendar": "627129716b2555335dc2f231"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=2879",
+        "images": [
+          {
+            "url": "https://s3.eu-north-1.amazonaws.com/gbg.serviceguiden/61e0a243cfc4d247cca95ed5_68ff7f533cd2902193509d6d_large.jpg",
+            "caption": "Askims simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "karra-simhall",
+    "name": "Kärra simhall",
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "format": "datedServiceGuide",
+    "url": "https://goteborg.se/karrasimhall",
+    "hoursUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3a201562383302",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "district": "Hisings Kärra",
+    "address": "Kärra Centrum 20",
+    "location": [
+      57.7944212,
+      11.9872218
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna"
+    ],
+    "groups": [
+      {
+        "label": "25-metersbassängen",
+        "kind": "swim",
+        "calendar": "627125466b2555335dbd4cf0",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Reception",
+        "kind": "entry",
+        "calendar": "627121796b2555335dbadad0"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=1166",
+        "images": [
+          {
+            "url": "https://s3.eu-north-1.amazonaws.com/gbg.serviceguiden/61e0a301cfc4d247cca9f266_69aa82db8b461244a372d0ef_large.jpg",
+            "caption": "Kärra simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lundbybadet",
+    "name": "Lundbybadet",
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "format": "datedServiceGuide",
+    "url": "https://goteborg.se/lundbybadet",
+    "hoursUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3a201561810792",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "district": "Lundby",
+    "address": "Lantmannagatan 5",
+    "location": [
+      57.7191471,
+      11.9277002
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna"
+    ],
+    "groups": [
+      {
+        "label": "25-metersbassängen",
+        "kind": "swim",
+        "calendar": "623c1d22c73922183f6f275a",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Reception",
+        "kind": "entry",
+        "calendar": "623c302dc73922183f7b57ff"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=2275",
+        "images": [
+          {
+            "url": "https://s3.eu-north-1.amazonaws.com/gbg.serviceguiden/61e0a314cfc4d247ccaa0226_68c278d7ee4d6c2f41d9cfa2_large.jpg",
+            "caption": "Lundbybadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frolundabadet",
+    "name": "Frölundabadet",
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "format": "seasonNotice",
+    "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=456",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "district": "Västra Frölunda",
+    "address": "Valthornsgatan 13",
+    "location": [
+      57.653891,
+      11.909528
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "closedPattern": "Frölundabadet är stängt för renovering och utbyggnad",
+    "closureText": "Stängt för renovering. Beräknas öppna våren 2028.",
+    "photoSources": [
+      {
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=456",
+        "images": [
+          {
+            "url": "https://s3.eu-north-1.amazonaws.com/gbg.serviceguiden/61e0a298cfc4d247cca9a149_6925a70960c46f2eeab56420_large.jpg",
+            "caption": "Frölunda kulturhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valhallabadet",
+    "name": "Valhallabadet",
+    "municipalityCode": "1480",
+    "operator": "Got Event",
+    "format": "valhallaHours",
+    "url": "https://gotevent.se/arenor/valhallabadet/",
+    "hoursUrl": "https://gotevent.se/arenor/valhallabadet/oeppettider/",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+    "district": "Heden",
+    "address": "Valhallagatan 3",
+    "location": [
+      57.7001754,
+      11.9899526
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://gotevent.se/arenor/valhallabadet/",
+        "images": [
+          {
+            "url": "/media/oqxgvic3/hero-hopptorn-valhallabadet.jpg",
+            "caption": "Bassäng och hopptorn på Valhallabadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1280",
+    "operator": "Malmö stad",
+    "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
+    "id": "hylliebadet",
+    "name": "Hylliebadet",
+    "format": "malmoHours",
+    "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet.html",
+    "hoursUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Oppettider--priser.html",
+    "address": "Hyllievångsvägen 20",
+    "district": "Hyllie",
+    "location": [
+      55.57036,
+      12.97787
+    ],
+    "pools": [
+      {
+        "name": "Simmet",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Familjedelen Bubblan",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
+        "images": [
+          {
+            "url": "/images/18.1a3f5d7f170c3af5c0386e8/1585563360808/Bild1_.jpg",
+            "caption": "50-metersbassängen Simmet"
+          },
+          {
+            "url": "/images/18.35f28b8a1706703719d51d7/1583156270650/TL-9632.jpg",
+            "caption": "Familjebadet Bubblan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1280",
+    "operator": "Malmö stad",
+    "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
+    "id": "oxievangsbadet",
+    "name": "Oxievångsbadet",
+    "format": "malmoHours",
+    "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet.html",
+    "hoursUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser.html",
+    "address": "Keramikvägen 122",
+    "district": "Oxie",
+    "location": [
+      55.535476,
+      13.094908
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Badets-olika-delar.html",
+        "images": [
+          {
+            "url": "/images/18.35f28b8a1706703719d4df6/1583142304218/Pool3.jpg",
+            "caption": "Stora bassängen på Oxievångsbadet"
+          },
+          {
+            "url": "/images/18.35f28b8a1706703719d4df9/1583142355787/%C3%96vningspool1.jpg",
+            "caption": "Undervisningsbassängen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1280",
+    "operator": "Malmö stad",
+    "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
+    "id": "rosengardsbadet",
+    "name": "Rosengårdsbadet",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://malmo.se/rosengardsbadet",
+    "hoursUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Besoka-Rosengardsbadet.html",
+    "address": "Von Rosens väg 33",
+    "district": "Rosengård",
+    "seasonPattern": "håller öppet för allmänheten (\\d{1,2} \\p{L}+)\\s*[-–]\\s*(\\d{1,2} \\p{L}+)",
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Besoka-Rosengardsbadet.html",
+        "images": [
+          {
+            "url": "/images/18.187ac425180513e4ebc1d5d7/1656421011542/roseng%C3%A5rdsbadet1.jpg",
+            "caption": "Rosengårdsbadets utomhusbassäng"
+          }
+        ]
+      }
+    ],
+    "location": [
+      55.583804,
+      13.043337
+    ]
+  },
+  {
+    "municipalityCode": "1281",
+    "operator": "Lunds kommun",
+    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "id": "hogevall",
+    "name": "Högevall",
+    "format": "hogevallHours",
+    "url": "https://lund.se/hogevall",
+    "hoursUrl": "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall",
+    "address": "Högevallsgatan 1",
+    "district": "Lund",
+    "location": [
+      55.700229,
+      13.183987
+    ],
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbad",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym"
+    ],
+    "photoSources": [
+      {
+        "url": "https://lund.se/hogevall",
+        "images": [
+          {
+            "url": "/images/18.482a6f721936a3334bf4a7c/1732800007704/traningsbassang-hogevall%20(1).jpg",
+            "caption": "Träningsbassängen på Högevall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1281",
+    "operator": "Actic",
+    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "id": "delphinenbadet",
+    "name": "Delphinenbadet",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/",
+    "factsUrl": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
+    "address": "Magistratsvägen 59",
+    "district": "Lund",
+    "location": [
+      55.722546,
+      13.212902
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2020/12/actic_dephinenbadet_bassang.jpg",
+            "caption": "Simbassängen på Delphinenbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1281",
+    "operator": "Lunds kommun",
+    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "id": "dalbybadet",
+    "name": "Dalbybadet",
+    "district": "Dalby",
+    "address": "Lögarevägen 10–12",
+    "location": [
+      55.668972,
+      13.362512
+    ],
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "requiredText": "Dalbybadet",
+    "closedPattern": "Alla friluftsbad i Lunds kommun är stängda för säsongen",
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+        "images": [
+          {
+            "url": "/images/200.f0171f51939564c8e6169d4/1734004770014/DSC_0114n.webp",
+            "caption": "Utomhusbassängen på Dalbybadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1281",
+    "operator": "Lunds kommun",
+    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "id": "genarpsbadet",
+    "name": "Genarpsbadet",
+    "district": "Genarp",
+    "address": "August Wallins väg 18",
+    "location": [
+      55.598537,
+      13.408362
+    ],
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "requiredText": "Genarpsbadet",
+    "closedPattern": "Alla friluftsbad i Lunds kommun är stängda för säsongen",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+        "images": [
+          {
+            "url": "/images/200.f0171f51939564c8e6168ff/1734004427692/DSC_0087n.webp",
+            "caption": "Utomhusbassängen på Genarpsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1281",
+    "operator": "Lunds kommun",
+    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "id": "kallbybadet",
+    "name": "Källbybadet",
+    "district": "Klostergården",
+    "address": "Badarevägen",
+    "location": [
+      55.690764,
+      13.178863
+    ],
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "requiredText": "Källbybadet",
+    "closedPattern": "Alla friluftsbad i Lunds kommun är stängda för säsongen",
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+        "images": [
+          {
+            "url": "/images/200.944b5a9195b23e04561399e/1743156742530/DSC_0335n.webp",
+            "caption": "Utomhusbassängen på Källbybadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1281",
+    "operator": "Lunds kommun",
+    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "id": "sandbybadet",
+    "name": "Sandbybadet",
+    "district": "Södra Sandby",
+    "address": "Hällestadsvägen 16",
+    "location": [
+      55.718555,
+      13.36248
+    ],
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "requiredText": "Sandbybadet",
+    "closedPattern": "Alla friluftsbad i Lunds kommun är stängda för säsongen",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+        "images": [
+          {
+            "url": "/images/200.f0171f51939564c8e6168e2/1734002985268/DSC_0184n.webp",
+            "caption": "Utomhusbassängen på Sandbybadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1281",
+    "operator": "Lunds kommun",
+    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "id": "veberodsbadet",
+    "name": "Veberödsbadet",
+    "district": "Veberöd",
+    "address": "Näckrosvägen",
+    "location": [
+      55.634165,
+      13.501442
+    ],
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    "requiredText": "Veberödsbadet",
+    "closedPattern": "Alla friluftsbad i Lunds kommun är stängda för säsongen",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+        "images": [
+          {
+            "url": "/images/200.f0171f51939564c8e6167e5/1734002705301/DSC_0272n.webp",
+            "caption": "Utomhusbassängen på Veberödsbadet"
+          }
+        ]
+      }
+    ]
   }
 ]

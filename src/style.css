@@ -238,9 +238,10 @@ legend { padding:0; font-weight:680; }
 .operator-logo-kvarnparksbadet img { aspect-ratio:41 / 25; object-fit:cover; object-position:left; }
 @supports (appearance: base-select) {
   @media (forced-colors: none) {
-    .operator-select selectedcontent { min-width:0; }
-    .operator-select .operator-logo { display:inline-flex; max-width:100%; min-width:0; }
-    .operator-select .operator-logo + span { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .operator-select selectedcontent { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+    .operator-select option { gap:8px; }
+    .operator-select option > span:not(.operator-logo) { min-width:0; overflow-wrap:anywhere; }
+    .operator-select option .operator-logo { display:inline-flex; max-width:100%; min-width:0; }
   }
 }
 .address-line { flex-wrap:wrap; }

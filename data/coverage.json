@@ -270,6 +270,23 @@
     ]
   },
   {
+    "municipalityCode": "1280",
+    "status": "in review",
+    "sources": [
+      "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
+      "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger.html"
+    ]
+  },
+  {
+    "municipalityCode": "1281",
+    "status": "in review",
+    "sources": [
+      "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+      "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall",
+      "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/"
+    ]
+  },
+  {
     "municipalityCode": "1383",
     "status": "in review",
     "sources": [
@@ -281,6 +298,14 @@
     "status": "in review",
     "sources": [
       "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "1480",
+    "status": "in review",
+    "sources": [
+      "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
+      "https://gotevent.se/arenor/valhallabadet/oeppettider/"
     ]
   },
   {
