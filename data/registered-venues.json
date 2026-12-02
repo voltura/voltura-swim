@@ -452,6 +452,115 @@
     ]
   },
   {
+    "id": "trampoolin-kungsholmstorg",
+    "name": "Trampoolin Kungsholmstorg",
+    "operator": "Trampoolin",
+    "municipalityCode": "0180",
+    "district": "Kungsholmen",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "Hyr hela simbassängen",
+    "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/",
+    "hoursUrl": "https://trampoolin.com/hyra-bassang-badkalas/",
+    "address": "Södra Agnegatan 20",
+    "location": [
+      59.328857,
+      18.041306
+    ],
+    "contact": {
+      "phone": "08-506 212 42",
+      "email": "info@trampoolin.com"
+    },
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 12,
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://trampoolin.on-courze.app/sv/schedule?facilities=120"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen kan bokas för privat bad med familj eller vänner."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/",
+        "publisher": "Jenny Thornberg / Trampoolin",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2026/01/Fotograf-Jenny-Thornberg-0976-scaled.jpg",
+            "caption": "Varmvattenbassängen vid Kungsholmstorg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bredangsbadet",
+    "name": "Bredängsbadet",
+    "operator": "Naturistföreningen Eos",
+    "municipalityCode": "0180",
+    "district": "Bredäng",
+    "format": "datedBredangsbadet",
+    "url": "https://nfeos.se/bredangsbadet/",
+    "factsUrl": "https://foreningsservice.stockholm/hitta-idrottsanlaggningar-som-bokas/idrottsanlaggning/bredangshallen/",
+    "address": "Concordiavägen 21",
+    "location": [
+      59.294416,
+      17.936947
+    ],
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 25
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Naturistbad på föreningens söndagstider. Gästbiljett finns. Ta med legitimation och en handduk.",
+        "Ingång B 1 på Bredängshallens gavel."
+      ],
+      "links": [
+        {
+          "title": "Gästentré och badtider hos Eos",
+          "url": "https://nfeos.se/bredangsbadet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://monasimskola.com/platser/simskola-stockholm/bredangshallen/",
+        "publisher": "Monas simskola",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2016/12/IMG_9768.jpg",
+            "caption": "25-metersbassängen i Bredängsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "karlsrobadet",
     "name": "Karlsrobadet",
     "municipalityCode": "1285",

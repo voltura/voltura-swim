@@ -13460,6 +13460,34 @@ function parseStugunTerms($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseBredangsbadet($, _venue, source, today) {
+  const rows = lines($, $("main p"));
+  const swimRow = rows.find(row => /^Vi har badtid i Bredängsbadet/iu.test(row));
+  const entryRow = rows.find(row => /^Insläpp/iu.test(row));
+  const period = swimRow?.match(/på söndagar\s+(\d{1,2} \p{L}+ 20\d{2})\s*[-–]\s*(\d{1,2} \p{L}+ 20\d{2})/iu);
+  const from = period && dateOf(period[1], today);
+  const to = period && dateOf(period[2], today);
+  const swimming = swimRow && clockRanges(swimRow);
+  const admission = entryRow && clockRanges(entryRow.replace(/\.$/u, ""));
+  if (!from || !to || from > to || swimming?.length !== 1 || admission?.length !== 1) {
+    throw new Error("Missing Bredängsbadet guest swim dates or entry hours");
+  }
+
+  const closureText = swimRow.split(/med undantag för/iu)[1] ?? "";
+  const years = [...new Set([Number(from.slice(0, 4)), Number(to.slice(0, 4))])];
+  const closed = new Set([...closureText.matchAll(/\b\d{1,2}\/\d{1,2}\b/gu)].flatMap(([date]) =>
+    years.map(year => dateOf(date, today, year)).filter(day => day && from <= day && day <= to)));
+  const pool = makeGroup({ label: "Naturistbad", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const exceptions = [];
+  for (let date = from; date <= to; date = addDays(date, 1)) {
+    const open = new Date(date).getUTCDay() === 0 && !closed.has(date);
+    addOverride(exceptions, pool, date, open ? swimming : []);
+    addOverride(exceptions, entry, date, open ? admission : []);
+  }
+  return { hours: [pool, entry], exceptions };
+}
+
 function parseEnaPoolWeek($, _venue, source) {
   const title = $("h3").filter((_, node) => normal($(node).text()) === "Öppettider").first();
   if (!title.length || !/poolen alltid stänger femton minuter innan stängning/iu.test(normal(title.parent().text()))) {
@@ -14270,6 +14298,7 @@ const parsers = {
   ratansSeason: parseRatansSeason,
   storhognaSwim: parseStorhognaSwim,
   datedLangbrohallen: parseLangbrohallen,
+  datedBredangsbadet: parseBredangsbadet,
   datedStugunTerms: parseStugunTerms,
   enaPoolWeek: parseEnaPoolWeek,
   skonvikPublicWeek: parseSkonvikPublicWeek,
