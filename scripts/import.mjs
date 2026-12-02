@@ -1,4 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { setDefaultResultOrder } from "node:dns";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
+import { setTimeout as delay } from "node:timers/promises";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
@@ -8,6 +11,9 @@ const target = new URL("../public/data/catalog.v1.json", import.meta.url);
 const stamp = new Date().toISOString();
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" }).format(new Date());
 const eriksPools = city + "/trana-gymma-simma/eriksdalsbadet/bassanger/";
+// Cross-region runners can take longer to connect. Try IPv4 first and keep IPv6 available.
+setDefaultResultOrder("ipv4first");
+setDefaultAutoSelectFamilyAttemptTimeout(1500);
 const priorLocal = () => readFile(target, "utf8").then(JSON.parse).catch(() => undefined);
 async function priorPublished() {
   if (!process.env.SWIM_PREVIOUS_CATALOG) return undefined;
@@ -24,8 +30,26 @@ const previousSections = new Map(previous?.facilities.flatMap(facility =>
 const medleyImport = importMedley(fetchOfficial, trySource, previous, stamp, today);
 
 async function fetchOfficial(url, format = "text") {
-  const response = await fetch(url, { signal: AbortSignal.timeout(16_000), headers: { "User-Agent": "VolturaSwim/1.0 (+https://swim.voltura.se)" } });
-  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+  const options = { headers: { "User-Agent": "VolturaSwim/1.0 (+https://swim.voltura.se)" } };
+  const temporary = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
+  const request = async (attempt = 0) => {
+    try {
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(16_000) });
+      if (attempt < 2 && [408, 429, 500, 502, 503, 504].includes(response.status)) {
+        await response.body?.cancel();
+        const retryAfter = Number(response.headers.get("retry-after"));
+        await delay(retryAfter > 0 ? Math.min(retryAfter, 15) * 1000 : 500 * (attempt + 1));
+        return request(attempt + 1);
+      }
+      if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+      return response;
+    } catch (error) {
+      if (attempt >= 2 || !temporary.has(error.cause?.code) && error.name !== "TimeoutError") throw error;
+      await delay(500 * (attempt + 1));
+      return request(attempt + 1);
+    }
+  };
+  const response = await request();
   if (format === "bytes") return new Uint8Array(await response.arrayBuffer());
   return format === "json" ? response.json() : response.text();
 }
