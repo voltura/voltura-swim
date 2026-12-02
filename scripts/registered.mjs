@@ -2121,6 +2121,48 @@ function parseHafstenPool($, _venue, source, today) {
   return { hours: [makeGroup({ label: "Poolområdet", kind: "swim", poolKind: "leisure" }, week, source)] };
 }
 
+function parseLundbyMjolbyTables($, _venue, source, today) {
+  const tables = $("main table");
+  const caption = table => normal($(table).find("caption").text());
+  const regular = tables.filter((_, table) => /^Öppettider för reception och bassänger$/iu.test(caption(table))).first();
+  const lapWeek = emptyWeek(), leisureWeek = emptyWeek();
+  for (const row of regular.find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+    if (day < 0) continue;
+    const [opening = "", ...notes] = lines($, cells.eq(1));
+    const windows = clockRanges(fullClock(opening.replaceAll("*", "")));
+    if (windows === null) throw new Error("Unrecognized Mjölby hours for " + weekdays[day]);
+    lapWeek[day] = windows;
+    const lapOnly = notes.find(note => /bara motionssim/iu.test(note));
+    const restricted = lapOnly ? clockRanges(fullClock(lapOnly)) : [];
+    if (restricted === null) throw new Error("Unrecognized Mjölby lap-only hours for " + weekdays[day]);
+    leisureWeek[day] = restricted.reduce((available, slot) => available.flatMap(window => {
+      if (slot.end <= window.start || slot.start >= window.end) return [window];
+      return [{ start: window.start, end: slot.start }, { start: slot.end, end: window.end }]
+        .filter(interval => interval.end > interval.start);
+    }), windows);
+  }
+  const laps = makeGroup({ label: "25-metersbassängen", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source);
+  const leisure = makeGroup({ label: "Äventyrsbad", kind: "swim", poolKind: "leisure" }, leisureWeek, source);
+  const hours = [laps, leisure];
+  const holidays = tables.filter((_, table) => /under helgdagar/iu.test(caption(table))).first();
+  const years = caption(holidays).match(/20\d{2}/gu);
+  if (holidays.length && !years) throw new Error("Missing published Mjölby holiday year");
+  const exceptions = [];
+  if (years) for (const [label, value] of tableRows($, holidays).slice(1)) {
+    const month = label.match(/\d{1,2}\s+(\p{L}+)/u)?.[1]?.toLowerCase().slice(0, 3);
+    const monthIndex = months.indexOf(month);
+    const year = Number(monthIndex < 7 ? years.at(-1) : years[0]);
+    const date = dateOf(label, today, year);
+    const intervals = clockRanges(fullClock(value ?? ""));
+    if (!date || intervals === null || monthIndex < 0) throw new Error("Unrecognized Mjölby holiday hours: " + label);
+    if (!date.startsWith(year + "-") || date < today) continue;
+    for (const group of hours) addOverride(exceptions, group, date, intervals);
+  }
+  return { hours, exceptions };
+}
+
 function parseWeekdayAdmission($, _venue, source) {
   const paragraph = $("p").toArray().map(node => normal($(node).text())).find(text =>
     /motionssim för privatpersoner mellan klockan .* på vardagar/iu.test(text));
@@ -4112,6 +4154,7 @@ const parsers = {
   parkbadetTables: parseParkbadetTables,
   poolScheduleTable: parsePoolScheduleTable,
   gullmarsborgHours: parseGullmarsborgHours,
+  lundbyMjolbyTables: parseLundbyMjolbyTables,
   weekdayAdmission: parseWeekdayAdmission,
   nolhagaAccordions: parseNolhagaAccordions,
   rimnersbadetHours: parseRimnersbadet,

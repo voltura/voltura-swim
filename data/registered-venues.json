@@ -3266,6 +3266,75 @@
     ]
   },
   {
+    "id": "lundbybadet-mjolby",
+    "name": "Lundbybadet",
+    "municipalityCode": "0586",
+    "operator": "Mjölby kommun",
+    "format": "lundbyMjolbyTables",
+    "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet",
+    "hoursUrl": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/oppettider-pa-lundbybadet",
+    "factsUrl": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/oppettider-pa-lundbybadet",
+    "factsSelector": "main .mex-contact-card:has(a[href='mailto:lundbybadet@mjolby.se'])",
+    "address": "Folkparksgatan 4",
+    "location": [58.32099, 15.1229],
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "lanes": 4, "kind": "lap", "temperature": [28, 29] },
+      { "name": "Varmvattenbassängen", "kind": "teaching", "temperature": [34, 34] },
+      { "name": "Äventyrsbassängen", "kind": "leisure" },
+      { "name": "Barnpoolen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "schedule": "https://lundbybadet.goactivebooking.com/",
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Badentré", "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/priser-pa-lundbybadet/priser-bad" },
+        { "title": "Bassänger och särskilda badtider", "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/bad-och-anlaggning" }
+      ]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "/images/200.2781f14e19c90d25f89584/1771963027782/Lundbybadet%2025%20meter%20puff.webp",
+        "preview": "https://www.mjolby.se/images/200.2781f14e19c90d25f89582/1771963027562/Lundbybadet%2025%20meter%20puff.webp",
+        "caption": "25-metersbassängen på Lundbybadet"
+      }]
+    }]
+  },
+  {
+    "id": "lundbybadet-mjolby-utomhus",
+    "facilityId": "lundbybadet-mjolby",
+    "name": "Lundbybadet utomhusbad",
+    "municipalityCode": "0586",
+    "operator": "Mjölby kommun",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/utomhusbad",
+    "directory": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet",
+    "factsSelector": "main .mex-contact-card:has(a[href='mailto:lundbybadet@mjolby.se'])",
+    "address": "Folkparksgatan 4",
+    "location": [58.32099, 15.1229],
+    "requiredText": "50 meters simbassäng",
+    "closedPattern": "Utebadet stängt för säsongen",
+    "pools": [
+      { "name": "50-metersbassängen", "length": 50, "lanes": 8, "kind": "lap", "temperature": [24, 24] },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "temperature": [24, 24] },
+      { "name": "Hoppbassängen", "kind": "diving", "temperature": [24, 24] },
+      { "name": "Barnpoolen", "kind": "leisure", "temperature": [24, 24] }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Utebadets öppettider", "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/oppettider-pa-lundbybadet#h-Utomhusbad" }
+      ]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "/images/18.1582c7e819b28199c681114a/1768223972731/Lundbybadet%20ute.webp",
+        "caption": "Flygbild över Lundbybadets utebad"
+      }]
+    }]
+  },
+  {
     "municipalityCode": "1281",
     "operator": "Lunds kommun",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
