@@ -3,7 +3,7 @@ import "leaflet/dist/leaflet.css";
 import type { DirectoryResult, Point } from "./directory";
 import type { Section } from "./model";
 import { icon } from "./icons";
-import { facilityOperatorLogo } from "./views";
+import { facilityOperatorLogo } from "./operator-branding";
 
 export type SwimMap = ReturnType<typeof createMap>;
 
