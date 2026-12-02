@@ -5108,6 +5108,9 @@
   },
   {
     "id": "kallbybadet",
+    "municipalityCode": "1281",
+    "operator": "Lunds kommun",
+    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "name": "Källbybadet",
     "district": "Klostergården",
     "address": "Badarevägen",
