@@ -268,6 +268,8 @@ legend { padding:0; font-weight:680; }
 .operator-select .operator-logo { display:none; }
 .operator-logo-local img { flex:none; width:auto; max-width:108px; height:29px; object-fit:contain; }
 :is(.card, .operator-select, .chip) .operator-logo-local img { width:auto; max-width:74px; height:19px; }
+.operator-logo-local.operator-logo-ramsele img { height:38px; }
+:is(.card, .operator-select, .chip) .operator-logo-ramsele img { height:28px; }
 .operator-logo-kvarnparksbadet img { aspect-ratio:41 / 25; object-fit:cover; object-position:left; }
 @supports (appearance: base-select) {
   @media (forced-colors: none) {
