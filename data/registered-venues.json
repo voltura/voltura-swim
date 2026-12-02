@@ -2773,6 +2773,220 @@
     ]
   },
   {
+    "id": "lycksele-simhall",
+    "name": "Lycksele simhall",
+    "operator": "Lycksele kommun",
+    "municipalityCode": "2481",
+    "directory": "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/",
+    "format": "lyckseleHours",
+    "url": "https://www.lyckselesimhall.se/",
+    "hoursUrl": "https://www.lyckselesimhall.se/oumlppettider.html",
+    "address": "Norra Torggatan 11",
+    "district": "Lycksele",
+    "location": [
+      64.594996,
+      18.672752
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 8,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Mellanbassängen",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "gym",
+      "sauna",
+      "classes"
+    ],
+    "contact": {
+      "phone": "+4695016642"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.lycksele.se/kommun/innehall/nyheter/simhallen-oppnar-igen/",
+        "publisher": "Lycksele kommun",
+        "images": [
+          {
+            "url": "/globalassets/bilder/4-fritid--kultur/bad-bowling-bibliotek/simhallen-nytt.jpg",
+            "caption": "Stora bassängen i Lycksele simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kristinebergs-simhall",
+    "name": "Kristinebergs simhall",
+    "operator": "Kristineberg Fritid Ekonomiska Förening",
+    "municipalityCode": "2481",
+    "directory": "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/",
+    "format": "lyckseleKristineberg",
+    "url": "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/kristinebergs-simhall/",
+    "address": "Skolvägen 7",
+    "district": "Kristineberg",
+    "location": [
+      65.0613712,
+      18.5835041
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+4695320510",
+      "email": "info@underjordskyrkan.se"
+    },
+    "booking": [
+      {
+        "title": "Boka via BokaMera",
+        "url": "https://simhallenkriberg.bokamera.se/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är öppen september–maj enligt Lycksele kommun. Kontakta simhallen för aktuella badtider."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/kristinebergs-simhall/",
+        "publisher": "Lycksele kommun",
+        "images": [
+          {
+            "url": "/globalassets/bilder/4-fritid--kultur/bad-bowling-bibliotek/sidbild-fritid-bad-kristineberg-foto-lycksele-kommun.jpg",
+            "caption": "Simbassängen i Kristinebergs simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ansia-badpark",
+    "name": "Ansia Badpark",
+    "operator": "Lycksele kommun",
+    "municipalityCode": "2481",
+    "directory": "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/",
+    "format": "datedAnsia",
+    "url": "https://www.ansiabadpark.se/",
+    "hoursUrl": "https://www.ansiabadpark.se/oumlppettider.html",
+    "environment": "outdoor",
+    "address": "Sorselevägen 1",
+    "district": "Lycksele",
+    "location": [
+      64.592743,
+      18.698222
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Vågbassängen",
+        "kind": "leisure",
+        "length": 30
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "contact": {
+      "phone": "+4695016644"
+    },
+    "visit": {
+      "notes": [
+        "Motionsbassängen är reserverad för motionssim de två första timmarna efter öppning."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ansiabadpark.se/attraktioner.html",
+        "publisher": "Lycksele kommun",
+        "images": [
+          {
+            "url": "/uploads/1/3/4/7/134783736/motionsbass-ngen_orig.jpg",
+            "caption": "Motionsbassängen på Ansia Badpark"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotell-lappland-pool-relax",
+    "name": "Hotell Lappland Pool & Relax",
+    "operator": "Hotell Lappland",
+    "municipalityCode": "2481",
+    "directory": "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/",
+    "format": "lapplandPoolHours",
+    "url": "https://www.hotelllappland.se/spa/pool-relax",
+    "address": "Korpberget 1",
+    "district": "Lycksele",
+    "location": [
+      64.5919,
+      18.6881
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub"
+    ],
+    "visit": {
+      "notes": [
+        "Badet tar emot externa gäster."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hotelllappland.se/spa/pool-relax",
+        "publisher": "Hotell Lappland",
+        "images": [
+          {
+            "url": "https://static.wixstatic.com/media/f6717b_6879ad400d64486e8063db00fe29bf32~mv2.jpg/v1/fill/w_1920,h_1080,al_c,q_85,enc_avif,quality_auto/f6717b_6879ad400d64486e8063db00fe29bf32~mv2.jpg",
+            "preview": "https://static.wixstatic.com/media/f6717b_6879ad400d64486e8063db00fe29bf32~mv2.jpg/v1/fit/w_480,h_360,q_82/f6717b_6879ad400d64486e8063db00fe29bf32~mv2.jpg",
+            "caption": "Inomhuspoolen i Hotell Lappland Pool & Relax"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "hallstavik-badhus",
     "name": "Hallstavik badhus",
     "municipalityCode": "0188",

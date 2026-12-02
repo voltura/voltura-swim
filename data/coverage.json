@@ -1130,6 +1130,22 @@
     ]
   },
   {
+    "municipalityCode": "2481",
+    "status": "in review",
+    "sources": [
+      "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/",
+      "https://www.lyckselesimhall.se/oumlppettider.html",
+      "https://www.lyckselesimhall.se/bassaumlnger.html",
+      "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/kristinebergs-simhall/",
+      "https://simhallenkriberg.bokamera.se/",
+      "https://underjordskyrkan.se/Fritidscentra.html",
+      "https://www.ansiabadpark.se/oumlppettider.html",
+      "https://www.ansiabadpark.se/attraktioner.html",
+      "https://www.hotelllappland.se/spa/pool-relax",
+      "https://www.hotelllappland.se/spa"
+    ]
+  },
+  {
     "municipalityCode": "2514",
     "status": "in review",
     "sources": [
