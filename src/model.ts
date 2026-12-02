@@ -70,7 +70,7 @@ export type Section = {
   amenities: Record<AmenityKey, Amenity>;
   schedules: Schedule[];
   booking: { title: string; url: string }[];
-  photos?: { url: string; source: string; caption: string; publisher?: string }[];
+  photos?: { url: string; preview?: string; source: string; caption: string; publisher?: string }[];
   visit?: { notes: string[]; links: { title: string; url: string }[] };
   sources: { hours: Source; facts: Source; status?: Source; details?: Source; directory?: Source };
   outdoorStatusRequired?: boolean;

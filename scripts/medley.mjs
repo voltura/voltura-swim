@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { minute, normal, parseContact, parsePools, slug } from "./stockholm.mjs";
+import { advertisedPreview, minute, normal, parseContact, parsePools, slug } from "./stockholm.mjs";
 
 const medley = "https://www.medley.se";
 export const medleyDirectory = medley + "/vara-anlaggningar/";
@@ -175,8 +175,9 @@ function photosFor($, venue) {
     if (!raw) return [];
     const url = new URL(raw, medley);
     const caption = normal($(item).attr("alt") ?? "").replace(/^null$/iu, "");
+    const preview = advertisedPreview($, item, url.origin);
     return url.origin === "https://cdn.medley.se" && /\.(?:png|jpe?g|webp)$/iu.test(url.pathname)
-      ? [{ url: url.href, source: venue.url, caption, publisher: "Medley" }] : [];
+      ? [{ url: url.href, source: venue.url, caption, publisher: "Medley", ...(preview ? { preview } : {}) }] : [];
   });
   return [...new Map(assets.map(asset => [asset.url, asset])).values()].slice(0, 10);
 }

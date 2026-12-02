@@ -440,8 +440,23 @@ function venuePhotos($, item, source) {
     const dedicated = url.pathname.includes("/" + item.facilityId + "/");
     const hero = index === 0 && /\/c2x1_|\/b16x9_|\/serviceunitspage\//u.test(url.pathname);
     if (!dedicated && !hero) return [];
-    return [{ url: url.href, source, caption }];
+    const preview = advertisedPreview($, element, url.origin);
+    return [{ url: url.href, source, caption, ...(preview ? { preview } : {}) }];
   });
+}
+
+export function advertisedPreview($, element, origin) {
+  const picture = $(element).closest("picture");
+  const sets = [$(element).attr("srcset"), ...picture.find("source[srcset]").toArray().map(node => $(node).attr("srcset"))].filter(Boolean);
+  const sizes = sets.flatMap(set => set.split(/,\s*(?=\S)/u)).flatMap(candidate => {
+    const match = candidate.trim().match(/^(\S+)\s+(\d+)w$/u);
+    if (!match) return [];
+    try {
+      const url = new URL(match[1], origin);
+      return url.origin === origin && url.protocol === "https:" ? [{ url: url.href, width: Number(match[2]) }] : [];
+    } catch { return []; }
+  }).sort((a, b) => a.width - b.width);
+  return sizes.find(entry => entry.width >= 240 && entry.width <= 1000)?.url;
 }
 
 export function parseOutdoorStatus(html) {

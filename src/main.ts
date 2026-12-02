@@ -6,7 +6,7 @@ import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
 import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
-import { facilityCard, facilityDetail, formattedDate, gallery, laneRows, statusText, type DetailTab } from "./views";
+import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: "baltic" | "slate" | "sand" };
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -21,6 +21,7 @@ let sort: Sort = "name", view: "list" | "map" = "list", detailTab: DetailTab = "
 let settings = restoreSettings();
 let locale = resolveLanguage(settings.language, navigator.languages);
 let catalogue: Catalog | undefined;
+let thumbnails = new Map<string, Photo>();
 let loading = true, locationPending = false, locationError = false, fetchFailed = false;
 let point: Point | undefined;
 let map: SwimMap | undefined, mapSequence = 0;
@@ -261,7 +262,7 @@ function renderResults() {
     const focusUrl = focused instanceof HTMLAnchorElement ? focused.getAttribute("href") : null;
     const focusDirections = Boolean(focused?.dataset.directions);
     target.innerHTML = results.length
-      ? `<div class="cards">${results.map(result => facilityCard(result, ctx(), sort === "nearest")).join("")}</div>`
+      ? `<div class="cards">${results.map(result => facilityCard(result, ctx(), sort === "nearest", thumbnails)).join("")}</div>`
       : `<div class="empty"><p>${tHtml("noResults")}</p>${filters.open && !online ? `<p>${tHtml("offline")}</p>` : ""}
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
     if (focusFacility) {
@@ -562,7 +563,7 @@ document.addEventListener("error", event => {
   const img = event.target;
   if (!(img instanceof HTMLImageElement)) return;
   const fallback = img.nextElementSibling;
-  if (fallback instanceof HTMLElement && fallback.classList.contains("photo-error")) {
+  if (fallback instanceof HTMLElement && (fallback.classList.contains("photo-error") || fallback.classList.contains("thumb-fallback"))) {
     img.hidden = true;
     fallback.hidden = false;
   }
@@ -600,6 +601,7 @@ async function loadCatalogue(showBusy = true) {
     const first = !catalogue;
     const changed = catalogue?.generatedAt !== data.generatedAt;
     catalogue = data;
+    if (changed) thumbnails = facilityThumbnails(data.facilities);
     fetchFailed = false;
     if (first) render();
     else if (changed) {

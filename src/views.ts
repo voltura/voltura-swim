@@ -44,9 +44,33 @@ function directionsButton(facility: Facility, t: Translate, area?: string) {
   return `<button class="button directions" ${offered ? `data-directions="${e(facility.id)}"${area ? ` data-area="${e(area)}"` : ""}` : "disabled"}>${icon("directions", 17)}${e(t(offered ? "directions" : "noLocation"))}</button>`;
 }
 
-const artwork = `<img src="${base}lane-card.webp" alt="" width="128" height="128">`;
+function photoIdentity(photo: Photo) {
+  const url = new URL(photo.url);
+  const path = url.pathname.replace(/^.*?(?=\/(?:siteassets|filer|uploads)\/)/u, "")
+    .replace(/__[a-f0-9]+(?=\.[a-z]+$)/iu, "");
+  return url.origin + path;
+}
 
-export function facilityCard(result: DirectoryResult, ctx: ViewContext, displayDistance: boolean) {
+export function facilityThumbnails(facilities: Facility[]) {
+  const owners = new Map<string, Set<string>>();
+  for (const facility of facilities) for (const photo of gallery(facility)) {
+    const key = photoIdentity(photo);
+    const existing = owners.get(key) ?? new Set<string>();
+    existing.add(facility.id);
+    owners.set(key, existing);
+  }
+  const bySection = new Map<string, Photo>();
+  for (const facility of facilities) for (const section of facility.sections) {
+    const candidates = (section.photos ?? []).filter(photo => owners.get(photoIdentity(photo))?.size === 1
+      && !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
+    const photo = candidates.find(photo => /simbassäng|simhall|inomhuspool|utomhusbad|utomhuspool|fasad|entré|anläggning|byggnad/iu.test(photo.caption))
+      ?? candidates.find(photo => !photo.caption || facility.operator === "Stockholms stad");
+    if (photo) bySection.set(section.id, photo);
+  }
+  return bySection;
+}
+
+export function facilityCard(result: DirectoryResult, ctx: ViewContext, displayDistance: boolean, thumbnails: Map<string, Photo>) {
   const { facility, status, sections, km, planned, laneInfo } = result;
   const { t, locale, now } = ctx;
   const today = localClock(now).date;
@@ -59,8 +83,10 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, displayD
   const link = areaPath(facility.id, area, planned);
   const shortOwner = facility.operator === "Medley" ? ` · ${e(facility.operator)}` : "";
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
+  const photo = sections.map(section => thumbnails.get(section.id)).find(Boolean);
+  const thumb = photo ? `<img src="${href(photo.preview ?? photo.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
   return `<article class="card" data-facility="${e(facility.id)}">
-    <div class="lane-art" aria-hidden="true">${artwork}</div>
+    <div class="lane-art" aria-hidden="true">${thumb}<span class="thumb-fallback"${thumb ? " hidden" : ""}>${icon("swim", 30)}</span></div>
     <div class="card-info"><div class="identity">
       <h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>
       ${found.address ? `<p>${icon("map", 17)}${e(found.address)}</p>` : ""}
