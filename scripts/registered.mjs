@@ -2306,6 +2306,50 @@ function parseHalledal($, venue, source, today) {
   return { hours, exceptions, closure };
 }
 
+function parsePajalaWeeks($, venue, source, today) {
+  const updated = dateOf(normal($(".last-update-date").text()), today);
+  if (!updated) throw new Error("Missing Pajala schedule publication date");
+  const year = Number(updated.slice(0, 4));
+  const hours = venue.groups.map(group => makeGroup(group, emptyWeek(), source));
+  const [general, lapOnly] = hours;
+  const exceptions = [];
+  for (const table of $("main table").toArray()) {
+    const header = $(table).find("thead tr").first().children("th,td");
+    const title = normal(header.eq(0).text());
+    const number = Number(title.match(/\bv(?:ecka)?\.?\s*(\d{1,2})\b/iu)?.[1]);
+    if (!(number >= 1 && number <= 53) || !/bad\s+allmänhet/iu.test(header.eq(1).text())) continue;
+    const publishedYear = Number(title.match(/\b20\d{2}\b/u)?.[0]);
+    const first = (publishedYear ? [publishedYear] : [year - 1, year, year + 1])
+      .map(value => isoWeekStart(value, number))
+      .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(updated)) - Math.abs(Date.parse(b) - Date.parse(updated)))[0];
+    if (addDays(first, 6) < today) continue;
+    for (const row of $(table).find("tbody tr").toArray()) {
+      const cells = $(row).children("th,td");
+      const [startDay, endDay = startDay] = normal(cells.eq(0).text()).toLowerCase().split(/\s*[-–]\s*/u);
+      const from = weekdays.indexOf(startDay);
+      const to = weekdays.indexOf(endDay);
+      if (from < 0 || to < from) continue;
+      const values = lines($, cells.eq(1));
+      if (!values.length) continue;
+      const generalTimes = [];
+      const lapTimes = [];
+      for (const line of values) {
+        const times = clockRanges(line.replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1:00–$2:00"));
+        if (times === null) throw new Error("Unrecognized Pajala swim hours: " + line);
+        const onlyLap = /^(?:endast\s+)?motionssim\s+\d/iu.test(line);
+        (onlyLap ? lapTimes : generalTimes).push(...times);
+      }
+      for (let day = from; day <= to; day++) {
+        const date = addDays(first, day);
+        addOverride(exceptions, general, date, generalTimes);
+        addOverride(exceptions, lapOnly, date, lapTimes);
+      }
+    }
+  }
+  if (!exceptions.length) throw new Error("No current Pajala swimming schedule");
+  return { hours, exceptions };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -6167,7 +6211,7 @@ function parseDatedImageSchedule($, venue, source) {
 function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
-  if (venue.format === "summer" && /öppnar i juni och stänger i augusti|öppet under sommaren mellan juni och augusti|öppet under juni\s*[-–]\s*augusti/iu.test(text)) {
+  if (venue.format === "summer" && /öppnar i juni och stänger i augusti|öppet under sommaren mellan juni och augusti|öppet under juni\s*[-–]\s*augusti|öppet årligen sommartid från början av juni och fram till skolstarten i augusti/iu.test(text)) {
     const year = Number(today.slice(0, 4));
     if (today < year + "-06-01") return { closure: { from: year + "-01-01", to: year + "-05-31", text: "Stängt för säsongen", url: source.url } };
     if (today > year + "-08-31") return { closure: { from: year + "-09-01", to: year + 1 + "-05-31", text: "Stängt för säsongen", url: source.url } };
@@ -6656,6 +6700,7 @@ const parsers = {
   datedSvedalaSummer: parseSvedalaSummer,
   harnosand: parseHarnosand,
   halledal: parseHalledal,
+  datedPajalaWeeks: parsePajalaWeeks,
   malmoHours: parseMalmoHours,
   maserhallen: parseMaserhallen,
   hogevallHours: parseHogevall,

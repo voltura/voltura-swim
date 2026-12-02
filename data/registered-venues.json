@@ -4935,6 +4935,122 @@
     ]
   },
   {
+    "id": "pajala-badhus",
+    "name": "Pajala badhus",
+    "municipalityCode": "2521",
+    "operator": "Pajala kommun",
+    "format": "datedPajalaWeeks",
+    "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
+    "address": "Medborgarvägen 4",
+    "district": "Pajala",
+    "location": [67.211603, 23.369110],
+    "groups": [
+      { "label": "Allmänbad", "kind": "swim" },
+      { "label": "Endast motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 }
+    ],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "contact": { "phone": "0978-122 23" },
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/norrbottens-lan/badhus-pajala",
+      "images": [{
+        "url": "https://uploads.naturkartan-cdn.se/d79995c56b53e4b2f918f47caeb55404.jpg",
+        "preview": "https://uploads.naturkartan-cdn.se/d79995c56b53e4b2f918f47caeb55404.jpg?width=360&quality=85&optimizer=image",
+        "caption": "Bassängen i Pajala badhus"
+      }]
+    }]
+  },
+  {
+    "id": "junosuando-badhus",
+    "name": "Junosuando badhus",
+    "municipalityCode": "2521",
+    "operator": "UNTEK",
+    "format": "factsOnly",
+    "url": "https://www.naturkartan.se/sv/norrbottens-lan/badhus-junosuando",
+    "directory": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/idrottsanlaggningar/",
+    "requiredText": "Junosuando badhus",
+    "address": "Gamla centralskolan",
+    "district": "Junosuando",
+    "location": [67.426064, 22.507063],
+    "pools": [{ "name": "Simbassäng", "kind": "lap", "length": 16 }],
+    "amenities": ["sauna"],
+    "visit": {
+      "links": [{ "title": "Badhusets information om öppettider", "url": "https://www.facebook.com/groups/1525295121067500" }]
+    },
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/norrbottens-lan/badhus-junosuando",
+      "publisher": "Pajala kommun",
+      "images": [
+        {
+          "url": "https://uploads.naturkartan-cdn.se/d96dcd034e5c34d53851533169c35c9c.jpg",
+          "preview": "https://uploads.naturkartan-cdn.se/d96dcd034e5c34d53851533169c35c9c.jpg?width=360&quality=85&optimizer=image",
+          "caption": "Bassängen i Junosuando badhus"
+        },
+        { "url": "https://uploads.naturkartan-cdn.se/481e19d056cd6ec18c1174842a7288de.jpg", "caption": "Junosuando badhus" }
+      ]
+    }]
+  },
+  {
+    "id": "korpilombolo-utebad",
+    "name": "Korpilombolo utebad",
+    "municipalityCode": "2521",
+    "operator": "Korpilombolo utebadsförening",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.naturkartan.se/sv/norrbottens-lan/korpilombolo-utebad",
+    "directory": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/idrottsanlaggningar/",
+    "requiredText": "Utebad med 2 uppvärmda pooler",
+    "address": "Medborgarhusvägen",
+    "district": "Korpilombolo",
+    "location": [66.853029, 23.054713],
+    "pools": [
+      { "name": "Stora utomhusbassängen", "kind": "lap" },
+      { "name": "Lilla utomhusbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": ["Säsongsöppet. Se föreningens information om öppettider."],
+      "links": [{ "title": "Utebadets information om öppettider", "url": "https://www.facebook.com/groups/3107701266004629/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/norrbottens-lan/korpilombolo-utebad",
+      "publisher": "Korpis utebad",
+      "images": [{
+        "url": "https://uploads.naturkartan-cdn.se/18283f36635ed348912eaad3551ec19e.jpg",
+        "preview": "https://uploads.naturkartan-cdn.se/18283f36635ed348912eaad3551ec19e.jpg?width=360&quality=85&optimizer=image",
+        "caption": "Utomhusbassängerna vid Korpilombolo utebad"
+      }]
+    }]
+  },
+  {
+    "id": "kangos-utebad",
+    "name": "Kangos utebad",
+    "municipalityCode": "2521",
+    "operator": "Kangos IK",
+    "format": "summer",
+    "environment": "outdoor",
+    "url": "https://kangos.com/uddens-camping.html",
+    "requiredText": "Anläggningen har öppet årligen sommartid från början av juni och fram till skolstarten i augusti",
+    "address": "Uddenvägen 1",
+    "district": "Kangos",
+    "location": [67.490241, 22.666038],
+    "pools": [{ "name": "Uppvärmd utomhusbassäng", "kind": "leisure" }],
+    "amenities": ["sauna"],
+    "contact": { "phone": "070-692 07 18", "email": "kangosik@kangos.com" },
+    "visit": { "notes": ["Öppet från början av juni till skolstarten i augusti. Dagsbiljett för badet säljs på campingen."] },
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/norrbottens-lan/kangos-utebad",
+      "publisher": "Pajala kommun",
+      "images": [{
+        "url": "https://uploads.naturkartan-cdn.se/bf7763b0df55729b73a0192c9b03e0e9.jpg",
+        "preview": "https://uploads.naturkartan-cdn.se/bf7763b0df55729b73a0192c9b03e0e9.jpg?width=360&quality=85&optimizer=image",
+        "caption": "Utomhusbassängen vid Uddens Camping"
+      }]
+    }]
+  },
+  {
     "id": "gammelstads-badhus",
     "name": "Gammelstads badhus",
     "municipalityCode": "2580",

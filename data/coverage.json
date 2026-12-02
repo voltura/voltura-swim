@@ -803,6 +803,17 @@
     ]
   },
   {
+    "municipalityCode": "2521",
+    "status": "in review",
+    "sources": [
+      "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
+      "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/idrottsanlaggningar/",
+      "https://www.naturkartan.se/sv/norrbottens-lan/badhus-junosuando",
+      "https://www.naturkartan.se/sv/norrbottens-lan/korpilombolo-utebad",
+      "https://kangos.com/uddens-camping.html"
+    ]
+  },
+  {
     "municipalityCode": "2523",
     "status": "in review",
     "sources": [
