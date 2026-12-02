@@ -9871,6 +9871,85 @@
     }]
   },
   {
+    "id": "sydpoolen-saxnas",
+    "name": "Sydpoolen Saxnäs",
+    "municipalityCode": "0840",
+    "operator": "KronoCamping Saxnäs",
+    "environment": "outdoor",
+    "format": "datedSaxnasSummer",
+    "url": "https://kcsaxnas.se/sydpoolen/poolen",
+    "hoursUrl": "https://kcsaxnas.se/sydpoolen/oppettider",
+    "directory": "https://kcsaxnas.se/sydpoolen",
+    "address": "Saxnäs 402–404",
+    "district": "Saxnäs",
+    "location": [56.686272, 16.481628],
+    "contact": { "phone": "0485-357 00", "email": "info@kcsaxnas.se" },
+    "pools": [
+      { "name": "Stora bassängen", "kind": "leisure" },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "photoSources": [{
+      "url": "https://kcsaxnas.se/sydpoolen/poolen",
+      "images": [
+        {
+          "url": "/media/bilder/bad/poolengalleri1.jpg?width=1100&height=600&mode=crop",
+          "preview": "/media/bilder/bad/poolengalleri1.jpg?width=300&height=180&mode=crop",
+          "caption": "Stora utomhusbassängen på Sydpoolen Saxnäs"
+        },
+        {
+          "url": "/media/bilder/bad/poolengalleri3.jpg?width=1100&height=600&mode=crop",
+          "preview": "/media/bilder/bad/poolengalleri3.jpg?width=300&height=180&mode=crop",
+          "caption": "Bad i Sydpoolen"
+        }
+      ]
+    }],
+    "visit": {
+      "notes": ["Dagsbesökare kan köpa badbiljett. Säsongens tidigaste öppning kan bero på vädret."],
+      "links": [{ "title": "Badentré", "url": "https://kcsaxnas.se/sydpoolen/entrpriser-sydpoolen" }]
+    }
+  },
+  {
+    "id": "pirate-island-oland",
+    "name": "Pirate Island Vattenland",
+    "municipalityCode": "0840",
+    "operator": "Ölands Djur & Nöjespark",
+    "environment": "outdoor",
+    "format": "datedPirateIslandCalendar",
+    "url": "https://olandsdjurpark.com/vattenland/",
+    "hoursUrl": "https://olandsdjurpark.com/oppettider/",
+    "factsUrl": "https://olandsdjurpark.com/kontakt/",
+    "directory": "https://olandsdjurpark.com/",
+    "address": "Djurparksvägen 1",
+    "district": "Färjestaden",
+    "location": [56.669729, 16.487635],
+    "contact": { "phone": "0485-392 22", "email": "info@olandsdjurpark.com" },
+    "pools": [
+      { "name": "Badbassäng", "kind": "leisure" },
+      { "name": "Barn- och lekbassänger", "kind": "leisure" }
+    ],
+    "photoSources": [
+      {
+        "url": "https://olandsdjurpark.com/",
+        "images": [{
+          "url": "/wp-content/uploads/2019/04/vattenland.jpg",
+          "preview": "/wp-content/uploads/2019/04/vattenland-600x292.jpg",
+          "caption": "Vattenlek och rutschkanor på Pirate Island"
+        }]
+      },
+      {
+        "url": "https://olandsdjurpark.com/vattenland/",
+        "images": [{
+          "url": "/wp-content/uploads/2019/04/IMG_2179-1200x800-550x367.jpg",
+          "caption": "Bassäng och vattenrutschkanor i vattenlandet"
+        }]
+      }
+    ],
+    "visit": {
+      "notes": ["Vattenlandet ingår i parkens högsäsongsentré. Dåligt väder kan påverka öppethållandet."],
+      "links": [{ "title": "Parkens öppettider och entré", "url": "https://olandsdjurpark.com/oppettider/" }]
+    }
+  },
+  {
     "id": "furuviks-aventyrspool",
     "name": "Furuviks Äventyrspool",
     "municipalityCode": "2180",

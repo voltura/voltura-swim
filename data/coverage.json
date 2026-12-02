@@ -1213,6 +1213,19 @@
     ]
   },
   {
+    "municipalityCode": "0840",
+    "status": "in review",
+    "sources": [
+      "https://www.morbylanga.se/uppleva-och-gora/idrott-motion-natur-och-friluftsliv/badplatser/",
+      "https://www.morbylanga.se/uppleva-och-gora/idrott-motion-natur-och-friluftsliv/sporthallar-fritidsanlaggningar-och-samlinglokaler/",
+      "https://kcsaxnas.se/sydpoolen/entrpriser-sydpoolen",
+      "https://kcsaxnas.se/sydpoolen/oppettider",
+      "https://olandsdjurpark.com/vattenland/",
+      "https://olandsdjurpark.com/oppettider/",
+      "https://www.hotelskansen.com/spa/dagspa/"
+    ]
+  },
+  {
     "municipalityCode": "1293",
     "status": "in review",
     "sources": [

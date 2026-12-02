@@ -5354,6 +5354,79 @@ function parseFalkenbergCalendar(pages, venue, source) {
   return { hours, exceptions };
 }
 
+function parseSaxnasSummer($, _venue, source, today) {
+  const title = heading($, "^Öppettider för Sydpoolen sommaren 20\\d{2}$");
+  if (!title.length) throw new Error("Missing Saxnäs pool season");
+  const year = Number(normal(title.text()).slice(-4));
+  const weekday = "([\\p{L}]+) vecka (\\d{1,2})";
+  const days = new RegExp("^" + weekday + "\\s*[-–]\\s*" + weekday + "$", "iu");
+  const paragraphs = $("p").toArray().map(node => lines($, node));
+  const regular = paragraphs.find(rows => rows.some(row => days.test(row)));
+  if (!regular) throw new Error("Missing Saxnäs regular pool hours");
+  const [, firstDay, firstWeek, lastDay, lastWeek] = regular.find(row => days.test(row)).match(days);
+  const calendarDay = (day, week) => {
+    const weekdayIndex = weekdays.indexOf(day.toLowerCase());
+    if (weekdayIndex < 0 || Number(week) < 1 || Number(week) > 53) throw new Error("Invalid Saxnäs pool week");
+    return addDays(isoWeekStart(year, Number(week)), weekdayIndex);
+  };
+  const daily = regular.filter(row => /alla dagar/iu.test(row)).map(clockRanges).find(value => value?.length);
+  if (!daily) throw new Error("Missing Saxnäs daily pool hours");
+  const from = calendarDay(firstDay, firstWeek), to = calendarDay(lastDay, lastWeek);
+  const blocks = [{ from, to, week: Array(7).fill(daily) }];
+  const extended = paragraphs.find(rows => rows.some(row => /utökad badsäsong/iu.test(row)));
+  let weatherDay;
+  if (extended) {
+    const daily = extended.filter(row => /öppettider/iu.test(row)).map(clockRanges).find(value => value?.length);
+    if (!daily) throw new Error("Missing Saxnäs extended pool hours");
+    const calendarDate = "(\\d{1,2} \\p{L}+)";
+    const dateSpan = new RegExp("^[-–]?\\s*(?:" + calendarDate + "|(nationaldagen[^–-]*))\\s*[-–]\\s*" + calendarDate + "$", "iu");
+    const spans = extended.map(row => row.match(dateSpan)).filter(Boolean);
+    if (!spans.length) throw new Error("Missing Saxnäs extended pool dates");
+    for (const [, begin, nationalDay, end] of spans) {
+      const start = nationalDay ? year + "-06-06" : dateOf(begin, today, year);
+      if (nationalDay && /väder/iu.test(nationalDay)) weatherDay = start;
+      const first = start === weatherDay ? addDays(start, 1) : start;
+      const last = dateOf(end, today, year);
+      if (!first || !last || first > last) throw new Error("Invalid Saxnäs extended pool dates");
+      if (first < from) blocks.push({ from: first, to: last < from ? last : addDays(from, -1), week: Array(7).fill(daily) });
+      if (last > to) blocks.push({ from: first > to ? first : addDays(to, 1), to: last, week: Array(7).fill(daily) });
+    }
+  }
+  blocks.sort((a, b) => a.from.localeCompare(b.from));
+  const data = publishedSummer(blocks, year, today, source);
+  if (weatherDay && data.closure?.to === weatherDay) data.closure.to = addDays(weatherDay, -1);
+  return data;
+}
+
+async function fetchPirateIslandCalendar(hours, today, fetchOfficial) {
+  const url = new URL("/wp-json/tribe/events/v1/events", hours);
+  const year = Number(today.slice(0, 4));
+  url.search = new URLSearchParams({ start_date: year + "-01-01", end_date: year + 1 + "-12-31", per_page: "100" });
+  return fetchOfficial(url.href, "json");
+}
+
+function parsePirateIslandCalendar(calendar, _venue, source, today) {
+  if (!Array.isArray(calendar?.events) || calendar.total_pages > 1) throw new Error("Incomplete Pirate Island calendar");
+  const group = makeGroup({ label: "Vattenland", kind: "swim" }, emptyWeek(), source);
+  const exceptions = [];
+  let closure;
+  for (const { title, start_date: starts, end_date: ends, description } of calendar.events) {
+    const from = starts?.slice(0, 10), to = ends?.slice(0, 10);
+    if (!from || !to || !Number.isFinite(Date.parse(from)) || !Number.isFinite(Date.parse(to)) || from > to) {
+      throw new Error("Invalid Pirate Island calendar dates");
+    }
+    if (/stängt för säsongen/iu.test(title) && from <= today && to >= today) {
+      closure = { from, to, text: "Stängt för säsongen", url: source.url };
+    }
+    const $ = load(description ?? "");
+    const hours = lines($, $("body")).filter(row => /(?:äventyrsbad(?:et)?|vattenland(?:et)?)\s*(?:är\s+)?(?:öppet\s+)?kl\.?\s*\d/iu.test(row))
+      .map(row => clockRanges(fullClock(row.replace(/\.$/u, "")))).find(value => value?.length);
+    if (!hours) continue;
+    for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, hours);
+  }
+  return { hours: [group], exceptions, closure };
+}
+
 async function fetchMotalaCalendar(venue, url, fetchOfficial) {
   const $ = load(await fetchOfficial(url));
   await Promise.all(venue.groups.map(async spec => {
@@ -9084,6 +9157,8 @@ const parsers = {
   datedList: parseDated,
   datedMotalaCalendar: parseMotalaCalendar,
   datedFalkenbergCalendar: parseFalkenbergCalendar,
+  datedSaxnasSummer: parseSaxnasSummer,
+  datedPirateIslandCalendar: parsePirateIslandCalendar,
   datedLimeparkCalendar: parseLimeparkCalendar,
   datedSitevision: parseSitevisionCalendar,
   datedServiceGuide: parseServiceGuide,
@@ -9198,7 +9273,13 @@ function parsedFacts($, venue, url) {
     const preview = advertisedPreview($, node, new URL(url).origin);
     return [{ url: href.href, ...(preview ? { preview } : {}), source: url, caption: alt, publisher: venue.operator }];
   }).slice(0, 5);
-  const contact = parseContact($, region, url) ?? (venue.contact && { ...venue.contact, source: url });
+  const foundContact = parseContact($, region, url);
+  const contact = venue.contact ? {
+    phone: foundContact?.phone ?? venue.contact.phone,
+    email: foundContact?.email ?? venue.contact.email,
+    facebook: foundContact?.facebook ?? venue.contact.facebook,
+    source: url,
+  } : foundContact;
   return { address: structured?.address.streetAddress || venue.address, location, contact, photos };
 }
 
@@ -9206,7 +9287,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const hoursUrl = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
-  const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar"].includes(venue.format) ? opening : load(opening);
+  const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
   const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer"].includes(venue.format) ? parsedFactsPage : specialHours;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today, supportingPage);
@@ -9345,6 +9426,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
           : venue.format === "datedFalkenbergCalendar" ? fetchFalkenbergCalendar(venue.calendarUrl, today, fetchOfficial)
+          : venue.format === "datedPirateIslandCalendar" ? fetchPirateIslandCalendar(hours, today, fetchOfficial)
           : venue.format === "datedMotalaCalendar" ? fetchMotalaCalendar(venue, hours, fetchOfficial)
           : venue.format === "ystadArenaWeek" ? fetchYstadArenaHours(hours, venue, fetchOfficial, trySource) : venue.hoursWordPress
           ? fetchOfficial(venue.hoursWordPress, "json").then(page => {

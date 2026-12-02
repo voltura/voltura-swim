@@ -58,6 +58,8 @@ const operatorLogos = new Map([
     ["Botkyrka kommun", "botkyrka-kommun.svg", 514, 109],
     ["Haninge kommun", "haninge-kommun.svg", 264, 82],
     ["Upplands-Bro kommun", "upplands-bro-kommun.svg", 385, 99],
+    ["KronoCamping Saxnäs", "kronocamping-saxnas.png", 220, 225],
+    ["Ölands Djur & Nöjespark", "olands-djurpark.svg", 234, 89],
     ["Håbo kommun", "habo-kommun.webp", 559, 218],
     ["Sundbybergs stad", "sundbybergs-stad.svg", 200, 200],
     ["Skövde kommun", "skovde-kommun.svg", 1191, 425],
