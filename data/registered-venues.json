@@ -12743,6 +12743,42 @@
     }]
   },
   {
+    "id": "orkelljunga-simhall",
+    "name": "Örkelljunga simhall",
+    "operator": "Sim & Motion Bowling",
+    "municipalityCode": "1257",
+    "format": "orkelljungaPool",
+    "url": "https://www.simmotionbowling.se/simhall-2/",
+    "hoursUrl": "https://www.simmotionbowling.se/ppettider1/ppettider.html",
+    "exceptionsUrl": "https://www.simmotionbowling.se/%C3%B6ppettider-jul-och-ny%C3%A5r-.html",
+    "directory": "https://www.orkelljunga.se/16/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/sim-motion-och-bowling.html",
+    "address": "Kungsvägen 20",
+    "district": "Örkelljunga",
+    "location": [56.2802406, 13.2691563],
+    "contact": { "phone": "0435-551 38", "email": "info@simmotionbowling.se" },
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "temperature": [29, 31] },
+      { "name": "Barnbassängen", "kind": "leisure", "temperature": [32, 32] }
+    ],
+    "amenities": ["gym", "classes"],
+    "visit": {
+      "notes": ["På måndagar är hela simhallen avsedd för motionssim.", "Ta med eget hänglås eller köp ett i receptionen."],
+      "links": [{ "title": "Badentré och information", "url": "https://www.simmotionbowling.se/simhall-2/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.simmotionbowling.se/",
+      "images": [{
+        "url": "https://impro.usercontent.one/appid/oneComWsb/domain/simmotionbowling.se/media/simmotionbowling.se/onewebmedia/DSC_0440_v1.JPG?withoutEnlargement&resize=900,600",
+        "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/simmotionbowling.se/media/simmotionbowling.se/onewebmedia/DSC_0440_v1.JPG?withoutEnlargement&resize=480,320",
+        "caption": "Vattengympa i Örkelljunga simhall"
+      }, {
+        "url": "https://impro.usercontent.one/appid/oneComWsb/domain/simmotionbowling.se/media/simmotionbowling.se/onewebmedia/simhall%20vinter.jpeg?withoutEnlargement&resize=900,600",
+        "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/simmotionbowling.se/media/simmotionbowling.se/onewebmedia/simhall%20vinter.jpeg?withoutEnlargement&resize=480,320",
+        "caption": "Örkelljunga simhall utifrån på vintern"
+      }]
+    }]
+  },
+  {
     "id": "billesholms-simhall",
     "name": "Billesholms simhall",
     "municipalityCode": "1260",

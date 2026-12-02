@@ -170,6 +170,7 @@ const operatorLogos = new Map([
     ["Karlstads kommun", "karlstads-kommun.svg", 325, 64],
     ["Sundstabadet", "sundstabadet.svg", 308, 64],
     ["Kunskapsporten AB", "kunskapsporten.png", 641, 226],
+    ["Sim & Motion Bowling", "sim-motion-bowling.jpg", 258, 91],
     ["Vattnets Hus Kalmar", "vattnets-hus-kalmar.png", 658, 148],
     ["IFK Påryd", "ifk-paryd.png", 200, 216],
     ["Furuvik", "furuvik.png", 1281, 536],

@@ -7352,6 +7352,64 @@ function parseVattnetsHus($, venue, source, today) {
   return { hours: [swim, entry], exceptions };
 }
 
+function orkelljungaPoolWeek($, table, exitLead) {
+  const week = Array.from({ length: 7 }, () => []);
+  let parsed = 0;
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("td");
+    const [first, last = first] = normal(cells.first().text()).toLowerCase().split(/[-–]/u);
+    const from = weekdays.findIndex(day => day.startsWith(first));
+    const to = weekdays.findIndex(day => day.startsWith(last));
+    if (!first || from < 0 || to < from) throw new Error("Unrecognized Örkelljunga weekday");
+    const text = lines($, cells.eq(1).find("p"))[0];
+    const opening = text?.match(/^(\d{1,2})(?:[,:.](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[,:.](\d{2}))?/u);
+    const notes = lines($, cells.eq(1).find("p")).filter(line => /motionssim|varmare vatten|lekbad/iu.test(line)).join(" · ");
+    const intervals = text && /^stängt/iu.test(text) ? [] : opening && [{
+      start: minutes(opening[1], opening[2]), end: minutes(opening[3], opening[4]) - exitLead, ...(notes && { note: notes }),
+    }];
+    if (!intervals || intervals.some(({ start, end }) => !(start < end))) throw new Error("Invalid Örkelljunga swim time");
+    for (let day = from; day <= to; day++) week[day] = intervals;
+    parsed++;
+  }
+  if (!parsed) throw new Error("Missing Örkelljunga swim timetable");
+  return week;
+}
+
+function parseOrkelljungaPool($, _venue, source, today, specialHours) {
+  const exitLead = lines($, $("p")).map(line => line.match(/uppstigning ur bassäng (\d+) min(?:uter)? innan stängning/iu)).find(Boolean);
+  const dates = lines($, $("h1,h2,h3,h4,p")).map(line => line.match(/^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)(?: (20\d{2}))?$/u)).find(Boolean);
+  if (!exitLead || !dates) throw new Error("Missing Örkelljunga season dates or pool cutoff");
+  const year = Number(dates[3] ?? today.slice(0, 4));
+  const through = dateOf(dates[2], today, year);
+  const first = dateOf(dates[1], today, year);
+  const validFrom = first > through ? dateOf(dates[1], today, year - 1) : first;
+  if (!validFrom || !through || validFrom > through) throw new Error("Invalid Örkelljunga season dates");
+  const week = orkelljungaPoolWeek($, $("table").first(), Number(exitLead[1]));
+  const hours = { ...makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source),
+    validFrom, validTo: through };
+  const exceptions = [];
+  if (specialHours) {
+    const special = load(specialHours);
+    const years = lines(special, special("h1,h2,h3,h4")).map(row => row.match(/jul\s*&\s*nyår (20\d{2})\s*\/\s*(20\d{2})/iu)).find(Boolean);
+    let activeWeek;
+    special("h1,h2,h3,h4,p,table").each((_, node) => {
+      const el = special(node);
+      if (el.parents("table").length) return;
+      const label = normal(el.text()).match(/^vecka (\d{1,2})$/iu);
+      if (label && years) {
+        const number = Number(label[1]);
+        activeWeek = isoWeekStart(Number(years[number > 45 ? 1 : 2]), number);
+      }
+      if (activeWeek && el.is("table")) {
+        const intervals = orkelljungaPoolWeek(special, el, Number(exitLead[1]));
+        intervals.forEach((value, day) => addOverride(exceptions, hours, addDays(activeWeek, day), value));
+        activeWeek = undefined;
+      }
+    });
+  }
+  return { hours: [hours], exceptions };
+}
+
 function piteaWindows(row, cutoff) {
   const clean = row.replace(/\([^)]*\)/gu, "");
   const ranges = clean.matchAll(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b([^\d]*)/gu);
@@ -10895,6 +10953,7 @@ const parsers = {
   ugglebadetIndoor: parseUgglebadetIndoor,
   datedFirstCampPoolCard: parseFirstCampPoolCard,
   datedFirstCampDailyPool: parseFirstCampDailyPool,
+  orkelljungaPool: parseOrkelljungaPool,
   datedEdeforsCalendar: parseEdeforsCalendar,
   nordpoolen: parseNordpoolen,
   datedOutdoorCalendar: parseOutdoorCalendar,
@@ -11023,7 +11082,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     !datedOnly && hours.some(group => group.week.some(value => value === null)))) {
     throw new Error("Incomplete opening hours");
   }
-  const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet"].includes(venue.format)
+  const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool"].includes(venue.format)
     ? registeredExceptions(venue, specialHours, today, hours) : { exceptions: [], notices: [] };
   const previousStatus = previousSection?.sources.status;
   const factsData = parsedFactsPage ? parsedFacts(parsedFactsPage, venue, factsUrl) : {
