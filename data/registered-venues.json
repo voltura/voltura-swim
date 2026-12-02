@@ -8767,6 +8767,65 @@
     }]
   },
   {
+    "id": "malenbadet",
+    "name": "Malenbadet",
+    "operator": "Båstads kommun",
+    "municipalityCode": "1278",
+    "url": "https://www.bastad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/malenbadet.html",
+    "directory": "https://www.bastad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/malenbadet.html",
+    "address": "Havsbadsvägen 1",
+    "district": "Båstad",
+    "location": [
+      56.429908,
+      12.862537
+    ],
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "requiredText": "Malenbadet ligger centralt i Båstad",
+    "closedPattern": "Malenbadet har stängt för säsongen",
+    "contact": {
+      "phone": "0431-772 34"
+    },
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "length": 50,
+        "lanes": 8,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Lek- och plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Bassängerna fylls med havsvatten och håller minst 25 grader."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://bjarenu.se/bjare/poolen-ar-fylld-snart-oppnar-malenbadet/6117",
+        "publisher": "Peter Jakobsson / Bjäre NU",
+        "images": [
+          {
+            "url": "https://bjarenu.se/nonsec/media/2024/05/21330-7.jpg",
+            "preview": "https://bjarenu.se/nonsec/media/2024/05/21330-7.jpg?w=730",
+            "caption": "Malenbadets 50-metersbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kokpunkten",
     "name": "Kokpunkten",
     "municipalityCode": "1980",
