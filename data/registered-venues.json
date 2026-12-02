@@ -5281,6 +5281,69 @@
     ]
   },
   {
+    "id": "arjeplogs-simhall",
+    "name": "Arjeplogs simhall",
+    "municipalityCode": "2506",
+    "operator": "Arjeplogs kommun",
+    "format": "arjeplogWeek",
+    "url": "https://arjeplog.se/uppleva-och-gora/friluftsliv-och-motion/sim-och-sporthall/",
+    "exceptionsUrl": "https://arjeplog.se/nyheter/",
+    "address": "Strömvägen 21",
+    "district": "Arjeplog",
+    "location": [66.044542, 17.875242],
+    "groups": [
+      { "heading": "^Motionssim$", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Ordinar(?:ie|ier) tider:$", "label": "Barnbad", "kind": "swim" }
+    ],
+    "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 25 }],
+    "amenities": ["sauna", "gym", "classes"],
+    "contact": { "phone": "0961-141 53", "email": "sporthallen@arjeplog.se" },
+    "factsSelector": "p.preamble:contains('Arjeplogs sporthall och simhall')",
+    "visit": {
+      "notes": ["Motionssimmet är obemannat och kräver simkunnighet. Barn som badar utan vuxen ska vara minst 10 år och simkunniga."],
+      "links": [{ "title": "Kommunens öppettider och badregler", "url": "https://arjeplog.se/uppleva-och-gora/friluftsliv-och-motion/sim-och-sporthall/" }]
+    },
+    "photoSources": [{
+      "url": "https://arjeplog.se/nyheter/simhallen-haller-stangt-under-tisdagen/",
+      "images": [{
+        "url": "https://arjeplog.se/wp-content/uploads/se/2026/11/simbassang-scaled-aspect-ratio-1294-726-scaled.jpg",
+        "caption": "25-metersbassängen i Arjeplogs simhall"
+      }]
+    }]
+  },
+  {
+    "id": "krajabadet",
+    "name": "Krajabadet",
+    "municipalityCode": "2506",
+    "operator": "Arjeplogs kommun",
+    "format": "summer",
+    "environment": "outdoor",
+    "url": "https://arjeplog.se/bygga-bo-och-miljo/naturvard-parker/rekreationsytor/",
+    "factsUrl": "https://silverresort.se/boende/camping-silver-resort/",
+    "requiredText": "utomhuspool på Kraja Camping",
+    "address": "Silvervägen 1",
+    "district": "Arjeplog",
+    "location": [66.05306, 17.86789],
+    "pools": [
+      { "name": "Utomhusbassängen", "kind": "leisure" },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": ["Sommaröppet. Kontakta kommunen för aktuella säsongsdatum och öppettider."],
+      "links": [{ "title": "Kontakta Arjeplogs kommun", "url": "https://arjeplog.se/kontakt/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.arjeploglapland.se/events/kraja-badet-oppnar/",
+      "publisher": "Silver Resort",
+      "images": [{
+        "url": "https://www.arjeploglapland.se/wp-content/uploads/2023/05/Kraja_utebad_fotoSilverResort.jpg",
+        "preview": "https://www.arjeploglapland.se/wp-content/uploads/2023/05/Kraja_utebad_fotoSilverResort-300x199.jpg",
+        "caption": "Utomhusbassängerna vid Krajabadet"
+      }]
+    }]
+  },
+  {
     "id": "vittangi-simhall",
     "name": "Vittangi simhall",
     "municipalityCode": "2584",

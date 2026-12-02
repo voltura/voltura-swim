@@ -152,6 +152,7 @@ const operatorLogos = new Map([
     ["Kangos IK", "kangos-ik.jpg", 139, 160],
     ["Gällivare kommun", "gallivare-kommun.png", 1016, 374],
     ["Bodens kommun", "bodens-kommun.svg", 125, 44],
+    ["Arjeplogs kommun", "arjeplogs-kommun.svg", 174, 66],
     ["Edefors Utveckling AB", "edeforsbygden.png", 1024, 461],
     ["Umeå kommun", "umea-kommun.png", 500, 207],
     ["Umeå Simsällskap", "umea-simsallskap.png", 1280, 1280],

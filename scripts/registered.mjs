@@ -2405,6 +2405,86 @@ function parseHalledal($, venue, source, today) {
   return { hours, exceptions, closure };
 }
 
+function parseArjeplogWeek($, venue, source, today) {
+  const sections = $(".accordion-item").toArray();
+  const regular = sections.find(node => /^Övriga öppettider Sporthall och simhall/iu.test(normal($(node).children().first().text())));
+  const paragraphs = $(regular).find(".accordion-item__content p").toArray().map(node => lines($, node));
+  const hours = venue.groups.map(group => {
+    const rows = paragraphs.find(([title]) => new RegExp(group.heading, "iu").test(title ?? ""));
+    let note;
+    const schedule = (rows?.slice(1) ?? []).flatMap(row => {
+      if (!weekdayStart.test(row)) {
+        note = row.replace(/:$/u, "");
+        return [];
+      }
+      const time = row.replace(/\s*&\s*/gu, " och ");
+      return [time + (note ? " (" + note.replace(/[()]/gu, "") + ")" : "")];
+    });
+    const week = parseWeek(schedule);
+    if (!week.some(intervals => intervals?.length) || schedule.some(row => parseWeek([row]).every(intervals => intervals === null))) {
+      throw new Error("Incomplete Arjeplog hours for " + group.label);
+    }
+    return makeGroup(group, week.map(intervals => intervals ?? []), source);
+  });
+
+  const exceptions = [];
+  for (const section of sections) {
+    const title = normal($(section).children().first().text());
+    if (!/^Vecka\s+\d+.*Öppettider sport- och simhall/iu.test(title)) continue;
+    const days = new Map();
+    let active;
+    for (const row of lines($, $(section).find(".accordion-item__content p"))) {
+      const heading = row.match(weekdayStart);
+      if (heading && /\d{1,2}\/\d{1,2}/u.test(row)) {
+        const date = dateOf(row, today);
+        const weekday = date && weekdays[(new Date(date).getUTCDay() + 6) % 7];
+        active = date && date >= today && date <= addDays(today, 35) && weekday === heading[0].toLowerCase()
+          ? hours.map(() => []) : undefined;
+        if (active) days.set(date, active);
+        continue;
+      }
+      if (!active) continue;
+      const group = /^(?:allmänt bad|barnbad|halloweenbad)\b/iu.test(row) ? 1 : /^motionssim\b/iu.test(row) ? 0 : -1;
+      if (group < 0) continue;
+      const intervals = clockRanges(row.replace(/(\d{1,2}),(\d{2})\b/gu, "$1.$2"));
+      if (!intervals) throw new Error("Invalid Arjeplog holiday schedule: " + row);
+      active[group].push(...intervals);
+    }
+    for (const [date, intervals] of days) {
+      hours.forEach((group, index) => addOverride(exceptions, group, date, intervals[index]));
+    }
+  }
+  return { hours, exceptions };
+}
+
+function arjeplogClosureNews(venue, html, today, hours) {
+  const $ = load(html);
+  const cards = $("a.post-item[href]").toArray();
+  if (!cards.length) throw new Error("Missing Arjeplog municipal news");
+  const exceptions = [];
+  const notices = [];
+  for (const element of cards) {
+    const card = $(element);
+    const label = normal(card.find(".post-item__item-title").text());
+    const summary = normal(card.find(".post-item__item-excerpt").text());
+    if (!/^(?:simhallen|simbassängen|badet)\b.*(?:stäng|avstäng)/iu.test(label) || /har öppnat|öppet som vanligt/iu.test(label)) continue;
+    const published = card.find("time").attr("datetime");
+    const date = published && dateOf(summary, published);
+    if (!date || published > today || date < today || date < published || date > addDays(published, 30)) continue;
+    const afternoon = /stängd under eftermiddag och kväll/iu.test(summary);
+    const allDay = /(?:stängd|stängt|avstängd) under hela dagen/iu.test(summary);
+    if (!afternoon && !allDay) continue;
+    const day = (new Date(date).getUTCDay() + 6) % 7;
+    for (const group of hours.filter(value => value.kind === "swim")) {
+      const intervals = afternoon ? group.week[day].filter(window => window.start < 720)
+        .map(window => ({ ...window, end: Math.min(720, window.end) })) : [];
+      addOverride(exceptions, group, date, intervals);
+    }
+    notices.push({ from: date, to: date, text: summary, url: new URL(card.attr("href"), venue.exceptionsUrl).href });
+  }
+  return { exceptions, notices };
+}
+
 function parsePajalaWeeks($, venue, source, today) {
   const updated = dateOf(normal($(".last-update-date").text()), today);
   if (!updated) throw new Error("Missing Pajala schedule publication date");
@@ -6900,7 +6980,7 @@ function parseSeason($, venue, source, today) {
     if (today > year + "-09-30") return { visit, closure: { from: year + "-10-01", to: year + 1 + "-04-30", text: "Stängt för säsongen", url: source.url } };
     return { visit };
   }
-  if (venue.format === "summer" && /öppnar i juni och stänger i augusti|öppet under sommaren mellan juni och augusti|öppet under juni\s*[-–]\s*augusti|öppet årligen sommartid från början av juni och fram till skolstarten i augusti/iu.test(text)) {
+  if (venue.format === "summer" && /öppnar i juni och stänger i augusti|öppet under sommaren mellan juni och augusti|öppet under juni\s*[-–]\s*augusti|öppet årligen sommartid från början av juni och fram till skolstarten i augusti|utomhuspool på Kraja Camping.{0,240}Vintertid finns även en simhall/iu.test(text)) {
     const year = Number(today.slice(0, 4));
     if (today < year + "-06-01") return { closure: { from: year + "-01-01", to: year + "-05-31", text: "Stängt för säsongen", url: source.url } };
     if (today > year + "-08-31") return { closure: { from: year + "-09-01", to: year + 1 + "-05-31", text: "Stängt för säsongen", url: source.url } };
@@ -7476,6 +7556,7 @@ const parsers = {
   datedSvedalaSummer: parseSvedalaSummer,
   harnosand: parseHarnosand,
   halledal: parseHalledal,
+  arjeplogWeek: parseArjeplogWeek,
   datedPajalaWeeks: parsePajalaWeeks,
   arvidsjaurWeek: parseArvidsjaur,
   malmoHours: parseMalmoHours,
@@ -7660,6 +7741,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "arjeplogWeek") return arjeplogClosureNews(venue, html, today, hours);
   if (venue.format === "balstaHours") return balstaClosureNews(html, venue.exceptionsUrl, today, hours);
   if (venue.format === "knivstaWeek") return knivstaHolidayHours(html, venue, today, hours);
   if (venue.format === "varnamoIndoor") return varnamoNotices(venue, html, today);
