@@ -5202,6 +5202,42 @@ function parseÖsterlenbadet($, _venue, source, today) {
   return { hours, exceptions, closure: closure || undefined };
 }
 
+function parseSvedalaSummer($, _venue, source, today) {
+  const title = heading($, "^Säsong 20[0-9]{2}$");
+  const year = Number(normal(title.text()).match(/20\d{2}/u)?.[0]);
+  if (!year) throw new Error("Missing Svedala outdoor season year");
+  const blocks = [];
+  const datedRows = [];
+  for (const node of title.nextUntil("h2", "h3").toArray()) {
+    const dates = normal($(node).text()).match(/^(\d{1,2}\s+[\p{L}]+)\s*[-–—]\s*(\d{1,2}\s+[\p{L}]+)$/u);
+    const rows = lines($, $(node).nextUntil("h2,h3", "ul,ol"));
+    if (dates) {
+      const from = dateOf(dates[1], today, year);
+      const to = dateOf(dates[2], today, year);
+      const recurring = rows.filter(line => weekdayStart.test(line)).map(line => {
+        const cleaned = line.replace(/\s+kl\.?(?=\s+\d)/iu, "");
+        return /morgonsim/iu.test(line) ? cleaned.split(",")[0] + " (Morgonsim)" : cleaned;
+      });
+      const parsed = parseWeek(recurring);
+      if (!parsed.some(day => day?.length) || recurring.some(line => !parseWeek([line]).some(day => day !== null))) {
+        throw new Error("Incomplete Svedala outdoor schedule for " + $(node).text());
+      }
+      blocks.push({ from, to, week: parsed.map(day => day ?? []) });
+    }
+    datedRows.push(...rows.filter(line => /\b\d{1,2}\s+\p{L}+/u.test(line)));
+  }
+  const result = publishedSummer(blocks, year, today, source);
+  if (!result.exceptions) return result;
+  for (const line of datedRows) {
+    const date = dateOf(line, today, year);
+    if (!date || !blocks.some(({ from, to }) => date >= from && date <= to)) continue;
+    const intervals = clockRanges(line.replace(/\.$/u, ""));
+    if (!intervals) throw new Error("Unrecognized Svedala date override: " + line);
+    addOverride(result.exceptions, result.hours[0], date, intervals);
+  }
+  return result;
+}
+
 function parseTomelillaOutdoor($, venue, source, today) {
   const title = $("main h3").filter((_, node) => normal($(node).text()) === venue.name).first();
   const section = title.closest(".sv-text-portlet");
@@ -6388,6 +6424,7 @@ const parsers = {
   datedMellanselsbadet: parseMellanselsbadet,
   brahogsbadetIndoor: parseBrahogsbadetIndoor,
   datedBrahogsbadetOutdoor: parseBrahogsbadetOutdoor,
+  datedSvedalaSummer: parseSvedalaSummer,
   harnosand: parseHarnosand,
   halledal: parseHalledal,
   malmoHours: parseMalmoHours,

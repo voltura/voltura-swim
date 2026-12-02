@@ -4318,6 +4318,142 @@
     ]
   },
   {
+    "id": "svedala-friluftsbad",
+    "name": "Svedala friluftsbad",
+    "municipalityCode": "1263",
+    "operator": "Svedala kommun",
+    "environment": "outdoor",
+    "format": "datedSvedalaSummer",
+    "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/",
+    "directory": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/",
+    "hoursUrl": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/oppettider-svedala-friluftsbad/",
+    "address": "Bökebergsgatan 11",
+    "district": "Svedala",
+    "location": [
+      55.514392,
+      13.231841
+    ],
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 50,
+        "temperature": [
+          22,
+          22
+        ]
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 25,
+        "temperature": [
+          22,
+          22
+        ]
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "contact": {
+      "phone": "040-626 80 00",
+      "email": "kulturfritid@svedala.se"
+    },
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/avgifter-svedala-friluftsbad/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/",
+        "publisher": "Svedala kommun",
+        "images": [
+          {
+            "url": "https://svedala.imagevault.media/publishedmedia/89ya9o3yu2ec5porgwzr/Svedala_friluftsbad_DSC08788.jpg",
+            "preview": "https://svedala.imagevault.media/publishedmedia/70bjb3ckxvwcu7jwxi3l/Svedala_friluftsbad_DSC08788.jpg",
+            "caption": "Svedala friluftsbad"
+          },
+          {
+            "url": "https://svedala.imagevault.media/publishedmedia/ez9i0t62tvozzcs1z0po/Svedala_friluftsbad_DSC08779.jpg",
+            "caption": "Simbassängen i Svedala"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bara-badsjo",
+    "name": "Bara badsjö",
+    "municipalityCode": "1263",
+    "operator": "Svedala kommun",
+    "environment": "outdoor",
+    "format": "datedSvedalaSummer",
+    "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/",
+    "directory": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/",
+    "hoursUrl": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/oppettider-bara-badsjo/",
+    "address": "Henriette Coyets gata 16",
+    "district": "Bara",
+    "location": [
+      55.581841,
+      13.172943
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "leisure",
+        "temperature": [
+          22,
+          22
+        ]
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [],
+    "contact": {
+      "phone": "040-626 80 00",
+      "email": "kulturfritid@svedala.se"
+    },
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/avgifter-bara-badsjo/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/",
+        "publisher": "Svedala kommun",
+        "images": [
+          {
+            "url": "https://svedala.imagevault.media/publishedmedia/xmincdy8eckw52m807su/0_170.jpg",
+            "preview": "https://svedala.imagevault.media/publishedmedia/shvtdk4ks761rp621ksv/0_170.jpg",
+            "caption": "Bara badsjö"
+          },
+          {
+            "url": "https://svedala.imagevault.media/publishedmedia/2q8tb2jar12q0amstsp0/Bara_Badsj-_DSC08216.jpg",
+            "caption": "Utomhusbassängen i Bara"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lundbybadet-mjolby",
     "name": "Lundbybadet",
     "municipalityCode": "0586",
