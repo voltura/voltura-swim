@@ -24,7 +24,7 @@ for (const facility of catalogue.facilities) {
 await writeFile(new URL("404.html", dist), root);
 const assets = (await readdir(new URL("assets/", dist))).sort().map(path => "assets/" + path);
 const worker = await readFile(new URL("sw.template.js", import.meta.url), "utf8");
-const branding = ["icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable.png", "lane-card.webp", "manifest.webmanifest"];
+const branding = ["icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable.png", "manifest.webmanifest"];
 for (const variant of ["baltic-dark", "slate-light", "slate-dark", "sand-light", "sand-dark"]) {
   branding.push(`manifest-${variant}.webmanifest`, ...branding.slice(0, 5).map(file => `icons/${variant}/${file}`));
 }

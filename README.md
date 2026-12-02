@@ -30,7 +30,7 @@ The importer reads the [city’s simhall directory](https://motionera.stockholm/
 
 GitHub Actions runs the importer twice an hour and deploys a static site to GitHub Pages. **Refresh and deploy** also supports manual dispatch. The scheduled build reads the last published catalogue before the bootstrap snapshot and keeps the previous Pages deployment if import or build fails. GitHub may delay scheduled jobs. If GitHub disables the schedule after inactivity, re-enable the workflow and run it manually once. [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
-Facility photos load from the original publisher with links to their source pages. The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) governs map tiles. The service worker caches first-party app assets and catalogue data.
+Facility cards use photos from the operator’s own venue pages. A pool symbol replaces the photo when the source has none or the image fails to load. Galleries link back to the original publishers. The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) governs map tiles. The service worker caches first-party app assets and catalogue data.
 
 ## License
 
