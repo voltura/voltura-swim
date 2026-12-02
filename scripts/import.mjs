@@ -46,6 +46,9 @@ const registeredPrevious = preferPublished && previous !== local
   : previous;
 const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today);
 const previousBabysim = new Map(previous?.facilities.map(facility => [facility.id, facility.babysim]));
+for (const [id, { evidence }] of Object.entries(babysim)) {
+  if (typeof evidence !== "string" || !evidence.trim()) throw new Error("Missing babysim source evidence for " + id);
+}
 const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, { url, evidence }]) => {
   const verified = await trySource("Babysim at " + id, async () => {
     const $ = load(await fetchOfficial(url));

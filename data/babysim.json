@@ -362,7 +362,7 @@
   },
   "vattnets-hus-angelholm": {
     "url": "https://vattnetshusangelholm.se/bad/simskola-och-babysim",
-    "pattern": "Babysim nivå 1"
+    "evidence": "Babysim nivå 1"
   },
   "vattnets-hus-kalmar": {
     "url": "https://vattnetshuskalmar.actorsmartbook.se/",
