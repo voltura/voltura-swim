@@ -1310,6 +1310,41 @@ function parseFalkopingOutdoors($, venue, source, today) {
   return { hours, exceptions, ...(seasonClosed ? closure() : {}) };
 }
 
+function parseTumlaren($, _venue, source) {
+  const title = heading($, "^Öppettider\\s*[-–]\\s*reception, bad");
+  const table = title.nextUntil("h2", "table").first();
+  const week = emptyWeek();
+  for (const [label, published, lap, detail] of tableRows($, table)) {
+    const day = weekdays.indexOf(label?.toLowerCase());
+    if (day < 0) continue;
+    const windows = clockRanges(published ?? "");
+    if (windows === null) throw new Error("Unrecognized Tumlaren opening hours");
+    const senior = /seniorträning.+ej öppet för allmänheten/iu.test(detail ?? "");
+    const adults = /relax sim.+endast för personer över/iu.test(detail ?? "");
+    const sessions = (clockRanges(lap ?? "") ?? []).map(interval => ({ ...interval, note: "Motionssim" }));
+    if (senior || adults) sessions.push(...(clockRanges(detail) ?? []).map(interval => ({
+      ...interval, restricted: true, note: senior ? "Seniorträning" : "Relaxsim för vuxna",
+    })));
+    week[day] = sessions.reduce((intervals, session) => intervals.flatMap(window => {
+      if (window.end <= session.start || window.start >= session.end) return [window];
+      return [
+        { ...window, end: Math.min(window.end, session.start) },
+        { ...session, start: Math.max(window.start, session.start), end: Math.min(window.end, session.end) },
+        { ...window, start: Math.max(window.start, session.end) },
+      ].filter(interval => interval.start < interval.end);
+    }), windows);
+  }
+  const closeTitle = heading($, "^Stängningsdagar$");
+  const closureLists = closeTitle.next("ul").children("li");
+  const dates = holidayDates(2000);
+  const closeDays = [...new Set(lines($, closureLists).map(name => name.toLowerCase()))]
+    .filter(name => Object.hasOwn(dates, name));
+  return {
+    hours: [makeGroup({ label: "Bassängbad", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source)],
+    holidays: closeDays.map(name => ({ name, kind: "closed" })),
+  };
+}
+
 function parseLidkopingsBadhus($, _venue, source, today) {
   const special = $("p").filter((_, node) => /^Avvikande öppettider:?$/iu.test(normal($(node).text()))).first();
   const ordinary = lines($, special.prev("p"));
@@ -7036,6 +7071,7 @@ const parsers = {
   datedMarkarydOutdoor: parseMarkarydOutdoor,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
+  tumlaren: parseTumlaren,
   lidkopingsBadhus: parseLidkopingsBadhus,
   datedFramnasbadet: parseFramnasbadet,
   mariestadsBadhus: parseMariestadsBadhus,

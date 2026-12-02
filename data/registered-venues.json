@@ -6949,6 +6949,84 @@
     ]
   },
   {
+    "id": "tumlaren",
+    "name": "Tumlaren",
+    "municipalityCode": "1427",
+    "operator": "Sotenäs kommun",
+    "format": "tumlaren",
+    "url": "https://www.sotenas.se/tumlaren",
+    "hoursUrl": "https://www.sotenas.se/tumlaren/ovrigt/oppettider",
+    "factsUrl": "https://www.sotenas.se/tumlaren/ovrigt/kontakt",
+    "address": "Dinglevägen 59",
+    "district": "Väjern",
+    "location": [
+      58.3794592,
+      11.2607824
+    ],
+    "contact": {
+      "phone": "0523-799 50",
+      "email": "info@tumlaren.sotenas.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "temperature": [
+          28,
+          28
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Rehabbassäng",
+        "temperature": [
+          34,
+          34
+        ],
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Skolsim kan pågå under vardagarna. Fråga i receptionen vilka delar av bassängen som är tillgängliga.",
+        "Fråga i receptionen om det finns plats i rehabbassängen innan du löser entré."
+      ],
+      "links": [
+        {
+          "title": "Priser",
+          "url": "https://www.sotenas.se/tumlaren/priser"
+        },
+        {
+          "title": "Rehabbassäng",
+          "url": "https://www.sotenas.se/tumlaren/bassangbad/rehabbassang"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/sotenas/produkter/tumlaren/",
+        "publisher": "Turistrådet Västsverige",
+        "images": [
+          {
+            "url": "https://www.vastsverige.com/globalassets/migratedresources/sotenas/rutschkana.jpeg",
+            "preview": "https://www.vastsverige.com/globalassets/migratedresources/sotenas/rutschkana.jpeg?w=720&h=525&m=Crop&f=webp&q=75",
+            "caption": "Rutschbanan i Tumlarens simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "skultunabadet",
     "name": "Skultunabadet",
     "municipalityCode": "1980",
