@@ -6214,6 +6214,24 @@ function parseWeekSpans($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseForsnasbadet($, _venue, source) {
+  const rows = lines($, heading($, "^Simhallens öppettider$").next("p"));
+  const week = emptyWeek();
+  for (const row of rows) {
+    const weekday = row.match(weekdayStart)?.[0].toLowerCase();
+    if (!weekday) continue;
+    const day = weekdays.indexOf(weekday);
+    week[day] = row.split(/\s*\/\s*/u).flatMap(part => {
+      const windows = clockRanges(part) ?? [];
+      const note = /pensionärssim/iu.test(part) ? "Pensionärssim"
+        : /motionssim|träningssim/iu.test(part) ? "Motionssim från 15 år" : undefined;
+      return windows.map(window => note ? { ...window, restricted: true, note } : window);
+    });
+  }
+  if (week.some(value => value === null)) throw new Error("Incomplete Forsnäsbadet swimming schedule");
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
+}
+
 function parseClub($, _venue, source) {
   const scope = $("main").length ? $("main") : $("body");
   const week = emptyWeek();
@@ -11125,6 +11143,7 @@ function parseRonnebyTable($, venue, source) {
 const parsers = {
   arjangWeek: parseArjang,
   grumsWeek: parseGrums,
+  forsnasbadetWeek: parseForsnasbadet,
   datedHoljebadet: parseHoljebadet,
   datedVictoriabadet: parseVictoriabadet,
   datedHalleviksbadet: parseHalleviksbadet,

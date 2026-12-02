@@ -10078,6 +10078,33 @@
     }]
   },
   {
+    "id": "forsnasbadet",
+    "name": "Forsnäsbadet",
+    "municipalityCode": "1762",
+    "operator": "Munkfors kommun",
+    "format": "forsnasbadetWeek",
+    "url": "https://www.munkfors.se/uppleva-och-gora/forsnasbadet/",
+    "address": "Uddeholmsvägen 1",
+    "district": "Munkfors",
+    "location": [59.83647, 13.53346],
+    "contact": { "phone": "0563-54 12 60", "facebook": "https://www.facebook.com/forsnasbadet" },
+    "pools": [{ "name": "Inomhusbassäng", "kind": "lap", "length": 16 }],
+    "amenities": ["sauna", "classes"],
+    "photoSources": [{
+      "url": "https://www.visitvarmland.com/munkfors/en/activities/bathe/forsnasbadet/",
+      "publisher": "Visit Värmland",
+      "images": [{
+        "url": "https://img.turid.visitvarmland.com/legacy/Munkfors/simbass%C3%A4ng_red%20Turid.jpeg?q=80&fit=crop&w=1200&h=627&v=1",
+        "preview": "https://img.turid.visitvarmland.com/legacy/Munkfors/simbass%C3%A4ng_red%20Turid.jpeg?q=80&fit=crop&w=600&h=314&v=1",
+        "caption": "Inomhusbassängen i Forsnäsbadet"
+      }]
+    }],
+    "visit": {
+      "notes": ["Lovtider och sommarstängning meddelas av kommunen och på Forsnäsbadets Facebook-sida."],
+      "links": [{ "title": "Badets uppdateringar", "url": "https://www.facebook.com/forsnasbadet" }]
+    }
+  },
+  {
     "id": "torsbybadet",
     "name": "TorsbyBadet",
     "municipalityCode": "1737",

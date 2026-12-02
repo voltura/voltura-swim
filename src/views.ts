@@ -52,6 +52,7 @@ const operatorLogos = new Map([
     ["Knivsta kommun", "knivsta-kommun.webp", 1422, 671],
     ["Ekerö kommun", "ekero-kommun.png", 261, 50],
     ["Björkbacken", "bjorkbacken.png", 1548, 424],
+    ["Munkfors kommun", "munkfors-kommun.svg", 190, 67],
     ["Arvika kommun", "arvika-kommun.svg", 174, 78],
     ["Årjängs kommun", "arjangs-kommun.svg", 99, 108],
     ["Gullringens simhallsförening", "gullringens-simhall.png", 360, 134],
