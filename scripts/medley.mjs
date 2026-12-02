@@ -44,8 +44,8 @@ const outdoorSections = {
   },
   logarangsbadet: {
     pools: [
-      { name: "Stora bassängen", kind: "leisure", length: 40, temperature: 26 },
-      { name: "Mindre bassäng och splashområde", kind: "leisure", temperature: 26 },
+      { name: "Stora bassängen", kind: "leisure", length: 40, temperature: [26, 26] },
+      { name: "Mindre bassäng och splashområde", kind: "leisure", temperature: [26, 26] },
     ],
   },
   tinnerbacksbadet: {

@@ -9,7 +9,7 @@ import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./h
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
 import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
-import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
+import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
@@ -1244,6 +1244,7 @@ async function loadCatalogue(showBusy = true) {
     if (data.version !== 1 || !Array.isArray(data.facilities) || !Number.isFinite(Date.parse(data.generatedAt))) {
       throw new Error("Catalogue format changed");
     }
+    normalizeCatalogueTemperatures(data);
     const first = !catalogue;
     const changed = catalogue?.generatedAt !== data.generatedAt;
     catalogue = data;

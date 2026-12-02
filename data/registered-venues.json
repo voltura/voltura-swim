@@ -4575,7 +4575,7 @@
         "name": "Undervisningsbassäng",
         "length": 12,
         "kind": "teaching",
-        "temperature": 34
+        "temperature": [34, 34]
       }
     ],
     "amenities": [
@@ -4815,7 +4815,7 @@
       },
       {
         "name": "Varmvattenbassäng",
-        "temperature": 35,
+        "temperature": [35, 35],
         "kind": "teaching"
       },
       {
@@ -27261,7 +27261,7 @@
       {
         "name": "Varmvattenbassäng",
         "length": 10,
-        "temperature": 34.5,
+        "temperature": [34.5, 34.5],
         "kind": "teaching"
       }
     ],

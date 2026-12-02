@@ -104,6 +104,20 @@ export type Catalog = {
   coverage?: Coverage[];
 };
 
+export function normalizeCatalogueTemperatures(catalogue: Catalog) {
+  for (const facility of catalogue.facilities) {
+    for (const section of facility.sections) {
+      for (const pool of section.pools) {
+        // Previously cached catalogues can contain a number for an exact temperature.
+        const temperature: unknown = pool.temperature;
+        if (typeof temperature === "number" && Number.isFinite(temperature)) {
+          pool.temperature = [temperature, temperature];
+        }
+      }
+    }
+  }
+}
+
 export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
   if (key === "babysim") return { available: facility.babysim ? true : null };
   if (key === "classes" && facility.classes?.sessions.length) return { available: true };

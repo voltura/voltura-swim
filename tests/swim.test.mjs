@@ -24,7 +24,7 @@ const { englishForSource } = await import("../src/source-english.ts");
 const { formatDistance, formatLengths, installGuidance, languageFlags } = await import("../src/preferences.ts");
 const { reviewedSource } = await import("../src/source-reviewed.ts");
 const { readLocationFix, refineLocation } = await import("../src/location.ts");
-const { facilityAmenity } = await import("../src/model.ts");
+const { facilityAmenity, normalizeCatalogueTemperatures } = await import("../src/model.ts");
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
@@ -47,6 +47,22 @@ function openTestVenue(date) {
     }],
   };
 }
+
+test("pool temperatures support cached catalogues and the warm-water filter", () => {
+  const now = new Date("2026-12-02T12:00Z");
+  const venue = openTestVenue(now);
+  const [lap, teaching] = venue.sections[0].pools;
+  lap.temperature = [26, 28];
+  teaching.temperature = 34.5;
+  normalizeCatalogueTemperatures({ facilities: [venue] });
+  assert.deepEqual(teaching.temperature, [34.5, 34.5]);
+  assert.deepEqual(lap.temperature, [26, 28]);
+  assert.equal(findFacilities([venue], { ...initialFilters(), temperature: 32 }, "name", undefined, now, true).length, 1);
+  assert.equal(findFacilities([venue], { ...initialFilters(), temperature: 35 }, "name", undefined, now, true).length, 0);
+  for (const { id, sections } of fixture.facilities) for (const { pools } of sections) for (const { temperature } of pools) {
+    assert.ok(temperature === undefined || Array.isArray(temperature) && temperature.length === 2 && temperature.every(Number.isFinite), id);
+  }
+});
 
 test("location refinement keeps the newest more accurate fix and stops at ten metres", () => {
   const now = Date.now();
