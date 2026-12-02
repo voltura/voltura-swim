@@ -1493,5 +1493,16 @@
       "https://gullringenssimhall.eu/priser",
       "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby"
     ]
+  },
+  {
+    "municipalityCode": "0821",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://hogsby.se/uppleva-och-goera/kultur-och-fritid/fritid-och-friluftsliv/bada/",
+      "https://www.hogsby.se/content/download/28255/265574",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-hogsby-kommun.html",
+      "https://www.hogsby.se/content/download/10021/65805#page=9"
+    ],
+    "reviewedAt": "2026-12-02"
   }
 ]
