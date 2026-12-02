@@ -10433,6 +10433,172 @@
     ]
   },
   {
+    "id": "krokoms-badhus",
+    "name": "Krokoms badhus",
+    "operator": "Krokoms kommun",
+    "municipalityCode": "2309",
+    "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+    "directory": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+    "contact": {
+      "phone": "+4664016100",
+      "email": "marcus.hall@krokom.se"
+    },
+    "district": "Krokom",
+    "address": "Skolvägen 12",
+    "location": [
+      63.319472,
+      14.462481
+    ],
+    "format": "datedKrokomCalendar",
+    "calendarKey": "krokoms-badhus",
+    "factsUrl": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/krokom.html",
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 16.67
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Allmänbad till 19.30. Därefter motionssim när badet är öppet."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+        "images": [
+          {
+            "url": "/images/18.76e697c618e55cadc6740f64/1712219461175/10792893-simbassang.jpg",
+            "caption": "Genrebild från Krokoms kommuns badhusinformation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ange-badhus",
+    "name": "Änge badhus",
+    "operator": "Krokoms kommun",
+    "municipalityCode": "2309",
+    "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+    "directory": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+    "contact": {
+      "phone": "+4664016100",
+      "email": "marcus.hall@krokom.se"
+    },
+    "district": "Änge",
+    "address": "Skolvägen 5",
+    "location": [
+      63.4578,
+      14.0692
+    ],
+    "format": "datedKrokomCalendar",
+    "calendarKey": "nge",
+    "factsUrl": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/ange.html",
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 16.67
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Allmänbad till 19.30. Därefter motionssim när badet är öppet."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+        "images": [
+          {
+            "url": "/images/18.76e697c618e55cadc6740f64/1712219461175/10792893-simbassang.jpg",
+            "caption": "Genrebild från Krokoms kommuns badhusinformation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "follinge-badhus",
+    "name": "Föllinge badhus",
+    "operator": "Krokoms kommun",
+    "municipalityCode": "2309",
+    "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+    "directory": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+    "contact": {
+      "phone": "+4664016100",
+      "email": "marcus.hall@krokom.se"
+    },
+    "district": "Föllinge",
+    "address": "Långgatan 16B",
+    "location": [
+      63.67179,
+      14.618738
+    ],
+    "format": "factsOnly",
+    "requiredText": "Föllinge",
+    "closedPattern": "Föllinge badhus är stängt på grund av renovering",
+    "closureText": "Stängt för renovering efter vattenskada",
+    "factsUrl": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/follinge.html",
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 16.67
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+        "images": [
+          {
+            "url": "/images/18.76e697c618e55cadc6740f64/1712219461175/10792893-simbassang.jpg",
+            "caption": "Genrebild från Krokoms kommuns badhusinformation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alsens-badhus",
+    "name": "Alsens badhus",
+    "operator": "Krokoms kommun",
+    "municipalityCode": "2309",
+    "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+    "directory": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+    "contact": {
+      "phone": "+4664016100",
+      "email": "marcus.hall@krokom.se"
+    },
+    "district": "Alsen",
+    "address": "Hov 1373",
+    "location": [
+      63.383559,
+      13.961893
+    ],
+    "format": "factsOnly",
+    "requiredText": "Privata bokningar för badhusen i Alsen",
+    "reservationOnly": true,
+    "visit": {
+      "notes": [
+        "Badhuset kan hyras privat genom kommunens fritidsavdelning."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+        "images": [
+          {
+            "url": "/images/18.76e697c618e55cadc6740f64/1712219461175/10792893-simbassang.jpg",
+            "caption": "Genrebild från Krokoms kommuns badhusinformation"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kokpunkten",
     "name": "Kokpunkten",
     "municipalityCode": "1980",

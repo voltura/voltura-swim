@@ -1180,6 +1180,16 @@
     ]
   },
   {
+    "municipalityCode": "2309",
+    "status": "in review",
+    "sources": [
+      "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+      "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/krokom.html",
+      "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/ange.html",
+      "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/follinge.html"
+    ]
+  },
+  {
     "municipalityCode": "2380",
     "status": "in review",
     "sources": [

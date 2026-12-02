@@ -3935,6 +3935,35 @@ function parseHaparandaHours($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)], holidays };
 }
 
+function parseKrokomCalendar($, venue, source, today) {
+  const panel = $(".lp-hours--view-month").filter((_, node) =>
+    $(node).hasClass("lp-schema__" + venue.calendarKey)).first();
+  const firstDate = panel.find(".lp-hours__list-item__date").first().text();
+  const month = Number(firstDate.split("/")[1]);
+  const next = panel.find("a[href*='date=']").last().attr("href");
+  const nextDate = next && new URL(next, source.url).searchParams.get("date");
+  const [nextMonth, nextYear] = (nextDate ?? "").split("-").map(Number);
+  const year = nextMonth === 1 ? nextYear - 1 : nextYear;
+  if (!month || !year || nextMonth !== month % 12 + 1 ||
+      today.slice(0, 7) !== year + "-" + String(month).padStart(2, "0")) {
+    throw new Error("Missing current Krokom public swimming calendar");
+  }
+  const group = makeGroup({ label: "Allmänbad och motionssim", kind: "swim" }, emptyWeek(), source);
+  const exceptions = [];
+  for (const element of panel.find(".lp-hours__list-item")) {
+    const row = $(element);
+    const date = dateOf(row.find(".lp-hours__list-item__date").text(), today, year);
+    const intervals = clockRanges(normal(row.find(".lp-hours__openhours").text()));
+    if (!date || intervals === null) throw new Error("Incomplete Krokom calendar entry");
+    addOverride(exceptions, group, date, intervals);
+  }
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  if (new Set(exceptions.map(item => item.from)).size !== daysInMonth) {
+    throw new Error("Incomplete Krokom public swimming calendar");
+  }
+  return { hours: [group], exceptions };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -12443,6 +12472,7 @@ const parsers = {
   edsbynSwim: parseEdsbynSwim,
   datedBergsjoSwim: parseBergsjoSwim,
   datedHasselaSwim: parseHasselaSwim,
+  datedKrokomCalendar: parseKrokomCalendar,
   soderhamnAquarena: parseSoderhamnAquarena,
   farilaSwim: parseFarilaSwim,
   arjangWeek: parseArjang,

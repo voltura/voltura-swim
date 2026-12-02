@@ -47,6 +47,7 @@ const operatorLogos = new Map([
   ["Medley", { src: medleyLogo, kind: "medley", width: 215, height: 25 }],
   ...([
     ["Kumla-Tärna Bygdeutveckling", "tarnabadet.jpg", 105, 136],
+    ["Krokoms kommun", "krokoms-kommun.png", 440, 180],
     ["Nynäshamns kommun", "nynashamns-kommun.svg", 195, 59],
     ["Actic", "actic.svg", 90, 23],
     ["Knivsta kommun", "knivsta-kommun.webp", 1422, 671],
