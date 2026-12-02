@@ -5428,6 +5428,133 @@
     ]
   },
   {
+    "id": "ugglebadet",
+    "name": "Ugglebadet",
+    "operator": "Perstorps kommun",
+    "municipalityCode": "1275",
+    "url": "https://www.ugglebadet.se/bad/",
+    "hoursUrl": "https://www.ugglebadet.se/oppettider/",
+    "directory": "https://www.perstorp.se/upplevagora/idrottsfritidsanlaggningar.4.61780eb015c1403d634ca6.html",
+    "address": "Badvägen 1",
+    "district": "Perstorp",
+    "location": [
+      56.1427637,
+      13.4012717
+    ],
+    "format": "ugglebadetIndoor",
+    "contact": {
+      "phone": "0435-392 03"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Relaxpoolen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Entrépriser",
+          "url": "https://www.ugglebadet.se/priser/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ugglebadet.se/bad/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2020/07/i3-scaled.jpg",
+            "caption": "Inomhusbadet på Ugglebadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ugglebadet-utomhus",
+    "facilityId": "ugglebadet",
+    "name": "Ugglebadet utomhus",
+    "operator": "Perstorps kommun",
+    "municipalityCode": "1275",
+    "url": "https://www.ugglebadet.se/utomhusbad/",
+    "hoursUrl": "https://www.ugglebadet.se/bad/",
+    "directory": "https://www.perstorp.se/upplevagora/idrottsfritidsanlaggningar.4.61780eb015c1403d634ca6.html",
+    "address": "Badvägen 1",
+    "district": "Perstorp",
+    "location": [
+      56.1427637,
+      13.4012717
+    ],
+    "format": "factsOnly",
+    "requiredText": "Under sommaren öppnar vi utomhusbadet",
+    "environment": "outdoor",
+    "contact": {
+      "phone": "0435-392 03"
+    },
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Hoppbassängen",
+        "kind": "diving"
+      },
+      {
+        "name": "Undervisnings- och lekbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utomhusbadet är säsongsöppet under sommaren."
+      ],
+      "links": [
+        {
+          "title": "Kontrollera aktuella öppettider",
+          "url": "https://www.ugglebadet.se/oppettider/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ugglebadet.se/bad/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2020/07/u5.jpg",
+            "caption": "Utomhusbadet på Ugglebadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "pajala-badhus",
     "name": "Pajala badhus",
     "municipalityCode": "2521",

@@ -7457,6 +7457,99 @@ function brahogsbadetSchoolBreaks(html, group, today, opening) {
   return exceptions;
 }
 
+function parseUgglebadetIndoor($, _venue, source, today) {
+  const section = $("#main-content h5").filter((_, node) => /^Höst och Vårsäsong$/iu.test(normal($(node).text())))
+    .first().closest(".et_pb_toggle");
+  const text = lines($, section.find("p")).join(" ");
+  const swimLead = Number(text.match(/Bassängerna stänger (\d+) minuter/iu)?.[1]);
+  const entryLead = Number(text.match(/receptionen stänger (\d+) min/iu)?.[1]);
+  if (!Number.isFinite(swimLead) || !Number.isFinite(entryLead)) throw new Error("Unrecognized Ugglebadet closing rules");
+
+  const hours = [
+    { label: "Allmänbad", kind: "swim", poolKind: "leisure" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { label: "Insläpp", kind: "entry" },
+  ];
+  const morning = text.match(/Måndag\s*[-–]\s*Torsdag\s+(.+?)\s+Tisdagar\s+(.+?)\s+Fredag\s+(.+?)\s+utom.+?Lördagar\s+(.+?)\s+Söndagar\s+(.+?)\s+Onsdagar/iu);
+  if (!morning) throw new Error("Unrecognized Ugglebadet lap swim schedule");
+  const [, weekdaysEarly, tuesdayLate, friday, saturday, sunday] = morning;
+  const lapWeek = [weekdaysEarly, weekdaysEarly + " " + tuesdayLate, weekdaysEarly, weekdaysEarly, friday, saturday, sunday]
+    .map(value => clockRanges(value));
+  const ordinary = emptyWeek();
+  const adultHour = text.match(/Onsdagar efter kl\.?\s*(\d{1,2})[.:](\d{2}) endast vuxna/iu);
+  const adultStart = adultHour ? minutes(adultHour[1], adultHour[2]) : 1440;
+  const prepare = (general, lap, restrictedAfter) => {
+    const pool = general.flatMap(({ start, end }) => [
+      { start, end: Math.min(end - swimLead, restrictedAfter) },
+      { start: Math.max(start, restrictedAfter), end: end - swimLead, restricted: true, note: "Endast vuxna" },
+    ].filter(slot => slot.start < slot.end));
+    const gate = combineSwimWindows([...lap, ...general.map(({ start, end }) => ({
+      start, end: end - (end >= 1080 ? Math.max(swimLead, entryLead) : swimLead),
+    })).filter(slot => slot.start < slot.end)]);
+    return [pool, lap, gate];
+  };
+  for (const [label, range] of tableRows($, section.find("table").first())) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    const general = clockRanges(range ?? "");
+    if (general === null || lapWeek[day] === null) throw new Error("Invalid Ugglebadet hours for " + label);
+    ordinary[day] = prepare(general, lapWeek[day], day === 2 ? adultStart : 1440);
+  }
+  if (ordinary.some(day => day === null)) throw new Error("Incomplete Ugglebadet weekly hours");
+  const groups = hours.map((spec, index) => makeGroup(spec, ordinary.map(day => day[index]), source));
+  const pageLines = lines($, $("#main-content p"));
+  const holidayLine = pageLines.findIndex(row => /^Följande dagar är hela anläggningen stängd/iu.test(row));
+  const holidayText = holidayLine >= 0 ? pageLines[holidayLine + 1] ?? "" : "";
+  const holidayNames = holidayText.toLowerCase().replace(/\.$/u, "").split(/,\s*/u);
+  const holidays = Object.keys(holidayDates(Number(today.slice(0, 4))))
+    .filter(name => holidayNames.some(value => value === name ||
+      name === "kristi himmelsfärd" && value === "kristihimmelfärdsdag" ||
+      name === "trettondagen" && value === "trettondedagen"))
+    .map(name => ({ name, kind: "closed" }));
+  const exceptions = [];
+  const shortFriday = text.match(/utom (?:vecka )?([\d,\s ochvecka]+)\s+klockan\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+  if (shortFriday) {
+    for (const week of shortFriday[1].match(/\d+/gu) ?? []) {
+      const date = addDays(isoWeekStart(Number(today.slice(0, 4)), Number(week)), 4);
+      if (date < today) continue;
+      addOverride(exceptions, groups[1], date, clockRanges(shortFriday[2]));
+    }
+  }
+
+  const modified = $("meta[property='article:modified_time']").attr("content")?.slice(0, 10);
+  const christmas = $("#main-content p").filter((_, node) => /^ÖPPETTIDER JUL OCH NYÅR$/iu.test(normal($(node).text()))).first();
+  if (modified && christmas.length) {
+    const year = Number(modified.slice(0, 4));
+    const dated = lines($, christmas.parent().find("p"));
+    const resolve = label => dateOf(label, modified, year + (label.endsWith("/1") && modified.slice(5, 7) !== "01" ? 1 : 0));
+    const lapHeading = dated.indexOf("Motionssim");
+    const holidayLap = dated[lapHeading + 1]?.match(/^Månd-Fred\s+(.+?)\s+\(.*?(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})/iu);
+    const lapFrom = holidayLap && resolve(holidayLap[2]);
+    const lapTo = holidayLap && resolve(holidayLap[3]);
+    const extraLap = holidayLap ? clockRanges(holidayLap[1]) : null;
+    const extraTuesday = clockRanges(dated[lapHeading + 2]?.match(/^Tisdag även\s+(.+)/iu)?.[1] ?? "");
+    for (const row of dated.slice(1, lapHeading < 0 ? undefined : lapHeading)) {
+      const match = row.match(/^(\d{1,2}\/\d{1,2})(?:\s*[-–]\s*(\d{1,2}\/\d{1,2}))?\s+(.+)/u);
+      if (!match) continue;
+      const from = resolve(match[1]);
+      const to = match[2] ? resolve(match[2]) : from;
+      if (!from || !to || to < today || to > addDays(from, 10)) continue;
+      const general = clockRanges(match[3])?.slice(0, 1);
+      if (!general) continue;
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        const day = (new Date(date).getUTCDay() + 6) % 7;
+        const extended = lapFrom && lapTo && extraLap && date >= lapFrom && date <= lapTo && day < 5;
+        const lap = !general.length || /inget motionssim/iu.test(row) ? []
+          : extended ? combineSwimWindows([...extraLap, ...(day === 1 ? extraTuesday ?? [] : [])]) : lapWeek[day];
+        const restricted = row.match(/Ljuskväll\s+(\d{1,2})(?:[.:](\d{2}))?/iu);
+        const adjusted = prepare(general, lap, restricted ? minutes(restricted[1], restricted[2]) : 1440);
+        adjusted.forEach((intervals, index) => addOverride(exceptions, groups[index], date, intervals));
+      }
+    }
+  }
+  return { hours: groups, exceptions, holidays };
+}
+
 function parseBrahogsbadetIndoor($, venue, source, today, school) {
   const season = normal(heading($, "^Tider för inomhussäsongen").text())
     .match(/(\d{1,2}\s+[\p{L}]+\s+20\d{2})\s*[-–]\s*(\d{1,2}\s+[\p{L}]+\s+20\d{2})/u);
@@ -8358,6 +8451,7 @@ const parsers = {
   halmstadOutdoors: parseHalmstadOutdoors,
   datedSummerSentence: parseSummerSentence,
   datedFirstCampSummer: parseFirstCampSummer,
+  ugglebadetIndoor: parseUgglebadetIndoor,
   datedFirstCampPoolCard: parseFirstCampPoolCard,
   datedEdeforsCalendar: parseEdeforsCalendar,
   nordpoolen: parseNordpoolen,
