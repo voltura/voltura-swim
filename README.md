@@ -38,7 +38,7 @@ The [coverage plan](docs/sweden-rollout.md) records the source strategy and the 
 
 The catalogue imports official hours, notices and schedules. Each facility page links to its sources and shows the latest successful checks. Opening status becomes unconfirmed three hours after the last successful check of a required source. **Open now** excludes unconfirmed results. [Swimming halls from Stockholms stad](https://motionera.stockholm/trana-gymma-simma/simhallarna/) · [Outdoor pools from Stockholms stad](https://motionera.stockholm/hitta-utomhusbassang/) · [Medley facilities](https://www.medley.se/vara-anlaggningar/)
 
-The **Refresh and deploy** workflow is scheduled twice an hour and runs on pushes to `main`. It builds the static site for GitHub Pages and leaves the previous deployment live if a build fails. You can also run it manually. [Workflow configuration](.github/workflows/pages.yml)
+The **Refresh and deploy** workflow is scheduled at 8 and 38 minutes past each hour and runs on pushes to `main`. It builds the static site for GitHub Pages and leaves the previous deployment live if a build fails. You can also run it manually. [Workflow configuration](.github/workflows/refresh-and-deploy.yml)
 
 The [missing-pool endpoint](hosting/swim-report.php) runs at `https://voltura.se/swim-report.php` on one.com. The app posts directly from `https://swim.voltura.se`, and the PHP endpoint sends reports to `swim@voltura.se` using the host’s mail function. The endpoint is deployed separately from the GitHub Pages build.
 
