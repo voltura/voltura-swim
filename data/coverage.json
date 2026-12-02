@@ -345,6 +345,17 @@
     ]
   },
   {
+    "municipalityCode": "0683",
+    "status": "in review",
+    "sources": [
+      "https://www.varnamo.se/varnamose/upplevaochgora/sportochlek/simhallarochutomhusbassanger.4.744eaf8a170b013f89d102f.html",
+      "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/oppettider.html",
+      "https://varnamobadet.se/oppettider/",
+      "https://forshedabadet.se/badet/",
+      "https://kommun.varnamo.se/bygga-bo-miljo-och-trafik/aktuella-projekt/byggprojekt/2026-05-07-upprustning-av-forshedabadet.html"
+    ]
+  },
+  {
     "municipalityCode": "0780",
     "status": "in review",
     "sources": [

@@ -5249,6 +5249,98 @@
     ]
   },
   {
+    "id": "varnamo-simhall",
+    "name": "Värnamo simhall",
+    "operator": "Värnamo kommun",
+    "municipalityCode": "0683",
+    "format": "varnamoIndoor",
+    "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall.html",
+    "hoursUrl": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/oppettider.html",
+    "factsUrl": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/simhall.html",
+    "exceptionsUrl": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/driftmeddelanden.html",
+    "address": "Östra Kyrkogårdsgatan 3",
+    "district": "Värnamo",
+    "location": [57.18104, 14.04677],
+    "groups": [
+      { "heading": "Stora bassängen", "label": "Stora bassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "Mellanbassängen", "label": "Mellanbassängen", "kind": "swim", "poolKind": "teaching" },
+      { "heading": "Plaskbassängen", "label": "Plaskbassängen", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "temperature": [28, 28], "kind": "lap" },
+      { "name": "Mellanbassängen", "temperature": [34, 34], "kind": "teaching" },
+      { "name": "Safarifloden", "temperature": [34, 34], "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/simhall.html",
+        "publisher": "Värnamo kommun",
+        "images": [
+          { "url": "/images/18.37da712619be1530ea911c3/1771074529823/Simhall_toppbild.jpg", "caption": "Värnamo simhall" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "varnamobadet",
+    "name": "Värnamobadet",
+    "operator": "Värnamo Simsällskap",
+    "municipalityCode": "0683",
+    "environment": "outdoor",
+    "format": "datedVarnamobadet",
+    "url": "https://varnamobadet.se/",
+    "hoursUrl": "https://varnamobadet.se/oppettider/",
+    "hoursWordPress": "https://varnamobadet.se/wp-json/wp/v2/pages/107",
+    "factsUrl": "https://varnamobadet.se/kontakt/",
+    "directory": "https://www.varnamo.se/varnamose/upplevaochgora/utomhusaktiviteter/bada/utomhusbassanger.4.2dcc089e1870e9ed64a49d0.html",
+    "address": "Doktorsgatan",
+    "district": "Värnamo",
+    "location": [57.173483, 14.02615],
+    "pools": [{ "name": "Utomhusbassäng", "length": 25, "kind": "lap" }],
+    "amenities": ["sauna", "classes"],
+    "photoSources": [
+      {
+        "url": "https://www.varnamo.se/varnamose/upplevaochgora/utomhusaktiviteter/bada/utomhusbassanger.4.2dcc089e1870e9ed64a49d0.html",
+        "publisher": "Värnamo kommun",
+        "images": [
+          { "url": "/images/18.547222ef171120e020c2e23/1585682460783/varnamobadet_1440.jpg", "caption": "Värnamobadet" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forshedabadet",
+    "name": "Forshedabadet",
+    "operator": "Stiftelsen Forshedabadet",
+    "municipalityCode": "0683",
+    "environment": "outdoor",
+    "format": "datedForsheda",
+    "url": "https://forshedabadet.se/",
+    "hoursUrl": "https://forshedabadet.se/badet/",
+    "factsUrl": "https://forshedabadet.se/kontakt/",
+    "directory": "https://www.varnamo.se/varnamose/upplevaochgora/utomhusaktiviteter/bada/utomhusbassanger.4.2dcc089e1870e9ed64a49d0.html",
+    "address": "Torskingevägen",
+    "district": "Forsheda",
+    "location": [57.158347, 13.825205],
+    "pools": [
+      { "name": "Tävlingsbassäng", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Hoppbassäng", "kind": "leisure" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["classes"],
+    "photoSources": [
+      {
+        "url": "https://www.varnamo.se/varnamose/upplevaochgora/utomhusaktiviteter/bada/utomhusbassanger.4.2dcc089e1870e9ed64a49d0.html",
+        "publisher": "Värnamo kommun",
+        "images": [
+          { "url": "/images/18.547222ef171120e020c2e29/1585683451269/forshedabadet.jpg", "caption": "Forshedabadet" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "storviksbadet",
     "name": "Storviksbadet",
     "municipalityCode": "2181",

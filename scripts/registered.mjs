@@ -4761,6 +4761,161 @@ function parsePublicPoolTables($, venue, source, today) {
   return { hours, holidays, exceptions };
 }
 
+function parseVarnamoIndoor($, venue, source, today) {
+  const tables = $("table").toArray();
+  const captions = tables.map(table => normal($(table).children("caption").text()).toLowerCase());
+  const hours = venue.groups.map(spec => {
+    const week = emptyWeek();
+    for (const [index, caption] of captions.entries()) {
+      if (!caption.includes(spec.heading.toLowerCase())) continue;
+      const label = caption.match(/,\s*(\p{L}+)\.?$/u)?.[1];
+      const day = weekdays.indexOf(label?.replace(/ar$/u, ""));
+      if (day < 0) continue;
+      week[day] = tableRows($, tables[index]).flatMap(([time, note = ""]) =>
+        (clockRanges(time) ?? []).map(window => ({
+          ...window, ...(note && { note }),
+          ...(/medlemstid|endast|från \d+ år/iu.test(note) && { restricted: true }),
+        })));
+    }
+    return makeGroup(spec, week, source);
+  });
+  const receptionWeek = emptyWeek();
+  for (const item of $("h3").filter((_, node) => /^Receptionen$/iu.test(normal($(node).text()))).toArray()) {
+    const outer = $(item).closest(".sv-decoration-content").parent();
+    const label = normal(outer.prev(".vmo-accordion").text()).match(/^Öppettider\s+(\p{L}+)$/iu)?.[1];
+    const day = weekdays.indexOf(label?.toLowerCase().replace(/ar$/u, ""));
+    if (day < 0) continue;
+    receptionWeek[day] = clockRanges(normal($(item).next("p").text()).replace(/\.$/u, ""));
+  }
+  const admission = makeGroup({ label: "Insläpp", kind: "entry" }, receptionWeek, source);
+  hours.push(admission);
+
+  const changes = tables.find((_, index) => captions[index] === "ändrade öppettider");
+  if (!changes) throw new Error("Missing Värnamo exception schedule");
+  const changedRows = tableRows($, changes);
+  const currentYear = Number(today.slice(0, 4));
+  const yearMarkers = [
+    [/kristi himmelsfärd/iu, "kristi himmelsfärd"],
+    [/midsommar-?afton/iu, "midsommarafton"],
+  ];
+  const years = [currentYear, currentYear + 1, currentYear - 1];
+  const year = years.find(candidate => yearMarkers.some(([pattern, holiday]) =>
+    changedRows.some(([label]) => pattern.test(label) && dateOf(label, today, candidate) === holidayDates(candidate)[holiday])))
+    ?? currentYear;
+  const exceptions = [];
+  const notices = [];
+  for (const [label, text] of changedRows) {
+    const dates = [...label.matchAll(/\d{1,2}\s+\p{L}+(?:\s+20\d{2})?/gu)].map(match => dateOf(match[0], today, year)).filter(Boolean);
+    const from = dates[0], to = dates.at(-1);
+    if (!from || !to || from > to) continue;
+    const closed = /\bsimhallen\b[^.]{0,80}\bstäng(?:d|da|t)\b/iu.test(text);
+    const restricted = /^Tjejtid i simhall/iu.test(text);
+    const early = /\bstänger kl\./iu.test(text);
+    const last = text.match(/receptionen (?:är öppen|stänger) kl\.\s*(\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?)/iu)?.[1];
+    const swim = text.match(/simhallen(?: och bastun)? (?:är öpp(?:na|en)|stänger) kl\.\s*(\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?)/iu)?.[1];
+    for (const group of hours) {
+      if (closed) {
+        exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: [] });
+      } else if (restricted) {
+        const windows = clockRanges(text.replace(/\.$/u, ""))?.map(window => ({ ...window, note: "Tjejtid", restricted: true }));
+        if (windows?.length) exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: windows });
+      } else {
+        const published = group === admission ? last : swim;
+        if (!published) continue;
+        const match = published.match(/^(\d{1,2})[.:](\d{2})/u);
+        const windows = clockRanges(published.replace(/\.$/u, ""));
+        if (early && match) exceptions.push({ from, to, label: group.label, kind: group.kind, cap: minutes(match[1], match[2]) });
+        else if (windows?.length) exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: windows });
+      }
+    }
+    notices.push({ from, to, text, url: source.url });
+  }
+  return { hours, exceptions, notices };
+}
+
+function varnamoNotices(venue, html, today) {
+  const $ = load(html);
+  if (!$("h1").toArray().some(node => normal($(node).text()) === "Driftmeddelanden")) {
+    throw new Error("Missing Värnamo swim disruption list");
+  }
+  const exceptions = [];
+  const notices = [];
+  for (const node of $("h2 a").toArray()) {
+    const text = normal($(node).text());
+    const link = $(node).attr("href");
+    const url = link ? new URL(link, venue.exceptionsUrl).href : venue.exceptionsUrl;
+    if (/^Simhallen är stängd/iu.test(text)) {
+      const date = dateOf(text, today);
+      if (!date || date < addDays(today, -7) || date > addDays(today, 60)) continue;
+      exceptions.push({ from: date, to: date, intervals: [] });
+      notices.push({ from: date, to: date, text, url });
+    } else if (/^Jetstreamen är (?:tillfälligt )?ur funktion/iu.test(text)) {
+      notices.push({ text, url, ongoing: true });
+    }
+  }
+  return { exceptions, notices };
+}
+
+function outdoorClockRanges(text) {
+  const normalized = text.replace(/\.$/u, "").replace(/\s+till\s+/iu, "–")
+    .replace(/(?<![\d.:])(\d{1,2})\s*([-–])\s*(\d{1,2})(?![\d.:])/gu, "$1.00$2$3.00");
+  return clockRanges(normalized);
+}
+
+function parseForshedaSeason($, _venue, source, today) {
+  const title = heading($, "^Öppettider 20\\d{2}$");
+  const year = Number(normal(title.text()).match(/20\d{2}/u)?.[0]);
+  const rows = lines($, title.closest(".elementor-widget").next(".elementor-widget-text-editor"));
+  const blocks = rows.flatMap(row => {
+    const period = row.match(/^(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})\s+vardagar(?:na)? kl\.?\s*(.+?)\s+helg(?:er)? kl\.?\s*(.+)$/iu);
+    if (!period) return [];
+    const [, first, last, weekdays, weekend] = period;
+    const week = Array.from({ length: 7 }, (_, day) => outdoorClockRanges(day < 5 ? weekdays : weekend));
+    return [{ from: dateOf(first, today, year), to: dateOf(last, today, year), week }];
+  });
+  const result = publishedSummer(blocks, year, today, source);
+  if (!result.exceptions) return result;
+  for (const row of rows) {
+    const change = row.match(/^(Midsommarafton|\d{1,2}\s+\p{L}+)\s+kl\.?\s*(.+)$/iu);
+    if (!change) continue;
+    const date = holidayDates(year)[change[1].toLowerCase()] ?? dateOf(change[1], today, year);
+    addOverride(result.exceptions, result.hours[0], date, outdoorClockRanges(change[2]));
+  }
+  return result;
+}
+
+function parseVarnamobadetSeason($, _venue, source, today) {
+  const year = Number($("main").attr("data-published-year"));
+  const dateRange = /(\d{1,2})(?::[a-z])?\s+(\p{L}+)\s*(?:till|[-–])\s*(\d{1,2}\s+\p{L}+)/iu;
+  const toSpan = text => {
+    const range = text.match(dateRange);
+    return range && { from: dateOf(range[1] + " " + range[2], today, year), to: dateOf(range[3], today, year) };
+  };
+  const blocks = $("main h3").toArray().flatMap(node => {
+    const content = $(node).closest(".wp-block-group");
+    const rows = lines($, content.find("p"));
+    const text = rows.find(row => /(?:kl\.|klockan).*?(?:\d{1,2}[.:]\d{2}|\d{1,2}-\d{1,2})/iu.test(row) && !row.startsWith("*"));
+    const bounds = toSpan(text ?? "") ?? toSpan(normal($(node).text()));
+    if (!bounds) return [];
+    const start = text?.search(/(?:kl\.|klockan)/iu) ?? -1;
+    const windows = start < 0 ? [] : outdoorClockRanges(text.slice(start).replace(/till(?=\s+\d)/iu, "–"));
+    const nonPublic = /Ingen bemanning/iu.test(rows.join(" "));
+    if (!windows?.length && !nonPublic) return [];
+    const week = Array.from({ length: 7 }, (_, day) => nonPublic ? []
+      : day < 5 && /vardagar/iu.test(text) ? [windows[0]]
+      : day >= 5 ? [windows.at(-1)] : []);
+    return [{ ...bounds, week }];
+  });
+  if (!year) throw new Error("Missing Värnamobadet season publication year");
+  const result = publishedSummer(blocks, year, today, source);
+  if (!result.exceptions) return result;
+  for (const row of lines($, $("main p"))) {
+    const change = row.match(/^\p{L}+\s+(\d{1,2}\s+\p{L}+)\s*[-–]\s*kl\.?\s*(.+)$/iu);
+    if (change) addOverride(result.exceptions, result.hours[0], dateOf(change[1], today, year), outdoorClockRanges(change[2]));
+  }
+  return result;
+}
+
 function parsePoolHoursSentence($, venue, source, today) {
   const paragraphs = lines($, $("main, article").first().find("p"));
   const closurePattern = new RegExp(venue.closedPattern, "iu");
@@ -4947,6 +5102,9 @@ const parsers = {
   datedTosselillaSeason: parseTosselillaSeason,
   oasenHours: parseOasenHours,
   datedKungalvUtebad: parseKungalvUtebad,
+  varnamoIndoor: parseVarnamoIndoor,
+  datedForsheda: parseForshedaSeason,
+  datedVarnamobadet: parseVarnamobadetSeason,
   kristianstadBadrike: parseKristianstadBadrike,
   datedKristianstadOutdoor: parseKristianstadOutdoor,
   vattenpalatsetHours: parseVattenpalatsetHours,
@@ -5027,6 +5185,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "varnamoIndoor") return varnamoNotices(venue, html, today);
   if (venue.format === "piteaIndoor") return piteaHolidayHours(venue, html, today, hours);
   if (venue.format === "lugnetCalendar") return lugnetEventHours(venue, html, today);
   if (venue.format === "bjursasWeek") return bjursasSchoolHolidayHours(venue, html, today, hours);
@@ -5116,7 +5275,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           : venue.format === "ystadArenaWeek" ? fetchYstadArenaHours(hours, venue, fetchOfficial, trySource) : venue.hoursWordPress
           ? fetchOfficial(venue.hoursWordPress, "json").then(page => {
             if (page.status !== "publish" || !page.content?.rendered) throw new Error("Missing published WordPress swimming page");
-            return "<main>" + page.content.rendered + "</main>";
+            const year = String(page.modified ?? "").match(/^20\d{2}/u)?.[0] ?? "";
+            return '<main data-published-year="' + year + '">' + page.content.rendered + "</main>";
           }) : venue.factsPdf
           ? fetchOfficial(hours, "bytes").then(async bytes => {
             const { text } = await extractText(bytes, { mergePages: true });
