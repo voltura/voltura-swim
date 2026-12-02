@@ -2404,5 +2404,15 @@
       "https://www.tangahed.se/aktiviteter/pool/",
       "https://www.vastsverige.com/vargarda/produkter/tangabadet/"
     ]
+  },
+  {
+    "municipalityCode": "1466",
+    "status": "in review",
+    "sources": [
+      "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana",
+      "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser",
+      "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser/simhallsfakta",
+      "https://www.vastsverige.com/herrljunga/produkter/herrljunga-sportcenter/"
+    ]
   }
 ]

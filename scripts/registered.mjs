@@ -162,6 +162,42 @@ function parseTangaSeason($, venue, source, today) {
   return { visit };
 }
 
+function parseHerrljungaSportcenter($, venue, source) {
+  const table = $("main table").filter((_, node) =>
+    /ordinarie öppettider.*simhall.*reception/iu.test($(node).find("tr").first().text())).first();
+  const entry = emptyWeek();
+  const swim = emptyWeek();
+  for (const [label, poolHours, receptionHours] of tableRows($, table).slice(1)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    swim[day] = clockRanges(poolHours);
+    entry[day] = clockRanges(receptionHours);
+  }
+  if (swim.some(day => day === null) || entry.some(day => day === null)) {
+    throw new Error("Missing Herrljunga swimming or admission schedule");
+  }
+  const lesson = lines($, $("main li")).find(line => /^simskolor pågår.*endast motionssim/iu.test(line));
+  const family = swim.map((day, index) => {
+    const weekday = weekdays[index];
+    const sentence = lesson?.split(/\.\s+/u).find(part => part.toLowerCase().includes(weekday));
+    const lessonSlot = sentence && (clockRanges(sentence) ?? [])[0];
+    if (!lessonSlot) return day;
+    return day.flatMap(interval => [
+      { start: interval.start, end: Math.min(interval.end, lessonSlot.start) },
+      { start: Math.max(interval.start, lessonSlot.end), end: interval.end },
+    ].filter(({ start, end }) => start < end));
+  });
+  const limitedLanes = lines($, $("main li")).find(line => /^på tisdagar.*abonnerade/iu.test(line));
+  return {
+    hours: [
+      makeGroup({ label: "Reception", kind: "entry" }, entry, source),
+      makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, swim, source),
+      makeGroup({ label: "Undervisningsbassäng", kind: "swim", poolKind: "teaching", poolLength: 12 }, family, source),
+    ],
+    visit: { ...venue.visit, notes: [limitedLanes, ...venue.visit.notes].filter(Boolean) },
+  };
+}
+
 function parseJokkmokkWeek($, _venue, source, today) {
   const rows = lines($, ($("main").length ? $("main") : $("body")).find("p"));
   const regular = rows.map(row => row.match(/öppet för allmänheten\s+([^.!]+?)\s+kl(?:ockan)?\.?\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu)).find(Boolean);
@@ -12768,6 +12804,7 @@ const parsers = {
   datedBergsjoSwim: parseBergsjoSwim,
   datedHasselaSwim: parseHasselaSwim,
   datedKrokomCalendar: parseKrokomCalendar,
+  herrljungaSportcenter: parseHerrljungaSportcenter,
   datedVargardaWeek: parseVargardaWeek,
   datedTangaSeason: parseTangaSeason,
   skepplandaWeek: parseSkepplandaWeek,

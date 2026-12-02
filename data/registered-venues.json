@@ -3635,6 +3635,71 @@
     ]
   },
   {
+    "id": "herrljunga-sportcenter",
+    "name": "Herrljunga Sportcenter",
+    "municipalityCode": "1466",
+    "operator": "Herrljunga kommun",
+    "format": "herrljungaSportcenter",
+    "url": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana",
+    "hoursUrl": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser",
+    "factsSelector": "main h1",
+    "address": "Östra Parkgatan",
+    "district": "Herrljunga",
+    "location": [
+      58.0760527,
+      13.0195109
+    ],
+    "contact": {
+      "phone": "0513-17431",
+      "email": "simhall@herrljunga.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "length": 12,
+        "kind": "teaching",
+        "temperature": 34
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes",
+      "gym"
+    ],
+    "visit": {
+      "notes": [
+        "Skolbad kan begränsa tillgången till lilla bassängen. Se simhallens öppettider för aktuella aktiviteter."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och priser",
+          "url": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser"
+        },
+        {
+          "title": "Simkurser och babysim",
+          "url": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simkurser-information"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana",
+        "images": [
+          {
+            "url": "/images/18.3feacd4a15bd810ead31e596/1496654249888/simhall.jpg",
+            "preview": "/images/18.3feacd4a15bd810ead31e596/1496654249888/x480p/simhall.jpg",
+            "caption": "Herrljunga Sportcenters simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "oasen-sim-och-ishall",
     "name": "Oasen sim- och ishall",
     "municipalityCode": "1482",
