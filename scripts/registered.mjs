@@ -1323,6 +1323,102 @@ function parseLedaSummer($, _venue, source, today) {
   return publishedSummer(blocks, year, today, source);
 }
 
+function parseSundsvallOutdoors($, venue, source, today) {
+  const place = $(venue.outdoorHeading).filter("h2").first();
+  const block = place.nextUntil("h2");
+  const title = block.filter("h3").filter((_, node) => /^Öppettider\b/iu.test(normal($(node).text()))).first();
+  const dates = title.text().match(/(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+) (20\d{2})/u);
+  if (!dates) throw new Error("Missing published Sundsvall outdoor season");
+  const [, first, last, published] = dates;
+  const year = Number(published);
+  const rows = lines($, title.nextUntil("h2,h3,h4", "ul,p"));
+  const week = parseWeek(rows.filter(row => /^\p{L}+\s*[-–]\s*\p{L}+ klockan/iu.test(row))
+    .map(row => row.replace(/\s+klockan\s+/iu, " ").replace(/\.$/u, "")));
+  const lapSwim = rows.find(row => /motionssimning i hela bassängen/iu.test(row));
+  if (lapSwim && /^måndaga?\s*[-–]\s*fredagar/iu.test(lapSwim)) {
+    const windows = clockRanges(lapSwim.replace(/\.$/u, ""));
+    if (windows?.length) for (let day = 0; day < 5; day++) {
+      if (week[day]) week[day] = combineSwimWindows([...week[day], ...windows]);
+    }
+  }
+  const result = publishedSummer([{ from: dateOf(first, today, year), to: dateOf(last, today, year), week }], year, today, source);
+  const holidays = holidayDates(year);
+  if (rows.some(row => /midsommarafton och midsommardagen.*stängt/iu.test(row))) {
+    for (const exception of result.exceptions ?? []) {
+      if ([holidays.midsommarafton, holidays.midsommardagen].includes(exception.from)) exception.intervals = [];
+    }
+  }
+  const admission = lines($, block.filter("ul")).find(line => /^Vuxen från \d+ år \d+ kronor/iu.test(line));
+  const visit = admission ? { notes: [admission + "."], links: [{ title: "Badentré", url: source.url }] } : undefined;
+  return { ...result, visit };
+}
+
+function himlabadetTime(text) {
+  return text.replace(/^(\d{1,2})\s*[-–]\s*(\d{1,2})$/u, "$1.00–$2.00");
+}
+
+function parseHimlabadet($, venue, source, today) {
+  const headersIn = $(".sk-collapse").children("h2,h3");
+  const accordion = pattern => {
+    const match = new RegExp(pattern, "iu");
+    return headersIn.filter((_, node) => match.test(normal($(node).text()))).first().parent();
+  };
+  const exceptions = [];
+  const year = Number(today.slice(0, 4));
+  const departures = tableRows($, accordion("^Avvikande öppettider$").find("table").first());
+  const headers = departures.shift() ?? [];
+  const hours = venue.groups.map(spec => {
+    const table = accordion(spec.heading).find("table").first();
+    const week = parseWeek(tableRows($, table).map(([day, ...times]) => [day, ...times.map(himlabadetTime)].join(" ")));
+    const group = makeGroup(spec, week, source);
+    const column = headers.indexOf(spec.calendarColumn);
+    if (column < 1) throw new Error("Missing Himlabadet holiday column");
+    for (const [label, ...cells] of departures) {
+      const value = normal(cells[column - 1] ?? "");
+      if (!value || /ordi\.?\s*öppet/iu.test(value)) continue;
+      const windows = clockRanges(himlabadetTime(value));
+      if (windows === null) throw new Error("Unrecognized Himlabadet holiday time: " + value);
+      const period = label.match(/(\d{1,2})\s*[-–]\s*(\d{1,2})\/(\d{1,2}) (20\d{2})/u);
+      if (period) {
+        const [, start, end, month, published] = period;
+        const range = [dateOf(start + "/" + month, today, Number(published)), dateOf(end + "/" + month, today, Number(published))];
+        if (!range[0] || !range[1]) throw new Error("Invalid Himlabadet closure");
+        exceptions.push({ from: range[0], to: range[1], label: group.label, kind: group.kind, intervals: windows });
+        continue;
+      }
+      const holiday = label.toLowerCase().replace(/^trettondagjul$/u, "trettondagen").replace(/^långfredag$/u, "långfredagen")
+        .replace(/^annandagpåsk$/u, "annandag påsk").replace(/^valborg.*$/u, "valborgsmässoafton")
+        .replace(/^1:a maj$/u, "första maj").replace(/^kristihimmelsfärd$/u, "kristi himmelsfärd");
+      const dated = dateOf(label, today);
+      if (dated && /^\d{1,2} \p{L}+ 20\d{2}$/u.test(label)) addOverride(exceptions, group, dated, windows);
+      else for (const candidate of [year, year + 1]) addOverride(exceptions, group, holidayDates(candidate)[holiday], windows);
+    }
+    return group;
+  });
+  const season = normal(accordion("^Utebadet\\b").children("h3").text());
+  const closure = venue.environment === "outdoor" && /stängt för säsongen/iu.test(season)
+    ? { text: "Stängt för säsongen", url: source.url } : undefined;
+  return { hours, exceptions, closure };
+}
+
+function himlabadetCalendar(venue, html, today, hours) {
+  const $ = load(html);
+  const widget = $(".opening-hours-wrapper").first();
+  const date = normal(widget.find(".current-date").text());
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(date) || date !== today) throw new Error("Himlabadet calendar is not for today");
+  const rows = new Map(widget.find(".location-information .title").toArray().map(node =>
+    [normal($(node).find("a span").first().text()).replace(/:$/u, ""), normal($(node).find(".opening").text())]));
+  const exceptions = [];
+  for (const spec of venue.groups) {
+    const label = spec.calendarLabel ?? spec.label;
+    const windows = clockRanges(himlabadetTime(rows.get(label) ?? ""));
+    if (windows === null) throw new Error("Missing calendar hours for " + label);
+    const group = hours.find(group => group.label === spec.label);
+    addOverride(exceptions, group, date, windows);
+  }
+  return { exceptions, notices: [] };
+}
+
 function parseSummerSentence($, _venue, source, today) {
   const rows = lines($, $("main li"));
   const season = rows.map(row => row.match(/öppet från (\d{1,2} \p{L}+) till (\d{1,2} \p{L}+) (20\d{2}), varje dag klockan (.+)/iu)).find(Boolean);
@@ -1547,6 +1643,8 @@ const parsers = {
   datedPublishedWeeks: parsePublishedWeeks,
   datedSeasonWeeks: parseSeasonWeeks,
   datedLedaSummer: parseLedaSummer,
+  datedSundsvallOutdoors: parseSundsvallOutdoors,
+  himlabadet: parseHimlabadet,
   datedSummerSentence: parseSummerSentence,
   datedFirstCampSummer: parseFirstCampSummer,
   datedOutdoorCalendar: parseOutdoorCalendar,
@@ -1623,6 +1721,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "himlabadet") return himlabadetCalendar(venue, html, today, hours);
   if (venue.format !== "weekSpans") {
     if (!/avvikande\s+öppettider/iu.test(html)) throw new Error("Unrecognized exception schedule");
     return listedExceptions(html, venue.exceptionsUrl, today, hours);

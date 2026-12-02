@@ -70,6 +70,187 @@
     }]
   },
   {
+    "id": "malandsbadet",
+    "name": "Malandsbadet",
+    "municipalityCode": "2281",
+    "operator": "Sundsvalls kommun",
+    "format": "datedSundsvallOutdoors",
+    "environment": "outdoor",
+    "outdoorHeading": "#h-Malandsbadet",
+    "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Malandsbadet",
+    "address": "Johannedalsvägen 57",
+    "district": "Sundsbruk",
+    "location": [62.449958, 17.373340],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap" },
+      { "name": "Barnpool och vattenlek", "kind": "leisure" }
+    ],
+    "photoSources": [{
+      "url": "https://sundsvall.se/kommun/nyheter/nyhetsarkiv/2025-06-17-nu-inviger-vi-nya-malandsbadet---en-sommardestination-for-hela-familjen",
+      "images": [{
+        "url": "https://sundsvall.se/images/18.235b114b198e57425bc51a3b/1750148404569/(2)%209R4A7141.jpg",
+        "preview": "https://sundsvall.se/images/200.609507db1993e2d56a6a658a/1758057473337/(2)%209R4A7141.jpg",
+        "caption": "Malandsbadets utomhusbassänger"
+      }]
+    }]
+  },
+  {
+    "id": "nackstabadet",
+    "name": "Nackstabadet",
+    "municipalityCode": "2281",
+    "operator": "Föreningen Nackstabadet",
+    "format": "datedSundsvallOutdoors",
+    "environment": "outdoor",
+    "outdoorHeading": "#h-Nackstabadet",
+    "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Nackstabadet",
+    "address": "Nackstavägen 8",
+    "district": "Nacksta",
+    "location": [62.391623, 17.260738],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
+      { "name": "Barnpool och vattenlek", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Föreningen Nackstabadet", "url": "https://www.facebook.com/Badetnacksta" }]
+    },
+    "photoSources": [{
+      "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/nackstabadet",
+      "publisher": "Sundsvalls kommun",
+      "images": [{
+        "url": "https://uploads.naturkartan-cdn.se/b67c959199c3eed49b3a2bd2b3bf1215.jpg",
+        "preview": "https://uploads.naturkartan-cdn.se/b67c959199c3eed49b3a2bd2b3bf1215.jpg?width=480&quality=90&optimizer=image",
+        "caption": "Nackstabadet"
+      }]
+    }]
+  },
+  {
+    "id": "kubenbadet",
+    "name": "Kubenbadet",
+    "municipalityCode": "2281",
+    "operator": "Kubenbadets intresseförening",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "requiredText": "Kubenbadets intresseförening",
+    "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Kubenbadet",
+    "address": "Enhörningsvägen 31",
+    "district": "Kubikenborg",
+    "location": [62.373875, 17.353546],
+    "pools": [
+      { "name": "Tempererad utomhusbassäng", "kind": "lap" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": ["Säsongsöppet under sommarlovet. Föreningen publicerar aktuella tider."],
+      "links": [{ "title": "Kubenbadets intresseförening", "url": "https://www.facebook.com/kubenbadet/" }]
+    }
+  },
+  {
+    "id": "stodehuset-utebad",
+    "facilityId": "stodehuset",
+    "name": "Stödehusets utebad",
+    "municipalityCode": "2281",
+    "operator": "Sundsvalls kommun",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "requiredText": "Utomhus finns en simbassäng",
+    "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+    "district": "Stöde",
+    "location": [62.415697, 16.571512],
+    "pools": [
+      { "name": "Utomhusbassäng", "length": 25, "kind": "lap" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Utomhusbassängen är öppen sommartid. Kontakta Stödehuset för aktuella tider."],
+      "links": []
+    },
+    "photoSources": [{
+      "url": "https://www.outdooractive.com/en/poi/medelpad/stoedehuset/807006666/",
+      "images": [{
+        "url": "https://img.oastatic.com/img2/610694185/max/variant.jpg",
+        "preview": "https://img.oastatic.com/img2/610694185/320x320r/variant.jpg",
+        "caption": "Stödehusets utomhusbassäng"
+      }]
+    }]
+  },
+  {
+    "id": "himlabadet",
+    "name": "Himlabadet",
+    "municipalityCode": "2281",
+    "operator": "Sundsvalls kommun",
+    "format": "himlabadet",
+    "url": "https://himlabadet.se/",
+    "hoursUrl": "https://himlabadet.se/oppettider/",
+    "factsUrl": "https://himlabadet.se/om-oss/kontakta-oss/",
+    "exceptionsUrl": "https://himlabadet.se/",
+    "address": "Universitetsallén 13",
+    "district": "Sundsvall",
+    "location": [62.39426, 17.28896],
+    "pools": [
+      { "name": "Motions- och träningsbassängen", "length": 25, "kind": "lap" },
+      { "name": "Äventyrsbadet", "kind": "leisure" },
+      { "name": "Multibassängen", "kind": "teaching" }
+    ],
+    "groups": [
+      { "heading": "^Äventyrsbadet$", "label": "Äventyrsbadet", "kind": "swim", "poolKind": "leisure", "calendarColumn": "Äventyr" },
+      { "heading": "^Motionssim i motions- och träningsbassängen$", "label": "Motions- och träningsbassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25, "calendarColumn": "Motionssim inne" }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljettpriser", "url": "https://himlabadet.se/priser/" }]
+    },
+    "photoSources": [
+      {
+        "url": "https://himlabadet.se/",
+        "images": [{
+          "url": "https://himlabadet.se/wp-content/uploads/2017/09/Äventyr-Magic-eye-1.jpg",
+          "preview": "https://himlabadet.se/wp-content/uploads/2017/09/Äventyr-Magic-eye-1-370x290.jpg",
+          "caption": "Himlabadets äventyrsbad"
+        }]
+      },
+      {
+        "url": "https://himlabadet.se/motionssim/motions-och-traningsbassangen/",
+        "images": [{
+          "url": "https://himlabadet.se/wp-content/uploads/2018/11/himlabadet-motion-startpallar-e1601029811390-740x424.jpg",
+          "caption": "Himlabadets motionsbassäng"
+        }]
+      }
+    ]
+  },
+  {
+    "id": "himlabadet-utebad",
+    "facilityId": "himlabadet",
+    "name": "Himlabadets utebad",
+    "municipalityCode": "2281",
+    "operator": "Sundsvalls kommun",
+    "format": "himlabadet",
+    "environment": "outdoor",
+    "url": "https://himlabadet.se/motionssim/utebad/",
+    "hoursUrl": "https://himlabadet.se/oppettider/",
+    "exceptionsUrl": "https://himlabadet.se/",
+    "address": "Universitetsallén 13",
+    "district": "Sundsvall",
+    "location": [62.39426, 17.28896],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 50, "temperature": [28, 28], "kind": "lap" },
+      { "name": "Mellanbassäng", "kind": "leisure" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "groups": [
+      { "heading": "^Utebadet", "label": "Utebadet", "kind": "swim", "poolKind": "lap", "poolLength": 50, "calendarColumn": "Utebadet" }
+    ],
+    "photoSources": [{
+      "url": "https://himlabadet.se/motionssim/utebad/",
+      "images": [{
+        "url": "https://himlabadet.se/wp-content/uploads/2018/06/Himlabadet-ute-vy-150819-740x416.jpg",
+        "caption": "Himlabadets utebassänger"
+      }]
+    }]
+  },
+  {
     "id": "osmo-simhall",
     "name": "Ösmo simhall",
     "municipalityCode": "0192",

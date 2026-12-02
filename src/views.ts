@@ -67,6 +67,7 @@ const operatorLogos = new Map([
     ["Bjuvs kommun", "bjuvs-kommun.webp", 179, 71],
     ["Gävle kommun", "gavle-kommun.svg", 110, 60],
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
+    ["Himlabadet", "himlabadet.png", 265, 62],
     ["Furuvik", "furuvik.png", 1281, 536],
     ["Landskrona stad", "landskrona-stad.svg", 242, 55],
     ["Landskrona Simsällskap", "landskrona-simsallskap.png", 1693, 2425],
@@ -105,7 +106,8 @@ export function operatorLogo(operator: string, decorative = false, inOption = fa
 }
 
 export function facilityOperatorLogo(facility: Facility, decorative = false) {
-  return operatorLogo(facility.id === "gottsundabadet" ? "Gottsundabadet" : facility.operator, decorative);
+  const brands: Record<string, string> = { gottsundabadet: "Gottsundabadet", himlabadet: "Himlabadet" };
+  return operatorLogo(brands[facility.id] ?? facility.operator, decorative);
 }
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
