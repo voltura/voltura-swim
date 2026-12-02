@@ -13971,6 +13971,38 @@
     }]
   },
   {
+    "id": "idre-fjalls-utomhusbad",
+    "name": "Idre Fjälls utomhusbad",
+    "operator": "Idre Fjäll",
+    "municipalityCode": "2039",
+    "format": "datedIdreFjallPool",
+    "environment": "outdoor",
+    "url": "https://www.idrefjall.se/semester-i-fjallen/aktivitetsomradet/",
+    "address": "Idre Fjälls aktivitetsområde",
+    "district": "Idre Fjäll",
+    "location": [61.88864, 12.833376],
+    "contact": { "phone": "0253-412 31", "email": "sporthall@idrefjall.se" },
+    "pools": [{ "name": "Tempererad utomhusbassäng", "kind": "leisure" }],
+    "visit": {
+      "notes": [
+        "Dagskort kan köpas på plats. Badband hämtas hos Aktivitetscenter.",
+        "Utomhusbassängen har en grund barnavdelning och flera vattenrutschbanor."
+      ],
+      "links": [{ "title": "Badentré och öppettider", "url": "https://www.idrefjall.se/semester-i-fjallen/aktivitetsomradet/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.idrefjall.se/semester-i-fjallen/aktivitetsomradet/",
+      "images": [{
+        "url": "/globalassets/1.-bild-och-video/aktiviteter/aktivitetsomradet/pool-aktivitetsomradet-sommar.jpg",
+        "preview": "/globalassets/1.-bild-och-video/aktiviteter/aktivitetsomradet/pool-aktivitetsomradet-sommar.jpg?width=900",
+        "caption": "Utomhusbassängen i Idre Fjälls aktivitetsområde"
+      }, {
+        "url": "/globalassets/1.-bild-och-video/aktiviteter/aktivitetsomradet/barn-dyker-utomhuspoolen.jpg",
+        "caption": "Badande vid Idre Fjälls utomhusbassäng"
+      }]
+    }]
+  },
+  {
     "id": "sarna-simhall",
     "name": "Särna simhall",
     "operator": "Älvdalens kommun",

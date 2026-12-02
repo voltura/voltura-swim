@@ -11864,6 +11864,30 @@ function parseVilhelminaHours($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
 }
 
+function parseIdreFjallPool($, _venue, source, today) {
+  const panel = $(".text-list__inner").filter((_, node) => normal($(node).children("h3").text()) === "Öppettider").first();
+  if (!panel.length) throw new Error("Missing Idre Fjäll outdoor pool schedule");
+  if (/Stängt för säsongen/iu.test(panel.text())) {
+    return { closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const blocks = panel.find(".text-list__item").toArray().flatMap(node => {
+    const item = $(node);
+    const period = normal(item.find("h4").text()).match(/^(\d{1,2})(?:\s+(\p{L}+))?\s*[-–]\s*(\d{1,2}\s+(\p{L}+))(?:\s+(20\d{2}))?$/u);
+    if (!period) return [];
+    const year = Number(period[5]) || undefined;
+    const from = dateOf(period[1] + " " + (period[2] ?? period[4]), today, year);
+    const to = dateOf(period[3], today, year);
+    const rows = lines($, item.find(".text-list__item-description p")).map(row => row
+      .replace(/^(?:[Bb]adet|[Pp]oolen)(?:\s+är öppet)?:?\s*/u, "")
+      .replace(/^Alla dagar/iu, "Måndag–söndag")
+      .replace(/\s+kl\.?\s*/iu, " "));
+    const week = parseWeek(rows);
+    return from && to && week.every(day => day !== null) ? [{ from, to, week }] : [];
+  });
+  if (!blocks.length) return { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)] };
+  return publishedSummer(blocks, Number(blocks[0].from.slice(0, 4)), today, source);
+}
+
 function parseLaholmIndoor($, _venue, source, today) {
   const specifications = [
     { label: "Bassänger", kind: "swim", poolKind: "lap", table: /^Bassänger$/iu, column: 1 },
@@ -13940,6 +13964,7 @@ const parsers = {
   gylleneHornetWeek: parseGylleneHornetHours,
   datedKostaLodge: parseKostaLodge,
   summer: parseSeason,
+  datedIdreFjallPool: parseIdreFjallPool,
   seasonNotice: parseSeason,
   datedOrmobadet: parseOrmobadet,
   osterasbadet: parseOsterasbadet,

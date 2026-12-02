@@ -232,6 +232,7 @@ const operatorLogos = new Map([
     ["Venjans AIK", "venjans-aik.png", 200, 216],
     ["Orsa kommun", "orsa-kommun.svg", 319.333, 117.667],
     ["Älvdalens kommun", "alvdalens-kommun.svg", 225.18, 56.38],
+    ["Idre Fjäll", "idre-fjall.svg", 249.059, 51.08],
     ["Malung-Sälens kommun", "malung-salens-kommun.svg", 1000.843, 191.281],
     ["SkiStar", "skistar.svg", 100.6, 22.9],
     ["Osby kommun", "osby-kommun.png", 545, 215],
