@@ -3037,5 +3037,232 @@
         ]
       }
     ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "Umeå kommun",
+    "directory": "https://www.umea.se/bad",
+    "id": "navet-umea",
+    "name": "Navet",
+    "format": "sitevisionPoolWeek",
+    "url": "https://navet.umea.se/",
+    "hoursUrl": "https://navet.umea.se/sidor/infordittbesok/oppettider.4.cfe8cf1192b3eb72212a32d.html",
+    "factsUrl": "https://anlaggningsregister.umea.se/VisaAnlaggningPublikt.aspx?iAnlaggningsID=1360",
+    "district": "Umeå",
+    "address": "Skolgatan 31 A",
+    "location": [
+      63.8259506,
+      20.2703547
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Upplevelsebad",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      },
+      {
+        "name": "Multibassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Pluppbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "groups": [
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "heading": "^Motionssim, 50-metersbassängen och bubbelpoolen$",
+        "poolKind": "lap",
+        "poolLength": 50,
+        "closurePattern": "från\\s+\\p{L}+\\s+(\\d{1,2}\\s+\\p{L}+)\\s+till och med\\s+\\p{L}+\\s+(\\d{1,2}\\s+\\p{L}+)\\s+håller 50-metersbassängen helt stängt"
+      },
+      {
+        "label": "Upplevelsebad",
+        "kind": "swim",
+        "heading": "^Upplevelsebad och vattenrutschkanor$",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Hoppbassäng",
+        "kind": "swim",
+        "heading": "^Hoppbassäng$",
+        "poolKind": "diving"
+      },
+      {
+        "label": "Barnbad",
+        "kind": "swim",
+        "heading": "^Barnbad, Pluppbassängen$",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Reception",
+        "kind": "entry",
+        "heading": "^Navet och receptionen$"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Inträde före 08.00 på vardagar kräver Navetkort eller klippkort."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och avvikelser",
+          "url": "https://navet.umea.se/sidor/infordittbesok/oppettider.4.cfe8cf1192b3eb72212a32d.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://anlaggningsregister.umea.se/VisaAnlaggningPublikt.aspx?iAnlaggningsID=1360",
+        "images": [
+          {
+            "url": "Uppladdade/810_Navet_340.jpg",
+            "caption": "Navet i Umeå"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "Umeå kommun",
+    "directory": "https://www.umea.se/bad",
+    "id": "savar-simhall",
+    "name": "Sävar simhall",
+    "format": "sitevisionPoolWeek",
+    "url": "https://www.umea.se/savarsimhall",
+    "district": "Sävar",
+    "address": "Drottningvägen 7B",
+    "location": [
+      63.9004716,
+      20.556638
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 16,
+        "lanes": 4,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "closedPattern": "omklädningsrummen och duschar är stängda på grund av renovering",
+    "closureText": "Badet är stängt för renovering. Preliminär öppning i december.",
+    "groups": [
+      {
+        "label": "Bad och motionssim",
+        "kind": "swim",
+        "heading": "^Öppettider och priser för bad och motionssim$"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.umea.se/savarsimhall",
+        "images": [
+          {
+            "url": "/images/18.174670ac18f90cfab9a23c7c/1716549937672/Savar%20simhall%202024.jpg",
+            "caption": "Bassängen i Sävar simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "Umeå kommun",
+    "directory": "https://www.umea.se/bad",
+    "id": "obbolabadet",
+    "name": "Obbolabadet",
+    "format": "seasonNotice",
+    "url": "https://www.umea.se/obbolabadet",
+    "district": "Obbola",
+    "address": "Linjevägen 96",
+    "location": [
+      63.6964426,
+      20.308217
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "closedPattern": "Obbolabadet har stängt för säsongen",
+    "photoSources": [
+      {
+        "url": "https://www.umea.se/obbolabadet",
+        "images": [
+          {
+            "url": "/images/18.3c38574219ef219509c6c5/1782210965595/mg_obbolabadet_180808_9183.jpg",
+            "caption": "Obbolabadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "Umeå kommun",
+    "directory": "https://www.umea.se/bad",
+    "id": "umelagun",
+    "name": "Umelagun",
+    "format": "seasonNotice",
+    "url": "https://www.umea.se/umelagun",
+    "district": "Umeå",
+    "address": "Nydalasjön 10",
+    "location": [
+      63.8372366,
+      20.3417856
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "lanes": 6,
+        "kind": "lap"
+      },
+      {
+        "name": "Barn- och lekbassänger",
+        "kind": "leisure"
+      }
+    ],
+    "closedPattern": "Umelagun är stängt för sommaren",
+    "photoSources": [
+      {
+        "url": "https://www.umea.se/umelagun",
+        "images": [
+          {
+            "url": "/images/200.4f8b28b819e5cc061ed581b/1779964129039/Umelagun%202025.jpg",
+            "caption": "Utomhusbassänger på Umelagun"
+          }
+        ]
+      }
+    ]
   }
 ]

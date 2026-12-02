@@ -20,6 +20,7 @@ const nationalMunicipalities = {
   harjagersbadet: "Kävlinge", "balsta-simhall": "Håbo", goco: "Mölndal",
 };
 const weekdays = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
+const poolFactsUrl = venue => venue.url + (venue.id === "goco" ? "simning/" : "bad/");
 const skarblackaPhoto = {
   url: "https://images.svenskalag.se/ea7f9356-8aab-4239-a23c-802a1bad0551/IMG_5047.jpg?0",
   source: "https://www.svenskalag.se/norrkopingtriathlon/nyheter/2200084/simtraning-i-skarblacka-simhall",
@@ -169,8 +170,12 @@ function medleyPools($, hours) {
   const dimensions = /\b(25|50)\s*[x×]\s*\d+(?:,\d+)?\s*(?:meter|m\b)/iu;
   for (const line of text) {
     const length = Number(line.match(dimensions)?.[1]);
-    if (!length || pools.some(pool => pool.kind === "lap" && pool.length === length)) continue;
-    pools.push({ name: `${length} m`, length, kind: "lap" });
+    if (!length) continue;
+    if (!pools.some(pool => pool.kind === "lap" && pool.length === length)) pools.push({ name: `${length} m`, length, kind: "lap" });
+    const second = line.match(/\bden andra är\s+(\d{1,2})\s*[x×]\s*\d+(?:,\d+)?\s*(?:meter|m\b)/iu);
+    if (second && !pools.some(pool => pool.length === Number(second[1]))) {
+      pools.push({ name: `Bassäng ${second[1]} m`, length: Number(second[1]) });
+    }
   }
   for (const group of hours) {
     if (group.kind !== "swim" || !group.poolLength) continue;
@@ -195,7 +200,7 @@ function medleyPools($, hours) {
     if (!prior || !prior.temperature && pool.temperature) merged.set(key, { ...prior, ...pool });
   }
   const unique = [...merged.values()];
-  const total = text.join(" ").match(/vi har\s+(\d+|två|tre|fyra|fem)\s+bassänger/iu);
+  const total = text.join(" ").match(/(?:vi har|på \p{L}+ finns)\s+(\d+|två|tre|fyra|fem)\s+bassänger/iu);
   return { pools: unique, count: total ? ({ två: 2, tre: 3, fyra: 4, fem: 5 }[total[1].toLowerCase()] ?? Number(total[1])) : undefined, text };
 }
 
@@ -215,7 +220,7 @@ function medleyPhotos($, facts, venue) {
   const home = photosFor($, venue.url);
   if (venue.id === "skarblackabadet") home.unshift(skarblackaPhoto);
   if (venue.id !== "centralbadet") return [...new Map(home.map(asset => [asset.url, asset])).values()].slice(0, 10);
-  const source = venue.url + "bad/";
+  const source = poolFactsUrl(venue);
   const pool = photosFor(facts, source);
   const cover = photosFor(facts, source, "main img[src*='ad3e0f68-ec94-45fc-b8c5-df20bba50531__81a73f975d6671f76f8289edeef71503baded9a3']").at(0);
   const assets = new Map();
@@ -241,7 +246,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   if (upcoming && upcomingHeading) notices.push({ text: upcomingHeading, url: venue.url });
   if (venue.id === "solskiftesbadet") {
     const bookingText = factsPage("main p").toArray().map(item => normal(factsPage(item).text())).find(line => /öppet i samband med bokade aktiviteter/iu.test(line));
-    if (bookingText) notices.push({ text: bookingText, url: venue.url + "bad/" });
+    if (bookingText) notices.push({ text: bookingText, url: poolFactsUrl(venue) });
   }
   if (!hours.some(group => group.kind === "swim") && !upcoming) throw new Error("Medley swimming hours missing");
   const details = medleyPools(factsPage, hours);
@@ -282,7 +287,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     location: [Number(jsonLd.geo.latitude), Number(jsonLd.geo.longitude)], district,
     hours, exceptions, notices, holidays: [], pools: details.pools, poolCount: details.count, amenities,
     photos: medleyPhotos($, factsPage, venue), booking, schedules, visit,
-    sources: { hours: source, facts: { url: swimming ? venue.url + "bad/" : venue.url, checkedAt }, directory: directorySource },
+    sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
   };
   return { id, name: venue.name, sections: [section], directory: medleyDirectory,
     operator: "Medley", municipality: municipalities[venue.id] ?? nationalMunicipalities[venue.id] ?? district,
@@ -298,9 +303,10 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
     const batch = await Promise.all(roster.slice(index, index + 4).map(async venue => {
       const prior = old.get("medley-" + venue.id);
       const result = await trySource(venue.url, async () => {
+        const factsUrl = poolFactsUrl(venue);
         const [home, hours, facts, contact] = await Promise.all([
           fetchOfficial(venue.url), fetchOfficial(venue.url + "oppettider/"),
-          trySource(venue.url + "bad/", () => fetchOfficial(venue.url + "bad/")),
+          trySource(factsUrl, () => fetchOfficial(factsUrl)),
           trySource(venue.url + "hitta-hit/", () => fetchOfficial(venue.url + "hitta-hit/")),
         ]);
         const updated = parseMedley(venue, home, hours, facts, today, stamp, contact);

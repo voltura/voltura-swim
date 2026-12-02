@@ -180,6 +180,43 @@ function parseHeadedWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseSitevisionPoolWeek($, venue, source, today) {
+  const main = $("main").length ? $("main") : $("body");
+  if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(normal(main.text()))) {
+    return { closure: { text: venue.closureText, url: source.url } };
+  }
+  const exceptions = [];
+  const hours = venue.groups.map(spec => {
+    const header = heading($, spec.heading);
+    if (!header.length) throw new Error("Missing Sitevision hours for " + spec.label);
+    const collapsed = header.closest(".sol-collapsible").find(".sv-decoration-content").first();
+    const rows = lines($, collapsed.length ? collapsed.find("p,li").filter((_, node) => !$(node).parents("li").length)
+      : header.nextUntil("h1,h2,h3,h4", "p,ul"));
+    const weekly = rows.flatMap(row => {
+      const line = row.replace(/[:\s]+klockan\s+/iu, " ")
+        .replace(/^vardagar\s*:?\s*/iu, "Måndag–fredag ")
+        .replace(/^helger\s*:?\s*/iu, "Lördag–söndag ")
+        .replace(/^alla dagar\s*:?\s*/iu, "Måndag–söndag ");
+      return weekdayStart.test(line) ? [line] : [];
+    });
+    const week = parseWeek(weekly);
+    const group = makeGroup(spec, week, source);
+    if (spec.closurePattern) {
+      const pattern = new RegExp(spec.closurePattern, "iu");
+      for (const row of lines($, main.find("p"))) {
+        const period = row.match(pattern);
+        if (!period) continue;
+        const from = dateOf(period[1], today);
+        const to = dateOf(period[2], today);
+        if (!from || !to || from > to) throw new Error("Invalid pool closure dates");
+        exceptions.push({ from, to, kind: group.kind, label: group.label, intervals: [] });
+      }
+    }
+    return group;
+  });
+  return { hours, exceptions };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -834,6 +871,7 @@ const parsers = {
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   headedWeek: parseHeadedWeek,
+  sitevisionPoolWeek: parseSitevisionPoolWeek,
   malmoHours: parseMalmoHours,
   hogevallHours: parseHogevall,
   valhallaHours: parseValhalla,

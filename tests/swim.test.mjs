@@ -354,6 +354,23 @@ test("outdoor season applies dated holiday hours and separate entry and pool cut
   assert.equal(winter.closure.from, "2026-08-17");
 });
 
+test("Sitevision hours distinguish lap swimming from other pools during dated maintenance", () => {
+  const venue = { id: "sitevision", name: "Sitevision pool", municipalityCode: "2480", operator: "Club",
+    url: "https://example.com/", format: "sitevisionPoolWeek", groups: [
+      { kind: "swim", label: "Motionssim", heading: "^Motionssim$", closurePattern: "(7 december) till och med (11 december)" },
+      { kind: "swim", label: "Äventyrsbad", heading: "^Äventyrsbad$" },
+      { kind: "entry", label: "Reception", heading: "^Reception$" },
+    ] };
+  const html = `<p>Stängt från måndag 7 december till och med 11 december för underhåll.</p>
+    <h3>Motionssim</h3><ul><li>Vardagar: klockan 06.30–20.00</li><li>Helger: klockan 09.00–18.00</li></ul>
+    <h3>Äventyrsbad</h3><ul><li>Vardagar: klockan 13.00–19.00</li><li>Helger: klockan 09.00–18.00</li></ul>
+    <h3>Reception</h3><ul><li>Vardagar: klockan 08.00–19.00</li><li>Helger: klockan 09.00–18.00</li></ul>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-02"), [{ start: 480, end: 1140 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-07"), []);
+  assert.deepEqual(publicHoursFor(section, section.hours[1], "2026-12-07"), [{ start: 780, end: 1140 }]);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);

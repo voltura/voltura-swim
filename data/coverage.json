@@ -355,6 +355,19 @@
     ]
   },
   {
+    "municipalityCode": "2480",
+    "status": "in review",
+    "sources": [
+      "https://www.umea.se/bad",
+      "https://navet.umea.se/sidor/infordittbesok/oppettider.4.cfe8cf1192b3eb72212a32d.html",
+      "https://anlaggningsregister.umea.se/VisaAnlaggningPublikt.aspx?iAnlaggningsID=1360",
+      "https://www.umea.se/savarsimhall",
+      "https://www.umea.se/obbolabadet",
+      "https://www.umea.se/umelagun",
+      "https://www.umea.se/web/storsjohallen/oppettiderpriser.4.f60a3e617a56bfaa633180.html"
+    ]
+  },
+  {
     "municipalityCode": "2482",
     "status": "in review",
     "sources": [
