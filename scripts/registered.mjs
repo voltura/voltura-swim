@@ -7112,8 +7112,9 @@ function registeredExceptions(venue, html, today, hours) {
 }
 
 function photoRecord(url, source, venue, caption, preview, publisher) {
+  const previewUrl = preview && new URL(preview, source).href;
   return { url: url.href, source, publisher: publisher || venue.operator || new URL(source).hostname,
-    caption: caption || venue.name, ...(preview && preview !== url.href ? { preview } : {}) };
+    caption: caption || venue.name, ...(previewUrl && previewUrl !== url.href ? { preview: previewUrl } : {}) };
 }
 
 export function registeredImages(source, html, rule, venue) {

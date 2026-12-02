@@ -306,9 +306,11 @@ test("official pool galleries retain supplied originals and accept verified phot
     <img src="/pools/logo.svg" alt="">
   </div>`;
   const photos = registeredImages(page, markup, { selector: ".gallery img", match: "^pool-",
-    images: [{ url: "/pools/pool-exterior.jpg", caption: "Pool exterior" }] }, { name: "Fixture pool", operator: "A pool operator" });
+    images: [{ url: "/pools/pool-exterior.jpg", preview: "/pools/pool-exterior-small.jpg", caption: "Pool exterior" }]
+  }, { name: "Fixture pool", operator: "A pool operator" });
   assert.equal(photos.length, 2);
   assert.equal(photos[0].url, "https://example.com/pools/pool-exterior.jpg");
+  assert.equal(photos[0].preview, "https://example.com/pools/pool-exterior-small.jpg");
   assert.equal(photos[1].url, "https://example.com/pools/pool-original.jpg");
   assert.equal(photos[1].preview, "https://example.com/pools/pool-small.jpg");
   assert.equal(photos[1].caption, "Fixture pool");
