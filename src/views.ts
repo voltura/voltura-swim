@@ -1,4 +1,4 @@
-import { addDays, availability, fresh, hoursFor, localClock, minutesUntilLocalTime, publicHoursFor, time, upcomingHolidays, visitDisruption, zone } from "./availability";
+import { addDays, availability, fresh, hoursFor, localClock, minutesUntilLocalTime, publicHoursFor, time, upcomingHolidays, visitDisruption, weekday, zone } from "./availability";
 import medleyLogo from "./assets/operators/medley.svg";
 import stockholmLogo from "./assets/operators/stockholms-stad.svg";
 import type { DirectoryResult } from "./directory";
@@ -592,14 +592,15 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
 function weekly(section: Section, hours: Hours, ctx: ViewContext, heading: "h3" | "h4" | false = "h4") {
   const { t, locale, now } = ctx;
   const { date } = localClock(now);
+  const todayIndex = weekday(date);
   const days = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" });
   return `<div class="hours-group">
     ${heading ? `<${heading}>${hours.label ? sourceSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t("publicHours"))}</${heading}>` : ""}
-    <dl class="hours-grid">${hours.week.map((entry, index) => {
-      const currentDay = (new Date(date).getUTCDay() + 6) % 7 === index;
-      const dayLabel = days.format(new Date(Date.UTC(2026, 10, 23 + index)));
-      return `<div class="${currentDay ? "is-today" : ""}"><dt>${e(dayLabel)}</dt>
-        <dd>${intervals(currentDay ? hoursFor(section, hours, date) : entry, t, locale)}</dd></div>`;
+    <dl class="hours-grid">${hours.week.map((_, index) => {
+      const day = addDays(date, index - todayIndex);
+      const dayLabel = days.format(new Date(day));
+      return `<div class="${index === todayIndex ? "is-today" : ""}"><dt>${e(dayLabel)}</dt>
+        <dd>${intervals(hoursFor(section, hours, day), t, locale)}</dd></div>`;
     }).join("")}</dl>
     ${hours.notes.length ? `<ul class="plain-notes">${hours.notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
   </div>`;

@@ -20,7 +20,9 @@ export function areaPath(id: string, area?: string, when?: { date: string; minut
 export function plannedVisit() {
   const field = new URLSearchParams(location.search).get("when");
   const entry = field?.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/u);
-  if (!entry || !Number.isFinite(Date.parse(entry[1])) || Number(entry[2]) > 23 || Number(entry[3]) > 59) return undefined;
+  if (!entry || Number(entry[2]) > 23 || Number(entry[3]) > 59) return undefined;
+  const date = new Date(entry[1]);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry[1]) return undefined;
   return { date: entry[1], minute: Number(entry[2]) * 60 + Number(entry[3]) };
 }
 export function facilityId() {
