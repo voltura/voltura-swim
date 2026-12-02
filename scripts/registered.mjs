@@ -93,7 +93,10 @@ function parseActic($, venue, source, today) {
     rows.each((_, node) => {
       const row = normal($(node).text());
       const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
-      if (day >= 0) week[day] = clockRanges(row);
+      if (day >= 0) {
+        const intervals = clockRanges(row);
+        week[day] = configured?.restricted ? intervals?.map(interval => ({ ...interval, restricted: true })) ?? null : intervals;
+      }
     });
     if (week.some(value => value === null)) throw new Error("Incomplete Actic timetable: " + label);
     entry.push(makeGroup(configured ?? { label, kind, poolKind }, week, source));
@@ -110,7 +113,10 @@ function parseActic($, venue, source, today) {
         continue;
       }
       const intervals = clockRanges(cells.slice(1).join(" "));
-      for (const group of groups) addOverride(exceptions, group, date, intervals);
+      for (const group of groups) {
+        const restricted = venue.groups?.some(spec => spec.label === group.label && spec.restricted);
+        addOverride(exceptions, group, date, restricted && intervals ? intervals.map(interval => ({ ...interval, restricted: true })) : intervals);
+      }
     }
   }
   return { hours: entry, exceptions };

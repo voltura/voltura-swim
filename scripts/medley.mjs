@@ -3,7 +3,7 @@ import { advertisedPreview, minute, normal, parseContact, parsePools, slug } fro
 
 const medley = "https://www.medley.se";
 export const medleyDirectory = medley + "/vara-anlaggningar/";
-const outdoor = new Set(["norskogsbadet", "svedenbadet", "huvudstabadet"]);
+const outdoor = new Set(["norskogsbadet", "svedenbadet", "huvudstabadet", "simstadion"]);
 const municipalities = {
   jarfallabadet: "Järfälla", "nacka-simhall": "Nacka", nackenbadet: "Nacka",
   "sollentuna-sim-och-sporthall": "Sollentuna", "tyreso-aquarena": "Tyresö", "taby-simhall": "Täby",
@@ -13,7 +13,7 @@ const municipalities = {
 };
 // National directory entries checked for public swimming and municipality.
 const nationalMunicipalities = {
-  "fjaras-simhall": "Kungsbacka", "kungsbacka-badhus": "Kungsbacka", pingvinen: "Varberg",
+  "fjaras-simhall": "Kungsbacka", "kungsbacka-badhus": "Kungsbacka", pingvinen: "Varberg", simstadion: "Varberg",
   hjortensbergsbadet: "Nyköping", "ramdalens-sportcenter": "Oxelösund", munktellbadet: "Eskilstuna", safiren: "Trosa",
   logarangsbadet: "Västerås", tinnerbacksbadet: "Linköping", "ljungsbro-fritidscenter": "Linköping",
   centralbadet: "Norrköping", skarblackabadet: "Norrköping", abybadet: "Norrköping", rasslabadet: "Norrköping",
@@ -25,6 +25,23 @@ const hjortensbergsbadet = {
   id: "hjortensbergsbadet",
   name: "Hjortensbergsbadet",
   municipalSource: "https://www.nykoping.se/uppleva--gora/idrott-motion-och-friluftsliv/badhus-simhall-pool",
+};
+const simstadion = {
+  id: "simstadion",
+  municipalSource: "https://varberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+  pools: [
+    { name: "50-metersbassäng", kind: "lap", length: 50, lanes: 8 },
+    { name: "Hoppbassäng", kind: "diving" },
+    { name: "Undervisningsbassäng", kind: "teaching" },
+    { name: "Plaskbassäng", kind: "leisure" },
+  ],
+  photo: {
+    url: "https://visitvarberg.se/images/18.2cd74b9218f4d69f6a789c82/1706090586512/Simstadion.webp",
+    source: "https://visitvarberg.se/uppleva/simstadion",
+    caption: "Simstadions utomhusbassänger vid Varbergs fästning",
+    publisher: "Visit Varberg",
+    cover: true,
+  },
 };
 const outdoorHoursPattern = /^(?:ute(?:bad|bassäng)|utomhus(?:bad|bassäng)|50\s*[-– ]*m(?:eters?)?\b.*utomhus)/iu;
 const skarblackaPhoto = {
@@ -238,18 +255,22 @@ function medleyPhotos($, facts, venue) {
   return [...assets.values()].slice(0, 10);
 }
 
-function hjortensbergsOutdoorSection(section, opening, outdoorHtml, prior, today, checkedAt) {
-  const website = section.website + "utomhusbad/";
-  const photos = outdoorHtml ? photosFor(load(outdoorHtml), website, "main img") : prior?.photos ?? [];
-  const hours = opening.hours.filter(group => group.kind === "swim" && outdoorHoursPattern.test(group.label));
+function winterOutdoorClosure(today, source) {
   // The municipality confirms a summer-only pool. Keep unpublished shoulder-season dates unknown.
   const year = Number(today.slice(0, 4));
   const month = Number(today.slice(5, 7));
   const winterYear = month < 4 ? year - 1 : year;
-  const closure = !hours.length && (month <= 3 || month >= 11) ? {
+  return month <= 3 || month >= 11 ? {
     from: winterYear + "-11-01", to: winterYear + 1 + "-03-31",
-    text: "Stängt för säsongen", url: hjortensbergsbadet.municipalSource,
+    text: "Stängt för säsongen", url: source,
   } : undefined;
+}
+
+function hjortensbergsOutdoorSection(section, opening, outdoorHtml, prior, today, checkedAt) {
+  const website = section.website + "utomhusbad/";
+  const photos = outdoorHtml ? photosFor(load(outdoorHtml), website, "main img") : prior?.photos ?? [];
+  const hours = opening.hours.filter(group => group.kind === "swim" && outdoorHoursPattern.test(group.label));
+  const closure = hours.length ? undefined : winterOutdoorClosure(today, hjortensbergsbadet.municipalSource);
   return {
     id: section.id + "-utomhusbad", name: "Utomhusbadet", environment: "outdoor",
     address: section.address, website, contact: section.contact, location: section.location, district: section.district,
@@ -294,13 +315,15 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     source: openingData.source,
   } : openingData;
   const upcomingHeading = $("main h1, main h2").toArray().map(element => normal($(element).text())).find(text => /snart öppnar/iu.test(text));
-  const upcoming = venue.id === "myrsjo-badhus" && !hours.some(group => group.kind === "swim");
+  const hasSwim = hours.some(group => group.kind === "swim");
+  const isSimstadion = venue.id === simstadion.id;
+  const upcoming = venue.id === "myrsjo-badhus" && !hasSwim;
   if (upcoming && upcomingHeading) notices.push({ text: upcomingHeading, url: venue.url });
   if (venue.id === "solskiftesbadet") {
     const bookingText = factsPage("main p").toArray().map(item => normal(factsPage(item).text())).find(line => /öppet i samband med bokade aktiviteter/iu.test(line));
     if (bookingText) notices.push({ text: bookingText, url: poolFactsUrl(venue) });
   }
-  if (!hours.some(group => group.kind === "swim") && !upcoming) throw new Error("Medley swimming hours missing");
+  if (!hasSwim && !upcoming && !isSimstadion) throw new Error("Medley swimming hours missing");
   const details = medleyPools(factsPage, hours);
   const venueText = normal(details.text.join(" "));
   const sauna = venueText.match(/\b(\d+|två|tre)\s+(?:härliga\s+)?bastur\b/iu);
@@ -337,8 +360,11 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   const section = {
     id, name, environment: venue.environment, address: jsonLd.address.streetAddress, website: venue.url, contact,
     location: [Number(jsonLd.geo.latitude), Number(jsonLd.geo.longitude)], district,
-    hours, exceptions, notices, holidays: [], pools: details.pools, poolCount: details.count, amenities,
-    photos: medleyPhotos($, factsPage, venue), booking, schedules, visit,
+    hours, exceptions, notices, holidays: [], amenities,
+    pools: isSimstadion ? simstadion.pools : details.pools,
+    poolCount: isSimstadion ? simstadion.pools.length : details.count,
+    ...(isSimstadion && !hasSwim ? { closure: winterOutdoorClosure(today, simstadion.municipalSource) } : {}),
+    photos: isSimstadion ? [simstadion.photo] : medleyPhotos($, factsPage, venue), booking, schedules, visit,
     sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
   };
   const sections = hasOutdoorSection ? [section, hjortensbergsOutdoorSection(section, openingData, outdoorHtml, priorOutdoor, today, checkedAt)]

@@ -811,6 +811,37 @@
     }]
   },
   {
+    "id": "actic-friskvagen-varberg",
+    "name": "Varmbadhuset Friskvågen",
+    "municipalityCode": "1383",
+    "operator": "Actic",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/bad/",
+    "factsUrl": "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/",
+    "factsSelector": "main .page-component-center-info-contact",
+    "address": "Strandgatan 5",
+    "district": "Varberg",
+    "location": [57.105916, 12.244348],
+    "groups": [
+      { "heading": "Familjebad", "label": "Familjebad", "kind": "swim", "poolKind": "leisure" },
+      { "heading": "Vuxenbad", "label": "Vuxenbad", "kind": "swim", "poolKind": "lap", "restricted": true },
+      { "heading": "Gymmet", "label": "Gym", "kind": "gym" }
+    ],
+    "pools": [{ "name": "Varmvattenbassäng", "length": 12.5, "kind": "lap", "temperature": [32, 32] }],
+    "amenities": ["sauna", "gym", "classes"],
+    "schedule": "#bassangschema",
+    "visit": {
+      "notes": ["Alla besökare betalar entréavgift. Den som är under 16 år måste ha sällskap av en myndig och simkunnig vuxen."],
+      "links": [{ "title": "Simskola", "url": "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/simskola/" }]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/wp-content/uploads/2021/06/varberg-friskvagen-simhall.jpg", "caption": "Varmbadhuset hos Actic Friskvågen" },
+        { "url": "/wp-content/uploads/2020/12/92379183_Actic_Friskvagen_Varberg8-kopiera.jpg", "caption": "Varmvattenbassängen i Varmbadhuset" }
+      ]
+    }]
+  },
+  {
     "id": "actic-halmstad-simhallsbadet",
     "name": "Actic Simhallsbadet Halmstad",
     "municipalityCode": "1380",
