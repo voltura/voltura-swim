@@ -1,11 +1,72 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { DirectoryResult, Point } from "./directory";
-import type { Section } from "./model";
+import type { Facility, Section } from "./model";
 import { icon } from "./icons";
 import { facilityOperatorLogo } from "./operator-branding";
 
 export type SwimMap = ReturnType<typeof createMap>;
+
+type MarkerStatus = { kind: string; label: string; hours: string };
+const poolIcon = (kind: string) => L.divIcon({ className: `pool-marker ${kind}`, iconSize: [25, 30], iconAnchor: [12, 27] });
+
+function poolPopup(facility: Facility, section: Section, status: MarkerStatus, detailUrl: string, directions: string) {
+  const popup = document.createElement("div");
+  popup.className = "pool-popup";
+  const detail = document.createElement("a");
+  detail.href = detailUrl;
+  detail.dataset.nav = "detail";
+  detail.dataset.mapSection = section.id;
+  detail.className = "pool-popup-title";
+  detail.textContent = section.name;
+  popup.append(detail);
+  if (facility.operator) {
+    const operator = document.createElement("span");
+    operator.className = "popup-operator";
+    operator.innerHTML = facilityOperatorLogo(facility);
+    popup.append(operator);
+  }
+  const statusLine = document.createElement("span");
+  statusLine.className = "badge " + status.kind;
+  statusLine.textContent = status.label;
+  popup.append(statusLine);
+  if (status.hours) {
+    const hours = document.createElement("p");
+    hours.className = "pool-popup-hours";
+    hours.textContent = status.hours;
+    popup.append(hours);
+  }
+  if (section.address) {
+    const address = document.createElement("p");
+    address.textContent = section.address;
+    popup.append(address);
+  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "button directions";
+  button.dataset.directions = facility.id;
+  button.dataset.area = section.id;
+  button.innerHTML = icon("directions", 16);
+  button.append(directions);
+  popup.append(button);
+  return popup;
+}
+
+function updatePoolMarker(point: L.Marker, popup: HTMLElement, location: Point, label: string, kind: string, priorKind: string) {
+  const active = document.activeElement;
+  const markerFocused = point.getElement() === active;
+  const content = point.getPopup()?.getContent();
+  const focusSelector = content instanceof HTMLElement && content.contains(active)
+    ? active?.matches(".pool-popup-title") ? ".pool-popup-title" : ".directions"
+    : undefined;
+  point.options.title = label;
+  point.options.alt = label;
+  if (kind !== priorKind) point.setIcon(poolIcon(kind));
+  if (!point.getLatLng().equals(location)) point.setLatLng(location);
+  point.setPopupContent(popup);
+  if (focusSelector) popup.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+  if (markerFocused) point.getElement()?.focus({ preventScroll: true });
+}
 
 function addFullscreenToggle(map: L.Map, surface: HTMLDialogElement, labels: { open: string; close: string }) {
   const button = document.createElement("button");
@@ -63,13 +124,13 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   base.on("tileerror", () => { if (++errors >= 3) onError(true); });
   base.addTo(map);
   const markers = L.layerGroup().addTo(map);
-  const markerBySection = new Map<string, L.Marker>();
+  const markerBySection = new Map<string, { point: L.Marker; kind: string; payload: string }>();
   let userLocation: L.Marker | undefined;
   let lastIds = "";
   let markerSignature = "";
   return {
     update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (id: string, area?: string) => string, directions: string,
-      describe: (result: DirectoryResult, section: Section) => { kind: string; label: string; hours: string }) {
+      describe: (result: DirectoryResult, section: Section) => MarkerStatus) {
       const positionChanged = Boolean(position) !== Boolean(userLocation);
       if (position) {
         if (!userLocation) {
@@ -84,64 +145,43 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         userLocation?.remove();
         userLocation = undefined;
       }
-      const items = results.flatMap(result => result.sections.map(section => ({ result, section, status: describe(result, section) })));
-      const signature = JSON.stringify([directions, items.map(({ result, section, status }) =>
-        [section.id, section.location, status, result.facility.operator, link(result.facility.id, section.id)])]);
+      const items = results.flatMap(result => result.sections.flatMap(section => {
+        const { id, name, address, location } = section;
+        if (!location) return [];
+        const { facility } = result;
+        const status = describe(result, section);
+        const detailUrl = link(facility.id, facility.sections.length > 1 ? id : undefined);
+        const payload = JSON.stringify([id, name, address, location, status, facility.operator, detailUrl, directions]);
+        return [{ facility, section, location, status, detailUrl, payload }];
+      })).sort((a, b) => a.section.id.localeCompare(b.section.id));
+      const signature = JSON.stringify(items.map(item => item.payload));
       if (signature === markerSignature && !positionChanged) return;
       markerSignature = signature;
-      markers.clearLayers();
-      markerBySection.clear();
       const bounds = L.latLngBounds([]);
-      for (const { result: { facility }, section, status } of items) {
-          if (!section.location) continue;
-          bounds.extend(section.location);
-          const point = L.marker(section.location, { title: section.name + " · " + status.label, alt: section.name + " · " + status.label,
-            icon: L.divIcon({ className: `pool-marker ${status.kind}`, iconSize: [25, 30], iconAnchor: [12, 27] }) });
-          const popup = document.createElement("div");
-          const detail = document.createElement("a");
-          detail.href = link(facility.id, facility.sections.length > 1 ? section.id : undefined);
-          detail.dataset.nav = "detail";
-           detail.dataset.mapSection = section.id;
-          detail.textContent = section.name;
-          const operator = document.createElement("span");
-          operator.className = "popup-operator";
-          operator.innerHTML = facilityOperatorLogo(facility);
-          popup.className = "pool-popup";
-          detail.className = "pool-popup-title";
-          popup.append(detail);
-          if (facility.operator) popup.append(operator);
-          const statusLine = document.createElement("span");
-          statusLine.className = "badge " + status.kind;
-          statusLine.textContent = status.label;
-          popup.append(statusLine);
-          if (status.hours) {
-            const hours = document.createElement("p");
-            hours.className = "pool-popup-hours";
-            hours.textContent = status.hours;
-            popup.append(hours);
-          }
-          if (section.address) {
-            const address = document.createElement("p");
-            address.textContent = section.address;
-            popup.append(address);
-          }
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "button directions";
-          button.dataset.directions = facility.id;
-          button.dataset.area = section.id;
-          button.innerHTML = icon("directions", 16);
-          button.append(directions);
-          popup.append(button);
-          point.bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 }).addTo(markers);
-           markerBySection.set(section.id, point);
-           const element = point.getElement();
-           if (element) {
-             element.setAttribute("aria-label", `${section.name} · ${status.label}`);
-             element.dataset.mapSection = section.id;
-           }
+      const visibleIds = new Set(items.map(item => item.section.id));
+      for (const [id, { point }] of markerBySection) {
+        if (visibleIds.has(id)) continue;
+        markers.removeLayer(point);
+        markerBySection.delete(id);
       }
-      const ids = results.flatMap(result => result.sections.map(section => section.id)).sort().join("|");
+      for (const { facility, section, location, status, detailUrl, payload } of items) {
+        bounds.extend(location);
+        const existing = markerBySection.get(section.id);
+        if (existing?.payload === payload) continue;
+        const label = `${section.name} · ${status.label}`;
+        const popup = poolPopup(facility, section, status, detailUrl, directions);
+        const point = existing?.point ?? L.marker(location, { title: label, alt: label, icon: poolIcon(status.kind) });
+        if (existing) updatePoolMarker(point, popup, location, label, status.kind, existing.kind);
+        else point.bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 }).addTo(markers);
+        markerBySection.set(section.id, { point, kind: status.kind, payload });
+        const element = point.getElement();
+        if (element) {
+          element.title = label;
+          element.setAttribute("aria-label", label);
+          element.dataset.mapSection = section.id;
+        }
+      }
+      const ids = [...visibleIds].join("|");
       if (position && (!bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
       if ((ids !== lastIds || positionChanged) && bounds.isValid()) map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
       lastIds = ids;
@@ -156,7 +196,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     },
     restoreViewport(viewport: { center: Point; zoom: number }, section?: string) {
       map.setView(viewport.center, viewport.zoom, { animate: false });
-      if (section) markerBySection.get(section)?.getElement()?.focus({ preventScroll: true });
+      if (section) markerBySection.get(section)?.point.getElement()?.focus({ preventScroll: true });
     },
     resize() { map.invalidateSize(); },
     destroy() { surface.close(); map.remove(); },
