@@ -7,6 +7,8 @@ import { advertisedPreview, normal, parseContact, parseWeek } from "./stockholm.
 
 const municipalityNames = new Map(geography.municipalities);
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+const publicHolidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
+  "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
 const weekdayStart = new RegExp("^(" + weekdays.join("|") + ")", "iu");
 const months = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
 const emptyWeek = () => Array(7).fill(null);
@@ -220,13 +222,11 @@ function parseBillesholmWeek($, _venue, source, today) {
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, weekdays
     .map((_, day) => admission(regular.flatMap(week => week[day])).sort((a, b) => a.start - b.start)), source);
   const hours = [lap, family, entry];
-  const holidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
-    "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
   const exceptions = [];
   const year = Number(today.slice(0, 4));
   for (const holidayYear of [year, year + 1]) {
     const dates = holidayDates(holidayYear);
-    const closed = new Set(holidays.map(name => dates[name]));
+    const closed = new Set(publicHolidays.map(name => dates[name]));
     for (const date of closed) {
       for (const group of hours) addOverride(exceptions, group, date, []);
       const before = addDays(date, -1);
@@ -255,6 +255,39 @@ function parseLandskronaTables($, venue, source, today) {
     const group = makeGroup(spec, week, source);
     for (const [label, time = ""] of rows) {
       if (/^stängt\b/iu.test(time) && /^\d{1,2}\s/u.test(label)) addOverride(exceptions, group, dateOf(label, today), []);
+    }
+    return group;
+  });
+  return { hours, exceptions };
+}
+
+function parseGavleOpeningLists($, venue, source, today) {
+  const exceptions = [];
+  const eveningAccess = lines($, $("main p, main li")).find(line => /åldersgräns.*år/iu.test(line) && /kvällssim/iu.test(line));
+  const hours = venue.groups.map(spec => {
+    const section = heading($, spec.heading).closest(".place-info");
+    const lists = section.find(".opening-list-section");
+    const rows = lists.first().find(".opening-list").children().toArray().map(row => lines($, $(row).children("p")));
+    const week = parseWeek(rows.map(([day, time]) => day?.replace(/\s*\([^)]+\)/u, "") + " " + time));
+    for (const [day] of rows) {
+      const after = day?.match(/\(([^)]*kvällssim[^)]*)\)/iu)?.[1];
+      if (!after) continue;
+      const windows = clockRanges(after);
+      const dayIndex = weekdays.indexOf(day.split(" ")[0].toLowerCase());
+      if (!windows?.length || !eveningAccess || dayIndex < 0 || !week[dayIndex]?.length) throw new Error("Unrecognized Gävle evening swim");
+      week[dayIndex].push(...windows.map(window => ({ ...window, note: eveningAccess.replace(/^\*\s*/u, "") })));
+    }
+    const group = makeGroup(spec, week, source);
+    for (const calendar of lists.slice(1).toArray()) {
+      const year = Number($(calendar).find(".opening-section-title").text().match(/\b20\d{2}\b/u)?.[0]);
+      if (!year) throw new Error("Undated Gävle holiday timetable");
+      for (const row of $(calendar).find(".opening-list").children().toArray()) {
+        const [day, time] = lines($, $(row).children("p"));
+        const date = dateOf(day ?? "", today, year);
+        const windows = clockRanges(time ?? "");
+        if (!date || windows === null) throw new Error("Unrecognized Gävle holiday timetable");
+        addOverride(exceptions, group, date, windows);
+      }
     }
     return group;
   });
@@ -324,7 +357,8 @@ function parseHeadedWeek($, venue, source, today) {
   const hours = venue.groups.map(spec => {
     const rows = lines($, heading($, spec.heading).nextUntil("h1,h2,h3,h4", "p,ul,div"))
       .map(line => line.replace(/\s+klockan\s+/iu, " "));
-    return makeGroup(spec, parseWeek(rows), source);
+    const week = parseWeek(rows).map((day, index) => day ?? (spec.closedDays?.includes(index) ? [] : null));
+    return makeGroup(spec, week, source);
   });
   const holidayRows = lines($, heading($, "^Avvikande öppettider").nextUntil("h2,h3", "p,ul,div"));
   const exceptions = [];
@@ -632,9 +666,11 @@ function parsePoolScheduleTable($, venue, source) {
       const windows = schedule.map(line => clockRanges(fullClock(line)));
       if (schedule.length && windows.every(value => value !== null)) week[day] = windows.flat();
     });
-    return makeGroup(spec, week, source);
+    return makeGroup(spec, week.map((day, index) => day ?? (venue.closedDays?.includes(index) ? [] : null)), source);
   });
-  return { hours };
+  const holidays = venue.closesPublicHolidays && /stängt på helgdagar/iu.test($("main").text())
+    ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
+  return { hours, holidays };
 }
 
 function parseWeekdayAdmission($, _venue, source) {
@@ -1351,7 +1387,7 @@ function parsePoolHoursSentence($, venue, source, today) {
 function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
-  if (venue.format === "summer" && /öppnar i juni och stänger i augusti/iu.test(text)) {
+  if (venue.format === "summer" && /öppnar i juni och stänger i augusti|öppet under sommaren mellan juni och augusti/iu.test(text)) {
     const year = Number(today.slice(0, 4));
     if (today < year + "-06-01") return { closure: { from: year + "-01-01", to: year + "-05-31", text: "Stängt för säsongen", url: source.url } };
     if (today > year + "-08-31") return { closure: { from: year + "-09-01", to: year + 1 + "-05-31", text: "Stängt för säsongen", url: source.url } };
@@ -1378,6 +1414,7 @@ const parsers = {
   zoeziPoolHours: parseZoeziPoolHours,
   billesholmWeek: parseBillesholmWeek,
   landskronaTables: parseLandskronaTables,
+  gavleOpeningLists: parseGavleOpeningLists,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   headedWeek: parseHeadedWeek,
@@ -1550,7 +1587,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const hours = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
         const facts = new URL(venue.factsUrl ?? venue.url, venue.url).href;
         const serviceGuide = venue.format === "datedServiceGuide";
-        const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial) : venue.factsPdf
+        const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial) : venue.hoursWordPress
+          ? fetchOfficial(venue.hoursWordPress, "json").then(page => {
+            if (page.status !== "publish" || !page.content?.rendered) throw new Error("Missing published WordPress swimming page");
+            return "<main>" + page.content.rendered + "</main>";
+          }) : venue.factsPdf
           ? fetchOfficial(hours, "bytes").then(async bytes => {
             const { text } = await extractText(bytes, { mergePages: true });
             return "<main>" + text.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</main>";

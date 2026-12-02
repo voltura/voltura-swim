@@ -2719,6 +2719,145 @@
     }]
   },
   {
+    "id": "lillhagsbadet",
+    "name": "Lillhagsbadet",
+    "municipalityCode": "2180",
+    "operator": "Gävle kommun",
+    "format": "headedWeek",
+    "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/lillhagsbadet/",
+    "directory": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/",
+    "address": "Depkens väg 23",
+    "district": "Lillhagen",
+    "location": [60.6758291, 17.2583921],
+    "amenities": ["sauna", "classes"],
+    "groups": [{ "heading": "^Öppettider och adress$", "label": "Allmänt bad", "kind": "swim", "closedDays": [0, 2, 3, 5] }],
+    "pools": [{ "name": "Inomhusbassäng", "kind": "leisure" }],
+    "visit": {
+      "notes": ["Herr- och damsim på tisdagar, pappa-barnbad på fredagar och familjebad på söndagar. Avvikande tider under jul- och sommarlov publiceras av Lillhagsbadet."],
+      "links": [{ "title": "Lovtider hos Lillhagsbadet", "url": "https://www.facebook.com/lillhagsbadet" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/wp-content/uploads/2018/04/lillhagsbadet.jpg", "caption": "Lillhagsbadet" }]
+    }]
+  },
+  {
+    "id": "furuviks-aventyrspool",
+    "name": "Furuviks Äventyrspool",
+    "municipalityCode": "2180",
+    "operator": "Furuvik",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.furuvik.se/parken/badet",
+    "directory": "https://www.furuvik.se/parken",
+    "address": "Dannemansvägen 4",
+    "district": "Furuvik",
+    "location": [60.653109, 17.3396647],
+    "closedPattern": "badets sista öppetdag var",
+    "pools": [
+      { "name": "Äventyrspool", "kind": "leisure" },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Badet ingår i parkens entrébiljett. Under badsäsongen följer poolen normalt parkens tider och stänger kl. 19 på konsertkvällar."],
+      "links": [{ "title": "Parkens öppettider", "url": "https://www.furuvik.se/oppettider" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "https://images.ctfassets.net/udjaqv66jihd/6l0ng9drjP5xudVR5pMLgJ/a6347acadfdd42eade427998c2f669c2/badet-large.jpg", "caption": "Furuviks Äventyrspool" }]
+    }]
+  },
+  {
+    "id": "fjarran-hojderbadet",
+    "name": "Fjärran Höjderbadet",
+    "municipalityCode": "2180",
+    "operator": "Gävle kommun",
+    "format": "gavleOpeningLists",
+    "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/",
+    "hoursUrl": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/oppettider-och-kontakt/",
+    "factsUrl": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
+    "directory": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/",
+    "address": "Lantmäterigatan 5",
+    "district": "Villastan",
+    "location": [60.6643917, 17.1318411],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "groups": [
+      { "heading": "^Reception Fjärran", "label": "Reception", "kind": "entry" },
+      { "heading": "^Simhall Fjärran", "label": "Simhall", "kind": "swim", "poolKind": "lap" },
+      { "heading": "^Familjebad Fjärran", "label": "Familjebad", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "25-metersbassäng", "kind": "lap", "length": 25, "temperature": [26, 26] },
+      { "name": "Familjebassäng", "kind": "leisure" },
+      { "name": "Undervisningsbassäng", "kind": "teaching", "temperature": [34, 34] }
+    ],
+    "photoSources": [{
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
+      "images": [
+        { "url": "/wp-content/uploads/2025/11/Fjarran_hojder_2025_16-768x511.jpg", "caption": "Fjärran Höjderbadets inomhusbad" },
+        { "url": "/wp-content/uploads/2025/11/Fjarran_hojder_2025_3-768x511.jpg", "caption": "Fjärran Höjderbadets bassäng" }
+      ]
+    }]
+  },
+  {
+    "id": "fjarran-hojderbadet-utomhus",
+    "facilityId": "fjarran-hojderbadet",
+    "name": "Fjärran Höjderbadets utebad",
+    "municipalityCode": "2180",
+    "operator": "Gävle kommun",
+    "format": "gavleOpeningLists",
+    "environment": "outdoor",
+    "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/oppettider-och-kontakt/",
+    "address": "Lantmäterigatan 5",
+    "district": "Villastan",
+    "location": [60.6643917, 17.1318411],
+    "groups": [{ "heading": "^Motionsbassäng utomhus Fjärran", "label": "Motionsbassäng utomhus", "kind": "swim", "poolKind": "lap" }],
+    "pools": [{ "name": "50-metersbassäng", "kind": "lap", "length": 50 }]
+  },
+  {
+    "id": "valbobadet",
+    "name": "Valbobadet",
+    "municipalityCode": "2180",
+    "operator": "Gävle kommun",
+    "format": "poolScheduleTable",
+    "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/",
+    "hoursUrl": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valbobadet-oppettider/",
+    "factsUrl": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/bada/",
+    "directory": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/",
+    "address": "Fritidsvägen 6",
+    "district": "Valbo",
+    "location": [60.6372454, 17.0064405],
+    "amenities": ["sauna", "classes"],
+    "closedDays": [0, 2, 5, 6],
+    "closesPublicHolidays": true,
+    "groups": [
+      { "column": "^Bad$", "label": "Bassäng", "kind": "swim" },
+      { "column": "^Reception$", "label": "Reception", "kind": "entry" }
+    ],
+    "pools": [{ "name": "Inomhusbassäng", "kind": "lap", "length": 16 }],
+    "photoSources": [{
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/bada/",
+      "images": [
+        { "url": "/wp-content/uploads/2025/03/Valbobadet_inomhuspool_8.jpg", "caption": "Valbobadets inomhusbassäng" }
+      ]
+    }]
+  },
+  {
+    "id": "valbobadet-utomhus",
+    "facilityId": "valbobadet",
+    "name": "Valbobadets utomhusbad",
+    "municipalityCode": "2180",
+    "operator": "Gävle kommun",
+    "format": "summer",
+    "environment": "outdoor",
+    "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
+    "address": "Fritidsvägen 6",
+    "district": "Valbo",
+    "location": [60.6372454, 17.0064405],
+    "pools": [{ "name": "50-metersbassäng", "kind": "lap", "length": 50 }],
+    "photoSources": [{
+      "images": [{ "url": "/wp-content/uploads/2026/05/Valbobadet_12.jpg", "caption": "Valbobadets utomhusbassäng" }]
+    }]
+  },
+  {
     "id": "billesholms-simhall",
     "name": "Billesholms simhall",
     "municipalityCode": "1260",
@@ -2777,6 +2916,7 @@
     "format": "seasonNotice",
     "environment": "outdoor",
     "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/",
+    "hoursWordPress": "https://cms.landskrona.se/wp-json/wp/v2/pages/3390",
     "directory": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/",
     "address": "Badhusgatan 36",
     "district": "Landskrona",
@@ -2797,6 +2937,7 @@
     "format": "seasonNotice",
     "environment": "outdoor",
     "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/harslovsbadet/",
+    "hoursWordPress": "https://cms.landskrona.se/wp-json/wp/v2/pages/3449",
     "directory": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/",
     "address": "Mejerivägen 20",
     "district": "Härslöv",

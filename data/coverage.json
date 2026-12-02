@@ -402,6 +402,18 @@
     ]
   },
   {
+    "municipalityCode": "2180",
+    "status": "in review",
+    "sources": [
+      "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/",
+      "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/oppettider-och-kontakt/",
+      "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valbobadet-oppettider/",
+      "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/lillhagsbadet/",
+      "https://www.furuvik.se/parken/badet",
+      "https://www.gavle.se/torsvedsbadet/"
+    ]
+  },
+  {
     "municipalityCode": "2480",
     "status": "in review",
     "sources": [

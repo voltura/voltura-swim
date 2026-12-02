@@ -556,6 +556,22 @@ test("Landskrona separates the lap timetable from family swim, pool cutoff and a
   assert.deepEqual(hoursFor(section, section.hours[1], "2026-12-19"), []);
 });
 
+test("Gävle opening lists preserve the evening access rule and apply holiday hours instead", () => {
+  const venue = { id: "gavle", name: "Gävle pool", municipalityCode: "2180", operator: "Gävle kommun",
+    url: "https://example.com/", format: "gavleOpeningLists",
+    groups: [{ heading: "^Simhall$", label: "Simhall", kind: "swim" }] };
+  const html = `<main><ul><li>Kvällssim. Åldersgräns 18 år.</li></ul><div class="place-info"><h3>Simhall</h3>
+    <div class="opening-list-section"><div class="opening-list">
+      <div><p>Måndag–onsdag</p><p>06.30–19.30</p></div><div><p>Torsdag (19.00–21.30 kvällssim*)</p><p>06.30–19.00</p></div>
+      <div><p>Fredag–söndag</p><p>10.00–17.30</p></div></div></div>
+    <div class="opening-list-section"><p class="opening-section-title">Avvikande öppettider 2026</p>
+      <div class="opening-list"><div><p>Julafton 24 december</p><p>06.30–11.30</p></div></div></div></div></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-03"), [{ start: 390, end: 1140 },
+    { start: 1140, end: 1290, note: "Kvällssim. Åldersgräns 18 år." }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), [{ start: 390, end: 690 }]);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);

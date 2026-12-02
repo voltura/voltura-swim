@@ -38,6 +38,8 @@ const operatorLogos = new Map([
     ["Norrköpings kommun", "norrkopings-kommun.svg", 65, 62],
     ["Leda Teamet AB", "leda-teamet.png", 300, 300],
     ["Bjuvs kommun", "bjuvs-kommun.webp", 179, 71],
+    ["Gävle kommun", "gavle-kommun.svg", 110, 60],
+    ["Furuvik", "furuvik.png", 1281, 536],
     ["Landskrona stad", "landskrona-stad.svg", 242, 55],
     ["Landskrona Simsällskap", "landskrona-simsallskap.png", 1693, 2425],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
