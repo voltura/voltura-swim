@@ -25301,5 +25301,61 @@
         ]
       }
     ]
+  },
+  {
+    "id": "backefors-varmvattenbassang",
+    "name": "Varmvattenbassängen i Bäckefors",
+    "municipalityCode": "1460",
+    "operator": "Bengtsfors kommun",
+    "format": "backeforsPublicBooking",
+    "reservationOnly": true,
+    "url": "https://www.bengtsfors.se/uppleva-och-gora/varmvattenbassang",
+    "directory": "https://www.bengtsfors.se/uppleva-och-gora/turism-och-friluftsliv/badplatser",
+    "factsSelector": "main h1",
+    "address": "Dalslands sjukhus",
+    "district": "Bäckefors",
+    "location": [
+      58.798638,
+      12.163819
+    ],
+    "contact": {
+      "phone": "0531-52 75 85",
+      "email": "bassang@bengtsfors.se"
+    },
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "length": 10,
+        "temperature": 34.5,
+        "kind": "teaching"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Privatpersoner kan boka bemannad badtid i förväg. Ingång via den egna entrén på sjukhusets baksida."
+      ],
+      "links": [
+        {
+          "title": "Bokning och betalning",
+          "url": "https://www.bengtsfors.se/uppleva-och-gora/varmvattenbassang"
+        },
+        {
+          "title": "Hitta till Dalslands sjukhus",
+          "url": "https://fastighet.vgregion.se/sjukhus/dalslands-sjukhus/hitta-hit/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.bengtsfors.se/uppleva-och-gora/varmvattenbassang",
+        "images": [
+          {
+            "url": "/images/18.4b8a85d81a12f64e11c11c91/1792067154080/08d5519a-381f-43f7-a505-eee31fe3438f.jpg",
+            "preview": "/images/18.4b8a85d81a12f64e11c11c91/1792067154080/x480p/08d5519a-381f-43f7-a505-eee31fe3438f.jpg",
+            "caption": "Varmvattenbassängen vid Dalslands sjukhus"
+          }
+        ]
+      }
+    ]
   }
 ]

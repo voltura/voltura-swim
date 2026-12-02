@@ -240,6 +240,23 @@ function parseNossebroHours($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseBackeforsPublicBooking($, _venue, source) {
+  const title = heading($, "^bokningsbara tider$");
+  const table = title.parent().find("table").first();
+  const week = emptyWeek();
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+    if (day < 0) continue;
+    const intervals = lines($, cells.eq(1)).flatMap(line => clockRanges(line) ?? []);
+    week[day] = intervals.map(interval => ({ ...interval, restricted: true, note: "Förbokning krävs" }));
+  }
+  if (week.some(day => day === null) || !week.some(day => day.length)) {
+    throw new Error("Missing Bäckefors public booking schedule");
+  }
+  return { hours: [makeGroup({ label: "Bokningsbart bad", kind: "swim" }, week, source)] };
+}
+
 function parseJokkmokkWeek($, _venue, source, today) {
   const rows = lines($, ($("main").length ? $("main") : $("body")).find("p"));
   const regular = rows.map(row => row.match(/öppet för allmänheten\s+([^.!]+?)\s+kl(?:ockan)?\.?\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu)).find(Boolean);
@@ -13164,6 +13181,7 @@ const parsers = {
   boxholmSwim: parseBoxholmSwim,
   vadstenaSwim: parseVadstenaSwim,
   gusumSwim: parseGusumSwim,
+  backeforsPublicBooking: parseBackeforsPublicBooking,
   datedHasselabadetSummer: parseHasselabadetSummer,
   ockelboSwim: parseOckelboSwim,
   hoforsSwim: parseHoforsSwim,
