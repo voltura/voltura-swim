@@ -3515,6 +3515,43 @@ function motalaWidget($, spec) {
   return heading($, spec.heading).nextUntil("h2", ".mk_opening_hours_js").first();
 }
 
+async function fetchFalkenbergCalendar(url, today, fetchOfficial) {
+  const monday = addDays(today, -((new Date(today).getUTCDay() + 6) % 7));
+  return Promise.all(Array.from({ length: 4 }, (_, index) => {
+    const date = addDays(monday, index * 7);
+    const page = new URL(url);
+    page.searchParams.set("start", date);
+    return fetchOfficial(page.href, "json").then(data => ({ date, data }));
+  }));
+}
+
+function parseFalkenbergCalendar(pages, venue, source) {
+  const hours = venue.groups.map(spec => makeGroup(spec, emptyWeek(), source));
+  const exceptions = [];
+  for (const { date, data } of pages) {
+    if (data.start_date !== date || data.end_date !== addDays(date, 7) || !Array.isArray(data.events) ||
+      !Array.isArray(data.facilities) || venue.groups.some(spec => !data.facilities.includes(spec.calendar))) {
+      throw new Error("Unrecognized Falkenberg swimming calendar for " + date);
+    }
+    for (const [index, spec] of venue.groups.entries()) {
+      const windows = new Map();
+      for (const event of data.events.filter(row => row.facility === spec.calendar)) {
+        if (event.date < date || event.date >= data.end_date) continue;
+        const intervals = !event.is_all_day && clockRanges(event.start_time + "–" + event.end_time);
+        if (intervals?.length !== 1) throw new Error("Invalid Falkenberg swim event on " + event.date);
+        const note = /anpassad badtid/iu.test(event.title) ? "Anpassad badtid"
+          : /aftonbad/iu.test(event.title) ? "Aftonbad för vuxna" : undefined;
+        const window = note ? { ...intervals[0], note, restricted: true } : intervals[0];
+        windows.set(event.date, [...(windows.get(event.date) ?? []), window]);
+      }
+      for (let day = date; day < data.end_date; day = addDays(day, 1)) {
+        addOverride(exceptions, hours[index], day, windows.get(day) ?? []);
+      }
+    }
+  }
+  return { hours, exceptions };
+}
+
 async function fetchMotalaCalendar(venue, url, fetchOfficial) {
   const $ = load(await fetchOfficial(url));
   await Promise.all(venue.groups.map(async spec => {
@@ -3926,6 +3963,34 @@ function parseFjardhundra($, venue, source, today) {
     const mid = lines($, heading($, "^Avvikande öppettider$").next("ul").children("li"))
       .find(row => /^Midsommarafton\b/iu.test(row));
     if (mid && from <= eve && eve <= to) addOverride(result.exceptions, result.hours[0], eve, clock(mid));
+  }
+  return result;
+}
+
+function parseSjoviken($, _venue, source, today) {
+  const title = heading($, "^Öppettider 20\\d{2}$");
+  const year = Number(title.text().match(/20\d{2}/u)?.[0]);
+  const rows = lines($, title.closest(".et_pb_row").find("h4,p,li"));
+  const dates = rows.map(row => row.match(/^Öppet mellan (\d{1,2} \p{L}+)\s+(?:till|[-–])\s*(\d{1,2} \p{L}+)\.?$/iu)).find(Boolean);
+  if (!year || !dates) throw new Error("Missing published Sjöviken season");
+  const first = dateOf(dates[1], today, year);
+  const last = dateOf(dates[2], today, year);
+  const week = parseWeek(rows.filter(row => weekdayStart.test(row)));
+  const result = publishedSummer([{ from: first, to: last, week }], year, today, source);
+  if (!result.exceptions) return result;
+  const midsummer = rows.some(row => /stängt under midsommarafton/iu.test(row)) && holidayDates(year).midsommarafton;
+  const schoolHours = rows.find(row => /skolsimskola/iu.test(row));
+  const school = schoolHours?.match(/mellan (\d{1,2} \p{L}+)\s+till\s+(\d{1,2} \p{L}+).*?vardagarna kl\s+(\d{1,2})[.:](\d{2})/iu);
+  if (schoolHours && !school) throw new Error("Unrecognized Sjöviken school swim dates");
+  const schoolStart = school && dateOf(school[1], today, year);
+  const schoolEnd = school && dateOf(school[2], today, year);
+  for (const day of result.exceptions) {
+    if (day.from === midsummer) day.intervals = [];
+    else if (school && day.from >= schoolStart && day.from <= schoolEnd && (new Date(day.from).getUTCDay() + 6) % 7 < 5) {
+      const opening = minutes(school[3], school[4]);
+      day.intervals = day.intervals.map(value => ({ ...value, start: Math.max(value.start, opening) }))
+        .filter(value => value.start < value.end);
+    }
   }
   return result;
 }
@@ -5250,11 +5315,13 @@ const parsers = {
   datedTables: parseDated,
   datedList: parseDated,
   datedMotalaCalendar: parseMotalaCalendar,
+  datedFalkenbergCalendar: parseFalkenbergCalendar,
   datedLimeparkCalendar: parseLimeparkCalendar,
   datedSitevision: parseSitevisionCalendar,
   datedServiceGuide: parseServiceGuide,
   datedPublishedWeeks: parsePublishedWeeks,
   datedSeasonWeeks: parseSeasonWeeks,
+  datedSjoviken: parseSjoviken,
   datedLedaSummer: parseLedaSummer,
   datedStorviksbadet: parseStorviksbadet,
   datedFjardhundra: parseFjardhundra,
@@ -5330,7 +5397,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const hoursUrl = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
-  const published = venue.format === "datedLimeparkCalendar" || venue.format === "datedServiceGuide" ? opening : load(opening);
+  const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
   const supportingPage = venue.format === "datedLandbadet" ? parsedFactsPage : specialHours;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today, supportingPage);
@@ -5457,6 +5524,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const limepark = venue.format === "datedLimeparkCalendar";
         const opening = serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
+          : venue.format === "datedFalkenbergCalendar" ? fetchFalkenbergCalendar(venue.calendarUrl, today, fetchOfficial)
           : venue.format === "datedMotalaCalendar" ? fetchMotalaCalendar(venue, hours, fetchOfficial)
           : venue.format === "ystadArenaWeek" ? fetchYstadArenaHours(hours, venue, fetchOfficial, trySource) : venue.hoursWordPress
           ? fetchOfficial(venue.hoursWordPress, "json").then(page => {

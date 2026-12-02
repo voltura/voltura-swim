@@ -4555,6 +4555,124 @@
     ]
   },
   {
+    "id": "klitterbadet",
+    "name": "Klitterbadet",
+    "municipalityCode": "1382",
+    "operator": "Falkenbergs kommun",
+    "format": "datedFalkenbergCalendar",
+    "url": "https://klitterbadet.se/om-vara-bad/klitterbadet",
+    "hoursUrl": "https://klitterbadet.se/bra-att-veta/oeppettider",
+    "calendarUrl": "https://intranet.falkenberg.se/fbg_apps/services/google/oppet_klitterbadet.php",
+    "factsUrl": "https://klitterbadet.se/bada/badfakta",
+    "directory": "https://kommun.falkenberg.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simanlaggningar",
+    "address": "Havsbadsallén 2B",
+    "district": "Falkenberg",
+    "location": [56.8895, 12.4954],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 50, "lanes": 8 },
+      { "name": "Aktivitetsbassäng", "kind": "teaching", "temperature": [34, 34] },
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Vattenlekland", "kind": "leisure" }
+    ],
+    "groups": [
+      { "calendar": "Reception", "label": "Reception", "kind": "entry" },
+      { "calendar": "Simhall", "label": "Simhall", "kind": "swim", "poolKind": "lap", "poolLength": 50 },
+      { "calendar": "Aktivitetsbassäng", "label": "Aktivitetsbassäng", "kind": "swim", "poolKind": "teaching" },
+      { "calendar": "Gym", "label": "Gym", "kind": "gym" }
+    ],
+    "visit": {
+      "links": [
+        { "title": "Badets öppettider", "url": "https://klitterbadet.se/bra-att-veta/oeppettider" },
+        { "title": "Bassänger och besöksregler", "url": "https://klitterbadet.se/bada/badfakta" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://klitterbadet.se/bada/badfakta",
+      "images": [
+        { "url": "/templates/yootheme/cache/76/klitterbadet-motionsim-17-764700ec.jpeg", "preview": "https://klitterbadet.se/templates/yootheme/cache/58/klitterbadet-motionsim-17-5801576d.webp", "caption": "Klitterbadets 50-metersbassäng" },
+        { "url": "/templates/yootheme/cache/03/klittebadet-lilla-16-031667a2.jpeg", "caption": "Barnbassängen på Klitterbadet" },
+        { "url": "/templates/yootheme/cache/15/klitterbadet-aktivitetsbassangen-2-153f1a94.jpeg", "caption": "Aktivitetsbassängen på Klitterbadet" }
+      ]
+    }]
+  },
+  {
+    "id": "vessigebrobadet",
+    "name": "Vessigebrobadet",
+    "municipalityCode": "1382",
+    "operator": "Falkenbergs kommun",
+    "format": "datedFalkenbergCalendar",
+    "url": "https://klitterbadet.se/om-vara-bad/vessigebrobadet",
+    "hoursUrl": "https://klitterbadet.se/bra-att-veta/oeppettider",
+    "calendarUrl": "https://intranet.falkenberg.se/fbg_apps/services/google/oppet_klitterbadet.php",
+    "directory": "https://kommun.falkenberg.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simanlaggningar",
+    "address": "Sjönevadsvägen 26",
+    "district": "Vessigebro",
+    "location": [56.974755, 12.671711],
+    "environment": "outdoor",
+    "amenities": ["sauna"],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "groups": [
+      { "calendar": "Vessigebrobadet", "label": "Bassänger", "kind": "swim" }
+    ],
+    "visit": { "notes": ["Säsongsöppet. Badet är kontantfritt."] },
+    "photoSources": [{
+      "images": [{ "url": "/templates/yootheme/cache/0f/vessigebadet-12-0fa4fa7d.jpeg", "preview": "https://klitterbadet.se/templates/yootheme/cache/ae/vessigebadet-12-aed0f696.webp", "caption": "Vessigebrobadets utomhusbassänger" }]
+    }]
+  },
+  {
+    "id": "sjovikens-badanlaggning-atran",
+    "name": "Sjövikens badanläggning",
+    "municipalityCode": "1382",
+    "operator": "Ätrans Turist & Fritid",
+    "format": "datedSjoviken",
+    "url": "https://atransturist.se/gora/bad/",
+    "directory": "https://falkenberg.se/se-gora/aktiviteter/bada-simma/badanlaggningar/",
+    "address": "Eseredsvägen 3",
+    "district": "Ätran",
+    "location": [57.12497385, 12.95067002],
+    "environment": "outdoor",
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
+      { "name": "Barnbassäng", "kind": "leisure", "length": 25 },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Bassängerna är öppna för allmänheten under sommarsäsongen."] },
+    "photoSources": [{
+      "images": [{ "url": "/wp-content/uploads/2021/04/bad-16-9.jpg", "caption": "Utomhusbassängen vid Sjöviken i Ätran" }]
+    }]
+  },
+  {
+    "id": "skrea-camping-pool",
+    "name": "Skrea Campings pool",
+    "municipalityCode": "1382",
+    "operator": "Skrea Camping",
+    "format": "seasonNotice",
+    "url": "https://www.skreacamping.se/Erbjudande/poolen",
+    "hoursUrl": "https://www.skreacamping.se/Om",
+    "directory": "https://falkenberg.se/se-gora/aktiviteter/bada-simma/badanlaggningar/",
+    "address": "Strandvägen 55",
+    "district": "Falkenberg",
+    "location": [56.8828, 12.5151],
+    "environment": "outdoor",
+    "closedPattern": "poolen är stängd för säsongen",
+    "pools": [
+      { "name": "Utomhusbassäng", "kind": "leisure" },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Säsongsöppet. Dagsentré för besökare som inte bor på campingen."],
+      "links": [{ "title": "Poolens aktuella öppettider", "url": "https://www.skreacamping.se/Om#Oppettider" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/Images/Aktuellt/2pool.jpg", "caption": "Skrea Campings tempererade utomhusbassänger" }]
+    }]
+  },
+  {
     "id": "fyrishov",
     "name": "Fyrishov",
     "municipalityCode": "0380",

@@ -465,6 +465,19 @@
     ]
   },
   {
+    "municipalityCode": "1382",
+    "status": "in review",
+    "sources": [
+      "https://kommun.falkenberg.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simanlaggningar",
+      "https://falkenberg.se/se-gora/aktiviteter/bada-simma/badanlaggningar/",
+      "https://klitterbadet.se/bra-att-veta/oeppettider",
+      "https://klitterbadet.se/om-vara-bad/vessigebrobadet",
+      "https://atransturist.se/gora/bad/",
+      "https://www.skreacamping.se/Erbjudande/poolen",
+      "https://kommun.falkenberg.se/bygga-bo-och-miljo/falkenberg-vaxer/byggprojekt/nytt-badhus-i-falkenberg"
+    ]
+  },
+  {
     "municipalityCode": "1383",
     "status": "in review",
     "sources": [
