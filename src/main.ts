@@ -73,7 +73,9 @@ let listResultKey = "";
 let listResults: ReturnType<typeof findFacilities> = [];
 const featureWidths = new WeakMap<HTMLElement, number>();
 const featureResize = new ResizeObserver(entries => {
-  for (const { target } of entries) fitFeatures(target as HTMLElement);
+  requestAnimationFrame(() => {
+    for (const { target } of entries) if (target.isConnected) fitFeatures(target as HTMLElement);
+  });
 });
 const thumbnailPreload = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
