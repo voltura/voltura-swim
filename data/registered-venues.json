@@ -1305,6 +1305,39 @@
     ]
   },
   {
+    "id": "gasthamnspoolen-ulvohamn",
+    "name": "Gästhamnspoolen",
+    "municipalityCode": "2284",
+    "operator": "Ulvö Lakeside Resort",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "requiredText": "Du köper ditt badband",
+    "url": "https://ulvohotell.se/sv/upptack-ulvon",
+    "factsSelector": ".cms-text-content:has(p:contains('Gästhamnspoolen'))",
+    "directory": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    "address": "Ulvö hamngata 104",
+    "district": "Ulvöhamn",
+    "location": [63.02195, 18.65824],
+    "contact": { "phone": "070-302 00 92" },
+    "pools": [
+      { "name": "Tempererad simbassäng", "length": 25, "kind": "lap" },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Sommarbad vid hotellbryggan. Dagsbesökare köper badband i konditoriet i den röda sjöboden intill poolen."],
+      "links": [{ "title": "Ulvö Lakeside Resort", "url": "https://ulvolakeside.com/" }]
+    },
+    "photoSources": [{
+      "url": "https://ulvohotell.se/sv/upptack-ulvon",
+      "publisher": "Ulvö Hotell",
+      "images": [{
+        "url": "/sites/cb_ulvohotell/files/styles/w960/public/poolen.jpg.webp?itok=Xz0IC8UD",
+        "preview": "/sites/cb_ulvohotell/files/styles/w480/public/poolen.jpg.webp?itok=lkPgot3Y",
+        "caption": "Gästhamnspoolen i Ulvöhamn"
+      }]
+    }]
+  },
+  {
     "id": "himlabadet",
     "name": "Himlabadet",
     "municipalityCode": "2281",

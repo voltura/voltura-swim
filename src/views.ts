@@ -373,6 +373,7 @@ const operatorLogos = new Map([
   ["Säters kommun", { src: `${base}operators/saters-kommun.svg`, kind: "local operator-logo-local-dark", width: 644, height: 253 }],
   ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
   ["Gustavsbergsbadet AB", { src: `${base}operators/gustavsbergsbadet.png`, kind: "local operator-logo-gustavsberg", width: 135, height: 71 }],
+  ["Ulvö Lakeside Resort", { src: `${base}operators/ulvo-lakeside-resort.webp`, kind: "local operator-logo-local-dark", width: 418, height: 359 }],
   ["Föreningen Kvarnparksbadets Vänner", { src: `${base}operators/kvarnparksbadet.png`, kind: "local operator-logo-kvarnparksbadet", width: 880, height: 125 }],
   ["Uppsala kommun arenor och fastigheter AB", { src: `${base}operators/uppsala-arenor-och-fastigheter.svg`, kind: "local operator-logo-uppsala-arenor", width: 273, height: 79 }],
   ["Vallentuna kommun", { src: `${base}operators/vallentuna-kommun.svg`, kind: "local operator-logo-vallentuna", width: 170, height: 52 }],
