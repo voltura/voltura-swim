@@ -13,6 +13,22 @@ export function formatLengths(metres: readonly number[], locale: Language, units
   return metres.map(length => number.format(imperial ? length / 0.3048 : length)).join("/") + (imperial ? " ft" : " m");
 }
 
+export function formatDistance(kilometres: number, locale: Language, units: DistanceUnits) {
+  const metres = kilometres * 1_000;
+  const miles = metres / 1_609.344;
+  let value: number;
+  let unit: string;
+  if (units === "imperial") {
+    if (miles >= 0.25) [value, unit] = [miles, "mi"];
+    else [value, unit] = [metres / 0.9144, "yd"];
+  } else if (metres >= 10_000) [value, unit] = [metres / 10_000, "mil"];
+  else if (metres >= 1_000) [value, unit] = [kilometres, "km"];
+  else [value, unit] = [metres, "m"];
+
+  const digits = unit === "km" || unit === "mil" || unit === "mi" ? 2 : 0;
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value) + " " + unit;
+}
+
 export function installGuidance(nav: Pick<Navigator, "userAgent" | "platform" | "maxTouchPoints">, installed: boolean): Message {
   if (installed) return "installInstalled";
   const agent = nav.userAgent;

@@ -5,6 +5,7 @@ import test from "node:test";
 import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices } from "../scripts/stockholm.mjs";
 import { medleyHours } from "../scripts/medley.mjs";
+import { sourceTexts } from "../scripts/source-text.mjs";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -13,11 +14,13 @@ registerHooks({
   },
 });
 
-const { availability, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor } = await import("../src/availability.ts");
+const { availability, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, visitDisruption } = await import("../src/availability.ts");
 const { findFacilities, initialFilters, directions } = await import("../src/directory.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
 const { englishForSource } = await import("../src/source-english.ts");
-const { formatLengths, installGuidance, languageFlags } = await import("../src/preferences.ts");
+const { formatDistance, formatLengths, installGuidance, languageFlags } = await import("../src/preferences.ts");
+const { reviewedSource } = await import("../src/source-reviewed.ts");
+const { facilityAmenity } = await import("../src/model.ts");
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
@@ -93,7 +96,7 @@ test("dated caps and swim-only closures affect their own dates and service", () 
   assert.equal(hoursFor(section, section.hours[1], "2026-12-12")[0].end, 960);
 });
 
-test("future plans combine the exact pool, entry time and scoped amenities", () => {
+test("future plans combine the exact pool and entry time with facility-wide amenities", () => {
   const date = new Date("2026-12-02T12:00Z");
   const venue = openTestVenue(date);
   const [section] = venue.sections;
@@ -111,8 +114,6 @@ test("future plans combine the exact pool, entry time and scoped amenities", () 
   filters.plan.minute = 680;
   filters.environment = "outdoor";
   filters.amenities.add("gym");
-  assert.equal(findFacilities([venue], filters, "name", undefined, date, true).length, 0);
-  filters.amenities.clear();
   const results = findFacilities([venue], filters, "name", undefined, date, true);
   assert.deepEqual(results[0].sections.map(item => item.id), ["outdoor"]);
   assert.equal(findFacilities([venue], filters, "name", undefined, date, false).length, 0);
@@ -194,6 +195,8 @@ test("catalogue includes both operators, verified entrances, schedules and the r
   assert.equal(eriks.sections.length, 2);
   assert.notDeepEqual(eriks.sections[0].location, eriks.sections[1].location);
   assert.equal(eriks.sections[0].amenities.hotTub.count, 3);
+  assert.deepEqual(facilityAmenity(eriks, "sauna"), { available: true });
+  assert.deepEqual(facilityAmenity(eriks, "hotTub"), { available: true, count: 3 });
   assert.equal(facility("vallingby-simhall").alternative, "nalstabadet");
   assert.notDeepEqual(eriks.sections[0].location, facility("nalstabadet").sections[0].location);
   assert.equal(facility("medley-myrsjo-badhus").upcoming, true);
@@ -244,4 +247,34 @@ test("English source copy preserves access rules and leaves new notices availabl
   assert.equal(englishForSource("En inomhusbarnpool med en rutschkana, fontäner och människor som leker i vattnet."),
     "A children’s indoor pool with a slide, fountains and people playing in the water.");
   assert.equal(englishForSource("Opåverkad bassäng öppnar först när felet har avhjälpts."), undefined);
+});
+
+test("source translation distinguishes descriptive copy from operator access rules", () => {
+  const rows = new Map(sourceTexts(fixture));
+  assert.equal(rows.get("bara öppet för personer med funktionsnedsättning"), true);
+  assert.equal(rows.get("En inomhusbarnpool med en rutschkana, fontäner och människor som leker i vattnet."), false);
+  const hours = englishForSource("bara motionssim till lugn musik 20.00–21.00");
+  assert.equal(reviewedSource(hours, "de"), "Nur Bahnschwimmen mit ruhiger Musik 20:00–21:00");
+  for (const language of Object.keys(languages).filter(language => language !== "sv" && language !== "en")) {
+    assert.match(reviewedSource(hours, language), /20:00–21:00/u);
+  }
+});
+
+test("visit notices separate today's swimming disruptions from music and future repairs", () => {
+  const [section] = facility("farsta-simhall").sections;
+  const repair = section.notices.find(notice => notice.from === "2027-01-11");
+  const music = section.notices.find(notice => /musik/u.test(notice.text));
+  assert.equal(visitDisruption(section, repair, "2026-12-02"), false);
+  assert.equal(visitDisruption(section, repair, "2027-01-12"), true);
+  assert.equal(visitDisruption(section, music, "2026-12-02"), false);
+});
+
+test("distance uses compact local units and pool lengths keep their own scale", () => {
+  assert.equal(formatDistance(0.35, "en", "metric"), "350 m");
+  assert.equal(formatDistance(2.13, "en", "metric"), "2.13 km");
+  assert.equal(formatDistance(14.376, "sv", "metric"), "1,44 mil");
+  assert.equal(formatDistance(0.01, "en", "imperial"), "11 yd");
+  assert.equal(formatDistance(2.13, "en", "imperial"), "1.32 mi");
+  assert.equal(formatLengths([25, 50], "en", "metric"), "25/50 m");
+  assert.equal(formatLengths([25, 50], "en", "imperial"), "82/164 ft");
 });

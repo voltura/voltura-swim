@@ -8,8 +8,9 @@ import { languages, resolveLanguage, translate, type LanguagePreference, type Me
 import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
+import { localizedSource, refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { watchForAppUpdates } from "./updates";
-import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, localizedSource, statusText, type DetailTab, type Photo } from "./views";
+import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits };
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -44,6 +45,12 @@ let extraOpen = false;
 let plannerOpen = false;
 let lastDetailMarkup = "";
 let feedbackTimer = 0;
+const expandedFeatures = new Set<string>();
+let featuresFilterKey = "";
+const featureWidths = new WeakMap<HTMLElement, number>();
+const featureResize = new ResizeObserver(entries => {
+  for (const { target } of entries) fitFeatures(target as HTMLElement);
+});
 
 window.addEventListener("pointerdown", () => { document.documentElement.dataset.input = "pointer"; }, { capture: true, passive: true });
 window.addEventListener("keydown", event => {
@@ -145,13 +152,29 @@ function planDateOptions(today: string, selected: string) {
   }), selected);
 }
 
+function clockOptions(count: number, selected: number) {
+  return ordinalOptions(Array.from({ length: count }, (_, value) => [value, String(value).padStart(2, "0")]), selected);
+}
+
+function minuteOptions(selected: number) {
+  const minutes = Array.from({ length: 60 }, (_, minute): [number, string] => [minute, String(minute).padStart(2, "0")]);
+  return `<optgroup label="${tHtml("quarterHours")}">${ordinalOptions(minutes.filter(([minute]) => minute % 15 === 0), selected)}</optgroup>
+    <optgroup label="${tHtml("otherMinutes")}">${ordinalOptions(minutes.filter(([minute]) => minute % 15 !== 0), selected)}</optgroup>`;
+}
+
 function planner() {
   const { date, minute } = filters.plan ?? localClock(new Date());
   const today = localClock(new Date()).date;
   return `<div class="extra-filters planner" id="planner"${plannerOpen ? "" : " hidden"}>
     <p class="plan-intro">${tHtml("planIntro")}</p>
     <div class="field-selects"><label>${tHtml("date")}<select name="plan-date" required>${planDateOptions(today, date)}</select></label>
-    <label>${tHtml("arrival")}<input name="plan-time" type="time" value="${time(minute)}" required></label></div>
+    <div class="plan-clock" role="group" aria-labelledby="arrival-label"><span id="arrival-label">${tHtml("arrival")}</span>
+      <div class="clock-selects">
+        <select name="plan-hour" aria-label="${tHtml("hour")}">${clockOptions(24, Math.floor(minute / 60))}</select>
+        <span aria-hidden="true">:</span>
+        <select name="plan-minute" aria-label="${tHtml("minute")}">${minuteOptions(minute % 60)}</select>
+      </div>
+    </div></div>
     <p class="muted">${tHtml("planNote")}</p></div>`;
 }
 
@@ -182,6 +205,7 @@ function catalogueView() {
 
 function render() {
   const { hash } = location;
+  featureResize.disconnect();
   ++mapSequence;
   map?.destroy();
   map = undefined;
@@ -240,6 +264,9 @@ function syncFilters() {
   const input = root.querySelector<HTMLInputElement>("#query");
   if (!input) return;
   input.value = filters.query;
+  root.querySelector('[data-action="filters"]')?.setAttribute("aria-expanded", String(extraOpen));
+  const extraPanel = root.querySelector<HTMLElement>("#extra-filters");
+  if (extraPanel) extraPanel.hidden = !extraOpen;
   root.querySelector('[data-action="open-filter"]')?.setAttribute("aria-pressed", String(filters.open));
   root.querySelector('[data-action="plan"]')?.setAttribute("aria-expanded", String(plannerOpen));
   const planPanel = root.querySelector<HTMLElement>("#planner");
@@ -276,9 +303,15 @@ function renderChips() {
 function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
+  featureResize.disconnect();
   const context = ctx();
   const { now, online } = context;
   if (filters.plan) refreshPlanDates(localClock(now).date);
+  const filterKey = JSON.stringify({ ...filters, amenities: [...filters.amenities].sort() });
+  if (filterKey !== featuresFilterKey) {
+    expandedFeatures.clear();
+    featuresFilterKey = filterKey;
+  }
   const results = findFacilities(catalogue?.facilities ?? [], filters, sort, point, now, online);
   const count = root.querySelector<HTMLElement>("#result-count")!;
   const locationState = root.querySelector<HTMLElement>("#location-state")!;
@@ -309,19 +342,20 @@ function renderResults() {
     const focusFacility = focused?.closest<HTMLElement>("[data-facility]")?.dataset.facility;
     const focusUrl = focused instanceof HTMLAnchorElement ? focused.getAttribute("href") : null;
     const focusDirections = Boolean(focused?.dataset.directions);
-    const focusFeatures = focused?.matches(".more-features summary");
-    const expanded = new Set([...target.querySelectorAll(".more-features[open]")].map(item => item.closest<HTMLElement>("[data-facility]")?.dataset.facility));
+    const focusFeatures = focused?.matches(".more-features, [data-pill]");
     target.innerHTML = results.length
-      ? `<div class="cards${settings.compact ? " compact-list" : ""}">${results.map(result => facilityCard(result, context, thumbnails, filters.amenities, settings.compact)).join("")}</div>`
+      ? `<div class="cards${settings.compact ? " compact-list" : ""}">${results.map(result =>
+        facilityCard(result, context, thumbnails, filters.amenities, settings.compact, expandedFeatures.has(result.facility.id))).join("")}</div>`
       : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
-    for (const item of target.querySelectorAll<HTMLDetailsElement>(".more-features")) {
-      if (expanded.has(item.closest<HTMLElement>("[data-facility]")?.dataset.facility)) item.open = true;
+    for (const row of target.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")) {
+      fitFeatures(row);
+      featureResize.observe(row);
     }
     if (focusFacility) {
       const card = target.querySelector<HTMLElement>(`[data-facility="${focusFacility}"]`);
       const next = focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
-        : focusFeatures ? card?.querySelector<HTMLElement>(".more-features summary")
+        : focusFeatures ? card?.querySelector<HTMLElement>(".more-features:not([hidden])")
         : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
       (next ?? card?.querySelector<HTMLElement>("h2 a") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
     }
@@ -345,6 +379,31 @@ function renderResults() {
     updateMap(map, results);
     map.resize();
   }).catch(() => { if (sequence === mapSequence && container.isConnected) onError(true); });
+}
+
+function fitFeatures(row: HTMLElement) {
+  const available = row.clientWidth;
+  if (row.hasAttribute("data-expanded") || !available || featureWidths.get(row) === available) return;
+  featureWidths.set(row, available);
+  const pills = [...row.querySelectorAll<HTMLElement>("[data-pill]")];
+  const more = row.querySelector<HTMLButtonElement>(".more-features")!;
+  for (const pill of pills) pill.hidden = false;
+  more.hidden = true;
+  const gap = Number.parseFloat(getComputedStyle(row).columnGap) || 0;
+  const widths = pills.map(pill => pill.getBoundingClientRect().width);
+  let visible = widths.length;
+  let used = widths.reduce((total, width) => total + width, 0) + gap * Math.max(0, visible - 1);
+  if (used <= available) return;
+  more.hidden = false;
+  const buttonWidth = more.getBoundingClientRect().width;
+  while (visible && used + gap + buttonWidth > available) {
+    used -= widths[visible - 1] + (visible > 1 ? gap : 0);
+    visible--;
+  }
+  pills.slice(visible).forEach(pill => { pill.hidden = true; });
+  const count = pills.length - visible;
+  more.textContent = `+${count}`;
+  more.setAttribute("aria-label", t("moreAmenities", { count }));
 }
 
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) {
@@ -400,7 +459,7 @@ async function checkUpdates() {
 function showSettings(showInstall = false) {
   const modes = (["system", "light", "dark"] as const).map(key => [key, t(key)] as [string, string]);
   const themes = themeIds.map(key => [key, t(key)] as [string, string]);
-  const units: [DistanceUnits, string][] = [["metric", t("metres")], ["imperial", t("feet")]];
+  const units: [DistanceUnits, string][] = [["metric", t("metric")], ["imperial", t("imperial")]];
   const flagStart = (language: keyof typeof languages) => `<img class="language-flag" src="${base}flags/${languageFlags[language]}.svg" width="24" height="18" alt="">`;
   const flags = `<option value="auto"${settings.language === "auto" ? " selected" : ""}>${icon("globe", 18)}<span>${tHtml("automatic")}</span></option>`
     + Object.entries(languages).map(([key, name]) => `<option lang="${e(key)}" value="${e(key)}"${key === settings.language ? " selected" : ""}>${flagStart(key as keyof typeof languages)}<span>${e(name)}</span></option>`).join("");
@@ -471,6 +530,7 @@ function openPage(url: string) {
 function clearFilters() {
   filters = initialFilters();
   plannerOpen = false;
+  extraOpen = false;
   syncFilters();
   renderResults();
   root.querySelector<HTMLElement>('[data-action="filters"]')?.focus();
@@ -505,9 +565,11 @@ function togglePlanner() {
   filters.plan = { date: minute >= 1440 ? addDays(clock.date, 1) : clock.date, minute: minute % 1440 };
   const panel = root.querySelector<HTMLElement>("#planner");
   const dateField = panel?.querySelector<HTMLSelectElement>('[name="plan-date"]');
-  const timeField = panel?.querySelector<HTMLInputElement>('[name="plan-time"]');
+  const hourField = panel?.querySelector<HTMLSelectElement>('[name="plan-hour"]');
+  const minuteField = panel?.querySelector<HTMLSelectElement>('[name="plan-minute"]');
   if (dateField) dateField.innerHTML = planDateOptions(clock.date, filters.plan.date);
-  if (timeField) timeField.value = time(filters.plan.minute);
+  if (hourField) hourField.value = String(Math.floor(filters.plan.minute / 60));
+  if (minuteField) minuteField.value = String(filters.plan.minute % 60);
   syncFilters();
   renderResults();
 }
@@ -604,10 +666,8 @@ document.addEventListener("click", event => {
   }
   if (photo !== undefined && venue) showPhoto(venue, Number(photo));
   if (action === "filters") {
-    const panel = root.querySelector<HTMLElement>("#extra-filters")!;
-    panel.hidden = !panel.hidden;
-    extraOpen = !panel.hidden;
-    clicked.setAttribute("aria-expanded", String(!panel.hidden));
+    extraOpen = !extraOpen;
+    syncFilters();
   }
   if (action === "open-filter") {
     filters.open = !filters.open;
@@ -617,6 +677,18 @@ document.addEventListener("click", event => {
   }
   if (action === "plan") togglePlanner();
   if (action === "density" && view === "list") toggleListDensity();
+  if (action === "more-features") {
+    const row = clicked.closest<HTMLElement>(".card-features")!;
+    const id = row.closest<HTMLElement>("[data-facility]")!.dataset.facility!;
+    expandedFeatures.add(id);
+    row.setAttribute("data-expanded", "");
+    featureResize.unobserve(row);
+    const hidden = [...row.querySelectorAll<HTMLElement>("[data-pill][hidden]")];
+    for (const pill of hidden) pill.hidden = false;
+    clicked.hidden = true;
+    hidden[0]?.setAttribute("tabindex", "-1");
+    hidden[0]?.focus({ preventScroll: true });
+  }
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") clearFilters();
   if (action === "settings" || action === "install") showSettings(action === "install");
@@ -630,6 +702,10 @@ document.addEventListener("click", event => {
   }
   if (action === "retry") void loadCatalogue();
   if (action === "share") void share();
+  if (action === "source-original") {
+    toggleSourceOriginal();
+    updateDetail();
+  }
   if (action === "alternative" && selectedFacility) {
     filters.query = "";
     filters.exclude = selectedFacility;
@@ -641,26 +717,20 @@ document.addEventListener("click", event => {
   }
 });
 
-function updatePlanInputs(restoreInvalid: boolean) {
-  const date = root.querySelector<HTMLSelectElement>('[name="plan-date"]');
-  const clock = root.querySelector<HTMLInputElement>('[name="plan-time"]');
-  if (date?.checkValidity() && clock?.checkValidity() && /^\d{2}:\d{2}$/u.test(clock.value)) {
-    const [hour, minute] = clock.value.split(":").map(Number);
-    const value = hour * 60 + minute;
-    if (filters.plan?.date !== date.value || filters.plan.minute !== value) {
-      filters.plan = { date: date.value, minute: value };
-      renderResults();
-    }
-  } else if (restoreInvalid && date && clock && filters.plan) {
-    date.value = filters.plan.date;
-    clock.value = time(filters.plan.minute);
-  }
+function updatePlanInputs() {
+  const date = root.querySelector<HTMLSelectElement>('[name="plan-date"]')?.value;
+  const hour = root.querySelector<HTMLSelectElement>('[name="plan-hour"]')?.value;
+  const minute = root.querySelector<HTMLSelectElement>('[name="plan-minute"]')?.value;
+  if (!date || !hour || !minute) return;
+  const value = Number(hour) * 60 + Number(minute);
+  if (filters.plan?.date === date && filters.plan.minute === value) return;
+  filters.plan = { date, minute: value };
+  renderResults();
 }
 
 document.addEventListener("input", event => {
   const input = event.target as HTMLInputElement;
   if (input.id === "query") { filters.query = input.value; renderResults(); }
-  if (input.name === "plan-time") updatePlanInputs(false);
 });
 
 document.addEventListener("change", event => {
@@ -676,8 +746,8 @@ document.addEventListener("change", event => {
       else url.searchParams.delete(parameter);
       link.href = url.href;
     }
-  } else if (control.name === "plan-date" || control.name === "plan-time") {
-    updatePlanInputs(true);
+  } else if (["plan-date", "plan-hour", "plan-minute"].includes(control.name)) {
+    updatePlanInputs();
   } else if (control.name === "operator") { filters.operator = control.value; renderResults(); }
   else if (control.name === "environment") { filters.environment = control.value as typeof filters.environment; renderResults(); }
   else if (control.name === "length" || control.name === "temperature") { filters[control.name] = Number(control.value); renderResults(); }
@@ -696,6 +766,7 @@ document.addEventListener("change", event => {
       restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
       showSettings();
       dialog.querySelector<HTMLElement>(`[name="${control.name}"]`)?.focus();
+      void loadSourceCopy();
     } else if (control.name === "preference-units") {
       if (selectedFacility) updateDetail();
       else {
@@ -750,6 +821,12 @@ window.addEventListener("beforeinstallprompt", event => { event.preventDefault()
 window.addEventListener("appinstalled", () => { installedHere = true; installEvent = undefined; root.querySelector('[data-action="install"]')?.remove(); });
 dark.addEventListener("change", applySettings);
 
+async function loadSourceCopy() {
+  const activeLocale = locale;
+  await refreshSourceText(activeLocale);
+  if (locale === activeLocale && selectedFacility) updateDetail();
+}
+
 async function loadCatalogue(showBusy = true) {
   if (showBusy) { loading = true; if (!catalogue) render(); }
   try {
@@ -771,6 +848,7 @@ async function loadCatalogue(showBusy = true) {
       if (selectedFacility) updateDetail();
       else renderResults();
     }
+    void loadSourceCopy();
   } catch {
     fetchFailed = true;
     if (!catalogue) { loading = false; render(); }

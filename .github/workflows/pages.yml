@@ -19,7 +19,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -38,6 +38,23 @@ jobs:
         env:
           SWIM_PREVIOUS_CATALOG: ${{ steps.pages.outputs.base_url }}/data/catalog.v1.json
           SWIM_PREFER_PUBLISHED: "1"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scripts/translation-requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/voltura-swim-translation
+          key: source-translation-models-3c5af8e-37d8c68
+      - name: Install translation runtime
+        continue-on-error: true
+        run: python -m pip install -r scripts/translation-requirements.txt
+      - name: Refresh operator translations
+        continue-on-error: true
+        run: python scripts/translate-source.py
+        env:
+          SWIM_PREVIOUS_TRANSLATIONS: ${{ steps.pages.outputs.base_url }}
       - name: Build site and facility pages
         run: npm run build
         env:

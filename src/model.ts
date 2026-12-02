@@ -93,3 +93,14 @@ export type Catalog = {
   directories: Source[];
   facilities: Facility[];
 };
+
+export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
+  const reports = facility.sections.map(section => section.amenities[key]);
+  const confirmed = reports.filter(item => item.available === true);
+  if (!confirmed.length) {
+    return { available: reports.length && reports.every(item => item.available === false) ? false : null };
+  }
+  // Both listings can describe the same amenity. Use a published count only when the reports agree.
+  const counts = [...new Set(confirmed.flatMap(item => item.count === undefined ? [] : [item.count]))];
+  return counts.length === 1 ? { available: true, count: counts[0] } : { available: true };
+}

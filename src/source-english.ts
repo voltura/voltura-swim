@@ -263,6 +263,12 @@ En interiörbild av Åkeshovs simhalls äldre simbassäng med en väggmålning f
 const clocks = (time: string) => time.replace(/\./gu, ":");
 
 const policies: [RegExp, (...values: string[]) => string][] = [
+  [/^den (\d{1,2})[–-](\d{1,2}) (januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december) (\d{4}) håller vi alla bassänger stängda för underhåll\.$/u,
+    (from, to, month, year) => {
+      const months: Record<string, string> = { januari: "January", februari: "February", mars: "March", april: "April", maj: "May", juni: "June",
+        juli: "July", augusti: "August", september: "September", oktober: "October", november: "November", december: "December" };
+      return `All pools are closed for maintenance from ${from} to ${to} ${months[month]} ${year}.`;
+    }],
   [/^under skollov kan öppettiderna för undervisningsbassängen ändras på grund av extra simundervisning\. för information om vilka tider som gäller under loven kan du kontakta simhallens reception på telefon ([\d -]+)\.$/u,
     phone => "The teaching pool’s hours may change during school holidays because of extra swimming lessons. Call reception on " + phone + " for holiday hours."],
   [/^schema undervisningsbassäng, höstterminen (\d{4}) \(pdf\)$/u, year => "Teaching pool schedule · autumn term " + year + " (PDF)"],

@@ -72,6 +72,14 @@ export function noticeApplies(notice: { from?: string; to?: string }, date: stri
   return (!notice.from || notice.from <= date) && (!notice.to || date <= notice.to);
 }
 
+export function visitDisruption(section: Section, notice: NonNullable<Section["closure"]>, date: string) {
+  if (!noticeApplies(notice, date)) return false;
+  if (notice === section.closure) return true;
+  if (!(notice.from || notice.to || notice.ongoing)) return false;
+  // Music and similar programme information is still readable with operator notices.
+  return !/\bmusik\b/iu.test(notice.text) || /\b(?:stäng\w*|avstäng\w*|tävling\w*|ingen inpassering)\b/iu.test(notice.text);
+}
+
 export function hoursFor(section: Section, hours: Hours, date: string): Interval[] | null {
   if (section.closure && noticeApplies(section.closure, date)) return [];
   const published = section.exceptions.filter(override =>

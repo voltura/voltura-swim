@@ -4,6 +4,8 @@ const cacheName = prefix + "__REVISION__";
 const assets = __ASSETS__;
 const optionalIcons = new Set(__APP_ICONS__);
 const catalog = base + "data/catalog.v1.json";
+const localizedSource = base + "data/source-text/";
+const localizedSourceCache = "voltura-swim-source-text:" + base;
 const shellAssets = assets.filter(asset => asset.includes("/assets/index-"));
 const matchesShell = html => shellAssets.every(asset => html.includes(asset));
 
@@ -32,13 +34,14 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(base)) return;
-  if (event.request.mode === "navigate" || url.pathname === catalog) {
+  const data = url.pathname === catalog || url.pathname.startsWith(localizedSource);
+  if (event.request.mode === "navigate" || data) {
     const preserve = async () => {
-      const cache = await caches.open(cacheName);
+      const cache = await caches.open(url.pathname.startsWith(localizedSource) ? localizedSourceCache : cacheName);
       try {
         const response = await fetch(event.request, { signal: AbortSignal.timeout(8500) });
         if (!response.ok) return await cache.match(event.request, { ignoreVary: true }) ?? response;
-        if (url.pathname === catalog) {
+        if (data) {
           await cache.put(event.request, response.clone());
         } else if (response.headers.get("content-type")?.includes("text/html")) {
           const html = await response.clone().text();

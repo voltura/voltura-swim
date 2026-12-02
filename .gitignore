@@ -2,3 +2,4 @@ node_modules/
 dist/
 .cache/
 test-results/
+public/data/source-text/

@@ -1,5 +1,5 @@
 import { availability, fresh, localClock } from "./availability";
-import { amenityKeys, type AmenityKey, type Facility, type Hours, type Section } from "./model";
+import { facilityAmenity, type AmenityKey, type Facility, type Hours, type Section } from "./model";
 
 export type Point = [number, number];
 export type Filters = {
@@ -23,8 +23,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   const terms = fold(filters.query).split(/\s+/u).filter(Boolean);
   const result = facilities.flatMap(facility => {
     if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
-    const amenityMatches = (section: Section) => amenityKeys.filter(key => filters.amenities.has(key)).every(key =>
-      section.amenities[key].available === true);
+    if ([...filters.amenities].some(key => facilityAmenity(facility, key).available !== true)) return [];
     const matchingPools = (section: Section) => section.pools.filter(pool => (!filters.length || pool.length === filters.length)
       && (!filters.temperature || Boolean(pool.temperature && pool.temperature[0] >= filters.temperature)));
     const at = filters.plan ?? (filters.open ? localClock(now) : undefined);
@@ -37,7 +36,6 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     });
     const sections = facility.sections.filter(section => {
       if (filters.environment && section.environment !== filters.environment) return false;
-      if (!amenityMatches(section)) return false;
       if (filters.length || filters.temperature) {
         const pools = matchingPools(section);
         const blocked = currentWindows(section).filter(item => item.length && item.window.publicLanes === 0)
