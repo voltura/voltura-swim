@@ -592,6 +592,18 @@
     ]
   },
   {
+    "municipalityCode": "1430",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://munkedal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser",
+      "https://munkedal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar",
+      "https://munkedal.se/arkiv/nyheter/nyheter-2026/2026-03-02-beslut-vid-kommunfullmaktige-23-februari",
+      "https://nordicwellness.se/klubbar/gym-i-munkedal/",
+      "https://www.munkedalsherrgard.se/harkerud"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "1484",
     "status": "in review",
     "sources": [
