@@ -659,6 +659,17 @@
     ]
   },
   {
+    "municipalityCode": "1439",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://fargelanda.se/uppleva-och-gora/fritid/badplatser/",
+      "https://fargelanda.se/uppleva-och-gora/fritid/simskola/",
+      "https://www.vastsverige.com/fargelanda/se-och-gora/bada-och-leka/",
+      "https://ragnerud.com/swe/bo-i-naturen/camping/ragnerudsj-n"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "1430",
     "status": "reviewed with no eligible pool",
     "sources": [
