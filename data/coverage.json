@@ -1773,6 +1773,16 @@
     ]
   },
   {
+    "municipalityCode": "2260",
+    "status": "in review",
+    "sources": [
+      "https://invanare.ange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar.html",
+      "https://invanare.ange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/ljungandalens-bad--sport.html",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-ange-kommun.html"
+    ],
+    "note": "Kommunens simhall ligger i Fränsta. Övriga kommunala badplatser är naturbad."
+  },
+  {
     "municipalityCode": "2262",
     "status": "in review",
     "sources": [

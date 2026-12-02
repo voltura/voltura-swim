@@ -531,6 +531,41 @@
     }]
   },
   {
+    "id": "ljungandalens-bad-och-sport",
+    "name": "Ljungandalens Bad & Sport",
+    "municipalityCode": "2260",
+    "operator": "Ånge kommun",
+    "format": "ljungandalensHours",
+    "url": "https://invanare.ange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/ljungandalens-bad--sport.html",
+    "directory": "https://invanare.ange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar.html",
+    "factsSelector": "main",
+    "address": "Badhusvägen 9",
+    "district": "Fränsta",
+    "location": [62.4994, 16.170494],
+    "contact": { "phone": "0691-25 07 91" },
+    "pools": [
+      { "name": "Simbassängen", "kind": "lap", "length": 25 },
+      { "name": "Småbarnspoolerna", "kind": "leisure" },
+      { "name": "Varmpoolen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym"],
+    "visit": {
+      "notes": ["Vid motionssim måste du kunna simma 200 meter utan vila. Barn under 9 år och icke simkunniga barn badar i målsmans sällskap."],
+      "links": [{
+        "title": "Boka badet för kalas eller grupper",
+        "url": "https://ange.ibgo.se/"
+      }]
+    },
+    "photoSources": [{
+      "url": "https://invanare.ange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/ljungandalens-bad--sport.html",
+      "images": [{
+        "url": "https://invanare.ange.se/images/18.26cd2d8417c025238a5d6b09/1632989552440/Ljungandalens%20bad%20&%20sport.jpg",
+        "preview": "https://invanare.ange.se/images/18.26cd2d8417c025238a5d6b09/1632989552440/x480p/Ljungandalens%20bad%20&%20sport.jpg",
+        "caption": "Bassängen och rutschkanan på Ljungandalens Bad & Sport"
+      }]
+    }]
+  },
+  {
     "id": "timra-simhall",
     "name": "Timrå simhall",
     "municipalityCode": "2262",

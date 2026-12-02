@@ -2048,6 +2048,39 @@ function parseAkerbobadetOutdoor($, _venue, source, today) {
   return { hours: [makeGroup({ label: "Utomhusbassäng", kind: "swim" }, emptyWeek(), source)] };
 }
 
+function parseLjungandalensHours($, _venue, source) {
+  const rows = title => heading($, title).closest(".lp-decoration-faq").find("table tr").toArray();
+  const definitions = [
+    { label: "Allmänt bad", kind: "swim" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { label: "Familjebad för de minsta", kind: "swim", poolKind: "leisure", restricted: true },
+    { label: "Seniorbad", kind: "swim", restricted: true },
+    { label: "Styrkehall", kind: "gym" },
+  ];
+  const hours = definitions.map(definition => makeGroup(definition, emptyWeek(), source));
+  const parseRows = (title, schedules) => {
+    for (const row of rows(title)) {
+      const cells = $(row).children("th,td");
+      const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+      if (day < 0) continue;
+      const slots = lines($, cells.eq(1));
+      for (const { group } of schedules) group.week[day] = [];
+      for (const slot of slots) {
+        if (/^stängt$/iu.test(slot)) continue;
+        const schedule = schedules.find(({ definition }) => definition.kind === "gym" || slot.endsWith(definition.label));
+        const intervals = clockRanges(slot);
+        if (!schedule || !intervals) throw new Error("Unrecognized Ljungandalens swimming slot: " + slot);
+        const { group, definition } = schedule;
+        group.week[day].push(...intervals.map(window => definition.restricted ? { ...window, restricted: true } : window));
+      }
+    }
+  };
+  const schedules = definitions.map((definition, index) => ({ definition, group: hours[index] }));
+  parseRows("^Öppettider Simhall$", schedules.slice(0, -1));
+  parseRows("^Öppettider Styrkehall$", schedules.slice(-1));
+  return { hours };
+}
+
 function parseMonsterasHours($, venue, source) {
   const hours = venue.groups.map(group => {
     const timetable = heading($, "^" + group.heading + "$").nextUntil("h2,h3,h4", "ul").first();
@@ -12963,6 +12996,7 @@ const parsers = {
   oskarshamnSwim: parseOskarshamnSwim,
   salaSwim: parseSalaSwim,
   monsterasHours: parseMonsterasHours,
+  ljungandalensHours: parseLjungandalensHours,
   datedMoliden: parseMoliden,
   lunnevibadet: parseLunnevibadet,
   borgholmHours: parseBorgholmHours,
