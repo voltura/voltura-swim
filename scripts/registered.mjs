@@ -860,6 +860,88 @@ function parseSjuntorp($, _venue, source) {
   return { hours: [swim, entry] };
 }
 
+function parseSalaSwim($, _venue, source, today) {
+  const region = heading($, "^Öppettider$").nextUntil("h2,h3,h4");
+  const items = region.filter("p").toArray().map(node => lines($, node));
+  const week = emptyWeek();
+  const teaching = emptyWeek();
+  const admission = emptyWeek();
+  const lead = Number(lines($, region).join(" ").match(/sista insläpp sker (\d+) minuter före/iu)?.[1]);
+  if (!lead) throw new Error("Missing Sala's last admission cutoff");
+  const exclude = (windows, period) => windows.flatMap(window => [
+    { ...window, end: Math.min(window.end, period.start) },
+    { ...window, start: Math.max(window.start, period.end) },
+  ].filter(interval => interval.start < interval.end));
+  for (const [label, ...rows] of items) {
+    const titles = label?.replace(/:$/u, "").toLowerCase().split(/\s*[-–]\s*/u) ?? [];
+    if (!titles.length || titles.some(day => !weekdays.includes(day))) continue;
+    const windows = rows.filter(row => /^\d{1,2}[.:]\d{2}/u.test(row)).flatMap(row => {
+      const note = row.replace(/^\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2}\s*[-–—]?\s*/u, "").trim();
+      const restricted = /seniorbad/iu.test(note) || /motionssim/iu.test(note) && rows.some(value => /obemannad/iu.test(value));
+      return (clockRanges(row) ?? []).map(interval => ({ ...interval, ...(note && { note }), ...(restricted && { restricted }) }));
+    });
+    const adult = clockRanges((rows.find(row => /^Åldersgräns 18 år mellan/iu.test(row)) ?? "").replace(/\.$/u, ""))?.[0];
+    const swimSchool = clockRanges((rows.find(row => /upptagen för simskola/iu.test(row)) ?? "").replace(/\.$/u, ""))?.[0];
+    for (let day = weekdays.indexOf(titles[0]); day <= weekdays.indexOf(titles.at(-1)); day++) {
+      week[day] = adult ? [...exclude(windows, adult), { ...adult, restricted: true, note: "18-årsgräns" }]
+        .sort((a, b) => a.start - b.start) : windows;
+      const pool = week[day].filter(interval => !/motionssim/iu.test(interval.note ?? ""));
+      teaching[day] = rows.some(row => /undervisningsbassängen är stängd/iu.test(row)) ? []
+        : swimSchool ? exclude(pool, swimSchool) : pool;
+      admission[day] = windows.filter(interval => !interval.restricted)
+        .map(interval => ({ ...interval, end: interval.end - lead })).filter(interval => interval.start < interval.end);
+    }
+  }
+  const hours = [
+    makeGroup({ label: "25-metersbassängen", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source),
+    makeGroup({ label: "Undervisningsbassängen", kind: "swim", poolKind: "teaching", poolLength: 12.5 }, teaching, source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, admission, source),
+  ];
+  const exceptions = [];
+  const holidayRows = items.find(([label]) => label?.startsWith("Aftnar och helgdagar")) ?? [];
+  const closed = new Set(["nyårsdagen", "kristi himmelsfärd", "midsommarafton", "midsommardagen"]);
+  const holidayHours = clockRanges(holidayRows.find(row => /^Övriga aftnar och helgdagar/iu.test(row)) ?? "");
+  if (holidayHours && holidayRows.some(row => /^Stängt på nyårsdagen, Kristi himmelsfärdsdag, midsommarafton och midsommardagen/iu.test(row))) {
+    const year = Number(today.slice(0, 4));
+    for (const calendarYear of [year, year + 1]) {
+      for (const [name, date] of Object.entries(holidayDates(calendarYear))) {
+        if (date < today || !publicHolidays.includes(name) && !name.endsWith("afton") && name !== "pingstdagen") continue;
+        const intervals = closed.has(name) ? [] : holidayHours;
+        addOverride(exceptions, hours[0], date, intervals);
+        addOverride(exceptions, hours[2], date, intervals.map(interval => ({ ...interval, end: interval.end - lead })));
+        if (closed.has(name)) addOverride(exceptions, hours[1], date, []);
+      }
+    }
+  }
+  return { hours, exceptions };
+}
+
+function parseTarnabadet($, _venue, source, today) {
+  const title = heading($, "^Sommaren 20\\d{2}");
+  const year = Number(title.text().match(/20\d{2}/u)?.[0]);
+  const rows = lines($, title.nextUntil("h2,h3,h4"));
+  const open = rows.find(row => /öppet dagligen/iu.test(row))?.match(/(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2}).*?kl\s*([\d:.\s–-]+)/iu);
+  const lastEntry = rows.join(" ").match(/(?:kassa\/entré|entrén) stänger kl\s*(\d{1,2})(?:[.:](\d{2}))?/iu);
+  if (!year || !open || !lastEntry) throw new Error("Missing Tärnabadet season dates or admission hours");
+  const from = dateOf(open[1], today, year);
+  const to = dateOf(open[2], today, year);
+  const intervals = clockRanges(fullClock(open[3].trim()));
+  const cutoff = minutes(lastEntry[1], lastEntry[2]);
+  if (!intervals?.length || !Number.isFinite(cutoff)) throw new Error("Invalid Tärnabadet hours");
+  const result = publishedSummer([{ from, to, week: Array(7).fill(intervals) }], year, today, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  result.hours.push(entry);
+  const mid = holidayDates(year);
+  const closesMidsummer = rows.some(row => /midsommarafton\/midsommardagen stängt/iu.test(row));
+  for (const day of [...(result.exceptions ?? [])]) {
+    if (closesMidsummer && [mid.midsommarafton, mid.midsommardagen].includes(day.from)) day.intervals = [];
+    addOverride(result.exceptions, entry, day.from, day.intervals.map(value => ({
+      ...value, end: Math.min(value.end, cutoff),
+    })).filter(value => value.start < value.end));
+  }
+  return result;
+}
+
 function parseOskarshamnSwim($, _venue, source, today) {
   const tables = $("main table");
   const weekFor = name => parseWeek(tableRows($, tables.filter((_, table) => name.test(normal($(table).find("caption").text()))))
@@ -6380,6 +6462,8 @@ const parsers = {
   acticTabs: (page, venue, source, today) => parseActic(page, venue, source, today),
   gallivareSwim: parseGallivareSwim,
   oskarshamnSwim: parseOskarshamnSwim,
+  salaSwim: parseSalaSwim,
+  datedTarnabadet: parseTarnabadet,
   acticCarousel: (page, venue, source, today) => parseActic(page, venue, source, today),
   zoeziPoolHours: parseZoeziPoolHours,
   billesholmWeek: parseBillesholmWeek,

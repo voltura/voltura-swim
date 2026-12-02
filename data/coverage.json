@@ -898,6 +898,17 @@
     ]
   },
   {
+    "municipalityCode": "1981",
+    "status": "in review",
+    "sources": [
+      "https://www.sala.se/info/14135",
+      "https://www.sala.se/info/12713",
+      "https://www.sala.se/contactother/15459/",
+      "https://www.tarnabadet.se/",
+      "https://www.sala.se/message/42456/?type=service"
+    ]
+  },
+  {
     "municipalityCode": "0882",
     "status": "in review",
     "sources": [

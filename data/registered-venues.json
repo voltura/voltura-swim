@@ -4598,6 +4598,54 @@
     ]
   },
   {
+    "id": "larkans-familjebad",
+    "name": "Lärkans familjebad",
+    "operator": "Sala kommun",
+    "municipalityCode": "1981",
+    "format": "salaSwim",
+    "url": "https://www.sala.se/info/14135",
+    "factsUrl": "https://www.sala.se/contact/1866",
+    "address": "Sportfältsgatan 4",
+    "district": "Sala",
+    "location": [59.921931, 16.583075],
+    "contact": { "phone": "0224-74 78 31", "email": "simhallen@sala.se" },
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "length": 12.5, "kind": "teaching", "temperature": [33, 33] }
+    ],
+    "amenities": ["sauna", "gym"],
+    "visit": {
+      "notes": ["Vid skollov gäller särskilda badtider. Se kommunens schema för aktuella tider."],
+      "links": [{ "title": "Badentré och skollovstider", "url": "https://www.sala.se/info/14135" }]
+    },
+    "photoSources": [{
+      "url": "https://www.sala.se/info/14135",
+      "selector": "img[src*='Actic_Larkan_Sala']"
+    }]
+  },
+  {
+    "id": "tarnabadet",
+    "name": "Tärnabadet",
+    "operator": "Kumla-Tärna Bygdeutveckling",
+    "municipalityCode": "1981",
+    "format": "datedTarnabadet",
+    "url": "https://www.tarnabadet.se/",
+    "factsUrl": "https://www.sala.se/contactother/15459/",
+    "address": "Hustavägen 4",
+    "district": "Kumla kyrkby",
+    "location": [59.84896, 16.64614],
+    "environment": "outdoor",
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Plaskpool", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "photoSources": [{
+      "selector": "img[src*='/tarnabadet.jpg'], img[src*='/bild5_pojkar.jpg']"
+    }]
+  },
+  {
     "id": "arena-oskarshamn-simhall",
     "name": "Arena Oskarshamn simhall",
     "operator": "Oskarshamns kommun",
