@@ -1,0 +1,77 @@
+import { counties, municipalityCode, municipalities } from "./geography";
+import { base, escape as e } from "./html";
+import type { Catalog } from "./model";
+import type { ViewContext } from "./views";
+
+export function coveragePage(params = new URLSearchParams(location.search)) {
+  const page = params.get("browse");
+  return page === "counties" || page === "statistics" ? page : undefined;
+}
+
+export function readDirectoryArea(params = new URLSearchParams(location.search)) {
+  const municipality = municipalities.find(item => item.code === params.get("municipality"))?.code ?? "";
+  const county = counties.find(item => item.code === params.get("county"))?.code ?? "";
+  return { county: municipality ? municipality.slice(0, 2) : county, municipality };
+}
+
+export function coveragePath(page: "counties" | "statistics", county = "") {
+  return base + "?" + new URLSearchParams({ browse: page, ...(county && { county }) });
+}
+
+function directoryPath(county: string, municipality?: string) {
+  return base + "?" + new URLSearchParams({ county, ...(municipality && { municipality }) });
+}
+
+export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>, catalog: Catalog | undefined,
+  { t, locale }: ViewContext, failed: boolean) {
+  const { county: selectedCounty } = readDirectoryArea();
+  const region = page === "counties" ? counties.find(({ code }) => code === selectedCounty) : undefined;
+  const title = region?.name ?? t(page === "statistics" ? "poolStatistics" : "browseCounties");
+  const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a href="${base}">${e(t("back"))}</a>
+    ${page === "statistics" || region ? `<a href="${coveragePath("counties")}">${e(t("browseCounties"))}</a>` : ""}
+    ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
+  const header = `${links}<div class="title"><h1>${e(title)}</h1></div>`;
+  if (!catalog) return `${header}<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
+    ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}`;
+
+  const municipalityCounts = new Map<string, number>();
+  const countyCounts = new Map<string, number>();
+  const listed = new Set<string>();
+  for (const facility of catalog.facilities) {
+    if (listed.has(facility.id)) continue;
+    listed.add(facility.id);
+    const code = municipalityCode(facility);
+    if (!code) continue;
+    const county = code.slice(0, 2);
+    municipalityCounts.set(code, (municipalityCounts.get(code) ?? 0) + 1);
+    countyCounts.set(county, (countyCounts.get(county) ?? 0) + 1);
+  }
+  const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "sv");
+  const number = new Intl.NumberFormat(locale);
+  const rows = (items: { code: string; name: string }[], counts: Map<string, number>, url: (code: string) => string) =>
+    `<ul class="coverage-list" role="list">${items.map(({ code, name }) => `<li><a href="${e(url(code))}"><span>${e(name)}</span>
+      <span class="coverage-count">${e(t(counts.get(code) === 1 ? "oneListedPool" : "listedPoolsCount", { count: counts.get(code) ?? 0 }))}</span></a></li>`).join("")}</ul>`;
+
+  if (page === "statistics") {
+    const withListings = municipalities.filter(({ code }) => municipalityCounts.has(code)).sort((a, b) =>
+      municipalityCounts.get(b.code)! - municipalityCounts.get(a.code)! || byName(a, b));
+    const reviewed = catalog.coverage?.filter(item => item.status !== "in review") ?? [];
+    return `${header}<dl class="coverage-summary">
+      ${([
+        ["listedPools", number.format(listed.size)],
+        ["municipalitiesListed", `${number.format(municipalityCounts.size)} / ${number.format(municipalities.length)}`],
+        ["countiesListed", `${number.format(countyCounts.size)} / ${number.format(counties.length)}`],
+      ] as const).map(([label, amount]) => `<div><dt>${e(t(label))}</dt><dd>${e(amount)}</dd></div>`).join("")}
+    </dl>
+    <p class="coverage-explainer">${e(t("catalogueCountsNote"))}</p>
+    <p class="coverage-explainer">${e(t("coverageReviews", { complete: reviewed.filter(item => item.status === "coverage verified").length,
+      empty: reviewed.filter(item => item.status === "reviewed with no eligible pool").length }))}</p>
+    <h2 class="coverage-heading">${e(t("mostListedPools"))}</h2>
+    ${rows(withListings, municipalityCounts, code => directoryPath(code.slice(0, 2), code))}`;
+  }
+  if (!region) return `${header}${rows([...counties].sort(byName), countyCounts, code => coveragePath("counties", code))}`;
+  if (!countyCounts.has(region.code)) return `${header}<p class="coverage-explainer">${e(t("noPoolsListed"))}</p>`;
+  const inCounty = municipalities.filter(({ code }) => code.startsWith(region.code) && municipalityCounts.has(code)).sort(byName);
+  return `${header}<p class="coverage-explainer"><a href="${e(directoryPath(region.code))}">${e(t("allPoolsInCounty", { county: region.name }))}</a></p>
+    ${rows(inCounty, municipalityCounts, code => directoryPath(region.code, code))}`;
+}

@@ -159,6 +159,19 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .field-selects select { width:100%; }
 .geography-fields .button { align-self:end; justify-self:start; }
 .title p.coverage-note { font-size:0.875rem; margin-top:5px; }
+.coverage-note a { display:inline-block; padding-block:5px; margin-inline-start:.35em; }
+.coverage-nav { display:flex; flex-wrap:wrap; gap:0 20px; margin-bottom:12px; }
+.coverage-nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+.coverage-list { list-style:none; padding:0; margin:0; max-width:760px; display:grid; gap:7px; }
+.coverage-list a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; min-height:48px; padding:8px 14px; border:1px solid var(--line); border-radius:9px; background:var(--surface); font-weight:650; }
+.coverage-list a:hover { border-color:currentColor; }
+.coverage-count { color:var(--subtle); text-align:end; font-size:.875rem; font-weight:500; max-inline-size:clamp(7rem,40vw,14rem); }
+.coverage-explainer { color:var(--subtle); margin:0 0 16px; max-width:66ch; }
+.coverage-heading { margin:24px 0 12px; }
+.coverage-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); max-width:760px; gap:10px; margin:0 0 18px; }
+.coverage-summary div { border:1px solid var(--line); border-radius:9px; padding:12px 14px; background:var(--surface); }
+.coverage-summary dt { color:var(--subtle); }
+.coverage-summary dd { margin:4px 0 0; font-size:1.55rem; font-weight:750; font-variant-numeric:tabular-nums; }
 .more-results { display:flex; justify-content:center; padding-top:16px; }
 @media (max-width:310px) { .operator-field { grid-column:1 / -1; } }
 fieldset { margin:13px 0 0; padding:0; border:none; min-width:0; }

@@ -1,6 +1,7 @@
 import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, isTheme, themeIds, type Theme } from "./appearance";
+import { coveragePage, coveragePath, coverageView, readDirectoryArea } from "./coverage-view";
 import { directions, findFacilities, initialFilters, type Point, type Sort } from "./directory";
 import { counties, countyName, municipalities, municipalityCode, municipalityName } from "./geography";
 import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./html";
@@ -23,7 +24,7 @@ const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
 const catalogUrl = base + "data/catalog.v1.json";
 const reportUrl = "https://voltura.se/swim-report.php";
-let filters = initialFilters();
+let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
 const defaultSort: Sort = "availability";
 let sort: Sort = defaultSort, view: "list" | "map" = "list", detailTab: DetailTab = "hours";
 let settings = restoreSettings();
@@ -130,7 +131,7 @@ function shell(content: string) {
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button></div>
+  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button></div>
     <p id="catalogue-age">${catalogue ? e(t("updated", { date: formattedDate(catalogue.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) })) : ""}</p>
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
@@ -212,7 +213,8 @@ function planner() {
 function catalogueView() {
   return `<div class="directory">
     <div class="title"><h1>${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
-    ${catalogue ? `<p class="coverage-note">${e(t("coverage", { count: new Set(catalogue.facilities.map(municipalityCode).filter(Boolean)).size, total: municipalities.length }))}</p>` : ""}</div>
+    ${catalogue ? `<p class="coverage-note">${e(t("coverage", { count: new Set(catalogue.facilities.map(municipalityCode).filter(Boolean)).size, total: municipalities.length }))}
+      <a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a></p>` : ""}</div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${e(filters.query)}"></label>
     <div class="controls"><div class="quick-filters">
@@ -242,9 +244,14 @@ function render() {
   ++mapSequence;
   map?.destroy();
   map = undefined;
-  let content = catalogueView();
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
+  const browse = selectedFacility ? undefined : coveragePage();
+  let content = browse ? coverageView(browse, catalogue, ctx(), fetchFailed) : catalogueView();
   document.title = venue ? `${venue.name} · Voltura Swim` : "Voltura Swim";
+  if (browse) {
+    const region = browse === "counties" ? countyName(readDirectoryArea().county) : "";
+    document.title = `${region || t(browse === "statistics" ? "poolStatistics" : "browseCounties")} · Voltura Swim`;
+  }
   if (selectedFacility) {
     content = venue ? detailMarkup(venue)
       : `<a class="back" data-nav="home" href="${base}">${icon("back", 18)}${tHtml("back")}</a>
@@ -254,7 +261,7 @@ function render() {
   lastDetailMarkup = selectedFacility ? content : "";
   root.innerHTML = shell(content);
   root.querySelectorAll<HTMLAnchorElement>('[data-nav="home"]').forEach(link => { link.href = base; });
-  if (!selectedFacility) { syncFilters(); renderResults(); }
+  if (!selectedFacility && !browse) { syncFilters(); renderResults(); }
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
 }
 
@@ -363,6 +370,12 @@ function initializeCards(parent: ParentNode) {
 function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
+  const url = new URL(location.href);
+  for (const key of ["county", "municipality"] as const) {
+    if (filters[key]) url.searchParams.set(key, filters[key]);
+    else url.searchParams.delete(key);
+  }
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
   featureResize.disconnect();
   thumbnailPreload?.disconnect();
   const { now, online } = ctx();
@@ -1065,8 +1078,17 @@ async function loadCatalogue(showBusy = true) {
     else if (changed) {
       const age = root.querySelector<HTMLElement>("#catalogue-age");
       if (age) age.textContent = t("updated", { date: formattedDate(data.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) });
+      const browse = coveragePage();
       if (selectedFacility) updateDetail();
-      else renderResults();
+      else if (browse) {
+        const main = root.querySelector<HTMLElement>("#main");
+        const focusedLink = document.activeElement instanceof HTMLAnchorElement && main?.contains(document.activeElement)
+          ? document.activeElement.href : "";
+        if (main) {
+          main.innerHTML = coverageView(browse, data, ctx(), false);
+          if (focusedLink) [...main.querySelectorAll("a")].find(link => link.href === focusedLink)?.focus({ preventScroll: true });
+        }
+      } else renderResults();
     }
     void loadSourceCopy();
   } catch {
