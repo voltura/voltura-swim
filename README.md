@@ -1,6 +1,6 @@
 # Voltura Swim
 
-Find a pool in Greater Stockholm and see when you can get in. Voltura Swim is a free, installable web app for pools run by Stockholms stad and Medley.
+Find swimming pools and public entry hours in Sweden. Voltura Swim is a free, installable web app. Coverage starts in Stockholms län and expands as official sources are verified.
 
 **[Open Voltura Swim](https://swim.voltura.se/)**
 
@@ -8,7 +8,7 @@ Find a pool in Greater Stockholm and see when you can get in. Voltura Swim is a 
 
 - **Swim today.** Browse the list or map, check public entry hours, or turn on **Open now**. Use **Compact list** to scan more pools at once.
 - **Plan ahead.** Choose a date and arrival time in **Plan a swim**. Filter by operator, indoor or outdoor pools, length, water temperature, or amenities such as a sauna.
-- **Find the nearest pool.** Choose **Nearest** and allow location access to sort by straight-line distance. Cards keep showing distances when you change the sort order. Open directions in Apple Maps or Google Maps.
+- **Find pools in an area.** Choose a county and municipality under **Filters**, or select **Near me** for a straight-line radius. Choose **Nearest** to sort by distance. Directions open in Apple Maps or Google Maps.
 - **Check before you leave.** Facility pages show hours, disruptions, photos, and official links. See today’s published group classes without signing in, book on the operator’s site, and check published lane schedules at Eriksdalsbadet.
 
 Install Voltura Swim to browse the last saved catalogue offline. Settings include 16 languages, 13 themes, light and dark modes, and metric or imperial units.
@@ -32,6 +32,8 @@ npm run import
 Run `npm test` for the test suite or `npm run build` to generate the site and shareable facility pages in `dist/`.
 
 ## Data and deployment
+
+The [coverage plan](docs/sweden-rollout.md) records the source strategy and the checklist for Stockholms län. The national geography registry uses SCB codes and the municipality website index comes from SKR. [SCB county and municipality codes](https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/lan-och-kommuner/lan-och-kommuner-i-kodnummerordning/) · [SKR municipality directory](https://skr.se/kommunerochregioner/kommunerlista.8288.html)
 
 The catalogue imports official hours, notices and schedules. Each facility page links to its sources and shows the latest successful checks. Opening status becomes unconfirmed three hours after the last successful check of a required source. **Open now** excludes unconfirmed results. [Swimming halls from Stockholms stad](https://motionera.stockholm/trana-gymma-simma/simhallarna/) · [Outdoor pools from Stockholms stad](https://motionera.stockholm/hitta-utomhusbassang/) · [Medley facilities](https://www.medley.se/vara-anlaggningar/)
 

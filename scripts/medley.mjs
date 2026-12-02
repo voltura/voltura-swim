@@ -7,7 +7,7 @@ const outdoor = new Set(["norskogsbadet", "svedenbadet", "huvudstabadet"]);
 const municipalities = {
   jarfallabadet: "Järfälla", "nacka-simhall": "Nacka", nackenbadet: "Nacka",
   "sollentuna-sim-och-sporthall": "Sollentuna", "tyreso-aquarena": "Tyresö", "taby-simhall": "Täby",
-  vilundabadet: "Upplands Väsby", norskogsbadet: "Danderyd", "sora-simhall": "Österåker",
+  vilundabadet: "Upplands Väsby", norskogsbadet: "Täby", "sora-simhall": "Österåker",
   solskiftesbadet: "Österåker", "solna-simhall": "Solna", svedenbadet: "Solna",
   huvudstabadet: "Solna", "lidingo-simhall": "Lidingö", "myrsjo-badhus": "Nacka",
 };
@@ -270,6 +270,10 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
       return result ?? prior;
     }));
     venues.push(...batch.filter(Boolean));
+  }
+  const ids = new Set(venues.map(venue => venue.id));
+  for (const prior of old.values()) {
+    if (!ids.has(prior.id)) venues.push(prior);
   }
   return { venues, source: { url: medleyDirectory, checkedAt: stamp } };
 }

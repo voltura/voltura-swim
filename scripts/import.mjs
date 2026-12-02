@@ -6,6 +6,9 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { importMedley } from "./medley.mjs";
+import geography from "../data/sweden-geography.json" with { type: "json" };
+import coverage from "../data/coverage.json" with { type: "json" };
+import { importRegistered } from "./registered.mjs";
 import { importCityClasses, importMedleyClasses } from "./classes.mjs";
 
 const target = new URL("../public/data/catalog.v1.json", import.meta.url);
@@ -23,14 +26,43 @@ async function priorPublished() {
     if (data.version === 1 && Array.isArray(data.facilities)) return data;
   } catch (error) { console.warn("Previous published catalogue unavailable:", error.message); }
 }
+const requests = new Map();
+const hostQueues = new Map();
+const sourceFailures = new Set();
 const previous = process.env.SWIM_PREFER_PUBLISHED === "1"
   ? await priorPublished() ?? await priorLocal()
   : await priorLocal() ?? await priorPublished();
 const previousSections = new Map(previous?.facilities.flatMap(facility =>
   facility.sections.map(section => [section.id, section])) ?? []);
 const medleyImport = importMedley(fetchOfficial, trySource, previous, stamp, today);
+const registeredImport = importRegistered(fetchOfficial, trySource, previous, stamp, today);
 
-async function fetchOfficial(url, format = "text", init = {}) {
+function fetchOfficial(url, format = "text", init = {}) {
+  const cacheable = Object.keys(init).length === 0;
+  const key = format + " " + url;
+  if (cacheable && requests.has(key)) return requests.get(key);
+  const host = new URL(url).hostname;
+  const queue = hostQueues.get(host) ?? { active: 0, pending: [] };
+  hostQueues.set(host, queue);
+  const promise = new Promise((resolve, reject) => {
+    const run = () => {
+      queue.active++;
+      downloadOfficial(url, format, init).then(resolve, reject).finally(() => {
+        queue.active--;
+        queue.pending.shift()?.();
+      });
+    };
+    if (queue.active < 5) run();
+    else queue.pending.push(run);
+  });
+  if (cacheable) {
+    requests.set(key, promise);
+    promise.catch(() => requests.delete(key));
+  }
+  return promise;
+}
+
+async function downloadOfficial(url, format, init) {
   const options = { ...init, headers: { "User-Agent": "VolturaSwim/1.0 (+https://swim.voltura.se)", ...init.headers } };
   const temporary = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
   const request = async (attempt = 0) => {
@@ -59,6 +91,7 @@ async function trySource(name, run) {
   try { return await run(); }
   catch (error) {
     const reason = error.cause?.code || error.cause?.name;
+    sourceFailures.add(name);
     console.warn(`${name}: ${error.message}${reason ? ` (${reason})` : ""}`);
     return undefined;
   }
@@ -76,6 +109,7 @@ if ((!indoor || !outdoor) && !previous) throw new Error("Both official directori
 
 const inputs = [...(indoor ?? []), ...(outdoor ?? [])];
 const seasonalClosure = outdoorLanding ? outdoorLandingClosure(outdoorLanding) : undefined;
+const listedSections = new Set(inputs.map(item => item.id));
 const sections = [];
 for (let index = 0; index < inputs.length; index += 5) {
   sections.push(...await Promise.all(inputs.slice(index, index + 5).map(async item => {
@@ -163,8 +197,7 @@ const byFacility = new Map();
 for (const prior of previous?.facilities ?? []) {
   if (prior.operator !== "Stockholms stad") continue;
   const retained = prior.sections.filter(section => {
-    const indoorSource = section.sources.hours.url.startsWith(city + "/trana-gymma-simma/");
-    return indoorSource ? !indoor : !outdoor;
+    return !listedSections.has(section.id);
   });
   if (retained.length) byFacility.set(prior.id, { ...prior, sections: retained });
 }
@@ -191,8 +224,14 @@ for (const { item, section } of sections) {
   }
   byFacility.set(facility.id, facility);
 }
-const medley = await medleyImport;
-const facilities = [...byFacility.values(), ...medley.venues].sort((a, b) => a.name.localeCompare(b.name, "sv"));
+const [medley, registered] = await Promise.all([medleyImport, registeredImport]);
+const municipalityCodes = new Map(geography.municipalities.map(([code, name]) => [name, code]));
+const facilities = [...byFacility.values(), ...medley.venues, ...registered].sort((a, b) => a.name.localeCompare(b.name, "sv"));
+for (const facility of facilities) {
+  if (facility.id === "medley-norskogsbadet") facility.municipality = "Täby";
+  facility.municipalityCode ??= municipalityCodes.get(facility.municipality);
+}
+if (new Set(facilities.map(facility => facility.id)).size !== facilities.length) throw new Error("Duplicate facility IDs");
 if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");
 const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
@@ -210,6 +249,9 @@ const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [in
 if (medley.source) directories.push(medley.source);
 await mkdir(new URL(".", target), { recursive: true });
 const temp = new URL("catalog.v1.tmp", target);
-await writeFile(temp, JSON.stringify({ version: 1, generatedAt: stamp, directories, facilities }));
+await writeFile(temp, JSON.stringify({ version: 1, generatedAt: stamp, directories, facilities, coverage }));
 await rename(temp, target);
-console.log(`Published ${facilities.length} facilities from ${indoor?.length ?? 0} simhall, ${outdoor?.length ?? 0} outdoor and ${medley.venues.length} Medley listings, with ${facilities.filter(facility => facility.classes).length} class timetables`);
+const freshHours = facilities.filter(facility => facility.sections.some(section => section.sources.hours.checkedAt === stamp)).length;
+console.log("Published " + facilities.length + " facilities, " + freshHours + " with opening-hours sources checked this run, "
+  + registered.length + " registered venues, " + sourceFailures.size + " source failures and "
+  + facilities.filter(facility => facility.classes).length + " class timetables");

@@ -2,10 +2,11 @@ import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, isTheme, themeIds, type Theme } from "./appearance";
 import { directions, findFacilities, initialFilters, type Point, type Sort } from "./directory";
+import { counties, countyName, municipalities, municipalityCode, municipalityName } from "./geography";
 import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
-import { amenityKeys, stockholmOperator, type AmenityKey, type Catalog, type Facility } from "./model";
+import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
@@ -50,6 +51,10 @@ let feedbackTimer = 0;
 const expandedFeatures = new Set<string>();
 const previewsToSkip = new Set<string>();
 let featuresFilterKey = "";
+const listPageSize = 100;
+let visibleCards = listPageSize;
+let listResultKey = "";
+let listResults: ReturnType<typeof findFacilities> = [];
 const featureWidths = new WeakMap<HTMLElement, number>();
 const featureResize = new ResizeObserver(entries => {
   for (const { target } of entries) fitFeatures(target as HTMLElement);
@@ -139,9 +144,15 @@ function lengthOptions() {
     [length, formatLengths([length], locale, settings.units)] as [number, string])], filters.length);
 }
 
+function radiusLabel(km: number) {
+  const value = settings.units === "imperial" ? Math.round(km / 1.609344) : km;
+  return new Intl.NumberFormat(locale).format(value) + (settings.units === "imperial" ? " mi" : " km");
+}
+
 function filtersForm() {
-  const operatorOptions = ordinalOptions([["", t("allOperators")]], filters.operator) + [stockholmOperator, "Medley"].map(name =>
-    `<option value="${e(name)}" aria-label="${e(name)}"${name === filters.operator ? " selected" : ""}>${operatorLogo(name, true)}<span class="operator-option-name">${e(name)}</span></option>`).join("");
+  const operators = [...new Set(catalogue?.facilities.map(facility => facility.operator).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv"));
+  const operatorOptions = ordinalOptions([["", t("allOperators")]], filters.operator) + operators.map(name =>
+    `<option value="${e(name)}" aria-label="${e(name)}"${name === filters.operator ? " selected" : ""}>${operatorLogo(name, true, true)}<span>${e(name)}</span></option>`).join("");
   return `<div class="extra-filters" id="extra-filters"${extraOpen ? "" : " hidden"}>
     <div class="field-selects">
       <label>${tHtml("environment")}<select name="environment">
@@ -151,6 +162,12 @@ function filtersForm() {
       <label>${tHtml("temperature")}<select name="temperature">${ordinalOptions([[0, t("any")], ...[27, 28, 29, 30, 32].map(value => [value, `≥ ${value} °C`] as [number, string])], filters.temperature)}</select></label>
       <label class="operator-field">${tHtml("operator")}<select class="operator-select" name="operator"><button><selectedcontent></selectedcontent></button>${operatorOptions}</select></label>
     </div>
+    <fieldset class="geography-fields"><legend>${tHtml("location")}</legend><div class="field-selects">
+      <label>${tHtml("county")}<select name="county">${ordinalOptions([["", t("allCounties")], ...counties.map(({ code, name }): [string, string] => [code, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"))], filters.county)}</select></label>
+      <label>${tHtml("municipality")}<select name="municipality"></select></label>
+      <button class="button" type="button" data-action="near-me" aria-pressed="${Boolean(filters.radius)}">${icon("nearby", 17)}${tHtml("nearMe")}</button>
+      <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${ordinalOptions([10, 25, 50, 100].map(km => [km, radiusLabel(km)]), filters.radius || 50)}</select></label>
+    </div></fieldset>
     <fieldset><legend>${tHtml("amenity")}</legend><div class="amenity-choices">
     ${amenityKeys.map(key => `<label class="choice"><input name="amenities" type="checkbox" value="${key}" ${filters.amenities.has(key) ? "checked" : ""}>${icon(key, 17)}${tHtml(key)}</label>`).join("")}</div></fieldset>
   </div>`;
@@ -193,7 +210,8 @@ function planner() {
 
 function catalogueView() {
   return `<div class="directory">
-    <div class="title"><h1>${tHtml("heading")}</h1><p>${tHtml("intro")}</p></div>
+    <div class="title"><h1>${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
+    ${catalogue ? `<p class="coverage-note">${e(t("coverage", { count: new Set(catalogue.facilities.map(municipalityCode).filter(Boolean)).size, total: municipalities.length }))}</p>` : ""}</div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${e(filters.query)}"></label>
     <div class="controls"><div class="quick-filters">
@@ -235,7 +253,7 @@ function render() {
   lastDetailMarkup = selectedFacility ? content : "";
   root.innerHTML = shell(content);
   root.querySelectorAll<HTMLAnchorElement>('[data-nav="home"]').forEach(link => { link.href = base; });
-  if (!selectedFacility) renderResults();
+  if (!selectedFacility) { syncFilters(); renderResults(); }
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
 }
 
@@ -286,8 +304,16 @@ function syncFilters() {
   const planPanel = root.querySelector<HTMLElement>("#planner");
   if (planPanel) planPanel.hidden = !plannerOpen;
   for (const select of root.querySelectorAll<HTMLSelectElement>("#extra-filters select")) {
-    select.value = String(filters[select.name as "environment" | "length" | "temperature" | "operator"]);
+    if (select.name === "municipality") {
+      const area = municipalities.filter(({ code }) => code.startsWith(filters.county))
+        .map(({ code, name }): [string, string] => [code, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"));
+      select.innerHTML = ordinalOptions([["", t("allMunicipalities")], ...area], filters.municipality);
+    } else if (select.name === "radius") select.value = String(filters.radius || 50);
+    else select.value = String(filters[select.name as "environment" | "length" | "temperature" | "operator" | "county"]);
   }
+  root.querySelector('[data-action="near-me"]')?.setAttribute("aria-pressed", String(Boolean(filters.radius)));
+  const radiusField = root.querySelector<HTMLElement>("#radius-field");
+  if (radiusField) radiusField.hidden = !filters.radius;
   for (const checkbox of root.querySelectorAll<HTMLInputElement>("#extra-filters input")) {
     checkbox.checked = filters.amenities.has(checkbox.value as AmenityKey);
   }
@@ -296,7 +322,7 @@ function syncFilters() {
 function renderChips() {
   const chips = root.querySelector<HTMLElement>("#chips")!;
   const badge = root.querySelector<HTMLElement>(".filter-count")!;
-  const filterCount = [filters.environment, filters.length, filters.temperature, filters.operator].filter(Boolean).length + filters.amenities.size;
+  const filterCount = [filters.environment, filters.length, filters.temperature, filters.operator, filters.county || filters.municipality || filters.radius].filter(Boolean).length + filters.amenities.size;
   badge.hidden = !filterCount;
   badge.textContent = filterCount ? new Intl.NumberFormat(locale).format(filterCount) : "";
   const items = Object.entries({
@@ -305,6 +331,8 @@ function renderChips() {
     length: filters.length ? formatLengths([filters.length], locale, settings.units) : "",
     temperature: filters.temperature ? `≥ ${filters.temperature} °C` : "",
     operator: filters.operator,
+    area: filters.radius ? "" : municipalityName(filters.municipality) || countyName(filters.county),
+    radius: filters.radius ? `${t("nearMe")} · ${radiusLabel(filters.radius)}` : "",
     plan: filters.plan ? `${formattedDate(filters.plan.date, locale, { day: "numeric", month: "short" })} · ${time(filters.plan.minute)}` : "",
     exclude: filters.exclude ? t("alternative") : "",
     ...Object.fromEntries([...filters.amenities].map(key => [key, t(key)])),
@@ -314,13 +342,29 @@ function renderChips() {
   chips.hidden = items.length === 0;
 }
 
+function resultCards(results: ReturnType<typeof findFacilities>, start: number, end: number) {
+  const context = ctx();
+  return results.slice(start, end).map((result, index) =>
+    facilityCard(result, context, thumbnails, filters.amenities, { compact: settings.compact,
+      expanded: expandedFeatures.has(result.facility.id), index: start + index, previewsToSkip })).join("");
+}
+
+function initializeCards(parent: ParentNode) {
+  for (const row of parent.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")) {
+    fitFeatures(row);
+    featureResize.observe(row);
+  }
+  for (const thumb of parent.querySelectorAll<HTMLImageElement>('.lane-art img[loading="lazy"]')) {
+    if (!thumb.complete) thumbnailPreload?.observe(thumb);
+  }
+}
+
 function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
   featureResize.disconnect();
   thumbnailPreload?.disconnect();
-  const context = ctx();
-  const { now, online } = context;
+  const { now, online } = ctx();
   if (filters.plan) refreshPlanDates(localClock(now).date);
   const filterKey = JSON.stringify({ ...filters, amenities: [...filters.amenities].sort() });
   if (filterKey !== featuresFilterKey) {
@@ -328,6 +372,11 @@ function renderResults() {
     featuresFilterKey = filterKey;
   }
   const results = findFacilities(catalogue?.facilities ?? [], filters, sort, point, now, online);
+  const nextListKey = JSON.stringify([filterKey, sort]);
+  if (nextListKey !== listResultKey) {
+    visibleCards = listPageSize;
+    listResultKey = nextListKey;
+  }
   const count = root.querySelector<HTMLElement>("#result-count")!;
   const locationState = root.querySelector<HTMLElement>("#location-state")!;
   root.querySelector('[data-action="nearest-sort"]')?.setAttribute("aria-pressed", String(sort === "nearest"));
@@ -336,7 +385,7 @@ function renderResults() {
     density.hidden = view === "map";
     density.setAttribute("aria-pressed", String(settings.compact));
   }
-  if (locationError || sort === "nearest" && locationPending) {
+  if (locationError || (sort === "nearest" || filters.radius) && locationPending) {
     locationState.textContent = t(locationPending ? "locating" : "locationFailed");
     locationState.hidden = false;
   } else if (view === "list" && point && results.some(result => Number.isFinite(result.km))) {
@@ -349,7 +398,8 @@ function renderResults() {
     target.innerHTML = `<div class="empty"><p class="empty-message" role="status">${icon(loading ? "swim" : "info", 22)}${e(t(loading ? "loading" : "failed"))}</p>${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
     return;
   }
-  if (view === "list" || !results.length) {
+  if (view === "list" || !results.length && !point) {
+    listResults = results;
     ++mapSequence;
     map?.destroy();
     map = undefined;
@@ -359,18 +409,11 @@ function renderResults() {
     const focusDirections = Boolean(focused?.dataset.directions);
     const focusFeatures = focused?.matches(".more-features, [data-pill]");
     target.innerHTML = results.length
-      ? `<div class="cards${settings.compact ? " compact-list" : ""}">${results.map((result, index) =>
-        facilityCard(result, context, thumbnails, filters.amenities, { compact: settings.compact,
-          expanded: expandedFeatures.has(result.facility.id), index, previewsToSkip })).join("")}</div>`
-      : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
+      ? `<div class="cards${settings.compact ? " compact-list" : ""}">${resultCards(results, 0, visibleCards)}</div>
+          ${results.length > visibleCards ? `<div class="more-results"><button class="button" data-action="more-results">${tHtml("showMore")}</button></div>` : ""}`
+      : filters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
-    for (const row of target.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")) {
-      fitFeatures(row);
-      featureResize.observe(row);
-    }
-    for (const thumb of target.querySelectorAll<HTMLImageElement>('.lane-art img[loading="lazy"]')) {
-      if (!thumb.complete) thumbnailPreload?.observe(thumb);
-    }
+    initializeCards(target);
     if (focusFacility) {
       const card = target.querySelector<HTMLElement>(`[data-facility="${focusFacility}"]`);
       const next = focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
@@ -427,7 +470,7 @@ function fitFeatures(row: HTMLElement) {
 
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) {
   const current = ctx();
-  active.update(results, (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
+  active.update(results, point, t("yourLocation"), (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
     const status = result.sectionStatuses.get(section.id) ?? result.status;
     return { kind: status.kind, label: statusText(status, current, Boolean(filters.plan), result.facility.upcoming),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
@@ -548,6 +591,7 @@ function openPage(url: string) {
 
 function clearFilters() {
   filters = initialFilters();
+  locationError = false;
   plannerOpen = false;
   extraOpen = false;
   syncFilters();
@@ -598,11 +642,13 @@ function useLocation() {
   locationError = false;
   const rememberFailure = () => {
     locationPending = false;
-    if (sort !== "nearest") return;
+    if (sort !== "nearest" && !filters.radius) return;
     locationError = true;
-    sort = defaultSort;
+    filters.radius = 0;
+    if (sort === "nearest") sort = defaultSort;
     const select = root.querySelector<HTMLSelectElement>("#sort");
     if (select) select.value = sort;
+    syncFilters();
     renderResults();
   };
   if (!navigator.geolocation) { rememberFailure(); return; }
@@ -613,6 +659,7 @@ function useLocation() {
       return;
     }
     point = [position.coords.latitude, position.coords.longitude];
+    if (filters.radius) { filters.county = ""; filters.municipality = ""; syncFilters(); }
     locationPending = false;
     renderResults();
   }, rememberFailure, { timeout: 8000, maximumAge: 60_000 });
@@ -629,6 +676,8 @@ async function observeLocationPermission() {
       if (locationPermission?.state === "granted") refreshGrantedLocation();
       else if (point) {
         point = undefined;
+        filters.radius = 0;
+        syncFilters();
         selectSort(sort === "nearest" ? defaultSort : sort);
       }
     });
@@ -693,6 +742,8 @@ document.addEventListener("click", event => {
   if (remove) {
     if (remove === "open") filters.open = false;
     else if (remove === "plan") clearPlan();
+    else if (remove === "area") { filters.county = ""; filters.municipality = ""; }
+    else if (remove === "radius") filters.radius = 0;
     else if (remove === "exclude") filters.exclude = undefined;
     else if (remove === "query" || remove === "environment" || remove === "operator") filters[remove] = "";
     else if (remove === "length" || remove === "temperature") filters[remove] = 0;
@@ -732,6 +783,28 @@ document.addEventListener("click", event => {
     clicked.hidden = true;
     hidden[0]?.setAttribute("tabindex", "-1");
     hidden[0]?.focus({ preventScroll: true });
+  }
+  if (action === "near-me") {
+    filters.radius = filters.radius ? 0 : 50;
+    if (filters.radius) {
+      if (point) { filters.county = ""; filters.municipality = ""; }
+      locationError = false;
+      if (!point && !locationPending) useLocation();
+    }
+    syncFilters();
+    renderResults();
+  }
+  if (action === "more-results") {
+    const cards = root.querySelector<HTMLElement>("#results .cards");
+    if (cards) {
+      const firstAdded = visibleCards;
+      visibleCards = Math.min(visibleCards + listPageSize, listResults.length);
+      cards.insertAdjacentHTML("beforeend", resultCards(listResults, firstAdded, visibleCards));
+      const added = [...cards.children].slice(firstAdded);
+      for (const card of added) initializeCards(card);
+      if (visibleCards === listResults.length) clicked.closest(".more-results")?.remove();
+      added[0]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
+    }
   }
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") clearFilters();
@@ -792,6 +865,18 @@ document.addEventListener("change", event => {
     }
   } else if (["plan-date", "plan-hour", "plan-minute"].includes(control.name)) {
     updatePlanInputs();
+  } else if (control.name === "county" || control.name === "municipality") {
+    if (control.name === "county") {
+      filters.county = control.value;
+      filters.municipality = "";
+    } else filters.municipality = control.value;
+    filters.radius = 0;
+    locationError = false;
+    syncFilters();
+    renderResults();
+  } else if (control.name === "radius") {
+    filters.radius = Number(control.value);
+    renderResults();
   } else if (control.name === "operator") { filters.operator = control.value; renderResults(); }
   else if (control.name === "environment") { filters.environment = control.value as typeof filters.environment; renderResults(); }
   else if (control.name === "length" || control.name === "temperature") { filters[control.name] = Number(control.value); renderResults(); }

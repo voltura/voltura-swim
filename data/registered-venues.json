@@ -1,0 +1,669 @@
+[
+  {
+    "id": "osmo-simhall",
+    "name": "Ösmo simhall",
+    "municipalityCode": "0192",
+    "operator": "Nynäshamns kommun",
+    "format": "osmo",
+    "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+    "address": "Ösmo centrum 2",
+    "location": [
+      58.98303,
+      17.89662
+    ],
+    "district": "Ösmo",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "lanes": 5,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ]
+  },
+  {
+    "id": "morbybadet",
+    "name": "Mörbybadet",
+    "municipalityCode": "0162",
+    "operator": "Actic",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
+    "schedule": "#bassangschema",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ]
+  },
+  {
+    "id": "sydpoolen",
+    "name": "Sydpoolen",
+    "municipalityCode": "0181",
+    "operator": "Actic",
+    "format": "acticCarousel",
+    "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/",
+    "hoursUrl": "oppettider/",
+    "amenities": [
+      "gym",
+      "classes"
+    ]
+  },
+  {
+    "id": "torvalla-simhall",
+    "name": "Torvalla simhall",
+    "municipalityCode": "0136",
+    "operator": "Haninge kommun",
+    "format": "torvalla",
+    "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/",
+    "hoursUrl": "oppettider/",
+    "factsUrl": "vart-utbud/",
+    "address": "Dalarövägen 66",
+    "district": "Handen",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ]
+  },
+  {
+    "id": "ekero-badhus",
+    "name": "Ekerö badhus",
+    "municipalityCode": "0125",
+    "operator": "Ekerö kommun",
+    "format": "headedWeek",
+    "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus",
+    "hoursUrl": "oppettider-i-ekero-badhuset",
+    "address": "Träkvistavallen 6",
+    "schedule": "#Bassangschema",
+    "groups": [
+      {
+        "heading": "^Våra ordinarie öppettider",
+        "label": "Simhall",
+        "kind": "swim"
+      }
+    ],
+    "location": [
+      59.27943,
+      17.79205
+    ]
+  },
+  {
+    "id": "fittjabadet",
+    "name": "Fittjabadet",
+    "municipalityCode": "0127",
+    "operator": "Botkyrka kommun",
+    "format": "botkyrkaTable",
+    "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/fittjabadet",
+    "hoursUrl": "fittjabadet/oppettider-fb",
+    "district": "Fittja",
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "address": "Värdshusvägen 5",
+    "location": [
+      59.246977,
+      17.866377
+    ]
+  },
+  {
+    "id": "storvretsbadet",
+    "name": "Storvretsbadet",
+    "municipalityCode": "0127",
+    "operator": "Botkyrka kommun",
+    "format": "botkyrkaTable",
+    "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet",
+    "hoursUrl": "storvretsbadet/oppettider-storvretsbadet",
+    "district": "Tumba",
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "address": "Odlingsvägen 41",
+    "location": [
+      59.193115,
+      17.847386
+    ]
+  },
+  {
+    "id": "gustavsbergsbadet",
+    "name": "Gustavsbergsbadet",
+    "municipalityCode": "0120",
+    "operator": "Gustavsbergsbadet AB",
+    "format": "headedWeek",
+    "url": "https://www.varmdo.se/gustavsbergsbadet",
+    "factsUrl": "gustavsbergsbadet/kontaktaoss.4.4e920ca319618e167edfb57.html",
+    "hoursUrl": "gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html",
+    "address": "Ösby badväg 3",
+    "district": "Gustavsberg",
+    "groups": [
+      {
+        "heading": "^Kassa,",
+        "label": "Kassa",
+        "kind": "entry"
+      },
+      {
+        "heading": "^Simbassäng$",
+        "label": "Simbassäng",
+        "kind": "swim",
+        "poolKind": "lap"
+      },
+      {
+        "heading": "^Äventyrsbad",
+        "label": "Äventyrsbad",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "classes"
+    ]
+  },
+  {
+    "id": "sundbybergs-simhall",
+    "name": "Sundbybergs simhall",
+    "municipalityCode": "0183",
+    "operator": "Sundbybergs stad",
+    "format": "datedList",
+    "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym",
+    "hoursUrl": "simhall-och-gym/oppettider",
+    "address": "Bergaliden 1",
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "groups": [
+      {
+        "heading": "^Simhallens öppettider$",
+        "label": "Simhall",
+        "kind": "swim"
+      },
+      {
+        "heading": "^Gymmets öppettider$",
+        "label": "Gym",
+        "kind": "gym"
+      },
+      {
+        "heading": "^Kaféet och receptionens öppettider$",
+        "label": "Reception",
+        "kind": "entry"
+      }
+    ]
+  },
+  {
+    "id": "bro-simhall",
+    "name": "Bro simhall",
+    "municipalityCode": "0139",
+    "operator": "Upplands-Bro kommun",
+    "format": "datedTables",
+    "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen.html",
+    "hoursUrl": "simhallen/oppettider.html",
+    "district": "Bro",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "groups": [
+      {
+        "heading": "^Öppettider familjebad",
+        "label": "Familjebad",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "heading": "^Tider motionssimning",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap"
+      },
+      {
+        "heading": "^Öppettider för gymmet",
+        "label": "Gym",
+        "kind": "gym"
+      },
+      {
+        "heading": "^Öppettider för reception",
+        "label": "Kassa",
+        "kind": "entry"
+      }
+    ],
+    "factsUrl": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/om-oss.html",
+    "address": "Bro centrum 1",
+    "location": [
+      59.508833333333335,
+      17.637833333333333
+    ]
+  },
+  {
+    "id": "kvarnbadet",
+    "name": "Kvarnbadet",
+    "municipalityCode": "0115",
+    "operator": "Vallentuna kommun",
+    "format": "summer",
+    "environment": "outdoor",
+    "url": "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/utebad-kvarnbadet",
+    "address": "Kyrkvägen 21",
+    "pools": [
+      {
+        "name": "50 m",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "length": 17.5,
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskdamm",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "location": [
+      59.53299,
+      18.06588
+    ]
+  },
+  {
+    "id": "kvarnparksbadet",
+    "name": "Kvarnparksbadet",
+    "municipalityCode": "0162",
+    "operator": "Föreningen Kvarnparksbadets Vänner",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.kvarnparksbadet.org/",
+    "closedPattern": "Säsongen har nått sitt slut",
+    "address": "Noragårdsvägen 29A",
+    "factsUrl": "https://www.kvarnparksbadet.org/?page_id=42",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "location": [
+      59.404763,
+      18.021803
+    ]
+  },
+  {
+    "id": "hoglundabadet",
+    "name": "Höglundabadet",
+    "municipalityCode": "0136",
+    "operator": "Haninge kommun",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/hoglundabadet/",
+    "closedPattern": "stängd för säsongen",
+    "district": "Jordbro",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure"
+      }
+    ],
+    "location": [
+      59.1400751,
+      18.1368219
+    ],
+    "address": "Höglundaparken"
+  },
+  {
+    "id": "norrtalje-badhus",
+    "name": "Norrtälje badhus",
+    "municipalityCode": "0188",
+    "operator": "Norrtälje kommun",
+    "format": "weeklyTables",
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/",
+    "hoursUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
+    "exceptionsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/alla-planerade-avvikande-oppettider-pa-norrtalje-badhus/",
+    "address": "Idrottsbacken 11",
+    "location": [
+      59.7548858,
+      18.7009316
+    ],
+    "groups": [
+      {
+        "table": "vuxensim och alla",
+        "columns": [
+          1,
+          2
+        ],
+        "label": "Stora bassängen",
+        "kind": "swim",
+        "poolKind": "lap"
+      },
+      {
+        "table": "för familjedelen",
+        "columns": [
+          1
+        ],
+        "label": "Familjedelen",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ]
+  },
+  {
+    "id": "rimbo-badhus",
+    "name": "Rimbo badhus",
+    "municipalityCode": "0188",
+    "operator": "Norrtälje kommun",
+    "format": "weeklyTables",
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/",
+    "hoursUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/",
+    "exceptionsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/alla-planerade-avvikande-oppettider-rimbo-badhus/",
+    "address": "Krögaregången 3",
+    "location": [
+      59.744512,
+      18.3676119
+    ],
+    "district": "Rimbo",
+    "groups": [
+      {
+        "table": "vuxensim och allmänt",
+        "columns": [
+          1,
+          2
+        ],
+        "label": "Simhall",
+        "kind": "swim"
+      }
+    ]
+  },
+  {
+    "id": "hallstavik-badhus",
+    "name": "Hallstavik badhus",
+    "municipalityCode": "0188",
+    "operator": "Norrtälje kommun",
+    "format": "weeklyTables",
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/",
+    "hoursUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/oppettider-hallstavik-badhus/",
+    "exceptionsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/oppettider-hallstavik-badhus/alla-planerade-avvikande-oppettider-pa-hallstavik-badhus/",
+    "address": "Ansgarsvägen 20",
+    "location": [
+      60.0407004,
+      18.5927547
+    ],
+    "district": "Hallstavik",
+    "groups": [
+      {
+        "table": "^Ordinarie öppettider$",
+        "columns": [
+          1
+        ],
+        "label": "Simhall",
+        "kind": "swim"
+      }
+    ]
+  },
+  {
+    "id": "hallstavik-utomhusbad",
+    "name": "Hallstavik utomhusbad",
+    "municipalityCode": "0188",
+    "operator": "Norrtälje kommun",
+    "format": "seasonNotice",
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/",
+    "hoursUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/oppettider-hallstavik-utomhusbad/",
+    "environment": "outdoor",
+    "closedPattern": "stängt för säsongen",
+    "address": "Ansgarsvägen 22",
+    "location": [
+      60.040442,
+      18.5923539
+    ],
+    "district": "Hallstavik"
+  },
+  {
+    "id": "huddingehallen",
+    "name": "Huddingehallen",
+    "municipalityCode": "0126",
+    "operator": "Huddinge kommun",
+    "format": "weeklyTables",
+    "url": "https://www.huddinge.se/huddingehallen",
+    "hoursUrl": "https://www.huddinge.se/huddingehallen/oppettider",
+    "address": "Gymnasietorget 2",
+    "groups": [
+      {
+        "table": "^Reception$",
+        "columns": [
+          1
+        ],
+        "label": "Reception",
+        "kind": "entry"
+      },
+      {
+        "table": "^Reception$",
+        "columns": [
+          2
+        ],
+        "label": "Simhall",
+        "kind": "swim"
+      },
+      {
+        "table": "^Reception$",
+        "columns": [
+          3
+        ],
+        "label": "Gym",
+        "kind": "gym"
+      }
+    ],
+    "location": [
+      59.242568,
+      17.996665
+    ]
+  },
+  {
+    "municipalityCode": "0191",
+    "operator": "Sigtuna kommun",
+    "id": "midgardsbadet",
+    "name": "Midgårdsbadet",
+    "format": "weekSpans",
+    "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet.html",
+    "hoursUrl": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet.html",
+    "address": "Atletvägen 1",
+    "district": "Märsta",
+    "groups": [
+      {
+        "table": 0,
+        "label": "Simhall",
+        "kind": "swim"
+      }
+    ],
+    "exceptionsUrl": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet/avvikande-oppettider-for-midgardsbadet.html",
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "location": [
+      59.623087,
+      17.828395
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "0191",
+    "operator": "Sigtuna kommun",
+    "id": "midgardsbadet-outdoor",
+    "facilityId": "midgardsbadet",
+    "name": "Midgårdsbadet utomhusbad",
+    "environment": "outdoor",
+    "format": "seasonNotice",
+    "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/utomhusbad.html",
+    "address": "Atletvägen 1",
+    "district": "Märsta",
+    "closedPattern": "stängt för säsongen",
+    "location": [
+      59.62376,
+      17.82716
+    ]
+  },
+  {
+    "municipalityCode": "0191",
+    "operator": "Sigtuna kommun",
+    "id": "sigtuna-fritidscenter",
+    "name": "Sigtuna Fritidscenter",
+    "format": "weekSpans",
+    "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter.html",
+    "hoursUrl": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/oppettider.html",
+    "address": "Rektor Cullbergs väg 10",
+    "groups": [
+      {
+        "table": 0,
+        "label": "Simhall",
+        "kind": "swim"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "classes"
+    ],
+    "location": [
+      59.62044,
+      17.72693
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "0126",
+    "operator": "Södertörns Simsällskap",
+    "id": "skogas-simhall",
+    "name": "Skogås simhall",
+    "format": "clubWeek",
+    "url": "https://www.sodertornsim.se/start/?ID=495740",
+    "hoursUrl": "https://www.sodertornsim.se/sida/?ID=504515",
+    "address": "Laduvägen 2",
+    "district": "Skogås",
+    "location": [
+      59.21789,
+      18.14779
+    ],
+    "factsUrl": "https://www.sodertornsim.se/sida/?ID=504629",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "kind": "lap"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "0126",
+    "operator": "Södertörns Simsällskap",
+    "id": "varby-simhall",
+    "name": "Vårby simhall",
+    "format": "clubWeek",
+    "url": "https://www.sodertornsim.se/sida/?ID=91165",
+    "hoursUrl": "https://www.sodertornsim.se/sida/?ID=95059",
+    "district": "Vårby",
+    "address": "Vårby Allé 30 A",
+    "factsUrl": "https://www.sodertornsim.se/sida/?ID=95061",
+    "location": [
+      59.26478,
+      17.88131
+    ]
+  },
+  {
+    "id": "sports-club-vallentuna",
+    "name": "Sports Club Vallentuna",
+    "operator": "Sports Club Vallentuna",
+    "municipalityCode": "0115",
+    "format": "factsOnly",
+    "url": "https://sportsclubvallentuna.se/vart-utbud/simhall/",
+    "factsUrl": "https://sportsclubvallentuna.se/kontakt/",
+    "address": "Tellusvägen 21",
+    "requiredText": "Engångsentré",
+    "pools": [
+      {
+        "name": "25 m",
+        "length": 25,
+        "lanes": 6,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "location": [
+      59.5336077,
+      18.084411
+    ]
+  },
+  {
+    "id": "saby-sim-och-sporthall",
+    "name": "Säby sim- och sporthall",
+    "operator": "",
+    "municipalityCode": "0128",
+    "format": "seasonNotice",
+    "url": "https://salem.se/byggaboochmiljo/planerochprojekt/pagaendeplanochbyggprojekt/byggprojekt/sabysimochsporthall.4.1d24c383194d8521899113d2.html",
+    "address": "Säby torg",
+    "location": [
+      59.202927,
+      17.76639
+    ],
+    "district": "Salem",
+    "closedPattern": "Anläggningen är nedstängd",
+    "closureText": "Stängt för renovering"
+  }
+]

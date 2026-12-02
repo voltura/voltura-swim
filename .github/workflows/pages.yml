@@ -36,7 +36,7 @@ jobs:
       - name: Install browser for Medley’s public timetable
         continue-on-error: true
         run: npx playwright install --with-deps chromium
-      - name: Refresh city data
+      - name: Refresh swimming pool catalogue
         run: npm run import
         env:
           SWIM_PREVIOUS_CATALOG: ${{ steps.pages.outputs.base_url }}/data/catalog.v1.json

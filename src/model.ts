@@ -83,6 +83,7 @@ export type Facility = {
   id: string;
   name: string;
   municipality: string;
+  municipalityCode?: string;
   operator: string;
   directory: string;
   sections: Section[];
@@ -90,11 +91,13 @@ export type Facility = {
   upcoming?: boolean;
   classes?: { source: Source; date: string; sessions: { name: string; start: number; end: number }[] };
 };
+export type Coverage = { municipalityCode: string; status: "in review" | "coverage verified" | "reviewed with no eligible pool"; sources: string[]; reviewedAt?: string };
 export type Catalog = {
   version: 1;
   generatedAt: string;
   directories: Source[];
   facilities: Facility[];
+  coverage?: Coverage[];
 };
 
 export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {

@@ -1,6 +1,6 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import type { DirectoryResult } from "./directory";
+import type { DirectoryResult, Point } from "./directory";
 import type { Section } from "./model";
 import { operatorLogo } from "./views";
 
@@ -10,22 +10,37 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
   const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false }).setView([59.33, 18.02], 11);
   const attribution = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const base = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution, maxZoom: 19, minZoom: 9, referrerPolicy: "strict-origin-when-cross-origin",
+    attribution, maxZoom: 19, minZoom: 4, referrerPolicy: "strict-origin-when-cross-origin",
   });
   let errors = 0;
   base.on("loading", () => { errors = 0; onError(false); });
   base.on("tileerror", () => { if (++errors >= 3) onError(true); });
   base.addTo(map);
   const markers = L.layerGroup().addTo(map);
+  let userLocation: L.Marker | undefined;
   let lastIds = "";
   let markerSignature = "";
   return {
-    update(results: DirectoryResult[], link: (id: string, area?: string) => string, directions: string,
+    update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (id: string, area?: string) => string, directions: string,
       describe: (result: DirectoryResult, section: Section) => { kind: string; label: string; hours: string }) {
+      const positionChanged = Boolean(position) !== Boolean(userLocation);
+      if (position) {
+        if (!userLocation) {
+          userLocation = L.marker(position, { title: positionLabel, alt: positionLabel, zIndexOffset: 1000,
+            icon: L.divIcon({ className: "user-location-marker", iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
+          const description = document.createElement("span");
+          description.textContent = positionLabel;
+          userLocation.bindTooltip(description).bindPopup(description.cloneNode(true) as HTMLElement);
+          userLocation.getElement()?.setAttribute("aria-label", positionLabel);
+        } else userLocation.setLatLng(position);
+      } else {
+        userLocation?.remove();
+        userLocation = undefined;
+      }
       const items = results.flatMap(result => result.sections.map(section => ({ result, section, status: describe(result, section) })));
       const signature = JSON.stringify([directions, items.map(({ result, section, status }) =>
         [section.id, section.location, status, result.facility.operator, link(result.facility.id, section.id)])]);
-      if (signature === markerSignature) return;
+      if (signature === markerSignature && !positionChanged) return;
       markerSignature = signature;
       markers.clearLayers();
       const bounds = L.latLngBounds([]);
@@ -42,7 +57,8 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
           const operator = document.createElement("span");
           operator.className = "popup-operator";
           operator.innerHTML = operatorLogo(facility.operator);
-          popup.append(detail, operator);
+          popup.append(detail);
+          if (facility.operator) popup.append(operator);
           const statusLine = document.createElement("p");
           statusLine.textContent = status.label;
           popup.append(statusLine);
@@ -66,7 +82,8 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
           point.getElement()?.setAttribute("aria-label", `${section.name} · ${status.label}`);
       }
       const ids = results.flatMap(result => result.sections.map(section => section.id)).sort().join("|");
-      if (ids !== lastIds && bounds.isValid()) map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
+      if (position && (!bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
+      if ((ids !== lastIds || positionChanged) && bounds.isValid()) map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
       lastIds = ids;
     },
     resize() { map.invalidateSize(); },

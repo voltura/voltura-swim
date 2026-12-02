@@ -18,11 +18,24 @@ export type Photo = NonNullable<Section["photos"]>[number];
 const operatorLogos = new Map([
   [stockholmOperator, { src: stockholmLogo, kind: "stockholm", width: 141, height: 48 }],
   ["Medley", { src: medleyLogo, kind: "medley", width: 215, height: 25 }],
+  ...([
+    ["Nynäshamns kommun", "nynashamns-kommun.svg", 195, 59],
+    ["Actic", "actic.svg", 90, 23],
+    ["Ekerö kommun", "ekero-kommun.png", 261, 50],
+    ["Botkyrka kommun", "botkyrka-kommun.svg", 514, 109],
+    ["Haninge kommun", "haninge-kommun.svg", 264, 82],
+    ["Upplands-Bro kommun", "upplands-bro-kommun.svg", 385, 99],
+    ["Vallentuna kommun", "vallentuna-kommun.svg", 170, 52],
+    ["Sundbybergs stad", "sundbybergs-stad.svg", 200, 200],
+    ["Huddinge kommun", "huddinge-kommun.svg", 192, 54],
+    ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
+  ] as const).map(([name, file, width, height]) => [name, { src: `${base}operators/${file}`, kind: "local", width, height }] as const),
+  ["Sports Club Vallentuna", { src: `${base}operators/sports-club-vallentuna.png`, kind: "local operator-logo-local-dark", width: 971, height: 1014 }],
 ]);
 
-export function operatorLogo(operator: string, decorative = false) {
+export function operatorLogo(operator: string, decorative = false, inOption = false) {
   const logo = operatorLogos.get(operator);
-  return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${decorative ? "" : e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : e(operator);
+  return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${decorative ? "" : e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : inOption ? "" : e(operator);
 }
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {

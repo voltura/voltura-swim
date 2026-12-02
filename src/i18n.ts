@@ -1,9 +1,9 @@
 import { placesThemeNames } from "./appearance";
 import { preferenceTranslations } from "./preference-translations";
-import { placesThemeTranslations, plannerTranslations, translations } from "./translations";
+import { geographyTranslations, placesThemeTranslations, plannerTranslations, translations } from "./translations";
 
 export const english = {
-  heading: "Find a place to swim", intro: "Swimming pools in Stockholm",
+  heading: "Find a place to swim", intro: "Swimming pools in Sweden",
   search: "Search by name, address or district", openNow: "Open now", filters: "Filters",
   list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
   compactList: "Compact list",
@@ -64,8 +64,11 @@ export const english = {
   plan: "Plan a swim", arrival: "Arrival time", plannedEntry: "Public entry scheduled",
   hour: "Hour", minute: "Minute", quarterHours: "Quarter hours", otherMinutes: "Other minutes",
   planIntro: "Choose when you want to arrive to find pools admitting swimmers at that time.",
-  plannedHours: "Entry hours for {day}", planNote: "Stockholm time. Published hours and schedules may change.",
+  plannedHours: "Entry hours for {day}", planNote: "Published hours and schedules may change.",
   comingSoon: "Opening soon", operator: "Operator", allOperators: "All operators",
+  location: "Location", county: "County", allCounties: "All counties", municipality: "Municipality", allMunicipalities: "All municipalities",
+  nearMe: "Near me", radius: "Search radius", coverage: "Pools are listed in {count} of {total} municipalities. More are being added.",
+  showMore: "Show more", yourLocation: "Your location",
   website: "Official website",
   beforeYouGo: "Before you go", findAlternative: "Find another open pool",
   contact: "Contact", phone: "Phone", email: "Email",
@@ -97,7 +100,7 @@ export function resolveLanguage(preference: string, browser: readonly string[]):
 }
 
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}) {
-  const text = locale === "en" ? english[message] : placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
+  const text = locale === "en" ? english[message] : geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
   return text.replace(/\{(\w+)\}/gu, (token, key: string) => {
     const value = values[key];
     return typeof value === "number" ? new Intl.NumberFormat(locale).format(value) : value ?? token;

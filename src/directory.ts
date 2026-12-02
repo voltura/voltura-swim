@@ -1,13 +1,15 @@
 import { availability, fresh, localClock } from "./availability";
+import { countyName, municipalityCode } from "./geography";
 import { facilityAmenity, type AmenityKey, type Facility, type Hours, type Section } from "./model";
 
 export type Point = [number, number];
 export type Filters = {
   query: string; open: boolean; environment: "" | Section["environment"];
   length: number; temperature: number; amenities: Set<AmenityKey>; operator: string; plan?: { date: string; minute: number };
+  county: string; municipality: string; radius: number;
   exclude?: string;
 };
-export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", length: 0, temperature: 0, amenities: new Set(), operator: "" });
+export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", length: 0, temperature: 0, amenities: new Set(), operator: "", county: "", municipality: "", radius: 0 });
 export type Sort = "availability" | "name" | "nearest";
 
 const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -23,6 +25,9 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   const terms = fold(filters.query).split(/\s+/u).filter(Boolean);
   const result = facilities.flatMap(facility => {
     if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
+    const code = municipalityCode(facility);
+    if (filters.county && !code.startsWith(filters.county) || filters.municipality && code !== filters.municipality) return [];
+    if (filters.radius && !location) return [];
     if ([...filters.amenities].some(key => facilityAmenity(facility, key).available !== true)) return [];
     const matchingPools = (section: Section) => section.pools.filter(pool => (!filters.length || pool.length === filters.length)
       && (!filters.temperature || Boolean(pool.temperature && pool.temperature[0] >= filters.temperature)));
@@ -35,6 +40,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       return window ? [{ length: schedule.length, window }] : [];
     });
     const sections = facility.sections.filter(section => {
+      if (filters.radius && location && (!section.location || distance(location, section.location) > filters.radius)) return false;
       if (filters.environment && section.environment !== filters.environment) return false;
       if (filters.length || filters.temperature) {
         const pools = matchingPools(section);
@@ -44,7 +50,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       }
       return true;
     });
-    const searchable = fold([facility.name, facility.municipality, facility.operator, ...sections.flatMap(section => [section.name, section.address, section.district])].join(" "));
+    const searchable = fold([facility.name, facility.municipality, countyName(code.slice(0, 2)), facility.operator, ...sections.flatMap(section => [section.name, section.address, section.district])].join(" "));
     if (!sections.length || !terms.every(term => searchable.includes(term))) return [];
     const includeHours = (section: Section, group: Hours) => {
       if (!filters.length && !filters.temperature) return true;

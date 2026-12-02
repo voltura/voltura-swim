@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Voltura Swim",
   "short_name": "Swim",
-  "description": "Stockholm swimming pools, opening hours and directions.",
+  "description": "Swimming pools in Sweden, opening hours and directions.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

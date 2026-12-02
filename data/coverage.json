@@ -1,0 +1,209 @@
+[
+  {
+    "municipalityCode": "0114",
+    "status": "in review",
+    "sources": [
+      "http://www.upplandsvasby.se/"
+    ]
+  },
+  {
+    "municipalityCode": "0115",
+    "status": "in review",
+    "sources": [
+      "https://www.vallentuna.se/",
+      "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/utebad-kvarnbadet",
+      "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/simhall-sports-club"
+    ]
+  },
+  {
+    "municipalityCode": "0117",
+    "status": "in review",
+    "sources": [
+      "https://www.osteraker.se/"
+    ]
+  },
+  {
+    "municipalityCode": "0120",
+    "status": "in review",
+    "sources": [
+      "http://www.varmdo.se/",
+      "https://www.varmdo.se/gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html"
+    ]
+  },
+  {
+    "municipalityCode": "0123",
+    "status": "in review",
+    "sources": [
+      "http://www.jarfalla.se/"
+    ]
+  },
+  {
+    "municipalityCode": "0125",
+    "status": "in review",
+    "sources": [
+      "http://www.ekero.se/",
+      "https://www.ekero.se/uppleva-gora/badhuset/oppettider-i-ekero-badhuset"
+    ]
+  },
+  {
+    "municipalityCode": "0126",
+    "status": "in review",
+    "sources": [
+      "http://www.huddinge.se/",
+      "https://www.huddinge.se/fritid-natur-och-kultur/motion-och-idrott/simhallar-huddinge/"
+    ]
+  },
+  {
+    "municipalityCode": "0127",
+    "status": "in review",
+    "sources": [
+      "http://www.botkyrka.se/",
+      "https://www.botkyrka.se/uppleva-och-gora/simhallar/fittjabadet/oppettider-fb",
+      "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet/oppettider-storvretsbadet"
+    ]
+  },
+  {
+    "municipalityCode": "0128",
+    "status": "in review",
+    "sources": [
+      "http://www.salem.se/",
+      "https://salem.se/byggaboochmiljo/planerochprojekt/pagaendeplanochbyggprojekt/byggprojekt/sabysimochsporthall.4.1d24c383194d8521899113d2.html"
+    ]
+  },
+  {
+    "municipalityCode": "0136",
+    "status": "in review",
+    "sources": [
+      "http://www.haninge.se/",
+      "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/oppettider/"
+    ]
+  },
+  {
+    "municipalityCode": "0138",
+    "status": "in review",
+    "sources": [
+      "http://www.tyreso.se/"
+    ]
+  },
+  {
+    "municipalityCode": "0139",
+    "status": "in review",
+    "sources": [
+      "http://www.upplands-bro.se/",
+      "https://www.upplands-bro.se/uppleva-och-gora/simhallen.html"
+    ]
+  },
+  {
+    "municipalityCode": "0140",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "http://www.nykvarn.se/",
+      "https://nykvarn.se/kommun-och-politik/sammantraden-och-protokoll/kommunstyrelsens-sammantraden/beslutat-av-kommunstyrelsen",
+      "https://nykvarn.se/uppleva-och-gora/friluftsliv-och-motion/badplatser"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
+    "municipalityCode": "0160",
+    "status": "in review",
+    "sources": [
+      "http://www.taby.se/",
+      "https://www.taby.se/uppleva-och-gora/natur-och-friluftsliv/badplatser"
+    ]
+  },
+  {
+    "municipalityCode": "0162",
+    "status": "in review",
+    "sources": [
+      "https://www.danderyd.se/",
+      "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-och-bassangbad/"
+    ]
+  },
+  {
+    "municipalityCode": "0163",
+    "status": "in review",
+    "sources": [
+      "http://www.sollentuna.se/"
+    ]
+  },
+  {
+    "municipalityCode": "0180",
+    "status": "in review",
+    "sources": [
+      "http://www.stockholm.se/",
+      "https://motionera.stockholm/trana-gymma-simma/simhallarna/",
+      "https://motionera.stockholm/hitta-utomhusbassang/"
+    ]
+  },
+  {
+    "municipalityCode": "0181",
+    "status": "in review",
+    "sources": [
+      "http://www.sodertalje.se/",
+      "https://www.sodertalje.se/kultur-och-fritid/boka-idrottsanlaggning/anlaggningsregister/actic-sydpoolen/"
+    ]
+  },
+  {
+    "municipalityCode": "0182",
+    "status": "in review",
+    "sources": [
+      "http://www.nacka.se/"
+    ]
+  },
+  {
+    "municipalityCode": "0183",
+    "status": "in review",
+    "sources": [
+      "http://www.sundbyberg.se/",
+      "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym"
+    ]
+  },
+  {
+    "municipalityCode": "0184",
+    "status": "in review",
+    "sources": [
+      "http://www.solna.se/"
+    ]
+  },
+  {
+    "municipalityCode": "0186",
+    "status": "in review",
+    "sources": [
+      "http://www.lidingo.se/"
+    ]
+  },
+  {
+    "municipalityCode": "0187",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "http://www.vaxholm.se/",
+      "https://www.vaxholm.se/uppleva--gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar",
+      "https://www.vaxholm.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
+    "municipalityCode": "0188",
+    "status": "in review",
+    "sources": [
+      "https://www.norrtalje.se/",
+      "https://www.norrtalje.se/badhus"
+    ]
+  },
+  {
+    "municipalityCode": "0191",
+    "status": "in review",
+    "sources": [
+      "http://www.sigtuna.se/",
+      "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar.html"
+    ]
+  },
+  {
+    "municipalityCode": "0192",
+    "status": "in review",
+    "sources": [
+      "http://www.nynashamn.se/",
+      "https://nynashamn.se/uppleva/se--gora/osmo-simhall"
+    ]
+  }
+]

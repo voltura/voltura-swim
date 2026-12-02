@@ -16,7 +16,7 @@ for (const facility of catalogue.facilities) {
   if (!/^[a-z0-9-]+$/u.test(facility.id)) throw new Error("Invalid facility ID");
   const path = `bad/${facility.id}/`;
   const title = html(`${facility.name} · Voltura Swim`);
-  const description = html(`${facility.name} in Stockholm. See swimming hours, pools and directions.`);
+  const description = html(`${facility.name} in ${facility.municipality}. See swimming hours, pools and directions.`);
   const document = root.replace("<title>Voltura Swim</title>", `<title>${title}</title>`)
     .replace('property="og:title" content="Voltura Swim"', `property="og:title" content="${title}"`)
     .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu, (_match, prefix) => prefix + description)
@@ -34,10 +34,11 @@ const branding = ["icon.svg", "manifest.webmanifest", ...installIcons,
   ...variants.flatMap(variant => [`icons/${variant}/icon.svg`, `manifest-${variant}.webmanifest`])];
 const optionalIcons = variants.flatMap(variant => installIcons.map(file => `icons/${variant}/${file}`));
 const flags = (await readdir(new URL("flags/", dist))).filter(path => path.endsWith(".svg")).sort().map(path => `flags/${path}`);
+const operatorAssets = (await readdir(new URL("operators/", dist))).sort().map(path => "operators/" + path);
 const source = createHash("sha256").update(assets.join("\n") + worker + base + root);
-for (const path of [...branding, ...optionalIcons, ...flags]) source.update(await readFile(new URL(path, dist)));
+for (const path of [...branding, ...optionalIcons, ...flags, ...operatorAssets]) source.update(await readFile(new URL(path, dist)));
 const revision = source.digest("hex").slice(0, 12);
-const initialAssets = ["", ...branding, ...flags, "data/catalog.v1.json", ...assets].map(path => base + path);
+const initialAssets = ["", ...branding, ...flags, ...operatorAssets, "data/catalog.v1.json", ...assets].map(path => base + path);
 await writeFile(new URL("sw.js", dist), worker
   .replace("__REVISION__", revision)
   .replace("__ASSETS__", JSON.stringify(initialAssets))

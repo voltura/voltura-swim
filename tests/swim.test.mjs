@@ -5,6 +5,7 @@ import test from "node:test";
 import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices } from "../scripts/stockholm.mjs";
 import { medleyHours } from "../scripts/medley.mjs";
+import { parseRegistered } from "../scripts/registered.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
 
@@ -16,6 +17,7 @@ registerHooks({
 });
 
 const { availability, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, visitDisruption } = await import("../src/availability.ts");
+const { counties, municipalities } = await import("../src/geography.ts");
 const { findFacilities, initialFilters, directions } = await import("../src/directory.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
 const { englishForSource } = await import("../src/source-english.ts");
@@ -186,6 +188,45 @@ test("Medley entry rows and dated exceptions keep swim-closing time distinct", (
   assert.deepEqual(parsed.hours.map(item => item.label), ["Entré & insläpp", "Simhall"]);
   assert.deepEqual(parsed.exceptions[0], { kind: "entry", label: "Entré & insläpp", from: "2027-01-01", to: "2027-01-01", intervals: [] });
   assert.equal(publicHoursFor({ ...parsed, holidays: [] }, parsed.hours[1], "2026-12-02")[0].end, 1230);
+});
+
+test("geography uses physical municipalities and a radius matches one qualifying entrance across counties", () => {
+  assert.equal(counties.length, 21);
+  assert.equal(municipalities.length, 290);
+  assert.equal(municipalities.filter(({ code }) => code.startsWith("01")).length, 26);
+  const now = new Date("2026-12-02T09:00:00Z");
+  const a = openTestVenue(now);
+  a.operator = "Medley";
+  a.sections[0].location = [59.55, 17.7];
+  const b = { ...a, id: "fixture-uppsala", municipality: "Knivsta", municipalityCode: "0330",
+    sections: [{ ...a.sections[0], id: "fixture-uppsala-near", location: [59.72, 17.8] },
+      { ...a.sections[0], id: "fixture-uppsala-far", location: [60.2, 17.8] }] };
+  const all = [a, b];
+  const named = { ...initialFilters(), county: "01", municipality: "0180", operator: "Medley" };
+  assert.deepEqual(findFacilities(all, named, "name", undefined, now, true).map(result => result.facility.id), [a.id]);
+  const near = { ...initialFilters(), radius: 25 };
+  const results = findFacilities(all, near, "name", [59.63, 17.74], now, true);
+  assert.equal(results.length, 2);
+  assert.deepEqual(results.find(result => result.facility.id === b.id).sections.map(section => section.id), ["fixture-uppsala-near"]);
+  assert.deepEqual(findFacilities(all, near, "name", undefined, now, true), []);
+});
+
+test("registered, dated public hours do not repeat and missing required sources stay unconfirmed", () => {
+  const venue = { id: "fixture-dated", name: "Dated", operator: "Fixture", municipalityCode: "0192",
+    format: "datedList", url: "https://example.com/",
+    groups: [{ heading: "^Simhallens öppettider$", label: "Simhall", kind: "swim" }] };
+  const markup = `<main><div><header><h2>Simhallens öppettider</h2></header>
+    <ul><li class="date"><span class="date-text">Onsdag 2 december</span>
+      <span class="right">06.30–12.00, 15.00–20.30</span></li></ul></div></main>`;
+  const at = new Date("2026-12-02T10:00:00Z");
+  const dated = parseRegistered(venue, markup, markup, "2026-12-02", at.toISOString());
+  const section = dated.sections[0];
+  assert.deepEqual(section.exceptions[0].intervals, [{ start: 390, end: 720 }, { start: 900, end: 1230 }]);
+  assert.equal(availability(dated, at, true).kind, "open");
+  assert.equal(availability(dated, at, true, [section], { date: "2026-12-09", minute: 660 }).kind, "unconfirmed");
+  const incomplete = parseRegistered({ ...venue, exceptionsUrl: "https://example.com/notices/" },
+    markup, markup, "2026-12-02", at.toISOString());
+  assert.equal(availability(incomplete, at, true).kind, "unconfirmed");
 });
 
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
