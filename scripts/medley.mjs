@@ -20,6 +20,13 @@ const nationalMunicipalities = {
   harjagersbadet: "Kävlinge", "balsta-simhall": "Håbo", goco: "Mölndal",
 };
 const weekdays = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
+const skarblackaPhoto = {
+  url: "https://images.svenskalag.se/ea7f9356-8aab-4239-a23c-802a1bad0551/IMG_5047.jpg?0",
+  source: "https://www.svenskalag.se/norrkopingtriathlon/nyheter/2200084/simtraning-i-skarblacka-simhall",
+  caption: "Bassängbild från föreningens sida om simträning i Skärblacka",
+  publisher: "Norrköping Triathlon",
+  cover: true,
+};
 
 function rowKind(label, isOutdoor) {
   if (/entré|insläpp|^reception/iu.test(label) && !/simhall/iu.test(label)) return "entry";
@@ -206,6 +213,7 @@ function photosFor($, source, selector = ".header-content img") {
 
 function medleyPhotos($, facts, venue) {
   const home = photosFor($, venue.url);
+  if (venue.id === "skarblackabadet") home.unshift(skarblackaPhoto);
   if (venue.id !== "centralbadet") return [...new Map(home.map(asset => [asset.url, asset])).values()].slice(0, 10);
   const source = venue.url + "bad/";
   const pool = photosFor(facts, source);

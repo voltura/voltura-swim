@@ -127,10 +127,11 @@ export function facilityThumbnails(facilities: Facility[]) {
   }
   const bySection = new Map<string, Photo>();
   for (const facility of facilities) for (const section of facility.sections) {
-    const candidates = (section.photos ?? []).filter(photo => owners.get(photoIdentity(photo))?.size === 1
-      && !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
+    const photos = (section.photos ?? []).filter(photo => !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
+    const candidates = photos.filter(photo => owners.get(photoIdentity(photo))?.size === 1);
     const photo = candidates.find(photo => photo.cover) ?? candidates.find(photo => /simbassäng|simhall|inomhuspool|utomhusbad|utomhuspool|fasad|entré|anläggning|byggnad/iu.test(photo.caption))
-      ?? candidates.find(photo => !photo.caption || facility.operator === stockholmOperator);
+      ?? candidates.find(photo => !photo.caption || facility.operator === stockholmOperator)
+      ?? photos.find(photo => photo.cover);
     if (photo) bySection.set(section.id, photo);
   }
   return bySection;
