@@ -380,6 +380,152 @@
     }]
   },
   {
+    "id": "solleftea-aquarena",
+    "name": "Sollefteå Aquarena",
+    "municipalityCode": "2283",
+    "operator": "Sollefteå kommun",
+    "format": "sollefteaAquarena",
+    "url": "https://www.solleftea.se/solleftea-aquarena",
+    "hoursUrl": "https://www.solleftea.se/solleftea-aquarena/oppettider",
+    "factsUrl": "https://www.solleftea.se/solleftea-aquarena/bad",
+    "directory": "https://www.solleftea.se/uppleva--gora/fritid/bad",
+    "address": "Hågesta 230",
+    "district": "Sollefteå",
+    "location": [63.161346, 17.292439],
+    "groups": [
+      { "label": "Simhall", "kind": "swim" },
+      { "label": "Insläpp", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "Motionsbassängen", "length": 25, "lanes": 8, "kind": "lap" },
+      { "name": "Äventyrsbad och plaskbassäng", "kind": "leisure" },
+      { "name": "Rehabbassäng", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": { "notes": ["Rehabbassängen har egna tider. Myssim på torsdagar har 15-årsgräns."], "links": [
+      { "title": "Bassänger och motionssim", "url": "https://www.solleftea.se/solleftea-aquarena/bad" },
+      { "title": "Priser", "url": "https://www.solleftea.se/solleftea-aquarena/priser" }
+    ] },
+    "photoSources": [{ "url": "https://www.solleftea.se/solleftea-aquarena/bad", "images": [
+      { "url": "/images/18.499760a71853e28aa2af1d5/1600193731534/bad.jpg", "preview": "https://www.solleftea.se/images/18.499760a71853e28aa2af1d5/1600193731534/x480p/bad.jpg", "caption": "Stora bassängen på Sollefteå Aquarena" }
+    ] }]
+  },
+  {
+    "id": "risobadet",
+    "name": "Risöbadet",
+    "municipalityCode": "2283",
+    "operator": "Sollefteå kommun",
+    "format": "sollefteaLocalPool",
+    "heading": "Risöbadet$",
+    "environment": "outdoor",
+    "url": "https://www.solleftea.se/uppleva--gora/fritid/bad#h-TempereratbadiSollefteaRisobadet",
+    "directory": "https://www.solleftea.se/uppleva--gora/fritid/bad",
+    "address": "Risövägen",
+    "district": "Sollefteå",
+    "location": [63.173303, 17.277460],
+    "groups": [
+      { "label": "Bassänger", "kind": "swim" },
+      { "label": "Insläpp", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "Motionsbassängen", "length": 50, "lanes": 8, "kind": "lap" },
+      { "name": "Lekbassäng", "length": 16, "kind": "leisure" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "photoSources": [{ "url": "https://www.solleftea.se/uppleva--gora/fritid/bad", "images": [
+      { "url": "/images/18.499760a71853e28aa2ad47d/1623043859624/bass%C3%A4ng%20ris%C3%B6n.jpg", "preview": "https://www.solleftea.se/images/18.499760a71853e28aa2ad47d/1623043859624/x480p/bass%C3%A4ng%20ris%C3%B6n.jpg", "caption": "Risöbadet" }
+    ] }]
+  },
+  {
+    "id": "nasakers-badhus",
+    "name": "Näsåkers badhus",
+    "municipalityCode": "2283",
+    "operator": "Sollefteå kommun",
+    "format": "sollefteaLocalPool",
+    "heading": "^Näsåkers badhus$",
+    "closureText": "Stängt för renovering",
+    "url": "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Nasakersbadhus",
+    "directory": "https://www.solleftea.se/uppleva--gora/fritid/bad",
+    "factsSelector": "main .lp-expandable-content:has(#h-Nasakersbadhus)",
+    "address": "Storgatan 4",
+    "district": "Näsåker",
+    "location": [63.443710, 16.893275],
+    "groups": [
+      { "label": "Simhall", "kind": "swim" },
+      { "label": "Insläpp", "kind": "entry" }
+    ],
+    "pools": [{ "name": "Simbassängen", "length": 16.67, "kind": "lap" }],
+    "amenities": ["sauna"],
+    "photoSources": [{ "url": "https://nasaker.se/samhallsservice/", "publisher": "Byalaget Näsåkers Samverkan", "images": [
+      { "url": "/wp-content/uploads/2024/12/bassang_badhus_nasaker.jpg", "preview": "https://nasaker.se/wp-content/uploads/2024/12/bassang_badhus_nasaker-300x300.jpg", "caption": "Bassängen i Näsåkers badhus" }
+    ] }]
+  },
+  {
+    "id": "ramsele-badhus",
+    "name": "Ramsele badhus",
+    "municipalityCode": "2283",
+    "operator": "Sollefteå kommun",
+    "format": "sollefteaLocalPool",
+    "heading": "^Ramsele badhus$",
+    "url": "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Ramselebadhus",
+    "directory": "https://www.solleftea.se/uppleva--gora/fritid/bad",
+    "factsSelector": "main .lp-expandable-content:has(#h-Ramselebadhus)",
+    "address": "Torggatan 9",
+    "district": "Ramsele",
+    "location": [63.539887, 16.467002],
+    "groups": [{ "label": "Simhall", "kind": "swim" }],
+    "pools": [{ "name": "Simbassängen", "length": 16.67, "kind": "lap" }],
+    "photoSources": []
+  },
+  {
+    "id": "junsele-utomhusbad",
+    "name": "Junsele tempererade utomhusbad",
+    "municipalityCode": "2283",
+    "operator": "Junsele IF",
+    "format": "factsOnly",
+    "requiredText": "Junseles utomhusbassäng",
+    "environment": "outdoor",
+    "url": "https://www.junseleif.se/Page/226144?firstRef",
+    "hoursUrl": "https://www.junsele.nu/empty_113.html",
+    "factsUrl": "https://www.junsele.nu/empty_113.html",
+    "directory": "https://www.solleftea.se/uppleva--gora/fritid/bad",
+    "address": "Gärdesvägen 8",
+    "district": "Junsele",
+    "location": [63.696939, 16.863270],
+    "pools": [
+      { "name": "Simbassängen", "length": 50, "kind": "lap" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": { "notes": ["Kontakta Junsele IF för sommarens öppettider."], "links": [
+      { "title": "Sommaraktiviteter i Junsele", "url": "https://www.junsele.nu/empty_113.html" }
+    ] }
+  },
+  {
+    "id": "ramsele-tempererade-bad",
+    "name": "Ramsele tempererade bad",
+    "municipalityCode": "2283",
+    "operator": "Ramsele Camping",
+    "format": "factsOnly",
+    "requiredText": "Två tempererade pooler",
+    "environment": "outdoor",
+    "url": "https://www.ramselecamping.net/",
+    "directory": "https://www.solleftea.se/uppleva--gora/fritid/bad",
+    "address": "Kyrkvägen 24",
+    "district": "Ramsele",
+    "location": [63.535789, 16.458149],
+    "pools": [
+      { "name": "Utomhusbassäng", "kind": "lap" },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Kontakta campingen för badets öppettider och villkor för dagsbesök."], "links": [
+      { "title": "Bad i Ramsele", "url": "https://ramsele.com/bad-lank/" }
+    ] },
+    "photoSources": [{ "url": "https://www.ramselecamping.net/", "images": [
+      { "url": "/images/gallery-pool.webp", "caption": "De tempererade bassängerna vid Ramsele Camping" }
+    ] }]
+  },
+  {
     "id": "bjorna-simhall",
     "name": "Björna simhall",
     "municipalityCode": "2284",

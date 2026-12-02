@@ -1189,6 +1189,75 @@ function parseHeadedWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseSollefteaAquarena($, venue, source, today) {
+  const section = heading($, "Kassa/Simhall").closest(".pagecontent");
+  const week = parseWeek(lines($, section.find("p")).map(row => row.replace(/^([\p{L}]+):\s*/u, "$1 ")));
+  const hours = venue.groups.map(spec => makeGroup(spec, week, source));
+  const exceptions = [];
+  const notes = heading($, "Avvikande öppettider").nextUntil("h2,h3", "p,ul");
+  for (const row of lines($, notes)) {
+    const dated = row.match(/(?:^|,\s*)(\d{1,2})(?:\s*[-–—]\s*(\d{1,2}))?\s+(\p{L}+)(?:\s+(20\d{2}))?\s*:\s*(.+)$/u);
+    if (!dated) continue;
+    const [, first, last = first, month, year, status] = dated;
+    const from = dateOf(`${first} ${month}`, today, year);
+    const to = dateOf(`${last} ${month}`, today, year);
+    const intervals = clockRanges(status);
+    if (!from || !to || to < from || to > addDays(from, 31) || intervals === null) {
+      throw new Error("Unrecognized Aquarena holiday hours: " + row);
+    }
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      for (const group of hours) addOverride(exceptions, group, date, intervals);
+    }
+  }
+  return { hours, exceptions };
+}
+
+function parseSollefteaLocalPool($, venue, source, today) {
+  const region = heading($, venue.heading).closest(".lp-expandable-content");
+  const rows = lines($, region.find("p"));
+  if (!rows.length) throw new Error("Missing Sollefteå pool section: " + venue.name);
+  const closure = rows.find(row => /stängt tills vidare|stängt för säsongen|kan vi inte öppna|stängt.*renovering/iu.test(row));
+  if (closure) return { closure: { text: venue.closureText ?? closure, url: source.url } };
+  if (venue.environment === "outdoor") {
+    const publicDay = rows.find(row => /^Öppet alla dagar\b/iu.test(row));
+    const interval = publicDay && clockRanges(publicDay.replace(/\.$/u, ""))?.[0];
+    const cuts = rows.map(row => row.match(/Kassan stänger (\d{1,2})[.:](\d{2}) och du får bada till (\d{1,2})[.:](\d{2})/iu)).find(Boolean);
+    if (!interval || !cuts) throw new Error("Incomplete Risöbadet visitor hours");
+    const hours = venue.groups.map(spec => makeGroup(spec, weekdays.map(() => [{ ...interval,
+      end: spec.kind === "entry" ? minutes(cuts[1], cuts[2]) : minutes(cuts[3], cuts[4]),
+    }]), source));
+    const morning = rows.find(row => /^Morgonsim fredagar/iu.test(row));
+    const morningTimes = morning && clockRanges(morning);
+    const range = morning?.match(/\(v\.?\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\)/iu);
+    const exceptions = [];
+    const year = Number(today.slice(0, 4));
+    if (morningTimes?.length && range) {
+      const start = Number(range[1]);
+      const end = Number(range[2]);
+      for (let week = Math.max(start, 1); week <= Math.min(end, 53); week++) {
+        const date = addDays(isoWeekStart(year, week), 4);
+        for (const group of hours) addOverride(exceptions, group, date, [...morningTimes, ...group.week[4]]);
+      }
+    }
+    return { hours, exceptions };
+  }
+  const days = new RegExp("^(" + weekdays.join("|") + ")(?:ar)?\\b:?", "iu");
+  const posted = Array.from({ length: 7 }, () => []);
+  for (const row of rows) {
+    const day = row.match(days)?.[1];
+    if (!day) continue;
+    posted[weekdays.indexOf(day.toLowerCase())] = clockRanges(row) ?? [];
+  }
+  if (!posted.some(day => day.length)) throw new Error("Incomplete Sollefteå public schedule for " + venue.name);
+  const cut = pattern => Number(rows.map(row => row.match(pattern)?.[1]).find(Boolean) ?? 0);
+  const cutoff = { swim: cut(/^Simhallen.*?stänger (\d+) min/iu), entry: cut(/^Insläpp stänger (\d+) min/iu) };
+  const hours = venue.groups.map(spec => makeGroup(spec, posted.map(day => day.map(span => ({ ...span,
+    end: span.end - (cutoff[spec.kind] ?? 0),
+  })).filter(span => span.end > span.start)), source));
+  for (const note of rows.filter(row => /^\*+\s*Inget hopp/iu.test(row))) hours[0].notes.push(note.replace(/^\*+\s*/u, ""));
+  return { hours };
+}
+
 function osterasDateSpans(label, today) {
   const dateList = label.match(/^([\d,\s–-]+(?:och [\d\s]+)?)\s+(\p{L}+)(?:\s+(20\d{2}))?$/iu);
   if (!dateList) return [];
@@ -4603,6 +4672,8 @@ const parsers = {
   odenbadet: parseOdenbadet,
   datedFalkopingOutdoors: parseFalkopingOutdoors,
   headedWeek: parseHeadedWeek,
+  sollefteaAquarena: parseSollefteaAquarena,
+  sollefteaLocalPool: parseSollefteaLocalPool,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
   datedTimra: parseTimra,
   eksjoHours: parseEksjoHours,
