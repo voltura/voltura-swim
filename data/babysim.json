@@ -98,5 +98,13 @@
   "maserhallen": {
     "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/babysim-minisim-och-simskola/babysim",
     "evidence": "Kommande babysimperiod"
+  },
+  "ojeby-simhall": {
+    "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/babysim-och-minisim/",
+    "evidence": "Anmälan babysim"
+  },
+  "hortlax-simhall": {
+    "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/hortlax-babysim/",
+    "evidence": "Anmälan babysim"
   }
 }

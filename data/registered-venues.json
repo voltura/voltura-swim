@@ -981,6 +981,205 @@
     ]
   },
   {
+    "id": "ojeby-simhall",
+    "name": "Öjeby simhall",
+    "municipalityCode": "2581",
+    "operator": "Piteå kommun",
+    "format": "piteaIndoor",
+    "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
+    "hoursUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/oppettider-ojeby-simhall/bad/",
+    "exceptionsUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/jullov/",
+    "directory": "https://www.pitea.se/bad/",
+    "address": "Norra Björklundavägen 4",
+    "district": "Öjebyn",
+    "location": [65.342609, 21.402404],
+    "membersOnlyBefore": 480,
+    "groups": [
+      { "heading": "Öppettider Stora bassängen Öjebyn", "calendarName": "ÖJEBYN", "label": "Stora bassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "Öppettider Varmvattenbassängen", "calendarName": "VARMBADET", "label": "Varmvattenbassängen", "kind": "swim", "poolKind": "teaching", "poolLength": 10 }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Varmvattenbassängen", "length": 10, "kind": "teaching", "temperature": [34, 34] },
+      { "name": "Babybassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljettköp", "url": "https://piteabad.entryevent.se/ticketshop" }]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/globalassets/tester/webbredaktorer/hanna-widman/ojeby-simhall-800x334.jpg", "caption": "Stora bassängen i Öjeby simhall" },
+        { "url": "/globalassets/tester/webbredaktorer/hanna-widman/varmbadet-800x334.jpg", "caption": "Varmbadet i Öjeby simhall" }
+      ]
+    }]
+  },
+  {
+    "id": "munksunds-simhall",
+    "name": "Munksunds simhall",
+    "municipalityCode": "2581",
+    "operator": "Piteå kommun",
+    "format": "piteaIndoor",
+    "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/",
+    "hoursUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/oppettider-munksund-simhall/bad/",
+    "exceptionsUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/jullov/",
+    "directory": "https://www.pitea.se/bad/",
+    "address": "Munksundsvägen 44",
+    "district": "Munksund",
+    "location": [65.281036, 21.495762],
+    "membersOnlyBefore": 480,
+    "groups": [{ "heading": "Öppettider Munksund", "calendarName": "MUNKSUND", "label": "25-metersbassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 }],
+    "pools": [{ "name": "25-metersbassängen", "length": 25, "kind": "lap", "temperature": [28, 28] }],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljettköp", "url": "https://piteabad.entryevent.se/ticketshop" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/globalassets/tester/webbredaktorer/zanna-gustafsson/munksunds-simhall-04-800x6005725.jpg", "caption": "Bassängen i Munksunds simhall" }]
+    }]
+  },
+  {
+    "id": "hortlax-simhall",
+    "name": "Hortlax simhall",
+    "municipalityCode": "2581",
+    "operator": "Piteå kommun",
+    "format": "piteaIndoor",
+    "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/",
+    "hoursUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/oppettider-hortlax-simhall/",
+    "exceptionsUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/jullov/",
+    "directory": "https://www.pitea.se/bad/",
+    "address": "Bisittarevägen 2",
+    "district": "Hortlax",
+    "location": [65.286424, 21.407177],
+    "reviewedPeriod": { "heading": "5/10 - 25/4", "from": "2026-10-05", "to": "2027-04-25" },
+    "groups": [{ "heading": "Öppettider Hortlax simhall", "calendarName": "HORTLAX", "label": "Varmvattenbassängen", "kind": "swim", "poolLength": 16 }],
+    "pools": [{ "name": "Varmvattenbassängen", "length": 16, "temperature": [32, 32] }],
+    "amenities": ["sauna", "classes"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Entrépriser", "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/priser-hortlax/" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/globalassets/tester/webbredaktorer/zanna-gustafsson/hortlax-simhall_800x3349583.jpg", "caption": "Bassängen i Hortlax simhall" }]
+    }]
+  },
+  {
+    "id": "norrstrandspoolen",
+    "name": "Norrstrandspoolen",
+    "municipalityCode": "2581",
+    "operator": "Piteå kommun",
+    "format": "datedNorrstrand",
+    "environment": "outdoor",
+    "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/norrstrands-pool--camping/",
+    "hoursUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/norrstrands-pool--camping/oppettider-norrstrands-pool-och-camping/",
+    "directory": "https://www.pitea.se/bad/",
+    "address": "Norrstrandsvägen 5",
+    "district": "Norrstrand",
+    "location": [65.325101, 21.491373],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "lanes": 3, "kind": "lap" },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badpriser", "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/norrstrands-pool--camping/priser/" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/link/f482bf23e7854711b12780415de92837.aspx?width=800&height=334", "caption": "Norrstrandspoolen, Piteå kommun" }]
+    }]
+  },
+  {
+    "id": "pite-havsbad",
+    "name": "Pite Havsbad",
+    "municipalityCode": "2581",
+    "operator": "Pite Havsbad",
+    "format": "piteHavsbad",
+    "url": "https://pitehavsbad.se/se-gora/aventyrsbadet/",
+    "hoursUrl": "https://pitehavsbad.se/oppettider/",
+    "directory": "https://visitpitea.se/produkter/pite-havsbad-aventyrsbad/",
+    "address": "Hotellvägen 50",
+    "district": "Pite Havsbad",
+    "location": [65.23383, 21.53405],
+    "pools": [{ "name": "Äventyrsbassäng", "kind": "leisure" }, { "name": "Barnpool", "kind": "leisure" }],
+    "amenities": ["sauna", "hotTub"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Entré och priser", "url": "https://pitehavsbad.se/se-gora/aventyrsbadet/" }]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/wp-content/uploads/2020/01/Pite-havsbad-water-park-00-1024x576.jpg", "caption": "Inomhusbadet vid Pite Havsbad" },
+        { "url": "/wp-content/uploads/2020/01/bad_1200x628-1024x536.jpg", "caption": "Äventyrsbadet i Pite Havsbad" }
+      ]
+    }]
+  },
+  {
+    "id": "pite-havsbad-utomhuspool",
+    "facilityId": "pite-havsbad",
+    "name": "Pite Havsbad utomhuspool",
+    "municipalityCode": "2581",
+    "operator": "Pite Havsbad",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "url": "https://pitehavsbad.se/aktiviteter/utomhuspool/",
+    "address": "Hotellvägen 50",
+    "district": "Pite Havsbad",
+    "location": [65.2364, 21.5294],
+    "pools": [{ "name": "Utomhusbassäng", "kind": "lap" }, { "name": "Barnbassäng", "kind": "leisure" }],
+    "requiredText": "Utomhuspoolen",
+    "visit": {
+      "notes": ["Säsongsöppet. Poolen är stängd vid dåligt väder."],
+      "links": [{ "title": "Badentré och väderberoende tider", "url": "https://pitehavsbad.se/aktiviteter/utomhuspool/" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/wp-content/uploads/2020/02/utomhuspool-barn-1024x683.jpg", "caption": "Utomhuspoolen vid Pite Havsbad" }]
+    }]
+  },
+  {
+    "id": "lillpitepoolen",
+    "name": "Lillpitepoolen",
+    "municipalityCode": "2581",
+    "operator": "Lillpite IF",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.lillpite.se/bra-att-veta/",
+    "directory": "https://www.lillpite.se/project/lillpite-idrottsforening/",
+    "address": "Lillpitevägen 639",
+    "district": "Lillpite",
+    "location": [65.37723, 21.13932],
+    "pools": [{ "name": "Utomhusbassäng", "length": 25, "kind": "lap" }],
+    "requiredText": "Lillpitepoolen",
+    "closedPattern": "Lillpitepoolen har stängt för säsongen",
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Lillpite IF", "url": "https://www.lillpite.se/project/lillpite-idrottsforening/" }]
+    }
+  },
+  {
+    "id": "sikfors-utomhuspool",
+    "name": "Destination Sikfors utomhuspool",
+    "municipalityCode": "2581",
+    "operator": "Destination Sikfors",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "url": "https://www.destinationsikfors.se/aktiviteter-i-pitea-sikfors-norrbotten/pool/",
+    "directory": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/friluftsliv-aret-runt/bad/?TLp=342004&lang=sv",
+    "address": "Kockvägen 9",
+    "district": "Sikfors",
+    "location": [65.53096, 21.20516],
+    "pools": [{ "name": "Tempererad utomhuspool", "kind": "leisure" }],
+    "visit": {
+      "notes": ["Utomhuspoolen är gratis för alla. Se arrangörens aktuella sommartider; vädret kan påverka öppethållandet."],
+      "links": [{ "title": "Poolens öppettider", "url": "https://www.destinationsikfors.se/aktiviteter-i-pitea-sikfors-norrbotten/pool/" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/wp-content/uploads/2024/11/Pool.jpg", "caption": "Utomhuspoolen vid Destination Sikfors" }]
+    }]
+  },
+  {
     "id": "norrtalje-badhus",
     "name": "Norrtälje badhus",
     "municipalityCode": "0188",

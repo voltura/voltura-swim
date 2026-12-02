@@ -596,5 +596,18 @@
       "https://arenaalvhogsborg.se/oppettider-bad/",
       "https://arenaalvhogsborg.se/bad/utomhusbad/"
     ]
+  },
+  {
+    "municipalityCode": "2581",
+    "status": "in review",
+    "sources": [
+      "https://www.pitea.se/bad/",
+      "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/jullov/",
+      "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/norrstrands-pool--camping/oppettider-norrstrands-pool-och-camping/",
+      "https://www.lillpite.se/bra-att-veta/",
+      "https://pitehavsbad.se/oppettider/",
+      "https://pitehavsbad.se/aktiviteter/utomhuspool/",
+      "https://www.destinationsikfors.se/aktiviteter-i-pitea-sikfors-norrbotten/pool/"
+    ]
   }
 ]

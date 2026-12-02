@@ -2343,6 +2343,156 @@ function parseVattnetsHus($, venue, source, today) {
   return { hours: [swim, entry], exceptions };
 }
 
+function piteaWindows(row, cutoff) {
+  const clean = row.replace(/\([^)]*\)/gu, "");
+  const ranges = clean.matchAll(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b([^\d]*)/gu);
+  return Array.from(ranges, ([, a, b, c, d, suffix]) => {
+    const start = suffix.includes("*") ? Math.max(cutoff ?? 0, minutes(a, b)) : minutes(a, b);
+    return { start, end: minutes(c, d) };
+  }).filter(({ start, end }) => start < end && end <= 1440);
+}
+
+function parsePiteaIndoor($, venue, source, today) {
+  const text = lines($, $(".mainbody").first());
+  const hours = venue.groups.map(spec => {
+    const first = text.findIndex(row => row.startsWith(spec.heading));
+    if (first < 0) throw new Error("Missing Piteå pool timetable: " + spec.heading);
+    const week = emptyWeek();
+    let active = [];
+    for (const row of text.slice(first + 1)) {
+      if (/^(?:\*(?:För tillgång|Omklädningsrum)|Öppettider|Beskrivningar|Köp din)/iu.test(row)) break;
+      const day = row.match(/^(måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)(?:(?:,| och)\s*(måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag))?(?::|\s|$)/iu);
+      if (day) {
+        active = day.slice(1).filter(Boolean).map(name => weekdays.indexOf(name.toLowerCase()));
+        for (const index of active) week[index] = [];
+      }
+      if (active.length && /^\d{1,2}(?:[.:]\d{2})?\s*[-–]/u.test(row)) {
+        const windows = piteaWindows(row, venue.membersOnlyBefore);
+        for (const index of active) week[index].push(...windows);
+      }
+    }
+    if (week.some(value => value === null)) throw new Error("Incomplete Piteå pool timetable: " + spec.heading);
+    const period = text.map(row => row.match(/^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+) (20\d{2})$/u)).find(Boolean);
+    const endYear = Number(period?.[3]);
+    const validTo = period ? dateOf(period[2], today, endYear) : venue.reviewedPeriod?.to;
+    const sameYearStart = period ? dateOf(period[1], today, endYear) : venue.reviewedPeriod?.from;
+    const validFrom = period && sameYearStart > validTo ? dateOf(period[1], today, endYear - 1) : sameYearStart;
+    if (!validFrom || !validTo || validFrom > validTo ||
+        (!period && !text[first].includes(venue.reviewedPeriod?.heading))) throw new Error("Invalid Piteå pool season");
+    const group = { ...makeGroup(spec, week, source), validFrom, validTo };
+    if (venue.membersOnlyBefore) group.notes.push("Morgonbad före kl. 08.00 kräver års- eller klippkort.");
+    return group;
+  });
+  const exceptions = [];
+  const competition = text.map(row => row.match(/Den (\d{1,2})\s*[-–]\s*(\d{1,2}) (\p{L}+) är stora bassängen stängd på grund av simtävling/iu)).find(Boolean);
+  if (competition && venue.groups[0].calendarName === "ÖJEBYN") {
+    const [, first, last, month] = competition;
+    const group = hours[0];
+    const from = dateOf(first + " " + month, today);
+    const to = dateOf(last + " " + month, today);
+    if (from && to && from >= group.validFrom && to <= group.validTo) {
+      for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, []);
+    }
+  }
+  return { hours, exceptions };
+}
+
+function piteaHolidayHours(venue, html, today, hours) {
+  const $ = load(html);
+  const title = $("h2").filter((_, node) => normal($(node).text()) === "Öppettider").last();
+  const rows = title.nextUntil("h1,h2,h3", "p").toArray().flatMap(node => lines($, node));
+  const names = new Set(["ÖJEBYN", "VARMBADET", "MUNKSUND", "HORTLAX"]);
+  const dateLabels = new RegExp("(" + weekdays.join("|") + ")\\s+(\\d{1,2}\\/\\d{1,2})", "giu");
+  const published = new Map();
+  let dates = [], active, christmasEve = false;
+  for (const row of rows) {
+    const labels = Array.from(row.matchAll(dateLabels));
+    if (labels.length) {
+      dates = labels.flatMap(([, name, label]) => {
+        const date = dateOf(label, today);
+        return date && weekdays[(new Date(date).getUTCDay() + 6) % 7] === name.toLowerCase() ? [date] : [];
+      });
+      dates.forEach(date => published.set(date, new Map()));
+      active = undefined;
+      christmasEve = dates.some(date => date.endsWith("-12-24"));
+      continue;
+    }
+    const pool = row.toUpperCase();
+    if (names.has(pool)) active = pool;
+    else if (active || christmasEve) {
+      const name = active ?? "MUNKSUND";
+      for (const date of dates) {
+        const day = published.get(date);
+        day.set(name, [...(day.get(name) ?? []), ...piteaWindows(row, venue.membersOnlyBefore ?? 480)]);
+      }
+    }
+  }
+  if (!published.size) throw new Error("Missing current Piteå holiday calendar");
+  const exceptions = [];
+  for (const [date, byPool] of published) {
+    for (const spec of venue.groups) addOverride(exceptions, hours.find(group => group.label === spec.label), date, byPool.get(spec.calendarName) ?? []);
+  }
+  return { exceptions, notices: [] };
+}
+
+function parseNorrstrand($, _venue, source, today) {
+  const text = lines($, $(".mainbody").first());
+  const year = Number(text.find(row => /^Öppettider 20\d{2}$/iu.test(row))?.slice(-4));
+  const open = text.findIndex(row => /^Öppet varje dag/iu.test(row));
+  const holiday = text.findIndex((row, i) => i > open && /^Avvikande öppettider/iu.test(row));
+  const dates = text[open]?.match(/(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)/u);
+  if (!year || !dates) throw new Error("Missing published Norrstrands season");
+  const intervals = combineSwimWindows(text.slice(open + 1, holiday < 0 ? undefined : holiday).flatMap(row => piteaWindows(row)));
+  if (!intervals.length) throw new Error("Missing Norrstrands opening hours");
+  const result = publishedSummer([{ from: dateOf(dates[1], today, year), to: dateOf(dates[2], today, year), week: Array(7).fill(intervals) }],
+    year, today, source);
+  if (holiday >= 0 && /Midsommarafton.*Midsommardagen/iu.test(text[holiday + 1])) {
+    const special = text.slice(holiday + 2).filter(row => /^\d{1,2}[.:]\d{2}/u.test(row)).flatMap(row => piteaWindows(row));
+    const { midsommarafton, midsommardagen } = holidayDates(year);
+    for (const date of result.exceptions ?? []) {
+      if ([midsommarafton, midsommardagen].includes(date.from)) date.intervals = special.length ? special : date.intervals;
+    }
+  }
+  return result;
+}
+
+function parsePiteHavsbad($, _venue, source, today) {
+  const region = heading($, "^Äventyrsbadet$").closest(".elementor-widget-wrap");
+  const sections = region.find(".elementor-toggle-item").toArray();
+  const title = node => normal($(node).find(".elementor-toggle-title").text());
+  const body = node => lines($, $(node).find(".elementor-tab-content"));
+  const normalHours = sections.find(node => /^Ordinarie öppettider$/iu.test(title(node)));
+  if (!normalHours) throw new Error("Missing ordinary Pite Havsbad hours");
+  const aliases = { fre: "Fredag", lör: "Lördag", sön: "Söndag" };
+  const week = parseWeek(body(normalHours).map(row => row.replace(/^(fre|lör|sön)\b/iu, label => aliases[label.toLowerCase()])));
+  if (week.slice(4).some(value => !value?.length)) throw new Error("Incomplete Pite Havsbad timetable");
+  const group = makeGroup({ label: "Äventyrsbad", kind: "swim", poolKind: "leisure" }, week.map(day => day ?? []), source);
+  const published = $("meta[property='article:modified_time']").attr("content")?.slice(0, 10);
+  const year = Number(published?.slice(0, 4));
+  const dates = new Map();
+  for (const section of sections) {
+    const period = title(section).match(/^(?:Jul & nyår|Öppettider \|)\s*(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/iu);
+    if (!period || !year) continue;
+    const [fromText, toText] = period.slice(1);
+    const start = dateOf(fromText, published, year);
+    const end = dateOf(toText, published, /\bjan/iu.test(toText) ? year + 1 : year);
+    const rows = body(section);
+    const regular = clockRanges(rows.find(row => /^Alla dagar/iu.test(row)) ?? "");
+    if (!start || !end || end < today || !regular?.length || end < start || Date.parse(end) - Date.parse(start) > 90 * 86_400_000) continue;
+    for (let date = start; date <= end; date = addDays(date, 1)) {
+      if (!dates.has(date)) dates.set(date, regular);
+    }
+    for (const row of rows) {
+      const date = dateOf(row, start, /\bjan/iu.test(row) ? year + 1 : year);
+      const intervals = clockRanges(row);
+      if (date && date >= start && date <= end && intervals !== null) dates.set(date, intervals);
+    }
+  }
+  const exceptions = [];
+  for (const [date, intervals] of dates) addOverride(exceptions, group, date, intervals);
+  return { hours: [group], exceptions };
+}
+
 function parseSundsvallOutdoors($, venue, source, today) {
   const place = $(venue.outdoorHeading).filter("h2").first();
   const block = place.nextUntil("h2");
@@ -2707,6 +2857,9 @@ const parsers = {
   datedParydSummer: parseParydSummer,
   vattnetsHus: parseVattnetsHus,
   datedLammhultSummer: parseLammhultSummer,
+  piteaIndoor: parsePiteaIndoor,
+  datedNorrstrand: parseNorrstrand,
+  piteHavsbad: parsePiteHavsbad,
   lugnetCalendar: parseLugnet,
   bjursasWeek: parseBjursas,
   luleaIndoor: parseLuleaIndoor,
@@ -2795,6 +2948,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "piteaIndoor") return piteaHolidayHours(venue, html, today, hours);
   if (venue.format === "lugnetCalendar") return lugnetEventHours(venue, html, today);
   if (venue.format === "bjursasWeek") return bjursasSchoolHolidayHours(venue, html, today, hours);
   if (venue.format === "maserhallen") return maserhallenHolidays(venue, html, today, hours);
