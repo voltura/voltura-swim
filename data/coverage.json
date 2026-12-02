@@ -1270,6 +1270,16 @@
     ]
   },
   {
+    "municipalityCode": "2560",
+    "status": "in review",
+    "sources": [
+      "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/",
+      "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/oppettider-simhall/",
+      "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/simhallsregler/",
+      "https://www.storforsen.se/relax/"
+    ]
+  },
+  {
     "municipalityCode": "2582",
     "status": "in review",
     "sources": [

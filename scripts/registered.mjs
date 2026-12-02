@@ -4874,6 +4874,68 @@ function parseHalsansHus($, _venue, source, today) {
   return { hours: [swim], exceptions, notices };
 }
 
+function parseAlvsbynWeeks($, venue, source, today) {
+  const updated = normal($("body").text()).match(/Senast uppdaterad:\s*(20\d{2}-\d{2}-\d{2})/u)?.[1];
+  if (!updated) throw new Error("Missing Älvsbyn schedule publication date");
+  const year = Number(updated.slice(0, 4));
+  const scope = heading($, "^Öppettider Älvsbyns Sportcenter Simhall$").closest(".content-block__container");
+  const hours = venue.groups.map(group => makeGroup(group, emptyWeek(), source));
+  const schedule = [];
+  let period;
+  let days = [];
+  const dayPattern = new RegExp("^(" + weekdays.join("|") + ")(?:\\s*(?:&|och|[-–])\\s*(" + weekdays.join("|") + "))?(?:\\s+\\d.*)?$", "iu");
+  for (const row of lines($, scope.find("h3,h4,p"))) {
+    const numbered = row.match(/^vecka\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*$/iu);
+    if (numbered) {
+      const startWeek = Number(numbered[1]);
+      const endWeek = Number(numbered[2] ?? startWeek);
+      if (startWeek < 1 || startWeek > 53 || endWeek < 1 || endWeek > 53) throw new Error("Invalid Älvsbyn week");
+      const first = [year - 1, year, year + 1].map(value => isoWeekStart(value, startWeek))
+        .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(updated)) - Math.abs(Date.parse(b) - Date.parse(updated)))[0];
+      const firstYear = new Date(addDays(first, 3)).getUTCFullYear();
+      const last = isoWeekStart(firstYear + Number(endWeek < startWeek), endWeek);
+      period = { first, last, days: new Map() };
+      schedule.push(period);
+      days = [];
+      continue;
+    }
+    if (!period) continue;
+    const heading = row.match(dayPattern);
+    if (heading) {
+      // The municipal week headings and weekdays disambiguate mistyped dates in the schedule.
+      days = heading.slice(1).filter(Boolean).map(day => weekdays.indexOf(day.toLowerCase()));
+      for (const day of days) period.days.set(day, hours.map(() => []));
+      continue;
+    }
+    if (!days.length) continue;
+    const separator = row.indexOf(":");
+    const label = separator > 0 ? row.slice(0, separator) : "";
+    const groupIndex = venue.groups.findIndex(value => new RegExp(value.heading, "iu").test(label));
+    if (groupIndex < 0) continue;
+    const windows = row.slice(separator + 1).split("&").flatMap(value => {
+      const intervals = clockRanges(value);
+      if (intervals === null) throw new Error("Unrecognized Älvsbyn swimming hours: " + value);
+      const note = value.match(/\(([^)]+)\)/u)?.[1];
+      return intervals.map(interval => ({ ...interval, ...(note && { note }),
+        ...(venue.groups[groupIndex].restricted && { restricted: true }) }));
+    });
+    for (const day of days) period.days.get(day)[groupIndex].push(...windows);
+  }
+  const exceptions = [];
+  for (const { first, last, days } of schedule) {
+    for (let monday = first; monday <= last; monday = addDays(monday, 7)) {
+      for (const [day, groups] of days) {
+        const date = addDays(monday, day);
+        for (const [index, group] of hours.entries()) addOverride(exceptions, group, date, groups[index]);
+      }
+    }
+  }
+  if (!exceptions.some(entry => entry.to >= today)) throw new Error("No current Älvsbyn swimming schedule");
+  const warning = lines($, scope.find("p")).find(row => /^Bubbelpoolen.*(?:ur funktion|avstängd|stängd)/iu.test(row));
+  const notices = warning ? [{ text: warning, url: source.url, ongoing: true }] : [];
+  return { hours, exceptions, notices };
+}
+
 function parseWeekSpans($, venue, source, today) {
   const tables = $("main table").toArray();
   const hours = venue.groups.map(spec => {
@@ -8527,6 +8589,7 @@ const parsers = {
   arjeplogWeek: parseArjeplogWeek,
   datedPajalaWeeks: parsePajalaWeeks,
   arvidsjaurWeek: parseArvidsjaur,
+  datedAlvsbynWeeks: parseAlvsbynWeeks,
   malmoHours: parseMalmoHours,
   maserhallen: parseMaserhallen,
   hogevallHours: parseHogevall,

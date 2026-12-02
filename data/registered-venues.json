@@ -15305,6 +15305,48 @@
     ]
   },
   {
+    "id": "alvsbyns-sportcenter",
+    "name": "Älvsbyns sportcenter",
+    "municipalityCode": "2560",
+    "operator": "Älvsbyns kommun",
+    "format": "datedAlvsbynWeeks",
+    "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/",
+    "hoursUrl": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/oppettider-simhall/",
+    "address": "Badhusgatan 2",
+    "district": "Älvsbyn",
+    "location": [65.673061, 20.959007],
+    "groups": [
+      { "heading": "^Motionssim$", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Allmänbad$", "label": "Allmänbad", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Barnland(?:et)?$", "label": "Barnlandet", "kind": "swim", "poolKind": "leisure" },
+      { "heading": "^Varmvattenbassäng(?:en)?$", "label": "Varmvattenbassängen", "kind": "swim", "poolKind": "teaching" },
+      { "heading": "^Allmän rehab(?: i varmvattenbassäng(?:en)?)?$", "label": "Allmän rehab", "kind": "swim", "poolKind": "teaching", "restricted": true }
+    ],
+    "pools": [
+      { "name": "Simbassängen", "kind": "lap", "length": 25 },
+      { "name": "Barnlandet", "kind": "leisure" },
+      { "name": "Varmvattenbassängen", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "contact": { "phone": "0929-171 26", "email": "sportcenter@alvsbyn.se" },
+    "visit": {
+      "notes": ["Barnlandet är för barn upp till och med 6 år i vuxens sällskap. Motionssim har 12-årsgräns."],
+      "links": [{
+        "title": "Simhallens regler",
+        "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/simhallsregler/"
+      }]
+    },
+    "photoSources": [{
+      "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/bilder-fran-simhallen/",
+      "publisher": "Älvsbyns kommun",
+      "images": [
+        { "url": "/wp-content/uploads/se/2023/02/stora-simhallen-foto-peter-lundberg.jpg", "preview": "/wp-content/uploads/se/2023/02/stora-simhallen-foto-peter-lundberg-523x294.jpg", "caption": "25-metersbassängen. Foto Peter Lundberg." },
+        { "url": "/wp-content/uploads/se/2023/02/barnlandet-2-foto-peter-lundberg.jpg", "preview": "/wp-content/uploads/se/2023/02/barnlandet-2-foto-peter-lundberg-523x294.jpg", "caption": "Barnlandet. Foto Peter Lundberg." },
+        { "url": "/wp-content/uploads/se/2023/02/varmvattenbassangen-foto-peter-lundberg.jpg", "preview": "/wp-content/uploads/se/2023/02/varmvattenbassangen-foto-peter-lundberg-523x295.jpg", "caption": "Varmvattenbassängen. Foto Peter Lundberg." }
+      ]
+    }]
+  },
+  {
     "id": "kalix-sportcity",
     "name": "Kalix SportCity",
     "municipalityCode": "2514",
