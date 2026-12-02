@@ -21,6 +21,8 @@
   --page-glow: color-mix(in srgb, var(--background) 78%, var(--accent));
   --page-glow-edge: color-mix(in srgb, var(--background) 91%, var(--accent));
   --page-glow-tail: color-mix(in srgb, var(--background) 80%, var(--accent));
+  --page-light: #ffffff54;
+  --page-light-ambient: color-mix(in srgb, var(--ink) 8%, transparent);
   --panel-light: var(--surface);
   --panel-depth: color-mix(in srgb, var(--surface) 62%, var(--tint));
   --panel-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 8%, transparent);
@@ -37,6 +39,8 @@
   --tint:#29464c; --edge:#516e76; --line:#3a555e; --closed-bg:#582e31; --closed-ink:#ffcbcb;
   --open-bg:#2c503b; --open-ink:#cff7d6; --warn-bg:#513c22; --warn-ink:#ffdf9a; --shadow:0 12px 42px #0007;
   --page-glow:color-mix(in srgb, var(--tint) 90%, var(--accent));
+  --page-light:color-mix(in srgb, var(--accent-strong) 16%, transparent);
+  --page-light-ambient:#06131824;
   --panel-light:color-mix(in srgb, var(--surface) 94%, var(--accent));
   --panel-depth:color-mix(in srgb, var(--surface) 67%, var(--background));
   --panel-shadow:0 1px 3px #0004;
@@ -231,15 +235,25 @@ legend { padding:0; font-weight:680; }
 .detail-tabs { margin:14px 0; }
 .panel { margin:12px 0; background:var(--surface); padding:15px; border:1px solid var(--edge); border-radius:12px; }
 @media (forced-colors: none) {
-  body { background-image:radial-gradient(ellipse clamp(26rem, 76vw, 65rem) 30rem at 12% 3rem, var(--page-glow), transparent 77%); background-repeat:no-repeat; }
-  :root[data-mode="light"] body { background:none; }
-  :root[data-mode="light"] body::before {
+  body::before {
     content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse clamp(26rem, 76vw, 65rem) 30rem at 12% 3rem, var(--page-glow), transparent 77%);
+  }
+  :root[data-mode="light"] body::before {
     background:
       radial-gradient(ellipse at 29% 0%, var(--page-glow), var(--page-glow-edge) 48%, transparent 82%),
       linear-gradient(147deg, var(--background) 10%, var(--tint) 62%, var(--page-glow-tail));
   }
   :is(.card, .panel, .extra-filters, .empty) { background-image:linear-gradient(146deg, var(--panel-light), var(--surface) 52%, var(--panel-depth)); box-shadow:var(--panel-shadow); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  body::after {
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:0;
+    background:radial-gradient(circle clamp(100px, 10vmax, 175px) at var(--page-light-x, 50%) var(--page-light-y, 50%),
+      var(--page-light) 12%, color-mix(in srgb, var(--page-light) 74%, transparent) 43%, transparent 78%, var(--page-light-ambient));
+    transition:opacity .18s ease;
+  }
+  :root.has-pointer-light body::after { opacity:1; }
 }
 .panel h2 { display:flex; align-items:center; gap:7px; font-size:1.25rem; letter-spacing:-.025em; }
 .panel h3 { margin-top:15px; margin-bottom:8px; font-size:1.06rem; }

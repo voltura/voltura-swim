@@ -8,6 +8,7 @@ import { languages, resolveLanguage, translate, type LanguagePreference, type Me
 import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./model";
 import type { SwimMap } from "./map";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
+import { installPointerLight } from "./pointer-light";
 import { localizedSource, refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { watchForAppUpdates } from "./updates";
 import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
@@ -29,6 +30,7 @@ let catalogue: Catalog | undefined;
 let thumbnails = new Map<string, Photo>();
 let loading = true, locationPending = false, locationError = false, fetchFailed = false;
 let point: Point | undefined;
+let locationPermission: PermissionStatus | undefined;
 let map: SwimMap | undefined, mapSequence = 0;
 let installEvent: InstallEvent | undefined;
 let installedHere = false;
@@ -575,6 +577,7 @@ function togglePlanner() {
 }
 
 function useLocation() {
+  const grantedAtStart = locationPermission?.state === "granted";
   locationError = false;
   const rememberFailure = () => {
     locationPending = false;
@@ -588,10 +591,34 @@ function useLocation() {
   if (!navigator.geolocation) { rememberFailure(); return; }
   locationPending = true;
   navigator.geolocation.getCurrentPosition(position => {
+    if (locationPermission?.state === "denied" || grantedAtStart && locationPermission?.state !== "granted") {
+      rememberFailure();
+      return;
+    }
     point = [position.coords.latitude, position.coords.longitude];
     locationPending = false;
     renderResults();
   }, rememberFailure, { timeout: 8000, maximumAge: 60_000 });
+}
+
+function refreshGrantedLocation() {
+  if (locationPermission?.state === "granted" && document.visibilityState === "visible" && !locationPending) useLocation();
+}
+
+async function observeLocationPermission() {
+  try {
+    locationPermission = await navigator.permissions?.query({ name: "geolocation" });
+    locationPermission?.addEventListener("change", () => {
+      if (locationPermission?.state === "granted") refreshGrantedLocation();
+      else if (point) {
+        point = undefined;
+        selectSort(sort === "nearest" ? defaultSort : sort);
+      }
+    });
+    refreshGrantedLocation();
+  } catch {
+    // Location remains available through Nearest when the browser cannot report permission status.
+  }
 }
 
 function selectSort(next: Sort) {
@@ -857,6 +884,8 @@ async function loadCatalogue(showBusy = true) {
 
 applySettings();
 render();
+installPointerLight();
+void observeLocationPermission();
 void loadCatalogue(false);
 window.setInterval(() => {
   if (document.visibilityState !== "visible") return;
@@ -864,7 +893,11 @@ window.setInterval(() => {
   else renderResults();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") void loadCatalogue(false); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  refreshGrantedLocation();
+  void loadCatalogue(false);
+});
 const checkForAppUpdate = watchForAppUpdates(base + "sw.js", worker => {
   waitingUpdate = worker;
   showWaitingUpdate(checkingForAppUpdate);
