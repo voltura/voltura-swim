@@ -142,6 +142,7 @@ const operatorLogos = new Map([
     ["Marks kommun", "marks-kommun.svg", 154, 40],
     ["Östra Göinge kommun", "ostra-goinge-kommun.svg", 188.5, 92.08],
     ["Bromölla kommun", "bromolla-kommun.svg", 155.91, 59.53],
+    ["Klippans kommun", "klippans-kommun.svg", 298.18, 89.37],
     ["Sundsvalls kommun", "sundsvalls-kommun.svg", 277, 110],
     ["Sollefteå kommun", "solleftea-kommun.webp", 366, 140],
     ["Junsele IF", "junsele-if.jpg", 180, 180],

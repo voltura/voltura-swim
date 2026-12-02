@@ -18036,5 +18036,128 @@
         }
       ]
     }
+  },
+  {
+    "id": "klippans-badhus",
+    "name": "Klippans badhus",
+    "operator": "Klippans kommun",
+    "municipalityCode": "1276",
+    "url": "https://www.klippan.se/uppleva--gora/klippans-badhus",
+    "hoursUrl": "https://www.klippan.se/uppleva--gora/klippans-badhus/oppettider-pa-klippans-badhus",
+    "factsUrl": "https://www.klippan.se/uppleva--gora/klippans-badhus/oppettider-pa-klippans-badhus/juloppettider-pa-klippans-badhus",
+    "directory": "https://www.klippan.se/uppleva--gora/idrott--fritid/friluftsbad",
+    "address": "Södra Skolgatan 2",
+    "district": "Klippan",
+    "location": [
+      56.132279,
+      13.134892
+    ],
+    "format": "klippanHours",
+    "contact": {
+      "phone": "0435-281 95"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "lanes": 6,
+        "kind": "lap"
+      },
+      {
+        "name": "Aktivitetsbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varmvattenbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes",
+      "gym"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Entrépriser",
+          "url": "https://www.klippan.se/uppleva--gora/klippans-badhus/priser-pa-klippans-badhus"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.klippan.se/uppleva--gora/klippans-badhus",
+        "images": [
+          {
+            "url": "/images/200.57bc69af1993730d021419f/1758801992792/(2)%20Hydrohex-3.webp",
+            "caption": "Vattenträning i Klippans badhus"
+          },
+          {
+            "url": "/images/200.31d9e51d18529a0962619da5/1674815039236/(2)%20Badhus_entre02_la%CC%8Ag.jpg",
+            "caption": "Entrén till Klippans badhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ljungbyheds-friluftsbad",
+    "name": "Ljungbyheds friluftsbad",
+    "operator": "Klippans kommun",
+    "municipalityCode": "1276",
+    "url": "https://www.klippan.se/uppleva--gora/idrott--fritid/friluftsbad",
+    "directory": "https://www.klippan.se/uppleva--gora/idrott--fritid/friluftsbad",
+    "address": "Herrevadskloster 382 B",
+    "district": "Ljungbyhed",
+    "location": [
+      56.082268,
+      13.244468
+    ],
+    "format": "datedLjungbyhedSummer",
+    "environment": "outdoor",
+    "contact": {
+      "phone": "0435-282 75"
+    },
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Mellanbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är kontantfri. Kort eller Swish gäller."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://www.klippan.se/uppleva--gora/idrott--fritid/friluftsbad",
+        "images": [
+          {
+            "url": "/images/18.30643f9198736c7d63ec1/1754384728074/Ljungbyheds%20friluftsbad.webp",
+            "caption": "Poolerna på Ljungbyheds friluftsbad"
+          }
+        ]
+      }
+    ]
   }
 ]
