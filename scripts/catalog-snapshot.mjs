@@ -6,7 +6,8 @@ import { isDeepStrictEqual } from "node:util";
 const source = value => typeof value?.url === "string" && typeof value.checkedAt === "string";
 const text = value => typeof value === "string";
 const list = (value, check) => Array.isArray(value) && value.every(check);
-const bounds = value => Number.isFinite(value?.start) && Number.isFinite(value?.end);
+const bounds = value => Number.isFinite(value?.start) && Number.isFinite(value?.end)
+  && value.start >= 0 && value.start < value.end && value.end <= 1440;
 const link = value => text(value?.url) && text(value.title ?? value.label);
 const notice = value => text(value?.url) && text(value.text);
 
@@ -18,6 +19,7 @@ function isSection(section) {
       && list(group.week, day => day === null || list(day, bounds)) && group.week.length === 7)
     && list(section.holidays, value => text(value?.name))
     && list(section.exceptions, value => text(value?.from) && text(value.to)
+      && (value.cap === undefined || (Number.isFinite(value.cap) && value.cap >= 0 && value.cap <= 1440))
       && (value.intervals === undefined || list(value.intervals, bounds)))
     && (!section.closure || notice(section.closure))
     && list(section.notices, notice)
@@ -33,12 +35,16 @@ function isSection(section) {
 }
 
 export function isCatalogSnapshot(data) {
-  return data?.version === 1 && Number.isFinite(Date.parse(data.generatedAt))
-    && Array.isArray(data.directories) && Array.isArray(data.facilities) && data.facilities.length >= 19
+  const valid = data?.version === 1 && Number.isFinite(Date.parse(data.generatedAt))
+    && list(data.directories, source) && Array.isArray(data.facilities) && data.facilities.length >= 19
     && new Set(data.facilities.map(facility => facility?.id)).size === data.facilities.length
     && data.facilities.every(facility => typeof facility?.id === "string" && /^[a-z0-9-]+$/u.test(facility.id)
       && ["name", "municipality", "operator"].every(field => typeof facility[field] === "string")
-      && Array.isArray(facility.sections) && facility.sections.length && facility.sections.every(isSection));
+      && Array.isArray(facility.sections) && facility.sections.length && facility.sections.every(isSection)
+      && (!facility.classes || list(facility.classes.sessions, value => text(value?.name) && bounds(value))));
+  if (!valid) return false;
+  const sectionIds = data.facilities.flatMap(facility => facility.sections.map(section => section.id));
+  return new Set(sectionIds).size === sectionIds.length;
 }
 
 const refreshedSectionFields = new Set(["hours", "holidays", "exceptions", "notices", "closure", "schedules", "sources"]);
@@ -49,7 +55,8 @@ function reviewedFacts(catalogue) {
       key !== "sections" && key !== "classes" && key !== "babysim"));
     const sections = new Map(facility.sections.map(section => {
       const facts = Object.fromEntries(Object.entries(section).filter(([key]) => !refreshedSectionFields.has(key)));
-      return [section.id, { ...facts, hoursSource: section.sources.hours.url, factsSource: section.sources.facts.url }];
+      const sourceUrls = Object.fromEntries(Object.entries(section.sources).map(([key, value]) => [key, value?.url]));
+      return [section.id, { ...facts, sourceUrls, scheduleUrls: section.schedules.map(schedule => schedule.url).sort() }];
     }));
     return [facility.id, { ...facts, sections, babysimSource: facility.babysim?.url }];
   }));
