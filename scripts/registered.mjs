@@ -1269,6 +1269,15 @@ function parseSalaSwim($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseMonsterasHours($, venue, source) {
+  const hours = venue.groups.map(group => {
+    const timetable = heading($, "^" + group.heading + "$").nextUntil("h2,h3,h4", "ul").first();
+    const rows = lines($, timetable.children("li")).map(row => row.replace(/\bkl\.?\s*/iu, " "));
+    return makeGroup(group, parseWeek(rows), source);
+  });
+  return { hours };
+}
+
 function parseTarnabadet($, _venue, source, today) {
   const title = heading($, "^Sommaren 20\\d{2}");
   const year = Number(title.text().match(/20\d{2}/u)?.[0]);
@@ -8641,6 +8650,7 @@ const parsers = {
   gallivareSwim: parseGallivareSwim,
   oskarshamnSwim: parseOskarshamnSwim,
   salaSwim: parseSalaSwim,
+  monsterasHours: parseMonsterasHours,
   datedTarnabadet: parseTarnabadet,
   vastervikSwim: parseVastervikSwim,
   vastervikResort: parseVastervikResort,

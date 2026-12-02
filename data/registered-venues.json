@@ -16541,5 +16541,53 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vattenpalatset-monsteras",
+    "name": "Vattenpalatset i Mönsterås",
+    "municipalityCode": "0861",
+    "operator": "Vattenpalatset i Mönsterås AB",
+    "format": "monsterasHours",
+    "url": "https://vattenpalatset.monsteras.se/",
+    "hoursUrl": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/badets-oppettider-och-priser/",
+    "factsUrl": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/",
+    "directory": "https://www.monsteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-badhus/",
+    "address": "Torggatan 11",
+    "district": "Mönsterås",
+    "location": [57.04404, 16.43888],
+    "contact": { "phone": "010-353 80 00", "email": "info@vattenpalatset.monsteras.se" },
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25 },
+      { "name": "Äventyrsbadet", "kind": "leisure" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "groups": [
+      { "heading": "Motionssim", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "Äventyrsbad", "label": "Äventyrsbad", "kind": "swim", "poolKind": "leisure" },
+      { "heading": "Receptionens öppettider", "label": "Reception", "kind": "entry" }
+    ],
+    "visit": {
+      "notes": ["Äventyrsbadet har vattenrutschkana, strömkanal och lekland för små barn. Relaxavdelningen har separat entré."],
+      "links": [
+        { "title": "Badets öppettider och priser", "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/badets-oppettider-och-priser/" },
+        { "title": "Babysim och simskola", "url": "https://vattenpalatset.monsteras.se/simskola/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/",
+      "images": [
+        {
+          "url": "https://www.monsteras.se/app/uploads/sites/3/2021/06/BadetDSC_0611-1.jpg",
+          "preview": "https://www.monsteras.se/app/uploads/sites/3/2021/06/BadetDSC_0611-1-1024x682.jpg",
+          "caption": "Motionsbassängen på Vattenpalatset"
+        },
+        {
+          "url": "https://www.monsteras.se/app/uploads/sites/3/2021/06/BarnlagunDSC_0622.jpg",
+          "preview": "https://www.monsteras.se/app/uploads/sites/3/2021/06/BarnlagunDSC_0622-1024x682.jpg",
+          "caption": "Barnlagunen på Vattenpalatset"
+        }
+      ]
+    }]
   }
 ]

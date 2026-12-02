@@ -1,4 +1,8 @@
 {
+  "vattenpalatset-monsteras": {
+    "url": "https://vattenpalatset.monsteras.se/simskola/babysim/",
+    "evidence": "Barnet behöver vara minst tre månader gammalt"
+  },
   "ugglebadet": {
     "url": "https://www.ugglebadet.se/simskola/",
     "evidence": "Babysim\\s+Lördagar"
