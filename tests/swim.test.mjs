@@ -484,6 +484,19 @@ test("Tillbergabadet applies the final admission cutoff across consecutive publi
   assert.deepEqual(entry.week[1], [{ start: 960, end: 1230 }]);
 });
 
+test("a dated public summer schedule keeps the pool cutoff and expires before the following season", () => {
+  const venue = { id: "summer-pool", name: "Summer pool", municipalityCode: "0581", operator: "Municipality",
+    url: "https://example.com/", format: "datedSummerSentence" };
+  const html = `<main><ul><li>Badet är öppet från 30 maj till 13 september 2026, varje dag klockan 07.00–19.00.</li>
+    <li>Bassängen stänger klockan 18.30.</li></ul></main>`;
+  const [summer] = parseRegistered(venue, html, undefined, "2026-07-14", "2026-07-14T06:00Z").sections;
+  assert.deepEqual(publicHoursFor(summer, summer.hours[0], "2026-07-14"), [{ start: 420, end: 1110 }]);
+  const [winter] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.equal(winter.closure.to, "2026-12-31");
+  const [next] = parseRegistered(venue, html, undefined, "2027-07-14", "2027-07-14T06:00Z").sections;
+  assert.equal(publicHoursFor(next, next.hours[0], "2027-07-14"), null);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);

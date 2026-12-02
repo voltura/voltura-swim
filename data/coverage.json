@@ -267,7 +267,9 @@
     "municipalityCode": "0581",
     "status": "in review",
     "sources": [
-      "https://www.medley.se/vara-anlaggningar/"
+      "https://www.medley.se/vara-anlaggningar/",
+      "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger",
+      "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet"
     ]
   },
   {
@@ -358,7 +360,9 @@
     "status": "in review",
     "sources": [
       "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
-      "https://gustavsvik.se/avvikelser/"
+      "https://gustavsvik.se/avvikelser/",
+      "https://www.ledateamet.se/17/3/vivallabadet/",
+      "https://www.ledateamet.se/17/4/voxbadet/"
     ]
   },
   {

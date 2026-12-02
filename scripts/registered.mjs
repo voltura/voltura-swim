@@ -981,6 +981,60 @@ function parseSeasonWeeks($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function publishedSummer(blocks, year, today, source, poolEnd) {
+  const swim = makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const hours = poolEnd === undefined ? [swim] : [swim, entry];
+  if (!blocks.length || blocks.some(({ from, to, week }, index) => !from || !to || from > to ||
+    !from.startsWith(year + "-") || !to.startsWith(year + "-") || week.some(day => day === null) ||
+    index > 0 && blocks[index - 1].to >= from)) throw new Error("Incomplete or overlapping summer schedules");
+  if (Number(today.slice(0, 4)) > year) return { hours };
+  const exceptions = [];
+  for (const { from, to, week } of blocks) {
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      const intervals = week[(new Date(date).getUTCDay() + 6) % 7];
+      addOverride(exceptions, swim, date, poolEnd === undefined ? intervals : intervals
+        .map(interval => ({ ...interval, end: Math.min(interval.end, poolEnd) })).filter(interval => interval.end > interval.start));
+      if (poolEnd !== undefined) addOverride(exceptions, entry, date, intervals);
+    }
+  }
+  const first = blocks[0].from;
+  const last = blocks.at(-1).to;
+  const offSeason = today < first ? [year + "-01-01", addDays(first, -1)]
+    : today > last ? [addDays(last, 1), year + "-12-31"] : undefined;
+  const closure = offSeason && { from: offSeason[0], to: offSeason[1], text: "Stängt för säsongen", url: source.url };
+  return { hours, exceptions, closure };
+}
+
+function parseLedaSummer($, _venue, source, today) {
+  const title = heading($, "^Öppettider 20\\d{2}$");
+  const year = Number(title.text().match(/20\d{2}/u)?.[0]);
+  const rows = lines($, heading($, "^Öppet för allmänheten$").nextAll("p"));
+  const datePattern = /^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/u;
+  const blocks = rows.flatMap((row, index) => {
+    const dates = row.match(datePattern);
+    if (!dates) return [];
+    const nextBlock = rows.findIndex((value, rowIndex) => rowIndex > index && datePattern.test(value));
+    const week = parseWeek(rows.slice(index + 1, nextBlock < 0 ? undefined : nextBlock)
+      .map(value => value.replace(/:\s*kl\s*/iu, " ")));
+    return [{ from: dateOf(dates[1], today, year), to: dateOf(dates[2], today, year), week }];
+  });
+  if (!year) throw new Error("Missing published season year");
+  return publishedSummer(blocks, year, today, source);
+}
+
+function parseSummerSentence($, _venue, source, today) {
+  const rows = lines($, $("main li"));
+  const season = rows.map(row => row.match(/öppet från (\d{1,2} \p{L}+) till (\d{1,2} \p{L}+) (20\d{2}), varje dag klockan (.+)/iu)).find(Boolean);
+  const end = rows.map(row => row.match(/^Bassängen stänger klockan (\d{1,2})[.:](\d{2})/iu)).find(Boolean);
+  if (!season || !end || !Number.isFinite(minutes(end[1], end[2]))) throw new Error("Unrecognized public summer hours");
+  const [, first, last, published, clock] = season;
+  const year = Number(published);
+  const intervals = clockRanges(clock.replace(/\.$/u, ""));
+  return publishedSummer([{ from: dateOf(first, today, year), to: dateOf(last, today, year), week: Array(7).fill(intervals) }],
+    year, today, source, minutes(end[1], end[2]));
+}
+
 function parsePoolHoursByHeading($, venue, source, today) {
   const title = pattern => $("h3").filter((_, node) => pattern.test(normal($(node).text()))).first();
   const block = (section, label) => {
@@ -1158,6 +1212,8 @@ const parsers = {
   datedServiceGuide: parseServiceGuide,
   datedPublishedWeeks: parsePublishedWeeks,
   datedSeasonWeeks: parseSeasonWeeks,
+  datedLedaSummer: parseLedaSummer,
+  datedSummerSentence: parseSummerSentence,
   datedOutdoorCalendar: parseOutdoorCalendar,
   poolHoursByHeading: parsePoolHoursByHeading,
   facilityHoursList: parseFacilityHoursList,

@@ -35,6 +35,8 @@ const operatorLogos = new Map([
     ["Kokpunkten", "kokpunkten.png", 180, 265],
     ["Tillberga Grannskap", "tillberga-grannskap.png", 500, 128],
     ["Västerås Simsällskap", "vasteras-simsallskap.jpg", 200, 160],
+    ["Norrköpings kommun", "norrkopings-kommun.svg", 65, 62],
+    ["Leda Teamet AB", "leda-teamet.png", 300, 300],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
     ["Umeå kommun", "umea-kommun.png", 500, 207],

@@ -2654,6 +2654,71 @@
     }]
   },
   {
+    "id": "himmelstalundsbadet",
+    "name": "Himmelstalundsbadet",
+    "municipalityCode": "0581",
+    "operator": "Norrköpings kommun",
+    "format": "datedSummerSentence",
+    "environment": "outdoor",
+    "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",
+    "directory": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger",
+    "address": "Riksvägen",
+    "district": "Himmelstalund",
+    "location": [58.589370, 16.151143],
+    "pools": [
+      { "name": "50-metersbassäng", "kind": "lap", "length": 50 },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Fri entré."] },
+    "photoSources": [{
+      "images": [{ "url": "/images/200.5ff942e1184b3f255e26a593/1669833677956/%C2%A9-crelle-fotograf-norrkoping-1090.jpg", "caption": "Himmelstalundsbadets utomhusbassäng" }]
+    }]
+  },
+  {
+    "id": "vivallabadet",
+    "name": "Vivallabadet",
+    "municipalityCode": "1880",
+    "operator": "Leda Teamet AB",
+    "format": "datedLedaSummer",
+    "environment": "outdoor",
+    "url": "https://www.ledateamet.se/17/3/vivallabadet/",
+    "factsUrl": "https://orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/vivallabadet.html",
+    "directory": "https://orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+    "address": "Krönikegatan 26",
+    "district": "Vivalla",
+    "location": [59.299720, 15.186099],
+    "amenities": ["classes"],
+    "pools": [
+      { "name": "25-metersbassäng", "kind": "lap", "length": 25 },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "voxbadet",
+    "name": "Voxbadet",
+    "municipalityCode": "1880",
+    "operator": "Leda Teamet AB",
+    "format": "datedLedaSummer",
+    "environment": "outdoor",
+    "url": "https://www.ledateamet.se/17/4/voxbadet/",
+    "factsUrl": "https://orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/voxbadet.html",
+    "directory": "https://orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+    "address": "Varbergagatan 20",
+    "district": "Varberga",
+    "location": [59.283862, 15.176820],
+    "amenities": ["classes"],
+    "pools": [
+      { "name": "25-metersbassäng", "kind": "lap", "length": 25 },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "photoSources": [{
+      "url": "https://www.obo.se/ar-hyresgast/boendeinformation/sommarbad-och-vattenlek/",
+      "publisher": "ÖrebroBostäder",
+      "images": [{ "url": "/app/uploads/2024/04/voxbadet.jpg", "caption": "Voxbadets utomhuspool" }]
+    }]
+  },
+  {
     "id": "drottninghogsbadet",
     "name": "Drottninghögsbadet",
     "municipalityCode": "1283",
