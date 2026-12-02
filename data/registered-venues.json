@@ -9475,6 +9475,64 @@
   },
   {
     "municipalityCode": "1280",
+    "operator": "Trampoolin",
+    "directory": "https://trampoolin.com/bassanger-skane/",
+    "id": "trampoolin-parkmollan",
+    "name": "Trampoolin Parkmöllan",
+    "format": "factsOnly",
+    "url": "https://trampoolin.com/malmo-friskis-svettis/",
+    "address": "Barkgatan 24",
+    "district": "Malmö",
+    "location": [
+      55.59356,
+      13.01015
+    ],
+    "requiredText": "Hyr hela bassängen",
+    "reservationOnly": true,
+    "contact": {
+      "phone": "08-506 212 42",
+      "email": "info@trampoolin.com"
+    },
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "lap",
+        "length": 12.5,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "booking": [
+      {
+        "title": "Boka bad eller motionssim på Parkmöllan",
+        "url": "https://trampoolin.on-courze.app/sv/schedule?facilities=49"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen kan hyras per timme för privat bad. Motionssim bokas som en återkommande tid under åtta veckor.",
+        "Barnvagnsentré med hiss från Friisgatan 45."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://trampoolin.com/bassanger-skane/",
+        "images": [
+          {
+            "url": "https://trampoolin.com/wp-content/uploads/2022/10/bassang-malmo-friskissvettis-720x201-1.jpg",
+            "caption": "Varmvattenbassängen på Parkmöllan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1280",
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "lindangsbadet",
