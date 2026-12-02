@@ -18162,6 +18162,32 @@
     }]
   },
   {
+    "id": "kapelluddens-utomhuspooler",
+    "facilityId": "borgholms-badhus",
+    "name": "Kapelluddens utomhuspooler",
+    "municipalityCode": "0885",
+    "operator": "Borgholms Badhus",
+    "format": "datedKapelludden",
+    "url": "https://kapelludden.se/poolbaren/",
+    "directory": "https://www.borgholm.se/badhus",
+    "address": "Sandgatan 27",
+    "district": "Borgholm",
+    "location": [56.883163, 16.655637],
+    "environment": "outdoor",
+    "contact": { "email": "info@kapelludden.se" },
+    "pools": [
+      { "name": "Utomhuspoolen", "kind": "leisure" },
+      { "name": "Barnpoolen", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Utomhuspoolerna har fri entré även för besökare som inte bor på campingen."]
+    },
+    "photoSources": [{
+      "url": "https://kapelludden.se/poolbaren/",
+      "images": [{ "url": "https://kapelludden.se/wp-content/uploads/2025/02/kapelludden-utomhuspool-oland-1024x683.jpg", "caption": "Kapelluddens utomhuspooler" }]
+    }]
+  },
+  {
     "id": "akerbobadet",
     "name": "Åkerbobadet",
     "municipalityCode": "0885",

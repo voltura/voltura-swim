@@ -1920,6 +1920,21 @@ function parseBodaSand($, venue, source, today) {
   return { visit, hours, ...(closure && { closure: { ...closure, text: "Stängt för säsongen", url: source.url } }) };
 }
 
+function parseKapelludden($, _venue, source, today) {
+  const rows = lines($, $("main p").filter((_, node) => /^Öppettider 20\d{2}/iu.test(normal($(node).text()))).first());
+  const year = Number(rows[0]?.match(/^Öppettider (20\d{2})$/iu)?.[1]);
+  if (!year || rows.length < 2) throw new Error("Missing Kapelludden outdoor timetable");
+  const blocks = rows.slice(1).map(row => {
+    const range = row.match(/^v\.\s*(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*:\s*(varje dag|måndag\s*[-–]\s*fredag)\s*:?\s*(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu);
+    if (!range) throw new Error("Unrecognized Kapelludden opening hours: " + row);
+    const [, first, last = first, days, opens, closes] = range;
+    const weekdaysOnly = !/^varje dag$/iu.test(days);
+    const week = weekdays.map((_, day) => weekdaysOnly && day > 4 ? [] : clockRanges(opens + ":00–" + closes + ":00"));
+    return { from: isoWeekStart(year, Number(first)), to: addDays(isoWeekStart(year, Number(last)), weekdaysOnly ? 4 : 6), week };
+  });
+  return publishedSummer(blocks, year, today, source);
+}
+
 function parseAkerbobadetHours($, _venue, source, today) {
   const rows = heading($, "^Öppettider$").nextUntil("h2,h3,h4", "p,ul");
   const text = lines($, rows);
@@ -12648,6 +12663,7 @@ const parsers = {
   akerbobadetHours: parseAkerbobadetHours,
   datedAkerbobadetOutdoor: parseAkerbobadetOutdoor,
   datedBodaSand: parseBodaSand,
+  datedKapelludden: parseKapelludden,
   datedToreboda: parseToreboda,
   datedArdalabadet: parseArdalabadet,
   datedVilanOutdoor: parseVilanOutdoor,
