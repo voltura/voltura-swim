@@ -6651,6 +6651,211 @@
     ]
   },
   {
+    "id": "sjobo-simanlaggning",
+    "name": "Sjöbo Simanläggning",
+    "municipalityCode": "1265",
+    "operator": "Sjöbo kommun",
+    "directory": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo.html",
+    "format": "sjoboIndoor",
+    "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning.html",
+    "hoursUrl": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning/oppettider-och-priser-simanlaggningen.html",
+    "factsUrl": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning/jullov-2026.html",
+    "address": "Ågatan 7",
+    "district": "Sjöbo",
+    "location": [
+      55.6369,
+      13.70059
+    ],
+    "contact": {
+      "email": "sjobosimanlaggning@sjobo.se",
+      "phone": "0416-272 81"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 10,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Multibassängen",
+        "kind": "teaching",
+        "length": 16,
+        "temperature": [
+          32,
+          34
+        ]
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning/oppettider-och-priser-simanlaggningen.html"
+        },
+        {
+          "title": "Bassänger och temperaturer",
+          "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning/bassanger-och-temperaturer.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning.html",
+        "publisher": "Sjöbo kommun",
+        "images": [
+          {
+            "url": "/images/200.2cd9cbfe199370ebb80174ba/1759212123586/Sj%C3%B6bo%20simanl%C3%A4ggning%20film.PNG",
+            "preview": "https://www.sjobo.se/images/200.2cd9cbfe199370ebb80174ba/1759212123586/x480p/Sj%C3%B6bo%20simanl%C3%A4ggning%20film.PNG",
+            "caption": "Simbassängen i Sjöbo Simanläggning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orebadet",
+    "name": "Orebadet",
+    "municipalityCode": "1265",
+    "operator": "Sjöbo kommun",
+    "directory": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo.html",
+    "format": "datedSjoboOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/orebadet.html",
+    "address": "Oregatan",
+    "district": "Sjöbo",
+    "location": [
+      55.62864,
+      13.72121
+    ],
+    "contact": {
+      "email": "sjobosimanlaggning@sjobo.se",
+      "phone": "076-133 19 45"
+    },
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 23
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/priser-och-avgifter-pa-friluftsbaden.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/invigning-orebadet.html",
+        "publisher": "Sjöbo kommun",
+        "images": [
+          {
+            "url": "/images/200.db82c4e19e02818072138c7/1778577478623/sjobo_sim-4.jpg",
+            "preview": "https://www.sjobo.se/images/200.db82c4e19e02818072138c7/1778577478623/x480p/sjobo_sim-4.jpg",
+            "caption": "Orebadets hopptorn och utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frenningebadet",
+    "name": "Frenningebadet",
+    "municipalityCode": "1265",
+    "operator": "Sjöbo kommun",
+    "directory": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo.html",
+    "format": "datedSjoboOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/frenningebadet.html",
+    "factsUrl": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/renovering-av-friluftsbad-.html",
+    "address": "Västervångsvägen 12-4",
+    "district": "Fränninge",
+    "location": [
+      55.72166,
+      13.79868
+    ],
+    "contact": {
+      "email": "sjobosimanlaggning@sjobo.se",
+      "phone": "076-133 20 51"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "ostra-farsbadet",
+    "name": "Östra Färsbadet",
+    "municipalityCode": "1265",
+    "operator": "Sjöbo kommun",
+    "directory": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo.html",
+    "format": "datedSjoboOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/ostra-farsbadet.html",
+    "factsUrl": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/renovering-av-friluftsbad-.html",
+    "address": "Lövängsvägen",
+    "district": "Lövestad",
+    "location": [
+      55.64733,
+      13.90356
+    ],
+    "contact": {
+      "email": "sjobosimanlaggning@sjobo.se",
+      "phone": "076-133 20 85"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25
+      }
+    ],
+    "photoSources": []
+  },
+  {
     "id": "kristiansborgsbadet",
     "name": "Kristiansborgsbadet",
     "municipalityCode": "1980",

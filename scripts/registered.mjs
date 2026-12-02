@@ -5540,6 +5540,137 @@ function parseÖsterlenbadet($, _venue, source, today) {
   return { hours, exceptions, closure: closure || undefined };
 }
 
+function sjoboPublicationYear($) {
+  return Number(normal($("main").text()).match(/senast uppdaterad:\s*\d{1,2}\s+\p{L}+\s+(20\d{2})/iu)?.[1]);
+}
+
+function sjoboTrim(intervals, offset) {
+  return intervals.map(({ start, end }) => ({ start, end: end - offset })).filter(interval => interval.start < interval.end);
+}
+
+function sjoboOutdoorDates(line, today, year) {
+  const match = line.match(/^(\d{1,2})(?:\s+(\p{L}+))?\s*[-–]\s*(\d{1,2})\s+(\p{L}+)/u);
+  return match && [dateOf(match[1] + " " + (match[2] ?? match[4]), today, year), dateOf(match[3] + " " + match[4], today, year), match[0]];
+}
+
+function parseSjoboOutdoor($, venue, source, today, renovation) {
+  if (renovation) {
+    const section = heading(renovation, "^Friluftsbaden i Frenninge och Lövestad$");
+    const text = normal(section.nextUntil("h2", "p").text());
+    const reopening = text.match(/ska renoveras och vara klara att öppna inför säsongen (20\d{2})/iu)?.[1];
+    if (reopening) return { closure: { text: "Stängt för renovering. Planerad öppning säsongen " + reopening + ".", url: venue.factsUrl } };
+  }
+  const title = heading($, "^Öppettider");
+  const year = Number(normal(title.text()).match(/20\d{2}/u)?.[0] ?? sjoboPublicationYear($));
+  const rows = lines($, title.nextUntil("h2", "p,ul"));
+  const text = rows.join(" ");
+  const admission = Number(text.match(/sista insläpp[^.]*?är (\d+) minuter/iu)?.[1]);
+  const swimEnd = Number(text.match(/bassängerna stänger (\d+) minuter/iu)?.[1]);
+  if (!year || !admission || !swimEnd) throw new Error("Missing Sjöbo outdoor season or entry cutoffs");
+  const blocks = [];
+  const exact = [];
+  for (const raw of rows) {
+    const line = raw.replace(/^\(|\)$/gu, "");
+    if (weekdayStart.test(line)) {
+      blocks.at(-1)?.rows.push(line.replace(/\s+,/gu, ","));
+      continue;
+    }
+    const dates = sjoboOutdoorDates(line, today, year);
+    if (dates?.[0] && dates[1] && dates[2] === line) {
+      blocks.push({ from: dates[0], to: dates[1], rows: [] });
+      continue;
+    }
+    const intervals = clockRanges(line);
+    if (!intervals) continue;
+    const week = line.match(/^v\.\s*(\d{1,2})\s+torsdag\s*[-–]\s*fredag/iu);
+    const date = line.match(/^\d{1,2}\s+\p{L}+/u)?.[0];
+    const start = week ? addDays(isoWeekStart(year, Number(week[1])), 3) : dates?.[0] ?? dateOf(date ?? "", today, year);
+    const end = week ? addDays(start, 1) : dates?.[1] ?? start;
+    if (start && end) exact.push({ from: start, to: end, intervals });
+  }
+  const schedule = blocks.map(({ from, to, rows }) => {
+    const week = parseWeek(rows);
+    if (!week.some(day => day?.length)) throw new Error("Missing weekly Sjöbo outdoor swim hours");
+    return { from, to, week: week.map(day => day ?? []) };
+  });
+  const result = publishedSummer(schedule, year, today, source);
+  if (!result.exceptions) return result;
+  result.exceptions.push(...exact.map(override => ({ ...override, label: result.hours[0].label, kind: "swim" })));
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  result.hours.push(entry);
+  result.exceptions = result.exceptions.flatMap(override => [
+    { ...override, intervals: sjoboTrim(override.intervals, swimEnd) },
+    { ...override, label: entry.label, kind: entry.kind, intervals: sjoboTrim(override.intervals, admission) },
+  ]);
+  return result;
+}
+
+function parseSjoboIndoor($, venue, source, today, winter) {
+  const year = sjoboPublicationYear($);
+  const title = heading($, "^Öppettider och aktiviteter");
+  const weekNumber = Number(normal(title.text()).match(/vecka (\d{1,2})/iu)?.[1]);
+  const lastDay = weekNumber && year ? addDays(isoWeekStart(year, weekNumber), 6) : undefined;
+  const rows = tableRows($, title.nextUntil("h2", "table").first());
+  if (!rows.length) throw new Error("Missing Sjöbo indoor public timetable");
+  const specs = [
+    { label: "Insläpp", kind: "entry", column: 1 },
+    { label: "25-metersbassängen", kind: "swim", poolKind: "lap", poolLength: 25, column: 2 },
+    { label: "Multibassängen", kind: "swim", poolKind: "teaching", column: 3 },
+    { label: "Barnpoolen", kind: "swim", poolKind: "leisure", column: 4 },
+  ];
+  const text = normal($("main").text());
+  const admission = Number(text.match(/entrén till simanläggningen stänger (\d+) minuter/iu)?.[1]);
+  const swimEnd = Number(text.match(/bassänger[^.]*?stänger (\d+) minuter innan/iu)?.[1]);
+  if (!admission || !swimEnd) throw new Error("Missing Sjöbo indoor admission or pool cutoff");
+  const hours = specs.map(spec => {
+    const week = emptyWeek();
+    for (const [label, ...cells] of rows.slice(1)) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      if (day < 0) continue;
+      const clean = (cells[spec.column - 1] ?? "").split(/årskort/iu)[0]
+        .replace(/(\d{1,2}[.:]\d{2})\.(?=\d{1,2}[.:]\d{2})/gu, "$1-");
+      const ranges = clockRanges(clean);
+      week[day] = ranges && (spec.kind === "entry" ? sjoboTrim(ranges, admission) : ranges);
+    }
+    return { ...makeGroup(spec, week, source), ...(lastDay && { validTo: lastDay }) };
+  });
+  const exceptions = [];
+  for (const line of lines($, $("main p"))) {
+    if (!/stäng[dt] för allmänheten/iu.test(line)) continue;
+    const dates = sjoboOutdoorDates(line, today, year);
+    if (!dates?.[0] || !dates[1]) continue;
+    for (const group of hours) exceptions.push({ from: dates[0], to: dates[1], label: group.label, kind: group.kind, intervals: [] });
+  }
+  if (winter) {
+    const winterYear = Number(normal(winter("title").text()).match(/20\d{2}/u)?.[0]);
+    const winterTable = winter("main table").first();
+    if (winterYear && winterTable.length) {
+      const holidaySource = { ...source, url: venue.factsUrl };
+      const holiday = makeGroup({ label: "Lovbad", kind: "swim" }, weekdays.map(() => []), holidaySource);
+      hours.push(holiday);
+      for (const row of winterTable.find("tr").toArray()) {
+        for (const line of lines(winter, winter(row).children("td").eq(1))) {
+          const label = line.match(/^(\d{1,2})\/(\d{1,2})/u);
+          if (!label) continue;
+          const date = dateOf(label[0], today, winterYear + Number(label[2] === "1"));
+          const ranges = clockRanges(line);
+          if (!date || !ranges) continue;
+          addOverride(exceptions, holiday, date, sjoboTrim(ranges, swimEnd));
+          for (const group of hours.slice(0, -1)) addOverride(exceptions, group, date,
+            group.kind === "entry" ? sjoboTrim(ranges, admission) : []);
+        }
+      }
+    }
+  }
+  const currentYear = Number(today.slice(0, 4));
+  const summer = /säsongsstängt under juni, juli och augusti/iu.test(text) &&
+    today >= currentYear + "-06-01" && today <= currentYear + "-08-31";
+  const closure = summer ? { from: currentYear + "-06-01", to: currentYear + "-08-31", text: "Stängt för sommaren", url: source.url } : undefined;
+  const holidays = /stängd nyårsafton, nyårsdag, julafton, juldagen/iu.test(text)
+    ? ["nyårsafton", "nyårsdagen", "julafton", "juldagen"].map(name => ({ name, kind: "closed" })) : [];
+  return { hours, exceptions, closure, holidays };
+}
+
 function parseSvedalaSummer($, _venue, source, today) {
   const title = heading($, "^Säsong 20[0-9]{2}$");
   const year = Number(normal(title.text()).match(/20\d{2}/u)?.[0]);
@@ -6872,6 +7003,8 @@ const parsers = {
   vellingeHours: parseVellingeHours,
   burlovsbadet: parseBurlovsbadet,
   skurupOutdoor: parseSkurupOutdoor,
+  sjoboIndoor: parseSjoboIndoor,
+  datedSjoboOutdoor: parseSjoboOutdoor,
   ronnebyTable: parseRonnebyTable,
   virdaHours: parseVirdaHours,
   datedVislandabadet: parseVislandabadet,
@@ -6916,7 +7049,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const source = { url: hoursUrl, checkedAt };
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
-  const supportingPage = venue.format === "datedLandbadet" ? parsedFactsPage : specialHours;
+  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor"].includes(venue.format) ? parsedFactsPage : specialHours;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today, supportingPage);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason"].includes(venue.format);
   if (seasonal && !closure) source.checkedAt = "";
