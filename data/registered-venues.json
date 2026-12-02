@@ -6984,6 +6984,56 @@
     ]
   },
   {
+    "id": "stora-bla-tanumstrand",
+    "name": "Stora Blå",
+    "municipalityCode": "1435",
+    "operator": "TanumStrand SPA & Resort",
+    "format": "tanumstrand",
+    "url": "https://tanumstrand.se/storabla/",
+    "directory": "https://www.tanum.se/upplevagora/idrottmotionochfriluftsliv/idrottsanlaggningarochhallar/badhussimhall.4.7664b4813898b7df9845281.html",
+    "address": "TanumStrand hotellet",
+    "district": "Grebbestad",
+    "location": [58.673003, 11.263228],
+    "amenities": ["sauna", "hotTub"],
+    "pools": [
+      { "name": "Familjebassäng med vattenrutschkana", "kind": "leisure", "temperature": [27, 28] }
+    ],
+    "visit": {
+      "notes": [
+        "Drop-in i mån av plats. Biljetter säljs i receptionen. Barn under 16 år måste ha sällskap av en vuxen.",
+        "Badet stänger för rengöring mitt på dagen under sommaren och vissa lov. Fråga anläggningen om avvikande tider på helgdagar och lov."
+      ],
+      "links": [
+        { "title": "Badets öppettider, priser och regler", "url": "https://tanumstrand.se/storabla/" },
+        { "title": "Hitta till TanumStrand", "url": "https://tanumstrand.se/om-oss/hitta-hit/" }
+      ]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/wp-content/uploads/2024/10/familj-leker-aventyrsbadet-tanumstrand-22-lowres.jpg", "preview": "https://tanumstrand.se/wp-content/uploads/elementor/thumbs/familj-leker-aventyrsbadet-tanumstrand-22-lowres-qvkedug069nqycph0gkhvi3867g232a57lsdykfmz4.jpg", "caption": "Familjebassängen i Stora Blå" },
+        { "url": "/wp-content/uploads/2024/09/aventyrsbad-familjebad-vastkusten-tanumstrand-grebbestad-fjallbacka-10-lowres.jpg", "caption": "Bassäng och vattenrutschkana i Stora Blå" }
+      ]
+    }]
+  },
+  {
+    "id": "stora-bla-tanumstrand-utomhus",
+    "facilityId": "stora-bla-tanumstrand",
+    "name": "Stora Blå utomhus",
+    "municipalityCode": "1435",
+    "operator": "TanumStrand SPA & Resort",
+    "format": "factsOnly",
+    "url": "https://tanumstrand.se/storabla/",
+    "directory": "https://www.tanum.se/upplevagora/idrottmotionochfriluftsliv/idrottsanlaggningarochhallar/badhussimhall.4.7664b4813898b7df9845281.html",
+    "address": "TanumStrand hotellet",
+    "district": "Grebbestad",
+    "location": [58.673003, 11.263228],
+    "environment": "outdoor",
+    "requiredText": "finns även en utomhuspool",
+    "pools": [{ "name": "Utomhusbassäng", "kind": "leisure" }],
+    "visit": { "notes": ["Utomhusbassängen används under sommarhalvåret. Fråga anläggningen om aktuella öppettider."] },
+    "photoSources": []
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",

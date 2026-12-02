@@ -1497,6 +1497,44 @@ function parseStromstadRehab($, _venue, source) {
   return { hours: [makeGroup({ label: "Rehabbassäng", kind: "swim", poolLength: 15 }, week, source)] };
 }
 
+function parseTanumstrand($, _venue, source, today) {
+  const headings = heading($, "^Öppettider$").closest(".elementor-widget").next(".elementor-widget");
+  const rows = lines($, headings.find("p"));
+  const regular = rows.find(row => /^Alla dagar\b/iu.test(row)) ?? "";
+  const publicTime = regular.match(/^Alla dagar\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu)?.[1];
+  const swim = publicTime && clockRanges(publicTime)?.[0];
+  const lastEntry = regular.match(/Sista insläpp.*?kl\.?\s*(\d{1,2})[.:](\d{2})/iu);
+  const admissionEnd = lastEntry && minutes(lastEntry[1], lastEntry[2]);
+  const morning = normal(heading($, "motionssimning är tillgängligt").text())
+    .match(/kl\.?\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\s+varje morgon\s*\((\d+)\s*års?\s*gräns\)/iu);
+  if (!swim || !(admissionEnd > swim.start && admissionEnd <= swim.end) || !morning ||
+    !(minutes(morning[1]) < minutes(morning[2]) && minutes(morning[2]) <= swim.start)) {
+    throw new Error("Unrecognized Stora Blå bath or admission hours");
+  }
+  const lap = { start: minutes(morning[1]), end: minutes(morning[2]), restricted: true, note: "Motionssim från " + morning[3] + " år" };
+  const admission = { ...swim, end: admissionEnd };
+  const hours = [
+    makeGroup({ label: "Familjebad", kind: "swim" }, Array.from({ length: 7 }, () => [lap, swim]), source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, Array.from({ length: 7 }, () => [lap, admission]), source),
+  ];
+  const cleaning = rows.find(row => /stänger badet för rengöring/iu.test(row));
+  if (!cleaning) return { hours };
+  const midday = cleaning.match(/kl\.?\s*(\d{1,2})\s*[-–]\s*(\d{1,2})/iu);
+  const lastWeek = Number(normal($("main").text()).match(/sommarperioden\s*\(midsommar\s*[-–]\s*vecka\s*(\d{1,2})\)/iu)?.[1]);
+  const start = midday && minutes(midday[1]);
+  const end = midday && minutes(midday[2]);
+  if (!lastWeek || lastWeek >= 53 || !(swim.start < start && start < end && end < admission.end)) {
+    throw new Error("Unrecognized Stora Blå summer cleaning hours");
+  }
+  const year = Number(today.slice(0, 4));
+  const exceptions = [year, year + 1].flatMap(value => hours.map(group => ({
+    from: holidayDates(value).midsommarafton, to: addDays(isoWeekStart(value, lastWeek + 1), -1),
+    label: group.label, kind: group.kind, intervals: [lap, { start: swim.start, end: start },
+      { start: end, end: group.kind === "entry" ? admission.end : swim.end }],
+  })));
+  return { hours, exceptions };
+}
+
 function parseSollefteaAquarena($, venue, source, today) {
   const section = heading($, "Kassa/Simhall").closest(".pagecontent");
   const week = parseWeek(lines($, section.find("p")).map(row => row.replace(/^([\p{L}]+):\s*/u, "$1 ")));
@@ -6596,6 +6634,7 @@ const parsers = {
   headedWeek: parseHeadedWeek,
   stromstadSimhall: parseStromstadSimhall,
   stromstadRehab: parseStromstadRehab,
+  tanumstrand: parseTanumstrand,
   sollefteaAquarena: parseSollefteaAquarena,
   sollefteaLocalPool: parseSollefteaLocalPool,
   sitevisionPoolWeek: parseSitevisionPoolWeek,

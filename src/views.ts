@@ -73,6 +73,7 @@ const operatorLogos = new Map([
     ["Värnamo kommun", "varnamo-kommun.png", 151, 55],
     ["Värnamo Simsällskap", "varnamo-simsallskap.webp", 301, 360],
     ["Lidköpings kommun", "lidkopings-kommun.png", 90, 96],
+    ["TanumStrand SPA & Resort", "tanumstrand.svg", 202.5, 58.549],
     ["Eksjö kommun", "eksjo-kommun.svg", 945.74, 532.74],
     ["Trollhättans Stad", "trollhattans-stad.png", 1180, 416],
     ["Alingsås kommun", "alingsas-kommun.webp", 298, 79],
