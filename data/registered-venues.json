@@ -160,6 +160,154 @@
     }]
   },
   {
+    "id": "karlsrobadet",
+    "name": "Karlsrobadet",
+    "municipalityCode": "1285",
+    "operator": "Eslövs kommun",
+    "directory": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/",
+    "address": "Västergatan 54",
+    "district": "Eslöv",
+    "location": [
+      55.842976,
+      13.292254
+    ],
+    "contact": {
+      "phone": "0413-621 85"
+    },
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/priser/"
+        }
+      ]
+    },
+    "format": "karlsrobadet",
+    "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/",
+    "hoursUrl": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Äventyrsbadet",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/",
+        "publisher": "Eslövs kommun",
+        "images": [
+          {
+            "url": "https://eslov.se/wp-content/uploads/karlsrobadet-simhall-3.jpg",
+            "preview": "https://eslov.se/wp-content/uploads/karlsrobadet-simhall-3-425x283.webp",
+            "caption": "Karlsrobadets stora inomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "karlsrobadet-utomhusbad",
+    "facilityId": "karlsrobadet",
+    "name": "Karlsrobadets utomhusbad",
+    "municipalityCode": "1285",
+    "operator": "Eslövs kommun",
+    "directory": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/",
+    "address": "Västergatan 54",
+    "district": "Eslöv",
+    "location": [
+      55.842976,
+      13.292254
+    ],
+    "contact": {
+      "phone": "0413-621 85"
+    },
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/priser/"
+        }
+      ]
+    },
+    "format": "datedEslovOutdoor",
+    "environment": "outdoor",
+    "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/utomhusbad/",
+    "hoursUrl": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "kind": "lap",
+        "length": 50,
+        "lanes": 8
+      },
+      {
+        "name": "Mellanbassängen",
+        "kind": "teaching",
+        "length": 25
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/utomhusbad/",
+        "publisher": "Eslövs kommun",
+        "images": [
+          {
+            "url": "https://eslov.se/wp-content/uploads/Karlsrobadet_DJI_0622.jpg",
+            "preview": "https://eslov.se/wp-content/uploads/Karlsrobadet_DJI_0622-425x283.webp",
+            "caption": "Karlsrobadets utomhusbassänger"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marieholmsbadet",
+    "name": "Marieholmsbadet",
+    "municipalityCode": "1285",
+    "operator": "Eslövs kommun",
+    "directory": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/",
+    "format": "datedEslovOutdoor",
+    "environment": "outdoor",
+    "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/marieholmsbadet/",
+    "address": "Kävlingevägen",
+    "district": "Marieholm",
+    "location": [
+      55.862649,
+      13.145384
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": []
+  },
+  {
     "id": "alnobadet",
     "name": "Alnöbadet",
     "municipalityCode": "2281",
