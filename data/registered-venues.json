@@ -4767,6 +4767,104 @@
     }]
   },
   {
+    "id": "sparbanken-nord-sport-och-simhall",
+    "name": "Sparbanken Nord sport- och simhall",
+    "municipalityCode": "2505",
+    "operator": "Arvidsjaurs kommun",
+    "format": "arvidsjaurWeek",
+    "directory": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar.920.html",
+    "url": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
+    "address": "Stationsgatan 42",
+    "district": "Arvidsjaur",
+    "location": [65.594153, 19.181536],
+    "groups": [
+      { "label": "Simbassäng", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Multibassäng", "kind": "swim", "poolKind": "teaching", "poolLength": 10 }
+    ],
+    "pools": [
+      { "name": "Simbassäng", "kind": "lap", "length": 25 },
+      { "name": "Multibassäng", "kind": "teaching", "length": 10 },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "photoSources": [
+      {
+        "url": "https://www.ncc.se/vara-projekt/ncc-bygger-arvidsjaur-nya-sport--och-simhall/",
+        "publisher": "NCC",
+        "images": [{
+          "url": "https://res.cloudinary.com/adaptiveimages-ncc/image/upload/f_auto,q_auto,w_1200/optimizely/000160ce-b892-431a-bedf-7226e2ceddcb/90318-en-arvidsjaurs-badhus-2-december-2025-20-90306.jpg",
+          "preview": "https://res.cloudinary.com/adaptiveimages-ncc/image/upload/f_auto,q_auto,w_480/optimizely/000160ce-b892-431a-bedf-7226e2ceddcb/90318-en-arvidsjaurs-badhus-2-december-2025-20-90306.jpg",
+          "caption": "25-metersbassängen i Sparbanken Nord sport- och simhall"
+        }]
+      },
+      {
+        "url": "https://arvidsjaur.se/kommunpolitik/nyheterocharkiv/nyheter/arkiv/sparbankennordsportsimhallofficielltinvigd.1722.html",
+        "images": [{
+          "url": "/images/18.424b6f9619aeec45d761e9/1765899568253/LITEN%20Simhall%20Foto%20Kent%20Norberg%20invigning%20251206%20kopiera.webp",
+          "caption": "Bassängen vid simhallens invigning. Foto Kent Norberg."
+        }]
+      }
+    ]
+  },
+  {
+    "id": "abborrtrask-utebad",
+    "name": "Abborrträsk utebad",
+    "municipalityCode": "2505",
+    "operator": "Bygdeföreningen Abborrträsk",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.visitarvidsjaur.se/se-g%C3%B6ra",
+    "factsUrl": "https://www.uia.se/",
+    "requiredText": "Abborrträsk utebad",
+    "summerHoursPattern": "Abborrträsk utebad[^.!]*[.!]\\s*Öppet sommartid\\s+(\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:-]\\d{2})",
+    "address": "Pitevägen, mitt emot Affär’n",
+    "district": "Abborrträsk",
+    "location": [65.449093, 19.384720],
+    "pools": [
+      { "name": "Stora utomhusbassängen", "kind": "leisure" },
+      { "name": "Lilla utomhusbassängen", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Fri entré."] },
+    "photoSources": [{
+      "url": "https://www.visitarvidsjaur.se/se-g%C3%B6ra",
+      "publisher": "Visit Arvidsjaur",
+      "images": [{
+        "url": "https://static.wixstatic.com/media/decb35_769f222859564a8eb6c559795e622c4e~mv2.jpg",
+        "preview": "https://static.wixstatic.com/media/decb35_769f222859564a8eb6c559795e622c4e~mv2.jpg/v1/fill/w_305,h_305,q_90,enc_avif,quality_auto/decb35_769f222859564a8eb6c559795e622c4e~mv2.jpg",
+        "caption": "Utomhusbassängen vid Affär’n i Abborrträsk"
+      }]
+    }]
+  },
+  {
+    "id": "glommerstrask-utebad",
+    "name": "Glommersträsk utebad",
+    "municipalityCode": "2505",
+    "operator": "Glommersträsk-Lappträsk IF",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://glommersbygden.se/glif/",
+    "hoursUrl": "https://glommersbygden.se/service/",
+    "requiredText": "Glommersträsk utebad",
+    "summerHoursPattern": "Sommartid är badet öppet\\s+(\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})",
+    "address": "Storgatan",
+    "district": "Glommersträsk",
+    "location": [65.261764, 19.640736],
+    "pools": [
+      { "name": "Stora utomhusbassängen", "kind": "leisure" },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Fri entré. Badet är obemannat. Barn som inte kan simma ska ha en vuxen med sig."] },
+    "photoSources": [{
+      "url": "https://glommersbygden.se/glif/",
+      "images": [{
+        "url": "https://glommersbygden.se/wp-content/uploads/2023/08/179910_278780902217491_2110502963_n.jpeg",
+        "preview": "https://glommersbygden.se/wp-content/uploads/2023/08/179910_278780902217491_2110502963_n-300x225.jpeg",
+        "caption": "Bassängen i Glommersträsk"
+      }]
+    }]
+  },
+  {
     "id": "sjoparksbadet",
     "name": "Sjöparksbadet",
     "municipalityCode": "2523",

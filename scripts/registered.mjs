@@ -2449,6 +2449,33 @@ function parsePajalaWeeks($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseArvidsjaur($, venue, source) {
+  const table = $("main table").filter((_, node) => /Motionssim\s*:/iu.test($(node).text())).first();
+  const hours = venue.groups.map(group => makeGroup(group, emptyWeek(), source));
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.eq(0).text()).toLowerCase());
+    if (day < 0) continue;
+    for (const line of lines($, cells.eq(1))) {
+      const match = line.match(/^([^:]+):\s*(.+)$/u);
+      if (!match) continue;
+      const [, label, values] = match;
+      const group = hours.find(item => item.label === label.trim());
+      if (!group) continue;
+      const intervals = values.split(",").flatMap(value => {
+        const windows = clockRanges(value);
+        if (windows === null) throw new Error("Unrecognized Arvidsjaur opening hours: " + value);
+        if (/stängd för/iu.test(value)) return [];
+        const note = value.match(/\(([^)]+)\)/u)?.[1];
+        return windows.map(window => ({ ...window, ...(note && { note }),
+          ...(/endast motionssim/iu.test(note ?? "") && { restricted: true }) }));
+      });
+      group.week[day] = intervals;
+    }
+  }
+  return { hours };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -6558,6 +6585,20 @@ function parseDatedImageSchedule($, venue, source) {
 function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
+  if (venue.summerHoursPattern) {
+    const hoursText = text.match(new RegExp(venue.summerHoursPattern, "iu"))?.[1];
+    const interval = hoursText && clockRanges(hoursText.replace(/(\d{1,2})-(\d{2})$/u, "$1:$2"))?.[0];
+    if (!interval) throw new Error("Missing published summer hours");
+    const timeLabel = number => String(Math.floor(number / 60)).padStart(2, "0") + ":" + String(number % 60).padStart(2, "0");
+    const visit = { ...venue.visit, notes: [
+      `Sommarens ordinarie öppettider är ${timeLabel(interval.start)}–${timeLabel(interval.end)}. Kontrollera säsongsdatumen före besöket.`,
+      ...(venue.visit?.notes ?? []),
+    ] };
+    const year = Number(today.slice(0, 4));
+    if (today < year + "-05-01") return { visit, closure: { from: year + "-01-01", to: year + "-04-30", text: "Stängt för säsongen", url: source.url } };
+    if (today > year + "-09-30") return { visit, closure: { from: year + "-10-01", to: year + 1 + "-04-30", text: "Stängt för säsongen", url: source.url } };
+    return { visit };
+  }
   if (venue.format === "summer" && /öppnar i juni och stänger i augusti|öppet under sommaren mellan juni och augusti|öppet under juni\s*[-–]\s*augusti|öppet årligen sommartid från början av juni och fram till skolstarten i augusti/iu.test(text)) {
     const year = Number(today.slice(0, 4));
     if (today < year + "-06-01") return { closure: { from: year + "-01-01", to: year + "-05-31", text: "Stängt för säsongen", url: source.url } };
@@ -7134,6 +7175,7 @@ const parsers = {
   harnosand: parseHarnosand,
   halledal: parseHalledal,
   datedPajalaWeeks: parsePajalaWeeks,
+  arvidsjaurWeek: parseArvidsjaur,
   malmoHours: parseMalmoHours,
   maserhallen: parseMaserhallen,
   hogevallHours: parseHogevall,

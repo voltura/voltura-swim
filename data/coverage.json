@@ -866,6 +866,17 @@
     ]
   },
   {
+    "municipalityCode": "2505",
+    "status": "in review",
+    "sources": [
+      "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar.920.html",
+      "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
+      "https://arvidsjaur.se/kommunpolitik/nyheterocharkiv/nyheter/arkiv/rivningavcentrumbadetborjartillveckan.5184.html",
+      "https://www.visitarvidsjaur.se/se-g%C3%B6ra",
+      "https://glommersbygden.se/glif/"
+    ]
+  },
+  {
     "municipalityCode": "2584",
     "status": "in review",
     "sources": [

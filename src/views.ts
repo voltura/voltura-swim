@@ -133,6 +133,8 @@ const operatorLogos = new Map([
     ["Furuvik", "furuvik.png", 1281, 536],
     ["Landskrona stad", "landskrona-stad.svg", 242, 55],
     ["Landskrona Simsällskap", "landskrona-simsallskap.png", 1693, 2425],
+    ["Arvidsjaurs kommun", "arvidsjaurs-kommun.webp", 400, 138],
+    ["Glommersträsk-Lappträsk IF", "glommerstrask-lapptrask-if.png", 1024, 1024],
     ["Tierps kommun", "tierps-kommun.webp", 150, 27],
     ["Rörholmsbadet Camping", "rorholmsbadet-camping.svg", 979, 260],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
