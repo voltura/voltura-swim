@@ -60,23 +60,23 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
 }).map(([locale, copy]) => [locale, Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label]))])) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
 
 
-const favoriteKeys = ["favorites", "favoritePool", "favoriteAdd", "favoriteRemove", "favoriteAdded", "favoriteRemoved"] as const satisfies readonly Message[];
+const favoriteKeys = ["favorites", "favoritePool", "favoriteAdd", "favoriteRemove", "favoriteAdded", "favoriteRemoved", "reorderFavorite", "favoriteReorderHint", "favoriteMoved"] as const satisfies readonly Message[];
 export const favoriteTranslations = Object.fromEntries(Object.entries({
-  "sv": "Favoriter|Favoritmarkering för {name}|Lägg till som favorit|Ta bort från favoriter|Sparat som favorit|Borttaget från favoriter",
-  "da": "Favoritter|Favoritmarkering for {name}|Føj til favoritter|Fjern fra favoritter|Føjet til favoritter|Fjernet fra favoritter",
-  "de": "Favoriten|Favorit für {name}|Zu Favoriten hinzufügen|Aus Favoriten entfernen|Zu Favoriten hinzugefügt|Aus Favoriten entfernt",
-  "es": "Favoritos|Marcar {name} como favorito|Añadir a favoritos|Quitar de favoritos|Añadido a favoritos|Quitado de favoritos",
-  "fr": "Favoris|Marquer {name} comme favori|Ajouter aux favoris|Retirer des favoris|Ajouté aux favoris|Retiré des favoris",
-  "is": "Uppáhaldsstaðir|Merkja {name} sem uppáhaldsstað|Bæta við uppáhaldsstaði|Fjarlægja úr uppáhaldsstöðum|Bætt við uppáhaldsstaði|Fjarlægt úr uppáhaldsstöðum",
-  "it": "Preferiti|Segna {name} come preferito|Aggiungi ai preferiti|Rimuovi dai preferiti|Aggiunto ai preferiti|Rimosso dai preferiti",
-  "ja": "お気に入り|{name}をお気に入りにする|お気に入りに追加|お気に入りから削除|お気に入りに追加しました|お気に入りから削除しました",
-  "nl": "Favorieten|Markeer {name} als favoriet|Toevoegen aan favorieten|Verwijderen uit favorieten|Toegevoegd aan favorieten|Verwijderd uit favorieten",
-  "nb": "Favoritter|Favorittmarkering for {name}|Legg til i favoritter|Fjern fra favoritter|Lagt til i favoritter|Fjernet fra favoritter",
-  "pl": "Ulubione|Oznacz {name} jako ulubione|Dodaj do ulubionych|Usuń z ulubionych|Dodano do ulubionych|Usunięto z ulubionych",
-  "fi": "Suosikit|Merkitse {name} suosikiksi|Lisää suosikkeihin|Poista suosikeista|Lisätty suosikkeihin|Poistettu suosikeista",
-  "pt-BR": "Favoritos|Marcar {name} como favorito|Adicionar aos favoritos|Remover dos favoritos|Adicionado aos favoritos|Removido dos favoritos",
-  "pt-PT": "Favoritos|Marcar {name} como favorito|Adicionar aos favoritos|Remover dos favoritos|Adicionado aos favoritos|Removido dos favoritos",
-  "zh-TW": "最愛|將{name}標為最愛|加入最愛|從最愛移除|已加入最愛|已從最愛移除",
+  "sv": "Favoriter|Favoritmarkering för {name}|Lägg till som favorit|Ta bort från favoriter|Sparat som favorit|Borttaget från favoriter|Ändra ordning för {name}|Dra eller använd upp- och nedpilarna.|Favoriten flyttades.",
+  "da": "Favoritter|Favoritmarkering for {name}|Føj til favoritter|Fjern fra favoritter|Føjet til favoritter|Fjernet fra favoritter|Flyt {name}|Træk, eller brug pil op og pil ned.|Favoritten er flyttet.",
+  "de": "Favoriten|Favorit für {name}|Zu Favoriten hinzufügen|Aus Favoriten entfernen|Zu Favoriten hinzugefügt|Aus Favoriten entfernt|{name} verschieben|Ziehen oder die Pfeiltasten nach oben und unten verwenden.|Favorit verschoben.",
+  "es": "Favoritos|Marcar {name} como favorito|Añadir a favoritos|Quitar de favoritos|Añadido a favoritos|Quitado de favoritos|Cambiar el orden de {name}|Arrastra o usa las flechas arriba y abajo.|Favorito movido.",
+  "fr": "Favoris|Marquer {name} comme favori|Ajouter aux favoris|Retirer des favoris|Ajouté aux favoris|Retiré des favoris|Déplacer {name}|Faites glisser ou utilisez les flèches haut et bas.|Favori déplacé.",
+  "is": "Uppáhaldsstaðir|Merkja {name} sem uppáhaldsstað|Bæta við uppáhaldsstaði|Fjarlægja úr uppáhaldsstöðum|Bætt við uppáhaldsstaði|Fjarlægt úr uppáhaldsstöðum|Færa {name}|Dragðu eða notaðu upp- og niðurörvarnar.|Uppáhaldsstaður færður.",
+  "it": "Preferiti|Segna {name} come preferito|Aggiungi ai preferiti|Rimuovi dai preferiti|Aggiunto ai preferiti|Rimosso dai preferiti|Sposta {name}|Trascina o usa le frecce su e giù.|Preferito spostato.",
+  "ja": "お気に入り|{name}をお気に入りにする|お気に入りに追加|お気に入りから削除|お気に入りに追加しました|お気に入りから削除しました|{name}の表示順を変更|ドラッグするか、上下の矢印キーを使います。|お気に入りを移動しました。",
+  "nl": "Favorieten|Markeer {name} als favoriet|Toevoegen aan favorieten|Verwijderen uit favorieten|Toegevoegd aan favorieten|Verwijderd uit favorieten|{name} verplaatsen|Sleep of gebruik de pijltjestoetsen omhoog en omlaag.|Favoriet verplaatst.",
+  "nb": "Favoritter|Favorittmarkering for {name}|Legg til i favoritter|Fjern fra favoritter|Lagt til i favoritter|Fjernet fra favoritter|Flytt {name}|Dra, eller bruk pil opp og pil ned.|Favoritten er flyttet.",
+  "pl": "Ulubione|Oznacz {name} jako ulubione|Dodaj do ulubionych|Usuń z ulubionych|Dodano do ulubionych|Usunięto z ulubionych|Przenieś {name}|Przeciągnij lub użyj strzałek w górę i w dół.|Ulubione miejsce przeniesione.",
+  "fi": "Suosikit|Merkitse {name} suosikiksi|Lisää suosikkeihin|Poista suosikeista|Lisätty suosikkeihin|Poistettu suosikeista|Siirrä {name}|Vedä tai käytä ylä- ja alanuolta.|Suosikki siirretty.",
+  "pt-BR": "Favoritos|Marcar {name} como favorito|Adicionar aos favoritos|Remover dos favoritos|Adicionado aos favoritos|Removido dos favoritos|Mover {name}|Arraste ou use as setas para cima e para baixo.|Favorito movido.",
+  "pt-PT": "Favoritos|Marcar {name} como favorito|Adicionar aos favoritos|Remover dos favoritos|Adicionado aos favoritos|Removido dos favoritos|Mover {name}|Arraste ou use as setas para cima e para baixo.|Favorito movido.",
+  "zh-TW": "最愛|將{name}標為最愛|加入最愛|從最愛移除|已加入最愛|已從最愛移除|移動{name}|拖曳或使用向上和向下鍵。|已移動最愛項目。",
 }).map(([locale, copy]) => [locale, Object.fromEntries(copy.split("|").map((label, index) => [favoriteKeys[index], label]))])) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
 
 const reportKeys = ["reportMissing", "reportName", "reportChooseMunicipality", "reportWebsite", "reportDetails", "reportSend", "reportSending", "reportSent", "reportFailed", "reportRateLimit"] as const satisfies readonly Message[];

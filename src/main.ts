@@ -3,6 +3,7 @@ import { addDays, localClock, time } from "./availability";
 import { applyPalette, isTheme, themeIds, type Theme } from "./appearance";
 import { coveragePage, coveragePath, coverageView, readDirectoryArea } from "./coverage-view";
 import { directions, findFacilities, initialFilters, type Sort } from "./directory";
+import { bindFavoriteReorder } from "./favorite-order";
 import { counties, countyName, municipalities, municipalityCode, municipalityName } from "./geography";
 import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./html";
 import { icon } from "./icons";
@@ -31,6 +32,7 @@ const defaultSort: Sort = "availability";
 let sort: Sort = defaultSort, view: "list" | "map" = "list", detailTab: DetailTab = "hours";
 let settings = restoreSettings();
 let favorites = restoreFavorites();
+let cancelFavoriteReorder: (() => void) | undefined;
 let locale = resolveLanguage(settings.language, navigator.languages);
 let catalogue: Catalog | undefined;
 let thumbnails = new Map<string, Photo>();
@@ -90,6 +92,19 @@ function restoreFavorites(): Set<string> {
     const saved: unknown = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
     return new Set(Array.isArray(saved) ? saved.filter((id): id is string => typeof id === "string") : []);
   } catch { return new Set(); }
+}
+
+function saveFavorites() {
+  try { localStorage.setItem(favoritesKey, JSON.stringify([...favorites])); } catch {}
+}
+
+function reorderFavorites(ids: string[]) {
+  const available = new Set(ids);
+  let index = 0;
+  favorites = new Set([...favorites].map(id => available.has(id) ? ids[index++] : id));
+  saveFavorites();
+  renderResults();
+  toast("favoriteMoved");
 }
 
 function restoreSettings(): Settings {
@@ -250,6 +265,8 @@ function catalogueView() {
 }
 
 function render() {
+  cancelFavoriteReorder?.();
+  cancelFavoriteReorder = undefined;
   const { hash } = location;
   featureResize.disconnect();
   thumbnailPreload?.disconnect();
@@ -362,11 +379,11 @@ function renderChips() {
   chips.hidden = items.length === 0;
 }
 
-function resultCards(results: ReturnType<typeof findFacilities>, start: number, end: number) {
+function resultCards(results: ReturnType<typeof findFacilities>, start: number, end: number, reorderable = false) {
   const context = ctx();
   return results.slice(start, end).map((result, index) =>
     facilityCard(result, context, thumbnails, filters.amenities, { compact: settings.compact,
-      expanded: expandedFeatures.has(result.facility.id), favorite: favorites.has(result.facility.id), index: start + index, previewsToSkip })).join("");
+      expanded: expandedFeatures.has(result.facility.id), favorite: favorites.has(result.facility.id), reorderable, index: start + index, previewsToSkip })).join("");
 }
 
 function initializeCards(parent: ParentNode) {
@@ -382,6 +399,8 @@ function initializeCards(parent: ParentNode) {
 function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
+  cancelFavoriteReorder?.();
+  cancelFavoriteReorder = undefined;
   const url = new URL(location.href);
   for (const key of ["county", "municipality"] as const) {
     if (filters[key]) url.searchParams.set(key, filters[key]);
@@ -400,9 +419,11 @@ function renderResults() {
   const facilities = catalogue?.facilities ?? [];
   const point = locationFix?.point;
   const results = findFacilities(facilities, filters, sort, point, now, online);
-  const pinned = view === "list" && favorites.size
-    ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), sort, point, now, online)
+  const favoriteResults = view === "list" && favorites.size
+    ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), "name", point, now, online)
     : [];
+  const pinnedById = new Map(favoriteResults.map(result => [result.facility.id, result]));
+  const pinned = [...favorites].flatMap(id => pinnedById.get(id) ?? []);
   const nextListKey = JSON.stringify([filterKey, sort]);
   if (nextListKey !== listResultKey) {
     visibleCards = listPageSize;
@@ -437,10 +458,11 @@ function renderResults() {
     const focusDirections = Boolean(focused?.dataset.directions);
     const focusFeatures = focused?.matches(".more-features, [data-pill]");
     const focusFavorite = focused?.matches(".favorite-button");
+    const focusGrip = focused?.matches(".favorite-grip");
     const cardClass = settings.compact ? "cards compact-list" : "cards";
     const favoriteCards = pinned.length ? `<section class="favorites" aria-labelledby="favorites-title">
       <h2 id="favorites-title">${icon("heart", 19)}${tHtml("favorites")}</h2>
-      <div class="${cardClass}">${resultCards(pinned, 0, pinned.length)}</div></section>` : "";
+      <div class="${cardClass} favorite-cards">${resultCards(pinned, 0, pinned.length, pinned.length > 1)}</div></section>` : "";
     const matchingCards = listResults.length
       ? `<div class="${cardClass}" id="filtered-cards">${resultCards(listResults, 0, visibleCards)}</div>
           ${listResults.length > visibleCards ? `<div class="more-results"><button class="button" data-action="more-results">${tHtml("showMore")}</button></div>` : ""}`
@@ -448,9 +470,12 @@ function renderResults() {
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
     target.innerHTML = favoriteCards + matchingCards;
     initializeCards(target);
+    const favoriteList = target.querySelector<HTMLElement>(".favorite-cards");
+    if (favoriteList && pinned.length > 1) cancelFavoriteReorder = bindFavoriteReorder(favoriteList, reorderFavorites);
     if (focusFacility) {
       const card = target.querySelector<HTMLElement>(`[data-facility="${focusFacility}"]`);
-      const next = focusFavorite ? card?.querySelector<HTMLElement>(".favorite-button")
+      const next = focusGrip ? card?.querySelector<HTMLElement>(".favorite-grip")
+        : focusFavorite ? card?.querySelector<HTMLElement>(".favorite-button")
         : focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
         : focusFeatures ? card?.querySelector<HTMLElement>(".more-features:not([hidden])")
         : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
@@ -914,7 +939,7 @@ document.addEventListener("click", event => {
     if (!id) return;
     const wasSaved = favorites.delete(id);
     if (!wasSaved) favorites.add(id);
-    try { localStorage.setItem(favoritesKey, JSON.stringify([...favorites])); } catch {}
+    saveFavorites();
     renderResults();
     toast(wasSaved ? "favoriteRemoved" : "favoriteAdded");
   }

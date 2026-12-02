@@ -201,9 +201,15 @@ legend { padding:0; font-weight:680; }
 .favorites > h2 { display:flex; align-items:center; gap:7px; margin:0 0 8px; font-size:1.04rem; color:var(--ink); }
 .favorites > h2 svg { color:var(--accent-strong); }
 .card-title { display:flex; align-items:flex-start; justify-content:space-between; gap:4px; }
-.card-title h2 { min-width:0; overflow-wrap:anywhere; }
+.card-title h2 { flex:1; min-width:0; overflow-wrap:anywhere; }
 .favorite-button { position:relative; z-index:2; display:grid; place-items:center; flex:none; width:44px; height:44px; border:0; border-radius:8px; background:transparent; color:var(--accent-strong); }
-.card-title .favorite-button { margin-block:-6px; }
+.card-title :is(.favorite-button, .favorite-grip) { margin-block:-6px; }
+.favorite-grip { position:relative; z-index:2; display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; cursor:grab; touch-action:none; user-select:none; -webkit-touch-callout:none; }
+.favorite-grip:active { cursor:grabbing; }
+.favorite-cards:has(.favorite-reorder-slot) { overflow-anchor:none; }
+.card.favorite-reorder-slot { border:1px dashed var(--accent); background:var(--tint); box-shadow:none; }
+.favorite-reorder-slot > * { visibility:hidden; }
+.card.favorite-drag-ghost { position:fixed; z-index:20; margin:0; opacity:.91; pointer-events:none; box-shadow:var(--shadow); }
 .favorite-button:hover, .favorite-button[aria-pressed="true"] { background:var(--tint); }
 .favorite-button[aria-pressed="true"] svg { fill:currentColor; }
 .card { --card-thumb:clamp(115px,16vw,190px); background:var(--surface); border:1px solid var(--edge); border-radius:12px; display:grid; grid-template-columns:var(--card-thumb) minmax(0,1fr) minmax(172px,.44fr); gap:15px; padding:11px; align-items:stretch; }

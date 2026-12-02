@@ -153,7 +153,8 @@ export function facilityThumbnails(facilities: Facility[]) {
 }
 
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
-  { compact, expanded, favorite, index, previewsToSkip }: { compact: boolean; expanded: boolean; favorite: boolean; index: number; previewsToSkip: ReadonlySet<string> }) {
+  { compact, expanded, favorite, reorderable, index, previewsToSkip }: { compact: boolean; expanded: boolean; favorite: boolean;
+    reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string> }) {
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo } = result;
   const { t, locale, now, units } = ctx;
   const today = localClock(now).date;
@@ -173,9 +174,11 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const title = `<h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>`;
   const favoriteButton = `<button type="button" class="favorite-button" data-action="favorite" aria-pressed="${favorite}"
     aria-label="${e(t("favoritePool", { name: facility.name }))}" title="${e(t(favorite ? "favoriteRemove" : "favoriteAdd"))}">${icon("heart", 20)}</button>`;
+  const grab = reorderable ? `<button type="button" class="favorite-grip icon-button" aria-label="${e(t("reorderFavorite", { name: facility.name }))}"
+    title="${e(t("favoriteReorderHint"))}" aria-description="${e(t("favoriteReorderHint"))}" aria-keyshortcuts="ArrowUp ArrowDown">${icon("grip", 19)}</button>` : "";
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming, summarizeWindow: !compact });
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
-    <div class="compact-title identity">${title}
+    <div class="compact-title identity">${title}${grab}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
       ${favoriteButton}
       ${distancePill}
@@ -201,7 +204,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-overview">
     <div class="lane-art" aria-hidden="true"><span class="thumb-fallback">${icon("swim", 30)}</span>${thumb}</div>
     <div class="card-info"><div class="identity">
-      <div class="card-title">${title}${favoriteButton}</div>
+      <div class="card-title">${title}${grab}${favoriteButton}</div>
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
       <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${facilityOperatorLogo(facility)}</p>
     </div>

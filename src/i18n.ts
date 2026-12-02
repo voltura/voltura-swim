@@ -9,6 +9,7 @@ export const english = {
   compactList: "Compact list", fullscreenMap: "Open fullscreen map", exitFullscreenMap: "Exit fullscreen map",
   favorites: "Favorites", favoritePool: "Favorite {name}", favoriteAdd: "Add to favorites",
   favoriteRemove: "Remove from favorites", favoriteAdded: "Added to favorites", favoriteRemoved: "Removed from favorites",
+  reorderFavorite: "Move {name}", favoriteReorderHint: "Drag or use the up and down arrow keys.", favoriteMoved: "Favorite moved.",
   sort: "Sort by", name: "Name (A–Z)", nearest: "Nearest",
   availability: "Open first", straightDistance: "Distances are measured in a straight line.",
   openUntil: "Open until {time}", opensAt: "Opens {day} at {time}", opensToday: "Opens at {time}",
