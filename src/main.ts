@@ -459,6 +459,8 @@ function renderResults() {
     return;
   }
   if (!online) {
+    map?.destroy();
+    map = undefined;
     target.innerHTML = `<div class="empty">${tHtml("mapUnavailable")}</div>`;
     return;
   }
@@ -466,13 +468,16 @@ function renderResults() {
     updateMap(map, results);
     return;
   }
-  target.innerHTML = `<p class="map-error muted" hidden>${tHtml("mapUnavailable")}</p><div id="map" class="leaflet-shell" aria-label="${tHtml("mapLabel")}"></div>`;
+  target.innerHTML = `<p class="map-error muted" hidden>${tHtml("mapUnavailable")}</p>
+    <div class="map-frame"><dialog id="map-surface" class="map-surface" aria-label="${tHtml("mapLabel")}" open>
+      <div id="map" class="leaflet-shell" aria-label="${tHtml("mapLabel")}"></div></dialog></div>`;
   const container = target.querySelector<HTMLElement>("#map")!;
+  const surface = target.querySelector<HTMLDialogElement>("#map-surface")!;
   const sequence = ++mapSequence;
   const onError = (failed: boolean) => { target.querySelector<HTMLElement>(".map-error")!.hidden = !failed; };
   void import("./map").then(({ createMap }) => {
     if (sequence !== mapSequence || !container.isConnected) return;
-    map = createMap(container, onError);
+    map = createMap(container, surface, onError, { open: t("fullscreenMap"), close: t("exitFullscreenMap") });
     updateMap(map, results);
     map.resize();
   }).catch(() => { if (sequence === mapSequence && container.isConnected) onError(true); });

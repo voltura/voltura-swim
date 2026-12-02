@@ -2,12 +2,58 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { DirectoryResult, Point } from "./directory";
 import type { Section } from "./model";
+import { icon } from "./icons";
 import { facilityOperatorLogo } from "./views";
 
 export type SwimMap = ReturnType<typeof createMap>;
 
-export function createMap(container: HTMLElement, onError: (failed: boolean) => void) {
+function addFullscreenToggle(map: L.Map, surface: HTMLDialogElement, labels: { open: string; close: string }) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "icon-button map-fullscreen-toggle";
+  button.setAttribute("aria-controls", surface.id);
+  L.DomEvent.disableClickPropagation(button);
+
+  let fullscreen = false;
+  let scroll: [number, number] = [0, 0];
+  const updateToggle = () => {
+    const label = fullscreen ? labels.close : labels.open;
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("aria-expanded", String(fullscreen));
+    button.innerHTML = icon(fullscreen ? "exitFullscreen" : "fullscreen", 22);
+  };
+  const setFullscreen = (expanded: boolean) => {
+    fullscreen = expanded;
+    if (expanded) scroll = [window.scrollX, window.scrollY];
+    surface.close();
+    surface.classList.toggle("is-fullscreen", expanded);
+    if (expanded) surface.showModal();
+    else {
+      surface.show();
+      window.scrollTo(...scroll);
+    }
+    updateToggle();
+    map.invalidateSize({ animate: false });
+    button.focus({ preventScroll: true });
+  };
+
+  button.addEventListener("click", () => setFullscreen(!fullscreen));
+  surface.addEventListener("cancel", event => {
+    if (!fullscreen) return;
+    event.preventDefault();
+    setFullscreen(false);
+  });
+  updateToggle();
+  const control = new L.Control({ position: "topright" });
+  control.onAdd = () => button;
+  control.addTo(map);
+}
+
+export function createMap(container: HTMLElement, surface: HTMLDialogElement, onError: (failed: boolean) => void,
+  fullscreenLabels: { open: string; close: string }) {
   const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false }).setView([59.33, 18.02], 11);
+  addFullscreenToggle(map, surface, fullscreenLabels);
   const attribution = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const base = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution, maxZoom: 19, minZoom: 4, referrerPolicy: "strict-origin-when-cross-origin",
@@ -87,6 +133,6 @@ export function createMap(container: HTMLElement, onError: (failed: boolean) => 
       lastIds = ids;
     },
     resize() { map.invalidateSize(); },
-    destroy() { map.remove(); },
+    destroy() { surface.close(); map.remove(); },
   };
 }
