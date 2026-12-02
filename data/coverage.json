@@ -1959,5 +1959,15 @@
       "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
       "https://www.tibro.se/kommun-och-politik/om-tibro/Vagbeskrivningar/Badhuset/"
     ]
+  },
+  {
+    "municipalityCode": "1497",
+    "status": "in review",
+    "sources": [
+      "https://hjo.se/Kultur_turism_fritid/friluftsliv-och-motion",
+      "https://hjo.se/Kultur_turism_fritid/friluftsliv-och-motion/guldkroksbadet2/",
+      "https://www.vastsverige.com/hjo/produkter/guldkroksbadet/",
+      "https://www.vastsverige.com/en/hjo/artiklar/public-swimming-areas/"
+    ]
   }
 ]

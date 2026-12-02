@@ -20857,5 +20857,78 @@
         ]
       }
     ]
+  },
+  {
+    "id": "guldkroksbadet",
+    "name": "Guldkroksbadet",
+    "municipalityCode": "1497",
+    "operator": "Hjo kommun",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://hjo.se/Kultur_turism_fritid/friluftsliv-och-motion/guldkroksbadet2/",
+    "directory": "https://hjo.se/Kultur_turism_fritid/friluftsliv-och-motion",
+    "address": "Hjo hamn",
+    "district": "Hjo",
+    "location": [
+      58.3029436,
+      14.293144
+    ],
+    "contact": {
+      "phone": "0503-35457",
+      "email": "hanna.nordlof@hjo.se"
+    },
+    "closedPattern": "Guldkroksbadet har stängt för säsongen",
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 50,
+        "temperature": [
+          24,
+          24
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "temperature": [
+          24,
+          24
+        ],
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskdamm",
+        "temperature": [
+          24,
+          24
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Gratis entré till utomhusbadet."
+      ],
+      "links": [
+        {
+          "title": "Besöksinformation",
+          "url": "https://www.vastsverige.com/hjo/produkter/guldkroksbadet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://hjo.se/nyheter/20262/juni/bad-simskola-och-morgonsim/",
+        "images": [
+          {
+            "url": "/contentassets/f983174670864d879252783939ae34d0/6455_20220701_132705.webp",
+            "caption": "Guldkroksbadets uppvärmda utomhusbassänger"
+          }
+        ]
+      }
+    ]
   }
 ]
