@@ -11,6 +11,7 @@ import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
+import { normalizeHolidayRules } from "../src/availability.ts";
 import { importCityClasses, importMedleyClasses, medleyClassesLink } from "./classes.mjs";
 
 const target = new URL("../public/data/catalog.v1.json", import.meta.url);
@@ -254,6 +255,7 @@ const facilities = [...byFacility.values(), ...medley.venues, ...registered].sor
 for (const facility of facilities) {
   if (facility.id === "medley-norskogsbadet") facility.municipality = "Täby";
   facility.municipalityCode ??= municipalityCodes.get(facility.municipality);
+  for (const section of facility.sections) section.holidays = normalizeHolidayRules(section.holidays);
   const offered = babysimById.get(facility.id);
   if (offered) facility.babysim = offered;
   else delete facility.babysim;
