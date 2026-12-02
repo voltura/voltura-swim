@@ -2018,6 +2018,18 @@
     ]
   },
   {
+    "municipalityCode": "1447",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://gullspang.se/uppleva-och-gora/idrott-motion-och-friluftsliv/kommunala-badplatser",
+      "https://gullspang.se/download/18.3fc888d18f378294348969/1715670524409/Protokoll%20KS%202024-05-06.pdf#page=8",
+      "https://www.vastsverige.com/gullspang/produkter/otterbergets-bad--camping/",
+      "https://www.vastsverige.com/gullspang/produkter/barfotens-camping/",
+      "https://www.vastsverige.com/gullspang/produkter/villa-ekenas/"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "1473",
     "status": "in review",
     "sources": [
