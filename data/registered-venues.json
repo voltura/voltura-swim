@@ -14834,5 +14834,236 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vasterviks-simhall",
+    "name": "Västerviks simhall",
+    "operator": "Västerviks kommun",
+    "municipalityCode": "0883",
+    "format": "vastervikSwim",
+    "url": "https://www.vastervik.se/simhall",
+    "hoursUrl": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/oppettider2/",
+    "factsUrl": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/bassanger-och-vattenrutschbana/",
+    "factsSelector": ".editor-content",
+    "address": "Idrottsgatan 4",
+    "district": "Västervik",
+    "location": [
+      57.749441,
+      16.643224
+    ],
+    "contact": {
+      "phone": "010-355 55 55",
+      "email": "simhallen@vastervik.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "lanes": 8,
+        "kind": "lap",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Bassäng med hopptorn",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "temperature": [
+          30,
+          33
+        ],
+        "depth": [
+          0.6,
+          0.9
+        ]
+      },
+      {
+        "name": "Leklandet",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes",
+      "gym"
+    ],
+    "visit": {
+      "notes": [
+        "Tisdagskvällar från 18.30 är vuxenkväll. Undervisningsbassängen och rutschbanan har egna tider."
+      ],
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/Prislista/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/contentassets/a7f4ed46346a4ce1a78f832df8e1cb2c/img_2640-1000px.jpg",
+            "preview": "/contentassets/a7f4ed46346a4ce1a78f832df8e1cb2c/img_2640-1000px.jpg?width=520",
+            "caption": "Motionsbassängen"
+          },
+          {
+            "url": "/contentassets/a7f4ed46346a4ce1a78f832df8e1cb2c/hopptorn-3.jpg",
+            "preview": "/contentassets/a7f4ed46346a4ce1a78f832df8e1cb2c/hopptorn-3.jpg?width=520",
+            "caption": "Hoppbassängen"
+          },
+          {
+            "url": "/contentassets/a7f4ed46346a4ce1a78f832df8e1cb2c/3g8a0214-900px.jpg",
+            "preview": "/contentassets/a7f4ed46346a4ce1a78f832df8e1cb2c/3g8a0214-900px.jpg?width=520",
+            "caption": "Leklandet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vastervik-resort-upplevelsebad",
+    "name": "Upplevelsebadet på Västervik Resort",
+    "operator": "Västervik Resort",
+    "municipalityCode": "0883",
+    "format": "vastervikResort",
+    "url": "https://vastervikresort.se/upplev/bada/upplevelsebadet/",
+    "factsSelector": ".packagebox__info",
+    "address": "Lysingsvägen",
+    "district": "Västervik",
+    "location": [
+      57.738576,
+      16.673871
+    ],
+    "contact": {
+      "phone": "0490-25 80 00",
+      "email": "vastervikresort@vastervik.se"
+    },
+    "pools": [
+      {
+        "name": "Äventyrsbad",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Entré säljs även till dagsgäster. Barn under 13 år måste ha sällskap av en badande vuxen."
+      ],
+      "links": [
+        {
+          "title": "Badentré och öppettider",
+          "url": "https://vastervikresort.se/upplev/bada/upplevelsebadet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/wp-content/uploads/2025/02/Upplevelsebad-6720x4480-1-scaled-0x720-c-center.webp",
+            "preview": "/wp-content/uploads/2025/02/Upplevelsebad-6720x4480-1-scaled-0x400-c-center.webp",
+            "caption": "Upplevelsebadet"
+          },
+          {
+            "url": "/wp-content/uploads/2025/01/upplevelsebad15-1-0x720-c-center.webp",
+            "preview": "/wp-content/uploads/2025/01/upplevelsebad15-1-0x400-c-center.webp",
+            "caption": "Äventyrsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solviken-gamleby",
+    "name": "Solviken",
+    "operator": "KustCamp Gamleby",
+    "municipalityCode": "0883",
+    "environment": "outdoor",
+    "format": "solvikenPool",
+    "url": "https://www.campa.se/kustcamp-gamleby/solviken/",
+    "hoursUrl": "https://www.campa.se/kustcamp-gamleby/om-oss/oppettider-gamleby/",
+    "factsSelector": "main",
+    "address": "Hammarsvägen 10",
+    "district": "Gamleby",
+    "location": [
+      57.884856,
+      16.413964
+    ],
+    "contact": {
+      "phone": "0493-102 21",
+      "email": "info@campa.se"
+    },
+    "pools": [
+      {
+        "name": "Utomhusbassäng med öppningsbart tak",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagsgäster kan köpa entré till bassängområdet. Barn upp till 12 år måste ha sällskap av målsman."
+      ],
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://www.campa.se/kustcamp-gamleby/solviken/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "https://www.campa.se/kustcamp-gamleby/wp-content/uploads/sites/2/2026/10/solviken_2026-26-1024x683.jpg",
+            "preview": "https://www.campa.se/kustcamp-gamleby/wp-content/uploads/sites/2/2026/10/solviken_2026-26-768x512.jpg",
+            "caption": "Bassängen vid Solviken"
+          },
+          {
+            "url": "https://www.campa.se/kustcamp-gamleby/wp-content/uploads/sites/2/2026/10/solviken_2026-19-scaled.jpg",
+            "preview": "https://www.campa.se/kustcamp-gamleby/wp-content/uploads/sites/2/2026/10/solviken_2026-19-300x200.jpg",
+            "caption": "Poolområdet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blackstadpoolen",
+    "name": "Blackstadpoolen",
+    "operator": "Blackstads IF",
+    "municipalityCode": "0883",
+    "environment": "outdoor",
+    "format": "blackstadPool",
+    "url": "https://www.blackstads-if.com/blackstadsif-poolen",
+    "factsUrl": "https://www.vastervik.se/blackstad/",
+    "factsSelector": ".editor-content",
+    "address": "Backsippevändan 2",
+    "district": "Blackstad",
+    "location": [
+      57.794383,
+      16.196975
+    ],
+    "pools": [
+      {
+        "name": "Tempererad utomhusbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ]
   }
 ]
