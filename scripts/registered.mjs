@@ -11875,6 +11875,7 @@ function parseRamundbergetSwim($, _venue, source, today) {
       if (date && validFrom <= date && date <= validTo) addOverride(exceptions, group, date, []);
     }
   }
+  return { hours: [{ ...group, validFrom, validTo }], exceptions, closure };
 }
 
 function parseVattufjall($, _venue, source, today) {

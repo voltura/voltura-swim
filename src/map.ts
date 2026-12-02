@@ -103,13 +103,17 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
           const operator = document.createElement("span");
           operator.className = "popup-operator";
           operator.innerHTML = facilityOperatorLogo(facility);
+          popup.className = "pool-popup";
+          detail.className = "pool-popup-title";
           popup.append(detail);
           if (facility.operator) popup.append(operator);
-          const statusLine = document.createElement("p");
+          const statusLine = document.createElement("span");
+          statusLine.className = "badge " + status.kind;
           statusLine.textContent = status.label;
           popup.append(statusLine);
           if (status.hours) {
             const hours = document.createElement("p");
+            hours.className = "pool-popup-hours";
             hours.textContent = status.hours;
             popup.append(hours);
           }
@@ -119,12 +123,14 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
             popup.append(address);
           }
           const button = document.createElement("button");
-          button.className = "text-button";
+          button.type = "button";
+          button.className = "button directions";
           button.dataset.directions = facility.id;
           button.dataset.area = section.id;
-          button.textContent = directions;
+          button.innerHTML = icon("directions", 16);
+          button.append(directions);
           popup.append(button);
-          point.bindPopup(popup).addTo(markers);
+          point.bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 }).addTo(markers);
           point.getElement()?.setAttribute("aria-label", `${section.name} · ${status.label}`);
       }
       const ids = results.flatMap(result => result.sections.map(section => section.id)).sort().join("|");
