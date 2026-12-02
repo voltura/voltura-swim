@@ -18076,6 +18076,46 @@
     "photoSources": []
   },
   {
+    "id": "boda-sands-badland",
+    "name": "Böda Sands Badland",
+    "municipalityCode": "0885",
+    "operator": "Böda Sand Beach Resort",
+    "format": "datedBodaSand",
+    "url": "https://www.bodasand.se/gora/bad/badlandet/",
+    "address": "Bödasandsallén 11",
+    "district": "Böda",
+    "location": [57.27383, 17.05408],
+    "environment": "outdoor",
+    "contact": { "phone": "0485-222 00", "email": "info@bodasand.se" },
+    "pools": [
+      { "name": "Simbassängen", "kind": "lap", "length": 25 },
+      { "name": "Badlandet och vattenrutschkanorna", "kind": "leisure" },
+      { "name": "Barnbassängen", "kind": "leisure" },
+      { "name": "Bebispoolen", "kind": "leisure" }
+    ],
+    "visit": {
+      "links": [
+        { "title": "Badlandets regler och entré", "url": "https://www.bodasand.se/gora/bad/badlandet/" },
+        { "title": "Kalender och öppettider", "url": "https://www.bodasand.se/kalender/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.bodasand.se/gora/bad/badlandet/",
+      "images": [
+        {
+          "url": "https://cdn.wlsn.se/assets/bodasand/quaRho-7LmDm45Uq_badland_2026_5.jpg?auto=format,compress&w=1600&q=75",
+          "preview": "https://cdn.wlsn.se/assets/bodasand/quaRho-7LmDm45Uq_badland_2026_5.jpg?auto=format,compress&rect=509,0,7046,4536&w=932&h=600&q=60",
+          "caption": "Böda Sands Badland"
+        },
+        {
+          "url": "https://cdn.wlsn.se/assets/bodasand/w6EUWIRLZ7tGiUM8_badland_2026_4.jpg?auto=format,compress&w=1600&q=75",
+          "preview": "https://cdn.wlsn.se/assets/bodasand/w6EUWIRLZ7tGiUM8_badland_2026_4.jpg?auto=format,compress&rect=509,0,7046,4536&w=932&h=600&q=60",
+          "caption": "Poolområdet på Böda Sand"
+        }
+      ]
+    }]
+  },
+  {
     "id": "nybro-simhall",
     "name": "Nybro simhall",
     "municipalityCode": "0881",

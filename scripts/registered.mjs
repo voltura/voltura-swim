@@ -1860,6 +1860,22 @@ function borgholmNotices(venue, html) {
   return { notices, exceptions: [] };
 }
 
+function parseBodaSand($, venue, source, today) {
+  const rows = lines($, $("main li"));
+  const season = rows.map(row => row.match(/^(20\d{2}) är badlandet öppet (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/iu)).find(Boolean);
+  const admission = rows.find(row => /^Dagsbesökare är välkomna på drop in i mån av plats/iu.test(row));
+  if (!season || !admission) throw new Error("Missing Böda Sand season or public admission");
+  const [, year, first, last] = season;
+  const from = dateOf(first, today, Number(year));
+  const to = dateOf(last, today, Number(year));
+  if (!from || !to || from > to) throw new Error("Invalid Böda Sand season dates");
+  const visit = { ...venue.visit, notes: [admission + ".", season[0] + "."] };
+  const hours = [makeGroup({ label: "Badlandet", kind: "swim" }, emptyWeek(), source)];
+  const closure = today < from ? { from: today, to: addDays(from, -1) }
+    : today > to && today.startsWith(year) ? { from: addDays(to, 1), to: year + "-12-31" } : undefined;
+  return { visit, hours, ...(closure && { closure: { ...closure, text: "Stängt för säsongen", url: source.url } }) };
+}
+
 function parseAkerbobadetHours($, _venue, source, today) {
   const rows = heading($, "^Öppettider$").nextUntil("h2,h3,h4", "p,ul");
   const text = lines($, rows);
@@ -12509,6 +12525,7 @@ const parsers = {
   borgholmHours: parseBorgholmHours,
   akerbobadetHours: parseAkerbobadetHours,
   datedAkerbobadetOutdoor: parseAkerbobadetOutdoor,
+  datedBodaSand: parseBodaSand,
   datedToreboda: parseToreboda,
   datedArdalabadet: parseArdalabadet,
   datedVilanOutdoor: parseVilanOutdoor,

@@ -317,6 +317,7 @@ const operatorLogos = new Map([
   ["Söderhamns kommun", { src: `${base}operators/soderhamns-kommun.svg`, kind: "local operator-logo-local-dark", width: 202, height: 65 }],
   ["Söderhamns Babysim", { src: `${base}operators/soderhamns-babysim.png`, kind: "local", width: 200, height: 216 }],
   ["Borgholms kommun", { src: `${base}operators/borgholms-kommun.svg`, kind: "local operator-logo-local-dark", width: 128.83, height: 43.93 }],
+  ["Böda Sand Beach Resort", { src: `${base}operators/boda-sand.svg`, kind: "local operator-logo-local-dark", width: 167.67, height: 167.67 }],
   ["Gnesta kommun", { src: `${base}operators/gnesta-kommun.png`, kind: "local operator-logo-local-dark", width: 360, height: 121 }],
   ["Vingåkers kommun", { src: `${base}operators/vingakers-kommun.svg`, kind: "local", width: 385.51, height: 143.82 }],
   ["Ockelbo kommun", { src: `${base}operators/ockelbo-kommun.svg`, kind: "local", width: 664, height: 244 }],
