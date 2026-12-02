@@ -59,6 +59,7 @@ const operatorLogos = new Map([
     ["Lunds kommun", "lunds-kommun.svg", 488, 247],
     ["Örebro kommun", "orebro-kommun.png", 96, 154],
     ["Västerås stad", "vasteras-stad.svg", 337, 208],
+    ["Maserhallen AB", "maserhallen.png", 168, 41],
     ["Kokpunkten", "kokpunkten.png", 180, 265],
     ["Tillberga Grannskap", "tillberga-grannskap.png", 500, 128],
     ["Västerås Simsällskap", "vasteras-simsallskap.jpg", 200, 160],

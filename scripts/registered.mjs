@@ -982,6 +982,84 @@ function parseIksuHours($, venue, source, today) {
   return { hours: [swim, entrance], exceptions };
 }
 
+function maserhallenRows($, title) {
+  return lines($, heading($, "^" + title + "$").nextUntil("h2", "p,ul"));
+}
+
+function parseMaserhallen($, venue, source, today) {
+  const exceptions = [];
+  const notices = [];
+  const hours = venue.groups.map(spec => {
+    let rows = maserhallenRows($, spec.heading);
+    if (spec.heading === "Simhall") {
+      const lap = rows.findIndex(row => /^Lugnt motionssim$/iu.test(row));
+      if (lap >= 0) rows = rows.slice(0, lap);
+    }
+    let week = parseWeek(rows);
+    if (spec.heading === "Multibassäng" && week.some(day => day?.length)) week = week.map(day => day ?? []);
+    const group = makeGroup(spec, week.map(day => day?.sort((a, b) => a.start - b.start) ?? null), source);
+    for (const row of rows) {
+      const early = row.match(/(?:den )?(\d{1,2} \p{L}+) stänger.+?kl\.?\s*(\d{1,2})[.:](\d{2})/iu);
+      if (!early) continue;
+      const date = dateOf(early[1], today);
+      if (!date || date < today || date > addDays(today, 35)) continue;
+      const closing = minutes(early[2], early[3]);
+      const intervals = week[(new Date(date).getUTCDay() + 6) % 7]
+        ?.map(interval => ({ ...interval, end: Math.min(interval.end, closing) })).filter(interval => interval.end > interval.start);
+      if (!intervals) continue;
+      addOverride(exceptions, group, date, intervals);
+      notices.push({ from: date, to: date, text: group.label + " stänger tidigare.", url: source.url });
+    }
+    return group;
+  });
+  return { hours, exceptions, notices };
+}
+
+function maserhallenHolidays(venue, html, today, hours) {
+  const $ = load(html);
+  const exceptions = [];
+  const multi = [];
+  for (const [index, group] of hours.entries()) {
+    const spec = venue.groups[index];
+    const title = spec.holidayHeading ?? spec.heading;
+    for (const row of maserhallenRows($, title)) {
+      if (title === "Multibassängen") {
+        const dates = row.match(/^(\d{1,2}\/\d{1,2}(?:,\s*\d{1,2}\/\d{1,2})*)\s+\p{L}+[:\s]/iu)?.[1];
+        const times = dates && clockRanges(row.slice(dates.length));
+        if (dates && times) for (const label of dates.split(/,\s*/u)) {
+          const date = dateOf(label, today);
+          if (date) multi.push({ date, times });
+        }
+        continue;
+      }
+      const dated = row.match(/^(\d{1,2}\/\d{1,2})(?:\s*[-–]\s*(\d{1,2}\/\d{1,2}))?\s+(.+)$/u);
+      if (!dated) continue;
+      const from = dateOf(dated[1], today);
+      const to = dated[2] ? dateOf(dated[2], today) : from;
+      const times = clockRanges(dated[3]);
+      if (!from || !to || !times || from > to || to > addDays(from, 31)) continue;
+      const labels = dated[3].split(/,\s*/u);
+      const daySpecific = labels.filter(value => weekdayStart.test(value));
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        const day = weekdays[(new Date(date).getUTCDay() + 6) % 7];
+        const named = daySpecific.find(value => value.toLowerCase().startsWith(day + " "));
+        if (!named && daySpecific.length > 1) continue;
+        addOverride(exceptions, group, date, named ? clockRanges(named) : times);
+      }
+    }
+  }
+  const adventure = exceptions.filter(exception => exception.label === "Aqua Nova").map(exception => exception.from).sort();
+  const multiGroup = hours.find(group => group.label === "Multibassängen");
+  if (multiGroup && multi.length && adventure.length && adventure.at(-1) <= addDays(adventure[0], 31)) {
+    for (let date = adventure[0]; date <= adventure.at(-1); date = addDays(date, 1)) {
+      addOverride(exceptions, multiGroup, date, multi.filter(record => record.date === date)
+        .flatMap(record => record.times).sort((a, b) => a.start - b.start));
+    }
+  }
+  if (!exceptions.length) throw new Error("Missing Maserhallen holiday hours");
+  return { exceptions, notices: [] };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -2530,6 +2608,7 @@ const parsers = {
   tillbergaHours: parseTillbergaHours,
   jonkopingHours: parseJönköpingHours,
   malmoHours: parseMalmoHours,
+  maserhallen: parseMaserhallen,
   hogevallHours: parseHogevall,
   valhallaHours: parseValhalla,
   poolScheduleTable: parsePoolScheduleTable,
@@ -2642,6 +2721,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 function registeredExceptions(venue, html, today, hours) {
   if (venue.format === "lugnetCalendar") return lugnetEventHours(venue, html, today);
   if (venue.format === "bjursasWeek") return bjursasSchoolHolidayHours(venue, html, today, hours);
+  if (venue.format === "maserhallen") return maserhallenHolidays(venue, html, today, hours);
   if (venue.format === "borasWeek") return borasSpecialHours(venue, html, today, hours);
   if (venue.format === "himlabadet") return himlabadetCalendar(venue, html, today, hours);
   if (venue.format !== "weekSpans") {

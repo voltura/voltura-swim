@@ -577,5 +577,14 @@
       "https://www.hassleholm.se/alla-nyheter/nyheter/2026-01-05-tyringe-bjarnum-och-qpoolens-simhall-stanger-den-7-januari",
       "https://www.hassleholm.se/alla-nyheter/nyheter/2026-06-22-vinslovs-friluftsbad-oppnar-for-sasongen"
     ]
+  },
+  {
+    "municipalityCode": "2081",
+    "status": "in review",
+    "sources": [
+      "https://www.borlange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/maserhallen-och-aqua-nova",
+      "https://www.maserhallen.se/infor-besoket/oppettider",
+      "https://www.maserhallen.se/infor-besoket/oppettider/oppettider-under-lov-i-borlange-och-pa-helgdagar"
+    ]
   }
 ]

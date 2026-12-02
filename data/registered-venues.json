@@ -3336,6 +3336,45 @@
     ]
   },
   {
+    "id": "maserhallen",
+    "name": "Maserhallen och Aqua Nova",
+    "municipalityCode": "2081",
+    "operator": "Maserhallen AB",
+    "format": "maserhallen",
+    "url": "https://www.maserhallen.se/",
+    "hoursUrl": "https://www.maserhallen.se/infor-besoket/oppettider",
+    "exceptionsUrl": "https://www.maserhallen.se/infor-besoket/oppettider/oppettider-under-lov-i-borlange-och-pa-helgdagar",
+    "directory": "https://www.borlange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/maserhallen-och-aqua-nova",
+    "address": "Masergatan 22",
+    "district": "Borlänge",
+    "location": [60.49212, 15.41161],
+    "groups": [
+      { "heading": "Simhall", "holidayHeading": "Simhallen", "label": "Simhallen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "Aqua Nova", "label": "Aqua Nova", "kind": "swim", "poolKind": "leisure" },
+      { "heading": "Multibassäng", "holidayHeading": "Multibassängen", "label": "Multibassängen", "kind": "swim", "poolKind": "teaching" },
+      { "heading": "Reception", "label": "Insläpp", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "Motionsbassängen", "length": 25, "lanes": 7, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Aqua Nova", "kind": "leisure" },
+      { "name": "Aqua Novas utebassäng", "kind": "leisure" },
+      { "name": "Multibassängen", "kind": "teaching", "temperature": [33, 33] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": ["Aqua Novas utebassäng håller stängt vid kraftig vind, åska och temperaturer på −10 grader eller kallare."],
+      "links": [{ "title": "Priser och biljetter", "url": "https://www.maserhallen.se/infor-besoket/priser" }]
+    },
+    "photoSources": [{
+      "url": "https://www.maserhallen.se/aventyrsbad-och-relax/aventyrsbad-aqua-nova",
+      "images": [
+        { "url": "/images/18.465ec8eb17228a28c9d1a800/1590479064791/(2)%20(4)%20191206_Maserhallen-10.jpg", "preview": "https://www.maserhallen.se/images/18.465ec8eb17228a28c9d1a800/1590479064791/x480p/(2)%20(4)%20191206_Maserhallen-10.jpg", "caption": "Aqua Nova i Maserhallen" },
+        { "url": "/images/18.465ec8eb17228a28c9d3d5/1589876230535/(2)%20191206_Maserhallen-49.jpg", "preview": "https://www.maserhallen.se/images/18.465ec8eb17228a28c9d3d5/1589876230535/x320p/(2)%20191206_Maserhallen-49.jpg", "caption": "Äventyrsbadet Aqua Nova" }
+      ]
+    }]
+  },
+  {
     "id": "kokpunkten",
     "name": "Kokpunkten",
     "municipalityCode": "1980",
