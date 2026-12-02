@@ -11081,6 +11081,27 @@ function parseStorforsSwim($, venue, source, _today, schoolPage) {
   return { hours: [group], exceptions };
 }
 
+function parseFlenSwim($, venue, source) {
+  const table = $("table").filter((_, node) => /^Tabell över öppettider simhall$/iu.test(normal($(node).find("caption").text()))).first();
+  const lead = Number(lines($, $("p")).find(row => /kassan stänger alltid/iu.test(row))?.match(/(\d+) min/iu)?.[1]);
+  if (!table.length || !Number.isFinite(lead)) throw new Error("Missing Flens simhall hours");
+  const [leisure, lap, entry] = venue.groups;
+  const swimWeek = emptyWeek();
+  const leisureWeek = emptyWeek();
+  for (const [label, published] of tableRows($, table)) {
+    const time = clockRanges(published);
+    if (time === null) continue;
+    for (const [index, day] of weekdays.entries()) {
+      if (!label.toLowerCase().includes(day)) continue;
+      swimWeek[index] = time;
+      leisureWeek[index] = /endast motionssim/iu.test(label) ? [] : time;
+    }
+  }
+  const entryWeek = swimWeek.map(day => day?.map(window => ({ ...window, end: window.end - lead }))
+    .filter(window => window.start < window.end) ?? null);
+  return { hours: [makeGroup(leisure, leisureWeek, source), makeGroup(lap, swimWeek, source), makeGroup(entry, entryWeek, source)] };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -11345,6 +11366,7 @@ const parsers = {
   saffleHours: parseSaffleHours,
   filipstadSwim: parseFilipstadSwim,
   datedStorforsSwim: parseStorforsSwim,
+  flenSwim: parseFlenSwim,
   ronnebyTable: parseRonnebyTable,
   gustavsvikCalendar: parseGustavsvikCalendar,
   datedGustavsvikSummer: parseGustavsvikSummer,

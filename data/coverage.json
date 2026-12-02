@@ -266,6 +266,16 @@
     ]
   },
   {
+    "municipalityCode": "0482",
+    "status": "in review",
+    "sources": [
+      "https://flen.se/uppleva--gora/simhall",
+      "https://flen.se/uppleva--gora/badplatser",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-flens-kommun/hosjobadet.html",
+      "https://www.actic.se/hitta-gym/gym-i-flen/flen-simhallen/"
+    ]
+  },
+  {
     "municipalityCode": "0480",
     "status": "in review",
     "sources": [

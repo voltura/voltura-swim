@@ -20987,5 +20987,33 @@
         ]
       }
     ]
+  },
+  {
+    "id": "flens-simhall",
+    "name": "Flens simhall",
+    "municipalityCode": "0482",
+    "operator": "Flens kommun",
+    "format": "flenSwim",
+    "url": "https://flen.se/uppleva--gora/simhall",
+    "address": "Hammarvallen 1–9",
+    "location": [59.0562296, 16.5741216],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "groups": [
+      { "label": "Allmänt bad", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Entré", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [28, 28] },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "temperature": [30, 30] },
+      { "name": "Djungelbadet", "kind": "leisure", "temperature": [31, 31] },
+      { "name": "Bubbelpoolen", "kind": "leisure", "temperature": [39, 39] }
+    ],
+    "photoSources": [{
+      "images": [
+        { "url": "/images/18.12e2daa318a9318730f50dc/1702366912065/Simhallen%20Flen.webp", "caption": "25-metersbassängen i Flens simhall" },
+        { "url": "/images/18.26bed13f19bb6e7a2e31a9b4/1768555059839/djungelbad.webp", "caption": "Djungelbadet i Flens simhall" }
+      ]
+    }]
   }
 ]
