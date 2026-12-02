@@ -398,6 +398,18 @@ function parseActic($, venue, source, today) {
   if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(normal($("main").text()))) {
     return { closure: { text: venue.closureText, url: source.url } };
   }
+  if (venue.reopeningNotice) {
+    const pattern = new RegExp(venue.reopeningNotice, "iu");
+    const notice = lines($, $("main p")).map(text => text.match(pattern)).find(Boolean);
+    const updated = $("meta[property='article:modified_time']").attr("content")?.match(/^20\d{2}-\d{2}-\d{2}/u)?.[0];
+    if (notice && updated) {
+      const from = dateOf(notice[1], updated);
+      const reopens = dateOf(notice[2], updated);
+      if (from && reopens && from < reopens && today < reopens) {
+        return { closure: { from, to: addDays(reopens, -1), text: "Stängt för renovering", url: source.url } };
+      }
+    }
+  }
   const tabs = venue.format === "acticTabs";
   const lists = $(tabs ? "#oppettider .page-component-center-open-hours-item" : ".list-opening-hours").toArray();
   const entry = [];
