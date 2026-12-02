@@ -11730,6 +11730,30 @@
     }]
   },
   {
+    "id": "orsa-simhall",
+    "name": "Orsa simhall",
+    "operator": "Orsa kommun",
+    "municipalityCode": "2034",
+    "format": "datedOrsaSwim",
+    "url": "https://www.orsa.se/uppleva-och-gora/idrott-motion-och-aktiviteter/simhallar-badhus.html",
+    "address": "Maklinsgatan 2B",
+    "district": "Orsa",
+    "location": [61.126742, 14.624586],
+    "amenities": ["sauna"],
+    "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 16.67, "lanes": 3, "temperature": [29, 29] }],
+    "visit": {
+      "notes": ["Simhallen är kontantfri.", "Bassängen är 0,9–1,4 meter djup."],
+      "links": [{ "title": "Badentré och öppettider", "url": "https://www.orsa.se/uppleva-och-gora/idrott-motion-och-aktiviteter/simhallar-badhus.html" }]
+    },
+    "photoSources": [{
+      "url": "https://www.orsa.se/uppleva-och-gora/idrott-motion-och-aktiviteter/simhallar-badhus.html",
+      "images": [{
+        "url": "/images/18.7313608f19bf1a1419948c78/1769508439862/Pojke%20med%20armpuffar.webp",
+        "caption": "Badande barn, Orsa kommuns bild för simhallen"
+      }]
+    }]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",

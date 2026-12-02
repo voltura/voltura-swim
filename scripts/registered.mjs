@@ -6175,6 +6175,28 @@ function parseVenjanSwim($, _venue, source, today) {
   return { hours: [swim], exceptions, holidays };
 }
 
+function parseOrsaSwim($, _venue, source, today) {
+  const rows = tableRows($, $("main .sol-opening-hours table"));
+  if (rows[0]?.slice(0, 3).join("|") !== "Dag|Datum|Öppettider" || rows.length < 2) {
+    throw new Error("Missing Orsa pool calendar");
+  }
+  const swim = makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 16.67 }, emptyWeek(), source);
+  const exceptions = [];
+  for (const [, when, text, note] of rows.slice(1)) {
+    const date = dateOf(when, today);
+    const windows = clockRanges(text ?? "");
+    if (!date || windows === null) throw new Error("Invalid Orsa pool calendar row");
+    const labels = note?.split(/,\s*/u) ?? [];
+    addOverride(exceptions, swim, date, windows.map((window, index) => {
+      const label = labels.length === windows.length
+        ? labels[index].replace(/^vuxen-$/iu, "Vuxenbad").replace(/^pensionär-$/iu, "Pensionärsbad")
+        : note;
+      return label ? { ...window, note: label } : window;
+    }));
+  }
+  return { hours: [swim], exceptions };
+}
+
 function knivstaHolidayHours(html, venue, today, hours) {
   const $ = load(html);
   const rows = $("main table").toArray().map(node => tableRows($, node))
@@ -12160,6 +12182,7 @@ const parsers = {
   weeklyTables: parseWeeklyTables,
   avestaPool: parseAvestaPool,
   moraSwim: parseMoraSwim,
+  datedOrsaSwim: parseOrsaSwim,
   venjanSwim: parseVenjanSwim,
   storumanHours: parseStorumanHours,
   malaHours: parseMalaHours,
