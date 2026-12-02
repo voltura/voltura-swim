@@ -1,5 +1,46 @@
 [
   {
+    "id": "arvika-simhall",
+    "name": "Arvika simhall",
+    "municipalityCode": "1784",
+    "operator": "Arvika kommun",
+    "format": "arvikaWeek",
+    "url": "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html",
+    "address": "Skolgatan 34–36",
+    "district": "Arvika",
+    "location": [59.657324, 12.592338],
+    "contact": { "phone": "0570-818 10" },
+    "schedule": "#svid12_14c7656a19545ea075f389bc",
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25 },
+      { "name": "Piratvika", "kind": "leisure" },
+      { "name": "Kombibassäng", "kind": "teaching", "length": 12.5, "temperature": [34, 34] },
+      { "name": "Hoppbassäng", "kind": "diving" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [
+      {
+        "url": "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html",
+        "images": [{
+          "url": "/images/18.1c60baf91859dd08cd882a2/1673423409832/simhall.jpg",
+          "caption": "Motionssim i Arvika simhall"
+        }]
+      },
+      {
+        "url": "https://www.visitvarmland.com/arvika/aktiviteter/bada/arvika-simhall/",
+        "publisher": "Visit Värmland",
+        "images": [{
+          "url": "https://img.turid.visitvarmland.com/a6407f75-c555-491d-8e8b-5f3094277223/arvika-simhall-med-hopptorn.jpg?q=80&fit=crop&w=1200&h=627&v=1&",
+          "caption": "Bassängområdet med hopptorn i Arvika simhall"
+        }]
+      }
+    ],
+    "visit": {
+      "notes": ["Morgonsim före receptionens öppning kräver periodkort. Kombibassängen har ett separat veckoschema."],
+      "links": [{ "title": "Badentré", "url": "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html" }]
+    }
+  },
+  {
     "id": "sundstabadet",
     "name": "Sundstabadet",
     "municipalityCode": "1780",

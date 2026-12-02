@@ -794,6 +794,17 @@
     ]
   },
   {
+    "municipalityCode": "1784",
+    "status": "in review",
+    "sources": [
+      "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html",
+      "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/badplatser.2714.html",
+      "https://www.arvika.se/nyheter/nyhetsarkiv/anmalanoppentillsimskola.8891.html",
+      "https://www.visitvarmland.com/arvika/aktiviteter/bada/arvika-simhall/",
+      "https://ingestrandscamping.se/"
+    ]
+  },
+  {
     "municipalityCode": "1780",
     "status": "in review",
     "sources": [

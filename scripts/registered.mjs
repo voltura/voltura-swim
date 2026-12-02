@@ -6032,6 +6032,53 @@ function parseClub($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)], holidays };
 }
 
+function parseArvika($, _venue, source, today) {
+  const rows = lines($, $("main"));
+  const schedule = rows.filter(row => weekdayStart.test(row) && /:\s*kl\.?\s*\d/iu.test(row));
+  const week = parseWeek(schedule.map(row => row.replace(/:\s*kl\.?\s*/iu, ": ")));
+  if (week.some(value => value === null)) throw new Error("Incomplete Arvika swimming schedule");
+  const morning = rows.find(row => /morgonsim.*månads-, halvårs-, eller helårskort/iu.test(row));
+  const staffed = morning?.match(/receptionen är bemannad från kl\.?\s*(\d{1,2})[.:](\d{2})/iu);
+  if (morning && !staffed) throw new Error("Missing Arvika morning admission cutoff");
+  const publicStart = staffed ? minutes(staffed[1], staffed[2]) : 0;
+  const publicWeek = week.map(day => day.flatMap(interval => {
+    if (interval.start >= publicStart) return [interval];
+    const early = { start: interval.start, end: Math.min(publicStart, interval.end),
+      restricted: true, note: "Morgonsim med giltigt periodkort" };
+    return interval.end <= publicStart ? [early] : [early, { ...interval, start: publicStart }];
+  }));
+  const group = makeGroup({ label: "Simhall", kind: "swim" }, publicWeek, source);
+  const closed = rows.find(row => /^simhallen har stängt/iu.test(row));
+  const open = rows.find(row => /^simhallen har öppet kl/iu.test(row));
+  const summer = closed?.match(/vecka\s+(\d{1,2})\s*[-–]\s*(\d{1,2})/iu);
+  const openWindows = open ? clockRanges(open) : null;
+  if (!closed || !summer || !openWindows?.length) throw new Error("Incomplete Arvika holiday hours");
+  const closedHolidays = [
+    ["julafton", "julafton"], ["juldagen", "juldagen"], ["nyårsafton", "nyårsafton"], ["nyårsdagen", "nyårsdagen"],
+    ["långfredagen", "långfredag"], ["påskafton", "påskafton"], ["påskdagen", "påskdagen"], ["första maj", "1 maj"],
+    ["kristi himmelsfärd", "kristi himmelsfärdsdag"], ["nationaldagen", "nationaldagen"],
+    ["midsommarafton", "midsommarafton"], ["midsommardagen", "midsommardagen"],
+  ];
+  const lateHolidays = [
+    ["annandag jul", "annandag jul"], ["trettondagen", "trettondag jul"],
+    ["annandag påsk", "annandag påsk"], ["alla helgons dag", "alla helgonsdag"],
+  ];
+  const holidays = closedHolidays.filter(([, text]) => closed.toLowerCase().includes(text))
+    .map(([name]) => ({ name, kind: "closed" }));
+  const year = Number(today.slice(0, 4));
+  const exceptions = [];
+  for (const value of [year, year + 1]) {
+    const dates = holidayDates(value);
+    for (const [name, text] of lateHolidays) {
+      if (open.toLowerCase().includes(text)) addOverride(exceptions, group, dates[name], openWindows);
+    }
+    const from = isoWeekStart(value, Number(summer[1]));
+    const to = addDays(isoWeekStart(value, Number(summer[2])), 6);
+    exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: [] });
+  }
+  return { hours: [group], holidays, exceptions };
+}
+
 function parseDated($, venue, source, today) {
   const exceptions = [];
   const hours = venue.groups.map(spec => {
@@ -9968,6 +10015,7 @@ const parsers = {
   datedHoljebadet: parseHoljebadet,
   datedVictoriabadet: parseVictoriabadet,
   datedHalleviksbadet: parseHalleviksbadet,
+  arvikaWeek: parseArvika,
   acticTabs: (page, venue, source, today) => parseActic(page, venue, source, today),
   gallivareSwim: parseGallivareSwim,
   oskarshamnSwim: parseOskarshamnSwim,
