@@ -734,6 +734,18 @@
     ]
   },
   {
+    "municipalityCode": "1419",
+    "status": "in review",
+    "sources": [
+      "https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser",
+      "https://tjornbroarena.se/aktiviteter/pool-och-bastu/",
+      "https://tjornbroarena.understory.io/",
+      "https://astol.se/att-gora-pa-astol/",
+      "https://astol.se/vattenrutschkanan-oppnar/",
+      "https://tubbeviken.se/badplatsen/"
+    ]
+  },
+  {
     "municipalityCode": "1401",
     "status": "in review",
     "sources": [

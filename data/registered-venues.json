@@ -8739,6 +8739,117 @@
     }]
   },
   {
+    "id": "tjornbro-arena-pool",
+    "name": "Tjörnbro Arena utepool",
+    "municipalityCode": "1419",
+    "operator": "Tjörnbro Arena",
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://tjornbroarena.se/aktiviteter/pool-och-bastu/",
+    "address": "Almön 50",
+    "district": "Myggenäs",
+    "location": [
+      58.057335895083,
+      11.772141697516
+    ],
+    "requiredText": "25 meter lång",
+    "contact": {
+      "phone": "0304-66 12 90"
+    },
+    "pools": [
+      {
+        "name": "Utomhusbassäng",
+        "length": 25,
+        "temperature": [
+          24,
+          26
+        ],
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Poolen används under sommarsäsongen. Se bokningen för aktuella badtider och priser.",
+        "Förköp rekommenderas. Biljetter kan även säljas på plats när det finns lediga platser.",
+        "Barn under 15 år ska ha målsman med sig vid poolen."
+      ],
+      "links": [
+        {
+          "title": "Badbiljetter och aktuella tider",
+          "url": "https://tjornbroarena.understory.io/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://tjornbroarena.se/aktiviteter/pool-och-bastu/",
+        "images": [
+          {
+            "url": "https://tjornbroarena.se/wp-content/uploads/2023/06/Tjornbro-Arena-poolomrade.jpg",
+            "caption": "Utomhuspoolen på Tjörnbro Arena"
+          },
+          {
+            "url": "https://tjornbroarena.se/wp-content/uploads/2024/11/Poolen-Tjornbro-Arena-4-kopia-scaled.jpg",
+            "caption": "Bassängområdet på Tjörnbro Arena"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "astols-barnbad",
+    "name": "Åstols barnbad",
+    "municipalityCode": "1419",
+    "operator": "Åstols Samhällsförening",
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://astol.se/att-gora-pa-astol/",
+    "directory": "https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser",
+    "address": "Klockarudden 15",
+    "district": "Åstol",
+    "location": [
+      57.921889,
+      11.581329
+    ],
+    "requiredText": "saltvattenspool",
+    "pools": [
+      {
+        "name": "Saltvattenspool med vattenrutschkana",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Saltvattenbassäng med sandbotten på Klockarudden. Barnbad och rutschkana drivs av samhällsföreningen under sommaren.",
+        "Föreningen publicerar öppning och eventuella driftsstopp bland sina nyheter."
+      ],
+      "links": [
+        {
+          "title": "Nyheter och öppning",
+          "url": "https://astol.se/aktuellt/"
+        },
+        {
+          "title": "Badregler",
+          "url": "https://astol.se/valkommen-till-astols-badplats/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://astol.se/vattenrutschkanan-oppnar/",
+        "images": [
+          {
+            "url": "https://astol.se/wp-content/uploads/2024/04/imgp5648-1024x512-1.jpg",
+            "caption": "Åstols utomhuspool och vattenrutschkana"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "vattenpalatset-vanersborg",
     "name": "Vattenpalatset",
     "municipalityCode": "1487",

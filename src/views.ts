@@ -220,6 +220,8 @@ const operatorLogos = new Map([
   ["Gislaveds kommun", { src: `${base}operators/gislaveds-kommun.svg`, kind: "local operator-logo-local-dark", width: 256, height: 71.97 }],
   ["Sävsjö kommun", { src: `${base}operators/savsjo-kommun.svg`, kind: "local operator-logo-local-dark", width: 791.87, height: 293.36 }],
   ["Anderstorp Simhall & Gym", { src: `${base}operators/anderstorp-simhall-gym.png`, kind: "local operator-logo-local-dark", width: 400, height: 156 }],
+  ["Tjörnbro Arena", { src: `${base}operators/tjornbro-arena.png`, kind: "local operator-logo-local-dark", width: 300, height: 150 }],
+  ["Åstols Samhällsförening", { src: `${base}operators/astols-samhallsforening.png`, kind: "local operator-logo-local-dark", width: 200, height: 64 }],
   ["Lugnet", { src: `${base}operators/lugnet.png`, kind: "local operator-logo-local-dark", width: 198, height: 64 }],
   ["Uddevalla Sim", { src: `${base}operators/uddevalla-sim.webp`, kind: "local operator-logo-local-dark", width: 1280, height: 800 }],
   ["Karlskoga kommun", { src: `${base}operators/karlskoga-kommun.svg`, kind: "local operator-logo-local-dark", width: 2861, height: 639 }],
