@@ -7192,6 +7192,29 @@ function parseHedenasetStatus($, _venue, _source, today) {
   return latest?.closed ? { closure: { from: latest.date, text: "Tillfälligt stängt enligt kommunen", url: latest.url } } : {};
 }
 
+function parseNordmalingHours($, _venue, source) {
+  const table = $("main table").toArray().map(node => tableRows($, node))
+    .find(([header]) => header?.join("|") === "Dag|Tid|Typ av bad");
+  if (!table) throw new Error("Missing Nordmaling swimming schedule");
+  const groups = [
+    { label: "Allmänhetens bad", kind: "swim" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap" },
+  ];
+  const hours = groups.map(group => makeGroup(group, emptyWeek().map(() => []), source));
+  let day = -1;
+  for (const [label, time, activity] of table.slice(1)) {
+    if (label) day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0 || !activity || /vattengympa/iu.test(activity)) continue;
+    const type = /^allmänhetens bad/iu.test(activity) ? 0 : /^(?:morgon|motions|vuxen)sim/iu.test(activity) ? 1 : -1;
+    const intervals = clockRanges(time ?? "");
+    if (type < 0 || !intervals?.length) throw new Error("Unrecognized Nordmaling swimming row: " + activity);
+    const note = activity === groups[type].label ? undefined : activity;
+    hours[type].week[day].push(...intervals.map(interval => note ? { ...interval, note } : interval));
+  }
+  if (hours[0].week.filter(day => day.length).length < 4) throw new Error("Incomplete Nordmaling swimming timetable");
+  return { hours };
+}
+
 function parseKalixSportCity($, _venue, source) {
   const tables = $("main table").toArray().map(table => tableRows($, table));
   const swimRows = tables.find(rows => rows[0]?.[1] === "Allmänhet");
@@ -11086,6 +11109,7 @@ const parsers = {
   poolHoursSentence: parsePoolHoursSentence,
   datedKalixStrandangsbadet: parseKalixStrandangsbadet,
   kalixSportCity: parseKalixSportCity,
+  nordmalingHours: parseNordmalingHours,
   haparandaHours: parseHaparandaHours,
   vellingeHours: parseVellingeHours,
   hoganasHours: parseHoganasHours,

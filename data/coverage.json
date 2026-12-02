@@ -1510,6 +1510,17 @@
     ]
   },
   {
+    "municipalityCode": "2401",
+    "status": "in review",
+    "sources": [
+      "https://webb.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall",
+      "https://nordmaling.se/kommun/oppettider/simhallen",
+      "https://www.nordmaling.se/nyhetsarkiv/2025-08-12-badhuset-oppnar-igen",
+      "https://visitumea.se/sv/nordmalings-camping",
+      "https://www.nordmaling.se/download/18.3d904e5319b05fca8b9378e/1766049864461/Kommunfullm%C3%A4ktiges%20justerade%20protokoll%202025-12-15.pdf#page=12"
+    ]
+  },
+  {
     "municipalityCode": "2262",
     "status": "in review",
     "sources": [

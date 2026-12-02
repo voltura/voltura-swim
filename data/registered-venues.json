@@ -12948,6 +12948,47 @@
     }
   },
   {
+    "id": "hammarhallens-simhall",
+    "name": "Hammarhallens simhall",
+    "operator": "Nordmalings kommun",
+    "municipalityCode": "2401",
+    "format": "nordmalingHours",
+    "url": "https://webb.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall",
+    "hoursUrl": "https://nordmaling.se/kommun/oppettider/simhallen",
+    "address": "Kungsvägen 29",
+    "district": "Nordmaling",
+    "location": [
+      63.568166,
+      19.504591
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "contact": {
+      "phone": "+4693014162"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.nordmaling.se/nyhetsarkiv/2025-08-12-badhuset-oppnar-igen",
+        "publisher": "Nordmalings kommun",
+        "images": [
+          {
+            "url": "/images/18.4c94c57119899b0daa192e/1755000918678/P1133209-5.jpg",
+            "preview": "/images/18.4c94c57119899b0daa192e/1755000918678/x480p/P1133209-5.jpg",
+            "caption": "Hammarhallens simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kristianstads-badrike",
     "name": "Kristianstads badrike",
     "municipalityCode": "1290",

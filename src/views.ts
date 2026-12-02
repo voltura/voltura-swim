@@ -162,6 +162,7 @@ const operatorLogos = new Map([
     ["Junsele IF", "junsele-if.jpg", 180, 180],
     ["Ramsele Camping", "ramsele-camping.png", 1284, 1159],
     ["Örnsköldsviks kommun", "ornskoldsviks-kommun.svg", 600, 159],
+    ["Nordmalings kommun", "nordmalings-kommun.png", 260, 92],
     ["Mellansels IF", "mellansels-if.png", 155, 155],
     ["Härnösands kommun", "harnosands-kommun.png", 310, 106],
     ["Hernö Gin Hotell", "herno-gin-hotell.svg", 163, 163],
