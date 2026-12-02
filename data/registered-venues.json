@@ -975,5 +975,364 @@
         ]
       }
     ]
+  },
+  {
+    "id": "gottsundabadet",
+    "name": "Gottsundabadet",
+    "operator": "Uppsala kommun arenor och fastigheter AB",
+    "municipalityCode": "0380",
+    "format": "facilityHoursList",
+    "url": "https://gottsundabadet.se/bad/",
+    "hoursUrl": "https://gottsundabadet.se/bad/oppettider/",
+    "directory": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/",
+    "address": "Valthornsvägen 11",
+    "district": "Gottsunda",
+    "location": [
+      59.808752,
+      17.63061
+    ],
+    "groups": [
+      {
+        "heading": "^Simhall$",
+        "label": "Simhall",
+        "kind": "swim"
+      },
+      {
+        "heading": "^Gym$",
+        "label": "Gym",
+        "kind": "gym"
+      }
+    ],
+    "pools": [
+      {
+        "name": "25 m",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "page": "https://gottsundabadet.se/bad/",
+        "images": [
+          {
+            "url": "https://gottsundabadet.se/content/uploads/2018/08/700x384_Simhall_Gottsundabadet.jpg",
+            "caption": "Simhallen"
+          },
+          {
+            "url": "https://gottsundabadet.se/content/uploads/2015/05/700x384_Gottsundabadet_vattenrutsch.jpg",
+            "caption": "Vattenrutschbana"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uppsala-simarena",
+    "name": "Uppsala simarena",
+    "operator": "Uppsala kommun",
+    "municipalityCode": "0380",
+    "format": "publicPoolTables",
+    "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/",
+    "hoursUrl": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/oppettider/",
+    "directory": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/",
+    "address": "Edith Södergrans gata 12",
+    "district": "Gränby",
+    "location": [
+      59.8843803,
+      17.6644303
+    ],
+    "groups": [
+      {
+        "heading": "^Bassäng 50 meter",
+        "tableHeader": "Bana 25 meter Dag",
+        "label": "25-metersbanor i 50-metersbassängen",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "^Bassäng 50 meter",
+        "tableHeader": "Bana 50 meter Dag",
+        "label": "50-metersbanor",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 50
+      },
+      {
+        "heading": "^Bassäng 25 meter",
+        "label": "25-metersbassängen",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "^Multibassäng",
+        "label": "Multibassäng",
+        "kind": "swim",
+        "poolKind": "teaching"
+      },
+      {
+        "heading": "^Hoppbassäng",
+        "label": "Hoppbassäng",
+        "kind": "swim"
+      }
+    ],
+    "pools": [
+      {
+        "name": "50 m",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "25 m",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Multibassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "page": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/",
+        "images": [
+          {
+            "url": "/contentassets/f75a048f29c6490bb22bb78014517180/puff-50.jpeg",
+            "caption": "50-metersbassängen"
+          },
+          {
+            "url": "/contentassets/e40f760472d643bc8a29cd7ad096c987/puff-undervisning.jpeg",
+            "caption": "25-metersbassängen"
+          },
+          {
+            "url": "/contentassets/20dcc725c82b464eb9cce495b3042340/puff-multi.jpg",
+            "caption": "Multibassängen"
+          },
+          {
+            "url": "/contentassets/6c2f602e9b9440fdb795c4fe02577b31/puff-hopp.jpg",
+            "caption": "Hoppbassängen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bolidens-badhus",
+    "name": "Bolidens badhus",
+    "operator": "Skellefteå kommun",
+    "municipalityCode": "2482",
+    "format": "datedSitevision",
+    "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/bolidens-badhus",
+    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/bolidens-badhus/oppettider-boliden-badhus",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+    "address": "Skolgatan 14",
+    "district": "Boliden",
+    "location": [
+      64.867941,
+      20.386758
+    ],
+    "groups": [
+      {
+        "calendar": "Boliden badhus Allmänt bad",
+        "label": "Allmänt bad",
+        "kind": "swim"
+      },
+      {
+        "calendar": "Boliden badhus Motionssim",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ]
+  },
+  {
+    "id": "burea-badhus",
+    "name": "Bureå badhus",
+    "operator": "Skellefteå kommun",
+    "municipalityCode": "2482",
+    "format": "datedSitevision",
+    "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
+    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus/oppettider-burea-badhus",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+    "address": "Norra Kustvägen 12",
+    "district": "Bureå",
+    "location": [
+      64.62286,
+      21.20376
+    ],
+    "groups": [
+      {
+        "calendar": "Bureå badhus Allmänt bad",
+        "label": "Allmänt bad",
+        "kind": "swim"
+      },
+      {
+        "calendar": "Bureå badhus Motionssim",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ]
+  },
+  {
+    "id": "burtrask-badhus",
+    "name": "Burträsk badhus",
+    "operator": "Skellefteå kommun",
+    "municipalityCode": "2482",
+    "format": "datedSitevision",
+    "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
+    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus/oppettider-burtrask-badhus",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+    "address": "Villagatan 5",
+    "district": "Burträsk",
+    "location": [
+      64.516811,
+      20.650649
+    ],
+    "groups": [
+      {
+        "calendar": "Burträsk badhus Allmänt bad",
+        "label": "Allmänt bad",
+        "kind": "swim"
+      },
+      {
+        "calendar": "Burträsk badhus Motionssim",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ]
+  },
+  {
+    "id": "byske-badhus",
+    "name": "Byske badhus",
+    "operator": "Skellefteå kommun",
+    "municipalityCode": "2482",
+    "format": "datedSitevision",
+    "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus",
+    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus/oppettider-byske-badhus",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+    "address": "Skolgatan 10",
+    "district": "Byske",
+    "location": [
+      64.952846,
+      21.209646
+    ],
+    "groups": [
+      {
+        "calendar": "Byske badhus Allmänt bad",
+        "label": "Allmänt bad",
+        "kind": "swim"
+      },
+      {
+        "calendar": "Byske badhus Motionssim",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ]
+  },
+  {
+    "id": "eddahallen",
+    "name": "Eddahallen",
+    "operator": "Skellefteå kommun",
+    "municipalityCode": "2482",
+    "format": "datedSitevision",
+    "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
+    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen/oppettider-eddahallen-bad",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+    "address": "Norrvallagatan 1",
+    "district": "Norrböle",
+    "location": [
+      64.754917,
+      20.970306
+    ],
+    "groups": [
+      {
+        "calendar": "Eddahallen",
+        "label": "Simhall",
+        "kind": "swim"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ]
+  },
+  {
+    "id": "orjanshallen",
+    "name": "Örjanshallen",
+    "operator": "Skellefteå kommun",
+    "municipalityCode": "2482",
+    "format": "datedSitevision",
+    "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen",
+    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen/oppettider-orjanshallen",
+    "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
+    "address": "S:t Örjansvägen 1",
+    "district": "Skelleftehamn",
+    "location": [
+      64.68755,
+      21.23722
+    ],
+    "groups": [
+      {
+        "calendar": "Örjanshallen Allmänt bad",
+        "label": "Allmänt bad",
+        "kind": "swim"
+      },
+      {
+        "calendar": "Örjanshallen Motionssim",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "classes"
+    ]
   }
 ]

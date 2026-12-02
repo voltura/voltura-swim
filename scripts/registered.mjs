@@ -57,8 +57,8 @@ function heading($, pattern) {
   return scope.find("h1,h2,h3,h4").filter((_, node) => match.test(normal($(node).text()))).first();
 }
 
-function makeGroup({ label, kind, poolKind }, week, source) {
-  return { label, kind, ...(poolKind ? { poolKind } : {}), week, source, notes: [] };
+function makeGroup({ label, kind, poolKind, poolLength }, week, source) {
+  return { label, kind, ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength } : {}), week, source, notes: [] };
 }
 
 function addOverride(exceptions, group, date, intervals) {
@@ -365,6 +365,93 @@ function parseDated($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseSitevisionCalendar($, venue, source, today) {
+  const items = $("main script[type='application/json'][data-id^='app_data_']").toArray().flatMap(node => {
+    const data = JSON.parse($(node).text());
+    return Array.isArray(data.items) ? data.items : [];
+  });
+  const exceptions = [];
+  const hours = venue.groups.map(spec => {
+    const schedule = items.find(item => item.name === spec.calendar)?.openingHours;
+    if (!Array.isArray(schedule) || schedule.length < 7 ||
+      dateOf(schedule.find(row => row.isToday)?.date ?? "", today) !== today) {
+      throw new Error("Missing current public calendar for " + spec.calendar);
+    }
+    const group = makeGroup(spec, emptyWeek(), source);
+    for (const row of schedule) {
+      const date = dateOf(row.date, today);
+      if (!date) throw new Error("Invalid calendar date: " + row.date);
+      const writtenDay = weekdays.indexOf(row.date.toLowerCase().match(weekdayStart)?.[0]);
+      if (writtenDay !== (new Date(date).getUTCDay() + 6) % 7) throw new Error("Calendar weekday and date disagree: " + row.date);
+      const ranges = normal(row.time).split(/,\s*(?=[a-zåäö])/iu).filter(text => !/^(?:dusch|bastu|vattenträning)/iu.test(text));
+      const intervals = ranges.length ? clockRanges(ranges.join(", ")) : [];
+      const closed = /^(?:[-–—]\s*$|endast (?:för )?bokade grupper\b)/iu.test(normal(row.time));
+      if (intervals === null && !closed) throw new Error("Unrecognized calendar hours: " + row.time);
+      const lead = (row.info ?? "").match(/bassänger stänger (\d+) minuter före/iu);
+      const windows = (intervals ?? []).map(interval => lead ? { ...interval, end: interval.end - Number(lead[1]) } : interval)
+        .filter(interval => interval.end > interval.start);
+      addOverride(exceptions, group, date, windows);
+    }
+    return group;
+  });
+  return { hours, exceptions };
+}
+
+function parseFacilityHoursList($, venue, source) {
+  const rows = title => heading($, title).next("ul").children("li").toArray().map(node =>
+    $(node).children("div").toArray().map(cell => normal($(cell).text())));
+  const hours = venue.groups.map(spec => {
+    const week = parseWeek(rows(spec.heading).map(([label, range]) =>
+      label.replace(/\([^)]*\)/gu, "").replace(/^Lör- sön- och helgdag$/iu, "Lördag och söndag") + " " + range));
+    return makeGroup(spec, week, source);
+  });
+  const holidays = rows("^Avvikelser från ovanstående tider$").flatMap(([name, time]) => {
+    const cap = time?.match(/^Öppet till (\d{1,2})[.:](\d{2})$/iu);
+    if (cap) return [{ name, kind: "cap", end: minutes(cap[1], cap[2]) }];
+    return /^Stängt$/iu.test(time) ? [{ name, kind: "closed" }] : [];
+  });
+  return { hours, holidays };
+}
+
+function parsePublicPoolTables($, venue, source, today) {
+  const exceptions = [];
+  const hours = venue.groups.map(spec => {
+    const tables = heading($, spec.heading).nextUntil("h1,h2,h3,h4", "table").toArray();
+    const table = spec.tableHeader ? tables.find(node => tableRows($, node)[0]?.[0] === spec.tableHeader) : tables[0];
+    if (!table) throw new Error("Missing public pool timetable for " + spec.label);
+    const week = Array.from({ length: 7 }, () => []);
+    const group = makeGroup(spec, week, source);
+    let rows = 0;
+    for (const [label, time = "", note = ""] of tableRows($, table).slice(1)) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      if (day < 0) continue;
+      const intervals = clockRanges(time);
+      if (!intervals && !/^endast\b/iu.test(time || note)) throw new Error("Unrecognized public pool hours: " + time);
+      week[day] = intervals ?? [];
+      rows++;
+      const holidayHours = note.match(/^(\d{1,2} \p{L}+) är tiderna (.+)$/iu);
+      if (holidayHours) addOverride(exceptions, group, dateOf(holidayHours[1], today), clockRanges(holidayHours[2]));
+      const closure = note.match(/\b(\d{1,2})\s*[-–]\s*(\d{1,2}) (\p{L}+) är bassängen stängd\b/iu);
+      if (closure) {
+        const from = dateOf(closure[1] + " " + closure[3], today);
+        const to = dateOf(closure[2] + " " + closure[3], today);
+        if (from && to && from <= to) exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: [] });
+      }
+    }
+    if (!rows) throw new Error("Empty public pool timetable for " + spec.label);
+    return group;
+  });
+  const holidays = [["^Stängda dagar$", "closed"], ["^Öppet till \\d{1,2}[.:]\\d{2}$", "cap"]].flatMap(([title, kind]) => {
+    const header = heading($, title);
+    if (!header.length) throw new Error("Public pool holiday timetable missing");
+    const end = normal(header.text()).match(/(\d{1,2})[.:](\d{2})$/u);
+    return header.next("ul").children("li").toArray().map(node => ({
+      name: normal($(node).text()).replace(/\.$/u, ""), kind, ...(end ? { end: minutes(end[1], end[2]) } : {}),
+    }));
+  });
+  return { hours, holidays, exceptions };
+}
+
 function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
@@ -391,6 +478,9 @@ const parsers = {
   weeklyTables: parseWeeklyTables,
   datedTables: parseDated,
   datedList: parseDated,
+  datedSitevision: parseSitevisionCalendar,
+  facilityHoursList: parseFacilityHoursList,
+  publicPoolTables: parsePublicPoolTables,
   summer: parseSeason,
   seasonNotice: parseSeason,
   factsOnly: parseSeason,

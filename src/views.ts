@@ -26,9 +26,14 @@ const operatorLogos = new Map([
     ["Haninge kommun", "haninge-kommun.svg", 264, 82],
     ["Upplands-Bro kommun", "upplands-bro-kommun.svg", 385, 99],
     ["Sundbybergs stad", "sundbybergs-stad.svg", 200, 200],
-    ["Huddinge kommun", "huddinge-kommun.svg", 192, 54],
     ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
+    ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
+    ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
   ] as const).map(([name, file, width, height]) => [name, { src: `${base}operators/${file}`, kind: "local", width, height }] as const),
+  ["Huddinge kommun", { src: `${base}operators/huddinge-kommun.svg`, kind: "local operator-logo-huddinge", width: 192, height: 54 }],
+  ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
+  ["Gustavsbergsbadet AB", { src: `${base}operators/gustavsbergsbadet.png`, kind: "local operator-logo-gustavsberg", width: 135, height: 71 }],
+  ["Uppsala kommun arenor och fastigheter AB", { src: `${base}operators/uppsala-arenor-och-fastigheter.svg`, kind: "local operator-logo-uppsala-arenor", width: 273, height: 79 }],
   ["Vallentuna kommun", { src: `${base}operators/vallentuna-kommun.svg`, kind: "local operator-logo-vallentuna", width: 170, height: 52 }],
   ["Sports Club Vallentuna", { src: `${base}operators/sports-club-vallentuna.png`, kind: "local operator-logo-local-dark", width: 971, height: 1014 }],
 ]);
@@ -160,6 +165,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const cutoff = entry.end;
   const remainingHours = cardStatus.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;
   return `<article class="card" data-facility="${e(facility.id)}">
+    <div class="card-overview">
     <div class="lane-art" aria-hidden="true"><span class="thumb-fallback">${icon("swim", 30)}</span>${thumb}</div>
     <div class="card-info"><div class="identity">
       ${title}
@@ -172,6 +178,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${orderedAmenities.map(featureTag).join("")}
       <button class="more-features" data-action="more-features" hidden></button>
     </div></div>
+    </div>
     <div class="card-status">${cardStatus.markup}
       ${remainingHours.length ? `<div class="today-line"><span>${e(cardStatus.summarized ? t("laterToday") : hoursLabel)}</span>${intervals(remainingHours, t)}</div>` : ""}
       ${laneInfo.length ? `<div class="today-line">${laneInfo.map(item => `<span>${item.length ? e(formatLengths([item.length], locale, units)) + " · " : ""}${e(t("publicLanes", { count: item.count }))}</span>`).join("")}</div>` : ""}

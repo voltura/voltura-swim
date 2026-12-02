@@ -205,5 +205,103 @@
       "http://www.nynashamn.se/",
       "https://nynashamn.se/uppleva/se--gora/osmo-simhall"
     ]
+  },
+  {
+    "municipalityCode": "0305",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "0380",
+    "status": "in review",
+    "sources": [
+      "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/"
+    ]
+  },
+  {
+    "municipalityCode": "0480",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "0481",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "0484",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "0488",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "0580",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "0581",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "1261",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "1383",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "1384",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "1481",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "1980",
+    "status": "in review",
+    "sources": [
+      "https://www.medley.se/vara-anlaggningar/"
+    ]
+  },
+  {
+    "municipalityCode": "2482",
+    "status": "in review",
+    "sources": [
+      "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus"
+    ]
   }
 ]

@@ -4,7 +4,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices } from "../scripts/stockholm.mjs";
-import { medleyHours } from "../scripts/medley.mjs";
+import { medleyHours, medleyRoster } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
@@ -188,6 +188,40 @@ test("Medley entry rows and dated exceptions keep swim-closing time distinct", (
   assert.deepEqual(parsed.hours.map(item => item.label), ["Entré & insläpp", "Simhall"]);
   assert.deepEqual(parsed.exceptions[0], { kind: "entry", label: "Entré & insläpp", from: "2027-01-01", to: "2027-01-01", intervals: [] });
   assert.equal(publicHoursFor({ ...parsed, holidays: [] }, parsed.hours[1], "2026-12-02")[0].end, 1230);
+});
+
+test("Medley's national directory includes reviewed pools and skips gyms and municipally run pools", () => {
+  const links = Array.from({ length: 12 }, (_, index) => '<a href="/stockholm-' + index + '">Test pool</a>').join("");
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + links + '</div>' +
+    '<div class="region"><h4>Other regions</h4><a href="/balsta-simhall">Bålsta Simhall</a>' +
+    '<a href="/eskilstuna-gym">Eskilstuna Gym</a><a href="/orjanshallen">Örjanshallen</a></div>';
+  assert.equal(medleyRoster(directory).length, 13);
+  assert.equal(medleyRoster(directory).at(-1).url, "https://www.medley.se/balsta-simhall/");
+});
+
+test("dated municipal calendars retain public hours and never repeat them the following week", () => {
+  const venue = { id: "fixture-sitevision", name: "Municipal pool", operator: "Skellefteå kommun", municipalityCode: "2482",
+    format: "datedSitevision", url: "https://example.com/", groups: [{ calendar: "Public pool", label: "Simhall", kind: "swim" }] };
+  const openingHours = [
+    { date: "onsdag 2 december", time: "07:00–09:00, Vattenträning 11:00–12:00", isToday: true },
+    { date: "torsdag 3 december", time: "Endast bokade grupper" },
+    { date: "fredag 4 december", time: "Stängt" },
+    { date: "lördag 5 december", time: "09.00–16.00", info: "Bassänger stänger 30 minuter före utsatt tid" },
+    { date: "söndag 6 december", time: "Dusch och bastu: 08.00–14.00" },
+    { date: "måndag 7 december", time: "Stängt" },
+    { date: "tisdag 8 december", time: "10.00–19.00" },
+  ];
+  const html = '<main><script type="application/json" data-id="app_data_test">' +
+    JSON.stringify({ items: [{ name: "Public pool", openingHours }] }) + "</script></main>";
+  const result = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T12:00Z");
+  const section = result.sections[0];
+  const [group] = section.hours;
+  assert.deepEqual(hoursFor(section, group, "2026-12-02"), [{ start: 420, end: 540 }]);
+  assert.deepEqual(hoursFor(section, group, "2026-12-03"), []);
+  assert.deepEqual(hoursFor(section, group, "2026-12-05"), [{ start: 540, end: 930 }]);
+  assert.deepEqual(hoursFor(section, group, "2026-12-06"), []);
+  assert.equal(hoursFor(section, group, "2026-12-09"), null);
+  assert.throws(() => parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00Z"), /Missing current public calendar/u);
 });
 
 test("geography uses physical municipalities and a radius matches one qualifying entrance across counties", () => {
