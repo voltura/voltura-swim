@@ -11565,6 +11565,75 @@ function parseKatrineholmSwim($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function gnestaSwimSessions(rows) {
+  const all = rows.flatMap(row => /^Öppet för alla:/iu.test(row) ? clockRanges(row) ?? [] : []);
+  const training = rows.flatMap(row => /^Motionssim:/iu.test(row) ? clockRanges(row) ?? [] : []);
+  return [all, combineSwimWindows([...all, ...training])];
+}
+
+function parseGnestaSwim($, venue, source) {
+  const rows = $("main h3, main p").toArray();
+  const days = new Map();
+  let weekday = -1;
+  for (const row of rows) {
+    if (row.name === "h3") {
+      weekday = weekdays.indexOf(normal($(row).text()).toLowerCase());
+      if (weekday >= 0) days.set(weekday, []);
+      continue;
+    }
+    if (weekday >= 0) days.get(weekday).push(...lines($, row));
+  }
+  if (days.size !== 7) throw new Error("Missing Gnesta swimming week");
+  const sessions = weekdays.map((_, day) => gnestaSwimSessions(days.get(day)));
+  if (sessions.some(([, lap]) => !lap.length)) throw new Error("Incomplete Gnesta swimming week");
+  const closed = normal($("main li").text()).toLowerCase();
+  const holidays = ["julafton", "juldagen", "annandag jul", "nyårsafton", "nyårsdagen", "långfredagen", "påskafton", "påskdagen",
+    "annandag påsk", "nationaldagen", "midsommarafton", "midsommardagen"].filter(name => closed.includes(name) || name === "långfredagen" && closed.includes("långfredag"))
+    .map(name => ({ name, kind: "closed" }));
+  return { hours: venue.groups.map((group, index) => makeGroup(group, sessions.map(day => day[index]), source)), holidays };
+}
+
+function gnestaHolidaySwim(html, today, hours) {
+  const $ = load(html);
+  const edition = normal($("main h1").text()).match(/jul och nyår (20\d{2})\s*\/\s*(20\d{2})/iu);
+  if (!edition) throw new Error("Missing Gnesta Christmas calendar year");
+  const [, decemberYear, januaryYear] = edition;
+  const exceptions = [];
+  let date;
+  let sessions = [];
+  const addSession = () => {
+    if (!date) return;
+    gnestaSwimSessions(sessions).forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
+  };
+  for (const row of $("main h3,main p")) {
+    if (row.name === "h3") {
+      addSession();
+      const month = normal($(row).text()).match(/^\d{1,2}\s+(december|januari)$/iu)?.[1];
+      date = month && dateOf($(row).text(), today, month.toLowerCase() === "januari" ? januaryYear : decemberYear);
+      sessions = [];
+    } else if (date) {
+      sessions.push(...lines($, row));
+    }
+  }
+  addSession();
+  return { exceptions, notices: [] };
+}
+
+function parseVingakerSwim($, venue, source, today) {
+  const headingNode = heading($, "^Öppettider$");
+  const rows = lines($, headingNode.nextUntil("h2,h3", "p,ul,table"));
+  const notice = rows.find(row => /vingåkersbadet är stängt|är vingåkersbadet stängt/iu.test(row));
+  if (notice && /renovering/iu.test(notice)) {
+    const publishedStart = notice.match(/(\d{1,2} \p{L}+ 20\d{2})/iu)?.[1];
+    return { closure: {
+      from: publishedStart && dateOf(publishedStart, today), ongoing: true,
+      text: "Stängt för renovering", url: source.url,
+    } };
+  }
+  const week = parseWeek(rows.map(row => row.replace(/\s+klockan/iu, "")));
+  return { hours: [makeGroup(venue.groups[0], week, source)] };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -11973,6 +12042,8 @@ const parsers = {
   larslundaSwim: parseLarslundaSwim,
   akersbadetSwim: parseAkersbadetSwim,
   katrineholmSwim: parseKatrineholmSwim,
+  gnestaSwim: parseGnestaSwim,
+  vingakerSwim: parseVingakerSwim,
   ronnebyTable: parseRonnebyTable,
   gustavsvikCalendar: parseGustavsvikCalendar,
   datedGustavsvikSummer: parseGustavsvikSummer,
@@ -12077,6 +12148,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "gnestaSwim") return gnestaHolidaySwim(html, today, hours);
   if (venue.format === "hudikSwim") return hudikChristmas(venue, html, today, hours);
   if (venue.format === "grumsWeek") return grumsHolidayHours(venue, html, today, hours);
   if (venue.format === "noraHours") return noraSchoolHolidays(html, today, hours);

@@ -304,6 +304,8 @@ const operatorLogos = new Map([
   ["Ljusdals kommun", { src: `${base}operators/ljusdals-kommun.svg`, kind: "local", width: 987, height: 165 }],
   ["Söderhamns kommun", { src: `${base}operators/soderhamns-kommun.svg`, kind: "local operator-logo-local-dark", width: 202, height: 65 }],
   ["Söderhamns Babysim", { src: `${base}operators/soderhamns-babysim.png`, kind: "local", width: 200, height: 216 }],
+  ["Gnesta kommun", { src: `${base}operators/gnesta-kommun.png`, kind: "local operator-logo-local-dark", width: 360, height: 121 }],
+  ["Vingåkers kommun", { src: `${base}operators/vingakers-kommun.svg`, kind: "local", width: 385.51, height: 143.82 }],
   ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
   ["Gustavsbergsbadet AB", { src: `${base}operators/gustavsbergsbadet.png`, kind: "local operator-logo-gustavsberg", width: 135, height: 71 }],
   ["Föreningen Kvarnparksbadets Vänner", { src: `${base}operators/kvarnparksbadet.png`, kind: "local operator-logo-kvarnparksbadet", width: 880, height: 125 }],

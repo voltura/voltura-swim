@@ -21890,5 +21890,60 @@
         ]
       }
     ]
+  },
+  {
+    "id": "freja-bad-gym",
+    "name": "Freja Bad & Gym",
+    "municipalityCode": "0461",
+    "operator": "Gnesta kommun",
+    "format": "gnestaSwim",
+    "url": "https://www.gnesta.se/kulturfritid/frejabadgym.4.461d20c314f87f52c96819.html",
+    "hoursUrl": "https://www.gnesta.se/kulturfritid/frejabadgym/oppettiderbad.4.201213f618b85f09ceb5f5bd.html",
+    "exceptionsUrl": "https://www.gnesta.se/kulturfritid/frejabadgym/oppettiderjulochnyar.4.25f14e3319a6c5fa2481e417.html",
+    "address": "Frejavägen 1D",
+    "location": [59.044195, 17.315736],
+    "amenities": ["sauna", "gym", "classes"],
+    "groups": [
+      { "label": "Öppet för alla", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 }
+    ],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25, "temperature": [27, 27] },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "temperature": [30, 30] },
+      { "name": "Barnbadet", "kind": "leisure", "temperature": [33, 33] }
+    ],
+    "photoSources": [{
+      "images": [
+        { "url": "/images/18.583bb79717b927e1031ad122/1630669332973/2%20(1).jpg", "caption": "Stora bassängen på Freja Bad & Gym" },
+        { "url": "/images/18.5eafe7b18babc4b8238d88/1699455006461/Startpallar%20vid%20simbass%C3%A4ngen%20p%C3%A5%20Frejabadet.jpg", "caption": "Startpallar vid bassängen" }
+      ]
+    }]
+  },
+  {
+    "id": "vingakersbadet",
+    "name": "Vingåkersbadet",
+    "municipalityCode": "0428",
+    "operator": "Vingåkers kommun",
+    "format": "vingakerSwim",
+    "url": "https://vingaker.se/kultur--fritid/vingakersbadet",
+    "address": "Storgatan 35",
+    "location": [59.047029, 15.872339],
+    "groups": [{ "label": "Simhallen", "kind": "swim" }],
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 4 },
+      { "name": "Leklandet", "kind": "leisure" }
+    ],
+    "visit": {
+      "links": [{
+        "url": "https://vingaker.se/kommun--politik/kommuninformation/projekt",
+        "label": "Följ renoveringen"
+      }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "/images/18.25f60abc193953f3ddc1617/1733490776744/Badhuset%C2%A0.webp",
+        "caption": "Vingåkersbadet före renoveringen"
+      }]
+    }]
   }
 ]

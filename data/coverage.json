@@ -2114,5 +2114,24 @@
       "https://www.ljusdal.se/upplevagora/farilasimochsporthall/oppettiderochpriser/oppettiderunderjullovet.4.4a6a521d158d2b49b87a5380.html",
       "https://www.ljusdal.se/upplevagora/idrottmotionochfriluftsliv/sportochidrottshallar.4.21da8e0f14e9137d21456a7.html"
     ]
+  },
+  {
+    "municipalityCode": "0461",
+    "status": "in review",
+    "sources": [
+      "https://www.gnesta.se/kulturfritid/frejabadgym.4.461d20c314f87f52c96819.html",
+      "https://www.gnesta.se/kulturfritid/frejabadgym/oppettiderbad.4.201213f618b85f09ceb5f5bd.html",
+      "https://www.gnesta.se/kulturfritid/frejabadgym/oppettiderjulochnyar.4.25f14e3319a6c5fa2481e417.html",
+      "https://www.gnesta.se/kulturfritid/gnestaguiden/naturaventyr/bada/klammingsbergsbadet.4.33ae3a7178ebf1708c2f623.html"
+    ]
+  },
+  {
+    "municipalityCode": "0428",
+    "status": "in review",
+    "sources": [
+      "https://vingaker.se/kultur--fritid/vingakersbadet",
+      "https://vingaker.se/kommun--politik/kommuninformation/projekt",
+      "https://vingaker.se/visit-vingaker/badplatser"
+    ]
   }
 ]
