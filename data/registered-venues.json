@@ -7402,8 +7402,18 @@
     ],
     "amenities": [
       "sauna",
-      "gym"
+      "gym",
+      "divingTower",
+      "cafe",
+      "accessible"
     ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {"title":"Café","url":"https://lund.se/hogevall/cafe-jackys"},
+        {"title":"Tillgänglighet","url":"https://lund.se/hogevall/sa-funkar-det-pa-hogevall/tillganglighet-for-alla"}
+      ]
+    },
     "photoSources": [
       {
         "url": "https://lund.se/hogevall",
@@ -8383,13 +8393,18 @@
     ],
     "amenities": [
       "sauna",
-      "classes"
+      "classes",
+      "divingTower",
+      "cafe",
+      "relaxArea"
     ],
     "visit": {
       "notes": [
         "Anläggningen är kontantfri. Åldersgränsen för relaxavdelningen är 18 år."
       ],
       "links": [
+        {"title":"Mat och dryck","url":"https://kiruna.se/midnattssolsbadet/startsida/mat--dryck.html"},
+        {"title":"Relaxavdelning","url":"https://kiruna.se/midnattssolsbadet/startsida/relax.html"},
         {
           "title": "Öppettider och priser",
           "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html"
@@ -24300,7 +24315,9 @@
       }
     ],
     "amenities": [
-      "gym"
+      "gym",
+      "cafe",
+      "accessible"
     ],
     "visit": {
       "notes": [

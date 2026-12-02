@@ -2,8 +2,10 @@ import { appendFile, readFile, rename, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
+import { visitorAmenityKeys } from "../src/model.ts";
 
-const source = value => typeof value?.url === "string" && typeof value.checkedAt === "string";
+const source = value => typeof value?.url === "string" && typeof value.checkedAt === "string"
+  && (value.referenceDate === undefined || /^\d{4}-\d{2}-\d{2}$/u.test(value.referenceDate));
 const text = value => typeof value === "string";
 const list = (value, check) => Array.isArray(value) && value.every(check);
 const bounds = value => Number.isFinite(value?.start) && Number.isFinite(value?.end)
@@ -29,7 +31,7 @@ function isSection(section) {
     && list(section.booking, link)
     && (!section.visit || (list(section.visit.notes ?? [], text) && list(section.visit.links ?? [], link)))
     && (!section.photos || list(section.photos, photo => text(photo?.url) && text(photo.caption)))
-    && ["sauna", "hotTub", "gym", "classes"].every(key => {
+    && ["sauna", "hotTub", "gym", "classes", ...visitorAmenityKeys.filter(key => Object.hasOwn(section.amenities ?? {}, key))].every(key => {
       const available = section.amenities?.[key]?.available;
       return typeof available === "boolean" || available === null;
     });

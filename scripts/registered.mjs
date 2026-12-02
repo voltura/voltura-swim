@@ -4,6 +4,8 @@ import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates } from "../src/availability.ts";
+import { visitorAmenityKeys } from "../src/model.ts";
+import { visitorAmenities } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
@@ -14449,12 +14451,23 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     address: previousSection?.address ?? venue.address, location: previousSection?.location ?? venue.location,
     contact: previousSection?.contact, photos: previousSection?.photos,
   };
+  const descriptions = parsedFactsPage ? lines(parsedFactsPage, parsedFactsPage("main").find("p, li, dd")) : [];
+  const supplementalAmenities = facts ? visitorAmenities(descriptions) : Object.fromEntries(
+    visitorAmenityKeys.filter(key => previousSection?.amenities[key]).map(key => [key, previousSection.amenities[key]]));
+  const reviewedAmenities = visitorAmenities([
+    ...(venue.visit?.notes ?? []), ...(venue.visit?.links ?? []).map(link => link.title),
+    ...(venue.pools ?? []).map(pool => pool.name),
+  ]);
   const section = {
     id: venue.id, name: venue.name, environment: venue.environment ?? "indoor", website: venue.url,
     district: venue.district, ...factsData, hours, exceptions: [...exceptions, ...irregular.exceptions], closure, holidays,
     notices: [...notices, ...irregular.notices], pools: venue.pools ?? [],
-    amenities: Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key =>
-      [key, { available: venue.amenities?.includes(key) || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
+    amenities: {
+      ...supplementalAmenities, ...reviewedAmenities,
+      ...Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key =>
+        [key, { available: venue.amenities?.includes(key) || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
+      ...Object.fromEntries(visitorAmenityKeys.filter(key => venue.amenities?.includes(key)).map(key => [key, { available: true }])),
+    },
     statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
     ...(venue.reservationOnly && { reservationOnly: true }),
     schedules: venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [],

@@ -3,7 +3,7 @@ import type { DirectoryResult } from "./directory";
 import { areaPath, base, escape as e, facilityPath, href } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
-import { amenityKeys, facilityAmenity, stockholmOperator, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
+import { amenityKeys, visitorAmenityKeys, facilityAmenity, stockholmOperator, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
 import { facilityOperatorLogo } from "./operator-branding";
 import { formatDistance, formatLengths, type DistanceUnits } from "./preferences";
 import type { PoolRating } from "./ratings";
@@ -12,7 +12,7 @@ import { accessWording, hoursLabelNeedsReview } from "./source-policy";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;
 export type ViewContext = { t: Translate; locale: Language; now: Date; online: boolean; units: DistanceUnits };
-export type DetailTab = "hours" | "pools" | "photos" | "classes";
+export type DetailTab = "hours" | "pools" | "photos" | "classes" | "map";
 export type Photo = NonNullable<Section["photos"]>[number];
 type RatingState = { summary?: PoolRating; vote: number | null; pending: boolean; unavailable: boolean };
 
@@ -174,6 +174,8 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
       ${operatorFilter}${rated}
+      ${visitorAmenityKeys.filter(key => facilityAmenity(facility, key).available === true).map(key =>
+        `<span class="feature">${icon(key, 14)}${e(t(key))}</span>`).join("")}
     </div>
   </article>`;
   const facilities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
@@ -330,7 +332,8 @@ function amenitiesDetails(facility: Facility, ctx: ViewContext) {
   const { t, locale } = ctx;
   const format = new Intl.NumberFormat(locale);
   return `<section class="panel"><h2>${e(t("amenity"))}</h2>
-    <dl class="hours-grid amenities">${amenityKeys.filter(key => key !== "babysim" || facility.babysim).map(key => {
+    <dl class="hours-grid amenities">${amenityKeys.filter(key =>
+      key === "babysim" || visitorAmenityKeys.some(item => item === key) ? facilityAmenity(facility, key).available !== null : true).map(key => {
       const amenity = facilityAmenity(facility, key);
       return `<div><dt>${icon(key, 18)} ${e(t(key))}</dt><dd>${key === "babysim" && facility.babysim ?
         `<a href="${href(facility.babysim.url)}" target="_blank" rel="noopener">${e(t("babysim"))} ${icon("external", 13)}</a>` :
@@ -429,11 +432,11 @@ function contactInformation(sections: Section[], t: Translate) {
     const phone = digits?.startsWith("0") && !digits.startsWith("00") ? "+46" + digits.slice(1) : digits;
     const email = contact.email;
     return `<div class="contact-section">${entries.length > 1 ? `<h3>${e(t(section.environment))}</h3>` : ""}
-      ${section.address ? `<p>${e(section.address)}</p>` : ""}
-      <ul class="links">
-        ${phone ? `<li>${e(t("phone"))} <a href="tel:${e(phone)}">${e(contact.phone)}</a></li>` : ""}
-        ${email ? `<li>${e(t("email"))} <a href="mailto:${e(email)}">${e(email)}</a></li>` : ""}
-        ${contact.facebook ? `<li><a href="${href(contact.facebook)}" target="_blank" rel="noopener">Facebook</a></li>` : ""}
+      <ul class="contact-list">
+        ${section.address ? `<li>${icon("map", 17)}<span>${e(section.address)}</span></li>` : ""}
+        ${phone ? `<li>${icon("phone", 17)}<span>${e(t("phone"))} <a href="tel:${e(phone)}">${e(contact.phone)}</a></span></li>` : ""}
+        ${email ? `<li>${icon("envelope", 17)}<span>${e(t("email"))} <a href="mailto:${e(email)}">${e(email)}</a></span></li>` : ""}
+        ${contact.facebook ? `<li>${icon("external", 17)}<a href="${href(contact.facebook)}" target="_blank" rel="noopener">Facebook</a></li>` : ""}
       </ul></div>`;
   }).join("")}</details>`;
 }
@@ -453,6 +456,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
   const booking = classLinks(facility);
   if (facility.babysim) booking.unshift({ title: t("babysim"), url: facility.babysim.url });
   if (booking.length || facility.classes || facilityAmenity(facility, "classes").available === true) tabs.splice(2, 0, "classes");
+  if (facility.sections.some(section => section.location)) tabs.push("map");
   const notices = facilityNotices(facility, ctx, noticeOpen);
   return `<div class="detail">
     <div class="detail-tools"><a href="${base}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
@@ -470,14 +474,15 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
       <span>${e(t(future.kind === "open" ? "plannedEntry" : future.kind === "unconfirmed" ? reservationOnly ? "bookingRequired" : "unconfirmed" : "closed"))}</span>
       <small>${e(t("planNote"))}</small></div>` : ""}
     ${rating ? poolRating(rating, ctx) : ""}
-    <nav class="tabs detail-tabs${tabs.length === 4 ? " four-tabs" : ""}" aria-label="${e(t("section"))}">${tabs.map(value =>
-      `<button data-tab="${value}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : ""}${e(t(value))}</button>`).join("")}</nav>
+    <nav class="tabs detail-tabs${tabs.length >= 4 ? " multi-row" : ""}" aria-label="${e(t("section"))}">${tabs.map(value =>
+      `<button data-tab="${value}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : value === "map" ? icon("map", 17) : ""}${e(t(value))}</button>`).join("")}</nav>
     ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx)).join("")}${notices.other}
       ${facility.operator === stockholmOperator && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
         ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText", { operator: stockholmOperator }))}</p>
         <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice", { operator: stockholmOperator }))}</a></aside>` : ""}`
       : tab === "pools" ? shown.map(section => poolDetails(section, ctx)).join("") + amenitiesDetails(facility, ctx) + gymDetails(facility, ctx)
-      : tab === "classes" ? classesDetails(facility, booking, ctx) : photosView(facility, ctx)}
+      : tab === "classes" ? classesDetails(facility, booking, ctx)
+      : tab === "map" ? '<div id="detail-map"></div>' : photosView(facility, ctx)}
     ${visitInformation(shown, ctx)}${contactInformation(shown, t)}${sources(facility, ctx)}
   </div>`;
 }

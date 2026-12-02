@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { visitorAmenities } from "./visitor-amenities.mjs";
 import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sourceAddress } from "./stockholm.mjs";
 
 const medley = "https://www.medley.se";
@@ -419,6 +420,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     : /1 familjebastu och separata dam- och herrbastur/iu.test(venueText) ? 3 : undefined;
   const has = (pattern, count) => ({ available: pattern.test(venueText) ? true : null, ...(count !== undefined ? { count } : {}) });
   const amenities = {
+    ...visitorAmenities(details.text),
     sauna: has(/\b(?:ång|familje|herr|dam)?bastu(?:n|r)?\b/iu, saunaCount),
     hotTub: has(/\bbubbelpool(?:ar|en)?\b|\bjacuzzi\b/iu),
     gym: hours.some(group => group.kind === "gym") ? { available: true } : { available: null },

@@ -31,7 +31,9 @@ export type Pool = {
   kind?: "lap" | "teaching" | "diving" | "leisure";
 };
 export type Amenity = { available: boolean | null; count?: number };
-export const amenityKeys = ["sauna", "hotTub", "gym", "classes", "babysim"] as const;
+export const visitorAmenityKeys = ["divingTower", "cafe", "accessible", "relaxArea"] as const;
+type VisitorAmenityKey = (typeof visitorAmenityKeys)[number];
+export const amenityKeys = ["sauna", "hotTub", "gym", "classes", "babysim", ...visitorAmenityKeys] as const;
 export type AmenityKey = (typeof amenityKeys)[number];
 export type Notice = {
   text: string;
@@ -72,7 +74,7 @@ export type Section = {
   notices: Notice[];
   pools: Pool[];
   poolCount?: number;
-  amenities: Record<Exclude<AmenityKey, "babysim">, Amenity>;
+  amenities: Record<Exclude<AmenityKey, "babysim" | VisitorAmenityKey>, Amenity> & Partial<Record<VisitorAmenityKey, Amenity>>;
   schedules: Schedule[];
   booking: { title: string; url: string }[];
   photos?: { url: string; preview?: string; source: string; caption: string; publisher?: string; cover?: boolean }[];
@@ -121,7 +123,8 @@ export function normalizeCatalogueTemperatures(catalogue: Catalog) {
 export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
   if (key === "babysim") return { available: facility.babysim ? true : null };
   if (key === "classes" && facility.classes?.sessions.length) return { available: true };
-  const reports = facility.sections.map(section => section.amenities[key]);
+  const reports = facility.sections.map(section => section.amenities[key] ??
+    { available: key === "divingTower" && section.pools.some(pool => /\bhopptorn(?:et|s\p{L}+)?\b/iu.test(pool.name)) ? true : null });
   const confirmed = reports.filter(item => item.available === true);
   if (!confirmed.length) {
     return { available: reports.length && reports.every(item => item.available === false) ? false : null };

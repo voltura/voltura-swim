@@ -298,6 +298,7 @@ function render() {
   root.innerHTML = shell(content);
   root.querySelectorAll<HTMLAnchorElement>('[data-nav="home"]').forEach(link => { link.href = base; });
   if (!selectedFacility && !browse) { syncFilters(); renderResults(); }
+  if (venue && detailTab === "map") renderDetailMap(venue);
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
   if (venue || !browse && sort === "popular") void loadRatings();
 }
@@ -375,6 +376,10 @@ function updateDetail() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const main = root.querySelector<HTMLElement>("#main");
   if (!venue || !main) return;
+  if (detailTab === "map" && map) {
+    renderDetailMap(venue);
+    if (main.querySelector(".map-surface.is-fullscreen[open]")) return;
+  }
   const markup = detailMarkup(venue);
   if (markup === lastDetailMarkup) return;
   lastDetailMarkup = markup;
@@ -383,7 +388,14 @@ function updateDetail() {
   const controls = [...main.querySelectorAll<HTMLElement>("a, button, summary, select")];
   const focus = controls.indexOf(document.activeElement as HTMLElement);
   const before = scrollY;
+  const viewport = detailTab === "map" ? map?.viewport() : undefined;
+  if (detailTab === "map") {
+    ++mapSequence;
+    map?.destroy();
+    map = undefined;
+  }
   main.innerHTML = markup;
+  if (detailTab === "map") renderDetailMap(venue, viewport);
   main.querySelectorAll("details").forEach((item, index) => {
     if (index < oldDetails.length) item.open = oldDetails[index];
   });
@@ -583,6 +595,36 @@ function renderResults() {
     updateMap(map, results);
     return;
   }
+  mountMap(target, results, active => {
+    const saved = returnMap;
+    returnMap = undefined;
+    if (saved?.filterKey === filterKey) {
+      const focused = document.activeElement;
+      const restoreMarkerFocus = focused === document.body || focused === root.querySelector('[data-view="map"]');
+      active.restoreViewport(saved.viewport, restoreMarkerFocus ? saved.section : undefined);
+    }
+  });
+}
+
+function renderDetailMap(venue: Facility, viewport?: ReturnType<SwimMap["viewport"]>) {
+  const target = root.querySelector<HTMLElement>("#detail-map");
+  if (!target) return;
+  if (!navigator.onLine) {
+    target.textContent = t("mapUnavailable");
+    return;
+  }
+  const area = selectedArea();
+  const section = venue.sections.find(item => item.id === area && item.location) ?? venue.sections.find(item => item.location);
+  if (!section) return;
+  const [result] = findFacilities([venue], initialFilters(), "name", undefined, new Date(), true);
+  const results = [{ ...result, sections: [section] }];
+  if (map) updateMap(map, results);
+  else if (!target.querySelector("#map")) mountMap(target, results, active => {
+    if (viewport) active.restoreViewport(viewport);
+  });
+}
+
+function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities>, afterMount: (active: SwimMap) => void) {
   target.innerHTML = `<p class="map-error muted" hidden>${tHtml("mapUnavailable")}</p>
     <div class="map-frame"><dialog id="map-surface" class="map-surface" aria-label="${tHtml("mapLabel")}" open>
       <div id="map" class="leaflet-shell" aria-label="${tHtml("mapLabel")}"></div></dialog></div>`;
@@ -595,13 +637,7 @@ function renderResults() {
     map = createMap(container, surface, onError, { open: t("fullscreenMap"), close: t("exitFullscreenMap") });
     updateMap(map, results);
     map.resize();
-    const saved = returnMap;
-    returnMap = undefined;
-    if (saved?.filterKey === filterKey) {
-      const focused = document.activeElement;
-      const restoreMarkerFocus = focused === document.body || focused === root.querySelector('[data-view="map"]');
-      map.restoreViewport(saved.viewport, restoreMarkerFocus ? saved.section : undefined);
-    }
+    afterMount(map);
   }).catch(() => { if (sequence === mapSequence && container.isConnected) onError(true); });
 }
 
@@ -632,9 +668,10 @@ function fitFeatures(row: HTMLElement) {
 
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) {
   const current = ctx();
-  active.update(results, locationFix?.point, t("yourLocation"), (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
+  const plan = results[0]?.planned;
+  active.update(results, locationFix?.point, t("yourLocation"), (id, area) => areaPath(id, area, plan), t("directions"), (result, section) => {
     const status = result.sectionStatuses.get(section.id) ?? result.status;
-    return { kind: status.kind, label: statusText(status, current, { planned: Boolean(filters.plan), upcoming: result.facility.upcoming,
+    return { kind: status.kind, label: statusText(status, current, { planned: Boolean(plan), upcoming: result.facility.upcoming,
       reservationOnly: section.reservationOnly }),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
   });
@@ -869,6 +906,12 @@ function togglePlanner() {
   renderResults();
 }
 
+function renderLocationResults() {
+  const venue = detailTab === "map" && catalogue?.facilities.find(facility => facility.id === selectedFacility);
+  if (venue) renderDetailMap(venue);
+  else renderResults();
+}
+
 function finishLocationFailure() {
   locationPending = false;
   if (!locationFix && (sort === "nearest" || filters.radius)) {
@@ -879,7 +922,7 @@ function finishLocationFailure() {
     if (select) select.value = sort;
     syncFilters();
   }
-  renderResults();
+  renderLocationResults();
 }
 
 function useLocation() {
@@ -903,12 +946,12 @@ function useLocation() {
     locationFix = fix;
     if (filters.radius) { filters.county = ""; filters.municipality = ""; syncFilters(); }
     locationPending = false;
-    renderResults();
+    renderLocationResults();
     if (document.visibilityState === "visible") {
       stopLocationRefinement = refineLocation(geo, fix, improved => {
         if (!allowed()) return;
         locationFix = improved;
-        renderResults();
+        renderLocationResults();
       });
     }
   };
@@ -1038,7 +1081,7 @@ document.addEventListener("click", event => {
   }
   const venue = catalogue?.facilities.find(item => item.id === (destination || selectedFacility));
   if (destination && venue) showDirections(venue, clicked.dataset.area);
-  if (tab === "hours" || tab === "pools" || tab === "photos" || tab === "classes") {
+  if (tab === "hours" || tab === "pools" || tab === "photos" || tab === "classes" || tab === "map") {
     detailTab = tab;
     render();
     root.querySelector<HTMLElement>(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
@@ -1339,8 +1382,12 @@ void observeLocationPermission();
 void loadCatalogue(false);
 window.setInterval(() => {
   if (document.visibilityState !== "visible") return;
-  if (selectedFacility) updateDetail();
-  else if (root.querySelector("#results") && !refreshGrantedLocation()) renderResults();
+  if (selectedFacility) {
+    if (detailTab === "map" && map) {
+      refreshGrantedLocation();
+      renderLocationResults();
+    } else updateDetail();
+  } else if (root.querySelector("#results") && !refreshGrantedLocation()) renderResults();
   if (selectedFacility || sort === "popular") void loadRatings();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
