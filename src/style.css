@@ -330,6 +330,16 @@ button.map-fullscreen-toggle:hover { background:var(--tint); }
 .alternative { background:var(--tint); border:1px solid var(--edge); padding:11px; border-radius:8px; margin:12px 0; }
 .alternative a { margin-inline-start:6px; font-weight:750; }
 .detail-tabs { margin:14px 0; }
+.pool-rating { margin-block:18px 14px; padding:12px 14px; border:1px solid var(--edge); border-radius:12px; }
+.pool-rating h2 { margin:0 0 2px; font-size:1rem; }
+.rating-controls { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; }
+.rating-stars { display:flex; }
+.rating-star { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:8px; background:transparent; color:var(--accent-strong); }
+.rating-star:hover, .rating-star.filled { background:var(--tint); }
+.rating-star.filled svg, .card-rating svg { fill:currentColor; }
+[data-rating][aria-disabled="true"] { cursor:default; opacity:.65; }
+.rating-summary { color:var(--muted); font-size:.875rem; }
+.rating-remove:not([hidden]) { min-height:44px; }
 .panel { margin:12px 0; background:var(--surface); padding:15px; border:1px solid var(--edge); border-radius:12px; }
 @media (forced-colors: none) {
   body::before {

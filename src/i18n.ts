@@ -10,7 +10,11 @@ export const english = {
   favorites: "Favorites", favoritePool: "Favorite {name}", favoriteAdd: "Add to favorites",
   favoriteRemove: "Remove from favorites", favoriteAdded: "Added to favorites", favoriteRemoved: "Removed from favorites",
   reorderFavorite: "Move {name}", favoriteReorderHint: "Drag or use the up and down arrow keys.", favoriteMoved: "Favorite moved.",
-  sort: "Sort by", name: "Name (A–Z)", nearest: "Nearest",
+  sort: "Sort by", name: "Name (A–Z)", nearest: "Nearest", popular: "Popularity",
+  ratePool: "Rate this place", rateStars: "Rate {stars} out of 5", ratingSummary: "{average}/5 · Votes: {count}",
+  ratingNone: "No ratings yet", ratingRemove: "Remove my rating", ratingSaved: "Rating saved",
+  ratingRemoved: "Rating removed", ratingFailed: "Could not save your rating. Try again.",
+  ratingsUnavailable: "Ratings are temporarily unavailable.",
   availability: "Open first", straightDistance: "Distances are measured in a straight line.",
   openUntil: "Open until {time}", opensAt: "Opens {day} at {time}", opensToday: "Opens at {time}",
   openWindow: "Open · {hours}",
@@ -113,8 +117,17 @@ export function resolveLanguage(preference: string, browser: readonly string[]):
   return "en";
 }
 
+const swedishRatings: Partial<Record<Message, string>> = {
+  popular: "Popularitet", ratePool: "Betygsätt badet", rateStars: "Ge {stars} av 5 stjärnor",
+  ratingSummary: "{average}/5 · Röster: {count}", ratingNone: "Inga betyg ännu", ratingRemove: "Ta bort mitt betyg",
+  ratingSaved: "Betyget sparades", ratingRemoved: "Betyget togs bort",
+  ratingFailed: "Det gick inte att spara ditt betyg. Försök igen.",
+  ratingsUnavailable: "Betygen är tillfälligt otillgängliga.",
+};
+
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}) {
-  const text = locale === "en" ? english[message] : reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ?? geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
+  const text = locale === "en" ? english[message] : (locale === "sv" ? swedishRatings[message] : undefined) ??
+    reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ?? geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
   return text.replace(/\{(\w+)\}/gu, (token, key: string) => {
     const value = values[key];
     return typeof value === "number" ? new Intl.NumberFormat(locale).format(value) : value ?? token;

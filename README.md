@@ -10,6 +10,7 @@ Find swimming pools and public entry hours in Sweden. Voltura Swim is a free, in
 - **Plan ahead.** Choose a date and arrival time in **Plan a swim**. Filter by operator, indoor or outdoor pools, length, water temperature, or amenities such as a sauna.
 - **Find pools in an area.** Choose a county and municipality under **Filters**, or select **Near me** for a straight-line radius. Choose **Nearest** to sort by distance. Directions open in Apple Maps or Google Maps.
 - **Check before you leave.** Facility pages show hours, disruptions, photos, and official links. See today’s published group classes without signing in, book on the operator’s site, and check published lane schedules at Eriksdalsbadet.
+- **Rate a swim.** Give a facility one to five stars from its page. **Popularity** sorts by average rating, with more votes first when averages tie.
 
 Install Voltura Swim to browse the last saved catalogue offline. Settings include 16 languages, 13 themes, light and dark modes, and metric or imperial units.
 
@@ -40,6 +41,8 @@ The catalogue imports official hours, notices and schedules. Each facility page 
 The **Refresh and deploy** workflow is scheduled twice an hour and runs on pushes to `main`. It builds the static site for GitHub Pages and leaves the previous deployment live if a build fails. You can also run it manually. [Workflow configuration](.github/workflows/pages.yml)
 
 The [missing-pool endpoint](hosting/swim-report.php) runs at `https://voltura.se/swim-report.php` on one.com. The app posts directly from `https://swim.voltura.se`, and the PHP endpoint sends reports to `swim@voltura.se` using the host’s mail function. The endpoint is deployed separately from the GitHub Pages build.
+
+The [ratings endpoint](hosting/swim-ratings.php) also runs on one.com, using PHP with PDO SQLite and a database in `httpd.private`. A browser can update or remove its own rating for each facility.
 
 <details>
 <summary>Source translations and offline data</summary>

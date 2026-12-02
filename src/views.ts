@@ -7,6 +7,7 @@ import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
 import { amenityKeys, facilityAmenity, stockholmOperator, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
 import { formatDistance, formatLengths, type DistanceUnits } from "./preferences";
+import type { PoolRating } from "./ratings";
 import { localizedSource, sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
 
@@ -14,6 +15,32 @@ export type Translate = (key: Message, values?: Record<string, string | number>)
 export type ViewContext = { t: Translate; locale: Language; now: Date; online: boolean; units: DistanceUnits };
 export type DetailTab = "hours" | "pools" | "photos" | "classes";
 export type Photo = NonNullable<Section["photos"]>[number];
+type RatingState = { summary?: PoolRating; vote: number | null; pending: boolean; unavailable: boolean };
+
+function ratingLabel(rating: PoolRating, { t, locale }: ViewContext) {
+  const average = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(rating.average);
+  return t("ratingSummary", { average, count: new Intl.NumberFormat(locale).format(rating.count) });
+}
+
+function poolRating(state: RatingState, ctx: ViewContext) {
+  const { t, online } = ctx;
+  const disabled = !online || state.pending ? ' aria-disabled="true"' : "";
+  const stars = Array.from({ length: 5 }, (_, i) => {
+    const value = i + 1;
+    return `<button type="button" class="rating-star${value <= (state.vote ?? 0) ? " filled" : ""}" data-rating="${value}"
+      aria-pressed="${value === state.vote}" aria-label="${e(t("rateStars", { stars: value }))}"${disabled}>${icon("star", 23)}</button>`;
+  }).join("");
+  return `<section class="pool-rating" aria-labelledby="pool-rating-title">
+    <h2 id="pool-rating-title">${e(t("ratePool"))}</h2>
+    <div class="rating-controls">
+      <div class="rating-stars" role="group" aria-labelledby="pool-rating-title">${stars}</div>
+      <span class="rating-summary" role="status">${e(state.summary?.count ? ratingLabel(state.summary, ctx) :
+        state.summary ? t("ratingNone") : state.unavailable || !online ? t("ratingsUnavailable") : "")}</span>
+      <button class="text-button rating-remove" type="button" data-rating="remove"${disabled}${state.vote === null ? " hidden" : ""}>
+        ${e(t("ratingRemove"))}</button>
+    </div>
+  </section>`;
+}
 
 const operatorLogos = new Map([
   [stockholmOperator, { src: stockholmLogo, kind: "stockholm", width: 141, height: 48 }],
@@ -165,8 +192,8 @@ export function facilityThumbnails(facilities: Facility[]) {
 }
 
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
-  { compact, expanded, favorite, reorderable, index, previewsToSkip }: { compact: boolean; expanded: boolean; favorite: boolean;
-    reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string> }) {
+  { compact, expanded, favorite, reorderable, index, previewsToSkip, rating }: { compact: boolean; expanded: boolean; favorite: boolean;
+    reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string>; rating?: PoolRating }) {
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo } = result;
   const { t, locale, now, units } = ctx;
   const today = localClock(now).date;
@@ -192,6 +219,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const operatorFilter = facility.operator ? `<button type="button" class="operator-filter" data-filter-operator="${e(facility.operator)}"
     aria-label="${operatorFilterLabel}" title="${operatorFilterLabel}">${facilityOperatorLogo(facility, true)}</button>` : "";
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming, summarizeWindow: !compact });
+  const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
     <div class="compact-title identity">${title}${grab}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
@@ -201,7 +229,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="compact-facts">${cardStatus.badge}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
-      ${operatorFilter}
+      ${operatorFilter}${rated}
     </div>
   </article>`;
   const facilities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
@@ -221,7 +249,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-info"><div class="identity">
       <div class="card-title">${title}${grab}${favoriteButton}</div>
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
-      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${operatorFilter}</p>
+      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${operatorFilter}${rated}</p>
     </div>
     <div class="tags card-features"${expanded ? " data-expanded" : ""}>
       ${lengths.map(length => `<span class="feature length" data-pill>${icon("length", 17)}${e(formatLengths([length], locale, units))}</span>`).join("")}
@@ -458,7 +486,7 @@ function contactInformation(sections: Section[], t: Translate) {
 }
 
 export function facilityDetail(facility: Facility, catalog: Facility[], tab: DetailTab, ctx: ViewContext, areaId?: string,
-  noticeOpen = false, planned?: { date: string; minute: number }) {
+  noticeOpen = false, planned?: { date: string; minute: number }, rating?: RatingState) {
   const { t, now, online } = ctx;
   const area = facility.sections.find(section => section.id === areaId);
   const main = area ?? facility.sections[0];
@@ -487,6 +515,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
     ${future && planned ? `<div class="section-today planned-summary"><strong>${e(t("plan"))} · ${e(formattedDate(planned.date, ctx.locale))} · ${time(planned.minute)}</strong>
       <span>${e(t(future.kind === "open" ? "plannedEntry" : future.kind === "unconfirmed" ? "unconfirmed" : "closed"))}</span>
       <small>${e(t("planNote"))}</small></div>` : ""}
+    ${rating ? poolRating(rating, ctx) : ""}
     <nav class="tabs detail-tabs${tabs.length === 4 ? " four-tabs" : ""}" aria-label="${e(t("section"))}">${tabs.map(value =>
       `<button data-tab="${value}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : ""}${e(t(value))}</button>`).join("")}</nav>
     ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx)).join("")}${notices.other}

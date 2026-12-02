@@ -13,6 +13,7 @@ import { amenityKeys, type AmenityKey, type Catalog, type Facility } from "./mod
 import type { SwimMap } from "./map";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
+import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { localizedSource, refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { watchForAppUpdates } from "./updates";
 import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, operatorLogo, statusText, type DetailTab, type Photo } from "./views";
@@ -35,6 +36,9 @@ let favorites = restoreFavorites();
 let cancelFavoriteReorder: (() => void) | undefined;
 let locale = resolveLanguage(settings.language, navigator.languages);
 let catalogue: Catalog | undefined;
+let ratings: PoolRatings = new Map();
+let ratingsChecked = 0, ratingsLoading = false, ratingsFailed = false;
+let savingRating = false, ratingRevision = 0;
 let thumbnails = new Map<string, Photo>();
 let loading = true, locationPending = false, locationError = false, fetchFailed = false;
 let locationFix: LocationFix | undefined;
@@ -258,8 +262,9 @@ function catalogueView() {
     <div class="result-bar"><div class="result-summary"><p id="result-count" role="status"></p>
       <button class="button nearest-sort" data-action="nearest-sort" aria-pressed="${sort === "nearest"}">${icon("nearby", 17)}${tHtml("nearest")}</button>
     </div><label>${tHtml("sort")} <select id="sort">
-    ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")]], sort)}</select></label></div>
+    ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")], ["popular", t("popular")]], sort)}</select></label></div>
     <p id="location-state" class="muted" role="status" hidden></p>
+    <p id="ratings-state" class="muted" role="status" hidden></p>
     <div id="results"></div>
   </div>`;
 }
@@ -292,6 +297,7 @@ function render() {
   root.querySelectorAll<HTMLAnchorElement>('[data-nav="home"]').forEach(link => { link.href = base; });
   if (!selectedFacility && !browse) { syncFilters(); renderResults(); }
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
+  if (venue || !browse && sort === "popular") void loadRatings();
 }
 
 function selectedArea() {
@@ -299,7 +305,52 @@ function selectedArea() {
 }
 
 function detailMarkup(venue: Facility) {
-  return facilityDetail(venue, catalogue!.facilities, detailTab, ctx(), selectedArea(), location.hash === "#notices", plannedVisit());
+  const summary = ratings.get(venue.id) ?? (ratingsChecked ? { count: 0, average: 0 } : undefined);
+  return facilityDetail(venue, catalogue!.facilities, detailTab, ctx(), selectedArea(), location.hash === "#notices", plannedVisit(), {
+    summary, vote: myPoolRating(venue.id), pending: savingRating, unavailable: ratingsFailed,
+  });
+}
+
+async function loadRatings() {
+  if (!navigator.onLine || ratingsLoading || savingRating || Date.now() - ratingsChecked < 60_000) return;
+  ratingsLoading = true;
+  const revision = ratingRevision;
+  try {
+    const updated = await fetchPoolRatings();
+    if (revision !== ratingRevision) return;
+    ratings = updated;
+    ratingsChecked = Date.now();
+    ratingsFailed = false;
+  } catch {
+    if (revision !== ratingRevision) return;
+    ratingsFailed = true;
+  } finally {
+    ratingsLoading = false;
+  }
+  if (selectedFacility) updateDetail();
+  else if (sort === "popular" && view === "list") renderResults();
+  else renderRatingsState();
+}
+
+async function updateRating(id: string, stars: number | null) {
+  if (!navigator.onLine || savingRating) return;
+  savingRating = true;
+  ++ratingRevision;
+  updateDetail();
+  let feedback: Message;
+  try {
+    const saved = await savePoolRating(id, stars);
+    ratings = new Map(ratings).set(id, saved);
+    feedback = stars === null ? "ratingRemoved" : "ratingSaved";
+  } catch {
+    feedback = "ratingFailed";
+  } finally {
+    savingRating = false;
+  }
+  updateDetail();
+  if (selectedFacility === id) toast(feedback);
+  else if (!selectedFacility && sort === "popular" && view === "list") renderResults();
+  if (selectedFacility || sort === "popular") void loadRatings();
 }
 
 function updateDetail() {
@@ -383,7 +434,8 @@ function resultCards(results: ReturnType<typeof findFacilities>, start: number, 
   const context = ctx();
   return results.slice(start, end).map((result, index) =>
     facilityCard(result, context, thumbnails, filters.amenities, { compact: settings.compact,
-      expanded: expandedFeatures.has(result.facility.id), favorite: favorites.has(result.facility.id), reorderable, index: start + index, previewsToSkip })).join("");
+      expanded: expandedFeatures.has(result.facility.id), favorite: favorites.has(result.facility.id), reorderable, index: start + index,
+      previewsToSkip, rating: sort === "popular" ? ratings.get(result.facility.id) : undefined })).join("");
 }
 
 function initializeCards(parent: ParentNode) {
@@ -394,6 +446,13 @@ function initializeCards(parent: ParentNode) {
   for (const thumb of parent.querySelectorAll<HTMLImageElement>('.lane-art img[loading="lazy"]')) {
     if (!thumb.complete) thumbnailPreload?.observe(thumb);
   }
+}
+
+function renderRatingsState() {
+  const notice = root.querySelector<HTMLElement>("#ratings-state");
+  if (!notice) return;
+  notice.hidden = sort !== "popular" || Boolean(ratingsChecked) || navigator.onLine && !ratingsFailed;
+  notice.textContent = notice.hidden ? "" : t("ratingsUnavailable");
 }
 
 function renderResults() {
@@ -418,7 +477,7 @@ function renderResults() {
   }
   const facilities = catalogue?.facilities ?? [];
   const point = locationFix?.point;
-  const results = findFacilities(facilities, filters, sort, point, now, online);
+  const results = findFacilities(facilities, filters, sort, point, now, online, ratings);
   const favoriteResults = view === "list" && favorites.size
     ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), "name", point, now, online)
     : [];
@@ -441,6 +500,7 @@ function renderResults() {
     locationState.textContent = t(locationPending ? "locating" : "locationFailed");
     locationState.hidden = false;
   } else locationState.hidden = true;
+  renderRatingsState();
   count.textContent = !catalogue ? "" : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
   renderChips();
   if (!catalogue) {
@@ -850,6 +910,7 @@ function selectSort(next: Sort) {
   if (select) select.value = sort;
   if (sort === "nearest" && locationNeedsRefresh()) useLocation();
   renderResults();
+  if (sort === "popular") void loadRatings();
 }
 
 function toggleListDensity() {
@@ -891,6 +952,11 @@ window.addEventListener("storage", event => {
 document.addEventListener("click", event => {
   const clicked = (event.target as Element).closest<HTMLElement>("button, a[data-nav]");
   if (!clicked) return;
+  const { rating } = clicked.dataset;
+  if (rating && selectedFacility) {
+    void updateRating(selectedFacility, rating === "remove" ? null : Number(rating));
+    return;
+  }
   const { nav, action, view: nextView, remove, directions: destination, tab, photo, filterOperator } = clicked.dataset;
   if (filterOperator) {
     filters.operator = filterOperator;
@@ -1207,6 +1273,7 @@ window.setInterval(() => {
   if (document.visibilityState !== "visible") return;
   if (selectedFacility) updateDetail();
   else renderResults();
+  if (selectedFacility || sort === "popular") void loadRatings();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
 window.addEventListener("pagehide", () => stopLocationRefinement?.());

@@ -1,6 +1,7 @@
 import { availability, fresh, localClock } from "./availability";
 import { countyName, municipalityCode } from "./geography";
 import { facilityAmenity, type AmenityKey, type Facility, type Hours, type Section } from "./model";
+import type { PoolRatings } from "./ratings";
 
 export type Point = [number, number];
 export type Filters = {
@@ -10,7 +11,7 @@ export type Filters = {
   exclude?: string;
 };
 export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", length: 0, temperature: 0, amenities: new Set(), operator: "", county: "", municipality: "", radius: 0 });
-export type Sort = "availability" | "name" | "nearest";
+export type Sort = "availability" | "name" | "nearest" | "popular";
 
 const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const radians = (value: number) => value * Math.PI / 180;
@@ -21,7 +22,8 @@ export function distance(a: Point, b: Point) {
   return 12_742 * Math.asin(Math.min(1, Math.sqrt(half)));
 }
 
-export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean) {
+export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
+  ratings?: PoolRatings) {
   const terms = fold(filters.query).split(/\s+/u).filter(Boolean);
   const result = facilities.flatMap(facility => {
     if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
@@ -81,6 +83,11 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   const rank = { open: 0, opens: 1, closed: 2, unconfirmed: 3 };
   return result.sort((a, b) => {
     if (sort === "nearest") return (a.km - b.km) || compareName(a.facility, b.facility);
+    if (sort === "popular") {
+      const first = ratings?.get(a.facility.id);
+      const second = ratings?.get(b.facility.id);
+      return (second?.average ?? 0) - (first?.average ?? 0) || (second?.count ?? 0) - (first?.count ?? 0) || compareName(a.facility, b.facility);
+    }
     if (sort === "availability") {
       const byStatus = rank[a.status.kind] - rank[b.status.kind];
       if (byStatus) return byStatus;
