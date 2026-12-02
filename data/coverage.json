@@ -1121,5 +1121,16 @@
       "https://www.dafto.se/gora/poolomrade",
       "https://stromstadspa.se/paket/dagspa"
     ]
+  },
+  {
+    "municipalityCode": "0642",
+    "status": "in review",
+    "sources": [
+      "https://www.mullsjo.se/uppleva-och-gora/simhallen",
+      "https://www.mullsjo.se/uppleva-och-gora/simhallen/oppettider-och-priser",
+      "https://www.mullsjo.se/arkiv/nyhetsarkiv/nyheter/2026-10-08-klart-da-oppnar-simhallen",
+      "https://www.mullsjo.se/visit-mullsjo/se--gora/friluftsliv/bada",
+      "https://hotellmullsjo.se/boende/"
+    ]
   }
 ]

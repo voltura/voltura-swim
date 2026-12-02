@@ -2891,6 +2891,86 @@ function parseTollstorpsHours($, _venue, source, today) {
   return { hours: [swim, entry], exceptions, notices };
 }
 
+function parseMullsjoHours($, _venue, source, today) {
+  const body = lines($, $("body p")).join(" ");
+  const admissionLead = Number(body.match(/Kassan stänger (\d+) timm(?:e|ar) innan/iu)?.[1]) * 60;
+  const swimLead = admissionLead - Number(body.match(/Bassängerna stänger (\d+) minuter efter kassans stängning/iu)?.[1]);
+  if (!(admissionLead > 0 && swimLead >= 0)) throw new Error("Missing Mullsjö closing rules");
+
+  const after = title => lines($, heading($, title).next("p"));
+  const trim = (intervals, lead) => intervals.map(({ start, end }) => ({ start, end: end - lead }))
+    .filter(window => window.start < window.end);
+  const swimWeek = emptyWeek(), entryWeek = emptyWeek();
+  for (const [index, day] of weekdays.entries()) {
+    const rows = after("^" + day + "$");
+    if (!rows.length) throw new Error("Missing Mullsjö weekday: " + day);
+    const regular = [], adultSwim = [];
+    for (const row of rows) {
+      const windows = clockRanges(row);
+      if (!windows) throw new Error("Unrecognized Mullsjö opening hours: " + row);
+      if (/\bvuxensim\b/iu.test(row)) {
+        const age = row.match(/från (\d+) år/iu)?.[1];
+        adultSwim.push(...windows.map(window => ({ ...window, note: age ? `Vuxensim från ${age} år` : "Vuxensim" })));
+      } else {
+        const note = /\bpensionärsbad\b/iu.test(row) ? "Pensionärsbad" : undefined;
+        regular.push(...windows.map(window => ({ ...window, note })));
+      }
+    }
+    entryWeek[index] = trim(regular, admissionLead);
+    swimWeek[index] = regular.flatMap(({ start, end, note }) => {
+      const poolEnd = end - swimLead;
+      if (note) return [{ start, end: poolEnd, restricted: true, note }].filter(window => window.start < window.end);
+      return adultSwim.reduce((windows, adult) => windows.flatMap(window => {
+        if (window.restricted || adult.end <= window.start || adult.start >= window.end) return [window];
+        return [
+          { start: window.start, end: adult.start },
+          { start: Math.max(window.start, adult.start), end: Math.min(window.end, adult.end), restricted: true, note: adult.note },
+          { start: adult.end, end: window.end },
+        ].filter(part => part.start < part.end);
+      }), trim([{ start, end }], swimLead));
+    });
+  }
+  const swim = makeGroup({ label: "Simhall", kind: "swim" }, swimWeek, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source);
+  const closedAliases = {
+    "trettondag jul": "trettondagen", långfredag: "långfredagen",
+    "1 maj": "första maj", "kristi himmelfärdsdag": "kristi himmelsfärd",
+  };
+  const year = Number(today.slice(0, 4));
+  const calendar = holidayDates(year);
+  const holidays = after("^Övriga helgdagar stängt$").join(" ").replace(/\.$/u, "").toLowerCase().split(/,\s*|\s+och\s+/u)
+    .map(name => closedAliases[name] ?? name)
+    .map(name => {
+      if (!Object.hasOwn(calendar, name)) throw new Error("Unrecognized Mullsjö holiday: " + name);
+      return { name, kind: "closed" };
+    });
+  const exceptions = [];
+  const summer = after("^Sommarstängt$").join(" ").match(/vecka\s+(\d{1,2})\s*[-–]\s*(\d{1,2})/iu);
+  if (!summer) throw new Error("Missing Mullsjö summer closure");
+  for (const candidate of [year, year + 1]) {
+    const dates = holidayDates(candidate);
+    for (const [label, date] of [["annandag påsk", dates["annandag påsk"]], ["23 december", dates["dag före julafton"]]]) {
+      const [row, condition] = after("^" + label + "$");
+      const windows = clockRanges(row ?? "");
+      const gate = row?.match(/kassan stänger\s+(\d{1,2})[.:](\d{2})/iu);
+      if (!windows || (windows.length && !gate)) throw new Error("Unrecognized Mullsjö holiday hours: " + row);
+      const weekday = weekdays[(new Date(date).getUTCDay() + 6) % 7];
+      const closed = condition?.toLowerCase().includes("på en " + weekday) && /stängd/iu.test(condition);
+      const holidayHours = closed ? [] : windows;
+      const lastAdmission = gate ? minutes(gate[1], gate[2]) : 0;
+      const cap = latest => holidayHours.map(({ start, end }) => ({ start, end: Math.min(end, latest) }))
+        .filter(window => window.start < window.end);
+      addOverride(exceptions, entry, date, cap(lastAdmission));
+      addOverride(exceptions, swim, date, cap(lastAdmission + admissionLead - swimLead));
+    }
+    for (const group of [swim, entry]) {
+      exceptions.push({ from: isoWeekStart(candidate, Number(summer[1])), to: addDays(isoWeekStart(candidate, Number(summer[2])), 6),
+        label: group.label, kind: group.kind, intervals: [] });
+    }
+  }
+  return { hours: [swim, entry], holidays, exceptions };
+}
+
 function parseTrelleborgBadhus($, _venue, source, today) {
   const region = heading($, "^Ordinarie öppettider").closest(".c-card");
   if (!region.length) throw new Error("Missing Trelleborg badhus timetable");
@@ -6691,6 +6771,7 @@ const parsers = {
   nassjoHours: parseNassjoHours,
   balstaHours: parseBalstaHours,
   tollstorpsHours: parseTollstorpsHours,
+  mullsjoHours: parseMullsjoHours,
   jonkopingHours: parseJönköpingHours,
   datedOrnskoldsvik: parseOrnskoldsvik,
   datedParadiset: parseParadiset,

@@ -1506,6 +1506,42 @@
     ]
   },
   {
+    "id": "mullsjo-simhall",
+    "municipalityCode": "0642",
+    "name": "Mullsjö simhall",
+    "operator": "Mullsjö kommun",
+    "format": "mullsjoHours",
+    "url": "https://www.mullsjo.se/uppleva-och-gora/simhallen/oppettider-och-priser",
+    "directory": "https://www.mullsjo.se/uppleva-och-gora/simhallen",
+    "address": "Brunnsvägen 1",
+    "district": "Mullsjö",
+    "location": [57.91995, 13.883792],
+    "contact": { "phone": "0392-140 36" },
+    "amenities": ["sauna"],
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 25 },
+      { "name": "Lilla bassängen", "kind": "teaching" }
+    ],
+    "visit": {
+      "links": [
+        { "title": "Simskola", "url": "https://www.mullsjo.se/uppleva-och-gora/simhallen/simskola" }
+      ]
+    },
+    "photoSources": [
+      {
+        "selector": "img[src*='simhallen5.jpg']",
+        "publisher": "Mullsjö kommun"
+      },
+      {
+        "url": "https://www.mullsjo.se/arkiv/nyhetsarkiv/nyheter/2026-09-04-snart-oppnar-simhallen-i-mullsjo-igen",
+        "publisher": "Mullsjö kommun, foto David Westh",
+        "images": [
+          { "url": "https://www.mullsjo.se/images/18.3bb8ac111a0676b68172524f/1788524114668/simhallen8.jpg", "caption": "Bassänghallen i Mullsjö simhall" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kvarnbadet",
     "name": "Kvarnbadet",
     "municipalityCode": "0115",
