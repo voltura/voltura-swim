@@ -52,6 +52,13 @@ After the Göteborg, Malmö and Lund batch, prioritize larger municipalities wit
 
 Actic is viable for the first batch. Mörbybadet publishes separate cashier, pool and building hours. Sydpoolen publishes distinct swimming and adventure-pool hours, along with exceptions and a timetable link. Use Mörbybadet to test last admission and Sydpoolen to test sections and closures. Verify the meaning of any hours labelled only `Bad` before counting them as entry. Torvalla is a good test of why Actic's gym directory alone cannot identify the pool operator. [Actic Stockholm directory](https://www.actic.se/hitta-gym/gym-i-stockholm/) · [Mörbybadet](https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/) · [Sydpoolen](https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/oppettider/) · [Haninge's pool and gym information](https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/)
 
+## Recent municipality cross-checks
+
+| Municipality | Voltura Swim | Simhallar.se | Review |
+| --- | ---: | ---: | --- |
+| Jönköping | 6 | 5 | The municipal directory also has Kumlabybadet and Stadsgårdsbadet. Public access at the comparator's Simhall Rödjorna remains unverified. [Municipal directory](https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger) · [Cross-check](https://simhallar.se/jonkoping/) |
+| Umeå | 9 | 8 | Aquarena and Storsjöhallen share one venue and admission. IKSU sport and IKSU spa publish day admission. The municipality's swimming strategy says Hemgårdens bad och gym is closed to the general public. [Municipal directory](https://www.umea.se/bad) · [Swimming strategy](https://www.umea.se/download/18.279221f819c8853474c8aafc/1773832488625/FN_2026-03-18_m%C3%B6tesbok.pdf#page=195) · [Cross-check](https://simhallar.se/umea/) |
+
 ## Stockholm County checklist
 
 The checklists below describe discovery and remaining audit work. The machine-readable status and sources live in [the coverage registry](../data/coverage.json). Locations and importer settings for individually verified venues live in [the venue registry](../data/registered-venues.json).

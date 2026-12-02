@@ -192,14 +192,22 @@ function parseSitevisionPoolWeek($, venue, source, today) {
     const collapsed = header.closest(".sol-collapsible").find(".sv-decoration-content").first();
     const rows = lines($, collapsed.length ? collapsed.find("p,li").filter((_, node) => !$(node).parents("li").length)
       : header.nextUntil("h1,h2,h3,h4", "p,ul"));
+    const weekdayOnly = new RegExp("^(?:" + weekdays.join("|") + ")(?:[-–](?:" + weekdays.join("|") + "))?$", "iu");
+    let lastDay;
     const weekly = rows.flatMap(row => {
       const line = row.replace(/[:\s]+klockan\s+/iu, " ")
         .replace(/^vardagar\s*:?\s*/iu, "Måndag–fredag ")
         .replace(/^helger\s*:?\s*/iu, "Lördag–söndag ")
         .replace(/^alla dagar\s*:?\s*/iu, "Måndag–söndag ");
+      if (weekdayOnly.test(line)) {
+        lastDay = line;
+        return [];
+      }
+      if (lastDay && /^\d{1,2}[.:]\d{2}/u.test(line)) return [lastDay + " " + line];
+      lastDay = undefined;
       return weekdayStart.test(line) ? [line] : [];
     });
-    const week = parseWeek(weekly);
+    const week = parseWeek(weekly).map((day, index) => day ?? (spec.closedDays?.includes(index) ? [] : null));
     const group = makeGroup(spec, week, source);
     if (spec.closurePattern) {
       const pattern = new RegExp(spec.closurePattern, "iu");
@@ -215,6 +223,29 @@ function parseSitevisionPoolWeek($, venue, source, today) {
     return group;
   });
   return { hours, exceptions };
+}
+
+function parseIksuHours($, venue, source, today) {
+  const values = node => $(node).children("span").map((_, span) => normal($(span).text())).get();
+  const regular = $(".regular-hours li").toArray().map(node => values(node).join(" "));
+  const week = parseWeek(regular);
+  const swim = makeGroup({ label: venue.swimLabel, kind: "swim", poolKind: venue.poolKind }, week, source);
+  const entrance = makeGroup({ label: "Insläpp", kind: "entry" }, week, source);
+  const exceptions = [];
+  const special = $(".deviant-details li").toArray();
+  for (const node of special) {
+    const [label, opening] = values(node);
+    const dates = label?.match(/\b\d{1,2}\/\d{1,2}\b/gu) ?? [];
+    const from = dateOf(dates[0] ?? "", today);
+    const to = dateOf(dates.at(-1) ?? "", today);
+    const intervals = clockRanges(opening ?? "");
+    if (!from || !to || from > to || intervals === null) throw new Error("Unrecognized IKSU exception");
+    for (let day = from; day <= to; day = addDays(day, 1)) {
+      addOverride(exceptions, swim, day, intervals);
+      addOverride(exceptions, entrance, day, intervals);
+    }
+  }
+  return { hours: [swim, entrance], exceptions };
 }
 
 function parseMalmoHours($, _venue, source, today) {
@@ -946,6 +977,7 @@ const parsers = {
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   headedWeek: parseHeadedWeek,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
+  iksuHours: parseIksuHours,
   jonkopingHours: parseJönköpingHours,
   malmoHours: parseMalmoHours,
   hogevallHours: parseHogevall,

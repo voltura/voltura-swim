@@ -3049,7 +3049,7 @@
     "hoursUrl": "https://navet.umea.se/sidor/infordittbesok/oppettider.4.cfe8cf1192b3eb72212a32d.html",
     "factsUrl": "https://anlaggningsregister.umea.se/VisaAnlaggningPublikt.aspx?iAnlaggningsID=1360",
     "district": "Umeå",
-    "address": "Skolgatan 31 A",
+    "address": "Västra Kyrkogatan 6A",
     "location": [
       63.8259506,
       20.2703547
@@ -3127,6 +3127,15 @@
       ]
     },
     "photoSources": [
+      {
+        "url": "https://navet.umea.se/sidor/bada/50metersbassangen.4.cfe8cf1192b3eb72212a4e7.html",
+        "images": [
+          {
+            "url": "/images/18.cfe8cf1192b3eb72212cbc1/1685952678178/umea-kommun-navet-badfoton-hosten-4374_800x400.jpg",
+            "caption": "50-metersbassängen på Navet"
+          }
+        ]
+      },
       {
         "url": "https://anlaggningsregister.umea.se/VisaAnlaggningPublikt.aspx?iAnlaggningsID=1360",
         "images": [
@@ -3264,6 +3273,307 @@
         ]
       }
     ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "Umeå kommun",
+    "directory": "https://www.umea.se/bad",
+    "id": "storsjohallen-aquarena",
+    "name": "Storsjöhallen Aquarena",
+    "format": "sitevisionPoolWeek",
+    "url": "https://www.umea.se/web/storsjohallen.4.f60a3e617a56bfaa633143.html",
+    "hoursUrl": "https://www.umea.se/web/storsjohallen/oppettiderpriser.4.f60a3e617a56bfaa633180.html",
+    "factsUrl": "https://www.umea.se/sida/storsjohallen/bada.4.f60a3e617a56bfaa633154.html",
+    "address": "Solbackavägen 18",
+    "district": "Holmsund",
+    "location": [
+      63.7028433,
+      20.3720984
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "kind": "lap",
+        "lanes": 6
+      },
+      {
+        "name": "Upplevelsebad",
+        "kind": "leisure"
+      },
+      {
+        "name": "Djungelpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "groups": [
+      {
+        "label": "Simhall och upplevelsebad",
+        "kind": "swim",
+        "heading": "^Simhall och upplevelsebad$"
+      },
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "heading": "^Motionssim$",
+        "poolKind": "lap",
+        "poolLength": 25,
+        "closedDays": [
+          5,
+          6
+        ]
+      },
+      {
+        "label": "Djungelpool (separata tider)",
+        "kind": "swim",
+        "heading": "^Djungelpool",
+        "poolKind": "leisure",
+        "closedDays": [
+          5,
+          6
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Under lov- och helgdagar utgår motionssim mitt på dagen. Se anläggningens aktuella öppettider för lov.",
+        "Djungelpoolen är också öppen under upplevelsebadets ordinarie öppettider."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och priser",
+          "url": "https://www.umea.se/web/storsjohallen/oppettiderpriser.4.f60a3e617a56bfaa633180.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://anlaggningsregister.umea.se/VisaAnlaggningPublikt.aspx?iAnlaggningsID=107",
+        "images": [
+          {
+            "url": "Uppladdade/844_Storsj%C3%B6hallenAquarena.jpg",
+            "caption": "Storsjöhallen Aquarena"
+          }
+        ]
+      },
+      {
+        "url": "https://www.umea.se/sida/storsjohallen/bada.4.f60a3e617a56bfaa633154.html",
+        "images": [
+          {
+            "url": "/images/18.62b6e32a18c2f8911423e9b8/1702288824839/bad%20hemsidan.jpg",
+            "caption": "Upplevelsebadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "Umeå kommun",
+    "directory": "https://www.umea.se/bad",
+    "id": "vallabadet",
+    "name": "Vallabadet",
+    "format": "seasonNotice",
+    "url": "https://www.umea.se/vallabadet",
+    "address": "Industrivägen 8",
+    "district": "Hörnefors",
+    "location": [
+      63.6212377,
+      19.9080091
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 16,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "closedPattern": "Vallabadet är stängt för renovering",
+    "closureText": "Stängt för renovering. Preliminär öppning i mars eller april 2027.",
+    "visit": {
+      "notes": [
+        "Anläggningen har också en 25-metersbassäng utomhus under sommarsäsongen."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och renovering",
+          "url": "https://www.umea.se/vallabadet"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.umea.se/vallabadet",
+        "images": [
+          {
+            "url": "/images/18.174670ac18f90cfab9a23d38/1716550361793/vallabadet%202024.jpg",
+            "caption": "Vallabadet i Hörnefors"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "Umeå Simsällskap",
+    "id": "ersbodabadet",
+    "name": "Ersbodabadet",
+    "format": "factsOnly",
+    "url": "https://umesim.web.sportadmin.se/sida/?ID=594388",
+    "factsUrl": "https://umesim.web.sportadmin.se/sida/?ID=592051",
+    "requiredText": "aktuella öppettider",
+    "address": "Trattgränd 1E",
+    "district": "Ersboda",
+    "pools": [
+      {
+        "name": "Bassängen",
+        "length": 12.5,
+        "kind": "lap"
+      },
+      {
+        "name": "Lilla Havet",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Förboka motionssim eller allmänbad. Drop-in i mån av plats."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och bokning",
+          "url": "https://ersbodabadet.valei.com/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://old.umesim.nu/foreningen/anlaggningar/ersboda-bad-gym/",
+        "images": [
+          {
+            "url": "https://old.umesim.nu/wordpress/wp-content/uploads/2019/04/ersbodabadet-790x320.jpg",
+            "caption": "Ersbodabadets bassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "IKSU",
+    "directory": "https://www.iksu.se/anlaggningar/",
+    "format": "iksuHours",
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "id": "iksu-sport",
+    "name": "IKSU sport",
+    "url": "https://www.iksu.se/anlaggningar/iksu-sport/",
+    "address": "Sportgränd 7",
+    "district": "Universitetsområdet",
+    "location": [
+      63.818628,
+      20.3185312
+    ],
+    "swimLabel": "Motionssim",
+    "poolKind": "lap",
+    "pools": [
+      {
+        "name": "Nordsjön",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Bottenviken",
+        "kind": "teaching"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagsentré finns. I Nordsjön finns minst tre banor för motionssim.",
+        "Simkunnighet och 15-årsgräns gäller utan målsman."
+      ],
+      "links": [
+        {
+          "title": "Bassänger och badregler",
+          "url": "https://www.iksu.se/utbud/simning/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.iksu.se/anlaggningar/iksu-sport/",
+        "images": [
+          {
+            "url": "https://cdn.iksu.se/media/vqnbfx1m/iksu-sommarkampanj-2019-webb.jpg",
+            "caption": "25-metersbassängen på IKSU sport"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "2480",
+    "operator": "IKSU",
+    "directory": "https://www.iksu.se/anlaggningar/",
+    "format": "iksuHours",
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "id": "iksu-spa",
+    "name": "IKSU spa",
+    "url": "https://www.iksu.se/anlaggningar/iksu-spa",
+    "address": "J.A. Linders väg 53",
+    "district": "Umedalen",
+    "location": [
+      63.83650524508614,
+      20.166424642849808
+    ],
+    "swimLabel": "Spaanläggning",
+    "poolKind": "leisure",
+    "pools": [
+      {
+        "name": "Baltiska havet",
+        "length": 14,
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen är inte tillgänglig för simning under Aqua-pass.",
+        "Åldersgränsen är 11 år i sällskap med en vuxen. Från året du fyller 15 får du besöka anläggningen på egen hand."
+      ],
+      "links": [
+        {
+          "title": "Bassänger och badregler",
+          "url": "https://www.iksu.se/utbud/simning/"
+        }
+      ]
+    }
   },
   {
     "municipalityCode": "0680",

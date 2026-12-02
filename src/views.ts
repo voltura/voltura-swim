@@ -35,6 +35,8 @@ const operatorLogos = new Map([
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
     ["Umeå kommun", "umea-kommun.png", 500, 207],
+    ["Umeå Simsällskap", "umea-simsallskap.png", 1280, 1280],
+    ["IKSU", "iksu.svg", 120, 41],
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
     ["Jörns Bad & Sport AB", "jorns-bad-och-sport.png", 1014, 423],
     ["Lövångers Folkets Hus", "folkets-hus-lovanger.png", 247, 77],

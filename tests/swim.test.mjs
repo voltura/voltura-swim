@@ -382,6 +382,32 @@ test("Sitevision hours distinguish lap swimming from other pools during dated ma
   assert.deepEqual(publicHoursFor(section, section.hours[1], "2026-12-07"), [{ start: 780, end: 1140 }]);
 });
 
+test("Sitevision public hours read split sessions under a stand-alone weekday range", () => {
+  const venue = { id: "split", name: "Split", municipalityCode: "2480", operator: "Club",
+    url: "https://example.com/", format: "sitevisionPoolWeek", groups: [
+      { kind: "swim", label: "Motionssim", heading: "^Motionssim$", closedDays: [0, 4, 5, 6] },
+    ] };
+  const split = '<div class="sol-collapsible"><h3>Motionssim</h3><div class="sv-decoration-content">' +
+    '<p>Tisdag-torsdag</p><ul><li>06.15–08.00</li><li>20.00–21.00</li></ul>' +
+    '<p>En bana är reserverad för skolan.</p></div></div>';
+  const [section] = parseRegistered(venue, split, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.deepEqual(section.hours[0].week[1], [{ start: 375, end: 480 }, { start: 1200, end: 1260 }]);
+  assert.deepEqual(section.hours[0].week[6], []);
+});
+
+test("IKSU applies every date in a published holiday range to swimming and admission", () => {
+  const venue = { id: "day-pass", name: "Day pass", municipalityCode: "2480", operator: "IKSU",
+    url: "https://example.com/", format: "iksuHours", swimLabel: "Motionssim", poolKind: "lap" };
+  const regular = '<div class="regular-hours"><ul><li><span>Måndag–söndag:</span><span>07:00–22:00</span></li></ul></div>';
+  const exceptions = '<div class="deviant-details"><ul>' +
+    '<li><span>Julafton 24/12:</span><span>Stängt</span></li>' +
+    '<li><span>Juldagarna 25/12–26/12:</span><span>10:00–19:00</span></li></ul></div>';
+  const [section] = parseRegistered(venue, regular + exceptions, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.deepEqual(section.exceptions.filter(entry => entry.kind === "swim").map(entry => [entry.from, entry.intervals]),
+    [["2026-12-24", []], ["2026-12-25", [{ start: 600, end: 1140 }]], ["2026-12-26", [{ start: 600, end: 1140 }]]]);
+  assert.equal(section.exceptions.filter(entry => entry.kind === "entry").length, 3);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);
