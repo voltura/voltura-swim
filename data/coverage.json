@@ -241,6 +241,17 @@
     ]
   },
   {
+    "municipalityCode": "0382",
+    "status": "in review",
+    "sources": [
+      "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/",
+      "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/gimo-simhall/",
+      "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/osterbybruks-simhall/",
+      "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
+      "https://www.osthammar.se/kommunpolitik/kommunen/organisation/forvaltning/kultur--och-fritidskontoret/fritid--och-halsa/Simhall_osthammar/"
+    ]
+  },
+  {
     "municipalityCode": "0480",
     "status": "in review",
     "sources": [

@@ -97,6 +97,7 @@ const operatorLogos = new Map([
     ["Hjortviken Country Club", "hjortviken-country-club.png", 589, 423],
     ["Simrishamns kommun", "simrishamns-kommun.svg", 423, 130],
     ["Sankt Olofs IF", "sankt-olofs-if.png", 200, 216],
+    ["Östhammars kommun", "osthammars-kommun.svg", 539.36, 168.46],
     ["Gävle kommun", "gavle-kommun.svg", 110, 60],
     ["Föreningen Eljarödsbadet", "foreningen-eljarodsbadet.png", 710, 90],
     ["Spjutstorps Idrottsförening", "spjutstorps-if.png", 200, 216],

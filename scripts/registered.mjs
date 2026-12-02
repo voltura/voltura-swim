@@ -4660,6 +4660,56 @@ function parsePoolHoursByHeading($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseOsthammarPools($, venue, source, today) {
+  const title = heading($, "^Ordinarie öppettider$");
+  const table = title.next("dl");
+  const publicWeek = emptyWeek();
+  const teachingWeek = emptyWeek();
+  const closedDates = holidayDates(Number(today.slice(0, 4)));
+  const holidays = heading($, "^Stängda dagar under").next().find("li").toArray()
+    .map(item => normal($(item).text()).toLowerCase())
+    .filter(name => closedDates[name]).map(name => ({ name, kind: "closed" }));
+  const mainHeading = $("h1").first();
+  const bulletin = lines($, mainHeading.nextUntil(".lead")).find(line =>
+    /\b(?:är|har)\s+stäng[dt]\s+(?:för säsongen|tills vidare)|\bstängt på grund av\b/iu.test(line));
+  if (bulletin) return { closure: { text: bulletin, url: source.url }, holidays };
+
+  for (const dayLabel of table.children("dt").toArray()) {
+    const day = weekdays.indexOf(normal($(dayLabel).text()).toLowerCase());
+    if (day < 0) continue;
+    const swimming = [];
+    const teaching = [];
+    for (const line of lines($, $(dayLabel).next("dd"))) {
+      const intervals = clockRanges(line);
+      if (!intervals) throw new Error("Unrecognized Östhammar swimming hours: " + line);
+      const lapOnly = /motionssim|stora bassängen|\bstora\.?b\./iu.test(line);
+      const teachingOnly = /undervisnings\s*\.?b|undervisningsbass/i.test(line);
+      const restricted = /bad för funktionsn/iu.test(line);
+      for (const interval of intervals) {
+        const session = { ...interval, ...(restricted && { restricted: true, note: "Bad för personer med funktionsnedsättning" }),
+          ...(/obevakat/iu.test(line) && { note: "Obevakat motionssim" }) };
+        if (!teachingOnly) swimming.push(session);
+        if (!lapOnly) teaching.push(session);
+      }
+    }
+    publicWeek[day] = swimming;
+    teachingWeek[day] = teaching;
+  }
+  if (publicWeek.some(day => day === null)) throw new Error("Incomplete Östhammar public swim timetable");
+  if (venue.environment === "outdoor" && !publicWeek.some(day => day.length)) {
+    return { closure: { text: "Stängt för säsongen", url: source.url }, holidays };
+  }
+  const mainPool = venue.environment === "outdoor" ? { label: "Utomhusbad", kind: "swim" }
+    : { label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 25 };
+  const hours = [makeGroup(mainPool, publicWeek, source)];
+  if (venue.environment !== "outdoor") {
+    hours.push(makeGroup({ label: "Undervisningsbassängen", kind: "swim", poolKind: "teaching" }, teachingWeek, source));
+  }
+  const mealBreak = $("p").toArray().map(node => normal($(node).text())).find(line => /^Kassa\/Bastu matrast\b/iu.test(line));
+  if (mealBreak) hours[0].notes.push(mealBreak);
+  return { hours, holidays };
+}
+
 function parseKorsavad($, _venue, source, today) {
   const table = $("main table").toArray().find(node => tableRows($, node)[0]?.[1] === "Enbart motionssimning");
   if (!table) throw new Error("Missing Korsavad public swim timetable");
@@ -6029,6 +6079,7 @@ const parsers = {
   datedOutdoorCalendar: parseOutdoorCalendar,
   poolHoursByHeading: parsePoolHoursByHeading,
   korsavadHours: parseKorsavad,
+  osthammarPools: parseOsthammarPools,
   datedSanktOlofSummer: parseSanktOlofSummer,
   facilityHoursList: parseFacilityHoursList,
   osterlenbadetHours: parseÖsterlenbadet,

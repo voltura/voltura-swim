@@ -5863,6 +5863,202 @@
     ]
   },
   {
+    "id": "gimo-simhall",
+    "name": "Gimo simhall",
+    "operator": "Östhammars kommun",
+    "municipalityCode": "0382",
+    "format": "osthammarPools",
+    "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/gimo-simhall/",
+    "directory": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/",
+    "address": "Idrottsvägen 2",
+    "district": "Gimo",
+    "location": [
+      60.173176,
+      18.169737
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "factsSelector": ".contact-info-via-page",
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 12.5,
+        "temperature": [
+          31,
+          33
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/",
+        "publisher": "Östhammars kommun",
+        "images": [
+          {
+            "url": "/globalassets/nyhetsbilder/2024/gimo-simhall-2---kopia.jpeg",
+            "caption": "Bassängen i Gimo simhall"
+          }
+        ]
+      },
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/gimo-simhall/",
+        "publisher": "Östhammars kommun",
+        "images": [
+          {
+            "url": "/globalassets/20180516_123433-01.jpeg",
+            "caption": "Gimo simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "osterbybruks-simhall",
+    "name": "Österbybruks simhall",
+    "operator": "Östhammars kommun",
+    "municipalityCode": "0382",
+    "format": "osthammarPools",
+    "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/osterbybruks-simhall/",
+    "directory": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/",
+    "address": "Herrgårdsvägen 4",
+    "district": "Österbybruk",
+    "location": [
+      60.194179,
+      17.895172
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "factsSelector": ".contact-info-via-page",
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 5
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 10.5
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/",
+        "publisher": "Östhammars kommun",
+        "images": [
+          {
+            "url": "/contentassets/793f07fcab814824898e158fdab74535/osterbybruk-bassang-25-x-10.jpg",
+            "caption": "25-metersbassängen i Österbybruks simhall"
+          }
+        ]
+      },
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/osterbybruks-simhall/",
+        "publisher": "Östhammars kommun",
+        "images": [
+          {
+            "url": "/contentassets/bf1e31bce9c34c149fe4c665adffbe39/simhall-osterbybruk_1880.jpg",
+            "caption": "Österbybruks simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alundabadet",
+    "name": "Alundabadet",
+    "operator": "Östhammars kommun",
+    "municipalityCode": "0382",
+    "format": "osthammarPools",
+    "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
+    "directory": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/",
+    "address": "Idrottsvägen",
+    "district": "Alunda",
+    "location": [
+      60.06797,
+      18.08179
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "environment": "outdoor",
+    "factsSelector": ".middle-aside.side-area:has(a[href='mailto:alundabadet@osthammar.se'])",
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          24,
+          27
+        ]
+      },
+      {
+        "name": "Mellanbassängen",
+        "kind": "teaching",
+        "length": 11,
+        "temperature": [
+          24,
+          27
+        ]
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure",
+        "length": 11,
+        "temperature": [
+          24,
+          27
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Uppvärmt utomhusbad med två vattenrutschkanor."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/",
+        "publisher": "Östhammars kommun",
+        "images": [
+          {
+            "url": "/globalassets/upplev-osthammar-2/badplatser/alundabadet-1-89.jpg",
+            "caption": "Alundabadets bassängområde"
+          }
+        ]
+      },
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/boka-lokal/",
+        "publisher": "Östhammars kommun",
+        "images": [
+          {
+            "url": "/globalassets/idrottshallar-och-motion/alundabadet-liten-variant.jpeg",
+            "caption": "Alundabadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kristiansborgsbadet",
     "name": "Kristiansborgsbadet",
     "municipalityCode": "1980",
