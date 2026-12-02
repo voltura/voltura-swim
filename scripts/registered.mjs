@@ -11950,6 +11950,50 @@ function parseVilhelminaHours($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
 }
 
+function parseBosonPool($, _venue, source, today) {
+  const panel = $("h3").filter((_, node) => normal($(node).text()) === "Öppettider").first().parent();
+  const rows = lines($, panel.children("p"));
+  const week = parseWeek(rows);
+  if (week.some(day => day === null)) throw new Error("Missing Bosön pool opening hours");
+  const group = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 16 }, week, source);
+  const exceptions = [];
+  for (const [index, row] of rows.entries()) {
+    const booked = row.match(/^\p{L}+\s+(\d{1,2}\/\d{1,2})\s+poo?len är bokad:\s*(.*)$/iu);
+    if (!booked) continue;
+    const date = dateOf(booked[1], today);
+    const blocks = clockRanges((booked[2] || rows[index + 1] || "").replace(/\.$/u, ""));
+    if (!date || !blocks?.length) throw new Error("Invalid Bosön pool booking");
+    const weekday = (new Date(date).getUTCDay() + 6) % 7;
+    const publicTimes = blocks.reduce((remaining, block) => remaining.flatMap(interval => [
+      { start: interval.start, end: Math.min(interval.end, block.start) },
+      { start: Math.max(interval.start, block.end), end: interval.end },
+    ].filter(({ start, end }) => start < end)), week[weekday]);
+    addOverride(exceptions, group, date, publicTimes);
+  }
+  return { hours: [group], exceptions };
+}
+
+function parseBreviksbadet($, _venue, source, today) {
+  const rows = lines($, $(".entry-content p"));
+  const season = rows.map(row => row.match(/Säsongen\s+(20\d{2}),?\s+håller vi öppet\s+(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})/iu)).find(Boolean);
+  const schedule = $("h4,h5,h6").filter((_, node) => normal($(node).text()) === "Pooler och omklädningsrum").first().next("p");
+  const poolRows = lines($, schedule);
+  const daily = poolRows.find(row => /\balla dagar\b/iu.test(row)) ?? "";
+  const windows = clockRanges(daily.replace(/^\d{1,2}\/\d{1,2}\s*[-–]\s*\d{1,2}\/\d{1,2}\s*[-–]\s*/u, ""));
+  if (!season || !windows?.length) throw new Error("Missing Breviksbadet pool season");
+  const year = Number(season[1]);
+  const from = dateOf(season[2], today, year);
+  const to = dateOf(season[3], today, year);
+  const result = publishedSummer([{ from, to, week: Array(7).fill(windows) }], year, today, source);
+  if (poolRows.some(row => /stängt midsommarafton och midsommardagen/iu.test(row))) {
+    const { midsommarafton, midsommardagen } = holidayDates(year);
+    for (const exception of result.exceptions ?? []) {
+      if ([midsommarafton, midsommardagen].includes(exception.from)) exception.intervals = [];
+    }
+  }
+  return result;
+}
+
 function parseIdreFjallPool($, _venue, source, today) {
   const panel = $(".text-list__inner").filter((_, node) => normal($(node).children("h3").text()) === "Öppettider").first();
   if (!panel.length) throw new Error("Missing Idre Fjäll outdoor pool schedule");
@@ -14171,6 +14215,8 @@ const parsers = {
   datedKostaLodge: parseKostaLodge,
   summer: parseSeason,
   datedIdreFjallPool: parseIdreFjallPool,
+  bosonPool: parseBosonPool,
+  datedBreviksbadet: parseBreviksbadet,
   seasonNotice: parseSeason,
   datedOrmobadet: parseOrmobadet,
   osterasbadet: parseOsterasbadet,

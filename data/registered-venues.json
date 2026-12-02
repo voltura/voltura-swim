@@ -1718,6 +1718,70 @@
     }]
   },
   {
+    "id": "bosons-simbassang",
+    "name": "Bosöns simbassäng",
+    "operator": "Bosön",
+    "municipalityCode": "0186",
+    "format": "bosonPool",
+    "url": "https://www.boson.se/traning-och-tester/idrottsytor/pool/",
+    "hoursUrl": "https://www.boson.se/traning-och-tester/traning/gym/",
+    "directory": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/bad-och-simhallar/lidingo-simhall-och-andra-bassangbad/",
+    "address": "Bosövägen 1–5",
+    "district": "Bosön",
+    "location": [59.38086, 18.18228],
+    "contact": { "phone": "08-699 66 47", "email": "idrottshallen@boson.se" },
+    "amenities": ["sauna", "gym"],
+    "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 16, "temperature": [27, 27] }],
+    "visit": {
+      "notes": ["Dagsentré till träningsanläggningen inkluderar poolen i mån av plats. Kontrollera lediga tider med idrottshallarnas reception."],
+      "links": [{ "title": "Dagsentré och poolens aktuella tider", "url": "https://www.boson.se/traning-och-tester/traning/gym/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.boson.se/traning-och-tester/idrottsytor/pool/",
+      "images": [{
+        "url": "/wp-content/uploads/2025/08/pool-web-1024x576.jpg",
+        "caption": "Bosöns simbassäng"
+      }, {
+        "url": "/wp-content/uploads/2025/08/BO-pool.jpg",
+        "caption": "Simbassängen och dess omgivning på Bosön"
+      }]
+    }]
+  },
+  {
+    "id": "breviksbadet",
+    "name": "Breviksbadet",
+    "operator": "Breviksbadet",
+    "municipalityCode": "0186",
+    "format": "datedBreviksbadet",
+    "environment": "outdoor",
+    "url": "https://breviksbadet.se/",
+    "factsUrl": "https://breviksbadet.se/badet/",
+    "directory": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/bad-och-simhallar/lidingo-simhall-och-andra-bassangbad/",
+    "address": "Gåshagavägen 1",
+    "district": "Brevik",
+    "location": [59.35253, 18.19760],
+    "contact": { "email": "info@breviksbadet.se" },
+    "amenities": ["sauna", "classes"],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25, "temperature": [26, 26] },
+      { "name": "Barnbassängen", "kind": "leisure", "temperature": [26, 26] }
+    ],
+    "visit": {
+      "notes": ["Vattentemperaturen varierar med vädret. Anläggningen avsätter banor för motionssim."],
+      "links": [
+        { "title": "Badentré", "url": "https://breviksbadet.se/priser/" },
+        { "title": "Motionssim och information", "url": "https://breviksbadet.se/badet/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://breviksbadet.se/oppettider/",
+      "images": [{
+        "url": "https://ww2.breviksbadet.se/wp-content/uploads/2016/02/breviksbadet4.jpg",
+        "caption": "Utomhusbassängen på Breviksbadet"
+      }]
+    }]
+  },
+  {
     "id": "osmo-simhall",
     "name": "Ösmo simhall",
     "municipalityCode": "0192",
