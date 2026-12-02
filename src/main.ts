@@ -891,7 +891,14 @@ window.addEventListener("storage", event => {
 document.addEventListener("click", event => {
   const clicked = (event.target as Element).closest<HTMLElement>("button, a[data-nav]");
   if (!clicked) return;
-  const { nav, action, view: nextView, remove, directions: destination, tab, photo } = clicked.dataset;
+  const { nav, action, view: nextView, remove, directions: destination, tab, photo, filterOperator } = clicked.dataset;
+  if (filterOperator) {
+    filters.operator = filterOperator;
+    syncFilters();
+    renderResults();
+    root.querySelector<HTMLButtonElement>('#chips [data-remove="operator"]')?.focus();
+    return;
+  }
   if (nav && clicked instanceof HTMLAnchorElement && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     openPage(clicked.href);

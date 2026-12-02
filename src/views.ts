@@ -64,8 +64,8 @@ export function operatorLogo(operator: string, decorative = false, inOption = fa
   return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${decorative ? "" : e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : inOption ? "" : e(operator);
 }
 
-export function facilityOperatorLogo(facility: Facility) {
-  return operatorLogo(facility.id === "gottsundabadet" ? "Gottsundabadet" : facility.operator);
+export function facilityOperatorLogo(facility: Facility, decorative = false) {
+  return operatorLogo(facility.id === "gottsundabadet" ? "Gottsundabadet" : facility.operator, decorative);
 }
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
@@ -176,6 +176,9 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     aria-label="${e(t("favoritePool", { name: facility.name }))}" title="${e(t(favorite ? "favoriteRemove" : "favoriteAdd"))}">${icon("heart", 20)}</button>`;
   const grab = reorderable ? `<button type="button" class="favorite-grip icon-button" aria-label="${e(t("reorderFavorite", { name: facility.name }))}"
     title="${e(t("favoriteReorderHint"))}" aria-description="${e(t("favoriteReorderHint"))}" aria-keyshortcuts="ArrowUp ArrowDown">${icon("grip", 19)}</button>` : "";
+  const operatorFilterLabel = e(t("filterByOperator", { operator: facility.operator }));
+  const operatorFilter = facility.operator ? `<button type="button" class="operator-filter" data-filter-operator="${e(facility.operator)}"
+    aria-label="${operatorFilterLabel}" title="${operatorFilterLabel}">${facilityOperatorLogo(facility, true)}</button>` : "";
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming, summarizeWindow: !compact });
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
     <div class="compact-title identity">${title}${grab}
@@ -186,7 +189,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="compact-facts">${cardStatus.badge}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
-      ${facilityOperatorLogo(facility)}
+      ${operatorFilter}
     </div>
   </article>`;
   const facilities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
@@ -206,7 +209,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-info"><div class="identity">
       <div class="card-title">${title}${grab}${favoriteButton}</div>
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
-      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${facilityOperatorLogo(facility)}</p>
+      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${operatorFilter}</p>
     </div>
     <div class="tags card-features"${expanded ? " data-expanded" : ""}>
       ${lengths.map(length => `<span class="feature length" data-pill>${icon("length", 17)}${e(formatLengths([length], locale, units))}</span>`).join("")}

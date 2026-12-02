@@ -41,6 +41,23 @@ const keys = [
 const geographyKeys = ["location", "county", "allCounties", "municipality", "allMunicipalities", "nearMe", "radius", "coverage", "showMore", "yourLocation",
   "browseCounties", "poolStatistics", "listedPools", "oneListedPool", "listedPoolsCount", "municipalitiesListed", "countiesListed", "mostListedPools",
   "catalogueCountsNote", "coverageReviews", "noPoolsListed", "allPoolsInCounty", "babysim", "fullscreenMap", "exitFullscreenMap"] as const satisfies readonly Message[];
+const operatorFilterCopy: Record<Exclude<Language, "en">, string> = {
+  sv: "Visa bad som drivs av {operator}",
+  da: "Vis svømmebade drevet af {operator}",
+  de: "Bäder von {operator} anzeigen",
+  es: "Mostrar piscinas gestionadas por {operator}",
+  fr: "Afficher les piscines gérées par {operator}",
+  is: "Sýna sundlaugar reknar af {operator}",
+  it: "Mostra le piscine gestite da {operator}",
+  ja: "{operator}が運営するプールを表示",
+  nl: "Toon zwembaden van {operator}",
+  nb: "Vis bad drevet av {operator}",
+  pl: "Pokaż pływalnie prowadzone przez {operator}",
+  fi: "Näytä toimijan {operator} uimapaikat",
+  "pt-BR": "Mostrar piscinas administradas por {operator}",
+  "pt-PT": "Mostrar piscinas geridas por {operator}",
+  "zh-TW": "顯示由 {operator} 經營的游泳池",
+};
 export const geographyTranslations = Object.fromEntries(Object.entries({
   "sv": "Plats|Län|Alla län|Kommun|Alla kommuner|Nära mig|Sökradie|Bad finns listade i {count} av {total} kommuner. Fler tillkommer.|Visa fler|Din plats|Bläddra per län|Statistik|Listade bad|1 listat bad|{count} listade bad|Kommuner med listade bad|Län med listade bad|Kommuner med flest listade bad|Siffrorna gäller bad som finns i Voltura Swim. Fler bad tillkommer.|Kartläggningen är klar i {complete} kommuner. I {empty} granskade kommuner har vi inte hittat någon badanläggning som uppfyller kriterierna.|Inga bad är listade i länet ännu.|Visa alla bad i {county}|Babysim|Visa kartan i helskärm|Stäng helskärmskartan",
   "da": "Område|Län|Alle län|Kommune|Alle kommuner|I nærheden|Søgeradius|Der er badesteder i {count} af {total} kommuner. Flere kommer til.|Vis flere|Din placering|Gennemse efter län|Statistik|Registrerede svømmebade|1 registreret svømmebad|{count} registrerede svømmebade|Kommuner med registrerede svømmebade|Län med registrerede svømmebade|Kommuner med flest registrerede svømmebade|Tallene bygger på Voltura Swims oversigt. Der kommer flere svømmebade til.|Dækningen er verificeret i {complete} kommuner. I yderligere {empty} gennemgåede kommuner fandt vi ingen svømmebade, der opfylder kriterierne.|Der er endnu ingen svømmebade registreret i dette län.|Se alle svømmebade i {county}|Babysvømning|Vis kort i fuld skærm|Luk kort i fuld skærm",
@@ -57,7 +74,10 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
   "pt-BR": "Localização|Condado|Todos os condados|Município|Todos os municípios|Perto de mim|Raio de busca|Há piscinas listadas em {count} de {total} municípios. Mais serão adicionadas.|Mostrar mais|Sua localização|Explorar por condado|Estatísticas de piscinas|Piscinas cadastradas|1 piscina cadastrada|{count} piscinas cadastradas|Municípios com piscinas cadastradas|Condados com piscinas cadastradas|Municípios com mais piscinas cadastradas|Os números vêm do catálogo do Voltura Swim. Mais piscinas estão sendo adicionadas.|A cobertura foi verificada em {complete} municípios. Em outros {empty} municípios analisados, não foram encontradas piscinas que atendam aos critérios.|Ainda não há piscinas cadastradas neste condado.|Ver todas as piscinas em {county}|Natação para bebês|Abrir mapa em tela cheia|Sair do mapa em tela cheia",
   "pt-PT": "Localização|Condado|Todos os condados|Município|Todos os municípios|Perto de mim|Raio de pesquisa|Há piscinas listadas em {count} de {total} municípios. Serão adicionadas mais.|Mostrar mais|A sua localização|Explorar por condado|Estatísticas de piscinas|Piscinas listadas|1 piscina listada|{count} piscinas listadas|Municípios com piscinas listadas|Condados com piscinas listadas|Municípios com mais piscinas listadas|Os números têm por base o catálogo do Voltura Swim. Mais piscinas serão adicionadas.|A cobertura foi verificada em {complete} municípios. Noutros {empty} municípios analisados, não foram encontradas piscinas que cumpram os critérios.|Ainda não há piscinas listadas neste condado.|Ver todas as piscinas em {county}|Natação para bebés|Abrir mapa em ecrã inteiro|Sair do mapa em ecrã inteiro",
   "zh-TW": "地區|省|所有省|市鎮|所有市鎮|我附近|搜尋半徑|目前收錄了 {total} 個市鎮中的 {count} 個市鎮，將陸續新增。|顯示更多|你的位置|依省份瀏覽|游泳池統計|已收錄的游泳池|已收錄 1 座游泳池|已收錄 {count} 座游泳池|已有游泳池收錄的市鎮|已有游泳池收錄的省份|收錄游泳池最多的市鎮|數字以 Voltura Swim 名錄為準。名錄會持續擴充。|已核實 {complete} 個市鎮的收錄範圍。另外查核了 {empty} 個市鎮，未發現符合條件的游泳池。|此省份尚未收錄游泳池。|查看 {county} 的所有游泳池|嬰兒游泳|全螢幕顯示地圖|離開地圖全螢幕",
-}).map(([locale, copy]) => [locale, Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label]))])) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
+}).map(([locale, copy]) => [locale, {
+  ...Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label])),
+  filterByOperator: operatorFilterCopy[locale as Exclude<Language, "en">],
+}])) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
 
 
 const favoriteKeys = ["favorites", "favoritePool", "favoriteAdd", "favoriteRemove", "favoriteAdded", "favoriteRemoved", "reorderFavorite", "favoriteReorderHint", "favoriteMoved"] as const satisfies readonly Message[];
