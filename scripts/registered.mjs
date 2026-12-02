@@ -315,6 +315,85 @@ function combineSwimWindows(windows) {
   return combined;
 }
 
+function parseHalmstadArena($, _venue, source, today) {
+  const normalHours = heading($, "^Ordinarie öppettider");
+  const season = normal(normalHours.text());
+  const table = normalHours.next("table");
+  const [head = [], ...rows] = tableRows($, table);
+  const plans = [
+    { label: "Äventyrsbad", kind: "swim", poolKind: "leisure" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+  ];
+  const hours = plans.map(plan => {
+    const column = head.indexOf(plan.label);
+    if (column < 1) throw new Error("Halmstad Arena swimming table changed");
+    const week = emptyWeek();
+    for (const [label, ...cells] of rows) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      if (day < 0) continue;
+      const text = cells[column - 1] ?? "";
+      const match = text.match(/(\d{1,2})[-–]årsgräns\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+      const publicTimes = clockRanges((match ? text.slice(0, match.index) : text).replace(/Bubbelpoolen.*$/iu, ""));
+      if (publicTimes === null) throw new Error("Invalid Halmstad Arena swimming times");
+      if (!match) {
+        week[day] = publicTimes;
+        continue;
+      }
+      const restricted = clockRanges(match[2])?.[0];
+      if (!restricted) throw new Error("Invalid Halmstad Arena age restriction");
+      week[day] = [
+        ...publicTimes.map(window => ({ ...window, end: Math.min(window.end, restricted.start) }))
+          .filter(window => window.end > window.start),
+        { ...restricted, restricted: true, note: `${match[1]}-årsgräns` },
+      ];
+    }
+    return makeGroup(plan, week, source);
+  });
+  const reception = lines($, normalHours.nextAll("p")).map(line => line.match(/Receptionen stänger (\d+) minuter före bassängtid/iu)).find(Boolean);
+  if (!reception) throw new Error("Missing Halmstad Arena reception cutoff");
+  const lead = Number(reception[1]);
+  const admission = sessions => combineSwimWindows(sessions.map(({ start, end }) => ({ start, end })))
+    .map(({ start, end }) => ({ start, end: end - lead })).filter(({ start, end }) => start < end);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, weekdays.map((_, day) =>
+    admission(hours.flatMap(group => group.week[day] ?? []))), source);
+  const exceptions = [];
+  const seasonYear = Number(season.match(/\b20\d{2}\b/u)?.[0]);
+  const holidays = heading($, "^Jul- och nyårsöppettider").next("p");
+  for (const line of lines($, holidays)) {
+    const match = line.match(/^(\d{1,2}) (dec|jan)\b:\s*(.+)$/iu);
+    if (!match) continue;
+    const [, day, month, description] = match;
+    const year = seasonYear && (month.toLowerCase() === "jan" && /höst/iu.test(season) ? seasonYear + 1 : seasonYear);
+    const date = dateOf(day + " " + month, today, year);
+    const weekday = weekdays.indexOf(description.match(/som en vanlig (\p{L}+)/iu)?.[1]?.toLowerCase());
+    const sessions = weekday < 0 ? clockRanges(description) : undefined;
+    if (!date || sessions === null) throw new Error("Invalid Halmstad Arena holiday times");
+    for (const group of hours) addOverride(exceptions, group, date, sessions ?? group.week[weekday]);
+    addOverride(exceptions, entry, date, sessions ? admission(sessions) : entry.week[weekday]);
+  }
+  return { hours: [...hours, entry], exceptions };
+}
+
+function parseHalmstadOutdoors($, _venue, source, today) {
+  const main = heading($, "^Öppettider och badsäsong$").closest(".sv-text-portlet-content");
+  if (/stängt för säsongen/iu.test(normal(main.text()))) {
+    return { closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const title = heading($, "^Ordinarie öppettider (?:bad)?bassäng");
+  const week = parseWeek(lines($, title.next("p")).map(line => line.replace(/ och helgdag/iu, "")));
+  if (week.some(value => value === null)) throw new Error("Halmstad outdoor pool timetable changed");
+  const hours = makeGroup({ label: "Badbassänger", kind: "swim" }, week, source);
+  const exceptions = [];
+  const special = heading($, "^Avvikande öppettider").closest(".sv-text-portlet-content");
+  for (const line of lines($, special.find("li"))) {
+    const [day, ...times] = line.split(/:\s*/u);
+    const date = dateOf(day, today);
+    const intervals = clockRanges(times.join(":"));
+    if (date && intervals) addOverride(exceptions, hours, date, intervals);
+  }
+  return { hours: [hours], exceptions };
+}
+
 function sundsvallWindows(rows) {
   const windows = rows.flatMap(row => {
     if (/^(?:gym|fritidsgård|relax|reception)/iu.test(row)) return [];
@@ -1873,6 +1952,8 @@ const parsers = {
   datedSundsvallOutdoors: parseSundsvallOutdoors,
   datedImageSchedule: parseDatedImageSchedule,
   himlabadet: parseHimlabadet,
+  halmstadArena: parseHalmstadArena,
+  halmstadOutdoors: parseHalmstadOutdoors,
   datedSummerSentence: parseSummerSentence,
   datedFirstCampSummer: parseFirstCampSummer,
   datedOutdoorCalendar: parseOutdoorCalendar,

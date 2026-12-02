@@ -339,6 +339,123 @@
     }]
   },
   {
+    "id": "halmstad-arena-bad",
+    "name": "Halmstad Arena Bad",
+    "municipalityCode": "1380",
+    "operator": "Halmstads kommun",
+    "format": "halmstadArena",
+    "url": "https://www.halmstadarena.se/bad/",
+    "hoursUrl": "https://www.halmstadarena.se/bad/oppettider.html",
+    "factsUrl": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+    "address": "Växjövägen 11",
+    "district": "Halmstad",
+    "location": [56.67411, 12.88589],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "lanes": 8, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Äventyrsbassäng", "kind": "leisure", "temperature": [30, 30] },
+      { "name": "Hoppbassäng", "kind": "diving", "temperature": [30, 30] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": [
+        "Alla besökare betalar entré. Anläggningen är kontantfri.",
+        "Undervisningsbassängen är avsedd för bokade gruppaktiviteter."
+      ],
+      "links": [
+        { "title": "Priser", "url": "https://www.halmstadarena.se/bad/priser.html" },
+        { "title": "Besöksregler", "url": "https://www.halmstadarena.se/bad/regler-och-information.html" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+      "images": [
+        { "url": "/images/18.3dcb3f9019913a9fb218837f/1757492248148/Badet.jpg", "caption": "Halmstad Arena Bad" },
+        { "url": "/images/18.1c60d2fe16007b0dceb3765c/1621971209303/halmstad-arena-bad-motionsbassang-faq.jpg", "caption": "Motionsbassängen" }
+      ]
+    }]
+  },
+  {
+    "id": "simstadion-brottet",
+    "name": "Simstadion Brottet",
+    "municipalityCode": "1380",
+    "operator": "Halmstads kommun",
+    "format": "halmstadOutdoors",
+    "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
+    "directory": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad.n1180.html",
+    "address": "Schélevägen",
+    "district": "Halmstad",
+    "location": [56.66043, 12.82158],
+    "environment": "outdoor",
+    "pools": [
+      { "name": "Motionsbassäng", "length": 50, "kind": "lap", "temperature": [25, 25] },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Småbarnsbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": { "notes": ["Fri entré. Omklädningsrum och bastu kan kosta extra."], "links": [] },
+    "photoSources": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
+      "publisher": "Patrik Leonardsson / Halmstads kommun",
+      "images": [{
+        "url": "/images/18.274a43f91773eab648115b7/1710423897026/simstadion-brottet-2011-patrik-leonardsson.webp",
+        "caption": "Flygbild över Simstadion Brottet"
+      }]
+    }]
+  },
+  {
+    "id": "getingebadet",
+    "name": "Getingebadet",
+    "municipalityCode": "1380",
+    "operator": "Halmstads kommun",
+    "format": "halmstadOutdoors",
+    "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/getingebadet.n1182.html",
+    "directory": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad.n1180.html",
+    "address": "Ågatan",
+    "district": "Getinge",
+    "location": [56.82083, 12.7373],
+    "environment": "outdoor",
+    "pools": [
+      { "name": "Motionsbassäng", "length": 50, "kind": "lap", "temperature": [25, 25] },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Fri entré. Ingång från Ågatan vid Getingeskolan."], "links": [] },
+    "photoSources": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/getingebadet.n1182.html",
+      "images": [{
+        "url": "/images/18.274a43f91773eab648115c7/1710423902724/getingebadet.webp",
+        "caption": "Getingebadets utomhusbassäng"
+      }]
+    }]
+  },
+  {
+    "id": "furulundsbadet",
+    "name": "Furulundsbadet",
+    "municipalityCode": "1380",
+    "operator": "Halmstads kommun",
+    "format": "halmstadOutdoors",
+    "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
+    "directory": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad.n1180.html",
+    "address": "Sennanvägen 61",
+    "district": "Oskarström",
+    "location": [56.79459, 12.97501],
+    "environment": "outdoor",
+    "pools": [
+      { "name": "Motionsbassäng", "length": 50, "kind": "lap", "temperature": [25, 25] },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": { "notes": ["Fri entré."], "links": [] },
+    "photoSources": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
+      "publisher": "Anders Andersson / Halmstads kommun",
+      "images": [{
+        "url": "/images/18.274a43f91773eab648115cb/1710423906222/furulundsbadet-anders-andersson.webp",
+        "caption": "Flygbild över Furulundsbadet"
+      }]
+    }]
+  },
+  {
     "id": "osmo-simhall",
     "name": "Ösmo simhall",
     "municipalityCode": "0192",

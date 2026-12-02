@@ -349,6 +349,15 @@
     ]
   },
   {
+    "municipalityCode": "1380",
+    "status": "in review",
+    "sources": [
+      "https://www.halmstadarena.se/bad/",
+      "https://www.halmstadarena.se/bad/oppettider.html",
+      "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad.n1180.html"
+    ]
+  },
+  {
     "municipalityCode": "1383",
     "status": "in review",
     "sources": [
