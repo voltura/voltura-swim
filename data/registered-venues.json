@@ -9077,6 +9077,61 @@
     }]
   },
   {
+    "id": "kvidinge-friluftsbad",
+    "name": "Kvidinge friluftsbad",
+    "operator": "Åstorps kommun",
+    "municipalityCode": "1277",
+    "url": "https://astorp.se/uppleva-och-gora/idrott-motion-och-friluftsliv/kvidinge-friluftsbad.html",
+    "directory": "https://astorp.se/uppleva-och-gora/idrott-motion-och-friluftsliv/kvidinge-friluftsbad.html",
+    "address": "Södra järnvägsgatan 8",
+    "district": "Kvidinge",
+    "location": [
+      56.1325,
+      13.0449
+    ],
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "requiredText": "Välkommen till Kvidinge friluftsbad",
+    "closedPattern": "Friluftsbadet har stängt för säsongen",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barn- och undervisningsbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskdammen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är kontantfri. Kort eller Swish gäller.",
+        "Bastun är endast öppen vid motionssimning."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://astorp.se/uppleva-och-gora/idrott-motion-och-friluftsliv/kvidinge-friluftsbad.html",
+        "images": [
+          {
+            "url": "/images/18.1a1cd4761864a617baf85fda/1677572573948/(2)%20bad%202.jpg",
+            "preview": "/images/18.1a1cd4761864a617baf85fda/1677572573948/x480p/(2)%20bad%202.jpg",
+            "caption": "Kvidinge friluftsbad"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ursands-poolomrade",
     "name": "Ursands poolområde",
     "municipalityCode": "1487",

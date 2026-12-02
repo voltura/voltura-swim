@@ -235,6 +235,7 @@ const operatorLogos = new Map([
   ["Lugnet", { src: `${base}operators/lugnet.png`, kind: "local operator-logo-local-dark", width: 198, height: 64 }],
   ["Uddevalla Sim", { src: `${base}operators/uddevalla-sim.webp`, kind: "local operator-logo-local-dark", width: 1280, height: 800 }],
   ["Karlskoga kommun", { src: `${base}operators/karlskoga-kommun.svg`, kind: "local operator-logo-local-dark", width: 2861, height: 639 }],
+  ["Åstorps kommun", { src: `${base}operators/astorps-kommun.svg`, kind: "local operator-logo-local-dark", width: 107, height: 155 }],
   ["Got Event", { src: `${base}operators/got-event.png`, kind: "local operator-logo-local-dark", width: 412, height: 64 }],
   ["Malmö stad", { src: `${base}operators/malmo-stad.png`, kind: "local operator-logo-local-dark", width: 178, height: 27 }],
   ["Jönköpings kommun", { src: `${base}operators/jonkopings-kommun.png`, kind: "local operator-logo-local-dark", width: 197, height: 52 }],
