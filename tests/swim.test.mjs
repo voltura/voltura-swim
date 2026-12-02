@@ -4,7 +4,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices } from "../scripts/stockholm.mjs";
-import { medleyHours, medleyRoster } from "../scripts/medley.mjs";
+import { medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
@@ -239,6 +239,25 @@ test("Medley's national directory includes reviewed pools and skips gyms and mun
   assert.equal(roster.length, 13);
   assert.equal(roster.at(-1).url, "https://www.medley.se/simstadion/");
   assert(!roster.some(venue => venue.id === "balsta-simhall"));
+});
+
+test("Medley Tinnis keeps dated outdoor and indoor 50-meter schedules separate", () => {
+  const venue = { id: "tinnerbacksbadet", name: "Tinnerbäcksbadet", url: "https://www.medley.se/tinnerbacksbadet/", environment: "indoor" };
+  const home = '<script type="application/ld+json">{"geo":{"latitude":58.4,"longitude":15.6},"address":{"streetAddress":"Folkungaplan 1"}}</script>';
+  const daily = '<td><time datetime="06:00">06:00</time>–<time datetime="19:00">19:00</time></td>'.repeat(7);
+  const indoor = `<table><tbody><tr><td>50-meters bassäng</td>${daily}</tr></tbody></table>`;
+  const outdoor = `<main><h1>Utomhusbad på Tinnis</h1><p>Under 2026 är Tinnis öppet mellan 26 maj till 23 augusti.</p>
+    <h3>Öppettider</h3><p>Måndag - 10.00 - 19.00<br>Tisdag - 07.00 - 20.00<br>Onsdag - 10.00 - 19.00<br>
+    Torsdag - 07.00 - 20.00<br>Fredag - 07.00 - 19.00<br>Lör/sön - 10.00 - 18.00<br>
+    Barndelen öppnar 10.00 alla dagar och stänger samma tid som ovan.</p></main>`;
+  const parse = day => parseMedley(venue, home, indoor, "", day, day + "T12:00Z", undefined, outdoor).sections;
+  const [inside, outside] = parse("2026-07-07");
+  assert.deepEqual(inside.hours[0].week[1], [{ start: 360, end: 1140 }]);
+  assert.equal(outside.hours[0].validFrom, "2026-05-26");
+  assert.equal(outside.hours[0].validTo, "2026-08-23");
+  assert.deepEqual(outside.hours.map(group => group.week[1]), [[{ start: 420, end: 1200 }], [{ start: 600, end: 1200 }]]);
+  assert.equal(parse("2026-09-01")[1].closure.from, "2026-08-24");
+  assert.equal(parse("2027-05-01")[1].hours.length, 0);
 });
 
 test("dated municipal calendars retain public hours and never repeat them the following week", () => {

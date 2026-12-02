@@ -3,7 +3,7 @@ import { advertisedPreview, minute, normal, parseContact, parsePools, slug } fro
 
 const medley = "https://www.medley.se";
 export const medleyDirectory = medley + "/vara-anlaggningar/";
-const municipalSwimming = new Set(["balsta-simhall"]);
+const municipalSwimming = new Set(["alvsbyns-sportcenter", "balsta-simhall", "orjanshallen", "vattenpalatset-kaskad"]);
 const outdoor = new Set(["norskogsbadet", "svedenbadet", "huvudstabadet", "simstadion"]);
 const municipalities = {
   jarfallabadet: "Järfälla", "nacka-simhall": "Nacka", nackenbadet: "Nacka",
@@ -22,10 +22,40 @@ const nationalMunicipalities = {
 };
 const weekdays = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
 const poolFactsUrl = venue => venue.url + (venue.id === "goco" ? "simning/" : "bad/");
-const hjortensbergsbadet = {
-  id: "hjortensbergsbadet",
-  name: "Hjortensbergsbadet",
-  municipalSource: "https://www.nykoping.se/uppleva--gora/idrott-motion-och-friluftsliv/badhus-simhall-pool",
+const outdoorSections = {
+  hjortensbergsbadet: {
+    facilityName: "Hjortensbergsbadet",
+    source: "https://www.nykoping.se/uppleva--gora/idrott-motion-och-friluftsliv/badhus-simhall-pool",
+    gym: true,
+    pools: [
+      { name: "50-metersbassäng", kind: "lap", length: 50 },
+      { name: "Hoppbassäng", kind: "diving" },
+      { name: "Plaskpool", kind: "leisure" },
+    ],
+  },
+  centralbadet: {
+    outdoorOnlyLength: 50,
+    pools: [
+      { name: "50-metersbassäng", kind: "lap", length: 50 },
+      { name: "Undervisningsbassäng", kind: "teaching", length: 25 },
+      { name: "Hoppbassäng", kind: "diving" },
+      { name: "Plaskbassäng", kind: "leisure" },
+    ],
+  },
+  logarangsbadet: {
+    pools: [
+      { name: "Stora bassängen", kind: "leisure", length: 40, temperature: 26 },
+      { name: "Mindre bassäng och splashområde", kind: "leisure", temperature: 26 },
+    ],
+  },
+  tinnerbacksbadet: {
+    name: "Tinnis utomhusbad",
+    parseSeason: tinnisOutdoorHours,
+    pools: [
+      { name: "50-metersbassäng", kind: "lap", length: 50 },
+      { name: "Barnbad", kind: "leisure" },
+    ],
+  },
 };
 const simstadion = {
   id: "simstadion",
@@ -94,7 +124,7 @@ export function medleyHours($, venue, today, checkedAt) {
   const groups = $("table tbody tr").toArray().flatMap(row => {
     const cells = $(row).children("td").toArray();
     const label = normal($(cells[0]).text());
-    const kind = venue.id === hjortensbergsbadet.id && outdoorHoursPattern.test(label)
+    const kind = Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
       ? "swim" : rowKind(label, venue.environment === "outdoor");
     if (!kind || cells.length !== 8) return [];
     const restricted = /kvinnosim|bokad aktivitet|endast motionssim från/iu.test(label) || venue.id === "solskiftesbadet";
@@ -267,33 +297,77 @@ function winterOutdoorClosure(today, source) {
   } : undefined;
 }
 
-function hjortensbergsOutdoorSection(section, opening, outdoorHtml, prior, today, checkedAt) {
+function tinnisOutdoorHours($, today, source) {
+  const season = normal($("main h1").first().next("p").text()).match(
+    /under (20\d{2}) är Tinnis öppet mellan (\d{1,2}) (\p{L}+) (?:till|och|[–-]) (\d{1,2}) (\p{L}+)/iu,
+  );
+  if (!season || Number(season[1]) < Number(today.slice(0, 4))) return;
+  const year = Number(season[1]);
+  const months = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+  const date = (day, month) => {
+    const index = months.indexOf(month.toLowerCase());
+    if (index < 0) return;
+    const value = new Date(Date.UTC(year, index, Number(day)));
+    if (value.getUTCDate() === Number(day)) return value.toISOString().slice(0, 10);
+  };
+  const from = date(season[2], season[3]), to = date(season[4], season[5]);
+  if (!from || !to || from > to) return;
+  const dayBefore = new Date(Date.parse(from) - 86_400_000).toISOString().slice(0, 10);
+  const dayAfter = new Date(Date.parse(to) + 86_400_000).toISOString().slice(0, 10);
+  const closure = today < from ? { from: today, to: dayBefore, text: "Stängt för säsongen", url: source.url }
+    : today > to ? { from: dayAfter, to: `${year}-12-31`, text: "Stängt för säsongen", url: source.url } : undefined;
+  const heading = $("main h3").filter((_, node) => normal($(node).text()) === "Öppettider").first();
+  const lines = heading.next("p").html()?.split(/<br\s*\/?>/iu) ?? [];
+  const days = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+  const week = Array(7).fill(null);
+  let childStart;
+  for (const line of lines.map(normal)) {
+    const child = line.match(/^Barndelen öppnar (\d{1,2}[.:]\d{2}) alla dagar och stänger samma tid/iu);
+    if (child) childStart = minute(child[1].replace(".", ":"));
+    const match = line.match(/^(\p{L}+(?:\/\p{L}+)?)\s*[-–]\s*(\d{1,2}[.:]\d{2})\s*[-–]\s*(\d{1,2}[.:]\d{2})$/iu);
+    if (!match) continue;
+    const interval = timePairs(match.slice(2).map(value => value.replace(".", ":")));
+    const label = match[1].toLowerCase();
+    const day = days.indexOf(label);
+    if (day >= 0) week[day] = interval;
+    if (label === "lör/sön") week[5] = week[6] = interval;
+  }
+  if (week.some(value => value === null)) return { hours: [], closure };
+  const hours = [{ label: "50-metersbassängen", kind: "swim", poolKind: "lap", poolLength: 50,
+    week, notes: [], source, validFrom: from, validTo: to }];
+  if (Number.isFinite(childStart) && week.every(([interval]) => childStart >= interval.start && childStart < interval.end)) {
+    hours.push({ label: "Barnbad", kind: "swim", poolKind: "leisure", notes: [], source, validFrom: from, validTo: to,
+      week: week.map(([{ end }]) => [{ start: childStart, end }]) });
+  }
+  return { hours, closure };
+}
+
+function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, today, checkedAt) {
   const website = section.website + "utomhusbad/";
-  const photos = outdoorHtml ? photosFor(load(outdoorHtml), website, "main img") : prior?.photos ?? [];
-  const hours = opening.hours.filter(group => group.kind === "swim" && outdoorHoursPattern.test(group.label));
-  const closure = hours.length ? undefined : winterOutdoorClosure(today, hjortensbergsbadet.municipalSource);
+  const page = outdoorHtml ? load(outdoorHtml) : null;
+  const photos = page ? photosFor(page, website, "main img") : prior?.photos ?? [];
+  const published = page && config.parseSeason?.(page, today, { url: website, checkedAt });
+  const hours = published?.hours ?? opening.hours.filter(group => group.kind === "swim" && outdoorHoursPattern.test(group.label));
+  const closure = published ? published.closure : hours.length ? undefined : winterOutdoorClosure(today, config.source ?? website);
+  const hoursSource = published || !hours.length ? { url: website, checkedAt: hours.length || closure ? checkedAt : "" } : opening.source;
   return {
-    id: section.id + "-utomhusbad", name: "Utomhusbadet", environment: "outdoor",
+    id: section.id + "-utomhusbad", name: config.name ?? "Utomhusbadet", environment: "outdoor",
     address: section.address, website, contact: section.contact, location: section.location, district: section.district,
     hours, closure,
     exceptions: opening.exceptions.filter(exception => outdoorHoursPattern.test(exception.label)),
     notices: opening.notices.filter(notice => outdoorHoursPattern.test(notice.text)),
     holidays: [],
-    pools: [
-      { name: "50-metersbassäng", kind: "lap", length: 50 },
-      { name: "Hoppbassäng", kind: "diving" },
-      { name: "Plaskpool", kind: "leisure" },
-    ],
-    poolCount: 3,
-    amenities: { sauna: { available: null }, hotTub: { available: null }, gym: { available: true }, classes: { available: null } },
+    pools: config.pools,
+    poolCount: config.pools.length,
+    amenities: { sauna: { available: null }, hotTub: { available: null }, gym: { available: config.gym ?? null }, classes: { available: null } },
     booking: [], schedules: [],
     photos: [...new Map(photos.map(photo => [photo.url, photo])).values()].slice(0, 10),
     visit: {
       notes: ["Utomhusbadet är öppet under sommarsäsongen."],
-      links: [{ title: "Om badet hos Nyköpings kommun", url: hjortensbergsbadet.municipalSource }],
+      links: config.source ? [{ title: "Om badet hos Nyköpings kommun", url: config.source }] : [],
     },
-    sources: { ...section.sources, hours: opening.source, facts: outdoorHtml ? { url: website, checkedAt }
-      : prior?.sources.facts ?? { url: hjortensbergsbadet.municipalSource, checkedAt: "2026-12-02T00:00:00.000Z" } },
+    sources: { ...section.sources, hours: hoursSource, facts: page ? { url: website, checkedAt }
+      : prior?.sources.facts ?? { url: config.source ?? website, checkedAt: "" } },
   };
 }
 
@@ -307,9 +381,9 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     throw new Error("Medley venue address or map pin missing");
   }
   const openingData = medleyHours(hoursPage, venue, today, checkedAt);
-  const hasOutdoorSection = venue.id === hjortensbergsbadet.id;
-  const name = hasOutdoorSection ? hjortensbergsbadet.name : venue.name;
-  const { hours, exceptions, notices, source } = hasOutdoorSection ? {
+  const outdoorConfig = outdoorSections[venue.id];
+  const name = outdoorConfig?.facilityName ?? venue.name;
+  const { hours, exceptions, notices, source } = outdoorConfig ? {
     hours: openingData.hours.filter(group => !outdoorHoursPattern.test(group.label)),
     exceptions: openingData.exceptions.filter(exception => !outdoorHoursPattern.test(exception.label)),
     notices: openingData.notices.filter(notice => !outdoorHoursPattern.test(notice.text)),
@@ -362,13 +436,14 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     id, name, environment: venue.environment, address: jsonLd.address.streetAddress, website: venue.url, contact,
     location: [Number(jsonLd.geo.latitude), Number(jsonLd.geo.longitude)], district,
     hours, exceptions, notices, holidays: [], amenities,
-    pools: isSimstadion ? simstadion.pools : details.pools,
+    pools: isSimstadion ? simstadion.pools : outdoorConfig?.outdoorOnlyLength
+      ? details.pools.filter(pool => pool.length !== outdoorConfig.outdoorOnlyLength) : details.pools,
     poolCount: isSimstadion ? simstadion.pools.length : details.count,
     ...(isSimstadion && !hasSwim ? { closure: winterOutdoorClosure(today, simstadion.municipalSource) } : {}),
     photos: isSimstadion ? [simstadion.photo] : medleyPhotos($, factsPage, venue), booking, schedules, visit,
     sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
   };
-  const sections = hasOutdoorSection ? [section, hjortensbergsOutdoorSection(section, openingData, outdoorHtml, priorOutdoor, today, checkedAt)]
+  const sections = outdoorConfig ? [section, medleyOutdoorSection(section, outdoorConfig, openingData, outdoorHtml, priorOutdoor, today, checkedAt)]
     : [section];
   return { id, name, sections, directory: medleyDirectory,
     operator: "Medley", municipality: municipalities[venue.id] ?? nationalMunicipalities[venue.id] ?? district,
@@ -390,12 +465,14 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           fetchOfficial(venue.url), fetchOfficial(venue.url + "oppettider/"),
           trySource(factsUrl, () => fetchOfficial(factsUrl)),
           trySource(venue.url + "hitta-hit/", () => fetchOfficial(venue.url + "hitta-hit/")),
-          venue.id === hjortensbergsbadet.id ? trySource(outdoorUrl, () => fetchOfficial(outdoorUrl)) : undefined,
+          Object.hasOwn(outdoorSections, venue.id) ? trySource(outdoorUrl, () => fetchOfficial(outdoorUrl)) : undefined,
         ]);
         const updated = parseMedley(venue, home, hours, facts, today, stamp, contact, outdoorFacts, prior?.sections[1]);
         if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
         if (!facts && prior) Object.assign(updated.sections[0], {
-          pools: prior.sections[0].pools, poolCount: prior.sections[0].poolCount, amenities: prior.sections[0].amenities,
+          pools: outdoorSections[venue.id]?.outdoorOnlyLength
+            ? prior.sections[0].pools.filter(pool => pool.length !== outdoorSections[venue.id].outdoorOnlyLength) : prior.sections[0].pools,
+          poolCount: prior.sections[0].poolCount, amenities: prior.sections[0].amenities,
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
