@@ -41,6 +41,23 @@ const keys = [
 const geographyKeys = ["location", "county", "allCounties", "municipality", "allMunicipalities", "nearMe", "radius", "showMore", "backToTop", "yourLocation", "mixed",
   "browseCounties", "poolStatistics", "listedPools", "oneListedPool", "listedPoolsCount", "municipalitiesListed", "countiesListed", "mostListedPools",
   "noPoolsListed", "allPoolsInCounty", "babysim", "fullscreenMap", "exitFullscreenMap"] as const satisfies readonly Message[];
+const bookingRequiredCopy: Record<Exclude<Language, "en">, string> = {
+  sv: "Bokning krävs",
+  da: "Booking påkrævet",
+  de: "Buchung erforderlich",
+  es: "Reserva obligatoria",
+  fr: "Réservation obligatoire",
+  is: "Bókun nauðsynleg",
+  it: "Prenotazione obbligatoria",
+  ja: "要予約",
+  nl: "Reserveren verplicht",
+  nb: "Bestilling kreves",
+  pl: "Wymagana rezerwacja",
+  fi: "Varaus vaaditaan",
+  "pt-BR": "Reserva obrigatória",
+  "pt-PT": "Reserva obrigatória",
+  "zh-TW": "須預約",
+};
 const operatorFilterCopy: Record<Exclude<Language, "en">, string> = {
   sv: "Visa bad som drivs av {operator}",
   da: "Vis svømmebade drevet af {operator}",
@@ -77,6 +94,7 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
 }).map(([locale, copy]) => [locale, {
   ...Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label])),
   filterByOperator: operatorFilterCopy[locale as Exclude<Language, "en">],
+  bookingRequired: bookingRequiredCopy[locale as Exclude<Language, "en">],
 }])) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
 
 

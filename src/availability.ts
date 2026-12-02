@@ -151,10 +151,11 @@ function merge(intervals: Interval[]) {
 export function availability(facility: Facility, now: Date, online: boolean, sections = facility.sections,
   atTime?: { date: string; minute: number }, includeHours: (section: Section, group: Hours) => boolean = () => true): Availability {
   const { date, minute } = atTime ?? localClock(now);
-  const eligible = sections.filter(section => !section.reservationOnly && fresh(section.sources.hours, now)
+  const eligible = sections.filter(section => (!section.reservationOnly || section.closure && noticeApplies(section.closure, date))
+    && fresh(section.sources.hours, now)
     && (!(section.statusRequired || section.outdoorStatusRequired) || fresh(section.sources.status, now))
     && (!(section.outdoorStatusRequired && !section.statusRequired) || fresh(section.sources.directory, now)));
-  const at = (day: string, included: Section[]) => merge(included.flatMap(section => section.hours
+  const at = (day: string, included: Section[]) => merge(included.flatMap(section => section.reservationOnly ? [] : section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group))
     .flatMap(group => (publicHoursFor(section, group, day) ?? []).filter(interval => !interval.restricted))));
   const today = at(date, sections);

@@ -598,7 +598,8 @@ function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) 
   const current = ctx();
   active.update(results, locationFix?.point, t("yourLocation"), (id, area) => areaPath(id, area, filters.plan), t("directions"), (result, section) => {
     const status = result.sectionStatuses.get(section.id) ?? result.status;
-    return { kind: status.kind, label: statusText(status, current, Boolean(filters.plan), result.facility.upcoming),
+    return { kind: status.kind, label: statusText(status, current, { planned: Boolean(filters.plan), upcoming: result.facility.upcoming,
+      reservationOnly: section.reservationOnly }),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
   });
 }

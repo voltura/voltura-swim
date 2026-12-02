@@ -144,6 +144,20 @@ test("dated caps and swim-only closures affect their own dates and service", () 
   assert.equal(hoursFor(section, section.hours[1], "2026-12-12")[0].end, 960);
 });
 
+test("reservation-only hours never qualify as public drop-in and an active verified closure remains closed", () => {
+  const now = new Date("2026-12-02T12:00Z");
+  const venue = openTestVenue(now);
+  const [section] = venue.sections;
+  section.reservationOnly = true;
+  assert.deepEqual(availability(venue, now, true), { kind: "unconfirmed", today: [] });
+  assert.deepEqual(findFacilities([venue], { ...initialFilters(), open: true }, "name", undefined, now, true), []);
+
+  section.closure = { text: "Closed", url: "https://example.com/", from: "2026-12-02", to: "2026-12-02" };
+  assert.deepEqual(availability(venue, now, true), { kind: "closed", today: [] });
+  assert.equal(availability(venue, now, true, [section], { date: "2026-12-03", minute: 780 }).kind, "unconfirmed");
+  assert.equal(translate("sv", "bookingRequired"), "Bokning krävs");
+});
+
 test("future plans combine the exact pool and entry time with facility-wide amenities", () => {
   const date = new Date("2026-12-02T12:00Z");
   const venue = openTestVenue(date);

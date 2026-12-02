@@ -22,7 +22,7 @@ export const english = {
   laterToday: "Later today",
   opensIn: "Opens in {duration}",
   lastEntryIn: "Last entry in {duration}", moreAmenities: "+{count} more",
-  closed: "Closed", unconfirmed: "Hours unconfirmed", today: "Today", directions: "Directions",
+  closed: "Closed", unconfirmed: "Hours unconfirmed", bookingRequired: "Booking required", today: "Today", directions: "Directions",
   travelMode: "Travel mode", routeDefault: "Maps default", driving: "Driving", walking: "Walking", transit: "Public transport", cycling: "Cycling",
   settings: "Settings", clear: "Clear filters", close: "Close", remove: "Remove {filter}",
   indoor: "Indoor", outdoor: "Outdoor", mixed: "Indoor and outdoor", environment: "Pool setting", any: "Any",
