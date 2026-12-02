@@ -86,6 +86,7 @@ const operatorLogos = new Map([
     ["Föreningen Valkebobadet", "valkebobadet.png", 440, 100],
     ["Himnabadets stödförening", "himnabadet.png", 120, 64],
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
+    ["Växjö kommun", "vaxjo-kommun.svg", 468, 226],
     ["Hydrotrim", "hydrotrim.jpg", 435, 54],
     ["Parken Zoo", "parken-zoo.png", 512, 512],
     ["Östersunds kommun", "ostersunds-kommun.png", 600, 148],

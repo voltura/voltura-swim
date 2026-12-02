@@ -97,10 +97,15 @@ function parseActic($, venue, source, today) {
   }
   if (venue.groups?.some(spec => !entry.some(group => group.label === spec.label))) throw new Error("Missing required Actic timetable");
   for (let index = 0; index < exceptionLists.length; index++) {
-    const groups = entry.filter(group => index === 0 ? group.kind === "swim" : group.kind === "gym");
+    let groups = entry.filter(group => index === 0 ? group.kind === "swim" : group.kind === "gym");
     for (const node of exceptionLists[index]) {
       const cells = $(node).find("span").toArray().map(element => normal($(element).text()));
       const date = dateOf(cells[0] ?? "", today);
+      if (!date && cells.length === 1) {
+        const label = venue.groups?.find(group => group.heading === cells[0])?.label ?? cells[0];
+        groups = entry.filter(group => group.label === label);
+        continue;
+      }
       const intervals = clockRanges(cells.slice(1).join(" "));
       for (const group of groups) addOverride(exceptions, group, date, intervals);
     }
@@ -1175,6 +1180,31 @@ function parseJönköpingHours($, venue, source, today) {
   return { hours: [...groups, gate], exceptions, holidays };
 }
 
+function parseLammhultSummer($, venue, source, today) {
+  const season = lines($, $("p")).map(line => line.match(/^Under (20\d{2}) har Lammhultsbadet öppet (.+)$/iu)).find(Boolean);
+  if (!season) throw new Error("Missing published Lammhultsbadet season");
+  const year = Number(season[1]);
+  const periods = season[2].matchAll(/(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)\s+(.+?)(?=,\s*\d|\s+samt\s+\d|$)/giu);
+  const blocks = Array.from(periods, ([, start, end, schedule]) => {
+    const times = {};
+    for (const [, type, time] of schedule.matchAll(/(vardagar|helger)\s+(?:klockan|kl\.?)\s+([\d.:]+\s*[-–]\s*[\d.:]+)/giu)) {
+      times[type.toLowerCase()] = clockRanges(time.replace(/\.$/u, ""));
+    }
+    if (!times.helger?.length) throw new Error("Missing Lammhultsbadet weekend hours");
+    return {
+      from: dateOf(start, today, year),
+      to: dateOf(end, today, year),
+      week: weekdays.map((_, day) => (day < 5 ? times.vardagar : times.helger) ?? []),
+    };
+  });
+  const result = publishedSummer(blocks, year, today, source);
+  if (/stängt\s+midsommarafton/iu.test($("body").text())) {
+    const midsummer = holidayDates(year).midsommarafton;
+    for (const date of result.exceptions ?? []) if (date.from === midsummer) date.intervals = [];
+  }
+  return result;
+}
+
 function parseBotkyrka($, source, today) {
   const specs = [
     { label: "Motionssim", kind: "swim", poolKind: "lap" },
@@ -2119,6 +2149,7 @@ const parsers = {
   datedLedaSummer: parseLedaSummer,
   datedParydSummer: parseParydSummer,
   vattnetsHus: parseVattnetsHus,
+  datedLammhultSummer: parseLammhultSummer,
   datedSundsvallOutdoors: parseSundsvallOutdoors,
   datedImageSchedule: parseDatedImageSchedule,
   storsjobadet: parseStorsjobadet,

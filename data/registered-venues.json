@@ -3508,6 +3508,71 @@
     }]
   },
   {
+    "id": "actic-vaxjo-simhall",
+    "name": "Actic Växjö Simhall",
+    "municipalityCode": "0780",
+    "operator": "Actic",
+    "format": "acticCarousel",
+    "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/bad/",
+    "hoursUrl": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/oppettider/",
+    "directory": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad.html",
+    "address": "Kampastigen 2",
+    "district": "Växjö",
+    "location": [56.872444, 14.816221],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "groups": [
+      { "heading": "Bad Motionsbassäng 25m", "label": "Motionsbassäng 25 m", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "Äventyrsbad", "label": "Äventyrsbad", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
+      { "name": "Äventyrsbad", "kind": "leisure" },
+      { "name": "Barnpool", "kind": "leisure" },
+      { "name": "Multibassäng", "kind": "teaching", "temperature": [29, 29] }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Badentré och biljettpriser", "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/bad/" }
+      ]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/wp-content/uploads/2020/12/actic_vaxjosimhall_simhall.jpg", "caption": "Motionsbassängen i Växjö Simhall" },
+        { "url": "/wp-content/uploads/2020/12/actic_vaxjosimhall_aventyrsbad.jpg", "caption": "Äventyrsbadet i Växjö Simhall" }
+      ]
+    }]
+  },
+  {
+    "id": "lammhultsbadet",
+    "name": "Lammhultsbadet",
+    "municipalityCode": "0780",
+    "operator": "Växjö kommun",
+    "format": "datedLammhultSummer",
+    "environment": "outdoor",
+    "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html",
+    "directory": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad.html",
+    "address": "Växjövägen 3",
+    "district": "Lammhult",
+    "location": [57.163280, 14.590809],
+    "pools": [
+      { "name": "25-metersbassänger", "kind": "lap", "length": 25, "quantity": 2 },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Lammhultsbadet är kontantfritt. Betala med kort eller Swish."],
+      "links": [
+        { "title": "Badentré och öppettider", "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://via.tt.se/pressmeddelande/3524010/nytt-och-renoverat-nar-lammhultsbadet-oppnar-for-sasongen?lang=sv&publisherId=3236898",
+      "images": [
+        { "url": "https://via.tt.se/data/images/public/3236898/3524010/5e6773d5-7679-4d13-99f4-9dcf2ca4eb6e-w_960.jpg", "caption": "Lammhultsbadet. Foto: Växjö kommun" }
+      ]
+    }]
+  },
+  {
     "id": "drottninghogsbadet",
     "name": "Drottninghögsbadet",
     "municipalityCode": "1283",
