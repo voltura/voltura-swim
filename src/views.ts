@@ -293,6 +293,7 @@ const operatorLogos = new Map([
   ["Uppsala kommun arenor och fastigheter AB", { src: `${base}operators/uppsala-arenor-och-fastigheter.svg`, kind: "local operator-logo-uppsala-arenor", width: 273, height: 79 }],
   ["Vallentuna kommun", { src: `${base}operators/vallentuna-kommun.svg`, kind: "local operator-logo-vallentuna", width: 170, height: 52 }],
   ["Sports Club Vallentuna", { src: `${base}operators/sports-club-vallentuna.png`, kind: "local operator-logo-local-dark", width: 971, height: 1014 }],
+  ["Vännäsbadet", { src: `${base}operators/vannasbadet.png`, kind: "local operator-logo-local-dark", width: 1772, height: 414 }],
   ["Hälsans Hus", { src: `${base}operators/halsans-hus.png`, kind: "local operator-logo-local-dark", width: 251, height: 55 }],
 ]);
 
@@ -302,6 +303,7 @@ export function operatorLogo(operator: string, decorative = false, inOption = fa
 }
 
 const facilityBrands = new Map([
+  ["vannasbadet", "Vännäsbadet"],
   ["eljarodsbadet", "Föreningen Eljarödsbadet"],
   ["gottsundabadet", "Gottsundabadet"],
   ["lugnets-badhus", "Lugnet"],

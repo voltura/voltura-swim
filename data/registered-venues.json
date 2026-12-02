@@ -20930,5 +20930,62 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vannasbadet",
+    "name": "Vännäsbadet",
+    "operator": "Vännäs Fastigheter AB",
+    "municipalityCode": "2460",
+    "format": "datedVannasbadet",
+    "url": "https://www.visitvannas.se/sv/vannasbadet",
+    "hoursUrl": "https://www.visitvannas.se/sv/oppettider-priser-vannasbadet",
+    "directory": "https://vannas.se/kultur-och-fritid/idrott-motion-och-friluftsliv/badplatser",
+    "address": "Fritidsvägen 15",
+    "district": "Vännäs",
+    "environment": "outdoor",
+    "location": [
+      63.91459,
+      19.76539
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "25-metersbassängen",
+        "kind": "teaching",
+        "length": 25
+      },
+      {
+        "name": "Plaskdamm",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Särskild biljett för motionssim. Tider för motionssim och simskola publiceras inför varje sommarsäsong."
+      ]
+    },
+    "contact": {
+      "phone": "+46935532075"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.visitvannas.se/sv/vannasbadet",
+        "publisher": "Visit Vännäs",
+        "images": [
+          {
+            "url": "/sites/cb_vannas/files/styles/slide_xlarge/public/P1016336_0.jpg.webp?itok=gv5CcxK5",
+            "preview": "/sites/cb_vannas/files/styles/slide_small/public/P1016336_0.jpg.webp?itok=hIJeYqSh",
+            "caption": "Vännäsbadets tempererade utomhusbassänger"
+          }
+        ]
+      }
+    ]
   }
 ]

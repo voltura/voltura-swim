@@ -1969,5 +1969,16 @@
       "https://www.vastsverige.com/hjo/produkter/guldkroksbadet/",
       "https://www.vastsverige.com/en/hjo/artiklar/public-swimming-areas/"
     ]
+  },
+  {
+    "municipalityCode": "2460",
+    "status": "in review",
+    "sources": [
+      "https://www.visitvannas.se/sv/vannasbadet",
+      "https://www.visitvannas.se/sv/oppettider-priser-vannasbadet",
+      "https://vannas.se/kultur-och-fritid/idrott-motion-och-friluftsliv/badplatser",
+      "https://www.vannasfastigheter.se/artikel/vannasbadet",
+      "https://www.vannascamping.se/camping/"
+    ]
   }
 ]

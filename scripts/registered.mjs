@@ -9161,6 +9161,60 @@ function parseSunnePark($, venue, source, today, townPage) {
   return { hours, exceptions, closure };
 }
 
+function parseVannasbadet($, _venue, source, today) {
+  const title = $("p,h2,h3").filter((_, node) => /^öppettider 20\d{2}$/iu.test(normal($(node).text()))).first();
+  const year = Number(title.text().match(/20\d{2}/u)?.[0]);
+  if (!year) throw new Error("Missing Vännäsbadet season year");
+  const section = title.parent();
+  const lapTitle = section.find("h3,h4,h5,h6").filter((_, node) => /^motionssim$/iu.test(normal($(node).text()))).first();
+  const definitions = [
+    { rows: title.nextUntil("h3,h4,h5,h6"), label: "Allmänt bad", kind: "swim" },
+    { rows: lapTitle.nextUntil("h3,h4,h5,h6"), label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 50 },
+  ];
+  const holidays = holidayDates(year);
+  const exceptions = [];
+  const openDates = [];
+  const hours = [];
+  for (const spec of definitions) {
+    const group = makeGroup(spec, emptyWeek(), source);
+    const blocks = spec.rows.filter((_, node) => /^vecka \d{1,2}(?:\s*[-–]\s*\d{1,2})?$/iu.test(normal($(node).text())));
+    if (!blocks.length && spec.poolKind) continue;
+    if (!blocks.length) throw new Error("Missing Vännäsbadet public swimming weeks");
+    hours.push(group);
+    let previousEnd = "";
+    blocks.each((_, node) => {
+      const [, first, last] = normal($(node).text()).match(/^vecka (\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?$/iu);
+      const from = isoWeekStart(year, Number(first));
+      const to = addDays(isoWeekStart(year, Number(last ?? first)), 6);
+      if (Number(first) < 1 || Number(last ?? first) > 53 || from > to) throw new Error("Invalid Vännäsbadet swimming week");
+      if (!spec.poolKind && from <= previousEnd) throw new Error("Overlapping Vännäsbadet public swimming weeks");
+      previousEnd = to;
+      const rows = lines($, $(node).next()).map(row => row.replace(/^vardag(?:ar)?\b/iu, "Måndag – fredag").replace(/^helg(?:er)?\b/iu, "Lördag – söndag"));
+      const week = parseWeek(rows);
+      const overrides = new Map(rows.flatMap(row => {
+        const labels = row.split(":")[0].toLowerCase().split(/\s*(?:&|\boch\b)\s*/u);
+        return labels.filter(name => holidays[name]).map(name => [holidays[name], clockRanges(row)]);
+      }));
+      if (!week.some(day => day?.length) && !overrides.size) throw new Error("Missing Vännäsbadet weekly times");
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        const day = (new Date(date).getUTCDay() + 6) % 7;
+        const windows = overrides.get(date) ?? week[day];
+        if (windows === null) continue;
+        if (!spec.poolKind || windows.length) addOverride(exceptions, group, date, windows);
+        if (!spec.poolKind && windows.length) openDates.push(date);
+      }
+    });
+  }
+  if (!openDates.length) throw new Error("Missing Vännäsbadet public swimming days");
+  if (Number(today.slice(0, 4)) > year) return { hours };
+  const last = openDates.at(-1);
+  if (today < openDates[0] || today > last) {
+    const dates = today < openDates[0] ? { to: addDays(openDates[0], -1) } : { from: addDays(last, 1), to: year + "-12-31" };
+    return { hours, exceptions, closure: { ...dates, text: "Stängt för säsongen", url: source.url } };
+  }
+  return { hours, exceptions };
+}
+
 function parseTosselillaSeason($, _venue, source, today) {
   const rows = $("p").toArray().map(node => lines($, node).join(" "));
   const premiere = rows.map(row => row.match(/^Premiärhelg på Tosselilla\s*(\d{1,2})\s*[-–]\s*\d{1,2} (\p{L}+) (20\d{2})$/iu)).find(Boolean);
@@ -11247,6 +11301,7 @@ const parsers = {
   datedTomelillaOutdoor: parseTomelillaOutdoor,
   datedSunnePark: parseSunnePark,
   datedTosselillaSeason: parseTosselillaSeason,
+  datedVannasbadet: parseVannasbadet,
   oasenHours: parseOasenHours,
   datedKungalvUtebad: parseKungalvUtebad,
   varnamoIndoor: parseVarnamoIndoor,
