@@ -9003,5 +9003,143 @@
         ]
       }
     ]
+  },
+  {
+    "id": "lidkopings-badhus",
+    "name": "Lidköpings badhus",
+    "municipalityCode": "1494",
+    "operator": "Lidköpings kommun",
+    "directory": "https://lidkoping.se/kultur-och-fritid/badhus",
+    "format": "lidkopingsBadhus",
+    "url": "https://lidkoping.se/kultur-och-fritid/badhus/om-badhuset",
+    "hoursUrl": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
+    "address": "Hallgatan 1",
+    "district": "Lidköping",
+    "location": [
+      58.496265,
+      13.146852
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 7
+      },
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 14,
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Badhuset stänger under sommaren när Framnäsbadet tar över. Kontrollera säsongens datum på den officiella webbplatsen."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://lidkoping.se/kultur-och-fritid/badhus/priser-pa-badhuset"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/lackokinnekulle/produkter/lidkopings-badhus/",
+        "publisher": "Carla Karlsson / Destination Läckö-Kinnekulle",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/jyrwp018714eqk80inwl/Badet_4.jpg",
+            "caption": "Bassängen i Lidköpings badhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "framnasbadet",
+    "name": "Framnäsbadet",
+    "municipalityCode": "1494",
+    "operator": "Lidköpings kommun",
+    "directory": "https://lidkoping.se/kultur-och-fritid/badhus",
+    "format": "datedFramnasbadet",
+    "environment": "outdoor",
+    "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
+    "address": "Framnäsvägen 2",
+    "district": "Framnäs",
+    "location": [
+      58.51168,
+      13.14731
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 50,
+        "temperature": [
+          27,
+          28
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "length": 20,
+        "temperature": [
+          27,
+          28
+        ]
+      },
+      {
+        "name": "Plaskdamm",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://lidkoping.se/kultur-och-fritid/badhus/priser-pa-badhuset"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/lackokinnekulle/produkter/framnasbadet-i-lidkoping/",
+        "publisher": "Mikael Sjömark / Destination Läckö-Kinnekulle",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/bs2d3fgfi9rfa7kaa9jl/Framna-sbadet-26052023-0792_MS.jpg",
+            "caption": "Utomhusbassängerna på Framnäsbadet"
+          }
+        ]
+      }
+    ]
   }
 ]

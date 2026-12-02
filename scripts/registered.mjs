@@ -996,6 +996,98 @@ function parseFalkopingOutdoors($, venue, source, today) {
   return { hours, exceptions, ...(seasonClosed ? closure() : {}) };
 }
 
+function parseLidkopingsBadhus($, _venue, source, today) {
+  const special = $("p").filter((_, node) => /^Avvikande öppettider:?$/iu.test(normal($(node).text()))).first();
+  const ordinary = lines($, special.prev("p"));
+  const warm = lines($, heading($, "^Varmvattenbassängen$").nextAll("p")).filter(row => weekdayStart.test(row));
+  const published = lines($, $("p,li"));
+  const gateRule = published.find(row => /^Kassan och entrén stänger/iu.test(row));
+  const poolLead = gateRule?.match(/simbassänger, bastu och gym stänger (\d+) minuter/iu)?.[1];
+  const lapPause = clockRanges(published.find(row => /^Ingen motionssim under barnens tid/iu.test(row)) ?? "")?.[0];
+  const ageRule = ordinary.find(row => /^tisdag/iu.test(row))?.match(/från (\d{1,2}):(\d{2}) är det (\d+)-årsgräns/iu);
+  if (!poolLead || !/stänger alltid en timme/iu.test(gateRule) || !lapPause || !ageRule) {
+    throw new Error("Missing Lidköping admission or swimming rules");
+  }
+  const restricted = (intervals, from, to, note) => intervals.flatMap(window => [
+    { ...window, end: Math.min(window.end, from) },
+    { start: Math.max(window.start, from), end: Math.min(window.end, to), restricted: true, note },
+    { ...window, start: Math.max(window.start, to) },
+  ].filter(value => value.start < value.end));
+  const specs = [
+    { label: "Insläpp", kind: "entry", lead: 60 },
+    { label: "Allmänt bad", kind: "swim", poolKind: "leisure", lead: Number(poolLead) },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25, lead: Number(poolLead) },
+    { label: "Varmvattenbassäng", kind: "swim", poolKind: "teaching", warm: true, lead: 0 },
+  ];
+  const windowsFor = (spec, day, row, gateRow = row) => {
+    const times = clockRanges(row);
+    if (times === null) return null;
+    let windows = times.map(window => ({ ...window, end: window.end - spec.lead })).filter(window => window.start < window.end);
+    const card = gateRow.match(/badkort (?:krävs|för att komma in)[^)]*?kassan öppnar (\d{1,2}):(\d{2})/iu);
+    if (card) windows = restricted(windows, 0, minutes(card[1], card[2]), "Badkort krävs");
+    if (day === 1) windows = restricted(windows, minutes(ageRule[1], ageRule[2]), 1440, ageRule[3] + "-årsgräns");
+    if (day === 4 && spec.poolKind === "lap") {
+      windows = windows.flatMap(window => [
+        { ...window, end: Math.min(window.end, lapPause.start) },
+        { ...window, start: Math.max(window.start, lapPause.end) },
+      ].filter(value => value.start < value.end));
+    }
+    return windows;
+  };
+  const hours = specs.map(spec => makeGroup(spec, weekdays.map((day, index) => {
+    const regular = ordinary.find(row => row.toLowerCase().startsWith(day)) ?? "";
+    const row = spec.warm ? warm.find(value => value.toLowerCase().startsWith(day)) ?? "" : regular;
+    return windowsFor(spec, index, row, regular);
+  }), source));
+  const exceptions = [];
+  const updated = published.find(row => /^Senast uppdaterad:/iu.test(row))?.match(/(\d{1,2} \p{L}+),?\s+(20\d{2})/u);
+  const updatedDate = updated && dateOf(updated[1], today, Number(updated[2]));
+  for (const row of lines($, special.nextAll("p"))) {
+    if (!/^\d{1,2}\s/u.test(row) || !updatedDate) continue;
+    const date = dateOf(row, updatedDate);
+    if (!date || date < addDays(today, -7) || date > addDays(today, 90)) continue;
+    const day = (new Date(date).getUTCDay() + 6) % 7;
+    hours.forEach((group, index) => {
+      if (specs[index].warm && !/stäng[dt]/iu.test(row)) return;
+      addOverride(exceptions, group, date, windowsFor(specs[index], day, row));
+    });
+  }
+  return { hours, exceptions };
+}
+
+function parseFramnasbadet($, _venue, source, today) {
+  const title = heading($, "^Öppettider (?:för )?20\\d{2}:?$");
+  const year = Number(title.text().match(/20\d{2}/u)?.[0]);
+  const rows = lines($, title.nextAll("p"));
+  const dateRange = /^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/u;
+  const blocks = rows.flatMap((row, index) => {
+    const match = row.match(dateRange);
+    return match ? [{ from: dateOf(match[1], today, year), to: dateOf(match[2], today, year),
+      week: parseWeek(rows.slice(index + 1, index + 3)) }] : [];
+  });
+  const copy = rows.join(" ");
+  const entryLead = copy.match(/kassan stänger (\d+) minuter/iu)?.[1];
+  const swimLead = copy.match(/bassängen stänger (\d+) minuter/iu)?.[1];
+  if (!year || !entryLead || !swimLead) throw new Error("Missing Framnäs season dates or cutoffs");
+  const schedule = publishedSummer(blocks, year, today, source);
+  const dates = new Map((schedule.exceptions ?? []).map(override => [override.from, override.intervals]));
+  for (const row of rows.filter(text => /^\d{1,2}\s+\p{L}+\s+/u.test(text))) {
+    const date = dateOf(row, today, year);
+    const windows = clockRanges(row);
+    if (dates.has(date) && windows !== null) dates.set(date, windows);
+  }
+  const groups = [
+    [schedule.hours[0], Number(swimLead)],
+    [makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source), Number(entryLead)],
+  ];
+  const exceptions = [];
+  for (const [date, intervals] of dates) {
+    for (const [group, lead] of groups) addOverride(exceptions, group, date,
+      intervals.map(value => ({ ...value, end: value.end - lead })).filter(value => value.start < value.end));
+  }
+  return { hours: groups.map(([group]) => group), exceptions, closure: schedule.closure };
+}
+
 function parseHeadedWeek($, venue, source, today) {
   const hours = venue.groups.map(spec => {
     const rows = lines($, heading($, spec.heading).nextUntil("h1,h2,h3,h4", "p,ul,div"))
@@ -3831,6 +3923,8 @@ const parsers = {
   markKaskad: parseMarkKaskad,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
+  lidkopingsBadhus: parseLidkopingsBadhus,
+  datedFramnasbadet: parseFramnasbadet,
   sjuntorp: parseSjuntorp,
   arenaAlvhogsborg: parseArenaAlvhogsborg,
   datedArenaSkovde: parseArenaSkovde,

@@ -596,6 +596,16 @@
     ]
   },
   {
+    "municipalityCode": "1494",
+    "status": "in review",
+    "sources": [
+      "https://lidkoping.se/kultur-och-fritid/badhus",
+      "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
+      "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
+      "https://lidkoping.se/lidkoping-vaxer/start/projekt/projekt/nytt-badhus"
+    ]
+  },
+  {
     "municipalityCode": "2482",
     "status": "in review",
     "sources": [
