@@ -5867,6 +5867,36 @@ function weeklyCell(text) {
   });
 }
 
+function parseMalaHours($, _venue, source) {
+  const title = $("main p").filter((_, node) => /^ordinarie öppettider:?\s*$/iu.test(normal($(node).text()))).first();
+  const scope = title.parent();
+  const publicWeek = emptyWeek().fill([]);
+  const lapWeek = emptyWeek().fill([]);
+  const regular = lines($, title.next());
+  const lap = lines($, scope.find("p").filter((_, node) => /^öppettider för motionssim/iu.test(normal($(node).text()))).first());
+  const booking = /krävs bokning/iu.test(normal(scope.text()));
+  const age = normal(scope.text()).match(/åldersgräns (\d+) år/iu)?.[1];
+  for (const [rows, week] of [[regular, publicWeek], [lap, lapWeek]]) {
+    for (const row of rows) {
+      const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+      if (day < 0 || /stängt.*bokningsbart/iu.test(row)) continue;
+      const times = clockRanges(row);
+      if (times === null) throw new Error("Unrecognized Malå swimming time");
+      const restrictions = week === lapWeek && (booking || age);
+      week[day] = restrictions ? times.map(interval => ({
+        ...interval,
+        ...(booking && { restricted: true }),
+        note: [booking && "Bokning krävs", age && "Från " + age + " år"].filter(Boolean).join(" · "),
+      })) : times;
+    }
+  }
+  if (!publicWeek.some(day => day.length) || !lapWeek.some(day => day.length)) throw new Error("Incomplete Malå swimming schedule");
+  return { hours: [
+    makeGroup({ label: "Allmänt bad", kind: "swim" }, publicWeek, source),
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap" }, lapWeek, source),
+  ] };
+}
+
 function parseStorumanHours($, _venue, source, today) {
   const tables = $("table").toArray().map(node => tableRows($, node));
   const groups = [
@@ -11636,6 +11666,7 @@ const parsers = {
   datedKneippbyn: parseKneippbyn,
   weeklyTables: parseWeeklyTables,
   storumanHours: parseStorumanHours,
+  malaHours: parseMalaHours,
   knivstaWeek: parseWeeklyTables,
   ystadArenaWeek: parseYstadArena,
   datedNybrostrand: parseNybrostrand,

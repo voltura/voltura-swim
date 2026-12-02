@@ -1948,6 +1948,54 @@
     ]
   },
   {
+    "id": "mala-simhall",
+    "name": "Malå simhall",
+    "operator": "Malå kommun",
+    "municipalityCode": "2418",
+    "format": "malaHours",
+    "url": "https://www.mala.se/kultur-och-fritid/friluftsliv-idrott-och-motion/simhall/",
+    "address": "Storgatan 13",
+    "district": "Malå",
+    "location": [
+      65.182932,
+      18.746799
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap"
+      }
+    ],
+    "contact": {
+      "phone": "+4695314062",
+      "email": "olle.ogren@mala.se"
+    },
+    "booking": [
+      {
+        "title": "Boka motionssim eller hyr simhallen",
+        "url": "https://mala.e-serve.se/facilities/malasimhall"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Lördagar kan simhallen hyras beroende på tillgång. Motionssim kräver bokning eller årskort med kod."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.mala.se/kultur-och-fritid/friluftsliv-idrott-och-motion/simhall/",
+        "publisher": "Malå kommun",
+        "images": [
+          {
+            "url": "/media/frboyfij/simhallen.jpg",
+            "preview": "/media/frboyfij/simhallen.jpg?width=480",
+            "caption": "Malå simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "sundbybergs-simhall",
     "name": "Sundbybergs simhall",
     "municipalityCode": "0183",

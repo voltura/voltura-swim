@@ -1312,6 +1312,16 @@
     ]
   },
   {
+    "municipalityCode": "2418",
+    "status": "in review",
+    "sources": [
+      "https://www.mala.se/kultur-och-fritid/friluftsliv-idrott-och-motion/simhall/",
+      "https://mala.e-serve.se/facilities/malasimhall",
+      "https://www.mala.se/nyheter/simhallen-oppnar-7-september/",
+      "https://www.mala.se/nyheter/oppettider-simhall-hostlov-v-44/"
+    ]
+  },
+  {
     "municipalityCode": "2421",
     "status": "in review",
     "sources": [
