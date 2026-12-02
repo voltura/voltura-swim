@@ -3444,6 +3444,68 @@ function listedExceptions(html, url, today, hours) {
   return { exceptions, notices };
 }
 
+function parseVellingeHours($, venue, source, today) {
+  const tables = $("main table");
+  const swimWeek = emptyWeek();
+  const entryWeek = emptyWeek();
+
+  for (const row of tables.first().find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+    if (day < 0) continue;
+    const swim = [];
+    const entry = [];
+    for (const line of lines($, cells.eq(1))) {
+      const intervals = clockRanges(line);
+      if (!intervals) throw new Error("Unrecognized Vellinge opening hours: " + line);
+      const swimEnd = line.match(/\((?:bad|simning) till (\d{1,2})[.:](\d{2})\)/iu);
+      const adultOnly = /vuxen(?:sim|kväll|bad)/iu.test(line);
+      const note = adultOnly ? "18-årsgräns" : /lek och bad/iu.test(line) ? "Lek och bad"
+        : /motionssim|morgonsim/iu.test(line) ? "Motionssim" : undefined;
+      for (const interval of intervals) {
+        const end = swimEnd ? minutes(swimEnd[1], swimEnd[2]) : interval.end;
+        if (!(end >= interval.end)) throw new Error("Invalid Vellinge swimming end: " + line);
+        entry.push(interval);
+        swim.push({ start: interval.start, end, ...(note && { note }), ...(adultOnly && { restricted: true }) });
+      }
+    }
+    swimWeek[day] = swim;
+    entryWeek[day] = combineSwimWindows(entry);
+  }
+
+  if (swimWeek.some(day => day === null) || !swimWeek.some(day => day.length)) {
+    throw new Error("Incomplete Vellinge public swimming schedule");
+  }
+
+  const [swimming] = venue.groups;
+  const swim = makeGroup(swimming, swimWeek, source);
+  if (!venue.entrySchedule) return { hours: [swim] };
+
+  const entry = makeGroup({ label: "Kassan", kind: "entry" }, entryWeek, source);
+  const notices = [];
+  if (/äventyrsdelen är avstängd tills\s*vidare/iu.test(normal($("main").text()))) {
+    notices.push({ text: "Äventyrsdelen är stängd tills vidare. Träningsbassängen är öppen enligt publicerat schema.",
+      url: source.url, ongoing: true });
+  }
+  const exceptions = [];
+  const updated = $("main time[datetime]").first().attr("datetime")?.slice(0, 10) ?? today;
+  const year = Number(updated.slice(0, 4));
+  for (const [label, value] of tableRows($, tables.eq(1))) {
+    const plainLabel = label.replace(/:(?:a|e)\b/giu, "");
+    const currentYear = dateOf(plainLabel, updated, year);
+    const date = currentYear && currentYear < updated ? dateOf(plainLabel, updated, year + 1) : currentYear;
+    const intervals = clockRanges(value ?? "");
+    if (!date || !intervals) continue;
+    const checkout = value.match(/kassan stänger (?:kl\.\s*)?(\d{1,2})[.:](\d{2})/iu);
+    if (intervals.length && !checkout) throw new Error("Missing Vanningen holiday admission cutoff: " + value);
+    const gates = intervals.map(({ start, end }) => ({ start, end: Math.min(end, minutes(checkout[1], checkout[2])) }));
+    if (gates.some(gate => gate.end <= gate.start)) throw new Error("Invalid Vanningen holiday admission cutoff: " + value);
+    addOverride(exceptions, swim, date, intervals);
+    addOverride(exceptions, entry, date, gates);
+  }
+  return { hours: [swim, entry], exceptions, notices };
+}
+
 function parseWeekSpans($, venue, source, today) {
   const tables = $("main table").toArray();
   const hours = venue.groups.map(spec => {
@@ -5494,6 +5556,7 @@ const parsers = {
   datedHorsjobadet: parseHorsjobadet,
   anderstorpSwim: parseAnderstorpSwim,
   poolHoursSentence: parsePoolHoursSentence,
+  vellingeHours: parseVellingeHours,
   ronnebyTable: parseRonnebyTable,
   laholmIndoor: parseLaholmIndoor,
   datedLaholmOutdoors: parseLaholmOutdoors,

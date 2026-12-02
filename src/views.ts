@@ -58,6 +58,8 @@ const operatorLogos = new Map([
     ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
     ["Mariestads kommun", "mariestads-kommun.webp", 200, 236],
     ["Salems kommun", "salems-kommun.svg", 145, 64],
+    ["Vellinge kommun", "vellinge-kommun.svg", 114, 68],
+    ["Vellinge-Näsets Simklubb", "vellinge-nasets-simklubb.png", 229, 240],
     ["Falköpings kommun", "falkopings-kommun.svg", 2364, 742],
     ["Falkenbergs kommun", "falkenbergs-kommun.svg", 166, 58],
     ["Skrea Camping", "skrea-camping.png", 1000, 895],

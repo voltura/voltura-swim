@@ -4714,6 +4714,199 @@
     ]
   },
   {
+    "id": "vanningen",
+    "name": "Vanningen",
+    "municipalityCode": "1233",
+    "operator": "Vellinge kommun",
+    "format": "vellingeHours",
+    "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen",
+    "hoursUrl": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/oppettider-och-kontakt",
+    "directory": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus",
+    "address": "Västerbrogatan 40",
+    "district": "Vellinge",
+    "location": [
+      55.469923,
+      13.010682
+    ],
+    "entrySchedule": true,
+    "groups": [
+      {
+        "label": "25-metersbassängen",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      }
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "temperature": [
+          33,
+          34
+        ]
+      }
+    ],
+    "contact": {
+      "email": "vanningen@vellinge.se",
+      "phone": "040-42 52 86"
+    },
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/priser"
+        },
+        {
+          "title": "Bassänger och bastu",
+          "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
+        "publisher": "Vellinge kommun",
+        "images": [
+          {
+            "url": "/images/18.691a468219bc695d0f84cc98/1769766079309/Motionssim.Vanningen.Vellinge%20-%20stor%20(1095177).jpg",
+            "preview": "https://vellinge.se/images/18.691a468219bc695d0f84cc98/1769766079309/x480p/Motionssim.Vanningen.Vellinge%20-%20stor%20(1095177).jpg",
+            "caption": "Motionsbassängen på Vanningen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "badhuset-vastra-ingelstad",
+    "name": "Badhuset Västra Ingelstad",
+    "municipalityCode": "1233",
+    "operator": "Vellinge kommun",
+    "format": "vellingeHours",
+    "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/badhuset-vastra-ingelstad",
+    "directory": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus",
+    "address": "Stationsvägen 1",
+    "district": "Västra Ingelstad",
+    "location": [
+      55.494954,
+      13.104196
+    ],
+    "groups": [
+      {
+        "label": "Bad",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "contact": {
+      "phone": "040-42 59 41"
+    },
+    "visit": {
+      "notes": [
+        "Vattengymnastik bokas per telefon."
+      ],
+      "links": [
+        {
+          "title": "Entrépriser och badregler",
+          "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/badhuset-vastra-ingelstad"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/badhuset-vastra-ingelstad",
+        "publisher": "Vellinge kommun",
+        "images": [
+          {
+            "url": "/images/18.3d1a1de41a01f64dd432b25e/1787639830741/image00030.jpg",
+            "preview": "https://vellinge.se/images/18.3d1a1de41a01f64dd432b25e/1787639830741/x480p/image00030.jpg",
+            "caption": "Bassängen i Västra Ingelstad"
+          },
+          {
+            "url": "/images/18.3d1a1de41a01f64dd432b24b/1787639780833/image00002.jpg",
+            "preview": "https://vellinge.se/images/18.3d1a1de41a01f64dd432b24b/1787639780833/x480p/image00002.jpg",
+            "caption": "Badhusets entré"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "falsterbo-utomhuspool",
+    "name": "Falsterbo utomhuspool",
+    "municipalityCode": "1233",
+    "operator": "Vellinge-Näsets Simklubb",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool",
+    "directory": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus",
+    "address": "Bävervägen 2",
+    "district": "Falsterbo",
+    "location": [
+      55.403876,
+      12.843824
+    ],
+    "requiredText": "Falsterbo utomhuspool",
+    "closedPattern": "Badet är stängt\\.",
+    "closureText": "Stängt för säsongen",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          27,
+          28
+        ]
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Entrépriser och badregler",
+          "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vnsk.se/nyheter/?ID=85099&NID=1177077",
+        "publisher": "Vellinge-Näsets Simklubb",
+        "images": [
+          {
+            "url": "https://cdn.sportadmin.se/739/fdeb4cedf7cf14cf69dd1f8f927bc509f860d9b86381938db500b9faf6427b6b_L.webp",
+            "caption": "Falsterbos utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "balingebadet",
     "name": "Bälingebadet",
     "municipalityCode": "0380",
