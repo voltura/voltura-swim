@@ -376,6 +376,17 @@
     ]
   },
   {
+    "municipalityCode": "0643",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://sammantraden.habokommun.se/committees/kommunstyrelsen/kommunstyrelsen-3-juni-2026/protocol/protokollpdf?downloadMode=open#page=25",
+      "https://habokommun.se/uppleva-och-gora/upplev-habo/se-och-gora/badplatser-och-hamnar",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-habo-kommun-jonkopings-lan.html",
+      "https://habocamping.se/Anlaggningen"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "0680",
     "status": "in review",
     "sources": [
