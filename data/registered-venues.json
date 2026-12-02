@@ -18218,5 +18218,133 @@
         ]
       }
     ]
+  },
+  {
+    "id": "abybadet-molndal",
+    "name": "Åbybadet",
+    "municipalityCode": "1481",
+    "operator": "Mölndals stad",
+    "format": "abybadetMolndal",
+    "url": "https://www.molndal.se/abybadet",
+    "directory": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus",
+    "hoursUrl": "https://www.molndal.se/abybadet/oppettider/alla-oppettider",
+    "exceptionsUrl": "https://www.molndal.se/abybadet",
+    "address": "Idrottsvägen 9",
+    "district": "Mölndal",
+    "location": [
+      57.6467949,
+      11.996586
+    ],
+    "contact": {
+      "phone": "031-86 89 70",
+      "email": "abybadet@molndal.se"
+    },
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "length": 50,
+        "lanes": 8,
+        "kind": "lap"
+      },
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "lanes": 4,
+        "kind": "lap"
+      },
+      {
+        "name": "Lilla och stora lekbassängen",
+        "quantity": 2,
+        "kind": "leisure"
+      },
+      {
+        "name": "Varmvattenbassänger",
+        "quantity": 2,
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Under helger och skollov är badbesöket högst tre timmar."
+      ],
+      "links": [
+        {
+          "title": "Bad, bastu och motionssim",
+          "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.molndal.se/abybadet",
+        "images": [
+          {
+            "url": "/images/18.56387b4e19a0f3f2fbe19610/1762766409120/abybadettopp1920x1080johbje.webp",
+            "preview": "/images/18.56387b4e19a0f3f2fbe19610/1762766409120/x480p/abybadettopp1920x1080johbje.webp",
+            "caption": "Simbassängen i Åbybadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "streteredsbadet",
+    "name": "Streteredsbadet",
+    "municipalityCode": "1481",
+    "operator": "Mölndals stad",
+    "format": "streteredsbadet",
+    "url": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet",
+    "directory": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus",
+    "hoursUrl": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/oppettider-och-priser",
+    "address": "Ängbackevägen 7B",
+    "district": "Kållered",
+    "location": [
+      57.607,
+      12.07596
+    ],
+    "contact": {
+      "phone": "031-317 10 13",
+      "email": "streteredsbadet@molndal.se"
+    },
+    "reservationOnly": true,
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "length": 12,
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Förboka allmänhetens bad via e-post."
+      ],
+      "links": [
+        {
+          "title": "Rehab och allmänhetens bad",
+          "url": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/rehab-och-allmanhetens-bad"
+        }
+      ]
+    },
+    "booking": [
+      {
+        "title": "Förboka bad",
+        "url": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/rehab-och-allmanhetens-bad"
+      }
+    ],
+    "photoSources": []
   }
 ]

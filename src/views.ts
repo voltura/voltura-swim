@@ -61,6 +61,7 @@ const operatorLogos = new Map([
     ["KronoCamping Saxnäs", "kronocamping-saxnas.png", 220, 225],
     ["Ölands Djur & Nöjespark", "olands-djurpark.svg", 234, 89],
     ["Håbo kommun", "habo-kommun.webp", 559, 218],
+    ["Mölndals stad", "molndals-stad.svg", 109, 112],
     ["Sundbybergs stad", "sundbybergs-stad.svg", 200, 200],
     ["Skövde kommun", "skovde-kommun.svg", 1191, 425],
     ["Skövde Simsällskap", "skovde-simsallskap.webp", 319, 329],
