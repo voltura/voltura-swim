@@ -3070,6 +3070,71 @@ function parseArvidsjaur($, venue, source) {
   return { hours };
 }
 
+function parseOverkalixIndoor($, venue, source, today, specialHours) {
+  const section = heading($, "^Öppettider$");
+  const groups = venue.groups.map(spec => ({
+    ...spec, pattern: new RegExp(spec.heading, "iu"), week: Array.from({ length: 7 }, () => []),
+  }));
+  let day = -1;
+  for (const row of lines($, section.nextUntil("h2,h3", "h4,p"))) {
+    const weekday = weekdays.indexOf(row.toLowerCase());
+    if (weekday >= 0) {
+      day = weekday;
+      continue;
+    }
+    const group = groups.find(value => value.pattern.test(row));
+    if (!group || day < 0) continue;
+    const intervals = clockRanges(row);
+    if (intervals === null) throw new Error("Unrecognized Överkalix swimming hours: " + row);
+    group.week[day].push(...intervals.map(interval => group.restricted ? { ...interval, restricted: true } : interval));
+  }
+  if (!groups.some(group => group.week.some(intervals => intervals.length))) throw new Error("Missing Överkalix opening hours");
+  const hours = groups.map(group => makeGroup(group, group.week, source));
+  const year = today.slice(0, 4);
+  const season = normal(section.parent().text());
+  const status = specialHours ? load(specialHours) : undefined;
+  const reopening = status
+    ? status(".news-intro").toArray().map(node => normal(status(node).text()))
+      .filter(row => /öppnar badhusbassängen för säsongen/iu.test(row))
+      .map(row => dateOf(row, today)).find(date => date?.startsWith(year + "-08-"))
+    : undefined;
+  const end = reopening ?? year + "-09-01";
+  const closure = /öppetsäsong är från början av september till slutet av maj/iu.test(season)
+    && today >= year + "-06-01" && today < end
+    ? { from: year + "-06-01", to: addDays(end, -1), text: "Stängt för säsongen", url: source.url } : undefined;
+  return { hours, closure };
+}
+
+function overkalixClosureNews(venue, html, today, hours) {
+  const $ = load(html);
+  const cards = $("a.news-article-link").toArray();
+  if (!cards.length) throw new Error("Missing Överkalix municipal news");
+  const exceptions = [];
+  const notices = [];
+  for (const element of cards) {
+    const card = $(element);
+    const title = normal(card.find(".news-body h3").text());
+    const summary = normal(card.find(".news-intro").text());
+    if (!/^(?:badhuset|badhusets bassäng|simbassängen|simhallen)\b.*stäng/iu.test(title) ||
+      !/(?:håller|är) stäng[dt]/iu.test(summary) || /fram till|tills vidare|mellan/iu.test(summary)) continue;
+    const published = dateOf(normal(card.find(".news-meta .date").text()), today);
+    const date = published && dateOf(title, published);
+    if (!date || date < today || date < published || date > addDays(published, 30)) continue;
+    for (const group of hours) addOverride(exceptions, group, date, []);
+    notices.push({ from: date, to: date, text: title, url: new URL(card.attr("href"), venue.exceptionsUrl).href });
+  }
+  return { exceptions, notices };
+}
+
+function parseOverkalixSummer($, _venue, source, today) {
+  const text = normal($("body").text());
+  if (!/heated outdoor pool is open from mid-June to mid-August/iu.test(text)) throw new Error("Missing Överkalix Camping pool season");
+  const year = Number(today.slice(0, 4));
+  if (today < year + "-06-01") return { closure: { from: year + "-01-01", to: year + "-05-31", text: "Stängt för säsongen", url: source.url } };
+  if (today > year + "-08-31") return { closure: { from: year + "-09-01", to: year + 1 + "-05-31", text: "Stängt för säsongen", url: source.url } };
+  return {};
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -8779,6 +8844,8 @@ const parsers = {
   datedPajalaWeeks: parsePajalaWeeks,
   arvidsjaurWeek: parseArvidsjaur,
   datedAlvsbynWeeks: parseAlvsbynWeeks,
+  overkalixWeek: parseOverkalixIndoor,
+  overkalixSummer: parseOverkalixSummer,
   malmoHours: parseMalmoHours,
   maserhallen: parseMaserhallen,
   hogevallHours: parseHogevall,
@@ -8943,7 +9010,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const parsedFactsPage = facts ? load(facts) : undefined;
   const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer"].includes(venue.format) ? parsedFactsPage : specialHours;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today, supportingPage);
-  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer"].includes(venue.format);
+  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer"].includes(venue.format);
   const scheduleMayBeUnpublished = ["vastervikResort", "solvikenPool", "blackstadPool"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
@@ -8991,6 +9058,7 @@ function registeredExceptions(venue, html, today, hours) {
   if (venue.format === "nordpoolen") return nordpoolenLapNotices(venue, html, today, hours);
   if (venue.format === "jokkmokkWeek") return jokkmokkBookingNotices(venue, html, today, hours);
   if (venue.format === "piteaIndoor") return piteaHolidayHours(venue, html, today, hours);
+  if (venue.format === "overkalixWeek") return overkalixClosureNews(venue, html, today, hours);
   if (venue.format === "lugnetCalendar") return lugnetEventHours(venue, html, today);
   if (venue.format === "bjursasWeek") return bjursasSchoolHolidayHours(venue, html, today, hours);
   if (venue.format === "maserhallen") return maserhallenHolidays(venue, html, today, hours);

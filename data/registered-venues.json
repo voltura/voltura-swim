@@ -2324,6 +2324,62 @@
     ]
   },
   {
+    "id": "badhuset-overkalix",
+    "name": "Badhuset i Överkalix",
+    "municipalityCode": "2513",
+    "operator": "Överkalix kommun",
+    "format": "overkalixWeek",
+    "url": "https://www.overkalix.se/kultur-och-fritid/fritidsanlaggningar/badhuset/",
+    "exceptionsUrl": "https://www.overkalix.se/kultur-och-fritid/",
+    "address": "Skolgatan 2B",
+    "district": "Överkalix",
+    "location": [66.327379, 22.835303],
+    "groups": [
+      { "heading": "^Öppet bad\\b", "label": "Öppet bad", "kind": "swim" },
+      { "heading": "^Motionssim\\b", "label": "Motionssim", "kind": "swim", "poolKind": "lap" },
+      { "heading": "^Friskvård", "label": "Friskvård", "kind": "swim", "restricted": true }
+    ],
+    "pools": [{ "name": "Simbassängen", "kind": "lap" }],
+    "amenities": ["sauna"],
+    "visit": { "notes": ["Fri entré. Motionssim har 15-årsgräns."] },
+    "photoSources": [{
+      "url": "https://www.overkalix.se/kultur-och-fritid/fritidsanlaggningar/badhuset/",
+      "images": [
+        { "url": "/media/trvc4myx/badhuset-tom-bassang.jpg?width=1280&format=webp", "preview": "/media/trvc4myx/badhuset-tom-bassang.jpg?width=480&format=webp", "caption": "Bassängen i Överkalix badhus" },
+        { "url": "/media/b2qfjfy1/badhuset-ute-utomhus-exterior.jpg?width=1000&format=webp", "preview": "/media/b2qfjfy1/badhuset-ute-utomhus-exterior.jpg?width=480&format=webp", "caption": "Entrén till badhuset vid skolområdet" }
+      ]
+    }]
+  },
+  {
+    "id": "overkalix-camping-utebad",
+    "name": "Överkalix Camping utebad",
+    "municipalityCode": "2513",
+    "operator": "Explore the North",
+    "format": "overkalixSummer",
+    "environment": "outdoor",
+    "url": "https://explorethenorth.se/lodges/grand-arctic-resort",
+    "factsUrl": "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/",
+    "address": "Bulandsgatan 2",
+    "district": "Överkalix",
+    "location": [66.329691, 22.836691],
+    "pools": [
+      { "name": "Uppvärmd utomhusbassäng", "kind": "leisure" },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Utomhusbadet håller normalt öppet från mitten av juni till mitten av augusti. Dagskort säljs till besökare som inte bor på campingen."],
+      "links": [{ "title": "Sommarpoolens besöksinformation", "url": "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/",
+      "publisher": "Visit Överkalix",
+      "images": [
+        { "url": "/media/hlyptdfc/img_4502.jpg?width=1400", "preview": "/media/hlyptdfc/img_4502.jpg?width=480", "caption": "Sommarpoolen vid Överkalix Camping" },
+        { "url": "/media/fttdohum/img_4497.jpg?width=1400", "preview": "/media/fttdohum/img_4497.jpg?width=480", "caption": "Utomhusbassängen med rutschkana" }
+      ]
+    }]
+  },
+  {
     "id": "lillpitepoolen",
     "name": "Lillpitepoolen",
     "municipalityCode": "2581",

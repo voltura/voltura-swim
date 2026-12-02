@@ -1034,6 +1034,16 @@
     ]
   },
   {
+    "municipalityCode": "2513",
+    "status": "in review",
+    "sources": [
+      "https://www.overkalix.se/kultur-och-fritid/fritidsanlaggningar/badhuset/",
+      "https://www.overkalix.se/kultur-och-fritid/",
+      "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/",
+      "https://explorethenorth.se/lodges/grand-arctic-resort"
+    ]
+  },
+  {
     "municipalityCode": "2580",
     "status": "in review",
     "sources": [

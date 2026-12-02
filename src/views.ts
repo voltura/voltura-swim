@@ -172,6 +172,8 @@ const operatorLogos = new Map([
     ["Kangos IK", "kangos-ik.jpg", 139, 160],
     ["Gällivare kommun", "gallivare-kommun.png", 1016, 374],
     ["Vattenpalatset i Mönsterås AB", "vattenpalatset-monsteras.png", 280, 144],
+    ["Överkalix kommun", "overkalix-kommun.png", 272, 76],
+    ["Explore the North", "explore-the-north.svg", 875.21, 237.03],
     ["Bodens kommun", "bodens-kommun.svg", 125, 44],
     ["Arjeplogs kommun", "arjeplogs-kommun.svg", 174, 66],
     ["Edefors Utveckling AB", "edeforsbygden.png", 1024, 461],
