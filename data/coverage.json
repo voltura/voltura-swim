@@ -217,6 +217,17 @@
     ]
   },
   {
+    "municipalityCode": "0319",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.alvkarleby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus.html",
+      "https://www.alvkarleby.se/uppleva-och-gora/turistinspiration/gora/bad.html",
+      "https://www.alvkarleby.se/uppleva-och-gora/turistinspiration/bo/vandrarhem.html",
+      "https://www.dalalvensrum.se/"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "0331",
     "status": "in review",
     "sources": [
