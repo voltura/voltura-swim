@@ -4063,6 +4063,173 @@
     "pools": [{ "name": "50-metersbassäng", "kind": "lap", "length": 50 }]
   },
   {
+    "id": "arena-skovde",
+    "name": "Arena Skövde",
+    "operator": "Skövde kommun",
+    "municipalityCode": "1496",
+    "format": "datedArenaSkovde",
+    "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/",
+    "exceptionsUrl": "https://www.arenaskovde.se/nyheter1/renovering-pa-arena-skovde/",
+    "directory": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter",
+    "address": "Egnells väg 1",
+    "district": "Skövde",
+    "location": [58.393858, 13.839017],
+    "groups": [{ "label": "Upplevelsebad", "kind": "swim", "poolKind": "leisure" }],
+    "pools": [
+      { "name": "Vågbassäng", "kind": "leisure" },
+      { "name": "Drakpool", "kind": "leisure" },
+      { "name": "Varmbassäng", "kind": "leisure", "temperature": [34, 34] }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "visit": {
+      "notes": ["Badpass behöver bokas under helger och lov."],
+      "links": [
+        { "title": "Boka badpass och se priser", "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/" }
+      ]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/contentassets/4332050104af4347bb8d204adbd95c8f/arenabadet-29.jpg", "caption": "Upplevelsebadet på Arena Skövde" },
+        { "url": "/globalassets/kakelblocksbilder/1170x350px/1170x350px_vagpoolen_2203.png", "caption": "Vågpoolen" }
+      ]
+    }]
+  },
+  {
+    "id": "arena-skovde-motionssim",
+    "facilityId": "arena-skovde",
+    "name": "Motionssim",
+    "operator": "Skövde kommun",
+    "municipalityCode": "1496",
+    "format": "datedArenaSkovde",
+    "url": "https://www.arenaskovde.se/bad--simning/motionssim/",
+    "exceptionsUrl": "https://www.arenaskovde.se/nyheter1/renovering-pa-arena-skovde/",
+    "address": "Egnells väg 1",
+    "district": "Skövde",
+    "location": [58.393858, 13.839017],
+    "groups": [{ "label": "Motionsbassäng", "kind": "swim", "poolKind": "lap", "poolLength": 25 }],
+    "pools": [{ "name": "Motionsbassäng", "kind": "lap", "length": 25, "lanes": 7 }],
+    "photoSources": [{
+      "images": [{ "url": "/contentassets/183a1959f4444ceba2cd9b08a76b84f7/motionssim_251110-92.jpg", "caption": "Motionssim på Arena Skövde" }]
+    }]
+  },
+  {
+    "id": "arena-skovde-multibassang",
+    "facilityId": "arena-skovde",
+    "name": "Multibassäng",
+    "operator": "Skövde kommun",
+    "municipalityCode": "1496",
+    "format": "datedArenaSkovde",
+    "url": "https://www.arenaskovde.se/bad--simning/multibassang/",
+    "exceptionsUrl": "https://www.arenaskovde.se/nyheter1/renovering-pa-arena-skovde/",
+    "address": "Egnells väg 1",
+    "district": "Skövde",
+    "location": [58.393858, 13.839017],
+    "groups": [{ "label": "Multibassäng", "kind": "swim", "poolKind": "teaching" }],
+    "pools": [{ "name": "Multibassäng", "kind": "teaching" }],
+    "photoSources": [{
+      "images": [{ "url": "/globalassets/kakelblocksbilder/1170x350px/1170x350px_multibassang1_2204.png", "caption": "Multibassängen på Arena Skövde" }]
+    }]
+  },
+  {
+    "id": "arena-skovde-barnbassang",
+    "facilityId": "arena-skovde",
+    "name": "Barnbassäng",
+    "operator": "Skövde kommun",
+    "municipalityCode": "1496",
+    "format": "datedArenaSkovde",
+    "url": "https://www.arenaskovde.se/bad--simning/barnbassang/",
+    "exceptionsUrl": "https://www.arenaskovde.se/nyheter1/renovering-pa-arena-skovde/",
+    "address": "Egnells väg 1",
+    "district": "Skövde",
+    "location": [58.393858, 13.839017],
+    "groups": [{ "label": "Barnbassäng", "kind": "swim", "poolKind": "teaching" }],
+    "pools": [{ "name": "Barnbassäng", "kind": "teaching" }],
+    "photoSources": [{
+      "images": [{ "url": "/globalassets/kakelblocksbilder/1170x350px/1170x350px_barnbassang1_2204.png", "caption": "Barnbassängen på Arena Skövde" }]
+    }]
+  },
+  {
+    "id": "billingebadet",
+    "name": "Billingebadet",
+    "operator": "Skövde kommun",
+    "municipalityCode": "1496",
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
+    "address": "Alphyddevägen",
+    "district": "Billingen",
+    "location": [58.404918, 13.822396],
+    "requiredText": "50-metersbassäng",
+    "closedPattern": "stängt för säsongen",
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 50 },
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Badentré och biljettpriser", "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet" }]
+    },
+    "photoSources": [{
+      "publisher": "Mattias Nilsson / Skövde kommun",
+      "images": [{
+        "url": "https://static.skovde.se/contentassets/ce439649a23c49a9b7eeb35de1d320ba/billingebadet_240702-11.webp",
+        "caption": "Bad i Billingebadets utomhusbassäng"
+      }]
+    }]
+  },
+  {
+    "id": "tidanbadet",
+    "name": "Tidanbadet",
+    "operator": "Skövde Simsällskap",
+    "municipalityCode": "1496",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/tidanbadet",
+    "address": "Skolvägen 11",
+    "district": "Tidan",
+    "location": [58.57367, 14.00148],
+    "requiredText": "öppet varje dag under sommaren",
+    "pools": [{ "name": "Utomhusbassänger", "kind": "leisure", "quantity": 2 }],
+    "visit": {
+      "notes": ["Sommaröppet. Kontakta Skövde Simsällskap för säsongens öppettider och priser."],
+      "links": [{ "title": "Skövde Simsällskap", "url": "https://www.skovdess.com/" }]
+    },
+    "photoSources": [{
+      "publisher": "Skövde kommun",
+      "images": [{
+        "url": "https://static.skovde.se/contentassets/6ce91778c32d4899a7ef287a2b361eda/tidans_utebad2.webp",
+        "caption": "Tidanbadets utomhusbassäng"
+      }]
+    }]
+  },
+  {
+    "id": "nybobadet",
+    "name": "Nybobadet",
+    "operator": "Nybo samhällsförening",
+    "municipalityCode": "1496",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/nybobadet",
+    "address": "Nybo",
+    "district": "Värsås",
+    "location": [58.34951, 14.057786],
+    "requiredText": "används för allmänna bad",
+    "pools": [{ "name": "Utomhusbassäng", "kind": "leisure" }],
+    "visit": {
+      "notes": ["Sommarbad. Kontakta Nybo samhällsförening för säsongens öppettider och priser."],
+      "links": [{ "title": "Information om Nybobadet", "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/nybobadet" }]
+    },
+    "photoSources": [{
+      "publisher": "Mattias Nilsson / Skövde kommun",
+      "images": [{
+        "url": "https://static.skovde.se/contentassets/ab8763804534449da8b067d8f702b1e9/varsas_190705-40.jpg",
+        "caption": "Vy över Nybobadet"
+      }]
+    }]
+  },
+  {
     "id": "valbobadet",
     "name": "Valbobadet",
     "municipalityCode": "2180",

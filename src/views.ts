@@ -53,6 +53,8 @@ const operatorLogos = new Map([
     ["Haninge kommun", "haninge-kommun.svg", 264, 82],
     ["Upplands-Bro kommun", "upplands-bro-kommun.svg", 385, 99],
     ["Sundbybergs stad", "sundbybergs-stad.svg", 200, 200],
+    ["Skövde kommun", "skovde-kommun.svg", 1191, 425],
+    ["Skövde Simsällskap", "skovde-simsallskap.webp", 319, 329],
     ["Sigtuna kommun", "sigtuna-kommun.svg", 151, 49],
     ["Salems kommun", "salems-kommun.svg", 145, 64],
     ["Göteborgs Stad", "goteborgs-stad.svg", 211, 70],

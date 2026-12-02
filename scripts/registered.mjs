@@ -839,6 +839,52 @@ function parseArenaAlvhogsborg($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseArenaSkovde($, venue, source, today, renovation) {
+  const [spec] = venue.groups;
+  const group = makeGroup(spec, emptyWeek(), source);
+  const notices = [];
+  let closure;
+  if (renovation) {
+    const project = load(renovation);
+    const article = lines(project, project("main p"));
+    const dates = article.findIndex(row => /^Viktiga datum:/iu.test(row));
+    const milestones = article.slice(dates + 1);
+    const starts = milestones.find(row => /fas 1 inleds/iu.test(row));
+    const closes = milestones.find(row => /hela Arena Skövde Bad stänger för renovering/iu.test(row));
+    const reopens = milestones.find(row => spec.poolKind === "lap"
+      ? /motionsbassängen beräknas kunna öppna/iu.test(row)
+      : /anläggningen, förutom motionsbassäng, beräknas kunna öppna/iu.test(row));
+    const from = closes && dateOf(closes, today);
+    const openingMonth = reopens && dateOf("1 " + reopens, today);
+    if (from && openingMonth && from < openingMonth && today < openingMonth) {
+      closure = { from, to: addDays(openingMonth, -1), text: "Stängt för renovering", url: venue.exceptionsUrl };
+      const renovationStart = starts && dateOf(starts, today);
+      if (venue.id === "arena-skovde" && renovationStart) {
+        notices.push({ from: renovationStart, to: addDays(from, -1), text: "Renovering påverkar delar av upplevelsebadet", url: venue.exceptionsUrl });
+      }
+    }
+    if (closure && today >= closure.from) return { hours: [group], closure, notices };
+  }
+  const rows = heading($, "^Öppettider$").next("ol.week-list").children("li.week-day-list");
+  const exceptions = [];
+  let previous;
+  for (const row of rows.toArray()) {
+    const date = dateOf(normal($(row).find(".short-date").text()), today);
+    const day = weekdays.indexOf(normal($(row).find(".day").text()).toLowerCase());
+    if (!date || day !== (new Date(date).getUTCDay() + 6) % 7 || previous && date !== addDays(previous, 1)) {
+      throw new Error("Broken Arena Skövde calendar dates");
+    }
+    previous = date;
+    const cell = $(row).find(".time");
+    const ranges = cell.children("span").toArray().map(node => normal($(node).text())).join(" ");
+    const windows = clockRanges(ranges || normal(cell.text()));
+    if (windows === null) throw new Error("Missing Arena Skövde calendar hours on " + date);
+    addOverride(exceptions, group, date, windows);
+  }
+  if (!exceptions.some(entry => entry.from === today)) throw new Error("Missing current Arena Skövde calendar");
+  return { hours: [group], exceptions, closure, notices };
+}
+
 function parseHeadedWeek($, venue, source, today) {
   const hours = venue.groups.map(spec => {
     const rows = lines($, heading($, spec.heading).nextUntil("h1,h2,h3,h4", "p,ul,div"))
@@ -2962,6 +3008,7 @@ const parsers = {
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   sjuntorp: parseSjuntorp,
   arenaAlvhogsborg: parseArenaAlvhogsborg,
+  datedArenaSkovde: parseArenaSkovde,
   headedWeek: parseHeadedWeek,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
   strandbadetHours: parseStrandbadetHours,
@@ -3049,7 +3096,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
   const published = venue.format === "datedLimeparkCalendar" || venue.format === "datedServiceGuide" ? opening : load(opening);
-  const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today);
+  const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today, specialHours);
   const seasonal = ["summer", "seasonNotice", "factsOnly"].includes(venue.format);
   if (seasonal && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated");
@@ -3057,7 +3104,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     !datedOnly && hours.some(group => group.week.some(value => value === null)))) {
     throw new Error("Incomplete opening hours");
   }
-  const irregular = specialHours ? registeredExceptions(venue, specialHours, today, hours) : { exceptions: [], notices: [] };
+  const irregular = specialHours && venue.format !== "datedArenaSkovde"
+    ? registeredExceptions(venue, specialHours, today, hours) : { exceptions: [], notices: [] };
   const previousStatus = previousSection?.sources.status;
   const factsData = facts ? parsedFacts(load(facts), venue, factsUrl) : {
     address: previousSection?.address ?? venue.address, location: previousSection?.location ?? venue.location,
@@ -3069,13 +3117,13 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     notices: [...notices, ...irregular.notices], pools: venue.pools ?? [],
     amenities: Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key =>
       [key, { available: venue.amenities?.includes(key) || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
-    statusRequired: Boolean(venue.exceptionsUrl),
+    statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
     schedules: venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [],
     booking: [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit }),
   };
-  if (venue.exceptionsUrl && !specialHours && previousStatus) {
+  if (venue.exceptionsUrl && venue.format !== "datedArenaSkovde" && !specialHours && previousStatus) {
     section.exceptions = previousSection.exceptions;
     section.notices = previousSection.notices;
   }

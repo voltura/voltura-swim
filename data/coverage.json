@@ -449,6 +449,18 @@
     ]
   },
   {
+    "municipalityCode": "1496",
+    "status": "in review",
+    "sources": [
+      "https://www.skovde.se/uppleva-gora/fritidsaktiviteter",
+      "https://www.arenaskovde.se/bad--simning/upplevelsebad/",
+      "https://www.arenaskovde.se/nyheter1/renovering-pa-arena-skovde/",
+      "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
+      "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/tidanbadet",
+      "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/nybobadet"
+    ]
+  },
+  {
     "municipalityCode": "2080",
     "status": "in review",
     "sources": [
