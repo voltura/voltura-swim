@@ -441,7 +441,7 @@ function venuePhotos($, item, source) {
     const src = $(element).attr("src");
     if (!src) return [];
     const url = new URL(src, city);
-    if (url.origin !== city || !/^\/optimized\//u.test(url.pathname) || !/\.(?:jpe?g|png|webp)$/iu.test(url.pathname)) return [];
+    if (url.origin !== city || !url.pathname.startsWith("/optimized/") || !/\.(?:jpe?g|png|webp)$/iu.test(url.pathname)) return [];
     const caption = normal($(element).attr("alt") ?? "");
     const dedicated = url.pathname.includes("/" + item.facilityId + "/");
     const hero = index === 0 && /\/c2x1_|\/b16x9_|\/serviceunitspage\//u.test(url.pathname);

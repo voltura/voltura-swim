@@ -1304,7 +1304,7 @@ function borasSpecialHours(venue, html, today, hours) {
     if (date && windows !== null) apply(date, date, windows);
   }
   const year = Number($("p").toArray().map(node => normal($(node).text()))
-    .find(text => /^Senast ändrad:/u.test(text))?.match(/\b20\d{2}\b/u)?.[0]);
+    .find(text => text.startsWith("Senast ändrad:"))?.match(/\b20\d{2}\b/u)?.[0]);
   for (const row of tableRows($, content.find("table"))) {
     const [label, , activity, schedule] = row;
     if (!label || !schedule) continue;
@@ -1740,7 +1740,7 @@ function parseHudikSwim($, venue, source, today) {
   }
 
   const relax = heading($, "^Ändrade öppettider under relaxkvällarna$").parent().text();
-  const adjustment = relax.match(/Datum:\s*([^\.]+20\d{2})/iu)?.[1];
+  const adjustment = relax.match(/Datum:\s*([^.]+20\d{2})/iu)?.[1];
   const shortSession = relax.match(/öppet för allmänheten klockan (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
   const revised = relax.match(/öppnar klockan (\d{1,2})[.:](\d{2}).*?stänger klockan (\d{1,2})[.:](\d{2})/iu);
   if (adjustment && (shortSession || revised)) {
@@ -2022,7 +2022,7 @@ function parseBlackstadPool($, _venue, source, today) {
   }) };
 }
 
-function parseHultsfredHours($, venue, source, today) {
+function parseHultsfredHours($, venue, source) {
   const article = $("article.single").first();
   const table = article.find("table").first();
   if (!table.length) throw new Error("Missing Hultsfred swimming timetable");
@@ -2305,7 +2305,7 @@ function parseTarnabadet($, _venue, source, today) {
   result.hours.push(entry);
   const mid = holidayDates(year);
   const closesMidsummer = rows.some(row => /midsommarafton\/midsommardagen stängt/iu.test(row));
-  for (const day of [...(result.exceptions ?? [])]) {
+  for (const day of result.exceptions?.slice() ?? []) {
     if (closesMidsummer && [mid.midsommarafton, mid.midsommardagen].includes(day.from)) day.intervals = [];
     addOverride(result.exceptions, entry, day.from, day.intervals.map(value => ({
       ...value, end: Math.min(value.end, cutoff),
@@ -3045,7 +3045,7 @@ function parseStromstadSimhall($, _venue, source) {
   const week = parseWeek(rows.map(row => row.day + " " + row.time));
   const adultNote = lines($, list.closest(".vc_column-inner").find("p")).find(row => /^\*\s*Vuxensim/iu.test(row));
   const adultHours = adultNote && clockRanges(adultNote);
-  for (const { day, time } of rows.filter(row => row.time.includes("*"))) {
+  for (const { day } of rows.filter(row => row.time.includes("*"))) {
     const index = weekdays.indexOf(day.toLowerCase());
     const interval = week[index]?.[0];
     if (!interval || week[index].length !== 1 || adultHours?.length !== 1 || adultHours[0].start <= interval.start ||
@@ -4129,7 +4129,6 @@ function parseHalledal($, venue, source, today) {
   const table = tableRows($, $("main table").first());
   const hours = venue.groups.map(spec => harnosandTableHours(table, spec.column, spec, source));
   const swim = hours.find(group => group.kind === "swim");
-  const entry = hours.find(group => group.kind === "entry");
   const captions = table[0].findIndex(cell => /mer information/iu.test(cell));
   const saturday = table.find(row => /^lördag$/iu.test(row[0]));
   const year = Number(today.slice(0, 4));
@@ -8732,7 +8731,7 @@ function parseEslovOutdoor($, venue, source, today, facts) {
   }
   if (!lead) return result;
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
-  for (const { from: date, intervals } of [...result.exceptions]) {
+  for (const { from: date, intervals } of result.exceptions.slice()) {
     const day = (new Date(date).getUTCDay() + 6) % 7;
     const gates = intervals.flatMap(interval => openGate[day].map(gate => ({
       start: Math.max(interval.start, gate.start), end: Math.min(gate.end, interval.end - lead),
@@ -14507,7 +14506,7 @@ async function registeredPhotos(venue, previous, fetchOfficial, trySource) {
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
-  const results = new Array(venues.length);
+  const results = [];
   let next = 0;
   // The shared importer still caps concurrent requests to each source host.
   await Promise.all(Array.from({ length: Math.min(venues.length, 16) }, async () => {

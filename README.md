@@ -16,14 +16,14 @@ Install Voltura Swim to browse the last saved catalogue offline. Settings includ
 
 ## Run locally
 
-With Node.js 24 or later, start with the checked-in catalogue snapshot.
+With Node.js 26 LTS, start with the checked-in catalogue snapshot.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-To fetch current hours, photos and class timetables, install Chromium and run the importer.
+Run `npm run lint` for JavaScript and TypeScript checks and `npm test` for the Node test suite. To fetch current hours, photos and class timetables, install Chromium and run the importer.
 
 ```sh
 npx playwright install chromium
@@ -49,7 +49,7 @@ The [ratings endpoint](hosting/swim-ratings.php) also runs on one.com, using PHP
 
 Opening hours, dates and lane counts come from the structured catalogue. Descriptions and labels can use machine translation. Access rules use reviewed translations where available and stay in Swedish when review is pending. **Official sources** lets you view the original wording.
 
-To generate source translations locally, use Python 3.13, install the dependencies, and run `python scripts/translate-source.py` after importing. It writes versioned files to `public/data/source-text/`. The installed app can cache viewed languages, app files and the last catalogue for offline browsing. [Dependencies](scripts/translation-requirements.txt) · [SMaLL-100](https://huggingface.co/alirezamsh/small100) · [OPUS-MT English–Icelandic](https://huggingface.co/Helsinki-NLP/opus-mt-en-is)
+To generate source translations locally, use Python 3.14, install the dependencies, and run `python scripts/translate-source.py` after importing. It writes versioned files to `public/data/source-text/`. The installed app can cache viewed languages, app files and the last catalogue for offline browsing. [Dependencies](scripts/translation-requirements.txt) · [SMaLL-100](https://huggingface.co/alirezamsh/small100) · [OPUS-MT English–Icelandic](https://huggingface.co/Helsinki-NLP/opus-mt-en-is)
 
 </details>
 
