@@ -70,4 +70,19 @@ checkRatings(saveSwimRating($db, array_replace($fourth, ['voter' => str_repeat('
 checkRatings(saveSwimRating($db, $fourth, '192.0.2.1', $day + 86400)['count'] === 5,
     'The facility allowance renews the next day.');
 
+$legacy = new PDO('sqlite::memory:');
+$legacy->exec("CREATE TABLE votes (facility TEXT NOT NULL, voter TEXT NOT NULL, stars INTEGER NOT NULL,
+    PRIMARY KEY (facility, voter)) WITHOUT ROWID;
+    INSERT INTO votes VALUES ('pool-a', 'existing-a', 2), ('pool-a', 'existing-b', 5);");
+initializeSwimRatingTotals($legacy);
+checkRatings(swimRatingSummary($legacy) === ['pool-a' => ['count' => 2, 'average' => 3.5]],
+    'Existing databases keep ratings when the totals table is added.');
+$legacy->exec("UPDATE votes SET stars=3 WHERE voter = 'existing-a';
+    DELETE FROM votes WHERE voter = 'existing-b';
+    INSERT INTO votes VALUES ('pool-b', 'existing-b', 4);");
+initializeSwimRatingTotals($legacy);
+checkRatings(swimRatingSummary($legacy) === [
+    'pool-a' => ['count' => 1, 'average' => 3.0], 'pool-b' => ['count' => 1, 'average' => 4.0],
+], 'Totals stay current with writes from the previous endpoint and a repeated migration.');
+
 echo "Rating catalogue cache and SQLite vote checks passed.\n";

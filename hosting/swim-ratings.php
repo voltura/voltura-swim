@@ -23,7 +23,38 @@ function swimRatingsDb(string $path): PDO
         PRIMARY KEY (day, rate_key, facility, voter)
     ) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS config (name TEXT PRIMARY KEY, value TEXT NOT NULL, checked INTEGER NOT NULL DEFAULT 0)');
+    initializeSwimRatingTotals($db);
     return $db;
+}
+
+function initializeSwimRatingTotals(PDO $db): void
+{
+    if ($db->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rating_totals'")->fetchColumn()) {
+        return;
+    }
+    // Keep totals in step with every vote, including writes by the previous endpoint during rollback.
+    $db->beginTransaction();
+    try {
+        $db->exec('CREATE TABLE IF NOT EXISTS rating_totals (
+            facility TEXT PRIMARY KEY, count INTEGER NOT NULL, points INTEGER NOT NULL
+        ) WITHOUT ROWID;
+        INSERT OR IGNORE INTO rating_totals SELECT facility, COUNT(*), SUM(stars) FROM votes GROUP BY facility;
+        CREATE TRIGGER IF NOT EXISTS rating_total_added AFTER INSERT ON votes BEGIN
+            INSERT INTO rating_totals VALUES (NEW.facility, 1, NEW.stars)
+                ON CONFLICT(facility) DO UPDATE SET count = count + 1, points = points + NEW.stars;
+        END;
+        CREATE TRIGGER IF NOT EXISTS rating_total_edited AFTER UPDATE OF stars ON votes BEGIN
+            UPDATE rating_totals SET points = points + NEW.stars - OLD.stars WHERE facility = OLD.facility;
+        END;
+        CREATE TRIGGER IF NOT EXISTS rating_total_removed AFTER DELETE ON votes BEGIN
+            UPDATE rating_totals SET count = count - 1, points = points - OLD.stars WHERE facility = OLD.facility;
+            DELETE FROM rating_totals WHERE facility = OLD.facility AND count = 0;
+        END;');
+        $db->commit();
+    } catch (Throwable $error) {
+        $db->rollBack();
+        throw $error;
+    }
 }
 
 function swimRatingRequest(string $body): ?array
@@ -74,8 +105,8 @@ function swimRatingFacility(PDO $db, string $facility, int $now, callable $load)
 
 function swimRatingSummary(PDO $db, ?string $facility = null): array
 {
-    $query = $db->prepare('SELECT facility, COUNT(*) AS count, AVG(stars) AS average FROM votes'
-        . ($facility === null ? '' : ' WHERE facility = ?') . ' GROUP BY facility');
+    $query = $db->prepare('SELECT facility, count, 1.0 * points / count AS average FROM rating_totals'
+        . ($facility === null ? '' : ' WHERE facility = ?'));
     $query->execute($facility === null ? [] : [$facility]);
     $ratings = [];
     foreach ($query as $row) {
