@@ -3898,6 +3898,68 @@
     }]
   },
   {
+    "id": "trelleborgs-badhus",
+    "name": "Trelleborgs badhus",
+    "operator": "Trelleborgs kommun",
+    "municipalityCode": "1287",
+    "format": "trelleborgBadhusWeek",
+    "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/",
+    "directory": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/",
+    "address": "Östra Vallgatan 6",
+    "district": "Trelleborg",
+    "location": [55.374695, 13.161327],
+    "pools": [
+      { "name": "25-metersbassänger", "length": 25, "quantity": 2, "kind": "lap" },
+      { "name": "Äventyrsbad", "kind": "leisure" },
+      { "name": "Rehabbassäng", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "hotTub", "classes"],
+    "visit": {
+      "notes": [
+        "Kassan stänger en timme innan bassängerna stänger.",
+        "Äventyrsbadet är till för vuxna från 18 år efter kl. 17 på onsdagar. På fredagens familjekväll ska barn och ungdomar ha vuxens sällskap.",
+        "Rehabbassängen har begränsat antal platser och kostar extra."
+      ],
+      "links": [
+        { "title": "Priser på badhuset", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/priser-pa-badhuset/" },
+        { "title": "Inför ditt besök", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/" }
+      ]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "/app/uploads/2020/05/nya_bassangen.jpg",
+        "preview": "https://www.trelleborg.se/app/uploads/2020/05/nya_bassangen-768x512.jpg",
+        "caption": "Nya 25-metersbassängen på Trelleborgs badhus"
+      }]
+    }]
+  },
+  {
+    "id": "anderslovs-friluftsbad",
+    "name": "Anderslövs friluftsbad",
+    "operator": "Trelleborgs kommun",
+    "municipalityCode": "1287",
+    "format": "datedAnderslovSummer",
+    "environment": "outdoor",
+    "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/anderslovs-friluftsbad/",
+    "directory": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/",
+    "address": "Idrottsvägen 6",
+    "district": "Anderslöv",
+    "location": [55.438482, 13.311712],
+    "pools": [
+      { "name": "25-metersbassäng", "length": 25, "kind": "lap" },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "amenities": ["classes"],
+    "visit": { "notes": ["Kassan stänger 60 minuter före området stänger och bassängen stänger 30 minuter före."] },
+    "photoSources": [{
+      "images": [{
+        "url": "/app/uploads/2020/05/anderslovsfriluftsbadovanweb.jpg",
+        "preview": "https://www.trelleborg.se/app/uploads/2020/05/anderslovsfriluftsbadovanweb-768x512.jpg",
+        "caption": "Anderslövs friluftsbad sett ovanifrån"
+      }]
+    }]
+  },
+  {
     "id": "arcusbadet",
     "name": "Arcusbadet",
     "municipalityCode": "2580",

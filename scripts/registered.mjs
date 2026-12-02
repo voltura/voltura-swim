@@ -2461,6 +2461,96 @@ function parseWeekdayAdmission($, _venue, source) {
   ] };
 }
 
+function parseTrelleborgBadhus($, _venue, source, today) {
+  const region = heading($, "^Ordinarie öppettider").closest(".c-card");
+  if (!region.length) throw new Error("Missing Trelleborg badhus timetable");
+  const lapWeek = emptyWeek(), leisureWeek = emptyWeek(), warmWeek = emptyWeek(), entryWeek = emptyWeek();
+  const ranges = row => clockRanges(fullClock(row.replace(/klockan(?=\d)/giu, "klockan ").replace(/\.$/u, "").replace(/, (?=klockan)/giu, " ")));
+  for (const accordion of region.find(".c-accordion__button").toArray()) {
+    const header = normal($(accordion).find(".c-accordion__button-column").text());
+    const day = weekdays.indexOf(header.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) continue;
+    const windows = ranges(header);
+    if (windows === null) throw new Error("Unrecognized Trelleborg opening hours: " + header);
+    const body = $(accordion).next();
+    const rows = body.find("li").toArray().filter(node => !$(node).children("ul").length).map(node => normal($(node).text()));
+    const morning = rows.filter(row => /^morgonbad\b/iu.test(row)).flatMap(row => ranges(row) ?? []);
+    const lap = rows.filter(row => /^(?:motionssim|klockan .* i (?:gamla|nya) 25:an)/iu.test(row))
+      .flatMap(row => ranges(row) ?? []);
+    const leisure = rows.filter(row => /^(?:äventyrsbadet|hopp och lek)/iu.test(row)).flatMap(row => ranges(row) ?? []);
+    const warm = rows.filter(row => /^\d[.:]\d{1,2} meter klockan/iu.test(row)).flatMap(row => ranges(row) ?? []);
+    lapWeek[day] = combineSwimWindows([...morning, ...lap]);
+    leisureWeek[day] = combineSwimWindows(leisure);
+    warmWeek[day] = combineSwimWindows(warm);
+    entryWeek[day] = [...morning, ...windows].map(window => ({ ...window, end: window.end - 60 }))
+      .filter(window => window.start < window.end);
+    if (windows.length && !lapWeek[day].length && !leisureWeek[day].length) {
+      throw new Error("Missing public pool hours for " + header);
+    }
+  }
+  const hours = [
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source),
+    makeGroup({ label: "Äventyrsbad", kind: "swim", poolKind: "leisure" }, leisureWeek, source),
+    makeGroup({ label: "Rehabbassäng", kind: "swim", poolKind: "teaching" }, warmWeek, source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source),
+  ];
+  const year = Number($("main time").last().text().match(/20\d{2}/u)?.[0]);
+  const exceptions = [], notices = [];
+  for (const message of lines($, $("main .c-notice__message"))) {
+    const dates = message.match(/badhuset håller stängt (?:den )?(\d{1,2})(?: och (\d{1,2}))? (\p{L}+)(?: (20\d{2}))?/iu);
+    if (!dates || !year && !dates[4]) continue;
+    for (const day of dates.slice(1, 3).filter(Boolean)) {
+      const date = dateOf(day + " " + dates[3], today, Number(dates[4]) || year);
+      if (!date) continue;
+      hours.forEach(group => addOverride(exceptions, group, date, []));
+      notices.push({ from: date, to: date, text: message, url: source.url });
+    }
+  }
+  return { hours, exceptions, notices };
+}
+
+function parseAnderslövSummer($, _venue, source, today) {
+  const area = heading($, "^Öppettider friluftsbadet$").closest(".c-card");
+  const rows = lines($, area.find("p"));
+  const season = rows.map(row => row.match(/är öppet (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+) (20\d{2})/iu)).find(Boolean);
+  if (!season) throw new Error("Missing Anderslöv season dates");
+  const [, opens, closes, published] = season;
+  const year = Number(published);
+  const from = dateOf(opens, today, year);
+  const to = dateOf(closes, today, year);
+  const readRows = label => lines($, heading($, label).next("ul").children("li"));
+  const readWeek = rows => parseWeek(rows.map(row => fullClock(row.split(/\.\s+Kassan/iu)[0])));
+  const earlyWeek = readWeek(readRows("^Öppettider till och med vecka"));
+  const late = heading($, "^Öppettider vecka");
+  const lateDate = normal(late.text()).match(/\((\d{1,2})\s*[-–]\s*\d{1,2} (\p{L}+)\)/u);
+  const lateFrom = lateDate && dateOf(lateDate[1] + " " + lateDate[2], today, year);
+  const blocks = [{ from, to: lateFrom ? addDays(lateFrom, -1) : to, week: earlyWeek }];
+  if (lateFrom) {
+    const week = readWeek(lines($, late.next("ul").children("li")));
+    if (week.every(value => value === null)) throw new Error("Missing Anderslöv late-summer hours");
+    blocks.push({ from: lateFrom, to, week: week.map(value => value ?? []) });
+  }
+  const result = publishedSummer(blocks, year, today, source);
+  if (!result.exceptions) return result;
+  const swim = result.hours[0];
+  for (const row of readRows("^Avvikande öppettider$")) {
+    const [day, value] = row.split(": ");
+    const date = dateOf(day, today, year);
+    if (date && date >= from && date <= to) addOverride(result.exceptions, swim, date, clockRanges(fullClock(value ?? "")));
+  }
+  for (const row of readRows("^Friluftsbadet är stängt följande dagar")) {
+    const date = dateOf(row, today, year);
+    if (date && date >= from && date <= to) addOverride(result.exceptions, swim, date, []);
+  }
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const shorten = (intervals, lead) => intervals.map(interval => ({ ...interval, end: interval.end - lead }))
+    .filter(interval => interval.start < interval.end);
+  return { ...result, hours: [swim, entry], exceptions: result.exceptions.flatMap(override => [
+    { ...override, intervals: shorten(override.intervals, 30) },
+    { ...override, label: entry.label, kind: entry.kind, intervals: shorten(override.intervals, 60) },
+  ]) };
+}
+
 function parseNolhagaAccordions($, _venue, source) {
   const entry = emptyWeek(), lap = emptyWeek(), extra = emptyWeek(), leisure = emptyWeek();
   const hoursCard = heading($, "^Öppettider$").closest(".c-card");
@@ -4802,6 +4892,8 @@ const parsers = {
   gullmarsborgHours: parseGullmarsborgHours,
   lundbyMjolbyTables: parseLundbyMjolbyTables,
   weekdayAdmission: parseWeekdayAdmission,
+  trelleborgBadhusWeek: parseTrelleborgBadhus,
+  datedAnderslovSummer: parseAnderslövSummer,
   nolhagaAccordions: parseNolhagaAccordions,
   rimnersbadetHours: parseRimnersbadet,
   datedLandbadet: parseLandbadet,
