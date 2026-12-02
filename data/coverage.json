@@ -680,6 +680,24 @@
     ]
   },
   {
+    "municipalityCode": "1962",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://norberg.se/kultur--fritid/natur-och-friluftsliv/badplatser.html",
+      "https://norberg.se/download/18.2b20a76219927b3521cc1f27/1758627225646/Planeringsdokument%20l%C3%A4s%C3%A5r%202025-2026%20Norbergs%20skola.pdf#page=11",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-norbergs-kommun.html"
+    ]
+  },
+  {
+    "municipalityCode": "1904",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://www.skinnskatteberg.se/gora-och-uppleva/idrott-och-friluftsliv/",
+      "https://www.skinnskatteberg.se/app/uploads/2025/01/bilaga-utredning-av-tillsynsbehovet-for-ar-2025-2027.pdf#page=13",
+      "https://farnaherrgard.se/spa/dagspa/"
+    ]
+  },
+  {
     "municipalityCode": "1384",
     "status": "in review",
     "sources": [
