@@ -3880,6 +3880,222 @@
     ]
   },
   {
+    "id": "midnattssolsbadet",
+    "name": "Midnattssolsbadet",
+    "municipalityCode": "2584",
+    "operator": "Kiruna kommun",
+    "format": "datedKirunaSwim",
+    "directory": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar.html",
+    "url": "https://kiruna.se/midnattssolsbadet/startsida.html",
+    "hoursUrl": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html",
+    "factsUrl": "https://kiruna.se/midnattssolsbadet/dolda-sidor/hitta-till-midnattssolsbadet.html",
+    "address": "Badhusgatan 8",
+    "district": "Kiruna",
+    "location": [
+      67.85052,
+      20.29726
+    ],
+    "groups": [
+      {
+        "heading": "^Motionssim$",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25,
+        "allDays": true
+      },
+      {
+        "heading": "^Familjebad$",
+        "label": "Familjebad",
+        "kind": "swim",
+        "poolKind": "leisure",
+        "allDays": true
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "lanes": 8,
+        "kind": "lap"
+      },
+      {
+        "name": "Hopp- och lekbassängen",
+        "length": 25,
+        "kind": "diving"
+      },
+      {
+        "name": "Familjebadet",
+        "kind": "leisure"
+      },
+      {
+        "name": "Multibassänger",
+        "quantity": 2,
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen är kontantfri. Åldersgränsen för relaxavdelningen är 18 år."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och priser",
+          "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html"
+        },
+        {
+          "title": "Bassänger och vattenrutschkanor",
+          "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/bassanger.html"
+        },
+        {
+          "title": "Driftstörningar",
+          "url": "https://kiruna.se/midnattssolsbadet/arkiv/driftstorningar.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/bassanger.html",
+        "selector": "main img[src]",
+        "match": "^(?:DSC09438|midnattssolsbadet046|midnattssolsbadet044|midnattssolsbadet117)\\.webp$"
+      }
+    ]
+  },
+  {
+    "id": "svappavaara-simhall",
+    "name": "Svappavaara simhall",
+    "municipalityCode": "2584",
+    "operator": "Kiruna kommun",
+    "format": "datedKirunaSwim",
+    "directory": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar.html",
+    "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/svappavaara-simhall.html",
+    "address": "Kärrvägen",
+    "district": "Svappavaara",
+    "location": [
+      67.649535,
+      21.053421
+    ],
+    "schoolYearEnds": "2027-06-10",
+    "groups": [
+      {
+        "heading": "^Öppettider för Simhallen i Svappavaara$",
+        "label": "Simhall",
+        "kind": "swim",
+        "table": true
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Vuxensim har särskilda tider. Badhusen i byarna är stängda under skolornas sommarlov."
+      ],
+      "links": [
+        {
+          "title": "Öppettider, vuxensim och priser",
+          "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/svappavaara-simhall.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/svappavaara-simhall.html",
+        "images": [
+          {
+            "url": "https://kiruna.imagevault.app/publishedmedia/9eky6hiv4k10jwi1zva2/IMG_3422.jpg",
+            "caption": "Svappavaara simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vittangi-simhall",
+    "name": "Vittangi simhall",
+    "municipalityCode": "2584",
+    "operator": "Kiruna kommun",
+    "format": "datedKirunaSwim",
+    "directory": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar.html",
+    "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
+    "address": "Kirunavägen 22",
+    "district": "Vittangi",
+    "location": [
+      67.677583,
+      21.638706
+    ],
+    "schoolYearEnds": "2027-06-10",
+    "groups": [
+      {
+        "heading": "^Öppettider Vittangi simhall$",
+        "label": "Simhall",
+        "kind": "swim",
+        "table": true,
+        "activity": true
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Motionssim på måndagar och onsdagar från 15 år. Badhusen i byarna är stängda under skolornas sommarlov."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och priser",
+          "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
+        "selector": "main img[src]",
+        "match": "^Vittangi simhall \\.png$"
+      }
+    ]
+  },
+  {
+    "id": "karesuando-simhall",
+    "name": "Karesuando simhall",
+    "municipalityCode": "2584",
+    "operator": "Kiruna kommun",
+    "format": "datedKirunaSwim",
+    "directory": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar.html",
+    "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/karesuando-simhall.html",
+    "address": "Laestadiusvägen 88",
+    "district": "Karesuando",
+    "location": [
+      68.439474,
+      22.474385
+    ],
+    "schoolYearEnds": "2027-06-10",
+    "groups": [
+      {
+        "heading": "^Öppettider",
+        "label": "Simhall",
+        "kind": "swim"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Badhusen i byarna är stängda under skolornas sommarlov."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och kontakt",
+          "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/karesuando-simhall.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/karesuando-simhall.html",
+        "selector": "main img[src]",
+        "match": "^Karesuando_121121_08\\.webp$"
+      }
+    ]
+  },
+  {
     "id": "gammelstads-badhus",
     "name": "Gammelstads badhus",
     "municipalityCode": "2580",

@@ -690,6 +690,17 @@
     ]
   },
   {
+    "municipalityCode": "2584",
+    "status": "in review",
+    "sources": [
+      "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar.html",
+      "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html",
+      "https://kiruna.se/midnattssolsbadet/startsida/bad/bassanger.html",
+      "https://kiruna.se/utbildning--barnomsorg/grundskola/lov-lasarsplan-och-ledigheter.html",
+      "https://kiruna.se/stadsomvandling/startsida/invanare/aktuella-projekt/badhus.html"
+    ]
+  },
+  {
     "municipalityCode": "2580",
     "status": "in review",
     "sources": [

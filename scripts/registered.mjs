@@ -804,6 +804,66 @@ function parseSjuntorp($, _venue, source) {
   return { hours: [swim, entry] };
 }
 
+function parseKirunaSwim($, venue, source, today) {
+  const main = $("main");
+  const advertisedWeek = emptyWeek().map(() => []);
+  const groups = venue.groups.map(spec => {
+    const title = new RegExp(spec.heading, "iu");
+    const header = spec.table ? main.find("table").filter((_, table) => title.test(normal($(table).prev().text()))).first().prev()
+      : heading($, spec.heading);
+    if (!header.length) throw new Error("Missing Kiruna hours for " + venue.name + " " + spec.label);
+    let week;
+    if (spec.table) {
+      week = emptyWeek().map(() => []);
+      for (const [label, time = "", activity = ""] of tableRows($, header.nextAll("table").first())) {
+        const day = weekdays.indexOf(label.toLowerCase());
+        if (day < 0) continue;
+        const windows = clockRanges(spec.activity ? activity : time);
+        if (windows === null) throw new Error("Unrecognized Kiruna swim hours");
+        week[day] = windows;
+        if (spec.activity) advertisedWeek[day] = clockRanges(time);
+      }
+    } else {
+      week = parseWeek(lines($, header.nextAll("ul").first().children("li")));
+    }
+    if (!week.some(windows => windows?.length) || spec.allDays && week.some(windows => windows === null)) {
+      throw new Error("Incomplete Kiruna weekly timetable");
+    }
+    const group = makeGroup(spec, week.map(windows => windows ?? []), source);
+    if (venue.schoolYearEnds) group.validTo = venue.schoolYearEnds;
+    const season = normal(header.text()).match(/(20\d{2})\s*[-–/]\s*(20\d{2})/u);
+    if (season) {
+      const seasonEnd = season[2] + "-06-30";
+      if (!group.validTo || seasonEnd < group.validTo) group.validTo = seasonEnd;
+    }
+    if (group.validTo && group.validTo < today) group.week = emptyWeek();
+    return group;
+  });
+  const exceptions = [];
+  const lead = Number(main.text().match(/(?:sista insläpp|kassan(?: och bassängen)?) stänger (\d+) min(?:ut(?:er)?)? innan/iu)?.[1] ?? 0);
+  const shorten = (windows, minutes) => windows?.map(window => ({ start: window.start, end: window.end - minutes }))
+    .filter(window => window.start < window.end) ?? null;
+  if (lead) {
+    const regular = venue.groups.some(spec => spec.activity) && groups[0].week.some(Boolean) ? advertisedWeek : groups[0].week;
+    const admissionWeek = regular.map(windows => shorten(windows, lead));
+    const entry = makeGroup({ label: "Insläpp", kind: "entry" }, admissionWeek, source);
+    if (groups[0].validTo) entry.validTo = groups[0].validTo;
+    groups.push(entry);
+  }
+
+  const holidayHeader = heading($, "^Avvikande öppettider jul och nyår");
+  const published = $("meta[name='rek:moddate']").attr("content")?.slice(0, 10) ?? today;
+  for (const row of lines($, holidayHeader.nextUntil("h1,h2,h3,h4", "ul").first().children("li"))) {
+    const date = dateOf(row, published);
+    if (!date) continue;
+    // The operator sometimes adds an extra zero to the minutes in its list.
+    const windows = clockRanges(row.replace(/([.:]\d{2})0(?=\s*[-–])/u, "$1"));
+    if (windows === null) throw new Error("Unrecognized Kiruna holiday hours");
+    for (const group of groups) addOverride(exceptions, group, date, group.kind === "entry" ? shorten(windows, lead) : windows);
+  }
+  return { hours: groups, exceptions };
+}
+
 function parseArenaAlvhogsborg($, venue, source, today) {
   const exceptions = [];
   const hours = [];
@@ -5103,6 +5163,7 @@ const parsers = {
   datedEkudden: parseEkudden,
   sjuntorp: parseSjuntorp,
   arenaAlvhogsborg: parseArenaAlvhogsborg,
+  datedKirunaSwim: parseKirunaSwim,
   datedArenaSkovde: parseArenaSkovde,
   odenbadet: parseOdenbadet,
   datedFalkopingOutdoors: parseFalkopingOutdoors,
