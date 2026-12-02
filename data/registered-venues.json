@@ -12200,6 +12200,38 @@
     }]
   },
   {
+    "id": "rostanga-friluftsbad",
+    "name": "Röstånga friluftsbad",
+    "operator": "First Camp",
+    "municipalityCode": "1214",
+    "format": "datedFirstCampDailyPool",
+    "environment": "outdoor",
+    "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter",
+    "directory": "https://www.svalov.se/uppleva--gora/idrott--motion",
+    "address": "Blinkarpsvägen 5",
+    "district": "Röstånga",
+    "location": [55.9961263, 13.2807862],
+    "contact": { "phone": "0435-910 64", "email": "rostanga@firstcamp.se" },
+    "pools": [
+      { "name": "50-metersbassängen", "kind": "lap", "length": 50 },
+      { "name": "Tre mindre bassänger", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Dagbesökare köper badentré. Badband hämtas hos badkassan eller receptionen."],
+      "links": [{ "title": "Badentré och öppettider", "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter" }]
+    },
+    "photoSources": [{
+      "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter",
+      "images": [{
+        "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/05/Soderasen-Rostanga-02-1024x683.jpg",
+        "caption": "50-metersbassängen på Röstånga friluftsbad"
+      }, {
+        "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/05/Soderasen-Rostanga-37-1024x683.jpg",
+        "caption": "Besökare badar på Röstånga friluftsbad"
+      }]
+    }]
+  },
+  {
     "id": "billesholms-simhall",
     "name": "Billesholms simhall",
     "municipalityCode": "1260",

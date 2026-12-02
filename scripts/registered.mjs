@@ -7529,6 +7529,18 @@ function parseFirstCampPoolCard($, _venue, source, today) {
     Number(year), today, source);
 }
 
+function parseFirstCampDailyPool($, _venue, source, today) {
+  const heading = $("strong").filter((_, node) => /^Öppettider 20\d{2}$/iu.test(normal($(node).text()))
+    && /Priser för allmänheten/iu.test($(node).closest("p").parent().text())).first();
+  const [title, dates, time] = lines($, heading.closest("p"));
+  const year = Number(title?.slice(-4));
+  const season = dates?.match(/^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/u);
+  const windows = time?.startsWith("Varje dag") && clockRanges(time);
+  if (!year || !season || !windows?.length) throw new Error("Missing First Camp public daily pool season");
+  return publishedSummer([{ from: dateOf(season[1], today, year), to: dateOf(season[2], today, year), week: Array(7).fill(windows) }],
+    year, today, source);
+}
+
 function parseEdeforsCalendar($, _venue, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
   const events = $("script[type='application/ld+json']").toArray().flatMap(node => {
@@ -10613,6 +10625,7 @@ const parsers = {
   datedFirstCampSummer: parseFirstCampSummer,
   ugglebadetIndoor: parseUgglebadetIndoor,
   datedFirstCampPoolCard: parseFirstCampPoolCard,
+  datedFirstCampDailyPool: parseFirstCampDailyPool,
   datedEdeforsCalendar: parseEdeforsCalendar,
   nordpoolen: parseNordpoolen,
   datedOutdoorCalendar: parseOutdoorCalendar,
