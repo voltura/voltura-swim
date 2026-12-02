@@ -2719,6 +2719,48 @@
     }]
   },
   {
+    "id": "filborna-arena",
+    "name": "Filborna Arena",
+    "municipalityCode": "1283",
+    "operator": "Filborna Arena",
+    "format": "zoeziPoolHours",
+    "url": "https://filbornaarena.se/oppettider",
+    "factsUrl": "https://hssim.com/sida/?ID=609210",
+    "directory": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/",
+    "holidayPath": "/avvikande-oppettider",
+    "address": "Filbornavägen 105",
+    "district": "Filborna",
+    "location": [56.055901, 12.731619],
+    "amenities": ["sauna", "gym", "classes"],
+    "groups": [
+      { "label": "Motionssim, Sportbassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Motionssim, Arenabassäng", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Sportbassängen, Allmänt bad", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Multibassäng, Motionssim & Allmänt bad", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Undervisningsbassäng, Allmänt bad", "kind": "swim", "poolKind": "teaching" }
+    ],
+    "pools": [
+      { "name": "Sportbassängen", "kind": "lap", "length": 25, "lanes": 8 },
+      { "name": "Arenabassängen", "kind": "lap", "length": 25, "lanes": 10 },
+      { "name": "Multibassängen", "kind": "leisure", "length": 12.5 },
+      { "name": "Undervisningsbassängen", "kind": "teaching" }
+    ],
+    "visit": {
+      "notes": ["Motionssim för simkunniga från 12 år. Nya besökare registreras på plats."],
+      "links": [
+        { "title": "Avvikande öppettider", "url": "https://filbornaarena.se/avvikande-oppettider" },
+        { "title": "Trivselregler", "url": "https://filbornaarena.se/trivselregler" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://filbornaarena.se/oppettider",
+      "images": [
+        { "url": "https://d2rojxgsddvahi.cloudfront.net/filbornaarena.se/?key=0a423e4d-cf09-4cd8-96cf-6fdb3d4a9d61&size=1000", "caption": "Sportbassängen på Filborna Arena" },
+        { "url": "https://d2rojxgsddvahi.cloudfront.net/filbornaarena.se/?key=4ca9cb37-d40a-4789-a45a-e21d839438ae&size=1000", "caption": "Arenabassängen på Filborna Arena" }
+      ]
+    }]
+  },
+  {
     "id": "helsingborg-simhallsbadet",
     "name": "Simhallsbadet",
     "municipalityCode": "1283",

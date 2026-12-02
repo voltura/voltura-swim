@@ -52,6 +52,7 @@ const operatorLogos = new Map([
     ["Svenska Livräddningssällskapet Göteborg", "sls-goteborg.webp", 900, 219],
   ] as const).map(([name, file, width, height]) => [name, { src: `${base}operators/${file}`, kind: "local", width, height }] as const),
   ["Huddinge kommun", { src: `${base}operators/huddinge-kommun.svg`, kind: "local operator-logo-huddinge", width: 192, height: 54 }],
+  ["Filborna Arena", { src: `${base}operators/filborna-arena.png`, kind: "local operator-logo-local-dark", width: 600, height: 218 }],
   ["Got Event", { src: `${base}operators/got-event.png`, kind: "local operator-logo-local-dark", width: 412, height: 64 }],
   ["Malmö stad", { src: `${base}operators/malmo-stad.png`, kind: "local operator-logo-local-dark", width: 178, height: 27 }],
   ["Jönköpings kommun", { src: `${base}operators/jonkopings-kommun.png`, kind: "local operator-logo-local-dark", width: 197, height: 52 }],

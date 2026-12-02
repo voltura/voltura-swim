@@ -106,6 +106,82 @@ function parseActic($, venue, source, today) {
   return { hours: entry, exceptions };
 }
 
+function zoeziComponents($, path) {
+  const prefix = "window.HOMEPAGE_CONFIG = ";
+  const setup = $("script").toArray().map(node => $(node).text().trim()).find(text => text.startsWith(prefix));
+  if (!setup) throw new Error("Missing public Zoezi site configuration");
+  const config = JSON.parse(setup.slice(prefix.length).replace(/;$/u, "")).config;
+  const findPage = value => {
+    if (!value || typeof value !== "object") return undefined;
+    if (value.path === path && value.config) return value.config;
+    return Object.values(value).map(findPage).find(Boolean);
+  };
+  const route = findPage(config.routes);
+  if (!route) throw new Error("Missing Zoezi page " + path);
+  const components = [];
+  const collect = value => {
+    if (!value || typeof value !== "object") return;
+    if (typeof value.component === "string" && value.props) components.push(value);
+    for (const child of Object.values(value)) collect(child);
+  };
+  collect(route);
+  return components;
+}
+
+function parseZoeziPoolHours($, venue, source, today) {
+  const path = new URL(source.url).pathname;
+  const records = new Map();
+  let title = "";
+  for (const { component, props } of zoeziComponents($, path)) {
+    if (component === "zoezi-text-next" && props.html) {
+      title = normal(load(props.html)("h3").first().text()).replace(/\s+,/gu, ",");
+    } else if (component === "zoezi-open-hours") {
+      records.set(title, props);
+      title = "";
+    }
+  }
+  const hours = venue.groups.map(spec => {
+    const regular = records.get(spec.label);
+    if (!regular) throw new Error("Missing Zoezi timetable for " + spec.label);
+    const week = weekdays.map((_, day) => {
+      const text = regular["day" + (day + 1)];
+      return typeof text === "string" && text.trim() ? clockRanges(text) : null;
+    });
+    return makeGroup(spec, week, source);
+  });
+  const special = zoeziComponents($, venue.holidayPath).filter(item => item.component === "zoezi-text-next")
+    .map(item => item.props.html ?? "").join("");
+  const holidayPage = load(special);
+  const exceptions = [];
+  const aliases = { "lille julafton": "dag före julafton", "långfredag": "långfredagen" };
+  let year;
+  for (const row of lines(holidayPage, holidayPage("h3, p"))) {
+    if (/^Avvikande öppettider 20\d{2}$/iu.test(row)) {
+      year = Number(row.slice(-4));
+      continue;
+    }
+    if (!year) continue;
+    const time = row.match(/(?<![\d/])\d{1,2}(?:[.:]\d{2})?\s*[-–]\s*\d{1,2}(?:[.:]\d{2})?|\bstängt\b/iu);
+    if (!time) throw new Error("Unrecognized Zoezi holiday hours");
+    const name = row.slice(0, time.index).replace(/[\s-]+$/u, "").toLowerCase();
+    const date = holidayDates(year)[aliases[name] ?? name] ?? dateOf(name, today, year);
+    if (!date) throw new Error("Unrecognized Zoezi holiday date: " + name);
+    const poolRule = row.match(/\(simhall\s+([^)]*)\)/iu)?.[1];
+    const restriction = poolRule?.toLowerCase() === "stängd" ? "Stängt" : poolRule ?? time[0];
+    const limits = clockRanges(restriction.replace(/^(\d{1,2})\s*[-–]\s*(\d{1,2})$/u, "$1:00–$2:00"));
+    if (!limits) throw new Error("Unrecognized Zoezi holiday limit");
+    if (date < today) continue;
+    const weekday = (new Date(date).getUTCDay() + 6) % 7;
+    for (const group of hours) {
+      addOverride(exceptions, group, date, (group.week[weekday] ?? []).flatMap(window =>
+        limits.map(limit => ({ start: Math.max(window.start, limit.start), end: Math.min(window.end, limit.end) }))
+          .filter(window => window.start < window.end)));
+    }
+  }
+  if (!year) throw new Error("Missing Zoezi holiday schedule");
+  return { hours, exceptions };
+}
+
 function parseOsmo($, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
   const split = rows => {
@@ -1191,6 +1267,7 @@ function parseSeason($, venue, source, today) {
 const parsers = {
   acticTabs: (page, venue, source, today) => parseActic(page, venue, source, today),
   acticCarousel: (page, venue, source, today) => parseActic(page, venue, source, today),
+  zoeziPoolHours: parseZoeziPoolHours,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   headedWeek: parseHeadedWeek,

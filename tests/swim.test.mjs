@@ -497,6 +497,23 @@ test("a dated public summer schedule keeps the pool cutoff and expires before th
   assert.equal(publicHoursFor(next, next.hours[0], "2027-07-14"), null);
 });
 
+test("Zoezi swimming schedules keep split sessions and distinguish pool-only holiday closures", () => {
+  const venue = { id: "zoezi", name: "Zoezi pool", municipalityCode: "1283", operator: "Club",
+    url: "https://example.com/oppettider", holidayPath: "/avvikande", format: "zoeziPoolHours",
+    groups: [{ label: "Motionssim", kind: "swim" }] };
+  const regular = { component: "zoezi-open-hours", props: Object.fromEntries(Array.from({ length: 7 }, (_, index) =>
+    ["day" + (index + 1), "06:00–09:00, 13:00–18:00"])) };
+  const text = html => ({ component: "zoezi-text-next", props: { html } });
+  const routes = [{ path: "/oppettider", config: [text("<h3>Motionssim</h3>"), regular] }, { path: "/avvikande",
+    config: [text("<h3>Avvikande öppettider 2026</h3><p>Julafton - 09:00-12:00 (simhall stängd)</p>" +
+      "<h3>Avvikande öppettider 2027</h3><p>Trettondagsafton 5/1 - 07:00-15:00</p>")] }];
+  const html = "<script>window.HOMEPAGE_CONFIG = " + JSON.stringify({ config: { routes } }) + ";</script>";
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-05"),
+    [{ start: 420, end: 540 }, { start: 780, end: 900 }]);
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);
