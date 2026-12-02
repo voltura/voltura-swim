@@ -4450,6 +4450,90 @@ function isoWeekStart(year, week) {
   return addDays(fourth, (week - 1) * 7 - (new Date(fourth).getUTCDay() + 6) % 7);
 }
 
+function parseGullringen($, _venue, source) {
+  const headingPattern = /^Öppettider\s+(20\d{2})\s+(?:(f\.?\s*o\.?\s*m\.?)\s*)?(?:vecka\s*|v\.?\s*)(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?$/iu;
+  const titles = $("p,h2,h3,h4").toArray().filter(node => headingPattern.test(normal($(node).text())));
+  const weekdayNames = /^(månd|tisd|onsd|torsd|fred|lörd|sönd)(?:ag)?\.?\s+/iu;
+  const weekdayIndex = ["månd", "tisd", "onsd", "torsd", "fred", "lörd", "sönd"];
+  const hours = [];
+  const exceptions = [];
+  for (const title of titles) {
+    const [, yearText, ongoing, firstWeek, lastWeek = firstWeek] = normal($(title).text()).match(headingPattern);
+    const year = Number(yearText);
+    if (Number(firstWeek) < 1 || Number(lastWeek) > 53 || Number(firstWeek) > Number(lastWeek)) {
+      throw new Error("Invalid Gullringen schedule weeks");
+    }
+    const rows = lines($, $(title).parent());
+    const cutoff = Number(rows.find(row => /gå upp ur bassängen/iu.test(row))
+      ?.match(/(\d+)\s+minuter?\s+innan stängning/iu)?.[1] ?? 0);
+    const sessions = emptyWeek();
+    let day = -1;
+    for (const row of rows) {
+      const weekday = row.match(weekdayNames);
+      if (weekday) {
+        day = weekdayIndex.indexOf(weekday[1].toLowerCase());
+        sessions[day] = [];
+      }
+      if (day < 0 || !/^(?:\d|\p{L}+\s+\d)|stäng[dt]/iu.test(row)) continue;
+      const parts = clockRanges(row.replace(/(?<=\d),(?=\d{2})/gu, "."));
+      if (!parts?.length) continue;
+      const adults = /vuxensim|simma lugnt.*\bvuxna\b/iu.test(row);
+      const note = row.match(/vuxensim\s*&\s*crawl|simma lugnt(?:\s*\([^)]*\))?/iu)?.[0];
+      sessions[day].push(...parts.map(interval => ({ ...interval, class: /vattengympa/iu.test(row),
+        ...(adults && { restricted: true, note: normal(note) }) })));
+    }
+    if (sessions.some(day => day === null) || !sessions.some(day => day.some(interval => !interval.class))) {
+      throw new Error("Incomplete Gullringen opening hours");
+    }
+    const week = sessions.map(day => {
+      const closingTime = Math.max(0, ...day.map(interval => interval.end)) - cutoff;
+      return day.filter(interval => !interval.class).map(({ class: _class, ...interval }) =>
+        ({ ...interval, end: Math.min(interval.end, closingTime) })).filter(({ start, end }) => start < end);
+    });
+    const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+    const from = isoWeekStart(year, Number(firstWeek));
+    if (ongoing) {
+      hours.push({ ...group, validFrom: from, validTo: year + "-12-31" });
+      continue;
+    }
+    const to = addDays(isoWeekStart(year, Number(lastWeek)), 6);
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      addOverride(exceptions, group, date, week[(new Date(date).getUTCDay() + 6) % 7]);
+    }
+  }
+  if (!hours.length) {
+    if (!exceptions.length) throw new Error("Missing Gullringen opening hours");
+    hours.push(makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source));
+  }
+  return { hours, exceptions };
+}
+
+function parseGrodis($, _venue, source, today) {
+  const rows = lines($, $("main").length ? $("main") : $("body"));
+  const publication = rows.map(row => row.match(
+    /(?:från|öppnar(?: för säsongen)?(?: den)?)\s+(\d{1,2}\s+\p{L}+)(?:\s+(20\d{2}))?\s*(?:[-–]|till och med|till|och stänger(?: den)?)\s*(?:den\s+)?(\d{1,2}\s+\p{L}+)(?:\s+(20\d{2}))?/iu,
+  )).find(match => match?.[2] || match?.[4]);
+  const closed = rows.map(row => row.match(/stängd för säsongen\s+(20\d{2})/iu)).find(Boolean);
+  const year = Number(publication?.[2] ?? publication?.[4]);
+  if (publication && (!closed || year > Number(closed[1]))) {
+    const from = dateOf(publication[1], today, year);
+    const to = dateOf(publication[3], today, year);
+    const daily = rows.filter(row => /öppet dagligen/iu.test(row))
+      .map(row => clockRanges(row.replace(/\.$/u, ""))).find(value => value?.length);
+    if (!from || !to || !daily) throw new Error("Incomplete published Grodis season");
+    return publishedSummer([{ from, to, week: Array(7).fill(daily) }], year, today, source);
+  }
+  if (closed) {
+    const reopening = rows.map(row => row.match(/öppnar igen i\s+(\p{L}+)\s+(20\d{2})/iu)).find(Boolean);
+    const resumeMonth = reopening && dateOf("1 " + reopening[1], today, Number(reopening[2]));
+    if (!resumeMonth || today < resumeMonth) return { closure: {
+      ...(resumeMonth && { to: addDays(resumeMonth, -1) }),
+      text: "Stängt för säsongen", url: source.url,
+    } };
+  }
+  return { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)] };
+}
+
 function parseGotlandCalendar($, venue, source, today) {
   const states = new Map($("script").toArray().flatMap(node =>
     [...$(node).text().matchAll(/registerInitialState\('([^']+)',\s*(\{"openHours":.*?)\);/gsu)]
@@ -8652,6 +8736,8 @@ const parsers = {
   halsansHus: parseHalsansHus,
   clubWeek: parseClub,
   botkyrkaTable: (page, _venue, source, today) => parseBotkyrka(page, source, today),
+  datedGullringen: parseGullringen,
+  datedGrodis: parseGrodis,
   gotlandCalendar: parseGotlandCalendar,
   vetlandaHours: parseVetlandaHours,
   kustparksbadet: parseKustparksbadet,

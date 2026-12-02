@@ -10688,6 +10688,68 @@
     "visit": { "notes": ["Under allmänhetens bad på lördagar måste barn under 18 år ha en vuxen med sig."] }
   },
   {
+    "id": "gullringens-simhall",
+    "name": "Gullringens simhall",
+    "municipalityCode": "0884",
+    "operator": "Gullringens simhallsförening",
+    "format": "datedGullringen",
+    "url": "https://gullringenssimhall.eu/",
+    "hoursUrl": "https://gullringenssimhall.eu/om",
+    "factsUrl": "https://gullringenssimhall.eu/kontakt",
+    "directory": "https://www.vimmerby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhall",
+    "address": "Idrottsgatan 24",
+    "district": "Gullringen",
+    "location": [57.7990573, 15.7106531],
+    "contact": { "phone": "076-022 38 74", "email": "info@gullringenssimhall.eu" },
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [{
+      "url": "https://gullringenssimhall.eu/om",
+      "images": [{
+        "url": "https://impro.usercontent.one/appid/oneComWsb/domain/gullringenssimhall.eu/media/gullringenssimhall.eu/onewebmedia/8256.jpg?resize=1440,960",
+        "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/gullringenssimhall.eu/media/gullringenssimhall.eu/onewebmedia/8256.jpg?resize=360,240",
+        "caption": "Motionsbassängen i Gullringens simhall"
+      }]
+    }],
+    "visit": { "links": [{ "title": "Badentré", "url": "https://gullringenssimhall.eu/priser" }] }
+  },
+  {
+    "id": "vattenlekpark-grodis",
+    "name": "Vattenlekpark Grodis",
+    "municipalityCode": "0884",
+    "operator": "Björkbacken",
+    "environment": "outdoor",
+    "format": "datedGrodis",
+    "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
+    "factsUrl": "https://www.bjorkbacken.se/sv/kontakt",
+    "address": "Traktorgatan 3",
+    "district": "Vimmerby",
+    "location": [57.6621146, 15.8771561],
+    "contact": { "phone": "0492-798 90", "email": "info@bjorkbacken.se" },
+    "pools": [{ "name": "Tempererade lekbassänger", "kind": "leisure", "quantity": 4 }],
+    "photoSources": [{
+      "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
+      "images": [
+        {
+          "url": "/sites/cb_bjorkbacken/files/styles/slide_xlarge/public/Bj%C3%B6rkbacken%20Dr%C3%B6nare%20%281%20av%206%292.jpg.webp?itok=3YFEyLG_",
+          "preview": "/sites/cb_bjorkbacken/files/styles/slide_large/public/Bj%C3%B6rkbacken%20Dr%C3%B6nare%20%281%20av%206%292.jpg.webp?itok=dAo6nbMu",
+          "caption": "Poolområdet på Björkbacken från ovan"
+        },
+        {
+          "url": "/sites/cb_bjorkbacken/files/styles/big_image/public/bjorkbacken_aventyr_113_av_125.jpg.webp?itok=NXCxjC1y",
+          "caption": "Bad i Vattenlekpark Grodis"
+        }
+      ]
+    }],
+    "visit": {
+      "notes": ["Dagbiljett säljs separat i Café Cajsas eller Björkbackens reception."],
+      "links": [{ "title": "Badentré", "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby" }]
+    }
+  },
+  {
     "id": "kristianstads-badrike",
     "name": "Kristianstads badrike",
     "municipalityCode": "1290",

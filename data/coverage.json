@@ -1462,5 +1462,15 @@
       "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/"
     ],
     "note": "Den kommunala simhallen har ordinarie badtider. Strandvägens bassäng kan bokas av privatpersoner, men kommunen publicerar inga badtider."
+  },
+  {
+    "municipalityCode": "0884",
+    "status": "in review",
+    "sources": [
+      "https://www.vimmerby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhall",
+      "https://gullringenssimhall.eu/om",
+      "https://gullringenssimhall.eu/priser",
+      "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby"
+    ]
   }
 ]
