@@ -12615,5 +12615,256 @@
         "publisher": "Kalix kommun"
       }
     ]
+  },
+  {
+    "id": "ljungby-simhall",
+    "name": "Ljungby simhall och äventyrsbad",
+    "municipalityCode": "0781",
+    "operator": "Ljungby kommun",
+    "format": "ljungbyIndoor",
+    "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad",
+    "directory": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad",
+    "address": "Fritidsvägen 3",
+    "district": "Ljungby",
+    "location": [
+      56.841646,
+      13.950314
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnlagun",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      },
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Betala med kort eller Swish. Barn som badar utan vuxen ska fylla 12 år under året och kunna simma 200 meter bröstsim.",
+        "Vid babybadet för barn upp till 18 månader badar den vuxna tillsammans med barnet utan instruktör."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad#h-Prislistasimhallochaventyrsbad"
+        },
+        {
+          "title": "Babybad",
+          "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad#h-Babybad"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://ljungbyss.web.sportadmin.se/",
+        "images": [
+          {
+            "url": "https://cdn.sportadmin.se/699/h/253/7bd51131340925cef59c4e7829a5d4b39eed3f26d49fbed37163d5c3a16b44c0_L.jpeg",
+            "caption": "Bassängen under Ljungby Simsällskaps träningsläger",
+            "publisher": "Ljungby Simsällskap"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lidhults-simhall",
+    "name": "Lidhults simhall",
+    "municipalityCode": "0781",
+    "operator": "Ljungby kommun",
+    "format": "ljungbySmallPool",
+    "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/lidhults-simhall",
+    "directory": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad",
+    "address": "Prästgårdsvägen 2",
+    "district": "Lidhult",
+    "location": [
+      56.829455,
+      13.448457
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 12,
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Simhallen ligger vid Lidhultsskolan."
+      ],
+      "links": [
+        {
+          "title": "Badentré och priser",
+          "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/lidhults-simhall#h-Prislista"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ryssby-simhall",
+    "name": "Ryssby simhall",
+    "municipalityCode": "0781",
+    "operator": "Ljungby kommun",
+    "format": "ljungbySmallPool",
+    "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ryssby-simhall",
+    "directory": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad",
+    "address": "Kyrkogatan 3",
+    "district": "Ryssby",
+    "location": [
+      56.86544,
+      14.15981
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 12.5,
+        "kind": "lap"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Simhallen ligger vid Ryssbyskolan."
+      ],
+      "links": [
+        {
+          "title": "Badentré och priser",
+          "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ryssby-simhall#h-Prislista"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kronoskogsbadet",
+    "name": "Kronoskogsbadet",
+    "municipalityCode": "0781",
+    "operator": "Ljungby kommun",
+    "format": "datedLjungbyOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-KronoskogsbadetLjungby",
+    "factsSelector": "#h-KronoskogsbadetLjungby",
+    "directory": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad",
+    "address": "Fritidsvägen 3",
+    "district": "Ljungby",
+    "location": [
+      56.842062,
+      13.951811
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 50,
+        "lanes": 8,
+        "kind": "lap",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "contact": {
+      "phone": "+46733739242"
+    },
+    "visit": {
+      "notes": [
+        "Fri entré under sommarsäsongen. Mobil bassängramp och lift finns."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://www.naturkartan.se/sv/kronobergs-lan/kronoskogsbadet",
+        "images": [
+          {
+            "url": "https://uploads.naturkartan-cdn.se/11a6075b092eace51ec7a7dbc7a7e425.jpg?width=1400&quality=90&optimizer=image",
+            "preview": "https://uploads.naturkartan-cdn.se/11a6075b092eace51ec7a7dbc7a7e425.jpg?width=768&quality=90&optimizer=image",
+            "caption": "Kronoskogsbadet i Ljungby"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ringbadet-lagan",
+    "name": "Ringbadet",
+    "municipalityCode": "0781",
+    "operator": "Ljungby kommun",
+    "format": "datedLjungbyOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-RingbadetiLagan",
+    "factsSelector": "#h-RingbadetiLagan",
+    "directory": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad",
+    "address": "Idrottsgatan",
+    "district": "Lagan",
+    "location": [
+      56.910033,
+      13.981855
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "contact": {
+      "phone": "+46733739247"
+    },
+    "visit": {
+      "notes": [
+        "Fri entré under sommarsäsongen."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://www.naturkartan.se/sv/kronobergs-lan/ringbadet",
+        "images": [
+          {
+            "url": "https://uploads.naturkartan-cdn.se/0208ddb2057a0b36b60c9c19dc471e10.jpg?width=1400&quality=90&optimizer=image",
+            "preview": "https://uploads.naturkartan-cdn.se/0208ddb2057a0b36b60c9c19dc471e10.jpg?width=768&quality=90&optimizer=image",
+            "caption": "Ringbadet i Lagan"
+          }
+        ]
+      }
+    ]
   }
 ]

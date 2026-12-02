@@ -6144,6 +6144,97 @@ function parseVislandabadet($, _venue, source, today) {
   return { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)] };
 }
 
+function ljungbyListWeek(rows, sparse = false) {
+  const week = parseWeek(rows.map(row => row.replace(/\bkl\.\s*/giu, "").replace(/^(\p{L}+)\.(?=\s)/u, "$1")
+    .replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1.00–$2.00")
+    .replace(/\.$/u, "")));
+  if (!week.some(intervals => intervals?.length)) throw new Error("Missing Ljungby public swimming hours");
+  return sparse ? week.map(intervals => intervals ?? []) : week;
+}
+
+function parseLjungbySmallPool($, _venue, source) {
+  const rows = lines($, heading($, "^Öppettider$").next("ul"));
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, ljungbyListWeek(rows, true), source)] };
+}
+
+function ljungbyInterruptions(windows, interruptions, note) {
+  return interruptions.reduce((intervals, interruption) => intervals.flatMap(window => {
+    if (interruption.end <= window.start || interruption.start >= window.end) return [window];
+    return [
+      { ...window, end: Math.min(window.end, interruption.start) },
+      ...(note ? [{ start: Math.max(window.start, interruption.start), end: Math.min(window.end, interruption.end), restricted: true, note }] : []),
+      { ...window, start: Math.max(window.start, interruption.end) },
+    ].filter(interval => interval.start < interval.end);
+  }), windows);
+}
+
+function parseLjungbyIndoor($, _venue, source, today) {
+  const table = heading($, "^Öppettider$").next("table");
+  const specs = [
+    { label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { label: "Äventyrsdel", kind: "swim", poolKind: "leisure" },
+  ];
+  const rows = tableRows($, table).slice(1);
+  const hours = specs.map((spec, index) => makeGroup(spec, weekdays.map(day => {
+    const cells = rows.find(row => row[0].toLowerCase() === day);
+    const text = cells?.[index + 1]?.replace(/(?<=\d),(?=\d{2}\b)/gu, ".") ?? "";
+    const windows = clockRanges(text);
+    const relax = text.match(/\((Relaxsim[^()]*)\)/iu)?.[1];
+    return windows && relax ? ljungbyInterruptions(windows, clockRanges(relax) ?? [], "Relaxsim från 8 år i vuxens sällskap") : windows;
+  }), source));
+  const exceptions = [];
+  const notices = [];
+  const special = heading($, "^Avvikande öppettider").next("ul").children("li");
+  for (const published of special.toArray().map(node => lines($, node).join(" "))) {
+    const text = published.replace(/\.$/u, "");
+    const openingWeeks = text.match(/^(\p{L}+) följande veckor öppnar badet kl\.\s*(\d{1,2})[.:](\d{2}):\s*vecka ([\d, och]+)\s+(20\d{2})$/iu);
+    const dated = openingWeeks ? [...openingWeeks[4].matchAll(/\d+/gu)].map(match =>
+      addDays(isoWeekStart(Number(openingWeeks[5]), Number(match[0])), weekdays.indexOf(openingWeeks[1].toLowerCase().replace(/ar$/u, ""))))
+      : [dateOf(text, today)].filter(Boolean);
+    if (!dated.length) continue;
+    const end = text.match(/\bstänger.*?kl\.\s*(\d{1,2})[.:](\d{2})/iu);
+    const closed = /\bstäng[dt]\b/iu.test(text);
+    const closedWindows = closed ? clockRanges(text) : null;
+    for (const date of dated) {
+      const dayIndex = (new Date(date).getUTCDay() + 6) % 7;
+      for (const group of hours) {
+        const regular = group.week[dayIndex] ?? [];
+        if (openingWeeks) addOverride(exceptions, group, date, regular
+          .map(window => ({ ...window, start: Math.max(window.start, minutes(openingWeeks[2], openingWeeks[3])) }))
+          .filter(window => window.start < window.end));
+        else if (end) addOverride(exceptions, group, date, regular
+          .map(window => ({ ...window, end: Math.min(window.end, minutes(end[1], end[2])) }))
+          .filter(window => window.start < window.end));
+        else if (closed) addOverride(exceptions, group, date, ljungbyInterruptions(regular, closedWindows?.length ? closedWindows : [{ start: 0, end: 1440 }]));
+      }
+      notices.push({ from: date, to: date, text: published, url: source.url });
+    }
+  }
+  return { hours, exceptions, notices };
+}
+
+function parseLjungbyOutdoor($, venue, source, today) {
+  const title = heading($, "^" + venue.name + "(?:,| i |$)");
+  if (!title.length) throw new Error("Missing municipal outdoor pool section");
+  const portlet = title.closest(".sv-text-portlet");
+  const content = portlet.length ? portlet.add(portlet.nextUntil(".sv-text-portlet:has(h2)", ".sv-text-portlet")) : title.nextUntil("h2");
+  const text = lines($, content.filter("p,h3").add(content.find("p,h3")));
+  const end = text.map(line => line.match(/\b(?:till och med|stänger för säsongen)\s+(\d{1,2} \p{L}+ 20\d{2})/iu)?.[1]).find(Boolean);
+  const last = end && dateOf(end, today);
+  const closed = text.some(line => /är stängt för säsongen\b/iu.test(line));
+  if (closed || last && today > last) return { closure: {
+    ...(last ? { from: addDays(last, 1) } : {}), text: "Stängt för säsongen", url: source.url,
+  } };
+  const schedule = lines($, content.filter("ul").find("li").add(content.find("ul li")));
+  const week = schedule.length ? ljungbyListWeek(schedule) : emptyWeek();
+  const group = makeGroup({ label: "Bassäng", kind: "swim", poolLength: 50, poolKind: "lap" }, week, source);
+  const starts = text.map(line => line.match(/öppnar(?: för säsongen)?(?: den)?\s+(\d{1,2} \p{L}+(?: 20\d{2})?)/iu)?.[1]).find(Boolean);
+  const opens = starts && dateOf(starts, today, Number(last?.slice(0, 4)) || undefined);
+  if (opens) group.validFrom = opens;
+  if (last) group.validTo = last;
+  return { hours: [group] };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -6303,6 +6394,9 @@ const parsers = {
   ronnebyTable: parseRonnebyTable,
   virdaHours: parseVirdaHours,
   datedVislandabadet: parseVislandabadet,
+  ljungbyIndoor: parseLjungbyIndoor,
+  ljungbySmallPool: parseLjungbySmallPool,
+  datedLjungbyOutdoor: parseLjungbyOutdoor,
   laholmIndoor: parseLaholmIndoor,
   datedLaholmOutdoors: parseLaholmOutdoors,
   datedTierp: parseTierpHours,

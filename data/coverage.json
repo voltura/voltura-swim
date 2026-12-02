@@ -1030,5 +1030,17 @@
       "https://www.kommersannons.se/Notice/AwardNotice/20306",
       "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-bodens-kommun/valvtrask.html"
     ]
+  },
+  {
+    "municipalityCode": "0781",
+    "status": "in review",
+    "sources": [
+      "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad",
+      "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad",
+      "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/lidhults-simhall",
+      "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ryssby-simhall",
+      "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger",
+      "https://www.ljungby.se/arkiv/nyheter/aktuella/2026-05-26-snart-dags-for-oppning-av-vara-utomhusbassanger"
+    ]
   }
 ]
