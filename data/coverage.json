@@ -706,15 +706,6 @@
     ]
   },
   {
-    "municipalityCode": "1904",
-    "status": "reviewed with no eligible pool",
-    "sources": [
-      "https://www.skinnskatteberg.se/gora-och-uppleva/idrott-och-friluftsliv/",
-      "https://www.skinnskatteberg.se/app/uploads/2025/01/bilaga-utredning-av-tillsynsbehovet-for-ar-2025-2027.pdf#page=13",
-      "https://farnaherrgard.se/spa/dagspa/"
-    ]
-  },
-  {
     "municipalityCode": "1384",
     "status": "in review",
     "sources": [
@@ -1065,6 +1056,7 @@
       "https://www.skinnskatteberg.se/app/uploads/2025/01/bilaga-utredning-av-tillsynsbehovet-for-ar-2025-2027.pdf#page=13",
       "https://upplevskinnskatteberg.se/badplatser/",
       "https://farnaherrgard.se/spa/",
+      "https://farnaherrgard.se/spa/dagspa/",
       "https://farnaherrgard.se/aktiviteter/traningskort/"
     ],
     "reviewedAt": "2026-12-02"
