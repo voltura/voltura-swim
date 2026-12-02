@@ -1797,6 +1797,205 @@
     }]
   },
   {
+    "id": "nordpoolen",
+    "name": "Nordpoolen",
+    "municipalityCode": "2582",
+    "operator": "Bodens kommun",
+    "format": "nordpoolen",
+    "url": "https://nordpoolen.com/",
+    "exceptionsUrl": "https://nordpoolen.com/aktuellt/",
+    "directory": "https://boden.se/uppleva-och-gora/fritid-och-idrott",
+    "address": "Garnisonsgatan 1",
+    "district": "Boden",
+    "location": [
+      65.8239173,
+      21.7004063
+    ],
+    "contact": {
+      "phone": "0921-624 00",
+      "email": "nordpoolen@boden.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 25,
+        "lanes": 6,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "length": 12,
+        "kind": "teaching",
+        "temperature": [
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Äventyrsbadet",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhusbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "schedule": "https://nordpoolen.com/kalender",
+    "visit": {
+      "notes": [
+        "Utomhusbassängen har köldgräns −15 °C."
+      ],
+      "links": [
+        {
+          "title": "Badregler",
+          "url": "https://nordpoolen.com/bra-att-veta"
+        },
+        {
+          "title": "Vattenrutschkanor och äventyrsbad",
+          "url": "https://nordpoolen.com/aventyrsbad"
+        },
+        {
+          "title": "Aktuellt på Nordpoolen",
+          "url": "https://nordpoolen.com/aktuellt/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://nordpoolen.com/",
+        "selector": "main img[alt='Äventyrsbad'], main img[alt='Motionssim']"
+      },
+      {
+        "url": "https://nordpoolen.com/motionssim",
+        "selector": "main img",
+        "match": "^20211209-071958-6148\\.jpg$"
+      }
+    ]
+  },
+  {
+    "id": "bjorknas-utebad",
+    "name": "Björknäs utebad",
+    "municipalityCode": "2582",
+    "operator": "First Camp",
+    "format": "datedFirstCampPoolCard",
+    "environment": "outdoor",
+    "url": "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade",
+    "factsUrl": "https://firstcamp.se/destinationer/bjorknas-boden",
+    "directory": "https://boden.se/uppleva-och-gora/fritid-och-idrott/strand--och-friluftsbad",
+    "address": "Idrottsgatan 8",
+    "district": "Björknäs",
+    "location": [
+      65.82931,
+      21.6748441
+    ],
+    "contact": {
+      "phone": "0921-138 50",
+      "email": "boden@firstcamp.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassängen",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "hotTub"
+    ],
+    "visit": {
+      "notes": [
+        "Sommaröppet. Badbiljett köps på campingen. Tiderna kan ändras vid dåligt väder."
+      ],
+      "links": [
+        {
+          "title": "Badentré och säsongstider",
+          "url": "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade",
+        "images": [
+          {
+            "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/05/Boden-pool-rutschkana.jpg",
+            "preview": "https://firstcamp.se/_next/image?url=https%3A%2F%2Ffirstcamp.fra1.digitaloceanspaces.com%2Fcms-public%2F2022%2F05%2FBoden-pool-rutschkana.jpg&w=640&q=75",
+            "caption": "Vattenrutschkanorna vid Björknäs utebad"
+          },
+          {
+            "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/05/Boden-pool-1024x683.jpg",
+            "preview": "https://firstcamp.se/_next/image?url=https%3A%2F%2Ffirstcamp.fra1.digitaloceanspaces.com%2Fcms-public%2F2022%2F05%2FBoden-pool-1024x683.jpg&w=640&q=75",
+            "caption": "Bassängerna vid Björknäs utebad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harads-badhus",
+    "name": "Harads badhus",
+    "municipalityCode": "2582",
+    "operator": "Edefors Utveckling AB",
+    "format": "datedEdeforsCalendar",
+    "url": "https://edeforsbygden.se/venue/edefors-bad-och-sporthall/",
+    "directory": "https://www.visitboden.se/portfolio/edefors-bad-sporthall/",
+    "address": "Televägen 4",
+    "district": "Harads",
+    "location": [
+      66.085,
+      20.95049
+    ],
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badkalender",
+          "url": "https://edeforsbygden.se/venue/edefors-bad-och-sporthall/"
+        },
+        {
+          "title": "Bad, bastu och bokning",
+          "url": "https://edeforsbygden.se/motesplats/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://edeforsbygden.se/venue/edefors-bad-och-sporthall/",
+        "images": [
+          {
+            "url": "https://edeforsbygden.se/wp-content/uploads/2026/10/Badhuset-e1790928730314.jpg",
+            "preview": "https://edeforsbygden.se/wp-content/uploads/2026/10/Badhuset-e1790928730314-300x169.jpg",
+            "caption": "Simbassängen i Harads badhus"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lillpitepoolen",
     "name": "Lillpitepoolen",
     "municipalityCode": "2581",

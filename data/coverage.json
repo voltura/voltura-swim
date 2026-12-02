@@ -960,5 +960,20 @@
       "https://www.gnosjo.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser",
       "https://www.naturkartan.se/sv/jonkopings-lan/tollstorpshallen-simhallen"
     ]
+  },
+  {
+    "municipalityCode": "2582",
+    "status": "in review",
+    "sources": [
+      "https://boden.se/uppleva-och-gora/fritid-och-idrott",
+      "https://boden.se/uppleva-och-gora/fritid-och-idrott/strand--och-friluftsbad",
+      "https://nordpoolen.com/",
+      "https://nordpoolen.com/aktuellt/",
+      "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade",
+      "https://edeforsbygden.se/venue/edefors-bad-och-sporthall/",
+      "https://www.visitboden.se/portfolio/edefors-bad-sporthall/",
+      "https://www.kommersannons.se/Notice/AwardNotice/20306",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-bodens-kommun/valvtrask.html"
+    ]
   }
 ]
