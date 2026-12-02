@@ -496,6 +496,16 @@
     ]
   },
   {
+    "municipalityCode": "2181",
+    "status": "in review",
+    "sources": [
+      "https://sandviken.se/parkbadet",
+      "https://sandviken.se/kulturfritid/badplatserochbassangbad/parkbadet/oppettider.9333.html",
+      "https://sandviken.se/storviksbadet",
+      "https://visitsandviken.se/se--gora/natur--aktiviteter/bada-i-sandviken"
+    ]
+  },
+  {
     "municipalityCode": "2281",
     "status": "in review",
     "sources": [

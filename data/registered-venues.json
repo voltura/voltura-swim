@@ -4279,6 +4279,61 @@
     }
   },
   {
+    "id": "parkbadet-sandviken",
+    "name": "Parkbadet",
+    "municipalityCode": "2181",
+    "operator": "Sandvikens kommun",
+    "format": "parkbadetTables",
+    "url": "https://sandviken.se/parkbadet",
+    "hoursUrl": "https://sandviken.se/kulturfritid/badplatserochbassangbad/parkbadet/oppettider.9333.html",
+    "factsSelector": "main .sv-text-portlet-content:has(a[href='mailto:parkbadet@sandviken.se'])",
+    "address": "Barrsätragatan 38",
+    "location": [60.6191597, 16.7690661],
+    "pools": [
+      { "name": "Simbassäng", "length": 25, "lanes": 8, "kind": "lap" },
+      { "name": "Hoppbassäng", "kind": "diving" },
+      { "name": "Övningsbassäng", "kind": "teaching", "temperature": [34, 34] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "schedule": "https://exportservice.actorsmartbook.se/ExportResourceCalendar.aspx?con=9123369a-aee8-4b51-bf3a-b203190281b5&rescources=9,10,11,12,14,15,16,17,18,19,20,21,22&starthour=6&hours=15",
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Simhallens bassänger och tider för övningsbassängen", "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html" },
+        { "title": "Besöksregler och tillgänglighet", "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/fragorochsvarisambandmedparkbadetstillfalligastangning.21129.html" }
+      ]
+    },
+    "photoSources": [
+      { "images": [{ "url": "/images/18.367c5af819ed42d1b0fc6a/1782397625339/simbass550x250.webp", "caption": "Simbassängen i Parkbadet" }] },
+      {
+        "url": "https://sandviken.se/kommunochpolitik/nyheter/nyhetstart/parkbadetsaventyrsbadkommerinteattoppnaigen.41693.html",
+        "images": [{ "url": "/images/200.30d8279d1a12f76bbae87e/1791960165211/Parkbadet.webp", "caption": "Parkbadet utifrån" }]
+      }
+    ]
+  },
+  {
+    "id": "storviksbadet",
+    "name": "Storviksbadet",
+    "municipalityCode": "2181",
+    "operator": "Sandvikens kommun",
+    "format": "datedStorviksbadet",
+    "environment": "outdoor",
+    "url": "https://sandviken.se/storviksbadet",
+    "factsSelector": "main .sv-text-portlet-content:has(a[href='tel:026240001'])",
+    "address": "Magasinsgatan 30",
+    "district": "Storvik",
+    "location": [60.58758, 16.52545],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
+      { "name": "Hoppbassäng", "kind": "diving" },
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "photoSources": [
+      { "images": [{ "url": "/images/200.78bd623619540c629b120b7/1741076152849/DSC_6300.webp", "caption": "Utomhusbassängerna vid Storviksbadet" }] }
+    ]
+  },
+  {
     "id": "lillhagsbadet",
     "name": "Lillhagsbadet",
     "municipalityCode": "2180",

@@ -1470,6 +1470,36 @@ function parseHogevall($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseParkbadetTables($, _venue, source, today) {
+  const tables = $("main table");
+  const regular = tables.filter((_, table) => {
+    const header = tableRows($, table)[0] ?? [];
+    return /^Veckodag$/iu.test(header[0]) && /^Simhall,/iu.test(header[1]);
+  }).first();
+  const week = parseWeek(tableRows($, regular).slice(1).map(([day, value]) => day + ": " + value));
+  const swim = makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source);
+  const holidays = tables.filter((_, table) => /^Öppettider vid lov och helgdagar\b/iu.test(normal($(table).find("caption").text()))).first();
+  const years = holidays.length && normal(holidays.find("caption").text()).match(/(20\d{2})(?:\s*[-–]\s*(20\d{2}))?/u);
+  if (holidays.length && !years) throw new Error("Missing published Parkbadet holiday year");
+  const exceptions = [];
+  if (years) for (const [label, value] of tableRows($, holidays)) {
+    const month = label.match(/\b\d{1,2}\/(\d{1,2})\b/u)?.[1];
+    const date = dateOf(label, today, Number((Number(month) < 7 && years[2]) || years[1]));
+    const intervals = clockRanges(value ?? "");
+    if (!date || intervals === null || weekdays[(new Date(date).getUTCDay() + 6) % 7] !== label.toLowerCase().split(" ")[0]) {
+      throw new Error("Unrecognized Parkbadet holiday hours: " + label);
+    }
+    if (date >= today) addOverride(exceptions, swim, date, intervals);
+  }
+  const permanentClosure = heading($, "^Parkbadets äventyrsbad kommer inte att öppna igen$");
+  const notices = permanentClosure.length ? [{
+    text: "Äventyrsbadet och relaxen är permanent stängda. Simhallen är öppen.",
+    url: source.url,
+    ongoing: true,
+  }] : [];
+  return { hours: [swim], exceptions, notices };
+}
+
 function parseValhalla($, _venue, source, today) {
   const paragraphs = $("main p").toArray();
   const paragraph = paragraphs.find(node => lines($, node).filter(line => weekdayStart.test(line)).length === 7);
@@ -2547,6 +2577,26 @@ function publishedSummer(blocks, year, today, source, poolEnd) {
   return { hours, exceptions, closure };
 }
 
+function parseStorviksbadet($, _venue, source, today) {
+  const region = heading($, "^Öppettider$").closest(".sv-text-portlet");
+  const rows = lines($, region.find("p"));
+  const period = rows.map(row => row.match(/^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+) (20\d{2})$/iu)).find(Boolean);
+  if (!period) throw new Error("Missing published Storviksbadet season");
+  const [, fromText, toText, published] = period;
+  const year = Number(published);
+  const week = parseWeek(rows.filter(row => weekdayStart.test(row)));
+  const motion = rows.find(row => /^Motionssim:/iu.test(row));
+  if (motion) {
+    const lapHours = clockRanges(motion.replace(/\.$/u, ""));
+    const lapDays = motion.toLowerCase().match(/\p{L}+/gu);
+    if (!lapHours?.length || !weekdays.some(day => lapDays.includes(day))) throw new Error("Incomplete Storviksbadet lap hours");
+    for (const [index, day] of weekdays.entries()) {
+      if (lapDays.includes(day) && week[index]) week[index] = combineSwimWindows([...week[index], ...lapHours]);
+    }
+  }
+  return publishedSummer([{ from: dateOf(fromText, today, year), to: dateOf(toText, today, year), week }], year, today, source);
+}
+
 function parseLedaSummer($, _venue, source, today) {
   const title = heading($, "^Öppettider 20\\d{2}$");
   const year = Number(title.text().match(/20\d{2}/u)?.[0]);
@@ -3289,6 +3339,7 @@ const parsers = {
   maserhallen: parseMaserhallen,
   hogevallHours: parseHogevall,
   valhallaHours: parseValhalla,
+  parkbadetTables: parseParkbadetTables,
   poolScheduleTable: parsePoolScheduleTable,
   weekdayAdmission: parseWeekdayAdmission,
   nolhagaAccordions: parseNolhagaAccordions,
@@ -3307,6 +3358,7 @@ const parsers = {
   datedPublishedWeeks: parsePublishedWeeks,
   datedSeasonWeeks: parseSeasonWeeks,
   datedLedaSummer: parseLedaSummer,
+  datedStorviksbadet: parseStorviksbadet,
   datedParydSummer: parseParydSummer,
   vattnetsHus: parseVattnetsHus,
   datedLammhultSummer: parseLammhultSummer,
