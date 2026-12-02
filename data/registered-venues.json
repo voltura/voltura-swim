@@ -8766,5 +8766,201 @@
         ]
       }
     ]
+  },
+  {
+    "id": "rimnersbadet",
+    "name": "Rimnersbadet",
+    "municipalityCode": "1485",
+    "operator": "Uddevalla kommun",
+    "format": "rimnersbadetHours",
+    "url": "https://rimnersbadet.se/",
+    "hoursUrl": "https://rimnersbadet.se/oppet-och-priser.html",
+    "factsUrl": "https://rimnersbadet.se/rimnersbadet/delfinen-50-metersbassang.html",
+    "directory": "https://www.uddevalla.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar.html",
+    "address": "Edingsvägen 81",
+    "district": "Rimnersområdet",
+    "location": [
+      58.3563565,
+      11.9514906
+    ],
+    "contact": {
+      "phone": "0522-69 62 00",
+      "email": "rimnersbadet@uddevalla.se"
+    },
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Delfinen",
+        "kind": "lap",
+        "length": 50,
+        "lanes": 10
+      },
+      {
+        "name": "Sälen",
+        "kind": "teaching",
+        "length": 20,
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Krabban",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Delfinen och Sälen har lyftplattform och personlift."
+      ],
+      "links": [
+        {
+          "title": "Hitta hit och parkering",
+          "url": "https://rimnersbadet.se/infor-ditt-besok/hitta-hit-och-parkering.html"
+        },
+        {
+          "title": "Öppettider och badentré",
+          "url": "https://rimnersbadet.se/oppet-och-priser.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/200.11eef291196b01425e76128/1747307090283/bildspel_hemsida%20%E2%80%93%201.webp",
+            "caption": "Rimnersbadet"
+          },
+          {
+            "url": "/images/18.4ec0e4aa196b02db0513acb/1747130288932/hemsida_puff%20-%202.webp",
+            "caption": "Familjebassängen Krabban"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "landbadet-uddevalla",
+    "name": "Landbadet",
+    "municipalityCode": "1485",
+    "operator": "Uddevalla Sim",
+    "environment": "outdoor",
+    "format": "datedLandbadet",
+    "url": "https://www.uddevallasim.se/sida/?ID=498060",
+    "factsUrl": "https://www.uddevalla.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/landbadet.html",
+    "directory": "https://www.uddevalla.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/landbadet.html",
+    "address": "Gustafsberg 320",
+    "district": "Gustafsberg",
+    "location": [
+      58.329318,
+      11.91076
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50,
+        "lanes": 8
+      },
+      {
+        "name": "Lek- och undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Omklädningsrum och duschar finns vid bassängerna."
+      ],
+      "links": [
+        {
+          "title": "Entré och öppettider",
+          "url": "https://www.uddevallasim.se/sida/?ID=498060"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.uddevalla.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/landbadet.html",
+        "publisher": "Uddevalla kommun",
+        "selector": "img[alt*='simbassäng']",
+        "match": "Landbadet"
+      }
+    ]
+  },
+  {
+    "id": "hafstens-poolomrade",
+    "name": "Hafstens poolområde",
+    "municipalityCode": "1485",
+    "operator": "Hafsten Resort",
+    "environment": "outdoor",
+    "format": "datedHafstenPool",
+    "url": "https://hafsten.se/faciliteter/poolomrade",
+    "hoursUrl": "https://hafsten.se/oppettider",
+    "factsUrl": "https://hafsten.se/information/hitta",
+    "address": "Hafsten 120",
+    "district": "Hafsten",
+    "location": [
+      58.3145176,
+      11.7234854
+    ],
+    "contact": {
+      "phone": "0522-64 41 17",
+      "email": "info@hafsten.se"
+    },
+    "pools": [
+      {
+        "name": "Stora poolen",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Lekpool",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagbesökare kan köpa entré till poolområdet. Vattenrutschbanan ingår i dagsentrén."
+      ],
+      "links": [
+        {
+          "title": "Information om dagsentré",
+          "url": "https://hafsten.se/faciliteter/poolomrade"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "https://hafstencmsmedia.blob.core.windows.net/media/1771252495094-1771252492712-_MG_0039-Enhanced-NR-large.webp",
+            "preview": "https://hafsten.se/_next/image?url=https%3A%2F%2Fhafstencmsmedia.blob.core.windows.net%2Fmedia%2F1771252495094-1771252492712-_MG_0039-Enhanced-NR-large.webp&w=640&q=75",
+            "caption": "Utomhuspoolerna i Hafsten"
+          }
+        ]
+      }
+    ]
   }
 ]
