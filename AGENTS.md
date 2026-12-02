@@ -7,3 +7,10 @@ Use English when communicating with the user about this repository, including wh
 ## Motion preferences
 
 Keep requested animations and visual effects enabled when the operating system or browser has Reduce Motion enabled. Honor an explicit request for a motion control in the product.
+
+## Working in this repo
+
+- Use `npm ci` with Node.js 24 or later and `npm run dev` to develop against the checked-in catalogue. Use `npm run build` for changes to the site, page generation, or offline assets.
+- Venue definitions live in [the registry](data/registered-venues.json) and municipality review status in [the coverage registry](data/coverage.json). Check [the source rules](docs/sweden-rollout.md#discovery-and-publishing) for public access and official evidence.
+- Reuse a matching source format in [the registered-venue importer](scripts/registered.mjs). Check parser changes with representative source content and an explicit Stockholm date, as shown in [the fixture tests](tests/swim.test.mjs). Run one case with `node --test --test-name-pattern="dated municipal calendars" tests/swim.test.mjs` and substitute your test name. A full `npm run import` fetches live data and rewrites the checked-in catalogue.
+- Brand assets live in [public/operators](public/operators) and [src/assets/operators](src/assets/operators). Register logos and facility aliases in [operator-branding.ts](src/operator-branding.ts).
