@@ -14296,8 +14296,6 @@ async function registeredPhotos(venue, previous, fetchOfficial, trySource) {
 }
 
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today) {
-  const incompleteVenue = venues.find(venue => !venue.operator || !municipalityNames.has(venue.municipalityCode));
-  if (incompleteVenue) throw new Error("Missing registered operator or municipality: " + incompleteVenue.id);
   const old = new Map((previous?.facilities ?? []).flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
   const results = new Array(venues.length);
@@ -14308,6 +14306,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       const index = next++;
       const venue = venues[index];
       const verified = await trySource(venue.name, async () => {
+        if (!venue.operator || !municipalityNames.has(venue.municipalityCode)) {
+          throw new Error("Missing registered operator or municipality: " + venue.id);
+        }
         const hours = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
         const facts = new URL(venue.factsUrl ?? venue.url, venue.url).href;
         const serviceGuide = venue.format === "datedServiceGuide";

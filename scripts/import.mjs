@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { setDefaultResultOrder } from "node:dns";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
@@ -6,7 +6,7 @@ import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
-import { importMedley } from "./medley.mjs";
+import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
@@ -26,12 +26,16 @@ async function priorPublished() {
   if (!process.env.SWIM_PREVIOUS_CATALOG) return undefined;
   try {
     const data = await fetchOfficial(process.env.SWIM_PREVIOUS_CATALOG, "json");
-    if (data.version === 1 && Array.isArray(data.facilities)) return data;
+    if (data.version !== 1 || !Array.isArray(data.directories) || !Array.isArray(data.facilities)
+      || data.facilities.length < 19 || data.facilities.some(facility => !Array.isArray(facility?.sections))) {
+      throw new Error("Published catalogue has an invalid structure");
+    }
+    return data;
   } catch (error) { console.warn("Previous published catalogue unavailable:", error.message); }
 }
 const requests = new Map();
 const hostQueues = new Map();
-const sourceFailures = new Set();
+const sourceFailures = new Map();
 const local = await priorLocal();
 const preferPublished = process.env.SWIM_PREFER_PUBLISHED === "1";
 const previous = preferPublished
@@ -39,7 +43,11 @@ const previous = preferPublished
   : local ?? await priorPublished();
 const previousSections = new Map(previous?.facilities.flatMap(facility =>
   facility.sections.map(section => [section.id, section])) ?? []);
-const medleyImport = importMedley(fetchOfficial, trySource, previous, stamp, today);
+const medleyImport = trySource("Medley catalogue", () => importMedley(fetchOfficial, trySource, previous, stamp, today))
+  .then(result => result ?? {
+    venues: previous?.facilities.filter(facility => facility.operator === "Medley") ?? [],
+    source: previous?.directories.find(item => item.url === medleyDirectory),
+  });
 // The published section takes precedence when present. New reviewed entries
 // also have a checked-in snapshot, with its original source timestamps.
 const registeredPrevious = preferPublished && previous !== local
@@ -47,18 +55,17 @@ const registeredPrevious = preferPublished && previous !== local
   : previous;
 const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today);
 const previousBabysim = new Map(previous?.facilities.map(facility => [facility.id, facility.babysim]));
-for (const [id, { evidence }] of Object.entries(babysim)) {
-  if (typeof evidence !== "string" || !evidence.trim()) throw new Error("Missing babysim source evidence for " + id);
-}
-const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, { url, evidence }]) => {
+const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source]) => {
   const verified = await trySource("Babysim at " + id, async () => {
+    const { url, evidence } = source;
+    if (typeof evidence !== "string" || !evidence.trim()) throw new Error("Missing babysim source evidence");
     const $ = load(await fetchOfficial(url));
     $("script,style,noscript").remove();
     const text = ($("main").text() || $("body").text()).replace(/\s+/gu, " ");
     return new RegExp(evidence, "iu").test(text) ? { url, checkedAt: stamp } : null;
   });
   const prior = previousBabysim.get(id);
-  return [id, verified === undefined && prior?.url === url ? prior : verified];
+  return [id, verified === undefined && prior?.url === source?.url ? prior : verified];
 }));
 
 function fetchOfficial(url, format = "text", init = {}) {
@@ -114,16 +121,17 @@ async function downloadOfficial(url, format, init) {
 async function trySource(name, run) {
   try { return await run(); }
   catch (error) {
-    const reason = error.cause?.code || error.cause?.name;
-    sourceFailures.add(name);
-    console.warn(`${name}: ${error.message}${reason ? ` (${reason})` : ""}`);
+    const cause = error?.cause?.code || error?.cause?.name;
+    const reason = (error?.message ?? String(error)) + (cause ? " (" + cause + ")" : "");
+    sourceFailures.set(name, reason);
+    console.warn(name + ": " + reason);
     return undefined;
   }
 }
 
 const [indoor, outdoor, status, detail, outdoorLanding, statusIndoor] = await Promise.all([
   trySource(indoorDirectory, async () => indoorRoster(await fetchOfficial(indoorDirectory))),
-  trySource(outdoorDirectory, async () => outdoorRoster(await fetchOfficial(outdoorApi, "json"))),
+  trySource(outdoorApi, async () => outdoorRoster(await fetchOfficial(outdoorApi, "json"))),
   trySource(outdoorStatus, async () => parseOutdoorStatus(await fetchOfficial(outdoorStatus))),
   trySource(eriksPools, () => fetchOfficial(eriksPools)),
   trySource(outdoorDirectory, () => fetchOfficial(outdoorDirectory)),
@@ -277,11 +285,35 @@ for (const facility of facilities) {
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
   success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
 if (medley.source) directories.push(medley.source);
+const freshHours = facilities.filter(facility => facility.sections.some(section => section.sources.hours.checkedAt === stamp)).length;
 await mkdir(new URL(".", target), { recursive: true });
 const temp = new URL("catalog.v1.tmp", target);
 await writeFile(temp, JSON.stringify({ version: 1, generatedAt: stamp, directories, facilities, coverage }));
 await rename(temp, target);
-const freshHours = facilities.filter(facility => facility.sections.some(section => section.sources.hours.checkedAt === stamp)).length;
 console.log("Published " + facilities.length + " facilities, " + freshHours + " with opening-hours sources checked this run, "
   + registered.length + " registered venues, " + sourceFailures.size + " source failures and "
   + facilities.filter(facility => facility.classes).length + " class timetables");
+
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const summary = [
+    "### Swimming pool catalogue refresh",
+    "",
+    `- Facilities published: ${facilities.length}`,
+    `- Facilities with opening-hours sources checked: ${freshHours}`,
+    `- Sources that could not be refreshed: ${sourceFailures.size}`,
+    "",
+  ];
+  if (sourceFailures.size) {
+    console.log(`::warning title=Partial catalogue refresh::${sourceFailures.size} sources could not be refreshed. See the run summary for details.`);
+    const escape = value => String(value).replace(/[\r\n]/gu, " ").slice(0, 400)
+      .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("`", "&#96;");
+    summary.push("The refresh continued and reused previously verified data where available.", "",
+      "<details><summary>Sources that could not be refreshed</summary>", "");
+    for (const [source, reason] of sourceFailures) {
+      summary.push(`- <code>${escape(source)}</code> <code>${escape(reason)}</code>`);
+    }
+    summary.push("", "</details>", "");
+  }
+  await appendFile(process.env.GITHUB_STEP_SUMMARY, summary.join("\n") + "\n")
+    .catch(error => console.warn("Could not write the refresh summary:", error.message));
+}

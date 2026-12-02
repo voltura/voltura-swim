@@ -37,10 +37,18 @@ jobs:
         continue-on-error: true
         run: npx playwright install --with-deps chromium
       - name: Refresh swimming pool catalogue
+        id: refresh
+        continue-on-error: true
+        timeout-minutes: 10
         run: npm run import
         env:
           SWIM_PREVIOUS_CATALOG: ${{ steps.pages.outputs.base_url }}/data/catalog.v1.json
           SWIM_PREFER_PUBLISHED: "1"
+      - name: Report catalogue refresh fallback
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::warning title=Catalogue refresh failed::Building with the checked-in catalogue. See the refresh step for the error."
+          printf '%s\n' '### Catalogue refresh failed' '' 'The build is using the checked-in catalogue and its original source timestamps. See the refresh step log for the error.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
