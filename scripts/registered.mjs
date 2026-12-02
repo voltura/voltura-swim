@@ -765,6 +765,80 @@ function parseTorvalla($, source) {
   return { hours };
 }
 
+function parseSjuntorp($, _venue, source) {
+  const regular = heading($, "^Ordinarie öppettider$");
+  const rules = normal(regular.prev("p").text());
+  const hoursBefore = rules.match(/kassan stänger (\d+) timm(?:e|ar) före/iu);
+  const minutesBefore = rules.match(/bassängen stänger (\d+) minuter före/iu);
+  if (!hoursBefore || !minutesBefore || !/gäller ej på onsdagens motionssim/iu.test(rules)) {
+    throw new Error("Missing Sjuntorp admission and pool cutoffs");
+  }
+  const timetable = weekdays.map(() => []);
+  let publishedDays = 0;
+  for (const node of regular.nextUntil("h4", "h5").toArray()) {
+    const day = weekdays.indexOf(normal($(node).text()).match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) continue;
+    publishedDays++;
+    const windows = $(node).next("ul").find("li").toArray().flatMap(item => {
+      const row = normal($(item).text());
+      const [time, note = ""] = row.split(/:\s+/u, 2);
+      const intervals = clockRanges(time);
+      if (!intervals && !/^ej gym$/iu.test(row)) throw new Error("Unrecognized Sjuntorp swimming time " + row);
+      return (intervals ?? []).map(interval => ({ ...interval, ...(note && { note }),
+        ...(/babysim|remiss|endast|bokning/iu.test(note) && { restricted: true }) }));
+    });
+    timetable[day] = windows.sort((a, b) => a.start - b.start);
+  }
+  if (publishedDays < 5) throw new Error("Incomplete Sjuntorp schedule");
+  const withCutoff = cutoff => timetable.map((day, index) => day.map((window, position) => {
+    const next = day[position + 1];
+    const continues = next?.start === window.end && next.restricted === window.restricted;
+    const exempt = weekdays[index] === "onsdag" && /motionssim/iu.test(window.note ?? "");
+    return { ...window, end: window.end - (continues || exempt ? 0 : cutoff) };
+  }).filter(window => window.start < window.end));
+  const swim = makeGroup({ label: "Simhall", kind: "swim", poolKind: "teaching" }, withCutoff(Number(minutesBefore[1])), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, withCutoff(60 * Number(hoursBefore[1])), source);
+  return { hours: [swim, entry] };
+}
+
+function parseArenaAlvhogsborg($, venue, source, today) {
+  const exceptions = [];
+  const hours = [];
+  const windows = cell => {
+    const values = cell.children("div").toArray();
+    const intervals = (values.length ? values : cell.toArray()).map(node => clockRanges(normal($(node).text())));
+    return intervals.length && intervals.every(Boolean) ? intervals.flat() : null;
+  };
+  for (const spec of venue.groups) {
+    const part = heading($, spec.heading).closest(".e-con");
+    if (!part.length) throw new Error("Missing Arena Älvhögsborg timetable for " + spec.label);
+    if (venue.environment === "outdoor" && /stängt för säsongen/iu.test(normal(part.text()))) {
+      return { closure: { from: today, to: addDays(today, 7), text: "Stängt för säsongen", url: source.url } };
+    }
+    const week = emptyWeek();
+    for (const row of part.find(".time-block.regular tr.day").toArray()) {
+      const day = weekdays.indexOf(normal($(row).find("td.label").text()).toLowerCase());
+      if (day >= 0) week[day] = windows($(row).find("td.time").first());
+    }
+    if (venue.environment === "outdoor" && week.every(day => day === null)) {
+      const rows = lines($, part.find("p,li")).map(row => row
+        .replace(/^vardagar\s*:?/iu, "Måndag–fredag ").replace(/^helger\s*:?/iu, "Lördag–söndag ")
+        .replace(/^alla dagar\s*:?/iu, "Måndag–söndag "));
+      week.splice(0, 7, ...parseWeek(rows));
+    }
+    const group = makeGroup(spec, week, source);
+    hours.push(group);
+    for (const row of part.find(".time-block.deviating tr").has("td.time").toArray()) {
+      const date = dateOf(normal($(row).find("td.label").text()), today);
+      if (!date || date < addDays(today, -7) || date > addDays(today, 90)) continue;
+      const intervals = windows($(row).find("td.time").first());
+      if (intervals === null) throw new Error("Unrecognized Arena Älvhögsborg holiday hours");
+      addOverride(exceptions, group, date, intervals);
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseHeadedWeek($, venue, source, today) {
   const hours = venue.groups.map(spec => {
     const rows = lines($, heading($, spec.heading).nextUntil("h1,h2,h3,h4", "p,ul,div"))
@@ -2601,6 +2675,8 @@ const parsers = {
   markKaskad: parseMarkKaskad,
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
+  sjuntorp: parseSjuntorp,
+  arenaAlvhogsborg: parseArenaAlvhogsborg,
   headedWeek: parseHeadedWeek,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
   iksuHours: parseIksuHours,

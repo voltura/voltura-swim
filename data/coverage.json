@@ -586,5 +586,15 @@
       "https://www.maserhallen.se/infor-besoket/oppettider",
       "https://www.maserhallen.se/infor-besoket/oppettider/oppettider-under-lov-i-borlange-och-pa-helgdagar"
     ]
+  },
+  {
+    "municipalityCode": "1488",
+    "status": "in review",
+    "sources": [
+      "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/",
+      "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/sjuntorp-simhall/",
+      "https://arenaalvhogsborg.se/oppettider-bad/",
+      "https://arenaalvhogsborg.se/bad/utomhusbad/"
+    ]
   }
 ]

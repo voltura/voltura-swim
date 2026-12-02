@@ -6871,5 +6871,239 @@
         ]
       }
     ]
+  },
+  {
+    "id": "sjuntorps-simhall",
+    "name": "Sjuntorps simhall",
+    "operator": "Trollhättans Stad",
+    "municipalityCode": "1488",
+    "format": "sjuntorp",
+    "url": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/sjuntorp-simhall/",
+    "directory": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/",
+    "address": "Trollhättevägen 17",
+    "district": "Sjuntorp",
+    "location": [
+      58.190199,
+      12.230259
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.trollhattan.se/startsida/uppleva-och-gora/avgifter-och-taxor-kultur-och-fritid/sjuntorps-sim--och-idrottshall/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "publisher": "Karin Nygren / Trollhättans Stad",
+        "images": [
+          {
+            "url": "https://www.trollhattan.se/globalassets/bilder/uppleva-och-gora/idrott/babysim-sjuntorp_foto-karin-nygren_webb.png",
+            "caption": "Babysim i Sjuntorps simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arena-alvhogsborg",
+    "name": "Arena Älvhögsborg",
+    "operator": "Arena Älvhögsborg",
+    "municipalityCode": "1488",
+    "format": "arenaAlvhogsborg",
+    "url": "https://arenaalvhogsborg.se/bad/",
+    "hoursUrl": "https://arenaalvhogsborg.se/oppettider-bad/",
+    "directory": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/",
+    "address": "Storgatan 1",
+    "district": "Trollhättan",
+    "location": [
+      58.289236,
+      12.292383
+    ],
+    "groups": [
+      {
+        "heading": "^25-metersbassäng$",
+        "label": "25-metersbassäng",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "^Multibassäng$",
+        "label": "Multibassäng",
+        "kind": "swim",
+        "poolKind": "teaching"
+      },
+      {
+        "heading": "^Aqualand$",
+        "label": "Aqualand",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "heading": "^Varmbad$",
+        "label": "Varmbad",
+        "kind": "swim",
+        "poolKind": "teaching"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Multibassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Varmbad",
+        "kind": "teaching",
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Äventyrsbad och vattenrutschkanor",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://arenaalvhogsborg.se/priser-bad/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://arenaalvhogsborg.se/bad/motionssim/",
+        "images": [
+          {
+            "url": "https://arenaalvhogsborg.se/wp-content/uploads/2022/06/b2.jpg",
+            "caption": "Motionssim på Arena Älvhögsborg"
+          }
+        ]
+      },
+      {
+        "images": [
+          {
+            "url": "https://arenaalvhogsborg.se/wp-content/uploads/2022/12/aqualandet.jpg",
+            "preview": "https://arenaalvhogsborg.se/wp-content/uploads/2022/12/aqualandet-480x384.jpg",
+            "caption": "Aqualand på Arena Älvhögsborg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arena-alvhogsborg-utebad",
+    "facilityId": "arena-alvhogsborg",
+    "name": "Trollhättans utebad",
+    "operator": "Arena Älvhögsborg",
+    "municipalityCode": "1488",
+    "format": "arenaAlvhogsborg",
+    "url": "https://arenaalvhogsborg.se/bad/utomhusbad/",
+    "hoursUrl": "https://arenaalvhogsborg.se/oppettider-bad/",
+    "address": "Storgatan 1",
+    "district": "Trollhättan",
+    "location": [
+      58.289236,
+      12.292383
+    ],
+    "environment": "outdoor",
+    "groups": [
+      {
+        "heading": "^Utebad$",
+        "label": "Utebad",
+        "kind": "swim"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 50,
+        "lanes": 8,
+        "temperature": [
+          25,
+          25
+        ]
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving",
+        "temperature": [
+          25,
+          25
+        ]
+      },
+      {
+        "name": "Övningsbassäng",
+        "kind": "teaching",
+        "length": 15,
+        "temperature": [
+          25,
+          25
+        ]
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure",
+        "temperature": [
+          25,
+          25
+        ]
+      }
+    ],
+    "amenities": [
+      "hotTub"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://arenaalvhogsborg.se/priser-bad/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "https://arenaalvhogsborg.se/wp-content/uploads/2023/06/utebadls.jpg",
+            "caption": "Trollhättans utebad"
+          }
+        ]
+      }
+    ]
   }
 ]
