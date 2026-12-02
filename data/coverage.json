@@ -1928,5 +1928,15 @@
       "https://www.storfors.se/upplevaochgora/bokalokaler.4.55cd3a5d147583335eb18ee.html",
       "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-storfors-kommun.html"
     ]
+  },
+  {
+    "municipalityCode": "2403",
+    "status": "in review",
+    "sources": [
+      "https://www.bjurholm.se/uppleva-och-gora/upptack-bjurholm/uppleva/aktiviteter-besoksmal/simhall",
+      "https://www.bjurholm.se/uppleva-och-gora/simhall/simhallens-oppettider",
+      "https://www.bjurholm.se/uppleva-och-gora/simhall",
+      "https://www.bjurholm.se/barn-och-utbildning/grundskola-och-anpassad-grundskola/lasarstider-och-lov"
+    ]
   }
 ]

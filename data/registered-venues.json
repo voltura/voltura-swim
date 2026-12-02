@@ -4613,6 +4613,55 @@
     ]
   },
   {
+    "id": "bjurholms-simhall",
+    "name": "Bjurholms simhall",
+    "operator": "Bjurholms kommun",
+    "municipalityCode": "2403",
+    "format": "bjurholmHours",
+    "url": "https://www.bjurholm.se/uppleva-och-gora/upptack-bjurholm/uppleva/aktiviteter-besoksmal/simhall",
+    "hoursUrl": "https://www.bjurholm.se/uppleva-och-gora/simhall/simhallens-oppettider",
+    "address": "Skolgatan 9",
+    "district": "Bjurholm",
+    "location": [
+      63.931991,
+      19.213872
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 16.67
+      },
+      {
+        "name": "Småbarnsbassängen",
+        "kind": "leisure",
+        "length": 4
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Kassan stänger 30 minuter före stängning. Simhallen håller stängt under sommarlovet."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.bjurholm.se/uppleva-och-gora/upptack-bjurholm/uppleva/aktiviteter-besoksmal/simhall",
+        "publisher": "Bjurholms kommun",
+        "images": [
+          {
+            "url": "/images/18.389ee544179130df44576b/1619780822049/(2)%20(2)%20Simhall%20flicka%20simmar.jpg",
+            "preview": "/images/18.389ee544179130df44576b/1619780822049/x480p/(2)%20(2)%20Simhall%20flicka%20simmar.jpg",
+            "caption": "Genrebild från Bjurholms kommuns simhallssida"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "jorns-badhus",
     "name": "Jörns badhus",
     "operator": "Jörns Bad & Sport AB",

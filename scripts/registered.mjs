@@ -5582,6 +5582,41 @@ function parseSorseleHours($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseBjurholmHours($, _venue, source) {
+  const text = normal($("main").text());
+  if (/simhallen är (?:nu )?stängd för sommaren/iu.test(text)) {
+    return { closure: { text: "Stängt för sommaren", url: source.url } };
+  }
+  const table = $("main table").toArray().map(node => tableRows($, node))
+    .find(rows => rows[0]?.[0].startsWith("Måndag"));
+  if (!table) throw new Error("Missing Bjurholm swimming schedule");
+  const groups = [
+    { label: "Familjebad", kind: "swim" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap" },
+    { label: "Bebis- och småbarnsbad", kind: "swim", poolKind: "leisure" },
+  ];
+  const hours = groups.map(group => makeGroup(group, emptyWeek().map(() => []), source));
+  let day = -1;
+  for (const [activity, time] of table) {
+    const weekday = weekdays.indexOf(activity.match(weekdayStart)?.[0].toLowerCase());
+    if (weekday >= 0) {
+      day = weekday;
+      continue;
+    }
+    const group = /^(?:familjebad|allmänbad)/iu.test(activity) ? hours[0]
+      : /^motionssim/iu.test(activity) ? hours[1]
+      : /bebis|småbarnsbad/iu.test(activity) ? hours[2] : undefined;
+    if (!group || day < 0) continue;
+    const intervals = clockRanges(time ?? "");
+    if (!intervals?.length) throw new Error("Invalid Bjurholm swimming times");
+    group.week[day].push(...intervals.map(interval => group === hours[2] ? { ...interval, note: activity } : interval));
+  }
+  if (!hours[0].week.some(day => day.length)) throw new Error("Missing Bjurholm public swimming times");
+  const holidays = /stängt röda dagar och aftnar/iu.test(text)
+    ? [...publicHolidays, "påskafton", "midsommarafton", "julafton", "nyårsafton"].map(name => ({ name, kind: "closed" })) : [];
+  return { hours, holidays };
+}
+
 function parseGotlandCalendar($, venue, source, today) {
   const states = new Map($("script").toArray().flatMap(node =>
     [...$(node).text().matchAll(/registerInitialState\('([^']+)',\s*(\{"openHours":.*?)\);/gsu)]
@@ -11101,6 +11136,7 @@ const parsers = {
   publicPoolTables: parsePublicPoolTables,
   savsjoHours: parseSavsjoHours,
   sorseleHours: parseSorseleHours,
+  bjurholmHours: parseBjurholmHours,
   gisleHours: parseGisleHours,
   datedHorsjobadet: parseHorsjobadet,
   datedHargePool: parseHargePool,
