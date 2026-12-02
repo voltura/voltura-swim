@@ -6031,6 +6031,66 @@
     }]
   },
   {
+    "id": "varvets-bad-ellos",
+    "name": "Varvets Bad & Lounge",
+    "municipalityCode": "1421",
+    "operator": "Hotell Varvet",
+    "format": "factsOnly",
+    "url": "https://www.hotellvarvet.se/bad",
+    "directory": "https://www.vastsverige.com/orust/produkter/hotell-varvet/",
+    "address": "Ravinvägen 2",
+    "district": "Ellös",
+    "location": [
+      58.1784862,
+      11.4680751
+    ],
+    "contact": {
+      "phone": "0760-05 46 40",
+      "email": "relax@hotellvarvet.se"
+    },
+    "factsSelector": "p:has(a[href='mailto:relax@hotellvarvet.se'])",
+    "requiredText": "Simbassängen helt för er själva!",
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 15,
+        "temperature": [
+          29,
+          30
+        ],
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Förboka en egen badtid i bassängen. Aktuella lediga tider och priser visas i bokningen.",
+        "Barn under 13 år och personer som inte är simkunniga ska bada med en vuxen."
+      ],
+      "links": [
+        {
+          "title": "Lediga badtider och priser",
+          "url": "https://www.timecenter.se/hotellvarvet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/orust/produkter/hotell-varvet/",
+        "publisher": "Hotell Varvet via Turistrådet Västsverige",
+        "images": [
+          {
+            "url": "https://www.vastsverige.com/contentassets/e740f7c7c2d147b9bb5b2f6517a875fd/entren-till-hotell-varvet.webp",
+            "preview": "https://www.vastsverige.com/contentassets/e740f7c7c2d147b9bb5b2f6517a875fd/entren-till-hotell-varvet.webp?w=720&h=525&m=Crop",
+            "caption": "Entrén till Hotell Varvet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "sjovikens-badanlaggning-atran",
     "name": "Sjövikens badanläggning",
     "municipalityCode": "1382",

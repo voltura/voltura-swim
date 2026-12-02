@@ -637,6 +637,19 @@
     ]
   },
   {
+    "municipalityCode": "1421",
+    "status": "in review",
+    "sources": [
+      "https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser",
+      "https://www.orust.se/download/18.208bde3919cff7cba99261a/1773845281244/Kommunstyrelsen%202026-03-25%2C%20kallelse.pdf#page=20",
+      "https://www.hotellvarvet.se/bad",
+      "https://www.timecenter.se/hotellvarvet/",
+      "https://www.destinationkaringon.online/bastu",
+      "https://www.hotelstrana.com/strana-ocean-spa",
+      "https://www.nosundhavshotell.se/sv/"
+    ]
+  },
+  {
     "municipalityCode": "1384",
     "status": "in review",
     "sources": [
