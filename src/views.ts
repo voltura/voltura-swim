@@ -323,6 +323,7 @@ const operatorLogos = new Map([
   ["Hofors kommun", { src: `${base}operators/hofors-kommun.svg`, kind: "local", width: 361, height: 114 }],
   ["Ovanåkers kommun", { src: `${base}operators/ovanakers-kommun.png`, kind: "local", width: 200, height: 50 }],
   ["Nordanstigs kommun", { src: `${base}operators/nordanstigs-kommun.svg`, kind: "local", width: 1170, height: 338 }],
+  ["Hassela IF", { src: `${base}operators/hassela-if.png`, kind: "local", width: 951, height: 1225 }],
   ["Hassela Ski Resort", { src: `${base}operators/hassela-ski-resort.svg`, kind: "local operator-logo-local-dark", width: 423, height: 427 }],
   ["Kungsörs kommun", { src: `${base}operators/kungsors-kommun.svg`, kind: "local", width: 371.05, height: 283.5 }],
   ["Surahammars kommun", { src: `${base}operators/surahammars-kommun.png`, kind: "local", width: 200, height: 50 }],

@@ -23481,5 +23481,65 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hassela-aventyrsland",
+    "name": "Hassela Äventyrsland",
+    "municipalityCode": "2132",
+    "operator": "Hassela IF",
+    "environment": "outdoor",
+    "format": "datedHasselabadetSummer",
+    "url": "https://hasselaif.se/aventyrsland.html",
+    "directory": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/idrott-motion-och-friluftsliv-for-alla/badplatser.html",
+    "address": "Bergsjövägen 7B",
+    "district": "Hassela",
+    "location": [
+      62.099108,
+      16.732098
+    ],
+    "contact": {
+      "phone": "070-584 63 95",
+      "email": "info@hasselaif.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Mellanbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [],
+    "visit": {
+      "notes": [
+        "Anläggningen har dagsentré och särskilda tider för motionssim. Ingen badvakt finns."
+      ],
+      "links": [
+        {
+          "title": "Badplats och karta",
+          "url": "https://www.upplevnordanstig.se/sv/hassela-aventyrsland"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/idrott-motion-och-friluftsliv-for-alla/badplatser.html",
+        "images": [
+          {
+            "url": "/images/18.7db33bdf199c8c6e982379c1/1760620602512/Hassela_(27).jpg",
+            "preview": "/images/18.7db33bdf199c8c6e982379c1/1760620602512/x480p/Hassela_(27).jpg",
+            "caption": "Utomhusbassängen på Hassela Äventyrsland",
+            "publisher": "Nordanstigs kommun"
+          }
+        ]
+      }
+    ]
   }
 ]

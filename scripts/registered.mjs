@@ -12466,7 +12466,22 @@ function parseHasselaSwim($, venue, source, today, seasonPage) {
   return { hours, exceptions };
 }
 
+function parseHasselabadetSummer($, venue, source, today) {
+  const rows = lines($, $("p,h2,h3,h4"));
+  const text = rows.join(" ");
+  const season = text.match(/(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+) (20\d{2})/gu)
+    ?.map(range => range.match(/(\d{1,2} (?:juni|juli|augusti))\s*[-–]\s*(\d{1,2} (?:juni|juli|augusti)) (20\d{2})/iu))
+    .filter(Boolean).at(-1);
+  const swimming = text.match(/Poolen:\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s+alla dagar/iu);
+  if (!season || !swimming) return { hours: [] };
+  const year = Number(season[3]);
+  const from = dateOf(season[1], today, year), to = dateOf(season[2], today, year);
+  const open = clockRanges(swimming[1]);
+  return publishedSummer([{ from, to, week: Array(7).fill(open) }], year, today, source);
+}
+
 const parsers = {
+  datedHasselabadetSummer: parseHasselabadetSummer,
   ockelboSwim: parseOckelboSwim,
   hoforsSwim: parseHoforsSwim,
   edsbynSwim: parseEdsbynSwim,
@@ -12815,7 +12830,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = missingOptionalHours
     ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg"].includes(venue.format);
-  const scheduleMayBeUnpublished = ["vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim"].includes(venue.format);
+  const scheduleMayBeUnpublished = ["vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
