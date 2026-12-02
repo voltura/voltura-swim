@@ -9416,6 +9416,38 @@
     }]
   },
   {
+    "id": "saffle-simhall",
+    "name": "Säffle simhall",
+    "municipalityCode": "1785",
+    "operator": "Säffle kommun",
+    "format": "saffleHours",
+    "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall.html",
+    "hoursUrl": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/oppettider-och-entrepriser.html",
+    "factsUrl": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/bassanger.html",
+    "address": "Tegnérgatan 20",
+    "location": [59.129293, 12.942059],
+    "amenities": ["sauna", "classes"],
+    "groups": [
+      { "label": "Leklandet", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim 25 m", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "label": "Motionssim 50 m", "kind": "swim", "poolKind": "lap", "poolLength": 50 },
+      { "label": "Entré", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "Delbar 50-metersbassäng", "kind": "lap", "length": 50, "lanes": 8, "temperature": [28, 28] },
+      { "name": "Multibassängen", "kind": "teaching", "length": 12.5, "temperature": [30, 34] },
+      { "name": "Leklandet", "kind": "leisure" },
+      { "name": "Varmvattenpool i relaxen", "kind": "leisure" }
+    ],
+    "schedule": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/oppettider-och-entrepriser.html#Multibassang",
+    "photoSources": [{
+      "images": [
+        { "url": "/images/200.12f9fdbd1a0421999413ec1/1787827275550/230920_Safflekommun_ESSfoto_simhall-54-web.jpg", "caption": "Säffle simhall" },
+        { "url": "/images/200.12f9fdbd1a0421999413f1f/1787827330382/230920_Safflekommun_ESSfoto_simhall-63-web.jpg", "caption": "Säffle simhall" }
+      ]
+    }]
+  },
+  {
     "id": "fredriksbergsbadet",
     "name": "Fredriksbergsbadet",
     "municipalityCode": "1980",

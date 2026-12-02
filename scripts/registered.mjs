@@ -10184,6 +10184,60 @@ function parseNybroHours($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseSaffleHours($, venue, source, today) {
+  const [leisure, lap25, lap50, entry] = venue.groups;
+  const tables = $("table").toArray().map(node => tableRows($, node));
+  const regular = tables.find(rows => rows[0]?.[1] === "Reception");
+  if (!regular) throw new Error("Missing Säffle reception hours");
+  const text = lines($, $("p, li")).join(" ");
+  const lateSwim = /Efter att receptionen är stängd får man bada en halvtimme/iu.test(text) ? 30 : 0;
+  const week = [emptyWeek(), emptyWeek(), emptyWeek(), emptyWeek()];
+  const last50OnTuesday = text.match(/Tisdag erbjuder vi motionssim på 25m och 50m fram till och med kl\s*(\d{1,2})[.:](\d{2})/iu);
+  const no50OnWednesday = /Onsdag erbjuder vi motionssim på 25m\./iu.test(text);
+  for (const [label, time] of regular.slice(1)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    const windows = clockRanges(time);
+    if (!windows) continue;
+    const agePeriod = clockRanges(time.match(/\(18 årsgräns\s+([^)]*)\)/iu)?.[1] ?? "")?.[0];
+    week[3][day] = windows;
+    const swim = windows.flatMap(({ start, end }) => {
+      const poolEnd = end + lateSwim;
+      if (!agePeriod || agePeriod.start >= poolEnd) return [{ start, end: poolEnd }];
+      return [
+        ...(start < agePeriod.start ? [{ start, end: agePeriod.start }] : []),
+        { start: Math.max(start, agePeriod.start), end: poolEnd, restricted: true, note: "18-årsgräns" },
+      ];
+    });
+    week[0][day] = swim;
+    week[1][day] = swim;
+    const lapEnd = day === 1 && last50OnTuesday ? minutes(...last50OnTuesday.slice(1)) : 1440;
+    week[2][day] = day === 2 && no50OnWednesday ? [] : swim.map(interval =>
+      ({ ...interval, end: Math.min(interval.end, lapEnd) })).filter(interval => interval.start < interval.end);
+  }
+  const hours = [leisure, lap25, lap50, entry].map((group, index) => makeGroup(group, week[index], source));
+  const exceptions = [];
+  const season = Number(text.match(/Gäller från vecka \d{1,2},?\s*(20\d{2})/iu)?.[1]);
+  const holiday = tables.find(rows => rows[0]?.[0] === "Datum" && rows[0]?.[2] === "Öppettid");
+  for (const [dates, , time] of holiday?.slice(1) ?? []) {
+    const intervals = clockRanges(time);
+    if (intervals === null) continue;
+    const [start, end = start] = dates.split(/\s+[-–]\s+/u);
+    const first = dateOf(start, today);
+    if (!first) continue;
+    const month = Number(first.slice(5, 7));
+    const year = season && (season + (month <= 6 ? 1 : 0));
+    const from = dateOf(start, today, year);
+    const to = dateOf(end, today, year);
+    if (!from || !to || to < from) continue;
+    for (const group of hours) {
+      const published = group.kind === "entry" ? intervals : intervals.map(interval => ({ ...interval, end: interval.end + lateSwim }));
+      exceptions.push({ from, to, kind: group.kind, label: group.label, intervals: published });
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -10428,6 +10482,7 @@ const parsers = {
   datedLjungbyhedSummer: parseLjungbyhedSummer,
   hoorSwim: parseHoorSwim,
   nybroHours: parseNybroHours,
+  saffleHours: parseSaffleHours,
   ronnebyTable: parseRonnebyTable,
   gustavsvikCalendar: parseGustavsvikCalendar,
   datedGustavsvikSummer: parseGustavsvikSummer,

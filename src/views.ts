@@ -241,6 +241,7 @@ const operatorLogos = new Map([
   ["Tranås kommun", { src: `${base}operators/tranas-kommun.svg`, kind: "local operator-logo-local-dark", width: 180, height: 78 }],
   ["Svedala kommun", { src: `${base}operators/svedala-kommun.png`, kind: "local operator-logo-local-dark", width: 399, height: 99 }],
   ["Smögens Hafvsbad", { src: `${base}operators/smogens-hafvsbad.png`, kind: "local operator-logo-local-dark", width: 139, height: 140 }],
+  ["Säffle kommun", { src: `${base}operators/saffle-kommun.svg`, kind: "local", width: 158, height: 58 }],
   ["Eslövs kommun", { src: `${base}operators/eslovs-kommun.svg`, kind: "local operator-logo-local-dark", width: 637, height: 253 }],
   ["Höörs kommun", { src: `${base}operators/hoors-kommun.svg`, kind: "local operator-logo-local-dark", width: 139, height: 58 }],
   ["Partille kommun", { src: `${base}operators/partille-kommun.svg`, kind: "local operator-logo-local-dark", width: 143.27, height: 52.13 }],

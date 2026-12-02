@@ -1742,5 +1742,15 @@
       "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Utebadet-i-Delsbo.html",
       "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Nyhetsarkiv---Bada/Nyheter---Bada/2026-11-30-Jul-och-nyar-pa-badhusen---aktiviteter-och-oppettider.html"
     ]
+  },
+  {
+    "municipalityCode": "1785",
+    "status": "in review",
+    "sources": [
+      "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall.html",
+      "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/oppettider-och-entrepriser.html",
+      "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/bassanger.html",
+      "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/badplatser.html"
+    ]
   }
 ]
