@@ -6505,6 +6505,65 @@ async function fetchLimeparkCalendar(venue, url, today, fetchOfficial) {
   return [first, ...future.filter(Boolean)];
 }
 
+function parseAmalSimhall($, _venue, source, today) {
+  const ageRule = (intervals, from) => !from ? intervals : intervals.flatMap(interval => [
+    ...(interval.start < from ? [{ ...interval, end: Math.min(interval.end, from) }] : []),
+    ...(interval.end > from ? [{ ...interval, start: Math.max(interval.start, from), restricted: true, note: "18-årsgräns" }] : []),
+  ]);
+  const schedule = pattern => {
+    const table = heading($, pattern).next("table");
+    const period = normal(table.find("caption").text()).match(/(\d{1,2}\/\d{1,2}),\s*(20\d{2})\s*[-–]\s*(\d{1,2}\/\d{1,2}),\s*(20\d{2})/u);
+    if (!period) throw new Error("Missing Åmål simhall schedule dates");
+    const week = emptyWeek();
+    for (const [label, value] of tableRows($, table)) {
+      const match = label.toLowerCase().match(weekdayStart);
+      if (!match) continue;
+      const day = weekdays.indexOf(match[0]);
+      const age = label.match(/18-årsgräns från (\d{1,2})[.:](\d{2})/iu);
+      const intervals = clockRanges(value);
+      if (intervals === null) throw new Error("Missing Åmål simhall hours for " + label);
+      week[day] = { intervals, adultFrom: age ? minutes(age[1], age[2]) : undefined };
+    }
+    if (week.some(value => value === null)) throw new Error("Incomplete Åmål simhall timetable");
+    return { from: dateOf(period[1], today, Number(period[2])), to: dateOf(period[3], today, Number(period[4])), week };
+  };
+  if (!/efter att kassan är stängd får du bada en halvtimme/iu.test(normal($("main").text()))) {
+    throw new Error("Missing Åmål simhall cashier rules");
+  }
+  const ordinary = schedule("^Simhallens öppettider$");
+  const teaching = schedule("^Rehab bassängens öppettider$");
+  const [entry, pool, rehab] = [
+    { label: "Insläpp", kind: "entry" }, { label: "Simhall", kind: "swim" },
+    { label: "Rehabbassäng", kind: "swim", poolKind: "teaching" },
+  ].map(spec => makeGroup(spec, emptyWeek(), source));
+  const irregular = new Map();
+  let year;
+  for (const [label, value] of tableRows($, heading($, "^Avvikande öppettider$").next("p").next("table"))) {
+    if (/^20\d{2}$/u.test(label)) { year = Number(label); continue; }
+    const date = year ? dateOf(label, today, year) : undefined;
+    const intervals = clockRanges(value ?? "");
+    if (date && intervals !== null) irregular.set(date, intervals);
+  }
+  if (!irregular.size) throw new Error("Missing Åmål simhall exception schedule");
+  const exceptions = [];
+  for (let offset = 0; offset < 42; offset++) {
+    const date = addDays(today, offset);
+    const weekday = (new Date(date).getUTCDay() + 6) % 7;
+    const special = irregular.get(date);
+    const normalDay = ordinary.from <= date && date <= ordinary.to ? ordinary.week[weekday] : undefined;
+    const publicDay = teaching.from <= date && date <= teaching.to ? teaching.week[weekday] : undefined;
+    const admission = special ?? normalDay?.intervals;
+    if (admission) {
+      addOverride(exceptions, entry, date, admission);
+      addOverride(exceptions, pool, date, ageRule(admission.map(interval => ({ ...interval, end: interval.end + 30 })), special ? undefined : normalDay.adultFrom));
+    }
+    if (special?.length === 0 || publicDay) {
+      addOverride(exceptions, rehab, date, special?.length === 0 ? [] : ageRule(publicDay.intervals, publicDay.adultFrom));
+    }
+  }
+  return { hours: [entry, pool, rehab], exceptions };
+}
+
 function parseStorsjobadet($, venue, source) {
   const exceptions = [];
   const rules = normal($(".elementor-widget-theme-post-content").first().text());
@@ -10390,6 +10449,7 @@ const parsers = {
   oskarshamnSwim: parseOskarshamnSwim,
   salaSwim: parseSalaSwim,
   monsterasHours: parseMonsterasHours,
+  datedAmalSimhall: parseAmalSimhall,
   datedUlricehamnSimhall: parseUlricehamnSimhall,
   datedTarnabadet: parseTarnabadet,
   bollnasSwim: parseBollnasSwim,

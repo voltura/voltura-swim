@@ -2845,6 +2845,96 @@
     ]
   },
   {
+    "id": "amals-simhall",
+    "name": "Åmåls simhall",
+    "municipalityCode": "1492",
+    "operator": "Åmåls kommun",
+    "format": "datedAmalSimhall",
+    "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall",
+    "directory": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek",
+    "hoursUrl": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/oppettider",
+    "factsUrl": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/oppettider",
+    "address": "Vikenborgsplan 4",
+    "district": "Åmål",
+    "location": [
+      59.06096977,
+      12.69476384
+    ],
+    "contact": {
+      "phone": "0532-170 94",
+      "email": "simhallen.amal@saffle.se"
+    },
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "temperature": [
+          28,
+          28
+        ],
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "temperature": [
+          30,
+          30
+        ],
+        "kind": "teaching"
+      },
+      {
+        "name": "Leklandskapet Inkariket",
+        "temperature": [
+          34,
+          34
+        ],
+        "kind": "leisure"
+      },
+      {
+        "name": "Rehabbassäng",
+        "temperature": [
+          34,
+          34
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Entrépriser",
+          "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/entrepriser"
+        },
+        {
+          "title": "Om anläggningen",
+          "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/om-anlaggningen"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/om-anlaggningen",
+        "images": [
+          {
+            "url": "/images/18.7f451bca1a0adbd29663291a/1790153901417/_MG_6850_-_kopia.jpg",
+            "preview": "/images/18.7f451bca1a0adbd29663291a/1790153901417/x480p/_MG_6850_-_kopia.jpg",
+            "caption": "25-metersbassängen i Åmåls simhall"
+          },
+          {
+            "url": "/images/18.7f451bca1a0adbd29663290a/1790153848194/_MG_6908_-_kopia.jpg",
+            "preview": "/images/18.7f451bca1a0adbd29663290a/1790153848194/x480p/_MG_6908_-_kopia.jpg",
+            "caption": "Undervisningsbassängen"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "oasen-sim-och-ishall",
     "name": "Oasen sim- och ishall",
     "municipalityCode": "1482",
