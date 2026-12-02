@@ -2719,6 +2719,38 @@
     }]
   },
   {
+    "id": "helsingborg-simhallsbadet",
+    "name": "Simhallsbadet",
+    "municipalityCode": "1283",
+    "operator": "Actic",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/bad/",
+    "factsUrl": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/",
+    "directory": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/",
+    "address": "Södergatan 60",
+    "district": "Söder",
+    "location": [56.039232, 12.702603],
+    "amenities": ["sauna", "gym", "classes"],
+    "groups": [
+      { "heading": "Motionssim (18+)", "label": "Motionssim (18+)", "kind": "swim", "poolKind": "lap" },
+      { "heading": "Allmänt bad (0 -17)", "label": "Allmänt bad (0–17 år)", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "25-metersbassäng", "kind": "lap", "length": 25 },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Motionssim i 25-metersbassängen kräver att du är 18 år och kan simma 200 meter. Barn och ungdomar kan bada under tiderna för allmänt bad."]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/wp-content/uploads/2020/12/bassang_simhallsbadet.jpg", "caption": "Simhallsbadets bassäng" },
+        { "url": "/wp-content/uploads/2020/12/simhallsbadet_helsingborg.jpg", "caption": "Simhallsbadet i Helsingborg" }
+      ]
+    }]
+  },
+  {
     "id": "drottninghogsbadet",
     "name": "Drottninghögsbadet",
     "municipalityCode": "1283",

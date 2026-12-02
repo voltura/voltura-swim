@@ -77,7 +77,8 @@ function parseActic($, venue, source, today) {
     const rows = tabs ? $(list).find("ul").first().children("li") : $(list).children("li").slice(1);
     const header = $(list).children("li").first();
     const label = normal(header.find("span").first().text() || header.text()).replace(/\s+idag.*$/iu, "").replace(/^Öppettider\s+/iu, "");
-    const kind = /^Kassan$/iu.test(label) ? "entry" : /^(?:Bassäng(?:en)?|Bad|Äventyrsbad|Simhall öppen)$/iu.test(label) ? "swim" : /^Gym$/iu.test(label) ? "gym" : "";
+    const configured = venue.groups?.find(group => group.heading === label);
+    const kind = configured?.kind ?? (/^Kassan$/iu.test(label) ? "entry" : /^(?:Bassäng(?:en)?|Bad|Äventyrsbad|Simhall öppen)$/iu.test(label) ? "swim" : /^Gym$/iu.test(label) ? "gym" : "");
     if (!kind) {
       if (/^Avvikande tider$/iu.test(label)) exceptionLists.push(rows.toArray());
       continue;
@@ -90,8 +91,9 @@ function parseActic($, venue, source, today) {
       if (day >= 0) week[day] = clockRanges(row);
     });
     if (week.some(value => value === null)) throw new Error("Incomplete Actic timetable: " + label);
-    entry.push(makeGroup({ label, kind, poolKind }, week, source));
+    entry.push(makeGroup(configured ?? { label, kind, poolKind }, week, source));
   }
+  if (venue.groups?.some(spec => !entry.some(group => group.label === spec.label))) throw new Error("Missing required Actic timetable");
   for (let index = 0; index < exceptionLists.length; index++) {
     const groups = entry.filter(group => index === 0 ? group.kind === "swim" : group.kind === "gym");
     for (const node of exceptionLists[index]) {
