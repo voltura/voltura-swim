@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 const SWIM_RATINGS_ORIGIN = 'https://swim.voltura.se';
 const SWIM_RATINGS_LIMIT = 60;
+const SWIM_NEW_VOTES_PER_FACILITY_DAILY = 3;
 const SWIM_CATALOGUE_REFRESH_INTERVAL = 600;
 const SWIM_CATALOGUE_RETRY_INTERVAL = 30;
 
@@ -16,6 +17,10 @@ function swimRatingsDb(string $path): PDO
     ) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS vote_limits (
         rate_key TEXT NOT NULL, hour INTEGER NOT NULL, writes INTEGER NOT NULL, PRIMARY KEY (rate_key, hour)
+    ) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS vote_creations (
+        day INTEGER NOT NULL, rate_key TEXT NOT NULL, facility TEXT NOT NULL, voter TEXT NOT NULL,
+        PRIMARY KEY (day, rate_key, facility, voter)
     ) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS config (name TEXT PRIMARY KEY, value TEXT NOT NULL, checked INTEGER NOT NULL DEFAULT 0)');
     return $db;
@@ -79,6 +84,31 @@ function swimRatingSummary(PDO $db, ?string $facility = null): array
     return $ratings;
 }
 
+function allowSwimVoteCreation(PDO $db, string $facility, string $voter, string $rateKey, int $day): bool
+{
+    $existing = $db->prepare('SELECT 1 FROM votes WHERE facility = ? AND voter = ?');
+    $existing->execute([$facility, $voter]);
+    if ($existing->fetchColumn() !== false) {
+        return true;
+    }
+
+    $db->prepare('DELETE FROM vote_creations WHERE day < ?')->execute([$day]);
+    $created = $db->prepare('SELECT COUNT(*) AS total, MAX(voter = ?) AS seen FROM vote_creations
+        WHERE day = ? AND rate_key = ? AND facility = ?');
+    $created->execute([$voter, $day, $rateKey, $facility]);
+    $usage = $created->fetch(PDO::FETCH_ASSOC);
+    if ((int)$usage['seen'] === 1) {
+        return true;
+    }
+    if ((int)$usage['total'] >= SWIM_NEW_VOTES_PER_FACILITY_DAILY) {
+        return false;
+    }
+
+    $db->prepare('INSERT INTO vote_creations (day, rate_key, facility, voter) VALUES (?, ?, ?, ?)')
+        ->execute([$day, $rateKey, $facility, $voter]);
+    return true;
+}
+
 function saveSwimRating(PDO $db, array $vote, string $address, int $now): ?array
 {
     $id = $vote['facility'];
@@ -100,6 +130,10 @@ function saveSwimRating(PDO $db, array $vote, string $address, int $now): ?array
         if ($vote['stars'] === null) {
             $db->prepare('DELETE FROM votes WHERE facility = ? AND voter = ?')->execute([$id, $voter]);
         } else {
+            if (!allowSwimVoteCreation($db, $id, $voter, $key, intdiv($now, 86400))) {
+                $db->rollBack();
+                return null;
+            }
             $db->prepare('INSERT INTO votes (facility, voter, stars) VALUES (?, ?, ?)
                 ON CONFLICT(facility, voter) DO UPDATE SET stars = excluded.stars')->execute([$id, $voter, $vote['stars']]);
         }
@@ -155,7 +189,9 @@ function handleSwimRatings(): void
         }
         $db = swimRatingsDb($storage . '/voltura-swim-ratings.sqlite');
         if ($method === 'GET') {
-            echo json_encode(['ratings' => (object)swimRatingSummary($db)], JSON_THROW_ON_ERROR);
+            $body = json_encode(['ratings' => (object)swimRatingSummary($db)], JSON_THROW_ON_ERROR);
+            header('Cache-Control: public, max-age=30');
+            echo $body;
             return;
         }
         $time = time();

@@ -34,6 +34,14 @@ try {
     checkReport(deliverPoolReport($report, '192.0.2.1', $send, $storage, $now) === 200, 'Valid report delivered.');
     checkReport(deliverPoolReport($report, '192.0.2.1', $send, $storage, $now + 5) === 200 && $sent === 1,
         'Retry does not deliver another copy.');
+    $lock = fopen($storage . DIRECTORY_SEPARATOR . 'delivery.json.lock', 'c');
+    checkReport($lock !== false && flock($lock, LOCK_EX | LOCK_NB), 'The delivery lock can be held by another request.');
+    try {
+        checkReport(deliverPoolReport($report, '192.0.2.1', $send, $storage, $now + 5) === 503 && $sent === 1,
+            'A busy report endpoint returns a retryable response without sending mail.');
+    } finally {
+        fclose($lock);
+    }
     foreach (['Pool 2', 'Pool 3'] as $name) {
         checkReport(deliverPoolReport(array_replace($report, ['name' => $name]), '192.0.2.1', $send, $storage, $now) === 200,
             'Early reports accepted.');

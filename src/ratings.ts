@@ -13,7 +13,7 @@ function isRating(value: unknown): value is PoolRating {
 }
 
 export async function fetchPoolRatings(): Promise<PoolRatings> {
-  const response = await fetch(endpoint, { cache: "no-store", signal: AbortSignal.timeout(9000) });
+  const response = await fetch(endpoint, { signal: AbortSignal.timeout(9000) });
   if (!response.ok) throw new Error("Ratings unavailable");
   const { ratings } = await response.json() as { ratings?: unknown };
   if (!ratings || typeof ratings !== "object" || Array.isArray(ratings)) throw new Error("Invalid ratings");

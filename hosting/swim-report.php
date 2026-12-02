@@ -89,7 +89,7 @@ function deliverPoolReport(array $report, string $address, callable $send, strin
         return 503;
     }
     try {
-        if (!flock($handle, LOCK_EX)) {
+        if (!flock($handle, LOCK_EX | LOCK_NB)) {
             return 503;
         }
         $contents = file_exists($path) ? @file_get_contents($path) : '';
