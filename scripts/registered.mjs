@@ -9496,6 +9496,26 @@ function laholmIntervals($, cell) {
   });
 }
 
+function parseVilhelminaHours($, _venue, source) {
+  const section = heading($, "^öppettider simhallen\\s*$").nextUntil("h2,h3");
+  const rows = lines($, section);
+  const week = emptyWeek();
+  for (const row of rows) {
+    const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    if (day >= 0) week[day] = clockRanges(row);
+  }
+  if (week.some(value => value === null)) throw new Error("Unrecognized Vilhelmina swimming schedule");
+  const ageRule = rows.join(" ").match(/onsdagar efter kl\.\s*(\d{1,2})[.:](\d{2})\s+inga barn under (\d+) år/iu);
+  if (ageRule) {
+    const cutoff = minutes(ageRule[1], ageRule[2]);
+    week[2] = week[2].flatMap(interval => [
+      ...(interval.start < cutoff ? [{ ...interval, end: Math.min(interval.end, cutoff) }] : []),
+      ...(cutoff < interval.end ? [{ ...interval, start: Math.max(interval.start, cutoff), note: "Från " + ageRule[3] + " år" }] : []),
+    ]);
+  }
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
+}
+
 function parseLaholmIndoor($, _venue, source, today) {
   const specifications = [
     { label: "Bassänger", kind: "swim", poolKind: "lap", table: /^Bassänger$/iu, column: 1 },
@@ -10353,6 +10373,7 @@ const parsers = {
   ljungbySmallPool: parseLjungbySmallPool,
   datedLjungbyOutdoor: parseLjungbyOutdoor,
   laholmIndoor: parseLaholmIndoor,
+  vilhelminaHours: parseVilhelminaHours,
   datedLaholmOutdoors: parseLaholmOutdoors,
   datedTierp: parseTierpHours,
   datedRorholmsbadet: parseRorholmsbadet,

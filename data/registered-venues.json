@@ -10126,6 +10126,52 @@
     "photoSources": []
   },
   {
+    "id": "vilhelmina-simhall",
+    "name": "Vilhelmina simhall",
+    "operator": "Vilhelmina kommun",
+    "municipalityCode": "2462",
+    "format": "vilhelminaHours",
+    "url": "https://www.vilhelmina.se/uppleva-och-gora/simhallen/",
+    "address": "Tingsgatan 8",
+    "district": "Vilhelmina",
+    "location": [
+      64.626251,
+      16.656413
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.vilhelmina.se/uppleva-och-gora/simhallen/",
+        "publisher": "Vilhelmina kommun",
+        "images": [
+          {
+            "url": "/media/1064/bad_vilhelmina-3613_web.jpg",
+            "preview": "/media/1064/bad_vilhelmina-3613_web.jpg?width=480",
+            "caption": "Motionsbassängen i Vilhelmina simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",
