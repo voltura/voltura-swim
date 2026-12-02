@@ -10184,6 +10184,75 @@ function parseNybroHours($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseTorsbyIndoor($, venue, source, today) {
+  const [swim, entry] = venue.groups;
+  const text = lines($, $("main p, main li")).join(" ");
+  const entryLead = Number(text.match(/Entré, entrékassa och cafeteria stänger (\d+) minuter före badets stängning/iu)?.[1]);
+  const restriction = clockRanges(text.match(/Torsdagar mellan ([\d.: –-]+) har vi motionssim\/vuxensim/iu)?.[1] ?? "")?.[0];
+  if (!Number.isFinite(entryLead)) throw new Error("Missing TorsbyBadet admission cutoff");
+  const hours = [];
+  for (const table of $("main table")) {
+    const caption = normal($(table).find("caption").text());
+    const season = caption.match(/^Öppettider (högsäsong|lågsäsong) simhallen \((\d{1,2} \p{L}+(?: 20\d{2})?)\s*[-–]\s*(\d{1,2} \p{L}+ (20\d{2}))\)$/iu);
+    if (!season) continue;
+    const [, name, from, to, endYear] = season;
+    const validFrom = dateOf(from, today, endYear);
+    const validTo = dateOf(to, today, endYear);
+    if (!validFrom || !validTo || validFrom > validTo) throw new Error("Invalid TorsbyBadet season");
+    const week = emptyWeek();
+    for (const [label, time] of tableRows($, table)) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      if (day < 0) continue;
+      const windows = clockRanges(time);
+      if (windows === null) continue;
+      week[day] = windows.flatMap(window => {
+        if (day !== 3 || name !== "högsäsong" || !restriction || restriction.start >= window.end) return [window];
+        return [
+          ...(window.start < restriction.start ? [{ start: window.start, end: restriction.start }] : []),
+          { start: Math.max(window.start, restriction.start), end: window.end, restricted: true, note: "Motionssim från 18 år" },
+        ];
+      });
+    }
+    if (week.some(value => value === null)) throw new Error("Incomplete TorsbyBadet season");
+    const admission = week.map(windows => {
+      const cutoff = windows.at(-1)?.end - entryLead;
+      return windows.map(window => ({ ...window, end: Math.min(window.end, cutoff) })).filter(window => window.start < window.end);
+    });
+    hours.push({ ...makeGroup(swim, week, source), validFrom, validTo },
+      { ...makeGroup(entry, admission, source), validFrom, validTo });
+  }
+  if (!hours.length) throw new Error("Missing TorsbyBadet opening hours");
+  return { hours };
+}
+
+function parseSysslebacksHours($, venue, source) {
+  const table = $("main table").first();
+  const text = lines($, $("main p, main li")).join(" ");
+  const poolLead = Number(text.match(/Bassängerna stänger (\d+) minuter innan anläggningen stänger/iu)?.[1]);
+  if (!Number.isFinite(poolLead)) throw new Error("Missing Sysslebäcksbadet pool closing time");
+  const week = emptyWeek();
+  const lapWeek = weekdays.map(() => []);
+  for (const [label, time] of tableRows($, table)) {
+    if (!time) continue;
+    const day = weekdays.indexOf(label.toLowerCase().replace(/^söndagar$/u, "söndag"));
+    if (day >= 0) {
+      week[day] = clockRanges(time)?.map(window => ({ ...window, end: window.end - poolLead }))
+        .filter(window => window.start < window.end) ?? null;
+    }
+    if (/^Motionssimning/iu.test(label)) {
+      for (const [index, weekday] of weekdays.entries()) {
+        if (!label.toLowerCase().includes(weekday)) continue;
+        lapWeek[index] = (clockRanges(time) ?? []).map(window => ({ ...window, restricted: true, note: "Motionssim från 18 år" }));
+      }
+    }
+  }
+  const [publicSwim, lap] = venue.groups;
+  return {
+    hours: [makeGroup(publicSwim, week, source), makeGroup(lap,
+      lapWeek.map((windows, day) => [...windows, ...(week[day] ?? [])]), source)],
+  };
+}
+
 function parseSaffleHours($, venue, source, today) {
   const [leisure, lap25, lap50, entry] = venue.groups;
   const tables = $("table").toArray().map(node => tableRows($, node));
@@ -10482,6 +10551,8 @@ const parsers = {
   datedLjungbyhedSummer: parseLjungbyhedSummer,
   hoorSwim: parseHoorSwim,
   nybroHours: parseNybroHours,
+  datedTorsbyIndoor: parseTorsbyIndoor,
+  sysslebacksHours: parseSysslebacksHours,
   saffleHours: parseSaffleHours,
   ronnebyTable: parseRonnebyTable,
   gustavsvikCalendar: parseGustavsvikCalendar,

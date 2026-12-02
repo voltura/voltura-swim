@@ -9448,6 +9448,96 @@
     }]
   },
   {
+    "id": "torsbybadet",
+    "name": "TorsbyBadet",
+    "municipalityCode": "1737",
+    "operator": "Torsby kommun",
+    "format": "datedTorsbyIndoor",
+    "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.5e596bbf19ed4536d5e488a5.html",
+    "directory": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus.4.108f9ad3156b3ea512042589.html",
+    "address": "Fabriksgatan 7",
+    "location": [60.141214, 13.003802],
+    "amenities": ["sauna", "gym", "classes"],
+    "groups": [
+      { "label": "Simhallen", "kind": "swim" },
+      { "label": "Entré", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25, "lanes": 4, "temperature": [29, 29] },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "temperature": [33, 33] },
+      { "name": "Plaskbassängen", "kind": "leisure", "temperature": [33, 33] },
+      { "name": "Trivseldelen", "kind": "leisure", "temperature": [29, 29] }
+    ],
+    "photoSources": [{
+      "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.108f9ad3156b3ea51204259d.html",
+      "images": [{
+        "url": "/images/18.340b8af91a04221d51415d/1788271990555/19_800x533_low_T%C3%A4vling_SIM_20260829_142913.png",
+        "caption": "Simbassängen i TorsbyBadet"
+      }]
+    }]
+  },
+  {
+    "id": "sysslebacksbadet",
+    "name": "Sysslebäcksbadet",
+    "municipalityCode": "1737",
+    "operator": "Torsby kommun",
+    "format": "sysslebacksHours",
+    "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet.4.108f9ad3156b3ea512042593.html",
+    "directory": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus.4.108f9ad3156b3ea512042589.html",
+    "address": "Badhusvägen 1",
+    "district": "Sysslebäck",
+    "location": [60.71048, 12.88521],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "groups": [
+      { "label": "Allmänhetens bad", "kind": "swim" },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 20 }
+    ],
+    "pools": [
+      { "name": "Simbassängen", "kind": "lap", "length": 20, "lanes": 4, "temperature": [29, 29] },
+      { "name": "Plaskbassängen", "kind": "leisure", "temperature": [29, 29] },
+      { "name": "Bubbelpoolen", "kind": "leisure", "temperature": [37, 37] }
+    ],
+    "photoSources": [{
+      "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet/sysslebacksbadet50ar.4.3c5c5f9e19c47945a87e41.html",
+      "images": [{
+        "url": "/images/18.2f72a3741a0adc15f5a1077/1790608303201/4_Sbadet_webb_vattengympa_FotoUlrikaAndersson_20260926_114116.png",
+        "caption": "Vattengymnastik i Sysslebäcksbadet"
+      }]
+    }]
+  },
+  {
+    "id": "holjesbadet",
+    "name": "Höljesbadet",
+    "municipalityCode": "1737",
+    "operator": "Höljesbadets IF",
+    "format": "seasonNotice",
+    "url": "https://www.visitvarmland.com/torsby/aktiviteter/bada/holjesbadet/",
+    "district": "Höljes",
+    "environment": "outdoor",
+    "address": "Syrénvägen 29",
+    "location": [60.905902, 12.585809],
+    "requiredText": "Tempererat utomhusbad och barnpool i Höljes",
+    "pools": [
+      { "name": "Tempererad utomhusbassäng", "kind": "leisure" },
+      { "name": "Barnpoolen", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Sommaröppet. Kontakta Höljesbadets IF för aktuella öppettider."],
+      "links": [{
+        "url": "https://www.facebook.com/H%C3%B6ljesbadet-243156223123121/",
+        "label": "Höljesbadets IF"
+      }]
+    },
+    "photoSources": [{
+      "publisher": "Visit Torsby",
+      "images": [{
+        "url": "https://img.turid.visitvarmland.com/legacy/Torsby/H%C3%B6ljesbadet%202.jpeg?q=80&fit=crop&w=1200&h=627&v=1",
+        "preview": "https://img.turid.visitvarmland.com/legacy/Torsby/H%C3%B6ljesbadet%202.jpeg?q=80&fit=crop&w=480&h=251&v=1",
+        "caption": "Höljesbadets utomhuspool"
+      }]
+    }]
+  },
+  {
     "id": "fredriksbergsbadet",
     "name": "Fredriksbergsbadet",
     "municipalityCode": "1980",
