@@ -833,6 +833,109 @@
     "photoSources": [{ "selector": "main img[src*='halmstad_simhallsbadet_bassang']" }]
   },
   {
+    "id": "folkhalsocentrum-laholm",
+    "name": "Folkhälsocentrum",
+    "municipalityCode": "1381",
+    "operator": "Laholms kommun",
+    "format": "laholmIndoor",
+    "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+    "address": "Bättringsvägen 4",
+    "district": "Laholm",
+    "location": [56.50257, 13.03822],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap", "temperature": [27, 27] },
+      { "name": "Mellanbassängen", "kind": "teaching", "temperature": [32, 32] },
+      { "name": "Badland", "kind": "leisure", "temperature": [34, 34] },
+      { "name": "Aktivitetsbassängen", "kind": "teaching", "temperature": [34, 34] }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "contact": { "phone": "+4643015300" },
+    "visit": {
+      "notes": ["Morgonsim är motionssim utan lek. Relaxkvällen är för personer från 16 år."],
+      "links": [{ "title": "Badentré och biljettpriser", "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall#h-Avgifter" }]
+    },
+    "photoSources": [{
+      "url": "https://laholm.se/aktuellt-i-laholm/nyheter/2025-07-09-folkhalsocentrum-invigs---med-bad-och-mycket-mer",
+      "images": [{ "url": "/images/18.4abb425e197a208444045eb2/1751532274495/folkh%C3%A4lsocentrum.webp", "caption": "Simning på Folkhälsocentrum" }]
+    }]
+  },
+  {
+    "id": "flammabadet",
+    "name": "Flammabadet",
+    "municipalityCode": "1381",
+    "operator": "Laholms kommun",
+    "format": "datedLaholmOutdoors",
+    "environment": "outdoor",
+    "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared",
+    "address": "Flammavägen 20",
+    "district": "Knäred",
+    "location": [56.51717, 13.332585],
+    "pools": [
+      { "name": "Simbassäng", "length": 25, "lanes": 6, "kind": "lap" },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["classes"],
+    "contact": { "phone": "+4643050427" },
+    "visit": {
+      "notes": ["Uppstigning ur bassängerna 15 minuter innan anläggningen stänger."],
+      "links": [{ "title": "Öppettider och priser", "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared" }]
+    },
+    "photoSources": [{
+      "url": "https://www.flammabadetscamping.com/",
+      "images": [{
+        "url": "https://static.wixstatic.com/media/b23556_1b084b3379f847aba65a3380a03bd23a~mv2.jpg",
+        "preview": "https://static.wixstatic.com/media/b23556_1b084b3379f847aba65a3380a03bd23a~mv2.jpg/v1/fill/w_414,h_272,al_c,q_80/Swimming.jpg",
+        "caption": "Flammabadets utomhusbassäng"
+      }]
+    }]
+  },
+  {
+    "id": "veingebadet",
+    "name": "Veingebadet",
+    "municipalityCode": "1381",
+    "operator": "Laholms kommun",
+    "format": "datedLaholmOutdoors",
+    "environment": "outdoor",
+    "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet",
+    "address": "Vibeshögsvägen 3",
+    "district": "Veinge",
+    "location": [56.555236, 13.074023],
+    "pools": [
+      { "name": "Simbassäng", "length": 25, "lanes": 6, "kind": "lap" },
+      { "name": "Undervisningsbassäng", "kind": "teaching" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["classes"],
+    "contact": { "phone": "+4643018491" },
+    "visit": {
+      "notes": ["Uppstigning ur bassängerna 15 minuter innan anläggningen stänger."],
+      "links": [{ "title": "Öppettider och priser", "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet" }]
+    }
+  },
+  {
+    "id": "skummeslovsbadet",
+    "name": "Skummeslövsbadet",
+    "municipalityCode": "1381",
+    "operator": "Skummeslövsbadet",
+    "format": "factsOnly",
+    "requiredText": "Skummeslövsbadet",
+    "environment": "outdoor",
+    "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Skummeslovsbadet",
+    "factsSelector": "#h-Skummeslovsbadet",
+    "address": "Simvägen 3",
+    "district": "Skummeslövsstrand",
+    "location": [56.453945, 12.90651],
+    "pools": [
+      { "name": "Simbassäng", "length": 25, "lanes": 4, "kind": "lap" },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Säsongsöppet på sommaren."],
+      "links": [{ "title": "Besöksinformation", "url": "https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/sodra-skummeslov.html" }]
+    }
+  },
+  {
     "id": "halmstad-arena-bad",
     "name": "Halmstad Arena Bad",
     "municipalityCode": "1380",

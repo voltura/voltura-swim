@@ -4976,6 +4976,92 @@ function parseSeason($, venue, source, today) {
   return {};
 }
 
+function laholmTable($, pattern) {
+  return $("main table").filter((_, node) => pattern.test(normal($(node).children("caption").text()))).first();
+}
+
+function laholmIntervals($, cell) {
+  const rows = lines($, cell);
+  if (rows.some(row => /^stängt$/iu.test(row))) return [];
+  const ranges = rows.filter(row => /^\d{1,2}(?:[.:]\d{2})?\s*[-–]\s*\d{1,2}(?:[.:]\d{2})?\**$/u.test(row));
+  if (!ranges.length) throw new Error("Missing Laholm opening times");
+  return ranges.flatMap(row => {
+    const stars = row.match(/\*+$/u)?.[0];
+    const value = row.replace(/\*+$/u, "").replace(/^(\d{1,2})\s*[-–]\s*(\d{1,2})$/u, "$1.00–$2.00");
+    const note = stars === "**" ? "Relaxkväll för vuxna från 16 år" : "Morgonsim, endast motionssim";
+    return clockRanges(value).map(interval => stars ? { ...interval, restricted: true, note } : interval);
+  });
+}
+
+function parseLaholmIndoor($, _venue, source, today) {
+  const specifications = [
+    { label: "Bassänger", kind: "swim", poolKind: "lap", table: /^Bassänger$/iu, column: 1 },
+    { label: "Badland och bubbelpool", kind: "swim", poolKind: "leisure", table: /^Bassänger$/iu, column: 2 },
+    { label: "Friskvårdsgym", kind: "gym", table: /^Friskvårdsgym$/iu, column: 1 },
+  ];
+  const hours = specifications.map(spec => {
+    const week = emptyWeek();
+    const table = laholmTable($, spec.table);
+    table.find("tr").each((_, node) => {
+      const cells = $(node).children("td");
+      const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+      if (day >= 0) week[day] = laholmIntervals($, cells.eq(spec.column));
+    });
+    return makeGroup(spec, week, source);
+  });
+
+  const exceptions = [];
+  const holidayTable = laholmTable($, /^Jullovsschema$/iu);
+  const season = normal(holidayTable.prev("p").text()).match(/\b(\d{1,2} \p{L}+ 20\d{2})\s*[-–]\s*(\d{1,2} \p{L}+ 20\d{2})\b/u);
+  if (season) {
+    const start = dateOf(season[1], today);
+    const end = dateOf(season[2], today);
+    holidayTable.find("tr").each((_, node) => {
+      const cells = $(node).children("td");
+      const label = normal(cells.first().text());
+      const day = label.match(/^\d{1,2}\/(\d{1,2})$/u);
+      if (!day) return;
+      const year = Number(day[1]) < Number(start.slice(5, 7)) ? end.slice(0, 4) : start.slice(0, 4);
+      const date = dateOf(label, today, year);
+      const sessions = laholmIntervals($, cells.eq(2));
+      addOverride(exceptions, hours[0], date, sessions);
+      addOverride(exceptions, hours[1], date, sessions.filter(interval => !interval.restricted));
+      addOverride(exceptions, hours[2], date, sessions.map(({ start, end }) => ({ start, end })));
+    });
+  }
+  $("main h2").each((_, node) => {
+    const label = normal($(node).text());
+    if (!/^\d{1,2} \p{L}+$/u.test(label)) return;
+    const date = dateOf(label, today);
+    const text = lines($, $(node).nextUntil("h2")).join(" ");
+    const morning = text.match(/Endast morgonsim .*? är öppet klockan (.+?)(?:\s|$)/iu);
+    const sessions = morning && clockRanges(morning[1]);
+    if (!date || !sessions) return;
+    addOverride(exceptions, hours[0], date, sessions.map(interval => ({ ...interval, restricted: true, note: "Morgonsim, endast motionssim" })));
+    addOverride(exceptions, hours[1], date, []);
+    addOverride(exceptions, hours[2], date, sessions);
+  });
+  return { hours, exceptions };
+}
+
+function parseLaholmOutdoors($, venue, source, today) {
+  const table = laholmTable($, new RegExp("^" + venue.name + " 20\\d{2}$", "iu"));
+  const year = Number(table.children("caption").text().match(/20\d{2}/u)?.[0]);
+  const season = normal(table.prev("p").text()).split(/\s+[-–]\s+/u);
+  const from = dateOf(season[0], today, year);
+  const to = dateOf(season[1] ?? "", today, year);
+  const week = parseWeek(tableRows($, table).slice(1).map(([day, time]) => day.replace(/\*$/u, "") + " " + time));
+  if (!year) throw new Error("Missing Laholm outdoor pool schedule");
+  const result = publishedSummer([{ from, to, week }], year, today, source);
+  const holiday = normal(table.nextAll("p").slice(0, 2).text());
+  if (/midsommarafton[^.!?]*stängt/iu.test(holiday) && result.exceptions) {
+    const date = holidayDates(year).midsommarafton;
+    result.exceptions = result.exceptions.filter(exception => exception.from !== date);
+    if (date >= from && date <= to) addOverride(result.exceptions, result.hours[0], date, []);
+  }
+  return result;
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -5112,6 +5198,8 @@ const parsers = {
   publicPoolTables: parsePublicPoolTables,
   poolHoursSentence: parsePoolHoursSentence,
   ronnebyTable: parseRonnebyTable,
+  laholmIndoor: parseLaholmIndoor,
+  datedLaholmOutdoors: parseLaholmOutdoors,
   summer: parseSeason,
   seasonNotice: parseSeason,
   osterasbadet: parseOsterasbadet,
