@@ -52,6 +52,7 @@ let installedHere = false;
 let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
+let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
 let modal: "settings" | "photo" | "directions" | "update" | "report" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
@@ -409,6 +410,8 @@ function syncFilters() {
 
 function renderChips() {
   const chips = root.querySelector<HTMLElement>("#chips")!;
+  const focused = document.activeElement as HTMLElement | null;
+  const focusKey = chips.contains(focused) ? focused?.dataset.remove ?? focused?.dataset.action : undefined;
   const badge = root.querySelector<HTMLElement>(".filter-count")!;
   const filterCount = [filters.environment, filters.length, filters.temperature, filters.operator, filters.county || filters.municipality || filters.radius].filter(Boolean).length + filters.amenities.size;
   badge.hidden = !filterCount;
@@ -427,6 +430,8 @@ function renderChips() {
   }).filter(([, label]) => label);
   chips.innerHTML = items.map(([key, label]) => `<button class="chip" data-remove="${key}" aria-label="${e(t("remove", { filter: label }))}">${key === "operator" ? operatorLogo(label, true) : e(label)}${icon("close", 15)}</button>`).join("")
     + (items.length ? `<button class="text-button clear" data-action="clear">${tHtml("clear")}</button>` : "");
+  if (focusKey) [...chips.querySelectorAll("button")].find(button =>
+    (button.dataset.remove ?? button.dataset.action) === focusKey)?.focus({ preventScroll: true });
   chips.hidden = items.length === 0;
 }
 
@@ -519,6 +524,8 @@ function renderResults() {
     const focusFeatures = focused?.matches(".more-features, [data-pill]");
     const focusFavorite = focused?.matches(".favorite-button");
     const focusGrip = focused?.matches(".favorite-grip");
+    const focusOperator = focused?.matches(".operator-filter");
+    const pagingAction = focused?.matches(".more-results button") ? focused.dataset.action : undefined;
     const cardClass = settings.compact ? "cards compact-list" : "cards";
     const favoriteCards = pinned.length ? `<section class="favorites" aria-labelledby="favorites-title">
       <h2 id="favorites-title">${icon("heart", 19)}${tHtml("favorites")}</h2>
@@ -540,8 +547,12 @@ function renderResults() {
         : focusFavorite ? card?.querySelector<HTMLElement>(".favorite-button")
         : focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
         : focusFeatures ? card?.querySelector<HTMLElement>(".more-features:not([hidden])")
+        : focusOperator ? card?.querySelector<HTMLElement>(".operator-filter")
         : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
       (next ?? card?.querySelector<HTMLElement>("h2 a") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+    } else if (pagingAction) {
+      (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]`) ??
+        target.querySelector<HTMLElement>(".more-results button") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
     }
     return;
   }
@@ -567,6 +578,13 @@ function renderResults() {
     map = createMap(container, surface, onError, { open: t("fullscreenMap"), close: t("exitFullscreenMap") });
     updateMap(map, results);
     map.resize();
+    const saved = returnMap;
+    returnMap = undefined;
+    if (saved?.filterKey === filterKey) {
+      const focused = document.activeElement;
+      const restoreMarkerFocus = focused === document.body || focused === root.querySelector('[data-view="map"]');
+      map.restoreViewport(saved.viewport, restoreMarkerFocus ? saved.section : undefined);
+    }
   }).catch(() => { if (sequence === mapSequence && container.isConnected) onError(true); });
 }
 
@@ -763,22 +781,27 @@ function showPhoto(venue: Facility, index: number, focus?: string) {
   if (focus) dialog.querySelector<HTMLElement>(`[data-action="${focus}"]`)?.focus();
 }
 
-function openPage(url: string) {
+function focusDirectoryReturn() {
+  const control = view === "map" ? root.querySelector<HTMLElement>('[data-view="map"]')
+    : returnId && root.querySelector<HTMLElement>(`[data-facility="${returnId}"] h2 a`);
+  (control || root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+}
+
+function openPage(url: string, mapSection?: string) {
   const wasHome = !selectedFacility;
   if (wasHome) returnScroll = scrollY;
   const next = new URL(url, location.href);
   if (next.href !== location.href) history.pushState({}, "", next);
   selectedFacility = facilityId();
-  if (wasHome && selectedFacility) returnId = selectedFacility;
+  if (wasHome && selectedFacility) {
+    returnId = selectedFacility;
+    returnMap = map && { viewport: map.viewport(), filterKey: featuresFilterKey, section: mapSection };
+  }
   detailTab = "hours";
   render();
   if (next.hash !== "#notices") scrollTo(0, !selectedFacility ? returnScroll : 0);
   if (selectedFacility) root.querySelector<HTMLElement>("#main")?.focus({ preventScroll: true });
-  else {
-    const original = returnId && root.querySelector<HTMLElement>(`[data-facility="${returnId}"] h2 a`);
-    if (original) original.focus({ preventScroll: true });
-    else root.querySelector<HTMLElement>("#query")?.focus({ preventScroll: true });
-  }
+  else focusDirectoryReturn();
 }
 
 function clearFilters() {
@@ -884,8 +907,10 @@ function locationNeedsRefresh() {
 }
 
 function refreshGrantedLocation() {
-  if ((locationPermission?.state === "granted" || !locationPermission && locationFix)
-    && document.visibilityState === "visible" && locationNeedsRefresh()) useLocation();
+  if (locationPending || !(locationPermission?.state === "granted" || !locationPermission && locationFix)
+    || document.visibilityState !== "visible" || !locationNeedsRefresh()) return false;
+  useLocation();
+  return true;
 }
 
 async function observeLocationPermission() {
@@ -971,7 +996,7 @@ document.addEventListener("click", event => {
   }
   if (nav && clicked instanceof HTMLAnchorElement && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
-    openPage(clicked.href);
+    openPage(clicked.href, clicked.dataset.mapSection);
   }
   if (nextView === "list" || nextView === "map") {
     view = nextView;
@@ -1220,10 +1245,19 @@ dialog.addEventListener("keydown", event => {
 });
 
 window.addEventListener("popstate", () => {
+  const previous = selectedFacility;
   selectedFacility = facilityId();
+  if (!previous && selectedFacility) {
+    returnScroll = scrollY;
+    returnId = selectedFacility;
+    returnMap = map && { viewport: map.viewport(), filterKey: featuresFilterKey, section: map.focusedSection() };
+  }
   detailTab = "hours";
   render();
-  if (!selectedFacility) scrollTo(0, returnScroll);
+  if (!selectedFacility) {
+    scrollTo(0, returnScroll);
+    if (previous) focusDirectoryReturn();
+  }
 });
 window.addEventListener("online", () => { render(); void loadCatalogue(false); });
 window.addEventListener("offline", () => render());
@@ -1283,7 +1317,7 @@ void loadCatalogue(false);
 window.setInterval(() => {
   if (document.visibilityState !== "visible") return;
   if (selectedFacility) updateDetail();
-  else renderResults();
+  else if (root.querySelector("#results") && !refreshGrantedLocation()) renderResults();
   if (selectedFacility || sort === "popular") void loadRatings();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);

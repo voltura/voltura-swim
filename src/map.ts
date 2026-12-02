@@ -63,6 +63,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   base.on("tileerror", () => { if (++errors >= 3) onError(true); });
   base.addTo(map);
   const markers = L.layerGroup().addTo(map);
+  const markerBySection = new Map<string, L.Marker>();
   let userLocation: L.Marker | undefined;
   let lastIds = "";
   let markerSignature = "";
@@ -89,6 +90,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       if (signature === markerSignature && !positionChanged) return;
       markerSignature = signature;
       markers.clearLayers();
+      markerBySection.clear();
       const bounds = L.latLngBounds([]);
       for (const { result: { facility }, section, status } of items) {
           if (!section.location) continue;
@@ -99,6 +101,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
           const detail = document.createElement("a");
           detail.href = link(facility.id, facility.sections.length > 1 ? section.id : undefined);
           detail.dataset.nav = "detail";
+           detail.dataset.mapSection = section.id;
           detail.textContent = section.name;
           const operator = document.createElement("span");
           operator.className = "popup-operator";
@@ -131,12 +134,29 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
           button.append(directions);
           popup.append(button);
           point.bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 }).addTo(markers);
-          point.getElement()?.setAttribute("aria-label", `${section.name} · ${status.label}`);
+           markerBySection.set(section.id, point);
+           const element = point.getElement();
+           if (element) {
+             element.setAttribute("aria-label", `${section.name} · ${status.label}`);
+             element.dataset.mapSection = section.id;
+           }
       }
       const ids = results.flatMap(result => result.sections.map(section => section.id)).sort().join("|");
       if (position && (!bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
       if ((ids !== lastIds || positionChanged) && bounds.isValid()) map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
       lastIds = ids;
+    },
+    viewport() {
+      const { lat, lng } = map.getCenter();
+      return { center: [lat, lng] as Point, zoom: map.getZoom() };
+    },
+    focusedSection() {
+      const active = document.activeElement;
+      return active instanceof HTMLElement && container.contains(active) ? active.dataset.mapSection : undefined;
+    },
+    restoreViewport(viewport: { center: Point; zoom: number }, section?: string) {
+      map.setView(viewport.center, viewport.zoom, { animate: false });
+      if (section) markerBySection.get(section)?.getElement()?.focus({ preventScroll: true });
     },
     resize() { map.invalidateSize(); },
     destroy() { surface.close(); map.remove(); },
