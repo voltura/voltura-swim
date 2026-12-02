@@ -11,7 +11,7 @@ import { formatLengths, installGuidance, languageFlags, type DistanceUnits } fro
 import { installPointerLight } from "./pointer-light";
 import { localizedSource, refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { watchForAppUpdates } from "./updates";
-import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
+import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, operatorLogo, statusText, type DetailTab, type Photo } from "./views";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits };
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -140,6 +140,8 @@ function lengthOptions() {
 }
 
 function filtersForm() {
+  const operatorOptions = ordinalOptions([["", t("allOperators")]], filters.operator) + [stockholmOperator, "Medley"].map(name =>
+    `<option value="${e(name)}" aria-label="${e(name)}"${name === filters.operator ? " selected" : ""}>${operatorLogo(name, true)}<span class="operator-option-name">${e(name)}</span></option>`).join("");
   return `<div class="extra-filters" id="extra-filters"${extraOpen ? "" : " hidden"}>
     <div class="field-selects">
       <label>${tHtml("environment")}<select name="environment">
@@ -147,7 +149,7 @@ function filtersForm() {
       </select></label>
       <label>${tHtml("length")}<select name="length">${lengthOptions()}</select></label>
       <label>${tHtml("temperature")}<select name="temperature">${ordinalOptions([[0, t("any")], ...[27, 28, 29, 30, 32].map(value => [value, `≥ ${value} °C`] as [number, string])], filters.temperature)}</select></label>
-      <label>${tHtml("operator")}<select name="operator">${ordinalOptions([["", t("allOperators")], [stockholmOperator, stockholmOperator], ["Medley", "Medley"]], filters.operator)}</select></label>
+      <label class="operator-field">${tHtml("operator")}<select class="operator-select" name="operator"><button><selectedcontent></selectedcontent></button>${operatorOptions}</select></label>
     </div>
     <fieldset><legend>${tHtml("amenity")}</legend><div class="amenity-choices">
     ${amenityKeys.map(key => `<label class="choice"><input name="amenities" type="checkbox" value="${key}" ${filters.amenities.has(key) ? "checked" : ""}>${icon(key, 17)}${tHtml(key)}</label>`).join("")}</div></fieldset>
@@ -307,7 +309,7 @@ function renderChips() {
     exclude: filters.exclude ? t("alternative") : "",
     ...Object.fromEntries([...filters.amenities].map(key => [key, t(key)])),
   }).filter(([, label]) => label);
-  chips.innerHTML = items.map(([key, label]) => `<button class="chip" data-remove="${key}" aria-label="${e(t("remove", { filter: label }))}">${e(label)}${icon("close", 15)}</button>`).join("")
+  chips.innerHTML = items.map(([key, label]) => `<button class="chip" data-remove="${key}" aria-label="${e(t("remove", { filter: label }))}">${key === "operator" ? operatorLogo(label, true) : e(label)}${icon("close", 15)}</button>`).join("")
     + (items.length ? `<button class="text-button clear" data-action="clear">${tHtml("clear")}</button>` : "");
   chips.hidden = items.length === 0;
 }

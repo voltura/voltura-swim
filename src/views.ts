@@ -20,9 +20,9 @@ const operatorLogos = new Map([
   ["Medley", { src: medleyLogo, kind: "medley", width: 215, height: 25 }],
 ]);
 
-export function operatorLogo(operator: string) {
+export function operatorLogo(operator: string, decorative = false) {
   const logo = operatorLogos.get(operator);
-  return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : e(operator);
+  return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${decorative ? "" : e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : e(operator);
 }
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {

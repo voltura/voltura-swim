@@ -157,12 +157,13 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .field-selects label, .settings-fields label { display:grid; gap:5px; font-weight:630; }
 .field-selects label, .field-selects select { min-width:0; }
 .field-selects select { width:100%; }
+@media (max-width:310px) { .operator-field { grid-column:1 / -1; } }
 fieldset { margin:13px 0 0; padding:0; border:none; min-width:0; }
 legend { padding:0; font-weight:680; }
 .amenity-choices, .chips, .tags { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
 .amenity-choices { margin-top:7px; }
 .choice { display:inline-flex; align-items:center; gap:5px; cursor:pointer; padding:7px 10px; border:1px solid var(--edge); border-radius:8px; min-height:44px; }
-.choice input { accent-color:var(--accent-strong); margin:0 3px 0 0; }
+.choice input { flex:none; inline-size:20px; block-size:20px; accent-color:var(--accent-strong); margin:0 3px 0 0; }
 .chips { margin-top:10px; }
 .chip { display:inline-flex; align-items:center; gap:5px; max-width:100%; overflow-wrap:anywhere; min-height:44px; border:1px solid var(--edge); border-radius:22px; background:var(--tint); color:var(--ink); padding:6px 11px; }
 .chip:hover { border-color:var(--accent); }
@@ -204,9 +205,18 @@ legend { padding:0; font-weight:680; }
 .operator-logo img { width:108px; height:auto; }
 .operator-logo-stockholm { background:#ffffff; border-color:#ddd8d7; color:#231f20; }
 .operator-logo-medley { background:#0872bb; color:#fff; }
-.card .operator-logo { padding:2px 5px; }
+.card .operator-logo, .operator-select .operator-logo, .chip .operator-logo { padding:2px 5px; }
 .card .operator-logo img { width:74px; }
 .compact-card .operator-logo img { width:64px; }
+.operator-select .operator-logo img, .chip .operator-logo img { width:70px; }
+.operator-select .operator-logo { display:none; }
+@supports (appearance: base-select) {
+  @media (forced-colors: none) {
+    .operator-select selectedcontent { min-width:0; }
+    .operator-select .operator-logo { display:inline-flex; max-width:100%; min-width:0; }
+    .operator-option-name { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  }
+}
 .address-line { flex-wrap:wrap; }
 .distance { padding:1px 5px; border-radius:5px; font-weight:750; color:var(--accent-strong); background:var(--tint); white-space:nowrap; }
 .card-status { min-width:0; display:flex; flex-direction:column; justify-content:center; gap:6px; border-inline-start:1px solid var(--line); padding-inline-start:14px; }
