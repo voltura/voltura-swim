@@ -1100,6 +1100,16 @@
     ]
   },
   {
+    "municipalityCode": "1402",
+    "status": "in review",
+    "sources": [
+      "https://www.partille.se/bad",
+      "https://www.partille.se/uppleva--gora/idrott-och-friluftsliv/bjorndammens-simhall/",
+      "https://www.partille.se/uppleva--gora/idrott-och-friluftsliv/badplatser/",
+      "https://www.partille.se/storningar/storningar/trafikandringar-pa-arenavagen-i-partille-centrum/"
+    ]
+  },
+  {
     "municipalityCode": "1489",
     "status": "in review",
     "sources": [

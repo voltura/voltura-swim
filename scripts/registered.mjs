@@ -522,6 +522,63 @@ function parseHedensBy($, _venue, source, today) {
   return { hours: [group], exceptions, closure, notices: breaks.filter(period => period.from > today) };
 }
 
+function parsePartilleBjorndammen($, _venue, source, today) {
+  const block = expression => $("accordion-block").filter((_, node) => expression.test($(node).attr("title") ?? ""));
+  const sessions = widget => {
+    const days = [];
+    let session;
+    for (const row of lines($, widget.children("p,h4,ul"))) {
+      if (weekdayStart.test(row) && /kassan?|insläpp|stängt/iu.test(row)) {
+        session = { heading: row, entry: outdoorClockRanges(row), swim: [] };
+        if (session.entry === null) throw new Error("Missing Björndammens simhall entry hours: " + row);
+        days.push(session);
+        continue;
+      }
+      const bath = row.match(/^klockan\s*(.*?)\s+(?:allmänt bad|motionssim)\b/iu);
+      if (!session || !bath) continue;
+      const intervals = outdoorClockRanges(bath[1]);
+      if (!intervals?.length) throw new Error("Missing Björndammens simhall swim hours: " + row);
+      session.swim.push(...intervals);
+    }
+    if (!days.length || days.some(day => day.entry.length > 0 && !day.swim.length)) {
+      throw new Error("Incomplete Björndammens simhall opening hours");
+    }
+    return days;
+  };
+  const specs = [
+    { field: "swim", label: "Allmänt bad", kind: "swim", poolKind: "lap", poolLength: 16.67 },
+    { field: "entry", label: "Insläpp", kind: "entry" },
+  ];
+  const ordinary = block(/^Ordinarie öppettider/iu).first();
+  const standard = sessions(ordinary);
+  const groups = specs.map(spec => {
+    const week = weekdays.map(day => standard.find(session => session.heading.toLowerCase().startsWith(day))?.[spec.field] ?? []);
+    return makeGroup(spec, week, source);
+  });
+  const holidayNames = holidayDates(2000);
+  const aliases = { "trettondedag jul": "trettondagen", långfredag: "långfredagen",
+    "kristi himmelfärdsdag": "kristi himmelsfärd", "sveriges nationaldag": "nationaldagen" };
+  const holidays = [...new Set(lines($, block(/^Stängningsdagar/iu).find("li")).map(row => {
+    const name = row.toLowerCase();
+    return aliases[name] ?? name;
+  }))].filter(name => Object.hasOwn(holidayNames, name)).map(name => ({ name, kind: "closed" }));
+  const exceptions = [];
+  for (const widget of block(/^Öppettider i Björndammens simhall/iu).toArray()) {
+    const period = lines($, $(widget).children("p")).map(row =>
+      row.match(/^(\d{1,2}\s+\p{L}+\s+20\d{2})\s*[-–]\s*(\d{1,2}\s+\p{L}+\s+20\d{2})$/u)).find(Boolean);
+    const from = period && dateOf(period[1], today);
+    const to = period && dateOf(period[2], today);
+    if (!from || !to || from > to) continue;
+    const years = [...new Set([Number(from.slice(0, 4)), Number(to.slice(0, 4))])];
+    for (const day of sessions($(widget))) {
+      const date = years.map(year => dateOf(day.heading, today, year)).find(value => value >= from && value <= to);
+      if (!date) throw new Error("Invalid Björndammens simhall exception date: " + day.heading);
+      for (const [i, spec] of specs.entries()) addOverride(exceptions, groups[i], date, day[spec.field]);
+    }
+  }
+  return { hours: groups, holidays, exceptions };
+}
+
 function parseGavleOpeningLists($, venue, source, today) {
   const exceptions = [];
   const eveningAccess = lines($, $("main p, main li")).find(line => /åldersgräns.*år/iu.test(line) && /kvällssim/iu.test(line));
@@ -8847,6 +8904,7 @@ const parsers = {
   hebyArena: parseHebyArena,
   gavleOpeningLists: parseGavleOpeningLists,
   stenungsundArena: parseStenungsundArena,
+  partilleBjorndammen: parsePartilleBjorndammen,
   datedHedensBy: parseHedensBy,
   sundsvallAccordions: parseSundsvallAccordions,
   borasWeek: parseBorasWeek,

@@ -8576,6 +8576,57 @@
     ]
   },
   {
+    "id": "bjorndammens-simhall",
+    "name": "Björndammens simhall",
+    "municipalityCode": "1402",
+    "operator": "Partille kommun",
+    "format": "partilleBjorndammen",
+    "url": "https://www.partille.se/bad",
+    "directory": "https://www.partille.se/uppleva--gora/idrott-och-friluftsliv/bjorndammens-simhall/",
+    "address": "Björndammens torg",
+    "district": "Björndammen",
+    "location": [
+      57.7291488863673,
+      12.112750413190398
+    ],
+    "factsSelector": ".widget.map-container",
+    "contact": {
+      "phone": "031-792 14 89"
+    },
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 16.67,
+        "temperature": [
+          29,
+          29
+        ],
+        "kind": "lap"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Den grundare delen för yngre barn är 0,7 meter djup.",
+      "Barn under 10 år ska bada tillsammans med en vuxen. Äldre barn som badar själva måste vara simkunniga."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.partille.se/bad",
+        "images": [
+          {
+            "url": "https://www.partille.se/contentassets/b6891c00b5344d2b8bcb6f608b4986b5/simhall_liten.jpg",
+            "caption": "Simbassängen i Björndammens simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "tillbergabadet",
     "name": "Tillbergabadet",
     "municipalityCode": "1980",
