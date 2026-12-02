@@ -5684,6 +5684,69 @@
     ]
   },
   {
+    "id": "forshallen",
+    "name": "Badhuset Forshallen",
+    "municipalityCode": "1498",
+    "operator": "Tidaholms kommun",
+    "format": "datedForshallen",
+    "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen.1164.html",
+    "directory": "https://www.tidaholm.se/upplevaochgora",
+    "hoursUrl": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
+    "factsUrl": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
+    "address": "Forsgatan 7",
+    "district": "Tidaholm",
+    "location": [
+      58.1853357,
+      13.9663368
+    ],
+    "contact": {
+      "phone": "0502-60 62 12",
+      "email": "forshallen@tidaholm.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Multibassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Aktiviteter och kurser",
+          "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/aktiviteterochkurser.1166.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://konstuppdrag.se/utsmyckning-foer-forshallen-nu-pa-plats",
+        "publisher": "Konstuppdrag",
+        "images": [
+          {
+            "url": "https://irp.cdn-website.com/32009f0b/dms3rep/multi/opt/2-9d361161-1920w.jpg",
+            "preview": "https://irp.cdn-website.com/32009f0b/dms3rep/multi/opt/2-9d361161-640w.jpg",
+            "caption": "Forshallens renoverade simbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lundbybadet-mjolby",
     "name": "Lundbybadet",
     "municipalityCode": "0586",

@@ -1105,6 +1105,56 @@ function molndalWeek($, pattern, select = row => clockRanges(row)) {
     }, emptyWeek());
 }
 
+function parseForshallen($, _venue, source, today) {
+  const block = heading($, "^Öppettider$").closest(".lp-expandable-content");
+  if (!/kassan stänger 30 min innan badet stänger/iu.test(normal(block.text()))) {
+    throw new Error("Missing Forshallen admission cutoff");
+  }
+  const ordinary = emptyWeek();
+  const gate = intervals => combineSwimWindows(intervals.map(({ start, end }) => ({ start, end })))
+    .map(({ start, end }) => ({ start, end: end - 30 })).filter(interval => interval.start < interval.end);
+  for (const row of lines($, block.find("p"))) {
+    const match = row.match(weekdayStart);
+    if (!match) continue;
+    const day = weekdays.indexOf(match[0].toLowerCase());
+    const [regular, evening] = row.split(/,\s*kvällssim\s*/iu);
+    let publicHours = outdoorClockRanges(regular.split(": ")[1] ?? "");
+    if (publicHours === null) throw new Error("Unrecognized Forshallen hours for " + match[0]);
+    const adult = evening ? outdoorClockRanges(evening)?.[0]
+      : /morgonsim, 18-årsgräns/iu.test(regular) ? publicHours[0] : undefined;
+    if (adult) {
+      publicHours = publicHours.flatMap(interval => [
+        ...(interval.start < adult.start ? [{ ...interval, end: Math.min(interval.end, adult.start) }] : []),
+        ...(interval.end > adult.end ? [{ ...interval, start: Math.max(interval.start, adult.end) }] : []),
+      ]);
+      publicHours.push({ ...adult, restricted: true, note: evening ? "Kvällssim (18+)" : "Morgonsim (18+)" });
+      publicHours.sort((a, b) => a.start - b.start);
+    }
+    ordinary[day] = publicHours;
+  }
+  if (ordinary.slice(0, 6).some(value => value === null)) throw new Error("Incomplete Forshallen opening hours");
+  const swim = makeGroup({ label: "Simhallen", kind: "swim" }, ordinary, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, ordinary.map(day => day ? gate(day) : null), source);
+  const published = $("main time[datetime]").first().attr("datetime")?.slice(0, 10);
+  const exceptions = [];
+  if (published) {
+    for (const [label, value] of tableRows($, block.find("table").first())) {
+      const match = label.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\/(\d{1,2})$/u);
+      if (!match) continue;
+      const from = dateOf(match[1] + "/" + match[3], published);
+      const to = dateOf((match[2] ?? match[1]) + "/" + match[3], published);
+      const intervals = outdoorClockRanges(value);
+      if (!from || !to || from > to || intervals === null) throw new Error("Invalid Forshallen holiday hours");
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        if (date < today) continue;
+        addOverride(exceptions, swim, date, intervals);
+        addOverride(exceptions, entry, date, gate(intervals));
+      }
+    }
+  }
+  return { hours: [entry, swim], exceptions };
+}
+
 function parseTibroWarm($, _venue, source, today) {
   const booking = normal(heading($, "^Bokning$").next("p").text());
   const range = booking.match(/mellan (\d{1,2} \p{L}+) och (\d{1,2} \p{L}+) (20\d{2})/iu);
@@ -11369,6 +11419,7 @@ const parsers = {
   datedFalkenbergCalendar: parseFalkenbergCalendar,
   datedSaxnasSummer: parseSaxnasSummer,
   datedPirateIslandCalendar: parsePirateIslandCalendar,
+  datedForshallen: parseForshallen,
   datedTibroWarm: parseTibroWarm,
   datedLimeparkCalendar: parseLimeparkCalendar,
   datedSitevision: parseSitevisionCalendar,

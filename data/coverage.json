@@ -2022,5 +2022,15 @@
       "https://www.hagfors.se/download/18.5195c32617990a6c2fc84416/1622632913933/Protokoll%20KLU%202021-06-01.pdf#page=24",
       "https://www.visitvarmland.com/hagfors/aktiviteter/hagforsbadet/"
     ]
+  },
+  {
+    "municipalityCode": "1498",
+    "status": "in review",
+    "sources": [
+      "https://www.tidaholm.se/upplevaochgora",
+      "https://www.tidaholm.se/upplevaochgora/badhusetforshallen.1164.html",
+      "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
+      "https://www.vastsverige.com/tidaholm/produkter/forshallen-tidaholms-simhall/"
+    ]
   }
 ]
