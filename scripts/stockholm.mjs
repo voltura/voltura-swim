@@ -506,29 +506,33 @@ export function parseIndoorStatus(html) {
   return records;
 }
 
+function wholeIndoorClosure(text) {
+  const message = text.replace(/^(?:20\d{2}-\d{2}-\d{2}|(?:\p{L}+ )?\d{1,2} \p{L}+(?: 20\d{2})?)\s*[-–—:]?\s*/iu, "");
+  return message.match(/^(?:hela )?(?:simhallen|anläggningen|badet) (?:är |har )?stäng[td]\b([^.!?]*)/iu)?.[1];
+}
+
 export function applyIndoorStatus(section, entries, checkedAt, prior) {
   section.statusRequired = true;
   let notices;
   if (entries) {
     section.sources.status = fieldSource(indoorStatus, checkedAt);
     notices = entries;
-    section.exceptions.push(...entries.filter(entry => entry.from && entry.to &&
-      /\b(?:simhallen|anläggningen|badet) (?:är )?stäng[td]\b/iu.test(entry.text))
-      .map(({ from, to }) => ({ from, to, intervals: [] })));
   } else if (prior?.sources.status?.url === indoorStatus) {
     section.sources.status = prior.sources.status;
     notices = prior.notices.filter(notice => notice.url === indoorStatus);
-    section.exceptions.push(...prior.exceptions.filter(exception =>
-      prior.notices.some(notice => notice.url === indoorStatus && notice.from === exception.from && notice.to === exception.to)));
     if (prior.closure?.url === indoorStatus) section.closure ??= prior.closure;
   }
   if (!notices) return;
   section.notices.push(...notices);
-  section.closure ??= notices.find(entry => {
-    const message = entry.text.replace(/^(?:20\d{2}-\d{2}-\d{2}|(?:\p{L}+ )?\d{1,2} \p{L}+(?: 20\d{2})?)\s*[-–—:]?\s*/iu, "");
-    return entry.ongoing &&
-      /^(?:hela )?(?:simhallen|anläggningen|badet) (?:är |har )?stäng[td]\b[^.!?]*\btills\s*vidare\b/iu.test(message);
+  const closures = notices.flatMap(notice => {
+    const qualifier = wholeIndoorClosure(notice.text);
+    return qualifier === undefined ? [] : [{ notice, qualifier }];
   });
+  const dated = closures.flatMap(({ notice: { from, to } }) => from && to ? [{ from, to, intervals: [] }] : []);
+  if (entries) section.exceptions.push(...dated);
+  // Overrides are evaluated in order. A fresh venue-specific override beats a cached status update.
+  else section.exceptions.unshift(...dated);
+  section.closure ??= closures.find(({ notice, qualifier }) => notice.ongoing && /\btills\s*vidare\b/iu.test(qualifier))?.notice;
 }
 
 export function indoorNotices(status, item, year) {
@@ -536,7 +540,7 @@ export function indoorNotices(status, item, year) {
   if (!entries) return undefined;
   return entries.map(text => {
     const [from, to] = dateSpan(text, year);
-    const entireVenue = /\b(?:simhallen|anläggningen|badet) (?:är )?stäng[td]\b/iu.test(text);
+    const entireVenue = wholeIndoorClosure(text) !== undefined;
     const datedClosure = entireVenue
       && !/(?:tills vidare|tillsvidare|fram till|ca \d|fr\.o\.m\.)/iu.test(text);
     const notice = { text, url: indoorStatus };

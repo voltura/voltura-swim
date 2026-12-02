@@ -266,6 +266,31 @@ test("Stockholm availability honors an indefinite whole-venue closure and the ne
   assert.equal(availability(partial, now, true).kind, "open");
 });
 
+test("a missing Stockholm status feed keeps only its closures and prefers fresh venue hours for overlapping dates", () => {
+  const now = new Date("2026-07-07T10:00:00Z");
+  const prior = openTestVenue(now);
+  const notices = indoorNotices(new Map([["aby", [
+    "7 juli Omklädningsrummet är stängt för underhåll.",
+    "9 juli – Simhallen stängd till 11 juli på grund av underhåll.",
+  ]]]), prior, 2026);
+  prior.sections[0].exceptions.push({ from: "2026-07-07", to: "2026-07-07", kind: "swim", intervals: [] });
+  applyIndoorStatus(prior.sections[0], notices, now.toISOString());
+  const later = new Date("2026-07-07T11:00:00Z");
+  const current = openTestVenue(later);
+  const [section] = current.sections;
+  const publicSwim = section.hours.find(group => group.kind === "swim");
+  const intervals = [{ start: 660, end: 960 }];
+  const reopened = { from: "2026-07-09", to: "2026-07-09", kind: "swim", intervals };
+  section.exceptions.push(reopened);
+  applyIndoorStatus(section, undefined, later.toISOString(), prior.sections[0]);
+  assert.equal(section.sources.status.checkedAt, now.toISOString());
+  assert.equal(section.notices.length, 2);
+  assert.deepEqual(section.exceptions, [{ from: "2026-07-09", to: "2026-07-11", intervals: [] }, reopened]);
+  assert.equal(availability(current, later, true).kind, "open");
+  assert.deepEqual(hoursFor(section, publicSwim, "2026-07-09"), intervals);
+  assert.deepEqual(hoursFor(section, publicSwim, "2026-07-10"), []);
+});
+
 test("official contact details strip email obfuscation and exclude booking links", () => {
   const $ = load(`<main><a href="mailto:booking@stockholm.se">Boka</a><dl><dt>Telefon</dt><dd><a href="tel:0850840250">Telefon 08-508 40 250</a></dd>
     <dt>E-post</dt><dd><a href="mailto:eriksdalsbadet@%E2%80%8Bstockholm.se">E-post</a></dd></dl>
