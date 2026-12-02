@@ -39,9 +39,9 @@ const operatorAssets = (await readdir(new URL("operators/", dist))).sort().map(p
 const source = createHash("sha256").update(assets.join("\n") + worker + base + root);
 for (const path of [...branding, ...optionalIcons, ...flags, ...operatorAssets]) source.update(await readFile(new URL(path, dist)));
 const revision = source.digest("hex").slice(0, 12);
-const initialAssets = ["", ...branding, ...flags, ...operatorAssets, "data/catalog.v1.json", ...assets].map(path => base + path);
+const initialAssets = ["", ...branding, ...flags, "data/catalog.v1.json", ...assets].map(path => base + path);
 await writeFile(new URL("sw.js", dist), worker
   .replace("__REVISION__", revision)
   .replace("__ASSETS__", JSON.stringify(initialAssets))
-  .replace("__APP_ICONS__", JSON.stringify(optionalIcons.map(path => base + path)))
+  .replace("__OPTIONAL_ASSETS__", JSON.stringify([...optionalIcons, ...operatorAssets].map(path => base + path)))
   .replace("__BASE__", JSON.stringify(base)));

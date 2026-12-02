@@ -8,6 +8,7 @@ const catalogue = "/data/catalog.v1.json";
 const translations = "/data/source-text/en.v1.json";
 const entry = "/assets/index-test.js";
 const icon = "/icons/test/icon-192.png";
+const logo = "/operators/municipality.svg";
 const shell = '<script src="' + entry + '"></script>';
 const json = data => new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json; charset=utf-8" } });
 const catalogWith = id => ({ version: 1, generatedAt: "2026-12-02T00:00:00Z", facilities: [{ id }], directories: [] });
@@ -15,7 +16,7 @@ const script = (await readFile(new URL("../scripts/sw.template.js", import.meta.
   .replace("__BASE__", JSON.stringify("/"))
   .replace("__REVISION__", "test")
   .replace("__ASSETS__", JSON.stringify(["/", entry, catalogue]))
-  .replace("__APP_ICONS__", JSON.stringify([icon]));
+  .replace("__OPTIONAL_ASSETS__", JSON.stringify([icon, logo]));
 
 function worker(network, stored = new Map(), failure) {
   const handlers = new Map();
@@ -102,4 +103,25 @@ test("a worker with an invalid preloaded catalogue cannot become ready", async (
   const app = data => worker(path => path === catalogue ? json(data) : new Response(shell));
   await assert.rejects(app({ version: 1 }).install(), /Invalid app catalogue/);
   await app(catalogWith("preloaded")).install();
+});
+
+test("operator logos are cached on demand and a missing logo cannot prevent installation", async () => {
+  const stored = new Map();
+  let logoAvailable = false;
+  const app = worker(path => {
+    if (path === catalogue) return json(catalogWith("preloaded"));
+    if (path === logo) {
+      if (!logoAvailable) throw new Error("Cannot fetch operator logo");
+      return new Response("<svg/>", { headers: { "Content-Type": "image/svg+xml" } });
+    }
+    return new Response(shell);
+  }, stored);
+  await app.install();
+  assert.ok(stored.has(catalogue));
+  assert.ok(!stored.has(logo));
+
+  logoAvailable = true;
+  assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
+  logoAvailable = false;
+  assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
 });

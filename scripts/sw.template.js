@@ -2,7 +2,7 @@ const base = __BASE__;
 const prefix = `voltura-swim:${base}:`;
 const cacheName = prefix + "__REVISION__";
 const assets = __ASSETS__;
-const optionalIcons = new Set(__APP_ICONS__);
+const optionalAssets = new Set(__OPTIONAL_ASSETS__);
 const catalog = base + "data/catalog.v1.json";
 const localizedSource = base + "data/source-text/";
 const localizedSourceCache = "voltura-swim-source-text:" + base;
@@ -93,13 +93,13 @@ self.addEventListener("fetch", event => {
       }
     };
     event.respondWith(preserve());
-  } else if (assets.includes(url.pathname) || optionalIcons.has(url.pathname)) {
+  } else if (assets.includes(url.pathname) || optionalAssets.has(url.pathname)) {
     event.respondWith((async () => {
       const cache = await openRuntimeCache(cacheName);
       const cached = await cachedResponse(cache, url.pathname);
       if (cached) return cached;
       const response = await fetch(event.request);
-      if (response.ok && optionalIcons.has(url.pathname)) await cacheResponse(cache, url.pathname, response);
+      if (response.ok && optionalAssets.has(url.pathname)) await cacheResponse(cache, url.pathname, response);
       return response;
     })());
   }
