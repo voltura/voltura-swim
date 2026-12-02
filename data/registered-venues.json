@@ -2568,6 +2568,175 @@
     ]
   },
   {
+    "id": "gammelstads-badhus",
+    "name": "Gammelstads badhus",
+    "municipalityCode": "2580",
+    "operator": "Luleå kommun",
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+    "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
+    "address": "Stadsötorget 2B",
+    "district": "Gammelstad",
+    "location": [65.64144, 22.01204],
+    "format": "luleaIndoor",
+    "groups": [
+      { "heading": "^Motionssim$", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Lek", "label": "Lek och barnbad", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Barnbassängen", "length": 12.5, "kind": "leisure" },
+      { "name": "Plaskbassängen", "length": 8, "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "photoSources": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+      "images": [{ "url": "/images/18.70acc4a71932eb01fe8af4a/1732529491055/G-stad-web--2.jpg", "caption": "Gammelstads badhus" }]
+    }]
+  },
+  {
+    "id": "pontusbadet",
+    "name": "Pontusbadet",
+    "municipalityCode": "2580",
+    "operator": "Luleå kommun",
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+    "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
+    "address": "Bastugatan 6–8",
+    "district": "Luleå",
+    "location": [65.58889, 22.14973],
+    "format": "luleaIndoor",
+    "groups": [
+      { "heading": "^Stora bassängen$", "label": "Stora bassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Lilla bassängen$", "label": "Lilla bassängen", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [27, 28] },
+      { "name": "Lilla bassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "photoSources": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+      "images": [{ "url": "/images/18.70acc4a71932eb01fe8af4c/1732529563935/Pontusbadet-web--2.jpg", "caption": "Pontusbadet" }]
+    }]
+  },
+  {
+    "id": "hertso-badhus",
+    "name": "Hertsö badhus",
+    "municipalityCode": "2580",
+    "operator": "Luleå kommun",
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+    "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
+    "address": "Hertsötorget 2",
+    "district": "Hertsön",
+    "location": [65.59057, 22.2425],
+    "format": "luleaIndoor",
+    "groups": [
+      { "heading": "^Stora bassängen$", "label": "Stora bassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "^Plaskbassäng$", "label": "Plaskbassängen", "kind": "swim", "poolKind": "leisure" },
+      { "heading": "^Multibassäng$", "label": "Multibassängen", "kind": "swim", "poolKind": "teaching" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [27, 28] },
+      { "name": "Plaskbassängen", "kind": "leisure", "temperature": [33, 33] },
+      { "name": "Multibassängen", "length": 11, "kind": "teaching", "temperature": [30, 30] }
+    ],
+    "amenities": ["classes"],
+    "photoSources": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+      "images": [{ "url": "/images/18.488d6ab7194643310e611e37/1738318249302/20250131_085128.jpg", "caption": "Hertsö badhus" }]
+    }]
+  },
+  {
+    "id": "ranea-badhus",
+    "name": "Råneå badhus",
+    "municipalityCode": "2580",
+    "operator": "Luleå kommun",
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+    "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
+    "address": "Klapphällsstigen 9",
+    "district": "Råneå",
+    "location": [65.853986, 22.291790],
+    "format": "luleaIndoor",
+    "groups": [
+      { "heading": "^Motionssim$", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 16 },
+      { "heading": "^Lek", "label": "Lek i stora bassängen", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "Stora bassängen", "length": 16, "kind": "lap" },
+      { "name": "Plaskbassängen", "length": 10, "kind": "leisure" }
+    ],
+    "amenities": ["classes"],
+    "photoSources": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+      "images": [{ "url": "/images/18.70acc4a71932eb01fe8af54/1732529687020/Ra%CC%8Anea%CC%8A-web--12.jpg", "caption": "Råneå badhus" }]
+    }]
+  },
+  {
+    "id": "aronsbadet",
+    "name": "Aronsbadet",
+    "municipalityCode": "2580",
+    "operator": "Luleå kommun",
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/aronsbadet.html",
+    "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad.html",
+    "address": "Örnäsvägen 115",
+    "district": "Örnäset",
+    "location": [65.57794, 22.211249],
+    "format": "datedLuleaSummer",
+    "environment": "outdoor",
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Fri entré."], "links": [] },
+    "photoSources": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/aronsbadet.html",
+      "images": [{ "url": "/images/18.1661a535197305a2cb1fae/1748950740999/Aronsbadet--web-0383.jpg", "caption": "Aronsbadet" }]
+    }]
+  },
+  {
+    "id": "ranepoolen",
+    "name": "Rånepoolen",
+    "municipalityCode": "2580",
+    "operator": "Luleå kommun",
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/ranepoolen.html",
+    "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad.html",
+    "address": "Skolvägen 18",
+    "district": "Råneå",
+    "location": [65.852214, 22.290776],
+    "format": "datedLuleaSummer",
+    "environment": "outdoor",
+    "pools": [
+      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Fri entré."], "links": [] },
+    "photoSources": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/ranepoolen.html",
+      "images": [{ "url": "/images/18.1661a535197305a2cb1f97/1748950443363/Ra%CC%8Anepoolen-web-0242.jpg", "caption": "Rånepoolen" }]
+    }]
+  },
+  {
+    "id": "arcusbadet",
+    "name": "Arcusbadet",
+    "municipalityCode": "2580",
+    "operator": "First Camp",
+    "url": "https://firstcamp.se/destinationer/arcus-lulea/arcusbadet",
+    "factsUrl": "https://firstcamp.se/destinationer/arcus-lulea",
+    "address": "Arcusvägen 110",
+    "district": "Karlsvik",
+    "location": [65.59341, 22.060239],
+    "format": "datedLuleaSummer",
+    "environment": "outdoor",
+    "pools": [
+      { "name": "Äventyrsbassänger", "quantity": 2, "kind": "leisure" },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "visit": { "notes": ["Öppettiderna kan ändras vid dåligt väder."], "links": [] },
+    "photoSources": [{
+      "url": "https://firstcamp.se/destinationer/arcus-lulea/arcusbadet",
+      "images": [{ "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/10/Arcusbadet_7319367_3-328-16_photo_web.jpg", "caption": "Arcusbadet" }]
+    }]
+  },
+  {
     "municipalityCode": "1281",
     "operator": "Lunds kommun",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",

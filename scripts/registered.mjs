@@ -1205,6 +1205,135 @@ function parseLammhultSummer($, venue, source, today) {
   return result;
 }
 
+function parseLuleaIndoor($, venue, source, today) {
+  const tables = $("main table");
+  const regular = tables.filter((_, table) => /^Öppettider (?:bassänger|på)/iu.test(normal($(table).find("caption").text()))).first();
+  const changes = tables.filter((_, table) => /^Avvikande öppettider/iu.test(normal($(table).find("caption").text()))).first();
+  const admissions = tables.filter((_, table) => /^Öppettider café och kassa$/iu.test(normal($(table).find("caption").text()))).first();
+  const exceptions = [];
+  const notices = [];
+  const weekFor = (rows, column, label) => {
+    if (column < 1) throw new Error("Missing Luleå hours for " + label);
+    const week = emptyWeek();
+    for (const [weekday, ...cells] of rows) {
+      const index = weekdays.indexOf(weekday.toLowerCase());
+      if (index < 0) continue;
+      const value = cells[column - 1] ?? "";
+      const windows = clockRanges(value) ?? (/^Ej motionssim$/iu.test(value) ? [] : null);
+      const modes = [...value.matchAll(/((?:Endast )?(?:motionssim(?: och lek)?|lek))\*?:\s*(.+?)(?=\s+(?:Endast )?(?:motionssim(?: och lek)?|lek)\*?:|$)/giu)];
+      const labels = new Map(modes.flatMap(([, mode, text]) => (clockRanges(text) ?? []).map(interval => [interval.start, mode])));
+      week[index] = windows?.map(interval => labels.has(interval.start) ? { ...interval, note: labels.get(interval.start) } : interval) ?? null;
+    }
+    return week;
+  };
+  const [columns, ...rows] = tableRows($, regular);
+  if (!columns || !changes.length) throw new Error("Missing Luleå pool or exception table");
+  const hours = venue.groups.map(spec => makeGroup(spec, weekFor(rows,
+    columns.findIndex(column => new RegExp(spec.heading, "iu").test(column)), spec.label), source));
+  if (admissions.length) {
+    const [, ...rows] = tableRows($, admissions);
+    hours.push(makeGroup({ label: "Insläpp", kind: "entry" }, weekFor(rows, 1, "Insläpp"), source));
+  }
+  let year;
+  for (const [label, value, reason] of tableRows($, changes).slice(1)) {
+    if (/^20\d{2}$/u.test(label)) {
+      year = Number(label);
+      continue;
+    }
+    const from = year && dateOf(label, today, year);
+    if (!from) continue;
+    const repeated = value?.match(/^Stängt på (måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)ar$/iu);
+    if (repeated && /framåt/iu.test(label)) {
+      const day = weekdays.indexOf(repeated[1].toLowerCase());
+      for (let date = from; date < addDays(today, 40); date = addDays(date, 1)) {
+        if ((new Date(date).getUTCDay() + 6) % 7 === day) exceptions.push({ from: date, to: date, intervals: [] });
+      }
+      continue;
+    }
+    const intervals = clockRanges(value ?? "");
+    if (!intervals) throw new Error("Unrecognized Luleå exception: " + label + " " + value);
+    exceptions.push({ from, to: from, intervals });
+    if (from >= today && reason && /tävling|underhåll|träningsläger/iu.test(reason)) {
+      notices.push({ from, to: from, text: reason, url: source.url });
+    }
+  }
+  const noticesTitle = $("main h2,main h3,main p").filter((_, node) => /^Aktuellt på badet$/iu.test(normal($(node).text()))).first();
+  const current = lines($, noticesTitle.nextAll("p"));
+  const subtract = (intervals, closed) => intervals.flatMap(interval =>
+    interval.start < closed.end && closed.start < interval.end
+      ? [{ ...interval, end: Math.min(interval.end, closed.start) }, { ...interval, start: Math.max(interval.start, closed.end) }]
+        .filter(part => part.start < part.end)
+      : [interval]);
+  const isoWeek = date => {
+    const thursday = new Date(addDays(date, 3 - (new Date(date).getUTCDay() + 6) % 7));
+    return Math.ceil((thursday - Date.UTC(thursday.getUTCFullYear(), 0, 1) + 86_400_000) / (7 * 86_400_000));
+  };
+  const applyClosed = (date, closed) => {
+    const dated = exceptions.find(exception => exception.from === date && !exception.label)?.intervals;
+    const day = (new Date(date).getUTCDay() + 6) % 7;
+    for (const group of hours) addOverride(exceptions, group, date, subtract(dated ?? group.week[day] ?? [], closed));
+  };
+  for (const [index, line] of current.entries()) {
+    if (/^(?:Dambastun|Bubbelpoolen).*(?:trasig|stängd)/iu.test(line)) {
+      notices.push({ text: line, url: source.url, ongoing: true });
+    }
+    const closure = line.match(/Stängt mellan\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+    const date = closure && dateOf(line, today);
+    if (closure && date && date >= today && date <= addDays(today, 35)) {
+      const [closed] = clockRanges(closure[1]) ?? [];
+      if (closed) {
+        applyClosed(date, closed);
+        notices.push({ from: date, to: date, text: line, url: source.url });
+      }
+    }
+    const course = line.match(/^Tisdagar vecka (\d{1,2})\s*[-–]\s*(\d{1,2}) \(med uppehåll vecka (\d{1,2})\)\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+    if (course) {
+      const [, first, last, pause, times] = course;
+      const [closed] = clockRanges(times) ?? [];
+      for (let date = today; closed && date <= addDays(today, 35); date = addDays(date, 1)) {
+        const week = isoWeek(date);
+        if (new Date(date).getUTCDay() === 2 && week >= Number(first) && week <= Number(last) && week !== Number(pause)) applyClosed(date, closed);
+      }
+    }
+    if (/^Multibassängen är abonnerad/i.test(line)) {
+      const pool = hours.find(group => group.label === "Multibassängen");
+      for (const [, weekday, times] of (current[index + 1] ?? "").matchAll(/(måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)ar\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/giu)) {
+        const day = weekdays.indexOf(weekday.toLowerCase());
+        const [closed] = clockRanges(times) ?? [];
+        if (closed && pool?.week[day]) pool.week[day] = subtract(pool.week[day], closed);
+      }
+    }
+  }
+  return { hours, exceptions, notices };
+}
+
+function parseLuleaSummer($, venue, source, today) {
+  const title = heading($, "^Öppettider (?:20\\d{2}|Arcusbadet)$");
+  const rows = title.is("h2") && title.next("p").length
+    ? lines($, title.nextUntil("h1,h2,h3", "p"))
+    : lines($, title.closest(".sv-text-portlet").nextUntil(".sv-text-portlet:has(h2,h3)").find("p"));
+  const dates = rows.find(row => /\d{1,2} \p{L}+\s*[-–]\s*\d{1,2} \p{L}+/u.test(row))
+    ?.match(/(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)(?:\s+(20\d{2}))?/u);
+  const year = Number(dates?.[3] ?? title.text().match(/20\d{2}/u)?.[0]);
+  const everyday = rows.find(row => /^(?:Måndag\s*[-–]\s*söndag|\d{1,2}[.:]\d{2})/iu.test(row));
+  const windows = everyday && clockRanges(everyday.replace(/\.$/u, ""));
+  if (!dates || !year || !windows?.length) throw new Error("Missing published summer hours for " + venue.name);
+  const result = publishedSummer([{ from: dateOf(dates[1], today, year), to: dateOf(dates[2], today, year),
+    week: Array(7).fill(windows) }], year, today, source);
+  for (const row of rows.filter(row => /stängt/iu.test(row))) {
+    for (const label of row.matchAll(/\b\d{1,2}\/\d{1,2}\b/gu)) {
+      const date = dateOf(label[0], today, year);
+      const exception = result.exceptions?.find(exception => exception.from === date);
+      if (exception) exception.intervals = [];
+    }
+  }
+  if (venue.operator === "Luleå kommun") {
+    const rule = rows.find(row => /enbart motionssim/iu.test(row));
+    if (rule) result.hours[0].notes.push(rule);
+  }
+  return result;
+}
+
 function parseBotkyrka($, source, today) {
   const specs = [
     { label: "Motionssim", kind: "swim", poolKind: "lap" },
@@ -2150,6 +2279,8 @@ const parsers = {
   datedParydSummer: parseParydSummer,
   vattnetsHus: parseVattnetsHus,
   datedLammhultSummer: parseLammhultSummer,
+  luleaIndoor: parseLuleaIndoor,
+  datedLuleaSummer: parseLuleaSummer,
   datedSundsvallOutdoors: parseSundsvallOutdoors,
   datedImageSchedule: parseDatedImageSchedule,
   storsjobadet: parseStorsjobadet,
