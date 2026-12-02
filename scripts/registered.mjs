@@ -7061,6 +7061,53 @@ function parseMoliden($, _venue, source, today, holiday) {
   return { hours, exceptions };
 }
 
+function parseLunnevibadet($, _venue, source, today) {
+  if (!/reception, bastu och simhall stänger 30 minuter innan anläggningen/iu.test(normal($("main").text()))) {
+    throw new Error("Missing Lunnevibadet closing rule");
+  }
+  const ordinary = emptyWeek();
+  const members = emptyWeek();
+  const [header, ...rows] = tableRows($, $("main table").first());
+  if (!header.includes("Allmänhetens bad") || !header.includes("Enbart motionssim")) {
+    throw new Error("Missing Lunnevibadet public hours table");
+  }
+  const beforeClosing = intervals => intervals.map(interval => ({ ...interval, end: interval.end - 30 }))
+    .filter(interval => interval.start < interval.end);
+  for (const [label, swim, lap] of rows) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day < 0) continue;
+    const publicSwim = clockRanges(swim);
+    const lapSwim = clockRanges(lap);
+    if (!publicSwim || !lapSwim) throw new Error("Unreadable Lunnevibadet weekday hours for " + label);
+    ordinary[day] = publicSwim.length ? [...publicSwim.slice(0, -1), ...beforeClosing(publicSwim.slice(-1))] : [];
+    members[day] = publicSwim.reduce((intervals, publicTime) => intervals.flatMap(interval => [
+      ...(interval.start < publicTime.start ? [{ ...interval, end: Math.min(interval.end, publicTime.start) }] : []),
+      ...(interval.end > publicTime.end ? [{ ...interval, start: Math.max(interval.start, publicTime.end) }] : []),
+    ]), lapSwim).map(interval => ({ ...interval, restricted: true, note: "Armband med årskort eller klippkort krävs" }));
+  }
+  const publicGroup = makeGroup({ label: "Allmänhetens bad", kind: "swim" }, ordinary, source);
+  const laps = makeGroup({ label: "Enbart motionssim", kind: "swim", poolKind: "lap" }, members, source);
+  const published = $('meta[name="rek:moddate"]').attr("content")?.slice(0, 10);
+  const exceptions = [];
+  if (published) {
+    const named = { ...holidayDates(Number(published.slice(0, 4))), ...Object.fromEntries(
+      Object.entries(holidayDates(Number(published.slice(0, 4)) + 1)).filter(([name]) =>
+        ["nyårsdagen", "trettondagsafton", "trettondagen"].includes(name))) };
+    for (const row of lines($, heading($, "^Avvikande tider:").nextUntil("h2").filter("p"))) {
+      const match = row.match(/^(\d{1,2}\/\d{1,2}|[\p{L} ]+):?\s*(\d.*|stängt)$/iu);
+      if (!match) continue;
+      const name = match[1].trim().toLowerCase().replace(/^trettondag jul$/u, "trettondagen");
+      const date = named[name] ?? dateOf(name, published);
+      const intervals = outdoorClockRanges(match[2]);
+      if (date && date >= today && intervals !== null) {
+        addOverride(exceptions, publicGroup, date, beforeClosing(intervals));
+        addOverride(exceptions, laps, date, []);
+      }
+    }
+  }
+  return { hours: [publicGroup, laps], exceptions };
+}
+
 function parseToreboda($, _venue, source, today, school) {
   const title = heading($, "^Öppettider (höst|vår)terminen 20[0-9]{2}$");
   const term = normal(title.text()).replace(/^Öppettider /iu, "");
@@ -12174,6 +12221,7 @@ const parsers = {
   salaSwim: parseSalaSwim,
   monsterasHours: parseMonsterasHours,
   datedMoliden: parseMoliden,
+  lunnevibadet: parseLunnevibadet,
   datedToreboda: parseToreboda,
   datedArdalabadet: parseArdalabadet,
   datedVilanOutdoor: parseVilanOutdoor,

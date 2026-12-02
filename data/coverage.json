@@ -2248,5 +2248,14 @@
       "https://hasselaski.se/oppettider/"
     ],
     "note": "Bergsjö simhall och Badpalatset har verifierad offentlig badentré. Andra säsongsanläggningar utreds."
+  },
+  {
+    "municipalityCode": "1444",
+    "status": "in review",
+    "sources": [
+      "https://www.grastorp.se/uppleva-och-gora/fritid/anlaggningsregister.html",
+      "https://www.grastorp.se/uppleva-och-gora/lunnevibadet.html",
+      "https://grastorpsfastigheter.se/uppleva-och-gora/grastorps-camping.html"
+    ]
   }
 ]

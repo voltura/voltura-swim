@@ -9701,6 +9701,64 @@
     ]
   },
   {
+    "id": "lunnevibadet",
+    "name": "Lunnevibadet",
+    "municipalityCode": "1444",
+    "operator": "Grästorps kommun",
+    "format": "lunnevibadet",
+    "url": "https://www.grastorp.se/uppleva-och-gora/lunnevibadet.html",
+    "directory": "https://www.grastorp.se/uppleva-och-gora/fritid/anlaggningsregister.html",
+    "factsSelector": "main #h-Oppettider",
+    "address": "Lunnevivägen 4",
+    "district": "Grästorp",
+    "location": [
+      58.329557,
+      12.686175
+    ],
+    "contact": {
+      "phone": "0514-580 23",
+      "email": "camping.badet@grastorp.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Enbart motionssim kräver giltigt årskort eller klippkort med armband."
+      ],
+      "links": [
+        {
+          "title": "Simskola",
+          "url": "https://www.grastorp.se/uppleva-och-gora/lunnevibadet/simskola.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.grastorp.se/uppleva-och-gora/lunnevibadet.html",
+        "images": [
+          {
+            "url": "/images/18.7d6accc918fc2e13e599c29/1718024795475/Lunnevibadet%20rutschkana%20och%20bass%C3%A4nger.jpg",
+            "preview": "/images/18.7d6accc918fc2e13e599c29/1718024795475/x480p/Lunnevibadet%20rutschkana%20och%20bass%C3%A4nger.jpg",
+            "caption": "Lunnevibadets simbassäng och rutschkana"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kristiansborgsbadet",
     "name": "Kristiansborgsbadet",
     "municipalityCode": "1980",
