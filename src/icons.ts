@@ -31,6 +31,7 @@ const marks = {
   back: '<path d="M20 12H4m7-7-7 7 7 7"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
+  up: '<path d="m6 15 6-6 6 6"/>',
   external: '<path d="M13 4h7v7m0-7-9 9m7-1v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   share: '<path d="M12 16V3m-4 4 4-4 4 4M6 12H4v9h16v-9h-2"/>',
   photo: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-4 4 4 4-6 5 5"/>',

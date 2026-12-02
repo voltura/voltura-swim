@@ -243,7 +243,7 @@ function planner() {
 
 function catalogueView() {
   return `<div class="directory">
-    <div class="title"><h1>${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
+    <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
     <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a></p></div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${e(filters.query)}"></label>
@@ -522,9 +522,11 @@ function renderResults() {
     const favoriteCards = pinned.length ? `<section class="favorites" aria-labelledby="favorites-title">
       <h2 id="favorites-title">${icon("heart", 19)}${tHtml("favorites")}</h2>
       <div class="${cardClass} favorite-cards">${resultCards(pinned, 0, pinned.length, pinned.length > 1)}</div></section>` : "";
+    const listActions = view === "list" && listResults.length >= listPageSize ? `<div class="more-results">
+      ${listResults.length > visibleCards ? `<button type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>` : ""}
+      <button type="button" class="button" data-action="back-to-top">${icon("up", 16)}${tHtml("backToTop")}</button></div>` : "";
     const matchingCards = listResults.length
-      ? `<div class="${cardClass}" id="filtered-cards">${resultCards(listResults, 0, visibleCards)}</div>
-          ${listResults.length > visibleCards ? `<div class="more-results"><button class="button" data-action="more-results">${tHtml("showMore")}</button></div>` : ""}`
+      ? `<div class="${cardClass}" id="filtered-cards">${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
       : results.length || filters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
     target.innerHTML = favoriteCards + matchingCards;
@@ -1045,9 +1047,13 @@ document.addEventListener("click", event => {
       cards.insertAdjacentHTML("beforeend", resultCards(listResults, firstAdded, visibleCards));
       const added = [...cards.children].slice(firstAdded);
       for (const card of added) initializeCards(card);
-      if (visibleCards === listResults.length) clicked.closest(".more-results")?.remove();
+      if (visibleCards === listResults.length) clicked.remove();
       added[0]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
     }
+  }
+  if (action === "back-to-top") {
+    root.querySelector<HTMLElement>("#directory-heading")?.focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: "smooth" });
   }
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") clearFilters();
