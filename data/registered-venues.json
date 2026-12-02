@@ -2545,6 +2545,310 @@
     }]
   },
   {
+    "id": "myrvikens-simhall",
+    "name": "Myrvikens simhall",
+    "municipalityCode": "2326",
+    "operator": "Bergs kommun",
+    "format": "bergPoolHours",
+    "url": "https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar",
+    "address": "Gräftåvägen 9",
+    "district": "Myrviken",
+    "location": [
+      62.999007,
+      14.335667
+    ],
+    "contact": {
+      "phone": "+4668716100"
+    },
+    "amenities": [
+      "sauna",
+      "hotTub"
+    ],
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "lap",
+        "length": 16
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://oviken.se/",
+        "images": [
+          {
+            "url": "https://oviken.se/wp-content/uploads/2025/07/Simhall-Oviken.webp",
+            "caption": "Myrvikens simhall"
+          }
+        ],
+        "publisher": "Mötesplats Oviken"
+      }
+    ]
+  },
+  {
+    "id": "svenstaviks-simhall",
+    "name": "Svenstaviks simhall",
+    "municipalityCode": "2326",
+    "operator": "Bergs kommun",
+    "format": "bergPoolHours",
+    "url": "https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar",
+    "address": "Skogsvägen 4",
+    "district": "Svenstavik",
+    "location": [
+      62.767007,
+      14.423678
+    ],
+    "contact": {
+      "phone": "+4668716276"
+    },
+    "amenities": [
+      "sauna"
+    ],
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "lap",
+        "length": 16
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://fiskaiberg.se/hitta-fib/svenstaviks-simhall/",
+        "images": [
+          {
+            "url": "https://fiskaiberg.se/wp-content/uploads/2022/01/svenstaviks_simhall-700x438.jpg",
+            "caption": "Svenstaviks simhall"
+          }
+        ],
+        "publisher": "Svenstaviks simhall"
+      }
+    ]
+  },
+  {
+    "id": "ratansbadet",
+    "name": "Rätansbadet",
+    "municipalityCode": "2326",
+    "operator": "Rätans Camping",
+    "format": "ratansSeason",
+    "url": "https://ratanscamping.se/kontakt",
+    "hoursUrl": "https://ratanscamping.se/",
+    "directory": "https://berg.se/uppleva-och-gora/idrottsanlaggningar-och-hallar",
+    "address": "Sjövägen 57",
+    "district": "Rätan",
+    "location": [
+      62.479617,
+      14.538517
+    ],
+    "environment": "outdoor",
+    "contact": {
+      "phone": "+4668210121",
+      "email": "info@ratanscamping.se"
+    },
+    "amenities": [
+      "sauna"
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Lilla bassängen",
+        "kind": "leisure",
+        "length": 12.5
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Entrépriser",
+          "url": "https://ratanscamping.se/priser"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://ratanscamping.se/kontakt",
+        "images": [
+          {
+            "url": "https://ratanscamping.se/onewebmedia/Badet/b05.jpg",
+            "caption": "Utomhusbadet i Rätan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "storhogna-pool",
+    "name": "Storhogna Bad & Bastu",
+    "municipalityCode": "2326",
+    "operator": "Storhogna Högfjällshotell & Spa",
+    "format": "storhognaSwim",
+    "url": "https://storhogna.se/att-gora/spa-och-pool/",
+    "directory": "https://berg.se/uppleva-och-gora/idrottsanlaggningar-och-hallar",
+    "address": "Värdshusvägen 4",
+    "district": "Storhågna",
+    "location": [
+      62.504699,
+      14.098268
+    ],
+    "contact": {
+      "phone": "+46682413030"
+    },
+    "amenities": [
+      "sauna",
+      "hotTub"
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka bad & bastu",
+        "url": "https://book.storhogna.se/se/standalone-extras"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://storhogna.se/att-gora/spa-och-pool/",
+        "images": [
+          {
+            "url": "https://storhogna.se/wp-content/uploads/storhogna-hogfjallshotell-spa-pool.jpg",
+            "caption": "Inomhuspoolen på Storhogna"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kalarne-simhall",
+    "name": "Kälarne simhall",
+    "municipalityCode": "2305",
+    "operator": "Bräcke kommun",
+    "format": "factsOnly",
+    "requiredText": "Öppet bad",
+    "url": "https://www.bracke.se/kultur-fritid-och-turism/fritid/hyra-sporthall-eller-annan-lokal#h-Kalarne",
+    "hoursUrl": "https://www.bracke.se/kultur-fritid-och-turism/fritid/hyra-sporthall-eller-annan-lokal",
+    "factsUrl": "https://www.bracke.se/barn-och-utbildning/grundskola-och-fritidshem/kalarne-skolomrade",
+    "directory": "https://www.bracke.se/kultur-fritid-och-turism/fritid/hyra-sporthall-eller-annan-lokal",
+    "address": "Södervägen 4",
+    "district": "Kälarne",
+    "location": [
+      62.981133,
+      16.087316
+    ],
+    "contact": {
+      "phone": "+4669616530",
+      "facebook": "https://www.facebook.com/people/K%C3%A4larne-Badet/61571528049145/"
+    },
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "lap",
+        "length": 16
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Kommunen anger öppet bad måndagar och torsdagar under terminstid. Badets Facebooksida har aktuella klockslag."
+      ],
+      "links": [
+        {
+          "title": "Aktuellt från Kälarne Badet",
+          "url": "https://www.facebook.com/people/K%C3%A4larne-Badet/61571528049145/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.jamtlandstidning.se/bracke-jt25v7-kalarne/succe-nar-kalarnes-badhus-ateroppnade/256672",
+        "images": [
+          {
+            "url": "https://image.jamtlandstidning.se/256718.jpg?width=900",
+            "caption": "Kälarne simhall"
+          }
+        ],
+        "publisher": "Linnea Ingelsson/Bräcke kommun"
+      }
+    ]
+  },
+  {
+    "id": "stuguns-inomhusbad",
+    "name": "Inomhusbadet i Stugun",
+    "municipalityCode": "2303",
+    "operator": "Ragunda kommun",
+    "url": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+    "format": "datedStugunTerms",
+    "address": "Gjurds väg 6",
+    "district": "Stugun",
+    "location": [
+      63.16808,
+      15.595964
+    ],
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "lap",
+        "length": 16.5,
+        "lanes": 3,
+        "temperature": [
+          25,
+          27
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+        "images": [
+          {
+            "url": "/images/18.79547f9918ecba44e3b61/1712815528569/Badhuset_Stugun_730px.webp",
+            "caption": "Inomhusbadet i Stugun"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "koppelhallans-utomhusbad",
+    "name": "Koppelhällans utomhusbad",
+    "municipalityCode": "2303",
+    "operator": "Ragunda kommun",
+    "url": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+    "format": "seasonNotice",
+    "closedPattern": "Poolområdet är tyvärr stängt på grund av renoveringsbehov",
+    "closureText": "Stängt för renovering. Inget öppningsdatum har meddelats.",
+    "district": "Hammarstrand",
+    "location": [
+      63.12111,
+      16.344861
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "Tempererade utomhuspooler",
+        "kind": "leisure",
+        "quantity": 2
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.jamtlandstidning.se/ragunda/nu-ska-det-avgoras-renoveras-utomhusbadet-i-hammarstrand/176355",
+        "images": [
+          {
+            "url": "https://image.jamtlandstidning.se/175272.jpg?width=900",
+            "caption": "Utomhuspoolerna vid Koppelhällan"
+          }
+        ],
+        "publisher": "Ragunda kommun"
+      }
+    ]
+  },
+  {
     "id": "nordpoolen",
     "name": "Nordpoolen",
     "municipalityCode": "2582",

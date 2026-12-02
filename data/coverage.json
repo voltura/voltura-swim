@@ -1190,6 +1190,36 @@
     ]
   },
   {
+    "municipalityCode": "2326",
+    "status": "in review",
+    "sources": [
+      "https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar",
+      "https://berg.se/uppleva-och-gora/idrottsanlaggningar-och-hallar",
+      "https://ratanscamping.se/kontakt",
+      "https://ratanscamping.se/priser",
+      "https://storhogna.se/att-gora/spa-och-pool/",
+      "https://book.storhogna.se/se/standalone-extras"
+    ]
+  },
+  {
+    "municipalityCode": "2305",
+    "status": "in review",
+    "sources": [
+      "https://www.bracke.se/kultur-fritid-och-turism/fritid/hyra-sporthall-eller-annan-lokal",
+      "https://www.bracke.se/barn-och-utbildning/grundskola-och-fritidshem/kalarne-skolomrade",
+      "https://www.bracke.se/download/18.46d1a37119b2bcebad9463a8/1768486544849/Kulturhistorisk%20utredning%20Br%C3%A4cke%20kommun.pdf#page=9"
+    ]
+  },
+  {
+    "municipalityCode": "2303",
+    "status": "in review",
+    "sources": [
+      "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+      "https://www.ragunda.se/barnochutbildning/grundskolor/hansakerskolan.1328.html",
+      "https://ragundakommun.ondemand.formpipe.com/committees/kommunstyrelsen/kommunstyrelsen-29184/protocol/protokollpdf?downloadMode=open#page=10"
+    ]
+  },
+  {
     "municipalityCode": "2380",
     "status": "in review",
     "sources": [
