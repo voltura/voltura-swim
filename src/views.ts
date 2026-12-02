@@ -52,6 +52,7 @@ const operatorLogos = new Map([
     ["Röjsmohallen", "rojsmohallen.png", 1182, 355],
     ["Föreningen Kallbadet", "kallbadet.webp", 256, 256],
     ["Actic", "actic.svg", 90, 23],
+    ["Vattenhuset", "vattenhuset.svg", 221.9, 43.5],
     ["Knivsta kommun", "knivsta-kommun.webp", 1422, 671],
     ["Ekerö kommun", "ekero-kommun.png", 261, 50],
     ["Härjedalens kommun", "harjedalens-kommun.svg", 2000, 379],

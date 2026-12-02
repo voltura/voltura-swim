@@ -27417,5 +27417,494 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vattenhuset-vasastan",
+    "name": "Vattenhuset Vasastan",
+    "operator": "Vattenhuset",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "med eller utan instruktör",
+    "url": "https://vattenhuset.com/vara-anlaggningar/vasastan",
+    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "directory": "https://vattenhuset.com/vara-anlaggningar",
+    "address": "Sveavägen 167",
+    "district": "Vasastan",
+    "location": [
+      59.349857,
+      18.04585
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 15,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "contact": {
+      "phone": "08-798 50 88",
+      "email": "info@vattenhuset.com"
+    },
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://vattenhuset.com/andra-aktiviteter"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/vasastan",
+        "publisher": "Vattenhuset",
+        "images": [
+          {
+            "url": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-2-dsc_2010.jpg?1714980177",
+            "caption": "Vattenhuset i Vasastan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattenhuset-hammarby-sjostad",
+    "name": "Vattenhuset Hammarby Sjöstad",
+    "operator": "Vattenhuset",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "med eller utan instruktör",
+    "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad",
+    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "directory": "https://vattenhuset.com/vara-anlaggningar",
+    "address": "Virkesvägen 6",
+    "district": "Hammarby Sjöstad",
+    "location": [
+      59.300535,
+      18.091577
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 15,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "contact": {
+      "phone": "08-798 50 88",
+      "email": "info@vattenhuset.com"
+    },
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://vattenhuset.com/andra-aktiviteter"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad",
+        "publisher": "Vattenhuset",
+        "images": [
+          {
+            "url": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-7-dsc_4782.jpg?1714980312",
+            "caption": "Vattenhuset i Hammarby Sjöstad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattenhuset-alvsjo",
+    "name": "Vattenhuset Älvsjö",
+    "operator": "Vattenhuset",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "med eller utan instruktör",
+    "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo",
+    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "directory": "https://vattenhuset.com/vara-anlaggningar",
+    "address": "Varuvägen 9",
+    "district": "Älvsjö",
+    "location": [
+      59.271906,
+      18.007187
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng 1",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          32,
+          32
+        ]
+      },
+      {
+        "name": "Varmvattenbassäng 2",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "contact": {
+      "phone": "08-798 50 88",
+      "email": "info@vattenhuset.com"
+    },
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://vattenhuset.com/andra-aktiviteter"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo",
+        "publisher": "Vattenhuset",
+        "images": [
+          {
+            "url": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-2-dsc_2622.jpg?1679477827",
+            "caption": "Vattenhuset i Älvsjö"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattenhuset-ostermalm",
+    "name": "Vattenhuset Östermalm",
+    "operator": "Vattenhuset",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "med eller utan instruktör",
+    "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
+    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "directory": "https://vattenhuset.com/vara-anlaggningar",
+    "address": "Östermalmsgatan 65",
+    "district": "Östermalm",
+    "location": [
+      59.341369,
+      18.080645
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "contact": {
+      "phone": "08-798 50 88",
+      "email": "info@vattenhuset.com"
+    },
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://vattenhuset.com/andra-aktiviteter"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
+        "publisher": "Vattenhuset",
+        "images": [
+          {
+            "url": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-1-dsc_2516.jpg?1714980440",
+            "caption": "Vattenhuset i Östermalm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattenhuset-bergshamra",
+    "name": "Vattenhuset Bergshamra",
+    "operator": "Vattenhuset",
+    "municipalityCode": "0184",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "med eller utan instruktör",
+    "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra",
+    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "directory": "https://vattenhuset.com/vara-anlaggningar",
+    "address": "Bockholmsvägen 1",
+    "district": "Bergshamra",
+    "location": [
+      59.376733,
+      18.047429
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 12.5,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "contact": {
+      "phone": "08-798 50 88",
+      "email": "info@vattenhuset.com"
+    },
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://vattenhuset.com/andra-aktiviteter"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra",
+        "publisher": "Vattenhuset",
+        "images": [
+          {
+            "url": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-2-dsc_4800.jpg?1714980502",
+            "caption": "Vattenhuset i Bergshamra"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattenhuset-tyreso",
+    "name": "Vattenhuset Tyresö",
+    "operator": "Vattenhuset",
+    "municipalityCode": "0138",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "med eller utan instruktör",
+    "url": "https://vattenhuset.com/vara-anlaggningar/tyreso",
+    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "directory": "https://vattenhuset.com/vara-anlaggningar",
+    "address": "Industrivägen 24",
+    "district": "Tyresö",
+    "location": [
+      59.246109,
+      18.221167
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 12.5,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "contact": {
+      "phone": "08-798 50 88",
+      "email": "info@vattenhuset.com"
+    },
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://vattenhuset.com/andra-aktiviteter"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/tyreso",
+        "publisher": "Vattenhuset",
+        "images": [
+          {
+            "url": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-4-dsc_2078.jpg?1679477934",
+            "caption": "Vattenhuset i Tyresö"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattenhuset-saltskog",
+    "name": "Vattenhuset Saltskog",
+    "operator": "Vattenhuset",
+    "municipalityCode": "0181",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "med eller utan instruktör",
+    "url": "https://vattenhuset.com/vara-anlaggningar/saltskogsodertalje",
+    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "directory": "https://vattenhuset.com/vara-anlaggningar",
+    "address": "Barrtorpsvägen 1",
+    "district": "Saltskog",
+    "location": [
+      59.180904,
+      17.617548
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "contact": {
+      "phone": "08-798 50 88",
+      "email": "info@vattenhuset.com"
+    },
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://vattenhuset.com/andra-aktiviteter"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/saltskogsodertalje",
+        "publisher": "Vattenhuset",
+        "images": [
+          {
+            "url": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-7-dsc_1565.jpg?1679477546",
+            "caption": "Vattenhuset i Saltskog"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vattenhuset-sickla",
+    "name": "Vattenhuset Sickla",
+    "operator": "Vattenhuset",
+    "municipalityCode": "0182",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredText": "med eller utan instruktör",
+    "url": "https://vattenhuset.com/vara-anlaggningar/sickla-curanten",
+    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "directory": "https://vattenhuset.com/vara-anlaggningar",
+    "address": "Smedjegatan 18",
+    "district": "Sickla",
+    "location": [
+      59.306317,
+      18.122084
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "classes",
+      "babysim"
+    ],
+    "contact": {
+      "phone": "08-798 50 88",
+      "email": "info@vattenhuset.com"
+    },
+    "booking": [
+      {
+        "title": "Hyr hela bassängen",
+        "url": "https://vattenhuset.com/andra-aktiviteter"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/sickla-curanten",
+        "publisher": "Vattenhuset",
+        "images": [
+          {
+            "url": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-1-dsc_4856.jpg?1714980978",
+            "caption": "Vattenhuset i Sickla"
+          }
+        ]
+      }
+    ]
   }
 ]
