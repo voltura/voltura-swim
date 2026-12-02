@@ -21555,5 +21555,43 @@
         ]
       }
     ]
+  },
+  {
+    "id": "dorotea-simhall",
+    "name": "Dorotea simhall",
+    "operator": "Dorotea kommun",
+    "municipalityCode": "2425",
+    "format": "doroteaHours",
+    "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/",
+    "address": "Byvägen 5",
+    "district": "Dorotea",
+    "location": [
+      64.26386,
+      16.41642
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25
+      }
+    ],
+    "contact": {
+      "phone": "+4694214067",
+      "email": "mbbokning@dorotea.se"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/",
+        "publisher": "Dorotea kommun",
+        "images": [
+          {
+            "url": "/media/1wdfsg3r/201001447.jpg",
+            "preview": "/media/1wdfsg3r/201001447.jpg?width=475&height=267&format=webp&v=1dbbbf73a04c930",
+            "caption": "Dorotea simhall"
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -215,6 +215,7 @@ const operatorLogos = new Map([
     ["Explore the North", "explore-the-north.svg", 875.21, 237.03],
     ["Bodens kommun", "bodens-kommun.svg", 125, 44],
     ["Vilhelmina kommun", "vilhelmina-kommun.svg", 353.424, 130.18],
+    ["Dorotea kommun", "dorotea-kommun.svg", 244, 49],
     ["Arjeplogs kommun", "arjeplogs-kommun.svg", 174, 66],
     ["Edefors Utveckling AB", "edeforsbygden.png", 1024, 461],
     ["Umeå kommun", "umea-kommun.png", 500, 207],

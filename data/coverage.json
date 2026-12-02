@@ -1191,6 +1191,15 @@
     ]
   },
   {
+    "municipalityCode": "2425",
+    "status": "in review",
+    "sources": [
+      "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/",
+      "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/hyra-simhallen/",
+      "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/medborgarhuset/"
+    ]
+  },
+  {
     "municipalityCode": "2462",
     "status": "in review",
     "sources": [

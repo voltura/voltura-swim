@@ -10273,6 +10273,27 @@ function laholmIntervals($, cell) {
   });
 }
 
+function parseDoroteaHours($, _venue, source) {
+  const title = heading($, "^öppettider från");
+  if (!title.length && /simhallen sommarstängt/iu.test(normal($("main").text()))) {
+    return { closure: { text: "Stängt för sommaren", url: source.url } };
+  }
+  const week = emptyWeek();
+  for (const row of lines($, title.nextUntil("h2,h3").find("li"))) {
+    const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) continue;
+    const intervals = row.split(/\s+\/\s+/u).flatMap(part => {
+      const times = clockRanges(part);
+      if (times === null) throw new Error("Unrecognized Dorotea swimming time");
+      const note = part.match(/(?:motionssim|lek och (?:plask|motion))\s*$/iu)?.[0];
+      return times.map(interval => note ? { ...interval, note } : interval);
+    });
+    week[day] = intervals;
+  }
+  if (week.some(value => value === null)) throw new Error("Incomplete Dorotea swimming schedule");
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
+}
+
 function parseVilhelminaHours($, _venue, source) {
   const section = heading($, "^öppettider simhallen\\s*$").nextUntil("h2,h3");
   const rows = lines($, section);
@@ -11741,6 +11762,7 @@ const parsers = {
   datedLjungbyOutdoor: parseLjungbyOutdoor,
   laholmIndoor: parseLaholmIndoor,
   vilhelminaHours: parseVilhelminaHours,
+  doroteaHours: parseDoroteaHours,
   datedLaholmOutdoors: parseLaholmOutdoors,
   datedTierp: parseTierpHours,
   datedRorholmsbadet: parseRorholmsbadet,
