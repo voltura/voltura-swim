@@ -64,12 +64,26 @@ function sendPoolReport(array $report): bool
     ]);
 }
 
+function writePoolReportLedger(string $path, array $entries): bool
+{
+    $encoded = json_encode($entries, JSON_THROW_ON_ERROR);
+    $temporary = $path . '.' . bin2hex(random_bytes(6)) . '.tmp';
+    try {
+        return @file_put_contents($temporary, $encoded) === strlen($encoded) && @rename($temporary, $path);
+    } finally {
+        if (is_file($temporary)) {
+            @unlink($temporary);
+        }
+    }
+}
+
 function deliverPoolReport(array $report, string $address, callable $send, string $storage, int $now): int
 {
     if (!is_dir($storage) && !@mkdir($storage, 0700) && !is_dir($storage)) {
         return 503;
     }
-    $handle = @fopen($storage . DIRECTORY_SEPARATOR . 'delivery.json', 'c+');
+    $path = $storage . DIRECTORY_SEPARATOR . 'delivery.json';
+    $handle = @fopen($path . '.lock', 'c');
     if ($handle === false) {
         return 503;
     }
@@ -77,14 +91,30 @@ function deliverPoolReport(array $report, string $address, callable $send, strin
         if (!flock($handle, LOCK_EX)) {
             return 503;
         }
-        $stored = json_decode(stream_get_contents($handle), true);
-        $recent = array_values(array_filter(is_array($stored) ? $stored : [], static fn(array $item): bool => $item['time'] > $now - 3600));
+        $contents = file_exists($path) ? @file_get_contents($path) : '';
+        // The previous writer could leave an empty file before the first successful send.
+        $stored = $contents === '' ? [] : (is_string($contents) ? json_decode($contents) : null);
+        if (!is_array($stored)) {
+            throw new RuntimeException('Invalid report delivery ledger');
+        }
+        $recent = [];
+        foreach ($stored as $item) {
+            $entry = (array)$item;
+            if (!is_object($item) || !is_int($entry['time'] ?? null)
+                || !is_string($entry['origin'] ?? null) || !is_string($entry['id'] ?? null)
+                || (array_key_exists('pending', $entry) && !is_bool($entry['pending']))) {
+                throw new RuntimeException('Invalid report delivery ledger entry');
+            }
+            if ($entry['time'] > $now - 3600) {
+                $recent[] = $entry;
+            }
+        }
         $origin = hash('sha256', $address);
         $id = hash('sha256', json_encode($report, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
         $fromAddress = 0;
         foreach ($recent as $entry) {
             if ($entry['id'] === $id && $entry['time'] > $now - 900) {
-                return 200;
+                return ($entry['pending'] ?? false) ? 503 : 200;
             }
             if ($entry['origin'] === $origin && $entry['time'] > $now - 900) {
                 $fromAddress++;
@@ -93,15 +123,16 @@ function deliverPoolReport(array $report, string $address, callable $send, strin
         if ($fromAddress >= 3 || count($recent) >= 30) {
             return 429;
         }
-        if (!$send($report)) {
+        // Reserve before mail delivery so uncertain outcomes cannot send a duplicate on retry.
+        $entry = ['time' => $now, 'origin' => $origin, 'id' => $id];
+        if (!writePoolReportLedger($path, [...$recent, $entry + ['pending' => true]])) {
             return 503;
         }
-        $recent[] = ['time' => $now, 'origin' => $origin, 'id' => $id];
-        rewind($handle);
-        ftruncate($handle, 0);
-        fwrite($handle, json_encode($recent, JSON_THROW_ON_ERROR));
-        fflush($handle);
-        return 200;
+        $sent = $send($report);
+        if (!writePoolReportLedger($path, $sent ? [...$recent, $entry] : $recent)) {
+            throw new RuntimeException('Could not update report delivery ledger');
+        }
+        return $sent ? 200 : 503;
     } finally {
         fclose($handle);
     }

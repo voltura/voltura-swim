@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 const SWIM_RATINGS_ORIGIN = 'https://swim.voltura.se';
 const SWIM_RATINGS_LIMIT = 60;
+const SWIM_CATALOGUE_REFRESH_INTERVAL = 600;
+const SWIM_CATALOGUE_RETRY_INTERVAL = 30;
 
 function swimRatingsDb(string $path): PDO
 {
@@ -34,23 +36,35 @@ function swimRatingRequest(string $body): ?array
     return $data;
 }
 
-function swimRatingFacility(PDO $db, string $facility, int $now, callable $load): bool
+function swimRatingFacility(PDO $db, string $facility, int $now, callable $load): ?bool
 {
     $saved = $db->query("SELECT value, checked FROM config WHERE name = 'facilities'")->fetch(PDO::FETCH_ASSOC);
-    $ids = $saved ? json_decode($saved['value'], true) : [];
-    if (!$saved || (int)$saved['checked'] < $now - 600) {
-        $catalogue = $load();
-        $newIds = is_array($catalogue['facilities'] ?? null) ? array_column($catalogue['facilities'], 'id') : [];
-        if ($newIds) {
-            $ids = $newIds;
-            $stmt = $db->prepare("INSERT INTO config (name, value, checked) VALUES ('facilities', ?, ?)
-                ON CONFLICT(name) DO UPDATE SET value = excluded.value, checked = excluded.checked");
-            $stmt->execute([json_encode($ids, JSON_THROW_ON_ERROR), $now]);
-        } elseif (!$saved) {
-            throw new RuntimeException('Swim catalogue unavailable');
-        }
+    $ids = $saved ? json_decode($saved['value'], true) : null;
+    $known = is_array($ids) && in_array($facility, $ids, true);
+    if ($known && (int)$saved['checked'] > $now - SWIM_CATALOGUE_REFRESH_INTERVAL) {
+        return true;
     }
-    return in_array($facility, $ids, true);
+
+    // Reserve a refresh before fetching, including an early refresh for a pool absent from the cache.
+    $attempt = $db->prepare("INSERT INTO config (name, value, checked) VALUES ('facilities_refresh_attempt', '', ?)
+        ON CONFLICT(name) DO UPDATE SET checked = excluded.checked WHERE checked <= ?");
+    $attempt->execute([$now, $now - SWIM_CATALOGUE_RETRY_INTERVAL]);
+    if ($attempt->rowCount() === 0) {
+        $recent = $db->query("SELECT value FROM config WHERE name = 'facilities'
+            AND checked >= (SELECT checked FROM config WHERE name = 'facilities_refresh_attempt')")->fetchColumn();
+        $recentIds = is_string($recent) ? json_decode($recent, true) : null;
+        return is_array($recentIds) ? in_array($facility, $recentIds, true) : ($known ? true : null);
+    }
+
+    $catalogue = $load();
+    $newIds = is_array($catalogue['facilities'] ?? null) ? array_column($catalogue['facilities'], 'id') : [];
+    if (!$newIds) {
+        return $known ? true : null;
+    }
+    $stmt = $db->prepare("INSERT INTO config (name, value, checked) VALUES ('facilities', ?, ?)
+        ON CONFLICT(name) DO UPDATE SET value = excluded.value, checked = excluded.checked WHERE checked <= excluded.checked");
+    $stmt->execute([json_encode($newIds, JSON_THROW_ON_ERROR), $now]);
+    return in_array($facility, $newIds, true);
 }
 
 function swimRatingSummary(PDO $db, ?string $facility = null): array
@@ -150,6 +164,10 @@ function handleSwimRatings(): void
             $body = @file_get_contents(SWIM_RATINGS_ORIGIN . '/data/catalog.v1.json', false, $context, 0, 8388608);
             return is_string($body) ? json_decode($body, true) : null;
         });
+        if ($known === null) {
+            http_response_code(503);
+            return;
+        }
         if (!$known) {
             http_response_code(404);
             return;

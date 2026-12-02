@@ -40,10 +40,39 @@ try {
     checkReport(deliverPoolReport(array_replace($report, ['name' => 'Unavailable transport']), '192.0.2.2', $send, $storage, $now) === 503,
         'Transport failure reported to client.');
     checkReport(deliverPoolReport($report, '192.0.2.1', $send, $storage, $now + 901) === 200, 'Limit expires.');
+
+    $retry = array_replace($report, ['name' => 'Retry Pool']);
+    checkReport(deliverPoolReport($retry, '192.0.2.2', static fn(): bool => false, $storage, $now + 905) === 503,
+        'Definite transport failure leaves the report retryable.');
+    checkReport(deliverPoolReport($retry, '192.0.2.2', $send, $storage, $now + 906) === 200,
+        'Retry after transport recovers sends the report.');
+
+    $unconfirmed = array_replace($report, ['name' => 'Interrupted delivery']);
+    try {
+        deliverPoolReport($unconfirmed, '192.0.2.3', static function (): bool {
+            throw new RuntimeException('Simulated interruption during delivery');
+        }, $storage, $now + 907);
+        checkReport(false, 'Interrupted delivery propagates to the handler.');
+    } catch (RuntimeException $error) {
+        checkReport($error->getMessage() === 'Simulated interruption during delivery', 'Delivery interrupted as expected.');
+    }
+    $before = $sent;
+    checkReport(deliverPoolReport($unconfirmed, '192.0.2.3', $send, $storage, $now + 908) === 503 && $sent === $before,
+        'An uncertain delivery stays unconfirmed and is not sent again on immediate retry.');
+
+    file_put_contents($storage . DIRECTORY_SEPARATOR . 'delivery.json', '[');
+    try {
+        deliverPoolReport($retry, '192.0.2.2', $send, $storage, $now + 909);
+        checkReport(false, 'Unreadable ledger prevents sending.');
+    } catch (RuntimeException $error) {
+        checkReport($error->getMessage() === 'Invalid report delivery ledger' && $sent === $before,
+            'Corrupt ledger does not reset duplicate protection or send mail.');
+    }
     echo "Missing-pool validation, retry and delivery checks passed.\n";
 } finally {
     if (is_dir($storage)) {
         unlink($storage . DIRECTORY_SEPARATOR . 'delivery.json');
+        unlink($storage . DIRECTORY_SEPARATOR . 'delivery.json.lock');
         rmdir($storage);
     }
 }
