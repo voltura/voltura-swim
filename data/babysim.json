@@ -3,6 +3,7 @@
     "url": "https://www.radahallen.se/",
     "evidence": "Babysim[\\s\\S]*Nästkommande kurs vt1"
   },
+  "trampoolin-rosenlundsbadet": { "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/", "evidence": "Babysim 3-12 mån" },
   "vallmobadet": { "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/vattenaktiviteter/vattenaktiviteter---barn", "evidence": "Babysim" },
   "adalshallen-simhall": {
     "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen/babysimskola.html",

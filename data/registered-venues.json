@@ -1746,6 +1746,36 @@
     ]
   },
   {
+    "id": "trampoolin-rosenlundsbadet",
+    "name": "Trampoolin Rosenlundsbadet",
+    "operator": "Trampoolin",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/",
+    "directory": "https://trampoolin.com/bassanger-stockholm/",
+    "requiredText": "Här kan du som privatperson, företag, förening eller skola hyra tid i bassängen på Rosenlunds sjukhus.",
+    "reservationOnly": true,
+    "address": "Tideliusgatan 12",
+    "district": "Södermalm",
+    "location": [59.31092685, 18.06206555],
+    "contact": { "email": "sanna@trampoolin.com" },
+    "amenities": ["classes"],
+    "pools": [{ "name": "Varmvattenbassäng", "kind": "teaching", "temperature": [32, 32] }],
+    "visit": {
+      "notes": ["Privatpersoner kan hyra bassängen vid enstaka tillfällen. Mejla Trampoolin för tillgängliga tider och pris.", "Bassänglyft finns."],
+      "links": [{ "title": "Bokningsinformation", "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.locum.se/husen/rosenlunds-sjukhus/",
+      "publisher": "Locum",
+      "images": [{
+        "url": "/contentassets/a9e6632d28bd4444ae2169902d82c47f/rosenlunds_sjukhus_7.jpg?rmode=crop&width=1308&height=720",
+        "preview": "/contentassets/a9e6632d28bd4444ae2169902d82c47f/rosenlunds_sjukhus_7.jpg?rmode=crop&width=480&height=270",
+        "caption": "Rosenlunds sjukhus på Södermalm"
+      }]
+    }]
+  },
+  {
     "id": "marieviksbadet",
     "name": "Marieviksbadet",
     "operator": "Stockholms stad",
