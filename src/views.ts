@@ -80,6 +80,8 @@ const operatorLogos = new Map([
     ["Hafsten Resort", "hafsten-resort.svg", 558, 197],
     ["Lysekils kommun", "lysekils-kommun.png", 254, 143],
     ["Mjölby kommun", "mjolby-kommun.webp", 324, 80],
+    ["Kungälvs kommun", "kungalvs-kommun.png", 619, 319],
+    ["Kungälvs Handbollklubb", "kungalvs-handbollsklubb.png", 529, 825],
     ["AB Kristianstadsbyggen", "ab-kristianstadsbyggen.png", 80, 76],
     ["Kristianstads badrike", "kristianstads-badrike.webp", 2436, 812],
     ["Vattenpalatset Vänerparken AB", "vattenpalatset-vanersborg.svg", 842, 360],

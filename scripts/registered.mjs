@@ -4110,6 +4110,66 @@ function parseUrsandSeason($, _venue, source, today) {
   return {};
 }
 
+function parseOasenHours($, venue, source) {
+  const regular = heading($, "^25-metersbassängen$").next("ul").children("li");
+  const rehab = heading($, "^Rehabbassängen").nextUntil("h2,h3", "ul").children("li");
+  const admission = normal(heading($, "^Simhallens öppettider$").next("p").text());
+  const admissionLead = admission.match(/insläpp till simhallen stänger (\d+) timm(?:e|ar)/iu);
+  const reception = admission.match(/receptionen öppnar klockan (\d{1,2})(?:[.:](\d{2}))? på ([\p{L}, ]+?)(?= och det|\.)/iu);
+  if (!admissionLead || !reception) throw new Error("Unrecognized Oasen admission hours");
+  const delayed = new Set(reception[3].replace(/\s+och\s+/iu, ",").split(/\s*,\s*/u)
+    .map(day => weekdays.indexOf(day.toLowerCase().replace(/ar$/u, ""))));
+  if (!delayed.size || delayed.has(-1)) throw new Error("Unrecognized Oasen reception weekdays");
+  const opens = minutes(reception[1], reception[2]);
+  const lapWeek = emptyWeek();
+  for (const row of lines($, regular)) {
+    const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) continue;
+    const [regular, adults] = row.split(/\s*,?\s*vuxenkväll\s*/iu);
+    const intervals = clockRanges(regular);
+    const restricted = adults ? clockRanges(adults)?.map(interval => ({ ...interval, restricted: true, note: "Vuxenkväll" })) : [];
+    if (!intervals || !restricted) throw new Error("Unrecognized Oasen 25 m timetable");
+    lapWeek[day] = [...intervals, ...restricted];
+  }
+  const rehabWeek = parseWeek(lines($, rehab)).map(intervals => intervals?.map(interval => /endast|vuxenkväll/iu.test(interval.note ?? "")
+    ? { ...interval, restricted: true } : interval) ?? null);
+  if (lapWeek.some(day => day === null) || rehabWeek.some(day => day === null)) throw new Error("Incomplete Oasen weekly timetable");
+  const leisureWeek = lapWeek.map(intervals => intervals.filter(interval => !interval.restricted));
+  const purchaseWeek = lapWeek.map((intervals, day) => intervals.length ? [{
+    start: delayed.has(day) ? Math.max(intervals[0].start, opens) : intervals[0].start,
+    end: intervals.at(-1).end - Number(admissionLead[1]) * 60,
+  }].filter(interval => interval.end > interval.start) : []);
+  const hours = [
+    makeGroup({ label: "25-metersbassängen", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source),
+    makeGroup({ label: "Lekbassängen", kind: "swim", poolKind: "leisure" }, leisureWeek, source),
+    makeGroup({ label: "Lagunen (förbokning)", kind: "swim", poolKind: "teaching" }, rehabWeek, source),
+    makeGroup({ label: "Insläpp", kind: "entry" }, purchaseWeek, source),
+  ];
+  return { hours, visit: venue.visit };
+}
+
+function parseKungalvUtebad($, _venue, source, today) {
+  const line = normal(heading($, "^Öppettider$").next("p").text());
+  const season = line.match(/öppet klockan (.+?),?\s+från (?:\p{L}+ )?(\d{1,2}\/\d{1,2})\s+(?:fram till|till och med|till)\s+(\d{1,2}\/\d{1,2})/iu);
+  const year = Number(normal(heading($, "^Kontakt$").next("p").text()).match(/\bsommaren (20\d{2})/iu)?.[1]);
+  if (!season || !year) throw new Error("Missing Kungälv Utebadet seasonal timetable");
+  const intervals = clockRanges(fullClock(season[1]));
+  const from = dateOf(season[2], today, year), to = dateOf(season[3], today, year);
+  if (!intervals?.length || !from || !to || from > to) throw new Error("Unrecognized Kungälv Utebadet season");
+  const group = makeGroup({ label: "Utomhusbad", kind: "swim" }, weekdays.map(() => intervals), source);
+  group.validFrom = from;
+  group.validTo = to;
+  const exceptions = [];
+  const closed = line.match(/\bstängt ([^.]+)/iu)?.[1] ?? "";
+  const holidays = holidayDates(year);
+  if (/\bmidsommar(?:afton)?\b/iu.test(closed)) addOverride(exceptions, group, holidays.midsommarafton, []);
+  if (/\bmidsommardagen\b/iu.test(closed)) addOverride(exceptions, group, holidays.midsommardagen, []);
+  const offSeason = today >= year + "-01-01" && today < from ? [year + "-01-01", addDays(from, -1)]
+    : today > to && today <= year + "-12-31" ? [addDays(to, 1), year + "-12-31"] : undefined;
+  const closure = offSeason && { from: offSeason[0], to: offSeason[1], text: "Stängt för säsongen", url: source.url };
+  return { hours: [group], exceptions, closure };
+}
+
 function parseFacilityHoursList($, venue, source) {
   const rows = title => heading($, title).next("ul").children("li").toArray().map(node =>
     $(node).children("div").toArray().map(cell => normal($(cell).text())));
@@ -4533,6 +4593,8 @@ const parsers = {
   osterlenbadetHours: parseÖsterlenbadet,
   datedTomelillaOutdoor: parseTomelillaOutdoor,
   datedTosselillaSeason: parseTosselillaSeason,
+  oasenHours: parseOasenHours,
+  datedKungalvUtebad: parseKungalvUtebad,
   kristianstadBadrike: parseKristianstadBadrike,
   datedKristianstadOutdoor: parseKristianstadOutdoor,
   vattenpalatsetHours: parseVattenpalatsetHours,

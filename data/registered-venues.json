@@ -1664,6 +1664,79 @@
     ]
   },
   {
+    "id": "oasen-sim-och-ishall",
+    "name": "Oasen sim- och ishall",
+    "municipalityCode": "1482",
+    "operator": "Kungälvs kommun",
+    "format": "oasenHours",
+    "url": "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/",
+    "address": "Rosendalsgatan 1",
+    "district": "Kungälv",
+    "location": [57.872084, 11.9725492],
+    "contact": { "phone": "0303-23 98 40", "email": "oasen.kassan@kungalv.se" },
+    "amenities": ["sauna", "classes"],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25 },
+      { "name": "Lekbassängen", "kind": "leisure" },
+      { "name": "Lagunen", "kind": "teaching", "temperature": [32, 32] }
+    ],
+    "visit": {
+      "notes": [
+        "Tisdag–torsdag kan entrébiljetter köpas från klockan 08.00. Bassängen öppnar klockan 07.00.",
+        "Lagunen bokas i receptionen tidigast en timme i förväg.",
+        "På måndagar under skollov öppnar 25-metersbassängen klockan 10.00. Kontrollera avvikande tider inför besöket."
+      ],
+      "links": [
+        { "title": "Inför ditt besök", "url": "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/infor-ditt-besok/" },
+        { "title": "Öppettider och badentré", "url": "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/" }
+      ]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "/siteassets/bilder/fritid/bada-i-kungalv/oasen/img_8182.jpg",
+        "preview": "https://www.kungalv.se/siteassets/bilder/fritid/bada-i-kungalv/oasen/img_8182.jpg?preset=small",
+        "caption": "Oasen sim- och ishall"
+      }]
+    }]
+  },
+  {
+    "id": "utebadet-kungalv",
+    "name": "Utebadet i Kungälv",
+    "municipalityCode": "1482",
+    "operator": "Kungälvs Handbollklubb",
+    "environment": "outdoor",
+    "format": "datedKungalvUtebad",
+    "url": "https://www.kungalv.se/kultur--fritid/bada/utebadet/",
+    "address": "Simbadsgatan 2",
+    "district": "Skarpe Nord",
+    "location": [57.8658542, 11.9688282],
+    "contact": { "email": "info@kungalvhk.se" },
+    "amenities": ["classes"],
+    "pools": [
+      { "name": "50-metersbassäng", "kind": "lap", "length": 50, "lanes": 8, "temperature": [22, 24] },
+      { "name": "Rund lekbassäng", "kind": "leisure", "temperature": [22, 24] }
+    ],
+    "visit": {
+      "notes": ["Båda bassängerna är uppvärmda."],
+      "links": [{ "title": "Sommarens simskola", "url": "https://www.kungalvsim.se/simkurser/vara-kurser/simskola/simskola-sommar-info/" }]
+    },
+    "photoSources": [{
+      "publisher": "Kungälvs kommun",
+      "images": [
+        {
+          "url": "/siteassets/bilder/fritid/bada-i-kungalv/utebadet/utebadet3.jpg",
+          "preview": "https://www.kungalv.se/siteassets/bilder/fritid/bada-i-kungalv/utebadet/utebadet3.jpg?preset=small",
+          "caption": "50-metersbassängen vid Utebadet"
+        },
+        {
+          "url": "/siteassets/bilder/fritid/bada-i-kungalv/utebadet/utebadet2.jpg",
+          "preview": "https://www.kungalv.se/siteassets/bilder/fritid/bada-i-kungalv/utebadet/utebadet2.jpg?preset=thumb-302x302",
+          "caption": "Utebadets bassänger"
+        }
+      ]
+    }]
+  },
+  {
     "id": "huddingehallen",
     "name": "Huddingehallen",
     "municipalityCode": "0126",
