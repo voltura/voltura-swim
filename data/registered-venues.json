@@ -10907,6 +10907,83 @@
     }
   },
   {
+    "id": "stromstads-badanstalt",
+    "name": "Strömstads Badanstalt",
+    "municipalityCode": "1486",
+    "operator": "Strömstads Badanstalt",
+    "format": "stromstadSimhall",
+    "url": "https://www.stromstad-bad.se/simhall/",
+    "directory": "https://www.stromstad.se/upplevaochgora/idrottmotionochfriluftsliv/badhus.4.b5400fe1453b28b6b71c100.html",
+    "address": "Badhusgatan 2",
+    "district": "Strömstad",
+    "location": [58.93796358, 11.16837252],
+    "amenities": ["gym", "classes"],
+    "pools": [
+      { "name": "Saltvattensbassäng", "kind": "lap", "length": 25, "temperature": [28, 28] },
+      { "name": "Barnbassäng med rutschkana", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Badtid två timmar, 90 minuter när det regnar. Barn upp till och med 6 år badar med en betalande vuxen."],
+      "links": [{ "title": "Badregler och entrépriser", "url": "https://www.stromstad-bad.se/simhall/" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/wp-content/uploads/2019/02/simhall_subheader.jpg", "caption": "Saltvattensbassängen på Strömstads Badanstalt" }]
+    }]
+  },
+  {
+    "id": "stromstads-rehabbassang",
+    "name": "Strömstads rehabbassäng",
+    "municipalityCode": "1486",
+    "operator": "Strömstads Badanstalt",
+    "format": "stromstadRehab",
+    "url": "https://www.stromstad-bad.se/rehabbassang/",
+    "directory": "https://www.stromstad.se/upplevaochgora/idrottmotionochfriluftsliv/badhus.4.b5400fe1453b28b6b71c100.html",
+    "address": "Västra Hamngatan 10",
+    "district": "Strömstad",
+    "location": [58.94123, 11.16902],
+    "contact": { "phone": "+4652619434", "email": "info@stromstad-bad.se" },
+    "amenities": ["sauna", "classes"],
+    "pools": [{ "name": "Rehabbassäng", "length": 15, "temperature": [34, 34] }],
+    "visit": {
+      "notes": ["För dig med behov av vattenträning eller rehabilitering. Ingen remiss krävs. Engångsbiljett köps vid bassängen. Ingång via sjukhusets stora entré."],
+      "links": [{ "title": "Kommunens information om tillträde", "url": "https://www.stromstad.se/download/18.4ccc669119c47c5351b57c4c/1771939574072/Protokoll%20KPF%202026-02-13.pdf#page=10" }]
+    },
+    "photoSources": [{
+      "images": [{ "url": "/wp-content/uploads/2026/01/Rehabbassangen3.jpg", "caption": "Strömstads rehabbassäng" }]
+    }]
+  },
+  {
+    "id": "dafto-resort-poolomrade",
+    "name": "Daftö Resorts poolområde",
+    "municipalityCode": "1486",
+    "operator": "Daftö Resort",
+    "format": "seasonNotice",
+    "url": "https://www.dafto.se/gora/poolomrade",
+    "directory": "https://www.vastsverige.com/stromstad/produkter/dafto-resort/",
+    "address": "Dafter 1",
+    "district": "Strömstad",
+    "location": [58.9039572, 11.1998981],
+    "environment": "outdoor",
+    "requiredText": "entrébiljetter finns tillgängliga för dagsbesökare",
+    "seasonPattern": "Poolområdet är öppet mellan (\\d{1,2} \\p{L}+)\\s+(?:till|och|[-–])\\s+(\\d{1,2} \\p{L}+) (20\\d{2})",
+    "pools": [
+      { "name": "Äventyrsbassäng med piratskepp", "kind": "leisure" },
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Utomhusbassäng", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Ett begränsat antal dagsbiljetter säljs på plats i receptionen. Barn under 12 år måste ha en vuxen med sig."],
+      "links": [{ "title": "Poolområdet och aktuella säsongsdatum", "url": "https://www.dafto.se/gora/poolomrade" }]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://cdn.sanity.io/images/9a2t2z6q/production/993f50b3608bceb9935baf3a57e0d9a3020060ba-2048x1365.jpg/Pool_25juli19_MS68.jpg",
+        "preview": "https://cdn.sanity.io/images/9a2t2z6q/production/993f50b3608bceb9935baf3a57e0d9a3020060ba-2048x1365.jpg/Pool_25juli19_MS68.jpg?w=720&auto=format",
+        "caption": "Utomhusbassängerna på Daftö Resort"
+      }]
+    }]
+  },
+  {
     "id": "stadsparksbadet",
     "name": "Stadsparksbadet",
     "municipalityCode": "1490",

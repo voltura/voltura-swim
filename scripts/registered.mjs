@@ -1380,6 +1380,40 @@ function parseHeadedWeek($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseStromstadSimhall($, _venue, source) {
+  const header = heading($, "^Öppettider$");
+  const list = header.closest(".qode-advanced-pricing-list");
+  const rows = list.find(".qode-apl-item").toArray().map(node => ({
+    day: normal($(node).find(".qode-apl-item-title").text()),
+    time: normal($(node).find(".qode-apl-item-price").text()),
+  }));
+  const week = parseWeek(rows.map(row => row.day + " " + row.time));
+  const adultNote = lines($, list.closest(".vc_column-inner").find("p")).find(row => /^\*\s*Vuxensim/iu.test(row));
+  const adultHours = adultNote && clockRanges(adultNote);
+  for (const { day, time } of rows.filter(row => row.time.includes("*"))) {
+    const index = weekdays.indexOf(day.toLowerCase());
+    const interval = week[index]?.[0];
+    if (!interval || week[index].length !== 1 || adultHours?.length !== 1 || adultHours[0].start <= interval.start ||
+      adultHours[0].end !== interval.end) throw new Error("Unrecognized adult swim hours at Strömstads Badanstalt");
+    const adults = adultHours[0];
+    week[index] = [{ ...interval, end: adults.start }, { ...adults, restricted: true, note: "Vuxensim" }];
+  }
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source)] };
+}
+
+function parseStromstadRehab($, _venue, source) {
+  const region = heading($, "^Välkommen till Rehabbassängen!$").parent();
+  const title = region.find("p").filter((_, node) => /^Öppettider:?$/iu.test(normal($(node).text()))).first();
+  if (!/behov av vattenträning och rehabilitering/iu.test(normal(region.text()))) {
+    throw new Error("Missing admission rules for Strömstads Rehabbassäng");
+  }
+  const rows = lines($, title.nextUntil("p:has(strong)", "p"));
+  const week = parseWeek(rows).map((day, index) => day?.map(value => ({
+    ...value, restricted: true, note: "För dig med behov av vattenträning eller rehabilitering",
+  })) ?? (index >= 5 ? [] : null));
+  return { hours: [makeGroup({ label: "Rehabbassäng", kind: "swim", poolLength: 15 }, week, source)] };
+}
+
 function parseSollefteaAquarena($, venue, source, today) {
   const section = heading($, "Kassa/Simhall").closest(".pagecontent");
   const week = parseWeek(lines($, section.find("p")).map(row => row.replace(/^([\p{L}]+):\s*/u, "$1 ")));
@@ -5844,12 +5878,13 @@ function parseSeason($, venue, source, today) {
   if (venue.seasonPattern) {
     const season = text.match(new RegExp(venue.seasonPattern, "iu"));
     if (!season) throw new Error("No published outdoor season found");
-    const year = Number(today.slice(0, 4));
+    const currentYear = Number(today.slice(0, 4));
+    const year = Number(season[3] ?? currentYear);
     const opens = dateOf(season[1], today, year);
     const closes = dateOf(season[2], today, year);
     if (!opens || !closes || opens > closes) throw new Error("Invalid outdoor season dates");
-    if (today < opens) return { closure: { from: `${year}-01-01`, to: addDays(opens, -1), text: "Stängt för säsongen", url: source.url } };
-    if (today > closes) return { closure: { from: addDays(closes, 1), to: `${year}-12-31`, text: "Stängt för säsongen", url: source.url } };
+    if (today < opens) return { closure: { from: year > currentYear ? today : `${year}-01-01`, to: addDays(opens, -1), text: "Stängt för säsongen", url: source.url } };
+    if (today > closes && currentYear === year) return { closure: { from: addDays(closes, 1), to: `${year}-12-31`, text: "Stängt för säsongen", url: source.url } };
   }
   return {};
 }
@@ -6284,6 +6319,8 @@ const parsers = {
   odenbadet: parseOdenbadet,
   datedFalkopingOutdoors: parseFalkopingOutdoors,
   headedWeek: parseHeadedWeek,
+  stromstadSimhall: parseStromstadSimhall,
+  stromstadRehab: parseStromstadRehab,
   sollefteaAquarena: parseSollefteaAquarena,
   sollefteaLocalPool: parseSollefteaLocalPool,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
