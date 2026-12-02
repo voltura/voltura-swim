@@ -11812,6 +11812,39 @@
     }]
   },
   {
+    "id": "first-camp-orsa-utomhusbad",
+    "name": "First Camp Orsa utomhusbad",
+    "operator": "First Camp",
+    "municipalityCode": "2034",
+    "format": "datedFirstCampDailyPool",
+    "environment": "outdoor",
+    "url": "https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter",
+    "directory": "https://www.visitdalarna.se/gora/aktiviteter/first-camp-orsa-poolomrade",
+    "address": "Bowlingvägen 1",
+    "district": "Orsa",
+    "location": [61.119614885082, 14.599784016609],
+    "contact": { "phone": "0250-67 03 00", "email": "orsa@firstcamp.se" },
+    "pools": [
+      { "name": "50-metersbassängen", "kind": "lap", "length": 50 },
+      { "name": "Mellanbassängen", "kind": "leisure", "length": 17 },
+      { "name": "Äventyrsbassäng för barn", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Dagbesökare kan köpa badentré i mån av plats. Poolområdet har tre bassänger och två vattenrutschbanor."],
+      "links": [{ "title": "Badentré och öppettider", "url": "https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter" }]
+    },
+    "photoSources": [{
+      "url": "https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter",
+      "images": [{
+        "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2024/03/HA2177-original-217178-1024x684.jpg",
+        "caption": "50-metersbassängen på First Camp Orsa"
+      }, {
+        "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2024/08/12891999_4-328-16_photo_web-1024x682.jpg",
+        "caption": "Piratskeppet och vattenrutschbanan på First Camp Orsa"
+      }]
+    }]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",

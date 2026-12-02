@@ -8573,14 +8573,31 @@ function parseFirstCampPoolCard($, _venue, source, today) {
 
 function parseFirstCampDailyPool($, _venue, source, today) {
   const heading = $("strong").filter((_, node) => /^Öppettider 20\d{2}$/iu.test(normal($(node).text()))
-    && /Priser för allmänheten/iu.test($(node).closest("p").parent().text())).first();
-  const [title, dates, time] = lines($, heading.closest("p"));
+    && /Priser för allmänheten|Bor du inte på campingen/iu.test($(node).closest("p").parent().text())).first();
+  const rows = lines($, heading.closest("p").parent().find("p"));
+  const headingIndex = rows.indexOf(normal(heading.text()));
+  const [title, dates, time, admission] = rows.slice(headingIndex);
   const year = Number(title?.slice(-4));
   const season = dates?.match(/^(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)$/u);
-  const windows = time?.startsWith("Varje dag") && clockRanges(time);
+  const windows = /^(Varje dag|Alla dagar)\b/iu.test(time ?? "") && clockRanges(eslovClock(time));
   if (!year || !season || !windows?.length) throw new Error("Missing First Camp public daily pool season");
-  return publishedSummer([{ from: dateOf(season[1], today, year), to: dateOf(season[2], today, year), week: Array(7).fill(windows) }],
-    year, today, source);
+  const result = publishedSummer(
+    [{ from: dateOf(season[1], today, year), to: dateOf(season[2], today, year), week: Array(7).fill(windows) }],
+    year, today, source,
+  );
+  if (!/^Sista insläppet/iu.test(admission ?? "")) return result;
+  const cutoff = admission.match(/(\d{1,2})[.:](\d{2})/u);
+  const end = cutoff && minutes(cutoff[1], cutoff[2]);
+  if (!Number.isFinite(end)) throw new Error("Invalid First Camp last admission time");
+  const gate = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const entry = windows.map(interval => ({ ...interval, end: Math.min(interval.end, end) }))
+    .filter(interval => interval.start < interval.end);
+  return {
+    ...result,
+    hours: [...result.hours, gate],
+    ...(result.exceptions && { exceptions: [...result.exceptions, ...result.exceptions.map(({ from, to }) =>
+      ({ from, to, label: gate.label, kind: gate.kind, intervals: entry }))] }),
+  };
 }
 
 function parseEdeforsCalendar($, _venue, source, today) {
