@@ -13069,6 +13069,48 @@
     }]
   },
   {
+    "id": "experium-aventyrsbad",
+    "name": "Experium äventyrsbad",
+    "operator": "SkiStar",
+    "municipalityCode": "2023",
+    "format": "datedExperiumPools",
+    "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
+    "hoursUrl": "https://www.skistar.com/sv/experium/oppettider-experium/",
+    "directory": "https://www.skistar.com/sv/experium/aventyrsbad-surf/",
+    "address": "Hemfjällsvägen 20",
+    "district": "Sälen",
+    "location": [61.156391, 13.204193],
+    "contact": { "phone": "0280-861 00" },
+    "amenities": ["sauna", "hotTub"],
+    "pools": [
+      { "name": "Stora poolen", "kind": "leisure" },
+      { "name": "Rundbassängen", "kind": "leisure" },
+      { "name": "Utomhuspoolen", "kind": "leisure", "temperature": [37, 37] },
+      { "name": "Bubbelpoolen", "kind": "leisure" },
+      { "name": "Barnpooler", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Förboka badentré. Experium har flera vattenrutschbanor och en uppvärmd utomhuspool."],
+      "links": [
+        { "title": "Boka badentré", "url": "https://www.skistar.com/sv/boka-online/Events/?r=1:1052&c=3" },
+        { "title": "Morgonsim", "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/morgonsim/" },
+        { "title": "Discobad", "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/discobad/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
+      "images": [{
+        "url": "/globalassets/bilder-nya-skistar.com/experium/upplevelser/aventyrsbad_1.jpg",
+        "preview": "/globalassets/bilder-nya-skistar.com/experium/upplevelser/aventyrsbad_1.jpg?maxwidth=640&quality=80",
+        "caption": "Äventyrsbadet på Experium"
+      }, {
+        "url": "/globalassets/bilder-nya-skistar.com/experium/experium_bad.jpg",
+        "preview": "/globalassets/bilder-nya-skistar.com/experium/experium_bad.jpg?maxwidth=640&quality=80",
+        "caption": "Vattenrutschbana på Experium"
+      }]
+    }]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",

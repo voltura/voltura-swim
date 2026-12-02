@@ -6822,6 +6822,63 @@ function parseMalungHours($, venue, source, today) {
   return { hours: [swim], exceptions, notices };
 }
 
+function parseExperiumPools($, _venue, source, today) {
+  const season = normal($("main h1").text()).match(/^Öppettider (20\d{2})(?:\/(\d{2,4}))?$/u);
+  if (!season) throw new Error("Missing Experium schedule season");
+  const startYear = Number(season[1]);
+  const lastYear = season[2] ? Number(season[2].length === 2 ? "20" + season[2] : season[2]) : startYear;
+  const date = text => dateOf(text, startYear + "-12-01");
+  const schedules = ["Äventyrsbad", "Morgonsim", "Discobad"].flatMap(label => {
+    const table = heading($, "^" + label + "$").next().find("table").first();
+    if (!table.length) return [];
+    const periods = [];
+    for (const [description, text] of tableRows($, table)) {
+      if (!text) {
+        const range = description.match(/^(\d{1,2})(?:\s+(\p{L}+))?\s*[-–]\s*(\d{1,2}\s+(\p{L}+))$/u);
+        const onward = description.match(/^Från\s+(\d{1,2}\s+\p{L}+)$/iu);
+        const from = range ? date(range[1] + " " + (range[2] ?? range[4])) : onward && date(onward[1]);
+        const to = range ? date(range[3]) : lastYear + "-12-31";
+        if (!from || !to || from > to) throw new Error("Invalid Experium period: " + description);
+        periods.push({ from, to, week: Array(7).fill(null), overrides: new Map() });
+        continue;
+      }
+      const period = periods.at(-1);
+      const windows = clockRanges(text);
+      if (!period || windows === null) throw new Error("Invalid Experium opening row: " + description);
+      const publishedDay = description.match(/\d{1,2}\s+\p{L}+/u)?.[0];
+      if (publishedDay) {
+        const override = date(publishedDay);
+        if (!override || override < period.from || override > period.to) throw new Error("Invalid Experium change date");
+        period.overrides.set(override, windows);
+        continue;
+      }
+      const fullDays = description.toLowerCase().replace(/^alla dagar$/u, "måndag–söndag")
+        .replace(/\b(mån|tis|ons|tors?|fre|lör|sön)\b/gu, prefix => weekdays.find(day => day.startsWith(prefix)))
+        .replace(/\s*&\s*/gu, " och ");
+      const parsed = parseWeek([fullDays + " " + text]);
+      if (!parsed.some(day => day !== null)) throw new Error("Invalid Experium weekdays: " + description);
+      parsed.forEach((value, index) => {
+        if (value !== null) period.week[index] = [...(period.week[index] ?? []), ...value];
+      });
+    }
+    return [{ label, periods }];
+  });
+  if (schedules[0]?.label !== "Äventyrsbad" || !schedules[0].periods.length) throw new Error("Missing Experium public pool hours");
+  const hours = schedules.map(({ label }) => makeGroup({ label, kind: "swim", poolKind: "leisure" }, emptyWeek(), source));
+  const first = schedules[0].periods[0].from;
+  const last = schedules[0].periods.at(-1).to;
+  const horizon = addDays(today, 30);
+  const exceptions = [];
+  for (let day = first > today ? first : today; day <= last && day <= horizon; day = addDays(day, 1)) {
+    const weekday = (new Date(day).getUTCDay() + 6) % 7;
+    for (const [index, { periods }] of schedules.entries()) {
+      const period = periods.find(({ from, to }) => from <= day && day <= to);
+      addOverride(exceptions, hours[index], day, period?.overrides.get(day) ?? period?.week[weekday] ?? []);
+    }
+  }
+  return { hours, exceptions };
+}
+
 function knivstaHolidayHours(html, venue, today, hours) {
   const $ = load(html);
   const rows = $("main table").toArray().map(node => tableRows($, node))
@@ -13146,6 +13203,7 @@ const parsers = {
   moraSwim: parseMoraSwim,
   datedSitevisionSwimCalendar: parseSitevisionSwimCalendar,
   malungHours: parseMalungHours,
+  datedExperiumPools: parseExperiumPools,
   venjanSwim: parseVenjanSwim,
   storumanHours: parseStorumanHours,
   malaHours: parseMalaHours,
