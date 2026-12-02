@@ -114,6 +114,7 @@ const operatorLogos = new Map([
     ["Landskrona Simsällskap", "landskrona-simsallskap.png", 1693, 2425],
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
+    ["Enköpings kommun", "enkopings-kommun.svg", 371, 152],
     ["Luleå kommun", "lulea-kommun.svg", 400, 276],
     ["Umeå kommun", "umea-kommun.png", 500, 207],
     ["Umeå Simsällskap", "umea-simsallskap.png", 1280, 1280],

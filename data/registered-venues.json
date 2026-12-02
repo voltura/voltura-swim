@@ -2416,6 +2416,70 @@
     }]
   },
   {
+    "id": "pepparrotsbadet",
+    "name": "Pepparrotsbadet",
+    "municipalityCode": "0381",
+    "operator": "Enköpings kommun",
+    "format": "pepparrotsbadetLists",
+    "url": "https://enkoping.se/underwebbar/pepparrotsbadet.html",
+    "hoursUrl": "https://enkoping.se/underwebbar/pepparrotsbadet/kontakt-och-oppettider.html",
+    "factsUrl": "https://enkoping.se/underwebbar/pepparrotsbadet/kontakt-och-oppettider.html",
+    "factsSelector": "main .sv-text-portlet-content:has(a[href='mailto:pepparrotsbadet@enkoping.se'])",
+    "directory": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad.html",
+    "address": "Husbergsgatan 5",
+    "location": [59.63018, 17.09235],
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "lanes": 8, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Rehabbassängen", "kind": "teaching", "temperature": [34, 34] },
+      { "name": "Hoppbassängen", "kind": "diving" },
+      { "name": "Upplevelsedelen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "schedule": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/tider-for-traning-och-motion.html",
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Badentré", "url": "https://enkoping.se/underwebbar/pepparrotsbadet/biljetter-och-priser.html" },
+        { "title": "Rehabbassängens tider", "url": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/bassanger/rehabbassangen.html" },
+        { "title": "Inför ditt besök", "url": "https://enkoping.se/underwebbar/pepparrotsbadet/infor-ditt-besok.html" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event.html",
+      "selector": "main img[src*='puff-vara-bassanger'], main img[src*='puff-var-upplevelsedel']"
+    }]
+  },
+  {
+    "id": "fjardhundrabadet",
+    "name": "Fjärdhundrabadet",
+    "municipalityCode": "0381",
+    "operator": "Enköpings kommun",
+    "format": "datedFjardhundra",
+    "environment": "outdoor",
+    "url": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad/fjardhundrabadet.html",
+    "directory": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad.html",
+    "factsSelector": ".pagecontent .sv-text-portlet-content:has(a[href='mailto:pepparrotsbadet@enkoping.se'])",
+    "address": "Stora vägen",
+    "district": "Fjärdhundra",
+    "location": [59.77455, 16.915],
+    "reviewedPeriod": { "from": "2026-06-06", "to": "2026-08-30" },
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "kind": "lap" },
+      { "name": "Övriga bassänger", "quantity": 2, "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Badentré", "url": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad/fjardhundrabadet.html#h-Betalningochpriser" }
+      ]
+    },
+    "photoSources": [{
+      "selector": "img[src*='fjardhundra.webp']"
+    }]
+  },
+  {
     "id": "gottsundabadet",
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",

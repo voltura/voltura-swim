@@ -214,6 +214,15 @@
     ]
   },
   {
+    "municipalityCode": "0381",
+    "status": "in review",
+    "sources": [
+      "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad.html",
+      "https://enkoping.se/underwebbar/pepparrotsbadet/kontakt-och-oppettider.html",
+      "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad/fjardhundrabadet.html"
+    ]
+  },
+  {
     "municipalityCode": "0380",
     "status": "in review",
     "sources": [
