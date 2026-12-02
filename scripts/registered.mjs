@@ -384,6 +384,80 @@ function tableRows($, table) {
   return $(table).find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => lines($, cell).join(" ")));
 }
 
+function parseJönköpingHours($, venue, source, today) {
+  const weekdaysShort = weekdays.map(day => day.slice(0, 3));
+  const dayIndex = line => weekdaysShort.indexOf(line.toLowerCase().slice(0, 3));
+  const main = $("main");
+  const [regular, ...dated] = main.find("table").toArray().map(table => tableRows($, table));
+  const gate = makeGroup({ label: "Reception", kind: "entry" }, parseWeek(lines($,
+    heading($, "^Receptionens öppettider").nextUntil("h1,h2,h3,h4", "p,ul"))), source);
+  const value = (cells, columns, spec, datedRow = false) => {
+    const column = columns.findIndex(name => new RegExp(datedRow ? spec.datedHeader ?? spec.column : spec.column, "iu").test(name));
+    if (column < 0) return null;
+    const content = cells[column] ?? "";
+    if (!spec.prefix || datedRow) return content;
+    return content.match(new RegExp(spec.prefix + "[^:]*:\\s*(.+?)(?=\\.\\s*(?:[A-ZÅÄÖ]|$)|$)", "iu"))?.[1] ?? null;
+  };
+  const windows = (raw, spec, label) => {
+    const result = raw === null ? null : clockRanges(raw.replace(/(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2})-(\d{2})(?!\d)/gu, "$1.$2"));
+    const restriction = label.match(/(?:vuxen|kvinno)kväll(?: från \d+ år)?/iu)?.[0];
+    if (!restriction || spec.poolKind !== "lap" || !result?.some(interval => interval.start === 1080)) return result;
+    return result.map(interval => interval.start >= 1080 ? { ...interval, restricted: true, note: restriction }
+      : { ...interval, end: Math.min(interval.end, 1080) });
+  };
+  const groups = venue.groups.map(spec => {
+    const week = emptyWeek();
+    for (const [label, ...cells] of regular?.slice(1) ?? []) {
+      const day = dayIndex(label);
+      if (day >= 0) week[day] = windows(value(cells, regular[0].slice(1), spec), spec, label);
+    }
+    return makeGroup(spec, week, source);
+  });
+  const exceptions = [];
+  const specialHeadings = main.find("h2").toArray().filter(node => /^Öppettider vecka \d+/iu.test(normal($(node).text())));
+  for (const [index, title] of specialHeadings.entries()) {
+    const dates = normal($(title).text()).match(/(\d{1,2})(?:\/(\d{1,2}))?\s*[-–]\s*(\d{1,2})\/(\d{1,2})/u);
+    if (!dates || !dated[index]) throw new Error("Missing holiday week timetable");
+    const start = dateOf(dates[1] + "/" + (dates[2] ?? dates[4]), today);
+    const end = dateOf(dates[3] + "/" + dates[4], today);
+    if (!start || !end || addDays(start, 6) !== end || new Date(start).getUTCDay() !== 1) continue;
+    const daysFor = label => {
+      const span = label.match(/(?<!\d)(\d{1,2})[-–](\d{1,2})\/(\d{1,2})/u);
+      const explicit = (span ? [span[1] + "/" + span[3], span[2] + "/" + span[3]]
+        : label.match(/(?<!\d)\d{1,2}\/\d{1,2}/gu) ?? []).map(date => dateOf(date, today));
+      const named = [...label.toLowerCase().matchAll(/\b(mån|tis|ons|tor|fre|lör|sön)\p{L}*/gu)]
+        .map(match => addDays(start, weekdaysShort.indexOf(match[1])));
+      const valid = explicit.filter(date => date >= start && date <= end);
+      // Some rows retain dates from another week. The named weekday inside the published week disambiguates them.
+      return explicit.length && valid.length === explicit.length ? valid : named;
+    };
+    const block = $(title).closest(".sol-js-collapsible-header").parent().parent();
+    for (const line of lines($, block.find("p"))) {
+      const schedule = line.replace(/^Receptionens öppettider.*$/iu, "").trim();
+      if (/^(?:från och med|motionsim? och)/iu.test(schedule)) continue;
+      const intervals = clockRanges(schedule.replace(/\d{1,2}\s*[-–]\s*\d{1,2}\/\d{1,2}|\d{1,2}\/\d{1,2}/gu, ""));
+      if (!intervals) continue;
+      for (const date of daysFor(schedule)) {
+        addOverride(exceptions, gate, date, intervals);
+        for (const [groupIndex, spec] of venue.groups.entries()) {
+          if (spec.datedFromReception) addOverride(exceptions, groups[groupIndex], date,
+            intervals.map(interval => ({ ...interval, end: interval.end + spec.datedFromReception })));
+        }
+      }
+    }
+    const [columns, ...rows] = dated[index];
+    for (const [label, ...cells] of rows) {
+      for (const [groupIndex, spec] of venue.groups.entries()) {
+        if (spec.datedFromReception) continue;
+        const intervals = windows(value(cells, columns.slice(1), spec, true), spec, label);
+        for (const date of daysFor(label)) addOverride(exceptions, groups[groupIndex], date, intervals);
+      }
+    }
+  }
+  const holidays = ["julafton", "juldagen", "nyårsdagen"].map(name => ({ name, kind: "closed" }));
+  return { hours: [...groups, gate], exceptions, holidays };
+}
+
 function parseBotkyrka($, source, today) {
   const specs = [
     { label: "Motionssim", kind: "swim", poolKind: "lap" },
@@ -872,6 +946,7 @@ const parsers = {
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   headedWeek: parseHeadedWeek,
   sitevisionPoolWeek: parseSitevisionPoolWeek,
+  jonkopingHours: parseJönköpingHours,
   malmoHours: parseMalmoHours,
   hogevallHours: parseHogevall,
   valhallaHours: parseValhalla,

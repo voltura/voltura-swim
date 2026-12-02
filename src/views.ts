@@ -45,6 +45,7 @@ const operatorLogos = new Map([
   ["Huddinge kommun", { src: `${base}operators/huddinge-kommun.svg`, kind: "local operator-logo-huddinge", width: 192, height: 54 }],
   ["Got Event", { src: `${base}operators/got-event.png`, kind: "local operator-logo-local-dark", width: 412, height: 64 }],
   ["Malmö stad", { src: `${base}operators/malmo-stad.png`, kind: "local operator-logo-local-dark", width: 178, height: 27 }],
+  ["Jönköpings kommun", { src: `${base}operators/jonkopings-kommun.png`, kind: "local operator-logo-local-dark", width: 197, height: 52 }],
   ["Kristinedals Träningscenter", { src: `${base}operators/kristinedals-traningscenter.svg`, kind: "local operator-logo-local-dark", width: 209, height: 44 }],
   ["Norrtälje kommun", { src: `${base}operators/norrtalje-kommun.svg`, kind: "local operator-logo-norrtalje", width: 795, height: 295 }],
   ["Gustavsbergsbadet AB", { src: `${base}operators/gustavsbergsbadet.png`, kind: "local operator-logo-gustavsberg", width: 135, height: 71 }],
@@ -154,7 +155,10 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const today = localClock(now).date;
   const found = nearest ?? sections.find(section => section.address) ?? sections[0];
   const entry = nearest ? result.sectionStatuses.get(nearest.id) ?? status : status;
-  const lengths = [...new Set(sections.flatMap(section => section.pools.map(pool => pool.length).filter(length => length === 25 || length === 50)))].sort();
+  const measuredPools = sections.flatMap(section => section.pools).filter(pool => pool.length && pool.length > 0);
+  const primaryLengths = measuredPools.filter(pool => pool.kind === "lap" || pool.length === 25 || pool.length === 50);
+  const lengths = primaryLengths.length ? [...new Set(primaryLengths.map(pool => pool.length!))].sort((a, b) => a - b)
+    : measuredPools.length ? [Math.max(...measuredPools.map(pool => pool.length!))] : [];
   const settings = [...new Set(sections.map(section => section.environment))];
   const disruption = sections.some(section => [section.closure, ...section.notices]
     .some(notice => notice && visitDisruption(section, notice, today)));
@@ -323,9 +327,11 @@ function amenitiesDetails(facility: Facility, ctx: ViewContext) {
   const { t, locale } = ctx;
   const format = new Intl.NumberFormat(locale);
   return `<section class="panel"><h2>${e(t("amenity"))}</h2>
-    <dl class="hours-grid amenities">${amenityKeys.map(key => {
+    <dl class="hours-grid amenities">${amenityKeys.filter(key => key !== "babysim" || facility.babysim).map(key => {
       const amenity = facilityAmenity(facility, key);
-      return `<div><dt>${icon(key, 18)} ${e(t(key))}</dt><dd>${e(t(amenity.available === null ? "unpublished" : amenity.available ? "present" : "absent"))}
+      return `<div><dt>${icon(key, 18)} ${e(t(key))}</dt><dd>${key === "babysim" && facility.babysim ?
+        `<a href="${href(facility.babysim.url)}" target="_blank" rel="noopener">${e(t("babysim"))} ${icon("external", 13)}</a>` :
+        e(t(amenity.available === null ? "unpublished" : amenity.available ? "present" : "absent"))}
         ${amenity.count !== undefined ? ` · ${format.format(amenity.count)}` : amenity.available && (key === "sauna" || key === "hotTub") ? `<small>${e(t("countUnpublished"))}</small>` : ""}</dd></div>`;
     }).join("")}</dl>
   </section>`;
@@ -438,6 +444,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
     ? availability(facility, now, online, area ? [area] : facility.sections, planned) : undefined;
   const tabs: DetailTab[] = gallery(facility).length ? ["hours", "pools", "photos"] : ["hours", "pools"];
   const booking = classLinks(facility);
+  if (facility.babysim) booking.unshift({ title: t("babysim"), url: facility.babysim.url });
   if (booking.length || facility.classes || facilityAmenity(facility, "classes").available === true) tabs.splice(2, 0, "classes");
   const notices = facilityNotices(facility, ctx, noticeOpen);
   return `<div class="detail">

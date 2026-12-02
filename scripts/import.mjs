@@ -2,12 +2,14 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { setDefaultResultOrder } from "node:dns";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
+import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { importMedley } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
+import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
 import { importCityClasses, importMedleyClasses } from "./classes.mjs";
 
@@ -36,6 +38,17 @@ const previousSections = new Map(previous?.facilities.flatMap(facility =>
   facility.sections.map(section => [section.id, section])) ?? []);
 const medleyImport = importMedley(fetchOfficial, trySource, previous, stamp, today);
 const registeredImport = importRegistered(fetchOfficial, trySource, previous, stamp, today);
+const previousBabysim = new Map(previous?.facilities.map(facility => [facility.id, facility.babysim]));
+const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, { url, evidence }]) => {
+  const verified = await trySource("Babysim at " + id, async () => {
+    const $ = load(await fetchOfficial(url));
+    $("script,style,noscript").remove();
+    const text = ($("main").text() || $("body").text()).replace(/\s+/gu, " ");
+    return new RegExp(evidence, "iu").test(text) ? { url, checkedAt: stamp } : null;
+  });
+  const prior = previousBabysim.get(id);
+  return [id, verified === undefined && prior?.url === url ? prior : verified];
+}));
 
 function fetchOfficial(url, format = "text", init = {}) {
   const cacheable = Object.keys(init).length === 0;
@@ -224,12 +237,16 @@ for (const { item, section } of sections) {
   }
   byFacility.set(facility.id, facility);
 }
-const [medley, registered] = await Promise.all([medleyImport, registeredImport]);
+const [medley, registered, verifiedBabysim] = await Promise.all([medleyImport, registeredImport, babysimImport]);
 const municipalityCodes = new Map(geography.municipalities.map(([code, name]) => [name, code]));
+const babysimById = new Map(verifiedBabysim);
 const facilities = [...byFacility.values(), ...medley.venues, ...registered].sort((a, b) => a.name.localeCompare(b.name, "sv"));
 for (const facility of facilities) {
   if (facility.id === "medley-norskogsbadet") facility.municipality = "Täby";
   facility.municipalityCode ??= municipalityCodes.get(facility.municipality);
+  const offered = babysimById.get(facility.id);
+  if (offered) facility.babysim = offered;
+  else delete facility.babysim;
 }
 if (new Set(facilities.map(facility => facility.id)).size !== facilities.length) throw new Error("Duplicate facility IDs");
 if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");

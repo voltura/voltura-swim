@@ -1,0 +1,30 @@
+{
+  "askims-simhall": {
+    "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20251113134134459",
+    "evidence": "babysim och simträning"
+  },
+  "lundbybadet": {
+    "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20251113142156558",
+    "evidence": "babysim"
+  },
+  "valhallabadet": {
+    "url": "https://boka.aquabarn.se/bokning/kurstyper/7",
+    "evidence": "Valhallabadet.{0,30}Varmbadet"
+  },
+  "rosenlundsbadet": {
+    "url": "https://www.jonkopingss.se/start/?ID=190896",
+    "evidence": "Rosenlundsbadets relaxbassäng"
+  },
+  "sundbybergs-simhall": {
+    "url": "https://www.ss04.se/babysim",
+    "evidence": "grupper.{0,100}Sundbybergs simhall"
+  },
+  "medley-jarfallabadet": {
+    "url": "https://www.jarfallasim.org/sida/?ID=464342",
+    "evidence": "Boka babysim"
+  },
+  "ersbodabadet": {
+    "url": "https://old.umesim.nu/baby-och-minisim/",
+    "evidence": "bedriver babysim och minisim på Ersbodabadet"
+  }
+}

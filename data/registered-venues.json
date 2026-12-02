@@ -3264,5 +3264,345 @@
         ]
       }
     ]
+  },
+  {
+    "municipalityCode": "0680",
+    "operator": "Jönköpings kommun",
+    "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
+    "id": "rosenlundsbadet",
+    "name": "Rosenlundsbadet",
+    "format": "jonkopingHours",
+    "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet",
+    "hoursUrl": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/oppettider-och-kontakt",
+    "factsUrl": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/bassanger-badets-olika-delar",
+    "address": "Elmiavägen 4",
+    "district": "Rosenlund",
+    "location": [
+      57.786302,
+      14.229101
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbad",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "column": "^Öppettider$",
+        "poolKind": "lap",
+        "prefix": "Motionssim",
+        "poolLength": 50,
+        "datedFromReception": 30
+      },
+      {
+        "label": "Äventyrsbad",
+        "kind": "swim",
+        "column": "^Öppettider$",
+        "poolKind": "leisure",
+        "prefix": "Äventyrsbad",
+        "datedHeader": "^Äventyr$"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/bassanger-badets-olika-delar",
+        "images": [
+          {
+            "url": "/images/18.7aa7375818af4ab53b320f70/1696853518469/sportbass%C3%A4ngen_960x480.jpg",
+            "caption": "Motionsbassängen på Rosenlundsbadet"
+          }
+        ]
+      },
+      {
+        "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/bassanger-badets-olika-delar",
+        "images": [
+          {
+            "url": "/images/18.f9295e918679aef05d94c9/1677248022796/%C3%A4ventyrsbadet%20960x480.jpg",
+            "caption": "Äventyrsbadet på Rosenlundsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "0680",
+    "operator": "Jönköpings kommun",
+    "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
+    "id": "norrahammar-sportcenter",
+    "name": "Norrahammar Sportcenter",
+    "format": "jonkopingHours",
+    "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter",
+    "hoursUrl": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt",
+    "factsUrl": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/om-norrahammar-sportcenter",
+    "address": "Vallgatan 18",
+    "district": "Norrahammar",
+    "location": [
+      57.7044303,
+      14.1224881
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym"
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "column": "^Motionss?im$",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Bad och lek",
+        "kind": "swim",
+        "column": "^Bad och lek$",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Träning",
+        "kind": "gym",
+        "column": "^Träning$"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/om-norrahammar-sportcenter",
+        "images": [
+          {
+            "url": "/images/18.4da3cff01874b5a045d3de4e/1681722588291/badet%20Norrahamma%20%20960x480.jpg",
+            "caption": "Motionsbassängen på Norrahammar Sportcenter"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "0680",
+    "operator": "Jönköpings kommun",
+    "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
+    "id": "stadsgardsbadet",
+    "name": "Stadsgårdsbadet",
+    "format": "jonkopingHours",
+    "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt",
+    "hoursUrl": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/oppettider-och-kontakt",
+    "address": "Sparvhöksgatan 7",
+    "district": "Råslätt",
+    "location": [
+      57.739456,
+      14.149761
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "kind": "lap",
+        "lanes": 4
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Motionssim",
+        "kind": "swim",
+        "column": "^Motionss?im$",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "label": "Bad och lek",
+        "kind": "swim",
+        "column": "^Bad och lek$",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Träning",
+        "kind": "gym",
+        "column": "^Träning$"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt",
+        "images": [
+          {
+            "url": "/images/18.4a60c29b186da77e90230f3b/1679578554617/tv%C3%A5%20badande%20low%20960x480.jpg",
+            "caption": "Bad på Stadsgårdsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "0680",
+    "operator": "Jönköpings kommun",
+    "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
+    "id": "attarpsbadet",
+    "name": "Attarpsbadet",
+    "format": "seasonNotice",
+    "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/attarpsbadet-bankeryd",
+    "address": "Gärdesvägen 8",
+    "district": "Bankeryd",
+    "location": [
+      57.8571557,
+      14.1185017
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "closedPattern": "Attarpsbadet är stängt för säsongen",
+    "photoSources": [
+      {
+        "url": "https://jkpg.com/en/experiences/attarpsbadet",
+        "publisher": "Destination Jönköping",
+        "images": [
+          {
+            "url": "/images/200.11c6ee2519ed43aaff15bccb/1783241217399/Attarpsbadet-10%20(1).webp",
+            "caption": "Attarpsbadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "0680",
+    "operator": "Jönköpings kommun",
+    "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
+    "id": "brunstorpsbadet",
+    "name": "Brunstorpsbadet",
+    "format": "seasonNotice",
+    "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/brunstorpsbadet-huskvarna-",
+    "address": "Varpastigen 1",
+    "district": "Huskvarna",
+    "location": [
+      57.8193076,
+      14.2631372
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "closedPattern": "Brunstorpsbadet är stängt för säsongen",
+    "photoSources": [
+      {
+        "url": "https://jkpg.com/upplevelser/brunstorpsbadet",
+        "publisher": "Destination Jönköping",
+        "images": [
+          {
+            "url": "/images/200.11c6ee2519ed43aaff15c0c5/1783243944554/Brunstorpsbadet-6.webp",
+            "caption": "Brunstorpsbadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "0680",
+    "operator": "Jönköpings kommun",
+    "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
+    "id": "kumlabybadet",
+    "name": "Kumlabybadet",
+    "format": "seasonNotice",
+    "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/kumlabybadet-visingso-",
+    "address": "Norrbovägen 75",
+    "district": "Visingsö",
+    "location": [
+      58.053293,
+      14.34398
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "Bassäng",
+        "length": 15,
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskbassäng",
+        "length": 8,
+        "kind": "leisure"
+      }
+    ],
+    "closedPattern": "Kumlabybadet är stängt för säsongen",
+    "photoSources": [
+      {
+        "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/kumlabybadet-visingso-",
+        "images": [
+          {
+            "url": "/images/200.3984124f19d9a4b05ec199dd/1776854911457/%C3%96versikt%20v%C3%A5r%20kopiera.webp",
+            "caption": "Kumlabybadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
   }
 ]

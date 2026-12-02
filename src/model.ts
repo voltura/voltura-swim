@@ -29,7 +29,7 @@ export type Pool = {
   kind?: "lap" | "teaching" | "diving" | "leisure";
 };
 export type Amenity = { available: boolean | null; count?: number };
-export const amenityKeys = ["sauna", "hotTub", "gym", "classes"] as const;
+export const amenityKeys = ["sauna", "hotTub", "gym", "classes", "babysim"] as const;
 export type AmenityKey = (typeof amenityKeys)[number];
 export type Notice = {
   text: string;
@@ -70,7 +70,7 @@ export type Section = {
   notices: Notice[];
   pools: Pool[];
   poolCount?: number;
-  amenities: Record<AmenityKey, Amenity>;
+  amenities: Record<Exclude<AmenityKey, "babysim">, Amenity>;
   schedules: Schedule[];
   booking: { title: string; url: string }[];
   photos?: { url: string; preview?: string; source: string; caption: string; publisher?: string; cover?: boolean }[];
@@ -89,6 +89,7 @@ export type Facility = {
   sections: Section[];
   alternative?: string;
   upcoming?: boolean;
+  babysim?: Source;
   classes?: { source: Source; date: string; sessions: { name: string; start: number; end: number }[] };
 };
 export type Coverage = { municipalityCode: string; status: "in review" | "coverage verified" | "reviewed with no eligible pool"; sources: string[]; reviewedAt?: string };
@@ -101,6 +102,7 @@ export type Catalog = {
 };
 
 export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
+  if (key === "babysim") return { available: facility.babysim ? true : null };
   if (key === "classes" && facility.classes?.sessions.length) return { available: true };
   const reports = facility.sections.map(section => section.amenities[key]);
   const confirmed = reports.filter(item => item.available === true);

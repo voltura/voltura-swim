@@ -267,6 +267,19 @@
     ]
   },
   {
+    "municipalityCode": "0680",
+    "status": "in review",
+    "sources": [
+      "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
+      "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/oppettider-och-kontakt",
+      "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt",
+      "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/oppettider-och-kontakt",
+      "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/attarpsbadet-bankeryd",
+      "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/brunstorpsbadet-huskvarna-",
+      "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/kumlabybadet-visingso-"
+    ]
+  },
+  {
     "municipalityCode": "1261",
     "status": "in review",
     "sources": [

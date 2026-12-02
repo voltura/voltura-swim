@@ -122,6 +122,17 @@ test("future plans combine the exact pool and entry time with facility-wide amen
   assert.equal(findFacilities([venue], filters, "name", undefined, date, false).length, 0);
 });
 
+test("the babysim filter requires a verified offering at the facility", () => {
+  const now = new Date("2026-12-02T09:00Z");
+  const venue = openTestVenue(now);
+  venue.sections[0].pools.push({ name: "Barnbassäng", kind: "leisure" });
+  const filters = initialFilters();
+  filters.amenities.add("babysim");
+  assert.equal(findFacilities([venue], filters, "name", undefined, now, true).length, 0);
+  venue.babysim = stamp(now);
+  assert.equal(findFacilities([venue], filters, "name", undefined, now, true).length, 1);
+});
+
 test("availability puts public admission first and future openings in time order", () => {
   const now = new Date("2026-12-02T12:00Z");
   const opensAt = (name, start) => {
