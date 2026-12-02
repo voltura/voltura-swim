@@ -31,13 +31,20 @@ async function priorPublished() {
 const requests = new Map();
 const hostQueues = new Map();
 const sourceFailures = new Set();
-const previous = process.env.SWIM_PREFER_PUBLISHED === "1"
-  ? await priorPublished() ?? await priorLocal()
-  : await priorLocal() ?? await priorPublished();
+const local = await priorLocal();
+const preferPublished = process.env.SWIM_PREFER_PUBLISHED === "1";
+const previous = preferPublished
+  ? await priorPublished() ?? local
+  : local ?? await priorPublished();
 const previousSections = new Map(previous?.facilities.flatMap(facility =>
   facility.sections.map(section => [section.id, section])) ?? []);
 const medleyImport = importMedley(fetchOfficial, trySource, previous, stamp, today);
-const registeredImport = importRegistered(fetchOfficial, trySource, previous, stamp, today);
+// The published section takes precedence when present. New reviewed entries
+// also have a checked-in snapshot, with its original source timestamps.
+const registeredPrevious = preferPublished && previous !== local
+  ? { facilities: [...local?.facilities ?? [], ...previous?.facilities ?? []] }
+  : previous;
+const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today);
 const previousBabysim = new Map(previous?.facilities.map(facility => [facility.id, facility.babysim]));
 const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, { url, evidence }]) => {
   const verified = await trySource("Babysim at " + id, async () => {
