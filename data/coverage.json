@@ -1628,8 +1628,13 @@
       "https://borgholmsbadhus.se/driftstatus/",
       "https://www.borgholm.se/akerbobadet/",
       "https://www.bodasand.se/gora/bad/badlandet/",
-      "https://kapelludden.se/poolbaren/"
-    ]
+      "https://kapelludden.se/poolbaren/",
+      "https://lundegard.se/aktiviteter/beachpoolen/",
+      "https://sonjascamping.se/pool/",
+      "https://www.oland.se/sites/cb_oland/files/2026-05/Badplatskarta-2026-O%CC%88land%26Co.pdf",
+      "https://firstcamp.se/destinationer/ekerum-oland/aktiviteter"
+    ],
+    "note": "Fem badanläggningar med allmän entré har verifierats. Åkerbobadet och Borgholms Badhus har separata inomhus- och utomhusdelar. First Camp Ekerums pool är för boendegäster."
   },
   {
     "municipalityCode": "0880",

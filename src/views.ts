@@ -248,6 +248,8 @@ const operatorLogos = new Map([
     ["Gottsundabadet", "gottsundabadet.svg", 2345, 535],
     ["Möre Hotell & Konferens", "more-hotell.png", 420, 168],
     ["Borgholms Badhus", "borgholms-badhus.svg", 462.41, 178.94],
+    ["Lundegård Camping & Stugby", "lundegard.png", 351, 152],
+    ["Sonjas Camping & Stugor", "sonjas-camping.png", 356, 333],
     ["Nybro kommun", "nybro-kommun.svg", 283.46, 52.2],
     ["Växjö kommun", "vaxjo-kommun.svg", 468, 226],
     ["Destination Sikfors", "destination-sikfors.png", 121, 48],

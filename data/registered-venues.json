@@ -18275,6 +18275,69 @@
     }]
   },
   {
+    "id": "lundegards-beachpool",
+    "name": "Lundegårds Beachpool",
+    "municipalityCode": "0885",
+    "operator": "Lundegård Camping & Stugby",
+    "format": "factsOnly",
+    "url": "https://lundegard.se/aktiviteter/beachpoolen/",
+    "requiredText": "Dagsentré",
+    "address": "Lundegård 1",
+    "district": "Köpingsvik",
+    "location": [56.905822, 16.732601],
+    "environment": "outdoor",
+    "contact": { "phone": "0485-827 00", "email": "info@lundegard.se" },
+    "pools": [
+      { "name": "Beachpoolen", "kind": "leisure", "length": 30 },
+      { "name": "Barnpoolerna", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Säsongsöppet. Dagsentré säljs för besökare även utan campingboende. Kontrollera årets säsongsdatum med Lundegård."],
+      "links": [{ "title": "Poolens entré och öppettider", "url": "https://lundegard.se/aktiviteter/beachpoolen/" }]
+    },
+    "photoSources": [{
+      "url": "https://lundegard.se/aktiviteter/beachpoolen/",
+      "images": [
+        {
+          "url": "https://images.prismic.io/lundegard/NeCEZzrZhxBj2X8I_web_DSC01802.jpg?auto=format%2Ccompress&w=1440&fit=max",
+          "preview": "https://images.prismic.io/lundegard/NeCEZzrZhxBj2X8I_web_DSC01802.jpg?auto=format%2Ccompress&w=768&fit=max",
+          "caption": "Lundegårds Beachpool"
+        },
+        {
+          "url": "https://images.prismic.io/lundegard/chDb2rRRr2dFV20F_pool-havsutsikt-lundegard.jpg?auto=format%2Ccompress&w=1440&fit=max",
+          "preview": "https://images.prismic.io/lundegard/chDb2rRRr2dFV20F_pool-havsutsikt-lundegard.jpg?auto=format%2Ccompress&w=768&fit=max",
+          "caption": "Poolområdet och havsutsikten på Lundegård"
+        }
+      ]
+    }]
+  },
+  {
+    "id": "sonjas-camping-pool",
+    "name": "Sonjas Campings pool",
+    "municipalityCode": "0885",
+    "operator": "Sonjas Camping & Stugor",
+    "format": "factsOnly",
+    "url": "https://sonjascamping.se/pool/",
+    "requiredText": "övriga måste betala",
+    "address": "John Emils gata 43",
+    "district": "Sandby",
+    "location": [57.178332, 17.037984],
+    "environment": "outdoor",
+    "contact": { "phone": "0485-232 12", "email": "info@sonjascamping.se" },
+    "pools": [
+      { "name": "Utomhuspoolen", "kind": "leisure" },
+      { "name": "Barnpoolen", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Säsongsöppet. Dagsbesökare betalar för bad vid receptionen. Kontakta campingen för poolens aktuella öppettider."],
+      "links": [{ "title": "Poolen och entrépriser", "url": "https://sonjascamping.se/pool/" }]
+    },
+    "photoSources": [{
+      "url": "https://sonjascamping.se/pool/",
+      "images": [{ "url": "https://sonjascamping.se/wp-content/uploads/2022/11/poool.jpg", "caption": "Poolen på Sonjas Camping" }]
+    }]
+  },
+  {
     "id": "nybro-simhall",
     "name": "Nybro simhall",
     "municipalityCode": "0881",
