@@ -1903,9 +1903,12 @@ async function registeredPhotos(venue, previous, fetchOfficial, trySource) {
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
-  const facilities = new Map();
-  for (let index = 0; index < venues.length; index += 4) {
-    const batch = await Promise.all(venues.slice(index, index + 4).map(async venue => {
+  const results = new Array(venues.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(venues.length, 4) }, async () => {
+    while (next < venues.length) {
+      const index = next++;
+      const venue = venues[index];
       const verified = await trySource(venue.name, async () => {
         const hours = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
         const facts = new URL(venue.factsUrl ?? venue.url, venue.url).href;
@@ -1934,14 +1937,16 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         return facility;
       });
-      return verified ?? old.get(venue.id);
-    }));
-    for (const facility of batch.filter(Boolean)) {
-      const spec = venues.find(venue => venue.id === facility.sections[0].id);
-      const id = spec.facilityId ?? spec.id;
-      if (facilities.has(id)) facilities.get(id).sections.push(...facility.sections);
-      else facilities.set(id, { ...facility, id });
+      results[index] = verified ?? old.get(venue.id);
     }
+  }));
+  const facilities = new Map();
+  for (const [index, facility] of results.entries()) {
+    if (!facility) continue;
+    const venue = venues[index];
+    const id = venue.facilityId ?? venue.id;
+    if (facilities.has(id)) facilities.get(id).sections.push(...facility.sections);
+    else facilities.set(id, { ...facility, id });
   }
   return [...facilities.values()];
 }
