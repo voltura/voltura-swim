@@ -5666,6 +5666,119 @@ function parsePoolHoursSentence($, venue, source, today) {
   return { hours: [group] };
 }
 
+function brahogsbadetRanges(value) {
+  return clockRanges(value.trim().replace(/\.$/u, "").replace(/(?<![\d.:])(\d{1,2})(?![\d.:])/gu, "$1.00"));
+}
+
+function brahogsbadetSchoolBreaks(html, group, today, opening) {
+  const $ = load(html);
+  const fall = Number(group.validFrom.slice(0, 4));
+  const spring = Number(group.validTo.slice(0, 4));
+  const yearHeading = heading($, "^Läsåret " + fall + "/" + spring + "$");
+  if (!yearHeading.length) return [];
+  const content = yearHeading.nextUntil("h2");
+  const section = pattern => content.filter("h3").filter((_, node) => pattern.test(normal($(node).text()))).first().next();
+  const winterFrom = dateOf(lines($, section(/^Höstterminen$/iu))[0]?.split(/\s*[–-]\s*/u).at(-1) ?? "", today, fall);
+  const winterEnd = dateOf(lines($, section(/^Vårterminen$/iu))[0] ?? "", today, spring);
+  const breaks = winterFrom && winterEnd ? [[addDays(winterFrom, 1), addDays(winterEnd, -1)]] : [];
+  for (const line of lines($, section(/^Lovdagar$/iu))) {
+    const [first, last] = line.split(/\s*[–-]\s*/u);
+    if (!last) continue;
+    const dates = [fall, spring].map(year => [dateOf(first, today, year), dateOf(last, today, year)]);
+    breaks.push(...dates.filter(([from, to]) => from && to && from >= group.validFrom && to <= group.validTo));
+  }
+  const exceptions = [];
+  for (const [from, to] of breaks) {
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      const day = (new Date(date).getUTCDay() + 6) % 7;
+      if (day < 1 || day > 4) continue;
+      const regular = group.week[day];
+      const open = regular.filter(interval => !interval.restricted);
+      if (!open.length) continue;
+      addOverride(exceptions, group, date, [{ start: opening, end: open.at(-1).end },
+        ...regular.filter(interval => interval.restricted)]);
+    }
+  }
+  return exceptions;
+}
+
+function parseBrahogsbadetIndoor($, venue, source, today, school) {
+  const season = normal(heading($, "^Tider för inomhussäsongen").text())
+    .match(/(\d{1,2}\s+[\p{L}]+\s+20\d{2})\s*[-–]\s*(\d{1,2}\s+[\p{L}]+\s+20\d{2})/u);
+  const from = dateOf(season?.[1] ?? "", today);
+  const to = dateOf(season?.[2] ?? "", today);
+  if (!from || !to || from > to) throw new Error("Missing dated Bråhögsbadet indoor season");
+  const week = emptyWeek();
+  for (const node of $("main h3").toArray()) {
+    const day = weekdays.indexOf(normal($(node).text()).toLowerCase());
+    if (day < 0) continue;
+    const intervals = [];
+    for (const line of lines($, $(node).nextUntil("h2,h3,h4", "p"))) {
+      const match = line.match(/^(Morgonsim|Simhall)(?:\s*\(([^)]*)\))?\s*:\s*(.+)$/iu);
+      if (!match) continue;
+      const ranges = brahogsbadetRanges(match[3]);
+      if (!ranges) throw new Error("Invalid Bråhögsbadet public session: " + line);
+      const adult = /18 år/iu.test(match[2] ?? "");
+      intervals.push(...ranges.map(interval => adult ? { ...interval, restricted: true, note: "18-årsgräns" } : interval));
+    }
+    week[day] = intervals.length ? intervals : null;
+  }
+  if (week.some(day => day === null)) throw new Error("Incomplete Bråhögsbadet public swim week");
+  const group = { ...makeGroup({ label: "Simhall", kind: "swim" }, week, source), validFrom: from, validTo: to };
+  const pageText = normal($("main").text());
+  const schoolRule = pageText.match(/under skollov är badet öppet från (\d{1,2})[.:](\d{2}) till stängning/iu);
+  const exceptions = school && schoolRule ? brahogsbadetSchoolBreaks(school, group, today, minutes(schoolRule[1], schoolRule[2])) : [];
+  const closureHead = heading($, "^Badet har stängt$");
+  let year;
+  for (const line of lines($, closureHead.nextUntil("h1,h2,h3,h4", "p,ul"))) {
+    if (/följande dagar/iu.test(line)) {
+      year = Number(line.match(/\b20\d{2}\b/u)?.[0]);
+      continue;
+    }
+    const date = dateOf(line, today, year);
+    if (date && date >= from && date <= to) addOverride(exceptions, group, date, []);
+  }
+  return { hours: [group], exceptions };
+}
+
+function parseBrahogsbadetOutdoor($, _venue, source, today) {
+  const content = $("main .c-article").first();
+  const schedule = lines($, content.find("p"));
+  const dates = schedule.find(line => /^Utomhusbadet är öppet/iu.test(line))
+    ?.match(/(\d{1,2}\s+[\p{L}]+)\s*[-–]\s*(\d{1,2}\s+[\p{L}]+)\s+(20\d{2})/u);
+  if (!dates) throw new Error("Missing dated Bråhögsbadet outdoor season");
+  const year = Number(dates[3]);
+  const from = dateOf(dates[1], today, year);
+  const to = dateOf(dates[2], today, year);
+  if (!from || !to || from > to) throw new Error("Invalid Bråhögsbadet outdoor season");
+  const gates = schedule.filter(line => /^Kassans öppettider:/iu.test(line))
+    .map(line => brahogsbadetRanges(line.split(": ")[1] ?? ""));
+  const closingTimes = schedule.filter(line => /^Bada till:/iu.test(line)).map(line => {
+    const match = line.match(/(\d{1,2})(?:[.:](\d{2}))?/u);
+    return match && minutes(match[1], match[2]);
+  });
+  if (gates.length !== 2 || closingTimes.length !== 2 || gates.some(day => day?.length !== 1) ||
+      closingTimes.some((end, index) => !end || end < gates[index][0].end)) throw new Error("Incomplete Bråhögsbadet outdoor swim week");
+  const pool = gates.map(([interval], index) => [{ start: interval.start, end: closingTimes[index] }]);
+  const week = (slots) => weekdays.map((_, day) => slots[day < 5 ? 0 : 1]);
+  const groups = [
+    { ...makeGroup({ label: "Friluftsbad", kind: "swim" }, week(pool), source), validFrom: from, validTo: to },
+    { ...makeGroup({ label: "Kassan", kind: "entry" }, week(gates), source), validFrom: from, validTo: to },
+  ];
+  const closure = today < from ? { to: addDays(from, -1), text: "Stängt för säsongen", url: source.url }
+    : today > to ? { from: addDays(to, 1), text: "Stängt för säsongen", url: source.url } : undefined;
+  const exceptions = [];
+  const closed = content.find("p").filter((_, node) => /^Stängt följande dagar/iu.test(normal($(node).text()))).first()
+    .nextUntil("h2,h3,h4", "p,ul");
+  for (const line of lines($, closed)) {
+    const date = dateOf(line, today, year);
+    if (date && date >= from && date <= to) {
+      for (const group of groups) addOverride(exceptions, group, date, []);
+    }
+  }
+  return { hours: groups, exceptions, closure };
+}
+
 function parseDatedImageSchedule($, venue, source) {
   const { url, from, to, daily } = venue.reviewedSchedule;
   const confirmed = $("a[href]").toArray().some(node => $(node).attr("href") === url);
@@ -6052,6 +6165,8 @@ const parsers = {
   datedOrnskoldsvik: parseOrnskoldsvik,
   datedParadiset: parseParadiset,
   datedMellanselsbadet: parseMellanselsbadet,
+  brahogsbadetIndoor: parseBrahogsbadetIndoor,
+  datedBrahogsbadetOutdoor: parseBrahogsbadetOutdoor,
   harnosand: parseHarnosand,
   halledal: parseHalledal,
   malmoHours: parseMalmoHours,
@@ -6192,7 +6307,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     !datedOnly && hours.some(group => group.week.some(value => value === null)))) {
     throw new Error("Incomplete opening hours");
   }
-  const irregular = specialHours && venue.format !== "datedArenaSkovde"
+  const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor"].includes(venue.format)
     ? registeredExceptions(venue, specialHours, today, hours) : { exceptions: [], notices: [] };
   const previousStatus = previousSection?.sources.status;
   const factsData = parsedFactsPage ? parsedFacts(parsedFactsPage, venue, factsUrl) : {
