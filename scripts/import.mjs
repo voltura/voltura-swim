@@ -35,7 +35,9 @@ async function priorPublished() {
   } catch (error) { console.warn("Previous published catalogue unavailable:", error.message); }
 }
 const requests = new Map();
-const hostQueues = new Map();
+const hostDownloads = new Map();
+const pendingDownloads = [];
+let activeDownloads = 0;
 const sourceFailures = new Map();
 const local = await priorLocal();
 const preferPublished = process.env.SWIM_PREFER_PUBLISHED === "1";
@@ -69,28 +71,37 @@ const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source
   return [id, verified === undefined && prior?.url === source?.url ? prior : verified];
 }));
 
-function fetchOfficial(url, format = "text", init = {}) {
-  const cacheable = Object.keys(init).length === 0;
-  const key = format + " " + url;
-  if (cacheable && requests.has(key)) return requests.get(key);
-  const host = new URL(url).hostname;
-  const queue = hostQueues.get(host) ?? { active: 0, pending: [] };
-  hostQueues.set(host, queue);
-  const promise = new Promise((resolve, reject) => {
-    const run = () => {
-      queue.active++;
-      downloadOfficial(url, format, init).then(resolve, reject).finally(() => {
-        queue.active--;
-        queue.pending.shift()?.();
-      });
-    };
-    if (queue.active < 5) run();
-    else queue.pending.push(run);
-  });
-  if (cacheable) {
-    requests.set(key, promise);
-    promise.catch(() => requests.delete(key));
+function startPendingDownloads() {
+  while (activeDownloads < 32) {
+    const index = pendingDownloads.findIndex(({ host }) => (hostDownloads.get(host) ?? 0) < 5);
+    if (index < 0) return;
+    const [{ host, run }] = pendingDownloads.splice(index, 1);
+    activeDownloads++;
+    hostDownloads.set(host, (hostDownloads.get(host) ?? 0) + 1);
+    void run().finally(() => {
+      activeDownloads--;
+      hostDownloads.set(host, hostDownloads.get(host) - 1);
+      startPendingDownloads();
+    });
   }
+}
+
+function fetchOfficial(url, format = "text", init = {}) {
+  const source = new URL(url);
+  source.hash = "";
+  const cacheable = Object.keys(init).length === 0;
+  const key = format + " " + source.href;
+  if (cacheable && requests.has(key)) return requests.get(key);
+  const host = source.hostname.replace(/^www\./u, "");
+  const promise = new Promise((resolve, reject) => {
+    pendingDownloads.push({
+      host,
+      run: () => downloadOfficial(source.href, format, init).then(resolve, reject),
+    });
+  });
+  // Each download handles its own transient retries. Share its final result for this run.
+  if (cacheable) requests.set(key, promise);
+  startPendingDownloads();
   return promise;
 }
 
