@@ -14383,7 +14383,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim"].includes(venue.format)
     ? registeredExceptions(venue, specialHours, today, hours) : { exceptions: [], notices: [] };
-  const previousStatus = previousSection?.sources.status;
+  const priorStatus = previousSection?.sources.status;
+  const previousStatus = priorStatus?.url === venue.exceptionsUrl ? priorStatus : undefined;
   const factsData = parsedFactsPage ? parsedFacts(parsedFactsPage, venue, factsUrl) : {
     address: previousSection?.address ?? venue.address, location: previousSection?.location ?? venue.location,
     contact: previousSection?.contact, photos: previousSection?.photos,
@@ -14402,8 +14403,14 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
   if (venue.exceptionsUrl && venue.format !== "datedArenaSkovde" && !specialHours && previousStatus) {
-    section.exceptions = previousSection.exceptions;
-    section.notices = previousSection.notices;
+    // Older catalogues store both sources together, so prefer a newly verified override for the same scope.
+    const overrideKey = ({ from, to, kind, label }) => JSON.stringify([from, to, kind, label]);
+    const freshOverrides = new Set(section.exceptions.map(overrideKey));
+    section.exceptions = [...previousSection.exceptions.filter(override => !freshOverrides.has(overrideKey(override))), ...section.exceptions];
+    const noticeKey = ({ from, to, url, text }) => JSON.stringify([from, to, url, text]);
+    const freshNotices = new Set(section.notices.map(noticeKey));
+    section.notices.push(...previousSection.notices.filter(notice =>
+      notice.url !== previousSection.sources.hours.url && !freshNotices.has(noticeKey(notice))));
   }
   return {
     id: venue.id, name: venue.name, operator: venue.operator, municipality: municipalityNames.get(venue.municipalityCode),

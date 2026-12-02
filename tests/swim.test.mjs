@@ -653,6 +653,34 @@ test("registered and published visit links have nonempty titles", async () => {
   }
 });
 
+test("a missing Färila holiday source preserves the fresh closure from the main page", () => {
+  const venue = { id: "farila-sim-och-sporthall", name: "Färila sim- och sporthall", operator: "Ljusdals kommun", municipalityCode: "2161",
+    url: "https://example.com/farila", exceptionsUrl: "https://example.com/farila/jullov", format: "farilaSwim",
+    groups: [{ label: "Entré", kind: "entry" }, { label: "Motionssim", kind: "swim", poolKind: "lap" }] };
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const page = days => '<main><div class="sv-text-portlet"><h2>Öppettider bad och motionssim</h2></div>' +
+    '<div class="sv-text-portlet">' + days.map(day => "<p>" + day + " 09:00–17:00</p>").join("") + "</div></main>";
+  const date = "2026-12-03";
+  const otherDate = "2026-12-18";
+  const checkedAt = "2026-12-02T20:50:00Z";
+  const now = new Date("2026-12-02T21:40:00Z");
+  const prior = parseRegistered(venue, page(rows), undefined, "2026-12-02", checkedAt).sections[0];
+  prior.sources.status = { url: venue.exceptionsUrl, checkedAt };
+  prior.exceptions = [
+    { from: date, to: date, kind: "swim", label: "Motionssim", cap: 960 },
+    { from: otherDate, to: otherDate, kind: "swim", label: "Motionssim", intervals: [{ start: 660, end: 720 }] },
+  ];
+  prior.notices = [{ url: venue.exceptionsUrl, text: "Jullovstider" }, { url: venue.url, text: "Tidigare driftmeddelande" }];
+  const html = page(rows.map(day => day === "Torsdag" ? day + " 3/12 stängt" : day));
+  const parsed = parseRegistered(venue, html, undefined, "2026-12-02", now.toISOString(), undefined, prior);
+  const section = parsed.sections[0];
+  assert.equal(section.sources.status.checkedAt, checkedAt);
+  assert.deepEqual(section.exceptions.filter(override => override.from === date).map(override => override.intervals), [[], []]);
+  assert.deepEqual(section.exceptions.find(override => override.from === otherDate), prior.exceptions[1]);
+  assert.deepEqual(section.notices, [prior.notices[0]]);
+  assert.equal(availability(parsed, now, true, [section], { date, minute: 600 }).kind, "opens");
+});
+
 test("all 16 locales cover every UI key and preserve replacement fields", () => {
   assert.equal(Object.keys(languages).length, 16);
   assert.equal(resolveLanguage("auto", ["pt-PT"]), "pt-PT");
