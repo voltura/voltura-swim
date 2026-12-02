@@ -6811,6 +6811,60 @@
     ]
   },
   {
+    "id": "bassangen-pa-hedens-by",
+    "name": "Bassängen på Hedens by",
+    "municipalityCode": "1407",
+    "operator": "Öckerö kommun",
+    "format": "datedHedensBy",
+    "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/idrottsanlaggningar/bassangen-pa-hedens-by",
+    "directory": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/idrottsanlaggningar",
+    "address": "Strandvägen 35",
+    "district": "Hönö",
+    "location": [
+      57.69439522874616,
+      11.653551558364907
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "length": 12,
+        "temperature": [
+          32,
+          34
+        ],
+        "kind": "teaching"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen är bokningsbar för privatpersoner, företag och föreningar. Lediga tider och avgifter finns hos kommunen.",
+        "Kontakta kommunen om en terminsplats i en egentränargrupp."
+      ],
+      "links": [
+        {
+          "title": "Boka bassängen",
+          "url": "https://minasidor.ockero.se/hedensbybassang"
+        },
+        {
+          "title": "Terminstider, avgifter och badregler",
+          "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/idrottsanlaggningar/bassangen-pa-hedens-by"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ockero.se/nyheter/omsorg-och-stod/2026-08-19-bassangen-pa-hedens-by-ar-oppen-for-terminen",
+        "images": [
+          {
+            "url": "https://www.ockero.se/images/18.29e81e121a014bcdde32ce/1787055255364/hedens%20by%20bass%C3%A4ngen.jpg",
+            "preview": "https://www.ockero.se/images/18.29e81e121a014bcdde32ce/1787055255364/x480p/hedens%20by%20bass%C3%A4ngen.jpg",
+            "caption": "Inomhuspoolen på Hedens by"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "vanningen",
     "name": "Vanningen",
     "municipalityCode": "1233",

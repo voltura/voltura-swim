@@ -485,6 +485,43 @@ function stenungsundArenaNotices(html, url, today) {
   return { exceptions, notices };
 }
 
+function parseHedensBy($, _venue, source, today) {
+  const title = heading($, "^Terminstider:?$");
+  const rows = lines($, title.nextAll("p,ul"));
+  const group = makeGroup({ label: "Bokningsbart bad", kind: "swim", poolKind: "teaching", poolLength: 12 }, emptyWeek(), source);
+  const seasons = [];
+  const exceptions = [];
+  let season;
+  for (const row of rows) {
+    const term = row.match(/^(?:vår|höst)termin\s+(20\d{2})$/iu);
+    if (term) {
+      season = { year: Number(term[1]) };
+      seasons.push(season);
+      continue;
+    }
+    if (!season) continue;
+    const date = dateOf(row.replace(/\bvecka\s+\d+\b/iu, ""), today, season.year);
+    if (/^(?:vår|höst)terminen startar/iu.test(row)) season.from = date;
+    else if (/^Vi stänger för (?:jul|sommar)/iu.test(row)) {
+      season.until = date;
+      season.reason = /sommar/iu.test(row) ? "Stängt för sommaruppehåll" : "Stängt för jul- och nyårsuppehåll";
+    } else if (date && /^\d{1,2}\s+\p{L}+/u.test(row)) {
+      const range = row.match(/^\d{1,2}\s+\p{L}+\s*[-–]\s*(\d{1,2}\s+\p{L}+)/u);
+      const to = range ? dateOf(range[1], today, season.year) : date;
+      exceptions.push({ from: date, to, intervals: [] });
+    }
+  }
+  if (!seasons.length || seasons.some(({ from, until }) => !from || !until || from >= until)) {
+    throw new Error("Missing Hedens by term dates");
+  }
+  const breaks = seasons.sort((a, b) => a.from.localeCompare(b.from)).map((term, index) => {
+    const next = seasons[index + 1];
+    return { from: term.until, ...(next && { to: addDays(next.from, -1) }), text: term.reason, url: source.url };
+  });
+  const closure = breaks.find(period => period.from <= today && (!period.to || today <= period.to));
+  return { hours: [group], exceptions, closure, notices: breaks.filter(period => period.from > today) };
+}
+
 function parseGavleOpeningLists($, venue, source, today) {
   const exceptions = [];
   const eveningAccess = lines($, $("main p, main li")).find(line => /åldersgräns.*år/iu.test(line) && /kvällssim/iu.test(line));
@@ -8534,6 +8571,7 @@ const parsers = {
   hebyArena: parseHebyArena,
   gavleOpeningLists: parseGavleOpeningLists,
   stenungsundArena: parseStenungsundArena,
+  datedHedensBy: parseHedensBy,
   sundsvallAccordions: parseSundsvallAccordions,
   borasWeek: parseBorasWeek,
   valberg: parseValberg,
