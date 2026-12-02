@@ -934,6 +934,17 @@
     ]
   },
   {
+    "municipalityCode": "1495",
+    "status": "in review",
+    "sources": [
+      "https://www.skara.se/upplevaochgora/idrottmotionochfriluftsliv/simbassangervilanbadetochardalabadet.3276.html",
+      "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
+      "https://www.skara.se/vilansfritidsomrade/badhus/ordinarieoppettider.1366.html",
+      "https://www.sommarland.se/oppettider",
+      "https://www.sommarland.se/attraktioner/vagpoolen"
+    ]
+  },
+  {
     "municipalityCode": "1496",
     "status": "in review",
     "sources": [

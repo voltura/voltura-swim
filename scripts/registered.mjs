@@ -6447,6 +6447,47 @@ function parseSitevisionCalendar($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseVilanOutdoor($, venue, source, today) {
+  const headingPortlet = heading($, "^Utomhusbadet$").closest(".sv-text-portlet");
+  const outdoor = headingPortlet.nextUntil(".sv-text-portlet:has(h2)");
+  const calendars = outdoor.filter(".sv-limepark-openhours2-view-week");
+  const id = calendars.first().attr("id")?.replace(/^svid/u, "");
+  const inlineCalendar = outdoor.find("script").toArray().map(node => $(node).text())
+    .find(text => text.startsWith("AppRegistry.registerInitialState('" + id + "',"));
+  if (inlineCalendar) {
+    const data = JSON.parse(inlineCalendar.slice(inlineCalendar.indexOf("{"), inlineCalendar.lastIndexOf("}") + 1));
+    const calendar = Object.values(data.daysMap ?? {}).flatMap(day => day.items).find(item => item.name)?.name;
+    if (calendar) return parseLimeparkCalendar([$.html()], { ...venue, groups: [
+      { label: "Utomhusbadet", kind: "swim", calendarId: id, calendar },
+    ] }, source, today);
+  }
+  if (!/tiderna för utebadet visas endast under säsong/iu.test(normal(outdoor.text()))) {
+    throw new Error("Missing Vilanbadet outdoor season status");
+  }
+  const monthDay = today.slice(5);
+  const closed = monthDay < "06-01" || monthDay > "08-31";
+  return { hours: [makeGroup({ label: "Utomhusbadet", kind: "swim" }, emptyWeek(), source)],
+    ...(closed ? { closure: { from: today, to: addDays(today, 1), text: "Stängt för säsongen", url: source.url } } : {}) };
+}
+
+function parseArdalabadet($, _venue, source, today) {
+  const text = normal(heading($, "^Öppettider$").nextAll("p").slice(0, 3).text());
+  const season = text.match(/Ardalabadet öppnar (?:\p{L}+ )?(\d{1,2} \p{L}+).*?stänger (?:\p{L}+ )?(\d{1,2} \p{L}+)/iu);
+  const regular = text.match(/måndag[-–]fredag\s*(.*?)\s+och\s+lördag[-–]söndag\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+  const year = Number(normal($("main").text()).match(/uppdaterad\s+(20\d{2})-\d{2}-\d{2}/iu)?.[1]);
+  if (!season || !regular || !year) throw new Error("Missing Ardalabadet season dates or hours");
+  const from = dateOf(season[1], today, year);
+  const to = dateOf(season[2], today, year);
+  const week = Array.from({ length: 7 }, (_, index) => clockRanges(regular[index < 5 ? 1 : 2]));
+  const result = publishedSummer([{ from, to, week }], year, today, source);
+  if (/midsommarafton och midsommardagen är badet stängt/iu.test(text) && result.exceptions) {
+    const { midsommarafton, midsommardagen } = holidayDates(year);
+    const closed = new Set([midsommarafton, midsommardagen]);
+    for (const override of result.exceptions) if (closed.has(override.from)) override.intervals = [];
+  }
+  return result;
+}
+
 function parseLimeparkCalendar(pages, venue, source, today) {
   const specs = venue.groups ?? [{ label: venue.name, kind: "swim", calendarId: venue.calendarId, calendar: venue.name }];
   const hours = specs.map(spec => makeGroup(spec, emptyWeek(), source));
@@ -10614,6 +10655,8 @@ const parsers = {
   oskarshamnSwim: parseOskarshamnSwim,
   salaSwim: parseSalaSwim,
   monsterasHours: parseMonsterasHours,
+  datedArdalabadet: parseArdalabadet,
+  datedVilanOutdoor: parseVilanOutdoor,
   datedAmalSimhall: parseAmalSimhall,
   datedUlricehamnSimhall: parseUlricehamnSimhall,
   datedTarnabadet: parseTarnabadet,

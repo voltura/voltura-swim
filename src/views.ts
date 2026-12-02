@@ -106,6 +106,8 @@ const operatorLogos = new Map([
     ["Alingsås kommun", "alingsas-kommun.webp", 298, 79],
     ["Lunds kommun", "lunds-kommun.svg", 488, 247],
     ["Åmåls kommun", "amals-kommun.svg", 331.1, 147.8],
+    ["Skara kommun", "skara-kommun.svg", 161, 104],
+    ["Skara Sommarland", "skara-sommarland.svg", 175, 45],
     ["Örebro kommun", "orebro-kommun.png", 96, 154],
     ["Kumla kommun", "kumla-kommun.png", 454, 108],
     ["Båstads kommun", "bastads-kommun.svg", 424.6, 126.5],

@@ -4851,6 +4851,227 @@
     ]
   },
   {
+    "municipalityCode": "1495",
+    "operator": "Skara kommun",
+    "directory": "https://www.skara.se/upplevaochgora/idrottmotionochfriluftsliv/simbassangervilanbadetochardalabadet.3276.html",
+    "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
+    "hoursUrl": "https://www.skara.se/vilansfritidsomrade/badhus/ordinarieoppettider.1366.html",
+    "factsUrl": "https://www.skara.se/vilansfritidsomrade/badhus/ordinarieoppettider.1366.html",
+    "address": "Fritidsgatan 23",
+    "district": "Skara",
+    "location": [
+      58.388236,
+      13.458611
+    ],
+    "contact": {
+      "phone": "0511-320 10",
+      "email": "badhuset@skara.se"
+    },
+    "id": "vilanbadet",
+    "name": "Vilanbadet",
+    "format": "datedLimeparkCalendar",
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Inomhusbadet",
+        "calendar": "Vilanbadet",
+        "calendarId": "12.385dfd918f0eafee14cb50"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "lanes": 6,
+        "kind": "lap"
+      },
+      {
+        "name": "Varmbassäng",
+        "temperature": [
+          34,
+          34
+        ],
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Tisdag kl. 18–20 är åldersgränsen 16 år, utom vid lov eller när utebadet är öppet."
+      ],
+      "links": [
+        {
+          "title": "Allmänhetens tider i varmbassängen",
+          "url": "https://www.skara.se/vilansfritidsomrade/badhus/allmanhetenstidivarmbassangen.1403.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/skara/produkter/vilanbadet/",
+        "publisher": "Västsverige",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/hsz71dlw3owmag4go5dc/Badhuset_-15-.jpg",
+            "preview": "https://images.vastsverige.com/publishedmedia/hsz71dlw3owmag4go5dc/Badhuset_-15-.jpg?w=600&f=webp",
+            "caption": "Vilanbadets simbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "municipalityCode": "1495",
+    "operator": "Skara kommun",
+    "directory": "https://www.skara.se/upplevaochgora/idrottmotionochfriluftsliv/simbassangervilanbadetochardalabadet.3276.html",
+    "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
+    "hoursUrl": "https://www.skara.se/vilansfritidsomrade/badhus/ordinarieoppettider.1366.html",
+    "factsUrl": "https://www.skara.se/vilansfritidsomrade/badhus/ordinarieoppettider.1366.html",
+    "address": "Fritidsgatan 23",
+    "district": "Skara",
+    "location": [
+      58.388236,
+      13.458611
+    ],
+    "contact": {
+      "phone": "0511-320 10",
+      "email": "badhuset@skara.se"
+    },
+    "id": "vilanbadet-utomhusbad",
+    "facilityId": "vilanbadet",
+    "name": "Vilanbadets utomhusbad",
+    "environment": "outdoor",
+    "format": "datedVilanOutdoor",
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 50,
+        "lanes": 8,
+        "kind": "lap"
+      },
+      {
+        "name": "Mellanbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Sommaröppet. Se anläggningens aktuella tider före besöket."
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "municipalityCode": "1495",
+    "operator": "Skara kommun",
+    "directory": "https://www.skara.se/upplevaochgora/idrottmotionochfriluftsliv/simbassangervilanbadetochardalabadet.3276.html",
+    "id": "ardalabadet",
+    "name": "Ardalabadet",
+    "environment": "outdoor",
+    "format": "datedArdalabadet",
+    "url": "https://www.skara.se/upplevaochgora/idrottmotionochfriluftsliv/simbassangervilanbadetochardalabadet.3276.html#h-Ardalabadet",
+    "address": "Idrottsvägen 1",
+    "district": "Ardala",
+    "location": [
+      58.35927997,
+      13.3345208
+    ],
+    "contact": {
+      "phone": "0511-320 00",
+      "email": "skara.kommun@skara.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Obemannat sommarbad. Barn under 12 år måste bada med en simkunnig vuxen."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.skara.se/upplevaochgora/idrottmotionochfriluftsliv/simbassangervilanbadetochardalabadet.3276.html",
+        "images": [
+          {
+            "url": "/images/18.5b86a7be19754b6e60c19762/1752227625537/Ardalabadet%20webb.jpg",
+            "preview": "/images/18.5b86a7be19754b6e60c19762/1752227625537/x480p/Ardalabadet%20webb.jpg",
+            "caption": "Ardalabadets utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skara-sommarland-vattenpark",
+    "name": "Skara Sommarland vattenpark",
+    "municipalityCode": "1495",
+    "operator": "Skara Sommarland",
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://www.sommarland.se/attraktioner/vagpoolen",
+    "directory": "https://www.sommarland.se",
+    "hoursUrl": "https://www.sommarland.se/oppettider",
+    "address": "Skara Sommarland, Axvall",
+    "district": "Axvall",
+    "location": [
+      58.4081,
+      13.5507
+    ],
+    "pools": [
+      {
+        "name": "Vågpoolen",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Vattenparken ingår i parkentrén och har säsongsöppet."
+      ],
+      "links": [
+        {
+          "title": "Parkens aktuella öppettider",
+          "url": "https://www.sommarland.se/oppettider"
+        },
+        {
+          "title": "Biljetter och besöksvillkor",
+          "url": "https://www.sommarland.se/kopvillkor"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.sommarland.se/attraktioner/vagpoolen",
+        "images": [
+          {
+            "url": "https://images.ctfassets.net/49ktgogijq8a/3AkXQgn2bolXJrCyP3ipvm/d47883b6803d53ae7da88a369042723d/hero-attraktion-vagpoolen-2048x960.jpg",
+            "preview": "https://images.ctfassets.net/49ktgogijq8a/3AkXQgn2bolXJrCyP3ipvm/d47883b6803d53ae7da88a369042723d/hero-attraktion-vagpoolen-2048x960.jpg?w=600&fm=webp",
+            "caption": "Vågpoolen på Skara Sommarland"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "lundbybadet",
     "name": "Lundbybadet",
     "municipalityCode": "1480",
