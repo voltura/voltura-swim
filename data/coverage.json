@@ -770,6 +770,18 @@
     ]
   },
   {
+    "municipalityCode": "1982",
+    "status": "in review",
+    "sources": [
+      "https://fagersta.se/uppleva--gora/aktiviteter/bad",
+      "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen",
+      "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/oppettider-och-kontakt-fagerstahallen",
+      "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall",
+      "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/priser-fagerstahallen",
+      "https://fagersta.se/nyheter/nyhetsarkiv/2026-05-20-oppningen-av-fagerstahallens-utomhusbad-forsenas-med-nagra-dagar"
+    ]
+  },
+  {
     "municipalityCode": "1485",
     "status": "in review",
     "sources": [

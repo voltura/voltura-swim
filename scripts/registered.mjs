@@ -12142,6 +12142,35 @@ function parseVingakerSwim($, venue, source, today) {
   return { hours: [makeGroup(venue.groups[0], week, source)] };
 }
 
+
+function parseFagerstaHours($, _venue, source) {
+  const table = $("main table").filter((_, node) => $(node).find("tr").first().children().toArray()
+    .some(cell => /^Simhallen$/iu.test(normal($(cell).text())))).first();
+  const swimColumn = table.find("tr").first().children().toArray()
+    .findIndex(cell => /^Simhallen$/iu.test(normal($(cell).text())));
+  if (swimColumn < 1) throw new Error("Missing Fagerstahallen swim column");
+  const regular = emptyWeek(), lap = emptyWeek();
+  for (const row of table.find("tr").toArray().slice(1)) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+    if (day < 0) continue;
+    const schedules = lines($, cells.eq(swimColumn));
+    if (schedules.length === 0) throw new Error("Missing Fagerstahallen swim hours for " + weekdays[day]);
+    regular[day] = schedules.filter(value => !/\*\s*$/u.test(value))
+      .flatMap(value => clockRanges(value) ?? []);
+    lap[day] = schedules.filter(value => /\*\s*$/u.test(value))
+      .flatMap(value => (clockRanges(value) ?? []).map(interval => ({ ...interval, note: "Endast motionssim" })));
+    if (!regular[day].length && !lap[day].length && !schedules.some(value => /\bstängt\b/iu.test(value))) {
+      throw new Error("Unrecognized Fagerstahallen swim hours for " + weekdays[day]);
+    }
+  }
+  if (regular.some(day => day === null) || !regular.some(day => day.length)) throw new Error("Incomplete Fagerstahallen swimming week");
+  return { hours: [
+    makeGroup({ label: "Allmänt bad", kind: "swim" }, regular, source),
+    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
+  ] };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -12673,6 +12702,7 @@ const parsers = {
   karlsrobadet: parseKarlsrobadet,
   datedEslovOutdoor: parseEslovOutdoor,
   klippanHours: parseKlippanHours,
+  fagerstaWeek: parseFagerstaHours,
   datedLjungbyhedSummer: parseLjungbyhedSummer,
   hoorSwim: parseHoorSwim,
   arbogaWeek: parseArbogaHours,

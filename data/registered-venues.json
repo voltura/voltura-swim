@@ -9486,6 +9486,164 @@
     ]
   },
   {
+    "id": "fagerstahallen",
+    "name": "Fagerstahallen",
+    "municipalityCode": "1982",
+    "operator": "Fagersta kommun",
+    "directory": "https://fagersta.se/uppleva--gora/aktiviteter/bad",
+    "address": "Risbrovägen 2",
+    "district": "Fagersta",
+    "location": [
+      60.0005545,
+      15.807957
+    ],
+    "contact": {
+      "phone": "0223-442 30",
+      "email": "fagerstahallen@fagersta.se"
+    },
+    "format": "fagerstaWeek",
+    "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen",
+    "hoursUrl": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/oppettider-och-kontakt-fagerstahallen",
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Knattelandet",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall",
+        "images": [
+          {
+            "url": "/images/18.5d3963d5176d7b368b578cf8/1610694492036/FAG_KOMMUNALA_VERKSAMHETER_FAGERSTAHALLEN_07.jpg",
+            "preview": "/images/18.5d3963d5176d7b368b578cf8/1610694492036/x480p/FAG_KOMMUNALA_VERKSAMHETER_FAGERSTAHALLEN_07.jpg",
+            "caption": "25-metersbassängen i Fagerstahallen"
+          },
+          {
+            "url": "/images/18.5d3963d5176d7b368b578cf7/1610694465445/FAG_KOMMUNALA_VERKSAMHETER_FAGERSTAHALLEN_10.JPG",
+            "preview": "/images/18.5d3963d5176d7b368b578cf7/1610694465445/x480p/FAG_KOMMUNALA_VERKSAMHETER_FAGERSTAHALLEN_10.JPG",
+            "caption": "Knattelandet i Fagerstahallen"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Badentré",
+          "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/priser-fagerstahallen"
+        },
+        {
+          "title": "Bassänger",
+          "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall"
+        }
+      ]
+    }
+  },
+  {
+    "id": "fagerstahallen-utebad",
+    "facilityId": "fagerstahallen",
+    "name": "Fagerstahallens utomhusbad",
+    "municipalityCode": "1982",
+    "operator": "Fagersta kommun",
+    "directory": "https://fagersta.se/uppleva--gora/aktiviteter/bad",
+    "address": "Risbrovägen 2",
+    "district": "Fagersta",
+    "location": [
+      60.0005545,
+      15.807957
+    ],
+    "contact": {
+      "phone": "0223-442 30",
+      "email": "fagerstahallen@fagersta.se"
+    },
+    "format": "seasonNotice",
+    "environment": "outdoor",
+    "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall#h-Utomhusbadet",
+    "requiredText": "Utomhusbadet är endast öppet på sommaren",
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "kind": "lap",
+        "length": 50,
+        "lanes": 8,
+        "temperature": [
+          27,
+          27
+        ]
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 12.5,
+        "temperature": [
+          27,
+          27
+        ]
+      },
+      {
+        "name": "Hoppbassängen",
+        "kind": "leisure",
+        "temperature": [
+          27,
+          27
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall",
+        "images": [
+          {
+            "url": "/images/200.3ace1881919740777c5096/1725525228437/DSC_0613.JPG",
+            "preview": "/images/200.3ace1881919740777c5096/1725525228437/x480p/DSC_0613.JPG",
+            "caption": "Utomhusbadet i Fagerstahallen"
+          },
+          {
+            "url": "/images/18.5d3963d5176d7b368b578cf9/1610694507174/FAG_KOMMUNALA_VERKSAMHETER_FAGERSTAHALLEN_11.JPG",
+            "preview": "/images/18.5d3963d5176d7b368b578cf9/1610694507174/x480p/FAG_KOMMUNALA_VERKSAMHETER_FAGERSTAHALLEN_11.JPG",
+            "caption": "Hoppbassängen på utomhusbadet"
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utomhusbadet är öppet under sommarsäsongen."
+      ],
+      "links": [
+        {
+          "title": "Öppettider",
+          "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/oppettider-och-kontakt-fagerstahallen"
+        },
+        {
+          "title": "Badentré",
+          "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/priser-fagerstahallen"
+        }
+      ]
+    }
+  },
+  {
     "id": "tranemo-simhall",
     "name": "Tranemo simhall",
     "municipalityCode": "1452",
