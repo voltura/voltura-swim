@@ -887,18 +887,17 @@ function parseHultsfredHours($, venue, source, today) {
   const from = dateOf(period[1], updated, years);
   const startsPreviousYear = from > addDays(updated, 60);
   const start = startsPreviousYear ? dateOf(period[1], updated, years - 1) : from;
+  if (!start) throw new Error("Invalid Hagadal schedule start date");
   const sameYearEnd = dateOf(period[2], updated, Number(start.slice(0, 4)));
   const end = sameYearEnd < start ? dateOf(period[2], updated, Number(start.slice(0, 4)) + 1) : sameYearEnd;
-  const swim = makeGroup(swimming, emptyWeek(), source);
-  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
-  const exceptions = [];
-  for (let date = start > addDays(today, -7) ? start : addDays(today, -7); date <= end && date <= addDays(today, 90); date = addDays(date, 1)) {
-    const day = (new Date(date).getUTCDay() + 6) % 7;
-    addOverride(exceptions, swim, date, week[day]);
-    addOverride(exceptions, entry, date, week[day].map(window => ({ ...window, end: window.end - lead }))
-      .filter(window => window.start < window.end));
-  }
-  return { hours: [swim, entry], exceptions };
+  if (!end || end < start) throw new Error("Invalid Hagadal schedule end date");
+  const admission = week.map(day => day.map(window => ({ ...window, end: window.end - lead }))
+    .filter(window => window.start < window.end));
+  const validity = { validFrom: start, validTo: end };
+  return { hours: [
+    { ...makeGroup(swimming, week, source), ...validity },
+    { ...makeGroup({ label: "Insläpp", kind: "entry" }, admission, source), ...validity },
+  ] };
 }
 
 function parseSalaSwim($, _venue, source, today) {
