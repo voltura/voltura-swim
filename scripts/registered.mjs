@@ -1214,6 +1214,134 @@ function parseSjuntorp($, _venue, source) {
   return { hours: [swim, entry] };
 }
 
+function hudikAdmission(windows, lead) {
+  const merged = [];
+  for (const window of [...windows].sort((a, b) => a.start - b.start)) {
+    const prior = merged.at(-1);
+    if (prior && prior.end >= window.start && Boolean(prior.restricted) === Boolean(window.restricted)) {
+      prior.end = Math.max(prior.end, window.end);
+    } else {
+      merged.push({ ...window });
+    }
+  }
+  return merged.map(window => ({ ...window, end: window.end - lead })).filter(window => window.start < window.end);
+}
+
+function parseHudikSwim($, venue, source, today) {
+  const table = $("main table").filter((_, node) => /ordinarie öppettider/iu.test($(node).find("caption").text())).first();
+  const lead = Number(normal($("main").text()).match(/insläpp stänger (\d+) minuter före sista badtid/iu)?.[1]);
+  if (!table.length || !lead) throw new Error("Missing Hudiksvall timetable or last admission");
+  const groups = [
+    { label: "Bad", kind: "swim", poolKind: "leisure" },
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: venue.pools[0].length },
+    { label: "Insläpp", kind: "entry" },
+  ];
+  const weeks = groups.map(() => Array.from({ length: 7 }, () => []));
+  const seen = new Set();
+  let day = -1;
+  for (const [label, raw, type] of tableRows($, table).slice(1)) {
+    const nextDay = weekdays.indexOf(label?.match(weekdayStart)?.[0].toLowerCase());
+    if (nextDay >= 0) { day = nextDay; seen.add(day); }
+    if (!raw || day < 0 || !type || /^familjerelax/iu.test(type)) continue;
+    const intervals = clockRanges(fullClock(raw));
+    if (!intervals) throw new Error("Unrecognized Hudiksvall bath hours: " + raw);
+    const group = /motionssim|morgonsim/iu.test(type) ? 1 : 0;
+    weeks[group][day].push(...intervals.map(interval => ({ ...interval,
+      ...(/endast.*kvinnor/iu.test(type) && { restricted: true, note: type }) })));
+  }
+  if (seen.size !== 7) throw new Error("Incomplete Hudiksvall public swim week");
+  weeks[2] = weeks[0].map((intervals, day) => hudikAdmission([...intervals, ...weeks[1][day]], lead));
+  const hours = groups.map((group, index) => makeGroup(group, weeks[index], source));
+
+  const holidayNames = {
+    "trettondag jul": "trettondagen", "dag före trettondag jul": "trettondagsafton",
+    "valborgsmässoafton, sista april": "valborgsmässoafton", "kristi himmelfärdsdag": "kristi himmelsfärd",
+    "sveriges nationaldag": "nationaldagen", "5 juni": "dagen före nationaldagen",
+  };
+  const closures = heading($, "^Avvikande öppettider helgdagar$").parent().find("li").toArray()
+    .map(node => normal($(node).text()).toLowerCase());
+  const holidays = [];
+  const exceptions = [];
+  for (const row of closures) {
+    const match = row.match(/^(.+):\s*(stängt|stänger kl\.?\s*(\d{1,2})[.:](\d{2}))/u);
+    if (!match) continue;
+    const name = holidayNames[match[1]] ?? match[1];
+    const previousDay = name.match(/^dag före (.+)$/u)?.[1];
+    const calendarName = holidayNames[previousDay] ?? previousDay ?? name;
+    const year = Number(today.slice(0, 4));
+    if (match[2] === "stängt") { holidays.push({ name, kind: "closed" }); continue; }
+    for (const target of [year, year + 1]) {
+      const known = calendarName === "dagen före nationaldagen" ? target + "-06-05" : holidayDates(target)[calendarName];
+      if (!known) continue;
+      const date = previousDay ? addDays(known, -1) : known;
+      const cap = minutes(match[3], match[4]);
+      for (const group of hours) exceptions.push({ from: date, to: date, label: group.label,
+        kind: group.kind, cap: cap - (group.kind === "entry" ? lead : 0) });
+    }
+  }
+
+  const relax = heading($, "^Ändrade öppettider under relaxkvällarna$").parent().text();
+  const adjustment = relax.match(/Datum:\s*([^\.]+20\d{2})/iu)?.[1];
+  const shortSession = relax.match(/öppet för allmänheten klockan (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+  const revised = relax.match(/öppnar klockan (\d{1,2})[.:](\d{2}).*?stänger klockan (\d{1,2})[.:](\d{2})/iu);
+  if (adjustment && (shortSession || revised)) {
+    for (const match of adjustment.matchAll(/(\d{1,2} \p{L}+)(?=[^0-9]|$)/gu)) {
+      const year = Number(adjustment.slice(match.index).match(/20\d{2}/u)?.[0]);
+      const date = dateOf(match[1], today, year);
+      if (!date) continue;
+      const weekday = (new Date(date).getUTCDay() + 6) % 7;
+      const clip = intervals => {
+        const opening = minutes(revised[1], revised[2]);
+        const closing = minutes(revised[3], revised[4]);
+        return intervals.map(interval => interval.end <= 12 * 60 ? interval
+          : { ...interval, start: Math.max(interval.start, opening), end: Math.min(interval.end, closing) })
+          .filter(interval => interval.start < interval.end);
+      };
+      const publicBath = shortSession ? clockRanges(shortSession[1]) : clip(weeks[0][weekday]);
+      const lapBath = shortSession ? [] : clip(weeks[1][weekday]);
+      addOverride(exceptions, hours[0], date, publicBath);
+      addOverride(exceptions, hours[1], date, lapBath);
+      addOverride(exceptions, hours[2], date, hudikAdmission([...publicBath, ...lapBath], lead));
+    }
+  }
+  const notices = $("main h2,main h3").toArray().map(node => normal($(node).text()))
+    .filter(text => /lilla bassängen.+stängd tills vidare|damernas bastu trasig/iu.test(text))
+    .map(text => ({ text, url: source.url, ongoing: true }));
+  return { hours, exceptions, holidays, notices };
+}
+
+function hudikChristmas(venue, html, today, hours) {
+  const $ = load(html);
+  const title = $("main h2").filter((_, node) => normal($(node).text()) === venue.name).first();
+  const year = Number(venue.exceptionsUrl.match(/\/(20\d{2})-\d{2}-\d{2}-/u)?.[1]);
+  const lead = Number(venue.entryLead ?? 30);
+  const exceptions = [];
+  for (const node of title.parent().find("h3").toArray()) {
+    const day = normal($(node).text()).match(/(\d{1,2} (?:december|januari))/iu)?.[1];
+    if (!day || !year) continue;
+    const date = dateOf(day, today, year + (/januari/iu.test(day) ? 1 : 0));
+    if (!date || date < today) continue;
+    const block = $(node).nextUntil("h3");
+    const rows = block.find("li").toArray().map(item => normal($(item).text()));
+    const publicSwim = [];
+    const laps = [];
+    for (const row of rows) {
+      const interval = clockRanges(row)?.[0];
+      if (!interval) continue;
+      if (/morgon-?sim|motionssim/iu.test(row)) laps.push(interval);
+      else if (/kvinnobad/iu.test(row)) publicSwim.push({ ...interval, restricted: true, note: "Kvinnobad" });
+      else if (/\bbad\b|disco|bassäng/iu.test(row) && !/bläckfisken|extrainsatt/iu.test(row) ||
+        /^klockan\s+\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/iu.test(row)) publicSwim.push(interval);
+    }
+    const explicit = publicSwim.length || laps.length || /stängt|extrainsatt vattengymnastik/iu.test(normal(block.text()));
+    if (!explicit) continue;
+    addOverride(exceptions, hours[0], date, publicSwim);
+    addOverride(exceptions, hours[1], date, laps);
+    addOverride(exceptions, hours[2], date, hudikAdmission([...publicSwim, ...laps], lead));
+  }
+  return { exceptions, notices: [] };
+}
+
 function parseKarlskronaSwim($, venue, source, today) {
   const offset = Number(normal($("main").text()).match(/stänger (\d+) minuter innan stängning/iu)?.[1]);
   if (!offset) throw new Error("Missing Karlskrona admission cutoff");
@@ -9700,6 +9828,7 @@ const parsers = {
   salaSwim: parseSalaSwim,
   monsterasHours: parseMonsterasHours,
   datedTarnabadet: parseTarnabadet,
+  hudikSwim: parseHudikSwim,
   datedKarlskronaSwim: parseKarlskronaSwim,
   vaggaIndoor: parseVaggaIndoor,
   summerHalf: parseSummerHalf,
@@ -10002,6 +10131,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "hudikSwim") return hudikChristmas(venue, html, today, hours);
   if (venue.format === "noraHours") return noraSchoolHolidays(html, today, hours);
   if (venue.format === "abybadetMolndal") return abybadetNotices(venue, html, today, hours);
   if (venue.format === "arjeplogWeek") return arjeplogClosureNews(venue, html, today, hours);

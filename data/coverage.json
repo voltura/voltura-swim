@@ -1647,5 +1647,18 @@
       "https://karlskrona.actorsmartbook.se/Default.aspx",
       "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-karlskrona-kommun/saltosand.html"
     ]
+  },
+  {
+    "municipalityCode": "2184",
+    "status": "in review",
+    "sources": [
+      "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/",
+      "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus.html",
+      "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html",
+      "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
+      "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+      "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Utebadet-i-Delsbo.html",
+      "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Nyhetsarkiv---Bada/Nyheter---Bada/2026-11-30-Jul-och-nyar-pa-badhusen---aktiviteter-och-oppettider.html"
+    ]
   }
 ]
