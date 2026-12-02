@@ -1,45 +1,53 @@
 # Voltura Swim
 
-Voltura Swim makes it easier to find a pool in Greater Stockholm and decide when to go. It brings together Stockholm City and Medley opening hours, pool lengths, amenities, schedules and disruption notices in a searchable list and map.
+Find a pool in Greater Stockholm and see when you can get in. Voltura Swim is a free, installable web app for Stockholm City and Medley pools.
 
-**App** [swim.voltura.se](https://swim.voltura.se/) · **Made by** [Voltura](https://voltura.se/) · **Support** [Ko-fi](https://ko-fi.com/voltura)
+**[Open Voltura Swim](https://swim.voltura.se/)**
 
 ## Find your swim
 
-- Check today’s public entry hours or choose **Open now**. Filter by indoor or outdoor pools, 25 m and 50 m pools, water temperature, sauna, hot tubs, gym and classes.
-- Use **Compact list** to scan availability, distance and pool lengths with less scrolling. The app remembers your choice. Both list styles flag disruptions that apply today.
-- Use **Plan a swim** to find public entry at a future date and time in Stockholm. Collapse the panel to keep the active filter in a chip. Combine it with a pool length or facility amenity and look for published lane counts where a schedule supports them.
-- **Open first** puts pools admitting swimmers now first, followed by the next confirmed openings. With location permission, the cards show straight-line distances in every sort mode. **Nearest** sorts by distance and asks for permission if needed. Metric distance uses metres, kilometres or Swedish mil. Imperial distance uses yards or miles. Pool lengths use metres or feet. The Directions menu supports driving, walking, cycling and public transport in Apple Maps or Google Maps.
-- Open a facility for weekly and holiday hours, pool details, disruption notices, class booking, official timetables and published photos. The official website, phone, email and Facebook links are available where the operator publishes them. At Eriksdalsbadet, the app also reads its published 25 m and 50 m lane timetables.
-- Open **Classes** to see today’s published group sessions without signing in. The booking button opens the operator’s timetable, where you can check places and sign in to book. [Stockholm City group training](https://etjanster.stockholm.se/Aktivitetsbokningen/exercise) · [Medley’s Lidingö timetable](https://www.medley.se/lidingo-simhall/boka-pass/)
-- Install from Safari’s **Add to Home Screen** or Chrome’s **Install app** menu. The installed app can show the last catalogue offline. Settings offer 16 interface languages, independent System, Light and Dark modes, and 13 themes including all ten from Voltura Places. The browser icon and install assets follow the selected appearance.
-- When a new app version is ready, choose **Update now** or **Later**. You can also check for updates in Settings. Catalogue refreshes arrive independently.
+- **Swim today.** Browse the list or map, check public entry hours, or turn on **Open now**. Use **Compact list** to scan more pools at once.
+- **Plan ahead.** Choose a date and arrival time in **Plan a swim**. Filter by operator, indoor or outdoor pools, length, water temperature, or amenities such as a sauna.
+- **Find the nearest pool.** Choose **Nearest** and allow location access to sort by straight-line distance. Cards keep showing distances when you change the sort order. Open directions in Apple Maps or Google Maps.
+- **Check before you leave.** Facility pages show hours, disruptions, photos, and official links. See today’s published group classes without signing in, book on the operator’s site, and check published lane schedules at Eriksdalsbadet.
+
+Install Voltura Swim to browse the last saved catalogue offline. Settings include 16 languages, 13 themes, light and dark modes, and metric or imperial units.
 
 ## Run locally
 
-Use Node.js 24 or later.
+With Node.js 24 or later, start with the checked-in catalogue snapshot.
 
 ```sh
 npm ci
-npx playwright install chromium
-npm run import
 npm run dev
 ```
 
-`npm test` checks parsing, directory filtering, opening logic and translations. `npm run build` creates the PWA and individual shareable pages in `dist/`. The checked-in catalogue is a bootstrap snapshot so the build works before the first successful import.
+To fetch current hours, photos and class timetables, install Chromium and run the importer.
+
+```sh
+npx playwright install chromium
+npm run import
+```
+
+Run `npm test` for the test suite or `npm run build` to generate the site and shareable facility pages in `dist/`.
 
 ## Data and deployment
 
-The importer reads the [city’s simhall directory](https://motionera.stockholm/trana-gymma-simma/simhallarna/), [outdoor pool directory](https://motionera.stockholm/hitta-utomhusbassang/) and Medley’s [Greater Stockholm directory](https://www.medley.se/vara-anlaggningar/), with facility pages, operating notices, holiday exceptions and published schedules. The versioned catalogue records source links and successful check times. During a source outage, previous verified facts remain available and opening status becomes unconfirmed after three hours. Lane schedules reflect published plans. Bookings can change at short notice.
+The catalogue imports official hours, notices and schedules. Each facility page links to its sources and shows the latest successful checks. Opening status becomes unconfirmed three hours after the last successful check of a required source. **Open now** excludes unconfirmed results. [Stockholm City swimming halls](https://motionera.stockholm/trana-gymma-simma/simhallarna/) · [Stockholm City outdoor pools](https://motionera.stockholm/hitta-utomhusbassang/) · [Medley facilities](https://www.medley.se/vara-anlaggningar/)
 
-GitHub Actions runs the importer twice an hour and deploys a static site to GitHub Pages. **Refresh and deploy** also supports manual dispatch. The scheduled build reads the last published catalogue before the bootstrap snapshot and keeps the previous Pages deployment if import or build fails. GitHub may delay scheduled jobs. If GitHub disables the schedule after inactivity, re-enable the workflow and run it manually once. [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+The **Refresh and deploy** workflow is scheduled twice an hour and runs on pushes to `main`. It builds the static site for GitHub Pages and leaves the previous deployment live if a build fails. You can also run it manually. [Workflow configuration](.github/workflows/pages.yml)
 
-The same refresh builds language-specific operator-text files. Swedish shows the published copy. Other languages use reviewed access wording and machine translations for descriptions and labels. For operational wording without a reviewed translation, the app shows the source text. Opening status, public entry, dates and lane counts come directly from the structured source catalogue. The **Official sources** section offers a Swedish text toggle and links to the operator.
+<details>
+<summary>Source translations and offline data</summary>
 
-To generate source translations locally after importing, install the packages in `scripts/translation-requirements.txt` with Python 3.13 and run `python scripts/translate-source.py`. The process checks model hashes, reuses translations for unchanged source excerpts, and writes versioned JSON to `public/data/source-text/`. It uses [SMaLL-100](https://huggingface.co/alirezamsh/small100) and [Helsinki-NLP English–Icelandic OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-is) on the CPU. The model weights stay in the build cache. GitHub Pages serves the resulting JSON, and the app caches viewed language files for offline use.
+Opening hours, dates and lane counts come from the structured catalogue. Descriptions and labels can use machine translation. Access rules use reviewed translations where available and stay in Swedish when review is pending. **Official sources** lets you view the original wording.
 
-Facility cards use photos from the operator’s own venue pages. A pool symbol replaces the photo when the source has none or the image fails to load. Galleries link back to the original publishers. The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) governs map tiles. The service worker caches first-party app assets and catalogue data.
+To generate source translations locally, use Python 3.13, install the dependencies, and run `python scripts/translate-source.py` after importing. It writes versioned files to `public/data/source-text/`. The installed app can cache viewed languages, app files and the last catalogue for offline browsing. [Dependencies](scripts/translation-requirements.txt) · [SMaLL-100](https://huggingface.co/alirezamsh/small100) · [OPUS-MT English–Icelandic](https://huggingface.co/Helsinki-NLP/opus-mt-en-is)
+
+</details>
 
 ## License
 
-The app code is [MIT licensed](LICENSE). Official source content, facility photos and map data retain their respective attribution and terms. Language flags include artwork from [flag-icons](https://github.com/lipis/flag-icons), distributed under its [MIT license](public/flags/LICENSE.txt).
+The app code uses the [MIT license](LICENSE). Official source content, operator photos, map data and flag artwork retain their own attribution and terms. [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) · [flag-icons license](public/flags/LICENSE.txt)
+
+Made by [Voltura](https://voltura.se/). You can support the project on [Ko-fi](https://ko-fi.com/voltura).
