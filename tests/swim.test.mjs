@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
-import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices } from "../scripts/stockholm.mjs";
+import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus } from "../scripts/stockholm.mjs";
 import { medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
@@ -209,6 +209,31 @@ test("list notice dates preserve separate events and the published maintenance d
   assert.deepEqual(notices.map(({ from, to }) => [from, to]), [["2026-12-09", "2026-12-09"], ["2026-12-13", "2026-12-13"]]);
   const entries = indoorNotices(new Map([["eriksdalsbadet", ["2026-11-13 Hiss upp till switch-sal avstängd ca 2 veckor."]]]), { name: "Eriksdalsbadet" }, 2026);
   assert.deepEqual(entries.map(({ from, to }) => [from, to]), [["2026-11-13", "2026-11-26"]]);
+});
+
+test("Stockholm availability honors an indefinite whole-venue closure and the next verified reopening", () => {
+  const now = new Date("2026-07-07T10:00:00Z");
+  const closure = "2026-07-07 Simhallen är stängd tills vidare för reparation.";
+  const closed = openTestVenue(now);
+  const [section] = closed.sections;
+  const status = text => indoorNotices(new Map([["aby", [text]]]), closed, 2026);
+  applyIndoorStatus(section, status(closure), now.toISOString());
+  assert.equal(section.closure?.from, "2026-07-07");
+  assert.equal(availability(closed, now, true).kind, "closed");
+  assert.equal(hoursFor(section, section.hours[0], "2026-07-06").length, 1);
+  const fallback = openTestVenue(new Date("2026-07-07T11:00:00Z"));
+  const [fallbackSection] = fallback.sections;
+  applyIndoorStatus(fallbackSection, undefined, "2026-07-07T11:00:00Z", { ...section, closure: undefined });
+  assert.equal(fallbackSection.sources.status.checkedAt, now.toISOString());
+  assert.equal(availability(fallback, new Date("2026-07-07T11:00:00Z"), true).kind, "closed");
+  assert.equal(availability(fallback, new Date("2026-07-07T14:00:00Z"), true).kind, "unconfirmed");
+  const reopened = openTestVenue(now);
+  applyIndoorStatus(reopened.sections[0], [], now.toISOString(), section);
+  assert.equal(availability(reopened, now, true).kind, "open");
+  const partial = openTestVenue(now);
+  applyIndoorStatus(partial.sections[0], status("2026-07-07 En bassäng i simhallen är stängd tills vidare."), now.toISOString());
+  assert.equal(partial.sections[0].closure, undefined);
+  assert.equal(availability(partial, now, true).kind, "open");
 });
 
 test("official contact details strip email obfuscation and exclude booking links", () => {

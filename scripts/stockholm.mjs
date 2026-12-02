@@ -506,6 +506,31 @@ export function parseIndoorStatus(html) {
   return records;
 }
 
+export function applyIndoorStatus(section, entries, checkedAt, prior) {
+  section.statusRequired = true;
+  let notices;
+  if (entries) {
+    section.sources.status = fieldSource(indoorStatus, checkedAt);
+    notices = entries;
+    section.exceptions.push(...entries.filter(entry => entry.from && entry.to &&
+      /\b(?:simhallen|anläggningen|badet) (?:är )?stäng[td]\b/iu.test(entry.text))
+      .map(({ from, to }) => ({ from, to, intervals: [] })));
+  } else if (prior?.sources.status?.url === indoorStatus) {
+    section.sources.status = prior.sources.status;
+    notices = prior.notices.filter(notice => notice.url === indoorStatus);
+    section.exceptions.push(...prior.exceptions.filter(exception =>
+      prior.notices.some(notice => notice.url === indoorStatus && notice.from === exception.from && notice.to === exception.to)));
+    if (prior.closure?.url === indoorStatus) section.closure ??= prior.closure;
+  }
+  if (!notices) return;
+  section.notices.push(...notices);
+  section.closure ??= notices.find(entry => {
+    const message = entry.text.replace(/^(?:20\d{2}-\d{2}-\d{2}|(?:\p{L}+ )?\d{1,2} \p{L}+(?: 20\d{2})?)\s*[-–—:]?\s*/iu, "");
+    return entry.ongoing &&
+      /^(?:hela )?(?:simhallen|anläggningen|badet) (?:är |har )?stäng[td]\b[^.!?]*\btills\s*vidare\b/iu.test(message);
+  });
+}
+
 export function indoorNotices(status, item, year) {
   const entries = status?.get(folded(item.name));
   if (!entries) return undefined;

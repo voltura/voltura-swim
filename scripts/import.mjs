@@ -4,7 +4,7 @@ import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
-  indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices } from "./stockholm.mjs";
+  indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
@@ -185,20 +185,8 @@ for (let index = 0; index < inputs.length; index += 5) {
       }
     }
     if (item.directory === indoorDirectory) {
-      updated.statusRequired = true;
       const entries = indoorNotices(statusIndoor, item, Number(today.slice(0, 4)));
-      if (entries) {
-        updated.sources.status = { url: indoorStatus, checkedAt: stamp };
-        updated.notices.push(...entries);
-        updated.exceptions.push(...entries.filter(entry => entry.from && entry.to &&
-          /\b(?:simhallen|anläggningen|badet) (?:är )?stäng[td]\b/iu.test(entry.text))
-          .map(({ from, to }) => ({ from, to, intervals: [] })));
-      } else if (prior?.sources.status?.url === indoorStatus) {
-        updated.sources.status = prior.sources.status;
-        updated.notices.push(...prior.notices.filter(notice => notice.url === indoorStatus));
-        updated.exceptions.push(...prior.exceptions.filter(exception =>
-          prior.notices.some(notice => notice.url === indoorStatus && notice.from === exception.from && notice.to === exception.to)));
-      }
+      applyIndoorStatus(updated, entries, stamp, prior);
     } else {
       if (outdoorLanding) updated.sources.directory = { url: outdoorDirectory, checkedAt: stamp };
       else if (prior?.sources.directory) updated.sources.directory = prior.sources.directory;
