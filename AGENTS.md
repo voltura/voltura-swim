@@ -18,6 +18,7 @@ Keep requested animations and visual effects enabled when the operating system o
 ## Worktrees and subagents
 
 - Create temporary worktrees as subfolders of `C:\Users\joaki\source\repos\voltura-swim-worktrees`. Remove them with `git worktree remove` once the work is integrated and the checkout is clean. Preserve worktrees with local changes or unfinished work.
+- Keep agent worktree outputs and any deliberately retained artifacts under that same repos directory. Do not store them in AppData folders.
 - Record where each worktree was integrated. Use `git cherry-pick -x` for direct integrations and record the original commit IDs in the commit message when combining changes. Check current code before reapplying earlier work.
 - Name subagents after their assignment. Reuse a subagent only for follow-up work on the same assignment.
 
