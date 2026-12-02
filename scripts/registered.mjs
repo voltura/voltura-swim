@@ -8327,6 +8327,59 @@ function parseGustavsvikSummer($, _venue, source, today) {
   return { hours: [group], closure };
 }
 
+function parseNybroHours($, _venue, source, today) {
+  const answer = label => $("main .faq-button").filter((_, node) => normal($(node).text()) === label).first().next(".faq_answer");
+  const parseRows = rows => {
+    const week = emptyWeek();
+    let day = -1;
+    for (const row of lines($, rows)) {
+      const weekday = row.match(weekdayStart)?.[0];
+      if (weekday) {
+        day = weekdays.indexOf(weekday.toLowerCase());
+        week[day] = clockRanges(row);
+        continue;
+      }
+      if (day < 0 || !/^(?:Badpass\s+\d+\s*:\s*)?\d{1,2}[.:]\d{2}/iu.test(row)) continue;
+      const windows = clockRanges(row);
+      if (windows) week[day] = [...(week[day] ?? []), ...windows];
+    }
+    return week;
+  };
+  const mainPool = answer("Stora bassängen").children("h3");
+  const mainGroups = ["Motionssim", "Frisim"].map(label => {
+    const rows = mainPool.filter((_, node) => normal($(node).text()) === label).nextUntil("h3,blockquote", "p");
+    return makeGroup({ label, kind: "swim", poolKind: "lap", poolLength: 25 }, parseRows(rows), source);
+  });
+  const hours = [
+    makeGroup({ label: "Reception", kind: "entry" }, parseRows(answer("Receptionstider").children("p")), source),
+    ...mainGroups,
+    makeGroup({ label: "Familjebad", kind: "swim" }, parseRows(answer("Familjebad").children("p")), source),
+  ];
+  const exceptions = [];
+  const cutoff = lines($, $("#mainContent li")).map(row => row.match(/stänger (\d+) minuter innan badet/iu)?.[1]).find(Boolean);
+  let year;
+  for (const row of lines($, answer("Avvikande tider").children("h2,p"))) {
+    if (/^20\d{2}$/u.test(row)) {
+      year = Number(row);
+      continue;
+    }
+    const label = row.split(":")[0].toLowerCase();
+    const date = dateOf(row, today, year) ?? (year ? holidayDates(year)[label] : undefined);
+    if (!date) continue;
+    const intervals = clockRanges(row);
+    if (!intervals) throw new Error("Missing Nybro holiday hours for " + row);
+    for (const group of hours) {
+      if (group.kind === "swim" || !intervals.length) addOverride(exceptions, group, date, intervals);
+      else if (cutoff) {
+        const entry = intervals.map(({ start, end }) => ({ start, end: end - Number(cutoff) }))
+          .filter(({ start, end }) => start < end);
+        addOverride(exceptions, group, date, entry);
+      }
+    }
+  }
+  return { hours, exceptions };
+}
+
 function parseRonnebyTable($, venue, source) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
@@ -8527,6 +8580,7 @@ const parsers = {
   karlsrobadet: parseKarlsrobadet,
   datedEslovOutdoor: parseEslovOutdoor,
   hoorSwim: parseHoorSwim,
+  nybroHours: parseNybroHours,
   ronnebyTable: parseRonnebyTable,
   gustavsvikCalendar: parseGustavsvikCalendar,
   datedGustavsvikSummer: parseGustavsvikSummer,

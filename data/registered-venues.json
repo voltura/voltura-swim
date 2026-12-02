@@ -13598,6 +13598,69 @@
     }]
   },
   {
+    "id": "nybro-simhall",
+    "name": "Nybro simhall",
+    "municipalityCode": "0881",
+    "operator": "Nybro kommun",
+    "format": "nybroHours",
+    "url": "https://nybrosimhall.se/",
+    "hoursUrl": "https://nybrosimhall.se/oppettider/",
+    "factsUrl": "https://nybrosimhall.se/infor-besoket/",
+    "directory": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/",
+    "address": "Storgatan 42",
+    "district": "Nybro",
+    "location": [56.742344, 15.91593],
+    "contact": { "phone": "0481-450 77", "email": "simhall@nybro.se" },
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "temperature": [28, 28] },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Stjärnlagunen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "visit": {
+      "notes": ["Badpass kan bokas under helger, lov och röda dagar."],
+      "links": [
+        { "title": "Boka badpass", "url": "https://nybrosimhall.se/infor-besoket/boka-badpass/" },
+        { "title": "Entrépriser", "url": "https://nybrosimhall.se/priser/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/nybro-simhall/",
+      "images": [{
+        "url": "https://nybro.se/wp-content/uploads/2025/03/simhall2.png",
+        "preview": "https://nybro.se/wp-content/uploads/2025/03/simhall2-615x461.png",
+        "caption": "Nybro simhall"
+      }]
+    }]
+  },
+  {
+    "id": "strandvagens-varmvattenbassang",
+    "name": "Strandvägens varmvattenbassäng",
+    "municipalityCode": "0881",
+    "operator": "Nybro kommun",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/",
+    "directory": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/",
+    "requiredText": "Du behöver inte vara medlem i någon förening och bassängen kan hyras vid enstaka tillfällen.",
+    "address": "Strandvägen 25",
+    "district": "Nybro",
+    "location": [56.738829, 15.921301],
+    "contact": { "phone": "0481-453 21", "email": "fritid@nybro.se" },
+    "pools": [{ "name": "Varmvattenbassängen", "kind": "teaching", "length": 10, "temperature": [34, 34] }],
+    "visit": {
+      "notes": [
+        "Privatpersoner kan boka hela bassängen för en grupp på upp till 12 personer.",
+        "Kontakta Sport och fritid för lediga tider och pris. Ingen uthyrning på helger eller röda dagar."
+      ],
+      "links": [{
+        "title": "Bokning och kontakt",
+        "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/"
+      }]
+    },
+    "photoSources": []
+  },
+  {
     "id": "stadsparksbadet",
     "name": "Stadsparksbadet",
     "municipalityCode": "1490",

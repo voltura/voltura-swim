@@ -1397,5 +1397,15 @@
       "https://www.visitaskersund.se/gora/for-familjen/bada/utomhuspool--badhus/utomhuspool",
       "https://hargeresort.se/poolomrade/"
     ]
+  },
+  {
+    "municipalityCode": "0881",
+    "status": "in review",
+    "sources": [
+      "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/",
+      "https://nybrosimhall.se/oppettider/",
+      "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/"
+    ],
+    "note": "Den kommunala simhallen har ordinarie badtider. Strandvägens bassäng kan bokas av privatpersoner, men kommunen publicerar inga badtider."
   }
 ]
