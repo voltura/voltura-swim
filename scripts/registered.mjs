@@ -3814,6 +3814,146 @@ function parseWeekdayAdmission($, _venue, source) {
   ] };
 }
 
+function parseNoraHours($, _venue, source, today) {
+  const page = $("article");
+  const title = page.find("p").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first();
+  const week = weekdays.map(() => []);
+  const rows = lines($, title.next("p"));
+  if (rows.length < 6) throw new Error("Missing Nora public swimming timetable");
+  for (const row of rows) {
+    const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    if (day < 0) continue;
+    const matches = [...row.matchAll(/(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\s*,?\s*([^,]*)/gu)];
+    if (!matches.length) throw new Error("Missing Nora opening windows for " + row);
+    week[day] = matches.map(([, startHour, startMinute, endHour, endMinute, activity]) => {
+      const start = minutes(startHour, startMinute), end = minutes(endHour, endMinute);
+      if (!(start < end && end <= 1440)) throw new Error("Invalid Nora swimming interval");
+      const note = /^motionssim/iu.test(activity) ? "Motionssim från 16 år" : /^pensionärsbad/iu.test(activity) ? "Pensionärsbad" : "";
+      return { start, end, ...(note && { note, restricted: true }) };
+    });
+  }
+  const group = makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source);
+  const text = lines($, page.find("h1,p")).join(" ");
+  const summer = text.match(/Sommarstängt vecka (\d{1,2})\s*[-–]\s*(\d{1,2})/iu);
+  const saturdayClosed = /stängd lördagar i juni, juli och augusti/iu.test(text);
+  const cap = text.match(/Dag före helgdag stänger simhallen (\d{1,2})[.:](\d{2})/iu);
+  const holidays = /helgdagar stängt/iu.test(text) ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
+  const exceptions = [];
+  const year = Number(today.slice(0, 4));
+  for (const value of [year, year + 1]) {
+    if (summer) {
+      const from = isoWeekStart(value, Number(summer[1]));
+      const to = addDays(isoWeekStart(value, Number(summer[2])), 6);
+      if (today <= to) exceptions.push({ from, to, intervals: [] });
+    }
+    if (saturdayClosed) for (let date = value + "-06-01"; date <= value + "-08-31"; date = addDays(date, 1)) {
+      if (date >= today && new Date(date).getUTCDay() === 6) addOverride(exceptions, group, date, []);
+    }
+    if (cap) {
+      const calendar = holidayDates(value);
+      for (const name of publicHolidays) {
+        const date = addDays(calendar[name], -1);
+        if (date >= today) exceptions.push({ from: date, to: date, cap: minutes(cap[1], cap[2]) });
+      }
+    }
+  }
+  const holidayStart = text.match(/Öppet från (\d{1,2})[.:](\d{2}) tisdag-fredag höstlov/iu);
+  if (holidayStart) group.notes.push("Öppet från " + holidayStart[1] + "." + holidayStart[2] + " tisdag–fredag under skollov.");
+  return { hours: [group], holidays, exceptions };
+}
+
+function noraSchoolHolidays(html, today, hours) {
+  const $ = load(html);
+  const school = lines($, $("article").find("h3,p"));
+  const start = hours[0].notes.join(" ").match(/Öppet från (\d{1,2})[.:](\d{2})/iu);
+  if (!start) return { exceptions: [], notices: [] };
+  if (!school.some(row => /^(?:Höst|Sport|Påsk|Jul)lov/iu.test(row))) throw new Error("Missing Nora school holiday timetable");
+  const exceptions = [];
+  let year = Number(today.slice(0, 4));
+  const open = minutes(start[1], start[2]);
+  for (const row of school) {
+    const periodYear = row.match(/^(?:Höst|Vår)terminen (20\d{2})$/iu);
+    if (periodYear) year = Number(periodYear[1]);
+    const week = row.match(/^(?:Höst|Sport|Påsk)lov:? vecka (\d{1,2})/iu);
+    const christmas = row.match(/^Jullov:.*?(\d{1,2} december).*?(\d{1,2} januari)(?: (20\d{2}))?/iu);
+    const from = week ? isoWeekStart(year, Number(week[1])) : christmas && dateOf(christmas[1], today, year);
+    const to = week ? addDays(from, 4) : christmas && dateOf(christmas[2], today, Number(christmas[3]) || year + 1);
+    if (!from || !to) continue;
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      const day = new Date(date).getUTCDay();
+      const holiday = holidayDates(Number(date.slice(0, 4)));
+      if (date < today || day < 2 || day > 5 || publicHolidays.some(name => holiday[name] === date)) continue;
+      const intervals = hours[0].week[day - 1].map(interval => ({ ...interval }));
+      const session = intervals.find(interval => !interval.restricted && interval.start >= open);
+      if (session) {
+        session.start = open;
+        addOverride(exceptions, hours[0], date, intervals);
+      }
+    }
+  }
+  return { exceptions, notices: [] };
+}
+
+function parseEnergikallan($, _venue, source, today) {
+  const tables = $("main table");
+  const rows = tableRows($, tables.first());
+  const specs = [
+    { column: /^Bad och relax$/iu, label: "Bassänger", kind: "swim" },
+    { column: /^Gym$/iu, label: "Gym", kind: "gym" },
+  ];
+  const hours = specs.map(spec => {
+    const row = rows.find(([title]) => spec.column.test(title));
+    if (!row || row.length !== 3) throw new Error("Missing Energikällan timetable for " + spec.label);
+    return makeGroup(spec, weekdays.map((_, day) => clockRanges(row[day > 4 ? 2 : 1])), source);
+  });
+  const holidayTitle = heading($, "^Julens öppettider 20");
+  const holidayTable = holidayTitle.closest(".sv-text-portlet").find("table").first();
+  const year = Number(holidayTitle.text().match(/20\d{2}/u)?.[0]);
+  const lead = normal($("main").text()).match(/Bassänger och relax stänger (\d+) minuter före receptionen/iu);
+  if (year && !lead) throw new Error("Missing Energikällan holiday pool cutoff");
+  const exceptions = [];
+  for (const [label, raw] of tableRows($, holidayTable).slice(1)) {
+    const dates = label.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+(dec\p{L}*|jan\p{L}*)$/iu);
+    if (!dates || !year) continue;
+    const [, first, last = first, month] = dates;
+    const holidayYear = year + Number(/^jan/iu.test(month));
+    const from = dateOf(first + " " + month, today, holidayYear), to = dateOf(last + " " + month, today, holidayYear);
+    const intervals = clockRanges(raw ?? "");
+    if (from && to && intervals && to >= today) {
+      exceptions.push({ from, to, kind: "swim", label: hours[0].label,
+        intervals: intervals.map(({ start, end }) => ({ start, end: end - Number(lead[1]) })).filter(window => window.start < window.end) });
+    }
+  }
+  const irregular = heading($, "^Avvikande öppettider$").closest(".sv-text-portlet").find("table").first();
+  for (const [activity, label, raw] of tableRows($, irregular).slice(1)) {
+    const weekday = label.match(weekdayStart)?.[0].toLowerCase();
+    const date = dateOf(label, today, year || undefined);
+    if (!date || date < today || !/^bad/iu.test(activity) ||
+      weekday && weekdays[(new Date(date).getUTCDay() + 6) % 7] !== weekday) continue;
+    const intervals = clockRanges(raw ?? "");
+    if (intervals) addOverride(exceptions, hours[0], date, intervals.map(({ start, end }) =>
+      ({ start, end: end - (/reception/iu.test(activity) ? Number(lead?.[1] ?? 0) : 0) })).filter(window => window.start < window.end));
+  }
+  return { hours, exceptions };
+}
+
+function parseBergslagenOutdoor($, venue, source, today) {
+  const text = lines($, $("article,.item-page,.box__content")).join(" ");
+  if (!new RegExp(venue.requiredText, "iu").test(text)) throw new Error("Missing published hours notice for " + venue.name);
+  const season = text.match(/(?:säsong(?:en)? |[öÖ]ppettider badet )(20\d{2})\s*:?\s*(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)/iu);
+  const hours = makeGroup({ label: "Utomhusbad", kind: "swim" }, emptyWeek(), source);
+  const daily = text.match(/(?:Måndag till Söndag|Öppettider:\s*Alla dagar(?: kl\.?)?)\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
+  if (season && daily) {
+    const year = Number(season[1]);
+    const from = dateOf(season[2], today, year), to = dateOf(season[3], today, year);
+    return publishedSummer([{ from, to, week: weekdays.map(() => clockRanges(daily[1])) }], year, today, source);
+  }
+  const year = Number(today.slice(0, 4));
+  const winter = today >= year + "-10-01" ? year : today <= year + "-04-30" ? year - 1 : undefined;
+  const closure = winter && { from: winter + "-10-01", to: winter + 1 + "-04-30", text: "Stängt för säsongen", url: source.url };
+  return { hours: [hours], closure };
+}
+
 function parseTollstorpsHours($, _venue, source, today) {
   const texts = lines($, $("main li"));
   const admissionLead = Number(texts.join(" ").match(/Kassan stänger (\d+) minuter före/iu)?.[1]);
@@ -9100,6 +9240,9 @@ const parsers = {
   nassjoHours: parseNassjoHours,
   balstaHours: parseBalstaHours,
   tollstorpsHours: parseTollstorpsHours,
+  noraHours: parseNoraHours,
+  energikallanTables: parseEnergikallan,
+  datedBergslagenOutdoor: parseBergslagenOutdoor,
   mullsjoHours: parseMullsjoHours,
   jonkopingHours: parseJönköpingHours,
   ornahallenHours: parseOrnahallenHours,
@@ -9330,6 +9473,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours) {
+  if (venue.format === "noraHours") return noraSchoolHolidays(html, today, hours);
   if (venue.format === "arjeplogWeek") return arjeplogClosureNews(venue, html, today, hours);
   if (venue.format === "kumlaIndoor") return kumlaHolidayHours(html, today, hours);
   if (venue.format === "balstaHours") return balstaClosureNews(html, venue.exceptionsUrl, today, hours);

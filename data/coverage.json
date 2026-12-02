@@ -1537,5 +1537,37 @@
       "https://vaggabadet.karlshamn.se/om-oss/",
       "https://www.karlshamn.se/nyhetsarkiv/nu-saljer-vi-svangstabadet/"
     ]
+  },
+  {
+    "municipalityCode": "1864",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://ljusnarsberg.se/uppleva-och-gora/idrottsanlaggningar-och-hallar",
+      "https://ljusnarsberg.se/visit-kopparberg/visit-kopparberg/se-och-gora/natur-och-friluftsliv/badplatser",
+      "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-ljusnarsbergs-kommun.html",
+      "https://visitkopparberg.se/download/18.339ffdfc1864bae19af19eb6/1677502915712/Budget%202022%20med%20plan%20f%C3%B6r%202023.pdf#page=34"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
+    "municipalityCode": "1884",
+    "status": "in review",
+    "sources": [
+      "https://www.nora.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/",
+      "https://www.nora.se/utbildning-och-barnomsorg/grundskola/lasarstider-och-skollov/",
+      "https://www.nora.se/uppleva-och-gora/barn-och-unga-i-nora/sommar-i-nora/"
+    ]
+  },
+  {
+    "municipalityCode": "1885",
+    "status": "in review",
+    "sources": [
+      "https://www.lindesberg.se/uppleva-och-gora/idrott-motion-och-badaktiviteter/badhus",
+      "https://www.visitlindesberg.se/badhuset-energikallan/oppettider-badhuset-energikallan",
+      "https://www.visitlindesberg.se/se--gora/natur-och-friluftsliv/badplatser/fellingsbrobadet",
+      "https://www.laget.se/FellingsbroGoIF/Page/117305",
+      "https://www.lindesberg.se/bygga-bo-och-miljo/samhallsutveckling-och-hallbarhet/landsbygd/vara-orter",
+      "https://www.rockhammar.nu/index.php?Itemid=102&id=22&option=com_content&view=category"
+    ]
   }
 ]

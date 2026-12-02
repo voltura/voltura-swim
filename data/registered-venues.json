@@ -8305,6 +8305,213 @@
     ]
   },
   {
+    "id": "nora-simhall",
+    "name": "Nora simhall",
+    "municipalityCode": "1884",
+    "operator": "Nora kommun",
+    "format": "noraHours",
+    "url": "https://www.nora.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/",
+    "exceptionsUrl": "https://www.nora.se/utbildning-och-barnomsorg/grundskola/lasarstider-och-skollov/",
+    "address": "Skolgatan 5",
+    "location": [
+      59.51665,
+      15.03472
+    ],
+    "contact": {
+      "phone": "0587-812 63"
+    },
+    "amenities": [
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 4
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.nora.se/wp-json/wp/v2/media/13320",
+        "publisher": "Nora kommun",
+        "images": [
+          {
+            "url": "https://www.nora.se/wp-content/uploads/2026/04/NORA_SIMHALL-650-325-scaled.webp",
+            "caption": "Simbassängen i Nora simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "energikallan",
+    "name": "Badhuset Energikällan",
+    "municipalityCode": "1885",
+    "operator": "Besök Linde AB",
+    "format": "energikallanTables",
+    "url": "https://www.visitlindesberg.se/badhuset-energikallan",
+    "hoursUrl": "https://www.visitlindesberg.se/badhuset-energikallan/oppettider-badhuset-energikallan",
+    "factsUrl": "https://www.visitlindesberg.se/badhuset-energikallan/bad/bassanger",
+    "directory": "https://www.lindesberg.se/uppleva-och-gora/idrott-motion-och-badaktiviteter/badhus",
+    "address": "Kungsgatan 39",
+    "location": [
+      59.594429,
+      15.221733
+    ],
+    "contact": {
+      "phone": "0581-815 30",
+      "email": "energikallan@besoklinde.se"
+    },
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6
+      },
+      {
+        "name": "Äventyrsbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Babypool",
+        "kind": "leisure"
+      }
+    ],
+    "schedule": "https://exportservice.actorsmartbook.se/ExportResourceCalendarWeek.aspx?con=4695f95b-3b04-4f82-b7ff-d1dd24485a08&com=847e7e49-9414-4dc9-ae61-1ca08daf0a93",
+    "photoSources": [
+      {
+        "url": "https://www.visitlindesberg.se/badhuset-energikallan",
+        "images": [
+          {
+            "url": "/images/18.235227cf18c1128de6a8299/1701429080120/%C3%84ventyr%20puff%20startsida%20Badhuset%20Energik%C3%A4llan%20Lindesberg%20.jpg",
+            "preview": "https://www.visitlindesberg.se/images/18.235227cf18c1128de6a8299/1701429080120/x480p/%C3%84ventyr%20puff%20startsida%20Badhuset%20Energik%C3%A4llan%20Lindesberg%20.jpg",
+            "caption": "Äventyrsbassängen på Energikällan"
+          }
+        ]
+      },
+      {
+        "url": "https://www.lindesberg.se/uppleva-och-gora/idrott-motion-och-badaktiviteter/badhus",
+        "images": [
+          {
+            "url": "/images/18.b46d855197a1f7d9c714fd9/1751283707439/Busiga%20tjejer%20motion%20960x540.webp",
+            "preview": "https://www.lindesberg.se/images/18.b46d855197a1f7d9c714fd9/1751283707439/x480p/Busiga%20tjejer%20motion%20960x540.webp",
+            "caption": "Motionsbassängen på Energikällan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fellingsbrobadet",
+    "name": "Fellingsbrobadet",
+    "municipalityCode": "1885",
+    "operator": "Fellingsbro GoIF",
+    "format": "datedBergslagenOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.laget.se/FellingsbroGoIF/Page/117305",
+    "factsUrl": "https://www.visitlindesberg.se/se--gora/natur-och-friluftsliv/badplatser/fellingsbrobadet",
+    "directory": "https://www.visitlindesberg.se/se--gora/natur-och-friluftsliv/badplatser/fellingsbrobadet",
+    "district": "Fellingsbro",
+    "address": "Skulsta 106",
+    "location": [
+      59.436219,
+      15.578096
+    ],
+    "requiredText": "Poolen stänger klockan",
+    "amenities": [
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.visitlindesberg.se/se--gora/natur-och-friluftsliv/badplatser/fellingsbrobadet",
+        "publisher": "Visit Lindesberg",
+        "images": [
+          {
+            "url": "/images/18.127177f5188b9cc3bba25297/1688140859692/fellingsbrobadet%20960x540.jpg",
+            "caption": "Simbassängen på Fellingsbrobadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rockhammarsbadet",
+    "name": "Rockhammarsbadet",
+    "municipalityCode": "1885",
+    "operator": "Rockhammars IK",
+    "format": "datedBergslagenOutdoor",
+    "environment": "outdoor",
+    "url": "https://www.rockhammar.nu/index.php?Itemid=102&id=22&option=com_content&view=category",
+    "hoursUrl": "https://www.rockhammar.nu/index.php?Itemid=123&id=13&option=com_content&view=article",
+    "factsUrl": "https://www.rockhammar.nu/index.php?option=com_content&view=article&id=12&Itemid=122",
+    "directory": "https://www.lindesberg.se/bygga-bo-och-miljo/samhallsutveckling-och-hallbarhet/landsbygd/vara-orter",
+    "district": "Rockhammar",
+    "address": "Rockströmsvägen",
+    "location": [
+      59.527821,
+      15.44877
+    ],
+    "requiredText": "Öppettider badet 20",
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "leisure",
+        "length": 16,
+        "temperature": [
+          26,
+          26
+        ]
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure",
+        "length": 8,
+        "temperature": [
+          26,
+          26
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.rockhammar.nu/index.php?option=com_content&view=article&id=12&Itemid=122",
+        "images": [
+          {
+            "url": "/images/RIK_Bilder/simavslut1.jpg",
+            "caption": "Utomhusbassängerna på Rockhammarsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "skultunabadet",
     "name": "Skultunabadet",
     "municipalityCode": "1980",
