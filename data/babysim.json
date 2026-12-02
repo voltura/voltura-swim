@@ -4,6 +4,10 @@
     "evidence": "Babysim[\\s\\S]*Nästkommande kurs vt1"
   },
   "vallmobadet": { "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/vattenaktiviteter/vattenaktiviteter---barn", "evidence": "Babysim" },
+  "adalshallen-simhall": {
+    "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen/babysimskola.html",
+    "evidence": "Babysim bedrivs i Ådalshallens undervisningsbassäng"
+  },
   "metropoolen": {
     "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/simskola/",
     "evidence": "Boka plats till simskola och babysim"

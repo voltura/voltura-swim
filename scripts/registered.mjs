@@ -2171,6 +2171,40 @@ function parseKapelludden($, _venue, source, today) {
   return publishedSummer(blocks, year, today, source);
 }
 
+function parseKramforsPoolHours($, venue, source) {
+  const hours = venue.groups.map(spec => {
+    const portlet = heading($, "^" + spec.heading + "$").closest(".sv-text-portlet");
+    const table = portlet.add(portlet.next(".sv-text-portlet")).find("table").first();
+    const week = venue.sparseDays ? weekdays.map(() => []) : emptyWeek();
+    let rows = 0;
+    for (const row of table.find("tr").toArray()) {
+      const cells = $(row).children("th,td");
+      const label = normal(cells.first().text()).toLowerCase();
+      const [first, last = first] = label.split(/\s*[-–]\s*/u).map(day => weekdays.indexOf(day.replace(/ar$/u, "")));
+      if (first < 0 || last < first) continue;
+      const slots = lines($, cells.eq(1)).filter(text => !/motionssim vecka/iu.test(text));
+      const intervals = slots.flatMap(text => {
+        const windows = clockRanges(text);
+        if (!windows) throw new Error("Unrecognized Kramfors timetable entry: " + text);
+        const note = text.match(/(?:morgonbad|motionssim\/vuxenkväll från \d+ år)/iu)?.[0];
+        return windows.map(window => ({ ...window, ...(note && { note }), ...(/från \d+ år/iu.test(text) && { restricted: true }) }));
+      });
+      rows++;
+      for (let day = first; day <= last; day++) week[day] = intervals;
+    }
+    if (!rows) throw new Error("Missing Kramfors pool timetable: " + spec.heading);
+    return makeGroup(spec, week, source);
+  });
+  if (venue.sparseDays) {
+    const cutoff = normal($(".pagecontent").text()).match(/kassan stänger (\d{1,2})[.:](\d{2})/iu);
+    if (!cutoff) throw new Error("Missing Skogs simhall admission cutoff");
+    const week = hours[0].week.map(windows => windows.map(({ start, end }) => ({ start, end: Math.min(end, minutes(cutoff[1], cutoff[2])) }))
+      .filter(({ start, end }) => start < end));
+    hours.push(makeGroup({ label: "Kassa", kind: "entry" }, week, source));
+  }
+  return { hours };
+}
+
 function parseAkerbobadetHours($, _venue, source, today) {
   const rows = heading($, "^Öppettider$").nextUntil("h2,h3,h4", "p,ul");
   const text = lines($, rows);
@@ -13516,6 +13550,7 @@ const parsers = {
   datedMoliden: parseMoliden,
   lunnevibadet: parseLunnevibadet,
   borgholmHours: parseBorgholmHours,
+  kramforsPoolHours: parseKramforsPoolHours,
   akerbobadetHours: parseAkerbobadetHours,
   datedAkerbobadetOutdoor: parseAkerbobadetOutdoor,
   datedBodaSand: parseBodaSand,

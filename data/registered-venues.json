@@ -172,6 +172,103 @@
     }]
   },
   {
+    "id": "adalshallen-simhall",
+    "name": "Ådalshallen simhall",
+    "municipalityCode": "2282",
+    "operator": "Kramfors kommun",
+    "format": "kramforsPoolHours",
+    "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html",
+    "directory": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar.html",
+    "factsSelector": ".pagecontent",
+    "address": "Sporthallsgatan 1",
+    "district": "Kramfors",
+    "location": [62.930503, 17.78467],
+    "contact": { "phone": "0612-804 90", "email": "adalshallen@kramfors.se" },
+    "groups": [
+      { "heading": "Öppettider simhallen", "label": "Simhall", "kind": "swim" },
+      { "heading": "Öppettider kassan", "label": "Kassa", "kind": "entry" }
+    ],
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25 },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Badlandskapet", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "gym", "classes"],
+    "visit": {
+      "notes": ["Torsdagens motionssim och vuxenkväll från klockan 18.00 är för dig som fyllt 16 år."],
+      "links": [{
+        "title": "Babysimskola och intresseanmälan",
+        "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen/babysimskola.html"
+      }]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "https://www.kramfors.se/images/18.1c52ea031a0adc190d99382/1790079768691/_M5D1596.webp", "caption": "Ådalshallens motionsbassäng" },
+        { "url": "https://www.kramfors.se/images/18.1c52ea031a0adc190d9931b/1790079683740/_M5D1463.webp", "caption": "Ådalshallens bassäng med vattenlek" }
+      ]
+    }]
+  },
+  {
+    "id": "bollstahallen-simhall",
+    "name": "Bollstahallen simhall",
+    "municipalityCode": "2282",
+    "operator": "Kramfors kommun",
+    "format": "kramforsPoolHours",
+    "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/bollstahallen.html",
+    "directory": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar.html",
+    "factsSelector": ".pagecontent",
+    "address": "Ådalsvägen 10",
+    "district": "Bollstabruk",
+    "location": [62.996055, 17.672485],
+    "contact": { "phone": "0612-804 95", "email": "bollstahallen@kramfors.se" },
+    "groups": [
+      { "heading": "Öppettider simhallen", "label": "Simhall", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "Öppettider kassan", "label": "Kassa", "kind": "entry" },
+      { "heading": "Öppettider styrketräningen", "label": "Gym", "kind": "gym" }
+    ],
+    "pools": [{ "name": "Motionsbassängen", "kind": "lap", "length": 25 }],
+    "amenities": ["sauna", "gym", "classes"],
+    "visit": {
+      "notes": ["Särskilt motionssim på onsdagar 18.00–20.00 under vecka 2–17 och 36–50."]
+    },
+    "photoSources": [{
+      "images": [{
+        "url": "https://www.kramfors.se/images/18.3ba375f169d900f30628717/1697439821631/Bollsta.webp",
+        "preview": "https://www.kramfors.se/images/18.3ba375f169d900f30628717/1697439821631/x480p/Bollsta.webp",
+        "caption": "Bollstahallen"
+      }]
+    }]
+  },
+  {
+    "id": "flogstabadet",
+    "name": "Flogstabadet",
+    "municipalityCode": "2282",
+    "operator": "Kramfors kommun",
+    "format": "seasonNotice",
+    "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/flogstabadet.html",
+    "directory": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar.html",
+    "factsSelector": ".pagecontent",
+    "closedPattern": "Stängt för säsongen",
+    "closureText": "Stängt för säsongen",
+    "address": "Viktoriagatan 42",
+    "district": "Kramfors",
+    "location": [62.926824, 17.756632],
+    "environment": "outdoor",
+    "contact": { "phone": "0612-804 90", "email": "flogstabadet@kramfors.se" },
+    "pools": [
+      { "name": "Motionsbassängen", "kind": "lap", "length": 50 },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "visit": {
+      "notes": ["Säsongsöppet utomhusbad med tempererade bassänger och vattenrutschbana."]
+    },
+    "photoSources": [{
+      "images": [{ "url": "https://www.kramfors.se/images/18.4696c34516a5351bfc037cd0/1697436470465/flogsta01.webp", "caption": "Flogstabadets utomhusbassänger" }]
+    }]
+  },
+  {
     "id": "harnosands-simhall",
     "name": "Härnösands Simhall",
     "municipalityCode": "2280",

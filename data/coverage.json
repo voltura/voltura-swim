@@ -1171,6 +1171,16 @@
     ]
   },
   {
+    "municipalityCode": "2282",
+    "status": "in review",
+    "sources": [
+      "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar.html",
+      "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html",
+      "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/bollstahallen.html",
+      "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/flogstabadet.html"
+    ]
+  },
+  {
     "municipalityCode": "2284",
     "status": "in review",
     "sources": [
