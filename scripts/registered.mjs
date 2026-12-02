@@ -3250,6 +3250,29 @@ function parseOverkalixSummer($, _venue, source, today) {
   return {};
 }
 
+function parseHaparandaHours($, _venue, source) {
+  const timetable = $("main p").filter((_, node) => /^Måndagar$/iu.test(lines($, node)[0] ?? "")).first().parent();
+  const week = emptyWeek();
+  let active;
+  for (const row of lines($, timetable)) {
+    const days = row.toLowerCase().split(/[–-]/u).map(part => weekdays.indexOf(part.trim().replace(/ar$/u, "")));
+    if (days[0] >= 0) {
+      active = Array.from({ length: (days.at(-1) >= days[0] ? days.at(-1) : days[0]) - days[0] + 1 }, (_, index) => days[0] + index);
+      continue;
+    }
+    const times = clockRanges(row);
+    if (!active || times === null) continue;
+    const note = row.split(/\s+-\s+/u)[1];
+    for (const day of active) {
+      week[day] = [...(week[day] ?? []), ...times.map(interval => note ? { ...interval, note } : interval)];
+    }
+  }
+  if (week.some(value => value === null)) throw new Error("Unrecognized Haparanda public swimming schedule");
+  const holidays = /stängt på helgdagar\s*\(röda dagar\)/iu.test(normal(timetable.text()))
+    ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
+  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)], holidays };
+}
+
 function parseMalmoHours($, _venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
@@ -9368,6 +9391,7 @@ const parsers = {
   poolHoursSentence: parsePoolHoursSentence,
   datedKalixStrandangsbadet: parseKalixStrandangsbadet,
   kalixSportCity: parseKalixSportCity,
+  haparandaHours: parseHaparandaHours,
   vellingeHours: parseVellingeHours,
   burlovsbadet: parseBurlovsbadet,
   skurupOutdoor: parseSkurupOutdoor,

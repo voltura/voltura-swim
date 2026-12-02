@@ -1450,6 +1450,92 @@
     ]
   },
   {
+    "id": "haparanda-simhall",
+    "name": "Haparanda simhall",
+    "operator": "Haparanda stad",
+    "municipalityCode": "2583",
+    "format": "haparandaHours",
+    "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
+    "directory": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen",
+    "address": "Ågergatan 1",
+    "district": "Haparanda",
+    "location": [
+      65.835873,
+      24.128382
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassäng",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Lilla bassängen",
+        "kind": "teaching",
+        "length": 9
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
+        "publisher": "Haparanda stad, foto Katarina Björkman",
+        "images": [
+          {
+            "url": "/images/18.43efe22319ed46a4b3e25e0f/1784556872231/simhallen.jpg",
+            "preview": "/images/200.43efe22319ed46a4b3e25e13/1784556899087/simhallen.jpg",
+            "caption": "25-metersbassängen i Haparanda simhall"
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "id": "cape-east-utomhuspool",
+    "name": "Cape East utomhuspool",
+    "operator": "Cape East",
+    "municipalityCode": "2583",
+    "format": "seasonNotice",
+    "url": "https://capeeast.se/sv/activities/",
+    "environment": "outdoor",
+    "address": "Sundholmen 1",
+    "district": "Haparanda",
+    "location": [
+      65.820302,
+      24.1432135
+    ],
+    "requiredText": "vår utomhuspool så den är tillgänglig för alla",
+    "closedPattern": "Closed f\\s*or the season|stängt för säsongen",
+    "pools": [
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utomhuspoolen är tillgänglig för allmänheten under sommaren. Åldersgräns 7 år. Spaentré ingår inte."
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://capeeast.se/sv/activities/",
+        "publisher": "Cape East",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2021/07/pool-10-1024x576.jpg",
+            "preview": "/wp-content/uploads/2021/07/pool-10-300x169.jpg",
+            "caption": "Utomhuspoolen vid Cape East"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "torvalla-simhall",
     "name": "Torvalla simhall",
     "municipalityCode": "0136",
