@@ -1765,6 +1765,78 @@ function parseEkudden($, _venue, source, today) {
   return { hours, exceptions, closure: schedule.closure };
 }
 
+function kumlaTable($, caption) {
+  return $("main table").filter((_, table) => caption.test(normal($(table).find("caption").text()))).first();
+}
+
+function kumlaWeeklyHours($, caption) {
+  const table = kumlaTable($, caption);
+  const week = parseWeek(tableRows($, table).map(row => row.join(" ")));
+  if (week.some(value => value === null)) throw new Error("Incomplete Kumla swimming timetable: " + caption);
+  return week;
+}
+
+function parseKumlaIndoor($, venue, source, today) {
+  const hours = venue.groups.map(spec => makeGroup(spec, kumlaWeeklyHours($, new RegExp(spec.caption, "iu")), source));
+  const maintenanceWeek = normal($("main").text()).match(/vecka (\d{1,2}) varje år är hela anläggningen stängd för underhåll/iu);
+  const year = Number(today.slice(0, 4));
+  const exceptions = maintenanceWeek ? [year, year + 1].map(value => {
+    const from = isoWeekStart(value, Number(maintenanceWeek[1]));
+    return { from, to: addDays(from, 6), intervals: [] };
+  }) : [];
+  return { hours, exceptions };
+}
+
+function parseKumlaOutdoor($, _venue, source, today) {
+  const season = normal(heading($, "^Säsongen 20").text())
+    .match(/^Säsongen (20\d{2}):\s*(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})$/iu);
+  if (!season) throw new Error("Missing published Djupadalsbadet outdoor season");
+  const year = Number(season[1]);
+  const from = dateOf(season[2], today, year);
+  const to = dateOf(season[3], today, year);
+  const week = kumlaWeeklyHours($, /^Utomhusbadets öppettider$/iu);
+  return publishedSummer([{ from, to, week }], year, today, source);
+}
+
+function kumlaHolidayHours(html, today, hours) {
+  const $ = load(html);
+  const table = kumlaTable($, /^Avvikande öppettider 20\d{2}$/iu);
+  const year = Number(normal(table.find("caption").text()).match(/20\d{2}/u)?.[0]);
+  if (!year) throw new Error("Missing published Djupadalsbadet holiday edition");
+  const holidays = holidayDates(year);
+  const names = [
+    [/^Trettondag/iu, holidays.trettondagen],
+    [/^Kristi Himmelsfärdsdag/iu, holidays["kristi himmelsfärd"]],
+    [/^Alla Helgons Dag/iu, holidays["alla helgons dag"]],
+    [/^Julafton/iu, holidays.julafton],
+  ];
+  const exceptions = [];
+  for (const [label, value] of tableRows($, table)) {
+    const published = clockRanges(value ?? "");
+    if (published === null) continue;
+    const dates = [...label.matchAll(/\b\d{1,2}\/\d{1,2}\b/gu)].map(match => match[0]);
+    const midsummer = /^Midsommarhelgen/iu.test(label);
+    const from = dates.length ? dateOf(dates[0], today, year)
+      : midsummer ? holidays.midsommarafton : names.find(([pattern]) => pattern.test(label))?.[1];
+    if (!from) continue;
+    let to = dates.length > 1 ? dateOf(dates[1], today, year)
+      : midsummer ? addDays(holidays.midsommardagen, 1) : from;
+    if (dates.length > 1 && to && to < from) to = dateOf(dates[1], today, year + 1);
+    if (!to || to < today) continue;
+    for (const group of hours) {
+      const explicitSwim = group.kind === "swim" && midsummer && published[1];
+      const facility = published[0];
+      const times = explicitSwim ? [explicitSwim] : facility ? [{
+        start: group.kind === "swim" && /^Dan före dopparedan/iu.test(label)
+          ? Math.max(facility.start, group.week[0][0]?.start ?? facility.start) : facility.start,
+        end: facility.end - (group.kind === "swim" ? 30 : 0),
+      }] : [];
+      exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: times.filter(({ start, end }) => start < end) });
+    }
+  }
+  return { exceptions, notices: [] };
+}
+
 function parseHeadedWeek($, venue, source, today) {
   const hours = venue.groups.map(spec => {
     const rows = lines($, heading($, spec.heading).nextUntil("h1,h2,h3,h4", "p,ul,div"))
@@ -7922,6 +7994,8 @@ const parsers = {
   hogevallHours: parseHogevall,
   valhallaHours: parseValhalla,
   parkbadetTables: parseParkbadetTables,
+  kumlaIndoor: parseKumlaIndoor,
+  datedKumlaOutdoor: parseKumlaOutdoor,
   pepparrotsbadetLists: parsePepparrotsbadetLists,
   poolScheduleTable: parsePoolScheduleTable,
   vaggerydWeek: parseVaggerydWeek,
@@ -8106,6 +8180,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 
 function registeredExceptions(venue, html, today, hours) {
   if (venue.format === "arjeplogWeek") return arjeplogClosureNews(venue, html, today, hours);
+  if (venue.format === "kumlaIndoor") return kumlaHolidayHours(html, today, hours);
   if (venue.format === "balstaHours") return balstaClosureNews(html, venue.exceptionsUrl, today, hours);
   if (venue.format === "knivstaWeek") return knivstaHolidayHours(html, venue, today, hours);
   if (venue.format === "stenungsundArena") return stenungsundArenaNotices(html, venue.exceptionsUrl, today);

@@ -7916,6 +7916,175 @@
     }]
   },
   {
+    "id": "djupadalsbadet",
+    "name": "Djupadalsbadet",
+    "municipalityCode": "1881",
+    "operator": "Kumla kommun",
+    "format": "kumlaIndoor",
+    "url": "https://www.djupadalsbadet.se/",
+    "hoursUrl": "https://www.djupadalsbadet.se/priser-och-oppettider/oppettider.html",
+    "exceptionsUrl": "https://www.djupadalsbadet.se/priser-och-oppettider/oppettider/avvikande-oppettider.html",
+    "directory": "https://visitkumla.se/lek-och-aktivitet/djupadalsbadet-bad-och-camping",
+    "factsUrl": "https://www.djupadalsbadet.se/bad.html",
+    "address": "Vattugatan 34",
+    "location": [
+      59.12785,
+      15.15535
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Barnplask",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Dykbassäng",
+        "kind": "diving",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Äventyrsbad",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "caption": "^Motionsbadet$",
+        "label": "Motionsbadet",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "caption": "^Äventyrsbadet och Relaxen$",
+        "label": "Äventyrsbadet",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "caption": "^Gymmet och receptionen$",
+        "label": "Gym",
+        "kind": "gym"
+      }
+    ],
+    "schedule": "https://www.djupadalsbadet.se/bad/undervisningsbassangen.html",
+    "photoSources": [
+      {
+        "url": "https://www.djupadalsbadet.se/bad/aventyrsbadet.html",
+        "images": [
+          {
+            "url": "/images/18.55fe42bc17408be74e2116f0/1598939023670/%C3%84ventyrsbad.jpg",
+            "caption": "Äventyrsbadet på Djupadalsbadet"
+          }
+        ]
+      },
+      {
+        "url": "https://www.djupadalsbadet.se/bad/motionsbadet.html",
+        "images": [
+          {
+            "url": "/images/200.4eb7a993194d84a46d764f8/1739544126023/IMG_3908.JPG",
+            "caption": "Motionssim på Djupadalsbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "djupadalsbadet-utomhus",
+    "facilityId": "djupadalsbadet",
+    "name": "Utomhusbadet",
+    "municipalityCode": "1881",
+    "operator": "Kumla kommun",
+    "environment": "outdoor",
+    "format": "datedKumlaOutdoor",
+    "url": "https://www.djupadalsbadet.se/bad/utomhusbadet.html",
+    "directory": "https://visitkumla.se/lek-och-aktivitet/djupadalsbadet-bad-och-camping",
+    "address": "Vattugatan 34",
+    "location": [
+      59.12785,
+      15.15535
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50,
+        "temperature": [
+          26,
+          26
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "temperature": [
+          26,
+          26
+        ]
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.kumla.se/kommun-och-politik/nyheter/nyheter/2026-10-09-utomhusbadets-ombyggnation-flyttas-fram.html",
+        "images": [
+          {
+            "url": "/images/18.17909f491a0adcd7729bdf/1790325666014/Djupadalsbadet%20uppifr%C3%A5n%20620x310.webp",
+            "caption": "Djupadalsbadets utomhusbad ovanifrån"
+          }
+        ]
+      },
+      {
+        "url": "https://www.djupadalsbadet.se/bad/utomhusbadet.html",
+        "images": [
+          {
+            "url": "/images/18.72994f13178adb846e6c31f/1623162071296/utebad%20(2).JPG",
+            "caption": "Kumlahumlan vid en av utomhusbassängerna"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "vattenpalatset-lerum",
     "name": "Vattenpalatset Lerum",
     "municipalityCode": "1441",

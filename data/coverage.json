@@ -779,6 +779,16 @@
     ]
   },
   {
+    "municipalityCode": "1881",
+    "status": "in review",
+    "sources": [
+      "https://visitkumla.se/lek-och-aktivitet/djupadalsbadet-bad-och-camping",
+      "https://www.djupadalsbadet.se/priser-och-oppettider/oppettider.html",
+      "https://www.djupadalsbadet.se/bad/utomhusbadet.html",
+      "https://www.kumla.se/kommun-och-politik/nyheter/nyheter/2026-10-09-utomhusbadets-ombyggnation-flyttas-fram.html"
+    ]
+  },
+  {
     "municipalityCode": "1883",
     "status": "in review",
     "sources": [
