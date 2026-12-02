@@ -10,26 +10,29 @@ export function sourceTexts(catalogue) {
   };
   const addOperational = value => add(value, true);
   const addIntervals = intervals => (intervals ?? []).forEach(interval => addOperational(interval.note));
-  for (const facility of catalogue.facilities) for (const section of facility.sections) {
-    for (const hours of section.hours) {
-      add(hours.label, hoursLabelNeedsReview(hours.label));
-      hours.notes.forEach(addOperational);
-      hours.week.forEach(addIntervals);
+  for (const facility of catalogue.facilities) {
+    facility.classes?.sessions.forEach(item => add(item.name, accessWording(item.name)));
+    for (const section of facility.sections) {
+      for (const hours of section.hours) {
+        add(hours.label, hoursLabelNeedsReview(hours.label));
+        hours.notes.forEach(addOperational);
+        hours.week.forEach(addIntervals);
+      }
+      for (const exception of section.exceptions) {
+        add(exception.label, hoursLabelNeedsReview(exception.label ?? ""));
+        addIntervals(exception.intervals);
+      }
+      for (const holiday of section.holidays) add(holiday.name);
+      for (const pool of section.pools) add(pool.name, accessWording(pool.name));
+      for (const notice of [section.closure, ...section.notices]) addOperational(notice?.text);
+      for (const schedule of section.schedules) {
+        add(schedule.title);
+        schedule.windows?.forEach(window => window.activities.forEach(addOperational));
+      }
+      for (const link of [...section.booking, ...(section.visit?.links ?? [])]) add(link.title);
+      section.visit?.notes.forEach(addOperational);
+      section.photos?.forEach(photo => add(photo.caption));
     }
-    for (const exception of section.exceptions) {
-      add(exception.label, hoursLabelNeedsReview(exception.label ?? ""));
-      addIntervals(exception.intervals);
-    }
-    for (const holiday of section.holidays) add(holiday.name);
-    for (const pool of section.pools) add(pool.name, accessWording(pool.name));
-    for (const notice of [section.closure, ...section.notices]) addOperational(notice?.text);
-    for (const schedule of section.schedules) {
-      add(schedule.title);
-      schedule.windows?.forEach(window => window.activities.forEach(addOperational));
-    }
-    for (const link of [...section.booking, ...(section.visit?.links ?? [])]) add(link.title);
-    section.visit?.notes.forEach(addOperational);
-    section.photos?.forEach(photo => add(photo.caption));
   }
   return [...texts].sort(([a], [b]) => a.localeCompare(b, "sv"));
 }

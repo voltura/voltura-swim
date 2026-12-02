@@ -6,6 +6,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { importMedley } from "./medley.mjs";
+import { importCityClasses, importMedleyClasses } from "./classes.mjs";
 
 const target = new URL("../public/data/catalog.v1.json", import.meta.url);
 const stamp = new Date().toISOString();
@@ -29,8 +30,8 @@ const previousSections = new Map(previous?.facilities.flatMap(facility =>
   facility.sections.map(section => [section.id, section])) ?? []);
 const medleyImport = importMedley(fetchOfficial, trySource, previous, stamp, today);
 
-async function fetchOfficial(url, format = "text") {
-  const options = { headers: { "User-Agent": "VolturaSwim/1.0 (+https://swim.voltura.se)" } };
+async function fetchOfficial(url, format = "text", init = {}) {
+  const options = { ...init, headers: { "User-Agent": "VolturaSwim/1.0 (+https://swim.voltura.se)", ...init.headers } };
   const temporary = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
   const request = async (attempt = 0) => {
     try {
@@ -193,6 +194,17 @@ for (const { item, section } of sections) {
 const medley = await medleyImport;
 const facilities = [...byFacility.values(), ...medley.venues].sort((a, b) => a.name.localeCompare(b.name, "sv"));
 if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");
+const [cityClasses, medleyClasses] = await Promise.all([
+  trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
+  trySource("Medley group training", () => importMedleyClasses(fetchOfficial, trySource, facilities, today, stamp)),
+]);
+const previousClasses = new Map((previous?.facilities ?? []).flatMap(facility => facility.classes?.date === today ? [[facility.id, facility.classes]] : []));
+for (const facility of facilities) {
+  const provider = facility.operator === "Medley" ? medleyClasses : cityClasses;
+  const failed = !provider || facility.operator === "Medley" && provider.has(facility.id) && !provider.get(facility.id);
+  const classes = failed ? previousClasses.get(facility.id) : provider.get(facility.id);
+  if (classes) facility.classes = classes;
+}
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
   success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
 if (medley.source) directories.push(medley.source);
@@ -200,4 +212,4 @@ await mkdir(new URL(".", target), { recursive: true });
 const temp = new URL("catalog.v1.tmp", target);
 await writeFile(temp, JSON.stringify({ version: 1, generatedAt: stamp, directories, facilities }));
 await rename(temp, target);
-console.log(`Published ${facilities.length} facilities from ${indoor?.length ?? 0} simhall, ${outdoor?.length ?? 0} outdoor and ${medley.venues.length} Medley listings`);
+console.log(`Published ${facilities.length} facilities from ${indoor?.length ?? 0} simhall, ${outdoor?.length ?? 0} outdoor and ${medley.venues.length} Medley listings, with ${facilities.filter(facility => facility.classes).length} class timetables`);

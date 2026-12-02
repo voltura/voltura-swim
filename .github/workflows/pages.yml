@@ -33,6 +33,9 @@ jobs:
         id: pages
       - run: npm ci
       - run: npm test
+      - name: Install browser for Medley’s public timetable
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium
       - name: Refresh city data
         run: npm run import
         env:

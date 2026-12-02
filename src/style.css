@@ -20,6 +20,7 @@
   --scroll-track: var(--background);
   --page-glow: color-mix(in srgb, var(--background) 78%, var(--accent));
   --page-glow-edge: color-mix(in srgb, var(--background) 91%, var(--accent));
+  --page-glow-tail: color-mix(in srgb, var(--background) 80%, var(--accent));
   --panel-light: var(--surface);
   --panel-depth: color-mix(in srgb, var(--surface) 62%, var(--tint));
   --panel-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 8%, transparent);
@@ -231,7 +232,13 @@ legend { padding:0; font-weight:680; }
 .panel { margin:12px 0; background:var(--surface); padding:15px; border:1px solid var(--edge); border-radius:12px; }
 @media (forced-colors: none) {
   body { background-image:radial-gradient(ellipse clamp(26rem, 76vw, 65rem) 30rem at 12% 3rem, var(--page-glow), transparent 77%); background-repeat:no-repeat; }
-  :root[data-mode="light"] body { background-image:radial-gradient(ellipse clamp(28rem, 85vw, 76rem) 34rem at 14% 3rem, var(--page-glow), var(--page-glow-edge) 44%, transparent 92%); }
+  :root[data-mode="light"] body { background:none; }
+  :root[data-mode="light"] body::before {
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(ellipse at 29% 0%, var(--page-glow), var(--page-glow-edge) 48%, transparent 82%),
+      linear-gradient(147deg, var(--background) 10%, var(--tint) 62%, var(--page-glow-tail));
+  }
   :is(.card, .panel, .extra-filters, .empty) { background-image:linear-gradient(146deg, var(--panel-light), var(--surface) 52%, var(--panel-depth)); box-shadow:var(--panel-shadow); }
 }
 .panel h2 { display:flex; align-items:center; gap:7px; font-size:1.25rem; letter-spacing:-.025em; }
@@ -270,6 +277,11 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
 .photo img { width:100%; object-fit:cover; aspect-ratio:4/3; }
 .photo-error { padding:16px 8px; align-items:center; justify-content:center; gap:6px; }
 .photo-grid figcaption { display:grid; gap:4px; padding-top:5px; font-size:.83rem; line-height:1.35; }
+.classes-panel p { margin-top:10px; }
+.class-booking { margin-top:9px; }
+.class-sessions { margin:10px 0 0; padding:0; list-style:none; }
+.class-sessions li { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline; gap:10px; padding:9px 0; border-top:1px solid var(--line); }
+.class-sessions li > span { color:var(--subtle); font-variant-numeric:tabular-nums; }
 .footer { max-width:1120px; margin:0 auto; padding:8px 26px max(16px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; font-size:.87rem; }
 .footer div { display:flex; gap:15px; }
 .footer a { padding-block:12px; color:var(--subtle); }
@@ -348,7 +360,13 @@ dialog::backdrop { background:#0a1e2bb0; }
   .today-line, .status-clock { grid-column:1; }
   .detail-links { width:100%; }
   .detail-links .button { width:100%; }
-  .detail-tabs button { font-size:.86rem; padding:6px; }
+  .detail-tabs button { font-size:.86rem; padding:6px; min-width:0; overflow-wrap:anywhere; }
+  .detail-tabs.four-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:hidden; }
+  .detail-tabs.four-tabs button { border-radius:0; }
+  .detail-tabs.four-tabs button:nth-child(n+3) { border-top:1px solid var(--edge); }
+  .detail-tabs.four-tabs button:nth-child(even) { border-inline-start:1px solid var(--edge); }
+  .detail-tabs.four-tabs button:focus-visible { outline-offset:-3px; }
+  .classes-panel .class-booking { width:100%; }
   .panel { padding:11px; }
   .footer { padding-inline:13px; }
 }

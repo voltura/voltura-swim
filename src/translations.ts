@@ -199,8 +199,27 @@ const planner: Record<Exclude<Language, "en">, string> = {
   "pt-PT": "Planear um mergulho|Hora de chegada|Entrada pública prevista|Horário de entrada {day}|Hora de Estocolmo. Os horários publicados podem mudar.|Abre em breve|Operador|Todos os operadores",
   "zh-TW": "規劃游泳行程|抵達時間|預定開放公眾入場|{day} 入場時間|斯德哥爾摩時間。公布的開放時間與時程可能變動。|即將開幕|營運單位|所有營運單位",
 };
+const classMessages: Record<Exclude<Language, "en">, string> = {
+  sv: "Dagens pass|Visa schema och boka|Inga fler pass visas i dag.|Dagens gruppträningsschema är inte tillgängligt.",
+  da: "Dagens hold|Se holdplan og book|Der er ingen flere hold på planen i dag.|Dagens holdplan er ikke tilgængelig.",
+  de: "Heutige Kurse|Kursplan öffnen und buchen|Für heute sind keine weiteren Kurse aufgeführt.|Der heutige Kursplan ist nicht verfügbar.",
+  es: "Clases de hoy|Ver horario y reservar|No quedan más clases programadas hoy.|El horario de clases de hoy no está disponible.",
+  fr: "Cours d’aujourd’hui|Voir le planning et réserver|Aucun autre cours n’est prévu aujourd’hui.|Le planning des cours du jour est indisponible.",
+  is: "Tímar í dag|Sjá tímaáætlun og bóka|Engir fleiri tímar eru skráðir í dag.|Tímaáætlun dagsins er ekki tiltæk.",
+  it: "Corsi di oggi|Vedi gli orari e prenota|Non sono indicati altri corsi per oggi.|Gli orari dei corsi di oggi non sono disponibili.",
+  ja: "今日のクラス|スケジュールを確認・予約|本日の残りのクラスは掲載されていません。|今日のクラスのスケジュールを確認できません。",
+  nl: "Lessen van vandaag|Bekijk het rooster en boek|Er staan vandaag geen lessen meer op het rooster.|Het lesrooster van vandaag is niet beschikbaar.",
+  nb: "Dagens gruppetimer|Se timeplanen og bestill|Ingen flere timer er oppført i dag.|Dagens timeplan er ikke tilgjengelig.",
+  pl: "Dzisiejsze zajęcia|Zobacz grafik i zarezerwuj|Na dziś nie ma już innych zajęć w grafiku.|Dzisiejszy grafik jest niedostępny.",
+  fi: "Tämän päivän tunnit|Katso aikataulu ja varaa|Tälle päivälle ei ole enää tunteja listalla.|Tämän päivän tuntiaikataulu ei ole saatavilla.",
+  "pt-BR": "Aulas de hoje|Ver horários e reservar|Não há mais aulas listadas para hoje.|A programação de hoje está indisponível.",
+  "pt-PT": "Aulas de hoje|Ver horários e reservar|Não há mais aulas indicadas para hoje.|O horário de aulas de hoje não está disponível.",
+  "zh-TW": "今日課程|查看時程並預約|今天已無其他課程列出。|目前無法查看今日課程時程。",
+};
+
 export const plannerTranslations = Object.fromEntries(Object.entries(planner).map(([locale, catalog]) => {
   const values = catalog.split("|");
+  const [todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed] = classMessages[locale as Exclude<Language, "en">].split("|");
   if (values.length !== plannerKeys.length) throw new Error(`Incomplete planner translation for ${locale}`);
   const extra = ({
     sv: "Officiell webbplats|Inför besöket|Hitta ett annat öppet bad",
@@ -309,5 +328,6 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
   return [locale, { ...Object.fromEntries(plannerKeys.map((key, index) => [key, values[index]])),
     website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, openWindow, laterToday, compactList,
     lastEntryIn, moreAmenities, travelMode, routeDefault, driving, walking, transit, cycling,
+    todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed,
     updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

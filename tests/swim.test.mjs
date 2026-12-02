@@ -6,6 +6,7 @@ import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices } from "../scripts/stockholm.mjs";
 import { medleyHours } from "../scripts/medley.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
+import { importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -277,4 +278,35 @@ test("distance uses compact local units and pool lengths keep their own scale", 
   assert.equal(formatDistance(2.13, "en", "imperial"), "1.32 mi");
   assert.equal(formatLengths([25, 50], "en", "metric"), "25/50 m");
   assert.equal(formatLengths([25, 50], "en", "imperial"), "82/164 ft");
+});
+
+test("city classes finish today's pages, exclude cancellations and join official site names", async () => {
+  const date = "2026-12-02";
+  const checkedAt = "2026-12-02T09:00:00Z";
+  const row = { Place: "Forsgrenska badet", Name: "Vattengympa", StartTime: date + " 13:15:00", EndTime: date + " 14:00:00", CancelReason: null };
+  const facility = { id: "forsgrenska-badet", name: "Forsgrénska badet", operator: "Stockholms stad" };
+  const fetchTimetable = async (url, format, request) => {
+    assert.equal(format, "json");
+    assert.equal(request.method, "POST");
+    if (url.endsWith("/base/filters")) return { activeFilters: [{ filterId: 0, filters: [{ text: row.Place }] }] };
+    const { pageNumber } = JSON.parse(request.body);
+    if (pageNumber === 0) return { Count: 4, DayActivities: [{ DateValue: date, Activities: [row, { ...row, Name: "Yoga", CancelReason: "Inställt" }] }] };
+    assert.equal(pageNumber, 1);
+    return { Count: 4, DayActivities: [
+      { DateValue: date, Activities: [row] }, { DateValue: "2026-12-03", Activities: [{ ...row, Name: "Monday class" }] },
+    ] };
+  };
+  const results = await importCityClasses(fetchTimetable, [facility], date, checkedAt);
+  assert.deepEqual(results.get(facility.id).sessions, [{ name: "Vattengympa", start: 795, end: 840 }]);
+  assert.equal(results.get(facility.id).source.checkedAt, checkedAt);
+});
+
+test("Medley classes use Stockholm time across the clock change and reject wrong facility data", () => {
+  const date = "2026-03-29";
+  const available = { name: "Vattengympa", businessUnit: { id: 1 }, cancelled: false,
+    duration: { start: date + "T00:50:00Z", end: date + "T01:20:00Z" } };
+  const body = [[{ groupActivities: [available, { ...available, name: "Yoga", cancelled: true }] }]];
+  assert.deepEqual(medleyClassSessions(body, "1", date), [{ name: "Vattengympa", start: 110, end: 200 }]);
+  assert.throws(() => medleyClassSessions(body, "2", date), /Unexpected Medley timetable facility/u);
+  assert.throws(() => medleyClassSessions(body, "1", "2026-03-30"), /Unrecognized class title or Stockholm time/u);
 });

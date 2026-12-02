@@ -86,6 +86,7 @@ export type Facility = {
   sections: Section[];
   alternative?: string;
   upcoming?: boolean;
+  classes?: { source: Source; date: string; sessions: { name: string; start: number; end: number }[] };
 };
 export type Catalog = {
   version: 1;
@@ -95,6 +96,7 @@ export type Catalog = {
 };
 
 export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
+  if (key === "classes" && facility.classes?.sessions.length) return { available: true };
   const reports = facility.sections.map(section => section.amenities[key]);
   const confirmed = reports.filter(item => item.available === true);
   if (!confirmed.length) {

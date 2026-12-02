@@ -35,6 +35,8 @@ export const english = {
   sourceTranslation: "Some operator text is translated automatically. The official links have the published wording.",
   photoError: "This photo could not be loaded.", original: "Open original", previous: "Previous", next: "Next",
   booking: "Classes & booking", share: "Share", copied: "Link copied", alternative: "Nearby alternative",
+  todayClasses: "Today’s classes", viewClassSchedule: "View schedule & book",
+  noClassesToday: "No more classes are listed for today.", classesUnconfirmed: "Today’s class schedule is unavailable.",
   language: "Language", automatic: "Automatic", appearance: "Color mode", theme: "Theme",
   system: "System", light: "Light", dark: "Dark", baltic: "Baltic", slate: "Slate", sand: "Sand",
   ...placesThemeNames,

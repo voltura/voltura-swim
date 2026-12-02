@@ -11,6 +11,7 @@ Voltura Swim makes it easier to find a pool in Greater Stockholm and decide when
 - Use **Plan a swim** to find public entry at a future date and time in Stockholm. Collapse the panel to keep the active filter in a chip. Combine it with a pool length or facility amenity and look for published lane counts where a schedule supports them.
 - **Open first** puts pools admitting swimmers now first, followed by the next confirmed openings. You can also sort by name or choose **Nearest** to calculate straight-line distances on your device. Metric distance uses metres, kilometres or Swedish mil. Imperial distance uses yards or miles. Pool lengths use metres or feet. The Directions menu supports driving, walking, cycling and public transport in Apple Maps or Google Maps.
 - Open a facility for weekly and holiday hours, pool details, disruption notices, class booking, official timetables and published photos. The official website, phone, email and Facebook links are available where the operator publishes them. At Eriksdalsbadet, the app also reads its published 25 m and 50 m lane timetables.
+- Open **Classes** to see today’s published group sessions without signing in. The booking button opens the operator’s timetable, where you can check places and sign in to book. [Stockholm City group training](https://etjanster.stockholm.se/Aktivitetsbokningen/exercise) · [Medley’s Lidingö timetable](https://www.medley.se/lidingo-simhall/boka-pass/)
 - Install from Safari’s **Add to Home Screen** or Chrome’s **Install app** menu. The installed app can show the last catalogue offline. Settings offer 16 interface languages, independent System, Light and Dark modes, and 13 themes including all ten from Voltura Places. The browser icon and install assets follow the selected appearance.
 - When a new app version is ready, choose **Update now** or **Later**. You can also check for updates in Settings. Catalogue refreshes arrive independently.
 
@@ -20,6 +21,7 @@ Use Node.js 24 or later.
 
 ```sh
 npm ci
+npx playwright install chromium
 npm run import
 npm run dev
 ```

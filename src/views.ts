@@ -10,7 +10,7 @@ import { accessWording, hoursLabelNeedsReview } from "./source-policy";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;
 export type ViewContext = { t: Translate; locale: Language; now: Date; online: boolean; units: DistanceUnits };
-export type DetailTab = "hours" | "pools" | "photos";
+export type DetailTab = "hours" | "pools" | "photos" | "classes";
 export type Photo = NonNullable<Section["photos"]>[number];
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
@@ -153,12 +153,12 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   </article>`;
 }
 
-function weekly(section: Section, hours: Hours, ctx: ViewContext, heading = true) {
+function weekly(section: Section, hours: Hours, ctx: ViewContext, heading: "h3" | "h4" | false = "h4") {
   const { t, locale, now } = ctx;
   const { date } = localClock(now);
   const days = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" });
   return `<div class="hours-group">
-    ${heading ? `<h4>${hours.label ? sourceSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t("publicHours"))}</h4>` : ""}
+    ${heading ? `<${heading}>${hours.label ? sourceSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t("publicHours"))}</${heading}>` : ""}
     <dl class="hours-grid">${hours.week.map((entry, index) => {
       const currentDay = (new Date(date).getUTCDay() + 6) % 7 === index;
       const dayLabel = days.format(new Date(Date.UTC(2026, 10, 23 + index)));
@@ -265,21 +265,46 @@ function poolDetails(section: Section, ctx: ViewContext) {
 function amenitiesDetails(facility: Facility, ctx: ViewContext) {
   const { t, locale } = ctx;
   const format = new Intl.NumberFormat(locale);
-  const booking = [...new Map(facility.sections.flatMap(section => section.booking).map(link => [link.url, link])).values()];
-  const gym = facility.sections.flatMap(section => {
-    const groups = section.hours.filter(group => group.kind === "gym");
-    if (!groups.length) return [];
-    return [`${facility.sections.length > 1 ? `<p class="muted">${e(t(section.environment))}</p>` : ""}
-      ${groups.map(group => weekly(section, group, ctx, Boolean(group.label && !/^gym(?:met)?$/iu.test(group.label.trim())))).join("")}`];
-  });
   return `<section class="panel"><h2>${e(t("amenity"))}</h2>
     <dl class="hours-grid amenities">${amenityKeys.map(key => {
       const amenity = facilityAmenity(facility, key);
       return `<div><dt>${icon(key, 18)} ${e(t(key))}</dt><dd>${e(t(amenity.available === null ? "unpublished" : amenity.available ? "present" : "absent"))}
         ${amenity.count !== undefined ? ` · ${format.format(amenity.count)}` : amenity.available && (key === "sauna" || key === "hotTub") ? `<small>${e(t("countUnpublished"))}</small>` : ""}</dd></div>`;
     }).join("")}</dl>
-    ${gym.length ? `<h3>${e(t("gym"))}</h3>${gym.join("")}` : ""}
-    ${booking.length ? `<h3>${e(t("booking"))}</h3><ul class="links">${booking.map(link => `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : ""}
+  </section>`;
+}
+
+function gymDetails(facility: Facility, ctx: ViewContext) {
+  const groups = facility.sections.flatMap(section => section.hours.filter(group => group.kind === "gym")
+    .map(group => weekly(section, group, ctx, group.label && !/^gym(?:met)?$/iu.test(group.label.trim()) ? "h3" : false)));
+  return groups.length ? `<section class="panel"><h2>${icon("gym")} ${e(ctx.t("gym"))}</h2>${groups.join("")}</section>` : "";
+}
+
+function classLinks(facility: Facility) {
+  const links = facility.sections.flatMap(section => section.booking).filter(link =>
+    /aktivitetsbokningen\.stockholm\.se|\/(?:boka-pass|simskola|kurser-inom-traning)\//iu.test(link.url));
+  return [...new Map(links.map(link => [link.url, link])).values()];
+}
+
+function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>, { t, locale, now, online }: ViewContext) {
+  const { date, minute } = localClock(now);
+  const schedule = facility.classes;
+  const published = schedule && schedule.date === date && online && fresh(schedule.source, now);
+  const sessions = schedule?.sessions.filter(session => session.end > minute) ?? [];
+  const bookingLink = links.find(link => /aktivitetsbokningen\.stockholm\.se|\/(?:boka-pass)\//iu.test(link.url));
+  const official = schedule?.source.url ?? (bookingLink && facility.operator === "Stockholms stad"
+    ? "https://etjanster.stockholm.se/Aktivitetsbokningen/exercise" : bookingLink?.url);
+  const otherLinks = links.filter(link => link.url !== official && link !== bookingLink);
+  return `<section class="panel classes-panel"><h2>${icon("classes")} ${e(t("todayClasses"))}</h2>
+    ${official ? `<a class="button subtle class-booking" href="${href(official)}" target="_blank" rel="noopener">
+      ${icon("external", 16)}${e(t("viewClassSchedule"))}</a>` : ""}
+    ${published ? sessions.length ? `<ul class="class-sessions">${sessions.map(session =>
+       `<li><span><time datetime="${time(session.start)}">${time(session.start)}</time>–<time datetime="${time(session.end)}">${time(session.end)}</time></span>
+        <strong>${sourceSpan(session.name, locale, accessWording(session.name))}</strong></li>`).join("")}</ul>`
+      : `<p>${e(t("noClassesToday"))}</p>`
+      : `<p class="muted">${e(t("classesUnconfirmed"))}</p>`}
+    ${otherLinks.length ? `<ul class="links">${otherLinks.map(link =>
+      `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : ""}
   </section>`;
 }
 
@@ -302,6 +327,7 @@ function photosView(facility: Facility, ctx: ViewContext) {
 function sources(facility: Facility, ctx: ViewContext) {
   const { t, locale } = ctx;
   const found = new Map<string, Source>();
+  if (facility.classes) found.set(facility.classes.source.url, facility.classes.source);
   for (const section of facility.sections) for (const source of Object.values(section.sources)) {
     if (source && (!found.has(source.url) || (found.get(source.url)?.checkedAt ?? "") < source.checkedAt)) found.set(source.url, source);
   }
@@ -354,6 +380,8 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
   const future = planned && planned.date >= localClock(now).date && planned.date <= new Date(now.getTime() + 32 * 86_400_000).toISOString().slice(0, 10)
     ? availability(facility, now, online, area ? [area] : facility.sections, planned) : undefined;
   const tabs: DetailTab[] = gallery(facility).length ? ["hours", "pools", "photos"] : ["hours", "pools"];
+  const booking = classLinks(facility);
+  if (booking.length || facility.classes || facilityAmenity(facility, "classes").available === true) tabs.splice(2, 0, "classes");
   const notices = facilityNotices(facility, ctx, noticeOpen);
   return `<div class="detail">
     <div class="detail-tools"><a href="${base}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
@@ -370,14 +398,14 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
     ${future && planned ? `<div class="section-today planned-summary"><strong>${e(t("plan"))} · ${e(formattedDate(planned.date, ctx.locale))} · ${time(planned.minute)}</strong>
       <span>${e(t(future.kind === "open" ? "plannedEntry" : future.kind === "unconfirmed" ? "unconfirmed" : "closed"))}</span>
       <small>${e(t("planNote"))}</small></div>` : ""}
-    <nav class="tabs detail-tabs" aria-label="${e(t("section"))}">${tabs.map(value =>
+    <nav class="tabs detail-tabs${tabs.length === 4 ? " four-tabs" : ""}" aria-label="${e(t("section"))}">${tabs.map(value =>
       `<button data-tab="${value}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : ""}${e(t(value))}</button>`).join("")}</nav>
     ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx)).join("")}${notices.other}
       ${facility.operator === "Stockholms stad" && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
         ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText"))}</p>
         <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice"))}</a></aside>` : ""}`
-      : tab === "pools" ? shown.map(section => poolDetails(section, ctx)).join("") + amenitiesDetails(facility, ctx)
-      : photosView(facility, ctx)}
+      : tab === "pools" ? shown.map(section => poolDetails(section, ctx)).join("") + amenitiesDetails(facility, ctx) + gymDetails(facility, ctx)
+      : tab === "classes" ? classesDetails(facility, booking, ctx) : photosView(facility, ctx)}
     ${visitInformation(shown, ctx)}${contactInformation(shown, t)}${sources(facility, ctx)}
   </div>`;
 }

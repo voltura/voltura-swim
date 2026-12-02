@@ -659,7 +659,7 @@ document.addEventListener("click", event => {
   }
   const venue = catalogue?.facilities.find(item => item.id === (destination || selectedFacility));
   if (destination && venue) showDirections(venue, clicked.dataset.area);
-  if (tab === "hours" || tab === "pools" || tab === "photos") {
+  if (tab === "hours" || tab === "pools" || tab === "photos" || tab === "classes") {
     detailTab = tab;
     render();
     root.querySelector<HTMLElement>(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
