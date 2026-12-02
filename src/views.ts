@@ -250,6 +250,7 @@ const operatorLogos = new Map([
   ["First Camp", { src: `${base}operators/first-camp.svg`, kind: "local operator-logo-local-dark", width: 210, height: 43 }],
   ["Hällefors kommun", { src: `${base}operators/hallefors-kommun.svg`, kind: "local", width: 195, height: 83 }],
   ["Kristinehamn Arena", { src: `${base}operators/kristinehamn-arena.png`, kind: "local operator-logo-local-dark", width: 319, height: 155 }],
+  ["Ulricehamns kommun", { src: `${base}operators/ulricehamns-kommun.svg`, kind: "local operator-logo-local-dark", width: 566.93, height: 170.08 }],
   ["Mullsjö kommun", { src: `${base}operators/mullsjo-kommun.svg`, kind: "local operator-logo-local-dark", width: 171, height: 56 }],
   ["Ursand Resort & Camping", { src: `${base}operators/ursand.png`, kind: "local operator-logo-local-dark", width: 320, height: 138 }],
   ["Falu kommun", { src: `${base}operators/falu-kommun.svg`, kind: "local operator-logo-local-dark", width: 676, height: 222 }],

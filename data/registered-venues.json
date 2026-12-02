@@ -19155,5 +19155,68 @@
         "caption": "Pool i Kristinehamn Arena"
       }]
     }]
+  },
+  {
+    "id": "ulricehamns-simhall",
+    "name": "Ulricehamns simhall",
+    "municipalityCode": "1491",
+    "operator": "Ulricehamns kommun",
+    "format": "datedUlricehamnSimhall",
+    "url": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen",
+    "directory": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv",
+    "hoursUrl": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/oppettider-och-priser",
+    "factsUrl": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/oppettider-och-priser",
+    "address": "Tre Rosors väg 2",
+    "district": "Ulricehamn",
+    "location": [
+      57.7896259,
+      13.4279019
+    ],
+    "contact": {
+      "phone": "0321-59 59 00",
+      "email": "simhallen@ulricehamn.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "lanes": 6,
+        "kind": "lap"
+      },
+      {
+        "name": "Mellanbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Lekland",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Öppettider, priser och mellanbassängens bokningar",
+          "url": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/oppettider-och-priser"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/ulricehamn/produkter/sim--sporthall/",
+        "publisher": "Västsverige",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/6u778vg3c4dg9ns0gn9n/badhus_2.jpg",
+            "preview": "https://images.vastsverige.com/publishedmedia/6u778vg3c4dg9ns0gn9n/badhus_2.jpg?w=600&f=webp",
+            "caption": "Simbassängen i Ulricehamn"
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -1957,6 +1957,69 @@ function falkopingClockText(text) {
     (_, start, startMinute, end, endMinute) => `${start}:${startMinute ?? "00"}–${end}:${endMinute ?? "00"}`);
 }
 
+function parseUlricehamnSimhall($, _venue, source, today) {
+  const winter = heading($, "^Öppettider 31 augusti till 31 maj$").parent();
+  const summer = heading($, "^Öppettider 1 juni till 30 augusti$").parent();
+  const hours = [
+    makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source),
+    makeGroup({ label: "Badet", kind: "swim" }, emptyWeek(), source),
+    makeGroup({ label: "Gymmet", kind: "gym" }, emptyWeek(), source),
+  ];
+  const parseWeekBlock = block => {
+    if (!/kassan stänger 30 minuter innan badet stänger/iu.test(normal(block.text()))) {
+      throw new Error("Missing Ulricehamn simhall admission cutoff");
+    }
+    const week = emptyWeek();
+    for (const header of block.find("h3,h4").toArray()) {
+      const index = weekdays.indexOf(normal($(header).text()).toLowerCase());
+      if (index < 0) continue;
+      const rows = lines($, $(header).nextUntil("h3,h4").filter("p"));
+      if (/^stängt\.?$/iu.test(rows[0] ?? "")) { week[index] = [[], [], []]; continue; }
+      const bath = rows.find(row => /^badet:/iu.test(row));
+      const gym = rows.find(row => /^gymmet:/iu.test(row));
+      const windows = outdoorClockRanges((bath ?? "").replace(/\s+till\s+/giu, "–"));
+      const gymWindows = outdoorClockRanges(gym ?? "");
+      if (windows === null || gymWindows === null) throw new Error("Missing Ulricehamn simhall weekday hours");
+      if (/vuxenbad/iu.test(bath)) Object.assign(windows.at(-1), { restricted: true, note: "Vuxenbad (18+)" });
+      const seniors = rows.find(row => /^pensionärsbad:/iu.test(row));
+      if (seniors) windows.push(...outdoorClockRanges(seniors).map(interval => ({ ...interval, restricted: true, note: "Pensionärsbad" })));
+      const entry = combineSwimWindows(windows.map(({ start, end }) => ({ start, end })))
+        .map(({ start, end }) => ({ start, end: end - 30 })).filter(interval => interval.start < interval.end);
+      week[index] = [entry, windows.sort((a, b) => a.start - b.start), gymWindows];
+    }
+    if (week.some(value => value === null)) throw new Error("Incomplete Ulricehamn simhall timetable");
+    return week;
+  };
+  const winterWeek = parseWeekBlock(winter);
+  const published = $("dt").filter((_, node) => /^senast uppdaterad:/iu.test(normal($(node).text()))).next("dd").first().text();
+  const publishedYear = Number(published.match(/20\d{2}/u)?.[0]);
+  const summerStart = publishedYear ? dateOf(normal(summer.find("h3").first().text()), today, publishedYear) : undefined;
+  const summerWeek = summerStart ? parseWeekBlock(summer) : undefined;
+  const aliases = { "trettondag jul": "trettondagen", långfredag: "långfredagen", "1 maj": "första maj",
+    "kristi himmelsfärds dag": "kristi himmelsfärd", "sveriges nationaldag": "nationaldagen" };
+  const holidayNames = new Set(Object.keys(holidayDates(Number(today.slice(0, 4)))));
+  const holidays = winter.find("h3").filter((_, node) => /^Övriga stängda helgdagar$/iu.test(normal($(node).text())))
+    .nextUntil("h3").find("li").toArray().flatMap(node => {
+      const name = normal($(node).text()).toLowerCase().replace(/\.$/u, "");
+      const holiday = aliases[name] ?? name;
+      return holidayNames.has(holiday) ? [{ name: holiday, kind: "closed" }] : [];
+    });
+  if (!holidays.length) throw new Error("Missing Ulricehamn simhall public holidays");
+  const exceptions = [];
+  for (let offset = 0; offset < 42; offset++) {
+    const date = addDays(today, offset);
+    const weekday = (new Date(date).getUTCDay() + 6) % 7;
+    const day = date.slice(5);
+    const closures = holidayDates(Number(date.slice(0, 4)));
+    const closed = holidays.some(holiday => closures[holiday.name] === date);
+    const week = day < "06-01" || day >= "08-31" ? winterWeek
+      : date >= summerStart && date.slice(0, 4) === summerStart?.slice(0, 4) ? summerWeek : undefined;
+    if (closed) hours.forEach(group => addOverride(exceptions, group, date, []));
+    else if (week) hours.forEach((group, index) => addOverride(exceptions, group, date, week[weekday][index]));
+  }
+  return { hours, exceptions, holidays };
+}
+
 function parseOdenbadet($, _venue, source, today) {
   const specs = [
     { match: /reception/iu, column: "Reception", label: "Reception", kind: "entry" },
@@ -10151,6 +10214,7 @@ const parsers = {
   oskarshamnSwim: parseOskarshamnSwim,
   salaSwim: parseSalaSwim,
   monsterasHours: parseMonsterasHours,
+  datedUlricehamnSimhall: parseUlricehamnSimhall,
   datedTarnabadet: parseTarnabadet,
   hudikSwim: parseHudikSwim,
   datedKarlskronaSwim: parseKarlskronaSwim,
