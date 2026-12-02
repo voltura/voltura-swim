@@ -252,6 +252,16 @@
     ]
   },
   {
+    "municipalityCode": "0562",
+    "status": "in review",
+    "sources": [
+      "https://finspang.se/kulturochfritid/idrott-motion-och-friluftsliv/arena-grosvad---en-multisportarena",
+      "https://finspang.se/kulturochfritid/idrott-motion-och-friluftsliv/bad-paddling-och-fiske/badplatser-i-finspang",
+      "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
+      "https://www.actic.se/hitta-gym/finspang/grosvad/oppettider/"
+    ]
+  },
+  {
     "municipalityCode": "0488",
     "status": "in review",
     "sources": [

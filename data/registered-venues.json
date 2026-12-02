@@ -2685,6 +2685,42 @@
     ]
   },
   {
+    "id": "arena-grosvad",
+    "name": "Arena Grosvad",
+    "municipalityCode": "0562",
+    "operator": "Actic",
+    "format": "acticTabs",
+    "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
+    "factsUrl": "https://www.actic.se/hitta-gym/finspang/grosvad/",
+    "factsSelector": "main .page-component-center-info-contact",
+    "directory": "https://finspang.se/kulturochfritid/idrott-motion-och-friluftsliv/arena-grosvad---en-multisportarena",
+    "address": "Grosvadsvägen 5",
+    "district": "Finspång",
+    "location": [58.714219, 15.8064],
+    "groups": [
+      { "heading": "Bad", "label": "Bad", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
+      { "heading": "Äventyrsbad", "label": "Äventyrsbad", "kind": "swim", "poolKind": "leisure" }
+    ],
+    "pools": [
+      { "name": "25-metersbassängen", "length": 25, "kind": "lap" },
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Äventyrsbadet", "kind": "leisure" },
+      { "name": "Miniäventyret", "kind": "leisure" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "schedule": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/#bassangschema",
+    "visit": {
+      "notes": [],
+      "links": [
+        { "title": "Badentré", "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/#priser" },
+        { "title": "Avvikande öppettider och särskilda badtider", "url": "https://www.actic.se/hitta-gym/finspang/grosvad/oppettider/" }
+      ]
+    },
+    "photoSources": [{
+      "selector": "main img[src*='Actic-Finspang-Bad-Bassang'], main img[src*='actic-grosvad-arena-aventyrsbad']"
+    }]
+  },
+  {
     "id": "lovangers-badhus",
     "name": "Lövångers badhus",
     "operator": "Lövångers Folkets Hus",
