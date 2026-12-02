@@ -1529,6 +1529,40 @@
     ]
   },
   {
+    "municipalityCode": "2031",
+    "status": "in review",
+    "sources": [
+      "https://www.rattvik.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser.html",
+      "https://www.enabadet.se/",
+      "https://www.enabadet.se/oppettider/",
+      "https://firstcamp.se/destinationer/enabadet-rattvik"
+    ]
+  },
+  {
+    "municipalityCode": "2082",
+    "status": "in review",
+    "sources": [
+      "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/",
+      "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/",
+      "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
+      "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/vattentraning/",
+      "https://sater.se/gora-uppleva/bad/",
+      "https://sater.se/barn-utbildning/lasarstider/"
+    ]
+  },
+  {
+    "municipalityCode": "2083",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://hedemora.se/se-och-uppleva/motion-och-idrott/vasahallen/",
+      "https://hedemora.se/vasahallens-simhall-forblir-stangd/",
+      "https://hedemora.se/wp-content/uploads/2025/12/protokoll-ks-2025-12-09-212-233.pdf#page=20",
+      "https://hedemora.se/se-och-uppleva/natur/badplatser/",
+      "https://fisab.se/lediga-lokaler/hagg%C3%A5rdsbadet-42066979"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "2021",
     "status": "coverage verified",
     "sources": [

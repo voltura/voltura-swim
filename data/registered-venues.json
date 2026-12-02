@@ -12729,6 +12729,154 @@
     }]
   },
   {
+    "id": "enabadet-rattvik",
+    "name": "Enåbadet",
+    "municipalityCode": "2031",
+    "operator": "First Camp",
+    "format": "enaPoolWeek",
+    "url": "https://www.enabadet.se/",
+    "hoursUrl": "https://www.enabadet.se/oppettider/",
+    "directory": "https://www.rattvik.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser.html",
+    "address": "Enåbadsvägen 8",
+    "district": "Rättvik",
+    "location": [
+      60.890421,
+      15.132043
+    ],
+    "contact": {
+      "phone": "+4624856100",
+      "email": "enabadet@firstcamp.se"
+    },
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://firstcamp.se/destinationer/enabadet-rattvik",
+        "images": [
+          {
+            "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/09/28I0829-original-66689-768x512-1.jpg",
+            "caption": "Bassängen på Enåbadet"
+          }
+        ],
+        "publisher": "First Camp"
+      }
+    ]
+  },
+  {
+    "id": "skonvikshallen",
+    "name": "Skönvikshallen",
+    "municipalityCode": "2082",
+    "operator": "Säters kommun",
+    "directory": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/",
+    "district": "Säter",
+    "contact": {
+      "phone": "+4622555311"
+    },
+    "format": "skonvikPublicWeek",
+    "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/",
+    "hoursUrl": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/",
+    "factsUrl": "https://sater.se/barn-utbildning/lasarstider/",
+    "address": "Jönshyttevägen 2",
+    "location": [
+      60.34428,
+      15.71947
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6
+      },
+      {
+        "name": "Lilla bassängen",
+        "kind": "teaching",
+        "length": 10
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.siljannews.se/sater/gratis-bad-for-kommunanstallda-blir-permanent-over-900-besok-forsta-aret/",
+        "images": [
+          {
+            "url": "https://admin.siljannews.se/wp-content/uploads/2025/02/Namnlos-design-35-e1739178981332.jpg",
+            "caption": "Skönvikshallen"
+          }
+        ],
+        "publisher": "Säters kommun"
+      }
+    ]
+  },
+  {
+    "id": "skonviks-varmbad",
+    "name": "Skönviks varmbad",
+    "municipalityCode": "2082",
+    "operator": "Säters kommun",
+    "directory": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/",
+    "district": "Säter",
+    "contact": {
+      "phone": "+4622555311"
+    },
+    "format": "skonvikWarmWeek",
+    "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
+    "hoursUrl": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/vattentraning/",
+    "address": "Jönshyttevägen 5",
+    "location": [
+      60.341731,
+      15.717658
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka egen vattenträning eller babybad",
+        "url": "https://fri.sater.se/passbokning/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Använd entrén till Folktandvården. Varmbadet ligger på nedre plan."
+      ],
+      "links": [
+        {
+          "title": "Bad- och bokningsinformation",
+          "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/"
+        }
+      ]
+    }
+  },
+  {
     "id": "saffle-simhall",
     "name": "Säffle simhall",
     "municipalityCode": "1785",
