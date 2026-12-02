@@ -7512,6 +7512,14 @@ function parseKlaralvsbadet($, _venue, source, today) {
   return { hours: [swim, entry], exceptions };
 }
 
+function parseHindasgarden($, _venue, source) {
+  const heading = $("p").filter((_, node) => /^Öppettider spa$/iu.test(normal($(node).text()))).first();
+  const publicAccess = /komma över dagen/iu.test(normal(heading.parent().text()));
+  const week = parseWeek(lines($, heading.next("p")).map(row => row.replace(/(\d{1,2}),(\d{2})/gu, "$1:$2")));
+  if (!publicAccess || !week.slice(0, 5).every(day => day?.length)) throw new Error("Missing public spa hours for Hindåsgården");
+  return { hours: [makeGroup({ label: "Spa och bassäng", kind: "swim", poolKind: "leisure" }, week, source)] };
+}
+
 function parseClub($, _venue, source) {
   const scope = $("main").length ? $("main") : $("body");
   const week = emptyWeek();
@@ -14172,6 +14180,7 @@ const parsers = {
   weekSpans: parseWeekSpans,
   halsansHus: parseHalsansHus,
   clubWeek: parseClub,
+  hindasgardenHours: parseHindasgarden,
   botkyrkaTable: (page, _venue, source, today) => parseBotkyrka(page, source, today),
   datedGullringen: parseGullringen,
   datedGrodis: parseGrodis,
@@ -14398,7 +14407,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = missingOptionalHours
     ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "ratansSeason"].includes(venue.format);
-  const scheduleMayBeUnpublished = ["vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool"].includes(venue.format);
+  const scheduleMayBeUnpublished = ["vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||

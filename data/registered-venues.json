@@ -15917,6 +15917,32 @@
     }]
   },
   {
+    "id": "hindasgarden-spa",
+    "name": "Hindåsgården Spa",
+    "municipalityCode": "1401",
+    "operator": "Hindåsgården",
+    "format": "hindasgardenHours",
+    "url": "https://hindasgarden.se/spa/",
+    "directory": "https://www.vastsverige.com/harryda/hindas/",
+    "address": "Ivar Bergers väg 2",
+    "district": "Hindås",
+    "location": [57.7046746, 12.4718981],
+    "amenities": ["sauna", "gym"],
+    "pools": [
+      { "name": "Inomhusbassäng med jetstream", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Dagbesök erbjuds. Kontakta anläggningen för bokning och aktuella helgtider."],
+      "links": [{ "title": "Boka dagbesök", "url": "https://hindasgarden.se/kontakt/" }]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/wp-content/uploads/2018/06/bild-spaerb.hemsida.jpg", "caption": "Inomhusbassängen på Hindåsgården" },
+        { "url": "/wp-content/uploads/2018/05/bla-pool.jpg", "caption": "Hindåsgårdens poolområde" }
+      ]
+    }]
+  },
+  {
     "id": "hjortviken-pool-club",
     "name": "Hjortviken Pool Club",
     "municipalityCode": "1401",

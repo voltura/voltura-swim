@@ -503,6 +503,19 @@ test("registered facts accept structured addresses and coordinates and fall back
   assert.deepEqual(facts(" ", 91, 18.2, maps), { address: venue.address, location: [59.5, 18.3] });
 });
 
+test("Hindåsgården publishes public weekday spa hours and leaves unlisted weekends unknown", () => {
+  const venue = { id: "hindasgarden-spa", name: "Hindåsgården Spa", operator: "Hindåsgården",
+    municipalityCode: "1401", format: "hindasgardenHours", url: "https://hindasgarden.se/spa/" };
+  const source = `<div><p>Det går också bra att komma över dagen.</p><p><strong>Öppettider spa</strong></p>
+    <p>Måndag – Torsdag 09,00-20,00<br>Fredag 09,00-14,00</p></div>`;
+  const parse = html => parseRegistered(venue, html, html, "2026-12-02", "2026-12-02T18:00:00Z");
+  const [section] = parse(source).sections;
+  assert.deepEqual(section.hours[0].week, [
+    ...Array.from({ length: 4 }, () => [{ start: 540, end: 1200 }]), [{ start: 540, end: 840 }], null, null,
+  ]);
+  assert.throws(() => parse(source.replace("komma över dagen", "bada som hotellgäst")), /Missing public spa hours/u);
+});
+
 test("Pirate Island preserves dated admission and bounds its calendar to the requested years", () => {
   const venue = { id: "pirate-pool", name: "Pirate pool", municipalityCode: "0840", operator: "Fixture",
     url: "https://example.com/", format: "datedPirateIslandCalendar" };
