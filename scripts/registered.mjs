@@ -4465,6 +4465,39 @@ function parseVellingeHours($, venue, source, today) {
   return { hours: [swim, entry], exceptions, notices };
 }
 
+function parseHalsansHus($, _venue, source, today) {
+  const regular = $("main p,h2,h3").filter((_, node) =>
+    /^Öppettider Simhall\s*\/\s*Reception$/iu.test(normal($(node).text()))).first();
+  const table = regular.nextAll("table").first();
+  const week = emptyWeek();
+  for (const [label, time = ""] of tableRows($, table)) {
+    const day = weekdays.indexOf(label.toLowerCase());
+    if (day >= 0) week[day] = clockRanges(time);
+  }
+  if (week.some(value => value === null)) throw new Error("Missing Hälsans Hus swim hours");
+  const swim = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  const holiday = heading($, "^Öppettider Jul (?:&|och) Nyår 20\\d{2}");
+  const year = Number(holiday.text().match(/20\d{2}/u)?.[0]);
+  const exceptions = [];
+  const notices = [];
+  if (year) {
+    const holidays = { ...holidayDates(year), nyårsdagen: year + 1 + "-01-01" };
+    const tables = holiday.nextUntil("h1,h2", "table").toArray();
+    for (const [label, time = ""] of tables.flatMap(node => tableRows($, node))) {
+      const month = Number(label.match(/\d{1,2}\/(\d{1,2})/u)?.[1]);
+      const name = label.toLowerCase().replace(/^annandagen$/u, "annandag jul");
+      const date = month ? dateOf(label, today, year + Number(month === 1)) : holidays[name];
+      const windows = clockRanges(time);
+      if (!date || windows === null) continue;
+      addOverride(exceptions, swim, date, windows);
+      if (/stängt julstäd/iu.test(time)) {
+        notices.push({ from: date, to: date, text: "Stängt för julstädning", url: source.url });
+      }
+    }
+  }
+  return { hours: [swim], exceptions, notices };
+}
+
 function parseWeekSpans($, venue, source, today) {
   const tables = $("main table").toArray();
   const hours = venue.groups.map(spec => {
@@ -7795,6 +7828,7 @@ const parsers = {
   datedLandbadet: parseLandbadet,
   datedHafstenPool: parseHafstenPool,
   weekSpans: parseWeekSpans,
+  halsansHus: parseHalsansHus,
   clubWeek: parseClub,
   botkyrkaTable: (page, _venue, source, today) => parseBotkyrka(page, source, today),
   gotlandCalendar: parseGotlandCalendar,

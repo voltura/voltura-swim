@@ -9045,6 +9045,47 @@
     ]
   },
   {
+    "id": "halsans-hus-aseda",
+    "name": "Hälsans Hus",
+    "municipalityCode": "0760",
+    "operator": "Hälsans Hus",
+    "format": "halsansHus",
+    "environment": "indoor",
+    "url": "https://halsans-hus.com/simhall",
+    "hoursUrl": "https://halsans-hus.com/oppettider",
+    "directory": "https://www.uppvidinge.se/uppleva-och-gora/idrott-och-motion/simhall.html",
+    "address": "Hälsans väg 2",
+    "district": "Åseda",
+    "location": [57.16823, 15.345602],
+    "pools": [
+      { "name": "Motionsbassäng", "length": 25, "lanes": 5, "kind": "lap" },
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Rehabbassäng", "kind": "teaching" }
+    ],
+    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "contact": { "phone": "+4647471140", "email": "info@halsans-hus.com" },
+    "visit": {
+      "links": [
+        { "title": "Entrépriser", "url": "https://halsans-hus.com/priser" },
+        { "title": "Simskola", "url": "https://halsans-hus.com/simskola" },
+        { "title": "Babysim och småbarnssim", "url": "https://halsans-hus.com/babysim" }
+      ]
+    },
+    "photoSources": [{
+      "images": [
+        {
+          "url": "https://d1da7yrcucvk6m.cloudfront.net/sites/505/media/203690_medium_Josefins_Foto_stora_b_32.jpg",
+          "preview": "https://d1da7yrcucvk6m.cloudfront.net/sites/505/media/203690_small_Josefins_Foto_stora_b_32.jpg",
+          "caption": "Stora bassängen på Hälsans Hus"
+        },
+        {
+          "url": "https://d1da7yrcucvk6m.cloudfront.net/sites/505/media/203215_medium_Josefins_Foto_Lilla_bass%C3%A4ngen_30.jpg",
+          "caption": "Lilla bassängen på Hälsans Hus"
+        }
+      ]
+    }]
+  },
+  {
     "id": "gislebadet",
     "name": "Gislebadet",
     "operator": "Gislaveds kommun",
