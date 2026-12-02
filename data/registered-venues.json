@@ -5172,6 +5172,132 @@
     }]
   },
   {
+    "id": "mariestads-badhus",
+    "name": "Mariestads badhus",
+    "operator": "Mariestads kommun",
+    "municipalityCode": "1493",
+    "directory": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun",
+    "format": "mariestadsBadhus",
+    "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/om-badhuset",
+    "hoursUrl": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/oppettider-och-priser-badhuset",
+    "address": "Göteborgsvägen 4",
+    "district": "Mariestad",
+    "location": [
+      58.706951,
+      13.822544
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 4,
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Mellanbassäng",
+        "kind": "teaching",
+        "temperature": [
+          33,
+          33
+        ]
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure",
+        "temperature": [
+          33,
+          33
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/oppettider-och-priser-badhuset"
+        }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.flickr.com/photos/71432201@N00/48645838226/",
+      "publisher": "stillbild / CC BY-SA 2.0",
+      "images": [{
+        "url": "https://farm66.static.flickr.com/65535/48645838226_f6645f36db.jpg",
+        "caption": "Entrén till Mariestads badhus"
+      }]
+    }]
+  },
+  {
+    "id": "ekuddens-utebassanger",
+    "name": "Ekuddens utebassänger",
+    "operator": "Mariestads kommun",
+    "municipalityCode": "1493",
+    "directory": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun",
+    "format": "datedEkudden",
+    "environment": "outdoor",
+    "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/om-ekuddens-utebassanger",
+    "hoursUrl": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/oppettider-och-priser-ekuddens-utebassanger",
+    "address": "Ekuddenvägen 42",
+    "district": "Ekudden",
+    "location": [
+      58.715405,
+      13.797103
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Bassängerna håller cirka 24 °C när vädret tillåter det."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/oppettider-och-priser-ekuddens-utebassanger"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/mariestad/produkter/mariestads-badhus/",
+        "publisher": "Västsverige",
+        "images": [
+          {
+            "url": "https://www.vastsverige.com/globalassets/migratedresources/mariestad/bassangbad.jpg",
+            "preview": "https://www.vastsverige.com/globalassets/migratedresources/mariestad/bassangbad.jpg?w=720&h=525&m=Crop&f=webp&q=75",
+            "caption": "Bad i Ekuddens utebassänger"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "valbobadet",
     "name": "Valbobadet",
     "municipalityCode": "2180",

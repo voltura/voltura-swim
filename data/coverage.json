@@ -797,5 +797,14 @@
       "https://eksjo.se/kommun-och-politik/kommunfakta-och-statistik/fakta-statistik-och-nyckeltal",
       "https://eksjo.se/kultur-och-fritid/fritid-och-friluftsliv/badplatser"
     ]
+  },
+  {
+    "municipalityCode": "1493",
+    "status": "in review",
+    "sources": [
+      "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun",
+      "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/oppettider-och-priser-badhuset",
+      "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/oppettider-och-priser-ekuddens-utebassanger"
+    ]
   }
 ]
