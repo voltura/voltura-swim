@@ -162,7 +162,7 @@ function shell(content: string) {
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button></div>
+  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="button report-button" data-action="report">${tHtml("reportMissing")}</button></div>
     <p id="catalogue-age">${catalogue ? e(t("updated", { date: formattedDate(catalogue.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) })) : ""}</p>
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
