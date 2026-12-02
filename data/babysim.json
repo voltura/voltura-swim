@@ -80,6 +80,10 @@
     "url": "https://www.stenungsund.se/arenan/stenungsund-arena/simhall/babybad-och-babysim",
     "evidence": "erbjuds babysim via Simmis"
   },
+  "hoganas-sportcenter": {
+    "url": "https://aquadelfin.se/kursschema.html",
+    "evidence": "Babysim\\s*,\\s*Nybörjare[\\s\\S]+Friluftsvägen\\s+10"
+  },
   "pepparrotsbadet": {
     "url": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/bassanger/rehabbassangen.html",
     "evidence": "Babysim \\(0-3 år\\)"

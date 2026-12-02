@@ -177,6 +177,7 @@ const operatorLogos = new Map([
     ["Skellefteå kommun", "skelleftea-kommun.webp", 632, 198],
     ["Uppsala kommun", "uppsala-kommun.png", 464, 117],
     ["Perstorps kommun", "perstorps-kommun.svg", 152.93, 76.25],
+    ["Höganäs kommun", "hoganas-kommun.svg", 160, 77],
     ["Enköpings kommun", "enkopings-kommun.svg", 371, 152],
     ["Luleå kommun", "lulea-kommun.svg", 400, 276],
     ["Osby kommun", "osby-kommun.png", 545, 215],

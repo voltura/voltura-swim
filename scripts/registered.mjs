@@ -8040,6 +8040,49 @@ function parseHoorSwim($, _venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseHoganasHours($, venue, source, today) {
+  const table = $("main table").first();
+  const specs = [
+    { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { label: "Bad för alla", kind: "swim", poolKind: "leisure" },
+    { label: "Rehab och bad med bebis", kind: "swim", poolKind: "leisure" },
+  ];
+  const weeks = specs.map(() => emptyWeek());
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+    if (day < 0) continue;
+    const schedule = [[], [], []];
+    for (const line of lines($, cells.eq(1))) {
+      const match = line.match(/^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s+(.+)/u);
+      if (!match) continue;
+      const slot = clockRanges(match[1])[0];
+      const label = match[2];
+      if (/^(?:motionssim|lunchsim)/iu.test(label)) schedule[0].push(slot);
+      if (/^bad för alla/iu.test(label)) schedule[1].push(slot);
+      if (/^(?:rehab.bad|bad med bebis)/iu.test(label)) schedule[2].push({
+        ...slot, restricted: true, note: /bebis/iu.test(label) ? "Rehab och bad med bebis" : "Rehab-bad",
+      });
+    }
+    schedule.forEach((value, index) => { weeks[index][day] = combineSwimWindows(value); });
+  }
+  if (weeks.some(week => week.includes(null))) throw new Error("Incomplete Höganäs swimming timetable");
+  const section = heading($, "^Avvikande öppettider$").parent();
+  const closedList = section.find("p").filter((_, node) => /^Stängda dagar$/iu.test(normal($(node).text()))).first().next("ul");
+  const exceptions = lines($, closedList.children("li")).flatMap(row => {
+    const label = row.replace(/(\d{1,2})-(\p{L}+)/u, "$1 $2");
+    const publishedYear = label.match(/\((20\d{2})\)/u)?.[1];
+    const date = publishedYear ? dateOf(label, today, Number(publishedYear)) : osbyPublishedDate(label, today);
+    return date && date >= today ? [{ from: date, to: date, intervals: [] }] : [];
+  });
+  const renovating = /under tiden som simhallen renoveras/iu.test(normal($("main").text()));
+  const notices = renovating ? [{
+    text: "Den äldre delen av simhallen renoveras. Hopptornsbassängen och multibassängen har öppet enligt det tillfälliga schemat.",
+    url: venue.visit.links[0].url, ongoing: true,
+  }] : [];
+  return { hours: specs.map((spec, index) => makeGroup(spec, weeks[index], source)), exceptions, notices };
+}
+
 function parseBurlovsbadet($, _venue, source, today) {
   const swimWeek = emptyWeek();
   const entryWeek = emptyWeek();
@@ -10220,6 +10263,7 @@ const parsers = {
   kalixSportCity: parseKalixSportCity,
   haparandaHours: parseHaparandaHours,
   vellingeHours: parseVellingeHours,
+  hoganasHours: parseHoganasHours,
   burlovsbadet: parseBurlovsbadet,
   skurupOutdoor: parseSkurupOutdoor,
   sjoboIndoor: parseSjoboIndoor,

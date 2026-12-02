@@ -9013,6 +9013,67 @@
     }]
   },
   {
+    "id": "hoganas-sportcenter",
+    "name": "Höganäs Sportcenter",
+    "operator": "Höganäs kommun",
+    "municipalityCode": "1284",
+    "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter.html",
+    "hoursUrl": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/simhallens-oppettider.html",
+    "directory": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter.html",
+    "address": "Friluftsvägen 10",
+    "district": "Lerberget",
+    "location": [
+      56.185117,
+      12.56637
+    ],
+    "format": "hoganasHours",
+    "pools": [
+      {
+        "name": "Hopptornsbassängen",
+        "length": 25,
+        "temperature": [
+          27,
+          27
+        ],
+        "lanes": 6,
+        "kind": "lap"
+      },
+      {
+        "name": "Multibassängen",
+        "temperature": [
+          33,
+          33
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Renovering av simhallen",
+          "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/renovering-av-simhallen.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter.html",
+        "images": [
+          {
+            "url": "/images/200.df6651c1a18c3ed14668aa/1793633009257/Bass%C3%A4ng%20Sportcenter,%20konstv%C3%A4gg.webp",
+            "preview": "/images/200.df6651c1a18c3ed14668aa/1793633009257/x480p/Bass%C3%A4ng%20Sportcenter,%20konstv%C3%A4gg.webp",
+            "caption": "Simbassängen i Höganäs Sportcenter"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "gullmarsborgs-simhall",
     "name": "Gullmarsborgs simhall",
     "municipalityCode": "1484",
