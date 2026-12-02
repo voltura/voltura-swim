@@ -1,0 +1,274 @@
+import { load } from "cheerio";
+import { minute, normal, parseContact, parsePools, slug } from "./stockholm.mjs";
+
+const medley = "https://www.medley.se";
+export const medleyDirectory = medley + "/vara-anlaggningar/";
+const outdoor = new Set(["norskogsbadet", "svedenbadet", "huvudstabadet"]);
+const municipalities = {
+  jarfallabadet: "Järfälla", "nacka-simhall": "Nacka", nackenbadet: "Nacka",
+  "sollentuna-sim-och-sporthall": "Sollentuna", "tyreso-aquarena": "Tyresö", "taby-simhall": "Täby",
+  vilundabadet: "Upplands Väsby", norskogsbadet: "Danderyd", "sora-simhall": "Österåker",
+  solskiftesbadet: "Österåker", "solna-simhall": "Solna", svedenbadet: "Solna",
+  huvudstabadet: "Solna", "lidingo-simhall": "Lidingö", "myrsjo-badhus": "Nacka",
+};
+
+function rowKind(label, isOutdoor) {
+  if (/entré|insläpp|^reception/iu.test(label) && !/simhall/iu.test(label)) return "entry";
+  if (/^gym\b/iu.test(label)) return "gym";
+  if (/^(?:simhall|\d{2}\s*[- ]?m(?:\s|-).*(?:bassäng|motionssim|snabbsim)|undervisningsbassäng|multibassäng|äventyrs|familjebad|kvinnosim|öppet i samband)/iu.test(label)
+      || (isOutdoor && !/café|kafé|kiosk/iu.test(label))) return "swim";
+}
+
+function timePairs(values) {
+  if (values.length % 2 !== 0) return null;
+  const intervals = [];
+  for (let index = 0; index < values.length; index += 2) {
+    const start = minute(values[index]), end = minute(values[index + 1]);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end || end > 1440) return null;
+    intervals.push({ start, end });
+  }
+  return intervals;
+}
+
+function isoDate(label, today) {
+  const match = label.match(/\((\d{1,2})\s+([A-Za-z]{3})\.?\)/u);
+  if (!match) return undefined;
+  const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const month = months.indexOf(match[2].toLowerCase()) + 1;
+  if (!month) return undefined;
+  const year = Number(today.slice(0, 4));
+  const suffix = `-${String(month).padStart(2, "0")}-${match[1].padStart(2, "0")}`;
+  const thisYear = year + suffix;
+  if (new Date(today).getTime() - new Date(thisYear).getTime() > 183 * 86_400_000) return year + 1 + suffix;
+  return thisYear;
+}
+
+export function medleyHours($, venue, today, checkedAt) {
+  const source = { url: venue.url + "oppettider/", checkedAt };
+  const groups = $("table tbody tr").toArray().flatMap(row => {
+    const cells = $(row).children("td").toArray();
+    const label = normal($(cells[0]).text());
+    const kind = rowKind(label, venue.environment === "outdoor");
+    if (!kind || cells.length !== 8) return [];
+    const restricted = /kvinnosim|bokad aktivitet/iu.test(label) || venue.id === "solskiftesbadet";
+    const week = cells.slice(1).map(cell => {
+      const el = $(cell);
+      const values = el.find("time[datetime]").toArray().map(node => $(node).attr("datetime"));
+      if (!values.length) return el.find(".closed").length || /stängt/iu.test(el.text()) ? [] : null;
+      return timePairs(values)?.map(interval => ({ ...interval, ...(restricted ? { restricted: true } : {}) })) ?? null;
+    });
+    const poolLength = label.match(/\b(25|50)[ -]*m\b/iu)?.[1];
+    const poolKind = poolLength ? "lap" : /undervisningsbassäng|multibassäng/iu.test(label) ? "teaching" : /äventyrs|familjebad/iu.test(label) ? "leisure" : undefined;
+    const group = { label, kind, week, notes: restricted ? [label] : [], source,
+      ...(poolLength ? { poolLength: Number(poolLength) } : {}), ...(poolKind ? { poolKind } : {}) };
+    return kind === "swim" && /\bgym\b/iu.test(label) ? [group, { ...group, kind: "gym" }] : [group];
+  });
+  // An explicit admission row takes precedence over a longer staffed reception window.
+  const explicit = groups.some(group => group.kind === "entry" && /entré|insläpp/iu.test(group.label));
+  const hours = groups.filter(group => !explicit || group.kind !== "entry" || /entré|insläpp/iu.test(group.label));
+  const exceptions = [];
+  const notices = [];
+  for (const header of $(".info-box h4").toArray()) {
+    const label = normal($(header).text());
+    const group = hours.find(entry => entry.label.toLowerCase() === label.toLowerCase());
+    if (!group) continue;
+    for (const item of $(header).parent().find(".price-item").toArray()) {
+      const name = normal($(item).find(".price-label").text());
+      const value = normal($(item).find(".price-value").text());
+      const date = isoDate(name, today);
+      if (!date) continue;
+      const times = [...value.matchAll(/\b\d{1,2}:\d{2}\b/gu)].map(match => match[0]);
+      const intervals = /stängt/iu.test(value) ? [] : times.length ? timePairs(times) : null;
+      if (!intervals) continue;
+      const override = { label: group.label, kind: group.kind, from: date, to: date, intervals };
+      const prior = exceptions.find(entry => entry.label === group.label && entry.from === date);
+      if (prior) {
+        if (JSON.stringify(prior.intervals) !== JSON.stringify(intervals)) {
+          prior.intervals = [];
+          notices.push({ text: `${label}: ${name} · ${value}`, url: source.url, from: date, to: date });
+        }
+      } else {
+        exceptions.push(override);
+        if (!/jul|nyår|trettondag|påsk|midsommar/iu.test(name)) {
+          notices.push({ text: `${label}: ${name} · ${value}`, url: source.url, from: date, to: date });
+        }
+      }
+    }
+  }
+  for (const group of hours) {
+    if (group.kind !== "swim") continue;
+    const counterpart = hours.find(entry => entry.kind === "gym" && entry.label === group.label);
+    if (counterpart) exceptions.push(...exceptions.filter(exception => exception.label === group.label && exception.kind === "swim")
+      .map(exception => ({ ...exception, kind: "gym" })));
+  }
+  return { hours, exceptions, notices, source };
+}
+
+export function medleyRoster(html) {
+  const $ = load(html);
+  const region = $(".region").filter((_index, item) => normal($(item).find("h4").first().text()) === "Stor-Stockholm");
+  const entries = region.find("a[href]").toArray().flatMap(item => {
+    const url = new URL($(item).attr("href"), medley);
+    const id = slug(url);
+    if (url.origin !== medley || !/^\/[a-z0-9-]+\/?$/u.test(url.pathname)) return [];
+    return [{ id, name: normal($(item).text()), url: medley + "/" + id + "/",
+      environment: outdoor.has(id) ? "outdoor" : "indoor" }];
+  });
+  if (entries.length < 12 || new Set(entries.map(entry => entry.id)).size !== entries.length) throw new Error("Unrecognized Medley Stockholm directory");
+  return entries;
+}
+
+function medleyPools($, hours) {
+  const text = $("main p, main li").toArray().map(item => normal($(item).text())).filter(line => line && line.length <= 550);
+  const candidates = text.flatMap(line => {
+    const fragments = [];
+    const metric = /(?<![\d.,])(\d{1,2})\s*[-– ]*meters?\s*bassäng(?:en)?\b/iu.exec(line);
+    if (metric) {
+      const after = line.slice(metric.index).split(/(?:,\s+|\boch\s+)(?:en\s+)?(?:undervisnings|barn|multi|varm)\p{L}+/iu)[0];
+      fragments.push(`${metric[1]}-metersbassäng. ${after}`);
+    }
+    const named = /(?:^|\b(?:en|två)\s+)((?:undervisnings|multi|rehab|barn|varm|äventyrs)bassäng\p{L}*|barnpool)\b[^.;]*/giu;
+    for (const match of line.matchAll(named)) {
+      const label = match[1];
+      const specification = match[0].split(/,\s+(?:en|två)|\s+och\s+(?:en|två)|\s+för lek\s/iu)[0];
+      fragments.push(`${label.startsWith("multi") || label.startsWith("rehab") ? "Undervisningsbassäng" : label.startsWith("barnpool") ? "Barnbassäng" : label}. ${specification}`);
+    }
+    return fragments;
+  });
+  const pools = parsePools(candidates);
+  const dimensions = /\b(25|50)\s*[x×]\s*\d+(?:,\d+)?\s*(?:meter|m\b)/iu;
+  for (const line of text) {
+    const length = Number(line.match(dimensions)?.[1]);
+    if (!length || pools.some(pool => pool.kind === "lap" && pool.length === length)) continue;
+    pools.push({ name: `${length} m`, length, kind: "lap" });
+  }
+  for (const group of hours) {
+    if (group.kind !== "swim" || !group.poolLength) continue;
+    if (!pools.some(pool => pool.length === group.poolLength)) pools.push({ name: `${group.poolLength} m`, length: group.poolLength, kind: "lap" });
+  }
+  for (const line of text) {
+    const explicit = line.match(/\b(25|50)(?:\s*[-– ]*meters?\s*bassäng|\s*[x×]\s*\d+(?:,\d+)?\s*meter).{0,85}?\b(\d+|fyra|fem|sex|sju|åtta|tio|tolv)\s+(?:sim)?banor/iu);
+    if (!explicit) continue;
+    const pool = pools.find(pool => pool.length === Number(explicit[1]));
+    const counts = { fyra: 4, fem: 5, sex: 6, sju: 7, åtta: 8, tio: 10, tolv: 12 };
+    if (pool) {
+      const additional = line.match(/och\s+(två|tre|\d+)\s+banor med bassängdjup/iu);
+      const extra = additional ? ({ två: 2, tre: 3 }[additional[1].toLowerCase()] ?? Number(additional[1])) : 0;
+      pool.lanes = (counts[explicit[2].toLowerCase()] ?? Number(explicit[2])) + extra;
+    }
+  }
+  const merged = new Map();
+  for (const pool of pools) {
+    const name = pool.name.replace(/^(?:en|två)\s+/iu, "").toLowerCase();
+    const key = pool.kind === "lap" && pool.length ? `lap-${pool.length}` : name.replace(/en$/iu, "");
+    const prior = merged.get(key);
+    if (!prior || !prior.temperature && pool.temperature) merged.set(key, { ...prior, ...pool });
+  }
+  const unique = [...merged.values()];
+  const total = text.join(" ").match(/vi har\s+(\d+|två|tre|fyra|fem)\s+bassänger/iu);
+  return { pools: unique, count: total ? ({ två: 2, tre: 3, fyra: 4, fem: 5 }[total[1].toLowerCase()] ?? Number(total[1])) : undefined, text };
+}
+
+function photosFor($, venue) {
+  const assets = $(".header-content img").toArray().flatMap(item => {
+    const raw = $(item).attr("src");
+    if (!raw) return [];
+    const url = new URL(raw, medley);
+    const caption = normal($(item).attr("alt") ?? "").replace(/^null$/iu, "");
+    return url.origin === "https://cdn.medley.se" && /\.(?:png|jpe?g|webp)$/iu.test(url.pathname)
+      ? [{ url: url.href, source: venue.url, caption, publisher: "Medley" }] : [];
+  });
+  return [...new Map(assets.map(asset => [asset.url, asset])).values()].slice(0, 10);
+}
+
+export function parseMedley(venue, home, opening, swimming, today, checkedAt, contactHtml) {
+  const $ = load(home), hoursPage = load(opening);
+  const factsPage = load(swimming ?? "");
+  const jsonLd = $("script[type='application/ld+json']").toArray().flatMap(element => {
+    try { return [JSON.parse($(element).text())]; } catch { return []; }
+  }).find(item => item.geo && item.address);
+  if (!jsonLd || !Number.isFinite(Number(jsonLd.geo.latitude)) || !Number.isFinite(Number(jsonLd.geo.longitude))) {
+    throw new Error("Medley venue address or map pin missing");
+  }
+  const { hours, exceptions, notices, source } = medleyHours(hoursPage, venue, today, checkedAt);
+  const upcomingHeading = $("main h1, main h2").toArray().map(element => normal($(element).text())).find(text => /snart öppnar/iu.test(text));
+  const upcoming = venue.id === "myrsjo-badhus" && !hours.some(group => group.kind === "swim");
+  if (upcoming && upcomingHeading) notices.push({ text: upcomingHeading, url: venue.url });
+  if (venue.id === "solskiftesbadet") {
+    const bookingText = factsPage("main p").toArray().map(item => normal(factsPage(item).text())).find(line => /öppet i samband med bokade aktiviteter/iu.test(line));
+    if (bookingText) notices.push({ text: bookingText, url: venue.url + "bad/" });
+  }
+  if (!hours.some(group => group.kind === "swim") && !upcoming) throw new Error("Medley swimming hours missing");
+  const details = medleyPools(factsPage, hours);
+  const venueText = normal(details.text.join(" "));
+  const sauna = venueText.match(/\b(\d+|två|tre)\s+(?:härliga\s+)?bastur\b/iu);
+  const saunaCount = sauna ? ({ två: 2, tre: 3 }[sauna[1].toLowerCase()] ?? Number(sauna[1]))
+    : /1 familjebastu och separata dam- och herrbastur/iu.test(venueText) ? 3 : undefined;
+  const has = (pattern, count) => ({ available: pattern.test(venueText) ? true : null, ...(count !== undefined ? { count } : {}) });
+  const amenities = {
+    sauna: has(/\b(?:ång|familje|herr|dam)?bastu(?:n|r)?\b/iu, saunaCount),
+    hotTub: has(/\bbubbelpool(?:ar|en)?\b|\bjacuzzi\b/iu),
+    gym: hours.some(group => group.kind === "gym") ? { available: true } : { available: null },
+    classes: has(/\bvattenträning|simskola|gruppträning/iu),
+  };
+  const links = $("a[href]").toArray().flatMap(element => {
+    const href = $(element).attr("href");
+    const url = new URL(href, medley);
+    const title = normal($(element).text());
+    if (!title || !/^https:$/u.test(url.protocol)) return [];
+    return [{ title, url: url.href }];
+  });
+  const directorySource = { url: medleyDirectory, checkedAt };
+  const booking = [...new Map(links.filter(link => /^boka (?:pass|kurs)|^inför ditt besök|^simskolor$/iu.test(link.title)).map(link => [link.url, link])).values()].slice(0, 5);
+  const schedules = links.some(link => link.url === venue.url + "bassangschema/")
+    ? [{ title: "Bassängschema", url: venue.url + "bassangschema/" }] : [];
+  const visit = { notes: [...new Set(details.text.filter(line => line.length < 240 &&
+    /bassänglift|hänglås|stegfri|rullstol|barn under|i sällskap|åldersgräns|flexomkläd/iu.test(line)))].slice(0, 6),
+    links: [...new Map(links.filter(link => /^(?:priser|hitta hit(?:\/kontakt)?|trivselregler|inför ditt besök)$/iu.test(link.title))
+      .filter(link => new URL(link.url).pathname.startsWith("/" + venue.id + "/")).map(link => [link.url, link])).values()].slice(0, 5),
+  };
+  const id = "medley-" + venue.id;
+  const district = normal(jsonLd.address.addressLocality ?? "").replace(/,\s*Sverige$/iu, "");
+  const officialContact = contactHtml ? load(contactHtml) : null;
+  const contact = officialContact ? parseContact(officialContact, officialContact("main"), venue.url + "hitta-hit/", jsonLd.sameAs)
+    : parseContact($, $("main"), venue.url, jsonLd.sameAs);
+  const section = {
+    id, name: venue.name, environment: venue.environment, address: jsonLd.address.streetAddress, website: venue.url, contact,
+    location: [Number(jsonLd.geo.latitude), Number(jsonLd.geo.longitude)], district,
+    hours, exceptions, notices, holidays: [], pools: details.pools, poolCount: details.count, amenities,
+    photos: photosFor($, venue), booking, schedules, visit,
+    sources: { hours: source, facts: { url: swimming ? venue.url + "bad/" : venue.url, checkedAt }, directory: directorySource },
+  };
+  return { id, name: venue.name, sections: [section], directory: medleyDirectory,
+    operator: "Medley", municipality: municipalities[venue.id] ?? district,
+    ...(upcoming ? { upcoming: true } : {}) };
+}
+
+export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
+  const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley").map(facility => [facility.id, facility]));
+  const roster = await trySource(medleyDirectory, async () => medleyRoster(await fetchOfficial(medleyDirectory)));
+  if (!roster) return { venues: [...old.values()], source: previous?.directories.find(item => item.url === medleyDirectory) };
+  const venues = [];
+  for (let index = 0; index < roster.length; index += 4) {
+    const batch = await Promise.all(roster.slice(index, index + 4).map(async venue => {
+      const prior = old.get("medley-" + venue.id);
+      const result = await trySource(venue.url, async () => {
+        const [home, hours, facts, contact] = await Promise.all([
+          fetchOfficial(venue.url), fetchOfficial(venue.url + "oppettider/"),
+          trySource(venue.url + "bad/", () => fetchOfficial(venue.url + "bad/")),
+          trySource(venue.url + "hitta-hit/", () => fetchOfficial(venue.url + "hitta-hit/")),
+        ]);
+        const updated = parseMedley(venue, home, hours, facts, today, stamp, contact);
+        if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
+        if (!facts && prior) Object.assign(updated.sections[0], {
+          pools: prior.sections[0].pools, poolCount: prior.sections[0].poolCount, amenities: prior.sections[0].amenities,
+          sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
+        });
+        return updated;
+      });
+      return result ?? prior;
+    }));
+    venues.push(...batch.filter(Boolean));
+  }
+  return { venues, source: { url: medleyDirectory, checkedAt: stamp } };
+}

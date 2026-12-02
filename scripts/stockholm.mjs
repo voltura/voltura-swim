@@ -1,0 +1,497 @@
+import { load } from "cheerio";
+import proj4 from "proj4";
+
+export const city = "https://motionera.stockholm";
+export const indoorDirectory = city + "/trana-gymma-simma/simhallarna/";
+export const outdoorDirectory = city + "/hitta-utomhusbassang/";
+export const outdoorStatus = "https://sites.google.com/view/statusutomhusbassanger/startsida";
+export const indoorStatus = "https://sites.google.com/view/statussimhallarna/";
+export const outdoorApi = city + "/api/serviceunitsapi/serviceunits?page%5Blimit%5D=50&page%5Boffset%5D=0&sort=Name&filter%5Bservicetype.id%5D=128";
+const theatre = "eriksdalsbadet";
+const yearRound = "nalstabadet";
+const districts = {
+  "eriksdalsbadet": "Södermalm", "forsgrenska-badet": "Södermalm", "gih-badet": "Östermalm",
+  "farsta-simhall": "Farsta", "hogdalens-simhall": "Högdalen", "sandsborgsbadet": "Enskede",
+  "skarholmens-simhall": "Skärholmen", "vastertorps-simhall": "Västertorp",
+  "beckomberga-simhall": "Beckomberga", "husbybadet": "Husby", "nalstabadet": "Nälsta",
+  "tensta-simhall": "Tensta", "vallingby-simhall": "Vällingby", "akeshovs-simhall": "Bromma",
+  "jarvabadet": "Järva", "hagerstensbadet": "Hägersten", "kampementsbadet": "Gärdet",
+  "nytorpsbadet": "Kärrtorp", "stora-skondals-bassangbad": "Sköndal",
+  "vanadisbadet": "Vasastan", "alvsjobadet": "Älvsjö",
+};
+
+const days = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+const months = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+const sweref = "+proj=tmerc +lat_0=0 +lon_0=18 +k=1 +x_0=150000 +y_0=0 +ellps=GRS80 +units=m +no_defs";
+export const normal = (value) => value.replace(/\s+/gu, " ").trim();
+const folded = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/gu, "");
+export const slug = url => new URL(url, city).pathname.split("/").filter(Boolean).at(-1);
+export const minute = value => {
+  const [hours, minutes] = value.split(/[.:]/u).map(Number);
+  return hours * 60 + minutes;
+};
+const absolute = href => new URL(href, city).href;
+const fieldSource = (url, checkedAt) => ({ url, checkedAt });
+
+export function parseContact($, scope, source, social = []) {
+  const rows = new Map(scope.find("dt").toArray().map(node =>
+    [normal($(node).text()).toLowerCase(), $(node).next("dd")]));
+  const phoneRow = rows.get("telefon");
+  const mailRow = rows.get("e-post");
+  const phoneCandidates = [phoneRow?.text(), scope.find("a[href^='tel:']").first().text(),
+    scope.find("a[href^='tel:']").first().attr("href")];
+  const phone = phoneCandidates.map(value => normal(value ?? "").replace(/^telefon\s*|^tel:/iu, "")).find(value =>
+    /^\+?\d[\d ()-]{5,24}$/u.test(value));
+  const rawEmail = mailRow?.find("a[href^='mailto:']").first().attr("href") ?? mailRow?.text()
+    ?? scope.find("a[href^='mailto:']").first().attr("href") ?? "";
+  let decoded = rawEmail;
+  try { decoded = decodeURIComponent(decoded); } catch {}
+  const email = decoded.replace(/[\u200B-\u200D\uFEFF]/gu, "").replace(/^mailto:|^e-post\s*/iu, "")
+    .match(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/iu)?.[0];
+  const facebook = [...social, ...scope.find("a[href*='facebook.com/']").toArray().map(node => $(node).attr("href"))]
+    .filter(Boolean).find(value => {
+      try { const url = new URL(value); return url.protocol === "https:" && /^(?:www\.)?facebook\.com$/u.test(url.hostname) && url.pathname.length > 1; }
+      catch { return false; }
+    });
+  return phone || email || facebook ? { phone, email, facebook, source } : undefined;
+}
+
+function coordinates(point) {
+  if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isFinite)) return undefined;
+  const [lon, lat] = proj4(sweref, "WGS84", point);
+  if (lat > 59 && lat < 60 && lon > 17 && lon < 19) return [Number(lat.toFixed(6)), Number(lon.toFixed(6))];
+}
+
+function mapPoints(html) {
+  // The initializer contains JSON as its first argument. Parse the object without executing page scripts.
+  const begin = html.search(/smap\.init\(\{/u);
+  if (begin < 0) return [];
+  const start = html.indexOf("{", begin);
+  let depth = 0, quoted = false, escaped = false;
+  for (let i = start; i < html.length; i++) {
+    const character = html[i];
+    if (quoted) {
+      if (escaped) escaped = false;
+      else if (character === "\\") escaped = true;
+      else if (character === '"') quoted = false;
+    } else if (character === '"') quoted = true;
+    else if (character === "{") depth++;
+    else if (character === "}" && --depth === 0) {
+      return JSON.parse(html.slice(start, i + 1)).layers.flatMap(layer => layer.geojson?.features ?? []);
+    }
+  }
+  return [];
+}
+
+export function indoorRoster(html) {
+  const $ = load(html);
+  const points = new Map(mapPoints(html).filter(feature => feature.properties.url)
+    .map(feature => [slug(feature.properties.url), coordinates(feature.geometry.coordinates)]));
+  const result = $("main h3 a[href^='/trana-gymma-simma/']").toArray().map(element => {
+    const url = absolute($(element).attr("href"));
+    const id = slug(url);
+    return {
+      id, facilityId: id, url, directory: indoorDirectory,
+      environment: id === yearRound ? "outdoor" : "indoor",
+      name: normal($(element).text()).replace(/\s*\(stängd[^)]*\)$/iu, ""),
+      location: points.get(id), district: districts[id],
+    };
+  });
+  if (result.length < 10 || points.size < 10 || new Set(result.map(item => item.id)).size !== result.length) {
+    throw new Error("Unrecognized simhall directory");
+  }
+  return result;
+}
+
+export function outdoorRoster(response) {
+  if (!Array.isArray(response.data) || response.data.length !== response.meta?.totalCount
+    || response.data.length < 7 || response.data.some(unit => !unit.links?.self || !unit.attributes?.name)) {
+    throw new Error("Incomplete outdoor pool directory");
+  }
+  return response.data.filter(unit => unit.attributes.isPublished).map(unit => {
+    const path = slug(unit.links.self);
+    const facilityId = path === "eriksdalsbadets-utomhusbassanger" ? theatre : path;
+    const { name, location, address } = unit.attributes;
+    return {
+      id: path === yearRound ? "nalstabadet-outdoor-directory" : path,
+      facilityId, name, url: outdoorDirectory + "utomhusbassang/" + path + "/",
+      directory: outdoorDirectory, environment: "outdoor",
+      address: address?.street, district: districts[facilityId],
+      location: coordinates([location?.east, location?.north]),
+    };
+  });
+}
+
+function lines($, node) {
+  const element = $(node).clone();
+  element.find("br").replaceWith("\n");
+  return element.text().split("\n").map(normal).filter(Boolean);
+}
+
+export function parseWeek(textLines) {
+  const week = Array.from({ length: 7 }, () => null);
+  for (const raw of textLines) {
+    const line = raw.toLocaleLowerCase("sv");
+    const weekdayLine = line.match(/^((?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)(?:ar)?(?:(?:\s*[-–,]\s*|\s+och\s+)(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)(?:ar)?)*)\s*:?\s*(\d{1,2}[.:]\d{2}|stängt|stängd|inga |ej öppet)/iu);
+    if (!weekdayLine) continue;
+    const prefix = weekdayLine[1].trim();
+    const indices = prefix.split(/\s*,\s*|\s+och\s+/u).flatMap(part => {
+      const [first, last] = part.split(/\s*[–-]\s*/u).map(label => days.indexOf(label.replace(/ar$/u, "")));
+      return first < 0 ? [] : last >= first ? days.map((_, index) => index).slice(first, last + 1) : [first];
+    });
+    const intervalText = line.replace(/\([^)]*\)/gu, "");
+    if (/^stäng[dt]/u.test(weekdayLine[2]) && /\d/u.test(intervalText.slice(prefix.length))) continue;
+    const intervals = Array.from(raw.matchAll(/\b(\d{1,2}[.:]\d{2})\s*[-–—]\s*(\d{1,2}[.:]\d{2})\b(?:\s*\(([^)]*)\))?/gu))
+      .filter(match => (raw.slice(0, match.index).match(/\(/gu)?.length ?? 0)
+        === (raw.slice(0, match.index).match(/\)/gu)?.length ?? 0))
+      .map(match => {
+        const note = normal(match[3] ?? "");
+        const restricted = /^(?:bara|endast) öppet för|öppet endast för|endast för personer/iu.test(note);
+        return { start: minute(match[1]), end: minute(match[2]),
+          ...(restricted ? { restricted } : {}), ...(note ? { note } : {}) };
+      })
+      .filter(interval => interval.start >= 0 && interval.end <= 1440 && interval.start < interval.end);
+    if (intervals.length || /stängd|stängt|inga (?:tider|extra tider)|ej öppet/iu.test(intervalText)) {
+      for (const index of indices) week[index] = [...(week[index] ?? []), ...intervals];
+    }
+  }
+  return week;
+}
+
+function accordion($, root) {
+  return root.find(".accordion-item__header").toArray().map(button =>
+    [normal($(button).find(".accordion-item__title").text()), $(button).next(".accordion-item__body")]);
+}
+
+function parseHours($, body, title, source) {
+  const blocks = new Map([[title, { text: [], notes: [], context: title }]]);
+  let label = title;
+  let context = title;
+  for (const node of body.children().toArray()) {
+    if (node.name === "h3" || node.name === "h4") {
+      label = normal($(node).text());
+      if (node.name === "h3") context = label;
+      blocks.set(label, { text: [], notes: [], context });
+    } else if (node.name === "p" || node.name === "ul") {
+      const entries = node.name === "ul" ? $(node).children("li").toArray().flatMap(item => lines($, item)) : lines($, node);
+      blocks.get(label).text.push(...entries);
+      blocks.get(label).notes.push(...entries.filter(entry => /reception|inpassering|träningskort|kvinnor|funktionsnedsättning|stänger|bara öppet|reserverad/iu.test(entry) && !parseWeek([entry]).some(day => day !== null)));
+    }
+  }
+  return [...blocks].flatMap(([heading, block]) => {
+    const combined = /bad och gym|simhall och gym|gym och simhall/iu.test(heading);
+    const gym = !combined && (/(?:^|\s)gym(?:met)?\b/iu.test(block.context) || /^gym\s*\(/iu.test(title));
+    const entry = /(reception)/iu.test(heading) && !/bassäng/iu.test(heading);
+    if (!gym && /kvinnosim|grupp \d|simning|lek i bassängen|plats i bassängen|äventyrsbad/iu.test(heading)) return [];
+    if (!gym && !entry && heading !== title && !/bassäng|simhall|bad och gym|öppettider för alla|undervisning/iu.test(heading)) return [];
+    let week = parseWeek(block.text);
+    if (/undervisningsbassäng/iu.test(heading) && block.text.some(line => /samma tider som 25-metersbassängen förutom/iu.test(line))) {
+      const reference = [...blocks].find(([name]) => /^25-metersbassäng/iu.test(name))?.[1];
+      if (reference) {
+        const cuts = parseWeek(block.text.map(line => line.replace(/:\s*stängd\s+/iu, ": ")));
+        week = parseWeek(reference.text).map((day, index) => day?.flatMap(interval => {
+          let segments = [interval];
+          for (const cut of cuts[index] ?? []) segments = segments.flatMap(segment =>
+            cut.end <= segment.start || segment.end <= cut.start ? [segment] : [
+              { ...segment, end: Math.min(segment.end, cut.start) },
+              { ...segment, start: Math.max(segment.start, cut.end) },
+            ].filter(part => part.start < part.end));
+          return segments;
+        }) ?? null);
+      }
+    }
+    if (week.filter(day => day !== null).length < 5) return [];
+    const notes = [...new Set([...(blocks.get(title)?.notes ?? []), ...block.notes])];
+    const restricted = /bara för|bara öppet för|endast för|träningskort/iu.test(heading);
+    const entryCutoff = notes.map(note => note.match(/(?:sista (?:inpassering|entré)|insläppet|kassan stänger)[^.]{0,80}?(\d+)\s*min(?:uter)? före/iu))
+      .find(Boolean);
+    const adjusted = week.map(day => day?.map(interval => ({
+      ...interval, end: entryCutoff ? interval.end - Number(entryCutoff[1]) : interval.end,
+      ...(restricted ? { restricted: true } : {}),
+    })).filter(interval => interval.start < interval.end) ?? null);
+    const poolKind = !gym && !entry && /^stora bassäng|^25-metersbassäng/iu.test(heading) ? "lap"
+      : !gym && !entry && /^(?:lilla )?undervisningsbassäng/iu.test(heading) ? "teaching" : undefined;
+    const poolLength = heading.match(/^(25|50)[- ]meter/iu)?.[1];
+    const group = { label: heading, kind: gym ? "gym" : entry ? "entry" : "swim", week: adjusted, notes, source,
+      ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength: Number(poolLength) } : {}) };
+    if (combined) return [group, { ...group, label: "", kind: "gym" }];
+    return gym && entry ? [group, { ...group, kind: "entry" }] : [group];
+  });
+}
+
+function holidays($, container) {
+  return container.find("p").toArray().flatMap(node => lines($, node)).flatMap(line => {
+    const match = line.match(/^([\p{L}\s]+):\s*(öppet|stängt)(?:\s+till\s+(\d{1,2}[.:]\d{2}))?/iu);
+    if (!match) return [];
+    return [{ name: normal(match[1]), kind: match[3] ? "cap" : match[2].toLowerCase() === "stängt" ? "closed" : "regular",
+      ...(match[3] ? { end: minute(match[3]) } : {}) }];
+  });
+}
+
+export function namedDate(value, year) {
+  const match = value.toLowerCase().match(/\b(\d{1,2})\s*[- ]\s*([\p{L}]+)(?:\s+(\d{4}))?/u);
+  if (!match) return undefined;
+  const month = months.findIndex(name => name === match[2] || (match[2].length === 3 && name.startsWith(match[2])));
+  if (month < 0 || !year && !match[3]) return undefined;
+  return `${match[3] ?? year}-${String(month + 1).padStart(2, "0")}-${match[1].padStart(2, "0")}`;
+}
+
+function dateSpan(value, year) {
+  const matches = [...value.matchAll(/\b\d{1,2}\s+[\p{L}]+(?:\s+\d{4})?/gu)].filter(match => namedDate(match[0], year));
+  if (matches.length > 1) {
+    let from = namedDate(matches[0][0], year), to = namedDate(matches[1][0], year);
+    if (from > to && from.slice(0, 4) === to.slice(0, 4)) {
+      if (/\b20\d{2}\b/u.test(matches[1][0]) && !/\b20\d{2}\b/u.test(matches[0][0])) {
+        from = String(Number(from.slice(0, 4)) - 1) + from.slice(4);
+      } else if (!/\b20\d{2}\b/u.test(matches[1][0])) {
+        to = String(Number(to.slice(0, 4)) + 1) + to.slice(4);
+      }
+    }
+    return [from, to];
+  }
+  const shared = value.match(/\b(\d{1,2})\s*[-–]\s*(\d{1,2}\s+[\p{L}]+(?:\s+\d{4})?)/u);
+  if (shared && namedDate(shared[2], year)) {
+    const last = namedDate(shared[2], year);
+    return [last.slice(0, 8) + shared[1].padStart(2, "0"), last];
+  }
+  const date = namedDate(value, year);
+  return date ? [date, date] : [];
+}
+
+function safeLinks($, scope) {
+  return scope.find("a[href]").toArray().flatMap(element => {
+    const title = normal($(element).text());
+    const href = $(element).attr("href");
+    if (!href || !title) return [];
+    const url = new URL(href, city);
+    if (!["http:", "https:"].includes(url.protocol)) return [];
+    url.protocol = "https:";
+    return [{ title, url: url.href }];
+  });
+}
+
+export function parsePools(entries) {
+  const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
+  return entries.flatMap((text, index) => {
+    if (/bubbelpool|bubbelbad|plaskdamm/iu.test(text) && !/plaskdamm/iu.test(text)) return [];
+    const parts = text.match(/^(?:(?:en|två|tre|fyra|året-runt-öppen)\s+)?(?:\d+\s*[-– ]\s*meters?\s*bassäng|\d+\s*m\s+bassäng|(?:tävling|sim|undervisning|motions|hopp|terapi|varmvatten|barn|lek|plask)\p{L}*bassäng\p{L}*|(?:stora|lilla) bassängen|(?:litet )?(?:äventyrs(?:bad|del)|småbarnsäventyr)|plaskdamm)[^:.,]*/iu);
+    if (!parts) return [];
+    const name = normal(parts[0]).replace(/\s+(?:är|med vattentemperatur|med|djup|temperatur|vattentemperatur|\d+\s+grader)\b.*$/iu, "")
+      .replace(/\s+\d+$/u, tail => text.includes(tail + ",") || text.includes(tail + ":") ? tail : "").trim();
+    const length = text.match(/(?<![\d.,x×])(\d{1,2})\s*(?:[-–]\s*meters?\s*bassäng|meter lång|m(?:eters)?\b)/iu)
+      ?? name.match(/(?<![\d.,])(\d{1,2})\s+meter$/iu);
+    const nextTemperature = entries[index + 1]?.match(/^temperaturen ligger på cirka (\d{2}) grader/iu);
+    const temperature = text.match(/(?<![\d.,])(\d{2})(?:\s*[-–]\s*(\d{2}))?\s*(?:°\s*C|grader)/iu) ?? nextTemperature;
+    const lanes = text.match(/\b(\d+)\s+simbanor\b/iu);
+    const quantity = numbers[text.toLowerCase().split(" ")[0]];
+    const kind = /undervisning|terapi|varm(?:vatten|bassäng)/iu.test(name) ? "teaching" : /hopp/iu.test(name) ? "diving"
+      : /äventyr|barn|lek|plask/iu.test(name) ? "leisure" : "lap";
+    return [{ name, kind, ...(quantity ? { quantity } : {}), ...(length ? { length: Number(length[1]) } : {}),
+      ...(temperature ? { temperature: [Number(temperature[1]), Number(temperature[2] ?? temperature[1])] } : {}),
+      ...(lanes ? { lanes: Number(lanes[1]) } : {}) }];
+  });
+}
+
+function amenity(entries, expression) {
+  const evidence = entries.find(entry => expression.test(entry));
+  if (!evidence) return { available: null };
+  if (/^(?:ingen|inget|inga|saknar)\s/iu.test(evidence)) return { available: false };
+  if (/\b(?:ej|inte) finns\b|\binte (?:någon|något|några)\b/iu.test(evidence)) return { available: false };
+  const count = evidence.match(/\b(\d+|två|tre|fyra|fem)\s+(?:stycken\s+)?(?:bastu(?:r)?|bastur|bubbelpooler|bubbelbad)\b/iu);
+  const words = { två: 2, tre: 3, fyra: 4, fem: 5 };
+  return { available: true, ...(count ? { count: words[count[1].toLowerCase()] ?? Number(count[1]) } : {}) };
+}
+
+export function parseSection(html, item, checkedAt, extras = {}) {
+  const $ = load(html);
+  const main = $("main");
+  const source = fieldSource(item.url, checkedAt);
+  if (main.find("h1").length !== 1) throw new Error("Facility header missing");
+  const hoursRoot = $("h2").filter((_index, element) => normal($(element).text()) === "Öppettider").first().parent();
+  const groups = accordion($, hoursRoot);
+  const hours = groups.filter(([label]) => /ordinarie/iu.test(label))
+    .flatMap(([label, container]) => parseHours($, container, label, source));
+  if (hoursRoot.find(".regular-opening-hours-list").length) {
+    const text = hoursRoot.find(".regular-opening-hours-list dt").toArray().map(element => normal($(element).text() + " " + $(element).next("dd").text()));
+    const week = parseWeek(text);
+    const restricted = item.id === "stora-skondals-bassangbad";
+    if (week.every(day => day !== null)) hours.push({ label: "", kind: "swim",
+      week: restricted ? week.map(day => day.map(interval => ({ ...interval, restricted: true }))) : week,
+      notes: restricted ? ["Tillträde för personer med funktionsnedsättning och deras gäster."] : [], source });
+  }
+  const heading = normal(main.find("h1").text());
+  const lead = main.find("p").toArray().slice(0, 8).map(node => normal($(node).text()));
+  const closureText = /stängd för renovering/iu.test(heading) ? lead.find(text => /har stängt|är stängd/iu.test(text)) ?? heading
+    : lead.find(text => /^(?:anläggningen|simhallen|badet|utomhusbadet) (?:är|har) stäng(?:d|t) (?:för säsongen|tills vidare|tillsvidare|för renovering)|^stängt för säsongen|^badet renoveras och är stängt/iu.test(text));
+  const closureYear = closureText?.match(/\b(?:stängt|säsongen) (20\d{2})\b/iu)?.[1];
+  const closure = closureText ? { text: closureText, url: item.url, ...(closureYear ? { to: closureYear + "-12-31" } : {}) } : undefined;
+  if (!closure && !hours.some(group => group.kind === "swim") && item.id !== "nalstabadet-outdoor-directory") {
+    throw new Error("Unrecognized public opening hours");
+  }
+  const holidayGroup = groups.find(([label]) => /helgdagar/iu.test(label));
+  const year = Number(checkedAt.slice(0, 4));
+  const notices = groups.filter(([label]) => /driftstatus|avvikande|tävling|ändrade|tillfällig/iu.test(label)).flatMap(([, body]) =>
+    body.find("p, li").toArray().flatMap(node => lines($, node)).filter(line =>
+      /(?:stäng|öppet|underhåll|tävling|upptagen|\b\d{1,2}\s*[-–]?\s*(?:\d{1,2}\s+)?(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)\b)/iu.test(line)
+        && !/bassängschema|boka|klicka|här hittar|ingen rapporterad/iu.test(line))
+      .map(text => {
+        const [from, to] = dateSpan(text, year);
+        return { text, url: item.url, ...(from ? { from, to } : {}) };
+      }));
+  const alertDetails = [];
+  for (const top of main.find("h2").toArray()) {
+    const title = normal($(top).text());
+    if (/pågående underhåll|driftstörning i|stängd för renovering|stängt för renovering|stängda \d|vi stänger tidigare/iu.test(title)) {
+      const detail = $(top).next("p");
+      const text = detail.length ? normal(detail.text()) : title;
+      const [from, to] = dateSpan(text, year);
+      const closingTime = text.match(/stänger[^.]*?klockan\s+(\d{1,2}[.:]\d{2})/iu);
+      const twoDates = title.match(/(\d{1,2})\s+och\s+(\d{1,2}\s+[\p{L}]+)/u);
+      const separate = twoDates && namedDate(twoDates[2], year);
+      const exactDates = separate ? [separate.slice(0, 8) + twoDates[1].padStart(2, "0"), separate] : [];
+      if (exactDates.length && closingTime) for (const date of exactDates) {
+        alertDetails.push({ from: date, to: date, cap: minute(closingTime[1]) });
+      }
+      if (from && to && /alla bassänger stängda/iu.test(text)) alertDetails.push({ from, to, kind: "swim", intervals: [] });
+      if (!/driftstörning i äventyrsbadet/iu.test(title) || /stängd|stänger|stängda/iu.test(text)) {
+        notices.unshift({ text, url: item.url, ...(exactDates.length ? { from: exactDates[0], to: exactDates.at(-1) }
+          : from && to ? { from, to } : {}) });
+      }
+    }
+  }
+  const exceptions = [...alertDetails, ...notices.flatMap(notice => {
+    if (!notice.from || !notice.to || /bassäng|bastu|gym|omkläd|tävling|duschar/iu.test(notice.text)) return [];
+    if (/\b(?:simhallen|anläggningen|utomhusbadet)\b.*\bstäng[dt]/iu.test(notice.text)) {
+      return [{ from: notice.from, to: notice.to, kind: "swim", intervals: [] }];
+    }
+    return [];
+  })];
+  const facts = main.find("h2").filter((_index, element) => normal($(element).text()) === "Fakta om anläggningen").first()
+    .nextUntil("h2").toArray().flatMap(element => element.name === "ul"
+      ? $(element).children("li").toArray().map(node => normal($(node).text())) : lines($, element));
+  const detail = extras.poolsHtml ? load(extras.poolsHtml) : null;
+  const poolDetails = detail ? detail("main h2").toArray().flatMap(element => {
+    const title = normal(detail(element).text());
+    if (!/bassäng|bubbelpool|äventyrsbad/iu.test(title) || /schema|utomhus|underhåll/iu.test(title)) return [];
+    return [normal(title + ". " + detail(element).nextUntil("h2").text())];
+  }) : [];
+  const pools = parsePools([...facts, ...poolDetails]);
+  const links = safeLinks($, main);
+  if (detail) links.push(...safeLinks(detail, detail("main")));
+  const schedules = [...new Map(links.filter(link => /bassängschema|schema\s.*(?:bassäng|simhopp)|bassangschema/iu.test(link.title + " " + link.url)
+    && !/öppettider|#/.test(link.url)).map(link => [link.url, link])).values()].map(link => {
+    const datedYear = link.title.match(/\b20\d{2}\b/u)?.[0];
+    const [from, to] = datedYear ? dateSpan(link.title, Number(datedYear)) : [];
+    const length = Number(link.title.match(/\b(25|50)[- ]meter/iu)?.[1]) || undefined;
+    return { ...link, ...(from && to && from < to ? { from, to } : {}), ...(length ? { length } : {}) };
+  });
+  const booking = [...new Map(links.filter(link => /aktivitetsbokningen\.stockholm\.se|\/ticketshop\/|\/simskola\//iu.test(link.url)
+    && !link.url.endsWith("simhallarna/")).map(link => [link.url, link])).values()].slice(0, 6);
+  const address = item.address ?? normal(lines($, main.find("h3, h2").filter((_index, element) =>
+    normal($(element).text()) === "Besöksadress").first().next().find("li").first())[0] ?? "");
+  const count = facts.join(" ").match(/\b(\d+|två|tre|fyra|fem) bassänger\b/iu);
+  const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
+  const scopeEvidence = [...facts, ...poolDetails, ...(item.id === "vallingby-simhall" ? [] : lead)];
+  const amenities = {
+    sauna: amenity(scopeEvidence, /\b(?:torr|ång)?bastu(?:r|n|ar)?\b/iu),
+    hotTub: amenity(scopeEvidence, /\bbubbelpool(?:er|en)?\b|\bbubbelbad\b/iu),
+    gym: hours.some(group => group.kind === "gym") ? { available: true } : amenity(scopeEvidence, /\bgym(?:met)?\b/iu),
+    classes: amenity([...scopeEvidence, ...groups.map(([label]) => label)], /\bgruppträning(?:ssal|spass)?\b|\bvattengympa\b|\bträningspass\b/iu),
+  };
+  if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) amenities.hotTub = { available: false };
+  if (notices.some(notice => /bastu är igång/iu.test(notice.text))) amenities.sauna = { available: true };
+  const photos = venuePhotos($, item, source.url);
+  if (detail) photos.push(...venuePhotos(detail, item, extras.poolsUrl));
+  const uniquePhotos = [...new Map(photos.map(photo => [new URL(photo.url).pathname.replace(/^.*?(?=\/(?:siteassets|filer)\/)/u, ""), photo])).values()];
+  const visitNotes = [];
+  for (const element of main.find("h2, h3").toArray()) {
+    const heading = normal($(element).text());
+    if (!/^(?:bra att veta|för dig som har en funktionsnedsättning|tillgänglighet|fakta om anläggningen)/iu.test(heading)) continue;
+    for (const node of $(element).nextUntil("h2, h3").find("li").toArray()) {
+      const note = normal($(node).text());
+      if (note.length < 310 && /lift|hiss|rullstol|anpassad|omklädningsrum|hänglås|barn under|sällskap|stegfri|entréavgift/iu.test(note)) visitNotes.push(note);
+    }
+  }
+  if (detail) for (const node of detail("main li").toArray()) {
+    const note = normal(detail(node).text());
+    if (note.length < 230 && /bassänglift/iu.test(note)) visitNotes.push(note);
+  }
+  const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
+    .map(link => [link.url, link])).values()].slice(0, 5);
+  return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
+    contact: parseContact($, item.environment === "outdoor" && item.id !== "nalstabadet" ? $("body") : main, item.url),
+    location: item.location ?? coordinates(mapPoints(html).find(feature =>
+      feature.properties.url && slug(feature.properties.url) === item.id || folded(feature.properties.name ?? "") === folded(item.name))?.geometry.coordinates),
+    hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
+    closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
+    amenities, schedules, booking, photos: uniquePhotos, visit: { notes: [...new Set(visitNotes)].slice(0, 10), links: visitLinks },
+    sources: { hours: source, facts: source, ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
+    outdoorStatusRequired: item.environment === "outdoor",
+  };
+}
+
+function venuePhotos($, item, source) {
+  return $("main img").toArray().flatMap((element, index) => {
+    const src = $(element).attr("src");
+    if (!src) return [];
+    const url = new URL(src, city);
+    if (url.origin !== city || !/^\/optimized\//u.test(url.pathname) || !/\.(?:jpe?g|png|webp)$/iu.test(url.pathname)) return [];
+    const caption = normal($(element).attr("alt") ?? "");
+    const dedicated = url.pathname.includes("/" + item.facilityId + "/");
+    const hero = index === 0 && /\/c2x1_|\/b16x9_|\/serviceunitspage\//u.test(url.pathname);
+    if (!dedicated && !hero) return [];
+    return [{ url: url.href, source, caption }];
+  });
+}
+
+export function parseOutdoorStatus(html) {
+  const $ = load(html);
+  const aliases = new Map([
+    ["eriksdalsbadetsutomhusbassanger", "eriksdalsbadets-utomhusbassanger"], ["hagerstensbadet", "hagerstensbadet"],
+    ["jarvabadet", "jarvabadet"], ["kampementsbadet", "kampementsbadet"], ["nytorpsbadet", "nytorpsbadet"],
+    ["nalstabadet", "nalstabadet"], ["storaskondalsbassangbad", "stora-skondals-bassangbad"],
+    ["vanadisbadet", "vanadisbadet"], ["alvsjobadet", "alvsjobadet"],
+  ]);
+  const records = new Map();
+  for (const element of $("section").toArray()) {
+    const id = aliases.get(folded(normal($(element).text())));
+    if (!id) continue;
+    const text = normal($(element).next("section").text());
+    if (text && !aliases.has(folded(text))) records.set(id, text);
+  }
+  if (records.size < 7) throw new Error("Unrecognized outdoor status page");
+  return records;
+}
+
+export function outdoorLandingClosure(html) {
+  const $ = load(html);
+  const text = $("main p").toArray().map(node => normal($(node).text()))
+    .find(line => /Nu är alla våra utomhusbassänger stängda/iu.test(line));
+  return text;
+}
+
+export function parseIndoorStatus(html) {
+  const $ = load(html);
+  const records = new Map();
+  for (const element of $("section").toArray()) {
+    const section = $(element);
+    const name = normal(section.find("h2").first().text());
+    if (!name) continue;
+    const entries = section.find("p").toArray().flatMap(element => lines($, element))
+      .filter(text => text.length > 20);
+    records.set(folded(name), entries);
+  }
+  if (records.size < 10) throw new Error("Unrecognized indoor status page");
+  return records;
+}
+
+export function indoorNotices(status, item, year) {
+  const entries = status?.get(folded(item.name));
+  if (!entries) return undefined;
+  return entries.map(text => {
+    const [from, to] = dateSpan(text, year);
+    const datedClosure = /\b(?:simhallen|anläggningen|badet) (?:är )?stäng[td]\b/iu.test(text)
+      && !/(?:tills vidare|tillsvidare|fram till|ca \d|fr\.o\.m\.)/iu.test(text);
+    return { text, url: indoorStatus, ...(datedClosure && from ? { from, to } : {}) };
+  });
+}

@@ -1,0 +1,24 @@
+{
+  "name": "voltura-swim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "import": "node scripts/import.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/publish.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.21",
+    "cheerio": "^1.1.2",
+    "proj4": "^2.20.2",
+    "typescript": "^5.9.3",
+    "unpdf": "^1.4.0",
+    "vite": "^7.3.1"
+  },
+  "engines": { "node": ">=24" }
+}

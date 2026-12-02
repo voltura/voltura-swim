@@ -1,0 +1,71 @@
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import type { DirectoryResult } from "./directory";
+import type { Section } from "./model";
+
+export type SwimMap = ReturnType<typeof createMap>;
+
+export function createMap(container: HTMLElement, onError: (failed: boolean) => void) {
+  const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false }).setView([59.33, 18.02], 11);
+  const attribution = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  const base = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution, maxZoom: 19, minZoom: 9, referrerPolicy: "strict-origin-when-cross-origin",
+  });
+  let errors = 0;
+  base.on("loading", () => { errors = 0; onError(false); });
+  base.on("tileerror", () => { if (++errors >= 3) onError(true); });
+  base.addTo(map);
+  const markers = L.layerGroup().addTo(map);
+  let lastIds = "";
+  let markerSignature = "";
+  return {
+    update(results: DirectoryResult[], link: (id: string, area?: string) => string, directions: string,
+      describe: (result: DirectoryResult, section: Section) => { kind: string; label: string; hours: string }) {
+      const items = results.flatMap(result => result.sections.map(section => ({ result, section, status: describe(result, section) })));
+      const signature = JSON.stringify([directions, items.map(({ result, section, status }) =>
+        [section.id, section.location, status, link(result.facility.id, section.id)])]);
+      if (signature === markerSignature) return;
+      markerSignature = signature;
+      markers.clearLayers();
+      const bounds = L.latLngBounds([]);
+      for (const { result: { facility }, section, status } of items) {
+          if (!section.location) continue;
+          bounds.extend(section.location);
+          const point = L.marker(section.location, { title: section.name + " · " + status.label, alt: section.name + " · " + status.label,
+            icon: L.divIcon({ className: `pool-marker ${status.kind}`, iconSize: [25, 30], iconAnchor: [12, 27] }) });
+          const popup = document.createElement("div");
+          const detail = document.createElement("a");
+          detail.href = link(facility.id, facility.sections.length > 1 ? section.id : undefined);
+          detail.dataset.nav = "detail";
+          detail.textContent = section.name;
+          popup.append(detail);
+          const statusLine = document.createElement("p");
+          statusLine.textContent = status.label;
+          popup.append(statusLine);
+          if (status.hours) {
+            const hours = document.createElement("p");
+            hours.textContent = status.hours;
+            popup.append(hours);
+          }
+          if (section.address) {
+            const address = document.createElement("p");
+            address.textContent = section.address;
+            popup.append(address);
+          }
+          const button = document.createElement("button");
+          button.className = "text-button";
+          button.dataset.directions = facility.id;
+          button.dataset.area = section.id;
+          button.textContent = directions;
+          popup.append(button);
+          point.bindPopup(popup).addTo(markers);
+          point.getElement()?.setAttribute("aria-label", `${section.name} · ${status.label}`);
+      }
+      const ids = results.flatMap(result => result.sections.map(section => section.id)).sort().join("|");
+      if (ids !== lastIds && bounds.isValid()) map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
+      lastIds = ids;
+    },
+    resize() { map.invalidateSize(); },
+    destroy() { map.remove(); },
+  };
+}

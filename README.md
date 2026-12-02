@@ -1,0 +1,37 @@
+# Voltura Swim
+
+Voltura Swim makes it easier to find a pool in Greater Stockholm and decide when to go. It brings together Stockholm City and Medley opening hours, pool lengths, amenities, schedules and disruption notices in a searchable list and map.
+
+**App** [swim.voltura.se](https://swim.voltura.se/) · **Made by** [Voltura](https://voltura.se/) · **Support** [Ko-fi](https://ko-fi.com/voltura)
+
+## Find your swim
+
+- Check today’s public entry hours or choose **Open now**. Filter by indoor or outdoor pools, 25 m and 50 m pools, water temperature, sauna, hot tubs, gym and classes.
+- Use **Plan a swim** to find public entry at a future date and time in Stockholm. Combine it with a pool length or amenity and look for published lane counts where a schedule supports them.
+- Switch between the list and map, sort by distance or closing time, and open the correct entrance in Apple Maps or Google Maps. Nearest sorting uses location on the device.
+- Open a facility for weekly and holiday hours, pool details, disruption notices, class booking, official timetables and published photos. The official website, phone, email and Facebook links are available where the operator publishes them. At Eriksdalsbadet, the app also reads its published 25 m and 50 m lane timetables.
+- Install from Safari’s **Add to Home Screen** or Chrome’s **Install app** menu. The installed app can show the last catalogue offline. Choose from 16 interface languages, System, Light or Dark, and three themes in Settings.
+
+## Run locally
+
+Use Node.js 24 or later.
+
+```sh
+npm ci
+npm run import
+npm run dev
+```
+
+`npm test` checks parsing, directory filtering, opening logic and translations. `npm run build` creates the PWA and individual shareable pages in `dist/`. The checked-in catalogue is a bootstrap snapshot so the build works before the first successful import.
+
+## Data and deployment
+
+The importer reads the [city’s simhall directory](https://motionera.stockholm/trana-gymma-simma/simhallarna/), [outdoor pool directory](https://motionera.stockholm/hitta-utomhusbassang/) and Medley’s [Greater Stockholm directory](https://www.medley.se/vara-anlaggningar/), with facility pages, operating notices, holiday exceptions and published schedules. The versioned catalogue records source links and successful check times. During a source outage, previous verified facts remain available and opening status becomes unconfirmed after three hours. Lane schedules reflect published plans. Bookings can change at short notice.
+
+GitHub Actions runs the importer twice an hour and deploys a static site to GitHub Pages. **Refresh and deploy** also supports manual dispatch. The scheduled build reads the last published catalogue before the bootstrap snapshot and keeps the previous Pages deployment if import or build fails. GitHub may delay scheduled jobs. If GitHub disables the schedule after inactivity, re-enable the workflow and run it manually once. [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+Facility photos load from the original publisher with links to their source pages. The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) governs map tiles. The service worker caches first-party app assets and catalogue data.
+
+## License
+
+The app code is [MIT licensed](LICENSE). Official source content, facility photos and map data retain their respective attribution and terms.

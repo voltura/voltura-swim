@@ -1,0 +1,178 @@
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
+  indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices } from "./stockholm.mjs";
+import { parseLanePdf } from "./lanes.mjs";
+import { importMedley } from "./medley.mjs";
+
+const target = new URL("../public/data/catalog.v1.json", import.meta.url);
+const stamp = new Date().toISOString();
+const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" }).format(new Date());
+const eriksPools = city + "/trana-gymma-simma/eriksdalsbadet/bassanger/";
+const priorLocal = () => readFile(target, "utf8").then(JSON.parse).catch(() => undefined);
+async function priorPublished() {
+  if (!process.env.SWIM_PREVIOUS_CATALOG) return undefined;
+  try {
+    const data = await fetchOfficial(process.env.SWIM_PREVIOUS_CATALOG, "json");
+    if (data.version === 1 && Array.isArray(data.facilities)) return data;
+  } catch (error) { console.warn("Previous published catalogue unavailable:", error.message); }
+}
+const previous = process.env.SWIM_PREFER_PUBLISHED === "1"
+  ? await priorPublished() ?? await priorLocal()
+  : await priorLocal() ?? await priorPublished();
+const previousSections = new Map(previous?.facilities.flatMap(facility =>
+  facility.sections.map(section => [section.id, section])) ?? []);
+const medleyImport = importMedley(fetchOfficial, trySource, previous, stamp, today);
+
+async function fetchOfficial(url, format = "text") {
+  const response = await fetch(url, { signal: AbortSignal.timeout(16_000), headers: { "User-Agent": "VolturaSwim/1.0 (+https://swim.voltura.se)" } });
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+  if (format === "bytes") return new Uint8Array(await response.arrayBuffer());
+  return format === "json" ? response.json() : response.text();
+}
+
+async function trySource(name, run) {
+  try { return await run(); }
+  catch (error) {
+    console.warn(`${name}: ${error.message}`);
+    return undefined;
+  }
+}
+
+const [indoor, outdoor, status, detail, outdoorLanding, statusIndoor] = await Promise.all([
+  trySource(indoorDirectory, async () => indoorRoster(await fetchOfficial(indoorDirectory))),
+  trySource(outdoorDirectory, async () => outdoorRoster(await fetchOfficial(outdoorApi, "json"))),
+  trySource(outdoorStatus, async () => parseOutdoorStatus(await fetchOfficial(outdoorStatus))),
+  trySource(eriksPools, () => fetchOfficial(eriksPools)),
+  trySource(outdoorDirectory, () => fetchOfficial(outdoorDirectory)),
+  trySource(indoorStatus, async () => parseIndoorStatus(await fetchOfficial(indoorStatus))),
+]);
+if ((!indoor || !outdoor) && !previous) throw new Error("Both official directories are required for the initial import");
+
+const inputs = [...(indoor ?? []), ...(outdoor ?? [])];
+const seasonalClosure = outdoorLanding ? outdoorLandingClosure(outdoorLanding) : undefined;
+const sections = [];
+for (let index = 0; index < inputs.length; index += 5) {
+  sections.push(...await Promise.all(inputs.slice(index, index + 5).map(async item => {
+    const prior = previousSections.get(item.id);
+    let updated = await trySource(item.url, async () => {
+      const html = await fetchOfficial(item.url);
+      return parseSection(html, item, stamp, item.id === "eriksdalsbadet" && detail
+        ? { poolsHtml: detail, poolsUrl: eriksPools } : {});
+    });
+    if (!updated) {
+      if (prior) return { item, section: prior };
+      return { item, section: {
+        id: item.id, name: item.name, environment: item.environment, address: item.address, district: item.district,
+        location: item.location, hours: [], holidays: [], exceptions: [], notices: [], pools: [],
+        amenities: Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key => [key, { available: null }])),
+        schedules: [], booking: [], sources: {
+          hours: { url: item.url, checkedAt: "" }, facts: { url: item.url, checkedAt: "" },
+        },
+      } };
+    }
+    if (item.id !== "nalstabadet") updated.location ??= prior?.location;
+    updated.address ||= prior?.address;
+    if (item.id === "eriksdalsbadet") {
+      if (!detail && prior?.sources.details) {
+        updated.pools = prior.pools;
+        updated.amenities.hotTub = prior.amenities.hotTub;
+        updated.sources.details = prior.sources.details;
+        updated.photos = [...updated.photos, ...(prior.photos ?? []).filter(photo => photo.source === eriksPools)];
+      }
+      for (const schedule of updated.schedules) {
+        if (![25, 50].includes(schedule.length) || !schedule.to || schedule.to < today
+          || !schedule.url.startsWith(city + "/siteassets/") || !schedule.url.endsWith(".pdf")) continue;
+        const windows = await trySource(schedule.title, () => fetchOfficial(schedule.url, "bytes").then(bytes => parseLanePdf(bytes, schedule)));
+        const old = prior?.schedules.find(entry => entry.url === schedule.url);
+        if (windows) Object.assign(schedule, { windows, checkedAt: stamp });
+        else if (old?.windows) schedule.checkedAt = old.checkedAt;
+        if (windows || old?.windows) {
+          const pool = updated.pools.find(entry => entry.length === schedule.length);
+          if (pool) pool.lanes = 10; // All recognized editions are validated against the official 0–9 header.
+        }
+      }
+    }
+    if (item.directory === indoorDirectory) {
+      updated.statusRequired = true;
+      const entries = indoorNotices(statusIndoor, item, Number(today.slice(0, 4)));
+      if (entries) {
+        updated.sources.status = { url: indoorStatus, checkedAt: stamp };
+        updated.notices.push(...entries);
+        updated.exceptions.push(...entries.filter(entry => entry.from && entry.to &&
+          /\b(?:simhallen|anläggningen|badet) (?:är )?stäng[td]\b/iu.test(entry.text))
+          .map(({ from, to }) => ({ from, to, intervals: [] })));
+      } else if (prior?.sources.status?.url === indoorStatus) {
+        updated.sources.status = prior.sources.status;
+        updated.notices.push(...prior.notices.filter(notice => notice.url === indoorStatus));
+        updated.exceptions.push(...prior.exceptions.filter(exception =>
+          prior.notices.some(notice => notice.url === indoorStatus && notice.from === exception.from && notice.to === exception.to)));
+      }
+    } else {
+      if (outdoorLanding) updated.sources.directory = { url: outdoorDirectory, checkedAt: stamp };
+      else if (prior?.sources.directory) updated.sources.directory = prior.sources.directory;
+      if (!updated.closure && item.facilityId !== "nalstabadet" && seasonalClosure) {
+        updated.closure = { text: seasonalClosure, url: outdoorDirectory };
+      }
+      if (!outdoorLanding && prior?.closure?.url === outdoorDirectory) updated.closure ??= prior.closure;
+      const record = status?.get(item.id === "nalstabadet-outdoor-directory" ? "nalstabadet" : item.id);
+      if (record) {
+        updated.sources.status = { url: outdoorStatus, checkedAt: stamp };
+        if (!/inga rapporterade drift(?:stör|strö)ningar/iu.test(record)) {
+          updated.notices.push({ text: record, url: outdoorStatus });
+        }
+        if (/^(?:anläggningen|badet|utomhusbadet) (?:är|har) stäng[td]\b/iu.test(record)) {
+          updated.closure ??= { text: record, url: outdoorStatus };
+        }
+      } else if (prior?.sources.status) {
+        updated.sources.status = prior.sources.status;
+        updated.notices.push(...prior.notices.filter(notice => notice.url === outdoorStatus));
+        if (prior.closure?.url === outdoorStatus) updated.closure ??= prior.closure;
+      }
+    }
+    return { item, section: updated };
+  })));
+}
+
+const byFacility = new Map();
+for (const prior of previous?.facilities ?? []) {
+  if (prior.operator !== "Stockholms stad") continue;
+  const retained = prior.sections.filter(section => {
+    const indoorSource = section.sources.hours.url.startsWith(city + "/trana-gymma-simma/");
+    return indoorSource ? !indoor : !outdoor;
+  });
+  if (retained.length) byFacility.set(prior.id, { ...prior, sections: retained });
+}
+for (const { item, section } of sections) {
+  const facility = byFacility.get(item.facilityId) ?? {
+    id: item.facilityId, name: item.name, municipality: "Stockholm", operator: "Stockholms stad",
+    directory: item.directory, sections: [],
+    ...(item.id === "vallingby-simhall" ? { alternative: "nalstabadet" } : {}),
+  };
+  if (item.id === "nalstabadet-outdoor-directory" && facility.sections.some(entry => entry.id === "nalstabadet")) {
+    // Both listings describe the same pool. The simhall page has the year-round operating hours.
+    const primary = facility.sections.find(entry => entry.id === "nalstabadet");
+    primary.location = section.location ?? primary.location;
+    primary.sources.status ??= section.sources.status;
+    primary.notices = [...new Map([...primary.notices, ...section.notices].map(notice => [notice.text, notice])).values()];
+    primary.photos = [...(primary.photos ?? []), ...(section.photos ?? [])];
+    primary.sources.directory = { url: item.url, checkedAt: section.sources.facts.checkedAt };
+  } else {
+    if (item.facilityId === item.id) {
+      facility.name = item.name;
+      facility.directory = item.directory;
+      facility.sections.unshift(section);
+    } else facility.sections.push(section);
+  }
+  byFacility.set(facility.id, facility);
+}
+const medley = await medleyImport;
+const facilities = [...byFacility.values(), ...medley.venues].sort((a, b) => a.name.localeCompare(b.name, "sv"));
+if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");
+const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
+  success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
+if (medley.source) directories.push(medley.source);
+await mkdir(new URL(".", target), { recursive: true });
+const temp = new URL("catalog.v1.tmp", target);
+await writeFile(temp, JSON.stringify({ version: 1, generatedAt: stamp, directories, facilities }));
+await rename(temp, target);
+console.log(`Published ${facilities.length} facilities from ${indoor?.length ?? 0} simhall, ${outdoor?.length ?? 0} outdoor and ${medley.venues.length} Medley listings`);

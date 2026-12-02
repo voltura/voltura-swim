@@ -1,0 +1,87 @@
+import { availability, fresh, localClock } from "./availability";
+import { amenityKeys, type AmenityKey, type Facility, type Hours, type Section } from "./model";
+
+export type Point = [number, number];
+export type Filters = {
+  query: string; open: boolean; environment: "" | Section["environment"];
+  length: number; temperature: number; amenities: Set<AmenityKey>; operator: string; plan?: { date: string; minute: number };
+  exclude?: string;
+};
+export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", length: 0, temperature: 0, amenities: new Set(), operator: "" });
+export type Sort = "name" | "nearest" | "closing";
+
+const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const radians = (value: number) => value * Math.PI / 180;
+export function distance(a: Point, b: Point) {
+  const dLat = radians(b[0] - a[0]);
+  const dLon = radians(b[1] - a[1]);
+  const half = Math.sin(dLat / 2) ** 2 + Math.cos(radians(a[0])) * Math.cos(radians(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 12_742 * Math.asin(Math.min(1, Math.sqrt(half)));
+}
+
+export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean) {
+  const terms = fold(filters.query).split(/\s+/u).filter(Boolean);
+  const result = facilities.flatMap(facility => {
+    if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
+    const amenityMatches = (section: Section) => amenityKeys.filter(key => filters.amenities.has(key)).every(key =>
+      section.amenities[key].available === true);
+    const matchingPools = (section: Section) => section.pools.filter(pool => (!filters.length || pool.length === filters.length)
+      && (!filters.temperature || Boolean(pool.temperature && pool.temperature[0] >= filters.temperature)));
+    const at = filters.plan ?? (filters.open ? localClock(now) : undefined);
+    const currentWindows = (section: Section) => !at ? [] : section.schedules.flatMap(schedule => {
+      if (!schedule.checkedAt || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
+        || !schedule.from || !schedule.to || at.date < schedule.from || at.date > schedule.to) return [];
+      const window = schedule.windows?.find(window => window.date === at.date && window.start <= at.minute && at.minute < window.end
+        && window.publicLanes !== null);
+      return window ? [{ length: schedule.length, window }] : [];
+    });
+    const sections = facility.sections.filter(section => {
+      if (filters.environment && section.environment !== filters.environment) return false;
+      if (!amenityMatches(section)) return false;
+      if (filters.length || filters.temperature) {
+        const pools = matchingPools(section);
+        const blocked = currentWindows(section).filter(item => item.length && item.window.publicLanes === 0)
+          .map(item => item.length);
+        return pools.some(pool => !blocked.includes(pool.length) || section.pools.filter(entry => entry.length === pool.length).length > 1);
+      }
+      return true;
+    });
+    const searchable = fold([facility.name, facility.municipality, facility.operator, ...sections.flatMap(section => [section.name, section.address, section.district])].join(" "));
+    if (!sections.length || !terms.every(term => searchable.includes(term))) return [];
+    const includeHours = (section: Section, group: Hours) => {
+      if (!filters.length && !filters.temperature) return true;
+      const pools = matchingPools(section);
+      if (group.poolLength) return pools.some(pool => pool.length === group.poolLength);
+      if (group.poolKind) return pools.some(pool => pool.kind === group.poolKind);
+      // When dedicated lap hours exist, broad family/entry hours cannot extend them.
+      return !section.hours.some(hours => hours.kind === "swim" &&
+        pools.some(pool => hours.poolLength === pool.length && Boolean(pool.length) || hours.poolKind === pool.kind && Boolean(pool.kind)));
+    };
+    const status = availability(facility, now, online, sections, filters.plan, includeHours);
+    const availableSections = (filters.open || filters.plan)
+      ? sections.filter(section => availability(facility, now, online, [section], filters.plan, includeHours).kind === "open")
+      : sections;
+    if ((filters.open || filters.plan) && (status.kind !== "open" || !availableSections.length)) return [];
+    const laneInfo = filters.plan ? availableSections.flatMap(section => currentWindows(section).flatMap(({ length, window }) =>
+      (!filters.length || length === filters.length) && window.publicLanes !== null ? [{ length, count: window.publicLanes }] : [])) : [];
+    const km = location ? Math.min(...sections.flatMap(section => section.location ? [distance(location, section.location)] : [])) : Infinity;
+    return [{ facility, sections: availableSections, status, km, planned: filters.plan, laneInfo }];
+  });
+  const compareName = (a: Facility, b: Facility) => a.name.localeCompare(b.name, "sv");
+  return result.sort((a, b) => {
+    if (sort === "nearest") return (a.km - b.km) || compareName(a.facility, b.facility);
+    if (sort === "closing") return ((a.status.end ?? Infinity) - (b.status.end ?? Infinity)) || compareName(a.facility, b.facility);
+    return compareName(a.facility, b.facility);
+  });
+}
+
+export type DirectoryResult = ReturnType<typeof findFacilities>[number];
+
+export function directions(provider: "google" | "apple", point: Point | undefined, address: string | undefined) {
+  const destination = point?.join(",") || address;
+  if (!destination) return "";
+  const encoded = encodeURIComponent(destination);
+  return provider === "apple"
+    ? `https://maps.apple.com/directions?destination=${encoded}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${encoded}&dir_action=navigate`;
+}

@@ -1,0 +1,94 @@
+export type Source = { url: string; checkedAt: string };
+export type Interval = {
+  start: number;
+  end: number;
+  restricted?: boolean;
+  note?: string;
+};
+export type Hours = {
+  label: string;
+  kind: "swim" | "gym" | "entry";
+  poolKind?: Pool["kind"];
+  poolLength?: number;
+  week: (Interval[] | null)[];
+  notes: string[];
+  source: Source;
+};
+export type HolidayRule = { name: string; kind: "regular" | "closed" | "cap"; end?: number };
+export type DateOverride = {
+  from: string; to: string; label?: string; kind?: Hours["kind"]; intervals?: Interval[]; cap?: number;
+};
+export type Pool = {
+  name: string;
+  quantity?: number;
+  length?: number;
+  temperature?: [number, number];
+  lanes?: number;
+  kind?: "lap" | "teaching" | "diving" | "leisure";
+};
+export type Amenity = { available: boolean | null; count?: number };
+export const amenityKeys = ["sauna", "hotTub", "gym", "classes"] as const;
+export type AmenityKey = (typeof amenityKeys)[number];
+export type Notice = {
+  text: string;
+  url: string;
+  from?: string;
+  to?: string;
+};
+export type LaneWindow = {
+  date: string;
+  start: number;
+  end: number;
+  publicLanes: number | null;
+  activities: string[];
+};
+export type Schedule = {
+  title: string;
+  url: string;
+  from?: string;
+  to?: string;
+  length?: number;
+  windows?: LaneWindow[];
+  checkedAt?: string;
+};
+export type Section = {
+  id: string;
+  name: string;
+  environment: "indoor" | "outdoor";
+  address?: string;
+  district?: string;
+  website?: string;
+  contact?: { phone?: string; email?: string; facebook?: string; source: string };
+  location?: [number, number];
+  hours: Hours[];
+  holidays: HolidayRule[];
+  exceptions: DateOverride[];
+  closure?: Notice;
+  notices: Notice[];
+  pools: Pool[];
+  poolCount?: number;
+  amenities: Record<AmenityKey, Amenity>;
+  schedules: Schedule[];
+  booking: { title: string; url: string }[];
+  photos?: { url: string; source: string; caption: string; publisher?: string }[];
+  visit?: { notes: string[]; links: { title: string; url: string }[] };
+  sources: { hours: Source; facts: Source; status?: Source; details?: Source; directory?: Source };
+  outdoorStatusRequired?: boolean;
+  statusRequired?: boolean;
+};
+export type Facility = {
+  id: string;
+  name: string;
+  municipality: string;
+  operator: string;
+  directory: string;
+  sections: Section[];
+  alternative?: string;
+  upcoming?: boolean;
+};
+export type Catalog = {
+  version: 1;
+  generatedAt: string;
+  directories: Source[];
+  facilities: Facility[];
+};

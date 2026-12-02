@@ -1,0 +1,49 @@
+name: Refresh and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: voltura-swim-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: npm ci
+      - run: npm test
+      - name: Refresh city data
+        run: npm run import
+        env:
+          SWIM_PREVIOUS_CATALOG: ${{ steps.pages.outputs.base_url }}/data/catalog.v1.json
+          SWIM_PREFER_PUBLISHED: "1"
+      - name: Build site and facility pages
+        run: npm run build
+        env:
+          SWIM_BASE: ${{ steps.pages.outputs.base_path }}/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deploy

@@ -1,0 +1,30 @@
+export function escape(value: unknown) {
+  return String(value ?? "").replace(/[&<>"']/gu, character =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
+}
+
+export function href(value: string) {
+  try { return new URL(value).protocol === "https:" ? escape(value) : "#"; }
+  catch { return "#"; }
+}
+
+export const base = import.meta.env.BASE_URL;
+export const facilityPath = (id: string) => base + "bad/" + encodeURIComponent(id) + "/";
+export function areaPath(id: string, area?: string, when?: { date: string; minute: number }) {
+  const params = new URLSearchParams();
+  if (area) params.set("area", area);
+  if (when) params.set("when", `${when.date}T${String(Math.floor(when.minute / 60)).padStart(2, "0")}:${String(when.minute % 60).padStart(2, "0")}`);
+  return facilityPath(id) + (params.size ? "?" + params.toString() : "");
+}
+
+export function plannedVisit() {
+  const field = new URLSearchParams(location.search).get("when");
+  const entry = field?.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/u);
+  if (!entry || !Number.isFinite(Date.parse(entry[1])) || Number(entry[2]) > 23 || Number(entry[3]) > 59) return undefined;
+  return { date: entry[1], minute: Number(entry[2]) * 60 + Number(entry[3]) };
+}
+export function facilityId() {
+  const local = location.pathname.slice(base.length);
+  const match = local.match(/^bad\/([a-z0-9-]+)\/?$/u);
+  return match?.[1];
+}

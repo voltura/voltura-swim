@@ -1,0 +1,152 @@
+import type { Facility, HolidayRule, Hours, Interval, Section, Source } from "./model";
+
+export const zone = "Europe/Stockholm";
+export const staleMs = 3 * 60 * 60 * 1000;
+const dayMs = 86_400_000;
+const stockholm = new Intl.DateTimeFormat("en-CA", {
+  timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+
+export function localClock(now: Date) {
+  const parts = Object.fromEntries(stockholm.formatToParts(now).map(part => [part.type, part.value]));
+  return {
+    date: `${parts.year}-${parts.month}-${parts.day}`,
+    minute: Number(parts.hour) * 60 + Number(parts.minute),
+  };
+}
+
+export function addDays(date: string, offset: number) {
+  return new Date(Date.parse(date) + offset * dayMs).toISOString().slice(0, 10);
+}
+
+export function weekday(date: string) {
+  return (new Date(date).getUTCDay() + 6) % 7;
+}
+
+function easter(year: number) {
+  const a = year % 19;
+  const century = Math.floor(year / 100);
+  const rest = year % 100;
+  const leap = Math.floor(century / 4);
+  const correction = Math.floor((century + 8) / 25);
+  const moon = (19 * a + century - leap - Math.floor((century - correction + 1) / 3) + 15) % 30;
+  const sunday = (32 + 2 * (century % 4) + 2 * Math.floor(rest / 4) - moon - rest % 4) % 7;
+  const n = moon + sunday - 7 * Math.floor((a + 11 * moon + 22 * sunday) / 451) + 114;
+  return new Date(Date.UTC(year, Math.floor(n / 31) - 1, n % 31 + 1)).toISOString().slice(0, 10);
+}
+
+export function holidayDates(year: number): Record<string, string> {
+  const spring = easter(year);
+  const june = `${year}-06-19`;
+  const october = `${year}-10-31`;
+  const midsummer = addDays(june, (5 - new Date(june).getUTCDay() + 7) % 7);
+  const allSaints = addDays(october, (6 - new Date(october).getUTCDay() + 7) % 7);
+  return {
+    "nyårsdagen": `${year}-01-01`, "trettondagsafton": `${year}-01-05`,
+    "trettondagen": `${year}-01-06`, "skärtorsdag": addDays(spring, -3),
+    "långfredagen": addDays(spring, -2), "påskafton": addDays(spring, -1),
+    "påskdagen": spring, "annandag påsk": addDays(spring, 1),
+    "valborgsmässoafton": `${year}-04-30`, "första maj": `${year}-05-01`,
+    "dag före kristi himmelsfärd": addDays(spring, 38), "kristi himmelsfärd": addDays(spring, 39),
+    "pingstafton": addDays(spring, 48), "pingstdagen": addDays(spring, 49),
+    "nationaldagen": `${year}-06-06`, "midsommarafton": midsummer,
+    "midsommardagen": addDays(midsummer, 1), "dag före alla helgons dag": addDays(allSaints, -1),
+    "alla helgons dag": allSaints, "dag före julafton": `${year}-12-23`,
+    "julafton": `${year}-12-24`, "juldagen": `${year}-12-25`,
+    "annandag jul": `${year}-12-26`, "dag före nyårsafton": `${year}-12-30`,
+    "nyårsafton": `${year}-12-31`,
+  };
+}
+
+export function upcomingHolidays(rules: HolidayRule[], date: string) {
+  const year = Number(date.slice(0, 4));
+  return [year, year + 1].flatMap(value => {
+    const dates = holidayDates(value);
+    return rules.map(rule => ({ ...rule, date: dates[rule.name.toLowerCase()] }))
+      .filter(rule => rule.date && rule.date >= date);
+  }).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export function noticeApplies(notice: { from?: string; to?: string }, date: string) {
+  return (!notice.from || notice.from <= date) && (!notice.to || date <= notice.to);
+}
+
+export function hoursFor(section: Section, hours: Hours, date: string): Interval[] | null {
+  if (section.closure && noticeApplies(section.closure, date)) return [];
+  const published = section.exceptions.filter(override =>
+    (!override.kind || override.kind === hours.kind) && (!override.label || override.label === hours.label) && noticeApplies(override, date));
+  const exact = published.filter(override => override.intervals).at(-1)?.intervals;
+  const regular = exact ?? hours.week[weekday(date)];
+  const dates = holidayDates(Number(date.slice(0, 4)));
+  const rules = section.holidays.filter(rule => dates[rule.name.toLowerCase()] === date);
+  if (!exact && rules.some(rule => rule.kind === "closed")) return [];
+  const earliestCap = Math.min(...rules.filter(rule => !exact && rule.kind === "cap").map(rule => rule.end ?? 1440),
+    ...published.flatMap(override => override.cap ?? []));
+  return regular?.map(interval => ({ ...interval, end: Math.min(interval.end, earliestCap) }))
+    .filter(interval => interval.start < interval.end) ?? null;
+}
+
+export function publicHoursFor(section: Section, hours: Hours, date: string): Interval[] | null {
+  const swimming = hoursFor(section, hours, date);
+  if (hours.kind !== "swim" || !swimming?.length) return swimming;
+  const entry = section.hours.filter(group => group.kind === "entry");
+  if (!entry.length) return swimming;
+  const gates = entry.flatMap(group => hoursFor(section, group, date) ?? []);
+  if (!gates.length && entry.some(group => hoursFor(section, group, date) === null)) return null;
+  return swimming.flatMap(interval => gates.map(gate => ({ ...interval,
+    start: Math.max(interval.start, gate.start), end: Math.min(interval.end, gate.end) }))
+    .filter(interval => interval.start < interval.end));
+}
+
+export function fresh(source: Source | undefined, now: Date) {
+  return Boolean(source && Number.isFinite(Date.parse(source.checkedAt)) && now.getTime() - Date.parse(source.checkedAt) <= staleMs);
+}
+
+type Availability = {
+  kind: "open" | "opens" | "closed" | "unconfirmed";
+  end?: number;
+  start?: number;
+  date?: string;
+  today: Interval[];
+};
+
+function merge(intervals: Interval[]) {
+  const merged: Interval[] = [];
+  for (const interval of [...intervals].sort((a, b) => a.start - b.start)) {
+    const last = merged.at(-1);
+    if (last && last.end >= interval.start) last.end = Math.max(last.end, interval.end);
+    else merged.push({ start: interval.start, end: interval.end });
+  }
+  return merged;
+}
+
+export function availability(facility: Facility, now: Date, online: boolean, sections = facility.sections,
+  atTime?: { date: string; minute: number }, includeHours: (section: Section, group: Hours) => boolean = () => true): Availability {
+  const { date, minute } = atTime ?? localClock(now);
+  const eligible = sections.filter(section => fresh(section.sources.hours, now)
+    && (!(section.statusRequired || section.outdoorStatusRequired) || fresh(section.sources.status, now))
+    && (!(section.outdoorStatusRequired && !section.statusRequired) || fresh(section.sources.directory, now)));
+  const at = (day: string, included: Section[]) => merge(included.flatMap(section => section.hours
+    .filter(group => group.kind === "swim" && includeHours(section, group))
+    .flatMap(group => (publicHoursFor(section, group, day) ?? []).filter(interval => !interval.restricted))));
+  const today = at(date, sections);
+  if (!online || !eligible.length) return { kind: "unconfirmed", today };
+  const verified = at(date, eligible);
+  const current = verified.find(interval => minute >= interval.start && minute < interval.end);
+  if (current) return { kind: "open", end: current.end, today };
+  if (eligible.length < sections.length || eligible.some(section => !(section.closure && noticeApplies(section.closure, date)) && (
+    !section.hours.some(group => group.kind === "swim" && includeHours(section, group)) ||
+    section.hours.filter(group => group.kind === "swim" && includeHours(section, group)).some(group => publicHoursFor(section, group, date) === null)
+  ))) return { kind: "unconfirmed", today };
+  for (let offset = 0; offset < 7; offset++) {
+    const day = addDays(date, offset);
+    const next = at(day, eligible).find(interval => offset > 0 || interval.start > minute);
+    if (next) return { kind: "opens", start: next.start, date: day, today };
+  }
+  return { kind: "closed", today };
+}
+
+export function time(minute: number) {
+  return `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+}

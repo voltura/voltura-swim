@@ -1,0 +1,76 @@
+import { plannerTranslations, translations } from "./translations";
+
+export const english = {
+  heading: "Find a place to swim", intro: "Swimming pools in Stockholm",
+  search: "Search by name, address or district", openNow: "Open now", filters: "Filters",
+  list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
+  sort: "Sort by", name: "Name (A–Z)", nearest: "Nearest", closing: "Closing soon",
+  openUntil: "Open until {time}", opensAt: "Opens {day} at {time}", opensToday: "Opens at {time}",
+  closed: "Closed", unconfirmed: "Hours unconfirmed", today: "Today", directions: "Directions",
+  settings: "Settings", clear: "Clear filters", close: "Close", remove: "Remove {filter}",
+  indoor: "Indoor", outdoor: "Outdoor", environment: "Pool setting", any: "Any",
+  length: "Pool length", temperature: "Water temperature", limited: "Restricted access",
+  sauna: "Sauna", hotTub: "Hot tub", gym: "Gym", classes: "Classes", present: "Available",
+  absent: "Unavailable", unpublished: "Unpublished", countUnpublished: "Count unpublished",
+  amenity: "Amenities", noResults: "No swimming pools match these filters.",
+  offline: "Offline. Live availability is unconfirmed.", updated: "Catalogue checked {date}",
+  failed: "The catalogue could not be loaded.", retry: "Try again", loading: "Loading swimming pools…",
+  locationFailed: "Location is unavailable. You can still search by district.", locating: "Finding your location…",
+  back: "Back to pools", hours: "Hours", pools: "Pools & amenities", holiday: "Upcoming holiday hours",
+  regular: "Regular hours", cap: "Closes by {time}", publicHours: "Public entry hours",
+  notices: "Disruptions & events", schedule: "Pool schedules", publicLanes: "{count} public lanes shown",
+  lanes: "{count} lanes", schedulesMissing: "No official schedule is linked.",
+  peak: "Usually busier", peakText: "Stockholm City reports more visits on evenings and weekends.",
+  sources: "Official sources", checked: "Checked {date}", photos: "Photos", photoBy: "Photo source",
+  photoError: "This photo could not be loaded.", original: "Open original", previous: "Previous", next: "Next",
+  booking: "Classes & booking", share: "Share", copied: "Link copied", alternative: "Nearby alternative",
+  language: "Language", automatic: "Automatic", appearance: "Color mode", theme: "Theme",
+  system: "System", light: "Light", dark: "Dark", baltic: "Baltic", slate: "Slate", sand: "Sand",
+  install: "Install app", ios: "In Safari, open Share, then Add to Home Screen and choose Open as Web App.",
+  android: "In Chrome, open the menu and choose Install app or Add to Home screen.",
+  mapUnavailable: "Map tiles are unavailable. You can still browse the list or open directions.",
+  section: "Pool area", all: "All", mapLabel: "Map of swimming pools", sourceNotice: "Stockholm City source",
+  restrictions: "Access details", poolCount: "{count} pools", unknownFacility: "Swimming pool not found.",
+  noLocation: "Directions unavailable", date: "Date", swimming: "Swimming", shareFailed: "Copy the link from the address bar.",
+  stale: "Information may be out of date.", asOf: "Last checked {date}", scheduled: "Scheduled, subject to change",
+  todayHours: "Today’s entry", citySource: "Stockholm City", lastEntry: "Last entry", poolSeason: "Seasonal pool",
+  plan: "Plan a swim", arrival: "Arrival time", plannedEntry: "Public entry scheduled",
+  plannedHours: "Entry hours for {day}", planNote: "Stockholm time. Published hours and schedules may change.",
+  comingSoon: "Opening soon", operator: "Operator", allOperators: "All operators",
+  website: "Official website",
+  beforeYouGo: "Before you go", findAlternative: "Find another open pool",
+  contact: "Contact", phone: "Phone", email: "Email",
+} as const;
+export type Message = keyof typeof english;
+
+export const languages = {
+  da: "Dansk", de: "Deutsch", en: "English", es: "Español", fr: "Français", is: "Íslenska", it: "Italiano",
+  ja: "日本語", nl: "Nederlands", nb: "Norsk bokmål", pl: "Polski", fi: "Suomi", "pt-BR": "Português do Brasil",
+  "pt-PT": "Português de Portugal", sv: "Svenska", "zh-TW": "繁體中文",
+} as const;
+export type Language = keyof typeof languages;
+export type LanguagePreference = Language | "auto";
+
+export function resolveLanguage(preference: string, browser: readonly string[]): Language {
+  if (Object.hasOwn(languages, preference)) return preference as Language;
+  for (const tag of browser) {
+    const [base, ...parts] = tag.toLowerCase().replaceAll("_", "-").split("-");
+    let locale = base;
+    if (base === "no") locale = "nb";
+    if (base === "pt") locale = parts.includes("pt") ? "pt-PT" : "pt-BR";
+    if (base === "zh") {
+      if (parts.includes("hans")) continue;
+      if (!parts.length || parts.some(part => ["hant", "tw", "hk", "mo"].includes(part))) locale = "zh-TW";
+    }
+    if (Object.hasOwn(languages, locale)) return locale as Language;
+  }
+  return "en";
+}
+
+export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}) {
+  const text = locale === "en" ? english[message] : plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
+  return text.replace(/\{(\w+)\}/gu, (token, key: string) => {
+    const value = values[key];
+    return typeof value === "number" ? new Intl.NumberFormat(locale).format(value) : value ?? token;
+  });
+}
