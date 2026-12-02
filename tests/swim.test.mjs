@@ -282,7 +282,30 @@ test("Medley Tinnis keeps dated outdoor and indoor 50-meter schedules separate",
   assert.equal(outside.hours[0].validTo, "2026-08-23");
   assert.deepEqual(outside.hours.map(group => group.week[1]), [[{ start: 420, end: 1200 }], [{ start: 600, end: 1200 }]]);
   assert.equal(parse("2026-09-01")[1].closure.from, "2026-08-24");
-  assert.equal(parse("2027-05-01")[1].hours.length, 0);
+  const expired = parse("2027-05-01")[1];
+  assert.equal(expired.hours.length, 0);
+  assert.equal(expired.sources.hours.checkedAt, "");
+  const newest = "2026-07-07T13:00Z";
+  const prior = { ...outside, exceptions: [{ from: "2026-07-08", to: "2026-07-08", kind: "swim", intervals: [] }] };
+  const refreshed = parseMedley(venue, home, indoor, "", "2026-07-07", newest, undefined, undefined, prior);
+  assert.deepEqual(refreshed.sections[1].hours, outside.hours);
+  assert.deepEqual(refreshed.sections[1].exceptions, prior.exceptions);
+  assert.deepEqual(refreshed.sections[1].sources.hours, outside.sources.hours);
+  assert.equal(refreshed.sections[0].sources.hours.checkedAt, newest);
+  const winterOutage = parseMedley(venue, home, indoor, "", "2026-12-02", newest).sections[1];
+  assert.equal(winterOutage.closure, undefined);
+  assert.equal(winterOutage.sources.hours.checkedAt, "");
+});
+
+test("Medley distinguishes an unknown timetable from a published full closure", () => {
+  const venue = { id: "solna-simhall", name: "Solna simhall", url: "https://www.medley.se/solna-simhall/", environment: "indoor" };
+  const home = '<script type="application/ld+json">{"geo":{"latitude":59.3,"longitude":18.0},"address":{"streetAddress":"Gatan 1"}}</script>';
+  const week = cell => "<table><tbody><tr><td>Simhall</td>" + cell.repeat(7) + "</tr></tbody></table>";
+  const parse = html => parseMedley(venue, home, html, "", "2026-12-02", "2026-12-02T12:00Z");
+  assert.throws(() => parse(week("<td></td>")), /Medley swimming hours missing/u);
+  const closed = parse(week('<td class="closed">Stängt</td>'));
+  assert.deepEqual(closed.sections[0].hours[0].week, [[], [], [], [], [], [], []]);
+  assert.equal(availability(closed, new Date("2026-12-02T12:00:00Z"), true).kind, "closed");
 });
 
 test("dated municipal calendars retain public hours and never repeat them the following week", () => {

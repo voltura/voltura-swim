@@ -342,20 +342,32 @@ function tinnisOutdoorHours($, today, source) {
   return { hours, closure };
 }
 
+function usableSwimWeek(group) {
+  return group.kind === "swim" && group.week.length === 7
+    && (group.week.some(day => day?.length) || group.week.every(Array.isArray));
+}
+
 function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, today, checkedAt) {
   const website = section.website + "utomhusbad/";
   const page = outdoorHtml ? load(outdoorHtml) : null;
   const photos = page ? photosFor(page, website, "main img") : prior?.photos ?? [];
-  const published = page && config.parseSeason?.(page, today, { url: website, checkedAt });
-  const hours = published?.hours ?? opening.hours.filter(group => group.kind === "swim" && outdoorHoursPattern.test(group.label));
-  const closure = published ? published.closure : hours.length ? undefined : winterOutdoorClosure(today, config.source ?? website);
-  const hoursSource = published || !hours.length ? { url: website, checkedAt: hours.length || closure ? checkedAt : "" } : opening.source;
+  const pageSource = { url: website, checkedAt };
+  const seasonal = page && config.parseSeason?.(page, today, pageSource);
+  const published = seasonal && (seasonal.closure || seasonal.hours.some(usableSwimWeek)) ? seasonal : undefined;
+  const regular = opening.hours.filter(group => usableSwimWeek(group) && outdoorHoursPattern.test(group.label));
+  const retained = !published && !regular.length && prior?.sources.hours?.checkedAt ? prior : undefined;
+  const hours = published?.hours ?? retained?.hours ?? regular;
+  const winterClosure = !published && !retained && !regular.length && page
+    ? winterOutdoorClosure(today, config.source ?? website) : undefined;
+  const closure = published?.closure ?? retained?.closure ?? winterClosure;
+  const hoursSource = retained?.sources.hours ?? (published || winterClosure ? pageSource
+    : regular.length ? opening.source : { url: website, checkedAt: "" });
   return {
     id: section.id + "-utomhusbad", name: config.name ?? "Utomhusbadet", environment: "outdoor",
     address: section.address, website, contact: section.contact, location: section.location, district: section.district,
     hours, closure,
-    exceptions: opening.exceptions.filter(exception => outdoorHoursPattern.test(exception.label)),
-    notices: opening.notices.filter(notice => outdoorHoursPattern.test(notice.text)),
+    exceptions: retained?.exceptions ?? opening.exceptions.filter(exception => outdoorHoursPattern.test(exception.label)),
+    notices: retained?.notices ?? opening.notices.filter(notice => outdoorHoursPattern.test(notice.text)),
     holidays: [],
     pools: config.pools,
     poolCount: config.pools.length,
@@ -390,15 +402,16 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     source: openingData.source,
   } : openingData;
   const upcomingHeading = $("main h1, main h2").toArray().map(element => normal($(element).text())).find(text => /snart öppnar/iu.test(text));
-  const hasSwim = hours.some(group => group.kind === "swim");
+  const hasSwim = hours.some(usableSwimWeek);
   const isSimstadion = venue.id === simstadion.id;
-  const upcoming = venue.id === "myrsjo-badhus" && !hasSwim;
-  if (upcoming && upcomingHeading) notices.push({ text: upcomingHeading, url: venue.url });
+  const offSeason = isSimstadion && !hasSwim ? winterOutdoorClosure(today, simstadion.municipalSource) : undefined;
+  const upcoming = venue.id === "myrsjo-badhus" && !hasSwim && Boolean(upcomingHeading);
+  if (upcoming) notices.push({ text: upcomingHeading, url: venue.url });
   if (venue.id === "solskiftesbadet") {
     const bookingText = factsPage("main p").toArray().map(item => normal(factsPage(item).text())).find(line => /öppet i samband med bokade aktiviteter/iu.test(line));
     if (bookingText) notices.push({ text: bookingText, url: poolFactsUrl(venue) });
   }
-  if (!hasSwim && !upcoming && !isSimstadion) throw new Error("Medley swimming hours missing");
+  if (!hasSwim && !upcoming && !offSeason) throw new Error("Medley swimming hours missing");
   const details = medleyPools(factsPage, hours);
   const venueText = normal(details.text.join(" "));
   const sauna = venueText.match(/\b(\d+|två|tre)\s+(?:härliga\s+)?bastur\b/iu);
@@ -439,7 +452,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     pools: isSimstadion ? simstadion.pools : outdoorConfig?.outdoorOnlyLength
       ? details.pools.filter(pool => pool.length !== outdoorConfig.outdoorOnlyLength) : details.pools,
     poolCount: isSimstadion ? simstadion.pools.length : details.count,
-    ...(isSimstadion && !hasSwim ? { closure: winterOutdoorClosure(today, simstadion.municipalSource) } : {}),
+    ...(offSeason ? { closure: offSeason } : {}),
     photos: isSimstadion ? [simstadion.photo] : medleyPhotos($, factsPage, venue), booking, schedules, visit,
     sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
   };
