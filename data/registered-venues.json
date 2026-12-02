@@ -1771,6 +1771,50 @@
     ]
   },
   {
+    "id": "storumans-simhall",
+    "name": "Storumans simhall",
+    "operator": "Storumans kommun",
+    "municipalityCode": "2421",
+    "format": "storumanHours",
+    "url": "https://www.storuman.se/kommun/kultur-fritid/idrott-friluftsliv-och-motion/simhallen-i-storuman/",
+    "address": "Norrlandgatan 1",
+    "district": "Storuman",
+    "location": [
+      65.10098,
+      17.128319
+    ],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "kind": "lap",
+        "length": 16
+      },
+      {
+        "name": "Terapibassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "contact": {
+      "phone": "+4695114150"
+    },
+    "photoSources": [
+      {
+        "url": "https://www.storuman.se/kommun/kultur-fritid/idrott-friluftsliv-och-motion/simhallen-i-storuman/",
+        "publisher": "Storumans kommun",
+        "images": [
+          {
+            "url": "/globalassets/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/bilder-i-ratt-matt-462-262/motions.jpg",
+            "preview": "/globalassets/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/bilder-i-ratt-matt-462-262/motions.jpg?maxwidth=462",
+            "caption": "Motionsbassängen i Storumans simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "sundbybergs-simhall",
     "name": "Sundbybergs simhall",
     "municipalityCode": "0183",

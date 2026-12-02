@@ -5645,6 +5645,43 @@ function weeklyCell(text) {
   });
 }
 
+function parseStorumanHours($, _venue, source, today) {
+  const tables = $("table").toArray().map(node => tableRows($, node));
+  const groups = [
+    { label: "Kassan", kind: "entry", table: "Kassan öppen", columns: ["Kassan öppen"] },
+    { label: "Motionsbassäng", kind: "swim", poolKind: "lap", poolLength: 16, table: "Kassan öppen", columns: ["Bassäng öppen", "Morgon-sim"] },
+    { label: "Terapibassäng", kind: "swim", poolKind: "teaching", table: "Småbarns-sim", columns: ["Bassäng öppen", "Morgon-sim"] },
+    { label: "Småbarnssim", kind: "swim", poolKind: "teaching", table: "Småbarns-sim", columns: ["Småbarns-sim"] },
+  ];
+  const hours = groups.map(spec => {
+    const table = tables.find(([header]) => header?.includes(spec.table));
+    const columns = spec.columns.map(column => table?.[0]?.indexOf(column) ?? -1);
+    if (!table || table.length < 6 || columns.includes(-1)) throw new Error("Unrecognized Storuman swimming schedule");
+    const week = emptyWeek().fill([]);
+    for (const [label, ...cells] of table.slice(1)) {
+      const day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
+      if (day < 0) continue;
+      const note = spec.label === "Småbarnssim" ? "För barn 0–5 år" : label.includes("endast motionssim") && spec.poolKind === "lap" ? "Endast motionssim" : undefined;
+      week[day] = columns.flatMap(column => {
+        const intervals = weeklyCell(cells[column - 1]);
+        if (intervals === null) throw new Error("Invalid Storuman swimming times");
+        return intervals.map(interval => note ? { ...interval, note } : interval);
+      }).sort((a, b) => a.start - b.start);
+    }
+    return makeGroup(spec, week, source);
+  });
+  const exceptions = [];
+  $("h2,h3").filter((_, node) => /^öppettider.*lovet.*20\d{2}/iu.test(normal($(node).text()))).each((_, node) => {
+    const year = Number($(node).text().match(/\b20\d{2}\b/u)?.[0]);
+    for (const row of lines($, $(node).nextUntil("h2,h3"))) {
+      const date = dateOf(row, today, year);
+      const times = clockRanges(row);
+      if (date && date >= today && times) addOverride(exceptions, hours[1], date, times);
+    }
+  });
+  return { hours, exceptions };
+}
+
 function parseWeeklyTables($, venue, source, today) {
   const tables = $("main table").toArray();
   const hours = venue.groups.map(spec => {
@@ -10213,6 +10250,7 @@ const parsers = {
   kustparksbadet: parseKustparksbadet,
   datedKneippbyn: parseKneippbyn,
   weeklyTables: parseWeeklyTables,
+  storumanHours: parseStorumanHours,
   knivstaWeek: parseWeeklyTables,
   ystadArenaWeek: parseYstadArena,
   datedNybrostrand: parseNybrostrand,
