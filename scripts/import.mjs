@@ -227,7 +227,8 @@ for (let index = 0; index < inputs.length; index += 5) {
 
 const byFacility = new Map();
 for (const prior of previous?.facilities ?? []) {
-  if (prior.operator !== "Stockholms stad") continue;
+  // A municipal operator can also have entries owned by the registered importer.
+  if (prior.operator !== "Stockholms stad" || ![indoorDirectory, outdoorDirectory].includes(prior.directory)) continue;
   const retained = prior.sections.filter(section => {
     return !listedSections.has(section.id);
   });
@@ -260,7 +261,11 @@ const [medley, registered, verifiedBabysim] = await Promise.all([medleyImport, r
 const municipalityCodes = new Map(geography.municipalities.map(([code, name]) => [name, code]));
 const babysimById = new Map(verifiedBabysim);
 const facilities = [...byFacility.values(), ...medley.venues, ...registered].sort((a, b) => a.name.localeCompare(b.name, "sv"));
+const facilityIds = new Set();
+const duplicates = new Set();
 for (const facility of facilities) {
+  if (facilityIds.has(facility.id)) duplicates.add(facility.id);
+  facilityIds.add(facility.id);
   if (facility.id === "medley-norskogsbadet") facility.municipality = "Täby";
   facility.municipalityCode ??= municipalityCodes.get(facility.municipality);
   for (const section of facility.sections) section.holidays = normalizeHolidayRules(section.holidays);
@@ -268,7 +273,7 @@ for (const facility of facilities) {
   if (offered) facility.babysim = offered;
   else delete facility.babysim;
 }
-if (new Set(facilities.map(facility => facility.id)).size !== facilities.length) throw new Error("Duplicate facility IDs");
+if (duplicates.size) throw new Error("Duplicate facility IDs: " + [...duplicates].join(", "));
 if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");
 const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
@@ -304,7 +309,7 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     "",
   ];
   if (sourceFailures.size) {
-    console.log(`::warning title=Partial catalogue refresh::${sourceFailures.size} sources could not be refreshed. See the run summary for details.`);
+    console.log(`::warning title=Partial catalogue refresh::Some sources could not be refreshed. See the run summary for details.`);
     const escape = value => String(value).replace(/[\r\n]/gu, " ").slice(0, 400)
       .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("`", "&#96;");
     summary.push("The refresh continued and reused previously verified data where available.", "",
