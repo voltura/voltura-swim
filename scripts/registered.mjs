@@ -11824,7 +11824,7 @@ function parseSeason($, venue, source, today) {
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
   if (venue.summerHoursPattern) {
     const hoursText = text.match(new RegExp(venue.summerHoursPattern, "iu"))?.[1];
-    const interval = hoursText && clockRanges(hoursText.replace(/(\d{1,2})-(\d{2})$/u, "$1:$2"))?.[0];
+    const interval = hoursText && clockRanges(eslovClock(hoursText.replace(/([.:]\d{2}\s*[-–]\s*\d{1,2})-(\d{2})$/u, "$1:$2")))?.[0];
     if (!interval) throw new Error("Missing published summer hours");
     const timeLabel = number => String(Math.floor(number / 60)).padStart(2, "0") + ":" + String(number % 60).padStart(2, "0");
     const visit = { ...venue.visit, notes: [
@@ -11856,6 +11856,22 @@ function parseSeason($, venue, source, today) {
     if (today > closes && currentYear === year) return { closure: { from: addDays(closes, 1), to: `${year}-12-31`, text: "Stängt för säsongen", url: source.url } };
   }
   return {};
+}
+
+function parseTjarnhedPool($, _venue, source, today) {
+  const rows = lines($, $(".template-text p"));
+  const swim = makeGroup({ label: "Utomhusbassäng", kind: "swim" }, emptyWeek(), source);
+  if (rows.some(text => /Tjärnhedsbadet har nu stängt för denna säsong/iu.test(text))) {
+    return { hours: [swim], closure: { text: "Stängt för säsongen", url: source.url } };
+  }
+  const start = rows.map(text => text.match(/Tjärnhedsbadet öppnar\s+(\d{1,2}\s+\p{L}+)/iu)).find(Boolean);
+  const daily = rows.map(text => text.match(/Öppet alla dagar\s+(.*?)\s+t\.?\s*o\.?\s*m\.?\s+(\d{1,2}\/\d{1,2})\s+(20\d{2})/iu)).find(Boolean);
+  if (!start || !daily) return { hours: [swim] };
+  const [, time, endDate, year] = daily;
+  const windows = clockRanges(eslovClock(time));
+  if (!windows?.length) throw new Error("Invalid Tjärnhedsbadet opening hours");
+  return publishedSummer([{ from: dateOf(start[1], today, year), to: dateOf(endDate, today, year), week: Array(7).fill(windows) }],
+    Number(year), today, source);
 }
 
 function laholmTable($, pattern) {
@@ -14194,6 +14210,7 @@ const parsers = {
   datedSitevisionSwimCalendar: parseSitevisionSwimCalendar,
   malungHours: parseMalungHours,
   datedExperiumPools: parseExperiumPools,
+  datedTjarnhedPool: parseTjarnhedPool,
   venjanSwim: parseVenjanSwim,
   storumanHours: parseStorumanHours,
   malaHours: parseMalaHours,

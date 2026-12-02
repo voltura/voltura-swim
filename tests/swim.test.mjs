@@ -406,6 +406,26 @@ test("dated municipal calendars retain public hours and never repeat them the fo
   assert.throws(() => parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00Z"), /Missing current public calendar/u);
 });
 
+test("Malung-Sälen distinguishes undated summer hours from a dated open season", () => {
+  const season = { id: "summer-pool", name: "Sommarbadet", operator: "Fixture", municipalityCode: "2023",
+    format: "summer", url: "https://example.com/", summerHoursPattern: "Öppet alla dagar (\\d{1,2}–\\d{1,2})" };
+  const parsed = parseRegistered(season, "<main>Öppet alla dagar 11–19</main>", undefined,
+    "2026-07-12", "2026-07-12T08:00:00Z");
+  assert.match(parsed.sections[0].visit.notes[0], /11:00–19:00/u);
+  assert.equal(availability(parsed, new Date("2026-07-12T10:00:00Z"), true).kind, "unconfirmed");
+
+  const dated = { ...season, format: "datedTjarnhedPool" };
+  const announced = '<div class="template-text"><p>Tjärnhedsbadet öppnar 28 maj kl. 10:00.</p>' +
+    "<p>Öppet alla dagar 10:00–18:00 tom 30/8 2026.</p></div>";
+  const section = parseRegistered(dated, announced, undefined, "2026-07-12", "2026-07-12T08:00:00Z").sections[0];
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-08-30"), [{ start: 600, end: 1080 }]);
+  assert.equal(publicHoursFor(section, section.hours[0], "2027-07-12"), null);
+
+  const closed = '<div class="template-text"><p>Tjärnhedsbadet har nu stängt för denna säsong.</p></div>';
+  const winter = parseRegistered(dated, closed, undefined, "2026-12-02", "2026-12-02T08:00:00Z");
+  assert.equal(availability(winter, new Date("2026-12-02T10:00:00Z"), true).kind, "closed");
+});
+
 test("the public swim sentence keeps regular hours, restrictions and seasonal closure distinct", () => {
   const venue = { id: "lovangers-badhus", name: "Lövångers badhus", operator: "Lövångers Folkets Hus", municipalityCode: "2482",
     format: "poolHoursSentence", url: "https://example.com/", hoursPrefix: "^Böljan öppen\\s+", closedPattern: "^Böljan stängd till\\b" };

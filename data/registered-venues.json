@@ -15166,6 +15166,120 @@
     }]
   },
   {
+    "id": "bullsjons-bassang",
+    "name": "Bullsjöns bassäng",
+    "operator": "Malungs Camping",
+    "municipalityCode": "2023",
+    "format": "summer",
+    "environment": "outdoor",
+    "url": "https://www.malungscamping.se/att-gora/",
+    "hoursUrl": "https://malung-salen.se/kultur-och-fritid/badplatser",
+    "directory": "https://malung-salen.se/kultur-och-fritid/badplatser",
+    "summerHoursPattern": "Bullsjöns bassäng på Malungs Camping\\s*Öppet:\\s*Alla dagar\\s*(\\d{1,2}(?:[.:]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.:]\\d{2})?)",
+    "address": "Bullsjövägen 1",
+    "district": "Malung",
+    "location": [60.68280044, 13.70288342],
+    "contact": { "phone": "0280-220 44", "email": "info@malungscamping.com" },
+    "pools": [{ "name": "Utomhusbassängen", "kind": "leisure" }],
+    "photoSources": [{
+      "url": "https://malung-salen.se/kultur-och-fritid/badplatser",
+      "publisher": "Malung-Sälens kommun",
+      "images": [{
+        "url": "/images/200.731c340e19f486c2f6f2c27f/1784011672687/Bullsj%C3%B6nsBass%C3%A4ng2026.webp",
+        "caption": "Bullsjöns utomhusbassäng på Malungs Camping"
+      }]
+    }]
+  },
+  {
+    "id": "arabadet-lima",
+    "name": "Äråbadet",
+    "operator": "Lima Besparingsskog",
+    "municipalityCode": "2023",
+    "format": "summer",
+    "environment": "outdoor",
+    "url": "https://www.limaskog.com/arabadet-2/",
+    "hoursUrl": "https://malung-salen.se/kultur-och-fritid/badplatser",
+    "directory": "https://malung-salen.se/kultur-och-fritid/badplatser",
+    "summerHoursPattern": "Äråbadet i Limedsforsen\\s*Öppet:\\s*Alla dagar\\s*(\\d{1,2}(?:[.:]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.:]\\d{2})?)",
+    "address": "Västra Ärnäs 303",
+    "district": "Limedsforsen",
+    "location": [60.90507888, 13.36782832],
+    "contact": { "phone": "0280-550 80", "email": "besparingsskog@limaskog.com" },
+    "pools": [
+      { "name": "Uppvärmda bassängen", "kind": "leisure" },
+      { "name": "Barnpoolen", "kind": "leisure" }
+    ],
+    "photoSources": [{
+      "url": "https://malung-salen.se/kultur-och-fritid/badplatser",
+      "publisher": "Malung-Sälens kommun",
+      "images": [{
+        "url": "/images/200.7a157e0118125cbf13c27988/1655198256139/%C3%84r%C3%A5badet2021.jpg",
+        "caption": "Utomhusbassängen på Äråbadet"
+      }]
+    }]
+  },
+  {
+    "id": "hagabadet-yttermalung",
+    "name": "Hagabadet",
+    "operator": "Yttermalungs IK",
+    "municipalityCode": "2023",
+    "format": "summer",
+    "environment": "outdoor",
+    "url": "https://www.svenskalag.se/yttermalungsik-hagabadet",
+    "hoursUrl": "https://malung-salen.se/kultur-och-fritid/badplatser",
+    "directory": "https://malung-salen.se/kultur-och-fritid/badplatser",
+    "summerHoursPattern": "Vid Yttermalungs camping finns Hagabadet[^.!]*[.!]\\s*Här finns en bassäng och gröna ytor[.!]\\s*Öppet:\\s*Alla dagar\\s*(\\d{1,2}(?:[.:]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.:]\\d{2})?)",
+    "address": "Hagariset 14",
+    "district": "Yttermalung",
+    "location": [60.58091258, 13.82107044],
+    "contact": { "phone": "070-540 06 35", "email": "info@yttermalungscamping.se" },
+    "pools": [
+      { "name": "Utomhusbassängen", "kind": "leisure" },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Badkort köps hos campingen eller med Swish vid bassängen. Badet ägs av Yttermalungs IK."],
+      "links": [{ "title": "Badkort och information", "url": "https://www.svenskalag.se/yttermalungsik/nyheter/2533086/nu-oppnar-hagabadet" }]
+    },
+    "photoSources": [{
+      "url": "https://malung-salen.se/kultur-och-fritid/badplatser",
+      "publisher": "Malung-Sälens kommun",
+      "images": [{
+        "url": "/images/200.7a157e0118125cbf13c27e5a/1655205134524/HagabadetYttermalung.jpeg",
+        "caption": "Hagabadets utomhusbassäng i Yttermalung"
+      }]
+    }]
+  },
+  {
+    "id": "tjarnhedsbadet",
+    "name": "Tjärnhedsbadet",
+    "operator": "Transtrands Besparingsskog",
+    "municipalityCode": "2023",
+    "format": "datedTjarnhedPool",
+    "environment": "outdoor",
+    "url": "https://www.svenskalag.se/salensif/sida/73635/tjarnhedsbadet",
+    "directory": "https://malung-salen.se/kultur-och-fritid/badplatser",
+    "address": "Tjärnhedens idrottsplats",
+    "district": "Tjärnheden",
+    "location": [61.11499616, 13.29717734],
+    "pools": [
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25 },
+      { "name": "Plaskpoolen", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Bassängerna är tempererade. Det finns utomhusdusch, toaletter och omklädningsmöjligheter."],
+      "links": [{ "title": "Aktuell säsongsinformation", "url": "https://www.svenskalag.se/salensif/sida/73635/tjarnhedsbadet" }]
+    },
+    "photoSources": [{
+      "url": "https://www.svenskalag.se/salensif/sida/73635/tjarnhedsbadet",
+      "publisher": "Sälens IF",
+      "images": [{
+        "url": "https://images.svenskalag.se/15ae7b73-f19b-4880-88ce-0c8f643cbac2/Tj%C3%A4rnhedsbadet.jpg?2",
+        "caption": "Tjärnhedsbadets utomhusbassänger"
+      }]
+    }]
+  },
+  {
     "id": "lugnets-badhus",
     "name": "Lugnets badhus",
     "municipalityCode": "2080",
