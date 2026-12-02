@@ -99,6 +99,7 @@ const operatorLogos = new Map([
     ["Lidköpings kommun", "lidkopings-kommun.png", 90, 96],
     ["TanumStrand SPA & Resort", "tanumstrand.svg", 202.5, 58.549],
     ["Eksjö kommun", "eksjo-kommun.svg", 945.74, 532.74],
+    ["Tranemo kommun", "tranemo-kommun.svg", 1117.52, 502.13333],
     ["Trollhättans Stad", "trollhattans-stad.png", 1180, 416],
     ["Alingsås kommun", "alingsas-kommun.webp", 298, 79],
     ["Lunds kommun", "lunds-kommun.svg", 488, 247],

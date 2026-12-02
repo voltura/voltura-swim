@@ -633,6 +633,49 @@ function combineSwimWindows(windows) {
   return combined;
 }
 
+function parseTranemoSimhall($, _venue, source) {
+  if (!/insläpp till badet stänger 45 minuter/iu.test(normal($("main").text()))) {
+    throw new Error("Missing Tranemo simhall admission cutoff");
+  }
+  const table = $("main table").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).children("caption").text()))).first();
+  const entry = emptyWeek();
+  const lap = emptyWeek();
+  const teaching = emptyWeek();
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
+    if (day < 0) continue;
+    const lapIntervals = [];
+    const teachingIntervals = [];
+    const admission = [];
+    for (const activity of lines($, cells.last())) {
+      const intervals = clockRanges(activity);
+      if (intervals === null) throw new Error("Unrecognized Tranemo simhall hours: " + activity);
+      admission.push(...intervals);
+      const note = /seniorbad/iu.test(activity) ? "Seniorbad (55+)"
+        : /endast vuxna/iu.test(activity) ? "Vuxensim (18+)"
+        : /vattenträningen|vattenträning i stora bassängen/iu.test(activity) ? "Endast deltagare i vattenträning" : "";
+      const windows = note ? intervals.map(interval => ({ ...interval, restricted: true, note })) : intervals;
+      if (!/lek i lilla bassängen/iu.test(activity)) lapIntervals.push(...windows);
+      if (!/morgonsim|endast vuxna|vattenträn|motionssim i stora bassängen/iu.test(activity)) {
+        teachingIntervals.push(...windows.map(interval => /endast i vuxens sällskap/iu.test(activity)
+          ? { ...interval, note: "Barn badar i vuxens sällskap" } : interval));
+      }
+    }
+    const gates = combineSwimWindows(admission);
+    const final = gates.at(-1);
+    if (final) final.end -= 45;
+    entry[day] = gates.filter(interval => interval.start < interval.end);
+    lap[day] = lapIntervals;
+    teaching[day] = teachingIntervals;
+  }
+  return { hours: [
+    makeGroup({ label: "Insläpp", kind: "entry" }, entry, source),
+    makeGroup({ label: "25-metersbassängen", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
+    makeGroup({ label: "Lilla bassängen", kind: "swim", poolKind: "teaching" }, teaching, source),
+  ] };
+}
+
 function parseHalmstadArena($, _venue, source, today) {
   const normalHours = heading($, "^Ordinarie öppettider");
   const season = normal(normalHours.text());
@@ -9858,6 +9901,7 @@ const parsers = {
   osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
   abybadetMolndal: parseAbybadetMolndal,
   streteredsbadet: parseStreteredsbadet,
+  tranemoSimhall: parseTranemoSimhall,
   torvalla: (page, _venue, source) => parseTorvalla(page, source),
   tumlaren: parseTumlaren,
   smogensHafvsbad: parseSmogensHafvsbad,

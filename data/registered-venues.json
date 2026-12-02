@@ -8313,6 +8313,125 @@
     ]
   },
   {
+    "id": "tranemo-simhall",
+    "name": "Tranemo simhall",
+    "municipalityCode": "1452",
+    "operator": "Tranemo kommun",
+    "format": "tranemoSimhall",
+    "url": "https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallen",
+    "directory": "https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottshallar-och-fritidsanlaggningar",
+    "address": "Limmaredsvägen 2 A",
+    "district": "Tranemo",
+    "location": [
+      57.4900404,
+      13.3407546
+    ],
+    "contact": {
+      "phone": "0325-57 64 50",
+      "email": "simhallen@tranemo.se"
+    },
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "lanes": 4,
+        "kind": "lap"
+      },
+      {
+        "name": "Undervisnings- och barnbassäng",
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Kassan och insläppet stänger 45 minuter innan simhallen stänger."
+      ],
+      "links": [
+        {
+          "title": "Öppettider och avgifter",
+          "url": "https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallen#h-Oppettider"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/svenljunga-tranemo/produkter/tranemo-simhall/",
+        "publisher": "Västsverige",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/xpbu97pzdns6o2er4i7c/glad-liten-pojke-i-simbassang.jpg",
+            "preview": "https://images.vastsverige.com/publishedmedia/xpbu97pzdns6o2er4i7c/glad-liten-pojke-i-simbassang.jpg?w=600&f=webp",
+            "caption": "Bad i simbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grimsas-utomhusbassang",
+    "name": "Grimsås utomhusbassäng",
+    "municipalityCode": "1452",
+    "operator": "Grimsås Bassängförening",
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://www.grimsas.com/bassangforeningen/",
+    "directory": "https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottshallar-och-fritidsanlaggningar",
+    "address": "Norra vägen 8",
+    "district": "Grimsås",
+    "location": [
+      57.4877446,
+      13.5540492
+    ],
+    "contact": {
+      "phone": "0325-74 338",
+      "email": "grimsasbassangforening@gmail.com"
+    },
+    "pools": [
+      {
+        "name": "Uppvärmd motionsbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Sommarbad. Kontakta Grimsås Bassängförening för aktuella öppettider."
+      ],
+      "links": [
+        {
+          "title": "Besöksinformation",
+          "url": "https://www.vastsverige.com/svenljunga-tranemo/produkter/badplats-grimsas/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vastsverige.com/svenljunga-tranemo/produkter/badplats-grimsas/",
+        "publisher": "Västsverige",
+        "images": [
+          {
+            "url": "https://images.vastsverige.com/publishedmedia/advlh150kmhvw8o2c2ox/grims-s_bass-ng.png",
+            "preview": "https://images.vastsverige.com/publishedmedia/advlh150kmhvw8o2c2ox/grims-s_bass-ng.png?w=600&f=webp",
+            "caption": "Grimsås utomhusbassäng"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kristiansborgsbadet",
     "name": "Kristiansborgsbadet",
     "municipalityCode": "1980",
