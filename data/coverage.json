@@ -805,6 +805,17 @@
     ]
   },
   {
+    "municipalityCode": "1761",
+    "status": "reviewed with no eligible pool",
+    "sources": [
+      "https://hammaro.se/arkiv/nyheter/2026/2026-06-09-modeller-av-badhus-avslutade-niornas-bildprojekt",
+      "https://hammaro.se/uppleva-och-gora/visit-hammaro/se-och-gora?metadata1%5B%5D=Bada",
+      "https://hammaro.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/strandomraden-med-badmojligheter",
+      "https://anstalld.hammaro.se/globalassets/bygga-bo-och-miljo/boende-och-miljo/mark--plan/samhallsplanering/dper/2022/dp-mormo-16/pb-laga-kraft.pdf#page=13"
+    ],
+    "reviewedAt": "2026-12-02"
+  },
+  {
     "municipalityCode": "1780",
     "status": "in review",
     "sources": [
