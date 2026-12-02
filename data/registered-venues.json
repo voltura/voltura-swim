@@ -17629,10 +17629,11 @@
       ]
     },
     "photoSources": [{
-      "url": "https://filbornaarena.se/oppettider",
+      "url": "https://inblue.com/case/filborna-arena/",
+      "publisher": "inBlue",
       "images": [
-        { "url": "https://d2rojxgsddvahi.cloudfront.net/filbornaarena.se/?key=0a423e4d-cf09-4cd8-96cf-6fdb3d4a9d61&size=1000", "caption": "Sportbassängen på Filborna Arena" },
-        { "url": "https://d2rojxgsddvahi.cloudfront.net/filbornaarena.se/?key=4ca9cb37-d40a-4789-a45a-e21d839438ae&size=1000", "caption": "Arenabassängen på Filborna Arena" }
+        { "url": "https://inblue.com/wp-content/uploads/2021/11/filborna2.jpg", "caption": "Bassänghallen på Filborna Arena" },
+        { "url": "https://inblue.com/wp-content/uploads/2021/11/filborna4.jpeg", "caption": "Bassänghallen på Filborna Arena" }
       ]
     }]
   },
