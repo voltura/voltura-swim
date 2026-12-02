@@ -55,8 +55,6 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   if (page === "statistics") {
     const withListings = municipalities.filter(({ code }) => municipalityCounts.has(code)).sort((a, b) =>
       municipalityCounts.get(b.code)! - municipalityCounts.get(a.code)! || byName(a, b));
-    const emptyReviews = (catalog.coverage ?? []).filter(item =>
-      item.status === "reviewed with no eligible pool" && !municipalityCounts.has(item.municipalityCode)).length;
     return `${header}<dl class="coverage-summary">
       ${([
         ["listedPools", number.format(listed.size)],
@@ -64,7 +62,6 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
         ["countiesListed", `${number.format(countyCounts.size)} / ${number.format(counties.length)}`],
       ] as const).map(([label, amount]) => `<div><dt>${e(t(label))}</dt><dd>${e(amount)}</dd></div>`).join("")}
     </dl>
-    ${emptyReviews ? `<p class="coverage-explainer">${e(t("coverageReviews", { empty: number.format(emptyReviews) }))}</p>` : ""}
     <h2 class="coverage-heading">${e(t("mostListedPools"))}</h2>
     ${rows(withListings, municipalityCounts, code => directoryPath(code.slice(0, 2), code))}`;
   }

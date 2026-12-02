@@ -80,7 +80,6 @@ export const english = {
   browseCounties: "Browse by county", poolStatistics: "Pool statistics", listedPools: "Listed pools",
   oneListedPool: "1 listed pool", listedPoolsCount: "{count} listed pools", municipalitiesListed: "Municipalities with listings",
   countiesListed: "Counties with listings", mostListedPools: "Municipalities with the most listed pools",
-  coverageReviews: "No eligible pools were found in {empty} municipalities that were reviewed.",
   noPoolsListed: "No pools are listed for this county yet.", allPoolsInCounty: "View all pools in {county}",
   showMore: "Show more", yourLocation: "Your location",
   reportMissing: "Report a missing pool", reportName: "Pool name", reportChooseMunicipality: "Choose a municipality",
