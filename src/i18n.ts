@@ -17,6 +17,7 @@ export const english = {
   ratingsUnavailable: "Ratings are temporarily unavailable.",
   availability: "Open first", straightDistance: "Distances are measured in a straight line.",
   openUntil: "Open until {time}", opensAt: "Opens {day} at {time}", opensToday: "Opens at {time}",
+  opensTomorrow: "Opens tomorrow at {time}",
   openWindow: "Open · {hours}",
   laterToday: "Later today",
   opensIn: "Opens in {duration}",

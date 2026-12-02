@@ -1,4 +1,4 @@
-import { availability, fresh, hoursFor, localClock, minutesUntilLocalTime, publicHoursFor, time, upcomingHolidays, visitDisruption, zone } from "./availability";
+import { addDays, availability, fresh, hoursFor, localClock, minutesUntilLocalTime, publicHoursFor, time, upcomingHolidays, visitDisruption, zone } from "./availability";
 import medleyLogo from "./assets/operators/medley.svg";
 import stockholmLogo from "./assets/operators/stockholms-stad.svg";
 import type { DirectoryResult } from "./directory";
@@ -429,8 +429,11 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext, 
     return status.end === undefined ? t("openNow") : t("openUntil", { time: time(status.end) });
   }
   if (status.kind === "opens" && status.date && status.start !== undefined) {
-    return status.date === localClock(now).date ? t("opensToday", { time: time(status.start) })
-      : t("opensAt", { day: formattedDate(status.date, locale, { weekday: "long" }), time: time(status.start) });
+    const today = localClock(now).date;
+    const openingTime = time(status.start);
+    if (status.date === today) return t("opensToday", { time: openingTime });
+    if (status.date === addDays(today, 1)) return t("opensTomorrow", { time: openingTime });
+    return t("opensAt", { day: formattedDate(status.date, locale, { weekday: "long" }), time: openingTime });
   }
   return t(status.kind === "unconfirmed" ? "unconfirmed" : "closed");
 }

@@ -348,6 +348,12 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     nl: "Opent over {duration}", nb: "Åpner om {duration}", pl: "Otwarcie za {duration}", fi: "Aukeaa {duration} kuluttua",
     "pt-BR": "Abre em {duration}", "pt-PT": "Abre em {duration}", "zh-TW": "{duration}後開放",
   } as Record<string, string>)[locale];
+  const opensTomorrow = ({
+    sv: "Öppnar imorgon kl. {time}", da: "Åbner i morgen kl. {time}", de: "Öffnet morgen um {time} Uhr", es: "Abre mañana a las {time}",
+    fr: "Ouvre demain à {time}", is: "Opnar á morgun kl. {time}", it: "Apre domani alle {time}", ja: "明日{time}に開館",
+    nl: "Opent morgen om {time}", nb: "Åpner i morgen kl. {time}", pl: "Otwarcie jutro o {time}", fi: "Aukeaa huomenna klo {time}",
+    "pt-BR": "Abre amanhã às {time}", "pt-PT": "Abre amanhã às {time}", "zh-TW": "明天 {time} 開放",
+  } as Record<string, string>)[locale];
   const openWindow = ({
     sv: "Öppet · {hours}", da: "Åbent · {hours}", de: "Geöffnet · {hours}", es: "Abierto · {hours}",
     fr: "Ouvert · {hours}", is: "Opið · {hours}", it: "Aperto · {hours}", ja: "開館中 · {hours}",
@@ -424,7 +430,7 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     "zh-TW": "距最後入場還有{duration}|另有 {count} 項|交通方式|地圖預設|步行|大眾運輸",
   } as Record<string, string>)[locale].split("|");
   return [locale, { ...Object.fromEntries(plannerKeys.map((key, index) => [key, values[index]])),
-    website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, openWindow, laterToday, compactList,
+    website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, opensTomorrow, openWindow, laterToday, compactList,
     lastEntryIn, moreAmenities, travelMode, routeDefault, driving, walking, transit, cycling,
     todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed,
     updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed, updateInstalling, updateApplyFailed }];
