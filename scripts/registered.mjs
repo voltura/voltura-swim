@@ -326,6 +326,112 @@ function parseLandskronaTables($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseStenungsundArena($, _venue, source) {
+  const pageLines = lines($, $("main p"));
+  const entryRule = pageLines.find(line => /^Insläppet till simhallen stänger/iu.test(line));
+  const lead = Number(entryRule?.match(/(\d+) minuter innan stängning/iu)?.[1]);
+  if (!Number.isFinite(lead)) throw new Error("Missing Stenungsund Arena admission cutoff");
+  const morning = "Kort krävs när receptionen är stängd";
+  const adult = "Vuxenkväll";
+  const restricted = (intervals, from, to, note) => intervals.flatMap(window => {
+    if (window.end <= from || window.start >= to) return [window];
+    return [
+      { ...window, end: Math.min(window.end, from) },
+      { start: Math.max(window.start, from), end: Math.min(window.end, to), restricted: true, note },
+      { ...window, start: Math.max(window.start, to) },
+    ].filter(interval => interval.start < interval.end);
+  });
+  const groupSection = label => $(".ske-opening-hours").filter((_, node) =>
+    normal($(node).children("h2").text()) === label).first();
+  const values = rows => rows.toArray().map(row => [
+    normal($(row).find(".ske-opening-hours__day").text()).replace(/:$/u, ""),
+    normal($(row).find(".ske-opening-hours__time").text()),
+  ]);
+  const reception = groupSection("Reception");
+  const receptionWeek = new Map(values(reception.children("ul").children("li")).map(([day, text]) => [
+    day.toLowerCase(), clockRanges(text),
+  ]));
+  const receptionDates = new Map(values(reception.find(".ske-opening-hours__info li")).map(([date, text]) => [date, clockRanges(text)]));
+  const access = (windows, spec, day, date) => {
+    if (spec.restriction || !windows.length) return windows;
+    const receptionWindows = receptionDates.get(date) ?? receptionWeek.get(weekdays[day]);
+    if (receptionWindows === undefined || receptionWindows === null) throw new Error("Missing Stenungsund Arena reception hours");
+    const opens = receptionWindows[0]?.start ?? 1440;
+    const closes = receptionWindows.at(-1)?.end ?? 0;
+    const afterOpening = restricted(windows, 0, opens, morning);
+    return restricted(afterOpening, closes, 1440, morning);
+  };
+  const spans = (text, spec) => {
+    const windows = text.split(/,\s*(?=\d)/u).flatMap(part => {
+      const times = clockRanges(part);
+      if (times === null) throw new Error("Unrecognized Stenungsund Arena hours: " + part);
+      const after = part.match(/efter (\d{1,2})[.:](\d{2}).*vuxenkväll/iu);
+      if (after) return restricted(times, minutes(after[1], after[2]), 1440, adult);
+      const note = /vuxenkväll/iu.test(part) ? adult : /babybad/iu.test(part) ? "Babybad för barn upp till 4 år" : spec.restriction;
+      const depth = part.match(/\((djup \d+ cm)\)/iu)?.[1];
+      return times.map(window => ({ ...window, ...(note ? { restricted: true, note } : depth ? { note: depth } : {}) }));
+    });
+    return windows;
+  };
+  const entryWindows = windows => {
+    const close = Math.max(...windows.map(window => window.end));
+    return windows.map(window => ({ ...window, end: Math.min(window.end, close - lead) }))
+      .filter(interval => interval.start < interval.end);
+  };
+  const specs = [
+    { label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 },
+    { label: "Varmbassäng", kind: "swim", poolKind: "teaching", poolLength: 12.5 },
+    { label: "Varmbassäng reserverad för personer med funktionsvariation eller medicinska behov",
+      kind: "swim", poolKind: "teaching", poolLength: 12.5, restriction: "För personer med funktionsvariation eller medicinska behov" },
+  ];
+  const hours = [];
+  const exceptions = [];
+  for (const spec of specs) {
+    const section = groupSection(spec.label);
+    const week = emptyWeek();
+    for (const [label, text] of values(section.children("ul").children("li"))) {
+      const day = weekdays.indexOf(label.toLowerCase());
+      if (day >= 0) week[day] = access(spans(text, spec), spec, day);
+    }
+    if (week.some(value => value === null)) throw new Error("Missing Stenungsund Arena weekday hours: " + spec.label);
+    const group = makeGroup(spec, week, source);
+    hours.push(group);
+    const entry = spec === specs[0] ? makeGroup({ label: "Insläpp", kind: "entry" }, week.map(entryWindows), source) : null;
+    if (entry) hours.push(entry);
+    for (const [date, text] of values(section.find(".ske-opening-hours__info li"))) {
+      if (!/^20\d{2}-\d{2}-\d{2}$/u.test(date) || !Number.isFinite(Date.parse(date))) throw new Error("Invalid Stenungsund Arena date");
+      const close = text.match(/stänger\s+(?:kl\.?\s*)?(\d{1,2})[.:](\d{2})/iu);
+      const day = (new Date(date).getUTCDay() + 6) % 7;
+      const regular = week[day];
+      const windows = close ? regular.map(window => ({ ...window, end: Math.min(window.end, minutes(close[1], close[2])) }))
+        .filter(interval => interval.start < interval.end) : access(spans(text, spec), spec, day, date);
+      addOverride(exceptions, group, date, windows);
+      if (entry) addOverride(exceptions, entry, date, entryWindows(windows));
+    }
+  }
+  return { hours, exceptions };
+}
+
+function stenungsundArenaNotices(html, url, today) {
+  const $ = load(html);
+  if (!heading($, "^Driftinformation$").length) throw new Error("Missing Stenungsund Arena notices");
+  const exceptions = [];
+  const notices = [];
+  for (const item of $(".sv-channel-item .ske-alert-info").toArray()) {
+    const title = normal($(item).find("h3").text());
+    if (!/simhallen|bassäng/iu.test(title) || !/stäng|öppettid/iu.test(title)) continue;
+    const published = $(item).find("time").attr("datetime")?.slice(0, 10) ?? today;
+    const span = title.match(/(\d{1,2})\s*[-–]\s*(\d{1,2})\s+(\p{L}+)/u);
+    const to = dateOf(span ? span[2] + " " + span[3] : title, published);
+    if (!to) continue;
+    const from = span ? addDays(to, Number(span[1]) - Number(span[2])) : to;
+    const href = $(item).find("h3 a").attr("href");
+    notices.push({ from, to, text: title, url: new URL(href ?? url, url).href });
+    if (/\bsimhallen\s+är\s+stängd\b/iu.test(title)) exceptions.push({ from, to, intervals: [] });
+  }
+  return { exceptions, notices };
+}
+
 function parseGavleOpeningLists($, venue, source, today) {
   const exceptions = [];
   const eveningAccess = lines($, $("main p, main li")).find(line => /åldersgräns.*år/iu.test(line) && /kvällssim/iu.test(line));
@@ -7758,6 +7864,7 @@ const parsers = {
   landskronaTables: parseLandskronaTables,
   hebyArena: parseHebyArena,
   gavleOpeningLists: parseGavleOpeningLists,
+  stenungsundArena: parseStenungsundArena,
   sundsvallAccordions: parseSundsvallAccordions,
   borasWeek: parseBorasWeek,
   valberg: parseValberg,
@@ -8001,6 +8108,7 @@ function registeredExceptions(venue, html, today, hours) {
   if (venue.format === "arjeplogWeek") return arjeplogClosureNews(venue, html, today, hours);
   if (venue.format === "balstaHours") return balstaClosureNews(html, venue.exceptionsUrl, today, hours);
   if (venue.format === "knivstaWeek") return knivstaHolidayHours(html, venue, today, hours);
+  if (venue.format === "stenungsundArena") return stenungsundArenaNotices(html, venue.exceptionsUrl, today);
   if (venue.format === "varnamoIndoor") return varnamoNotices(venue, html, today);
   if (venue.format === "nordpoolen") return nordpoolenLapNotices(venue, html, today, hours);
   if (venue.format === "piteaIndoor") return piteaHolidayHours(venue, html, today, hours);

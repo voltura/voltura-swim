@@ -714,6 +714,17 @@
     ]
   },
   {
+    "municipalityCode": "1415",
+    "status": "in review",
+    "sources": [
+      "https://www.stenungsund.se/arenan/stenungsund-arena/simhall",
+      "https://www.stenungsund.se/arenan/stenungsund-arena/om-stenungsund-arena/oppettider-stenungsund-arena",
+      "https://www.stenungsund.se/arenan/stenungsund-arena/driftinformation",
+      "https://www.stenungsund.se/uppleva-och-gora/bad-och-batliv/badplatser",
+      "https://stenungsbaden.se/spa-vastkusten"
+    ]
+  },
+  {
     "municipalityCode": "1482",
     "status": "in review",
     "sources": [

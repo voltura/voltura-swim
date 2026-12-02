@@ -7404,6 +7404,95 @@
     "photoSources": []
   },
   {
+    "id": "stenungsund-arena",
+    "name": "Stenungsund Arena simhall",
+    "municipalityCode": "1415",
+    "operator": "Stenungsunds kommun",
+    "format": "stenungsundArena",
+    "url": "https://www.stenungsund.se/arenan/stenungsund-arena/simhall",
+    "directory": "https://www.stenungsund.se/arenan/stenungsund-arena",
+    "hoursUrl": "https://www.stenungsund.se/arenan/stenungsund-arena/om-stenungsund-arena/oppettider-stenungsund-arena",
+    "factsUrl": "https://www.stenungsund.se/arenan/stenungsund-arena/kontakta-stenungsund-arena",
+    "exceptionsUrl": "https://www.stenungsund.se/arenan/stenungsund-arena/driftinformation",
+    "address": "Nösnäsvägen 2",
+    "district": "Stenungsund",
+    "location": [
+      58.056294,
+      11.826208
+    ],
+    "contact": {
+      "phone": "0303-73 83 72",
+      "email": "idrottanlaggning@stenungsund.se"
+    },
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [
+          27,
+          27
+        ],
+        "lanes": 8
+      },
+      {
+        "name": "Lilla bassängen",
+        "kind": "teaching",
+        "length": 12.5
+      },
+      {
+        "name": "Varmbassängen",
+        "kind": "teaching",
+        "length": 12.5,
+        "temperature": [
+          33,
+          33
+        ]
+      },
+      {
+        "name": "Plaskpoolen",
+        "kind": "leisure",
+        "temperature": [
+          32,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Vissa tider används stora eller lilla bassängen av skolor, simskola och föreningar.",
+        "Varmbassängen har särskilda tider för babybad och för personer med funktionsvariation eller medicinska behov."
+      ],
+      "links": [
+        {
+          "title": "Priser och villkor",
+          "url": "https://www.stenungsund.se/arenan/stenungsund-arena/simhall/priser-och-villkor"
+        },
+        {
+          "title": "Våra bassänger",
+          "url": "https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger",
+        "selector": "main .sv-image-portlet img",
+        "match": "Lilla_bassängen|varmbassäng|Plaskpool",
+        "images": [
+          {
+            "url": "/images/18.15ede08d18d17b4f4a7344f/1727794174381/25-meters_700px.webp",
+            "caption": "25-metersbassängen i Stenungsund Arena simhall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kristiansborgsbadet",
     "name": "Kristiansborgsbadet",
     "municipalityCode": "1980",
