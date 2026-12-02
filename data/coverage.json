@@ -977,6 +977,18 @@
     ]
   },
   {
+    "municipalityCode": "2510",
+    "status": "in review",
+    "sources": [
+      "https://www.jokkmokk.se/kultur-och-fritid/idrott-och-motion/bad-och-idrottsanlaeggningar/",
+      "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+      "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+      "https://www.jokkmokk.se/uppleva-och-goera/besoeksmaal/utomhusbad-arctic-camp/",
+      "https://arcticcampjokkmokk.se/bad/",
+      "https://arcticcampjokkmokk.se/faq/"
+    ]
+  },
+  {
     "municipalityCode": "2514",
     "status": "in review",
     "sources": [

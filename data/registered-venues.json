@@ -5444,6 +5444,90 @@
     ]
   },
   {
+    "id": "ostra-simhall-jokkmokk",
+    "name": "Östra simhall",
+    "municipalityCode": "2510",
+    "operator": "Jokkmokks kommun",
+    "format": "jokkmokkWeek",
+    "directory": "https://www.jokkmokk.se/kultur-och-fritid/idrott-och-motion/bad-och-idrottsanlaeggningar/",
+    "url": "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+    "exceptionsUrl": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+    "address": "Kyrkogatan 4",
+    "district": "Jokkmokk",
+    "location": [66.603745, 19.845242],
+    "pools": [{ "name": "Simbassängen", "kind": "lap" }],
+    "contact": { "phone": "0971-170 00", "email": "kulturochfritid@jokkmokk.se" },
+    "factsSelector": "p:contains('Östra simhall har öppet för allmänheten')",
+    "visit": {
+      "links": [{
+        "title": "Boka simhallen",
+        "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/"
+      }]
+    },
+    "photoSources": [{
+      "url": "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+      "images": [{
+        "url": "/media/qkth41q4/oestra-simhall3.jpg?width=1400&format=webp",
+        "preview": "/media/qkth41q4/oestra-simhall3.jpg?width=480&format=webp",
+        "caption": "Bassängen i Östra simhall"
+      }]
+    }]
+  },
+  {
+    "id": "kaitumbadet",
+    "name": "Kaitumbadet",
+    "municipalityCode": "2510",
+    "operator": "Jokkmokks kommun",
+    "format": "factsOnly",
+    "directory": "https://www.jokkmokk.se/kultur-och-fritid/idrott-och-motion/bad-och-idrottsanlaeggningar/",
+    "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+    "requiredText": "Föreningar, privatpersoner och företag är välkomna att boka vår varmvattenbassäng",
+    "address": "Storgatan 47",
+    "district": "Jokkmokk",
+    "location": [66.605550, 19.836940],
+    "pools": [{ "name": "Varmvattenbassängen", "kind": "teaching" }],
+    "contact": { "email": "bokning.kulturochfritid@jokkmokk.se" },
+    "factsSelector": "p:contains('Föreningar, privatpersoner och företag är välkomna att boka')",
+    "visit": {
+      "notes": ["Privatpersoner kan boka bassängen i mån av plats. Förbokning krävs."],
+      "links": [{
+        "title": "Schema och bokning för Kaitumbadet",
+        "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/"
+      }]
+    }
+  },
+  {
+    "id": "arctic-camp-utebad",
+    "name": "Arctic Camp utebad",
+    "municipalityCode": "2510",
+    "operator": "Jokkmokks kommun",
+    "format": "jokkmokkSummer",
+    "environment": "outdoor",
+    "directory": "https://www.jokkmokk.se/uppleva-och-goera/besoeksmaal/utomhusbad-arctic-camp/",
+    "url": "https://arcticcampjokkmokk.se/bad/",
+    "address": "Notudden 1",
+    "district": "Jokkmokk",
+    "location": [66.594333, 19.895528],
+    "pools": [
+      { "name": "Stora utomhusbassängen", "kind": "leisure", "length": 50 },
+      { "name": "Mindre utomhusbassänger", "kind": "leisure" },
+      { "name": "Barnbassängen", "kind": "leisure" }
+    ],
+    "contact": { "phone": "0971-123 70", "email": "info@arcticcampjokkmokk.se" },
+    "visit": {
+      "notes": ["Fri entré. Alla bassänger är uppvärmda. Den stora vattenrutschbanan är 65 meter lång."],
+      "links": [{ "title": "Aktuell information från Arctic Camp", "url": "https://arcticcampjokkmokk.se/faq/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.jokkmokk.se/uppleva-och-goera/besoeksmaal/utomhusbad-arctic-camp/",
+      "images": [{
+        "url": "/media/gtybqrwz/rutschkana-hela-vyn.jpg?width=1400&format=webp",
+        "preview": "/media/gtybqrwz/rutschkana-hela-vyn.jpg?width=480&format=webp",
+        "caption": "Utomhusbassängerna vid Arctic Camp Jokkmokk"
+      }]
+    }]
+  },
+  {
     "id": "karesuando-simhall",
     "name": "Karesuando simhall",
     "municipalityCode": "2584",

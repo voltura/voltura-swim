@@ -70,6 +70,59 @@ function addOverride(exceptions, group, date, intervals) {
   if (date && intervals !== null) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, intervals });
 }
 
+function parseJokkmokkWeek($, _venue, source, today) {
+  const rows = lines($, ($("main").length ? $("main") : $("body")).find("p"));
+  const regular = rows.map(row => row.match(/öppet för allmänheten\s+([^.!]+?)\s+kl(?:ockan)?\.?\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu)).find(Boolean);
+  if (!regular) throw new Error("Missing Östra simhall public swimming hours");
+  const week = parseWeek([regular[1] + " " + regular[2]]);
+  if (!week.some(intervals => intervals?.length)) throw new Error("Invalid Östra simhall public swimming hours");
+  const group = makeGroup({ label: "Allmänt bad", kind: "swim" }, week.map(intervals => intervals ?? []), source);
+  const start = dateOf(rows.find(row => /allmänna badet.*startar upp/iu.test(row)) ?? "", today);
+  const closure = start && start > today
+    ? { from: today, to: addDays(start, -1), text: "Stängt fram till terminsstart", url: source.url } : undefined;
+  const exceptions = [];
+  const notices = [];
+  for (const row of rows.filter(value => /^Avvikande öppettider:.*stängt/iu.test(value))) {
+    const date = dateOf(row, start ?? today);
+    if (!date || date < today) continue;
+    addOverride(exceptions, group, date, []);
+    notices.push({ from: date, to: date, text: row.replace(/^Avvikande öppettider:\s*/iu, ""), url: source.url });
+  }
+  return { hours: [group], exceptions, notices, closure };
+}
+
+function jokkmokkBookingNotices(venue, html, today, hours) {
+  const $ = load(html);
+  const rows = lines($, ($("main").length ? $("main") : $("body")).find("p"));
+  if (!rows.some(row => /privatpersoner.*boka vår varmvattenbassäng/iu.test(row))) throw new Error("Missing Jokkmokk booking page");
+  const published = rows.find(row => /^Senast uppdaterad:\s*20\d{2}-\d{2}-\d{2}/iu.test(row))?.match(/20\d{2}-\d{2}-\d{2}/u)?.[0];
+  if (!published) throw new Error("Missing Jokkmokk booking publication date");
+  const exceptions = [];
+  const notices = [];
+  for (const row of rows) {
+    const message = row.match(/allmänna badet håller stängt\s+(\p{L}+\s+\d{1,2}\/\d{1,2}(?:\/20\d{2})?)/iu);
+    if (!message) continue;
+    const date = dateOf(message[1], published);
+    if (!date || date < today) continue;
+    addOverride(exceptions, hours[0], date, []);
+    notices.push({ from: date, to: date, text: "Allmänna badet är stängt.", url: venue.exceptionsUrl });
+  }
+  return { exceptions, notices };
+}
+
+function parseJokkmokkSummer($, venue, source, today) {
+  const rows = lines($, ($("main").length ? $("main") : $("body")).find("p"));
+  const range = rows.find(row => /^Öppet\s+kl\./iu.test(row));
+  const [window] = clockRanges(range ?? "") ?? [];
+  if (!window || !rows.some(row => /fri entré till utebadet/iu.test(row))) throw new Error("Missing Arctic Camp pool hours");
+  const time = value => String(Math.floor(value / 60)).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
+  const visit = { ...venue.visit, notes: [`Badet är öppet ${time(window.start)}–${time(window.end)} under högsäsong. Kontrollera säsongsdatumen före besöket.`, ...(venue.visit?.notes ?? [])] };
+  const year = Number(today.slice(0, 4));
+  if (today < year + "-05-01") return { visit, closure: { from: year + "-01-01", to: year + "-04-30", text: "Stängt för säsongen", url: source.url } };
+  if (today > year + "-09-30") return { visit, closure: { from: year + "-10-01", to: year + 1 + "-04-30", text: "Stängt för säsongen", url: source.url } };
+  return { visit };
+}
+
 function parseActic($, venue, source, today) {
   if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(normal($("main").text()))) {
     return { closure: { text: venue.closureText, url: source.url } };
@@ -8506,6 +8559,8 @@ const parsers = {
   knivstaWeek: parseWeeklyTables,
   ystadArenaWeek: parseYstadArena,
   datedNybrostrand: parseNybrostrand,
+  jokkmokkWeek: parseJokkmokkWeek,
+  jokkmokkSummer: parseJokkmokkSummer,
   datedTables: parseDated,
   datedList: parseDated,
   datedMotalaCalendar: parseMotalaCalendar,
@@ -8632,7 +8687,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const parsedFactsPage = facts ? load(facts) : undefined;
   const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool"].includes(venue.format) ? parsedFactsPage : specialHours;
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = parsers[venue.format](published, venue, source, today, supportingPage);
-  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason"].includes(venue.format);
+  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer"].includes(venue.format);
   const scheduleMayBeUnpublished = ["vastervikResort", "solvikenPool", "blackstadPool"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
@@ -8678,6 +8733,7 @@ function registeredExceptions(venue, html, today, hours) {
   if (venue.format === "stenungsundArena") return stenungsundArenaNotices(html, venue.exceptionsUrl, today);
   if (venue.format === "varnamoIndoor") return varnamoNotices(venue, html, today);
   if (venue.format === "nordpoolen") return nordpoolenLapNotices(venue, html, today, hours);
+  if (venue.format === "jokkmokkWeek") return jokkmokkBookingNotices(venue, html, today, hours);
   if (venue.format === "piteaIndoor") return piteaHolidayHours(venue, html, today, hours);
   if (venue.format === "lugnetCalendar") return lugnetEventHours(venue, html, today);
   if (venue.format === "bjursasWeek") return bjursasSchoolHolidayHours(venue, html, today, hours);
