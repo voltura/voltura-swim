@@ -3656,9 +3656,12 @@ function parseSitevisionPoolWeek($, venue, source, today) {
   const exceptions = [];
   const notices = [];
   const paragraphs = lines($, main.find("p"));
-  const hours = venue.groups.map(spec => {
+  const hours = venue.groups.flatMap(spec => {
     const header = heading($, spec.heading);
-    if (!header.length) throw new Error("Missing Sitevision hours for " + spec.label);
+    if (!header.length) {
+      if (spec.optional) return [];
+      throw new Error("Missing Sitevision hours for " + spec.label);
+    }
     const collapsed = header.closest(".sol-collapsible").find(".sv-decoration-content").first();
     const rows = lines($, collapsed.length ? collapsed.find("p,li").filter((_, node) => !$(node).parents("li").length)
       : header.nextUntil("h1,h2,h3,h4", "p,ul"));
@@ -3677,7 +3680,10 @@ function parseSitevisionPoolWeek($, venue, source, today) {
       lastDay = undefined;
       return weekdayStart.test(line) ? [line] : [];
     });
-    const week = parseWeek(weekly).map((day, index) => day ?? (spec.closedDays?.includes(index) ? [] : null));
+    const closedOtherwise = spec.otherwiseClosedPattern &&
+      rows.some(row => new RegExp(spec.otherwiseClosedPattern, "iu").test(row));
+    const week = parseWeek(weekly).map((day, index) => day ?? (closedOtherwise || spec.closedDays?.includes(index) ? [] : null));
+    if (spec.optional && week.includes(null)) return [];
     const group = makeGroup(spec, week, source);
     if (spec.closurePattern) {
       const pattern = new RegExp(spec.closurePattern, "iu");
@@ -3693,7 +3699,7 @@ function parseSitevisionPoolWeek($, venue, source, today) {
         if (to >= today) notices.push({ from, to, text: row.replace(/\s+Läs mer här\.?$/iu, ""), url: source.url });
       }
     }
-    return group;
+    return [group];
   });
   if (venue.id === "navet-umea") {
     for (const row of paragraphs) {
@@ -3707,6 +3713,49 @@ function parseSitevisionPoolWeek($, venue, source, today) {
     }
   }
   return { hours, exceptions, notices };
+}
+
+function navetWinterHours(venue, html, today, hours, opening) {
+  const exceptions = [];
+  if (today > venue.winterHoursThrough) return { exceptions, notices: [] };
+  const $ = load(html);
+  const winterHeading = heading($, "^Vinter$");
+  const portlet = winterHeading.closest(".sv-text-portlet");
+  const winter = portlet.length ? portlet : winterHeading.parent();
+  const headings = lines($, winter.find("h4"));
+  const term = headings.map(line => line.match(/^Jullov (\d{1,2} december)\s*[-–]\s*(\d{1,2} januari)$/iu)).find(Boolean);
+  const from = term && dateOf(term[1], venue.winterHoursThrough);
+  const to = term && dateOf(term[2], venue.winterHoursThrough);
+  if (!from || !to || to > venue.winterHoursThrough || from > to) return { exceptions, notices: [] };
+
+  const holidayWindows = new Map();
+  for (const row of lines($, winter.find("li"))) {
+    const published = row.match(/^(?:[\p{L} ]+ )?(\d{1,2} (?:december|januari))\s*:\s*(.+)$/iu);
+    const date = published && dateOf(published[1], to);
+    const windows = published && clockRanges(published[2]);
+    if (date && date >= from && date <= to && windows) holidayWindows.set(date, windows);
+  }
+  const adventure = headings.map(line => line.match(/^Upplevelsebadet öppnar (\d{1,2}[.:]\d{2})$/iu)).find(Boolean);
+  const diving = lines(opening, heading(opening, "^Hoppbassäng$").nextUntil("h1,h2,h3,h4", "p,ul"))
+    .map(line => line.match(/^Under skollov öppnar Hoppbassängen kl\.?\s+(\d{1,2}[.:]\d{2})\.?$/iu)).find(Boolean);
+  const earlyStarts = {
+    Upplevelsebad: adventure && minutes(...adventure[1].split(/[.:]/u)),
+    Hoppbassäng: diving && minutes(...diving[1].split(/[.:]/u)),
+  };
+  for (let date = today > from ? today : from; date <= to; date = addDays(date, 1)) {
+    const venueHours = holidayWindows.get(date);
+    for (const group of hours) {
+      const regular = group.week[weekday(date)];
+      if (!regular) continue;
+      const start = earlyStarts[group.label];
+      const adjusted = start !== undefined && regular.length && start < regular[0].end
+        ? [{ ...regular[0], start }, ...regular.slice(1)] : regular;
+      if (venueHours || adjusted !== regular) {
+        addOverride(exceptions, group, date, venueHours ? poolHoursWithin(adjusted, venueHours) : adjusted);
+      }
+    }
+  }
+  return { exceptions, notices: [] };
 }
 
 function parseKungsorPoolHours($, _venue, source) {
@@ -16030,7 +16079,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     throw new Error("Incomplete opening hours");
   }
   const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim"].includes(venue.format)
-    ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead, checkedAt) : { exceptions: [], notices: [] };
+    ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead, checkedAt, published) : { exceptions: [], notices: [] };
   const priorStatus = previousSection?.sources.status;
   const previousStatus = priorStatus?.url === venue.exceptionsUrl ? priorStatus : undefined;
   const factsData = parsedFactsPage ? parsedFacts(parsedFactsPage, venue, factsUrl) : {
@@ -16138,7 +16187,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   };
 }
 
-function registeredExceptions(venue, html, today, hours, admissionLead, checkedAt) {
+function registeredExceptions(venue, html, today, hours, admissionLead, checkedAt, opening) {
+  if (venue.id === "navet-umea") return navetWinterHours(venue, html, today, hours, opening);
   if (venue.format === "radahallenWeek") return radahallenHolidayHours(html, today, hours);
   if (venue.format === "borgholmHours") return borgholmNotices(venue, html);
   if (venue.format === "gnestaSwim") return gnestaHolidaySwim(html, today, hours);

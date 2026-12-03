@@ -24338,6 +24338,39 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "navet-umea",
+    "amenitiesPages": [{
+      "url": "https://navet.umea.se/sidor/infordittbesok/tillganglighet.4.cfe8cf1192b3eb72212a4a7.html",
+      "accessibilityGuide": {
+        "heading": "Bassängerna",
+        "pattern": "\\bLyftbord finns i 50-metersbassängen och i multibassängen\\.",
+        "summary": "50-metersbassängen och multibassängen har lyftbord."
+      }
+    }, {
+      "url": "https://navet.umea.se/sidor/bada/hoppbassangen.4.cfe8cf1192b3eb72212a4d2.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Vid hoppbassängen finns det en svikt på 1 meter och ett hopptorn på 3 meter\\." }
+    }, {
+      "url": "https://navet.umea.se/sidor/infordittbesok/restaurang.4.cfe8cf1192b3eb72212a124.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "en våt del som du kan gå till direkt från bassängerna\\." }
+    }],
+    "visitPages": [{
+      "url": "https://navet.umea.se/sidor/infordittbesok/tillganglighet.4.cfe8cf1192b3eb72212a4a7.html",
+      "title": "Tillgänglighet på Navet",
+      "rules": [{
+        "heading": "Omklädning",
+        "pattern": "^För bokning av anpassat omklädningsrum, kontakta oss på Navet@umea\\.se\\.$",
+        "text": "Boka anpassat omklädningsrum via navet@umea.se."
+      }, {
+        "heading": "Omklädning",
+        "pattern": "Ta med egen sele till taklyften\\.",
+        "text": "Ta med egen sele om du behöver använda taklyften."
+      }, {
+        "heading": "Bassängerna",
+        "pattern": "^I upplevelsebadet finns det en ramp med ledstänger som gör det lättare att ta sig ner i bassängen\\.",
+        "text": "Upplevelsebadet har en ramp med ledstänger ner i bassängen."
+      }]
+    }],
     "poolTemperatures": {
       "url": "https://navet.umea.se/sidor/infordittbesok/fragorochsvar.4.cfe8cf1192b3eb72212a1ed.html",
       "valueOnly": true,
@@ -24358,6 +24391,8 @@
     "format": "sitevisionPoolWeek",
     "url": "https://navet.umea.se/",
     "hoursUrl": "https://navet.umea.se/sidor/infordittbesok/oppettider.4.cfe8cf1192b3eb72212a32d.html",
+    "exceptionsUrl": "https://navet.umea.se/sidor/infordittbesok/oppettider/avvikandeoppettider.4.cfe8cf1192b3eb72212a277.html",
+    "winterHoursThrough": "2027-01-08",
     "factsUrl": "https://anlaggningsregister.umea.se/VisaAnlaggningPublikt.aspx?iAnlaggningsID=1360",
     "poolLaneCounts": {
       "url": "https://navet.umea.se/sidor/bada/50metersbassangen.4.cfe8cf1192b3eb72212a4e7.html",
@@ -24424,6 +24459,15 @@
         "kind": "swim",
         "heading": "^Hoppbassäng$",
         "poolKind": "diving"
+      },
+      {
+        "label": "Multibassäng",
+        "kind": "swim",
+        "heading": "^Multibassäng$",
+        "poolName": "Multibassäng",
+        "poolKind": "teaching",
+        "otherwiseClosedPattern": "^Övriga tider är bassängen fullbokad\\.?$",
+        "optional": true
       },
       {
         "label": "Barnbad",
@@ -24683,6 +24727,13 @@
       "url": "https://www.umea.se/web/storsjohallen/oppettiderpriser.4.f60a3e617a56bfaa633180.html",
       "keys": ["cafe"],
       "evidence": { "cafe": "Restaurang och kafé" }
+    }, {
+      "url": "https://www.umea.se/web/storsjohallen/infordittbesok/tillganglighet.4.f60a3e617a56bfaa633332.html",
+      "accessibilityGuide": {
+        "heading": "Rullstolar och barnvagnar",
+        "pattern": "\\bDet finns ramp ner till själva etagen där bassängen är, men ingen ramp ner i badet\\.",
+        "summary": "En ramp leder till bassängplanet."
+      }
     }],
     "contactUrl": "https://www.umea.se/sida/storsjohallen/infordittbesok/",
     "contactSelector": "#svid12_63e7f8f819b43e23b498838 address",

@@ -4072,10 +4072,12 @@ test("Navet limits maintenance to lap swimming and keeps swimming open during th
     <p>• Söndag 6 december arrangerar Umeå Simsällskap en mindre simtävling under eftermiddagen. Motionssimmet är fortsatt tillgängligt men det kommer vara mer aktivitet än vanligt i 50-metersbassängen.<br>• 7–11 december - Rutschbanerummet öppnar 16.30.</p>
     <h3>Motionssim, 50-metersbassängen och bubbelpoolen</h3><p>Vardagar: klockan 06.30–20.00</p><p>Helger: klockan 09.00–18.00</p>
     <h3>Upplevelsebad och vattenrutschkanor</h3><p>Vardagar: klockan 13.00–19.00</p><p>Helger: klockan 09.00–18.00</p>
-    <h3>Hoppbassäng</h3><p>Alla dagar: klockan 13.00–18.00</p>
+    <h3>Hoppbassäng</h3><p>Alla dagar: klockan 13.00–18.00</p><p>Under skollov öppnar Hoppbassängen kl 09.00</p>
+    <h3>Multibassäng</h3><ul><li>Fredagar: klockan 16.00–19.00</li><li>Lördagar: klockan 13.30–18.00</li>
+    <li>Övriga tider är bassängen fullbokad.</li></ul>
     <h3>Barnbad, Pluppbassängen</h3><p>Alla dagar: klockan 13.00–18.00</p>
     <h3>Navet och receptionen</h3><p>Vardagar: klockan 08.00–19.00</p><p>Helger: klockan 09.00–18.00</p></main>`;
-  const parse = day => parseRegistered(venue, html, undefined, day, day + "T10:00Z").sections[0];
+  const parse = (day, exceptions) => parseRegistered(venue, html, undefined, day, day + "T10:00Z", exceptions).sections[0];
   const section = parse("2026-12-03");
   assert.equal(section.closure, undefined);
   assert.equal(section.exceptions.length, 1);
@@ -4088,6 +4090,23 @@ test("Navet limits maintenance to lap swimming and keeps swimming open during th
   assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-02"), [{ start: 480, end: 1140 }]);
   assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-07"), []);
   assert.deepEqual(publicHoursFor(section, section.hours[1], "2026-12-07"), [{ start: 780, end: 1140 }]);
+  const multi = section.hours.find(group => group.poolName === "Multibassäng");
+  assert.deepEqual(publicHoursFor(section, multi, "2026-12-04"), [{ start: 960, end: 1140 }]);
+  assert.deepEqual(publicHoursFor(section, multi, "2026-12-06"), []);
+  const winter = `<main><article><h3>Vinter</h3><h4>Jullov 21 december – 8 januari</h4>
+    <h4>Upplevelsebadet öppnar 09.00</h4><ul><li>23 december: 09.00–15.00</li>
+    <li>Juldagen 25 december: 09.00–13.00</li><li>Annandag jul 26 december: 09.00–15.00</li>
+    <li>Nyårsdagen 1 januari: 09.00–13.00</li></ul></article></main>`;
+  const christmas = parse("2026-12-03", winter);
+  assert.deepEqual(publicHoursFor(christmas, christmas.hours[0], "2026-12-23"), [{ start: 540, end: 900 }]);
+  assert.deepEqual(publicHoursFor(christmas, christmas.hours[1], "2026-12-21"), [{ start: 540, end: 1140 }]);
+  assert.deepEqual(publicHoursFor(christmas, christmas.hours.find(group => group.label === "Hoppbassäng"), "2026-12-25"),
+    [{ start: 540, end: 780 }]);
+  const christmasMulti = christmas.hours.find(group => group.poolName === "Multibassäng");
+  assert.deepEqual(publicHoursFor(christmas, christmasMulti, "2026-12-25"), []);
+  assert.deepEqual(publicHoursFor(christmas, christmasMulti, "2026-12-26"), [{ start: 810, end: 900 }]);
+  assert.deepEqual(publicHoursFor(christmas, christmas.hours[0], "2027-01-01"), [{ start: 540, end: 780 }]);
+  assert.deepEqual(parse("2027-01-09", winter).exceptions.filter(exception => exception.from >= "2026-12-21"), []);
   assert.deepEqual(parse("2027-12-03").exceptions, []);
   assert.deepEqual(parse("2027-12-03").notices, []);
 });
