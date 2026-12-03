@@ -8807,6 +8807,10 @@
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/trana/grupptraning/vara-pass-och-schema",
       "keys": ["classes"],
       "evidence": { "classes": "^Vattenfys$" }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/infor-ditt-besok/sa-funkar-det-hos-oss",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Café Lundbybadet säljer mat och fika\\." }
     }],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/lundbybadet/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/inomhusbassanger",

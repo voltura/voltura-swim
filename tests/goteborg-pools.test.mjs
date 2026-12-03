@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import venues from "../data/registered-venues.json" with { type: "json" };
+import { importRegistered } from "../scripts/registered.mjs";
 import { goteborgContact, goteborgPoolDetails } from "../scripts/goteborg-pools.mjs";
 
 test("Göteborg reads pool measurements under their own heading and distinguishes lanes from capacity", () => {
@@ -51,4 +53,31 @@ test("Lilla Amundön keeps the shallow and deep ends distinct", () => {
   assert.deepEqual(goteborgPoolDetails(section, html).notes, [
     "Varmvattenbassäng – 13 m bred och cirka 90 cm djup vid grunda änden, 10 m bred och 120 cm djup vid djupa änden.",
   ]);
+});
+
+test("Lundbybadet refreshes its café directly and retains the source during a download failure", async () => {
+  const venue = venues.find(item => item.id === "lundbybadet");
+  const source = venue.visit.links.find(link => link.title === "Tillgänglighet och kafé").url;
+  const today = "2026-12-03";
+  const opening = { entries: Array.from({ length: 7 }, (_, index) => ({
+    date: `2026-12-0${index + 3}`,
+    entries: [{ type: "function", visit: { open: true, times: [{ start: "08:00", end: "17:00" }] } }],
+  })) };
+  const run = async (cafePage, checkedAt, previous) => importRegistered(async url => {
+    if (new URL(url).hostname === "microservices.goteborg.se") return opening;
+    if (url === venue.url) return "<main><h1>Lundbybadet</h1></main>";
+    if (url === source && cafePage !== undefined) return cafePage;
+    throw new Error("Source unavailable");
+  }, async (label, read) => {
+    if (label === venue.name || URL.canParse(label)) {
+      try { return await read(); } catch { return undefined; }
+    }
+  }, previous, checkedAt, today);
+  const first = "2026-12-03T11:00:00Z";
+  const next = "2026-12-03T12:00:00Z";
+  const cafe = facilities => facilities.find(facility => facility.id === venue.id).sections[0].amenities.cafe;
+  const facilities = await run("<main><h2>Mat och dryck</h2><ul><li>Café Lundbybadet säljer mat och fika.</li></ul></main>", first);
+  assert.deepEqual(cafe(facilities), { available: true, source: { url: source, checkedAt: first } });
+  assert.deepEqual(cafe(await run(undefined, next, { facilities })), cafe(facilities));
+  assert.equal(cafe(await run("<main><p>Du får äta medhavd fika.</p></main>", next, { facilities })), undefined);
 });
