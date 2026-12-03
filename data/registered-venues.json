@@ -5833,7 +5833,8 @@
     "visit": {
       "notes": [
         "Stora bassängen är 8 meter bred och har bassänglift. Den används för motionssim och vattenlek.",
-        "Barnbassängen är 3 × 3 meter, 35 cm djup och har en liten rutschkana."
+        "Barnbassängen är 3 × 3 meter, 35 cm djup och har en liten rutschkana.",
+        "Entrén har ramp. Det finns parkering för rörelsehindrade och tillgängliga omklädningsrum med duschstol."
       ]
     },
     "groups": [
@@ -5852,7 +5853,9 @@
     "amenities": [
       "gym",
       "sauna",
-      "classes"
+      "classes",
+      "cafe",
+      "accessible"
     ],
     "photoSources": [
       {
