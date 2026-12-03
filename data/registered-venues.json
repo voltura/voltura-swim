@@ -5330,8 +5330,11 @@
     "id": "midgardsbadet",
     "amenitiesPages": [{
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet.html",
-      "keys": ["hotTub"],
-      "evidence": { "hotTub": "relaxavdelning med ångbastu, torrbastu, kallpool, bubbelpool" }
+      "keys": ["hotTub", "gym"],
+      "evidence": {
+        "hotTub": "relaxavdelning med ångbastu, torrbastu, kallpool, bubbelpool",
+        "gym": "vi har även en friskvårdsavdelning med gruppträning och gym"
+      }
     }],
     "name": "Midgårdsbadet",
     "format": "weekSpans",
@@ -5347,6 +5350,12 @@
       }
     ],
     "exceptionsUrl": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet/avvikande-oppettider-for-midgardsbadet.html",
+    "visit": {
+      "links": [{
+        "title": "Biljetter till gym och bad",
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html"
+      }]
+    },
     "amenities": [
       "sauna",
       "classes"
@@ -5721,6 +5730,11 @@
     "municipalityCode": "0980",
     "format": "kustparksbadet",
     "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
+    "amenitiesPages": [{
+      "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/gymmet-21361322",
+      "keys": ["gym"],
+      "evidence": { "gym": "I vårt välutrustade gym finns fria vikter[^.]*\\. Priser .{1,320}Engångsbesök vuxna:" }
+    }],
     "directory": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar",
     "address": "Kustparksvägen 10",
     "district": "Fårösund",
@@ -5731,7 +5745,10 @@
     ],
     "visit": {
       "notes": [],
-      "links": [{ "title": "Badentré och biljettpriser", "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321" }]
+      "links": [
+        { "title": "Badentré och biljettpriser", "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321" },
+        { "title": "Gym och engångsentré", "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/gymmet-21361322" }
+      ]
     },
     "photoSources": [{
       "images": [{
@@ -16065,6 +16082,10 @@
       "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Poolcafé$" }
+    }, {
+      "url": "https://www.skistar.com/sv/experium/halsa/traning/gym/",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Köp entré till gymmet via appen Go Active" }
     }],
     "poolTemperatures": {
       "headings": {
@@ -16101,7 +16122,8 @@
       "links": [
         { "title": "Boka badentré", "url": "https://www.skistar.com/sv/boka-online/Events/?r=1:1052&c=3" },
         { "title": "Morgonsim", "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/morgonsim/" },
-        { "title": "Discobad", "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/discobad/" }
+        { "title": "Discobad", "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/discobad/" },
+        { "title": "Gym och entré via appen", "url": "https://www.skistar.com/sv/experium/halsa/traning/gym/" }
       ]
     },
     "photoSources": [{
@@ -17196,6 +17218,10 @@
       "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "på relaxavdelningen Aqua Vitalis" }
+    }, {
+      "url": "https://www.actic.se/hitta-gym/gym-i-skovde/skovde-arena-skovde/",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Med ett gymkort på Actic Arena får du tillgång till ett modernt och välutrustat gym.*I samma byggnad finns även simhall" }
     }],
     "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
     "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
@@ -17219,7 +17245,8 @@
     "visit": {
       "notes": ["Badpass behöver bokas under helger och lov."],
       "links": [
-        { "title": "Boka badpass och se priser", "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/" }
+        { "title": "Boka badpass och se priser", "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/" },
+        { "title": "Actic gym och medlemskap", "url": "https://www.actic.se/hitta-gym/gym-i-skovde/skovde-arena-skovde/" }
       ]
     },
     "photoSources": [{
@@ -19936,6 +19963,10 @@
       "url": "https://gustavsvik.se/avvikelser/",
       "keys": ["hotTub"],
       "unavailableEvidence": { "hotTub": "Även om Lost City, motionsbadet och Relaxen håller stängt är du fortfarande varmt välkommen till Gustavsvik" }
+    }, {
+      "url": "https://gustavsvik.se/gymmet/",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Fri tillgång till Gustavsvik Gym inne och ute samt motionsbadet" }
     }],
     "name": "Gustavsvik",
     "municipalityCode": "1880",
@@ -19948,6 +19979,9 @@
     "contactSourceOnly": true,
     "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
     "address": "Stenbackevägen 4",
+    "visit": {
+      "links": [{ "title": "Gustavsvik gym och gymkort", "url": "https://gustavsvik.se/gymmet/" }]
+    },
     "location": [
       59.25971,
       15.192934
@@ -23946,6 +23980,11 @@
     "environment": "outdoor",
     "format": "datedHafstenPool",
     "url": "https://hafsten.se/faciliteter/poolomrade",
+    "amenitiesPages": [{
+      "url": "https://hafsten.se/faciliteter/gymmet",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Ett besök\\s*:\\s*\\d+\\s*kr" }
+    }],
     "hoursUrl": "https://hafsten.se/oppettider",
     "factsUrl": "https://hafsten.se/information/hitta",
     "address": "Hafsten 120",
@@ -23992,6 +24031,10 @@
         {
           "title": "Information om dagsentré",
           "url": "https://hafsten.se/faciliteter/poolomrade"
+        },
+        {
+          "title": "Gym och priser",
+          "url": "https://hafsten.se/faciliteter/gymmet"
         }
       ]
     },
@@ -27839,6 +27882,17 @@
     "operator": "Ockelbo kommun",
     "format": "ockelboSwim",
     "url": "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
+    "amenitiesPages": [{
+      "url": "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Actic gym är ett privatägt gym som ligger i anslutning till Ockelbo simhall\\..*i medlemskapet har du även tillgång till simhallen" }
+    }],
+    "visit": {
+      "links": [{
+        "title": "Actic gym och medlemskap",
+        "url": "https://www.actic.se/hitta-gym/gym-i-ockelbo/ockelbo-sim-och-friskvardscenter/"
+      }]
+    },
     "directory": "https://ockelbo.se/kultur--fritid/idrott--motion",
     "address": "Torggatan 9",
     "district": "Ockelbo",
