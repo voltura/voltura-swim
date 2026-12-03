@@ -8039,6 +8039,12 @@
     "id": "arena-grosvad",
     "amenitiesPages": [{
       "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
+      "selector": "main .page-component-center-bath-top > p:contains('Actic Finspång Grosvad')",
+      "keys": ["relaxArea", "hotTub"],
+      "evidence": { "relaxArea": "vår relaxavdelning med bastu och bubbelpool", "hotTub": "vår relaxavdelning med bastu och bubbelpool" }
+    }, {
+      "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
+      "selector": "main .site-content li:contains('Leklördag')",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "öppnar hopptornet och svikten\\b" }
     }],
@@ -8063,7 +8069,7 @@
       { "name": "Äventyrsbadet", "kind": "leisure" },
       { "name": "Miniäventyret", "kind": "leisure" }
     ],
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "amenities": ["sauna", "gym", "classes"],
     "schedule": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/#bassangschema",
     "visit": {
       "notes": [],
@@ -16507,6 +16513,12 @@
   },
   {
     "id": "vattenpalatset-lerum",
+    "amenitiesPage": {
+      "url": "https://lerum.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/pagaende-projekt/renovering-av-badet-i-vattenpalatset",
+      "selector": ".pagecontent li:contains('Badet, Bio vågen och caféet Port Lemur')",
+      "keys": ["hotTub"],
+      "unavailableEvidence": { "hotTub": "^Badet, Bio vågen och caféet Port Lemur är stängda tills renoveringen är färdig\\.$" }
+    },
     "name": "Vattenpalatset Lerum",
     "municipalityCode": "1441",
     "operator": "Actic",
@@ -16518,7 +16530,7 @@
     "location": [57.77274, 12.26933],
     "closedPattern": "badet är (?:nu )?stängt för en längre(?: tids)? renovering",
     "closureText": "Stängt för renovering",
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "amenities": ["sauna", "gym", "classes"],
     "pools": [
       { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
       { "name": "Äventyrsbad", "kind": "leisure" }
@@ -21244,11 +21256,22 @@
   },
   {
     "id": "actic-vaxjo-simhall",
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/bad/",
+      "selector": "main .page-component-center-bath-top > p:contains('Välkommen till Actic Växjö Simhall')",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "Vi erbjuder även vattenklasser och relaxavdelning\\b" }
-    },
+    }, {
+      "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/",
+      "selector": "main .page-component-center-card:has(a[href$='/vaxjo-simhall/bad/']) > p",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "^Här finns fartfyllda rutschkanor, bubbelpooler och vattenaktiviteter\\b" }
+    }, {
+      "url": "https://upplev.vaxjo.se/se--gora/sport-lek-och-motion/sim-och-bad/vaxjo-simhall",
+      "selector": ".pagecontent p:contains('25-meters bassäng med hopptorn')",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Anläggningen har ett häftigt äventyrsbad med en 25-meters bassäng med hopptorn\\." }
+    }],
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/",
     "contactSelector": ".page-component-center-info-contact",
     "name": "Actic Växjö Simhall",
@@ -21261,7 +21284,7 @@
     "address": "Kampastigen 2",
     "district": "Växjö",
     "location": [56.872444, 14.816221],
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "amenities": ["sauna", "gym", "classes"],
     "groups": [
       { "heading": "Bad Motionsbassäng 25m", "label": "Motionsbassäng 25 m", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
       { "heading": "Äventyrsbad", "label": "Äventyrsbad", "kind": "swim", "poolKind": "leisure" }

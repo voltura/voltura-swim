@@ -1094,6 +1094,48 @@ test("reviewed amenity counts require an explicit quantity and yield to an indef
   });
 });
 
+test("Actic amenity checks use the named bath content and release a finished renovation closure", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const vaxjo = registry.find(entry => entry.id === "actic-vaxjo-simhall");
+  const lerum = registry.find(entry => entry.id === "vattenpalatset-lerum");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const rows = days.map(day => `<li>${day} 08.00–16.00</li>`).join("");
+  const vaxjoHours = vaxjo.groups.map(({ heading }) => `<ul class="list-opening-hours"><li>${heading}</li>${rows}</ul>`).join("");
+  const lerumHours = `<main><div id="oppettider"><ul class="page-component-center-open-hours-item"><li><span>Bad</span></li>
+    <li><ul>${rows}</ul></li></ul></div></main>`;
+  const vaxjoDescription = "Välkommen till Actic Växjö Simhall! <br>Vi erbjuder även vattenklasser och relaxavdelning.";
+  const hotTub = "Här finns fartfyllda rutschkanor, bubbelpooler och vattenaktiviteter.";
+  const tower = "Anläggningen har ett häftigt äventyrsbad med en 25-meters bassäng med hopptorn.";
+  const renovation = "Badet, Bio vågen och caféet Port Lemur är stängda tills renoveringen är färdig.";
+  const run = async (relevant, checkedAt, previous) => importRegistered(async url => {
+    if (url === vaxjo.hoursUrl) return vaxjoHours;
+    if (url === vaxjo.url) return `<main><div class="page-component-center-bath-top"><p></p><p>${vaxjoDescription}</p></div></main>`;
+    if (url === vaxjo.amenitiesPages[1].url) return `<main><div class="page-component-center-card"><p>${hotTub}</p>
+      <a href="/annan-simhall/bad/">Annat bad</a></div>${relevant ? `<div class="page-component-center-card"><p>${hotTub}</p>
+      <a href="${vaxjo.url}">Växjö simhall</a></div>` : ""}</main>`;
+    if (url === vaxjo.amenitiesPages[2].url) return `<main><div class="pagecontent"><p>${tower}</p></div></main>`;
+    if (url === lerum.url) return relevant ? "<main><p>Badet är stängt för en längre renovering.</p></main>" : lerumHours;
+    if (url === lerum.amenitiesPage.url) return `<main><div class="pagecontent"><ul><li>${relevant ? renovation : "Badet har öppnat igen."}</li></ul></div></main>`;
+    throw new Error("Unrelated Actic fixture URL");
+  }, async (label, read) => {
+    if (label !== vaxjo.name && label !== lerum.name && !URL.canParse(label)) return;
+    try { return await read(); } catch { return undefined; }
+  }, previous, checkedAt, "2026-12-03");
+  const first = "2026-12-03T08:30:00Z";
+  const next = "2026-12-03T09:00:00Z";
+  const flags = (items, id) => items.find(entry => entry.id === id).sections[0].amenities;
+  const facilities = await run(true, first);
+  const vaxjoFlags = flags(facilities, vaxjo.id);
+  assert.deepEqual(vaxjoFlags.relaxArea, { available: true, source: { url: vaxjo.url, checkedAt: first } });
+  assert.deepEqual(vaxjoFlags.hotTub, { available: true, source: { url: vaxjo.amenitiesPages[1].url, checkedAt: first } });
+  assert.deepEqual(vaxjoFlags.divingTower, { available: true, source: { url: vaxjo.amenitiesPages[2].url, checkedAt: first } });
+  assert.deepEqual(flags(facilities, lerum.id).hotTub, { available: false, source: { url: lerum.amenitiesPage.url, checkedAt: first } });
+  const refreshed = await run(false, next, { facilities });
+  assert.deepEqual(flags(refreshed, vaxjo.id).hotTub, { available: null });
+  assert.deepEqual(flags(refreshed, lerum.id).hotTub, { available: null });
+  assert.equal(refreshed.find(entry => entry.id === lerum.id).sections[0].closure, undefined);
+});
+
 test("Ekbacksbadet refreshes the indoor hot tub count and preserves its source on a request failure", async () => {
   const home = "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet";
   const details = home + "/om-badet.html";
