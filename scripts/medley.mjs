@@ -35,7 +35,13 @@ const nationalMunicipalities = {
   harjagersbadet: "Kävlinge", goco: "Mölndal",
 };
 const weekdays = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
-const poolFactsUrl = venue => venue.url + (venue.id === "goco" ? "simning/" : "bad/");
+const poolFactsPaths = {
+  pingvinen: "bad/familjebad/",
+  "ramdalens-sportcenter": "bad/familjebad/",
+  abybadet: "hyr/",
+  rasslabadet: "tillganglighetsinformation-rasslabadet/",
+};
+const poolFactsUrl = venue => venue.url + (poolFactsPaths[venue.id] ?? (venue.id === "goco" ? "simning/" : "bad/"));
 const outdoorSections = {
   hjortensbergsbadet: {
     facilityName: "Hjortensbergsbadet",
@@ -273,6 +279,76 @@ function medleyPools($, hours) {
   return { pools: unique, count: total ? ({ två: 2, tre: 3, fyra: 4, fem: 5 }[total[1].toLowerCase()] ?? Number(total[1])) : undefined, text };
 }
 
+async function fetchMedleyFacts(venue, url, fetchOfficial) {
+  const html = await fetchOfficial(url);
+  if (poolFactsPaths[venue.id] && load(html)("link[rel=canonical]").attr("href") !== url) {
+    throw new Error("Unexpected Medley pool facts page");
+  }
+  return html;
+}
+
+function measuredPool(name, kind, value, length) {
+  const temperature = Number(value?.replace(",", "."));
+  return { name, ...(kind && { kind }), ...(length && { length }),
+    ...(temperature > 0 && temperature < 45 && { temperature: [temperature, temperature] }) };
+}
+
+function localMedleyPools(venue, $, details) {
+  if (!poolFactsPaths[venue.id]) return;
+  const text = details.text.join(" ");
+  const count = details.text.find(line => /^\d+ bassänger$/iu.test(line));
+  if (venue.id === "pingvinen") {
+    const list = $("main p").filter((_, node) => /^Temperatur i bassängerna$/iu.test(normal($(node).find("strong").first().text()))).first().clone();
+    list.find("br").replaceWith("\n");
+    const pools = list.text().split("\n").flatMap(line => {
+      const row = /^(.*?)\s*:\s*(\d{1,2}(?:[.,]\d+)?)\s*grader$/iu.exec(line.trim());
+      if (!row) return [];
+      const label = row[1];
+      if (label === "50:an" && /\b50-meters\s*bassäng/iu.test(text)) return [measuredPool("50-metersbassäng", "lap", row[2], 50)];
+      if (/^Multi\s*\d+$/iu.test(label)) return [measuredPool(label.replace(/^Multi\s*/iu, "Multibassäng "), "teaching", row[2])];
+      return [measuredPool(label, /^(?:Plaskbassäng|Aktivitetsbassäng|Varmpool)$/iu.test(label) ? "leisure" : undefined, row[2])];
+    });
+    if (pools.length) details.pools = pools;
+  } else if (venue.id === "ramdalens-sportcenter") {
+    const lap = text.match(/en (\d{1,2})-metersbassäng/iu);
+    const shared = details.text.find(line => /^Vattentemperatur .*?\(3 pooler\)$/iu.test(line))?.match(/(\d{1,2}(?:[.,]\d+)?)\s*°C/iu)?.[1];
+    const cold = text.match(/\bKallpool (\d{1,2}(?:[.,]\d+)?)\s*°C/iu);
+    const pools = [];
+    if (lap) pools.push(measuredPool(lap[1] + "-metersbassäng", "lap", shared, Number(lap[1])));
+    if (/\bundervisningsbassäng\b/iu.test(text)) pools.push(measuredPool("Undervisningsbassäng", "teaching", shared));
+    if (/\bplaskbassäng\b/iu.test(text)) pools.push(measuredPool("Plaskbassäng", "leisure", shared));
+    if (cold) pools.push(measuredPool("Kallpool", "leisure", cold[1]));
+    if (pools.length) details.pools = pools;
+  } else if (venue.id === "abybadet") {
+    const rehab = text.match(/Vattentemperaturen i rehabbassängen är (?:härliga )?(\d{1,2}(?:[.,]\d+)?) grader/iu);
+    if (rehab) details.pools = [measuredPool("Rehabbassäng", "teaching", rehab[1])];
+  } else if (venue.id === "rasslabadet") {
+    const basin = text.match(/Här finns en (\d{1,2})-metersbassäng/iu);
+    if (basin) details.pools = [{ name: basin[1] + "-metersbassäng", length: Number(basin[1]) }];
+  }
+  if (count && ["pingvinen", "ramdalens-sportcenter"].includes(venue.id)) details.count = Number.parseInt(count);
+}
+
+async function solskiftePoolDetails(section, previous, fetchOfficial, trySource, checkedAt) {
+  const url = section.website + "oppet-bad/";
+  const pools = await trySource(url, async () => {
+    const $ = load(await fetchOfficial(url));
+    if ($("link[rel=canonical]").attr("href") !== url) throw new Error("Unexpected Medley open swim page");
+    const text = visitorInfoLines($).find(line => /Vattentemperaturen i bassängen på Solskiftesbadet/iu.test(line)) ?? "";
+    const warm = text.match(/Vattentemperaturen i bassängen på Solskiftesbadet är (?:sköna )?(\d{1,2}(?:[.,]\d+)?) grader/iu);
+    const tub = text.match(/bubbelpoolen,? som är (?:cirka )?(\d{1,2}(?:[.,]\d+)?) grader/iu);
+    return [...(warm ? [measuredPool("Varmbassäng", "teaching", warm[1])] : []),
+      ...(tub ? [measuredPool("Bubbelpool", "leisure", tub[1])] : [])];
+  });
+  if (pools?.length) {
+    section.pools = pools;
+    section.sources.details = { url, checkedAt };
+  } else if (!pools && previous?.sources.details?.url === url) {
+    section.pools = previous.pools;
+    section.sources.details = previous.sources.details;
+  }
+}
+
 function photosFor($, source, selector = ".header-content img") {
   return $(selector).toArray().flatMap(item => {
     const raw = $(item).attr("src");
@@ -427,6 +503,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   }
   if (!hasSwim && !upcoming && !offSeason) throw new Error("Medley swimming hours missing");
   const details = medleyPools(factsPage, hours);
+  localMedleyPools(venue, factsPage, details);
   const venueText = normal(details.text.join(" "));
   const sauna = venueText.match(/\b(\d+|två|tre)\s+(?:härliga\s+)?bastur\b/iu);
   const saunaCount = sauna ? ({ två: 2, tre: 3 }[sauna[1].toLowerCase()] ?? Number(sauna[1]))
@@ -495,20 +572,21 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         const outdoorUrl = venue.url + "utomhusbad/";
         const [home, hours, facts, contact, outdoorFacts] = await Promise.all([
           fetchOfficial(venue.url), fetchOfficial(venue.url + "oppettider/"),
-          trySource(factsUrl, () => fetchOfficial(factsUrl)),
+          trySource(factsUrl, () => fetchMedleyFacts(venue, factsUrl, fetchOfficial)),
           trySource(venue.url + "hitta-hit/", () => fetchOfficial(venue.url + "hitta-hit/")),
           Object.hasOwn(outdoorSections, venue.id) ? trySource(outdoorUrl, () => fetchOfficial(outdoorUrl)) : undefined,
         ]);
         const updated = parseMedley(venue, home, hours, facts, today, stamp, contact, outdoorFacts, prior?.sections[1]);
         updated.sections[0].address ??= prior?.sections[0].address;
         if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
-        if (!facts && prior) Object.assign(updated.sections[0], {
+        if (!facts && prior && (!poolFactsPaths[venue.id] || prior.sections[0].sources.facts.url === factsUrl)) Object.assign(updated.sections[0], {
           pools: outdoorSections[venue.id]?.outdoorOnlyLength
             ? prior.sections[0].pools.filter(pool => pool.length !== outdoorSections[venue.id].outdoorOnlyLength) : prior.sections[0].pools,
           poolCount: prior.sections[0].poolCount, amenities: prior.sections[0].amenities,
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
+        if (venue.id === "solskiftesbadet") await solskiftePoolDetails(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         const access = officialLinks.get(venue.id);
         await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource,
           access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? []);

@@ -4,7 +4,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus } from "../scripts/stockholm.mjs";
-import { medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
+import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
@@ -523,6 +523,52 @@ test("official contact details strip email obfuscation and exclude booking links
   assert.deepEqual(parseContact($, $("main"), "https://motionera.stockholm/"), {
     phone: "08-508 40 250", email: "eriksdalsbadet@stockholm.se", facebook: "https://www.facebook.com/Eriksdalsbadet/", source: "https://motionera.stockholm/",
   });
+});
+
+test("Medley refresh reads venue-specific pool details and keeps their source on a temporary outage", async () => {
+  const cases = {
+    pingvinen: ["bad/familjebad/", "<p>Simhallen består av en 50-meters bassäng.</p><p><strong>Temperatur i bassängerna</strong><br>50:an: 27 grader<br>Multi1: 32,5 grader<br>Multi2: 30 grader</p>"],
+    "ramdalens-sportcenter": ["bad/familjebad/", "<p>Här finns en 25-metersbassäng, en undervisningsbassäng och en plaskbassäng.</p><ul><li>4 bassänger</li><li>Vattentemperatur 29 °C (3 pooler)</li><li>Kallpool 12°C (relaxen)</li></ul>"],
+    rasslabadet: ["tillganglighetsinformation-rasslabadet/", "<p>Här finns en 16-metersbassäng vars djup är mellan 90 cm till 1,5 m.</p>"],
+    abybadet: ["hyr/", "<p>Du har då tillgång till bassäng, bubbelpool och bastu.</p><p>Vattentemperaturen i rehabbassängen är härliga 31 grader.</p>"],
+    solskiftesbadet: ["oppet-bad/", "<p>Vattentemperaturen i bassängen på Solskiftesbadet är sköna 34 grader. Här finns även bubbelpoolen, som är cirka 37 grader.</p>"],
+  };
+  const names = [...Object.keys(cases), ...Array.from({ length: 7 }, (_, i) => "test-" + i)];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
+  const stamp = "2026-12-03T08:30:00Z";
+  const refresh = (previous, outage) => importMedley(async url => {
+    const [, id, ...rest] = new URL(url).pathname.split("/");
+    const path = rest.join("/");
+    if (id === "vara-anlaggningar") return directory;
+    if (id === "sitemap-0.xml") return "<urlset/>";
+    if (!cases[id]) throw new Error("Unconfigured venue");
+    if (!path) return '<script type="application/ld+json">{"geo":{"latitude":59,"longitude":18},"address":{"streetAddress":"Gatan 1"}}</script>';
+    if (path === "oppettider/") return "<table><tbody><tr><td>Simhall</td>" + '<td class="closed">Stängt</td>'.repeat(7) + "</tr></tbody></table>";
+    if (path === cases[id][0]) {
+      if (outage) throw new Error("Source unavailable");
+      return '<link rel="canonical" href="' + url + '"><main>' + cases[id][1] + "</main>";
+    }
+    if (path === "bad/" && id !== "solskiftesbadet") return "<main><p>Hos oss på Centralbadet. Där finns bubbelpool.</p></main>";
+    return "<main></main>";
+  }, async (_url, fn) => { try { return await fn(); } catch { return undefined; } }, previous, outage ? "2026-12-03T09:00:00Z" : stamp, "2026-12-03");
+  const { venues } = await refresh();
+  const section = (venues, key) => venues.find(f => f.id === "medley-" + key).sections[0];
+  const ping = section(venues, "pingvinen");
+  assert.deepEqual(ping.pools.map(p => p.temperature), [[27, 27], [32.5, 32.5], [30, 30]]);
+  assert.equal(ping.pools[0].length, 50);
+  const ram = section(venues, "ramdalens-sportcenter");
+  assert.equal(ram.poolCount, 4);
+  assert.deepEqual(ram.pools.map(p => p.temperature), [[29, 29], [29, 29], [29, 29], [12, 12]]);
+  assert.equal(section(venues, "rasslabadet").amenities.hotTub.available, null);
+  assert.equal(section(venues, "rasslabadet").pools[0].length, 16);
+  assert.equal(section(venues, "abybadet").amenities.hotTub.available, true);
+  assert.deepEqual(section(venues, "abybadet").pools[0].temperature, [31, 31]);
+  const sol = section(venues, "solskiftesbadet");
+  assert.deepEqual(sol.pools.map(p => p.temperature), [[34, 34], [37, 37]]);
+  const retry = (await refresh({ facilities: venues }, true)).venues;
+  assert.deepEqual(section(retry, "solskiftesbadet").pools, sol.pools);
+  assert.deepEqual(section(retry, "solskiftesbadet").sources.details, sol.sources.details);
+  assert.deepEqual(section(retry, "pingvinen").sources.facts, ping.sources.facts);
 });
 
 test("Medley entry rows and dated exceptions keep swim-closing time distinct", () => {
