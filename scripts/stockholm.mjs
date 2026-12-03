@@ -19,6 +19,8 @@ const renovationProjects = { "vallingby-simhall": vallingbyProject, alvsjobadet:
 const alvsjobadetSeasonClosure = /^Badet renoveras och är stängt (?:under säsongen )?(20\d{2})\.$/iu;
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=4";
 const jarvabadetLapPhoto = "https://motionera.stockholm/optimized/serviceunitspage/filer/hitta/6187e272-9fc9-48a3-975f-9f5e7a9ef362.jpeg";
+const nalstabadetLapPhoto = "/siteassets/motionera-simma-och-trana/simhallar/nalstabadet/nalstabadet.jpg";
+const vanadisbadetPoolBuilder = "https://www.mynewsdesk.com/se/arcona/pressreleases/arcona-rustar-upp-vanadisbadet-970259";
 const eriksdalVenue = "https://foretagsservice.stockholm/hitta-plats-lokal-och-anlaggning-for-evenemang/evenemangsanlaggning/eriksdalsbadet/";
 const eriksdalMaintenance = city + "/trana-gymma-simma/eriksdalsbadet/fragor-och-svar-om-eriksdalsbadets-renovering/";
 // The City and WWF report names the year-round cafés and reproduces their leases on page 31.
@@ -730,6 +732,20 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       pool.lanesSource = fieldSource(laneInventory.url ?? `${cityFacilityInventory}#page=${laneInventory.page}`, "2026-12-03T19:21:55Z");
     }
   }
+  if (item.id === yearRound && main.find(`img[src*='${nalstabadetLapPhoto}']`).length) {
+    const lap = pools.find(pool => pool.kind === "lap" && pool.length === 50);
+    if (lap && lap.lanes === undefined) {
+      // The City's photograph shows eight lengthwise lanes between the outer ropes.
+      lap.lanes = 8;
+      lap.lanesSource = fieldSource(city + nalstabadetLapPhoto, "2026-12-03T19:56:50Z");
+    }
+  }
+  const vanadisChildPool = item.id === "vanadisbadet" && item.environment === "outdoor"
+    && pools.some(pool => pool.kind === "lap" && pool.length === 25)
+    && pools.some(pool => /^plaskbassäng\b/iu.test(pool.name))
+    && pools.find(pool => /^barnbassäng$/iu.test(pool.name));
+  const vanadisBuilderLength = vanadisChildPool && vanadisChildPool.length === undefined;
+  if (vanadisBuilderLength) vanadisChildPool.length = 10;
   const jarvabadetLayout = item.id === "jarvabadet" && facts.some(line =>
     /^Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool\b/iu.test(line));
   if (jarvabadetLayout) {
@@ -819,6 +835,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     }
   }
   if (item.id === "hagerstensbadet") {
+    const largePool = facts.find(line =>
+      /^Stora bassängen är \d+(?:,\d+)? meter lång och \d+(?:,\d+)? meter bred\. Bottendjupet är endast \d+(?:,\d+)?[–-]\d+(?:,\d+)? meter, vilket innebär att dykförbud gäller på Hägerstensbadet\.$/iu.test(line));
+    if (largePool) visitNotes.push(largePool);
     const heating = facilityPageText($, "Bra att veta").find(line =>
       /^Bassäng och duschvatten värms upp av solceller och varierar därför i temperatur beroende på väder\.$/iu.test(line));
     if (heating) visitNotes.push(heating);
@@ -873,6 +892,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     }
   }
   if (jarvabadetLayout) visitLinks.push({ title: "Bassängernas mått", url: jarvabadetCompletionReport });
+  if (vanadisBuilderLength) visitLinks.push({ title: "Bassängernas mått enligt entreprenören", url: vanadisbadetPoolBuilder });
   const generalVisitNotes = [...new Set(visitNotes)].slice(0, 10);
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
     contact: parseContact($, item.environment === "outdoor" && item.id !== "nalstabadet" ? $("body") : main, item.url),
