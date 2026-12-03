@@ -8190,6 +8190,10 @@
       "url": "https://goteborg.se/wps/portal/enheter/angered-arena/trana/grupptraning/vara-pass-och-schema",
       "keys": ["classes"],
       "evidence": { "classes": "^Vattengympa Bas$" }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/infor-ditt-besok/sa-funkar-det-hos-oss",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Det finns ett kafé på entréplan som säljer fika och mat\\." }
     }],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/angered-arena/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511716613317",
@@ -22003,6 +22007,11 @@
     "operator": "Göteborgs Stad",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "id": "lilla-amundons-bad",
+    "amenitiesPages": [{
+      "url": "https://www.amundonbad.se/information/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Det finns ett café som har samma öppettider som badet\\b" }
+    }],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/lilla-amundons-bad/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A2026324141842626",
     "name": "Lilla Amundöns bad",
