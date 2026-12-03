@@ -15405,6 +15405,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           : serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
           : venue.format === "datedFalkenbergCalendar" ? fetchFalkenbergCalendar(venue.calendarUrl, today, fetchOfficial)
+          // The undated venue list drops today's sessions once they finish.
+          : venue.format === "datedEdeforsCalendar" ? fetchOfficial(new URL("?tribe-bar-date=" + today, hours).href)
           : venue.format === "datedPirateIslandCalendar" ? fetchPirateIslandCalendar(hours, today, fetchOfficial)
           : venue.format === "datedMotalaCalendar" ? fetchMotalaCalendar(venue, hours, fetchOfficial)
           : venue.format === "ystadArenaWeek" ? fetchYstadArenaHours(hours, venue, fetchOfficial, trySource) : venue.hoursWordPress

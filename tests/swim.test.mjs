@@ -191,6 +191,19 @@ test("Valhallabadet hides only the closed 25 m hall from competition-weekend swi
   assert.equal(parse("2026-12-12", page.replace("Fredag 11", "Lördag 11")).sections[0].schedules.length, 1);
 });
 
+test("Harads requests its event calendar from the start of the current Stockholm date", async () => {
+  const date = "2026-12-03";
+  const venueUrl = "https://edeforsbygden.se/venue/edefors-bad-och-sporthall/";
+  const event = { "@type": "Event", name: "Badhuset har öppet", eventStatus: "https://schema.org/EventScheduled",
+    startDate: date + "T17:00:00+01:00", endDate: date + "T20:00:00+01:00", description: "Bassängen stänger 30 min innan stängning." };
+  const [harads] = await importRegistered(async url => {
+    assert.equal(url, venueUrl + "?tribe-bar-date=" + date);
+    return `<main class="tribe-events"><script type="application/ld+json">${JSON.stringify([event])}</script></main>`;
+  }, (name, read) => name === "Harads badhus" ? read() : undefined, undefined, "2026-12-03T19:00:00Z", date);
+  const [section] = harads.sections;
+  assert.deepEqual(hoursFor(section, section.hours[0], date), [{ start: 1020, end: 1170 }]);
+});
+
 test("Karlsrobadet preserves reception hours and imports pre-purchased pass entry during the holiday", () => {
   const venue = { id: "karlsrobadet", name: "Karlsrobadet", municipalityCode: "1285", format: "karlsrobadet",
     url: "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/" };
