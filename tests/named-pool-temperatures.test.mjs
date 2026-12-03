@@ -81,7 +81,7 @@ test("lane refresh reads facility capacity separately from reserved lanes", () =
   const later = { ...source, checkedAt: "2026-12-03T09:00:00Z" };
   refreshNamedPoolLaneCounts(section, prior, config, undefined, later);
   assert.deepEqual(section, prior);
-  refreshNamedPoolLaneCounts(section, prior, config, page.replace("sex banor", "åtta banor"), later);
+  refreshNamedPoolLaneCounts(section, prior, config, page.replace("sex banor", "åtta stycken banor"), later);
   assert.equal(section.pools[0].lanes, 8);
   assert.deepEqual(section.pools[0].lanesSource, later);
 });

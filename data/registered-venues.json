@@ -1741,6 +1741,11 @@
   },
   {
     "id": "actic-halmstad-simhallsbadet",
+    "poolLaneCounts": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/bad/",
+      "selector": "main .page-component-center-benefits > div",
+      "prefixes": { "25-metersbassängen": "25-meters bassäng (" }
+    },
     "swimSchool": {
       "url": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/simskola/",
       "heading": "Actic Halmstad Simhallsbadet"
@@ -2268,6 +2273,10 @@
   },
   {
     "id": "morbybadet",
+    "poolLaneCounts": {
+      "selector": "main .page-component-center-benefits > div",
+      "prefixes": { "25 m": "25-meters bassäng (" }
+    },
     "amenitiesPages": [{
       "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
       "selector": ".page-component-center-benefits > div:contains('Bastu')",
@@ -9984,6 +9993,10 @@
   },
   {
     "id": "lagedammsbadet",
+    "poolLaneCounts": {
+      "selector": "main .c-accordion__item__content p",
+      "prefixes": { "25-metersbassängen": "Under inomhussäsongen erbjuder vi motionssimning där bassängen rymmer" }
+    },
     "name": "Lågedammsbadet",
     "operator": "Hörby kommun",
     "municipalityCode": "1266",
@@ -15378,6 +15391,10 @@
   },
   {
     "id": "djupadalsbadet",
+    "poolLaneCounts": {
+      "url": "https://www.djupadalsbadet.se/bad/motionsbadet.html",
+      "prefixes": { "Motionsbassäng": "I den här delen av anläggningen finns en 25-meters bassäng med tillgång till" }
+    },
     "contactUrl": "https://www.djupadalsbadet.se/",
     "contactSelector": "footer",
     "name": "Djupadalsbadet",
@@ -20061,6 +20078,11 @@
   },
   {
     "id": "helsingborg-simhallsbadet",
+    "poolLaneCounts": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/bad/",
+      "selector": "main .page-component-center-benefits > div",
+      "prefixes": { "25-metersbassäng": "25-meters bassäng (" }
+    },
     "name": "Simhallsbadet",
     "municipalityCode": "1283",
     "operator": "Actic",
