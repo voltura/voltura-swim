@@ -18,6 +18,8 @@ const nytorpsbadetDecision = "https://meetingspublic.stockholm.se/welcome-sv/nam
 const renovationProjects = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject };
 const alvsjobadetSeasonClosure = /^Badet renoveras och är stängt (?:under säsongen )?(20\d{2})\.$/iu;
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=4";
+const jarvabadetAccessibilityReport = jarvabadetCompletionReport.replace("#page=4", "#page=6");
+const jarvabadetArchitect = "https://www.aix.se/2020/05/jarvabadet-star-klart/";
 const jarvabadetLapPhoto = "https://motionera.stockholm/optimized/serviceunitspage/filer/hitta/6187e272-9fc9-48a3-975f-9f5e7a9ef362.jpeg";
 const nalstabadetLapPhoto = "/siteassets/motionera-simma-och-trana/simhallar/nalstabadet/nalstabadet.jpg";
 const vanadisbadetPoolBuilder = "https://www.mynewsdesk.com/se/arcona/pressreleases/arcona-rustar-upp-vanadisbadet-970259";
@@ -852,17 +854,27 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       .filter(note => note.length < 230 && (/bassänglift/iu.test(note) || namedIndoorPool.test(title) && indoorPoolDepth.test(note)))
       .map(note => title + " – " + note))
     : (extras.priorPoolNotes ?? []).filter(note => namedIndoorPool.test(note.split(" – ", 1)[0]));
-  const accessDetails = main.find("h3").filter((_index, element) => normal($(element).text()) === "Mer om tillgängligheten")
-    .nextUntil("h2, h3", "ul").children("li").toArray().map(node => normal($(node).text()));
+  const accessDetails = facilityPageText($, "Mer om tillgängligheten");
   const accessEquipment = accessDetails.filter(note =>
-    /^(?:lyft till (?:bassängerna|stora bassängen|stora \(50-meters\) bassängen)|mobil lyft|duschstol (?:på|utan) hjul|duschstol\/pall utan hjul)$/iu.test(note) &&
+    /^(?:lyft till (?:bassängerna|stora bassängen|stora \(50-meters\) bassängen)|mobil lyft|duschstol (?:på|utan) hjul|duschstol\/pall utan hjul|duschsängar på hjul|hörselslinga i 25-metersbassängen och i aktivitetssalarna)$/iu.test(note) &&
       !(note === "Lyft till stora (50-meters) bassängen" && poolDetailNotes.some(detail => /^Simbassängen 50 meter – .*\bbassänglift\b/iu.test(detail))));
+  const assistanceDogRules = ["För dig som har en funktionsnedsättning", "För dig med funktionsnedsättning"]
+    .flatMap(title => facilityPageText($, title)).filter(note =>
+      /^Ledar- och assistanshundar är välkomna, dock inte i dusch och bassängutrymmen\.(?: Förvaring av dessa hundar är också möjlig\.)?$/iu.test(note));
   const visitOffers = groupVisitNotes($, main, item.id);
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
   if (swimmingFloorAccess) {
     const accessibleToilet = visitorInfo.some(line => /^Toalett med plats för eldriven rullstol \(i entrén\)\.?$/iu.test(line));
     visitNotes.push("Tillgänglighet – Simhallen ligger på ett annat plan utan hiss eller ramp." + (accessibleToilet ? " Entrén har anpassad toalett." : ""));
+  }
+  if (item.id === "stora-skondals-bassangbad" && item.environment === "outdoor") {
+    if (lead.some(line => /Har du en funktionsnedsättning, är du välkommen att hämta ditt badkort på badet\./iu.test(line))) {
+      visitNotes.push("Hämta ditt badkort på badet om du har en funktionsnedsättning.");
+    }
+    visitNotes.push(...facilityPageText($, "Bra att veta").filter(line =>
+      /^Intyg krävs för dig som inte har en synlig funktionsnedsättning\.$|^Kortinnehavaren måste vara med vid varje badtillfälle och får ta med sig upp till fyra medföljande\.?$/iu.test(line))
+      .map(line => line.endsWith(".") ? line : line + "."));
   }
   if (item.id === "stora-skondals-bassangbad" && pools.length === 1 && pools[0].kind === "lap" && pools[0].length === 25) {
     const readings = facts.map(line => line.match(/^Temperaturen ligger på cirka (\d{1,2}(?:[.,]\d+)?) grader, beroende på väder och vind\.?$/iu)).filter(Boolean);
@@ -901,6 +913,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (jarvabadetLayout) {
     visitNotes.push("Motionsbassängen är den djupare delen av den stora bassängen, som är delad med en fast vägg.");
     visitNotes.push("Plaskpoolen är 12 × 13 meter och upp till 0,4 meter djup enligt stadens slutredovisning.");
+    if (amenities.accessible?.available) {
+      visitNotes.push("Ramper förbinder badområdets olika nivåer och det finns flexomklädningsrum.");
+      visitNotes.push("Den största bassängen har en trappa anpassad för rullstolsburna.");
+    }
   }
   for (const element of main.find("h2, h3").toArray()) {
     const heading = normal($(element).text());
@@ -936,7 +952,13 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       visitLinks.push({ title: "Stadens beslut om renoveringen", url: nytorpsbadetDecision });
     }
   }
-  if (jarvabadetLayout) visitLinks.push({ title: "Bassängernas mått", url: jarvabadetCompletionReport });
+  if (jarvabadetLayout) {
+    visitLinks.push({ title: "Bassängernas mått", url: jarvabadetCompletionReport });
+    if (amenities.accessible?.available) {
+      visitLinks.push({ title: "Ramper och omklädningsrum enligt stadens slutredovisning", url: jarvabadetAccessibilityReport });
+      visitLinks.push({ title: "Anpassad bassängtrappa enligt arkitekten", url: jarvabadetArchitect });
+    }
+  }
   if (vanadisBuilderLength) visitLinks.push({ title: "Bassängernas mått enligt entreprenören", url: vanadisbadetPoolBuilder });
   if (extras.poolsUrl && (poolDetailNotes.length || divingPool)) {
     visitLinks.push({ title: "Bassänginformation från Stockholms stad", url: extras.poolsUrl });
@@ -952,7 +974,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos,
-    visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...generalVisitNotes,
+    visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...assistanceDogRules, ...generalVisitNotes,
       ...(divingEquipment ? [eriksdalDivingEquipmentNote] : [])])], links: visitLinks },
     sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },

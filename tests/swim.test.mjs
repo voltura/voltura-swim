@@ -1221,7 +1221,8 @@ test("Eriksdalsbadet keeps depth and lift information under the named indoor poo
     .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
   const html = `<main><h1>Eriksdalsbadet</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>
     <h2>För dig som har en funktionsnedsättning</h2><div class="accordion-item__body"><h3>Mer om tillgängligheten</h3>
-    <ul><li>Lyft till stora (50-meters) bassängen</li><li>Mobil lyft</li><li>Duschstol på hjul</li></ul></div></main>`;
+    <ul><li>Lyft till stora (50-meters) bassängen</li><li>Mobil lyft</li><li>Duschstol på hjul</li>
+    <li>Hörselslinga i 25-metersbassängen och i aktivitetssalarna</li></ul></div></main>`;
   const item = { id: "eriksdalsbadet", name: "Eriksdalsbadet", environment: "indoor",
     url: "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/" };
   const poolsUrl = new URL("bassanger/", item.url).href;
@@ -1244,6 +1245,7 @@ test("Eriksdalsbadet keeps depth and lift information under the named indoor poo
     "Undervisningsbassängen 17 meter – När det är vattengymnastik har bassängen normalt sett ett djup av 1,30–1,40 meter.",
     "Mobil lyft",
     "Duschstol på hjul",
+    "Hörselslinga i 25-metersbassängen och i aktivitetssalarna",
   ]);
   assert.ok(section.pools.every(pool => pool.temperature === undefined));
   assert.ok(section.visit.links.some(link => link.url === poolsUrl));
@@ -1254,7 +1256,49 @@ test("Eriksdalsbadet keeps depth and lift information under the named indoor poo
     "Lyft till stora (50-meters) bassängen",
     "Mobil lyft",
     "Duschstol på hjul",
+    "Hörselslinga i 25-metersbassängen och i aktivitetssalarna",
   ]);
+});
+
+test("Stockholm preserves facility-specific assistance dog and shower access details", () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const hours = `<div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>`;
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const dogPolicy = "Ledar- och assistanshundar är välkomna, dock inte i dusch och bassängutrymmen. Förvaring av dessa hundar är också möjlig.";
+  const forsgrenska = parseSection(`<main><h1>Forsgrénska badet</h1>${hours}
+    <h2>För dig med funktionsnedsättning</h2><ul><li>Toalett med plats för eldriven rullstol</li><li>${dogPolicy}</li></ul></main>`,
+  { id: "forsgrenska-badet", name: "Forsgrénska badet", environment: "indoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/forsgrenska-badet/" }, checkedAt);
+  assert.equal(forsgrenska.amenities.accessible.available, true);
+  assert.equal(forsgrenska.visit.notes.filter(note => note === dogPolicy).length, 1);
+  const skarholmen = parseSection(`<main><h1>Skärholmens simhall</h1>${hours}
+    <h2>För dig som har en funktionsnedsättning</h2><ul><li>Toalett med plats för eldriven rullstol</li></ul>
+    <h3>Mer om tillgängligheten</h3><div><ul><li>Duschsängar på hjul</li></ul></div></main>`,
+  { id: "skarholmens-simhall", name: "Skärholmens simhall", environment: "indoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/skarholmens-simhall/" }, checkedAt);
+  assert.ok(skarholmen.visit.notes.includes("Duschsängar på hjul"));
+  assert.ok(!skarholmen.visit.notes.includes(dogPolicy));
+});
+
+test("Stora Sköndal retains the swim pass, certificate and guest requirements", () => {
+  const item = { id: "stora-skondals-bassangbad", name: "Stora Sköndals bassängbad", environment: "outdoor",
+    url: "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/stora-skondals-bassangbad/" };
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const html = `<main><h1>Stora Sköndals bassängbad</h1><p>Anläggningen är stängd för säsongen.</p>
+    <p>Har du en funktionsnedsättning, är du välkommen att hämta ditt badkort på badet.</p>
+    <h2>Fakta om anläggningen</h2><ul><li>På badet finns hjälpmedel som duschbädd, duschstolar, stolslift ner i bassängen med mera.</li></ul>
+    <h2>Bra att veta</h2><ul><li>Intyg krävs för dig som inte har en synlig funktionsnedsättning.</li>
+    <li>Kortinnehavaren måste vara med vid varje badtillfälle och får ta med sig upp till fyra medföljande</li></ul></main>`;
+  const section = parseSection(html, item, checkedAt);
+  assert.equal(section.amenities.accessible.available, true);
+  assert.deepEqual(section.visit.notes.slice(0, 3), [
+    "Hämta ditt badkort på badet om du har en funktionsnedsättning.",
+    "Intyg krävs för dig som inte har en synlig funktionsnedsättning.",
+    "Kortinnehavaren måste vara med vid varje badtillfälle och får ta med sig upp till fyra medföljande.",
+  ]);
+  const updated = parseSection(html.replace("fyra medföljande", "tre medföljande"), item, checkedAt);
+  assert.ok(!updated.visit.notes.some(note => note.includes("fyra medföljande")));
 });
 
 test("Stockholm diving towers need explicit hardware and Eriksdalsbadet public access", async () => {
@@ -1451,6 +1495,7 @@ test("Stockholm visitor facts distinguish springboards and stairs-only swimming 
 test("Järvabadet supplements the three listed pools with as-built dimensions", () => {
   const inventory = "Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool";
   const html = `<main><h1>Järvabadet</h1><p>Anläggningen är stängd för säsongen.</p>
+    <h2>Tillgänglighet</h2><ul><li>Entré och entréhall för rullstolsburen</li></ul>
     <h2>Fakta om anläggningen</h2><ul><li>${inventory}</li><li>Motionsbassängen är 0,9–1,8 meter djup</li>
     <li>Undervisningsbassängen är 0,7–0,9 meter djup</li></ul></main>`;
   const item = { id: "jarvabadet", name: "Järvabadet", environment: "outdoor",
@@ -1466,6 +1511,12 @@ test("Järvabadet supplements the three listed pools with as-built dimensions", 
   assert.match(section.visit.notes[0], /delad med en fast vägg/u);
   assert.match(section.visit.notes[1], /12 × 13 meter/u);
   assert.match(section.visit.links[0].url, /slutredovisningpdf-85165/u);
+  assert.ok(section.visit.notes.includes("Ramper förbinder badområdets olika nivåer och det finns flexomklädningsrum."));
+  assert.ok(section.visit.notes.includes("Den största bassängen har en trappa anpassad för rullstolsburna."));
+  assert.match(section.visit.links[1].url, /slutredovisningpdf-85165\?downloadMode=open#page=6$/u);
+  assert.equal(section.visit.links[2].url, "https://www.aix.se/2020/05/jarvabadet-star-klart/");
+  const withoutAccessEvidence = parseSection(html.replace("Entré och entréhall för rullstolsburen", "Bemannad reception"), item, checkedAt);
+  assert.ok(!withoutAccessEvidence.visit.notes.some(note => note.includes("trappa anpassad för rullstolsburna")));
   assert.match(section.closure?.text ?? "", /stängd för säsongen/u);
   assert.equal(parseSection(html.replace(inventory, "Badet har två bassänger"), item, checkedAt).pools[0].length, undefined);
   assert.equal(parseSection(html, { ...item, id: "other" }, checkedAt).pools[0].length, undefined);
