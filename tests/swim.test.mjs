@@ -3222,6 +3222,20 @@ test("Ljungsbro lists the named diving pool and the relaxation whirlpool", () =>
   assert.equal(parse(facts.replace("</main>", "<p>Relaxavdelningen är tillfälligt stängd.</p></main>")).amenities.relaxArea, undefined);
 });
 
+test("Lögarängsbadet confirms the heated pool's jets on its own indoor pool page", () => {
+  const venue = { id: "logarangsbadet", name: "Lögarängsbadet", url: "https://www.medley.se/logarangsbadet/", environment: "indoor" };
+  const home = '<script type="application/ld+json">{"geo":{"latitude":59.6,"longitude":16.5},"address":{"streetAddress":"Gatan 1"}}</script>';
+  const regularHours = '<td><time datetime="08:00"></time><time datetime="20:00"></time></td>';
+  const opening = '<table><tbody><tr><td>Simhall</td>' + regularHours.repeat(7) + '</tr></tbody></table>';
+  const description = "Njut av värme och jetstrålarna i vår varmpool.";
+  const facts = `<link rel="canonical" href="${venue.url}bad/"><main><h3>Varmpool</h3><div><p>${description}</p></div></main>`;
+  const parse = html => parseMedley(venue, home, opening, html, "2026-12-03", "2026-12-03T22:30Z").sections[0];
+  assert.deepEqual(parse(facts).amenities.hotTub, { available: true, source: { url: venue.url + "bad/", checkedAt: "2026-12-03T22:30Z" } });
+  assert.equal(parse(facts.replace(description, "Här finns en varmpool.")).amenities.hotTub.available, null);
+  assert.equal(parse(facts.replace("logarangsbadet/bad/", "sora-simhall/bad/")).amenities.hotTub.available, null);
+  assert.equal(parse(facts.replace("</main>", "<p>Bubbelpoolen är tillfälligt stängd.</p></main>")).amenities.hotTub.available, null);
+});
+
 test("geography uses physical municipalities and a radius matches one qualifying entrance across counties", () => {
   assert.equal(counties.length, 21);
   assert.equal(municipalities.length, 290);

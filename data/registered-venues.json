@@ -7161,6 +7161,15 @@
   },
   {
     "id": "gottsundabadet",
+    "amenitiesPages": [{
+      "url": "https://gottsundabadet.se/bad/aktiviteter/vuxenkvall/",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "sitt en stund i den stora gemensamma bastun i simhallen\\." }
+    }, {
+      "url": "https://gottsundabadet.se/bad/aktiviteter/virtuell-vattentraning/",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Prova virtuell vattenträning .*ett träningspass i badet som leds av en instruktör via bilds?skärm\\." }
+    }],
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",
     "amenitiesPage": {
@@ -7213,6 +7222,10 @@
       "sauna",
       "classes"
     ],
+    "visit": {
+      "notes": ["Vattenträningen leds via bildskärm och ingår i badentrén. Ingen förbokning krävs."],
+      "links": [{ "title": "Virtuell vattenträning", "url": "https://gottsundabadet.se/bad/aktiviteter/virtuell-vattentraning/" }]
+    },
     "photoSources": [
       {
         "page": "https://gottsundabadet.se/bad/",
@@ -7235,6 +7248,10 @@
       "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^Här finns svikter på \\d+ och \\d+ meter (?:och|samt) plattform på \\d+, \\d+ och \\d+ meter\\." }
+    }, {
+      "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/fragor-och-svar/",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Ja, det finns en gemensam bastu där du har badkläder på dig\\. Bastun ligger intill 50-metersbassängen\\.$" }
     }],
     "poolTemperatures": [
       { "headings": { "Multibassäng": "Multibassäng" } },
@@ -13097,6 +13114,12 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^Kiosk & Café$" }
     },
+    "amenitiesPages": [{
+      "url": "https://www.simkraften.se/behandling",
+      "selector": "main:has(h1:contains('Spa & behandlingar på Bälingebadet')) h2:contains('bad, bastu & behandling')",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "bad, bastu & behandling - allt på ett ställe$" }
+    }],
     "contactUrl": "https://www.simkraften.se/",
     "contactSelector": ".contact-wrapper:has(a:contains('Bälingebadet'))",
     "name": "Bälingebadet",
@@ -13121,9 +13144,10 @@
     ],
     "closedPattern": "Badet är stängt för säsongen|Badsäsongen 20\\d{2} är avslutad",
     "visit": {
-      "notes": ["Kiosken på badområdet är öppen under badsäsongen."],
+      "notes": ["Kiosken på badområdet är öppen under badsäsongen.", "Bastu ingår när du bokar en behandling på badets sommarspa."],
       "links": [
-        { "title": "Caféets utbud", "url": "https://www.simkraften.se/kiosk" }
+        { "title": "Caféets utbud", "url": "https://www.simkraften.se/kiosk" },
+        { "title": "Spa och behandlingar", "url": "https://www.simkraften.se/behandling" }
       ]
     },
     "photoSources": [
@@ -15199,8 +15223,12 @@
     "id": "skultunabadet",
     "amenitiesPages": [{
       "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
-      "keys": ["cafe", "classes"],
-      "evidence": { "cafe": "Caféet drivs av daglig verksamhet", "classes": "Vi erbjuder också pass med vattengymnastik och yoga som drop-in" }
+      "keys": ["cafe", "classes", "divingTower"],
+      "evidence": {
+        "cafe": "Caféet drivs av daglig verksamhet",
+        "classes": "Vi erbjuder också pass med vattengymnastik och yoga som drop-in",
+        "divingTower": "^En rund hoppbassäng med en svikt på 1 meter och ett hopptorn på 3 meter med svikt\\."
+      }
     }],
     "name": "Skultunabadet",
     "municipalityCode": "1980",
@@ -16098,6 +16126,14 @@
       "url": "https://kokpunkten.se/infor-besoket/mat-dryck/",
       "keys": ["cafe"],
       "evidence": { "cafe": "håller vi fiket öppet ytterligare en halvtimme med dryck och sötsaker" }
+    }, {
+      "url": "https://kokpunkten.se/voltagelounge/",
+      "keys": ["relaxArea", "sauna", "gym"],
+      "evidence": {
+        "relaxArea": "^Vill du besöka vår gamla relax\\? Vi är numera en Pool Club tillsammans med Steam Hotel\\.",
+        "sauna": "^Värm både kropp och själ i någon av de (?<count>två) torrbastur\\.$",
+        "gym": "^Inkluderat i priset:\\s*• Entré till vår pool club och gym\\s*•"
+      }
     }],
     "contactUrl": "https://kokpunkten.se/kontakta-oss/",
     "contactSelector": ".fusion-title:has(h2:contains(\"Reception\")) + .fusion-text",
@@ -16116,7 +16152,11 @@
       { "name": "Barnlandet", "kind": "leisure" }
     ],
     "visit": {
-      "notes": ["Förköp rekommenderas. Drop-in i mån av plats."]
+      "notes": [
+        "Förköp rekommenderas. Drop-in i mån av plats.",
+        "Relax, bastu och gym finns i Voltage Lounge Pool Club. Boka Pool Club separat eller välj en kombibiljett med actionbadet."
+      ],
+      "links": [{ "title": "Voltage Lounge Pool Club", "url": "https://kokpunkten.se/voltagelounge/" }]
     },
     "photoSources": [{
       "url": "https://kokpunkten.se/",
@@ -16642,6 +16682,14 @@
   },
   {
     "id": "tillbergabadet",
+    "amenitiesPage": {
+      "url": "https://tillberga.se/verksamhet/tillbergabadet/",
+      "keys": ["sauna", "classes"],
+      "evidence": {
+        "sauna": "^Välkommen till Tillbergabadet och vår 16-metersbassäng med simning och bastubad under våra öppettider\\.",
+        "classes": "^Vi erbjuder flera olika vattenträningspass tillsammans med våra inspirerande och kunniga ledare"
+      }
+    },
     "name": "Tillbergabadet",
     "municipalityCode": "1980",
     "operator": "Tillberga Grannskap",

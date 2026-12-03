@@ -913,6 +913,12 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
       !facilityLines.some(line => temporarilyUnavailable.exec(line)?.[1]?.toLowerCase() === "relaxavdelningen")) {
       section.amenities.relaxArea = { available: true, source: section.sources.facts };
     }
+    if (venue.id === "logarangsbadet" && factsPage("link[rel=canonical]").attr("href") === poolFactsUrl(venue)
+      && facilityPageText(factsPage, "Varmpool").some(line => /^Njut av värme och jetstrålarna i vår varmpool\.$/iu.test(line))) {
+      const temporarilyClosed = facilityLines.some(line =>
+        /^(?:varmpoolen|bubbelpoolen) (?:är )?(?:tillfälligt stängd|stängd tills vidare|ur funktion)\b/iu.test(line));
+      section.amenities.hotTub = temporarilyClosed ? { available: null } : { available: true, source: section.sources.facts };
+    }
     if (venue.id === "jarfallabadet" && factsPage("link[rel=canonical]").attr("href") === poolFactsUrl(venue)
       && !facilityLines.some(line => temporarilyUnavailable.exec(line)?.[1]?.toLowerCase() === "relaxavdelningen")) {
       const url = venue.url + "relax/boka-aufguss/";
