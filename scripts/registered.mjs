@@ -16,6 +16,7 @@ import { botkyrkaPoolDetails, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoo
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
+import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
@@ -14323,6 +14324,7 @@ function parseMarieviksbadet($, _venue, source, _today, facility) {
 }
 
 const parsers = {
+  datedHjortvikenPass: parseHjortvikenPass,
   datedMarieviksbadet: parseMarieviksbadet,
   vallentunaSwim: parseVallentunaSwim,
   boxholmSwim: parseBoxholmSwim,
@@ -14752,7 +14754,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = timetable;
   const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "ratansSeason"].includes(venue.format);
-  const scheduleMayBeUnpublished = ["datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer"].includes(venue.format);
+  const scheduleMayBeUnpublished = ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
@@ -14968,6 +14970,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const limepark = venue.format === "datedLimeparkCalendar";
         const opening = venue.referenceHours ? Promise.resolve(undefined)
           : venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
+          : venue.format === "datedHjortvikenPass" ? fetchHjortvikenPass(hours, today, fetchOfficial)
           : serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
           : venue.format === "datedFalkenbergCalendar" ? fetchFalkenbergCalendar(venue.calendarUrl, today, fetchOfficial)
