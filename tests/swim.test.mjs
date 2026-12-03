@@ -1640,6 +1640,24 @@ test("city classes during maintenance retain only same-day checks and never foll
   }
 });
 
+test("the city's group-training location confirms the indoor offer without remaining sessions", async () => {
+  const date = "2026-12-03";
+  const checkedAt = "2026-12-03T18:08:00Z";
+  const venue = (id, name, environment = "indoor") => ({ id, name, operator: "Stockholms stad",
+    sections: [{ environment, booking: [], amenities: { classes: { available: null } } }] });
+  const facilities = [venue("beckomberga-simhall", "Beckomberga simhall"),
+    venue("vallingby-simhall", "Vällingby simhall"), venue("nalstabadet", "Nälstabadet", "outdoor")];
+  const timetables = await importCityClasses(async url => url.endsWith("/base/filters")
+    ? { activeFilters: [{ filterId: 0, filters: [{ text: "Beckomberga simhall" }, { text: "Nälstabadet" }] }] }
+    : { Count: 0, DayActivities: [] }, facilities, date, checkedAt);
+  applyClassTimetables(facilities, [], date, timetables, new Map());
+  assert.deepEqual(facilities[0].classes.sessions, []);
+  assert.deepEqual(facilities.map(facility => facility.sections[0].amenities.classes), [
+    { available: true, source: { url: "https://etjanster.stockholm.se/Aktivitetsbokningen/exercise", checkedAt } },
+    { available: null }, { available: null },
+  ]);
+});
+
 test("Medley classes use Stockholm time across the clock change and reject wrong facility data", () => {
   const date = "2026-03-29";
   const available = { name: "Vattengympa", businessUnit: { id: 1 }, cancelled: false,

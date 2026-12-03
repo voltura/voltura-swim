@@ -155,5 +155,11 @@ export function applyClassTimetables(facilities, previousFacilities, today, city
     const classes = failed ? previousClasses.get(facility.id) : provider.get(facility.id);
     if (classes) facility.classes = classes;
     else delete facility.classes;
+    // The city's group-training location list confirms the offer even after today's last pass.
+    if (facility.operator !== "Stockholms stad" || classes?.source.url !== cityClassesPage) continue;
+    const indoor = facility.sections.find(section => section.environment === "indoor");
+    if (indoor && indoor.amenities.classes?.available == null) {
+      indoor.amenities.classes = { available: true, source: classes.source };
+    }
   }
 }
