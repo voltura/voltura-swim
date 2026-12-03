@@ -16311,14 +16311,18 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
   for (const { url, title, rules, selector, requiredText } of pages) {
     const confirmed = await trySource(url, async () => {
       const page = load(await fetchOfficial(url));
-      const content = selector ? page(selector).clone() : undefined;
-      content?.find("script, style, template, noscript").remove();
-      content?.find("br").replaceWith("\n");
-      const visible = content ? content.toArray().flatMap(node => page(node).text().split("\n").map(normal)) : visitorInfoLines(page);
+      const selectedLines = selection => {
+        const content = page(selection).clone();
+        content.find("script, style, template, noscript").remove();
+        content.find("br").replaceWith("\n");
+        return content.toArray().flatMap(node => page(node).text().split("\n").map(normal));
+      };
+      const visible = selector ? selectedLines(selector) : visitorInfoLines(page);
       if (requiredText && !visible.some(line => new RegExp(requiredText, "iu").test(line))) return [];
-      return rules.filter(({ pattern, heading }) => {
+      return rules.filter(({ pattern, heading, selector: ruleSelector }) => {
         const match = new RegExp(pattern, "iu");
-        return (heading ? facilityPageText(page, heading) : visible).some(line => match.test(line));
+        const lines = ruleSelector ? selectedLines(ruleSelector) : heading ? facilityPageText(page, heading) : visible;
+        return lines.some(line => match.test(line));
       }).map(rule => rule.text);
     });
     const previousNotes = prior?.visit?.links.some(link => link.url === url) ? prior.visit.notes : [];

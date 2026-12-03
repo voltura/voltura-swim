@@ -293,17 +293,19 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
 }
 
 function refreshPoolReadings(section, prior, config, html, source, field, read, sourceField = field + "Source") {
-  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector, splitLineBreaks, splitSentences, splitOn } = config;
+  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector, selectors = {}, splitLineBreaks, splitSentences, splitOn } = config;
   const $ = html === undefined ? undefined : load(html);
-  const selected = $ && selector ? $(selector).toArray().flatMap(node => {
+  const selectedLines = selection => $(selection).toArray().flatMap(node => {
     if (!splitLineBreaks) return [normal($(node).text())];
     const copy = $(node).clone();
     copy.find("br").replaceWith("\n");
     return copy.text().split("\n").map(normal);
-  }) : undefined;
+  });
+  const selected = $ && selector ? selectedLines(selector) : undefined;
   const lines = selected ?? ($ ? (heading ? facilityPageText($, heading) : visitorInfoLines($)) : []);
   section.pools = section.pools.map(pool => {
     const poolHeading = headings[pool.name];
+    const poolSelector = selectors[pool.name];
     const prefix = (prefixes[pool.name] ?? allPoolsPrefix)?.toLocaleLowerCase("sv");
     if (!prefix && !poolHeading) return pool;
     if (!$) {
@@ -311,7 +313,7 @@ function refreshPoolReadings(section, prior, config, html, source, field, read, 
         && item[sourceField]?.url === source.url);
       return last?.[field] ? { ...pool, [field]: last[field], [sourceField]: last[sourceField] } : pool;
     }
-    const scopedLines = poolHeading ? facilityPageText($, poolHeading) : lines;
+    const scopedLines = poolSelector ? selectedLines(poolSelector) : poolHeading ? facilityPageText($, poolHeading) : lines;
     const groups = splitOn ? scopedLines.flatMap(line => line.split(splitOn)) : scopedLines;
     const poolLines = splitSentences ? groups.flatMap(line => line.split(/(?<=[.!?])\s+/u)) : groups;
     const readings = poolLines.filter(line => !prefix || line.toLocaleLowerCase("sv").startsWith(prefix))

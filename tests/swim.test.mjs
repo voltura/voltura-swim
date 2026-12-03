@@ -3463,21 +3463,24 @@ test("Actic and partner pool temperatures follow their named basin and published
   const cases = [
     ["actic-vaxjo-simhall", "<main><p>På simskolan i Växjö simhall simmar vi i multibassängen där vattnet är cirka 29 grader.</p>"
       + "<p>På Solvändan är vattnet cirka 33 grader.</p></main>", { Multibassäng: { temperatureApproximate: 29 } }],
+    ["actic-vaxjo-simhall", "<div class='sa-paragraph__body'><div>I multibassängen är temperaturen ca 30 grader. "
+      + "I 25-metersbassängen är det ca 27,5 grader.</div></div>", { Motionsbassäng: { temperatureApproximate: 27.5 } }, 1],
     ["maserhallen", "<main><p>Multibassängen är 25 x 8 meter och har en vattentemperatur på 32–34 grader.</p>"
       + "<p>Luften håller 28 grader.</p></main>", { Multibassängen: { temperature: [32, 34] } }],
     ["farila-sim-och-sporthall", "<div class='pagecontent'><p>Simbassängen i Färila simhall är 8 x 16 meter med en vattentemperatur på cirka 28°. "
       + "Undervisningsbassängen är 5 x 8 meter och håller cirka 33°.</p></div>",
     { "Stora bassängen": { temperatureApproximate: 28 }, Undervisningsbassängen: { temperatureApproximate: 33 } }],
   ];
-  for (const [id, html, expected] of cases) {
+  for (const [id, html, expected, configIndex = 0] of cases) {
     const venue = registry.find(entry => entry.id === id);
-    const source = { url: venue.poolTemperatures.url ?? venue.url, checkedAt };
+    const config = [venue.poolTemperatures].flat()[configIndex];
+    const source = { url: config.url ?? venue.url, checkedAt };
     const section = { pools: venue.pools };
-    refreshNamedPoolTemperatures(section, undefined, venue.poolTemperatures, html, source);
+    refreshNamedPoolTemperatures(section, undefined, config, html, source);
     assert.deepEqual(section.pools, venue.pools.map(pool => expected[pool.name]
       ? { ...pool, ...expected[pool.name], temperatureSource: source } : pool));
     const retry = { pools: venue.pools };
-    refreshNamedPoolTemperatures(retry, section, venue.poolTemperatures, undefined, { ...source, checkedAt: "2026-12-04T08:30:00Z" });
+    refreshNamedPoolTemperatures(retry, section, config, undefined, { ...source, checkedAt: "2026-12-04T08:30:00Z" });
     assert.deepEqual(retry.pools, section.pools);
   }
 });

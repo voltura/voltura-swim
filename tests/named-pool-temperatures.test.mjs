@@ -94,6 +94,59 @@ test("Himlabadets utebad scopes three depths and the named outdoor temperature",
     "Mellanbassängen är 60–90 centimeter djup.", "Plaskbassängen är 0–30 centimeter djup."]);
 });
 
+test("Vattnets Hus Kalmar keeps teaching, rehabilitation and water-park readings with their pool cards", async () => {
+  const date = "2026-12-04", checkedAt = "2026-12-04T08:30:00Z";
+  const hall = venues.find(item => item.id === "vattnets-hus-kalmar");
+  const park = venues.find(item => item.id === "vattnets-hus-kalmar-vattenlandet");
+  const card = (name, ...lines) => `<div class="styles_contentContainer__example"><p>${name}</p>${lines.map(line => `<p>${line}</p>`).join("")}</div>`;
+  const facts = "<main>" +
+    card("Babypool", "Djup: 0,3 meter", "Temperatur: 33 grader") +
+    card("Barnpool", "Djup: 0,0-0,6 meter", "Temperatur: 33 grader") +
+    card("Bubbelpool", "Djup: 0,9 meter", "Temperatur: 33 grader") +
+    card("Aktivitetspool", "Djup: 0,5-1,20 djup", "Temperatur: 30 grader") +
+    card("Rehab-bassäng", "Höj-och sänkbar botten: 0-2 meter", "Temperatur: 33 grader.", "Leta efter Multibassäng 3 Regionen.") +
+    card("Träningbassäng", "Djup: 1,20 m -3,80 m", "Temperatur: 28 grader") +
+    card("Undervisningsbassänger", "Höj-och sänkbar botten: 0-2 meter", "Temperatur: 33 grader.") +
+    card("Spa", "Djup: 0,5 meter", "Temperatur: 40 grader") + "</main>";
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const schedule = days.map(day => `<p>${day}</p><p>10.00–18.00</p>`).join("");
+  const hours = `<main><div><h2>Motionssim</h2>${schedule}</div><div><h2>Vattenlandet</h2>${schedule}</div>
+    <p>Receptionen stänger 30 minuter före bassängerna.</p><div id="Avvikande"></div></main>`;
+  const sources = new Map([[hall.url, facts], [hall.hoursUrl, hours]]);
+  const imported = await importRegistered(async url => sources.get(url),
+    (label, read) => [hall.name, park.name].includes(label) || sources.has(label) ? read() : undefined, undefined, checkedAt, date);
+  const facility = imported.find(item => item.id === hall.id);
+  const [training, leisure] = [hall, park].map(venue => facility.sections.find(section => section.id === venue.id));
+  assert.deepEqual(training.pools.map(pool => pool.temperature), [[28, 28], [33, 33], [33, 33]]);
+  assert.deepEqual(leisure.pools.map(pool => pool.temperature), [[30, 30], [33, 33], [33, 33], [33, 33]]);
+  assert.ok([...training.pools, ...leisure.pools].every(pool => pool.temperatureSource?.url === hall.url));
+  assert.equal(training.pools.find(pool => pool.name === "Rehabbassäng").restricted, true);
+  assert.ok(training.visit.notes.includes("Motionsbassängen är 1,20–3,80 meter djup."));
+  assert.ok(training.visit.notes.includes("Rehabbassängen har ställbart djup på 0–2 meter. Se Multibassäng 3 Regionen i bassängschemat."));
+  assert.deepEqual(leisure.visit.notes.filter(note => note.endsWith("meter djup.")), [
+    "Aktivitetspoolen är 0,5–1,20 meter djup.", "Barnpoolen är 0–0,6 meter djup.",
+    "Babypoolen är 0,3 meter djup.", "Bubbelpoolen är 0,9 meter djup.",
+  ]);
+});
+
+test("Halmstad Arena reads water temperatures without taking the air readings", () => {
+  const venue = venues.find(item => item.id === "halmstad-arena-bad");
+  const section = { pools: venue.pools };
+  const source = { url: venue.factsUrl, checkedAt: "2026-12-04T08:30:00Z" };
+  const card = (name, description) => `<div class="lp-faq-q">${name}</div><div class="lp-faq-a">${description}</div>`;
+  const html = "<main>" +
+    card("Motionsbassäng", "Bassängen är 25 meter lång. Vattentemperaturen håller 28 grader och lufttemperaturen ligger runt 29 grader.") +
+    card("Äventyrsbassäng", "Äventyrsbassängen innehåller en bassäng med en vattentemperatur på 30 grader. Även lufttemperaturen håller 31 grader.") +
+    card("Hoppbassäng", "Vattnet i den något ovala bassängen håller 30 grader och djupet är 3,80 meter.") +
+    card("Undervisningsbassäng", "Vattentemperaturen är 32 grader och lufttemperaturen är 30 grader.") +
+    card("Bubbelpool", "I äventyrsbaddelen finns bubbelpoolen vars 37-gradiga vatten ger skön avkoppling.") +
+    card("Bastu", "Vattentemperaturen är 40 grader.") + "</main>";
+  refreshNamedPoolTemperatures(section, undefined, venue.poolTemperatures, html, source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[28, 28], [30, 30], [30, 30], [32, 32], [37, 37]]);
+  assert.ok(section.pools.every(pool => pool.temperatureSource === source));
+  assert.equal(section.pools.find(pool => pool.name === "Undervisningsbassäng").restricted, true);
+});
+
 test("Halmstad scopes the named outdoor depths and the published basin heating targets", async () => {
   const date = "2026-12-03", checkedAt = date + "T21:40:00Z";
   const cases = [

@@ -2312,6 +2312,24 @@
   },
   {
     "id": "halmstad-arena-bad",
+    "poolTemperatures": {
+      "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+      "splitSentences": true,
+      "selectors": {
+        "Motionsbassäng": ".lp-faq-q:contains('Motionsbassäng') + .lp-faq-a",
+        "Äventyrsbassäng": ".lp-faq-q:contains('Äventyrsbassäng') + .lp-faq-a",
+        "Hoppbassäng": ".lp-faq-q:contains('Hoppbassäng') + .lp-faq-a",
+        "Undervisningsbassäng": ".lp-faq-q:contains('Undervisningsbassäng') + .lp-faq-a",
+        "Bubbelpool": ".lp-faq-q:contains('Bubbelpool') + .lp-faq-a"
+      },
+      "prefixes": {
+        "Motionsbassäng": "Vattentemperaturen håller ",
+        "Äventyrsbassäng": "Äventyrsbassängen innehåller ",
+        "Hoppbassäng": "Vattnet i den något ovala bassängen ",
+        "Undervisningsbassäng": "Vattentemperaturen är ",
+        "Bubbelpool": "I äventyrsbaddelen finns bubbelpoolen vars "
+      }
+    },
     "visitPages": [{
       "url": "https://www.halmstadarena.se/bad/oppettider.html",
       "title": "Öppettider för snabbana",
@@ -2320,6 +2338,18 @@
       "rules": [{
         "pattern": "^Snabbana$",
         "text": "Snabbanan i motionsbassängen har egna ordinarie öppettider."
+      }]
+    }, {
+      "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "selector": ".lp-faq-q:contains('Äventyrsbassäng') + .lp-faq-a",
+        "pattern": "Djupet varierar från 0 till 1,40 meter\\.",
+        "text": "Äventyrsbassängen är 0–1,40 meter djup."
+      }, {
+        "selector": ".lp-faq-q:contains('Undervisningsbassäng') + .lp-faq-a",
+        "pattern": "djupet kan varieras från 0 till 165 centimeter\\.\\s*Bassängen är 12,5 meter lång och 8 meter bred\\.",
+        "text": "Undervisningsbassängen är 12,5 × 8 meter och har ställbart djup på 0–165 centimeter."
       }]
     }],
     "amenitiesPages": [{
@@ -2371,7 +2401,9 @@
     "pools": [
       { "name": "Motionsbassäng", "length": 25, "lanes": 8, "kind": "lap", "temperature": [28, 28] },
       { "name": "Äventyrsbassäng", "kind": "leisure", "temperature": [30, 30] },
-      { "name": "Hoppbassäng", "kind": "diving", "temperature": [30, 30] }
+      { "name": "Hoppbassäng", "kind": "diving", "temperature": [30, 30] },
+      { "name": "Undervisningsbassäng", "kind": "teaching", "length": 12.5, "restricted": true },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "visit": {
@@ -22884,12 +22916,19 @@
         "text": "Actic håller sitt babysim på Solvändan."
       }]
     }],
-    "poolTemperatures": {
+    "poolTemperatures": [{
       "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/simskola/",
       "selector": "main p",
       "prefixes": { "Multibassäng": "På simskolan i Växjö simhall simmar vi i multibassängen där vattnet är " },
       "approximate": true
-    },
+    }, {
+      "url": "https://vaxjoss.web.sportadmin.se/sida/?ID=228559",
+      "selector": ".sa-paragraph__body > div:contains('I 25-metersbassängen är det ca')",
+      "splitSentences": true,
+      "valueOnly": true,
+      "approximate": true,
+      "prefixes": { "Motionsbassäng": "I 25-metersbassängen är det " }
+    }],
     "acticLaneCalendar": {
       "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/bad/",
       "center": 9262,
@@ -23040,6 +23079,15 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://www.upplev.vaxjo.se/se--gora/inspiration-och-guider-/bad/poolbad",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Lammhultsbadet",
+        "pattern": "två 25-metersbassänger\\s*[-–]\\s*varav en som är grundare för barn\\.",
+        "text": "En av de två 25-metersbassängerna är grundare för barn."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html",
       "keys": ["divingTower", "cafe"],
@@ -27420,6 +27468,44 @@
         }
       }
     },
+    "poolTemperatures": {
+      "url": "https://vattnetshuskalmar.se/simhall/",
+      "selectors": {
+        "Motionsbassäng (justerbar till 23, 25 eller 50 meter)": "div[class*='contentContainer']:has(> p:contains('Träningbassäng')) > p",
+        "Undervisningsbassänger": "div[class*='contentContainer']:has(> p:contains('Undervisningsbassänger')) > p",
+        "Rehabbassäng": "div[class*='contentContainer']:has(> p:contains('Rehab-bassäng')) > p"
+      },
+      "allPoolsPrefix": "Temperatur: ",
+      "valueOnly": true
+    },
+    "visitPages": [{
+      "url": "https://vattnetshuskalmar.se/simhall/",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "selector": "div[class*='contentContainer']:has(> p:contains('Träningbassäng')) > p",
+        "pattern": "^Djup: 1,20 m\\s*[-–]\\s*3,80 m$",
+        "text": "Motionsbassängen är 1,20–3,80 meter djup."
+      }, {
+        "selector": "div[class*='contentContainer']:has(> p:contains('Undervisningsbassänger')) > p",
+        "pattern": "^Höj\\s*-\\s*och sänkbar botten: 0\\s*[-–]\\s*2 meter$",
+        "text": "Undervisningsbassängerna har ställbart djup på 0–2 meter."
+      }, {
+        "selector": "div[class*='contentContainer']:has(> p:contains('Rehab-bassäng')):has(> p:contains('Multibassäng 3 Regionen')) > p",
+        "pattern": "^Höj\\s*-\\s*och sänkbar botten: 0\\s*[-–]\\s*2 meter$",
+        "text": "Rehabbassängen har ställbart djup på 0–2 meter. Se Multibassäng 3 Regionen i bassängschemat."
+      }]
+    }, {
+      "url": "https://www.vattnetshuskalmar.se/spa/",
+      "title": "Vattnets Hus Spa",
+      "requiredText": "^Spa entré$",
+      "rules": [{
+        "pattern": "^Ni tar er till spaavdelningen via utomhusingången\\.",
+        "text": "Spat har egen entré utifrån."
+      }, {
+        "pattern": "^Åldersgräns 16 år$",
+        "text": "Åldersgränsen för spat är 16 år."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://vattnetshuskalmar.se/simhall/",
       "keys": ["divingTower"],
@@ -27431,18 +27517,6 @@
         "relaxArea": "^Välkommen till vårt spa – en plats där kropp och sinne får vila\\.",
         "hotTub": "^Här kan du njuta av jacuzzi, Infinitypool, torrbastu, ångbastu och Hamamrum\\."
       }
-    }],
-    "visitPages": [{
-      "url": "https://www.vattnetshuskalmar.se/spa/",
-      "title": "Vattnets Hus Spa",
-      "requiredText": "^Spa entré$",
-      "rules": [{
-        "pattern": "^Ni tar er till spaavdelningen via utomhusingången\\.",
-        "text": "Spat har egen entré utifrån."
-      }, {
-        "pattern": "^Åldersgräns 16 år$",
-        "text": "Åldersgränsen för spat är 16 år."
-      }]
     }],
     "contactUrl": "https://vattnetshuskalmar.se/simhall/",
     "contactSelector": "div[class*='contentContainer']:has(> p:contains('Mejl:')):has(> p:contains('Telefon:'))",
@@ -27482,6 +27556,11 @@
           33
         ],
         "kind": "teaching"
+      },
+      {
+        "name": "Rehabbassäng",
+        "kind": "teaching",
+        "restricted": true
       }
     ],
     "amenities": [
@@ -27519,6 +27598,38 @@
   },
   {
     "id": "vattnets-hus-kalmar-vattenlandet",
+    "poolTemperatures": {
+      "url": "https://vattnetshuskalmar.se/simhall/",
+      "selectors": {
+        "Aktivitetspool": "div[class*='contentContainer']:has(> p:contains('Aktivitetspool')) > p",
+        "Barnpool": "div[class*='contentContainer']:has(> p:contains('Barnpool')) > p",
+        "Babypool": "div[class*='contentContainer']:has(> p:contains('Babypool')) > p",
+        "Bubbelpool": "div[class*='contentContainer']:has(> p:contains('Bubbelpool')) > p"
+      },
+      "allPoolsPrefix": "Temperatur: ",
+      "valueOnly": true
+    },
+    "visitPages": [{
+      "url": "https://vattnetshuskalmar.se/simhall/",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "selector": "div[class*='contentContainer']:has(> p:contains('Aktivitetspool')) > p",
+        "pattern": "^Djup: 0,5\\s*[-–]\\s*1,20 (?:djup|meter)$",
+        "text": "Aktivitetspoolen är 0,5–1,20 meter djup."
+      }, {
+        "selector": "div[class*='contentContainer']:has(> p:contains('Barnpool')) > p",
+        "pattern": "^Djup: 0,0\\s*[-–]\\s*0,6 meter$",
+        "text": "Barnpoolen är 0–0,6 meter djup."
+      }, {
+        "selector": "div[class*='contentContainer']:has(> p:contains('Babypool')) > p",
+        "pattern": "^Djup: 0,3 meter$",
+        "text": "Babypoolen är 0,3 meter djup."
+      }, {
+        "selector": "div[class*='contentContainer']:has(> p:contains('Bubbelpool')) > p",
+        "pattern": "^Djup: 0,9 meter$",
+        "text": "Bubbelpoolen är 0,9 meter djup."
+      }]
+    }],
     "contactUrl": "https://vattnetshuskalmar.se/simhall/",
     "contactSelector": "div[class*='contentContainer']:has(> p:contains('Mejl:')):has(> p:contains('Telefon:'))",
     "facilityId": "vattnets-hus-kalmar",
