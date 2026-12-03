@@ -79,8 +79,14 @@ function heading($, pattern) {
   return scope.find("h1,h2,h3,h4").filter((_, node) => match.test(normal($(node).text()))).first();
 }
 
-function makeGroup({ label, kind, poolKind, poolLength }, week, source) {
-  return { label, kind, ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength } : {}), week, source, notes: [] };
+function makeGroup({ label, kind, poolKind, poolLength, poolName }, week, source) {
+  return { label, kind, ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength } : {}),
+    ...(poolName ? { poolName } : {}), week, source, notes: [] };
+}
+
+function capPoolHours(windows, end) {
+  return windows?.filter(window => window.start < end)
+    .map(window => ({ ...window, end: Math.min(window.end, end) })) ?? null;
 }
 
 function parseErsbodabadet($, _venue, source, today) {
@@ -3225,6 +3231,25 @@ function parseHeadedWeek($, venue, source, today) {
     const date = dateOf(row, today);
     for (const group of hours.filter(group => group.kind === "swim" || group.kind === "entry")) {
       addOverride(exceptions, group, date, clockRanges(row.replace(/^\d{1,2}\/\d{1,2}\s*[-–]\s*/u, "")));
+    }
+  }
+  if (venue.id === "ekero-badhus") {
+    const regular = heading($, "^Våra ordinarie öppettider").nextUntil("h2,h3,h4", "p");
+    const close = lines($, regular).map(row =>
+      row.match(/\bbarnland\b.*\bstänger (\d{1,2})[.:](\d{2}) på vardagar/iu)).find(Boolean);
+    if (close) {
+      const end = minutes(close[1], close[2]);
+      const hall = hours[0];
+      const pool = makeGroup({ label: "Barnbassängen", kind: "swim", poolName: "Barnbassängen" },
+        hall.week.map((day, index) => index < 5 ? capPoolHours(day, end) : day), source);
+      pool.notes.push("Barnlandet har en egen stängningstid på vardagar.");
+      hours.push(pool);
+      // Special hours apply to admission to the whole hall. Keep the weekday pool cutoff.
+      for (const override of exceptions.filter(item => item.label === hall.label)) {
+        const day = new Date(override.from).getUTCDay();
+        addOverride(exceptions, pool, override.from, day > 0 && day < 6
+          ? capPoolHours(override.intervals, end) : override.intervals);
+      }
     }
   }
   return { hours, exceptions };
@@ -7315,6 +7340,27 @@ function parseWeeklyTables($, venue, source, today) {
         else addOverride(exceptions, group, date, clockRanges(cells[index] ?? ""));
       }
     }
+    const rows = lines($, $("main li"));
+    const thursday = rows.map(row => row.match(
+      /Torsdag: Sista insläppet för barn under (\d+) år är klockan (\d{1,2})[.:](\d{2})\. Efter (\d{1,2})[.:](\d{2}) får inga barn vistas i simhallen/iu,
+    )).find(Boolean);
+    const cleaning = rows.some(row => /Djungellandet har samma öppettider som simhallen med undantag torsdagar jämna veckor/iu.test(row));
+    if (thursday && cleaning) {
+      const hall = hours.find(group => group.label === "Simhall");
+      const end = minutes(thursday[4], thursday[5]);
+      const pool = makeGroup({ label: "Djungellandet", kind: "swim", poolName: "Djungellandet" },
+        hall.week.map((day, index) => index === 3 ? capPoolHours(day, end) : day), source);
+      pool.closedOnEvenWeekday = 3;
+      const [, age, entryHour, entryMinute, endHour, endMinute] = thursday;
+      pool.notes.push("Stängt på torsdagar under jämna veckor.",
+        `Torsdagar: sista insläpp för barn under ${age} år kl. ${entryHour}.${entryMinute}, bad till kl. ${endHour}.${endMinute}.`);
+      hours.push(pool);
+      for (const override of exceptions.filter(item => item.label === hall.label)) {
+        const isThursday = new Date(override.from).getUTCDay() === 4;
+        exceptions.push({ ...override, label: pool.label,
+          ...(isThursday && { cap: Math.min(override.cap ?? 1440, end) }) });
+      }
+    }
   }
   return { hours, exceptions, admissionLead };
 }
@@ -8023,6 +8069,21 @@ function parseWeekSpans($, venue, source, today) {
       addOverride(exceptions, hours[0], dateOf(row.at(-2) ?? "", today), clockRanges(row.at(-1) ?? ""));
     }
   }
+  if (venue.id === "sigtuna-fritidscenter") {
+    const adult = lines($, $("main p, main li")).map(row =>
+      row.match(/Endast för vuxna över (\d+) år på tisdagar och torsdagar från klockan (\d{1,2})[.:](\d{2})/iu)).find(Boolean);
+    if (adult) {
+      const end = minutes(adult[2], adult[3]);
+      const hall = hours[0];
+      const cap = (day, index) => index === 1 || index === 3 ? capPoolHours(day, end) : day;
+      const pool = makeGroup({ label: "Barnbassäng", kind: "swim", poolName: "Barnbassäng" }, hall.week.map(cap), source);
+      pool.notes.push(`Barnbassängen stänger när vuxensimmet för besökare över ${adult[1]} år börjar på tisdagar och torsdagar.`);
+      hours.push(pool);
+      for (const override of exceptions.filter(item => item.label === hall.label)) {
+        addOverride(exceptions, pool, override.from, cap(override.intervals, (new Date(override.from).getUTCDay() + 6) % 7));
+      }
+    }
+  }
   return { hours, exceptions };
 }
 
@@ -8347,6 +8408,13 @@ function sundbybergPoolDetails($, source, today, checkedAt) {
     pools.push({ name: title, kind, ...(length && { length: Number(length[1]) }),
       ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) });
     if (seasonal) notes.push(title + " – " + seasonal);
+    if (title === "Barnbassäng (regnbågsbassängen)" && rows.some(row => /under våra ordinarie öppettider/iu.test(row))
+      && rows.some(row => /med medföljande vuxen/iu.test(row))) {
+      notes.push("Regnbågsbassängen följer simhallens ordinarie öppettider. Små barn badar med en vuxen.");
+    }
+    if (title === "Plaskbassängen" && rows.some(row => /under våra ordinarie öppettider/iu.test(row))) {
+      notes.push("Plaskbassängen följer simhallens ordinarie öppettider.");
+    }
   }
   for (const widget of $("main .sv-se-soleil-openingHours-week")) {
     const title = normal($(widget).find("h2").first().text());

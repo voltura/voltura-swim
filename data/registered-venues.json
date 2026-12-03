@@ -2319,6 +2319,17 @@
     "operator": "Nynäshamns kommun",
     "format": "osmo",
     "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+    "visit": {
+      "notes": [
+        "Mellanbassängen och småbarnsbassängen är öppna även under motionssimmet."
+      ],
+      "links": [
+        {
+          "title": "Öppettider för stora och små bassänger",
+          "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall#h-OppettiderOsmosimhall"
+        }
+      ]
+    },
     "address": "Ösmo centrum 2",
     "location": [
       58.98303,
@@ -2651,8 +2662,13 @@
       }
     },
     "visit": {
-      "notes": [],
-      "links": [{ "title": "Gruppträning och vattenfys", "url": "https://www.ekero.se/uppleva-gora/badhuset/grupptraning-och-vattenfys" }]
+      "notes": [
+        "Barn under 12 år och personer som inte kan simma behöver ha en simkunnig vuxen med sig under hela besöket."
+      ],
+      "links": [
+        { "title": "Badregler för barn", "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus#h-Reglerforallassakerhetochtrivsel" },
+        { "title": "Gruppträning och vattenfys", "url": "https://www.ekero.se/uppleva-gora/badhuset/grupptraning-och-vattenfys" }
+      ]
     },
     "amenitiesPages": [
       {
@@ -2726,6 +2742,17 @@
     "format": "botkyrkaTable",
     "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/fittjabadet",
     "hoursUrl": "fittjabadet/oppettider-fb",
+    "visit": {
+      "notes": [
+        "För bad och lek i lilla bassängen, se tiderna för Bad och lek. Barn under 12 år och personer som inte kan simma behöver ha en vuxen över 18 år med sig. Högst tre barn per vuxen."
+      ],
+      "links": [
+        {
+          "title": "Badregler för barn",
+          "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/sakerhet-och-trivsel"
+        }
+      ]
+    },
     "district": "Fittja",
     "amenities": [
       "gym",
@@ -2771,6 +2798,17 @@
     "format": "botkyrkaTable",
     "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet",
     "hoursUrl": "storvretsbadet/oppettider-storvretsbadet",
+    "visit": {
+      "notes": [
+        "För bad och lek i lilla bassängen, se tiderna för Bad och lek. Barn under 12 år och personer som inte kan simma behöver ha en vuxen över 18 år med sig. Högst tre barn per vuxen."
+      ],
+      "links": [
+        {
+          "title": "Badregler för barn",
+          "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/sakerhet-och-trivsel"
+        }
+      ]
+    },
     "contactUrl": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet#h-Kontakt",
     "contactSelector": ".bot-main__phone-icon, .bot-main__email-icon",
     "contactSourceOnly": true,
@@ -2880,13 +2918,18 @@
     "visit": {
       "notes": [
         "Undervisningsbassängen är ofta reserverad för simskola, men kan användas av badgäster när den är ledig.",
-        "Relaxens bastur kräver relaxentré och har 18-årsgräns. Förboka för garanterad plats på helgen."
+        "Relaxens bastur kräver relaxentré och har 18-årsgräns. Förboka för garanterad plats på helgen.",
+        "Babyplask ingår i äventyrsbadet. Barn under tre år behöver tätslutande babybadbyxor. För att bada själv behöver barnet ha fyllt 12 år och vara simkunnigt."
       ],
       "links": [
         { "title": "Relaxentré och bokning", "url": "https://www.varmdo.se/gustavsbergsbadet/relaxharmoni.4.4e920ca319618e167edfc95.html" },
         {
           "title": "Äventyrsbad och undervisningsbassäng",
           "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html"
+        },
+        {
+          "title": "Badregler för barn",
+          "url": "https://www.varmdo.se/gustavsbergsbadet/braattveta"
         },
         {
           "title": "Gruppträning och bokning",
@@ -3030,6 +3073,7 @@
       "notes": ["Torr- och våtbastu är tillgängliga efter bad eller gym. Ta med en handduk att sitta på."],
       "links": [
         { "title": "Basturegler", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym#h-Sakerhetochtrivsel" },
+        { "title": "Bassänger och aktuella lektider", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/bassanger" },
         { "title": "Grupp- och vattenträning", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/grupp--och-vattentraning" }
       ]
     },
@@ -3081,8 +3125,17 @@
   {
     "id": "bro-simhall",
     "visit": {
-      "notes": ["Ordinarie badentré gäller även vid besök enbart för bastu."],
-      "links": [{ "title": "Bad- och bastuentré", "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/priser.html" }]
+      "notes": [
+        "Ordinarie badentré gäller även vid besök enbart för bastu.",
+        "Lagunen är barnbassängen i upplevelsedelen. Se familjebadets tider. Lilla bassängen kan vara bokad för simskola, särskilt på måndagar och onsdagar. Se veckoschemat för aktuella tider.",
+        "Barn under 16 år behöver en simkunnig vuxen över 18 år som är ombytt för bad. Barn 10–15 år med Grönt kort får bada själva. Högst fyra barn under 12 år per vuxen."
+      ],
+      "links": [
+        { "title": "Bad- och bastuentré", "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/priser.html" },
+        { "title": "Veckoschema för familjebad", "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/oppettider.html" },
+        { "title": "Bassänger", "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/vara-bassanger.html" },
+        { "title": "Badregler för barn", "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/trivselregler.html" }
+      ]
     },
     "poolTemperatures": {
       "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/vara-bassanger.html",
@@ -3127,7 +3180,7 @@
         ]
       },
       {
-        "name": "Barnbassäng i upplevelsedelen",
+        "name": "Lagunen",
         "kind": "leisure"
       }
     ],
@@ -4444,12 +4497,13 @@
     "id": "norrtalje-badhus",
     "visit": {
       "notes": [
+        "Barnpoolen ingår i familjedelen. Följ familjedelens tider.",
         "Bastu ingår i badentrén.",
         "Relaxen har 19-årsgräns på vardagar, även under lov och röda dagar. På helger är alla åldrar välkomna och barn under 12 år behöver en vuxen."
       ],
       "links": [
         { "title": "Bad- och bastuentré", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/" },
-        { "title": "Relaxens åldersgränser", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/" },
+        { "title": "Tider för familjedel, hopptorn och relax", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/" },
         { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/" }
       ]
     },
@@ -4478,12 +4532,6 @@
     "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/",
     "hoursUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
     "exceptionsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/alla-planerade-avvikande-oppettider-pa-norrtalje-badhus/",
-    "visit": {
-      "links": [{
-        "title": "Tider för hopptorn och vattenrutschbana",
-        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/"
-      }]
-    },
     "address": "Idrottsbacken 11",
     "location": [
       59.7548858,
@@ -4521,10 +4569,16 @@
   {
     "id": "rimbo-badhus",
     "visit": {
-      "notes": ["Bastu ingår i badentrén.", "Meröppet med tillgång till bastu kräver giltigt badkort och föranmälan."],
+      "notes": [
+        "Bastu ingår i badentrén.",
+        "Meröppet med tillgång till bastu kräver giltigt badkort och föranmälan.",
+        "Kontakta Rimbo badhus för undervisningsbassängens öppettider.",
+        "Barn under 12 år och barn som inte kan simma ska ha en badande eller ombytt vuxen med sig. Håll barn som inte kan simma inom en armlängds avstånd."
+      ],
       "links": [
         { "title": "Bad- och bastuentré", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/priser-rimbo-badhus/" },
         { "title": "Villkor för Meröppet", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/" },
+        { "title": "Badregler för barn", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/trivsel--och-sakerhetsregler-for-rimbo-badhus/" },
         { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/vattenfys-pa-rimbo-badhus/" }
       ]
     },
@@ -5776,9 +5830,13 @@
   {
     "id": "huddingehallen",
     "visit": {
-      "notes": ["Duscharna öppnar och bastun sätts på kl. 08.30 på fredagar efter städning."],
+      "notes": [
+        "Duscharna öppnar och bastun sätts på kl. 08.30 på fredagar efter städning.",
+        "Barn under 12 år behöver en simkunnig vuxen som har fyllt 18 år och är ombytt för bad. En vuxen får ta med sig högst två barn under 12 år."
+      ],
       "links": [
         { "title": "Bastuns öppettider", "url": "https://www.huddinge.se/huddingehallen/oppettider" },
+        { "title": "Badregler för barn", "url": "https://www.huddinge.se/huddingehallen/infor-ditt-besok" },
         { "title": "Gruppträning och bokning", "url": "https://www.huddinge.se/huddingehallen/grupptraning" }
       ]
     },
@@ -6008,13 +6066,13 @@
       }
     ],
     "visit": {
-      "notes": ["Bastun är öppen i 20 minuter efter simhallens stängning."],
+      "notes": [
+        "Bastun är öppen i 20 minuter efter simhallens stängning.",
+        "Barn får bada utan vuxet sällskap från 12 års ålder om de är simkunniga. Föräldrar ansvarar för barn som inte kan simma."
+      ],
       "links": [
-        { "title": "Basturegler", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bra-att-veta-infor-besoket/trivselregler.html" },
-        {
-          "title": "Bassänger",
-          "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bassanger.html"
-        }
+        { "title": "Trivselregler", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bra-att-veta-infor-besoket/trivselregler.html" },
+        { "title": "Bassänger", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bassanger.html" }
       ]
     },
     "photoSources": [

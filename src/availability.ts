@@ -104,12 +104,20 @@ export function visitDisruption(section: Section, notice: NonNullable<Section["c
 
 export function hoursFor(section: Section, hours: Hours, date: string): Interval[] | null {
   if (section.closure && noticeApplies(section.closure, date)) return [];
+  const day = weekday(date);
+  if (hours.closedOnEvenWeekday === day) {
+    // The Thursday determines the ISO year and the first Thursday is in week one.
+    const thursday = addDays(date, 3 - day);
+    const yearStart = Date.UTC(Number(thursday.slice(0, 4)), 0, 1);
+    const isoWeek = 1 + Math.floor((Date.parse(thursday) - yearStart) / (7 * dayMs));
+    if (isoWeek % 2 === 0) return [];
+  }
   const published = section.exceptions.filter(override =>
     (!override.kind || override.kind === hours.kind) && (!override.label || override.label === hours.label) && noticeApplies(override, date));
   if (published.some(override => override.unconfirmed)) return null;
   const exact = published.filter(override => override.intervals).at(-1)?.intervals;
   const inPeriod = (!hours.validFrom || hours.validFrom <= date) && (!hours.validTo || date <= hours.validTo);
-  const regular = exact ?? (inPeriod ? hours.week[weekday(date)] : null);
+  const regular = exact ?? (inPeriod ? hours.week[day] : null);
   const year = Number(date.slice(0, 4));
   if (scheduleHolidayYear !== year) {
     scheduleHolidayDates = holidayDates(year);

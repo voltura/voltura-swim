@@ -64,11 +64,13 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     const includeHours = (section: Section, group: Hours) => {
       if (!filters.length && !filters.temperature) return true;
       const pools = matchingPools(section);
+      if (group.poolName) return pools.some(pool => pool.name === group.poolName);
       if (group.poolLength) return pools.some(pool => pool.length === group.poolLength);
       if (group.poolKind) return pools.some(pool => pool.kind === group.poolKind);
-      // When dedicated lap hours exist, broad family/entry hours cannot extend them.
+      // When dedicated pool hours exist, broad hours cannot extend them.
       return !section.hours.some(hours => hours.kind === "swim" &&
-        pools.some(pool => hours.poolLength === pool.length && Boolean(pool.length) || hours.poolKind === pool.kind && Boolean(pool.kind)));
+        pools.some(pool => hours.poolName === pool.name ||
+          hours.poolLength === pool.length && Boolean(pool.length) || hours.poolKind === pool.kind && Boolean(pool.kind)));
     };
     const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], filters.plan, includeHours)]));
     const status = sections.length === 1 ? sectionStatuses.get(sections[0].id)!

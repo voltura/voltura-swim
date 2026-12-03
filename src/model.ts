@@ -12,6 +12,8 @@ export type Hours = {
   kind: "swim" | "gym" | "entry";
   poolKind?: Pool["kind"];
   poolLength?: number;
+  poolName?: string;
+  closedOnEvenWeekday?: number;
   week: (Interval[] | null)[];
   validFrom?: string;
   validTo?: string;

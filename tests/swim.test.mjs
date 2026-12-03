@@ -547,6 +547,43 @@ test("Huddingehallen refreshes the basin list separately from opening hours", as
   assert.equal(outage.sources.hours.checkedAt, "2026-12-03T09:00:00Z");
 });
 
+test("Stockholm County named children's pools have their own closing times", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const parse = (id, opening) => parseRegistered(registry.find(venue => venue.id === id),
+    `<main>${opening}</main>`, undefined, "2026-12-03", "2026-12-03T12:00:00Z").sections[0];
+  const poolHours = (section, name) => section.hours.find(group => group.poolName === name);
+  const ekero = parse("ekero-badhus", `<h3>Våra ordinarie öppettider är:</h3>
+    <p>Måndag–fredag: 06.00–20.00</p><p>Lördag–söndag: 09.00–17.00</p>
+    <p>OBS! Rekreationen, barnland, multi- och undervisningsbassängen stänger 19:30 på vardagar.</p>`);
+  assert.deepEqual(poolHours(ekero, "Barnbassängen").week[0], [{ start: 360, end: 1170 }]);
+  assert.deepEqual(poolHours(ekero, "Barnbassängen").week[5], [{ start: 540, end: 1020 }]);
+  assert.equal(ekero.hours[0].week[0][0].end, 1200);
+
+  const week = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const huddinge = parse("huddingehallen", `<table><tr><th>Dag</th><th>Reception</th><th>Simhall</th><th>Gym</th></tr>
+    ${week.map(day => `<tr><td>${day}</td><td>07.00–21.00</td><td>06.30–21.30</td><td>06.15–21.30</td></tr>`).join("")}</table>
+    <ul><li>Torsdag: Sista insläppet för barn under 16 år är klockan 17.00. Efter 17.30 får inga barn vistas i simhallen.</li>
+    <li>Djungellandet har samma öppettider som simhallen med undantag torsdagar jämna veckor då djungellandet är stängt hela dagen.</li></ul>`);
+  const jungleland = poolHours(huddinge, "Djungellandet");
+  assert.deepEqual(hoursFor(huddinge, jungleland, "2026-12-03"), [{ start: 390, end: 1050 }]);
+  assert.deepEqual(hoursFor(huddinge, jungleland, "2026-12-10"), []);
+  assert.deepEqual(hoursFor(huddinge, jungleland, "2026-12-31"), [{ start: 390, end: 1050 }]);
+  assert.deepEqual(hoursFor(huddinge, jungleland, "2027-01-07"), [{ start: 390, end: 1050 }]);
+  assert.deepEqual(hoursFor(huddinge, jungleland, "2027-01-14"), []);
+  assert.equal(huddinge.hours.find(group => group.label === "Simhall").week[3][0].end, 1290);
+
+  const sigtuna = parse("sigtuna-fritidscenter", `<table><tr><th>Dag</th><th>Tid</th></tr>
+    <tr><td>Måndag till fredag*</td><td>06.30–08.00<br>14.00–21.30</td></tr>
+    <tr><td>Lördag och söndag</td><td>10.00–18.00</td></tr></table>
+    <p>* Endast för vuxna över 16 år på tisdagar och torsdagar från klockan 18.30.</p>
+    <table><tr><th>Dag</th><th>Tid</th></tr><tr><td>Tisdag 22 december</td><td>11.00–20.00</td></tr>
+    <tr><td>Torsdag 24 december</td><td>Stängt</td></tr></table>`);
+  assert.deepEqual(poolHours(sigtuna, "Barnbassäng").week[1], [{ start: 390, end: 480 }, { start: 840, end: 1110 }]);
+  assert.equal(poolHours(sigtuna, "Barnbassäng").week[2][1].end, 1290);
+  assert.deepEqual(sigtuna.exceptions.filter(override => override.label === "Barnbassäng").map(override => override.intervals),
+    [[{ start: 660, end: 1110 }], []]);
+});
+
 test("Norrtälje measurements belong to the named basin and exclude attractions", () => {
   const venue = { id: "norrtalje-badhus", name: "Norrtälje badhus" };
   const source = `<main><h1>Fakta om Norrtälje badhus</h1>
