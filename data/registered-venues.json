@@ -1611,6 +1611,10 @@
   },
   {
     "id": "actic-halmstad-simhallsbadet",
+    "swimSchool": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/simskola/",
+      "heading": "Actic Halmstad Simhallsbadet"
+    },
     "name": "Actic Simhallsbadet Halmstad",
     "municipalityCode": "1380",
     "operator": "Actic",
@@ -7568,6 +7572,10 @@
     "operator": "Actic",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "delphinenbadet",
+    "swimSchool": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/simskola/",
+      "heading": "Actic Lund Delphinenbadet"
+    },
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/",
     "contactSelector": ".page-component-center-info-contact",
     "name": "Delphinenbadet",
@@ -12032,6 +12040,10 @@
   },
   {
     "id": "kristiansborgsbadet",
+    "swimSchool": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/simskola/",
+      "heading": "Actic Kristiansborgsbadet"
+    },
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/",
     "contactSelector": ".page-component-center-info-contact",
     "name": "Kristiansborgsbadet",

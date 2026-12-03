@@ -97,6 +97,35 @@ function temperatures(text) {
   return min > 0 && min <= max && max <= 45 ? { temperature: [min, max] } : {};
 }
 
+export async function collectActicPoolTemperature(venue, section, prior, fetchOfficial, trySource, checkedAt) {
+  const { url, heading } = venue.swimSchool;
+  const laps = section.pools.filter(pool => pool.kind === "lap" && pool.length === 25);
+  if (laps.length !== 1 || laps[0].temperature) return;
+  const [lap] = laps;
+  const current = await trySource(url, async () => {
+    const $ = load(await fetchOfficial(url));
+    if (normal($("main h1").first().text()) !== "Simskola" || normal($("main h2").first().text()) !== heading) {
+      throw new Error("Unrecognized Actic swim school page for " + venue.name);
+    }
+    // Actic's Delphinenbadet facility page describes a single swimming basin.
+    const delphinen = venue.id === "delphinenbadet" && section.pools.length === 1;
+    const entries = $(delphinen ? "main li" : "main p").toArray().map(node => normal($(node).text()));
+    const prefix = delphinen ? /^Vattentemperatur:\s*/iu
+      : /^Simskolan bedrivs i en 25-metersbassäng med en vattentemperatur på\s*/iu;
+    const readings = entries.filter(entry => prefix.test(entry)).map(entry => {
+      const value = entry.replace(prefix, "").match(/^(?:(?:ca\.?|cirka)\s+)?\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:grader\b|°\s*C)/iu);
+      return value && temperatures(value[0]).temperature;
+    }).filter(Boolean);
+    return readings.length === 1 ? { temperature: readings[0], temperatureSource: { url, checkedAt } } : {};
+  });
+  const reading = current ?? prior?.pools?.find(pool =>
+    pool.name === lap.name && pool.kind === lap.kind && pool.length === lap.length && pool.temperatureSource?.url === url);
+  if (!reading?.temperature) return;
+  const { temperature, temperatureSource } = reading;
+  section.pools = section.pools.map(pool => pool === lap ? { ...pool, temperature, temperatureSource } : pool);
+  section.sources.details ??= temperatureSource;
+}
+
 function scheduleLinks($, anchors, source, titleFor, origin = new URL(source).origin) {
   const links = new Map();
   for (const anchor of anchors.toArray()) {

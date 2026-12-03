@@ -829,6 +829,43 @@ test("official pool galleries retain supplied originals and accept verified phot
   assert.equal(photos[1].source, page);
 });
 
+test("Actic refreshes the 25-metre pool temperature from the venue's own swim school page", async () => {
+  const cases = [
+    ["actic-halmstad-simhallsbadet", "Actic Simhallsbadet Halmstad", "gym-i-halmstad/halmstad-simhallsbadet", "Actic Halmstad Simhallsbadet"],
+    ["kristiansborgsbadet", "Kristiansborgsbadet", "gym-i-vasteras/vasteras-kristiansborgsbadet", "Actic Kristiansborgsbadet"],
+    ["delphinenbadet", "Delphinenbadet", "gym-i-lund/lund-delphinenbadet", "Actic Lund Delphinenbadet"],
+  ].map(([id, name, path, heading]) => ({ id, name, heading, base: "https://www.actic.se/hitta-gym/" + path + "/" }));
+  const schoolPage = (heading, content) => "<main><h1>Simskola</h1><h2>" + heading + "</h2>" + content + "</main>";
+  const lapPhrase = "<p>Simskolan bedrivs i en 25-metersbassäng med en vattentemperatur på ";
+  const hours = '<ul id="oppettider"><li><ul class="page-component-center-open-hours-item"><li><span>BAD</span></li><li><ul>'
+    + ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"].map(day => "<li>" + day + " 08:00–20:00</li>").join("")
+    + "</ul></li></ul></li></ul>";
+  const run = (range, previous, stamp) => importRegistered(async url => {
+    const venue = cases.find(venue => url.startsWith(venue.base));
+    if (url !== venue.base + "simskola/") return hours;
+    if (range === "redirected") return schoolPage("Actic Växjö Simhall", lapPhrase + "29 grader.</p>");
+    return schoolPage(venue.heading, venue.id === "delphinenbadet" ? "<ul><li>Vattentemperatur: 27 grader</li></ul>" : lapPhrase + range + "</p>");
+  }, async (name, fn) => {
+    if (!cases.some(venue => name === venue.name || name.startsWith(venue.base))) return;
+    try { return await fn(); } catch { return undefined; }
+  }, previous, stamp, "2026-12-03");
+  const stamp = "2026-12-03T08:30:00Z";
+  const later = "2026-12-03T09:00:00Z";
+  const pool = (facilities, id) => facilities.find(venue => venue.id === id).sections[0].pools[0];
+  const facilities = await run("cirka 27–28 grader, vilket är standard för en motionsbassäng.", undefined, stamp);
+  for (const { id, base } of cases) {
+    assert.deepEqual(pool(facilities, id).temperature, id === "delphinenbadet" ? [27, 27] : [27, 28]);
+    assert.deepEqual(pool(facilities, id).temperatureSource, { url: base + "simskola/", checkedAt: stamp });
+  }
+  const redirected = await run("redirected", { facilities }, later);
+  for (const { id } of cases) assert.deepEqual(pool(redirected, id), pool(facilities, id));
+  const updated = await run("28,5 grader.", { facilities }, later);
+  assert.deepEqual(pool(updated, cases[0].id).temperature, [28.5, 28.5]);
+  assert.equal(pool(updated, cases[0].id).temperatureSource.checkedAt, later);
+  const removed = await run("en opublicerad nivå. Bastun håller 35 grader.", { facilities }, later);
+  assert.equal(pool(removed, cases[0].id).temperature, undefined);
+});
+
 test("Sundbyberg keeps seasonal water temperatures and dated activity restrictions attached to their pool", async () => {
   const home = "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym";
   const hours = ["Simhallens öppettider", "Gymmets öppettider", "Kaféet och receptionens öppettider"].map(title =>
