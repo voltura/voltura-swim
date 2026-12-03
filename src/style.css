@@ -243,7 +243,6 @@ legend { padding:0; font-weight:680; }
 .card.favorite-reorder-slot { border:1px dashed var(--accent); background:var(--tint); box-shadow:none; }
 .favorite-reorder-slot > * { visibility:hidden; }
 .card.favorite-drag-ghost { position:fixed; z-index:20; margin:0; opacity:.91; pointer-events:none; box-shadow:var(--shadow); }
-.favorite-button:hover, .favorite-button[aria-pressed="true"] { background:var(--tint); }
 .favorite-button[aria-pressed="true"] svg { fill:currentColor; }
 .card { --card-thumb:clamp(115px,16vw,190px); background:var(--surface); border:1px solid var(--edge); border-radius:12px; display:grid; grid-template-columns:var(--card-thumb) minmax(0,1fr) minmax(172px,.44fr); gap:15px; padding:11px; align-items:stretch; }
 .card.compact-card { position:relative; isolation:isolate; grid-template-columns:minmax(0,1fr); gap:1px; padding:3px 11px 8px; }
