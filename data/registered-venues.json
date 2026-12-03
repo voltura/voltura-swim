@@ -12324,6 +12324,7 @@
   },
   {
     "id": "fellingsbrobadet",
+    "amenitiesPage": {"url": "https://www.laget.se/FellingsbroGoIF/Page/117306", "keys": ["cafe"], "selector": ".customContent"},
     "name": "Fellingsbrobadet",
     "municipalityCode": "1885",
     "operator": "Fellingsbro GoIF",
@@ -13561,6 +13562,7 @@
   },
   {
     "id": "tollstorpshallen",
+    "amenitiesPage": {"url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen", "keys": ["cafe", "relaxArea"]},
     "name": "Töllstorpshallens simhall",
     "operator": "Gnosjö kommun",
     "municipalityCode": "0617",
@@ -15534,6 +15536,7 @@
   },
   {
     "id": "lugnets-badhus",
+    "amenitiesPage": {"url": "https://www.lugnet.se/aktiviteter/bad/badhuset/badhuscafeet.html", "keys": ["cafe"]},
     "name": "Lugnets badhus",
     "municipalityCode": "2080",
     "operator": "Falu kommun",
@@ -25513,6 +25516,7 @@
   },
   {
     "id": "kristinehamn-arena",
+    "amenitiesPage": {"url": "https://kristinehamnarena.se/relax/", "keys": ["relaxArea"]},
     "name": "Kristinehamn Arena simhall",
     "municipalityCode": "1781",
     "operator": "Kristinehamn Arena",

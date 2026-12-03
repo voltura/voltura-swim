@@ -14986,10 +14986,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           else if (contact && facility.sections[0].contact?.source === url) delete facility.sections[0].contact;
         }
         if (venue.amenitiesPage) {
-          const { url, keys } = venue.amenitiesPage;
+          const { url, keys, selector } = venue.amenitiesPage;
           const section = facility.sections[0];
           const confirmed = await trySource(url, async () => {
-            const lines = visitorInfoLines(load(await fetchOfficial(url)));
+            const page = load(await fetchOfficial(url));
+            const scope = selector && page(selector).first();
+            if (scope) scope.find("br").replaceWith("\n");
+            const lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
             return { ...visitorAmenities(lines), ...publishedFacilityOffers(lines) };
           });
           if (confirmed) {

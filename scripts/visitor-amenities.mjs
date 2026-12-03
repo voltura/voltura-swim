@@ -3,6 +3,9 @@ import { load } from "cheerio";
 const patterns = {
   divingTower: [/\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet|hopptorn finns på \d+|hoppbassäng med hopptorn på \d+|hopptorn om \d+ meter|hoppbassäng.{0,65}\d+-ans hopptorn|barnplask, hopptorn, svikter)\b/iu],
   cafe: [
+    /^Kafeterian är öppen [\d.:–-]+ alla dagar då badet håller öppet\b/iu,
+    /^Badhuscaféet på .+ är en social mötesplats\b/iu,
+    /\b(?:välkommen till [\p{L}-]+ cafeteria, vi har ett brett sortiment|möjlighet att köpa mat och dryck från vårt café)(?!\p{L})/iu,
     /besök vårt (?:helt )?egna caf[ée](?!\p{L})/iu,
     /^(?:café|kafé|cafeteria|caféet|kaféet|kafeterian)(?:\s*(?:&|och)\s*restaurang)?$/iu,
     /\b(?:finns (?:också |även )?|har )(?:(?:ett|en) )?(?:café|kafé|cafeteria)(?!\p{L})/iu,
@@ -25,7 +28,7 @@ const patterns = {
     /\bhandikappanpassade (?:enskilda |separata )?omklädningsrum\b|\b(?:toaletter|omklädningsrum) anpassade för (?:personer med )?(?:rullstol|funktionsnedsättning)\p{L}*\b/iu,
     /\b(?:lyftplatta|mobil lift) (?:finns )?för (?:ned- och uppgång|upp- och nedstigning) i (?:bassäng\p{L}*|stora bassängen|vattnet)\b/iu,
   ],
-  relaxArea: [/^(?:boka )?relaxavdelning(?:en)?$|\b(?:en|vår|med) relax(?:avdelning|område)\b|\brelaxavdelningen (?:har|är öppen)\b|\b(?:åldersgräns|åldersgränsen) för relaxavdelningen\b/iu],
+  relaxArea: [/^(?:boka )?relaxavdelning(?:en)?$|\b(?:en|vår|med) relax(?:avdelning|område)\b|\bvår (?:avkopplande|fantastiska|fina|lyxiga) relaxavdelning\b|\brelaxavdelningen (?:har|är öppen)\b|\b(?:åldersgräns|åldersgränsen) för relaxavdelningen\b/iu],
 };
 const facilityOffers = {
   sauna: /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en |två |tre )?(?:torr|ång|vedeldad )?bastu(?:r)?\b/iu,
