@@ -10,6 +10,9 @@ export const outdoorDirectory = city + "/hitta-utomhusbassang/";
 export const outdoorStatus = "https://sites.google.com/view/statusutomhusbassanger/startsida";
 export const indoorStatus = "https://sites.google.com/view/statussimhallarna/";
 export const summerWaterConfidence = city + "/trana-gymma-simma/simskola/ova-vattenvana-i-sommar/";
+const supportAdmissionSource = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2025-12-16/agenda/delegationsbeslut-avseende-allmanna-villkorpdf?downloadMode=open#page=2";
+const supportAdmissionNote = "Ledsagare och personliga assistenter i tjänst går in gratis mot arbetslegitimation eller intyg. De betalar entré för eget bad, träning, dusch eller bastu.";
+const supportAdmissionVenues = new Set(["akeshovs-simhall", "skarholmens-simhall", "vastertorps-simhall", "sandsborgsbadet", "tensta-simhall"]);
 const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-av-vallingby-sim--och-idrottshall/";
 const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2024-09-23/agenda/r2r5-utl-upprustning-och-ombyggnad-av-vallingby-sim-och-idrottshallpdf?downloadMode=open#page=9";
 const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
@@ -606,6 +609,33 @@ export async function refreshStockholmOutdoorAccess(section, previous, fetchOffi
   }
 }
 
+export async function refreshStockholmSupportAdmission(entries, previous, fetchOfficial, trySource) {
+  const indoor = entries.filter(({ item, section }) =>
+    item.directory === indoorDirectory && section.environment === "indoor" && supportAdmissionVenues.has(section.id) && section.visit);
+  if (!indoor.length) return;
+  const confirmed = await trySource(supportAdmissionSource, async () => {
+    const bytes = await fetchOfficial(supportAdmissionSource, "bytes");
+    const { text } = await extractText(bytes.slice(), { mergePages: false });
+    const terms = normal(text[1] ?? "");
+    return /beslutades den 2025-12-11 att uppdatera:/iu.test(normal(text[0] ?? ""))
+      && /Allmänna villkor för besökare i Stockholms stads simhallar/iu.test(terms)
+      && /1\.2 Undantag gäller för ledsagare\/personlig assi\s?stent mot uppvisande av arbetslegitimation\/intyg för att styrka sin profession\. Ledsagare\/personlig assistent som själv nyttjar anläggningen för eget bad och\/eller träning, dusch och\/eller bastu ska betala entr[ée]avgift\./iu.test(terms);
+  });
+  for (const entry of indoor) {
+    const { section } = entry;
+    const prior = previous.get(section.id)?.visit;
+    const retained = confirmed === undefined && prior?.notes.includes(supportAdmissionNote)
+      && prior.links.some(link => link.url === supportAdmissionSource);
+    const notes = section.visit.notes.filter(note => note !== supportAdmissionNote);
+    const links = section.visit.links.filter(link => link.url !== supportAdmissionSource);
+    if (confirmed || retained) {
+      notes.push(supportAdmissionNote);
+      links.push({ title: "Stockholms stads entrévillkor för ledsagare", url: supportAdmissionSource });
+    }
+    entry.section = { ...section, visit: { notes, links } };
+  }
+}
+
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
   if (section.id === "nytorpsbadet" && !section.amenities.cafe) {
     const kiosk = await trySource(nytorpsbadetPark, async () => {
@@ -947,8 +977,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (detail) links.push(...safeLinks(detail, detail("main")));
   const womensSwimming = item.id === "tensta-simhall"
     ? main.find("h3").filter((_, node) => normal($(node).text()) === "Öppettider för kvinnosim").first() : $();
-  const womensGroup = womensSwimming.nextUntil("h3", "h4").filter((_, node) => normal($(node).text()) === "Grupp 2").first();
-  const womensBooking = safeLinks($, womensGroup.nextUntil("h3, h4")).find(link =>
+  const womensGroup = number => womensSwimming.nextUntil("h3", "h4").filter((_, node) => normal($(node).text()) === "Grupp " + number)
+    .first().nextUntil("h3, h4");
+  const womensBooking = safeLinks($, womensGroup(2)).find(link =>
     link.url === "https://motionerawebbutik.stockholm.se/ticketshop/simhall");
   if (womensBooking) womensBooking.title = "Boka kvinnosim (grupp 2)";
   const schedules = [...new Map(links.filter(link => /bassängschema|schema\s.*(?:bassäng|simhopp)|bassangschema/iu.test(link.title + " " + link.url)
@@ -1038,6 +1069,24 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const variablePoolHours = visitorGuidance.find(line =>
     /^Öppettiderna kan variera på grund av simskola och andra aktiviteter, se separata anslag på anläggningen för mer information\.$/iu.test(line));
   if (variablePoolHours && hours.some(group => group.poolKind === "teaching")) visitNotes.push(variablePoolHours);
+  if (item.id === "sandsborgsbadet") {
+    if (visitorGuidance.some(line =>
+      /^För dig som har en funktionsnedsättning och behöver tillgång till medhjälparrummet rekommenderar vi att du bokar det i förväg\. Ring oss eller boka direkt i receptionen\.$/iu.test(line))) {
+      visitNotes.push("Staden rekommenderar att du bokar medhjälparrummet i förväg per telefon eller i receptionen.");
+    }
+    const dropoff = facilityPageText($, "Besöksadress").map(line => line.match(/\bFärdtjänstadress:\s+([\p{L}][\p{L} .-]{0,70} \d{1,4}[A-Za-z]?)$/iu)?.[1]).find(Boolean);
+    if (dropoff) visitNotes.push("Ange " + dropoff + " som adress för färdtjänst.");
+  }
+  if (womensSwimming.length) {
+    const first = normal(womensGroup(1).text());
+    if (first.includes("Åldersgräns 11 år.") && first.includes("Kom ihåg att hämta ut din bokningsbiljett senast 12 minuter innan passet börjar.")) {
+      visitNotes.push("Kvinnosim grupp 1 är för dig från 11 år. Hämta ut bokad biljett senast 12 minuter före passet.");
+    }
+    const second = normal(womensGroup(2).text());
+    if (womensBooking && second.includes("Bokningen öppnar måndagen samma vecka som passet du vill gå på.") && second.includes("Ingen åldersgräns.")) {
+      visitNotes.push("Kvinnosim grupp 2 har ingen åldersgräns. Bokningen öppnar på måndagen samma vecka.");
+    }
+  }
   if (item.id === "eriksdalsbadets-utomhusbassanger" && visitorGuidance.some(line =>
     /^Utomhusbadet är en rökfri zon, lämnas området erläggs ny avgift\.$/iu.test(line))) {
     visitNotes.push("Du betalar ny entréavgift om du lämnar utebadet och går in igen.");
@@ -1115,7 +1164,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
     .map(link => [link.url, link])).values()].slice(0, 5);
-  if (accessibleToilets.length && !visitLinks.some(link => link.url === source.url)) {
+  if ((accessibleToilets.length || swimmingFloorAccess) && !visitLinks.some(link => link.url === source.url)) {
     visitLinks.push({ title: "Tillgänglighet på anläggningen", url: source.url });
   }
   if (item.id === "stora-skondals-bassangbad" && item.environment === "outdoor" && visitNotes.some(note => note.includes("badkort")) &&

@@ -4,8 +4,8 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
-import { parseWeek, outdoorLandingClosure, applyOutdoorDirectoryClosure, outdoorDirectory, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus,
-  refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "../scripts/stockholm.mjs";
+import { parseWeek, outdoorLandingClosure, applyOutdoorDirectoryClosure, outdoorDirectory, parseOutdoorStatus, parseContact, parseSection, indoorDirectory, indoorNotices, applyIndoorStatus,
+  refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmRenovation, refreshStockholmSupportAdmission } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
@@ -1847,6 +1847,64 @@ test("Stockholm preserves facility-specific assistance dog, toilet and shower ac
   assert.ok(!removed.visit.links.some(link => link.title === "Tillgänglighet på anläggningen"));
 });
 
+test("Stockholm applies the verified assistant admission terms to the reviewed indoor venues", async () => {
+  const entry = (id, environment, directory = indoorDirectory) => ({
+    item: { id, directory },
+    section: { id, environment, visit: { notes: ["Meddelande"], links: [] } },
+  });
+  const sandsborg = entry("sandsborgsbadet", "indoor");
+  const tensta = entry("tensta-simhall", "indoor");
+  const outdoor = entry("sandsborgsbadet", "outdoor");
+  const unrelated = entry("farsta-simhall", "indoor");
+  const entries = [sandsborg, tensta, outdoor, unrelated];
+  let requests = 0;
+  const read = confirmed => async url => {
+    assert.match(url, /delegationsbeslut-avseende-allmanna-villkorpdf\?downloadMode=open#page=2$/u);
+    requests++;
+    return confirmed;
+  };
+  await refreshStockholmSupportAdmission(entries, new Map(), undefined, read(true));
+  assert.equal(requests, 1);
+  for (const { section } of [sandsborg, tensta]) {
+    assert.match(section.visit.notes[1], /i tjänst går in gratis mot arbetslegitimation eller intyg.*eget bad, träning, dusch eller bastu/u);
+    assert.equal(section.visit.links[0].title, "Stockholms stads entrévillkor för ledsagare");
+  }
+  assert.deepEqual(outdoor.section.visit.notes, ["Meddelande"]);
+  assert.deepEqual(unrelated.section.visit.notes, ["Meddelande"]);
+  const checked = sandsborg.section;
+  const prior = new Map([[checked.id, checked]]);
+  const fresh = entry(checked.id, "indoor");
+  await refreshStockholmSupportAdmission([fresh], prior, undefined, read(undefined));
+  assert.deepEqual(fresh.section.visit, checked.visit);
+  await refreshStockholmSupportAdmission([fresh], prior, undefined, read(false));
+  assert.deepEqual(fresh.section.visit, { notes: ["Meddelande"], links: [] });
+  assert.equal(checked.visit.notes.length, 2);
+});
+
+test("Stockholm keeps Sandsborg's alternative transport address and Tensta's booking conditions venue-specific", () => {
+  const stamp = "2026-12-03T19:00:00Z";
+  const item = (id, name) => ({ id, name, environment: "indoor", url: "https://motionera.stockholm/trana-gymma-simma/" + id + "/" });
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const page = (venue, text) => `<main><h1>${venue.name}</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>${text}</main>`;
+  const sandsborg = item("sandsborgsbadet", "Sandsborgsbadet");
+  const visit = "<h2>Bra att veta</h2><p>För dig som har en funktionsnedsättning och behöver tillgång till medhjälparrummet rekommenderar vi att du bokar det i förväg. Ring oss eller boka direkt i receptionen.</p>"
+    + "<h2>Besöksadress</h2><ul><li>Dalens Allé 10<br>Färdtjänstadress: Åstorpsringen 36</li></ul>";
+  const sandsborgSection = parseSection(page(sandsborg, visit), sandsborg, stamp);
+  assert.equal(sandsborgSection.address, "Dalens Allé 10");
+  assert.ok(sandsborgSection.visit.notes.includes("Ange Åstorpsringen 36 som adress för färdtjänst."));
+  assert.match(sandsborgSection.visit.notes.join(" "), /bokar medhjälparrummet i förväg per telefon eller i receptionen/u);
+  const tensta = item("tensta-simhall", "Tensta simhall");
+  const rules = "<h3>Öppettider för kvinnosim</h3><h4>Grupp 1</h4><p>Åldersgräns 11 år.</p>"
+    + "<p>Kom ihåg att hämta ut din bokningsbiljett senast 12 minuter innan passet börjar.</p>"
+    + '<h4>Grupp 2</h4><p><a href="https://motionerawebbutik.stockholm.se/ticketshop/simhall">Webbutiken</a></p>'
+    + "<p>Bokningen öppnar måndagen samma vecka som passet du vill gå på.</p><p>Ingen åldersgräns.</p>";
+  const tenstaSection = parseSection(page(tensta, rules + visit), tensta, stamp);
+  assert.match(tenstaSection.visit.notes.join(" "), /grupp 1 är för dig från 11 år.*12 minuter.*grupp 2 har ingen åldersgräns.*måndagen samma vecka/u);
+  assert.ok(!tenstaSection.visit.notes.some(note => /färdtjänst|medhjälparrummet/u.test(note)));
+  assert.ok(!parseSection(page(sandsborg, rules), sandsborg, stamp).visit.notes.some(note => note.includes("Kvinnosim")));
+});
+
 test("Stora Sköndal retains the swim pass, certificate and guest requirements", () => {
   const item = { id: "stora-skondals-bassangbad", name: "Stora Sköndals bassängbad", environment: "outdoor",
     url: "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/stora-skondals-bassangbad/" };
@@ -2069,6 +2127,7 @@ test("Stockholm visitor facts distinguish springboards and stairs-only swimming 
   const parsed = parseSection(html, vastertorp, checkedAt);
   assert.deepEqual(parsed.amenities.accessible, { available: false, source: { url: vastertorp.url, checkedAt } });
   assert.match(parsed.visit.notes[0], /annat plan utan hiss eller ramp\. Entrén har anpassad toalett\./u);
+  assert.ok(parsed.visit.links.some(link => link.url === vastertorp.url && link.title === "Tillgänglighet på anläggningen"));
   assert.ok(parsed.visit.notes.includes(towerHours));
   assert.equal(parseSection(html.replace("utan hiss eller ramp", "med hiss"), vastertorp, checkedAt).amenities.accessible.available, true);
 

@@ -9,7 +9,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   parseIndoorStatus, indoorNotices, applyIndoorStatus,
   parseSummerWaterConfidence, summerWaterConfidence,
   applyEriksdalLaneInventory, refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmOutdoorAccess,
-  refreshStockholmRenovation } from "./stockholm.mjs";
+  refreshStockholmRenovation, refreshStockholmSupportAdmission } from "./stockholm.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
@@ -263,6 +263,7 @@ for (let index = 0; index < inputs.length; index += 5) {
   })));
 }
 
+await refreshStockholmSupportAdmission(sections, previousSections, fetchOfficial, trySource);
 const byFacility = new Map();
 for (const prior of previous?.facilities ?? []) {
   // A municipal operator can also have entries owned by the registered importer.
