@@ -30502,6 +30502,14 @@
     "name": "Edsbyns simhall",
     "municipalityCode": "2121",
     "operator": "Ovanåkers kommun",
+    "amenitiesPage": {
+      "url": "https://www.ovanaker.se/kulturochfritid/simhallar/fragorochsvar.13169.html",
+      "accessibilityGuide": {
+        "heading": "Vad för tillgänglighetsanpassningar finns i simhallarna?",
+        "pattern": "\\bI Edsbyns simhall finns duschstolar med hjul\\. Här finns även ett familjerum på övervåningen som används med fördel om assistent eller medföljande person är av annat kön\\.",
+        "summary": "Duschstolar med hjul finns. Familjerummet på övervåningen kan användas vid ombyte med en assistent eller medföljande person av annat kön."
+      }
+    },
     "format": "edsbynSwim",
     "url": "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html",
     "contactUrl": "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html#h-Badmastare",
@@ -30566,6 +30574,14 @@
     "name": "Alfta sim- och sporthall",
     "municipalityCode": "2121",
     "operator": "Ovanåkers kommun",
+    "amenitiesPage": {
+      "url": "https://www.ovanaker.se/kulturochfritid/simhallar/fragorochsvar.13169.html",
+      "accessibilityGuide": {
+        "heading": "Vad för tillgänglighetsanpassningar finns i simhallarna?",
+        "pattern": "\\bI Alfta simhall finns duschstol med hjul\\.",
+        "summary": "Det finns en duschstol med hjul."
+      }
+    },
     "format": "factsOnly",
     "url": "https://www.ovanaker.se/kulturochfritid/simhallar/alftasimhallhosten2026.18788.html",
     "directory": "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
