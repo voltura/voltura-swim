@@ -98,6 +98,32 @@ test("a reviewed visitor contact overrides the city directory and only verified 
   assert.deepEqual((await refresh(undefined, fresh)).sections[0].contact, section.contact);
 });
 
+test("the named pool contacts exclude municipal, hire and shared cashier details", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const cases = [
+    ["edsbyns-simhall",
+      '<h3 id="h-Badmastare">Badmästare</h3><p>Tfn: 0271-572 06<br></p>'
+      + '<h3>Vaktmästare</h3><p>Tfn: 0271-573 37 <a href="mailto:hire@example.org">Private hire</a></p>',
+      "0271-572 06", undefined],
+    ["bro-simhall",
+      '<div id="svid12_2251e29419eb49aba656e0"><address><a href="tel:0858169099">08-581&nbsp;690&nbsp;99</a>'
+      + '<a href="mailto:simhallen@upplands-bro.se">simhallen@upplands-bro.se</a></address></div>'
+      + '<address><a href="mailto:kommun@upplands-bro.se">Kontaktcenter</a></address>',
+      "08-581 690 99", "simhallen@upplands-bro.se"],
+    ["flogstabadet",
+      '<div id="KontaktInnehall"></div><div class="sv-text-portlet-content"><p>Flogstabadet'
+      + '<a href="mailto:kommun@kramfors.se"><br></a>Telefon: <a href="tel:0612-80490">0612-804 90</a> kassan, '
+      + '<a href="tel:0761097277">076 109 72 77</a> badet.<a href="tel:0612-15035"><br>flogstabadet@kramfors.se</a></p></div>',
+      "076 109 72 77", "flogstabadet@kramfors.se"],
+  ];
+  for (const [id, page, phone, email] of cases) {
+    const venue = venues.find(v => v.id === id);
+    const contact = receptionContact(page, venue.contactSelector, venue.contactUrl);
+    assert.equal(contact.phone, phone, id);
+    assert.equal(contact.email, email, id);
+  }
+});
+
 test("the school calendar sets swimming dates while reception comes from the pool page", async () => {
   const { importRegistered } = await import("../scripts/registered.mjs");
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });

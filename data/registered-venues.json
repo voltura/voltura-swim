@@ -302,6 +302,9 @@
     "operator": "Kramfors kommun",
     "format": "seasonNotice",
     "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/flogstabadet.html",
+    "contactUrl": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/flogstabadet.html#KontaktInnehall",
+    "contactSelector": "#KontaktInnehall + .sv-text-portlet-content p > a[href^='tel:07'], #KontaktInnehall + .sv-text-portlet-content p > a:contains('flogstabadet@')",
+    "contactSourceOnly": true,
     "directory": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar.html",
     "factsSelector": ".pagecontent",
     "closedPattern": "Stängt för säsongen",
@@ -310,7 +313,6 @@
     "district": "Kramfors",
     "location": [62.926824, 17.756632],
     "environment": "outdoor",
-    "contact": { "phone": "0612-804 90", "email": "flogstabadet@kramfors.se" },
     "pools": [
       { "name": "Motionsbassängen", "kind": "lap", "length": 50 },
       { "name": "Undervisningsbassängen", "kind": "teaching" },
@@ -2776,6 +2778,9 @@
     "format": "datedTables",
     "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen.html",
     "hoursUrl": "simhallen/oppettider.html",
+    "contactUrl": "https://www.upplands-bro.se/evenemangskalender/arkiverat-2026/2026-06-11-sommarlov-ponnyridning-genom-sjogras.html#svid12_2251e29419eb49aba656e0",
+    "contactSelector": "#svid12_2251e29419eb49aba656e0 address",
+    "contactSourceOnly": true,
     "district": "Bro",
     "pools": [
       {
@@ -28087,6 +28092,9 @@
     "operator": "Ovanåkers kommun",
     "format": "edsbynSwim",
     "url": "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html",
+    "contactUrl": "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html#h-Badmastare",
+    "contactSelector": "#h-Badmastare + p",
+    "contactSourceOnly": true,
     "directory": "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
     "address": "Sporthallsvägen 9",
     "district": "Edsbyn",
@@ -28094,9 +28102,6 @@
       61.378611,
       15.809722
     ],
-    "contact": {
-      "phone": "0271-572 06"
-    },
     "groups": [
       {
         "label": "Entré",
