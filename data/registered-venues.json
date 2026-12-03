@@ -1953,6 +1953,11 @@
       "keys": ["divingTower"],
       "evidence": { "divingTower": "Badet har en hoppbassäng med en enmeterssvikt och ett tremeters hopptorn" }
     }, {
+      "url": "https://www.halmstadarena.se/bad/badcafeet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Caféet på Halmstad Arena Bad erbjuder " },
+      "unavailableEvidence": { "cafe": "^Badcaféet är stängt tills vidare$" }
+    }, {
       "url": "https://www.halmstadarena.se/om-halmstad-arena/tillganglighet.html",
       "accessibilityGuide": {
         "heading": "Badbassänger",
@@ -1999,6 +2004,11 @@
   {
     "id": "simstadion-brottet",
     "poolTemperatures": {"allPoolsPrefix": "Alla bassänger är uppvärmda till"},
+    "amenitiesPages": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk som drivs av SK Laxen (?:och deras ordinarie öppettider|med ordinarie öppettider)" }
+    }],
     "name": "Simstadion Brottet",
     "municipalityCode": "1380",
     "operator": "Halmstads kommun",
@@ -2208,6 +2218,11 @@
   },
   {
     "id": "furulundsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk som drivs av SK Laxen, öppen " }
+    }],
     "name": "Furulundsbadet",
     "municipalityCode": "1380",
     "operator": "Halmstads kommun",
@@ -25283,10 +25298,20 @@
   },
   {
     "id": "rimnersbadet",
+    "poolTemperatures": {
+      "url": "https://rimnersbadet.se/rimnersbadet/salen---vattenvana-bassang.html",
+      "heading": "Sälen - vattenvana bassäng",
+      "prefixes": { "Sälen": "Rimnersbadets Sälen är " }
+    },
     "amenitiesPages": [{
       "url": "https://rimnersbadet.se/oppet-och-priser.html",
       "keys": ["cafe"],
       "evidence": { "cafe": "Café: klockan" }
+    }, {
+      "url": "https://rimnersbadet.se/infor-ditt-besok.html",
+      "accessibilityGuide": {
+        "pattern": "^Delfinen och Sälen är utrustade med lyftplattform och personlift\\.$"
+      }
     }],
     "name": "Rimnersbadet",
     "municipalityCode": "1485",
@@ -27628,6 +27653,32 @@
   },
   {
     "id": "abybadet-molndal",
+    "poolTemperatures": [{
+      "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/50-metersbassangen",
+      "heading": "50-metersbassängen",
+      "prefixes": { "50-metersbassängen": "Temperatur:" },
+      "valueOnly": true
+    }, {
+      "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/25-metersbassangen",
+      "heading": "25-metersbassängen",
+      "prefixes": { "25-metersbassängen": "Temperatur:" },
+      "valueOnly": true
+    }, {
+      "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/lilla-lekbassangen",
+      "heading": "Lilla lekbassängen",
+      "prefixes": { "Lilla lekbassängen": "Temperatur:" },
+      "valueOnly": true
+    }, {
+      "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/stora-lekbassangen",
+      "heading": "Stora lekbassängen",
+      "prefixes": { "Stora lekbassängen": "Temperatur:" },
+      "valueOnly": true
+    }, {
+      "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/varmvattenbassanger",
+      "heading": "Varmvattenbassänger",
+      "prefixes": { "Varmvattenbassänger": "Temperatur:" },
+      "valueOnly": true
+    }],
     "amenitiesPages": [{
       "url": "https://www.molndal.se/abybadet/oppettider/alla-oppettider",
       "keys": ["relaxArea"],
@@ -27636,6 +27687,13 @@
       "url": "https://www.stc.se/gym/abybadet",
       "keys": ["gym"],
       "evidence": { "gym": "^(?:STC Åbybadet ligger[^.]{1,140}Åbybadet i Mölndal\\. Gymmet har direkt anslutning till badhuset|På STC Åbybadet tränar du i direkt anslutning till Åbybadet)\\b" }
+    }, {
+      "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/varmvattenbassanger",
+      "accessibilityGuide": {
+        "heading": "Varmvattenbassänger",
+        "pattern": "\\bI varmbassängerna finns höj- och sänkbara plattformar för rullstolar ",
+        "summary": "Varmvattenbassängerna har höj- och sänkbara plattformar för rullstolar."
+      }
     }],
     "name": "Åbybadet",
     "municipalityCode": "1481",
@@ -27669,8 +27727,11 @@
         "kind": "lap"
       },
       {
-        "name": "Lilla och stora lekbassängen",
-        "quantity": 2,
+        "name": "Lilla lekbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Stora lekbassängen",
         "kind": "leisure"
       },
       {

@@ -1850,6 +1850,25 @@ test("municipal basin inventories refresh published water temperatures by name",
   assert.deepEqual(section.pools.map(pool => pool.temperature), [[27, 28], undefined, undefined, undefined, undefined, [38, 38]]);
 });
 
+test("Åbybadet refreshes each play pool from its own municipal page", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const { pools, poolTemperatures } = registry.find(venue => venue.id === "abybadet-molndal");
+  const section = { pools };
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const readings = [["Lilla lekbassängen", 34], ["Stora lekbassängen", 32]];
+  const sources = readings.map(([name, temperature]) => {
+    const config = poolTemperatures.find(item => item.heading === name);
+    const source = { url: config.url, checkedAt };
+    const html = `<main><h1>${name}</h1><p>Temperatur: ${temperature} grader</p>
+      <h1>En annan bassäng</h1><p>Temperatur: 28 grader</p></main>`;
+    refreshNamedPoolTemperatures(section, undefined, config, html, source);
+    return source;
+  });
+  assert.deepEqual(section.pools.map(pool => [pool.name, pool.temperature, pool.temperatureSource])
+    .filter(([name]) => /lekbassäng/iu.test(name)), readings.map(([name, temperature], index) =>
+    [name, [temperature, temperature], sources[index]]));
+});
+
 test("Actic refreshes the 25-metre pool temperature from the venue's own swim school page", async () => {
   const cases = [
     ["actic-halmstad-simhallsbadet", "Actic Simhallsbadet Halmstad", "gym-i-halmstad/halmstad-simhallsbadet", "Actic Halmstad Simhallsbadet"],
