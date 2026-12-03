@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { collectSkarblacka } from "./skarblacka.mjs";
 import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sourceAddress } from "./stockholm.mjs";
 
@@ -591,7 +592,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         const updated = parseMedley(venue, home, hours, facts, today, stamp, contact, outdoorFacts, prior?.sections[1]);
         updated.sections[0].address ??= prior?.sections[0].address;
         if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
-        if (!facts && prior && (!poolFactsPaths[venue.id] || prior.sections[0].sources.facts.url === factsUrl)) Object.assign(updated.sections[0], {
+        if (!facts && prior && (!poolFactsPaths[venue.id] && venue.id !== "skarblackabadet" || prior.sections[0].sources.facts.url === factsUrl)) Object.assign(updated.sections[0], {
           pools: outdoorSections[venue.id]?.outdoorOnlyLength
             ? prior.sections[0].pools.filter(pool => pool.length !== outdoorSections[venue.id].outdoorOnlyLength) : prior.sections[0].pools,
           poolCount: prior.sections[0].poolCount,
@@ -601,6 +602,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
         if (venue.id === "solskiftesbadet") await solskiftePoolDetails(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
+        if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);
         const access = officialLinks.get(venue.id);
         await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource,
           access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? []);

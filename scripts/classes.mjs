@@ -9,7 +9,7 @@ const stockholm = new Intl.DateTimeFormat("sv-SE", { timeZone: zone, year: "nume
 
 const fold = name => name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/gu, "");
 
-function stockholmTime(timestamp) {
+export function stockholmTime(timestamp) {
   const date = new Date(timestamp);
   if (!Number.isFinite(date.getTime())) return undefined;
   const { year, month, day, hour, minute } = Object.fromEntries(stockholm.formatToParts(date).map(part => [part.type, part.value]));
