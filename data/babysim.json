@@ -588,5 +588,46 @@
   "vattenhuset-sickla": {
     "url": "https://vattenhuset.com/simkurser/personalinstruktorer",
     "evidence": "Babysim leder jag i Bergshamra, Sickla och Östermalm"
+  },
+  "gustavsbergsbadet": {
+    "url": "https://www.varmdo.se/gustavsbergsbadet/simskolakurser/babysimochminisimskola.4.4e920ca319618e167edfd34.html",
+    "evidence": "Gustavsbergsbadets babysim[\\s\\S]*Babysim nybörjare: 3[–-]12 månader"
+  },
+  "norrtalje-badhus": {
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/babysim-pa-norrtalje-badhus/",
+    "evidence": "Babysim-kurserna i Norrtälje badhus bedrivs"
+  },
+  "rimbo-badhus": {
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/babysim-pa-rimbo-badhus/",
+    "evidence": "På Rimbo badhus bedrivs babysim av föreningen Norrtälje simklubb"
+  },
+  "medley-vilundabadet": {
+    "url": "https://www.vss.se/",
+    "evidence": "Klubben bedriver träning i Vilundabadet där även vi bedriver babysim"
+  },
+  "medley-lidingo-simhall": {
+    "url": "https://www.medley.se/lidingo-simhall/babysimskola/",
+    "evidence": "Simskola för baby Lidingö Simhall",
+    "validTo": "2027-03-10"
+  },
+  "medley-nackenbadet": {
+    "url": "https://www.medley.se/nackenbadet/babysimskola/",
+    "evidence": "Simskola för baby Näckenbadet",
+    "validTo": "2027-03-11"
+  },
+  "medley-solna-simhall": {
+    "url": "https://www.medley.se/solna-simhall/babysimskola/",
+    "evidence": "Simskola för baby Solna Simhall",
+    "validTo": "2027-03-13"
+  },
+  "medley-taby-simhall": {
+    "url": "https://www.medley.se/taby-simhall/babysimskola/",
+    "evidence": "Simskola för baby Täby Simhall",
+    "validTo": "2027-03-13"
+  },
+  "medley-tyreso-aquarena": {
+    "url": "https://www.medley.se/tyreso-aquarena/babysimskola/",
+    "evidence": "Simskola för baby Tyresö Aquarena",
+    "validTo": "2027-03-10"
   }
 }

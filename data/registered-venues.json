@@ -2336,6 +2336,10 @@
       "selector": ".page-component-center-benefits > div:contains('Bastu')",
       "keys": ["sauna"],
       "evidence": { "sauna": "^Bastu$" }
+    }, {
+      "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
+      "keys": ["classes"],
+      "evidence": { "classes": "I vår simhall kan du njuta av motionssim, delta i gruppträning i vatten" }
     }],
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
     "contactSelector": ".page-component-center-info-contact",
@@ -2544,6 +2548,10 @@
         "25 m": "25 metersbassängen har"
       }
     },
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Vattenträning", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vattentraning/" }]
+    },
     "amenitiesPages": [{
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/",
       "keys": ["cafe"],
@@ -2604,6 +2612,10 @@
           "checkedAt": "2026-12-03T19:28:37.000Z"
         }
       }
+    },
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Gruppträning och vattenfys", "url": "https://www.ekero.se/uppleva-gora/badhuset/grupptraning-och-vattenfys" }]
     },
     "amenitiesPages": [
       {
@@ -2817,6 +2829,10 @@
         {
           "title": "Äventyrsbad och undervisningsbassäng",
           "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html"
+        },
+        {
+          "title": "Gruppträning och bokning",
+          "url": "https://www.varmdo.se/gustavsbergsbadet/simmatrana.4.4e920ca319618e167edfcd6.html"
         }
       ]
     },
@@ -2951,6 +2967,10 @@
           "checkedAt": "2026-12-03T19:28:37.000Z"
         }
       }
+    },
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Grupp- och vattenträning", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/grupp--och-vattentraning" }]
     },
     "name": "Sundbybergs simhall",
     "municipalityCode": "0183",
@@ -4349,6 +4369,10 @@
   },
   {
     "id": "norrtalje-badhus",
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/" }]
+    },
     "amenitiesPages": [{
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/",
       "keys": ["classes"],
@@ -4403,6 +4427,10 @@
   },
   {
     "id": "rimbo-badhus",
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/vattenfys-pa-rimbo-badhus/" }]
+    },
     "amenitiesPages": [
       {
         "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/",
@@ -4824,6 +4852,10 @@
   },
   {
     "id": "hallstavik-badhus",
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/vattenfys-pa-hallstavik-badhus/" }]
+    },
     "amenitiesPages": [{
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/vattenfys-pa-hallstavik-badhus/",
       "keys": ["classes"],
@@ -5643,6 +5675,10 @@
   },
   {
     "id": "huddingehallen",
+    "visit": {
+      "notes": [],
+      "links": [{ "title": "Gruppträning och bokning", "url": "https://www.huddinge.se/huddingehallen/grupptraning" }]
+    },
     "name": "Huddingehallen",
     "municipalityCode": "0126",
     "operator": "Huddinge kommun",
