@@ -8,6 +8,9 @@ export const outdoorDirectory = city + "/hitta-utomhusbassang/";
 export const outdoorStatus = "https://sites.google.com/view/statusutomhusbassanger/startsida";
 export const indoorStatus = "https://sites.google.com/view/statussimhallarna/";
 const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-av-vallingby-sim--och-idrottshall/";
+const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2024-09-23/agenda/r2r5-utl-upprustning-och-ombyggnad-av-vallingby-sim-och-idrottshallpdf?downloadMode=open#page=9";
+const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
+const alvsjobadetPoolBuilder = "https://www.berndorf-baederbau.com/en/referenzen/2586";
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=3";
 export const outdoorApi = city + "/api/serviceunitsapi/serviceunits?page%5Blimit%5D=50&page%5Boffset%5D=0&sort=Name&filter%5Bservicetype.id%5D=128";
 const theatre = "eriksdalsbadet";
@@ -469,8 +472,19 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
     .map(link => [link.url, link])).values()].slice(0, 5);
-  const projectLink = item.id === "vallingby-simhall" && closure && links.find(link => link.url === vallingbyProject);
-  if (projectLink) visitLinks.push(projectLink);
+  const projectUrl = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject }[item.id];
+  const projectLink = closure && links.find(link => link.url === projectUrl);
+  if (projectLink) {
+    visitLinks.push(projectLink);
+    // The operator links these approved designs during construction. Keep them out of the public pool inventory.
+    if (item.id === "vallingby-simhall") {
+      visitNotes.push("Enligt stadens beslut från 2024 planeras en 25-metersbassäng och två undervisningsbassänger med höj- och sänkbar botten.");
+      visitLinks.push({ title: "Stadens beslut om renoveringen", url: vallingbyDecision });
+    } else {
+      visitNotes.push("Efter renoveringen planeras tre uppvärmda bassänger – en simbassäng (25 × 13,2 m), en undervisningsbassäng (20 × 12 m) och en barnbassäng (7 × 7 m).");
+      visitLinks.push({ title: "Bassängernas mått enligt bassängbyggaren", url: alvsjobadetPoolBuilder });
+    }
+  }
   if (jarvabadetLayout) visitLinks.push({ title: "Bassängernas mått", url: jarvabadetCompletionReport });
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
     contact: parseContact($, item.environment === "outdoor" && item.id !== "nalstabadet" ? $("body") : main, item.url),
@@ -479,7 +493,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos, visit: { notes: [...new Set(visitNotes)].slice(0, 10), links: visitLinks },
-    sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
+    sources: { hours: source, facts: item.id === "vallingby-simhall" && projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
     outdoorStatusRequired: item.environment === "outdoor",
   };

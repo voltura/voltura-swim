@@ -663,6 +663,10 @@ test("Vällingby's renovation uses the more recent city update and keeps planned
   assert.match(old.closure.text, /undervisningsbassäng byggs/u);
   assert.match(old.closure.text, /tiden för färdigställande är osäker/u);
   assert.deepEqual(old.pools, []);
+  assert.equal(old.poolCount, undefined);
+  assert.match(old.visit.notes[0], /planeras en 25-metersbassäng och två undervisningsbassänger med höj- och sänkbar botten/u);
+  assert.equal(old.visit.links[0].url, project);
+  assert.match(old.visit.links[1].url, /^https:\/\/meetingspublic\.stockholm\.se\/.*mote-2024-09-23/u);
   assert.deepEqual(old.notices, []);
   const outage = section("2025-06-09");
   await refreshVallingbyRenovation(outage, old, undefined, async () => undefined, "2026-12-03T09:00:00Z");
@@ -674,6 +678,24 @@ test("Vällingby's renovation uses the more recent city update and keeps planned
   const withdrawn = section("2025-06-09");
   await refreshVallingbyRenovation(withdrawn, old, () => projectHtml.replace(timeline, ""), trySource, stamp);
   assert.equal(withdrawn.closure.url, item.url);
+});
+
+test("Älvsjöbadet links replacement pool dimensions while the operator announces renovation closure", () => {
+  const project = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
+  const item = { id: "alvsjobadet", name: "Älvsjöbadet", environment: "outdoor",
+    url: "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/alvsjobadet/" };
+  const stamp = "2026-12-03T08:30:00Z";
+  const heading = "<main><h1>Älvsjöbadet</h1><p>Badet renoveras och är stängt 2026.</p>";
+  const site = parseSection(heading + `<p><a href="${project}">Älvsjöbadet renoveras</a></p></main>`, item, stamp);
+  assert.deepEqual(site.closure, { text: "Badet renoveras och är stängt 2026.", url: item.url, to: "2026-12-31" });
+  assert.deepEqual(site.pools, []);
+  assert.equal(site.poolCount, undefined);
+  assert.deepEqual(site.hours, []);
+  assert.deepEqual(site.schedules, []);
+  assert.match(site.visit.notes[0], /planeras tre uppvärmda bassänger.*25 × 13,2 m.*20 × 12 m.*7 × 7 m/u);
+  assert.deepEqual(site.visit.links.map(link => link.url), [project, "https://www.berndorf-baederbau.com/en/referenzen/2586"]);
+  const noProject = parseSection(heading + "</main>", item, stamp);
+  assert.deepEqual(noProject.visit, { notes: [], links: [] });
 });
 
 test("Medley refresh reads venue-specific pool details and keeps their source on a temporary outage", async () => {
