@@ -630,6 +630,10 @@
       "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "\\(\\**Hopptornet \\d{1,2}" }
+    }, {
+      "url": "https://www.actic.se/hitta-gym/gym-i-eslov/eslov-karlsrobadet/",
+      "keys": ["gym"],
+      "evidence": { "gym": "^På Actic Karlsrobadet i Eslöv möts du av en inbjudande träningsmiljö med ett välutrustat gym\\b" }
     }],
     "name": "Karlsrobadet",
     "municipalityCode": "1285",
@@ -650,6 +654,10 @@
         {
           "title": "Badentré och biljettpriser",
           "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/priser/"
+        },
+        {
+          "title": "Actic gym och medlemskap",
+          "url": "https://www.actic.se/hitta-gym/gym-i-eslov/eslov-karlsrobadet/"
         }
       ]
     },
@@ -3549,6 +3557,11 @@
     "operator": "Storhogna Högfjällshotell & Spa",
     "format": "storhognaSwim",
     "url": "https://storhogna.se/att-gora/spa-och-pool/",
+    "amenitiesPages": [{
+      "url": "https://storhogna.se/att-gora/spa-och-pool/",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Gym\\s+\\d+\\s*kr\\b" }
+    }],
     "directory": "https://berg.se/uppleva-och-gora/idrottsanlaggningar-och-hallar",
     "address": "Värdshusvägen 4",
     "district": "Storhågna",
@@ -3576,6 +3589,9 @@
         "url": "https://book.storhogna.se/se/standalone-extras"
       }
     ],
+    "visit": {
+      "links": [{ "title": "Gym och pris", "url": "https://storhogna.se/att-gora/spa-och-pool/" }]
+    },
     "photoSources": [
       {
         "url": "https://storhogna.se/att-gora/spa-och-pool/",
@@ -12391,6 +12407,10 @@
       "url": "https://www.stenungsund.se/arenan/stenungsund-arena/om-stenungsund-arena/oppettider-stenungsund-arena",
       "keys": ["cafe"],
       "evidence": { "cafe": "Café, restaurang och bowling" }
+    }, {
+      "url": "https://www.stenungsund.se/arenan/stenungsund-arena/gym-och-grupptraning",
+      "keys": ["gym"],
+      "evidence": { "gym": "^STC driver en träningsanläggning i Stenungsund Arena\\." }
     }],
     "name": "Stenungsund Arena simhall",
     "municipalityCode": "1415",
@@ -12462,6 +12482,10 @@
         {
           "title": "Våra bassänger",
           "url": "https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger"
+        },
+        {
+          "title": "STC gym och medlemskap",
+          "url": "https://www.stc.se/gym/stenungsund-arena"
         }
       ]
     },
@@ -26788,6 +26812,10 @@
       "url": "https://www.molndal.se/abybadet/oppettider/alla-oppettider",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "I relaxavdelningen vid 50-metersbassängen finns tre slags öppettider" }
+    }, {
+      "url": "https://www.stc.se/gym/abybadet",
+      "keys": ["gym"],
+      "evidence": { "gym": "^(?:STC Åbybadet ligger[^.]{1,140}Åbybadet i Mölndal\\. Gymmet har direkt anslutning till badhuset|På STC Åbybadet tränar du i direkt anslutning till Åbybadet)\\b" }
     }],
     "name": "Åbybadet",
     "municipalityCode": "1481",
@@ -26844,6 +26872,10 @@
         {
           "title": "Bad, bastu och motionssim",
           "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim"
+        },
+        {
+          "title": "STC gym och medlemskap",
+          "url": "https://www.stc.se/gym/abybadet"
         }
       ]
     },
@@ -27565,6 +27597,11 @@
     "format": "datedLimeparkCalendar",
     "id": "vara-badhus",
     "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html", "accessibilityGuide": { "pattern": "^Portabel lift finns till flertalet pooler\\. Detta kräver att badgästen har en medföljande ledsagare/assistent\\b" } },
+    "amenitiesPages": [{
+      "url": "https://vara.se/varabadhus/motionssimochvattengymnastik/gym.1316.html",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Actic driver det moderna gymmet i Vara badhus\\." }
+    }],
     "name": "Vara badhus",
     "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html",
     "address": "Allégatan 45",
@@ -27642,6 +27679,10 @@
         {
           "title": "Öppettider och priser",
           "url": "https://vara.se/varabadhus/oppettiderochpriser.1168.html"
+        },
+        {
+          "title": "Actic gym och medlemskap",
+          "url": "https://www.actic.se/hitta-gym/gym-i-vara/vara-badhus/"
         }
       ]
     },
