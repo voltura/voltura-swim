@@ -10497,12 +10497,14 @@ function parseVattnetsHusAngelholm($, _venue, source, today) {
   return { hours, exceptions };
 }
 
-function piteaWindows(row, cutoff) {
+function piteaWindows(row, cutoff, includeActivity = false) {
   const clean = row.replace(/\([^)]*\)/gu, "");
   const ranges = clean.matchAll(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b([^\d]*)/gu);
   return Array.from(ranges, ([, a, b, c, d, suffix]) => {
     const start = suffix.includes("*") ? Math.max(cutoff ?? 0, minutes(a, b)) : minutes(a, b);
-    return { start, end: minutes(c, d) };
+    const activity = includeActivity && suffix.trim().match(/^(Simma|Träna|Leka|Hinderbad)\b/iu)?.[0].toLowerCase();
+    const note = { simma: "Motionssim", träna: "Träning i varmvattenbassängen", leka: "Lekbad", hinderbad: "Hinderbad" }[activity];
+    return { start, end: minutes(c, d), ...(note && { note }) };
   }).filter(({ start, end }) => start < end && end <= 1440);
 }
 
@@ -10541,6 +10543,25 @@ function parsePiteaIndoor($, venue, source, today) {
   const notices = [];
   const eventPattern = /Den (\d{1,2})\s*[-–]\s*(\d{1,2}) (\p{L}+) är stora bassängen stängd på grund av simtävling\b/iu;
   const lap = hours[0];
+  if (venue.groups[0].calendarName === "HORTLAX") {
+    const calm = text.map(row => row.match(/lugna vågor kommer finnas .*?dessa datum:\s*(.*?)\s+kl\.?\s*(\d{1,2}(?:[.:]\d{2})?\s*[-–]\s*\d{1,2}(?:[.:]\d{2})?)/iu)).find(Boolean);
+    if (calm) {
+      const [calmHours] = piteaWindows(calm[2]);
+      for (const [label] of calm[1].matchAll(/\b\d{1,2}\/\d{1,2}\b/gu)) {
+        const date = dateOf(label, today);
+        if (!calmHours || !date || date < today || date < lap.validFrom || date > lap.validTo) continue;
+        const windows = lap.week[weekday(date)].flatMap(window => {
+          const [event] = poolHoursWithin([window], [calmHours]);
+          return event ? [
+            ...capPoolHours([window], event.start),
+            { ...event, note: "Lugna vågor, från 5 år i målsmans sällskap", restricted: true },
+            ...(event.end < window.end ? [{ ...window, start: event.end }] : []),
+          ] : [window];
+        });
+        if (windows.some(window => window.restricted)) addOverride(exceptions, lap, date, windows);
+      }
+    }
+  }
   if (venue.groups[0].calendarName === "ÖJEBYN") {
     const event = text.find(row => eventPattern.test(row));
     const competition = event?.match(eventPattern);
@@ -10567,6 +10588,11 @@ function piteaHolidayHours(venue, html, today, hours) {
   const $ = load(html);
   const title = $("h2").filter((_, node) => normal($(node).text()) === "Öppettider").last();
   const rows = title.nextUntil("h1,h2,h3", "p").toArray().flatMap(node => lines($, node));
+  const eventRows = lines($, heading($, "^Jullovsevent$").nextUntil("h1,h2,h3", "p"));
+  const eveIndex = eventRows.findIndex(row => /^JULAFTONSÖPPET\b.*\b24\/12\b/iu.test(row));
+  const eveActivity = eveIndex >= 0 && /Munksund simhall/iu.test(eventRows[eveIndex + 1] ?? "")
+    ? eventRows.slice(eveIndex + 2).find(row => /Simma\s*[-–]\s*\d{1,2}[.:]\d{2}.*Leka/iu.test(row)) : undefined;
+  const eveWindows = eveActivity ? piteaWindows(eveActivity, undefined, true) : [];
   const names = new Set(["ÖJEBYN", "VARMBADET", "MUNKSUND", "HORTLAX"]);
   const dateLabels = new RegExp("(" + weekdays.join("|") + ")\\s+(\\d{1,2}\\/\\d{1,2})", "giu");
   const published = new Map();
@@ -10589,13 +10615,18 @@ function piteaHolidayHours(venue, html, today, hours) {
       const name = active ?? "MUNKSUND";
       for (const date of dates) {
         const day = published.get(date);
-        day.set(name, [...(day.get(name) ?? []), ...piteaWindows(row, venue.membersOnlyBefore ?? 480)]);
+        day.set(name, [...(day.get(name) ?? []), ...piteaWindows(row, venue.membersOnlyBefore ?? 480, true)]);
       }
     }
   }
   if (!published.size) throw new Error("Missing current Piteå holiday calendar");
   const exceptions = [];
   for (const [date, byPool] of published) {
+    const christmasSwim = date.endsWith("-12-24") && byPool.get("MUNKSUND");
+    if (christmasSwim?.length === 1 && eveWindows.length === 2 && eveWindows[0].start === christmasSwim[0].start
+      && eveWindows[0].end === eveWindows[1].start && eveWindows[1].end === christmasSwim[0].end) {
+      byPool.set("MUNKSUND", eveWindows);
+    }
     for (const spec of venue.groups) addOverride(exceptions, hours.find(group => group.label === spec.label), date, byPool.get(spec.calendarName) ?? []);
   }
   return { exceptions, notices: [] };

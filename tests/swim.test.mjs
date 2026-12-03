@@ -81,6 +81,34 @@ test("Umeå-area pools retain public schedules and mark restricted sessions", as
   assert.deepEqual(vilhelmina.hours[1].week[3], [{ start: 390, end: 480 }]);
 });
 
+test("Piteå holiday hours preserve pool activities and Hortlax's dated calm swim", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const weeklyRows = days.map(day => `<p>${day}:<br>06.00-08.00 Simma<br>14.00-19.00 Leka*</p>`).join("");
+  const holiday = `<main><h2>Jullovsevent</h2>
+    <p>JULAFTONSÖPPET Tisdag 24/12 07.00-12.00<br>📍 Munksund simhall<br>07.00-09.00 Simma - 09.00-12.00 Leka</p>
+    <h2>Öppettider</h2>
+    <p>ONSDAG 23/12<br>MUNKSUND<br>06.00-08.00 Simma*<br>10.00-14.00 Hinderbad<br>HORTLAX<br>08.00-10.00 Simma*<br>10.00-14.00 Leka</p>
+    <p>Torsdag 24/12<br>07.00-12.00<br>MUNKSUND JULAFTONSÖPPET</p><p>ONSDAG 6/1<br>Alla simhallar stängda</p></main>`;
+  const parse = (id, html, special = holiday) => parseRegistered(venues.find(venue => venue.id === id), html, html,
+    "2026-12-04", "2026-12-04T10:00:00Z", special).sections[0];
+  const munksund = parse("munksunds-simhall", `<main class="mainbody"><p>Öppettider Munksund</p><p>31 augusti - 28 maj 2027</p>${weeklyRows}</main>`);
+  assert.deepEqual(munksund.exceptions.map(item => [item.from, item.intervals]), [
+    ["2026-12-23", [{ start: 600, end: 840, note: "Hinderbad" }]],
+    ["2026-12-24", [{ start: 420, end: 540, note: "Motionssim" }, { start: 540, end: 720, note: "Lekbad" }]],
+    ["2027-01-06", []],
+  ]);
+  const hortlax = parse("hortlax-simhall", `<main class="mainbody">
+    <p>*En nyhet är lugna vågor. Lugna vågor kommer finnas 1 gång/månaden dessa datum: 2/10, 23/10, 20/11 och 18/12 kl 14-16.</p>
+    <p>Öppettider Hortlax simhall 5/10 - 25/4</p>${weeklyRows}</main>`);
+  const calm = hortlax.exceptions.find(item => item.from === "2026-12-18");
+  assert.deepEqual(calm.intervals, [
+    { start: 360, end: 480 }, { start: 840, end: 960, note: "Lugna vågor, från 5 år i målsmans sällskap", restricted: true },
+    { start: 960, end: 1140 },
+  ]);
+  assert.deepEqual(hortlax.exceptions.find(item => item.from === "2026-12-24").intervals, []);
+});
+
 test("Midgårdsbadet keeps separate weekly and dated teaching and rehab hours", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "midgardsbadet");
