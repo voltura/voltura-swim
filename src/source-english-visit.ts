@@ -104,6 +104,10 @@ Tillgänglighet|Accessibility
 Bassänger och badregler|Pools and pool rules
 Aktuella öppettider från IK Elmer|Current opening hours from IK Elmer
 Badhusets information om öppettider|Opening hours from the swimming hall
+Naturkartan anger att badet kan vara tillfälligt stängt. Kontrollera med badet före besöket.|Naturkartan indicates that the pool may be temporarily closed. Check with the pool before visiting.
+Jörns Evenemang & Samhällsservice listar allmänt bad måndag, tisdag och fredag 15.00–19.00. Kontrollera aktuella tider med badet.|Jörns Evenemang & Samhällsservice lists public swimming on Mondays, Tuesdays and Fridays from 15:00 to 19:00. Check current hours with the pool.
+Allmänt bad enligt Jörns Evenemang & Samhällsservice|Public swimming listed by Jörns Evenemang & Samhällsservice
+Aktuella öppettider från Jörns Bad & Sport|Current opening hours from Jörns Bad & Sport
 Sommaraktiviteter i Junsele|Summer activities in Junsele
 Schema och bokning för Kaitumbadet|Kaitumbadet timetable and bookings
 Öppettider för bad och motionssim|Opening hours for swimming and lap swimming
@@ -123,6 +127,7 @@ Boka via BokaMera|Book through BokaMera
 Besöksinformation och bassängschema|Visitor information and pool timetable
 Hitta hit|Getting here
 Aktuellt från Kälarne Badet|Latest updates from Kälarne Badet
+Kommunen anger öppet bad måndagar och torsdagar under terminstid. Kontrollera aktuella klockslag med badet.|The municipality lists public swimming on Mondays and Thursdays during school terms. Check current hours with the pool.
 Bassänger och vattenrutschbana|Pools and waterslide
 Entré och öppettider|Admission and opening hours
 Relaxavdelning|Relaxation area

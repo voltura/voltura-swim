@@ -1623,6 +1623,22 @@ test("registered facts accept structured addresses and coordinates and fall back
   assert.deepEqual(facts(" ", 91, 18.2, maps), { address: venue.address, location: [59.5, 18.3] });
 });
 
+test("Junosuando surfaces its possible closure while availability stays unconfirmed", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "junosuando-badhus");
+  const today = "2026-12-03";
+  const checkedAt = today + "T10:00:00Z";
+  const parse = html => parseRegistered(venue, "<main><h1>Junosuando badhus</h1>" + html + "</main>", undefined, today, checkedAt);
+  const heading = "<h2>Denna plats är tillfälligt stängt</h2>";
+  const facility = parse('<section class="site-page-closed">' + heading + "</section>");
+  const [section] = facility.sections;
+  assert.deepEqual(section.notices, [{ url: venue.url, ongoing: true,
+    text: "Naturkartan anger att badet kan vara tillfälligt stängt. Kontrollera med badet före besöket." }]);
+  assert.equal(section.closure, undefined);
+  assert.equal(availability(facility, new Date(checkedAt), true).kind, "unconfirmed");
+  assert.deepEqual(parse(heading).sections[0].notices, []);
+});
+
 test("Hindåsgården publishes public weekday spa hours and leaves unlisted weekends unknown", () => {
   const venue = { id: "hindasgarden-spa", name: "Hindåsgården Spa", operator: "Hindåsgården",
     municipalityCode: "1401", format: "hindasgardenHours", url: "https://hindasgarden.se/spa/" };

@@ -3660,7 +3660,7 @@
     ],
     "visit": {
       "notes": [
-        "Kommunen anger öppet bad måndagar och torsdagar under terminstid. Badets Facebooksida har aktuella klockslag."
+        "Kommunen anger öppet bad måndagar och torsdagar under terminstid. Kontrollera aktuella klockslag med badet."
       ],
       "links": [
         {
@@ -7229,12 +7229,16 @@
     "contactSelector": ".elementor-element-9c012f5",
     "visit": {
       "notes": [
-        "Badet hänvisar till sitt Instagramkonto eller till personalen för aktuella öppettider och priser."
+        "Jörns Evenemang & Samhällsservice listar allmänt bad måndag, tisdag och fredag 15.00–19.00. Kontrollera aktuella tider med badet."
       ],
       "links": [
         {
           "title": "Aktuella öppettider från Jörns Bad & Sport",
           "url": "https://www.instagram.com/jorns_bad_sport/"
+        },
+        {
+          "title": "Allmänt bad enligt Jörns Evenemang & Samhällsservice",
+          "url": "https://jorn.se/idrott/"
         }
       ]
     },
@@ -9845,6 +9849,9 @@
     "url": "https://www.naturkartan.se/sv/norrbottens-lan/badhus-junosuando",
     "directory": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/idrottsanlaggningar/",
     "requiredText": "Junosuando badhus",
+    "closedSelector": ".site-page-closed h2",
+    "closedPattern": "^Denna plats är tillfälligt stängt$",
+    "closureNotice": "Naturkartan anger att badet kan vara tillfälligt stängt. Kontrollera med badet före besöket.",
     "address": "Gamla centralskolan",
     "district": "Junosuando",
     "location": [67.426064, 22.507063],

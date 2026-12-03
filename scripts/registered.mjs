@@ -12560,6 +12560,7 @@ function parseSeason($, venue, source, today) {
   }
   const closureText = venue.closedSelector ? normal($(venue.closedSelector).first().text()) : text;
   if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(closureText)) {
+    if (venue.closureNotice) return { notices: [{ text: venue.closureNotice, url: source.url, ongoing: true }] };
     return { closure: { text: venue.closureText ?? "Stängt för säsongen", url: source.url } };
   }
   if (venue.closedOnDatePattern) {
