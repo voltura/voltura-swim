@@ -56,3 +56,20 @@ test("arena contacts exclude adjacent departments and other pool sites", async (
     }
   }
 });
+
+test("Alsen refreshes the named private booking contact and keeps historical readings separate", async () => {
+  const { parseRegistered } = await import("../scripts/registered.mjs");
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "alsens-badhus");
+  const page = '<main><h2>Privata bokningar</h2><p>Privata bokningar för badhusen i Alsen, Krokom och Änge sker via Fritidsavdelningen.'
+    + '<br>Kontakta bokningsansvarig på Fritidsavdelningen på 0640 123 45 eller skicka epost till:</p><p>badhus@example.se</p>'
+    + '<h2>Övriga frågor</h2><p>Telefon: 0640 555 55 E-post: kommun@example.se</p></main>';
+  const parse = html => parseRegistered(venue, html, html, "2026-12-03", "2026-12-03T08:00:00Z").sections[0];
+  const section = parse(page);
+  assert.equal(section.contact.phone, "0640 123 45");
+  assert.equal(section.contact.email, "badhus@example.se");
+  assert.equal(section.pools[0].name, "Simbassängen");
+  assert.equal(section.pools[0].temperature, undefined);
+  assert.equal(section.amenities.accessible?.available ?? null, null);
+  assert.equal(parse(page.replace("0640 123 45", "").replace("badhus@example.se", "")).contact, undefined);
+});

@@ -14679,9 +14679,9 @@ function parsedFacts($, venue, url) {
 
 function municipalReception($, heading, source) {
   const lines = facilityPageText($, heading);
-  const row = lines.find(text => /Telefon\s*:?\s*0\d+/iu.test(text));
-  const phone = row?.match(/Telefon\s*:?\s*(0\d{1,3}[- ]\d[\d -]{4,11}\d)/iu)?.[1];
-  const email = lines.join(" ").match(/E-post:\s*([\w.%+-]+@[\w.-]+\.[a-z]{2,})\b/iu)?.[1];
+  const text = lines.join(" ");
+  const phone = text.match(/(?:Telefon\s*:?|Kontakta bokningsansvarig på Fritidsavdelningen på)\s*(0\d{1,3}[- ]\d[\d -]{4,11}\d)/iu)?.[1];
+  const email = text.match(/(?:E-post|skicka epost till):\s*([\w.%+-]+@[\w.-]+\.[a-z]{2,})\b/iu)?.[1];
   const sharedSocial = $("main a[href]").filter((_, node) =>
     /^Friluftsbad i Lunds kommun \(Facebook\.com\)$/iu.test(normal($(node).text()))).first().attr("href");
   const facebook = sharedSocial && parseContact($, $([]), source, [sharedSocial])?.facebook;
