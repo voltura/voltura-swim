@@ -17,7 +17,7 @@ registerHooks({
   },
 });
 
-const { availability, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, upcomingHolidays, visitDisruption } = await import("../src/availability.ts");
+const { availability, fresh, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, upcomingHolidays, visitDisruption } = await import("../src/availability.ts");
 const { counties, municipalities } = await import("../src/geography.ts");
 const { findFacilities, initialFilters, directions } = await import("../src/directory.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
@@ -65,6 +65,26 @@ function openTestVenue(date) {
     }],
   };
 }
+
+test("restricted reception times cannot make swimming available to all", () => {
+  const now = new Date("2026-12-02T12:00Z");
+  const venue = openTestVenue(now);
+  const section = venue.sections[0];
+  const [pool, entry] = section.hours;
+  entry.week[2] = [{ start: 720, end: 840, restricted: true, note: "Kort krävs" }, { start: 900, end: 960 }];
+  assert.deepEqual(publicHoursFor(section, pool, "2026-12-02"), [
+    { start: 720, end: 840, restricted: true, note: "Kort krävs" }, { start: 900, end: 960 },
+  ]);
+  assert.equal(availability(venue, now, true).kind, "opens");
+  assert.equal(availability(venue, now, true).start, 900);
+});
+
+test("source freshness tolerates small clock differences but rejects future timestamps", () => {
+  const now = new Date("2026-12-02T12:00Z");
+  assert.equal(fresh(stamp(new Date("2026-12-02T12:04Z")), now), true);
+  assert.equal(fresh(stamp(new Date("2026-12-03T12:00Z")), now), false);
+  assert.equal(fresh(stamp(new Date("2026-12-02T08:59Z")), now), false);
+});
 
 test("pool temperatures support cached catalogues and the warm-water filter", () => {
   const now = new Date("2026-12-02T12:00Z");
@@ -930,6 +950,11 @@ test("English source copy preserves access rules and leaves new notices availabl
   assert.match(englishForSource("Barn under 12 år måste, oavsett simkunnighet, alltid ha sällskap av ombytt, simkunnig och betalande vuxen. Läs igenom våra säkerhetsregler före ditt besök här hos oss."),
     /paying adult who can swim and is wearing swimwear/u);
   assert.equal(englishForSource("Priser"), "Prices");
+  assert.equal(englishForSource("Boka via BokaMera"), "Book through BokaMera");
+  assert.equal(englishForSource("Leklandskapet Inkariket"), "Inkariket play area");
+  assert.equal(englishForSource("Motionssim (18+)"), "Lap swimming (18+)");
+  assert.equal(englishForSource("Motionssim (16+)"), undefined);
+  assert.equal(englishForSource("Frisim"), "Open swim");
   assert.equal(englishForSource("En inomhusbarnpool med en rutschkana, fontäner och människor som leker i vattnet."),
     "A children’s indoor pool with a slide, fountains and people playing in the water.");
   assert.equal(englishForSource("Opåverkad bassäng öppnar först när felet har avhjälpts."), undefined);

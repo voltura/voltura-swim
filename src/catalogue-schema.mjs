@@ -1,0 +1,76 @@
+// This validator also runs inside the generated service worker. Keep its checks self-contained.
+export function isCatalogue(data, minimumFacilities = 1) {
+  const object = value => Boolean(value && typeof value === "object" && !Array.isArray(value));
+  const text = value => typeof value === "string";
+  const list = (value, check) => Array.isArray(value) && value.every(check);
+  const optional = (value, check) => value === undefined || check(value);
+  const id = value => text(value) && /^[a-z0-9-]+$/u.test(value);
+  const timestamp = value => text(value) && Number.isFinite(Date.parse(value));
+  const date = value => /^\d{4}-\d{2}-\d{2}$/u.test(value) && timestamp(value)
+    && new Date(value).toISOString().slice(0, 10) === value;
+  const protocols = new Map();
+  const url = (value, allowHttp = false) => {
+    if (!text(value)) return false;
+    if (!protocols.has(value)) {
+      try { protocols.set(value, new URL(value).protocol); }
+      catch { protocols.set(value, ""); }
+    }
+    const protocol = protocols.get(value);
+    return protocol === "https:" || allowHttp && protocol === "http:";
+  };
+  const source = value => url(value?.url) && (value.checkedAt === "" || timestamp(value.checkedAt)) && optional(value.referenceDate, date);
+  const bounds = value => Number.isInteger(value?.start) && Number.isInteger(value.end)
+    && value.start >= 0 && value.start < value.end && value.end <= 1440;
+  const interval = value => bounds(value) && optional(value.note, text) && optional(value.restricted, flag => typeof flag === "boolean");
+  const link = value => url(value?.url) && text(value.title ?? value.label);
+  const validDates = value => optional(value.from, date) && optional(value.to, date) && (!value.from || !value.to || value.from <= value.to);
+  const notice = value => url(value?.url) && text(value.text) && validDates(value);
+  const kind = value => ["swim", "gym", "entry"].includes(value);
+  const point = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
+    && Math.abs(value[0]) <= 90 && Math.abs(value[1]) <= 180;
+  const temperature = value => Number.isFinite(value) || Array.isArray(value) && value.length === 2 && value.every(Number.isFinite) && value[0] <= value[1];
+  const minute = value => Number.isInteger(value) && value >= 0 && value <= 1440;
+  const holiday = value => text(value) || text(value?.name) &&
+    (["closed", "regular"].includes(value.kind) || value.kind === "cap" && minute(value.end));
+  const schedule = value => link(value) && validDates(value) && optional(value.checkedAt, stamp => stamp === "" || timestamp(stamp))
+    && optional(value.windows, windows => list(windows, window => bounds(window) && date(window.date)
+      && (window.publicLanes === null || Number.isInteger(window.publicLanes) && window.publicLanes >= 0) && list(window.activities, text)));
+  const amenity = value => typeof value?.available === "boolean" || value?.available === null;
+  const sectionIds = new Set();
+
+  function isSection(section) {
+    if (!id(section?.id) || sectionIds.has(section.id)) return false;
+    sectionIds.add(section.id);
+    return text(section.name) && ["indoor", "outdoor", "mixed"].includes(section.environment)
+      && optional(section.address, text) && optional(section.district, text) && optional(section.location, point)
+      && object(section.sources) && source(section.sources.hours) && source(section.sources.facts)
+      && Object.values(section.sources).every(source)
+      && list(section.hours, group => text(group?.label) && kind(group.kind) && source(group.source) && list(group.notes, text)
+        && validDates({ from: group.validFrom, to: group.validTo })
+        && list(group.week, day => day === null || list(day, interval)) && group.week.length === 7)
+      && list(section.holidays, holiday)
+      && list(section.exceptions, value => date(value?.from) && date(value.to) && validDates(value)
+        && optional(value.label, text) && optional(value.kind, kind) && optional(value.cap, minute)
+        && optional(value.intervals, entries => list(entries, interval)))
+      && optional(section.closure, notice) && list(section.notices, notice)
+      && list(section.pools, pool => text(pool?.name) && optional(pool.temperature, temperature))
+      && list(section.schedules, schedule) && list(section.booking, link)
+      && optional(section.visit, visit => object(visit) && list(visit.notes ?? [], text) && list(visit.links ?? [], link))
+      && optional(section.photos, photos => list(photos, photo => url(photo?.url) && url(photo.source) && text(photo.caption) && optional(photo.preview, url)))
+      && optional(section.contact, contact => object(contact) && optional(contact.phone, text) && optional(contact.email, text))
+      && object(section.amenities) && ["sauna", "hotTub", "gym", "classes"].every(key => amenity(section.amenities[key]))
+      && Object.values(section.amenities).every(amenity);
+  }
+
+  return data?.version === 1 && timestamp(data.generatedAt) && list(data.directories, source)
+    && optional(data.coverage, coverage => list(coverage, entry => text(entry?.municipalityCode)
+      && ["in review", "coverage verified", "reviewed with no eligible pool"].includes(entry.status)
+      && list(entry.sources, address => url(address, true))))
+    && Array.isArray(data.facilities) && data.facilities.length >= minimumFacilities
+    && new Set(data.facilities.map(facility => facility?.id)).size === data.facilities.length
+    && data.facilities.every(facility => id(facility?.id) && text(facility.name) && text(facility.municipality)
+      && text(facility.operator) && optional(facility.municipalityCode, text) && optional(facility.babysim, source)
+      && Array.isArray(facility.sections) && facility.sections.length > 0 && facility.sections.every(isSection)
+      && optional(facility.classes, classes => source(classes?.source) && date(classes.date)
+        && list(classes.sessions, value => text(value?.name) && bounds(value))));
+}

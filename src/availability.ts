@@ -86,6 +86,10 @@ export function upcomingHolidays(rules: HolidayRule[], date: string) {
   }).sort((a, b) => a.date.localeCompare(b.date));
 }
 
+// Directory rendering evaluates many schedules against the same few dates.
+let scheduleHolidayYear: number | undefined;
+let scheduleHolidayDates: Record<string, string>;
+
 export function noticeApplies(notice: { from?: string; to?: string }, date: string) {
   return (!notice.from || notice.from <= date) && (!notice.to || date <= notice.to);
 }
@@ -105,8 +109,12 @@ export function hoursFor(section: Section, hours: Hours, date: string): Interval
   const exact = published.filter(override => override.intervals).at(-1)?.intervals;
   const inPeriod = (!hours.validFrom || hours.validFrom <= date) && (!hours.validTo || date <= hours.validTo);
   const regular = exact ?? (inPeriod ? hours.week[weekday(date)] : null);
-  const dates = holidayDates(Number(date.slice(0, 4)));
-  const rules = normalizeHolidayRules(section.holidays).filter(rule => dates[rule.name.toLowerCase()] === date);
+  const year = Number(date.slice(0, 4));
+  if (scheduleHolidayYear !== year) {
+    scheduleHolidayDates = holidayDates(year);
+    scheduleHolidayYear = year;
+  }
+  const rules = normalizeHolidayRules(section.holidays).filter(rule => scheduleHolidayDates[rule.name.toLowerCase()] === date);
   if (!exact && rules.some(rule => rule.kind === "closed")) return [];
   const earliestCap = Math.min(...rules.filter(rule => !exact && rule.kind === "cap").map(rule => rule.end ?? 1440),
     ...published.flatMap(override => override.cap ?? []));
@@ -117,17 +125,24 @@ export function hoursFor(section: Section, hours: Hours, date: string): Interval
 export function publicHoursFor(section: Section, hours: Hours, date: string): Interval[] | null {
   const swimming = hoursFor(section, hours, date);
   if (hours.kind !== "swim" || !swimming?.length) return swimming;
-  const entry = section.hours.filter(group => group.kind === "entry");
+  const entry = section.hours.filter(group => group.kind === "entry").map(group => hoursFor(section, group, date));
   if (!entry.length) return swimming;
-  const gates = entry.flatMap(group => hoursFor(section, group, date) ?? []);
-  if (!gates.length && entry.some(group => hoursFor(section, group, date) === null)) return null;
-  return swimming.flatMap(interval => gates.map(gate => ({ ...interval,
-    start: Math.max(interval.start, gate.start), end: Math.min(interval.end, gate.end) }))
-    .filter(interval => interval.start < interval.end));
+  const gates = entry.flatMap(group => group ?? []);
+  if (!gates.length && entry.includes(null)) return null;
+  return swimming.flatMap(interval => gates.flatMap(gate => {
+    const start = Math.max(interval.start, gate.start);
+    const end = Math.min(interval.end, gate.end);
+    if (start >= end) return [];
+    const note = interval.note ?? gate.note;
+    return [{ start, end, ...(interval.restricted || gate.restricted ? { restricted: true } : {}), ...(note ? { note } : {}) }];
+  }));
 }
 
 export function fresh(source: Source | undefined, now: Date) {
-  return Boolean(source && Number.isFinite(Date.parse(source.checkedAt)) && now.getTime() - Date.parse(source.checkedAt) <= staleMs);
+  if (!source) return false;
+  const age = now.getTime() - Date.parse(source.checkedAt);
+  // Allow minor clock skew without trusting a timestamp arbitrarily far in the future.
+  return age >= -5 * 60_000 && age <= staleMs;
 }
 
 type Availability = {

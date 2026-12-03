@@ -14,6 +14,7 @@ export const initialFilters = (): Filters => ({ query: "", open: false, environm
 export type Sort = "availability" | "name" | "nearest" | "popular";
 
 const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const compareName = new Intl.Collator("sv").compare;
 const radians = (value: number) => value * Math.PI / 180;
 export function distance(a: Point, b: Point) {
   const dLat = radians(b[0] - a[0]);
@@ -25,15 +26,16 @@ export function distance(a: Point, b: Point) {
 export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
   ratings?: PoolRatings) {
   const terms = fold(filters.query).split(/\s+/u).filter(Boolean);
+  const amenities = [...filters.amenities];
+  const at = filters.plan ?? (filters.open ? localClock(now) : undefined);
+  if (filters.radius && !location) return [];
   const result = facilities.flatMap(facility => {
     if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
     const code = municipalityCode(facility);
     if (filters.county && !code.startsWith(filters.county) || filters.municipality && code !== filters.municipality) return [];
-    if (filters.radius && !location) return [];
-    if ([...filters.amenities].some(key => facilityAmenity(facility, key).available !== true)) return [];
+    if (amenities.some(key => facilityAmenity(facility, key).available !== true)) return [];
     const matchingPools = (section: Section) => section.pools.filter(pool => (!filters.length || pool.length === filters.length)
       && (!filters.temperature || Boolean(pool.temperature && pool.temperature[0] >= filters.temperature)));
-    const at = filters.plan ?? (filters.open ? localClock(now) : undefined);
     const currentWindows = (section: Section) => !at ? [] : section.schedules.flatMap(schedule => {
       if (!schedule.checkedAt || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
         || !schedule.from || !schedule.to || at.date < schedule.from || at.date > schedule.to) return [];
@@ -48,12 +50,17 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
         const pools = matchingPools(section);
         const blocked = currentWindows(section).filter(item => item.length && item.window.publicLanes === 0)
           .map(item => item.length);
-        return pools.some(pool => !blocked.includes(pool.length) || section.pools.filter(entry => entry.length === pool.length).length > 1);
+        return pools.some(pool => !blocked.includes(pool.length) ||
+          section.pools.reduce((count, entry) => count + (entry.length === pool.length ? entry.quantity ?? 1 : 0), 0) > 1);
       }
       return true;
     });
-    const searchable = fold([facility.name, facility.municipality, countyName(code.slice(0, 2)), facility.operator, ...sections.flatMap(section => [section.name, section.address, section.district])].join(" "));
-    if (!sections.length || !terms.every(term => searchable.includes(term))) return [];
+    if (!sections.length) return [];
+    if (terms.length) {
+      const searchable = fold([facility.name, facility.municipality, countyName(code.slice(0, 2)), facility.operator,
+        ...sections.flatMap(section => [section.name, section.address, section.district])].join(" "));
+      if (!terms.every(term => searchable.includes(term))) return [];
+    }
     const includeHours = (section: Section, group: Hours) => {
       if (!filters.length && !filters.temperature) return true;
       const pools = matchingPools(section);
@@ -79,14 +86,14 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     return [{ facility, sections: availableSections, sectionStatuses, status, km: closest?.km ?? Infinity,
       nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: filters.plan, laneInfo }];
   });
-  const compareName = (a: Facility, b: Facility) => a.name.localeCompare(b.name, "sv");
   const rank = { open: 0, opens: 1, closed: 2, unconfirmed: 3 };
   return result.sort((a, b) => {
-    if (sort === "nearest") return (a.km - b.km) || compareName(a.facility, b.facility);
+    if (sort === "nearest") return (a.km - b.km) || compareName(a.facility.name, b.facility.name);
     if (sort === "popular") {
       const first = ratings?.get(a.facility.id);
       const second = ratings?.get(b.facility.id);
-      return (second?.average ?? 0) - (first?.average ?? 0) || (second?.count ?? 0) - (first?.count ?? 0) || compareName(a.facility, b.facility);
+      return (second?.average ?? 0) - (first?.average ?? 0) || (second?.count ?? 0) - (first?.count ?? 0)
+        || compareName(a.facility.name, b.facility.name);
     }
     if (sort === "availability") {
       const byStatus = rank[a.status.kind] - rank[b.status.kind];
@@ -96,7 +103,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
         if (byOpening) return byOpening;
       }
     }
-    return compareName(a.facility, b.facility);
+    return compareName(a.facility.name, b.facility.name);
   });
 }
 

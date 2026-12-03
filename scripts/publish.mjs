@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { colorModes, themeIds } from "../src/appearance.ts";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
 
 const dist = new URL("../dist/", import.meta.url);
@@ -18,8 +19,8 @@ for (const facility of catalogue.facilities) {
   const path = `bad/${facility.id}/`;
   const title = html(`${facility.name} · Voltura Swim`);
   const description = html(`${facility.name} in ${facility.municipality}. See swimming hours, pools and directions.`);
-  const document = root.replace("<title>Voltura Swim</title>", `<title>${title}</title>`)
-    .replace('property="og:title" content="Voltura Swim"', `property="og:title" content="${title}"`)
+  const document = root.replace("<title>Voltura Swim</title>", () => `<title>${title}</title>`)
+    .replace('property="og:title" content="Voltura Swim"', () => `property="og:title" content="${title}"`)
     .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu, (_match, prefix) => prefix + description)
     .replaceAll(site + '/"', site + "/" + path + '"');
   await mkdir(new URL(path, dist), { recursive: true });
@@ -28,7 +29,8 @@ for (const facility of catalogue.facilities) {
 await writeFile(rootPath, root);
 await writeFile(new URL("404.html", dist), root);
 const assets = (await readdir(new URL("assets/", dist))).sort().map(path => "assets/" + path);
-const worker = await readFile(new URL("sw.template.js", import.meta.url), "utf8");
+const worker = (await readFile(new URL("sw.template.js", import.meta.url), "utf8"))
+  .replace("__VALIDATE_CATALOGUE__", () => isCatalogue.toString());
 const installIcons = ["apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable.png"];
 const variants = themeIds.flatMap(theme => colorModes.map(mode => `${theme}-${mode}`)).filter(variant => variant !== "baltic-light");
 const branding = ["icon.svg", "manifest.webmanifest", ...installIcons,

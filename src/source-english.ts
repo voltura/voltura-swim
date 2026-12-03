@@ -1,3 +1,6 @@
+import { englishPoolLabels, englishTimetableLabels } from "./source-english-pools.ts";
+import { englishVisitLabels } from "./source-english-visit.ts";
+
 // Match the source wording. Changed rules use a verified translation or the original text.
 const normalized = (text: string) => text.normalize("NFC").trim().replace(/\s+/gu, " ").toLocaleLowerCase("sv");
 const pairs = (text: string) => text.trim().split("\n").map(line => {
@@ -6,6 +9,9 @@ const pairs = (text: string) => text.trim().split("\n").map(line => {
 });
 
 const phrases = new Map([
+  ...pairs(englishVisitLabels),
+  ...pairs(englishPoolLabels),
+  ...pairs(englishTimetableLabels),
   ...pairs(`
 Simhall|Swimming hall
 Öppet bara för personer med funktionsnedsättning|Open only to people with disabilities

@@ -10,6 +10,7 @@ import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
 import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
+import { isCatalogue } from "./catalogue-schema.mjs";
 import type { SwimMap } from "./map";
 import { operatorLogo } from "./operator-branding";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
@@ -37,6 +38,7 @@ let favorites = restoreFavorites();
 let cancelFavoriteReorder: (() => void) | undefined;
 let locale = resolveLanguage(settings.language, navigator.languages);
 let catalogue: Catalog | undefined;
+let fetchingCatalogue = false;
 let ratings: PoolRatings = new Map();
 let ratingsChecked = 0, ratingsLoading = false, ratingsFailed = false;
 let savingRating = false, ratingRevision = 0;
@@ -1365,14 +1367,15 @@ async function loadSourceCopy() {
 }
 
 async function loadCatalogue(showBusy = true) {
+  if (fetchingCatalogue) return;
+  fetchingCatalogue = true;
   if (showBusy) { loading = true; if (!catalogue) render(); }
   try {
     const response = await fetch(catalogUrl, { cache: "no-cache" });
     if (!response.ok) throw new Error("Catalogue request failed");
-    const data = await response.json() as Catalog;
-    if (data.version !== 1 || !Array.isArray(data.facilities) || !Number.isFinite(Date.parse(data.generatedAt))) {
-      throw new Error("Catalogue format changed");
-    }
+    const data: unknown = await response.json();
+    if (!isCatalogue(data)) throw new Error("Catalogue format changed");
+    loading = false;
     normalizeCatalogueTemperatures(data);
     const first = !catalogue;
     const changed = catalogue?.generatedAt !== data.generatedAt;
@@ -1399,7 +1402,10 @@ async function loadCatalogue(showBusy = true) {
   } catch {
     fetchFailed = true;
     if (!catalogue) { loading = false; render(); }
-  } finally { loading = false; }
+  } finally {
+    loading = false;
+    fetchingCatalogue = false;
+  }
 }
 
 applySettings();

@@ -2,52 +2,10 @@ import { appendFile, readFile, rename, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
-import { visitorAmenityKeys } from "../src/model.ts";
-
-const source = value => typeof value?.url === "string" && typeof value.checkedAt === "string"
-  && (value.referenceDate === undefined || /^\d{4}-\d{2}-\d{2}$/u.test(value.referenceDate));
-const text = value => typeof value === "string";
-const list = (value, check) => Array.isArray(value) && value.every(check);
-const bounds = value => Number.isFinite(value?.start) && Number.isFinite(value?.end)
-  && value.start >= 0 && value.start < value.end && value.end <= 1440;
-const link = value => text(value?.url) && text(value.title ?? value.label);
-const notice = value => text(value?.url) && text(value.text);
-
-function isSection(section) {
-  return typeof section?.id === "string" && typeof section.name === "string"
-    && (section.address === undefined || text(section.address))
-    && ["indoor", "outdoor", "mixed"].includes(section.environment)
-    && source(section.sources?.hours) && source(section.sources?.facts)
-    && list(section.hours, group => text(group?.label) && source(group.source) && list(group.notes, text)
-      && list(group.week, day => day === null || list(day, bounds)) && group.week.length === 7)
-    && list(section.holidays, value => text(value?.name))
-    && list(section.exceptions, value => text(value?.from) && text(value.to)
-      && (value.cap === undefined || (Number.isFinite(value.cap) && value.cap >= 0 && value.cap <= 1440))
-      && (value.intervals === undefined || list(value.intervals, bounds)))
-    && (!section.closure || notice(section.closure))
-    && list(section.notices, notice)
-    && list(section.pools, pool => text(pool?.name))
-    && list(section.schedules, value => link(value) && (!value.windows || list(value.windows, bounds)))
-    && list(section.booking, link)
-    && (!section.visit || (list(section.visit.notes ?? [], text) && list(section.visit.links ?? [], link)))
-    && (!section.photos || list(section.photos, photo => text(photo?.url) && text(photo.caption)))
-    && ["sauna", "hotTub", "gym", "classes", ...visitorAmenityKeys.filter(key => Object.hasOwn(section.amenities ?? {}, key))].every(key => {
-      const available = section.amenities?.[key]?.available;
-      return typeof available === "boolean" || available === null;
-    });
-}
+import { isCatalogue } from "../src/catalogue-schema.mjs";
 
 export function isCatalogSnapshot(data) {
-  const valid = data?.version === 1 && Number.isFinite(Date.parse(data.generatedAt))
-    && list(data.directories, source) && Array.isArray(data.facilities) && data.facilities.length >= 19
-    && new Set(data.facilities.map(facility => facility?.id)).size === data.facilities.length
-    && data.facilities.every(facility => typeof facility?.id === "string" && /^[a-z0-9-]+$/u.test(facility.id)
-      && ["name", "municipality", "operator"].every(field => typeof facility[field] === "string")
-      && Array.isArray(facility.sections) && facility.sections.length && facility.sections.every(isSection)
-      && (!facility.classes || list(facility.classes.sessions, value => text(value?.name) && bounds(value))));
-  if (!valid) return false;
-  const sectionIds = data.facilities.flatMap(facility => facility.sections.map(section => section.id));
-  return new Set(sectionIds).size === sectionIds.length;
+  return isCatalogue(data, 19);
 }
 
 const refreshedSectionFields = new Set(["hours", "holidays", "exceptions", "notices", "closure", "schedules", "sources"]);
