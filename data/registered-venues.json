@@ -3279,11 +3279,29 @@
         "pattern": "^Kom ihåg att vid behov boka en separat biljett även för ledsagaren eller tolken\\.$",
         "text": "Boka en separat biljett för ledsagare eller tolk vid behov."
       }]
+    }, {
+      "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
+      "title": "Vattengympa i Haparanda",
+      "rules": [{
+        "pattern": "en TV-skärm som visar övningar och träningsprogram",
+        "text": "Vattengympan görs på egen hand med övningar som visas på en skärm."
+      }]
+    }, {
+      "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/idrottshallarna",
+      "title": "Gym och kombinationskort på Aspen",
+      "rules": [{
+        "pattern": "^Kombinationskort \\(Idrottshall \\+ simhall\\)$",
+        "text": "Gymmet ligger i Aspens idrottshallar. Ett kombinationskort gäller för både idrottshall och simhall."
+      }]
     }],
     "amenitiesPages": [{
       "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "samt hopptorn, svikt och startpallar" }
+    }, {
+      "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/idrottshallarna",
+      "keys": ["gym"],
+      "evidence": { "gym": "För styrke- och fysträning finns ett välutrustat aktivitetsgym" }
     }],
     "contactUrl": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
     "contactSelector": "#svid12_59a3dedb19a7bbde07fa1f8 p:contains('E-post:')",
@@ -3312,8 +3330,7 @@
       }
     ],
     "amenities": [
-      "sauna",
-      "classes"
+      "sauna"
     ],
     "photoSources": [
       {
@@ -9161,6 +9178,13 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    }, {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
+      "title": "Åldersgräns för relaxen",
+      "rules": [{
+        "pattern": "Åldersgräns 18 år utom lördagar då vi har familjerelax.+i vuxet sällskap mot relaxtillägg.+Barn till och med 2 år går in gratis",
+        "text": "Relaxen har 18-årsgräns utom på lördagens familjerelax. Då kan barn besöka relaxen i vuxens sällskap. Barn till och med 2 år går in gratis, övriga barn betalar relaxtillägg."
+      }]
     }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
@@ -11683,6 +11707,14 @@
   },
   {
     "id": "sparbanken-nord-sport-och-simhall",
+    "amenitiesPages": [{
+      "url": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
+      "keys": ["hotTub", "sauna"],
+      "evidence": {
+        "hotTub": "^Här väntar 25-metersbanor,.+bubbelpool",
+        "sauna": "^Bastu/Dusch$"
+      }
+    }],
     "name": "Sparbanken Nord sport- och simhall",
     "municipalityCode": "2505",
     "operator": "Arvidsjaurs kommun",
@@ -11702,7 +11734,7 @@
       { "name": "Multibassäng", "kind": "teaching", "length": 10 },
       { "name": "Barnbassäng", "kind": "leisure" }
     ],
-    "amenities": ["sauna", "hotTub", "classes"],
+    "amenities": ["classes"],
     "photoSources": [
       {
         "url": "https://www.ncc.se/vara-projekt/ncc-bygger-arvidsjaur-nya-sport--och-simhall/",
@@ -31186,6 +31218,31 @@
   },
   {
     "id": "alvsbyns-sportcenter",
+    "amenitiesPages": [{
+      "url": "https://www.medley.se/alvsbyns-sportcenter",
+      "selector": "article.post-footer",
+      "keys": ["gym", "classes"],
+      "evidence": {
+        "gym": "Fräscht och modernt gym i Älvsbyn",
+        "classes": "ledarledda gruppträningspass"
+      }
+    }],
+    "visitPages": [{
+      "url": "https://www.medley.se/alvsbyns-sportcenter",
+      "title": "Träning på Älvsbyns sportcenter",
+      "selector": "article.post-footer p",
+      "rules": [{
+        "pattern": "träningsmedlemskap här på Älvsbyns sportcenter inte ingår vattenträning, bad eller simning",
+        "text": "Medleys träningsmedlemskap gäller för gym och gruppträning på land. Simhallen drivs av kommunen och har separat entré."
+      }]
+    }, {
+      "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/simhallsregler/",
+      "title": "Simhallens regler",
+      "rules": [{
+        "pattern": "motionssim kan banan breddas varpå stora trampolinen då hålls stängd",
+        "text": "Stora trampolinen kan stängas när motionssimningen behöver mer plats."
+      }]
+    }],
     "name": "Älvsbyns sportcenter",
     "municipalityCode": "2560",
     "operator": "Älvsbyns kommun",
@@ -31210,7 +31267,7 @@
       { "name": "Barnlandet", "kind": "leisure" },
       { "name": "Varmvattenbassängen", "kind": "teaching" }
     ],
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "amenities": ["sauna", "hotTub"],
     "visit": {
       "notes": ["Barnlandet är för barn upp till och med 6 år i vuxens sällskap. Motionssim har 12-årsgräns."],
       "links": [{
@@ -31238,6 +31295,14 @@
       "url": "https://www.kalix.se/Uppleva/SportCity/Bad/",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "I SportCitys stora bassäng.+leka i hopptorn" }
+    }],
+    "visitPages": [{
+      "url": "https://www.kalix.se/Uppleva/SportCity/",
+      "title": "Babybad på Kalix SportCity",
+      "rules": [{
+        "pattern": "Babybad 0.?3 år fredagar.+drop in! Ej ledarledd",
+        "text": "Babybad på fredagar är drop-in utan ledare."
+      }]
     }],
     "name": "Kalix SportCity",
     "municipalityCode": "2514",
@@ -31281,9 +31346,6 @@
       "classes"
     ],
     "visit": {
-      "notes": [
-        "Babybad på fredagar är drop-in utan ledare."
-      ],
       "links": [
         {
           "title": "Öppettider för bad och motionssim",
