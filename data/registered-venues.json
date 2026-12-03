@@ -2931,6 +2931,11 @@
   },
   {
     "id": "kvarnbadet",
+    "poolLaneCounts": {
+      "url": "https://www.tabysim.se/var-verksamhet/simskola/simskola-kvarnbadet-vallentuna/",
+      "heading": "Simskola - Kvarnbadet Vallentuna",
+      "prefixes": { "50 m": "En tempererad 50 metersbassäng med" }
+    },
     "poolTemperatures": {"allPoolsPrefix": "Vattnet i bassängerna på Kvarnbadet har en temperatur"},
     "name": "Kvarnbadet",
     "municipalityCode": "0115",
@@ -11752,7 +11757,12 @@
       {
         "name": "50-metersbassäng",
         "length": 50,
-        "kind": "lap"
+        "kind": "lap",
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://www.simrishamn.se/download/18.3228fdc318bcbdb7a551b3a/1699963321455/2022-12-20.pdf#page=80",
+          "checkedAt": "2026-12-03T18:49:52.415Z"
+        }
       },
       {
         "name": "Undervisningsbassäng",
@@ -19388,7 +19398,17 @@
     "district": "Landskrona",
     "location": [55.8694454, 12.8209664],
     "pools": [
-      { "name": "50-metersbassäng", "kind": "lap", "length": 50, "temperature": [25, 25] },
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50,
+        "temperature": [25, 25],
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://cdn-eu.swimify.com/competition_files/7767e675-eb11-4eb8-8e98-837394aa6cc1/archive/35jqm2mmkm80yx_Inbjudan%20Citadellsim%202026.pdf#page=2",
+          "checkedAt": "2026-12-03T18:49:52.415Z"
+        }
+      },
       { "name": "Barnbassäng", "kind": "leisure" },
       { "name": "Hoppbassäng", "kind": "diving" }
     ],
@@ -25784,6 +25804,10 @@
   },
   {
     "id": "sannabadet",
+    "poolLaneCounts": {
+      "url": "https://sannabadet.se/saker-att-g-ra-p-sannabadet",
+      "prefixes": { "50-metersbassäng": "1 50 m pool med" }
+    },
     "name": "Sannabadet",
     "municipalityCode": "1814",
     "operator": "Delfinens Simskola",
@@ -26019,7 +26043,12 @@
       {
         "name": "Motionsbassäng",
         "kind": "lap",
-        "length": 50
+        "length": 50,
+        "lanes": 10,
+        "lanesSource": {
+          "url": "https://www.karlshamn.se/wp-content/uploads/TFN-protokoll-2020-04-22.pdf#page=10",
+          "checkedAt": "2026-12-03T18:49:52.415Z"
+        }
       },
       {
         "name": "Hoppbassäng",
