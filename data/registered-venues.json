@@ -5818,6 +5818,24 @@
       64.867941,
       20.386758
     ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 16.5
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure",
+        "length": 3
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Stora bassängen är 8 meter bred och har bassänglift. Den används för motionssim och vattenlek.",
+        "Barnbassängen är 3 × 3 meter, 35 cm djup och har en liten rutschkana."
+      ]
+    },
     "groups": [
       {
         "calendar": "Boliden badhus Allmänt bad",
