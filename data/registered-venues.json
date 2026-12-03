@@ -5060,6 +5060,11 @@
   },
   {
     "id": "nossebrobadet",
+    "poolTemperatures": {
+      "url": "https://prod.e-srv.se/facilities/nossebrobadet",
+      "selector": "p",
+      "prefixes": { "Inomhusbassäng": "Välkommen och boka in dig till vår ledarledda vattenträning Vattenträningen är i vår inomhuspool där vi har" }
+    },
     "amenitiesPages": [{
       "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
       "keys": ["cafe"],

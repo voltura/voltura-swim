@@ -1254,6 +1254,8 @@ test("municipal basin inventories refresh published water temperatures by name",
     ["simhallsbadet-malmo", `<h2>50-metersbassäng</h2><ul><li>Djup: 1–1,6 meter.</li>
       <li>Vattentemperatur: 26–27 grader.</li></ul><h2>Undervisningsbassäng</h2><p>Vattentemperatur: 29–30 grader.</p>`,
     [[26, 27]]],
+    ["nossebrobadet", `<p>Välkommen och boka in dig till vår ledarledda vattenträning
+      Vattenträningen är i vår inomhuspool där vi har 33 varma grader.</p><p>Utomhuspoolen har 23 grader.</p>`, [[33, 33]]],
   ];
   const checkedAt = "2026-12-03T08:30:00Z";
   for (const [id, markup, expected] of cases) {
