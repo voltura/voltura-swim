@@ -276,6 +276,20 @@ test("Stockholm outdoor pools retain the published half hour after their last ad
   assert.equal(section.hours.length, 1);
 });
 
+test("Stockholm outdoor pool facts verify refreshments separately from an unspecified kiosk", () => {
+  const url = "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/jarvabadet/";
+  const item = { id: "jarvabadet", name: "Järvabadet", url, environment: "outdoor" };
+  const checkedAt = "2026-07-07T10:00:00Z";
+  const site = (facts, note) => `<main><h1>Järvabadet</h1><p>Anläggningen är stängd för säsongen.</p>
+    <h2>Fakta om anläggningen</h2><ul><li>${facts}</li></ul><h2>Bra att veta</h2><ul><li>${note}</li></ul></main>`;
+  const kiosk = "Det finns en kiosk på området som drivs i privat regi.";
+  const withServing = parseSection(site("Servering", kiosk), item, checkedAt);
+  assert.deepEqual(withServing.amenities.cafe, { available: true, source: { url, checkedAt } });
+  const withKiosk = parseSection(site("Livräddningskunnig personal på området", kiosk), item, checkedAt);
+  assert.equal(withKiosk.amenities.cafe, undefined);
+  assert.ok(withKiosk.visit.notes.includes(kiosk));
+});
+
 test("Karlsrobadet preserves reception hours and imports pre-purchased pass entry during the holiday", () => {
   const venue = { id: "karlsrobadet", name: "Karlsrobadet", municipalityCode: "1285", format: "karlsrobadet",
     url: "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/" };

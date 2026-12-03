@@ -467,6 +467,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) amenities.hotTub = { available: false };
   if (notices.some(notice => /bastu är igång/iu.test(notice.text))) amenities.sauna = { available: true };
   if (amenities.sauna.available === null && saunaOperatingNormally) amenities.sauna = { available: true, source };
+  if (item.environment === "outdoor" && facts.some(line => /^servering(?: som ligger i anslutning till badet\.)?$/iu.test(line))) {
+    amenities.cafe = { available: true, source };
+  }
   const photos = venuePhotos($, item, source.url);
   if (detail) photos.push(...venuePhotos(detail, item, extras.poolsUrl));
   const uniquePhotos = [...new Map(photos.map(photo => [new URL(photo.url).pathname.replace(/^.*?(?=\/(?:siteassets|filer)\/)/u, ""), photo])).values()];
@@ -477,7 +480,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     if (!/^(?:bra att veta|för dig (?:som har en|med) funktionsnedsättning|tillgänglighet|fakta om anläggningen)/iu.test(heading)) continue;
     for (const node of $(element).nextUntil("h2, h3").find("li").toArray()) {
       const note = normal($(node).text());
-      if (note.length < 310 && /lift|hiss|rullstol|anpassad|omklädningsrum|hänglås|barn under|sällskap|stegfri|entréavgift|hörselteknisk|kontrastmarkering|nedsatt rörelseförmåga|assistanshund/iu.test(note)) visitNotes.push(note);
+      if (note.length < 310 && /lift|hiss|rullstol|anpassad|omklädningsrum|hänglås|barn under|sällskap|stegfri|entréavgift|hörselteknisk|kontrastmarkering|nedsatt rörelseförmåga|assistanshund|^det finns en kiosk på området/iu.test(note)) visitNotes.push(note);
     }
   }
   for (const { title, contents } of poolSections) {

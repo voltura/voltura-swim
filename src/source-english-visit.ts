@@ -13,6 +13,7 @@ Familjebad i varmbadet|Family swimming in the warm pool
 Familjebad för en vuxen med ett till tre barn under sju år.|Family swimming for an adult with one to three children under seven.
 Varmbadet är 10 meter brett och 78–110 centimeter djupt.|The warm pool is 10 metres wide and 78–110 centimetres deep.
 25-metershallen stängd|25-metre hall closed
+Det finns en kiosk på området som drivs i privat regi.|There is an independently operated kiosk on the premises.
 Tillgänglighet – Bryggorna kan nås med rullstol via branta ramper. En av bassängerna har manuell lift.|Accessibility – The jetties can be reached by wheelchair via steep ramps. One pool has a manual lift.
 Anläggningen är kontantfri. Bubbelpoolen finns i relaxavdelningen, som har egen entrébiljett och 18-årsgräns.|The facility is cashless. The hot tub is in the spa area, which has a separate admission ticket and is for ages 18 and over.
 Öppettider och helgdagar|Opening hours and public holidays
