@@ -1032,6 +1032,36 @@ test("Stockholm diving towers need explicit hardware and Eriksdalsbadet public a
   assert.equal(clubOnly.amenities.divingTower, undefined);
 });
 
+test("Stockholm sauna evidence fills only gaps at the named indoor facilities", async () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const checkedAt = "2026-12-03T20:00:00Z";
+  const parse = async (id, facts = "", environment = "indoor", lead = "") => {
+    const section = parseSection(`<main><h1>${id}</h1>${lead}
+      <div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>
+      <h2>Fakta om anläggningen</h2><ul><li>Gym.</li>${facts}</ul></main>`,
+    { id, name: id, environment, url: `https://motionera.stockholm/trana-gymma-simma/${id}/` }, checkedAt);
+    const unexpectedFetch = () => assert.fail("The reviewed sauna evidence needs no live request");
+    await refreshStockholmFacilityAmenities(section, undefined, unexpectedFetch, unexpectedFetch, checkedAt);
+    return section.amenities;
+  };
+
+  const sandsborg = await parse("sandsborgsbadet");
+  assert.equal(sandsborg.sauna.available, true);
+  assert.match(sandsborg.sauna.source.url, /konstruktion-sandsborgsbadetpdf\?downloadMode=open#page=27$/u);
+  assert.ok(sandsborg.sauna.source.checkedAt < checkedAt);
+  assert.equal(sandsborg.gym.available, true);
+  const skarholmen = await parse("skarholmens-simhall");
+  assert.equal(skarholmen.sauna.available, true);
+  assert.match(skarholmen.sauna.source.url, /verksamhetsberattelse-2025-for-fastighetsnamndenpdf\?downloadMode=open#page=69$/u);
+  assert.deepEqual((await parse("husbybadet")).sauna, { available: null });
+  assert.deepEqual((await parse("sandsborgsbadet", "<li>Ingen bastu.</li>")).sauna, { available: false });
+  assert.deepEqual((await parse("sandsborgsbadet", "<li>Två bastur.</li>")).sauna, { available: true, count: 2 });
+  assert.deepEqual((await parse("sandsborgsbadet", "", "outdoor")).sauna, { available: null });
+  const closed = await parse("sandsborgsbadet", "", "indoor", "<p>Simhallen är stängd för renovering.</p>");
+  assert.deepEqual(closed.sauna, { available: null });
+});
+
 test("Stockholm visitor offers use the named café and booking evidence", async () => {
   const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
   const hours = `<div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${weekdays

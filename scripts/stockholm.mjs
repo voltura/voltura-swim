@@ -22,6 +22,12 @@ const eriksdalMaintenance = city + "/trana-gymma-simma/eriksdalsbadet/fragor-och
 const cityCafeReport = "https://www.wwf.se/app/uploads/2026/05/kioskvaltaren-final.pdf#page=31";
 const cityCafeReviewedAt = "2026-12-03T19:28:03Z";
 const cityCafes = { "akeshovs-simhall": "Café Mirbaz", "farsta-simhall": "Farstabaren" };
+// City property records identify the saunas. Bruce Studios lists each sauna with single-visit admission.
+const citySaunasReviewedAt = "2026-12-03T19:45:30Z";
+const citySaunas = {
+  sandsborgsbadet: "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2025-10-21/agenda/bilaga-2-utredning-konstruktion-sandsborgsbadetpdf?downloadMode=open#page=27",
+  "skarholmens-simhall": "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-02-17/agenda/godkand-r-1-verksamhetsberattelse-2025-for-fastighetsnamndenpdf?downloadMode=open#page=69",
+};
 const hogdalenPoolBuilder = "https://peab.se/projekt/hogdalens-simhall-stockholm/";
 const hogdalenGymProject = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-10-20/agenda/signerad-verksamhetsanpassning-i-hogdalens-sim-och-idrottshall-del-av-orby-41-inriktningsbeslutpdf-50268?downloadMode=open";
 const publicDivingHours = /^Allmänheten har tillgång till simhoppsbassängen på /iu;
@@ -438,6 +444,9 @@ export async function refreshVallingbyRenovation(section, previous, fetchOfficia
 }
 
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
+  if (section.environment === "indoor" && !section.closure && section.amenities.sauna.available === null && Object.hasOwn(citySaunas, section.id)) {
+    section.amenities.sauna = { available: true, source: fieldSource(citySaunas[section.id], citySaunasReviewedAt) };
+  }
   if (section.id === theatre) {
     if (!section.amenities.cafe && section.visit.links.some(link => link.url === eriksdalMaintenance)) {
       const cafe = await trySource(eriksdalMaintenance, async () => {
