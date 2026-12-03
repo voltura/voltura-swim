@@ -1605,6 +1605,42 @@ test("Växjö pool admission requires the named row in the currently linked muni
   assert.equal(unavailable.documentReads, 0);
 });
 
+test("Skellefteå companion swimming requires the adjacent single-ticket condition for an indoor pool", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "bolidens-badhus");
+  const [page] = venue.visitPages;
+  const [rule] = page.rules;
+  const date = "2026-12-04";
+  const openingHours = ["fredag 4", "lördag 5", "söndag 6", "måndag 7", "tisdag 8", "onsdag 9", "torsdag 10"]
+    .map((day, index) => ({ date: day + " december", time: "09.00–16.00", isToday: index === 0 }));
+  const hours = '<main><script type="application/json" data-id="app_data_test">' +
+    JSON.stringify({ items: venue.groups.map(({ calendar }) => ({ name: calendar, openingHours })) }) + "</script></main>";
+  const index = '<main><a href="' + new URL(page.url).pathname + '">Här gäller kortet</a></main>';
+  const title = "Erbjudanden från anslutna föreningar och andra aktörer.";
+  const boliden = "Bolidens badhus: Medföljande kompis badar eller går på gym gratis.";
+  const burea = boliden.replace("Bolidens", "Bureå");
+  const ticket = "Gäller om du köper engångs biljetter.";
+  const run = async (rows, previous) => importRegistered(async (url, format) => {
+    if (url === venue.url) return "<main><h1>Bolidens badhus</h1></main>";
+    if (url === venue.hoursUrl) return hours;
+    if (url === page.linkedFrom) return index;
+    if (url === page.url && format === "bytes") return municipalDocument([title, ...rows], page.pdfPage);
+    throw new Error("Unrelated fixture URL");
+  }, async (label, read) => {
+    if (label !== venue.name && !URL.canParse(label)) return;
+    try { return await read(); } catch { return undefined; }
+  }, previous, date + "T08:30:00Z", date);
+  const visit = facilities => facilities.find(entry => entry.id === venue.id).sections[0].visit;
+
+  const confirmed = await run([boliden, ticket, burea, ticket]);
+  assert.ok(visit(confirmed).notes.includes(rule.text));
+  assert.ok(visit(confirmed).links.some(link => link.url === page.url));
+
+  const missingCondition = await run([boliden, burea, ticket], { facilities: confirmed });
+  assert.ok(!visit(missingCondition).notes.includes(rule.text));
+  assert.ok(!visit(missingCondition).links.some(link => link.url === page.url));
+});
+
 test("Ekbacksbadet refreshes the indoor hot tub count and preserves its source on a request failure", async () => {
   const home = "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet";
   const details = home + "/om-badet.html";

@@ -3266,6 +3266,20 @@
   },
   {
     "id": "haparanda-simhall",
+    "visitPages": [{
+      "url": "https://www.haparanda.se/fritid-och-kultur/kultur-och-nojen/ga-gratis-med-kaikukortet",
+      "requiredText": "^Aspenhallen \\(sim- och sporthall\\)$",
+      "title": "Kaikukortet i Haparanda",
+      "rules": [{
+        "heading": "Ledsagare får följa med gratis",
+        "pattern": "^Arrangörer som deltar i Kaikukortet förbinder sig att ge ledsagare eller tolk fri entré\\.$",
+        "text": "Med Kaikukortet går din ledsagare eller tolk in gratis på Aspenhallen."
+      }, {
+        "heading": "Ledsagare får följa med gratis",
+        "pattern": "^Kom ihåg att vid behov boka en separat biljett även för ledsagaren eller tolken\\.$",
+        "text": "Boka en separat biljett för ledsagare eller tolk vid behov."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
       "keys": ["divingTower"],
@@ -8391,6 +8405,18 @@
   },
   {
     "id": "bolidens-badhus",
+    "visitPages": [{
+      "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
+      "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
+      "pdfPage": 1,
+      "requiredText": "^Erbjudanden från anslutna föreningar och andra aktörer\\.$",
+      "title": "Kompiskortet i Skellefteå",
+      "rules": [{
+        "pattern": "^Bolidens badhus: Medföljande kompis badar eller går på gym gratis\\.$",
+        "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
+        "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
+      }]
+    }],
     "name": "Bolidens badhus",
     "operator": "Skellefteå kommun",
     "municipalityCode": "2482",
@@ -8748,6 +8774,18 @@
   },
   {
     "id": "burea-badhus",
+    "visitPages": [{
+      "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
+      "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
+      "pdfPage": 1,
+      "requiredText": "^Erbjudanden från anslutna föreningar och andra aktörer\\.$",
+      "title": "Kompiskortet i Skellefteå",
+      "rules": [{
+        "pattern": "^Bureå badhus: Medföljande kompis badar eller går på gym gratis\\.$",
+        "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
+        "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
       "keys": ["cafe"],
@@ -8800,6 +8838,18 @@
   },
   {
     "id": "burtrask-badhus",
+    "visitPages": [{
+      "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
+      "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
+      "pdfPage": 1,
+      "requiredText": "^Erbjudanden från anslutna föreningar och andra aktörer\\.$",
+      "title": "Kompiskortet i Skellefteå",
+      "rules": [{
+        "pattern": "^Burträsk badhus: Medföljande kompis badar eller går på gym gratis\\.$",
+        "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
+        "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
       "keys": ["cafe"],
@@ -8852,6 +8902,16 @@
   },
   {
     "id": "vitbergsbadet",
+    "visitPages": [{
+      "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=4",
+      "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
+      "pdfPage": 4,
+      "title": "Kompiskortet i Skellefteå",
+      "rules": [{
+        "pattern": "^Vitbergsbadet: Medföljande kompis badar gratis\\.$",
+        "text": "Med Kompiskortet badar din medföljande kompis gratis."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://skellefteacamping.se/skelleftea/besoksinformation/tillganglighet#h-Vitbergsbadetutebad",
       "accessibilityGuide": {
@@ -9009,6 +9069,18 @@
   },
   {
     "id": "byske-badhus",
+    "visitPages": [{
+      "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
+      "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
+      "pdfPage": 1,
+      "requiredText": "^Erbjudanden från anslutna föreningar och andra aktörer\\.$",
+      "title": "Kompiskortet i Skellefteå",
+      "rules": [{
+        "pattern": "^Byske badhus: Medföljande kompis badar eller går på gym gratis\\.$",
+        "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
+        "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus",
       "keys": ["cafe"],
@@ -9065,6 +9137,18 @@
   },
   {
     "id": "eddahallen",
+    "visitPages": [{
+      "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
+      "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
+      "pdfPage": 1,
+      "requiredText": "^Erbjudanden från anslutna föreningar och andra aktörer\\.$",
+      "title": "Kompiskortet i Skellefteå",
+      "rules": [{
+        "pattern": "^Eddahallens badhus: Medföljande kompis badar eller går på gym gratis\\.$",
+        "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
+        "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
       "keys": ["relaxArea"],
@@ -9122,6 +9206,18 @@
   },
   {
     "id": "orjanshallen",
+    "visitPages": [{
+      "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
+      "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
+      "pdfPage": 1,
+      "requiredText": "^Erbjudanden från anslutna föreningar och andra aktörer\\.$",
+      "title": "Kompiskortet i Skellefteå",
+      "rules": [{
+        "pattern": "^Örjanshallens badhus: Medföljande kompis badar eller går på gym gratis\\.$",
+        "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
+        "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
+      }]
+    }],
     "poolDetailsFormat": "skelleftea",
     "name": "Örjanshallen",
     "operator": "Skellefteå kommun",
@@ -31145,6 +31241,11 @@
     "id": "strandangsbadet",
     "amenitiesPages": [{
       "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "^Tillgänglighet Strandängsbadet är tillgänglighetsanpassat\\. Vi erbjuder även en mobil bassänglyft som gör det enklare för personer med olika funktionsnedsättningar att ta sig i och ur poolen\\b",
+        "summary": "En mobil bassänglift finns på utebadet."
+      },
       "keys": ["cafe"],
       "evidence": { "cafe": "Reception och café, telefon" }
     }],
@@ -31179,7 +31280,7 @@
     ],
     "visit": {
       "notes": [
-        "Säsongsöppet. Mobil bassänglyft finns."
+        "Säsongsöppet."
       ],
       "links": [
         {
