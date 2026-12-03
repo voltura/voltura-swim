@@ -8,12 +8,17 @@ export function receptionContact(html, selector, source) {
   const scope = $(selector);
   const linked = parseContact($, scope, source);
   const phones = new Set(), emails = new Set();
-  for (const node of scope.find("p, a, li, dd, span")) {
-    const line = normal($(node).text());
-    const phone = /^(?:(?:telefon(?:,? reception)?|tel\.?)\s*:?\s*)?(0\d{1,3}[- ]\d[\d -]{4,11}\d)\.?$/iu.exec(line);
-    if (phone) phones.add(phone[1]);
-    const email = /^(?:e-post\s*:\s*)?([\w.%+-]+@[\w.-]+\.[a-z]{2,})$/iu.exec(line);
-    if (email) emails.add(email[1]);
+  const rows = "p, a, li, dd, span";
+  for (const node of scope.filter(rows).add(scope.find(rows))) {
+    const copy = $(node).clone();
+    copy.find("br").replaceWith("\n");
+    for (const value of copy.text().split("\n")) {
+      const line = normal(value);
+      const phone = /^(?:(?:telefon(?:nummer|,? reception)?|tel\.?|(?:har du andra frågor, )?kontakta vår reception)\s*:?\s*)?(0\d{1,3}[- ]\d[\d -]{3,11}\d)\.?$/iu.exec(line);
+      if (phone) phones.add(phone[1]);
+      const email = /^(?:e-post\s*:\s*)?([\w.%+-]+@[\w.-]+\.[a-z]{2,})$/iu.exec(line);
+      if (email) emails.add(email[1]);
+    }
   }
   const phone = linked?.phone ?? (phones.size === 1 ? [...phones][0] : undefined);
   const email = linked?.email ?? (emails.size === 1 ? [...emails][0] : undefined);

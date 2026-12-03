@@ -9,6 +9,10 @@ test("reception collects contact text within the selected facility block", () =>
   assert.equal(contact.email, "info@pool.se");
   assert.equal(receptionContact(page, ".missing", "https://example.org/pool"), undefined);
   assert.equal(receptionContact("<main><p>info@pool.se</p><p>other@pool.se</p></main>", "main", "https://example.org/pool"), undefined);
+  const reception = '<main><p class="pool">Har du andra frågor, kontakta vår reception: 0243-74551<br>E-post: pool@example.org</p>'
+    + '<p>Telefon: 0243-22222</p></main>';
+  assert.equal(receptionContact(reception, "p.pool", "https://example.org/pool").phone, "0243-74551");
+  assert.equal(receptionContact(reception, "p.pool", "https://example.org/pool").email, "pool@example.org");
 });
 
 test("the school calendar sets swimming dates while reception comes from the pool page", async () => {

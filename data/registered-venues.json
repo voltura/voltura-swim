@@ -2111,6 +2111,8 @@
   },
   {
     "id": "morbybadet",
+    "contactUrl": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
+    "contactSelector": ".page-component-center-info-contact",
     "name": "Mörbybadet",
     "municipalityCode": "0162",
     "operator": "Actic",
@@ -7357,6 +7359,8 @@
   },
   {
     "id": "valhallabadet",
+    "contactUrl": "https://gotevent.se/arenor/valhallabadet/kontakt/",
+    "contactSelector": ".rich-text > h2:contains(\"Reception\") + p",
     "name": "Valhallabadet",
     "municipalityCode": "1480",
     "operator": "Got Event",
@@ -7551,6 +7555,8 @@
     "operator": "Lunds kommun",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "hogevall",
+    "contactUrl": "https://lund.se/hogevall/oppettider-priser-och-kontakt/kontakta-oss-pa-hogevall",
+    "contactSelector": "#svid12_1b96f42f1900fd87515277e8 p:contains(\"E-post för bokning:\") a[href*=\"hogevall\"]",
     "name": "Högevall",
     "format": "hogevallHours",
     "url": "https://lund.se/hogevall",
@@ -10011,6 +10017,8 @@
   },
   {
     "id": "klitterbadet",
+    "contactUrl": "https://klitterbadet.se/om-vara-bad/klitterbadet",
+    "contactSelector": "[id=\"footer#0\"]",
     "name": "Klitterbadet",
     "municipalityCode": "1382",
     "operator": "Falkenbergs kommun",
@@ -12772,6 +12780,8 @@
   },
   {
     "id": "maserhallen",
+    "contactUrl": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang",
+    "contactSelector": "#svid12_465ec8eb17228a28c9d1b75c p:contains(\"vår reception\")",
     "name": "Maserhallen och Aqua Nova",
     "municipalityCode": "2081",
     "operator": "Maserhallen AB",
@@ -13291,6 +13301,8 @@
   },
   {
     "id": "kokpunkten",
+    "contactUrl": "https://kokpunkten.se/kontakta-oss/",
+    "contactSelector": ".fusion-title:has(h2:contains(\"Reception\")) + .fusion-text",
     "name": "Kokpunkten",
     "municipalityCode": "1980",
     "operator": "Kokpunkten",
@@ -14037,6 +14049,8 @@
   },
   {
     "id": "saffle-simhall",
+    "contactUrl": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/kontakta-oss.html",
+    "contactSelector": "#svid12_558ba1cc19540c67c68dee7b p:contains(\"Kassa och badvakt\")",
     "amenitiesPage": { "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall.html", "keys": ["relaxArea"] },
     "name": "Säffle simhall",
     "municipalityCode": "1785",
@@ -14595,6 +14609,8 @@
   },
   {
     "id": "vattenpalatset-vanersborg",
+    "contactUrl": "https://vattenpalatset.com/",
+    "contactSelector": "#svid12_27181fd618d13bc7de46fca2",
     "name": "Vattenpalatset",
     "municipalityCode": "1487",
     "operator": "Vattenpalatset Vänerparken AB",
@@ -20121,6 +20137,8 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "storsjohallen-aquarena",
+    "contactUrl": "https://www.umea.se/sida/storsjohallen/infordittbesok/",
+    "contactSelector": "#svid12_63e7f8f819b43e23b498838 address",
     "name": "Storsjöhallen Aquarena",
     "format": "sitevisionPoolWeek",
     "url": "https://www.umea.se/web/storsjohallen.4.f60a3e617a56bfaa633143.html",
