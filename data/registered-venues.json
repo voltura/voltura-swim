@@ -9423,6 +9423,33 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "rosengardsbadet",
+    "visitPages": [{
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Tillganglighet-pa-Rosengardsbadet.html",
+      "title": "Tillgänglighet på Rosengårdsbadet",
+      "rules": [{
+        "heading": "Entré och parkering",
+        "pattern": "^Entrén till Rosengårdsbadet ligger på plan mark i nära anslutning till en parkeringsplats\\. Automatiska dörröppnare finns\\.$",
+        "text": "Entrén ligger i markplan nära parkeringen och har automatiska dörröppnare."
+      }]
+    }, {
+      "url": "https://malmo.se/Malmonyckeln/Simning-och-ishall.html",
+      "title": "Malmönyckeln för bad",
+      "rules": [{
+        "heading": "Rosengårdsbadet",
+        "pattern": "^Ett utomhusbad där du kan simma, leka och ha picknick\\.",
+        "text": "Malmönyckeln gäller på Rosengårdsbadets utebad."
+      }]
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Medlemskap-for-unga-12-17-ar.html",
+      "title": "Medlemskap för unga",
+      "rules": [{
+        "pattern": "^Från 1 juni 2026 måste du som är 12–17 år vara registrerad medlem för att bada på Rosengårdsbadet och Lindängsbadet utan vuxet sällskap\\. Du måste också vara simkunnig\\.$",
+        "text": "Du som är 12–17 år behöver vara registrerad och simkunnig för att bada utan vuxet sällskap."
+      }, {
+        "pattern": "^Har du registrerat dig före införandet av vårt nya bokningssystem under hösten 2026 behöver du registrera dig på nytt\\.$",
+        "text": "Registrera dig på nytt om ditt medlemskap registrerades före bytet av bokningssystem hösten 2026."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://malmo.se/rosengardsbadet",
       "keys": ["cafe"],
@@ -12234,6 +12261,17 @@
     "id": "lindangsbadet",
     "poolDetailsFormat": "malmoOutdoor",
     "factsUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Besoka-Lindangsbadet.html",
+    "visitPages": [{
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Medlemskap-for-unga-12-17-ar.html",
+      "title": "Medlemskap för unga",
+      "rules": [{
+        "pattern": "^Du som är 12–17 år måste vara registrerad medlem för att bada på Lindängsbadet och Rosengårdsbadet utan vuxet sällskap\\. Du måste också vara simkunnig\\.$",
+        "text": "Du som är 12–17 år behöver vara registrerad och simkunnig för att bada utan vuxet sällskap."
+      }, {
+        "pattern": "^Har du registrerat dig före införandet av vårt nya bokningssystem under hösten 2026 behöver du registrera dig på nytt\\.$",
+        "text": "Registrera dig på nytt om ditt medlemskap registrerades före bytet av bokningssystem hösten 2026."
+      }]
+    }],
     "poolLaneCounts": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Besoka-Lindangsbadet.html",
       "prefixes": { "50 m": "Lindängsbadet består av en 50-metersbassäng" }
@@ -13339,6 +13377,39 @@
   },
   {
     "id": "burlovsbadet",
+    "amenitiesPages": [{
+      "url": "https://burlov.se/kulturfritid/burlovsbadet/vanligafragorochsvar.4.7221ca38197a1d1ce5ae9ee.html",
+      "accessibilityGuide": {
+        "pattern": "\\bJa, det finns bland annat duschstolar i duschrummen och hiss till samtliga bassänger\\. Det finns även handikappstoaletter i simhallen\\.",
+        "summary": "Hiss finns till alla bassänger. Duschstolar och anpassade toaletter finns."
+      }
+    }],
+    "visitPages": [{
+      "url": "https://burlov.se/kulturfritid/burlovsbadet",
+      "title": "Hitta hit och omklädningsrum",
+      "rules": [{
+        "heading": "Fredagar",
+        "pattern": "^Flexomklädningsrum är stängt fram till kl\\. 08:20$",
+        "text": "Flexomklädningsrummet är stängt för städning på fredagar fram till 08.20."
+      }, {
+        "pattern": "^Du kan enkelt resa hit med kollektivtrafiken, antingen med tåg \\(till Burlövs station\\) eller med buss \\(Hållplats Burlöv Kronetorp\\)\\.",
+        "text": "Ta tåget till Burlövs station eller bussen till Burlöv Kronetorp."
+      }]
+    }, {
+      "url": "https://burlov.se/kulturfritid/burlovsbadet/vanligafragorochsvar.4.7221ca38197a1d1ce5ae9ee.html",
+      "title": "Frågor och svar om badet",
+      "rules": [{
+        "pattern": "^På parkeringen utanför badet är det gratis parkering i 4 timmar med P-skiva\\. I receptionen finns det P-skivor att hämta om du inte har en egen\\.$",
+        "text": "Parkeringen är gratis i fyra timmar med p-skiva. Du kan hämta en p-skiva i receptionen."
+      }]
+    }, {
+      "url": "https://burlov.se/kulturfritid/burlovsbadet/trivselochtrygghetsregler.4.2a54744617f44b13a27e44c2.html",
+      "title": "Badregler för ledsagare",
+      "rules": [{
+        "pattern": "Är du ledsagare behöver du vara ombytt till badkläder alternativt kläder av funktionsmaterial, samt vara simkunnig 200 m\\.",
+        "text": "Ledsagare behöver kunna simma 200 meter och vara ombytta till badkläder eller kläder i funktionsmaterial."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://burlov.se/kulturfritid/burlovsbadet/badetsbistro.4.5261febd17e2ec582e87fc61.html",
       "keys": ["cafe"],
@@ -23087,6 +23158,18 @@
   {
     "id": "segevangsbadet",
     "poolDetailsFormat": "malmoOutdoor",
+    "visitPages": [{
+      "url": "https://www.skran.se/sida/?ID=281670",
+      "title": "Badregler på Segevångsbadet",
+      "selector": ".sa-paragraph__body",
+      "rules": [{
+        "pattern": "I 50m bassängen badar bara de som kan simma\\.",
+        "text": "50-metersbassängen är för simkunniga."
+      }, {
+        "pattern": "Föräldrar/ansvarig vuxen har ansvar för barn och ungdomar och ska vara i vattnet tillsammans med icke simkunniga barn och ungdomar\\.",
+        "text": "En ansvarig vuxen ska vara med i vattnet när barn eller ungdomar som inte kan simma badar."
+      }]
+    }],
     "name": "Segevångsbadet",
     "municipalityCode": "1280",
     "operator": "Simklubben Ran",

@@ -99,6 +99,37 @@ test("Malmö accessibility uses visible features for the public pool section", a
   assert.ok(!section(changed, outdoor.id).visit?.notes.some(note => note.startsWith("Tillgänglighet – ")));
 });
 
+test("Lindängsbadet refreshes youth admission without claiming physical access", async () => {
+  const venue = venues.find(item => item.id === "lindangsbadet");
+  const [{ url, title }] = venue.visitPages;
+  const date = "2026-12-03", checkedAt = date + "T19:00:00Z";
+  const ageRule = "Du som är 12–17 år måste vara registrerad medlem för att bada på Lindängsbadet och Rosengårdsbadet utan vuxet sällskap. Du måste också vara simkunnig.";
+  const reRegistration = "Har du registrerat dig före införandet av vårt nya bokningssystem under hösten 2026 behöver du registrera dig på nytt.";
+  const notes = [
+    "Du som är 12–17 år behöver vara registrerad och simkunnig för att bada utan vuxet sällskap.",
+    "Registrera dig på nytt om ditt medlemskap registrerades före bytet av bokningssystem hösten 2026.",
+  ];
+  const importPage = async (publicText, previous) => {
+    const facilities = await importRegistered(async source => {
+      if (source === venue.hoursUrl) return "<main><p>Badet håller öppet för allmänheten 1 juni–31 augusti.</p></main>";
+      if (source !== url) return "";
+      if (publicText === undefined) throw new Error("Source unavailable");
+      return "<main><h1>Medlemskap för unga</h1>" + publicText + "</main>";
+    }, (label, run) => {
+      if ([venue.name, venue.hoursUrl, url].includes(label)) return run().catch(() => undefined);
+    }, previous, checkedAt, date);
+    return { facilities };
+  };
+  const section = ({ facilities }) => facilities.find(facility => facility.id === venue.id).sections[0];
+  const reviewed = await importPage("<p>" + ageRule + "</p><p>" + reRegistration + "</p>");
+  assert.deepEqual(section(reviewed).visit, { notes, links: [{ title, url }] });
+  assert.equal(section(reviewed).amenities.accessible, undefined);
+  assert.deepEqual(section(await importPage(undefined, reviewed)).visit, section(reviewed).visit);
+  const corrected = await importPage("<p>" + ageRule + "</p><script>" + reRegistration + "</script>", reviewed);
+  assert.deepEqual(section(corrected).visit, { notes: notes.slice(0, 1), links: [{ title, url }] });
+  assert.equal(section(corrected).amenities.accessible, undefined);
+});
+
 test("Actic partner pool guides preserve the named basin and the assistant admission conditions", async () => {
   const multi = venues.find(venue => venue.id === "arena-skovde-multibassang");
   const lap = venues.find(venue => venue.id === "arena-skovde-motionssim");

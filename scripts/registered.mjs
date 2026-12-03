@@ -16144,6 +16144,29 @@ async function refreshLundKamratkort(section, prior, venue, fetchOfficial, trySo
   if (section.visit || link) section.visit = { notes, links };
 }
 
+async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial, trySource) {
+  for (const { url, title, rules, selector } of pages) {
+    const confirmed = await trySource(url, async () => {
+      const page = load(await fetchOfficial(url));
+      const content = selector ? page(selector).clone() : undefined;
+      content?.find("script, style, template, noscript").remove();
+      content?.find("br").replaceWith("\n");
+      const visible = content ? content.toArray().flatMap(node => page(node).text().split("\n").map(normal)) : visitorInfoLines(page);
+      return rules.filter(({ pattern, heading }) => {
+        const match = new RegExp(pattern, "iu");
+        return (heading ? facilityPageText(page, heading) : visible).some(line => match.test(line));
+      }).map(rule => rule.text);
+    });
+    const previousNotes = prior?.visit?.links.some(link => link.url === url) ? prior.visit.notes : [];
+    const published = confirmed ?? rules.map(rule => rule.text).filter(note => previousNotes.includes(note));
+    const reviewed = new Set(rules.map(rule => rule.text));
+    const notes = (section.visit?.notes ?? []).filter(note => !reviewed.has(note)).concat(published);
+    const links = (section.visit?.links ?? []).filter(link => !(link.title === title && link.url === url));
+    if (published.length && !links.some(link => link.url === url)) links.push({ title, url });
+    if (section.visit || published.length) section.visit = { notes, links };
+  }
+}
+
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
@@ -16461,6 +16484,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const accessSource = facility.sections[0].amenities.accessible?.source?.url;
         if (serviceGuide && !amenityPages.some(page => page.accessibilityGuide && page.url === accessSource)) {
           await collectGoteborgAccessibility(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp);
+        }
+        if (venue.visitPages) {
+          await refreshRegisteredVisitPages(facility.sections[0], prior, venue.visitPages, fetchOfficial, trySource);
         }
         if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
         else if (venue.photoSources) {
