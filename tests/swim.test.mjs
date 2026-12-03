@@ -901,6 +901,22 @@ test("Gothenburg calendars preserve dates, admission and age-restricted sessions
   assert.throws(() => parseRegistered(venue, feeds, "", today, checkedAt), /Unrecognized calendar entry/u);
 });
 
+test("Sörredsbadet reads basin length from its own introduction on each timetable refresh", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "sorredsbadet");
+  const parse = description => {
+    const html = `<main><h1>Sörredsbadet – vår simhall</h1><p>${description}</p>
+      <h2>Motionssim</h2><p>v.49<br>Torsdag 06:30–07:00, 08:00–09:00</p>
+      <h2>Våra andra simhallar</h2><p>Simhallen är utrustad med en 50-metersbassäng.</p></main>`;
+    return parseRegistered(venue, html, html, "2026-12-03", "2026-12-03T08:30:00Z").sections[0];
+  };
+  const section = parse("Simhallen är utrustad med en relativt grund 25-metersbassäng och lämpar sig för motionssim.");
+  assert.deepEqual(section.pools, [{ name: "Simbassäng", kind: "lap", length: 25 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-03"), [{ start: 390, end: 420 }, { start: 480, end: 540 }]);
+  assert.equal(parse("Simhallen är utrustad med en 16,5-metersbassäng.").pools[0].length, 16.5);
+  assert.deepEqual(parse("Här erbjuder vi motionssim.").pools, []);
+});
+
 test("numbered public swimming weeks cross New Year without repeating unpublished times", () => {
   const venue = { id: "club", name: "Club", municipalityCode: "1480", operator: "Club",
     url: "https://example.com/", format: "datedPublishedWeeks", groups: [{ label: "Motionssim", kind: "swim" }] };

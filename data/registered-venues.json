@@ -19550,6 +19550,7 @@
     "id": "sorredsbadet",
     "name": "Sörredsbadet",
     "format": "datedPublishedWeeks",
+    "poolDetailsFormat": "sorredsbadet",
     "url": "https://www.slsgoteborg.se/sorredsbadet/",
     "district": "Sörred",
     "address": "Sörredsbacken 20",

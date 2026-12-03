@@ -15,6 +15,14 @@ export function poolMeasurements(text) {
   return { ...(length > 0 && { length }), ...(lanes > 0 && { lanes }), ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) };
 }
 
+export function sorredsbadetPoolDetails($) {
+  const heading = $("main h1").filter((_, node) => /^Sörredsbadet\b/iu.test(normal($(node).text()))).first();
+  const introduction = normal(heading.nextUntil("h1,h2,h3", "p").text());
+  const length = introduction.match(/Simhallen är utrustad med en (?:relativt grund )?(\d{1,2}(?:[.,]\d+)?)\s*[-– ]?meters?\s*bassäng\b/iu);
+  const pools = length ? [{ name: "Simbassäng", kind: "lap", length: number(length[1]) }] : [];
+  return { pools, schedules: [], notes: [] };
+}
+
 function temperatures(text) {
   const match = text.match(/(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:°\s*C|[- ]?grad(?:er|igt)\b)/iu);
   if (!match) return {};
