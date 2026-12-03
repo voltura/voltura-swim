@@ -5813,6 +5813,9 @@
       18.14779
     ],
     "factsUrl": "https://www.sodertornsim.se/sida/?ID=504629",
+    "contactUrl": "https://www.sodertornsim.se/sida/?ID=504629",
+    "contactSelector": "h2:contains('Kontakta Skogåshallen') + .sa-paragraph__body :is(div,p):contains('öppettider och entrépriser'):has(> a)",
+    "contactSourceOnly": true,
     "pools": [
       {
         "name": "25 m",

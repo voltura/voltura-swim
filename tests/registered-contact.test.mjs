@@ -50,6 +50,18 @@ test("reception collects contact text within the selected facility block", () =>
   assert.equal(receptionContact(reception, "p.pool", "https://example.org/pool").email, "pool@example.org");
 });
 
+test("Skogås extracts the direct address for admission and opening-hours questions", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "skogas-simhall");
+  const page = '<h2>Kontakta Skogåshallen</h2><div class="sa-paragraph__body">'
+    + '<div>Telefon: 08-777 65 39 ; Knappval 6</div>'
+    + '<div>E-post: <a href="/cdn-cgi/l/email-protection"><span class="__cf_email__" data-cfemail="214e4747484244614459404c514d440f4e5346">[email protected]</span></a>'
+    + ' för frågor angående öppettider och entrépriser.</div>'
+    + '<div><a href="mailto:school@example.org">Simskolor och administration</a></div></div>';
+  assert.equal(receptionContact(page, venue.contactSelector, venue.contactUrl).email, "office@example.org");
+  assert.equal(receptionContact(page.replace("öppettider och entrépriser", "simskolor"), venue.contactSelector, venue.contactUrl), undefined);
+});
+
 test("reads the operator's pool enquiry phone and the municipality's pool booking address", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const blackstad = venues.find(v => v.id === "blackstadpoolen");
