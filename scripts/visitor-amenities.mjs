@@ -6,7 +6,8 @@ const patterns = {
     /^(?:café|kafé|cafeteria|caféet|kaféet|kafeterian)(?:\s*(?:&|och)\s*restaurang)?$/iu,
     /\b(?:finns (?:också |även )?|har )(?:(?:ett|en) )?(?:café|kafé|cafeteria)(?!\p{L})/iu,
     /(?:caféet|kaféet|kafeterian|i vårt café|i vårt kafé|i vår cafeteria) (?:har öppet|är öppet|serverar|erbjuder|kan du köpa|finns)/iu,
-    /^(?:café|kafé|cafeteria)\s+[^.!?]{1,60}\s+(?:serverar|erbjuder|har öppet)\b/iu,
+    /^(?:café|kafé|cafeteria)\s+[^.!?]{1,60}\s+(?:serverar|erbjuder|säljer|har öppet)\b/iu,
+    /\bfinns\s+[\p{Lu}][\p{L}-]*(?:\s+[\p{Lu}][\p{L}-]*)?\s+(?:Café|Kafé)\b/u,
     /(?:handla|köpa|serveras)\s+[^.!?]{0,80}(?:i|på)\s+(?:vårt\s+)?(?:kaf[eé]|caf[eé]|cafeteria)\p{L}*/iu,
   ],
   accessible: [
@@ -16,6 +17,9 @@ const patterns = {
     /(?:bassäng(?:lift|lyft)|bad(?:lift|lyft|rullstol\p{L}*)|duschstol\p{L}*|RWC)\s+(?:finns|kan lånas)|(?:ramp|lift|lyft)\s+[^.!?]{0,80}(?:ner|ned) (?:i|till) (?:vattnet|bassäng\p{L}*)/iu,
     /(?:ramp|entré|omklädningsrum)\s+[^.!?]{0,55}(?:anpassad för [^.!?]{0,50}rullstol|med plats för [^.!?]{0,25}rullstol)/iu,
     /(?:\bWC och |\bsamt )RWC\b|\b(?:med|har) (?:en |ett )?(?:rullstolsramp|handikapptoalett|tillgänglighetsanpassat omklädningsrum)\b/iu,
+    /^(?:bassänglift|badlift|badrullstol(?:ar)?) av modell\b|\b(?:bassänglift|badlift) (?:av|från) (?:modell |typen )?Malmsten\b/iu,
+    /\bhandikappanpassade (?:enskilda |separata )?omklädningsrum\b|\b(?:toaletter|omklädningsrum) anpassade för (?:personer med )?(?:rullstol|funktionsnedsättning)\p{L}*\b/iu,
+    /\b(?:lyftplatta|mobil lift) (?:finns )?för (?:ned- och uppgång|upp- och nedstigning) i (?:bassäng\p{L}*|stora bassängen|vattnet)\b/iu,
   ],
   relaxArea: [/^(?:boka )?relaxavdelning(?:en)?$|\b(?:en|vår|med) relax(?:avdelning|område)\b|\brelaxavdelningen (?:har|är öppen)\b|\b(?:åldersgräns|åldersgränsen) för relaxavdelningen\b/iu],
 };
@@ -35,7 +39,8 @@ export function visitorAmenities(entries) {
 
 export function visitorInfoLines($) {
   const region = $("main").length ? $("main") : $("article").first().length ? $("article").first() : $("body");
-  return region.find("p, li, dd, td, h1, h2, h3, h4").toArray().filter(node => !$(node).closest("header, footer, nav").length)
+  return region.find("p, li, dd, td, h1, h2, h3, h4").toArray()
+    .filter(node => !$(node).closest("header, footer, nav, aside, [role='navigation'], .or-sibling-pages").length)
     .map(node => normalize($(node).text()));
 }
 
@@ -44,8 +49,12 @@ export async function addLinkedVisitorAmenities(section, html, url, previous, fe
   if (!missing.length || !html) return;
   const $ = load(html);
   const source = new URL(url);
-  const links = [...officialLinks, ...(section.visit?.links ?? []), ...$(source.hostname === "www.medley.se" ? "a[href]" : "main a[href], article a[href]").toArray().map(node =>
-    ({ title: normalize($(node).text()), url: $(node).attr("href") }))];
+  const linkScope = source.hostname === "www.medley.se" ? "a[href]"
+    : "main a[href], article a[href], .af-pageList a[href]";
+  const links = [...officialLinks, ...(section.visit?.links ?? []), ...$(linkScope).toArray().map(node => {
+    const heading = $(node).find("h2, h3, h4").first();
+    return { title: normalize(heading.length ? heading.text() : $(node).text()), url: $(node).attr("href") };
+  })];
   const checked = new Set();
   for (const [key, titlePattern] of missing) {
     if (section.amenities[key]) continue;

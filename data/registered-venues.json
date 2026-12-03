@@ -7130,6 +7130,15 @@
     "format": "datedServiceGuide",
     "url": "https://goteborg.se/lundbybadet",
     "hoursUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3a201561810792",
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Tillgänglighet och kafé",
+          "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/infor-ditt-besok/sa-funkar-det-hos-oss"
+        }
+      ]
+    },
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "district": "Lundby",
     "address": "Lantmannagatan 5",
@@ -7260,6 +7269,15 @@
     "format": "malmoHours",
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet.html",
     "hoursUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Oppettider--priser.html",
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Tillgänglighet, kafé och relax",
+          "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html"
+        }
+      ]
+    },
     "address": "Hyllievångsvägen 20",
     "district": "Hyllie",
     "location": [
@@ -7306,6 +7324,19 @@
     "format": "malmoHours",
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet.html",
     "hoursUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser.html",
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Tillgänglighet",
+          "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Tillganglighet.html"
+        },
+        {
+          "title": "Kafé",
+          "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Kafe.html"
+        }
+      ]
+    },
     "address": "Keramikvägen 122",
     "district": "Oxie",
     "location": [
