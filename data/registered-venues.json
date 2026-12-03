@@ -2434,11 +2434,18 @@
   },
   {
     "id": "ekero-badhus",
-    "amenitiesPages": [{
-      "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus",
-      "keys": ["hotTub"],
-      "evidence": { "hotTub": "Den består av flera delar, en bubbelpool" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus",
+        "keys": ["hotTub"],
+        "evidence": { "hotTub": "Den består av flera delar, en bubbelpool" }
+      },
+      {
+        "url": "https://www.ekero.se/uppleva-gora/badhuset/grupptraning-och-vattenfys",
+        "keys": ["classes"],
+        "evidence": { "classes": "I bokningssystemet ser du vilka dagar och tider som vi erbjuder gruppträning och vattenfys" }
+      }
+    ],
     "poolDetailsFormat": "ekero",
     "name": "Ekerö badhus",
     "municipalityCode": "0125",
@@ -5652,6 +5659,11 @@
   },
   {
     "id": "solbergabadet",
+    "amenitiesPages": [{
+      "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
+      "keys": ["classes"],
+      "evidence": { "classes": "Wisby Simsällskap erbjuder vattengymnastik på Solbergabadet" }
+    }],
     "name": "Solbergabadet",
     "operator": "Region Gotland",
     "municipalityCode": "0980",
@@ -7041,6 +7053,11 @@
   },
   {
     "id": "angered-arena",
+    "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/trana/grupptraning/vara-pass-och-schema",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattengympa Bas$" }
+    }],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/angered-arena/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511716613317",
     "amenitiesPage": { "url": "https://goteborg.se/wps/portal?uri=gbglnk%3a20156301631430", "keys": ["relaxArea", "hotTub"] },
@@ -7103,6 +7120,11 @@
   },
   {
     "id": "askims-simhall",
+    "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/trana/grupptraning/vara-pass",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattenfys$" }
+    }],
     "poolLaneCounts": {
       "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20156301710382",
       "prefixes": { "25-metersbassängen": "I 25-metersbassängen finns" }
@@ -7497,6 +7519,11 @@
   },
   {
     "id": "lundbybadet",
+    "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/trana/grupptraning/vara-pass-och-schema",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattenfys$" }
+    }],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/lundbybadet/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/inomhusbassanger",
     "name": "Lundbybadet",
@@ -7700,6 +7727,11 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "oxievangsbadet",
+    "amenitiesPages": [{
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Traning--motionssim/Vattentraning.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "På Oxievångsbadet erbjuder vi vattengympa och cirkelträning i vatten" }
+    }],
     "poolLaneCounts": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet.html",
       "prefixes": { "25 m": "Under vissa tider används två av" }
@@ -7798,6 +7830,11 @@
     "operator": "Lunds kommun",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "hogevall",
+    "amenitiesPages": [{
+      "url": "https://www.parasportlund.se/bad-och-vattengympa/",
+      "keys": ["classes"],
+      "evidence": { "classes": "vattengympa på Högevallsbadet i Lund varje vecka" }
+    }],
     "contactUrl": "https://lund.se/hogevall/oppettider-priser-och-kontakt/kontakta-oss-pa-hogevall",
     "contactSelector": "#svid12_1b96f42f1900fd87515277e8 p:contains(\"E-post för bokning:\") a[href*=\"hogevall\"]",
     "name": "Högevall",
@@ -15843,6 +15880,11 @@
   },
   {
     "id": "sarna-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/sarna-simhall.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattengymnastik kl " }
+    }],
     "name": "Särna simhall",
     "operator": "Älvdalens kommun",
     "municipalityCode": "2039",
@@ -21188,6 +21230,12 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "norrahammar-sportcenter",
+    "amenitiesPages": [{
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt",
+      "keys": ["classes"],
+      "selector": "main p:has(strong:contains('Vattengympa vecka'))",
+      "evidence": { "classes": "^Vattengympa vecka " }
+    }],
     "poolDetailsFormat": "norrahammar",
     "name": "Norrahammar Sportcenter",
     "format": "jonkopingHours",
