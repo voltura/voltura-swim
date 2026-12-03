@@ -3462,6 +3462,8 @@
     "id": "kvarnbadet",
     "amenitiesPage": {
       "url": "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/utebad-kvarnbadet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk och grill finns inom området\\." },
       "accessibilityGuide": {
         "heading": "Tillgänglighet",
         "pattern": "Det finns även en bassänglift som kan användas för att enkelt förflytta en person direkt från rullstolen ner i vattnet\\.",
@@ -6223,6 +6225,8 @@
       }
     }, {
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/inomhusbad.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I vår kafeteria kan du köpa snacks, enklare mat och smörgåsar\\.$" },
       "accessibilityGuide": {
         "heading": "Filmbeskrivning",
         "pattern": "Tommy rullar upp för rampen till Midgårdsbadets entré och tar sig in hela vägen till omklädningsrummet genom att trycka på dörröppningsknappar och blippa sitt entrékort\\..*framför Midgårdsbadets rehabbassäng där flera hjälpmedel finns tillgängliga\\.",
@@ -6341,6 +6345,11 @@
     "municipalityCode": "0191",
     "operator": "Sigtuna kommun",
     "id": "sigtuna-fritidscenter",
+    "amenitiesPages": [{
+      "url": "https://www.destinationsigtuna.se/sv/verksamheter/sigtuna-fritidscenter/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I cafét finns snacks och smörgåsar till försäljning" }
+    }],
     "amenitiesPage": {
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bra-att-veta-infor-besoket/trivselregler.html",
       "keys": ["sauna"],
@@ -6557,12 +6566,18 @@
       "selector": "main p:contains('Här kan du träna både vattenjympa och -cirkel.')",
       "keys": ["classes"],
       "evidence": { "classes": "^Här kan du träna både vattenjympa och -cirkel\\." }
+    }, {
+      "url": "https://www.vsbageri.se/copy-of-vallentuna-centrum",
+      "keys": ["cafe"],
+      "selector": "main:has(h1:contains('SPORTS CLUB')):contains('Tellusvägen 21') h5:contains('MENY')",
+      "evidence": { "cafe": "^MENY$" }
     }],
     "visit": {
       "notes": ["Badkort ger tillgång till bastun utom i juli, då simhallen håller sommarstängt."],
       "links": [
         { "title": "Badkort och bastutillgång", "url": "https://sportsclubvallentuna.se/varavillkor/" },
-        { "title": "Vattenjympa och vattencirkel", "url": "https://sportsclubvallentuna.se/vart-utbud/grupptraning/" }
+        { "title": "Vattenjympa och vattencirkel", "url": "https://sportsclubvallentuna.se/vart-utbud/grupptraning/" },
+        { "title": "Café", "url": "https://www.vsbageri.se/copy-of-vallentuna-centrum" }
       ]
     },
     "poolDetailsFormat": "vallentuna",
