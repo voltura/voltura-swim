@@ -3,7 +3,9 @@ import { minute, namedDate, normal } from "./stockholm.mjs";
 
 const publicLabels = /^(?:snabb[- ]?bana|snabbcrawl|crawl|bröstsim|rundsim|motionssim(?:ning)?)$/iu;
 const eventLabels = /vattenpolo|tävling|simskola|avsim|(?:^|\W)(?:USM|SM|DM)(?:\W|$)/iu;
-const slot = /^(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})$/u;
+const slot = /^(\d{1,2}[.:][0-5]\d)\s*[-–]\s*(\d{1,2}[.:][0-5]\d)$/u;
+const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+const publicDiving = "Allmänhetens hopp";
 const nextDate = (date, offset) => new Date(Date.parse(date) + offset * 86_400_000).toISOString().slice(0, 10);
 
 function gridLines(operations, ops) {
@@ -26,7 +28,7 @@ function timeRows(items, firstLane) {
     if (!match || item.x >= firstLane - 30) continue;
     const start = minute(match[1]), end = minute(match[2]);
     if (start >= end || end > 1440) continue;
-    rows.set(start, { start, end, y: item.y + 3 });
+    rows.set(start, { start, end, x: item.x, y: item.y + 3 });
   }
   return [...rows.values()].sort((a, b) => a.start - b.start);
 }
@@ -35,12 +37,18 @@ function contiguous(rows) {
   return rows.every((row, i) => !i || row.start === rows[i - 1].end && row.y < rows[i - 1].y);
 }
 
-function cellAt(item, grid, laneCenters) {
+function horizontalBounds(item, grid) {
   const above = grid.horizontal.filter(line => line.x < item.x && line.right > item.x && line.y > item.y)
     .sort((a, b) => a.y - b.y)[0]?.y;
   const below = grid.horizontal.filter(line => line.x < item.x && line.right > item.x && line.y < item.y)
     .sort((a, b) => b.y - a.y)[0]?.y;
-  if (above === undefined || below === undefined) return null;
+  return above === undefined || below === undefined ? null : { above, below };
+}
+
+function cellAt(item, grid, laneCenters) {
+  const bounds = horizontalBounds(item, grid);
+  if (!bounds) return null;
+  const { above, below } = bounds;
   const spanning = grid.vertical.filter(line => line.y <= below + 2 && line.top >= above - 2);
   const left = spanning.filter(line => line.x < item.x).sort((a, b) => b.x - a.x)[0]?.x;
   const right = spanning.filter(line => line.x > item.x).sort((a, b) => a.x - b.x)[0]?.x;
@@ -90,11 +98,37 @@ function parsePage(items, geometry, expectedDate) {
   return result;
 }
 
-export async function parseLanePdf(bytes, schedule) {
+export function parseDivingWeek(items, grid, monday) {
+  if (new Date(monday).getUTCDay() !== 1) return null;
+  const days = items.filter(item => weekdays.includes(item.text)).sort((a, b) => a.x - b.x);
+  if (days.length !== weekdays.length || !days.every((day, index) => day.text === weekdays[index])) return null;
+  const dates = days.map((_, index) => nextDate(monday, index));
+  if (!days.every((day, index) => items.some(item => Math.abs(item.x - day.x) < 5
+    && item.y > day.y && item.y - day.y < 24 && namedDate(item.text, Number(dates[index].slice(0, 4))) === dates[index]))) return null;
+
+  const centers = days.map(day => day.x);
+  const rows = timeRows(items, centers[0]);
+  if (rows.length < 10 || !contiguous(rows) || days.some(day => day.y <= rows[0].y)) return null;
+  const windows = [];
+  // Only an explicitly marked public cell counts. Unlabelled space may be reserved.
+  for (const label of items.filter(item => item.text === publicDiving)) {
+    const cell = cellAt(label, grid, centers);
+    if (!cell || cell.lanes.length !== 1) return null;
+    const covered = rows.filter(row => cell.below < row.y && row.y < cell.above);
+    if (!covered.length) return null;
+    const first = horizontalBounds(covered[0], grid), last = horizontalBounds(covered.at(-1), grid);
+    if (!first || !last || Math.abs(first.above - cell.above) > 1 || Math.abs(last.below - cell.below) > 1) return null;
+    windows.push({ date: dates[centers.indexOf(cell.lanes[0])], start: covered[0].start, end: covered.at(-1).end,
+      publicLanes: null, activities: [publicDiving] });
+  }
+  return windows.sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+}
+
+async function parseSchedulePdf(bytes, schedule, daysPerPage, readPage) {
   if (!schedule.from || !schedule.to || bytes.byteLength > 10_000_000) throw new Error("Unrecognized timetable range or size");
   const doc = await getDocumentProxy(bytes);
   try {
-    if (doc.numPages > 45 || nextDate(schedule.from, doc.numPages - 1) !== schedule.to) {
+    if (doc.numPages * daysPerPage > 45 || nextDate(schedule.from, doc.numPages * daysPerPage - 1) !== schedule.to) {
       throw new Error("Timetable pages do not match dates");
     }
     const { OPS } = await getResolvedPDFJS();
@@ -104,14 +138,23 @@ export async function parseLanePdf(bytes, schedule) {
       const content = await page.getTextContent();
       const items = content.items.filter(item => item.str?.trim()).map(item =>
         ({ text: normal(item.str), x: item.transform[4] + item.width / 2, y: item.transform[5] + item.height * 0.22 }));
-      const parsed = parsePage(items, gridLines(await page.getOperatorList(), OPS), nextDate(schedule.from, index));
-      if (!parsed) throw new Error(`Unrecognized lane grid on page ${index + 1}`);
+      const parsed = readPage(items, gridLines(await page.getOperatorList(), OPS), nextDate(schedule.from, index * daysPerPage));
+      if (!parsed) throw new Error(`Unrecognized timetable grid on page ${index + 1}`);
       windows.push(...parsed);
       page.cleanup();
     }
-    if (!windows.some(window => window.publicLanes !== null)) throw new Error("No recognized public lanes");
     return windows;
   } finally {
     doc.cleanup();
   }
+}
+
+export async function parseLanePdf(bytes, schedule) {
+  const windows = await parseSchedulePdf(bytes, schedule, 1, parsePage);
+  if (!windows.some(window => window.publicLanes !== null)) throw new Error("No recognized public lanes");
+  return windows;
+}
+
+export function parseDivingPdf(bytes, schedule) {
+  return parseSchedulePdf(bytes, schedule, 7, parseDivingWeek);
 }

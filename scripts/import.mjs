@@ -8,7 +8,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus,
   parseSummerWaterConfidence, summerWaterConfidence,
   refreshEriksdalAdventureTemperature, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "./stockholm.mjs";
-import { parseLanePdf } from "./lanes.mjs";
+import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
 import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
@@ -215,13 +215,16 @@ for (let index = 0; index < inputs.length; index += 5) {
       }
       await refreshEriksdalAdventureTemperature(updated, prior, fetchOfficial, trySource, stamp);
       for (const schedule of updated.schedules) {
-        if (![25, 50].includes(schedule.length) || !schedule.to || schedule.to < today
+        const lap = [25, 50].includes(schedule.length);
+        const diving = /^Schema simhoppsbassäng(?:,|\s)/iu.test(schedule.title);
+        if (!(lap || diving) || !schedule.to || schedule.to < today
           || !schedule.url.startsWith(city + "/siteassets/") || !schedule.url.endsWith(".pdf")) continue;
-        const windows = await trySource(schedule.title, () => fetchOfficial(schedule.url, "bytes").then(bytes => parseLanePdf(bytes, schedule)));
+        const parse = diving ? parseDivingPdf : parseLanePdf;
+        const windows = await trySource(schedule.url, async () => parse(await fetchOfficial(schedule.url, "bytes"), schedule));
         const old = prior?.schedules.find(entry => entry.url === schedule.url && entry.from === schedule.from && entry.to === schedule.to);
         if (windows) Object.assign(schedule, { windows, checkedAt: stamp });
         else if (old?.windows) Object.assign(schedule, { windows: old.windows, checkedAt: old.checkedAt });
-        if (windows || old?.windows) {
+        if (lap && (windows || old?.windows)) {
           const pool = updated.pools.find(entry => entry.length === schedule.length);
           if (pool) pool.lanes = 10; // All recognized editions are validated against the official 0–9 header.
         }
