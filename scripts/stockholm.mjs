@@ -328,20 +328,30 @@ function parseHours($, body, title, source) {
       /^Vardagar är aktivitet tillåten i 30 minuter efter stängningstid\./iu.test(line));
     const gymAfterReception = gym && entry && block.text.some(line =>
       /^Gymmet är öppet 30 minuter efter att receptionen stängs\.$/iu.test(line));
+    const activityAfterAdmission = !entry && notes.some(line =>
+      /^Öppettiderna anger sista tid för inpassering\.$/iu.test(line)) && notes.includes(
+      `Det är möjligt att ${gym ? "träna" : "simma"} 30 min efter sista tid för inpassering.`);
+    const activityAfterReception = !entry && notes.some(line =>
+      /^Öppettiderna anger (?:sista )?receptionens öppettider\.$/iu.test(line)) && notes.some(line =>
+      /^Det är möjligt att träna och simma 30 min efter receptionen stängt\.$/iu.test(line));
+    const combinedReception = combined && (activityAfterReception || block.text.some(line =>
+      /^Efter receptionens stängning är aktivitet möjlig i 30 minuter\b/iu.test(line)));
+    const activityAfterClosing = !combined && (activityAfterAdmission || activityAfterReception);
     const activityWeek = adjusted.map((day, index) => {
-      if (!day?.length || !(gymAfterReception || weekdayActivity && index < 5)) return day;
+      if (!day?.length || !(activityAfterClosing || gymAfterReception || weekdayActivity && index < 5)) return day;
       const lastEnd = Math.max(...day.map(interval => interval.end));
-      return day.map(interval => interval.end === lastEnd ? { ...interval, end: Math.min(lastEnd + 30, 1440) } : interval);
+      return day.map(interval => activityAfterClosing || interval.end === lastEnd
+        ? { ...interval, end: Math.min(interval.end + 30, 1440) } : interval);
     });
     const group = { label: gymAfterReception ? "Gym" : heading, kind: gym ? "gym" : entry ? "entry" : "swim",
       week: activityWeek, notes, source,
       ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength: Number(poolLength) } : {}) };
-    if (combined && block.text.some(line => /^Efter receptionens stängning är aktivitet möjlig i 30 minuter\b/iu.test(line))) {
-      return combinedReceptionSchedule(group);
-    }
+    if (combinedReception) return combinedReceptionSchedule(group);
     if (combined) return [group, { ...group, label: "", kind: "gym" }];
+    if (!gym && (weekdayActivity || activityAfterClosing)) {
+      return [group, { label: "Insläpp", kind: "entry", week: adjusted, notes: [], source }];
+    }
     if (gym && entry) return [group, { ...group, label: gymAfterReception ? "Reception" : heading, kind: "entry", week: adjusted }];
-    if (weekdayActivity && !gym) return [group, { label: "Insläpp", kind: "entry", week: adjusted, notes: [], source }];
     return [group];
   });
 }
@@ -1118,6 +1128,9 @@ export function indoorNotices(status, item, year) {
     }
     if (datedClosure && from) return { ...notice, from, to };
     if (!entireVenue && from && !/(?:fram till|fr\.o\.m\.|tillsvidare|tills vidare)/iu.test(text)) return { ...notice, from, to };
+    if (dated && /^20\d{2}-\d{2}-\d{2} Elfel i basturna som gör att temperaturen har sjunkit\. Felanmälan skickad\.$/iu.test(text)) {
+      return { ...notice, from: dated, ongoing: true };
+    }
     if (/\btills ?vidare\b/iu.test(text)) return { ...notice, ...(dated ? { from: dated } : {}), ongoing: true };
     if (!dated && /\b(?:pågår|är stäng[td]|är avstäng[td]|är ur funktion)\b/iu.test(text)) return { ...notice, ongoing: true };
     return notice;

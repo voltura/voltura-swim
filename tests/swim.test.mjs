@@ -1065,6 +1065,47 @@ test("same-day opening countdown uses elapsed minutes across Stockholm clock cha
   assert.equal(minutesUntilLocalTime(new Date("2026-12-02T18:29:53Z"), "2026-12-03", 8 * 60), undefined);
 });
 
+test("Stockholm keeps admission cutoffs and the extra time for swimmers already inside", () => {
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const rows = weekdays.map(day => day + " 06.30–20.00").join("<br>");
+  const gymRows = rows.replace("Onsdag 06.30", "Onsdag 12.00");
+  const accordion = (title, body) => `<button class="accordion-item__header">
+    <span class="accordion-item__title">${title}</span></button><div class="accordion-item__body">${body}</div>`;
+  const note = activity => `<ul><li>Öppettiderna anger sista tid för inpassering.</li>
+    <li>Det är möjligt att ${activity} 30 min efter sista tid för inpassering.</li>
+    <li>Samtliga besökare ska ha lämnat anläggningen 60 min efter sista tid för inpassering.</li></ul>`;
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const parse = (id, name, hours) => parseSection(`<main><h1>${name}</h1><div><h2>Öppettider</h2>${hours}</div></main>`,
+    { id, name, url: `https://motionera.stockholm/trana-gymma-simma/${id}/`, environment: "indoor" }, checkedAt);
+  const swimRows = rows.replace("Onsdag 06.30–20.00", "Onsdag 17.30–18.00 (bara kvinnosim tidigare på dagen)");
+  const tensta = parse("tensta-simhall", "Tensta simhall",
+    accordion("Simbassängerna (ordinarie tider)", `<h3>Öppettider för alla</h3><p>${swimRows}</p>${note("simma")}`)
+    + accordion("Gym (ordinarie tider)", `<p>${gymRows}</p>${note("träna")}`));
+  const [swim, entry, gym] = tensta.hours;
+  assert.deepEqual(tensta.hours.map(group => group.kind), ["swim", "entry", "gym"]);
+  assert.deepEqual(hoursFor(tensta, swim, "2026-12-09"), [{ start: 1050, end: 1110, note: "bara kvinnosim tidigare på dagen" }]);
+  assert.deepEqual(publicHoursFor(tensta, swim, "2026-12-09"), [{ start: 1050, end: 1080, note: "bara kvinnosim tidigare på dagen" }]);
+  assert.deepEqual(hoursFor(tensta, entry, "2026-12-05"), [{ start: 390, end: 1200 }]);
+  assert.deepEqual(hoursFor(tensta, gym, "2026-12-09"), [{ start: 720, end: 1230 }]);
+  const tenstaVenue = { ...facility("tensta-simhall"), sections: [tensta] };
+  assert.ok(isCatalogue({ ...fixture, facilities: [tenstaVenue] }));
+  assert.equal(availability(tenstaVenue, new Date(checkedAt), true, [tensta], { date: "2026-12-09", minute: 1079 }).lastEntry, true);
+  assert.equal(availability(tenstaVenue, new Date(checkedAt), true, [tensta], { date: "2026-12-09", minute: 1080 }).kind, "opens");
+
+  const receptionNote = opening => `<p>${opening}<br>Det är möjligt att träna och simma 30 min efter receptionen stängt.</p>`;
+  const beckomberga = parse("beckomberga-simhall", "Beckomberga simhall", accordion("Simhall (ordinarie tider)",
+    `<h3>Simhall</h3><p>${rows.replace("Tisdag 06.30–20.00", "Tisdag 06.30–8.30, 20.00–21.00")}</p>`
+    + receptionNote("Öppettiderna anger receptionens öppettider.")));
+  assert.deepEqual(hoursFor(beckomberga, beckomberga.hours[0], "2026-12-08"), [{ start: 390, end: 540 }, { start: 1200, end: 1290 }]);
+  assert.deepEqual(publicHoursFor(beckomberga, beckomberga.hours[0], "2026-12-08"), [{ start: 390, end: 510 }, { start: 1200, end: 1260 }]);
+  const akeshov = parse("akeshovs-simhall", "Åkeshovs simhall", accordion("Simhall och gym (ordinarie tider)",
+    `<p>${rows}</p>` + receptionNote("Öppettiderna anger sista receptionens öppettider.")));
+  assert.deepEqual(akeshov.hours.map(group => [group.kind, group.week[0][0].end]), [["swim", 1230], ["gym", 1230], ["entry", 1200]]);
+  const unconfirmed = parse("akeshovs-simhall", "Åkeshovs simhall", accordion("Simhall och gym (ordinarie tider)",
+    `<p>${rows}</p>` + receptionNote("Ordinarie öppettider.")));
+  assert.deepEqual(unconfirmed.hours.map(group => [group.kind, group.week[0][0].end]), [["swim", 1200], ["gym", 1200]]);
+});
+
 test("weekday parsing handles ranges, split and restricted hours without interpreting prose as public entry", () => {
   const week = parseWeek([
     "Måndag–onsdag, fredag–söndag 10:00–18:00",
@@ -1620,6 +1661,28 @@ test("Stockholm availability honors an indefinite whole-venue closure and the ne
   applyIndoorStatus(partial.sections[0], status("2026-07-07 En bassäng i simhallen är stängd tills vidare."), now.toISOString());
   assert.equal(partial.sections[0].closure, undefined);
   assert.equal(availability(partial, now, true).kind, "open");
+});
+
+test("the dated Högdalen sauna disruption leaves swimming open", () => {
+  const now = new Date("2026-12-03T10:00:00Z");
+  const venue = openTestVenue(now);
+  const [section] = venue.sections;
+  const item = { name: "Högdalens simhall" };
+  const notice = "2026-12-01 Elfel i basturna som gör att temperaturen har sjunkit. Felanmälan skickad.";
+  const source = "https://sites.google.com/view/statussimhallarna/";
+  const checkedAt = now.toISOString();
+  const hoursSource = section.sources.hours;
+  section.amenities.sauna = { available: true, source: section.sources.facts };
+  const entries = indoorNotices(new Map([["hogdalenssimhall", [notice]]]), item, 2026);
+  applyIndoorStatus(section, entries, checkedAt);
+  assert.deepEqual(section.notices, [{ text: notice, url: source, from: "2026-12-01", ongoing: true }]);
+  assert.equal(visitDisruption(section, section.notices[0], "2026-11-30"), false);
+  assert.equal(visitDisruption(section, section.notices[0], "2026-12-03"), true);
+  assert.equal(section.amenities.sauna.available, true);
+  assert.equal(section.closure, undefined);
+  assert.deepEqual(section.exceptions, []);
+  assert.equal(section.sources.hours, hoursSource);
+  assert.equal(availability(venue, now, true).kind, "open");
 });
 
 test("a missing Stockholm status feed keeps only its closures and prefers fresh venue hours for overlapping dates", () => {
