@@ -13681,7 +13681,7 @@ function parseLyckseleHours($, _venue, source, today) {
   return { hours, exceptions };
 }
 
-function parseKristinebergSeason($, _venue, source, today) {
+function parseKristinebergSeason($, venue, source, today, calendar) {
   const title = normal($("h1").first().text());
   const text = normal($("body").text());
   if (!/kristinebergs simhall/iu.test(title) || !/verksamheten är öppen mellan september och maj/iu.test(text)) {
@@ -13691,7 +13691,29 @@ function parseKristinebergSeason($, _venue, source, today) {
   if (today >= year + "-06-01" && today <= year + "-08-31") {
     return { closure: { from: year + "-06-01", to: year + "-08-31", text: "Sommarstängt", url: source.url } };
   }
-  return {};
+  if (!calendar || normal(calendar("h1").text()) !== "Kristinebergs badhus"
+    || !calendar('a[href^="tel:"]').toArray().some(node => calendar(node).attr("href").replace(/\D/gu, "") === "095320510")) return {};
+
+  const listing = calendar("div.data:has(> div.days > .day)");
+  const attribution = normal(listing.children(".updated").clone().find("a").remove().end().text());
+  const days = listing.find("> div.days > .day").toArray();
+  // The host credits the facility for its hours and renders four visit dates.
+  // Match the explicit dates before interpreting the relative labels.
+  if (!/^Öppettiderna är uppdaterade \d{1,2}\/\d{1,2} kl\. \d{1,2}:\d{2} av Kristinebergs badhus$/iu.test(attribution)
+    || days.length !== 4) return {};
+  const hoursSource = { url: venue.hoursCalendarUrl, checkedAt: source.checkedAt };
+  const swim = makeGroup({ label: "Allmänt bad", kind: "swim" }, emptyWeek(), hoursSource);
+  const exceptions = [];
+  for (const [index, node] of days.entries()) {
+    const date = addDays(today, index);
+    const expected = index === 0 ? "idag" : index === 1 ? "imorgon"
+      : weekdays[weekday(date)] + " " + Number(date.slice(8)) + "/" + Number(date.slice(5, 7));
+    const label = normal(calendar(node).children("h3").text()).toLowerCase();
+    const range = normal(calendar(node).children(".time").text());
+    if (!calendar(node).hasClass("day-" + index) || label !== expected || !/^(?:stängt|\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2})$/iu.test(range)) return {};
+    addOverride(exceptions, swim, date, clockRanges(range));
+  }
+  return { hours: [swim], exceptions, hoursSource };
 }
 
 function parseKalarneTerms($, venue, _source, today, school) {
@@ -15647,6 +15669,13 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   const timetable = reference ? karlskronaHours(reference.rows, venue, source, reference.date, reference.admissionOffset)
     : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
+  if (venue.format === "lyckseleKristineberg" && !hoursCalendar && !timetable.closure
+    && previousSection?.sources.hours.url === venue.hoursCalendarUrl) {
+    const dated = previousSection.exceptions.filter(override => override.to >= today);
+    if (dated.length) Object.assign(timetable, {
+      hours: previousSection.hours, exceptions: dated, hoursSource: previousSection.sources.hours,
+    });
+  }
   const { hours = [], exceptions = [], holidays = [], notices = [], visit = venue.visit } = timetable;
   const month = Number(today.slice(5, 7));
   const summerOutdoor = venue.environment === "outdoor" && venue.outdoorSummerOnly && (month >= 11 || month <= 3)
@@ -15696,7 +15725,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
-    booking: timetable.booking ?? venue.booking ?? [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
+    booking: timetable.booking ?? venue.booking ?? [], sources: { hours: timetable.hoursSource ?? source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };

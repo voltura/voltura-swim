@@ -63,6 +63,7 @@ export async function readSourceResponse(response, format) {
   const htmlCharset = /^text\/html\b/iu.test(contentType)
     ? text.slice(0, 2048).match(/<meta\b[^>]*?\bcharset\s*=\s*["']?([\w-]+)/iu)?.[1] : undefined;
   const charset = headerCharset ?? htmlCharset ?? "";
+  if (/^iso-8859-15$/iu.test(charset)) return new TextDecoder("iso-8859-15").decode(bytes);
   return /^(?:windows-1252|iso-8859-1)$/iu.test(charset) ? new TextDecoder("windows-1252").decode(bytes) : text;
 }
 

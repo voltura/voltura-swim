@@ -22,6 +22,8 @@ test("reads legacy Swedish HTML from the declared encoding", async () => {
   assert.equal(await readSourceResponse(new Response(bytes, { headers: { "content-type": "text/html" } }), "text"), html);
   const headerOnly = new Response(Buffer.from("Öppet för bad", "latin1"), { headers: { "content-type": "text/html; charset=windows-1252" } });
   assert.equal(await readSourceResponse(headerOnly, "text"), "Öppet för bad");
+  const latin9 = new Response(Uint8Array.of(0xd6, 0x20, 0xa4), { headers: { "content-type": "text/html; charset=ISO-8859-15" } });
+  assert.equal(await readSourceResponse(latin9, "text"), "Ö €");
   assert.equal(await readSourceResponse(new Response(html), "text"), html);
 });
 

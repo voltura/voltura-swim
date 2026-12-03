@@ -2385,6 +2385,28 @@ test("Medley publishes verified open-swim booking separately from ordinary openi
   assert.ok(dropIn.sections[0].visit.links.some(link => link.url === bookingUrl));
 });
 
+test("Kristineberg reads only dated pool times credited to its operator", async () => {
+  const { default: registered } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = registered.find(venue => venue.id === "kristinebergs-simhall");
+  const source = '<h1>Kristinebergs simhall</h1><p>Verksamheten är öppen mellan september och maj.</p>';
+  const listing = '<h1>Kristinebergs badhus</h1><a href="tel:0953-205 10">Telefon</a><div class="data"><div class="days">'
+    + [["Idag", "Stängt"], ["Imorgon", "17:00-20:00"], ["Lördag 5/12", "Stängt"], ["Söndag 6/12", "Stängt"]]
+      .map(([label, range], index) => `<div class="day day-${index}"><h3>${label}</h3><span class="time">${range}</span><span class="comment">Gym 10–20</span></div>`).join("")
+    + '</div><div class="updated"><a href="#all">Visa alla öppettider</a> Öppettiderna är uppdaterade 5/10 kl. 08:43 av Kristinebergs badhus</div></div>';
+  const stamp = "2026-12-03T20:00:00Z";
+  const parse = (calendar, today, prior, checkedAt = stamp) =>
+    parseRegistered(venue, source, source, today, checkedAt, undefined, prior, calendar).sections[0];
+  const section = parse(listing, "2026-12-03");
+  assert.deepEqual(section.sources.hours, { url: venue.hoursCalendarUrl, checkedAt: stamp });
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-03"), []);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-04"), [{ start: 1020, end: 1200 }]);
+  assert.equal(publicHoursFor(section, section.hours[0], "2026-12-07"), null);
+  assert.deepEqual(parse(undefined, "2026-12-04", section, "2026-12-04T08:00:00Z").sources.hours, section.sources.hours);
+  assert.deepEqual(parse(undefined, "2026-12-07", section).hours, []);
+  assert.deepEqual(parse(listing, "2026-12-04", section).hours, []);
+  assert.deepEqual(parse(listing.replace("av Kristinebergs badhus", "av Activated"), "2026-12-03").hours, []);
+});
+
 test("Medley's national directory includes reviewed pools and skips gyms and municipally run pools", () => {
   const links = Array.from({ length: 12 }, (_, index) => '<a href="/stockholm-' + index + '">Test pool</a>').join("");
   const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + links + '</div>' +
