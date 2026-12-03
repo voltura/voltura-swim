@@ -6141,7 +6141,7 @@
         "Barn under 12 år behöver en simkunnig vuxen som har fyllt 18 år och är ombytt för bad. En vuxen får ta med sig högst två barn under 12 år."
       ],
       "links": [
-        { "title": "Bastuns öppettider", "url": "https://www.huddinge.se/huddingehallen/oppettider" },
+        { "title": "Receptionens och bastuns öppettider", "url": "https://www.huddinge.se/huddingehallen/oppettider" },
         { "title": "Badregler för barn", "url": "https://www.huddinge.se/huddingehallen/infor-ditt-besok" },
         { "title": "Gruppträning och bokning", "url": "https://www.huddinge.se/huddingehallen/grupptraning" }
       ]
@@ -32475,6 +32475,10 @@
       {
         "title": "Kurstider och bokning",
         "url": "https://vattenhuset.com/registrera/simskola"
+      },
+      {
+        "title": "Boka vattenträning",
+        "url": "https://vattenhuset.com/registrera/vattengymnastik"
       },
       {
         "title": "Fråga om bassänghyra",

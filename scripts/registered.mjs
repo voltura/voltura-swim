@@ -7521,8 +7521,31 @@ function parseWeeklyTables($, venue, source, today) {
           ...(isThursday && { cap: Math.min(override.cap ?? 1440, end) }) });
       }
     }
+    return { hours, exceptions: huddingeSwimAdmission(hours, exceptions, rows), admissionLead };
   }
   return { hours, exceptions, admissionLead };
+}
+
+function huddingeSwimAdmission(hours, exceptions, rows) {
+  const selfService = rows.some(row =>
+    /när reception är öppen eller lösa en engångsbiljett i vår självbetjäningsautomat i entrén\./iu.test(row));
+  const cutoff = rows.map(row => row.match(/^Sista insläpp till simhallen och gymmet är (\d+) minuter innan stängning\.$/iu)).find(Boolean);
+  const swim = hours.find(group => group.kind === "swim" && group.label === "Simhall");
+  const admission = hours.find(group => group.kind === "entry" && group.label === "Reception");
+  if (!selfService || !cutoff || !swim || !admission) return exceptions;
+  const lead = Number(cutoff[1]);
+  const receptionLabel = admission.label;
+  admission.label = "Insläpp";
+  admission.week = swim.week.map(day => day && listedAdmission(day, lead));
+  admission.notes.push("Engångsbiljetter kan köpas i självbetjäningsautomaten när receptionen är stängd.");
+  return [
+    ...exceptions.filter(item => item.label !== receptionLabel || item.kind !== "entry"),
+    ...exceptions.filter(item => item.label === swim.label && item.kind === swim.kind).map(item => ({
+      ...item, label: admission.label, kind: admission.kind,
+      ...(item.intervals && { intervals: listedAdmission(item.intervals, lead) }),
+      ...(item.cap !== undefined && { cap: Math.max(0, item.cap - lead) }),
+    })),
+  ];
 }
 
 function parseAvestaPool($, venue, source, today) {
@@ -15338,7 +15361,7 @@ function parseGusumSwim($, venue, source, today) {
   return { hours, exceptions, closure };
 }
 
-function parseVallentunaSwim($, _venue, source, today) {
+function parseVallentunaSwim($, venue, source, today) {
   const rows = $("main section.elementor-top-section").toArray().map(row =>
     $(row).find("> .elementor-container > .elementor-column").toArray().map(cell => normal($(cell).text())));
   const days = rows.find(row => row.includes("må-to") && row.includes("fre"));
@@ -15375,7 +15398,16 @@ function parseVallentunaSwim($, _venue, source, today) {
       if (from && to && from <= to) exceptions.push({ from, to, kind: "swim", intervals: [] });
     }
   }
-  return { hours: [group], exceptions };
+  const schedule = $("a[href]").toArray().flatMap(node => {
+    if (normal($(node).text()) !== "Schema simhall") return [];
+    const href = $(node).attr("href");
+    if (!URL.canParse(href, source.url)) return [];
+    const url = new URL(href, source.url);
+    return url.origin === new URL(source.url).origin && /^\/wp-content\/uploads\/\d{4}\/\d{2}\/Simhallsschema[^/]+\.(?:jpe?g|png|pdf)$/iu.test(url.pathname)
+      ? [{ title: "Schema för motionssim och Plask & Lek", url: url.href }] : [];
+  })[0];
+  const visit = schedule && { ...venue.visit, links: [...venue.visit?.links ?? [], schedule] };
+  return { hours: [group], exceptions, ...(visit && { visit }) };
 }
 
 function parseMarieviksbadet($, venue, source, _today, facility) {

@@ -858,6 +858,45 @@ test("Huddingehallen refreshes the basin list separately from opening hours", as
   assert.equal(outage.sources.hours.checkedAt, "2026-12-03T09:00:00Z");
 });
 
+test("Huddingehallen uses self-service admission and the published swim cutoff", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "huddingehallen");
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const machine = "Du som inte har ett giltigt kort måste komma när reception är öppen eller lösa en engångsbiljett i vår självbetjäningsautomat i entrén.";
+  const html = `<main><table><tr><th>Dag</th><th>Reception</th><th>Simhall</th><th>Gym</th></tr>
+    ${weekdays.map((day, i) => `<tr><td>${day}</td>
+      <td>${i < 4 ? "07.00–21.00" : "09.00–17.00"}</td><td>${i < 4 ? "06.30–21.30" : "09.00–16.00"}</td><td>07.00–21.30</td></tr>`).join("")}</table>
+    <ul><li>Sista insläpp till simhallen och gymmet är 30 minuter innan stängning.</li><li>${machine}</li></ul>
+    <table><tr><th>Datum</th><th>Namn</th><th>Reception</th><th>Simhall</th><th>Gym</th></tr>
+      <tr><td>23 december</td><td>Dagen före julafton</td><td>* - 15.30</td><td>* - 16.00</td><td>* - 16.00</td></tr>
+      <tr><td>24 december</td><td>Julafton</td><td>Stängt</td><td>Stängt</td><td>Stängt</td></tr></table></main>`;
+  const parse = html => parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T10:00Z").sections[0];
+  const section = parse(html);
+  const [entry, swim] = section.hours;
+  assert.equal(entry.label, "Insläpp");
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-03"), [{ start: 390, end: 1260 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-04"), [{ start: 540, end: 960 }]);
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-04"), [{ start: 540, end: 930 }]);
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-23"), [{ start: 390, end: 930 }]);
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-24"), []);
+  const staffed = parse(html.replace(machine, ""));
+  assert.equal(staffed.hours[0].label, "Reception");
+  assert.deepEqual(publicHoursFor(staffed, staffed.hours[1], "2026-12-03"), [{ start: 420, end: 1260 }]);
+});
+
+test("Sports Club Vallentuna links the pool schedule published by the operator", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "sports-club-vallentuna");
+  const row = cells => `<section class="elementor-top-section"><div class="elementor-container">
+    ${cells.map(cell => `<div class="elementor-column">${cell}</div>`).join("")}</div></section>`;
+  const regular = row(["", "må-to", "fre", "lör", "sön"]) + row(["Simhall Badgäst", "07.00–20.00", "07.00–19.00", "08.00–17.00", "08.00–17.00"]);
+  const parse = url => parseRegistered(venue, `<main>${regular}</main><footer><a href="${url}">Schema simhall</a></footer>`,
+    undefined, "2026-12-03", "2026-12-03T10:00Z").sections[0];
+  const schedule = "https://sportsclubvallentuna.se/wp-content/uploads/2026/09/Simhallsschema-HT26_Sida_1-2.jpg";
+  assert.deepEqual(parse(schedule).visit.links.at(-1), { title: "Schema för motionssim och Plask & Lek", url: schedule });
+  assert.equal(parse(schedule.replace("sportsclubvallentuna.se", "other.example")).visit.links.length, venue.visit.links.length);
+});
+
 test("Stockholm County named children's pools have their own closing times", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const parse = (id, opening) => parseRegistered(registry.find(venue => venue.id === id),
