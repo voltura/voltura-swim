@@ -17530,6 +17530,12 @@
   },
   {
     "id": "allehallen-utomhuspool",
+    "amenitiesPage": {
+      "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/cafeet.html",
+      "selector": ".pagecontent p:contains('handla inifrån badet')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Det går också bra att handla inifrån badet\\.$" }
+    },
     "facilityId": "allehallen",
     "name": "Utomhuspoolen",
     "municipalityCode": "1861",
@@ -18169,6 +18175,12 @@
   },
   {
     "id": "holjesbadet",
+    "amenitiesPage": {
+      "url": "https://www.visitvarmland.com/torsby/aktiviteter/bada/holjesbadet/",
+      "selector": ".a-tab__content:contains('I Höljes finns ett tempererat utomhusbad')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk med försäljning av glass, dricka, smågodis, chips samt minipizza/piroger\\.$" }
+    },
     "name": "Höljesbadet",
     "municipalityCode": "1737",
     "operator": "Höljesbadets IF",
@@ -24705,6 +24717,12 @@
   },
   {
     "id": "gustavsvik-sommarbadet",
+    "amenitiesPage": {
+      "url": "https://gustavsvik.se/camping/utebad/",
+      "selector": "section p:contains('stora sommarservering, Surf inn')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Här finns också vår stora sommarservering, Surf inn, där vi serverar allt från dricka, glass, fikabröd till hamburgare" }
+    },
     "facilityId": "gustavsvik",
     "name": "Sommarbadet",
     "municipalityCode": "1880",
@@ -31331,6 +31349,12 @@
   },
   {
     "id": "sannabadet",
+    "amenitiesPage": {
+      "url": "https://sannabadet.se/saker-att-g-ra-p-sannabadet",
+      "selector": "p:contains('Restaurangen håller öppet')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "det går bra att köpa snacks, glass och drickor fram till stängning\\." }
+    },
     "poolLaneCounts": {
       "url": "https://sannabadet.se/saker-att-g-ra-p-sannabadet",
       "prefixes": { "50-metersbassäng": "1 50 m pool med" }
