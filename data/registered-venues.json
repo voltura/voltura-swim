@@ -382,6 +382,11 @@
   },
   {
     "id": "halledals-sport-och-simhall",
+    "amenitiesPages": [{
+      "url": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall/priser-halledals-sport--och-simhall.html",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Priser för bad och bastu$" }
+    }],
     "name": "Hälledals sport- och simhall",
     "municipalityCode": "2280",
     "operator": "Härnösands kommun",
@@ -2220,6 +2225,12 @@
   },
   {
     "id": "morbybadet",
+    "amenitiesPages": [{
+      "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
+      "selector": ".page-component-center-benefits > div:contains('Bastu')",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Bastu$" }
+    }],
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
     "contactSelector": ".page-component-center-info-contact",
     "name": "Mörbybadet",
@@ -3578,6 +3589,11 @@
   },
   {
     "id": "stuguns-inomhusbad",
+    "amenitiesPages": [{
+      "url": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Medtag handduk att sitta på i bastun\\.$" }
+    }],
     "name": "Inomhusbadet i Stugun",
     "municipalityCode": "2303",
     "operator": "Ragunda kommun",
@@ -7703,6 +7719,11 @@
   },
   {
     "id": "frolundabadet",
+    "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=456",
+      "keys": ["sauna"],
+      "unavailableEvidence": { "sauna": "^Frölundabadet är stängt för renovering och utbyggnad\\." }
+    }],
     "name": "Frölundabadet",
     "municipalityCode": "1480",
     "operator": "Göteborgs Stad",
@@ -13997,6 +14018,11 @@
   },
   {
     "id": "hoganas-sportcenter",
+    "amenitiesPages": [{
+      "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/renovering-av-simhallen.html",
+      "keys": ["sauna"],
+      "unavailableEvidence": { "sauna": "^Nej, både torrbastus? och ångbastu omfattas av renoveringen\\." }
+    }],
     "name": "Höganäs Sportcenter",
     "operator": "Höganäs kommun",
     "municipalityCode": "1284",
@@ -20603,6 +20629,11 @@
     "operator": "Kristinedals Träningscenter",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "id": "kristinedals-simhall",
+    "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=5820",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Bastu$" }
+    }],
     "name": "Kristinedals Träningscenters simhall",
     "format": "poolHoursByHeading",
     "url": "https://kristinedal.nu/var-traning/simhall",

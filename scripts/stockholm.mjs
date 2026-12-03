@@ -380,6 +380,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
         return { text, url: item.url, ...(from ? { from, to } : {}) };
       }));
   const alertDetails = [];
+  let saunaOperatingNormally = false;
   for (const top of main.find("h2").toArray()) {
     const title = normal($(top).text());
     if (/pågående underhåll|driftstörning i|stängd för renovering|stängt för renovering|stängda \d|vi stänger tidigare/iu.test(title)) {
@@ -394,6 +395,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
         alertDetails.push({ from: date, to: date, cap: minute(closingTime[1]) });
       }
       if (from && to && /alla bassänger stängda/iu.test(text)) alertDetails.push({ from, to, kind: "swim", intervals: [] });
+      if (item.id === "farsta-simhall" && /^bassängerna stängda\b/iu.test(title)) {
+        saunaOperatingNormally ||= $(top).nextUntil("h2, h3", "p").toArray()
+          .some(paragraph => /\bbastu är igång precis som vanligt\b/iu.test(normal($(paragraph).text())));
+      }
       if (!/driftstörning i äventyrsbadet/iu.test(title) || /stängd|stänger|stängda/iu.test(text)) {
         const notice = { text, url: item.url };
         if (exactDates.length) notices.unshift(...exactDates.map(date => ({ ...notice, from: date, to: date })));
@@ -453,6 +458,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   };
   if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) amenities.hotTub = { available: false };
   if (notices.some(notice => /bastu är igång/iu.test(notice.text))) amenities.sauna = { available: true };
+  if (amenities.sauna.available === null && saunaOperatingNormally) amenities.sauna = { available: true, source };
   const photos = venuePhotos($, item, source.url);
   if (detail) photos.push(...venuePhotos(detail, item, extras.poolsUrl));
   const uniquePhotos = [...new Map(photos.map(photo => [new URL(photo.url).pathname.replace(/^.*?(?=\/(?:siteassets|filer)\/)/u, ""), photo])).values()];

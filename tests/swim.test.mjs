@@ -591,6 +591,23 @@ test("list notice dates preserve separate events and the published maintenance d
   assert.deepEqual(entries.map(({ from, to }) => [from, to]), [["2026-11-13", "2026-11-26"]]);
 });
 
+test("Farsta confirms its public sauna separately from the pool maintenance closure", () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const message = "Gymmet, gruppträning (utom vattenträning), omklädningsrum, dusch och bastu är igång precis som vanligt.";
+  const html = `<main><h1>Farsta simhall</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>
+    ${"<p>Ordinarie öppettider visas ovan.</p>".repeat(8)}
+    <h2>Bassängerna stängda 11–31 januari</h2><p>Den 11–31 januari 2027 håller vi alla bassänger stängda för underhåll.</p>
+    <p>${message}</p></main>`;
+  const item = { id: "farsta-simhall", name: "Farsta simhall", url: "https://motionera.stockholm/trana-gymma-simma/farsta-simhall/" };
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const section = parseSection(html, item, checkedAt);
+  assert.deepEqual(section.amenities.sauna, { available: true, source: { url: item.url, checkedAt } });
+  assert.deepEqual(section.exceptions, [{ from: "2027-01-11", to: "2027-01-31", kind: "swim", intervals: [] }]);
+  assert.equal(parseSection(html.replace(message, "Bastun är stängd."), item, checkedAt).amenities.sauna.available, null);
+  assert.equal(parseSection(html, { ...item, id: "other" }, checkedAt).amenities.sauna.available, null);
+});
+
 test("Stockholm availability honors an indefinite whole-venue closure and the next verified reopening", () => {
   const now = new Date("2026-07-07T10:00:00Z");
   const closure = "2026-07-07 Simhallen är stängd tills vidare för reparation.";
