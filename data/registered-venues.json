@@ -21959,6 +21959,35 @@
         "text": "Hoppbassängen är 3,8 meter djup."
       }]
     }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/infordittbesok.44692.html",
+      "title": "Tillgänglighet och entré på Badriket",
+      "rules": [{
+        "heading": "Ledsagare",
+        "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på Badriket\\. Ledsagaren visar upp intyg i receptionen\\. Ledsagaren ska vara ombytt till badkläder för att få vistas i bassängområdena\\.$",
+        "text": "Ledsagare i tjänst går in gratis mot intyg i receptionen. Badkläder krävs i bassängområdena."
+      }, {
+        "heading": "Tillgänglighet",
+        "pattern": "^Våra omklädningsrum är tillgänglighetsanpassade\\. Ett av omklädningsrummen är dessutom könsneutralt och anpassat med taklyft\\.$",
+        "text": "Det finns ett könsneutralt tillgängligt omklädningsrum med taklift."
+      }, {
+        "heading": "Bassängerna",
+        "pattern": "Säg gärna till redan i receptionen om du behöver bli visad hur det fungerar\\.",
+        "text": "Säg till i receptionen om du vill bli visad hur bassängliften fungerar."
+      }, {
+        "pattern": "^För att få gå in på Badriket utan vuxen ska du ha fyllt 12 år och vara simkunnig\\. Att vara simkunnig innebär att du kan simma 200 meter på djupt vatten\\.$",
+        "text": "För att gå in utan vuxen behöver du ha fyllt 12 år och kunna simma 200 meter på djupt vatten."
+      }]
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/varmvattenbassang.61996.html",
+      "title": "Tillträde till Badrikets varmvattenbassänger",
+      "rules": [{
+        "pattern": "^Våra varmvattenbassänger heter Vassen och Märlan\\. I Märlan finns tillgång till taklift\\.",
+        "text": "Varmvattenbassängen Märlan har taklift."
+      }, {
+        "pattern": "^Våra varmvattenbassänger heter Vassen och Märlan\\..*Personer under 18 år måste alltid vara i sällskap med vuxen\\.$",
+        "text": "Besökare under 18 år behöver sällskap av en vuxen i varmvattenbassängerna."
+      }]
+    }, {
       "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html",
       "title": "Badrikets relaxavdelning",
       "rules": [{
@@ -21973,6 +22002,14 @@
         "text": "På relaxens familjedagar är åldersgränsen 10 år. Besökare under 18 år kommer med en vuxen."
       }]
     }],
+    "amenitiesPage": {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/infordittbesok.44692.html",
+      "accessibilityGuide": {
+        "heading": "Bassängerna",
+        "pattern": "^Bassängerna Som rörelsehindrad når du våra bassänger antingen via lyftplan, taklyft eller med en portabel lift\\.",
+        "summary": "Bassängerna kan nås via lyftplan, taklift eller portabel bassänglift."
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
       "keys": ["divingTower"],
@@ -22108,6 +22145,17 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+      "title": "Ledsagare på Kristianstads kommunala friluftsbad",
+      "selector": "main .sv-text-portlet:has(h2#h-Varakommunalafriluftsbad) + .sv-limepark-blurbs .lp-app-blurbs-list__item-heading",
+      "requiredText": "^Arkelstorpsbadet$",
+      "rules": [{
+        "heading": "Ledsagare",
+        "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på kommunens friluftsbad\\. Ledsagaren visar upp intyg i kassan på badet\\.$",
+        "text": "Ledsagare i tjänst går in gratis mot intyg i kassan."
+      }]
+    }],
     "name": "Arkelstorpsbadet",
     "municipalityCode": "1290",
     "operator": "Kristianstads kommun",
@@ -22158,6 +22206,17 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+      "title": "Ledsagare på Kristianstads kommunala friluftsbad",
+      "selector": "main .sv-text-portlet:has(h2#h-Varakommunalafriluftsbad) + .sv-limepark-blurbs .lp-app-blurbs-list__item-heading",
+      "requiredText": "^Forsakarsbadet$",
+      "rules": [{
+        "heading": "Ledsagare",
+        "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på kommunens friluftsbad\\. Ledsagaren visar upp intyg i kassan på badet\\.$",
+        "text": "Ledsagare i tjänst går in gratis mot intyg i kassan."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/forsakarsbadet.4926.html",
       "keys": ["divingTower"],
@@ -22305,12 +22364,31 @@
         }
       }
     },
-    "amenitiesPage": {
+    "visitPages": [{
       "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+      "title": "Ledsagare på Kristianstads kommunala friluftsbad",
+      "selector": "main .sv-text-portlet:has(h2#h-Varakommunalafriluftsbad) + .sv-limepark-blurbs .lp-app-blurbs-list__item-heading",
+      "requiredText": "^Kantarellbadet$",
+      "rules": [{
+        "heading": "Ledsagare",
+        "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på kommunens friluftsbad\\. Ledsagaren visar upp intyg i kassan på badet\\.$",
+        "text": "Ledsagare i tjänst går in gratis mot intyg i kassan."
+      }]
+    }, {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/kantarellbadet.4929.html",
+      "title": "Låna badrullstol till stranden",
+      "rules": [{
+        "heading": "Låna badrullstol",
+        "pattern": "finns det tre badrullstolar att låna.*i och upp ur vattnet vid stranden\\. Kontakta personalen i entrén om du vill låna en badrullstol\\.",
+        "text": "Fråga personalen i entrén om du vill låna en badrullstol för att bada vid stranden."
+      }]
+    }],
+    "amenitiesPage": {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/kantarellbadet.4929.html",
       "accessibilityGuide": {
-        "heading": "Tillgänglighetsanpassat bad",
-        "pattern": "Kantarellbadet är tillgänglighetsanpassat med portabel lift till bassängen, familjebad med sluttande botten och handikapptoalett med dusch\\..*Ledsagare i tjänst till person med funktionsnedsättning går in fritt på kommunens friluftsbad\\. Ledsagaren visar upp intyg i kassan på badet\\.",
-        "summary": "Portabel bassänglift och anpassad toalett med dusch finns. Ledsagare i tjänst går in gratis mot intyg i kassan."
+        "heading": "Tillgänglighetsanpassat",
+        "pattern": "Kantarellbadet är tillgänglighetsanpassat med portabel hiss till bassängen, familjebad med sluttande botten och handikapptoalett med dusch\\.",
+        "summary": "Portabel bassänglift, familjebad med sluttande botten och anpassad toalett med dusch finns."
       }
     },
     "name": "Kantarellbadet",
@@ -22363,6 +22441,17 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+      "title": "Ledsagare på Kristianstads kommunala friluftsbad",
+      "selector": "main .sv-text-portlet:has(h2#h-Varakommunalafriluftsbad) + .sv-limepark-blurbs .lp-app-blurbs-list__item-heading",
+      "requiredText": "^Tollarpsbadet$",
+      "rules": [{
+        "heading": "Ledsagare",
+        "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på kommunens friluftsbad\\. Ledsagaren visar upp intyg i kassan på badet\\.$",
+        "text": "Ledsagare i tjänst går in gratis mot intyg i kassan."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.kristianstad.se/download/18.132f5f1d19d9a5177d724ae1/1776863908875/Protokoll%20kultur-%20och%20fritidsn%C3%A4mnden%202026-04-16.pdf#page=15",
       "pdfPage": 15,
@@ -22452,6 +22541,17 @@
   },
   {
     "id": "vabadet",
+    "visitPages": [{
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+      "title": "Ledsagare på Kristianstads kommunala friluftsbad",
+      "selector": "main .sv-text-portlet:has(h2#h-Varakommunalafriluftsbad) + .sv-limepark-blurbs .lp-app-blurbs-list__item-heading",
+      "requiredText": "^Väbadet$",
+      "rules": [{
+        "heading": "Ledsagare",
+        "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på kommunens friluftsbad\\. Ledsagaren visar upp intyg i kassan på badet\\.$",
+        "text": "Ledsagare i tjänst går in gratis mot intyg i kassan."
+      }]
+    }],
     "name": "Väbadet",
     "municipalityCode": "1290",
     "operator": "Kristianstads kommun",
@@ -22997,6 +23097,14 @@
   },
   {
     "id": "filborna-arena",
+    "amenitiesPage": {
+      "url": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/filborna-arena/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet på Filborna arena",
+        "pattern": "Lyftanordning finns i anslutning till vår multibassäng men får enligt lag inte hanteras av vår badpersonal\\.",
+        "summary": "Multibassängen har en lift. Badpersonalen får inte hantera liften."
+      }
+    },
     "reviewedLapPoolLaneCounts": {
       "Sportbassängen": {
         "lanes": 8,
@@ -23024,6 +23132,18 @@
       }, {
         "pattern": "Den brukar vara inställd på ungefär 120 cm\\.",
         "text": "Vid baby- och minisim är Multibassängen vanligtvis inställd på cirka 120 centimeters djup."
+      }]
+    }, {
+      "url": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/filborna-arena/",
+      "title": "Tillgänglighet på Filborna Arena",
+      "rules": [{
+        "heading": "Tillgänglighet på Filborna arena",
+        "pattern": "^Du kan låna en besöksduschrullstol och våra lokaler är anpassade så att du kan ställa din rullstol eller andra hjälpmedel vid bassängen\\.$",
+        "text": "En duschrullstol finns att låna. Du kan ställa rullstol eller andra hjälpmedel vid bassängen."
+      }, {
+        "heading": "Tillgänglighet på Filborna arena",
+        "pattern": "Du kan duscha avskilt på vår anpassade toalett eller i badets multiomklädningsrum\\.",
+        "text": "Avskild dusch finns på den anpassade toaletten och i badets multiomklädningsrum."
       }]
     }],
     "name": "Filborna Arena",
@@ -23071,6 +23191,17 @@
   },
   {
     "id": "helsingborg-simhallsbadet",
+    "visitPages": [{
+      "url": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/bad/",
+      "title": "Entréregler på Simhallsbadet",
+      "rules": [{
+        "pattern": "^Alla besökare betalar entréavgift, oavsett om du ska bada eller enbart följa med som sällskap$",
+        "text": "Alla besökare betalar entré, även om de inte badar."
+      }, {
+        "pattern": "^Om du inte är simkunnig skall du ha en simkunnig vuxen som ansvarar för dig under din vistelse på badet\\.",
+        "text": "Besökare som inte kan simma behöver ha med sig en simkunnig vuxen som ansvarar för dem under besöket."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/",
       "keys": ["sauna", "gym", "classes"],
@@ -23498,6 +23629,9 @@
         "heading": "Poolfakta Drottninghögsbadet",
         "pattern": "^Plaskpoolen är 30 cm djup",
         "text": "Plaskpoolen är 30 centimeter djup."
+      }, {
+        "pattern": "^För att få vistas i den stora bassängen utan en vuxens sällskap ska du ha fyllt 12 år och vara simkunnig\\. Alternativt ska en medföljande simkunnig vuxen, minst 18 år, finnas med och vara ombytt under hela vistelsen\\.$",
+        "text": "I stora bassängen får du bada på egen hand om du har fyllt 12 år och kan simma. Annars behöver du sällskap av en simkunnig vuxen i badkläder."
       }]
     }],
     "amenitiesPage": {
@@ -26910,6 +27044,14 @@
   {
     "id": "stadsparksbadet",
     "visitPages": [{
+      "url": "https://www.boras.se/upplevaochgora/foljamedkortet/hargallerfoljamedkortet.4.5f3353511626c7722b5adf8a.html",
+      "title": "Följa med-kortet på Borås badhus",
+      "selector": "main .sv-text-portlet-content:has(li:contains('Du som har ett \"Följa med kort\" betalar entré.')):has(li:contains('Visa \"Följa med kortet\" så får din medföljande vän gå in gratis.')) h2:contains(\"Badhus\") + ul > li",
+      "rules": [{
+        "pattern": "^Stadsparksbadet$",
+        "text": "Du betalar vanligt inträde och en vän går in gratis när du visar ditt Följa med-kort."
+      }]
+    }, {
       "url": "https://svensonshalsocenter.se/priser.html",
       "title": "Svensons gymmedlemskap",
       "rules": [{
@@ -27065,6 +27207,14 @@
         "pattern": "^Undervisningsbassängen är 16,5\\s*[x×]\\s*6 meter och har ett djup på 80 centimeter\\.",
         "text": "Undervisningsbassängen är 16,5 × 6 meter och 80 centimeter djup."
       }]
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/foljamedkortet/hargallerfoljamedkortet.4.5f3353511626c7722b5adf8a.html",
+      "title": "Följa med-kortet på Borås badhus",
+      "selector": "main .sv-text-portlet-content:has(li:contains('Du som har ett \"Följa med kort\" betalar entré.')):has(li:contains('Visa \"Följa med kortet\" så får din medföljande vän gå in gratis.')) h2:contains(\"Badhus\") + ul > li",
+      "rules": [{
+        "pattern": "^Borås Simarena$",
+        "text": "Du betalar vanligt inträde och en vän går in gratis när du visar ditt Följa med-kort."
+      }]
     }],
     "poolTemperatures": {
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/omsimhallen.4.3a190f22158fdcf7b0c93bf2.html",
@@ -27150,6 +27300,15 @@
   },
   {
     "id": "sandaredsbadet",
+    "visitPages": [{
+      "url": "https://www.boras.se/upplevaochgora/foljamedkortet/hargallerfoljamedkortet.4.5f3353511626c7722b5adf8a.html",
+      "title": "Följa med-kortet på Borås badhus",
+      "selector": "main .sv-text-portlet-content:has(li:contains('Du som har ett \"Följa med kort\" betalar entré.')):has(li:contains('Visa \"Följa med kortet\" så får din medföljande vän gå in gratis.')) h2:contains(\"Badhus\") + ul > li",
+      "rules": [{
+        "pattern": "^Sandaredsbadet$",
+        "text": "Du betalar vanligt inträde och en vän går in gratis när du visar ditt Följa med-kort."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet.4.3cc917c815870110c12a29e3.html",
       "keys": ["divingTower"],
@@ -27224,6 +27383,15 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://www.boras.se/upplevaochgora/foljamedkortet/hargallerfoljamedkortet.4.5f3353511626c7722b5adf8a.html",
+      "title": "Följa med-kortet på Borås badhus",
+      "selector": "main .sv-text-portlet-content:has(li:contains('Du som har ett \"Följa med kort\" betalar entré.')):has(li:contains('Visa \"Följa med kortet\" så får din medföljande vän gå in gratis.')) h2:contains(\"Badhus\") + ul > li",
+      "rules": [{
+        "pattern": "^Alidebergsbadet, utomhusbad$",
+        "text": "Du betalar vanligt inträde och en vän går in gratis när du visar ditt Följa med-kort."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.alidebergsbadet.se/index.php?page=2",
       "keys": ["divingTower"],
@@ -27276,6 +27444,15 @@
   },
   {
     "id": "dalsjobadet",
+    "visitPages": [{
+      "url": "https://www.boras.se/upplevaochgora/foljamedkortet/hargallerfoljamedkortet.4.5f3353511626c7722b5adf8a.html",
+      "title": "Följa med-kortet på Borås badhus",
+      "selector": "main .sv-text-portlet-content:has(li:contains('Du som har ett \"Följa med kort\" betalar entré.')):has(li:contains('Visa \"Följa med kortet\" så får din medföljande vän gå in gratis.')) h2:contains(\"Badhus\") + ul > li",
+      "rules": [{
+        "pattern": "^Dalsjöbadet$",
+        "text": "Du betalar vanligt inträde och en vän går in gratis när du visar ditt Följa med-kort."
+      }]
+    }],
     "name": "Dalsjöbadet",
     "municipalityCode": "1490",
     "operator": "Borås Stad",
