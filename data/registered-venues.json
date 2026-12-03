@@ -4118,6 +4118,11 @@
   },
   {
     "id": "norrtalje-badhus",
+    "amenitiesPages": [{
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Klassisk vattengympa$" }
+    }],
     "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/", "accessibilityGuide": { "pattern": "^En flyttbar handikapplift finns till fyra av våra pooler\\b" } },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
     "name": "Norrtälje badhus",
@@ -4163,11 +4168,18 @@
   },
   {
     "id": "rimbo-badhus",
-    "amenitiesPages": [{
-      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/",
-      "keys": ["sauna"],
-      "evidence": { "sauna": "tillgång till dusch, bastu och simhall" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/",
+        "keys": ["sauna"],
+        "evidence": { "sauna": "tillgång till dusch, bastu och simhall" }
+      },
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/vattenfys-pa-rimbo-badhus/",
+        "keys": ["classes"],
+        "evidence": { "classes": "^Ordinarie vattenfys med ledarledda pass$" }
+      }
+    ],
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/fakta-om-rimbo-badhus/",
     "name": "Rimbo badhus",
     "municipalityCode": "0188",
@@ -4572,6 +4584,11 @@
   },
   {
     "id": "hallstavik-badhus",
+    "amenitiesPages": [{
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/vattenfys-pa-hallstavik-badhus/",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Ordinarie vattenfys med ledarledda pass$" }
+    }],
     "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/", "accessibilityGuide": { "pattern": "^Med anledning av lokalernas storlek och utformning .*Det finns dock tillgång till bland annat duschrullstol och lift\\." } },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/",
     "name": "Hallstavik badhus",
@@ -4616,6 +4633,11 @@
   },
   {
     "id": "hallstavik-utomhusbad",
+    "amenitiesPages": [{
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/vattenfys-pa-hallstavik-utomhusbad/",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Under veckorna .+ har vi pass:" }
+    }],
     "poolTemperatures": {"allPoolsPrefix": "Utomhusbadet i Hallstavik är öppet under sommaren och passar både barn och vuxna"},
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/fakta-om-hallstavik-utomhusbad/",
     "name": "Hallstavik utomhusbad",
@@ -7863,6 +7885,11 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "hylliebadet",
+    "amenitiesPages": [{
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Traning--motionssim/Grupptraning-vattentraning.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "Testa klassisk vattengympa i Simmet" }
+    }],
     "contactUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Oppettider--priser.html",
     "contactSelector": ".sv-se-soleil-contactBox:has(a[href^='mailto:']):has(a[href^='tel:'])",
     "name": "Hylliebadet",
@@ -8818,6 +8845,11 @@
   },
   {
     "id": "tarnabadet",
+    "amenitiesPages": [{
+      "url": "https://www.sala.se/contactother/15459/",
+      "keys": ["classes"],
+      "evidence": { "classes": "Under sommaren anordnas simskolor, vattengymnastik och grillkvällar" }
+    }],
     "name": "Tärnabadet",
     "operator": "Kumla-Tärna Bygdeutveckling",
     "municipalityCode": "1981",
@@ -13223,8 +13255,8 @@
     "id": "skultunabadet",
     "amenitiesPages": [{
       "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "Caféet drivs av daglig verksamhet" }
+      "keys": ["cafe", "classes"],
+      "evidence": { "cafe": "Caféet drivs av daglig verksamhet", "classes": "Vi erbjuder också pass med vattengymnastik och yoga som drop-in" }
     }],
     "name": "Skultunabadet",
     "municipalityCode": "1980",
