@@ -6888,6 +6888,10 @@
   {
     "id": "byske-badhus",
     "poolDetailsFormat": "skelleftea",
+    "reviewedLapPoolLengths": { "Simbassäng": 16 },
+    "visit": {
+      "links": [{ "title": "Ungefärlig bassänglängd i kommunens campingguide", "url": "https://byskehavsbad.se/byske/aktiviteter/aktivitetstips" }]
+    },
     "name": "Byske badhus",
     "operator": "Skellefteå kommun",
     "municipalityCode": "2482",
@@ -9695,13 +9699,16 @@
     "district": "Korpilombolo",
     "location": [66.853029, 23.054713],
     "pools": [
-      { "name": "Stora utomhusbassängen", "kind": "lap" },
+      { "name": "Stora utomhusbassängen", "kind": "lap", "length": 25 },
       { "name": "Lilla utomhusbassängen", "kind": "leisure" }
     ],
     "amenities": ["sauna"],
     "visit": {
       "notes": ["Säsongsöppet. Se föreningens information om öppettider."],
-      "links": [{ "title": "Utebadets information om öppettider", "url": "https://www.facebook.com/groups/3107701266004629/" }]
+      "links": [
+        { "title": "Utebadets information om öppettider", "url": "https://www.facebook.com/groups/3107701266004629/" },
+        { "title": "Bassängmått i Pahléns projektrapport", "url": "https://www.pahlen.se/korpilombolo-utebad/" }
+      ]
     },
     "photoSources": [{
       "url": "https://www.naturkartan.se/sv/norrbottens-lan/korpilombolo-utebad",
@@ -12816,7 +12823,8 @@
     "pools": [
       {
         "name": "Stora bassängen",
-        "kind": "lap"
+        "kind": "lap",
+        "length": 25
       },
       {
         "name": "Barnbassäng",
@@ -12836,6 +12844,10 @@
         {
           "title": "Simskola",
           "url": "https://www.grastorp.se/uppleva-och-gora/lunnevibadet/simskola.html"
+        },
+        {
+          "title": "Bassängmått i Arncos projektbeskrivning",
+          "url": "https://www.arnco.se/projekt/lunnevibadet-grastorp/"
         }
       ]
     },
