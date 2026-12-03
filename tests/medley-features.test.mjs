@@ -43,6 +43,29 @@ test("Medley reports confirmed pool lifts, preserves the guide on outage, and wi
   assert.ok(!removed.visit.notes.some(note => note.startsWith("Tillgänglighet – ")));
 });
 
+test("Medley Munktellbadet identifies different lifts for the two named basins", async () => {
+  const homepage = "https://www.medley.se/munktellbadet/";
+  const access = homepage + "tillganglighetsinformation-munktellbadet/";
+  const names = Array.from({ length: 12 }, (_, i) => "test-" + i);
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>'
+    + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + "</div>"
+    + '<div class="region"><h4>Övriga Sverige</h4><a href="/munktellbadet/">Munktellbadet</a></div>';
+  const { venues } = await importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return directory;
+    if (url === homepage) return site([], homepage);
+    if (url === homepage + "oppettider/") return week;
+    if (url === access) return `<link rel="canonical" href="${access}"><main><h1>Tillgänglighetsinformation Munktellbadet</h1>
+      <h4>Till omklädningsrummen</h4><p>FLEX-omklädningsrummen utrustade med hytter där två har lyftanordning. Duschbrits finns i FLEX.</p>
+      <h4>Till bassängrummet</h4><p>Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol kan ta sig ner i bassängerna.
+      Du behöver säga till om assistans från personalen för att nyttja dessa lyftplan.</p><p>50 m bassängen har portabel lift.</p></main>`;
+    throw new Error("Unconfigured source");
+  }, async (_label, read) => { try { return await read(); } catch { return undefined; } }, undefined, checkedAt, date);
+  const section = venues.find(venue => venue.id === "medley-munktellbadet").sections[0];
+  assert.deepEqual(section.amenities.accessible, { available: true, source: { url: access, checkedAt } });
+  assert.match(section.visit.notes.join(" "), /50-metersbassängen har en portabel lift\. Multibassäng 1 har lyftplattform.*Be personalen om hjälp/u);
+  assert.doesNotMatch(section.visit.notes.join(" "), /Multibassäng 2/u);
+});
+
 test("Medley accessibility refresh verifies facility identity, water-entry scope and source dates", async () => {
   const operator = "https://www.medley.se/";
   const nacken = operator + "nackenbadet/tillganglighetsinformation-nacka-simhall/";

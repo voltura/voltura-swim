@@ -17514,7 +17514,10 @@
     }, {
       "url": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/vi-finns-i-sporthallen/simhall-och-familjebad",
       "keys": ["divingTower"],
-      "evidence": { "divingTower": "Simhallen har en 25-metersbassäng med sex banor, trampolin och hopptorn på \\d+ meter" }
+      "evidence": { "divingTower": "Simhallen har en 25-metersbassäng med sex banor, trampolin och hopptorn på \\d+ meter" },
+      "accessibilityGuide": {
+        "pattern": "^Simhallen är utrustad med en lift som löper mellan stora bassängen och mellanbassängen\\.$"
+      }
     }],
     "name": "Ludvikabadet",
     "operator": "Ludvika kommun",
@@ -19207,6 +19210,14 @@
   },
   {
     "id": "arena-skovde-multibassang",
+    "amenitiesPage": {
+      "url": "https://www.arenaskovde.se/bad--simning/multibassang/om-bultibassangen/",
+      "selector": "main:has(h1:contains('Om multibassängen')) ul.nobullets:contains('I anslutning till bassängen')",
+      "accessibilityGuide": {
+        "pattern": "I anslutning till bassängen finns även en hiss för rörelsenedsatta\\.",
+        "summary": "I anslutning till multibassängen finns en hiss för rörelsenedsatta."
+      }
+    },
     "poolTemperatures": {
       "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
       "selector": "main td",
@@ -22354,6 +22365,14 @@
   },
   {
     "id": "odenbadet",
+    "amenitiesPage": {
+      "url": "https://www.falkoping.se/odenbadet/kontakta-odenbadet",
+      "accessibilityGuide": {
+        "heading": "Vilka möjligheter finns för mig med särskilda behov eller funktionsnedsättning?",
+        "pattern": "Vi har tre anpassade omklädningsrum – två med lift, toalett och egen dusch samt ett med dusch\\. Det finns även lift till två bassänger\\.\\s*Rummen behöver bokas i förväg\\.",
+        "summary": "Lift finns till två bassänger inomhus. Två anpassade omklädningsrum har lift, toalett och egen dusch. Ett tredje har dusch. Boka rummet i förväg."
+      }
+    },
     "name": "Odenbadet",
     "operator": "Falköpings kommun",
     "municipalityCode": "1499",
@@ -27797,6 +27816,13 @@
   },
   {
     "id": "vaggabadet",
+    "amenitiesPage": {
+      "url": "https://vaggabadet.karlshamn.se/bra-att-veta/tillganglighet/",
+      "accessibilityGuide": {
+        "pattern": "Tillgång finns till eget anpassat omklädningsrum där man kommer direkt ut i simhallen\\. Det finns också tillgång till lift med tillhörande lyftsele\\.",
+        "summary": "Ett anpassat omklädningsrum har direkt ingång till simhallen. Lift med sele finns."
+      }
+    },
     "name": "Väggabadet",
     "operator": "Karlshamns kommun",
     "municipalityCode": "1082",
@@ -29958,7 +29984,11 @@
     "amenitiesPage": {
       "url": "https://flen.se/uppleva--gora/simhall",
       "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "^Lugna avdelningen \\(Engångsbesök\\)$" }
+      "evidence": { "relaxArea": "^Lugna avdelningen \\(Engångsbesök\\)$" },
+      "accessibilityGuide": {
+        "pattern": "På de lugna avdelningarna finns det anpassade toaletter\\..*Har du en assistent eller annan personal som hjälper dig så betalar ni endast entré för en person\\. Mot uppvisande av intyg eller motsvarande\\.",
+        "summary": "Anpassade toaletter finns på de lugna avdelningarna. Om du kommer med assistent eller annan personal som hjälper dig betalar ni entré för en person mot intyg eller motsvarande."
+      }
     },
     "name": "Flens simhall",
     "municipalityCode": "0482",

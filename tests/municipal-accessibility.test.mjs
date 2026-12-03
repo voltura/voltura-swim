@@ -98,3 +98,40 @@ test("Malmö accessibility uses visible features for the public pool section", a
   assert.ok(!section(changed, indoor.id).visit.notes.some(note => note.startsWith("Tillgänglighet – ")));
   assert.ok(!section(changed, outdoor.id).visit?.notes.some(note => note.startsWith("Tillgänglighet – ")));
 });
+
+test("Actic partner pool guides preserve the named basin and the assistant admission conditions", async () => {
+  const multi = venues.find(venue => venue.id === "arena-skovde-multibassang");
+  const lap = venues.find(venue => venue.id === "arena-skovde-motionssim");
+  const flen = venues.find(venue => venue.id === "flens-simhall");
+  const date = "2026-12-03", stamp = date + "T19:00:00Z";
+  const hours = '<main><h2>Öppettider</h2><ol class="week-list"><li class="week-day-list">'
+    + '<span class="short-date">3 december</span><span class="day">Torsdag</span><span class="time">12:00–16:00</span>'
+    + "</li></ol></main>";
+  const access = '<main><h1>Om multibassängen</h1><ul class="nobullets">'
+    + "I anslutning till bassängen finns även en hiss för rörelsenedsatta.</ul></main>";
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => "<tr><td>" + day + "</td><td>12:00–16:00</td></tr>").join("");
+  const flenPage = (terms) => "<main><table><caption>Tabell över öppettider simhall</caption>"
+    + rows + "</table><p>Kassan stänger alltid 30 min innan badtidens slut.</p>"
+    + "<p>På de lugna avdelningarna finns det anpassade toaletter.</p><p>" + terms + "</p></main>";
+  const terms = "Har du en assistent eller annan personal som hjälper dig så betalar ni endast entré för en person. Mot uppvisande av intyg eller motsvarande.";
+  const pages = new Map([[multi.url, hours], [lap.url, hours], [multi.amenitiesPage.url, access], [flen.url, flenPage(terms)]]);
+  const labels = new Set([multi.name, lap.name, flen.name, ...pages.keys()]);
+  const refresh = async previous => {
+    const facilities = await importRegistered(async url => pages.get(url) ?? "", (label, run) => {
+      if (labels.has(label)) return run();
+    }, previous, stamp, date);
+    return { facilities };
+  };
+  const section = ({ facilities }, venue) => facilities.flatMap(facility => facility.sections).find(item => item.id === venue.id);
+  const confirmed = await refresh();
+  assert.deepEqual(section(confirmed, multi).amenities.accessible, {
+    available: true, source: { url: multi.amenitiesPage.url, checkedAt: stamp },
+  });
+  assert.ok(section(confirmed, multi).visit.notes.includes("Tillgänglighet – I anslutning till multibassängen finns en hiss för rörelsenedsatta."));
+  assert.equal(section(confirmed, lap).amenities.accessible, undefined);
+  assert.match(section(confirmed, flen).visit.notes.join(" "), /assistent eller annan personal.*entré för en person mot intyg eller motsvarande/u);
+  pages.set(flen.url, flenPage("Alla som vistas i simhallen ska betala entré och vara ombytta."));
+  const changed = await refresh(confirmed);
+  assert.doesNotMatch(section(changed, flen).visit?.notes.join(" ") ?? "", /entré för en person/u);
+});

@@ -76,6 +76,15 @@ const poolAccessibility = {
     pattern: /Direkt via KOMBI, når du Multibassängen som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen/iu,
     summary: "Från kombiomklädningsrummet kommer du till multibassängens lyftplattform. Plattformen används med en särskild rullstol. Be personalen om hjälp.",
   },
+  munktellbadet: {
+    url: medley + "/munktellbadet/tillganglighetsinformation-munktellbadet/",
+    title: "Tillgänglighetsinformation Munktellbadet",
+    checks: [
+      { heading: "Till omklädningsrummen", pattern: /FLEX-omklädningsrummen utrustade med hytter där två har lyftanordning\. Duschbrits finns i FLEX\./iu },
+      { heading: "Till bassängrummet", pattern: /Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen.*50 m bassängen har portabel lift\./iu },
+    ],
+    summary: "50-metersbassängen har en portabel lift. Multibassäng 1 har lyftplattform för en särskild rullstol. Be personalen om hjälp med lyftplattformen. I flexomklädningsrummen finns två hytter med lift och en duschbrits.",
+  },
   "nacka-simhall": {
     title: "Tillgänglighetsinformation Nacka simhall",
     heading: "Bassängerna",
