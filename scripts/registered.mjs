@@ -15173,17 +15173,31 @@ function parseVallentunaSwim($, _venue, source, today) {
   return { hours: [group], exceptions };
 }
 
-function parseMarieviksbadet($, _venue, source, _today, facility) {
-  const overview = facility && normal(facility("main").text());
+function parseMarieviksbadet($, venue, source, _today, facility) {
+  if (!facility || normal(facility("main h1").first().text()) !== venue.name) return { hours: [] };
+  const overview = facilityPageText(facility, venue.name);
+  const safety = facilityPageText(facility, "Säkerhet");
+  const water = facilityPageText(facility, "Badvattenkvalitet");
+  const winter = overview.find(text => /^Under vintersäsongen hålls en bassäng fri från is/iu.test(text));
+  const notes = [
+    overview.includes("Det kostar inget att bada vid Marieviksbadet.") && "Fri entré.",
+    overview.some(text => text.endsWith("Badet består av tre bassänger med sjövatten.")) && "Bassängerna innehåller sjövatten.",
+    safety.some(text => /^Det är endast tillåtet att bada i bassängerna\./iu.test(text)) && "Bada bara i bassängerna.",
+    safety.some(text => /^Badplatsen är obevakad\./iu.test(text)) && "Badplatsen är obevakad.",
+    water.includes("Under sommaren tas regelbundet vattenprover för att mäta förekomst av vissa bakterier.") &&
+      "Staden tar regelbundet vattenprover på sommaren. Provtemperaturerna gäller provtillfället.",
+  ].filter(Boolean);
+  const visit = { ...venue.visit, notes };
   const project = $("main p").toArray().map(node => normal($(node).text()));
-  if (!overview || !/Marieviksbadet/iu.test(overview) || !/(?:badet|anläggningen) är (?:öppen|öppet) året om/iu.test(overview) ||
+  if (!overview.some(text => /(?:badet|anläggningen) är (?:öppen|öppet) året om/iu.test(text)) ||
     !project.some(text => /kajbadet/iu.test(text) && /badet är en offentlig plats och (?:kommer vara|är) öppet dygnet runt/iu.test(text)
-      && /badet öppnades/iu.test(text))) return { hours: [] };
+      && /badet öppnades/iu.test(text))) {
+    if (winter) notes.unshift(winter);
+    return { hours: [], visit };
+  }
   const group = makeGroup({ label: "Kajbad", kind: "swim" }, weekdays.map(() => [{ start: 0, end: 1440 }]), source);
-  const winter = facility("main p, main li").toArray().map(node => normal(facility(node).text()))
-    .find(text => /^Under vintersäsongen hålls en bassäng fri från is/iu.test(text));
   if (winter) group.notes.push(winter);
-  return { hours: [group] };
+  return { hours: [group], visit };
 }
 
 const parsers = {

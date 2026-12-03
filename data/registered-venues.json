@@ -2242,13 +2242,18 @@
       }
     ],
     "visit": {
-      "notes": [
-        "Fri entré året om. Kajbadets bassänger fylls med sjövatten. Under vintern hålls en av bassängerna fri från is."
-      ],
       "links": [
         {
-          "title": "Aktuell badvattenkvalitet",
+          "title": "Så kontrolleras badvattnet",
           "url": "https://parker.stockholm/hitta-badplats/badvattenkvalitet/"
+        },
+        {
+          "title": "Badvattenprov för barnbassängen",
+          "url": "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-stockholms-kommun/marieviksbadet-barnbassang.html"
+        },
+        {
+          "title": "Badvattenprov för lekbassängen",
+          "url": "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-stockholms-kommun/marieviksbadet-lekbassang.html"
         }
       ]
     },
