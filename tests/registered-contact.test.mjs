@@ -273,14 +273,50 @@ test("pool visitor contacts exclude nearby coach, club office and alternative bo
       + '<p>Simklubben Rans kansli - Tel. 040-28 81 60</p></div>', "040-28 81 67", undefined],
     ["parydsbadet", '<div class="template-text"><p>För&nbsp; bokning kontakta badet; telefon: 010 - 352 50 18</p>'
       + '<p>Eller badansvarig Anna Simsson 070-111 11 11</p></div>', "010 - 352 50 18", undefined],
-    ["eddahallen", '<main><p>Är du intresserad av att boka bassänger eller sporthall, kontakta oss för mer information på telefon 0910-73 50 00.</p>'
-      + '<p>För större evenemang: <a href="mailto:events@example.org">Bokningen</a></p></main>', "0910-73 50 00", undefined],
   ];
   for (const [id, page, phone, email] of fixtures) {
     const venue = venues.find(v => v.id === id);
     const contact = receptionContact(page, venue.contactSelector, venue.contactUrl, venue.name);
     assert.equal(contact.phone, phone, id);
     assert.equal(contact.email, email, id);
+  }
+});
+
+test("municipal pool contacts use the named reception and entrance", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const switchboard = `<p><strong>Kundtjänst:</strong> <a href="tel:0187270000">018-727 00 00</a></p>`;
+  const fixtures = [
+    {
+      id: "uppsala-simarena", phone: "018-726 01 50", email: "reception.simarena@uppsala.se",
+      html: `<div class="contact--info"><h4>Telefon (Kontaktcenter)</h4>${switchboard}</div>
+        <div class="contact--info"><h4>Telefon (receptionen)</h4><p><a href="tel:018–726 01 50">018–726 01 50</a></p>
+        <h4>E-post</h4><p><a href="mailto:reception.simarena@uppsala.se">Reception</a></p></div>`,
+    },
+    {
+      id: "skultunabadet", phone: "021-39 38 41", email: "pool@example.org",
+      facebook: "https://www.facebook.com/skultunabadet",
+      html: `<div class="hi-column-11"><h3 class="contact-card-name">Skultuna kommundelsförvaltning</h3>${switchboard}</div>
+        <p>Följ <a href="https://www.facebook.com/skultunabadet">Skultunabadet</a></p>
+        <div class="hi-column-11"><h3 class="contact-card-name">Skultunabadet</h3>
+        <p><strong>Telefonnummer entrén: 021-39 38 41</strong></p><a href="mailto:pool@example.org">E-post</a></div>`,
+    },
+    {
+      id: "orjanshallen", phone: "0910-737991", facebook: "https://www.facebook.com/profile.php?id=100057252618173",
+      html: `<p>Följ Örjanshallen på <a href="https://www.facebook.com/profile.php?id=100057252618173">Facebook</a></p>
+        <p><strong>Kundtjänst:</strong> <a href="tel:0910-735000">0910-735000</a></p>
+        <p><strong>Direkt: </strong><a href="tel:01910-737991">0910-737991</a></p>`,
+    },
+    {
+      id: "eddahallen", facebook: "https://www.facebook.com/eddahallen",
+      html: `<p>Följ Eddahallen på <a href="https://www.facebook.com/eddahallen">Facebook</a></p>
+        <p>Är du intresserad av att boka bassänger eller sporthall, kontakta oss för mer information på telefon 0910-73 50 00.</p>`,
+    },
+  ];
+  for (const { id, html, phone, email, facebook } of fixtures) {
+    const venue = venues.find(item => item.id === id);
+    const contact = receptionContact(`<main>${html}</main><footer>${switchboard}</footer>`,
+      venue.contactSelector, venue.contactUrl, venue.name);
+    assert.deepEqual(contact, { phone, email, facebook, source: venue.contactUrl }, id);
   }
 });
 
