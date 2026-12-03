@@ -429,7 +429,7 @@ function contactInformation(sections: Section[], t: Translate) {
   if (!entries.length) return "";
   return `<details class="panel"><summary>${e(t("contact"))}</summary>${entries.map(section => {
     const contact = section.contact!;
-    const digits = contact.phone?.replace(/[^+\d]/gu, "");
+    const digits = contact.phone?.replace(/^(\+46|0046)\s*\(0\)/u, "$1").replace(/[^+\d]/gu, "");
     const phone = digits?.startsWith("0") && !digits.startsWith("00") ? "+46" + digits.slice(1) : digits;
     const email = contact.email;
     return `<div class="contact-section">${entries.length > 1 ? `<h3>${e(t(section.environment))}</h3>` : ""}

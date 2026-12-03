@@ -8363,6 +8363,8 @@
   },
   {
     "id": "arena-oskarshamn-simhall",
+    "contactUrl": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/",
+    "contactSelector": ".main-contact-body p:has(a[href*=\"simhallen@\"])",
     "name": "Arena Oskarshamn simhall",
     "operator": "Oskarshamns kommun",
     "municipalityCode": "0882",
@@ -14912,6 +14914,8 @@
   },
   {
     "id": "stora-bla-tanumstrand",
+    "contactUrl": "https://tanumstrand.se/storabla/",
+    "contactSelector": "footer p:has(a[href^=\"tel:\"]):has(a[href^=\"mailto:\"])",
     "name": "Stora Blå",
     "municipalityCode": "1435",
     "operator": "TanumStrand SPA & Resort",
@@ -14944,6 +14948,8 @@
   },
   {
     "id": "stora-bla-tanumstrand-utomhus",
+    "contactUrl": "https://tanumstrand.se/storabla/",
+    "contactSelector": "footer p:has(a[href^=\"tel:\"]):has(a[href^=\"mailto:\"])",
     "outdoorSummerOnly": "Under sommarhalvåret finns även en utomhuspool.",
     "facilityId": "stora-bla-tanumstrand",
     "name": "Stora Blå utomhus",
@@ -20358,6 +20364,8 @@
       "classes"
     ],
     "id": "iksu-sport",
+    "contactUrl": "https://www.iksu.se/om-iksu/kontakta-iksu/",
+    "contactSelector": ".rich-text p:contains(\"IKSU sport:\") + p",
     "name": "IKSU sport",
     "url": "https://www.iksu.se/anlaggningar/iksu-sport/",
     "address": "Sportgränd 7",
@@ -20414,6 +20422,8 @@
       "classes"
     ],
     "id": "iksu-spa",
+    "contactUrl": "https://www.iksu.se/om-iksu/kontakta-iksu/",
+    "contactSelector": ".rich-text p:contains(\"IKSU spa:\") + p",
     "name": "IKSU spa",
     "url": "https://www.iksu.se/anlaggningar/iksu-spa",
     "address": "J.A. Linders väg 53",
