@@ -7051,6 +7051,11 @@
   },
   {
     "id": "nassjo-simhall",
+    "amenitiesPage": {
+      "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall/friskvardsaktiviteter.html",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Vid entrén får du ett bubbelband som ska bäras synligt runt handleden under hela vistelsen i relaxavdelningen och bubbelpoolen\\." }
+    },
     "name": "Nässjö simhall",
     "operator": "Nässjö kommun",
     "municipalityCode": "0682",
@@ -7067,6 +7072,11 @@
       { "name": "Lilla bassängen", "kind": "teaching" }
     ],
     "amenities": ["sauna", "hotTub", "classes"],
+    "visit": {
+      "links": [
+        { "title": "Relaxavdelning och bubbelpool", "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall/friskvardsaktiviteter.html#h-Relaxavdelningochbubbelpool" }
+      ]
+    },
     "photoSources": [
       {
         "url": "https://nassjo.se/uppleva-och-gora/aktivitet/nassjo-simhall.html",
@@ -11994,6 +12004,11 @@
   },
   {
     "id": "fyrishov",
+    "amenitiesPage": {
+      "url": "https://fyrishov.se/bad/relaxavdelning/",
+      "keys": ["relaxArea"],
+      "unavailableEvidence": { "relaxArea": "^Relaxbadet stängdes permanent\\b" }
+    },
     "name": "Fyrishov",
     "municipalityCode": "0380",
     "operator": "Uppsala kommun arenor och fastigheter AB",
@@ -12023,6 +12038,11 @@
     "closedSelector": "main table.tablepress-id-92 thead th.column-2",
     "closedPattern": "^Hela badet är stängt(?: tills vidare)?[.!]?$",
     "closureText": "Hela badet är stängt tills vidare.",
+    "visit": {
+      "links": [
+        { "title": "Relaxbadets stängning", "url": "https://fyrishov.se/bad/relaxavdelning/" }
+      ]
+    },
     "photoSources": [
       {
         "url": "https://fyrishov.se/bada/",
@@ -17492,6 +17512,10 @@
       "url": "https://www.skistar.com/sv/experium/halsa/traning/gym/",
       "keys": ["gym"],
       "evidence": { "gym": "^Köp entré till gymmet via appen Go Active" }
+    }, {
+      "url": "https://www.skistar.com/sv/experium/spa/faciliteter/",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "med tillgång till bastur, bad, relaxytor och spaets gemensamma faciliteter" }
     }],
     "poolTemperatures": {
       "headings": {
@@ -17524,11 +17548,12 @@
       { "name": "Grunda barnpoolen", "kind": "leisure" }
     ],
     "visit": {
-      "notes": ["Förboka badentré. Experium har flera vattenrutschbanor och en uppvärmd utomhuspool."],
+      "notes": ["Förboka badentré. Experium har flera vattenrutschbanor och en uppvärmd utomhuspool.", "Norrsken Spa förbokas separat."],
       "links": [
         { "title": "Boka badentré", "url": "https://www.skistar.com/sv/boka-online/Events/?r=1:1052&c=3" },
         { "title": "Morgonsim", "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/morgonsim/" },
         { "title": "Discobad", "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/discobad/" },
+        { "title": "Boka Norrsken Spa", "url": "https://www.skistar.com/sv/experium/spa/" },
         { "title": "Gym och entré via appen", "url": "https://www.skistar.com/sv/experium/halsa/traning/gym/" }
       ]
     },
