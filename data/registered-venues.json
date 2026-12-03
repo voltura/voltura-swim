@@ -15325,6 +15325,7 @@
     "municipalityCode": "2023",
     "format": "datedVattufjall",
     "url": "https://www.stoten.se/att-gora/bad-bastu/",
+    "amenitiesPage": { "url": "https://www.stoten.se/att-gora/gym-salen/", "keys": ["gym"] },
     "hoursUrl": "https://www.stoten.se/oppettider/",
     "directory": "https://www.stoten.se/eventkalender/",
     "address": "Stötentorget",

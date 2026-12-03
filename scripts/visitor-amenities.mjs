@@ -5,6 +5,7 @@ const patterns = {
   cafe: [
     /^Kafeterian är öppen [\d.:–-]+ alla dagar då badet håller öppet\b/iu,
     /^Badhuscaféet på .+ är en social mötesplats\b/iu,
+    /^I direkt anslutning till badet hittar du [\p{L}-]+ badcafé där vi serverar\b/iu,
     /\b(?:välkommen till [\p{L}-]+ cafeteria, vi har ett brett sortiment|möjlighet att köpa mat och dryck från vårt café)(?!\p{L})/iu,
     /besök vårt (?:helt )?egna caf[ée](?!\p{L})/iu,
     /^(?:café|kafé|cafeteria|caféet|kaféet|kafeterian)(?:\s*(?:&|och)\s*restaurang)?$/iu,
@@ -38,7 +39,7 @@ const patterns = {
 const facilityOffers = {
   sauna: /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en |två |tre )?(?:torr|ång|vedeldad )?bastu(?:r)?\b/iu,
   hotTub: /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en )?(?:varm )?(?:bubbelpool|jacuzzi)\b/iu,
-  gym: /\b(?:vi har ett (?:välutrustat )?gym|tillgång till (?:vårt |ett )(?:välutrustade? )?gym)\b/iu,
+  gym: /\b(?:vi har ett (?:välutrustat )?gym|tillgång till (?:vårt |ett )(?:välutrustade? )?gym|gymmet på [^.!?]{1,60} är ett [^.!?]{0,30}gym utrustat med)\b/iu,
   classes: /\b(?:har vattengympa i varmbassängen|priserna för gruppträningspass och vattengympa|vi erbjuder (?:även )?(?:vattengympa|vattengymnastik|gruppträning))\b/iu,
 };
 const relatedPageTitles = {
