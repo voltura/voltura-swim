@@ -24,6 +24,17 @@ test("an unreviewed host cannot become the destination of a source request", asy
   assert.equal(requests, 1);
 });
 
+test("a repeated redirect stops at the loop and omits the query string from diagnostics", async () => {
+  const requested = [];
+  await assert.rejects(fetchSourceResponse("https://example.com/hours", {}, async destination => {
+    requested.push(destination.pathname);
+    return new Response(null, { status: 302, headers: {
+      location: destination.pathname === "/hours" ? "/check?temporary=value" : "/hours",
+    } });
+  }), { message: "Official source redirect loop at https://example.com/hours" });
+  assert.deepEqual(requested, ["/hours", "/check"]);
+});
+
 test("PDF download stops once the decoded size budget is reached", async () => {
   const chunk = new Uint8Array(2_000_001);
   let canceled = false;

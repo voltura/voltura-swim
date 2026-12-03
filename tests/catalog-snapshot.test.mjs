@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { isCatalogSnapshot, newerCompatibleSnapshot } from "../scripts/catalog-snapshot.mjs";
+import { assertOpeningHoursCoverage, isCatalogSnapshot, newerCompatibleSnapshot, openingHoursChecked } from "../scripts/catalog-snapshot.mjs";
 
 const checkedIn = JSON.parse(readFileSync(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
+
+test("a widespread refresh outage is caught before replacing the snapshot", () => {
+  const baseline = openingHoursChecked(checkedIn.facilities, checkedIn.generatedAt);
+  assert.ok(baseline >= 500);
+  assert.throws(() => assertOpeningHoursCoverage(334, 460, checkedIn), /snapshot was not written/u);
+  assert.doesNotThrow(() => assertOpeningHoursCoverage(559, 55, checkedIn));
+  assert.doesNotThrow(() => assertOpeningHoursCoverage(334, 0, checkedIn));
+});
 
 test("recovery requires a newer catalogue with the same facility and source inventory", () => {
   const published = structuredClone(checkedIn);

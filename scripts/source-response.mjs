@@ -5,10 +5,16 @@ const officialUrl = url => url.protocol === "https:" && !url.port && !url.userna
 export async function fetchSourceResponse(url, options, request = fetch) {
   const source = new URL(url);
   let destination = source;
+  const visited = new Set();
   for (let hop = 0; hop < 6; hop++) {
     if (!officialUrl(destination) || sourceHost(destination) !== sourceHost(source)) {
       throw new Error("Unapproved official source destination: " + destination.origin);
     }
+    const key = destination.origin + destination.pathname + destination.search;
+    if (visited.has(key)) {
+      throw new Error("Official source redirect loop at " + destination.origin + destination.pathname);
+    }
+    visited.add(key);
     const response = await request(destination, { ...options, redirect: "manual" });
     if (!redirectStatuses.has(response.status)) return response;
     await response.body?.cancel();

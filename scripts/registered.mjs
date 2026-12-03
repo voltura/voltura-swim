@@ -4976,10 +4976,18 @@ function parseLandbadet($, _venue, source, today, municipalSource) {
   if (!season) throw new Error("No opening and closing dates published for Landbadet");
   const year = Number(season[1]);
   const from = dateOf(season[2], today, year), to = dateOf(season[4], today, year);
+  if (!from || !to || from > to) throw new Error("Invalid Landbadet season dates");
+  const recess = today >= year + "-01-01" && today < from ? [year + "-01-01", addDays(from, -1)]
+    : today > to && today <= year + "-12-31" ? [addDays(to, 1), year + "-12-31"] : undefined;
+  const closure = recess && { from: recess[0], to: recess[1], text: "Stängt för säsongen", url: source.url };
   const regular = municipalSource && lines(municipalSource, municipalSource("li"))
     .find(row => /^Ordinarie öppettider: Måndag[–-]Söndag/iu.test(row));
   const typical = regular && clockRanges(regular.replace(/\.$/u, ""));
-  if (!from || !to || from > to || !typical) throw new Error("Incomplete Landbadet season timetable");
+  if (!typical) {
+    // The operator's dates establish the off-season without needing the municipality's regular hours.
+    if (closure) return { closure };
+    throw new Error("Incomplete Landbadet season timetable");
+  }
   const group = makeGroup({ label: "Bassängbad", kind: "swim", poolLength: 50 }, weekdays.map(() => typical), source);
   group.validFrom = from;
   group.validTo = to;
@@ -5001,9 +5009,6 @@ function parseLandbadet($, _venue, source, today, municipalSource) {
   if (rows.some(row => /midsommarafton och midsommardagen har vi stängt/iu.test(row))) {
     for (const day of ["midsommarafton", "midsommardagen"]) addOverride(exceptions, group, holidayDates(year)[day], []);
   }
-  const recess = today >= year + "-01-01" && today < from ? [year + "-01-01", addDays(from, -1)]
-    : today > to && today <= year + "-12-31" ? [addDays(to, 1), year + "-12-31"] : undefined;
-  const closure = recess && { from: recess[0], to: recess[1], text: "Stängt för säsongen", url: source.url };
   return { hours: [group], exceptions, closure };
 }
 

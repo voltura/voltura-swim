@@ -30,6 +30,20 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("Landbadet can confirm its published off-season without the separate regular-hours page", () => {
+  const venue = { id: "landbadet", name: "Landbadet", municipalityCode: "1485", operator: "Uddevalla Sim",
+    format: "datedLandbadet", url: "https://example.com/landbadet", environment: "outdoor" };
+  const page = "<main><p>Vi öppnar för säsongen 2026 den 5 juni 15:00 och håller sedan öppet tom 30 augusti.</p></main>";
+  const checkedAt = "2026-12-03T08:00:00Z";
+  const [closed] = parseRegistered(venue, page, undefined, "2026-12-03", checkedAt).sections;
+  assert.equal(closed.closure.from, "2026-08-31");
+  assert.equal(closed.closure.to, "2026-12-31");
+  assert.equal(closed.sources.hours.checkedAt, checkedAt);
+  assert.deepEqual(closed.hours, []);
+  assert.throws(() => parseRegistered(venue, page, undefined, "2026-06-07", checkedAt), /Incomplete Landbadet/u);
+  assert.throws(() => parseRegistered(venue, page, undefined, "2027-01-03", checkedAt), /Incomplete Landbadet/u);
+});
+
 test("visitor amenities require evidence in the venue content or a related official page", async () => {
   const homepage = `<main><nav><h2>Café</h2></nav><p>Här finns ingen cafeteria.</p>
     <a href="/webb/tillganglighetsdeklaration/">Tillgänglighetsdeklaration</a>

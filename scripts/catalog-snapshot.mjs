@@ -8,6 +8,18 @@ export function isCatalogSnapshot(data) {
   return isCatalogue(data, 19);
 }
 
+export function openingHoursChecked(facilities, stamp) {
+  return facilities.filter(facility => facility.sections.some(section => section.sources.hours.checkedAt === stamp)).length;
+}
+
+export function assertOpeningHoursCoverage(refreshed, failed, ...snapshots) {
+  const baseline = Math.max(0, ...snapshots.filter(Boolean)
+    .map(snapshot => openingHoursChecked(snapshot.facilities, snapshot.generatedAt)));
+  if (failed && refreshed < baseline * 0.75) {
+    throw new Error(`Catalogue refresh verified opening hours for only ${refreshed} facilities. Previous successful coverage was ${baseline}. The new snapshot was not written.`);
+  }
+}
+
 const refreshedSectionFields = new Set(["hours", "holidays", "exceptions", "notices", "closure", "schedules", "sources"]);
 
 function reviewedFacts(catalogue) {

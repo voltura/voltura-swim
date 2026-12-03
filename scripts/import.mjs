@@ -6,7 +6,7 @@ import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
-import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
+import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
 import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
@@ -36,7 +36,8 @@ async function priorPublished() {
   } catch (error) { console.warn("Previous published catalogue unavailable:", error.message); }
 }
 const lenovoSources = await readSourceHandoff(process.env.GITHUB_EVENT_PATH);
-if (lenovoSources.size) console.log("Using", lenovoSources.size, "public source pages collected by the Lenovo");
+if (lenovoSources.size) console.log("Received", lenovoSources.size, "public fallback pages collected by the Lenovo");
+const usedLenovoSources = new Set();
 const requests = new Map();
 const hostDownloads = new Map();
 const pendingDownloads = [];
@@ -93,16 +94,22 @@ function fetchOfficial(url, format = "text", init = {}) {
   const source = new URL(url);
   source.hash = "";
   const cacheable = Object.keys(init).length === 0;
-  if (cacheable && format === "text" && lenovoSources.has(source.href)) {
-    return Promise.resolve(lenovoSources.get(source.href));
-  }
+  const fallback = cacheable && format === "text" ? lenovoSources.get(source.href) : undefined;
   const key = format + " " + source.href;
   if (cacheable && requests.has(key)) return requests.get(key);
   const host = source.hostname.replace(/^www\./u, "");
   const promise = new Promise((resolve, reject) => {
     pendingDownloads.push({
       host,
-      run: () => downloadOfficial(source.href, format, init).then(resolve, reject),
+      run: () => downloadOfficial(source.href, format, init).then(resolve, error => {
+        if (fallback === undefined) {
+          reject(error);
+          return;
+        }
+        usedLenovoSources.add(source.href);
+        console.log("Lenovo fallback:", source.href, "after", sourceDiagnostic(error.message), error.cause?.code ?? "");
+        resolve(fallback);
+      }),
     });
   });
   // Each download handles its own transient retries. Share its final result for this run.
@@ -127,14 +134,19 @@ async function downloadOfficial(url, format, init) {
         await response.body?.cancel();
         throw new Error(`HTTP ${response.status} for ${url}`);
       }
-      return response;
+      return await readSourceResponse(response, format);
     } catch (error) {
       if (attempt >= 2 || !temporary.has(error.cause?.code) && error.name !== "TimeoutError") throw error;
       await delay(500 * (attempt + 1));
       return request(attempt + 1);
     }
   };
-  return readSourceResponse(await request(), format);
+  try {
+    return await request();
+  } catch (error) {
+    const reason = error.message.includes(url) ? error.message : error.message + " for " + url;
+    throw new Error(reason, { cause: error.cause });
+  }
 }
 
 async function trySource(name, run) {
@@ -298,7 +310,9 @@ for (const facility of facilities) {
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
   success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
 if (medley.source) directories.push(medley.source);
-const freshHours = facilities.filter(facility => facility.sections.some(section => section.sources.hours.checkedAt === stamp)).length;
+const freshHours = openingHoursChecked(facilities, stamp);
+if (usedLenovoSources.size) console.log("Used", usedLenovoSources.size, "Lenovo fallback pages after GitHub source failures");
+assertOpeningHoursCoverage(freshHours, sourceFailures.size, local, previous);
 await mkdir(new URL(".", target), { recursive: true });
 const temp = new URL("catalog.v1.tmp", target);
 const catalogue = { version: 1, generatedAt: stamp, directories, facilities, coverage };
