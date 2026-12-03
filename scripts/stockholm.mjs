@@ -866,7 +866,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (item.id === "hagerstensbadet") {
     const largePool = facts.find(line =>
       /^Stora bassängen är \d+(?:,\d+)? meter lång och \d+(?:,\d+)? meter bred\. Bottendjupet är endast \d+(?:,\d+)?[–-]\d+(?:,\d+)? meter, vilket innebär att dykförbud gäller på Hägerstensbadet\.$/iu.test(line));
-    if (largePool) visitNotes.push(largePool);
+    if (largePool) {
+      amenities.divingTower = { available: false, source };
+      visitNotes.push(largePool);
+    }
     const heating = facilityPageText($, "Bra att veta").find(line =>
       /^Bassäng och duschvatten värms upp av solceller och varierar därför i temperatur beroende på väder\.$/iu.test(line));
     if (heating) visitNotes.push(heating);

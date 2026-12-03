@@ -39,8 +39,15 @@ test("Vanadisbadet keeps the contractor’s 10-metre basin separate from the spl
 
 test("Hägerstensbadet reports its large pool dimensions and diving rule together", () => {
   const largePool = "Stora bassängen är 25 meter lång och 12,5 meter bred. Bottendjupet är endast 1–1,40 meter, vilket innebär att dykförbud gäller på Hägerstensbadet.";
-  const { pools, visit } = parsePoolPage("hagerstensbadet", [largePool, "Plaskdamm."]);
+  const { pools, visit, amenities } = parsePoolPage("hagerstensbadet", [largePool, "Plaskdamm."]);
   assert.deepEqual(pools.map(pool => pool.length), [25, undefined]);
   assert.ok(visit.notes.includes(largePool));
   assert.ok(pools.every(pool => pool.temperature === undefined));
+  assert.deepEqual(amenities.divingTower, {
+    available: false,
+    source: { url: city + "/hitta-utomhusbassang/utomhusbassang/hagerstensbadet/", checkedAt },
+  });
+  const poolOnlyRule = largePool.replace("på Hägerstensbadet", "i stora bassängen");
+  assert.equal(parsePoolPage("hagerstensbadet", [poolOnlyRule, "Plaskdamm."]).amenities.divingTower, undefined);
+  assert.equal(parsePoolPage("nytorpsbadet", [largePool, "Plaskdamm."]).amenities.divingTower, undefined);
 });
