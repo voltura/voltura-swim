@@ -10220,7 +10220,8 @@
         "kind": "leisure"
       }
     ],
-    "closedPattern": "Hela badet är stängt tills vidare",
+    "closedSelector": "main table.tablepress-id-92 thead th.column-2",
+    "closedPattern": "^Hela badet är stängt(?: tills vidare)?[.!]?$",
     "closureText": "Hela badet är stängt tills vidare.",
     "photoSources": [
       {

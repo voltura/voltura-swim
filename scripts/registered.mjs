@@ -11893,7 +11893,8 @@ function parseSeason($, venue, source, today) {
     if (today < year + "-06-01") return { closure: { from: year + "-01-01", to: year + "-05-31", text: "Stängt för säsongen", url: source.url } };
     if (today > year + "-08-31") return { closure: { from: year + "-09-01", to: year + 1 + "-05-31", text: "Stängt för säsongen", url: source.url } };
   }
-  if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(text)) {
+  const closureText = venue.closedSelector ? normal($(venue.closedSelector).first().text()) : text;
+  if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(closureText)) {
     return { closure: { text: venue.closureText ?? "Stängt för säsongen", url: source.url } };
   }
   if (venue.seasonPattern) {

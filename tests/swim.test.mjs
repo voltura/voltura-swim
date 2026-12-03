@@ -63,6 +63,35 @@ test("Ersbodabadet imports public Valei sessions separately from baby swimming",
   assert.throws(() => parse("<h1>Just a moment...</h1>"), /Missing Ersbodabadet weekly schedule/u);
 });
 
+test("Fyrishov confirms closure only from the aquatic timetable header", async () => {
+  const registered = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registered.find(entry => entry.id === "fyrishov");
+  const now = new Date("2026-12-03T13:00:00Z");
+  const parse = (status, previous) => parseRegistered(venue, `<main>
+    <p>Tidigare meddelande: Hela badet är stängt tills vidare.</p>
+    <table class="tablepress tablepress-id-92"><thead><tr class="row-1">
+      <th class="column-1">Öppettider</th><th class="column-2"><strong>${status}</strong></th></tr></thead>
+      <tbody><tr><td colspan="2"><strong>Stugby och camping reception</strong></td></tr>
+      <tr><td>1 oktober–28 april</td><td>9.00–17.00</td></tr>
+      <tr><td colspan="2"><strong>Sporthallar</strong></td></tr>
+      <tr><td>Måndag–fredag</td><td>6.30–21.30</td></tr></tbody></table>
+    </main>`, undefined, "2026-12-03", now.toISOString(), undefined, previous);
+
+  for (const header of ["Hela badet är stängt", "Hela badet är stängt tills vidare"]) {
+    const closed = parse(header);
+    const section = closed.sections[0];
+    assert.equal(section.closure.url, venue.hoursUrl);
+    assert.equal(section.sources.hours.checkedAt, now.toISOString());
+    assert.deepEqual(section.hours, []);
+    assert.equal(availability(closed, now, true).kind, "closed");
+
+    const reopened = parse("Ordinarie öppettider", section);
+    assert.equal(reopened.sections[0].closure, undefined);
+    assert.deepEqual(reopened.sections[0].hours, []);
+    assert.equal(availability(reopened, now, true).kind, "unconfirmed");
+  }
+});
+
 test("Landbadet can confirm its published off-season without the separate regular-hours page", () => {
   const venue = { id: "landbadet", name: "Landbadet", municipalityCode: "1485", operator: "Uddevalla Sim",
     format: "datedLandbadet", url: "https://example.com/landbadet", environment: "outdoor" };
