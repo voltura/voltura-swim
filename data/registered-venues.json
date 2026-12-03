@@ -2312,6 +2312,16 @@
   },
   {
     "id": "halmstad-arena-bad",
+    "visitPages": [{
+      "url": "https://www.halmstadarena.se/bad/oppettider.html",
+      "title": "Öppettider för snabbana",
+      "selector": "main h2, main table:has(th:contains('Motionssim')) th",
+      "requiredText": "^Ordinarie öppettider",
+      "rules": [{
+        "pattern": "^Snabbana$",
+        "text": "Snabbanan i motionsbassängen har egna ordinarie öppettider."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
       "keys": ["divingTower", "gym", "hotTub"],
@@ -2471,6 +2481,15 @@
   },
   {
     "id": "getingebadet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 5,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1417754%2C7723430%2C1418064%2C7723740&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:06:00Z"
+        }
+      }
+    },
     "visitPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/bokakommunensidrottsochfritidsanlaggningar/avgifterforidrottsochfritidsanlaggningar.n2638.html#h-SimstadionBrottetGetingebadetochFurulundsbadet",
       "title": "Priser för banhyra",
@@ -22995,6 +23014,15 @@
   },
   {
     "id": "lammhultsbadet",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassängen med banmarkeringar": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1624086%2C7793410%2C1624396%2C7793720&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:06:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html",
       "keys": ["divingTower", "cafe"],
@@ -23022,7 +23050,8 @@
     "district": "Lammhult",
     "location": [57.163280, 14.590809],
     "pools": [
-      { "name": "25-metersbassänger", "kind": "lap", "length": 25, "quantity": 2 },
+      { "name": "25-metersbassängen med banmarkeringar", "kind": "lap", "length": 25 },
+      { "name": "Andra 25-metersbassängen", "kind": "lap", "length": 25 },
       { "name": "Barnpool", "kind": "leisure" }
     ],
     "visit": {
@@ -27365,6 +27394,15 @@
   },
   {
     "id": "vattnets-hus-kalmar",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng (justerbar till 23, 25 eller 50 meter)": {
+        "lanes": 10,
+        "lanesSource": {
+          "url": "https://awlark.se/wp-content/uploads/2025/09/03578_felixgerlach_klar-1.jpg",
+          "checkedAt": "2026-12-03T23:06:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://vattnetshuskalmar.se/simhall/",
       "keys": ["divingTower"],
@@ -27539,6 +27577,15 @@
   },
   {
     "id": "parydsbadet",
+    "reviewedLapPoolLaneCounts": {
+      "Tempererad utomhusbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1773235%2C7672922%2C1773545%2C7673232&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:06:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
       "selector": "#contentContainer .section-content.published p:contains('Stora grönområden')",
