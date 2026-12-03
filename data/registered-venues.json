@@ -15835,6 +15835,21 @@
   },
   {
     "id": "experium-aventyrsbad",
+    "amenitiesPages": [{
+      "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Poolcafé$" }
+    }],
+    "poolTemperatures": {
+      "headings": {
+        "Stora poolen": "Stora poolen",
+        "Rundbassängen": "Rundbassäng",
+        "Utomhuspoolen": "Utomhuspool",
+        "Bubbelpoolen": "Bubbelpool",
+        "Djupa barnpoolen": "Djup barnpool",
+        "Grunda barnpoolen": "Grund barnpool"
+      }
+    },
     "name": "Experium äventyrsbad",
     "operator": "SkiStar",
     "municipalityCode": "2023",
@@ -15850,9 +15865,10 @@
     "pools": [
       { "name": "Stora poolen", "kind": "leisure" },
       { "name": "Rundbassängen", "kind": "leisure" },
-      { "name": "Utomhuspoolen", "kind": "leisure", "temperature": [37, 37] },
+      { "name": "Utomhuspoolen", "kind": "leisure" },
       { "name": "Bubbelpoolen", "kind": "leisure" },
-      { "name": "Barnpooler", "kind": "leisure" }
+      { "name": "Djupa barnpoolen", "kind": "leisure" },
+      { "name": "Grunda barnpoolen", "kind": "leisure" }
     ],
     "visit": {
       "notes": ["Förboka badentré. Experium har flera vattenrutschbanor och en uppvärmd utomhuspool."],
@@ -16642,6 +16658,7 @@
   },
   {
     "id": "furuviks-aventyrspool",
+    "poolTemperatures": { "prefixes": { "Äventyrspool": "Poolen är uppvärmd och brukar ligga" } },
     "name": "Furuviks Äventyrspool",
     "municipalityCode": "2180",
     "operator": "Furuvik",
@@ -24830,6 +24847,7 @@
   },
   {
     "id": "hargebadets-utomhuspool",
+    "poolTemperatures": { "prefixes": { "25-metersbassäng": "Poolen förväntas hålla" } },
     "name": "Hargebadets utomhuspool",
     "municipalityCode": "1882",
     "operator": "Harge Resort AB",

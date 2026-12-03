@@ -57,3 +57,21 @@ test("municipal readings stay with their basin and the correct part of a shared 
   refreshNamedPoolTemperatures(outage, undefined, config, html.replace("32 grader", "mellan 31 och 33 grader"), next);
   assert.deepEqual(outage.pools[0].temperature, [31, 33]);
 });
+
+test("nearby pool headings scope readings that omit the name of the basin", () => {
+  const pools = [{ name: "Stora poolen", kind: "leisure" }, { name: "Bubbelpoolen", kind: "leisure" }];
+  const config = { headings: { "Stora poolen": "Stora poolen", Bubbelpoolen: "Bubbelpool" } };
+  const html = "<main><h3>Stora poolen</h3><ul><li>180–130 cm djup, 32 grader.</li></ul>"
+    + "<h3>Bubbelpool</h3><ul><li>37 grader.</li></ul><h3>Bastu</h3><p>40 grader.</p></main>";
+  const source = { url: "https://example.se/bad", checkedAt: "2026-12-03T08:30:00Z" };
+  const section = { pools };
+  refreshNamedPoolTemperatures(section, undefined, config, html, source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[32, 32], [37, 37]]);
+  assert.deepEqual(section.pools.map(pool => pool.temperatureSource), [source, source]);
+
+  const next = { ...source, checkedAt: "2026-12-03T09:00:00Z" };
+  const updated = { pools: section.pools };
+  refreshNamedPoolTemperatures(updated, section, config, html.replace("37 grader.", "Läs mer."), next);
+  assert.equal(updated.pools[1].temperature, undefined);
+  assert.equal(updated.pools[1].temperatureSource, undefined);
+});

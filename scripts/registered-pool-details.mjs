@@ -128,20 +128,22 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
 }
 
 function refreshPoolReadings(section, prior, config, html, source, field, read) {
-  const { heading, prefixes = {}, allPoolsPrefix } = config;
+  const { heading, headings = {}, prefixes = {}, allPoolsPrefix } = config;
   const sourceField = field + "Source";
   const $ = html === undefined ? undefined : load(html);
   const lines = $ ? (heading ? facilityPageText($, heading) : visitorInfoLines($)) : [];
   section.pools = section.pools.map(pool => {
+    const poolHeading = headings[pool.name];
     const prefix = (prefixes[pool.name] ?? allPoolsPrefix)?.toLocaleLowerCase("sv");
-    if (!prefix) return pool;
+    if (!prefix && !poolHeading) return pool;
     if (!$) {
       const last = prior?.pools?.find(item => item.name === pool.name && item.kind === pool.kind
         && item[sourceField]?.url === source.url);
       return last?.[field] ? { ...pool, [field]: last[field], [sourceField]: last[sourceField] } : pool;
     }
-    const readings = lines.filter(line => line.toLocaleLowerCase("sv").startsWith(prefix))
-      .map(line => read(line, prefix.length)).filter(Boolean);
+    const poolLines = poolHeading ? facilityPageText($, poolHeading) : lines;
+    const readings = poolLines.filter(line => !prefix || line.toLocaleLowerCase("sv").startsWith(prefix))
+      .map(line => read(line, prefix?.length ?? 0)).filter(Boolean);
     if (readings.length && readings.every(value => String(value) === String(readings[0]))) {
       return { ...pool, [field]: readings[0], [sourceField]: source };
     }
