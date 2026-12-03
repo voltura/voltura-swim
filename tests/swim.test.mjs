@@ -2135,6 +2135,43 @@ test("Kälarne reports a break in regular public swimming between published scho
   assert.deepEqual(parse("2026-12-03", school.replace("2027-01-12", "2028-01-12")).notices, []);
 });
 
+test("Bro imports holiday exceptions from the matching public opening-hours widget", () => {
+  const venue = { id: "bro-simhall", name: "Bro simhall", operator: "Upplands-Bro kommun", municipalityCode: "0139",
+    format: "datedTables", url: "https://www.upplands-bro.se/uppleva-och-gora/simhallen/oppettider.html",
+    groups: [{ heading: "^Öppettider familjebad", label: "Familjebad", kind: "swim" },
+      { heading: "^Tider motionssimning", label: "Motionssim", kind: "swim" },
+      { heading: "^Öppettider för reception", label: "Kassa", kind: "entry" }] };
+  const widget = (id, title, deviating) => {
+    const state = { place: { plusboxHeading: title, openinghours: { deviating } } };
+    return `<h2>${title}</h2><div><table><tr><th>Dag</th><th>Öppet</th></tr>
+      <tr><td>Torsdag 3/12</td><td>14.00–19.30</td></tr></table></div>
+      <script>AppRegistry.registerInitialState('${id}',${JSON.stringify(state)});</script>`;
+  };
+  const times = (date, open, close) => ({ date, open, close, reason: "Jullov" });
+  const closed = date => ({ date, reason: "Stängt" });
+  const holiday = "2027-01-06";
+  const html = "<main>" + widget("family", "Öppettider familjebad simhallen", [
+    times("2026-12-03", "10.00", "16.00"), times("2026-12-28", "10.00", "16.00"), times(holiday, "10.00", "16.00"),
+    closed("2026-12-24"), times("2027-02-31", "10.00", "16.00"),
+  ]) + widget("lap", "Tider motionssimning simhallen", [times("2026-12-28", "09.00", "16.00"), closed(holiday), closed("2026-12-24")])
+    + widget("entry", "Öppettider för reception och kassa i simhallen", [times("2026-12-28", "10.00", "16.00"),
+      times(holiday, "09.00", "16.00"), closed("2026-12-24")])
+    + widget("class", "Vattengympa/vattenträning tider", [times("2026-12-22", "14.00", "15.00")]) + "</main>";
+  const section = parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00Z").sections[0];
+  const [family, lap, entry] = section.hours;
+  assert.deepEqual(hoursFor(section, family, "2026-12-03"), [{ start: 840, end: 1170 }]);
+  assert.deepEqual(publicHoursFor(section, family, "2026-12-28"), [{ start: 600, end: 960 }]);
+  assert.deepEqual(hoursFor(section, lap, "2026-12-28"), [{ start: 540, end: 960 }]);
+  assert.deepEqual(publicHoursFor(section, lap, "2026-12-28"), [{ start: 600, end: 960 }]);
+  assert.deepEqual(hoursFor(section, family, "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-24"), []);
+  assert.deepEqual(publicHoursFor(section, family, holiday), [{ start: 600, end: 960 }]);
+  assert.deepEqual(hoursFor(section, lap, holiday), []);
+  assert.equal(hoursFor(section, family, "2026-12-22"), null);
+  assert.equal(hoursFor(section, family, "2027-01-08"), null);
+  assert(!section.exceptions.some(row => row.from === "2027-02-31"));
+});
+
 test("Malung-Sälen distinguishes undated summer hours from a dated open season", () => {
   const season = { id: "summer-pool", name: "Sommarbadet", operator: "Fixture", municipalityCode: "2023",
     format: "summer", url: "https://example.com/", summerHoursPattern: "Öppet alla dagar (\\d{1,2}–\\d{1,2})" };

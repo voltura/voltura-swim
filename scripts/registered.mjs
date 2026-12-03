@@ -8479,6 +8479,41 @@ function sundbybergPoolDetails($, source, today, checkedAt) {
   return { pools, notes, schedules, amenities: [] };
 }
 
+function appendDatedTableExceptions($, group, title, today, exceptions) {
+  // Bro's weekly widget renders one week but also publishes future exceptions in its initial state.
+  const headingText = normal(title.text());
+  const payloads = $("main script").toArray().flatMap(node => {
+    const raw = $(node).text().trim().match(/^AppRegistry\.registerInitialState\('[^']+',\s*(\{"place":.*\})\);$/su)?.[1];
+    if (!raw) return [];
+    try {
+      const { place } = JSON.parse(raw);
+      return place?.plusboxHeading === headingText && Array.isArray(place.openinghours?.deviating)
+        ? [place.openinghours.deviating] : [];
+    } catch { return []; }
+  });
+  if (payloads.length !== 1) return;
+  const rendered = new Set(exceptions.filter(item => item.label === group.label).map(item => item.from));
+  const dates = new Map();
+  const clock = /^\d{1,2}[.:]\d{2}$/u;
+  const last = addDays(today, 90);
+  for (const row of payloads[0]) {
+    const date = row?.date;
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/u.test(date) || date < today || date > last
+      || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date || rendered.has(date)) continue;
+    const closed = !row.open && !row.close && /^Stängt\b/iu.test(row.reason ?? "");
+    const start = typeof row.open === "string" && clock.test(row.open) ? minutes(...row.open.split(/[.:]/u)) : NaN;
+    const end = typeof row.close === "string" && clock.test(row.close) ? minutes(...row.close.split(/[.:]/u)) : NaN;
+    const intervals = closed ? [] : start < end && end <= 1440 ? [{ start, end }] : null;
+    const previous = dates.get(date);
+    dates.set(date, intervals && previous !== null && (!previous || Boolean(previous.length) === Boolean(intervals.length))
+      ? [...(previous ?? []), ...intervals] : null);
+  }
+  for (const [date, intervals] of dates) {
+    if (intervals) addOverride(exceptions, group, date, combineSwimWindows(intervals));
+    else exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+  }
+}
+
 function parseDated($, venue, source, today) {
   const exceptions = [];
   const hours = venue.groups.map(spec => {
@@ -8498,6 +8533,7 @@ function parseDated($, venue, source, today) {
     if (!exceptions.some(entry => entry.label === group.label && entry.to >= today)) {
       throw new Error("No current dated schedule for " + group.label);
     }
+    if (venue.format === "datedTables") appendDatedTableExceptions($, group, title, today, exceptions);
     return group;
   });
   return { hours, exceptions };
