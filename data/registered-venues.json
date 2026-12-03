@@ -27115,6 +27115,17 @@
         "pattern": "finns en 25-metersbassäng\\. Två av banorna är öppna .* för dig som vill motionssimma\\.",
         "text": "Två banor i 25-metersbassängen är avsatta för motionssim under ordinarie motionssimstider."
       }]
+    }, {
+      "url": "https://www.storsjobadet.se/om-oss/tillganglighet/",
+      "title": "Tillgänglighet på Storsjöbadet",
+      "selector": ".elementor-widget-theme-post-content p",
+      "rules": [{
+        "pattern": "där det är möjligt att byta om tillsammans med sin ledsagare oavsett kön\\. Det omklädningsrummet är även utrustat med duschstolar\\.$",
+        "text": "Det finns ett separat omklädningsrum med duschstolar där du kan byta om med ledsagare oavsett kön."
+      }, {
+        "pattern": "För att komma upp till vår relax som ligger på andra våningen, finns en hiss för de som behöver\\.$",
+        "text": "Det finns hiss till relaxavdelningen på andra våningen."
+      }]
     }],
     "amenitiesPage": {
       "url": "https://www.storsjobadet.se/upplev/mat-och-dryck/",
@@ -27134,18 +27145,6 @@
         "pattern": "Bassängområde Svar Kommentar Vilka typer av bassäng finns det\\? - Barnpool Ja - Äventyrsbad Ja - 50 m Nej - 25 m Ja Finns det lift till bassängerna\\? Ja Den är flyttbar till alla bassänger\\.",
         "summary": "Det finns en flyttbar bassänglift för att komma i och ur inomhusbassängerna."
       }
-    }],
-    "visitPages": [{
-      "url": "https://www.storsjobadet.se/om-oss/tillganglighet/",
-      "title": "Tillgänglighet på Storsjöbadet",
-      "selector": ".elementor-widget-theme-post-content p",
-      "rules": [{
-        "pattern": "där det är möjligt att byta om tillsammans med sin ledsagare oavsett kön\\. Det omklädningsrummet är även utrustat med duschstolar\\.$",
-        "text": "Det finns ett separat omklädningsrum med duschstolar där du kan byta om med ledsagare oavsett kön."
-      }, {
-        "pattern": "För att komma upp till vår relax som ligger på andra våningen, finns en hiss för de som behöver\\.$",
-        "text": "Det finns hiss till relaxavdelningen på andra våningen."
-      }]
     }],
     "poolTemperatures": {
       "url": "https://www.storsjobadet.se/om-oss/bra-att-veta/",

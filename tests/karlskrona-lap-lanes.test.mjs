@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import registry from "../data/registered-venues.json" with { type: "json" };
-import { parseRegistered } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 
 const venue = registry.find(entry => entry.id === "karlskrona-simhall");
 const today = "2026-12-03";
@@ -52,4 +52,20 @@ test("Karlskrona dated lap lanes require adjacent live evidence and future dates
   assert.deepEqual(parse(document("")).schedules, []);
   assert.deepEqual(parse(document(ordinaryRule), "2026-12-28").schedules, []);
   assert.deepEqual(parse("").schedules, []);
+});
+
+test("Karlskrona refreshes the dated reference and retains verified hours after an outage", async () => {
+  const refresh = (opening, date, previous) => importRegistered(async url =>
+    url === venue.hoursUrl ? opening : "<main></main>", (label, read) =>
+    [venue.name, venue.hoursUrl, venue.factsUrl].includes(label) ? read() : undefined,
+  previous, date + "T08:00:00Z", date);
+
+  const first = await refresh(document(ordinaryRule), today);
+  const section = first.find(facility => facility.id === venue.id).sections[0];
+  assert.equal(section.sources.hours.checkedAt, checkedAt);
+  assert.equal(section.schedules.length, 1);
+  const next = await refresh(undefined, "2026-12-04", { facilities: first });
+  const retained = next.find(facility => facility.id === venue.id).sections[0];
+  assert.deepEqual(retained.sources.hours, section.sources.hours);
+  assert.deepEqual(retained.schedules, section.schedules);
 });
