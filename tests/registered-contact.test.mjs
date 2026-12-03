@@ -187,12 +187,15 @@ test("the named pool contacts exclude municipal, hire and shared cashier details
   }
 });
 
-test("the school calendar sets swimming dates while reception comes from the pool page", async () => {
+test("the school calendar sets swimming dates while the club contact comes from the Storfors pool page", async () => {
   const { importRegistered } = await import("../scripts/registered.mjs");
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(v => v.id === "storfors-simbassang");
   const stamp = "2026-12-03T08:00:00Z";
-  const opening = '<main><div id="svid12_7d72dbd418df2bd93422785"><p>Hösten 2026 bedrivs följande verksamhet:</p><p>Motionssim för vuxna på torsdagar klockan 19.00–20.00. Drop-in.</p><a href="mailto:pool@example.org">Pool</a></div></main>';
+  const opening = '<main><div id="svid12_7d72dbd418df2bd93422785"><div class="sv-text-portlet-content"><h2 id="h-Simbassang">Simbassäng</h2>'
+    + '<p>Hösten 2026 bedrivs följande verksamhet:</p><p>Motionssim för vuxna på torsdagar klockan 19.00–20.00. Drop-in.</p>'
+    + '<p>Kontakter:<br><a href="https://filipstadsk.com">Filipstads simklubb</a><br>Anna Simsson 070-111 22 33</p>'
+    + '<p>Vattenmotion: 070-888 99 00</p></div></div></main>';
   const school = '<p>Elevernas hösttermin 2026-08-20 – 2026-12-21</p><a href="mailto:school@example.org">School</a>';
   const previous = { facilities: [] };
   const fetchPool = fail => async url => {
@@ -209,12 +212,37 @@ test("the school calendar sets swimming dates while reception comes from the poo
   const [fresh] = await importRegistered(fetchPool(false), trySource, previous, stamp, "2026-12-03");
   const section = fresh.sections[0];
   assert.equal(section.hours[0].validTo, "2026-12-21");
-  assert.equal(section.contact.email, "pool@example.org");
+  assert.equal(section.contact.phone, "070-111 22 33");
   assert.equal(section.contact.source, venue.url);
   previous.facilities.push({ ...fresh, sections: [{ ...section, contact: { email: "school@example.org", source: venue.hoursCalendarUrl } }] });
   const [outage] = await importRegistered(fetchPool(true), trySource, previous, stamp, "2026-12-03");
   assert.deepEqual(outage.sections[0].hours, section.hours);
   assert.equal(outage.sections[0].contact, undefined);
+});
+
+test("pool visitor contacts exclude nearby coach, club office and alternative booking contacts", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const protectedEmail = '<span class="__cf_email__" data-cfemail="214e4747484244614459404c514d440f4e5346">[email protected]</span>';
+  const address = email => '<p><strong>E-post:</strong></p><p>' + email + '</p>';
+  const telephone = phone => '<p><strong>Telefonnummer:</strong></p><p>' + phone + '</p>';
+  const fixtures = [
+    ["ersbodabadet", '<div class="sa-paragraph__body"><h2>Kansli</h2>' + telephone("070-111 11 11")
+      + '<h2>Ersbodabadet</h2>' + address(protectedEmail) + telephone("0721–91 18 18")
+      + '<h2>Styrelse</h2>' + address('<a href="mailto:club@example.org">Kansli</a>') + '</div>',
+    "0721-91 18 18", "office@example.org"],
+    ["segevangsbadet", '<div class="sa-paragraph__body"><p>Segevångsbadet - Tel. 040-28 81 67 (under öppettiderna)</p>'
+      + '<p>Simklubben Rans kansli - Tel. 040-28 81 60</p></div>', "040-28 81 67", undefined],
+    ["parydsbadet", '<div class="template-text"><p>För&nbsp; bokning kontakta badet; telefon: 010 - 352 50 18</p>'
+      + '<p>Eller badansvarig Anna Simsson 070-111 11 11</p></div>', "010 - 352 50 18", undefined],
+    ["eddahallen", '<main><p>Är du intresserad av att boka bassänger eller sporthall, kontakta oss för mer information på telefon 0910-73 50 00.</p>'
+      + '<p>För större evenemang: <a href="mailto:events@example.org">Bokningen</a></p></main>', "0910-73 50 00", undefined],
+  ];
+  for (const [id, page, phone, email] of fixtures) {
+    const venue = venues.find(v => v.id === id);
+    const contact = receptionContact(page, venue.contactSelector, venue.contactUrl, venue.name);
+    assert.equal(contact.phone, phone, id);
+    assert.equal(contact.email, email, id);
+  }
 });
 
 test("arena contacts exclude adjacent departments and other pool sites", async () => {

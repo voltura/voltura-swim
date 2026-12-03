@@ -24,7 +24,7 @@ export function receptionContact(html, selector, source, venueName) {
   const linked = parseContact($, scope, source);
   const phones = new Set(), emails = new Set();
   const venue = venueName && RegExp.escape(venueName);
-  const venueLabel = venue && new RegExp(`^(?:(?:Kontakt|Telefon\\.?nr) till\\s+${venue}\\s*:?|${venue}\\s*:)\\s*`, "iu");
+  const venueLabel = venue && new RegExp(`^(?:(?:Kontakt|Telefon\\.?nr) till\\s+${venue}\\s*:?|${venue}\\s*(?::|[-–—]\\s*(?=(?:tel|tfn)\\b)))\\s*`, "iu");
   const rows = "p, a, li, dd, span";
   for (const node of scope.find(".__cf_email__[data-cfemail]")) {
     const email = protectedEmail($(node).attr("data-cfemail"));
@@ -33,12 +33,15 @@ export function receptionContact(html, selector, source, venueName) {
   for (const node of scope.filter(rows).add(scope.find(rows))) {
     const copy = $(node).clone();
     copy.find("br").replaceWith("\n");
-    for (const value of copy.text().split(/\n|\s+\|\s+/u)) {
-      const line = normal(value);
-      const direct = (venueLabel ? line.replace(venueLabel, "") : line).replace(/[–—]/gu, "-");
+    const lines = copy.text().split(/\n|\s+\|\s+/u).map(normal);
+    for (const line of lines) {
+      const direct = (venueLabel ? line.replace(venueLabel, "") : line).replace(/[–—]/gu, "-")
+        .replace(/^för bokning kontakta badet[;,:]\s*/iu, "");
       // Some clubs list two visitor contacts together. Keep the first published phone.
       const enquiry = /^vid frågor kontakta [^()\d]+?\s+\(([\d -]+)\)(?:\s+eller\s+.+)?\.?$/iu.exec(direct);
-      const phone = /^(?:(?:telefon(?:nummer|,? reception|\.?nr till badet(?: under öppettiderna)? är)?|vårt telefonnummer|(?:tel|tfn)\.?|badet|receptionen|(?:övrig tid )?kansliet|(?:har du andra frågor, )?kontakta vår reception)\s*:?\s*)?((?:0\d{1,3}(?:\s*-\s*| )?|\+46\s*(?:\(0\)\s*)?)\d[\d -]{3,11}\d)(?:\s*\([^()]+\))?\.?$/iu.exec(enquiry?.[1] ?? direct);
+      const listed = lines[0] === "Kontakter:" ? /^[\p{L}][\p{L} .'-]*\s+(0[\d -]+)$/u.exec(direct) : undefined;
+      const poolBooking = /^är du intresserad av att boka bassänger[^,\d]*,\s*kontakta oss för mer information på telefon\s+([\d -]+)\.?$/iu.exec(direct);
+      const phone = /^(?:(?:telefon(?:nummer|,? reception|\.?nr till badet(?: under öppettiderna)? är)?|vårt telefonnummer|(?:tel|tfn)\.?|badet|receptionen|(?:övrig tid )?kansliet|(?:har du andra frågor, )?kontakta vår reception)\s*:?\s*)?((?:0\d{1,3}(?:\s*-\s*| )?|\+46\s*(?:\(0\)\s*)?)\d[\d -]{3,11}\d)(?:\s*\([^()]+\))?\.?$/iu.exec(enquiry?.[1] ?? listed?.[1] ?? poolBooking?.[1] ?? direct);
       if (phone) phones.add(phone[1]);
       const email = /^(?:(?:e-?post|mejl)\s*:\s*)?([\w.%+-]+@[\w.-]+\.[a-z]{2,})$/iu.exec(line)
         ?? /^bokning:\s+skicka din bokningsförfrågan(?: i god tid)? via mejl till\s+([\w.%+-]+@[\w.-]+\.[a-z]{2,})(?=\s|\.?$)/iu.exec(line);
