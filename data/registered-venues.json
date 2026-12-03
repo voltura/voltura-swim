@@ -5104,7 +5104,10 @@
     "factsUrl": "https://www.huddinge.se/huddingehallen/simhall",
     "poolDetailsFormat": "huddinge",
     "hoursUrl": "https://www.huddinge.se/huddingehallen/oppettider",
-    "amenitiesPages": [{ "url": "https://www.huddinge.se/huddingehallen/oppettider", "keys": ["sauna"] }],
+    "amenitiesPages": [
+      { "url": "https://www.huddinge.se/huddingehallen/oppettider", "keys": ["sauna"] },
+      { "url": "https://www.huddinge.se/huddingehallen", "keys": ["classes"] }
+    ],
     "address": "Gymnasietorget 2",
     "groups": [
       {
@@ -5278,7 +5281,7 @@
     "name": "Skogås simhall",
     "format": "clubWeek",
     "url": "https://www.sodertornsim.se/start/?ID=495740",
-    "amenitiesPages": [{ "url": "https://www.sodertornsim.se/start/?ID=495740", "keys": ["sauna"] }],
+    "amenitiesPages": [{ "url": "https://www.sodertornsim.se/start/?ID=495740", "keys": ["sauna", "classes"] }],
     "hoursUrl": "https://www.sodertornsim.se/sida/?ID=504515",
     "address": "Laduvägen 2",
     "district": "Skogås",
@@ -7405,6 +7408,7 @@
   },
   {
     "id": "valhallabadet",
+    "amenitiesPages": [{ "url": "https://gotevent.se/arenor/valhallabadet/", "keys": ["classes"] }],
     "contactUrl": "https://gotevent.se/arenor/valhallabadet/kontakt/",
     "contactSelector": ".rich-text > h2:contains(\"Reception\") + p",
     "name": "Valhallabadet",

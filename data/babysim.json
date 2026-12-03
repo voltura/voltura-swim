@@ -1,4 +1,17 @@
 {
+  "aquarena-soderhamn": { "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html", "evidence": "Söderhamns Babysim" },
+  "karra-simhall": { "url": "https://goteborg.se/karrasimhall", "evidence": "I Kärra simhall finns simskola för barn och vuxna, babysim" },
+  "larkans-familjebad": { "url": "https://www.sala.se/info/14135", "evidence": "Vi erbjuder babysim/minisim" },
+  "medley-solskiftesbadet": { "url": "https://www.medley.se/solskiftesbadet/bad/", "evidence": "bedrivs(?: även)? babysimskola(?: och|,) minisimskola" },
+  "oxievangsbadet": { "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser.html", "evidence": "relaxkvällar, babysim och vattengympa" },
+  "trampoolin-kungsholmstorg": { "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/", "evidence": "Här har vi kurser i babysim" },
+  "vattenhuset-alvsjo": { "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo", "evidence": "badanläggningar för babysim(?:sim)?skola och småbarnssim" },
+  "vattenhuset-bergshamra": { "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra", "evidence": "badanläggningar för babysimskola och småbarnssim" },
+  "vattenhuset-hammarby-sjostad": { "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad", "evidence": "badanläggning för babysim(?:sim)?skola och småbarnssim" },
+  "vattenhuset-ostermalm": { "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm", "evidence": "Här har vi kurserna babysim(?:sim)?skola" },
+  "vattenhuset-saltskog": { "url": "https://vattenhuset.com/vara-anlaggningar/saltskogsodertalje", "evidence": "erbjuda babysimskola och simskola" },
+  "vattenhuset-tyreso": { "url": "https://vattenhuset.com/vara-anlaggningar/tyreso", "evidence": "Här har vi kurserna babysim(?:sim)?skola" },
+  "vattenhuset-vasastan": { "url": "https://vattenhuset.com/vara-anlaggningar/vasastan", "evidence": "badanläggning för babysim(?:sim)?skola och småbarnssim" },
   "allehallen": {
     "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
     "evidence": "Du gör anmälan till babysim i en e-tjänst"
@@ -87,8 +100,8 @@
     "evidence": "erbjuder vi allt från babysim"
   },
   "karlskrona-simhall": {
-    "url": "https://www.karlskronasimsallskap.se/baby-minisim/babysim/babysimgrupper/5454-babysim-3-7-manader-1000onsdag/",
-    "evidence": "Karlskrona Simsällskap anger Karlskrona simhall som plats för babysim."
+    "url": "https://www.karlskronasimsallskap.se/baby-minisim/babysim/babysimgrupper/5551-babysim-7-12-manader-930onsdag/",
+    "evidence": "Babysim 7-12 månader.{0,160}Karlskrona Simhall"
   },
   "energikallan": {
     "url": "https://www.lindesberg.se/uppleva-och-gora/idrott-motion-och-badaktiviteter/badhus",

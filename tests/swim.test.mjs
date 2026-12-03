@@ -247,6 +247,8 @@ test("visitor amenities require evidence in the venue content or a related offic
   assert.deepEqual(visitorAmenities(facilityPageText(directory, "Källbybadet")), { divingTower: { available: true } });
   assert.deepEqual(publishedFacilityOffers(facilityPageText(directory, "Dalbybadet")), {});
   assert.deepEqual(publishedFacilityOffers(["Som gäst har du tillgång till vårt välutrustade gym."]), { gym: { available: true } });
+  assert.deepEqual(publishedFacilityOffers(["Här kan du simma i vår bassäng, delta i vattengympa och gruppträning eller träna i gymmet."]), { classes: { available: true } });
+  assert.deepEqual(publishedFacilityOffers(["Här kan du inte delta i vattengympa och gruppträning."]), {});
   for (const evidence of ["Entré och entréhall för rullstolsburen", "Anläggningen är väl anpassad för personer med rörelse- och hörselnedsättning."]) {
     assert.deepEqual(visitorAmenities([evidence]).accessible, { available: true });
   }
