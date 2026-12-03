@@ -1920,6 +1920,12 @@
   },
   {
     "id": "flammabadet",
+    "amenitiesPage": {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared",
+      "keys": ["cafe"],
+      "selector": ".sv-text-portlet-content:has(> #h-FlammabadetiKnared) > ul > li:contains('Kiosk')",
+      "evidence": { "cafe": "^Kiosk$" }
+    },
     "name": "Flammabadet",
     "municipalityCode": "1381",
     "operator": "Laholms kommun",
@@ -1953,6 +1959,12 @@
   },
   {
     "id": "veingebadet",
+    "amenitiesPage": {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet",
+      "keys": ["cafe"],
+      "selector": ".sv-text-portlet-content:has(> #h-Veingebadet) > ul > li:contains('Kiosk')",
+      "evidence": { "cafe": "^Kiosk$" }
+    },
     "name": "Veingebadet",
     "municipalityCode": "1381",
     "operator": "Laholms kommun",
@@ -1978,6 +1990,12 @@
   },
   {
     "id": "skummeslovsbadet",
+    "amenitiesPage": {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Skummeslovsbadet",
+      "keys": ["cafe"],
+      "selector": ".sv-text-portlet-content:has(> #h-Skummeslovsbadet) > ul > li:contains('Kiosk')",
+      "evidence": { "cafe": "^Kiosk$" }
+    },
     "outdoorSummerOnly": "I Laholms kommun har vi tre utomhusbassänger som håller öppet under sommaren.",
     "name": "Skummeslövsbadet",
     "municipalityCode": "1381",
@@ -15581,6 +15599,11 @@
   },
   {
     "id": "malenbadet",
+    "amenitiesPage": {
+      "url": "https://www.bastad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/malenbadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk med restaurang$" }
+    },
     "name": "Malenbadet",
     "operator": "Båstads kommun",
     "municipalityCode": "1278",
