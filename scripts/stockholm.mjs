@@ -14,12 +14,13 @@ const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-a
 const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2024-09-23/agenda/r2r5-utl-upprustning-och-ombyggnad-av-vallingby-sim-och-idrottshallpdf?downloadMode=open#page=9";
 const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
 const alvsjobadetPoolBuilder = "https://www.berndorf-baederbau.com/en/referenzen/2586";
-const nytorpsbadetDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-03-24/agenda/signerad-renovering-av-vattenrening-och-bassang-nytorpsbadet-del-av-hammarbyhojden-11-genomforandebeslutpdf-78816?downloadMode=open#page=5";
+const nytorpsbadetDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-03-24/agenda/signerad-renovering-av-vattenrening-och-bassang-nytorpsbadet-del-av-hammarbyhojden-11-genomforandebeslutpdf?downloadMode=open#page=5";
 const nytorpsbadetPark = "https://parker.stockholm/parker/nytorps-garde/";
 const renovationProjects = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject };
 const alvsjobadetPlannedAccess = "Efter renoveringen planerar staden flexomklädningsrum och taktila ledstråk. När badet öppnar igen ska det ha entréavgift.";
 const alvsjobadetSeasonClosure = /^Badet renoveras och är stängt (?:under säsongen )?(20\d{2})\.$/iu;
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=4";
+const jarvabadetMainPoolReport = jarvabadetCompletionReport.replace("#page=4", "#page=3");
 const jarvabadetAccessibilityReport = jarvabadetCompletionReport.replace("#page=4", "#page=6");
 const jarvabadetArchitect = "https://www.aix.se/2020/05/jarvabadet-star-klart/";
 const jarvabadetLapPhoto = "https://motionera.stockholm/optimized/serviceunitspage/filer/hitta/6187e272-9fc9-48a3-975f-9f5e7a9ef362.jpeg";
@@ -745,6 +746,26 @@ function groupVisitNotes($, main, id) {
   return email ? [`${id === theatre ? "Grupper och skolor bokar i förväg" : "Gruppbesök föranmäls"} via ${email}.`] : [];
 }
 
+function outdoorPoolDepthNotes(facts, pools, id) {
+  const measurement = String.raw`(\d{1,3}(?:[.,]\d+)?(?:[–-]\d{1,3}(?:[.,]\d+)?)? (?:meter|cm))`;
+  const listedDepth = new RegExp(String.raw`^, (?:\d{1,2} meter lång, )?djup ${measurement}\.?$`, "iu");
+  const sentenceDepth = new RegExp(String.raw`^ är ${measurement} djup\.?$`, "iu");
+  const coveredDepth = new RegExp(String.raw`^ med tält över sig\.\s*Djup ${measurement}, temperatur \d{2} grader\.?$`, "iu");
+  return pools.flatMap(pool => {
+    const covered = id === yearRound && pool.length === 50;
+    const name = pool.name.toLocaleLowerCase("sv");
+    const depths = facts.filter(line => line.toLocaleLowerCase("sv").startsWith(name)).flatMap(line => {
+      const description = line.slice(pool.name.length);
+      const depth = (listedDepth.exec(description) ?? sentenceDepth.exec(description) ?? (covered && coveredDepth.exec(description)))?.[1];
+      return depth ? [depth.replaceAll("-", "–").replaceAll(".", ",")] : [];
+    });
+    if (!depths.length || depths.some(depth => depth !== depths[0])) return [];
+    const title = covered ? "50-metersbassängen har tält över sig"
+      : pool.name.charAt(0).toLocaleUpperCase("sv") + pool.name.slice(1).replace(/ avsedd för motionssim och lek$/iu, "");
+    return [`${title}. Djup ${depths[0]}.`];
+  });
+}
+
 export function parseSection(html, item, checkedAt, extras = {}) {
   const $ = load(html);
   const main = $("main");
@@ -1094,6 +1115,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       visitLinks.push({ title: "Ramper och omklädningsrum enligt stadens slutredovisning", url: jarvabadetAccessibilityReport });
       visitLinks.push({ title: "Anpassad bassängtrappa enligt arkitekten", url: jarvabadetArchitect });
     }
+    visitLinks.push({ title: "Stora bassängens grundare del", url: jarvabadetMainPoolReport });
   }
   if (vanadisBuilderLength) visitLinks.push({ title: "Bassängernas mått enligt entreprenören", url: vanadisbadetPoolBuilder });
   if (extras.poolsUrl && (poolDetailNotes.length || divingPool)) {
@@ -1102,6 +1124,11 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const divingEquipment = item.id === theatre &&
     (divingPool || !detail && extras.priorPoolNotes?.includes(eriksdalDivingEquipmentNote));
   if (divingEquipment) visitLinks.push(eriksdalDivingEquipmentLink);
+  const outdoorDepths = item.environment === "outdoor" ? outdoorPoolDepthNotes(facts, pools, item.id) : [];
+  if (jarvabadetLayout) {
+    outdoorDepths.push("Den grundare delen av stora bassängen är 25 × 20 meter och 0,7–0,9 meter djup.",
+      "Undervisningsbassängen är 12,5 × 12,5 meter.");
+  }
   const generalVisitNotes = [...new Set(visitNotes)].slice(0, 10);
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
     contact: stockholmVisitorContact($, main, item),
@@ -1111,6 +1138,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos,
     visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...accessibleToilets, ...assistanceDogRules, ...generalVisitNotes,
+      ...outdoorDepths,
       ...(divingEquipment ? [eriksdalDivingEquipmentNote] : [])])], links: visitLinks },
     sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },

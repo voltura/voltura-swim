@@ -2056,11 +2056,16 @@ test("Järvabadet supplements the three listed pools with as-built dimensions", 
   assert.equal(section.poolCount, 3);
   assert.match(section.visit.notes[0], /delad med en fast vägg/u);
   assert.match(section.visit.notes[1], /12 × 13 meter/u);
+  assert.ok(section.visit.notes.includes("Motionsbassängen. Djup 0,9–1,8 meter."));
+  assert.ok(section.visit.notes.includes("Undervisningsbassängen. Djup 0,7–0,9 meter."));
+  assert.ok(section.visit.notes.includes("Den grundare delen av stora bassängen är 25 × 20 meter och 0,7–0,9 meter djup."));
+  assert.ok(section.visit.notes.includes("Undervisningsbassängen är 12,5 × 12,5 meter."));
   assert.match(section.visit.links[0].url, /slutredovisningpdf-85165/u);
   assert.ok(section.visit.notes.includes("Ramper förbinder badområdets olika nivåer och det finns flexomklädningsrum."));
   assert.ok(section.visit.notes.includes("Den största bassängen har en trappa anpassad för rullstolsburna."));
   assert.match(section.visit.links[1].url, /slutredovisningpdf-85165\?downloadMode=open#page=6$/u);
   assert.equal(section.visit.links[2].url, "https://www.aix.se/2020/05/jarvabadet-star-klart/");
+  assert.match(section.visit.links[3].url, /slutredovisningpdf-85165\?downloadMode=open#page=3$/u);
   const withoutAccessEvidence = parseSection(html.replace("Entré och entréhall för rullstolsburen", "Bemannad reception"), item, checkedAt);
   assert.ok(!withoutAccessEvidence.visit.notes.some(note => note.includes("trappa anpassad för rullstolsburna")));
   assert.match(section.closure?.text ?? "", /stängd för säsongen/u);
