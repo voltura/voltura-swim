@@ -21862,6 +21862,22 @@
   },
   {
     "id": "kristianstads-badrike",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.arnco.se/projekt/kristianstads-badrike-kristianstad/",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      },
+      "Träningsbassäng (skola och förening)": {
+        "lanes": 10,
+        "lanesSource": {
+          "url": "https://www.kristianstad.se/kristianstadsbadrike/skolornassimundervisning/obligatorisksimskola.4883.html",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
       "keys": ["divingTower"],
@@ -21915,9 +21931,15 @@
     "location": [56.045769, 14.145245],
     "pools": [
       {
-        "name": "25-metersbassäng",
+        "name": "Motionsbassäng",
         "kind": "lap",
         "length": 25
+      },
+      {
+        "name": "Träningsbassäng (skola och förening)",
+        "kind": "lap",
+        "length": 25,
+        "restricted": true
       },
       {
         "name": "Vattenlandet",
@@ -21985,6 +22007,15 @@
   },
   {
     "id": "arkelstorpsbadet",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1590231%2C7592678%2C1590541%2C7592988&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      }
+    },
     "name": "Arkelstorpsbadet",
     "municipalityCode": "1290",
     "operator": "Kristianstads kommun",
@@ -22026,6 +22057,15 @@
   },
   {
     "id": "forsakarsbadet",
+    "reviewedLapPoolLaneCounts": {
+      "50-metersbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1566766%2C7523795%2C1567076%2C7524105&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/forsakarsbadet.4926.html",
       "keys": ["divingTower"],
@@ -22164,6 +22204,15 @@
   },
   {
     "id": "kantarellbadet",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassäng": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://www.ksls.se/sida/?ID=332231",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
       "accessibilityGuide": {
@@ -22213,6 +22262,15 @@
   },
   {
     "id": "tollarpsbadet",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassäng": {
+        "lanes": 3,
+        "lanesSource": {
+          "url": "https://www.kristianstad.se/images/18.30b33d1c199373f92d025d0b/1758023351410/Friluftsbadet%20i%20Tollarp.webp",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.kristianstad.se/download/18.132f5f1d19d9a5177d724ae1/1776863908875/Protokoll%20kultur-%20och%20fritidsn%C3%A4mnden%202026-04-16.pdf#page=15",
       "pdfPage": 15,
@@ -22837,6 +22895,22 @@
   },
   {
     "id": "filborna-arena",
+    "reviewedLapPoolLaneCounts": {
+      "Sportbassängen": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://hssim.com/sida/?ID=609210",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      },
+      "Arenabassängen": {
+        "lanes": 10,
+        "lanesSource": {
+          "url": "https://hssim.com/sida/?ID=609210",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      }
+    },
     "name": "Filborna Arena",
     "municipalityCode": "1283",
     "operator": "Filborna Arena",
@@ -22859,8 +22933,8 @@
       { "label": "Undervisningsbassäng, Allmänt bad", "kind": "swim", "poolKind": "teaching" }
     ],
     "pools": [
-      { "name": "Sportbassängen", "kind": "lap", "length": 25, "lanes": 8 },
-      { "name": "Arenabassängen", "kind": "lap", "length": 25, "lanes": 10 },
+      { "name": "Sportbassängen", "kind": "lap", "length": 25 },
+      { "name": "Arenabassängen", "kind": "lap", "length": 25 },
       { "name": "Multibassängen", "kind": "leisure", "length": 12.5 },
       { "name": "Undervisningsbassängen", "kind": "teaching" }
     ],
@@ -26711,6 +26785,15 @@
         "text": "Svensons Allkort omfattar gym, gruppträning och bad."
       }]
     }],
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://borascamping.se/aktiviteter/stadsparksbadet/",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      }
+    },
     "name": "Stadsparksbadet",
     "municipalityCode": "1490",
     "operator": "Borås Stad",
@@ -26793,6 +26876,24 @@
   },
   {
     "id": "boras-simarena",
+    "visitPages": [{
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/oppettiderborassimarena.4.3a190f22158fdcf7b0c92642.html",
+      "title": "Motionssim på Borås Simarena",
+      "selector": "main li",
+      "rules": [{
+        "pattern": "^Minst två stycken motionsbanor finns alltid tillgängliga för allmänheten\\.$",
+        "text": "Minst två banor är tillgängliga för allmänheten under motionssim."
+      }]
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/oppettiderborassimarena/schema50metersbassang.4.4c0bc1f169d861e86f5652.html",
+      "title": "Banor för allmänheten vid 50-metersindelning",
+      "selector": "main li",
+      "requiredText": "^Stora bassängen har sex stycken 50 metersbanor och fyra stycken 25 metersbanor\\.$",
+      "rules": [{
+        "pattern": "^Bana 1[-–]2 är alltid avsedd för allmänhetens motionssim\\.$",
+        "text": "När bassängen har långbanor är bana 1–2 avsedda för allmänhetens motionssim."
+      }]
+    }],
     "poolTemperatures": {
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/omsimhallen.4.3a190f22158fdcf7b0c93bf2.html",
       "selector": "main li:contains('Simbassängen är') + li, main li:contains('Undervisningsbassängen är')",
@@ -26941,6 +27042,15 @@
   },
   {
     "id": "alidebergsbadet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1440603%2C7912705%2C1440913%2C7913015&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:12:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.alidebergsbadet.se/index.php?page=2",
       "keys": ["divingTower"],
