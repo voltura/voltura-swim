@@ -249,3 +249,38 @@ test("Alsen refreshes the named private booking contact and keeps historical rea
   assert.equal(section.amenities.accessible?.available ?? null, null);
   assert.equal(parse(page.replace("0640 123 45", "").replace("badhus@example.se", "")).contact, undefined);
 });
+
+test("Trampoolin Stockholm uses the shared swim school contact instead of private hire", async () => {
+  const { importRegistered } = await import("../scripts/registered.mjs");
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const selected = venues.filter(venue => venue.municipalityCode === "0180" && venue.operator === "Trampoolin");
+  const source = "https://trampoolin.com/kontakt/";
+  const operator = '<main><ul class="fusion-checklist"><li><a href="tel:0046850621242">08-506 212 42</a></li>'
+    + '<li><a href="mailto:info@trampoolin.com">Kundservice</a></li></ul></main>'
+    + '<footer><a href="mailto:other@example.org">Other service</a></footer>';
+  const pages = new Map(selected.flatMap(venue => [
+    [venue.url, `<main><p>${venue.requiredText}</p><a href="mailto:hire@example.org">Hyr bassängen</a></main>`],
+    [venue.hoursUrl ?? venue.url, `<main><p>${venue.requiredText}</p></main>`],
+  ]));
+  const enabled = new Set([source, ...selected.map(venue => venue.name)]);
+  const trySource = async (label, run) => {
+    if (!enabled.has(label)) return;
+    try { return await run(); } catch { return undefined; }
+  };
+  const refresh = (contactPage, previous = []) => importRegistered(async url => {
+    if (url === source && contactPage === undefined) throw new Error("offline");
+    return url === source ? contactPage : pages.get(url) ?? "";
+  }, trySource, { facilities: previous }, "2026-12-03T08:00:00Z", "2026-12-03");
+  const fresh = await refresh(operator);
+  assert.deepEqual(fresh.map(facility => facility.id).sort(), ["trampoolin-kungsholmstorg", "trampoolin-rosenlundsbadet"]);
+  for (const facility of fresh) {
+    assert.deepEqual(facility.sections[0].contact, {
+      phone: "08-506 212 42", email: "info@trampoolin.com", facebook: undefined, source,
+    });
+  }
+  const stale = fresh.map(facility => ({ ...facility, sections: [{
+    ...facility.sections[0], contact: { email: "hire@example.org", source: facility.sections[0].website },
+  }] }));
+  assert.ok((await refresh(undefined, stale)).every(facility => !facility.sections[0].contact));
+  assert.ok((await refresh(undefined, fresh)).every(facility => facility.sections[0].contact.source === source));
+});

@@ -1454,6 +1454,39 @@ test("official contact details strip email obfuscation and exclude booking links
   });
 });
 
+test("Stockholm outdoor pool contacts select a named visitor card", () => {
+  const box = (name, role, fields) => `<li class="unit-contact"><p class="unit-contact__title">${role}</p>
+    <h3 class="unit-contact__name">${name}</h3><dl class="contact-info-list">${fields}</dl></li>`;
+  const email = address => `<dt>E-post</dt><dd><a href="mailto:${address}">${address}</a></dd>`;
+  const phone = '<dt>Telefon</dt><dd><a href="tel:0850842005">08-508 42 005</a></dd>';
+  const unrelated = box("En annan simhall", "", email("other@example.org") + phone)
+    + box("Namn", "Enhetschef", email("manager@example.org"));
+  const parse = (id, name, cards) => parseSection(
+    `<main><h1>${name}</h1><p>Anläggningen är stängd för säsongen.</p>${email("bookings@example.org")}</main>
+      <aside><div id="contact"><ul>${cards}</ul></div></aside><footer>${email("city@example.org")}</footer>`,
+    { id, name, environment: "outdoor", url: `https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/${id}/` },
+    "2026-12-03T08:30:00Z");
+  const hagersten = parse("hagerstensbadet", "Hägerstensbadet", unrelated + box("Hägerstens bassängbad", "", phone));
+  assert.equal(hagersten.contact?.phone, "08-508 42 005");
+  assert.equal(hagersten.contact?.email, undefined);
+  const jarva = parse("jarvabadet", "Järvabadet", box("Järvabadet, reception", "", email("pool@example.org")) + unrelated);
+  assert.equal(jarva.contact?.email, "pool@example.org");
+  assert.equal(jarva.contact?.phone, undefined);
+  assert.equal(parse("jarvabadet", "Järvabadet", unrelated).contact, undefined);
+});
+
+test("Stockholm indoor pool contacts exclude booking and cafe links", () => {
+  const item = { id: "eriksdalsbadet", name: "Eriksdalsbadet", environment: "indoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/" };
+  const page = '<main><h1>Eriksdalsbadet</h1><p>Anläggningen är stängd för säsongen.</p>'
+    + '<a href="mailto:school@example.org">Skolbokning</a><a href="tel:081234567">Café</a>';
+  const reception = '<dl class="contact-info-list"><dt>Telefon</dt><dd>08-508 40 250</dd></dl>';
+  const parse = contact => parseSection(page + contact + "</main>", item, "2026-12-03T08:30:00Z").contact;
+  assert.equal(parse(reception)?.phone, "08-508 40 250");
+  assert.equal(parse(reception)?.email, undefined);
+  assert.equal(parse(""), undefined);
+});
+
 test("Vällingby's renovation uses the more recent city update and keeps planned pools outside the inventory", async () => {
   const project = "https://vaxer.stockholm/projekt/vallingby/renovering-av-vallingby-sim--och-idrottshall/";
   const item = { id: "vallingby-simhall", name: "Vällingby simhall", environment: "indoor", url: "https://motionera.stockholm/trana-gymma-simma/vallingby-simhall/" };

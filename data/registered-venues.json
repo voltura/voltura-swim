@@ -532,10 +532,9 @@
       59.328857,
       18.041306
     ],
-    "contact": {
-      "phone": "08-506 212 42",
-      "email": "info@trampoolin.com"
-    },
+    "contactUrl": "https://trampoolin.com/kontakt/",
+    "contactSelector": "main .fusion-checklist:has(a[href^='tel:']):has(a[href^='mailto:'])",
+    "contactSourceOnly": true,
     "pools": [
       {
         "name": "Varmvattenbassäng",
@@ -562,7 +561,8 @@
         "Bassängen kan bokas för privat bad med familj eller vänner. Förbokningsbart familjesim erbjuds vid vissa tillfällen.",
         "Bassängen är 12 × 6 meter och 1,20 meter djup.",
         "Barnvagnar kan låsas fast vid rampen ner till badet."
-      ]
+      ],
+      "links": [{ "title": "Trampoolins gemensamma kundservice", "url": "https://trampoolin.com/kontakt/" }]
     },
     "photoSources": [
       {
@@ -2129,12 +2129,17 @@
     "address": "Tideliusgatan 12",
     "district": "Södermalm",
     "location": [59.31092685, 18.06206555],
-    "contact": { "email": "sanna@trampoolin.com" },
+    "contactUrl": "https://trampoolin.com/kontakt/",
+    "contactSelector": "main .fusion-checklist:has(a[href^='tel:']):has(a[href^='mailto:'])",
+    "contactSourceOnly": true,
     "amenities": ["classes"],
     "pools": [{ "name": "Varmvattenbassäng", "kind": "teaching", "temperature": [32, 32] }],
     "visit": {
       "notes": ["Privatpersoner kan hyra bassängen vid enstaka tillfällen. Mejla Trampoolin för tillgängliga tider och pris.", "Använd östra entrén och ta hissen. Följ skyltarna mot Hälsopoolen.", "Bassänglyft finns."],
-      "links": [{ "title": "Bokningsinformation", "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/" }]
+      "links": [
+        { "title": "Bokningsinformation", "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/" },
+        { "title": "Trampoolins gemensamma kundservice", "url": "https://trampoolin.com/kontakt/" }
+      ]
     },
     "photoSources": [{
       "url": "https://www.locum.se/husen/rosenlunds-sjukhus/",

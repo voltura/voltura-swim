@@ -109,6 +109,28 @@ export function parseContact($, scope, source, social = []) {
   return phone || email || facebook ? { phone, email, facebook, source } : undefined;
 }
 
+// The outdoor directory and contact cards use different names for these two pools.
+const outdoorContactNames = new Map([
+  ["hagerstensbadet", "Hägerstens bassängbad"],
+  ["eriksdalsbadets-utomhusbassanger", "Eriksdalsbadet"],
+]);
+
+function stockholmVisitorContact($, main, item) {
+  if (item.environment !== "outdoor" || item.id === yearRound) {
+    const contacts = main.find(".contact-info-list");
+    const social = main.find("a[href*='facebook.com/']").toArray().map(node => $(node).attr("href"));
+    return parseContact($, contacts.length === 1 ? contacts : $([]), item.url, social);
+  }
+
+  const expectedName = folded(outdoorContactNames.get(item.id) ?? item.name);
+  const contacts = $("#contact .unit-contact").filter((_index, node) => {
+    const card = $(node);
+    const name = card.children(".unit-contact__name").text().replace(/,\s*reception\s*$/iu, "");
+    return !normal(card.children(".unit-contact__title").text()) && folded(name) === expectedName;
+  });
+  return contacts.length === 1 ? parseContact($, contacts, item.url) : undefined;
+}
+
 function coordinates(point) {
   if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isFinite)) return undefined;
   const [lon, lat] = proj4(sweref, "WGS84", point);
@@ -895,7 +917,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (vanadisBuilderLength) visitLinks.push({ title: "Bassängernas mått enligt entreprenören", url: vanadisbadetPoolBuilder });
   const generalVisitNotes = [...new Set(visitNotes)].slice(0, 10);
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
-    contact: parseContact($, item.environment === "outdoor" && item.id !== "nalstabadet" ? $("body") : main, item.url),
+    contact: stockholmVisitorContact($, main, item),
     location: item.location ?? coordinates(mapPoints(html).find(feature =>
       feature.properties.url && slug(feature.properties.url) === item.id || folded(feature.properties.name ?? "") === folded(item.name))?.geometry.coordinates),
     hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
