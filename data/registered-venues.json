@@ -2087,6 +2087,14 @@
     },
     "poolDetailsFormat": "halmstadOutdoor",
     "poolTemperatures": { "heading": "Här finns", "allPoolsPrefix": "Alla bassänger är uppvärmda till", "valueOnly": true },
+    "amenitiesPage": {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html#h-Tillganglighet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "^Tillgänglighet Tillgänglighetsanpassad lift Anpassad toalett för personer med rörelsehinder Brits för ombyte och dusch [^.]+\\. Personer med assistans har företräde i kön [^.]+\\. Du som har någon form av assistans kan gå förbi kön, om du har ett intyg eller liknande som styrker assistansbehovet\\. Undantaget gäller endast för den med funktionsnedsättning samt en assistent \\(eventuellt två vid större insatsbehov\\)\\.",
+        "summary": "Badet har en bassänglift, en tillgänglig toalett och en brits för ombyte och dusch. Personer med assistans får gå före i kön med intyg eller motsvarande. Det gäller besökaren och en assistent, eller två vid större behov."
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
       "keys": ["cafe"],
@@ -2122,6 +2130,14 @@
     "id": "getingebadet",
     "poolDetailsFormat": "halmstadOutdoor",
     "poolTemperatures": { "heading": "Här finns", "prefixes": { "Motionsbassäng": "Bassängen är uppvärmd till" }, "valueOnly": true },
+    "amenitiesPage": {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/getingebadet.n1182.html#h-Tillganglighet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "^Tillgänglighet Handdriven lift Anpassad toalett för personer med rörelsehinder [^.]+\\. Personer med assistans har företräde i kön [^.]+\\. Du som har någon form av assistans kan gå förbi kön, om du har ett intyg eller liknande som styrker assistansbehovet\\. Undantaget gäller endast för den med funktionsnedsättning samt en assistent \\(eventuellt två vid större insatsbehov\\)\\.",
+        "summary": "Badet har en handdriven bassänglift och en tillgänglig toalett. Personer med assistans får gå före i kön med intyg eller motsvarande. Det gäller besökaren och en assistent, eller två vid större behov."
+      }
+    },
     "name": "Getingebadet",
     "municipalityCode": "1380",
     "operator": "Halmstads kommun",
@@ -2349,6 +2365,14 @@
     },
     "poolDetailsFormat": "halmstadOutdoor",
     "poolTemperatures": { "heading": "Här finns", "prefixes": { "Motionsbassäng": "Bassängen är uppvärmd till" }, "valueOnly": true },
+    "amenitiesPage": {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html#h-Tillganglighet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "^Tillgänglighet På badet finns en lift som kan användas till den stora bassängen\\. Dessutom finns en brits som kan användas vid ombyte och duschning\\. Personer med assistans har företräde i kön [^.]+\\. Du som har någon form av assistans kan gå förbi kön, om du har ett intyg eller liknande som styrker assistansbehovet\\. Undantaget gäller endast för den med funktionsnedsättning samt en assistent \\(eventuellt två vid större insatsbehov\\)\\.",
+        "summary": "Stora bassängen har en lift. Det finns en brits för ombyte och dusch. Personer med assistans får gå före i kön med intyg eller motsvarande. Det gäller besökaren och en assistent, eller två vid större behov."
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
       "keys": ["cafe"],
@@ -7762,6 +7786,14 @@
   },
   {
     "id": "vitbergsbadet",
+    "amenitiesPage": {
+      "url": "https://skellefteacamping.se/skelleftea/besoksinformation/tillganglighet#h-Vitbergsbadetutebad",
+      "accessibilityGuide": {
+        "heading": "Vitbergsbadet - utebad",
+        "pattern": "^Vitbergsbadet - utebad Badrullstol finns att låna\\. RWC finns på området\\. Parkering för rörelsehindrade finns på gästparkeringen\\.",
+        "summary": "Badrullstol finns att låna. Det finns en tillgänglig toalett på området och tillgängliga platser på gästparkeringen."
+      }
+    },
     "name": "Vitbergsbadet",
     "municipalityCode": "2482",
     "operator": "Skellefteå kommun",
