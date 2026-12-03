@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { importRegistered } from "../scripts/registered.mjs";
 import { collectMorbybadetCalendar, collectSydpoolenDetails } from "../scripts/sydpoolen.mjs";
 
 test("Sydpoolen refreshes named pools, amenities and complete lane counts within public opening hours", async () => {
@@ -76,4 +77,28 @@ test("Mörbybadet uses dated lane counts within admission hours and applies the 
   assert.deepEqual(section.schedules[0].windows.map(w => [w.date, w.start, w.end, w.publicLanes]), [
     [today, 990, 1140, 6], [wednesday, 990, 1020, 6], [wednesday, 1020, 1110, 2], [wednesday, 1110, 1140, 6],
   ]);
+});
+
+test("Mörbybadet records the operator's explicit statement about an onsite gym", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "morbybadet");
+  const evidenceUrl = venue.amenitiesPages.find(page => page.keys.includes("gym")).url;
+  const today = "2026-12-03", checkedAt = today + "T10:00:00Z";
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const hours = label => `<ul class="page-component-center-open-hours-item"><li>${label}</li><li>
+    <ul>${days.map(day => `<li>${day} 08.00–19.00</li>`).join("")}</ul></li></ul>`;
+  const statement = "Mörbybadet blir den första anläggningen i Actics portfölj som inte har ett gym kopplat till simhallen.";
+  const refresh = async (evidence, gym = false) => {
+    const pages = new Map([
+      [venue.url, `<main><div id="oppettider">${hours("Bassängen")}${gym ? hours("Gym") : ""}</div></main>`],
+      [venue.contactUrl, '<div id="bassangschema" class="page-component-bathcalendar" data-centerid="9271"></div>'],
+      [evidenceUrl, `<main><p>${evidence}</p></main>`],
+    ]);
+    const [facility] = await importRegistered(async url => pages.get(url), (key, read) =>
+      key === venue.name || pages.has(key) ? read() : undefined, undefined, checkedAt, today);
+    return facility.sections[0].amenities.gym;
+  };
+  assert.deepEqual(await refresh(statement), { available: false, source: { url: evidenceUrl, checkedAt } });
+  assert.deepEqual(await refresh(statement.replace("Mörbybadet", "Ett annat bad")), { available: null });
+  assert.equal((await refresh(statement, true)).available, true);
 });

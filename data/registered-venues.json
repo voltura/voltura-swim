@@ -2422,6 +2422,10 @@
       "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
       "keys": ["classes"],
       "evidence": { "classes": "I vår simhall kan du njuta av motionssim, delta i gruppträning i vatten" }
+    }, {
+      "url": "https://www.acticgroup.se/media/pressmeddelanden/actic-vinner-upphandling-av-morbybadet-i-danderyds-kommun-och-starker-sin",
+      "keys": ["gym"],
+      "unavailableEvidence": { "gym": "Mörbybadet blir den första anläggningen i Actics portfölj som inte har ett gym kopplat till simhallen\\." }
     }],
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
     "contactSelector": ".page-component-center-info-contact",

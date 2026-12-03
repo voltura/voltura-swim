@@ -15881,6 +15881,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
         for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide } of amenityPages) {
           const section = facility.sections[0];
+          // A current offer at Mörbybadet takes precedence over Actic's takeover announcement.
+          if (venue.id === "morbybadet" && unavailableEvidence?.gym && section.amenities.gym.available) continue;
           const confirmed = await trySource(url, async () => {
             const page = load(await fetchOfficial(url));
             const scope = selector && page(selector).first();
