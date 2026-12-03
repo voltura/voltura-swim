@@ -422,6 +422,34 @@ test("Fyrishov confirms closure only from the aquatic timetable header", async (
   }
 });
 
+test("Oskarshamn exposes the maintenance closure dates alongside the swimming timetables", () => {
+  const url = "https://example.com/simhall/oppettider/";
+  const venue = { id: "arena-oskarshamn-simhall", name: "Arena Oskarshamn simhall", municipalityCode: "0882", format: "oskarshamnSwim", url };
+  const table = caption => `<table><caption>${caption}</caption><tr><th>Dag</th><th>Tid</th></tr>
+    <tr><td>Måndag–söndag</td><td>09.00–15.00</td></tr></table>`;
+  const opening = `<main>${table("Ordinarie öppettider")}${table("Öppettider äventyrsdelen")}
+    <table><tr><th>Veckodag</th><th>Datum</th><th>Öppettider</th><th>Anledning</th></tr>
+      <tr><td>&nbsp;</td><td>30 nov-11 dec</td><td>Stängt</td><td>Underhållsarbeten</td></tr>
+      <tr><td>Torsdag</td><td>24 december</td><td>07.00–11.00</td><td>Julafton</td></tr>
+    </table>
+    <p>Receptionen stänger 30 minuter innan simhallen stänger.</p>
+    <p>Under skollov och studiedagar som infaller måndag–torsdag öppnar äventyrsbadet klockan 10.00.</p></main>`;
+  const now = new Date("2026-12-03T13:00:00Z");
+  const pool = parseRegistered(venue, opening, undefined, "2026-12-03", now.toISOString());
+  const [section] = pool.sections;
+  assert.deepEqual(section.notices, [{ from: "2026-11-30", to: "2026-12-11", url,
+    text: "Simhallen är stängd för underhållsarbeten 30 nov–11 dec." }]);
+  const [notice] = section.notices;
+  assert.equal(visitDisruption(section, notice, "2026-12-03"), true);
+  assert.equal(visitDisruption(section, notice, "2026-12-12"), false);
+  for (const group of section.hours) {
+    assert.deepEqual(hoursFor(section, group, "2026-11-30"), []);
+    assert.deepEqual(hoursFor(section, group, "2026-12-11"), []);
+    assert.ok(hoursFor(section, group, "2026-12-12").length);
+  }
+  assert.equal(availability(pool, now, true).kind, "closed");
+});
+
 test("Landbadet can confirm its published off-season without the separate regular-hours page", () => {
   const venue = { id: "landbadet", name: "Landbadet", municipalityCode: "1485", operator: "Uddevalla Sim",
     format: "datedLandbadet", url: "https://example.com/landbadet", environment: "outdoor" };

@@ -2455,6 +2455,7 @@ function parseOskarshamnSwim($, _venue, source, today) {
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, lapWeek.map(day => day && admission(day)), source);
   const hours = [lap, adventure, entry];
   const exceptions = [];
+  const notices = [];
   const changed = tables.filter((_, table) => tableRows($, $(table))[0]?.[1] === "Datum").first();
   for (const [weekday, date, clocks, reason] of tableRows($, changed).slice(1)) {
     if (!date) continue;
@@ -2463,6 +2464,9 @@ function parseOskarshamnSwim($, _venue, source, today) {
     const to = last ? dateOf(last, today) : from;
     const published = clockRanges(clocks ?? "");
     if (!from || !to || to < from || from < addDays(today, -30) || to > addDays(today, 90) || published === null) continue;
+    if (!weekday && !published.length && /^Underhållsarbeten$/iu.test(reason ?? "")) {
+      notices.push({ from, to, text: `Simhallen är stängd för underhållsarbeten ${date.replace(/\s*[-–]\s*/u, "–")}.`, url: source.url });
+    }
     for (let day = from; day <= to; day = addDays(day, 1)) {
       const index = (new Date(day).getUTCDay() + 6) % 7;
       if (weekday && weekday.toLowerCase() !== weekdays[index]) continue;
@@ -2477,7 +2481,7 @@ function parseOskarshamnSwim($, _venue, source, today) {
       addOverride(exceptions, adventure, day, adventureTimes);
     }
   }
-  return { hours, exceptions };
+  return { hours, exceptions, notices };
 }
 
 function parseGallivareSwim($, venue, source, today) {
