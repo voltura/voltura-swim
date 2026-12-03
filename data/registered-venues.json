@@ -3281,6 +3281,10 @@
   },
   {
     "id": "pite-havsbad",
+    "amenitiesPage": {
+      "url": "https://pitehavsbad.se/tillganglighet/",
+      "accessibilityGuide": { "pattern": "^Äventyrsbadet ligger i markplan och kan lätt nås med rullstol\\..*Det finns en stol i lyftarm för komma ned i bassängen samt i en av bubbelpoolerna\\." }
+    },
     "poolTemperatures": {
       "prefixes": {
         "Äventyrsbassäng": "Stora poolen -",
@@ -13222,6 +13226,13 @@
   },
   {
     "id": "leksand-sommarland",
+    "amenitiesPage": {
+      "url": "https://leksandsommarland.se/parkering-och-tillganglighet/",
+      "accessibilityGuide": {
+        "pattern": "ledsagare eller assistent till gäst med fysisk eller dold funktionsvariation har fri entré\\. Ledsagaren måste vara minst 16 år fyllda och kunna uppvisa legitimation i kombination med ett assistansintyg/intyg om beviljad ledsagning för gästen med funktionsvariation utfärdat av kommunen eller Försäkringskassan\\..*strandpool anpassad för att kunna användas med rullstol\\.",
+        "summary": "Strandpoolen är anpassad för rullstol. Ledsagare eller assistent från 16 år går in gratis med legitimation och assistans- eller ledsagarintyg från kommunen eller Försäkringskassan."
+      }
+    },
     "name": "Leksand Sommarland",
     "municipalityCode": "2029",
     "operator": "Leksand Sommarland",
@@ -13937,6 +13948,14 @@
   },
   {
     "id": "kokpunkten",
+    "amenitiesPage": {
+      "url": "https://kokpunkten.se/infor-besoket/tillganglighet/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet på Kokpunkten",
+        "pattern": "Vi har två lyftanordningar som lyfter ner dig i de olika poolerna: 1\\. Huvudpool – plan 3 2\\. Bubbelpool – plan 4.*ni som behöver lyft-hjälp vid ert besök måste anmäla er ankomst och behov senast 48 timmar före ert besök\\..*Inför ett besök lördag eller söndag – meddela senast torsdag\\.",
+        "summary": "Lift finns till huvudpoolen på plan 3 och bubbelpoolen på plan 4. Anmäl behovet minst 48 timmar före besöket. För helgbesök ska du meddela senast torsdag."
+      }
+    },
     "contactUrl": "https://kokpunkten.se/kontakta-oss/",
     "contactSelector": ".fusion-title:has(h2:contains(\"Reception\")) + .fusion-text",
     "name": "Kokpunkten",
@@ -17025,6 +17044,13 @@
   },
   {
     "id": "furuviks-aventyrspool",
+    "amenitiesPage": {
+      "url": "https://www.furuvik.se/tillganglighet",
+      "accessibilityGuide": {
+        "pattern": "I dagsläget finns ingen lyft ner i poolen och inga vattenrullstolar att låna\\..*Tillgänglighetsanpassade toaletter finns vid huvudentrén, poolområdet,",
+        "summary": "Anpassad toalett finns vid poolområdet. Bassänglift och vattenrullstolar saknas."
+      }
+    },
     "poolTemperatures": { "prefixes": { "Äventyrspool": "Poolen är uppvärmd och brukar ligga" } },
     "name": "Furuviks Äventyrspool",
     "municipalityCode": "2180",
@@ -21252,6 +21278,10 @@
       "classes"
     ],
     "id": "iksu-sport",
+    "amenitiesPage": {
+      "url": "https://www.iksu.se/for-alla-medlemmar/tillganglighet/tillganglighet-iksu-sport/",
+      "accessibilityGuide": { "pattern": "(?<description>^I våra tillgänglighetsanpassade omklädningsrum.{0,30} finns duschstolar[^.]+\\.|Våra omklädningsrum för dig med allergi eller rörelsenedsättning finns placerad på markplan och med direkt access till simhallen\\. I receptionen får du access hit med ett plastkort som du lånar under besöket\\.)" }
+    },
     "poolTemperatures": {
       "url": "https://www.iksu.se/utbud/simning/",
       "prefixes": {
@@ -21321,6 +21351,9 @@
       "url": "https://www.iksu.se/anlaggningar/iksu-spa",
       "keys": ["relaxArea", "cafe"],
       "evidence": { "relaxArea": "vi bjuder dig i relaxavdelningen på våning 2", "cafe": "i vårt café i anslutning till poolområdet Baltiska havet" }
+    }, {
+      "url": "https://www.iksu.se/for-alla-medlemmar/tillganglighet/tillganglighet-iksu-spa/",
+      "accessibilityGuide": { "pattern": "(?<description>I våra tillgänglighetsanpassade omklädningsrum finns duschstolar[^.]+\\.|Våra omklädningsrum för dig med allergier och rörelsenedsättning finns placerad på plan \\d+\\. I receptionen får du access hit med ett plastkort som du lånar under ditt dagsbesök\\.)" }
     }],
     "poolTemperatures": {
       "url": "https://www.iksu.se/utbud/simning/",

@@ -15115,9 +15115,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             const lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
             const offers = keys.length ? reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence }) : {};
             if (!accessibilityGuide) return { offers };
-            const { heading, pattern } = accessibilityGuide;
+            const { heading, pattern, summary } = accessibilityGuide;
             const accessLines = heading ? facilityPageText(page, heading) : lines;
             const match = new RegExp(pattern, "iu");
+            if (summary) {
+              // Keep a reviewed summary only while the facility's page confirms all of its details.
+              return { offers, guide: { description: match.test(accessLines.join(" ")) ? summary : "" } };
+            }
             const descriptions = accessLines.flatMap(line => {
               const found = match.exec(line);
               if (!found) return [];
