@@ -4439,6 +4439,52 @@ test("Nybro keeps the whole-hall holiday hours separate from the regular swimmin
   assert.equal(nextWinter.hours.some(group => group.label === holiday.label), false);
 });
 
+test("Badriket reads named warm-pool hours without extending their holiday availability", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "kristianstads-badrike");
+  const hours = `<main><h3>Motionssim</h3><p>Måndag–söndag kl. 06.00–21.00</p>
+    <h3>Vattenlandet</h3><p>Måndag–söndag kl. 10.00–20.00</p>
+    <h3>Receptionen</h3><p>Måndag–söndag kl. 09.00–20.00</p>
+    <h2>Avvikande öppettider</h2><p>25 december kl. 10.00–17.00<br>1 januari – Stängt</p></main>`;
+  const warm = `<main><div class="sv-text-portlet-content"><p><strong>Öppettider<br></strong>Märlan<br>
+    Tisdagar 12.00-13.00<br>Fredagar 12.00-13.00</p>
+    <p>Vassen <br>Onsdagar 14.00-15.00<br>Fredagar 18.00-19.00<br>Lördagar 15.00-17.00</p></div>
+    <footer><p>Vassen<br>Fredagar 00.00-23.00</p></footer></main>`;
+  const parse = (calendar, previous, date = "2026-12-04") =>
+    parseRegistered(venue, hours, undefined, date, date + "T12:00Z", undefined, previous, calendar).sections[0];
+  const section = parse(warm);
+  const marlan = section.hours.find(group => group.label === "Märlan");
+  const vassen = section.hours.find(group => group.label === "Vassen");
+  assert.equal(vassen.source.url, venue.hoursCalendarUrl);
+  assert.deepEqual(hoursFor(section, marlan, "2026-12-25"), [{ start: 720, end: 780 }]);
+  assert.deepEqual(hoursFor(section, vassen, "2026-12-18"), [{ start: 1080, end: 1140 }]);
+  assert.deepEqual(hoursFor(section, vassen, "2026-12-25"), []);
+  assert.deepEqual(hoursFor(section, marlan, "2027-01-01"), []);
+  const fallback = parse(undefined, section, "2026-12-05");
+  assert.deepEqual(fallback.hours.find(group => group.label === "Vassen").source, vassen.source);
+  assert.equal(parse(warm.replace("<p>Vassen", "<p>Other pool"), section).hours.some(group => group.label === "Vassen"), false);
+});
+
+test("Lidköping caps warm-pool sessions at holiday basin closing time", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "lidkopings-badhus");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const week = days.map(day => day + " 06:00-20:00" + (day === "Tisdag" ? " (från 17:30 är det 15-årsgräns)" : "")
+    + (day === "Onsdag" ? " (här krävs ett badkort för att komma in då kassan öppnar 09:00)" : "")).join("<br>");
+  const page = `<main><p>${week}</p><p>Avvikande öppettider:</p><p>23 dec 06:00-15:00 (badkort krävs 06:00-09:00, kassan öppnar 09:00)<br>24 dec Julafton stängt</p>
+    <p>Kassan och entrén stänger alltid en timme innan anläggningen. Simbassänger, bastu och gym stänger 20 minuter innan anläggningen.</p>
+    <ul><li>Ingen motionssim under barnens tid på fredagar kl 15:00-17:00</li></ul>
+    <h2>Varmvattenbassängen</h2><p>${days.map(day => day + " 07:15-08:00, 13:00-16:00, 17:30-19:00").join("<br>")}</p>
+    <p>Senast uppdaterad: 3 december 2026</p></main>`;
+  const section = parseRegistered(venue, page, undefined, "2026-12-04", "2026-12-04T12:00Z").sections[0];
+  const warm = section.hours.find(group => group.label === "Varmvattenbassäng");
+  assert.deepEqual(hoursFor(section, warm, "2026-12-23"), [
+    { start: 435, end: 480, restricted: true, note: "Badkort krävs" }, { start: 780, end: 880 },
+  ]);
+  assert.deepEqual(hoursFor(section, warm, "2026-12-24"), []);
+  assert.equal(hoursFor(section, warm, "2026-12-30").at(-1).end, 1140);
+});
+
 test("Åmål limits rehab swimming to the shortened holiday hall hours and retains last admission", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(item => item.id === "amals-simhall");

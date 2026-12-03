@@ -21751,6 +21751,7 @@
     "format": "kristianstadBadrike",
     "url": "https://www.kristianstad.se/kristianstadsbadrike.html",
     "hoursUrl": "https://www.kristianstad.se/kristianstadsbadrike/oppettiderpriserbokning.4869.html",
+    "hoursCalendarUrl": "https://www.kristianstad.se/kristianstadsbadrike/bada/varmvattenbassang.61996.html",
     "factsUrl": "https://www.kristianstad.se/kristianstadsbadrike/infordittbesok.44692.html",
     "directory": "https://www.kristianstad.se/kristianstadsbadrike.html",
     "address": "Stridsvagnsvägen 16",
@@ -21793,6 +21794,10 @@
         {
           "title": "Öppettider, priser och bokning",
           "url": "https://www.kristianstad.se/kristianstadsbadrike/oppettiderpriserbokning.4869.html"
+        },
+        {
+          "title": "Varmvattenbassäng",
+          "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/varmvattenbassang.61996.html"
         },
         {
           "title": "Babysim och minisim",

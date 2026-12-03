@@ -94,6 +94,12 @@ function capPoolHours(windows, end) {
     .map(window => ({ ...window, end: Math.min(window.end, end) })) ?? null;
 }
 
+function poolHoursWithin(windows, opening) {
+  return windows.flatMap(window => opening.map(limit => ({
+    ...window, start: Math.max(window.start, limit.start), end: Math.min(window.end, limit.end),
+  }))).filter(window => window.start < window.end);
+}
+
 function parseErsbodabadet($, _venue, source, today) {
   $("script,style").remove();
   const rows = [...new Set(lines($, $("body")))];
@@ -3090,8 +3096,18 @@ function parseLidkopingsBadhus($, _venue, source, today) {
     if (!date || date < addDays(today, -7) || date > addDays(today, 90)) continue;
     const day = (new Date(date).getUTCDay() + 6) % 7;
     hours.forEach((group, index) => {
-      if (specs[index].warm && !/stäng[dt]/iu.test(row)) return;
-      addOverride(exceptions, group, date, windowsFor(specs[index], day, row));
+      const spec = specs[index];
+      if (spec.warm) {
+        const opening = clockRanges(row);
+        const warmRow = warm.find(value => value.toLowerCase().startsWith(weekdays[day])) ?? "";
+        const warmWindows = windowsFor(spec, day, warmRow, row);
+        if (opening !== null && warmWindows !== null) {
+          const poolOpening = borasAdjustIntervals(opening, Number(poolLead));
+          addOverride(exceptions, group, date, poolHoursWithin(warmWindows, poolOpening));
+        }
+      } else {
+        addOverride(exceptions, group, date, windowsFor(spec, day, row));
+      }
     });
   }
   return { hours, exceptions };
@@ -9369,9 +9385,7 @@ function parseAmalSimhall($, _venue, source, today) {
       addOverride(exceptions, rehab, date, []);
     } else if (publicDay) {
       const regularRehab = ageRule(publicDay.intervals, publicDay.adultFrom);
-      const rehabHours = special ? regularRehab.flatMap(interval => poolHours.map(hall => ({
-        ...interval, start: Math.max(hall.start, interval.start), end: Math.min(hall.end, interval.end),
-      })).filter(window => window.start < window.end)) : regularRehab;
+      const rehabHours = special ? poolHoursWithin(regularRehab, poolHours) : regularRehab;
       addOverride(exceptions, rehab, date, rehabHours);
     }
   }
@@ -12148,6 +12162,37 @@ function parseTosselillaSeason($, _venue, source, today) {
     : today > to && today <= year + "-12-31" ? [addDays(to, 1), year + "-12-31"] : undefined;
   const closure = offSeason && { from: offSeason[0], to: offSeason[1], text: "Stängt för säsongen", url: source.url };
   return { hours: [makeGroup({ label: "Vattenlandet", kind: "swim", poolKind: "leisure" }, emptyWeek(), source)], closure };
+}
+
+function badrikeWarmPoolHours($, source) {
+  const opening = $("main .sv-text-portlet-content p")
+    .filter((_, node) => lines($, node)[0] === "Öppettider").first().parent();
+  const blocks = opening.children("p").toArray().map(node =>
+    lines($, node).filter(line => line !== "Öppettider"));
+  return ["Märlan", "Vassen"].flatMap(label => {
+    const matches = blocks.filter(([name]) => name === label);
+    if (matches.length !== 1) return [];
+    const timetable = matches[0].slice(1);
+    const week = parseWeek(timetable);
+    if (!week.some(day => day?.length) || timetable.some(row => {
+      const match = row.match(weekdayStart);
+      return !match || !week[weekdays.indexOf(match[0].toLowerCase())];
+    })) return [];
+    return [makeGroup({ label, kind: "swim", poolKind: "teaching" }, week.map(day => day ?? []), source)];
+  });
+}
+
+function applyBadrikeWarmPoolHours(venue, page, timetable, prior, checkedAt) {
+  const source = { url: venue.hoursCalendarUrl, checkedAt };
+  const supplemental = page ? badrikeWarmPoolHours(page, source)
+    : prior?.hours.filter(group => group.source.url === source.url) ?? [];
+  const wholeBuilding = timetable.exceptions.filter(override => override.label === "Motionssim");
+  for (const group of supplemental) {
+    timetable.hours.push(group);
+    for (const { from, intervals } of wholeBuilding) {
+      addOverride(timetable.exceptions, group, from, poolHoursWithin(group.week[weekday(from)] ?? [], intervals));
+    }
+  }
 }
 
 function parseKristianstadBadrike($, _venue, source, today) {
@@ -15955,6 +16000,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   const timetable = reference ? karlskronaHours(reference.rows, venue, source, reference.date, reference.admissionOffset)
     : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
+  if (venue.format === "kristianstadBadrike" && venue.hoursCalendarUrl) {
+    applyBadrikeWarmPoolHours(venue, supportingPage, timetable, previousSection, checkedAt);
+  }
   if (venue.format === "lyckseleKristineberg" && !hoursCalendar && !timetable.closure
     && previousSection?.sources.hours.url === venue.hoursCalendarUrl) {
     const dated = previousSection.exceptions.filter(override => override.to >= today);
