@@ -75,6 +75,30 @@ test("Valhallabadet shows a dated closure for Relaxbadet while swimming hours re
   assert.deepEqual(parsed(page.replace("torsdag", "fredag"), "2026-12-03").notices, []);
 });
 
+test("Valhallabadet hides only the closed 25 m hall from competition-weekend swim plans", () => {
+  const url = "https://gotevent.se/arenor/valhallabadet/oeppettider/";
+  const schedule = "https://gotevent.se/arenor/valhallabadet/50-metershallen/";
+  const venue = { id: "valhallabadet", name: "Valhallabadet", municipalityCode: "1480", format: "valhallaHours", url, schedule,
+    pools: [25, 50].map(length => ({ name: `${length} m`, kind: "lap", length })) };
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const closure = "Fredag 11 december t o m. söndag 13 december är 25M-hallen (25M-bassäng, barnbassäng och plaskpool) stängd för genomförandet av tävlingen Barracuda race. Endast motionssimning i 50M-bassängen och simkunnighet krävs.";
+  const page = `<main><p>${weekdays.map(day => day + ": 10.00–17.00").join("<br>")}</p>
+    <p>${closure}</p><h2>Avvikande öppettider 2026</h2></main>`;
+  const parse = (date, html = page) => parseRegistered(venue, html, undefined, date, date + "T11:00:00Z");
+  const during = parse("2026-12-12");
+  assert.deepEqual(during.sections[0].notices, [{ from: "2026-12-11", to: "2026-12-13", text: closure, url }]);
+  assert.equal(during.sections[0].schedules[0].url, schedule);
+  const now = new Date("2026-12-12T11:00:00Z");
+  const matches = (length, filters) => findFacilities([during], { ...initialFilters(), length, ...filters }, "name", undefined, now, true).length;
+  for (const filters of [{ plan: { date: "2026-12-13", minute: 720 } }, { open: true }]) {
+    assert.equal(matches(25, filters), 0);
+    assert.equal(matches(50, filters), 1);
+  }
+  assert.equal(matches(25, { plan: { date: "2026-12-14", minute: 720 } }), 1);
+  assert.equal(parse("2026-12-14").sections[0].schedules.length, 1);
+  assert.equal(parse("2026-12-12", page.replace("Fredag 11", "Lördag 11")).sections[0].schedules.length, 1);
+});
+
 test("Karlsrobadet preserves reception hours and imports pre-purchased pass entry during the holiday", () => {
   const venue = { id: "karlsrobadet", name: "Karlsrobadet", municipalityCode: "1285", format: "karlsrobadet",
     url: "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/" };

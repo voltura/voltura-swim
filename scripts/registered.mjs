@@ -4896,7 +4896,7 @@ function parseParkbadetTables($, _venue, source, today) {
   return { hours: [swim], exceptions, notices };
 }
 
-function parseValhalla($, _venue, source, today) {
+function parseValhalla($, venue, source, today) {
   const paragraphs = $("main p").toArray();
   const paragraph = paragraphs.find(node => lines($, node).filter(line => weekdayStart.test(line)).length === 7);
   const week = parseWeek(lines($, paragraph));
@@ -4917,17 +4917,28 @@ function parseValhalla($, _venue, source, today) {
     const date = /^(nyårsdagen|trettondag)/u.test(name) ? upcoming[name] : dates[name];
     if (date && date >= today) addOverride(exceptions, group, date, clockRanges(value));
   }
-  const notices = visitorInfoLines($).flatMap(text => {
-    const closed = text.match(/^Från (\p{L}+) (\d{1,2} \p{L}+) t o m\. (\p{L}+) (\d{1,2} \p{L}+) är Relaxbadet stängt\.$/iu);
-    if (!closed) return [];
-    const [, firstDay, firstDate, lastDay, lastDate] = closed;
+  const notices = [];
+  const schedules = venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [];
+  for (const text of visitorInfoLines($)) {
+    const closed = text.match(/^(?:Från )?(\p{L}+) (\d{1,2} \p{L}+) t o m\. (\p{L}+) (\d{1,2} \p{L}+) är (.+)$/iu);
+    if (!closed) continue;
+    const [, firstDay, firstDate, lastDay, lastDate, description] = closed;
+    const relaxClosed = /^Relaxbadet stängt\.$/iu.test(description);
+    const shortHallClosed = /^25M-hallen \([^)]*\) stängd för genomförandet av tävlingen [^.]+\. Endast motionssimning i 50M-bassängen\b/iu.test(description);
+    if (!relaxClosed && !shortHallClosed) continue;
     const from = dateOf(firstDate, today, year);
     const to = dateOf(lastDate, today, year);
     if (!from || !to || to < today || to < from || weekdays[weekday(from)] !== firstDay.toLowerCase()
-      || weekdays[weekday(to)] !== lastDay.toLowerCase()) return [];
-    return [{ from, to, text, url: source.url }];
-  });
-  return { hours: [group], exceptions, notices };
+      || weekdays[weekday(to)] !== lastDay.toLowerCase()) continue;
+    notices.push({ from, to, text, url: source.url });
+    if (!shortHallClosed || to > addDays(from, 30)) continue;
+    const windows = [];
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      windows.push({ date, start: 0, end: 1440, publicLanes: 0, activities: [] });
+    }
+    schedules.push({ title: "25-metershallen stängd", ...source, length: 25, from, to, windows });
+  }
+  return { hours: [group], exceptions, notices, schedules };
 }
 
 function parseVaggerydWeek($, _venue, source, today) {
