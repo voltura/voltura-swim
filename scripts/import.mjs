@@ -7,7 +7,7 @@ import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus,
   parseSummerWaterConfidence, summerWaterConfidence,
-  refreshEriksdalAdventureTemperature, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "./stockholm.mjs";
+  applyEriksdalLaneInventory, refreshEriksdalAdventureTemperature, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "./stockholm.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
@@ -224,10 +224,6 @@ for (let index = 0; index < inputs.length; index += 5) {
         const old = prior?.schedules.find(entry => entry.url === schedule.url && entry.from === schedule.from && entry.to === schedule.to);
         if (windows) Object.assign(schedule, { windows, checkedAt: stamp });
         else if (old?.windows) Object.assign(schedule, { windows: old.windows, checkedAt: old.checkedAt });
-        if (lap && (windows || old?.windows)) {
-          const pool = updated.pools.find(entry => entry.length === schedule.length);
-          if (pool) pool.lanes = 10; // All recognized editions are validated against the official 0–9 header.
-        }
       }
     }
     if (item.directory === indoorDirectory) {
@@ -295,6 +291,7 @@ for (const { item, section } of sections) {
 }
 for (const facility of byFacility.values()) {
   for (const section of facility.sections) {
+    applyEriksdalLaneInventory(section);
     const activity = waterConfidence?.get(section.id) ?? (waterConfidence === undefined
       ? previousSections.get(section.id)?.schedules.find(schedule =>
         schedule.url === summerWaterConfidence && schedule.from && schedule.to >= today)

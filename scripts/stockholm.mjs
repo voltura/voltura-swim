@@ -623,6 +623,17 @@ function amenity(entries, expression) {
   return { available: true, ...(count ? { count: words[count[1].toLowerCase()] ?? Number(count[1]) } : {}) };
 }
 
+export function applyEriksdalLaneInventory(section) {
+  if (section.id !== theatre || section.environment !== "indoor") return;
+  // The city's 2026 indoor inventory lists 14 × 25 m and 10 × 50 m lane capacity.
+  const source = fieldSource(`${cityFacilityInventory}#page=36`, "2026-12-03T20:10:49Z");
+  for (const pool of section.pools) {
+    if (pool.kind !== "lap") continue;
+    if (pool.length === 25 && pool.name === "Tävlingsbassängen 25 meter") Object.assign(pool, { lanes: 14, lanesSource: source });
+    if (pool.length === 50 && pool.name === "Simbassängen 50 meter") Object.assign(pool, { lanes: 10, lanesSource: source });
+  }
+}
+
 export async function refreshEriksdalAdventureTemperature(section, previous, fetchOfficial, trySource, checkedAt) {
   const url = city + "/trana-gymma-simma/eriksdalsbadet/aventyrsbadet/";
   const current = await trySource(url, async () => {
