@@ -568,8 +568,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const count = facts.join(" ").match(/\b(\d+|två|tre|fyra|fem) bassänger\b/iu);
   const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
   const scopeEvidence = [...facts, ...poolDetails, ...(item.id === "vallingby-simhall" ? [] : lead)];
+  const visitorInfo = visitorInfoLines($);
   const amenities = {
-    ...visitorAmenities([...scopeEvidence, ...visitorInfoLines($), ...(detail ? visitorInfoLines(detail) : [])]),
+    ...visitorAmenities([...scopeEvidence, ...visitorInfo, ...(detail ? visitorInfoLines(detail) : [])]),
     sauna: amenity(scopeEvidence, /\b(?:torr|ång)?bastu(?:r|n|ar)?\b/iu),
     hotTub: amenity(scopeEvidence, /\bbubbelpool(?:er|en)?\b|\bbubbelbad\b/iu),
     gym: hours.some(group => group.kind === "gym") ? { available: true } : amenity(scopeEvidence, /\bgym(?:met)?\b/iu),
@@ -586,6 +587,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const divingTower = facts.find(line => /^Hopptorn på \d+(?:,\d+)? meter\.?$/iu.test(line));
   if (divingTower) amenities.divingTower = { available: true, source };
+  const swimmingFloorAccess = item.id === "vastertorps-simhall" && visitorInfo.find(line =>
+    /^Simhallen ligger på ett helt separat plan, utan hiss eller ramp\./iu.test(line));
+  if (swimmingFloorAccess) amenities.accessible = { available: false, source };
   const photos = venuePhotos($, item, source.url);
   if (detail) photos.push(...venuePhotos(detail, item, extras.poolsUrl));
   const uniquePhotos = [...new Map(photos.map(photo => [new URL(photo.url).pathname.replace(/^.*?(?=\/(?:siteassets|filer)\/)/u, ""), photo])).values()];
@@ -599,7 +603,16 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     /^(?:lyft till (?:bassängerna|stora bassängen|stora \(50-meters\) bassängen)|mobil lyft|duschstol (?:på|utan) hjul|duschstol\/pall utan hjul)$/iu.test(note) &&
       !(note === "Lyft till stora (50-meters) bassängen" && poolAccessNotes.some(detail => /^Simbassängen 50 meter – /iu.test(detail))));
   const visitNotes = [];
+  if (swimmingFloorAccess) {
+    const accessibleToilet = visitorInfo.some(line => /^Toalett med plats för eldriven rullstol \(i entrén\)\.?$/iu.test(line));
+    visitNotes.push("Tillgänglighet – Simhallen ligger på ett annat plan utan hiss eller ramp." + (accessibleToilet ? " Entrén har anpassad toalett." : ""));
+  }
   if (divingTower) visitNotes.push(divingTower.endsWith(".") ? divingTower : divingTower + ".");
+  const divingHours = hoursRoot.find("p").toArray().flatMap(node => lines($, node)).find(line =>
+    /^Hopptornet är öppet på (?:måndagar|tisdagar|onsdagar|torsdagar|fredagar|lördagar|söndagar) \d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2}\.?$/iu.test(line));
+  if (divingHours) visitNotes.push(divingHours);
+  const springboards = facts.find(line => /^Sviktbrädor, på en och tre meters höjd\.$/iu.test(line));
+  if (springboards) visitNotes.push(springboards);
   const divingPool = item.id === theatre && poolSections.find(({ title }) => title === "Hoppbassängen");
   if (divingPool) {
     const accessNotes = divingPool.contents.find("li").toArray().map(node => normal(detail(node).text()));

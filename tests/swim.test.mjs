@@ -1008,6 +1008,33 @@ test("Stockholm pools use the teaching length and the mixed lap use published by
   assert.deepEqual(eriksdal.pools.map(pool => [pool.length, pool.kind]), [[50, "lap"], [undefined, "leisure"]]);
 });
 
+test("Stockholm visitor facts distinguish springboards and stairs-only swimming floor access", () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const hours = `<div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl>`;
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const towerHours = "Hopptornet är öppet på lördagar 12.30–15.00.";
+  const vastertorp = {
+    id: "vastertorps-simhall", name: "Västertorps simhall", environment: "indoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/vastertorps-simhall/",
+  };
+  const html = `<main><h1>Västertorps simhall</h1>${hours}<p>${towerHours}</p></div>
+    <h2>Fakta om anläggningen</h2><ul><li>Hopptorn på 5 meter.</li></ul>
+    <h2>Tillgänglighet</h2><ul><li>Entré och entréhall för rullstolsburen</li><li>Toalett med plats för eldriven rullstol (i entrén)</li></ul>
+    <h3>Mer om tillgängligheten</h3><p>Simhallen ligger på ett helt separat plan, utan hiss eller ramp.</p></main>`;
+  const parsed = parseSection(html, vastertorp, checkedAt);
+  assert.deepEqual(parsed.amenities.accessible, { available: false, source: { url: vastertorp.url, checkedAt } });
+  assert.match(parsed.visit.notes[0], /annat plan utan hiss eller ramp\. Entrén har anpassad toalett\./u);
+  assert.ok(parsed.visit.notes.includes(towerHours));
+  assert.equal(parseSection(html.replace("utan hiss eller ramp", "med hiss"), vastertorp, checkedAt).amenities.accessible.available, true);
+
+  const gih = parseSection(`<main><h1>GIH-badet</h1>${hours}</div>
+    <h2>Fakta om anläggningen</h2><ul><li>Sviktbrädor, på en och tre meters höjd.</li></ul></main>`,
+    { ...vastertorp, id: "gih-badet", name: "GIH-badet" }, checkedAt);
+  assert.equal(gih.amenities.divingTower, undefined);
+  assert.ok(gih.visit.notes.includes("Sviktbrädor, på en och tre meters höjd."));
+});
+
 test("Järvabadet supplements the three listed pools with as-built dimensions", () => {
   const inventory = "Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool";
   const html = `<main><h1>Järvabadet</h1><p>Anläggningen är stängd för säsongen.</p>
