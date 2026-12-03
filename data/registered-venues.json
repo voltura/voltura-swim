@@ -4549,6 +4549,12 @@
   },
   {
     "id": "norrstrandspoolen",
+    "amenitiesPage": {
+      "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/norrstrands-pool--camping/fragor-och-svar/",
+      "selector": "main p:contains('Här kan du köpa glass, godis och frukt')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Här kan du köpa glass, godis och frukt och varmkorv\\." }
+    },
     "poolTemperatures": {
       "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/norrstrands-pool--camping/fragor-och-svar/",
       "heading": "Hur varmt är det i poolen?",
@@ -4624,6 +4630,12 @@
   },
   {
     "id": "pite-havsbad-utomhuspool",
+    "amenitiesPage": {
+      "url": "https://pitehavsbad.se/aktiviteter/utomhuspool/",
+      "selector": ".elementor-widget-container p:contains('I anslutning till utomhuspoolen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I anslutning till utomhuspoolen finns omklädningsrum med duschar, bastu samt kiosk för den som är sugen\\. Här säljs bland annat kaffe, läsk, glass och godis\\." }
+    },
     "facilityId": "pite-havsbad",
     "name": "Pite Havsbad utomhuspool",
     "municipalityCode": "2581",
@@ -5276,6 +5288,12 @@
   },
   {
     "id": "lillpitepoolen",
+    "amenitiesPage": {
+      "url": "https://www.lillpite.se/project/lillpite-idrottsforening/",
+      "selector": ".et_pb_text_inner p:contains('öppnar vi utomhuspoolen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Under sommaren öppnar vi utomhuspoolen med kiosk\\s*-\\s*och fikaförsäljning\\." }
+    },
     "name": "Lillpitepoolen",
     "municipalityCode": "2581",
     "operator": "Lillpite IF",
@@ -5299,6 +5317,12 @@
   },
   {
     "id": "sikfors-utomhuspool",
+    "amenitiesPage": {
+      "url": "https://www.destinationsikfors.se/aktiviteter-i-pitea-sikfors-norrbotten/pool/",
+      "selector": ".wpb_wrapper p:contains('Poolkiosken är öppen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Poolkiosken är öppen kl\\..*beroende på väder och tillgänglig personal\\." }
+    },
     "contactUrl": "https://www.destinationsikfors.se/om-oss/kontakta-oss/",
     "contactSelector": "section.widget p:contains('Org. nr')",
     "hoursUrl": "https://www.destinationsikfors.se/om-oss/ordnings-trivselregler/",
@@ -12417,6 +12441,12 @@
   },
   {
     "id": "aronsbadet",
+    "amenitiesPage": {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/aronsbadet.html",
+      "selector": "main p.hiq-preamble",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Det säljs korv, glass, snacks, godis och dryck i kiosken\\." }
+    },
     "poolTemperatures": {
       "heading": "Svar på vanligt förekommande frågor om Aronsbadet",
       "allPoolsPrefix": "Hur varmt är vattnet i poolerna? Det håller omkring ",
@@ -12448,6 +12478,12 @@
   },
   {
     "id": "ranepoolen",
+    "amenitiesPage": {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/ranepoolen.html",
+      "selector": "main p.hiq-preamble",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I serveringen säljs glass, godis, dryck och smörgåsar\\." }
+    },
     "poolTemperatures": {
       "heading": "Svar på vanligt förekommande frågor om Rånepoolen",
       "allPoolsPrefix": "Hur varmt är vattnet i poolerna? Det håller omkring ",
