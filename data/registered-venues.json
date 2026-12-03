@@ -3991,7 +3991,14 @@
     ],
     "visit": {
       "notes": [
-        "Anläggningen är öppen september–maj enligt Lycksele kommun. Kontakta simhallen för aktuella badtider."
+        "Anläggningen är öppen september–maj enligt Lycksele kommun. Kontakta simhallen för aktuella badtider.",
+        "Det finns en klättervägg i simhallen."
+      ],
+      "links": [
+        {
+          "title": "Fritidscentra i Kristineberg",
+          "url": "https://underjordskyrkan.se/Fritidscentra.html"
+        }
       ]
     },
     "photoSources": [
