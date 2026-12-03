@@ -549,10 +549,12 @@
         ]
       }
     ],
-    "amenities": [
-      "classes",
-      "babysim"
-    ],
+    "amenitiesPage": {
+      "url": "https://trampoolin.com/vattengymnastik/",
+      "selector": "main h2:contains('Vattengymnastik på Kungsholmen och Södermalm')",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattengymnastik på Kungsholmen och Södermalm$" }
+    },
     "booking": [
       {
         "title": "Boka familjesim eller hyr bassängen",
@@ -566,6 +568,8 @@
         "Barnvagnar kan låsas fast vid rampen ner till badet."
       ],
       "links": [
+        { "title": "Babysim 3–12 månader", "url": "https://trampoolin.on-courze.app/sv/schedule?facilities=120" },
+        { "title": "Vattenträning", "url": "https://trampoolin.com/vattengymnastik/" },
         { "title": "Familjesim hos Trampoolin", "url": "https://trampoolin.com/" },
         { "title": "Villkor för privat bassänghyra", "url": "https://trampoolin.com/hyra-bassang-badkalas/" },
         { "title": "Trampoolins gemensamma kundservice", "url": "https://trampoolin.com/kontakt/" }
@@ -2158,11 +2162,18 @@
     "contactUrl": "https://trampoolin.com/kontakt/",
     "contactSelector": "main .fusion-checklist:has(a[href^='tel:']):has(a[href^='mailto:'])",
     "contactSourceOnly": true,
-    "amenities": ["classes"],
+    "amenitiesPage": {
+      "url": "https://trampoolin.com/vattengymnastik/",
+      "selector": "main h2:contains('Vattengymnastik på Kungsholmen och Södermalm')",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattengymnastik på Kungsholmen och Södermalm$" }
+    },
     "pools": [{ "name": "Varmvattenbassäng", "kind": "teaching", "temperature": [32, 32] }],
     "visit": {
       "notes": ["Privatpersoner kan hyra bassängen vid enstaka tillfällen. Mejla Trampoolin för tillgängliga tider och pris.", "Använd östra entrén och ta hissen. Följ skyltarna mot Hälsopoolen.", "Bassänglyft finns."],
       "links": [
+        { "title": "Babysim 3–12 månader", "url": "https://trampoolin.on-courze.app/sv/schedule?facilities=38" },
+        { "title": "Vattenträning", "url": "https://trampoolin.com/vattengymnastik/" },
         { "title": "Bokningsinformation", "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/" },
         { "title": "Trampoolins gemensamma kundservice", "url": "https://trampoolin.com/kontakt/" }
       ]
@@ -6308,9 +6319,18 @@
       "keys": ["sauna"],
       "evidence": { "sauna": "^Vår simhall .* avkoppling i varmvattenbassäng, bubbelpool och bastu\\." }
     },
+    "amenitiesPages": [{
+      "url": "https://sportsclubvallentuna.se/vart-utbud/grupptraning/",
+      "selector": "main p:contains('Här kan du träna både vattenjympa och -cirkel.')",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Här kan du träna både vattenjympa och -cirkel\\." }
+    }],
     "visit": {
       "notes": ["Badkort ger tillgång till bastun utom i juli, då simhallen håller sommarstängt."],
-      "links": [{ "title": "Badkort och bastutillgång", "url": "https://sportsclubvallentuna.se/varavillkor/" }]
+      "links": [
+        { "title": "Badkort och bastutillgång", "url": "https://sportsclubvallentuna.se/varavillkor/" },
+        { "title": "Vattenjympa och vattencirkel", "url": "https://sportsclubvallentuna.se/vart-utbud/grupptraning/" }
+      ]
     },
     "poolDetailsFormat": "vallentuna",
     "name": "Sports Club Vallentuna",
@@ -6331,8 +6351,7 @@
       }
     ],
     "amenities": [
-      "gym",
-      "classes"
+      "gym"
     ],
     "location": [
       59.5336077,
@@ -30995,6 +31014,12 @@
     "requiredText": "med eller utan instruktör",
     "url": "https://vattenhuset.com/vara-anlaggningar/vasastan",
     "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "amenitiesPage": {
+      "url": "https://vattenhuset.com/vara-anlaggningar/vasastan",
+      "selector": ".column:has(h1:contains('Vasastan')) .content > p:has(> strong):contains('Kursutbud') + p",
+      "keys": ["classes"],
+      "evidence": { "classes": "För vuxna har vi både vattengymnastik och simskola" }
+    },
     "directory": "https://vattenhuset.com/vara-anlaggningar",
     "address": "Sveavägen 167",
     "district": "Vasastan",
@@ -31013,10 +31038,6 @@
         ]
       }
     ],
-    "amenities": [
-      "classes",
-      "babysim"
-    ],
     "contact": {
       "phone": "08-798 50 88",
       "email": "info@vattenhuset.com"
@@ -31031,6 +31052,10 @@
       "notes": [
         "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid.",
         "Bassängen är 15 × 5 meter och 1,40 meter djup."
+      ],
+      "links": [
+        { "title": "Babysim och åldersgrupper", "url": "https://vattenhuset.com/simkurser/babysim" },
+        { "title": "Vattenträning", "url": "https://vattenhuset.com/simkurser/vattentraning" }
       ]
     },
     "photoSources": [
@@ -31056,6 +31081,12 @@
     "requiredText": "med eller utan instruktör",
     "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad",
     "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "amenitiesPage": {
+      "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad",
+      "selector": ".column:has(h1:contains('Hammarby Sjöstad')) .content > p:has(> strong):contains('Kursutbud') + p",
+      "keys": ["classes"],
+      "evidence": { "classes": "För vuxna har vi både vattengymnastik och simskola" }
+    },
     "directory": "https://vattenhuset.com/vara-anlaggningar",
     "address": "Virkesvägen 6",
     "district": "Hammarby Sjöstad",
@@ -31074,10 +31105,6 @@
         ]
       }
     ],
-    "amenities": [
-      "classes",
-      "babysim"
-    ],
     "contact": {
       "phone": "08-798 50 88",
       "email": "info@vattenhuset.com"
@@ -31092,6 +31119,10 @@
       "notes": [
         "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid.",
         "Bassängen är 15 × 4 meter och 1,30 meter djup."
+      ],
+      "links": [
+        { "title": "Babysim och åldersgrupper", "url": "https://vattenhuset.com/simkurser/babysim" },
+        { "title": "Vattenträning", "url": "https://vattenhuset.com/simkurser/vattentraning" }
       ]
     },
     "photoSources": [
@@ -31117,6 +31148,12 @@
     "requiredText": "med eller utan instruktör",
     "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo",
     "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "amenitiesPage": {
+      "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo",
+      "selector": ".column:has(h1:contains('Älvsjö')) .content > p:has(> strong):contains('Kursutbud') + p",
+      "keys": ["classes"],
+      "evidence": { "classes": "För vuxna har vi både vattengymnastik och simskola" }
+    },
     "directory": "https://vattenhuset.com/vara-anlaggningar",
     "address": "Varuvägen 9",
     "district": "Älvsjö",
@@ -31144,10 +31181,6 @@
         ]
       }
     ],
-    "amenities": [
-      "classes",
-      "babysim"
-    ],
     "contact": {
       "phone": "08-798 50 88",
       "email": "info@vattenhuset.com"
@@ -31162,6 +31195,10 @@
       "notes": [
         "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid.",
         "Båda bassängerna är 10 × 10 meter och 1,20–1,30 meter djupa."
+      ],
+      "links": [
+        { "title": "Babysim och åldersgrupper", "url": "https://vattenhuset.com/simkurser/babysim" },
+        { "title": "Vattenträning", "url": "https://vattenhuset.com/simkurser/vattentraning" }
       ]
     },
     "photoSources": [
@@ -31188,6 +31225,12 @@
     "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
     "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
     "amenitiesPages": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
+        "selector": ".column:has(h1:contains('Östermalm')) .content > p:has(> strong):contains('Kursutbud') + p",
+        "keys": ["classes"],
+        "evidence": { "classes": "För vuxna har vi både vattengymnastik och simskola" }
+      },
       {
         "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
         "accessibilityGuide": {
@@ -31220,10 +31263,6 @@
         ]
       }
     ],
-    "amenities": [
-      "classes",
-      "babysim"
-    ],
     "contact": {
       "phone": "08-798 50 88",
       "email": "info@vattenhuset.com"
@@ -31241,6 +31280,8 @@
         "Gymmet har ett separat årskort."
       ],
       "links": [
+        { "title": "Babysim och åldersgrupper", "url": "https://vattenhuset.com/simkurser/babysim" },
+        { "title": "Vattenträning", "url": "https://vattenhuset.com/simkurser/vattentraning" },
         { "title": "Priser för bassänghyra och gym", "url": "https://vattenhuset.com/priser-villkor" }
       ]
     },

@@ -11,14 +11,14 @@
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Lar-dig-simma/Bad--och-simkurser-for-0-5-ar/Babybad-pa-Oxievangsbadet.html",
     "evidence": "Plats: Oxievångsbadet.{0,400}leds av utbildade babysiminstruktörer"
   },
-  "trampoolin-kungsholmstorg": { "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/", "evidence": "Här har vi kurser i babysim" },
-  "vattenhuset-alvsjo": { "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo", "evidence": "badanläggningar för babysim(?:sim)?skola och småbarnssim" },
+  "trampoolin-kungsholmstorg": { "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/", "evidence": "På Kungsholmen har vi alla simkurser.{0,220}Babysim 3[-–]12 mån" },
+  "vattenhuset-alvsjo": { "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo", "evidence": "Våra anläggningar [»›] Älvsjö .{0,1600}?Kursutbud Här har vi kurserna babysim(?:sim)?skola nybörjare till 3" },
   "vattenhuset-bergshamra": { "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra", "evidence": "badanläggningar för babysimskola och småbarnssim" },
-  "vattenhuset-hammarby-sjostad": { "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad", "evidence": "badanläggning för babysim(?:sim)?skola och småbarnssim" },
-  "vattenhuset-ostermalm": { "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm", "evidence": "Här har vi kurserna babysim(?:sim)?skola" },
+  "vattenhuset-hammarby-sjostad": { "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad", "evidence": "Våra anläggningar [»›] Hammarby Sjöstad .{0,1600}?Kursutbud Här har vi kurserna babysim(?:sim)?skola nybörjare till 3" },
+  "vattenhuset-ostermalm": { "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm", "evidence": "Våra anläggningar [»›] Östermalm .{0,1600}?Kursutbud Här har vi kurserna babysim(?:sim)?skola nybörjare till 3" },
   "vattenhuset-saltskog": { "url": "https://vattenhuset.com/vara-anlaggningar/saltskogsodertalje", "evidence": "erbjuda babysimskola och simskola" },
   "vattenhuset-tyreso": { "url": "https://vattenhuset.com/vara-anlaggningar/tyreso", "evidence": "Här har vi kurserna babysim(?:sim)?skola" },
-  "vattenhuset-vasastan": { "url": "https://vattenhuset.com/vara-anlaggningar/vasastan", "evidence": "badanläggning för babysim(?:sim)?skola och småbarnssim" },
+  "vattenhuset-vasastan": { "url": "https://vattenhuset.com/vara-anlaggningar/vasastan", "evidence": "Våra anläggningar [»›] Vasastan .{0,1600}?Kursutbud Här har vi kurserna babysim(?:sim)?skola nybörjare till 3" },
   "allehallen": {
     "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
     "evidence": "Du gör anmälan till babysim i en e-tjänst"
@@ -27,7 +27,7 @@
     "url": "https://www.radahallen.se/",
     "evidence": "Babysim[\\s\\S]*Nästkommande kurs vt1"
   },
-  "trampoolin-rosenlundsbadet": { "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/", "evidence": "Babysim 3-12 mån" },
+  "trampoolin-rosenlundsbadet": { "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/", "evidence": "På Södermalm, Rosenlunds sjukhus har vi kurser i babysim.{0,600}Babysim 3[-–]12 mån" },
   "vallmobadet": { "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/vattenaktiviteter/vattenaktiviteter---barn", "evidence": "Babysim" },
   "beckomberga-simhall": { "url": "https://trampoolin.com/bromma-beckomberga/", "evidence": "I Bromma, Beckomberga har vi kurser i babysim" },
   "bro-simhall": { "url": "https://trampoolin.com/upplands-bro-simhall/", "evidence": "I Upplands Bro har vi kurser i babysim" },
