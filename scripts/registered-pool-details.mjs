@@ -71,13 +71,14 @@ export function lundOutdoorPoolDetails($, _url, venue) {
 }
 
 const swedishCounts = new Map([["en", 1], ["två", 2], ["tre", 3], ["fyra", 4], ["fem", 5], ["sex", 6], ["sju", 7], ["åtta", 8], ["nio", 9], ["tio", 10]]);
+const laneNumber = value => swedishCounts.get(value.toLowerCase()) ?? Number(value);
 
 export function poolMeasurements(text) {
   const size = text.match(/(\d+(?:[.,]\d+)?)\s*(?:[-– ]meters(?:bassäng|banor)|[x×]\s*\d+(?:[.,]\d+)?\s*meter\b)/iu);
   const laneCount = text.match(/(?<![\p{L}\d])(\d+|en|två|tre|fyra|fem|sex|sju|åtta|nio|tio)\s+(?:sim)?banor\b/iu);
   const degrees = text.match(/(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*grader\b/iu);
   const length = size && number(size[1]);
-  const lanes = laneCount && (swedishCounts.get(laneCount[1].toLowerCase()) ?? Number(laneCount[1]));
+  const lanes = laneCount && laneNumber(laneCount[1]);
   const min = degrees && number(degrees[1]), max = degrees && number(degrees[2] ?? degrees[1]);
   return { ...(length > 0 && { length }), ...(lanes > 0 && { lanes }), ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) };
 }
@@ -160,7 +161,15 @@ export function refreshNamedPoolTemperatures(section, prior, config, html, sourc
 }
 
 export function refreshNamedPoolLaneCounts(section, prior, config, html, source) {
-  refreshPoolReadings(section, prior, config, html, source, "lanes", (line, prefixLength) => poolMeasurements(line.slice(prefixLength)).lanes);
+  refreshPoolReadings(section, prior, config, html, source, "lanes", (line, prefixLength) => {
+    const description = line.slice(prefixLength);
+    if (!config.countRemainingLanes) return poolMeasurements(description).lanes;
+    // Both groups must be explicit, including the lanes described as the remainder.
+    const allocation = description.match(/^\s*(\p{L}+|\d{1,2}) banor avsedda för motionssim och de (\p{L}+|\d{1,2}) resterande banorna är för bad och lek\./iu);
+    if (!allocation) return;
+    const used = laneNumber(allocation[1]), remaining = laneNumber(allocation[2]);
+    return used > 0 && remaining > 0 ? used + remaining : undefined;
+  });
 }
 
 function scheduleLinks($, anchors, source, titleFor, origin = new URL(source).origin) {

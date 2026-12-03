@@ -24,6 +24,20 @@ test("lane refresh reads facility capacity separately from reserved lanes", () =
   assert.deepEqual(section.pools[0].lanesSource, later);
 });
 
+test("lane refresh totals only an explicit allocation of the whole basin", () => {
+  const pool = { name: "Motionsbassäng med hopptorn", kind: "lap", length: 25 };
+  const section = { pools: [pool] };
+  const source = { url: "https://example.se/simhall", checkedAt: "2026-12-03T08:30:00Z" };
+  const config = { prefixes: { [pool.name]: "Allmänbad innebär" }, countRemainingLanes: true };
+  const page = "<main><p>Allmänbad innebär två banor avsedda för motionssim och de tre resterande banorna är för bad och lek.</p>"
+    + "<p>Tre banor tillgängliga klockan 06.00-07.00.</p></main>";
+  refreshNamedPoolLaneCounts(section, undefined, config, page, source);
+  assert.equal(section.pools[0].lanes, 5);
+  assert.deepEqual(section.pools[0].lanesSource, source);
+  refreshNamedPoolLaneCounts(section, undefined, config, page.replace(" och de tre resterande banorna är för bad och lek", ""), source);
+  assert.deepEqual(section.pools[0], pool);
+});
+
 test("an explicit shared water temperature applies to all named basins", () => {
   const section = { pools: [
     { name: "Stora bassängen", kind: "lap" },

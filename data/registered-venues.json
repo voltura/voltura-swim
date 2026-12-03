@@ -111,12 +111,20 @@
     "url": "https://karlstad.se/sundstabadet",
     "hoursUrl": "https://karlstad.se/sundstabadet/oppettider",
     "factsUrl": "https://karlstad.se/sundstabadet/kontakta-oss",
+    "poolLaneCounts": {
+      "url": "https://karlstad.se/sundstabadet/bada/motionssim",
+      "prefixes": {
+        "Stora bassängen": "Stora bassängen är 25 meter lång och är med sina",
+        "Motionsbassängen": "Motionsbassängen på Sundstabadet är 25 meter lång och innehåller"
+      }
+    },
     "directory": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang",
     "address": "Drottning Kristinas väg 3",
     "district": "Sundsta",
     "location": [59.389684, 13.512562],
     "pools": [
-      { "name": "Motionsbassänger", "length": 25, "kind": "lap" },
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
+      { "name": "Motionsbassängen", "length": 25, "kind": "lap" },
       { "name": "Upplevelsebad", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
@@ -5642,6 +5650,10 @@
     "municipalityCode": "0980",
     "format": "gotlandCalendar",
     "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
+    "poolLaneCounts": {
+      "prefixes": { "Motionsbassäng med hopptorn": "Allmänbad innebär" },
+      "countRemainingLanes": true
+    },
     "directory": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar",
     "address": "Skolportsgatan 10",
     "district": "Visby",
@@ -7785,6 +7797,10 @@
     "format": "hogevallHours",
     "url": "https://lund.se/hogevall",
     "hoursUrl": "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall",
+    "poolLaneCounts": {
+      "url": "https://lund.se/hogevall/vara-bassanger",
+      "prefixes": { "50 m": "Vi har en 50-meters träningsbassäng med" }
+    },
     "address": "Högevallsgatan 3",
     "district": "Lund",
     "location": [
@@ -14045,6 +14061,10 @@
     "municipalityCode": "0617",
     "format": "tollstorpsHours",
     "url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall",
+    "poolLaneCounts": {
+      "url": "https://www.naturkartan.se/sv/jonkopings-lan/tollstorpshallen-simhallen",
+      "prefixes": { "Stora bassängen": "I anslutning till Töllstorps friluftsområde finns Töllstorpshallen" }
+    },
     "directory": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen",
     "address": "Fritidsvägen 6",
     "district": "Gnosjö",
@@ -16431,6 +16451,10 @@
     "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall.html",
     "hoursUrl": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/oppettider.html",
     "factsUrl": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/simhall.html",
+    "poolLaneCounts": {
+      "url": "https://www.varnamo.se/varnamose/upplevaochgora/sportochlek/simhallarochutomhusbassanger/varnamosimhall.4.744eaf8a170b013f89d105d.html",
+      "prefixes": { "Stora bassängen": "Här finns en 25 meters bassäng med" }
+    },
     "exceptionsUrl": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/driftmeddelanden.html",
     "address": "Östra Kyrkogårdsgatan 3",
     "district": "Värnamo",
@@ -16497,6 +16521,10 @@
     "url": "https://forshedabadet.se/",
     "hoursUrl": "https://forshedabadet.se/badet/",
     "factsUrl": "https://forshedabadet.se/kontakt/",
+    "poolLaneCounts": {
+      "url": "https://forshedabadet.se/badet/",
+      "prefixes": { "Tävlingsbassäng": "En 25-metersbassäng med" }
+    },
     "directory": "https://www.varnamo.se/varnamose/upplevaochgora/utomhusaktiviteter/bada/utomhusbassanger.4.2dcc089e1870e9ed64a49d0.html",
     "address": "Torskingevägen",
     "district": "Forsheda",
