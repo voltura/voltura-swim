@@ -2671,6 +2671,13 @@
   },
   {
     "id": "storumans-simhall",
+    "poolTemperatures": {
+      "url": "https://www.storuman.se/kommun/kultur-fritid/idrott-friluftsliv-och-motion/simhallen-i-storuman/motionsbassangen/",
+      "headings": {
+        "Motionsbassäng": "Motionsbassäng",
+        "Terapibassäng": "Terapibassäng"
+      }
+    },
     "name": "Storumans simhall",
     "operator": "Storumans kommun",
     "municipalityCode": "2421",
@@ -3888,9 +3895,12 @@
       { "heading": "^Motionssim\\b", "label": "Motionssim", "kind": "swim", "poolKind": "lap" },
       { "heading": "^Friskvård", "label": "Friskvård", "kind": "swim", "restricted": true }
     ],
-    "pools": [{ "name": "Simbassängen", "kind": "lap" }],
+    "pools": [{ "name": "Simbassängen", "kind": "lap", "temperature": [27, 27] }],
     "amenities": ["sauna"],
-    "visit": { "notes": ["Fri entré. Motionssim har 15-årsgräns."] },
+    "visit": {
+      "notes": ["Fri entré. Motionssim har 15-årsgräns."],
+      "links": [{ "title": "Vattentemperatur i kommunens protokoll", "url": "https://www.overkalix.se/media/2v5lfa2k/au-2026-11-09-109-141.pdf#page=29" }]
+    },
     "photoSources": [{
       "url": "https://www.overkalix.se/kultur-och-fritid/fritidsanlaggningar/badhuset/",
       "images": [
@@ -21071,7 +21081,8 @@
       {
         "name": "Bassäng",
         "kind": "lap",
-        "length": 16.6
+        "length": 16.6,
+        "temperature": [29, 29]
       }
     ],
     "amenities": [
@@ -21084,7 +21095,8 @@
     },
     "visit": {
       "notes": [
-        "Minibad är för barn upp till fyra år tillsammans med en vuxen. Tiderna kan ändras under skollov och helger."
+        "Minibad är för barn upp till fyra år tillsammans med en vuxen. Tiderna kan ändras under skollov och helger.",
+        "Vattnet är normalt cirka 29 °C och cirka 32 °C vid torsdagens varmbad."
       ],
       "links": [
         {
@@ -28392,7 +28404,8 @@
       },
       {
         "name": "Lilla bassängen",
-        "kind": "teaching"
+        "kind": "teaching",
+        "temperature": [29, 30]
       }
     ],
     "amenities": [
@@ -28401,7 +28414,8 @@
     ],
     "visit": {
       "notes": [
-        "Morgonsim är för vuxna och betalas med årskort, kupong eller Swish. Två banor är tillgängliga under skolans simundervisning."
+        "Morgonsim är för vuxna och betalas med årskort, kupong eller Swish. Två banor är tillgängliga under skolans simundervisning.",
+        "Lilla bassängen är cirka 33 °C onsdagar 14.00–17.00 och lördagar 10.00–15.00, annars cirka 29–30 °C."
       ]
     },
     "photoSources": [
