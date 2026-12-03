@@ -3002,10 +3002,6 @@
         "25 m": "25 metersbassängen har"
       }
     },
-    "visit": {
-      "notes": [],
-      "links": [{ "title": "Vattenträning", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vattentraning/" }]
-    },
     "amenitiesPages": [{
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/",
       "keys": ["cafe", "relaxArea"],
@@ -3047,7 +3043,8 @@
         { "title": "Om Äventyrsplasken", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/" },
         { "title": "Badregler för barn", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/trivselregler-och-sakerhet/" },
         { "title": "Romerska badets öppettider", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/oppettider/" },
-        { "title": "Priser och kombientré", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/priser/" }
+        { "title": "Priser och kombientré", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/priser/" },
+        { "title": "Vattenträning", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vattentraning/" }
       ]
     },
     "pools": [
@@ -3208,10 +3205,6 @@
   },
   {
     "id": "storvretsbadet",
-    "visit": {
-      "notes": ["Basta utan badkläder och ta med en handduk att sitta på."],
-      "links": [{ "title": "Basturegler", "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/sakerhet-och-trivsel" }]
-    },
     "amenitiesPages": [{
       "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet",
       "keys": ["sauna"],
@@ -3226,11 +3219,12 @@
     "hoursUrl": "storvretsbadet/oppettider-storvretsbadet",
     "visit": {
       "notes": [
-        "För bad och lek i lilla bassängen, se tiderna för Bad och lek. Barn under 12 år och personer som inte kan simma behöver ha en vuxen över 18 år med sig. Högst tre barn per vuxen."
+        "För bad och lek i lilla bassängen, se tiderna för Bad och lek. Barn under 12 år och personer som inte kan simma behöver ha en vuxen över 18 år med sig. Högst tre barn per vuxen.",
+        "Basta utan badkläder och ta med en handduk att sitta på."
       ],
       "links": [
         {
-          "title": "Badregler för barn",
+          "title": "Bad- och basturegler",
           "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/sakerhet-och-trivsel"
         }
       ]
@@ -7399,11 +7393,13 @@
     "visit": {
       "notes": [
         "Simbassängen är 25 × 10 meter och 90–160 centimeter djup.",
-        "Undervisningsbassängen är 10 × 5 meter och träningsbassängen är 7 × 4 meter. Båda är 60–90 centimeter djupa."
+        "Undervisningsbassängen är 10 × 5 meter och träningsbassängen är 7 × 4 meter. Båda är 60–90 centimeter djupa.",
+        "Vattenträningen leds via bildskärm och ingår i badentrén. Ingen förbokning krävs."
       ],
       "links": [
         { "title": "Bassänger och vattentemperaturer", "url": "https://gottsundabadet.se/bad/simhall/" },
-        { "title": "Bassängmått i kommunens inventering", "url": "https://www.uppsala.se/contentassets/ee506e0da3f547f2b9a282879bff26fd/utredning-nya-badanlaggningar-i-uppsala-kommun.pdf#page=10" }
+        { "title": "Bassängmått i kommunens inventering", "url": "https://www.uppsala.se/contentassets/ee506e0da3f547f2b9a282879bff26fd/utredning-nya-badanlaggningar-i-uppsala-kommun.pdf#page=10" },
+        { "title": "Virtuell vattenträning", "url": "https://gottsundabadet.se/bad/aktiviteter/virtuell-vattentraning/" }
       ]
     },
     "amenities": [
@@ -7411,10 +7407,6 @@
       "sauna",
       "classes"
     ],
-    "visit": {
-      "notes": ["Vattenträningen leds via bildskärm och ingår i badentrén. Ingen förbokning krävs."],
-      "links": [{ "title": "Virtuell vattenträning", "url": "https://gottsundabadet.se/bad/aktiviteter/virtuell-vattentraning/" }]
-    },
     "photoSources": [
       {
         "page": "https://gottsundabadet.se/bad/",
@@ -10354,9 +10346,6 @@
     ]
   },
   {
-    "municipalityCode": "1281",
-    "operator": "Lunds kommun",
-    "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "emmaboda-simhall",
     "amenitiesPage": {
       "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/om-oss.html",
@@ -13615,7 +13604,6 @@
   {
     "municipalityCode": "0580",
     "directory": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
-    "environment": "outdoor",
     "id": "glyttingebadet",
     "name": "Glyttingebadet",
     "operator": "Glyttingebadets vänner",
@@ -15024,10 +15012,6 @@
       "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/simskola/",
       "heading": "Actic Kristiansborgsbadet"
     },
-    "visit": {
-      "notes": ["25-metersbassängen är 140 cm djup i hela bassängen."],
-      "links": [{ "title": "Bassängdjup efter renoveringen", "url": "https://www.hemso.se/projekt/kristiansborgsbadet/" }]
-    },
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/",
     "contactSelector": ".page-component-center-info-contact",
     "name": "Kristiansborgsbadet",
@@ -15051,11 +15035,11 @@
       }
     ],
     "visit": {
-      "notes": ["En dubbelbana för rundsim och tre singelbanor."],
-      "links": [{
-        "title": "Bad och bassängens banindelning",
-        "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/bad/"
-      }]
+      "notes": ["25-metersbassängen är 140 cm djup i hela bassängen.", "En dubbelbana för rundsim och tre singelbanor."],
+      "links": [
+        { "title": "Bassängdjup efter renoveringen", "url": "https://www.hemso.se/projekt/kristiansborgsbadet/" },
+        { "title": "Bad och bassängens banindelning", "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/bad/" }
+      ]
     },
     "amenities": [
       "gym",
