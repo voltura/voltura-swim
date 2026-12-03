@@ -126,7 +126,7 @@ export function normalizeCatalogueTemperatures(catalogue: Catalog) {
 }
 
 export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
-  if (key === "babysim" && facility.babysim) return { available: true };
+  if (key === "babysim" && facility.babysim) return { available: true, source: facility.babysim };
   if (key === "classes" && facility.classes?.sessions.length) return { available: true };
   const reports = facility.sections.map(section => section.amenities[key] ??
     { available: key === "divingTower" && section.pools.some(pool => /\bhopptorn(?:et|s\p{L}+)?\b/iu.test(pool.name)) ? true : null });

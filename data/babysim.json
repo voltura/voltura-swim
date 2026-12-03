@@ -578,7 +578,8 @@
   },
   "korsavads-simhall": {
     "url": "https://www.osterlensim.se/nyheter/?ID=371271",
-    "evidence": "Babysim och Minisim är på söndagar på Korsav(?:a)?ds simhall i Simrishamn"
+    "evidence": "Babysim och Minisim är på söndagar på Korsav(?:a)?ds simhall i Simrishamn",
+    "validTo": "2026-12-13"
   },
   "ljungby-simhall": {
     "url": "https://www.svenskalag.se/almhults-ljungbysvattenpoolare/formular/anmalan-till-vara-grupper-vt27/44194",
