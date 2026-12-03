@@ -3315,10 +3315,14 @@
   },
   {
     "id": "pite-havsbad",
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://pitehavsbad.se/tillganglighet/",
       "accessibilityGuide": { "pattern": "^Äventyrsbadet ligger i markplan och kan lätt nås med rullstol\\..*Det finns en stol i lyftarm för komma ned i bassängen samt i en av bubbelpoolerna\\." }
-    },
+    }, {
+      "url": "https://pitehavsbad.se/se-gora/aventyrsbadet/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Fyll sen på energidepåerna i Äventyrsbadets café(?!\\p{L})" }
+    }],
     "poolTemperatures": {
       "prefixes": {
         "Äventyrsbassäng": "Stora poolen -",
@@ -5867,6 +5871,12 @@
   },
   {
     "id": "kneippbyn-vattenland",
+    "amenitiesPage": {
+      "url": "https://kneippbyn.se/utbud/lagunen/",
+      "keys": ["cafe"],
+      "selector": ".avia_textblock p:contains('Lagunen Pool Club')",
+      "evidence": { "cafe": "Lagunen Pool Club[”\"]? serverar välsmakande lite mindre rätter" }
+    },
     "poolTemperatures": {
       "url": "https://kneippbyn.se/utbud/lagunen/",
       "selector": ".avia_textblock p",
@@ -14060,14 +14070,18 @@
         "Upplevelsepoolen": "Slackline – Gå på lina och öva balanssinnet. Ramlar du så landar du mjukt i vattnet i den"
       }
     },
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://kokpunkten.se/infor-besoket/tillganglighet/",
       "accessibilityGuide": {
         "heading": "Tillgänglighet på Kokpunkten",
         "pattern": "Vi har två lyftanordningar som lyfter ner dig i de olika poolerna: 1\\. Huvudpool – plan 3 2\\. Bubbelpool – plan 4.*ni som behöver lyft-hjälp vid ert besök måste anmäla er ankomst och behov senast 48 timmar före ert besök\\..*Inför ett besök lördag eller söndag – meddela senast torsdag\\.",
         "summary": "Lift finns till huvudpoolen på plan 3 och bubbelpoolen på plan 4. Anmäl behovet minst 48 timmar före besöket. För helgbesök ska du meddela senast torsdag."
       }
-    },
+    }, {
+      "url": "https://kokpunkten.se/infor-besoket/mat-dryck/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "håller vi fiket öppet ytterligare en halvtimme med dryck och sötsaker" }
+    }],
     "contactUrl": "https://kokpunkten.se/kontakta-oss/",
     "contactSelector": ".fusion-title:has(h2:contains(\"Reception\")) + .fusion-text",
     "name": "Kokpunkten",
@@ -15551,6 +15565,11 @@
   },
   {
     "id": "ursands-poolomrade",
+    "amenitiesPage": {
+      "url": "https://www.ursand.se/pooler",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I direkt anslutning hittar du vårt glasscafé där du kan unna dig läckerheter" }
+    },
     "name": "Ursands poolområde",
     "municipalityCode": "1487",
     "operator": "Ursand Resort & Camping",
@@ -22666,6 +22685,11 @@
   },
   {
     "id": "dafto-resort-poolomrade",
+    "amenitiesPage": {
+      "url": "https://www.dafto.se/gora/poolomrade",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I poolområdet finns även en poolbar med enklare mat, glass och dryck" }
+    },
     "contactUrl": "https://www.dafto.se/gora/poolomrade",
     "contactSelector": "footer",
     "name": "Daftö Resorts poolområde",
@@ -22818,6 +22842,11 @@
   },
   {
     "id": "boda-sands-badland",
+    "amenitiesPage": {
+      "url": "https://www.bodasand.se/gora/bad/badlandet/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Café & glass$" }
+    },
     "name": "Böda Sands Badland",
     "municipalityCode": "0885",
     "operator": "Böda Sand Beach Resort",
@@ -24335,6 +24364,10 @@
       "url": "https://hafsten.se/faciliteter/gymmet",
       "keys": ["gym"],
       "evidence": { "gym": "^Ett besök\\s*:\\s*\\d+\\s*kr" }
+    }, {
+      "url": "https://hafsten.se/restaurang/poolkanten",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Poolkanten och Poolgrillen ligger direkt vid poolen och erbjuder ett stort urval av både drycker, snacks och maträtter" }
     }],
     "hoursUrl": "https://hafsten.se/oppettider",
     "factsUrl": "https://hafsten.se/information/hitta",
