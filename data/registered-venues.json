@@ -4614,6 +4614,27 @@
   },
   {
     "id": "norrtalje-badhus",
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "temperature": [27, 28],
+        "temperatureSource": {
+          "url": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/badhus_broschyr_241011.pdf#page=6",
+          "checkedAt": "2026-12-03T20:25:12Z"
+        }
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "temperature": [32, 33],
+        "temperatureSource": {
+          "url": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/badhus_broschyr_241011.pdf#page=6",
+          "checkedAt": "2026-12-03T20:25:12Z"
+        }
+      }
+    ],
     "visit": {
       "notes": [
         "Barnpoolen ingår i familjedelen. Följ familjedelens tider.",
@@ -4623,6 +4644,7 @@
       ],
       "links": [
         { "title": "Bad- och bastuentré", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/" },
+        { "title": "Badhusbroschyr med vattentemperaturer", "url": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/badhus_broschyr_241011.pdf#page=6" },
         { "title": "Varmpool och bastur i relaxen", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/" },
         { "title": "Tider för familjedel, hopptorn, vattenrutschbana och relax", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/" },
         { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/" }

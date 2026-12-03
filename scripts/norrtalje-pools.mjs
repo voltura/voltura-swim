@@ -22,7 +22,13 @@ export function norrtaljePoolDetails(section, html, landingHtml) {
       if (!kind) continue;
       const text = normal($(node).nextUntil("h2").filter("p").text());
       if (!text) continue;
-      pools.push({ name, kind, ...measurements(text) });
+      const current = measurements(text);
+      const reviewed = section.pools?.find(pool => pool.name === name && pool.kind === kind);
+      if (!current.temperature && reviewed?.temperature) {
+        current.temperature = reviewed.temperature;
+        current.temperatureSource = reviewed.temperatureSource;
+      }
+      pools.push({ name, kind, ...current });
       if (name === "Undervisningsbassäng" && /Kontakta badhuset för mer information om när bassängen är ledig/iu.test(text)) {
         notes.push("Kontakta badhuset för besked om när undervisningsbassängen är ledig.");
       }
