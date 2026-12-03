@@ -52,6 +52,7 @@ const groupedTeachingPools = new Map([
   ["kungsbacka-badhus", { name: "Undervisningsbassänger", evidence: /\bde två undervisningsbassängerna\b/iu }],
 ]);
 const nackenbadetMunicipalPage = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
+const nackenbadetProjectFaq = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/nya-nackenbadet/faq/";
 const outdoorSections = {
   hjortensbergsbadet: {
     facilityName: "Hjortensbergsbadet",
@@ -637,9 +638,14 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   };
   if (!upcoming) {
     collectFacilityFeatures(section, $, checkedAt, [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text]);
-    if ((openingData.divingTowerHours && hoursPage("link[rel=canonical]").attr("href") === source.url) ||
+    const towerTimetable = openingData.divingTowerHours && hoursPage("link[rel=canonical]").attr("href") === source.url;
+    if (towerTimetable ||
         hoursPage("p").toArray().some(node => /\(\d+:ans hopptorn öppet\)/iu.test(normal(hoursPage(node).text())))) {
       section.amenities.divingTower = { available: true, source };
+    }
+    if (towerTimetable) section.visit.links.push({ title: "Hopptornets öppettider", url: source.url });
+    if (venue.id === "sollentuna-sim-och-sporthall" && details.text.some(line => /^Kom och hoppa på vår svikt \(3 m\)\.$/iu.test(line))) {
+      section.visit.notes.push("Vid familjebadet finns en svikt på 3 meter.");
     }
   }
   const sections = outdoorConfig ? [section, medleyOutdoorSection(section, outdoorConfig, openingData, outdoorHtml, priorOutdoor, today, checkedAt)]
@@ -652,7 +658,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
 function retainPoolPageAmenities(section, prior) {
   const merged = { ...section.amenities };
   for (const [key, value] of Object.entries(prior.amenities)) {
-    if ([section.website, section.sources.hours.url, nackenbadetMunicipalPage].includes(value.source?.url)) continue;
+    if ([section.website, section.sources.hours.url, nackenbadetMunicipalPage, nackenbadetProjectFaq].includes(value.source?.url)) continue;
     // The failed pool page can still supply an independent count or confirmation from the last successful refresh.
     if (!merged[key]?.available || (value.count !== undefined && merged[key].count === undefined)) merged[key] = value;
   }
@@ -673,6 +679,21 @@ async function collectNackenbadetSauna(section, prior, fetchOfficial, trySource,
   if (current) section.amenities.sauna = { available: true, count: 2, source: { url, checkedAt } };
   else if (current === undefined && prior?.amenities.sauna?.source?.url === url) {
     section.amenities.sauna = prior.amenities.sauna;
+  }
+}
+
+async function collectNackenbadetDivingTower(section, prior, fetchOfficial, trySource, checkedAt) {
+  if (section.amenities.divingTower?.available) return;
+  const url = nackenbadetProjectFaq;
+  const absent = await trySource(url, async () => {
+    const page = load(await fetchOfficial(url));
+    if (page("link[rel=canonical]").attr("href") !== url) throw new Error("Unrecognized Näckenbadet project FAQ");
+    const question = page("main h2").filter((_, node) => /^Kommer det finnas ett hopptorn\?$/iu.test(normal(page(node).text())));
+    return question.length === 1 && /^Nej\.$/iu.test(normal(question.next("p").text()));
+  });
+  if (absent) section.amenities.divingTower = { available: false, source: { url, checkedAt } };
+  else if (absent === undefined && prior?.amenities.divingTower?.source?.url === url) {
+    section.amenities.divingTower = prior.amenities.divingTower;
   }
 }
 
@@ -723,7 +744,10 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
-        if (venue.id === "nackenbadet") await collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
+        if (venue.id === "nackenbadet") await Promise.all([
+          collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
+          collectNackenbadetDivingTower(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
+        ]);
         if (venue.id === "svedenbadet") await collectSvedenbadetAccessibility(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "solskiftesbadet") await solskiftePoolDetails(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);

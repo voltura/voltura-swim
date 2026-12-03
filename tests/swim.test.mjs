@@ -403,14 +403,16 @@ test("municipal pool pages separate basin notices, venues and treatment water", 
   const outdoor = midgardsbadetOutdoorDetails(load(`<main><h2>Bassänger</h2><ul><li>en hoppbassäng om cirka 650 kvadratmeter</li>
     <li>en reningsbassäng om cirka 2 000 kvadratmeter</li></ul><p>Temperaturen i utomhusbassängerna är omkring 22-24 grader.</p></main>`));
   assert.deepEqual(outdoor.pools, [{ name: "Hoppbassäng", kind: "diving", temperature: [22, 24] }]);
+  const towerAccess = "Hopptornet, svikten och klätterväggen är öppna när personal finns på plats, främst på lördagar och söndagar mellan klockan 11.00 - 16.00.";
   const source = `<main><h2>Rekreationsbassängen stängd även den 3/12</h2><time datetime="2026-12-02"></time>
-    <h4>25-metersbassängen</h4><p>Temperaturen är cirka 27 grader.</p><div><h3>Bassängschema</h3>
+    <h4>25-metersbassängen</h4><p>Temperaturen är cirka 27 grader.</p><p>${towerAccess}</p><div><h3>Bassängschema</h3>
     <a href="https://ekero.interbook.se/DisplayBookingList?c=new">Bokningar i multibassängen</a></div></main>`;
   const venue = { id: "ekero-badhus", name: "Ekerö", operator: "Ekerö", municipalityCode: "0125", url: "https://example.com/",
     format: "factsOnly", poolDetailsFormat: "ekero", requiredText: "Bassängschema" };
   const parsed = date => parseRegistered(venue, source, source, date, date + "T12:00:00Z").sections[0];
   const today = parsed("2026-12-03");
   assert.equal(today.schedules[0].url, "https://ekero.interbook.se/DisplayBookingList?c=new");
+  assert.deepEqual(today.visit.notes, [towerAccess]);
   assert.equal(today.notices[0].to, "2026-12-03");
   assert.equal(today.closure, undefined);
   assert.deepEqual(parsed("2026-12-04").notices, []);
@@ -1329,6 +1331,30 @@ test("Älvsjöbadet links replacement pool dimensions while the operator announc
   assert.deepEqual(site.visit.links.map(link => link.url), [project, "https://www.berndorf-baederbau.com/en/referenzen/2586"]);
   const noProject = parseSection(heading + "</main>", item, stamp);
   assert.deepEqual(noProject.visit, { notes: [], links: [] });
+});
+
+test("Medley refresh keeps a municipal diving tower answer only while supported", async () => {
+  const id = "nackenbadet";
+  const url = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/nya-nackenbadet/faq/";
+  const date = "2026-12-03", stamp = date + "T08:30:00Z";
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + [id, ...Array.from({ length: 11 }, (_, i) => "other-" + i)]
+    .map(slug => '<a href="/' + slug + '/">' + slug + "</a>").join("") + "</div>";
+  const refresh = (answer, previous, operatorTower = false) => importMedley(async target => {
+    if (target.endsWith("/vara-anlaggningar/")) return directory;
+    if (target.endsWith("/sitemap-0.xml")) return "<urlset/>";
+    if (target === url && answer) return `<link rel="canonical" href="${url}"><main><h2>Kommer det finnas ett hopptorn?</h2><p>${answer}</p></main>`;
+    if (target.endsWith("/nackenbadet/")) return '<script type="application/ld+json">{"geo":{"latitude":59,"longitude":18},"address":{"streetAddress":"Gatan 1"}}</script>';
+    if (target.endsWith("/nackenbadet/oppettider/")) return '<table><tbody><tr><td>Simhall</td>' + '<td class="closed">Stängt</td>'.repeat(7) + "</tr></tbody></table>";
+    if (target.endsWith("/nackenbadet/bad/")) return `<link rel="canonical" href="${target}"><main>${operatorTower ? "<p>Här finns ett hopptorn.</p>" : ""}</main>`;
+    throw new Error("Source unavailable");
+  }, async (_url, fn) => { try { return await fn(); } catch { return undefined; } }, previous, stamp, date);
+  const flag = result => result.venues.find(facility => facility.id === "medley-" + id).sections[0].amenities.divingTower;
+  const first = await refresh("Nej.");
+  assert.deepEqual(flag(first), { available: false, source: { url, checkedAt: stamp } });
+  const previous = { facilities: first.venues };
+  assert.deepEqual(flag(await refresh(undefined, previous)), flag(first));
+  assert.equal(flag(await refresh("Ja.", previous)), undefined);
+  assert.equal(flag(await refresh("Nej.", previous, true)).available, true);
 });
 
 test("Medley refresh reads venue-specific pool details and keeps their source on a temporary outage", async () => {

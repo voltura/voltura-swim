@@ -4380,7 +4380,8 @@
     }, {
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
       "keys": ["divingTower"],
-      "evidence": { "divingTower": "^Hopptorn och vattenrutschbana: Öppettider$" }
+      "selector": "main table:has(caption:contains('Öppettider för hopptorn och vattenrutschbana'))",
+      "evidence": { "divingTower": "^\\d{1,2}\\.\\d{2}\\s*[–-]\\s*\\d{1,2}\\.\\d{2}$" }
     }],
     "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/", "accessibilityGuide": { "pattern": "^En flyttbar handikapplift finns till fyra av våra pooler\\b" } },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
@@ -4391,6 +4392,12 @@
     "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/",
     "hoursUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
     "exceptionsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/alla-planerade-avvikande-oppettider-pa-norrtalje-badhus/",
+    "visit": {
+      "links": [{
+        "title": "Tider för hopptorn och vattenrutschbana",
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/"
+      }]
+    },
     "address": "Idrottsbacken 11",
     "location": [
       59.7548858,

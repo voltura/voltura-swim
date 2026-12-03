@@ -296,6 +296,7 @@ export function huddingePoolDetails($) {
 
 export function ekeroPoolDetails($, source) {
   const pools = [];
+  const notes = [];
   const kinds = new Map([["Multibassängen", "teaching"], ["Undervisningsbassängen", "teaching"],
     ["Rekreationsbassängen", "leisure"], ["Barnbassängen", "leisure"]]);
   for (const node of $("main h4").toArray()) {
@@ -303,11 +304,16 @@ export function ekeroPoolDetails($, source) {
     const length = name.match(/^(\d{1,2})-metersbassängen$/iu);
     const kind = length ? "lap" : kinds.get(name);
     if (kind) pools.push({ name, kind, ...(length && { length: Number(length[1]) }), ...temperatures(heading.next("p").text()) });
+    if (kind === "lap") {
+      const access = heading.nextUntil("h2,h3,h4", "p").toArray().map(item => normal($(item).text()))
+        .find(text => /^Hopptornet, svikten och klätterväggen är öppna när personal finns på plats\b/iu.test(text) && text.length <= 240);
+      if (access) notes.push(access);
+    }
   }
   const schedule = $("main h2,main h3").filter((_, node) => normal($(node).text()) === "Bassängschema").first();
   const schedules = scheduleLinks($, schedule.parent().find("a[href]"), source,
     text => /^Bokningar i (?:multi|undervisnings|\d+ meters)bassängen$/iu.test(text) ? text : undefined, "https://ekero.interbook.se");
-  return { pools, schedules, notes: [] };
+  return { pools, schedules, notes };
 }
 
 export function midgardsbadetOutdoorDetails($) {
