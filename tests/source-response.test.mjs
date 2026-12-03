@@ -2,6 +2,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "../scripts/source-response.mjs";
 
+test("reads legacy Swedish HTML from the declared encoding", async () => {
+  const html = '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><p>Öppet för bad</p>';
+  const bytes = Buffer.from(html, "latin1");
+  assert.equal(await readSourceResponse(new Response(bytes, { headers: { "content-type": "text/html" } }), "text"), html);
+  const headerOnly = new Response(Buffer.from("Öppet för bad", "latin1"), { headers: { "content-type": "text/html; charset=windows-1252" } });
+  assert.equal(await readSourceResponse(headerOnly, "text"), "Öppet för bad");
+  assert.equal(await readSourceResponse(new Response(html), "text"), html);
+});
+
 test("official HTTPS redirects can use relative paths and a www alias", async () => {
   const requested = [];
   const response = await fetchSourceResponse("https://example.com/old", {}, async (destination, options) => {

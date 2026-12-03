@@ -56,7 +56,14 @@ export async function readSourceResponse(response, format) {
   const bytes = Buffer.concat(chunks, total);
   if (format === "bytes") return new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const text = new TextDecoder().decode(bytes);
-  return format === "json" ? JSON.parse(text) : text;
+  if (format === "json") return JSON.parse(text);
+  if (!text.includes("\uFFFD")) return text;
+  const contentType = response.headers.get("content-type") ?? "";
+  const headerCharset = contentType.match(/;\s*charset\s*=\s*["']?([\w-]+)/iu)?.[1];
+  const htmlCharset = /^text\/html\b/iu.test(contentType)
+    ? text.slice(0, 2048).match(/<meta\b[^>]*?\bcharset\s*=\s*["']?([\w-]+)/iu)?.[1] : undefined;
+  const charset = headerCharset ?? htmlCharset ?? "";
+  return /^(?:windows-1252|iso-8859-1)$/iu.test(charset) ? new TextDecoder("windows-1252").decode(bytes) : text;
 }
 
 export const sourceDiagnostic = value => String(value).replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, " ").slice(0, 400);
