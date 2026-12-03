@@ -15954,7 +15954,21 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
     while (next < venues.length) {
       const index = next++;
       const venue = venues[index];
+      const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
+      const expiredAmenityPages = amenityPages.filter(page => page.validTo && page.validTo < today);
+      if (fallback && expiredAmenityPages.length) {
+        const section = fallback.sections[0];
+        const amenities = { ...section.amenities };
+        const sources = { ...section.sources };
+        for (const { url, keys = [] } of expiredAmenityPages) {
+          for (const key of keys) {
+            if ((amenities[key]?.source ?? sources.amenities)?.url === url) delete amenities[key];
+          }
+          if (sources.amenities?.url === url) delete sources.amenities;
+        }
+        fallback = { ...fallback, sections: [{ ...section, amenities, sources }] };
+      }
       const previousSection = fallback?.sections[0];
       const previousContactSource = previousSection?.contact?.source;
       if (previousContactSource && (previousContactSource === venue.hoursCalendarUrl
@@ -16055,29 +16069,31 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.contactUrl) {
           await refreshRegisteredContact(venue, facility.sections[0], prior, fetchOfficial, trySource);
         }
-        const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
-        for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide } of amenityPages) {
+        for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide,
+          pdfPage = accessibilityGuide?.pdfPage, validTo } of amenityPages) {
+          if (validTo && validTo < today) continue;
           const section = facility.sections[0];
           // A current offer at Mörbybadet takes precedence over Actic's takeover announcement.
           if (venue.id === "morbybadet" && unavailableEvidence?.gym && section.amenities.gym.available) continue;
           const confirmed = await trySource(url, async () => {
-            let offers = {};
+            let lines;
             let accessLines;
-            if (accessibilityGuide?.pdfPage) {
+            if (pdfPage) {
               const bytes = await fetchOfficial(url, "bytes");
               const { text } = await extractText(bytes.slice(), { mergePages: false });
-              const pageText = normal(text[accessibilityGuide.pdfPage - 1] ?? "");
-              if (!pageText) throw new Error("Missing text on reviewed accessibility PDF page");
-              accessLines = [pageText];
+              const pageText = normal(text[pdfPage - 1] ?? "");
+              if (!pageText) throw new Error("Missing text on reviewed amenity PDF page");
+              lines = [pageText];
+              accessLines = lines;
             } else {
               const page = load(await fetchOfficial(url));
               const scope = selector && page(selector).first();
               if (scope) scope.find("br").replaceWith("\n");
-              const lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
-              if (keys.length) offers = reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence });
+              lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
               const heading = accessibilityGuide?.heading;
               accessLines = heading ? facilityPageText(page, heading) : lines;
             }
+            const offers = keys.length ? reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence }) : {};
             if (!accessibilityGuide) return { offers };
             const { pattern, summary } = accessibilityGuide;
             const match = new RegExp(pattern, "iu");

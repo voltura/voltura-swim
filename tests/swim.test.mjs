@@ -1094,6 +1094,27 @@ test("reviewed amenity counts require an explicit quantity and yield to an indef
   });
 });
 
+test("Tollarpsbadet drops its season-specific kiosk evidence on a later outage", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "tollarpsbadet");
+  const { url } = venue.amenitiesPages.find(page => page.keys?.includes("cafe"));
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const cafe = { available: true, source: { url, checkedAt } };
+  const hours = { url: venue.url, checkedAt };
+  const previous = { facilities: [{ id: venue.id, sections: [{
+    id: venue.id, amenities: { cafe }, sources: { amenities: cafe.source, hours },
+  }] }] };
+  const outage = async () => undefined;
+  const retained = await importRegistered(undefined, outage, previous, "2026-12-31T21:00:00Z", "2026-12-31");
+  assert.deepEqual(retained[0].sections[0].amenities.cafe, cafe);
+
+  const expired = await importRegistered(undefined, outage, previous, "2027-01-01T10:00:00Z", "2027-01-01");
+  const section = expired[0].sections[0];
+  assert.equal(section.amenities.cafe, undefined);
+  assert.deepEqual(section.sources, { hours });
+  assert.deepEqual(previous.facilities[0].sections[0].amenities.cafe, cafe);
+});
+
 test("Actic amenity checks use the named bath content and release a finished renovation closure", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const vaxjo = registry.find(entry => entry.id === "actic-vaxjo-simhall");

@@ -20202,6 +20202,10 @@
       "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^I en del av vårt vattenland finns ett hopptorn med .*en fast trampolin från \\d+ meter" }
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/matochdryck.4876.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Vi har servering i entrén, vattenlandet och relaxen\\." }
     }],
     "name": "Kristianstads badrike",
     "municipalityCode": "1290",
@@ -20255,6 +20259,10 @@
         {
           "title": "Babysim och minisim",
           "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/babysimochminisim.4848.html"
+        },
+        {
+          "title": "Mat och dryck",
+          "url": "https://www.kristianstad.se/kristianstadsbadrike/matochdryck.4876.html"
         }
       ]
     },
@@ -20506,6 +20514,13 @@
   },
   {
     "id": "tollarpsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.kristianstad.se/download/18.132f5f1d19d9a5177d724ae1/1776863908875/Protokoll%20kultur-%20och%20fritidsn%C3%A4mnden%202026-04-16.pdf#page=15",
+      "pdfPage": 15,
+      "validTo": "2026-12-31",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "\\bTollarps\\s*badets kiosk drivs av förvaltningens personal 2026\\b" }
+    }],
     "name": "Tollarpsbadet",
     "municipalityCode": "1290",
     "operator": "Kristianstads kommun",
