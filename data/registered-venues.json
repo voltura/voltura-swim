@@ -5322,11 +5322,12 @@
     "name": "Sports Club Vallentuna",
     "operator": "Sports Club Vallentuna",
     "municipalityCode": "0115",
-    "format": "factsOnly",
+    "format": "vallentunaSwim",
     "url": "https://sportsclubvallentuna.se/vart-utbud/simhall/",
-    "factsUrl": "https://sportsclubvallentuna.se/kontakt/",
+    "hoursUrl": "https://sportsclubvallentuna.se/oppettider/",
+    "contactUrl": "https://sportsclubvallentuna.se/kontakt/",
+    "contactSelector": "main",
     "address": "Tellusvägen 21",
-    "requiredText": "Engångsentré",
     "pools": [
       {
         "name": "25 m",

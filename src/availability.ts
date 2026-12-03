@@ -106,6 +106,7 @@ export function hoursFor(section: Section, hours: Hours, date: string): Interval
   if (section.closure && noticeApplies(section.closure, date)) return [];
   const published = section.exceptions.filter(override =>
     (!override.kind || override.kind === hours.kind) && (!override.label || override.label === hours.label) && noticeApplies(override, date));
+  if (published.some(override => override.unconfirmed)) return null;
   const exact = published.filter(override => override.intervals).at(-1)?.intervals;
   const inPeriod = (!hours.validFrom || hours.validFrom <= date) && (!hours.validTo || date <= hours.validTo);
   const regular = exact ?? (inPeriod ? hours.week[weekday(date)] : null);

@@ -51,6 +51,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && list(section.holidays, holiday)
       && list(section.exceptions, value => date(value?.from) && date(value.to) && validDates(value)
         && optional(value.label, text) && optional(value.kind, kind) && optional(value.cap, minute)
+        && optional(value.unconfirmed, flag => flag === true)
         && optional(value.intervals, entries => list(entries, interval)))
       && optional(section.closure, notice) && list(section.notices, notice)
       && list(section.pools, pool => text(pool?.name) && optional(pool.temperature, temperature))

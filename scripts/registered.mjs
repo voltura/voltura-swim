@@ -5,7 +5,7 @@ import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
-import { addDays, holidayDates } from "../src/availability.ts";
+import { addDays, holidayDates, weekday } from "../src/availability.ts";
 import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
@@ -17,7 +17,7 @@ import { collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
-const factPagePools = { norrahammar: norrahammarPoolDetails, rosenlund: rosenlundPoolDetails, hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
+const factPagePools = { vallentuna: vallentunaPoolDetails, norrahammar: norrahammarPoolDetails, rosenlund: rosenlundPoolDetails, hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
 const sharedFactsDocuments = new Set([...Map.groupBy(venues, factsDocument)]
@@ -14238,7 +14238,48 @@ function parseGusumSwim($, venue, source, today) {
   return { hours, exceptions, closure };
 }
 
+function parseVallentunaSwim($, _venue, source, today) {
+  const rows = $("main section.elementor-top-section").toArray().map(row =>
+    $(row).find("> .elementor-container > .elementor-column").toArray().map(cell => normal($(cell).text())));
+  const days = rows.find(row => row.includes("må-to") && row.includes("fre"));
+  const guest = rows.find(row => /^Simhall Badgäst$/iu.test(row[0]));
+  const daysOfWeek = ["må-to", "må-to", "må-to", "må-to", "fre", "lör", "sön"];
+  const week = days && guest && daysOfWeek.map(label => clockRanges(fullClock(guest[days.indexOf(label)] ?? "")));
+  if (!week || week.some(day => day === null)) throw new Error("Missing Vallentuna guest swimming hours");
+  const group = makeGroup({ label: "Simhall Badgäst", kind: "swim" }, week, source);
+  const exceptions = [];
+  const holidayHeader = rows.find(row => row.includes("simhall") && row.some(cell => /reception.*gym/iu.test(cell)));
+  const poolColumn = holidayHeader?.indexOf("simhall") ?? -1;
+  for (const [label, day, ...rest] of rows) {
+    const match = day?.match(/^(\p{L}+) (\d{1,2}\/\d{1,2}) (20\d{2})$/iu);
+    if (!match || poolColumn < 2) continue;
+    const date = dateOf(match[2], today, Number(match[3]));
+    if (!date) continue;
+    const holiday = holidayDates(Number(match[3]))[label.toLowerCase().replace(/^långfredag$/u, "långfredagen")];
+    const intervals = clockRanges(fullClock(rest[poolColumn - 2] ?? ""));
+    if (weekdays[weekday(date)] !== match[1].toLowerCase() || holiday && holiday !== date || intervals === null) {
+      // The publisher's Easter 2027 dates disagree with both its weekdays and holiday names.
+      for (const disputed of new Set([date, holiday].filter(Boolean))) {
+        if (!exceptions.some(item => item.from === disputed && item.unconfirmed)) {
+          exceptions.push({ from: disputed, to: disputed, kind: "swim", unconfirmed: true });
+        }
+      }
+    } else addOverride(exceptions, group, date, intervals);
+  }
+  const maintenance = rows.flat().find(text => /simhallen är stängd för underhåll/iu.test(text))
+    ?.match(/underhåll (\d{1,2})\s*[-–]\s*(\d{1,2}) (\p{L}+) varje år/iu);
+  if (maintenance) {
+    for (const year of [Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1]) {
+      const from = dateOf(maintenance[1] + " " + maintenance[3], today, year);
+      const to = dateOf(maintenance[2] + " " + maintenance[3], today, year);
+      if (from && to && from <= to) exceptions.push({ from, to, kind: "swim", intervals: [] });
+    }
+  }
+  return { hours: [group], exceptions };
+}
+
 const parsers = {
+  vallentunaSwim: parseVallentunaSwim,
   boxholmSwim: parseBoxholmSwim,
   vadstenaSwim: parseVadstenaSwim,
   gusumSwim: parseGusumSwim,
@@ -14720,7 +14761,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     if (descriptions.some(line => /entré och entréhall tillgänglig för rullstol/iu.test(line))) section.amenities.accessible = { available: true };
   }
   if (venue.poolDetailsFormat) {
-    const details = venue.poolDetailsFormat === "vallentuna" ? vallentunaPoolDetails(published, hoursUrl)
+    const details = venue.poolDetailsFormat === "vallentuna" && !venue.hoursUrl ? vallentunaPoolDetails(published, hoursUrl)
       : parsedFactsPage ? factPagePools[venue.poolDetailsFormat](parsedFactsPage, factsUrl, venue) : undefined;
     if (details) {
       section.pools = details.pools.length ? details.pools : venue.pools ?? [];
@@ -14740,7 +14781,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       if (details.notes.length) section.visit = { notes: [...(section.visit?.notes ?? []), ...details.notes], links: section.visit?.links ?? [] };
       for (const key of details.amenities ?? []) section.amenities[key] = { available: true };
       if (details.pools.some(pool => /^bubbelpool/iu.test(pool.name))) section.amenities.hotTub = { available: true };
-    } else if (previousSection?.sources.facts.url === factsUrl) {
+    } else if (previousSection && (previousSection.sources.facts.url === factsUrl ||
+      venue.poolDetailsFormat === "vallentuna" && previousSection.sources.facts.url === venue.contactUrl)) {
       section.pools = previousSection.pools;
       section.schedules = previousSection.schedules;
       section.visit = previousSection.visit;
