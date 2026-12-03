@@ -8013,6 +8013,12 @@ function sigtunaFritidscenterHours($, swim, source, today) {
   const weekendBreak = usualBreak && clockRanges(usualBreak)?.[0];
   const lapWeek = emptyWeek();
   const laps = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source);
+  const children = ageRule && makeGroup({ label: "Barnbassäng", kind: "swim", poolName: "Barnbassäng" },
+    emptyWeek(), source);
+  if (children) {
+    const age = ageRule[1].match(/\d+/u)[0];
+    children.notes.push(`Barnbassängen stänger när vuxensimmet för besökare över ${age} år börjar på tisdagar och torsdagar.`);
+  }
   const adultOnly = (windows, applies) => {
     if (!applies || !ageRule) return windows;
     const cutoff = minutes(ageRule[2], ageRule[3]);
@@ -8029,6 +8035,7 @@ function sigtunaFritidscenterHours($, swim, source, today) {
     if (windows === null) continue;
     swim.week[day] = adultOnly(windows, day === 1 || day === 3);
     lapWeek[day] = lapWindows(swim.week[day], day >= 5 ? weekendBreak : undefined);
+    if (children) children.week[day] = swim.week[day].filter(window => !window.restricted);
   }
   const holiday = heading($, "^Öppettider Jullov 20\\d{2}$");
   const year = Number(normal(holiday.text()).slice(-4));
@@ -8046,8 +8053,9 @@ function sigtunaFritidscenterHours($, swim, source, today) {
     const adjusted = adultOnly(windows, range.includes("*") && (day === 1 || day === 3));
     addOverride(exceptions, swim, date, adjusted);
     addOverride(exceptions, laps, date, lapWindows(adjusted, breaks?.[day >= 5 ? 1 : 0]));
+    if (children) addOverride(exceptions, children, date, adjusted.filter(window => !window.restricted));
   }
-  return { hours: [swim, laps], exceptions };
+  return { hours: children ? [swim, laps, children] : [swim, laps], exceptions };
 }
 
 function parseWeekSpans($, venue, source, today) {
@@ -8067,21 +8075,6 @@ function parseWeekSpans($, venue, source, today) {
   if (!venue.exceptionsUrl) {
     for (const row of tableRows($, weekSpanTable($, { table: 1 })).slice(1)) {
       addOverride(exceptions, hours[0], dateOf(row.at(-2) ?? "", today), clockRanges(row.at(-1) ?? ""));
-    }
-  }
-  if (venue.id === "sigtuna-fritidscenter") {
-    const adult = lines($, $("main p, main li")).map(row =>
-      row.match(/Endast för vuxna över (\d+) år på tisdagar och torsdagar från klockan (\d{1,2})[.:](\d{2})/iu)).find(Boolean);
-    if (adult) {
-      const end = minutes(adult[2], adult[3]);
-      const hall = hours[0];
-      const cap = (day, index) => index === 1 || index === 3 ? capPoolHours(day, end) : day;
-      const pool = makeGroup({ label: "Barnbassäng", kind: "swim", poolName: "Barnbassäng" }, hall.week.map(cap), source);
-      pool.notes.push(`Barnbassängen stänger när vuxensimmet för besökare över ${adult[1]} år börjar på tisdagar och torsdagar.`);
-      hours.push(pool);
-      for (const override of exceptions.filter(item => item.label === hall.label)) {
-        addOverride(exceptions, pool, override.from, cap(override.intervals, (new Date(override.from).getUTCDay() + 6) % 7));
-      }
     }
   }
   return { hours, exceptions };

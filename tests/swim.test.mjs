@@ -576,12 +576,14 @@ test("Stockholm County named children's pools have their own closing times", asy
     <tr><td>Måndag till fredag*</td><td>06.30–08.00<br>14.00–21.30</td></tr>
     <tr><td>Lördag och söndag</td><td>10.00–18.00</td></tr></table>
     <p>* Endast för vuxna över 16 år på tisdagar och torsdagar från klockan 18.30.</p>
-    <table><tr><th>Dag</th><th>Tid</th></tr><tr><td>Tisdag 22 december</td><td>11.00–20.00</td></tr>
-    <tr><td>Torsdag 24 december</td><td>Stängt</td></tr></table>`);
+    <h2>Öppettider Jullov 2026</h2>
+    <table><tr><th>Dag</th><th>Tid</th></tr><tr><td>Tisdag 22 december</td><td>11.00–20.00*</td></tr>
+    <tr><td>Torsdag 24 december</td><td>Stängt</td></tr>
+    <tr><td>Tisdag 29 december</td><td>11.00–20.00</td></tr></table>`);
   assert.deepEqual(poolHours(sigtuna, "Barnbassäng").week[1], [{ start: 390, end: 480 }, { start: 840, end: 1110 }]);
   assert.equal(poolHours(sigtuna, "Barnbassäng").week[2][1].end, 1290);
   assert.deepEqual(sigtuna.exceptions.filter(override => override.label === "Barnbassäng").map(override => override.intervals),
-    [[{ start: 660, end: 1110 }], []]);
+    [[{ start: 660, end: 1110 }], [], [{ start: 660, end: 1200 }]]);
 });
 
 test("Norrtälje measurements belong to the named basin and exclude attractions", () => {
