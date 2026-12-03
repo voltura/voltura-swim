@@ -24348,6 +24348,26 @@
         "text": "På relaxavdelningen finns lift till den 35-gradiga bassängen och massagepoolen på entréplan."
       }]
     }],
+    "amenitiesPages": [{
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/bassanger-badets-olika-delar",
+      "keys": ["divingTower", "hotTub", "relaxArea"],
+      "evidence": {
+        "divingTower": "Här finns nio olika uthopp varav det högsta på tio meter\\.",
+        "hotTub": "en relaxavdelning(?:en)? med en varmare bassäng och bubbelpool\\.",
+        "relaxArea": "en relaxavdelning(?:en)? med en varmare bassäng och bubbelpool\\."
+      }
+    }, {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/relax-och-behandling",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^På Rosenlundsbadets relax finns flera möjligheter till olika typer av bad och bastubad\\." }
+    }, {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/traning-och-grupptraning",
+      "keys": ["gym", "classes"],
+      "evidence": {
+        "gym": "^I träningslokalerna finns modern utrustning i form av styrketräningsmaskiner, fria vikter",
+        "classes": "^Ledarledd vattengympa: \\d{1,2}[.:]\\d{2}"
+      }
+    }],
     "amenitiesPage": {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/besoka-rosenlundsbadet/tillganglighet-besoka-badhuset-med-funktionsnedsattning",
       "accessibilityGuide": {
@@ -24440,6 +24460,15 @@
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "norrahammar-sportcenter",
     "pluspolareName": "Norrahammars Sportcenter",
+    "visitPages": [{
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt",
+      "title": "Öppettider för bubbelpool och ångbastu",
+      "rules": [{
+        "heading": "Bubbelpool och ångbastuavdelningens öppettider (från 16 år)",
+        "pattern": "Lördag[-–]söndag [0-9.]+[–-][0-9.]+, familjedagar [-–] här är barn välkomna tillsammans med badande vuxen\\.",
+        "text": "Bubbelpoolen och ångbastun har 16-årsgräns. På lördagar och söndagar får barn följa med en badande vuxen."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt",
       "keys": ["classes"],
@@ -24450,6 +24479,15 @@
       "accessibilityGuide": {
         "pattern": "Toaletterna är inte anpassade för rullstol\\..*?Sittlift till bassäng \\(kontakta personalen om hjälp\\)",
         "summary": "Bassängen har en sittlift. Be personalen om hjälp. Toaletterna är inte rullstolsanpassade."
+      }
+    }, {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/om-norrahammar-sportcenter",
+      "keys": ["sauna", "hotTub", "relaxArea", "gym"],
+      "evidence": {
+        "sauna": "^Torrbastu: Torrbastu finns i omklädningsrum",
+        "hotTub": "^Relaxavdelning: Massagepool",
+        "relaxArea": "^Relaxavdelning: Massagepool",
+        "gym": "^I träningslokalen finns utrustning i form av styrketräningsmaskiner, fria vikter"
       }
     }],
     "poolDetailsFormat": "norrahammar",
@@ -24521,6 +24559,15 @@
         "summary": "Duschstol finns att låna. Omklädningsrummet nås med rullstol via personalingången. Bassängerna har smala trappor och saknar lift."
       }
     },
+    "amenitiesPages": [{
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/stadsgardsbadets-olika-delar-och-bassanger",
+      "keys": ["sauna", "gym", "classes"],
+      "evidence": {
+        "sauna": "^Bastu på dam- och herravdelning\\.$",
+        "gym": "^I träningslokalen finns utrustning i form av olika styrketräningsmaskiner",
+        "classes": "^På Stadsgårdsbadet bedrivs .*vattengympa samt badkalas\\."
+      }
+    }],
     "name": "Stadsgårdsbadet",
     "format": "jonkopingHours",
     "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt",

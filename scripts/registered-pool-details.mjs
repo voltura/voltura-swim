@@ -546,7 +546,7 @@ export function rosenlundPoolDetails($, source) {
 }
 
 export function norrahammarPoolDetails($, source) {
-  const pools = [], notes = [], amenities = [];
+  const pools = [], amenities = [];
   if ($("link[rel=canonical]").attr("href") === source) {
     const inventory = $("main .sv-text-portlet-content li").filter((_, node) => /^Simbassäng:/iu.test(normal($(node).text()))).first().parent("ul");
     for (const node of inventory.children("li")) {
@@ -556,13 +556,10 @@ export function norrahammarPoolDetails($, source) {
       const water = row.match(/\bVattentemperatur\s+(\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)? grader)(?:\.|$)/iu);
       const size = row.match(/^Simbassäng:\s*(\d+(?:[.,]\d+)?)\s*x\s*\d+(?:[.,]\d+)? meter\b/iu);
       pools.push({ name, kind: name === "Simbassäng" ? "lap" : "leisure", ...poolMeasurements(water?.[1] ?? ""), ...(size && { length: number(size[1]) }) });
-      if (name === "Massagepool i relaxavdelningen") {
-        amenities.push("relaxArea");
-        if (row.includes("Åldersgräns")) notes.push("Relaxavdelning – " + row.slice(row.indexOf("Åldersgräns")));
-      }
+      if (name === "Massagepool i relaxavdelningen") amenities.push("relaxArea");
     }
   }
-  return { pools, notes, amenities, schedules: [] };
+  return { pools, notes: [], amenities, schedules: [] };
 }
 export function sommarlandPoolDetails($, url) {
   if ($("link[rel=canonical]").attr("href") !== url || normal($("main h1").first().text()) !== "Attraktioner") return;

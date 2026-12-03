@@ -16017,6 +16017,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       section.pools = previousSection.pools;
       section.schedules = previousSection.schedules;
       section.visit = previousSection.visit;
+      if (venue.poolDetailsFormat === "norrahammar" && section.visit) {
+        section.visit = { ...section.visit, notes: section.visit.notes.filter(note => !note.startsWith("Relaxavdelning – Åldersgräns")) };
+      }
       if (venue.poolDetailsFormat === "ekero") section.notices.push(...previousSection.notices.filter(notice => notice.url === factsUrl && notice.to >= today));
       section.amenities.hotTub = previousSection.amenities.hotTub;
     }
