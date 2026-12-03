@@ -1226,6 +1226,8 @@
     "format": "factsOnly",
     "requiredText": "Junseles utomhusbassäng",
     "environment": "outdoor",
+    "outdoorSummerSelector": "#ctl00_contentPlaceHolder__B0_readPanel_",
+    "outdoorSummerOnly": "(under säsong)",
     "url": "https://www.junseleif.se/Page/226144?firstRef",
     "hoursUrl": "https://www.junsele.nu/empty_113.html",
     "factsUrl": "https://www.junsele.nu/empty_113.html",
@@ -1248,9 +1250,12 @@
     "municipalityCode": "2283",
     "operator": "Ramsele Camping",
     "format": "factsOnly",
-    "requiredText": "Två tempererade pooler",
+    "requiredText": "Välkommen till Ramsele camping",
     "environment": "outdoor",
+    "outdoorSummerSelector": "main #goodToKnow p",
+    "outdoorSummerOnly": "badet öppet under sommaren",
     "url": "https://www.ramselecamping.net/",
+    "hoursUrl": "https://www.hogakusten.com/sv/ramsele-camping",
     "directory": "https://www.solleftea.se/uppleva--gora/fritid/bad",
     "address": "Kyrkvägen 24",
     "district": "Ramsele",
@@ -14911,13 +14916,16 @@
     "environment": "outdoor",
     "format": "factsOnly",
     "url": "https://tjornbroarena.se/aktiviteter/pool-och-bastu/",
+    "hoursUrl": "https://tjornbroarena.se/friluftsdag-och-klassresa-med-din-skola/",
+    "outdoorSummerSelector": ".et_pb_toggle_content",
+    "outdoorSummerOnly": "öppen mitten av juni till slutet av augusti",
     "address": "Almön 50",
     "district": "Myggenäs",
     "location": [
       58.057335895083,
       11.772141697516
     ],
-    "requiredText": "25 meter lång",
+    "requiredText": "Bad i vår utomhuspool",
     "contact": {
       "phone": "0304-66 12 90"
     },
@@ -21702,7 +21710,10 @@
     "format": "seasonNotice",
     "environment": "outdoor",
     "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html#h-Utomhusbadet",
-    "requiredText": "Utomhusbadet har stora bassänger",
+    "hoursUrl": "https://visitvastramalardalen.se/visitarboga/upptack/aktiviteter/artiklar---aktiviteter/2022-03-23-ekbacksbadet.html",
+    "requiredText": "Ekbacksbadet",
+    "outdoorSummerSelector": ".pagecontent p",
+    "outdoorSummerOnly": "Under sommaren är utomhusbadet öppet med 50-metersbassäng",
     "pools": [
       {
         "name": "Motionsbassängen",
