@@ -28809,6 +28809,14 @@
       }
     },
     "visitPages": [{
+      "url": "https://arenaalvhogsborg.se/bad/",
+      "title": "Badregler och Kids Night på Arena Älvhögsborg",
+      "selector": "main .elementor-widget-text-editor .elementor-widget-container:contains('Aqualand öppnar vi upp hopptornet')",
+      "rules": [{
+        "pattern": "^Varje fredag kl 15\\.00-19\\.30 är det kids night i badet\\.$",
+        "text": "Det inomhusliggande hopptornet öppnar under Kids Night på fredagar kl. 15.00–19.30."
+      }]
+    }, {
       "url": "https://arenaalvhogsborg.se/priser-bad/",
       "title": "Entré för ledsagare på Arena Älvhögsborg",
       "rules": [{
@@ -28849,15 +28857,6 @@
         "pattern": "vår nya personlift på plats i varmbadet igen\\.",
         "summary": "Varmbadet inomhus har en personlift."
       }
-    }],
-    "visitPages": [{
-      "url": "https://arenaalvhogsborg.se/bad/",
-      "title": "Kids Night på Arena Älvhögsborg",
-      "selector": "main .elementor-widget-text-editor .elementor-widget-container:contains('Aqualand öppnar vi upp hopptornet')",
-      "rules": [{
-        "pattern": "^Varje fredag kl 15\\.00-19\\.30 är det kids night i badet\\.$",
-        "text": "Det inomhusliggande hopptornet öppnar under Kids Night på fredagar kl. 15.00–19.30."
-      }]
     }],
     "name": "Arena Älvhögsborg",
     "operator": "Arena Älvhögsborg",
@@ -29058,6 +29057,24 @@
       "prefixes": { "Delfinen": "50-metersbassängen har " }
     },
     "visitPages": [{
+      "url": "https://rimnersbadet.se/aktiviteter.html",
+      "title": "Vattengymnastik på Rimnersbadet",
+      "rules": [{
+        "pattern": "^Drop-in gäller för rehab-bad, Wetwest, vattengymnastik i Delfinen och bastusittningar\\.$",
+        "text": "Vattengymnastiken i Delfinen har drop-in."
+      }, {
+        "pattern": "^Varm vattengymnastik i Sälen digitalt behöver förbokas\\.$",
+        "text": "Digital vattengymnastik i den varma bassängen Sälen behöver förbokas."
+      }]
+    }, {
+      "url": "https://rimnersbadet.se/rimnersbadet/delfinen-50-metersbassang.html",
+      "title": "Banindelning i Delfinen",
+      "selector": "main li",
+      "rules": [{
+        "pattern": "^Delfinen kan konfigureras så att exempelvis 6 banor används som en 25-metersbassäng, medan 4 banor används som en 50-metersbassäng\\.$",
+        "text": "Delfinen kan delas så att sex banor är 25 meter och fyra banor är 50 meter."
+      }]
+    }, {
       "url": "https://rimnersbadet.se/infor-ditt-besok.html",
       "title": "Tillgängliga hjälpmedel på Rimnersbadet",
       "rules": [{
@@ -29102,25 +29119,6 @@
       "url": "https://rimnersbadet.se/aktiviteter.html",
       "keys": ["classes"],
       "evidence": { "classes": "^Drop-in gäller för rehab-bad, Wetwest, vattengymnastik i Delfinen och bastusittningar\\.$" }
-    }],
-    "visitPages": [{
-      "url": "https://rimnersbadet.se/aktiviteter.html",
-      "title": "Vattengymnastik på Rimnersbadet",
-      "rules": [{
-        "pattern": "^Drop-in gäller för rehab-bad, Wetwest, vattengymnastik i Delfinen och bastusittningar\\.$",
-        "text": "Vattengymnastiken i Delfinen har drop-in."
-      }, {
-        "pattern": "^Varm vattengymnastik i Sälen digitalt behöver förbokas\\.$",
-        "text": "Digital vattengymnastik i den varma bassängen Sälen behöver förbokas."
-      }]
-    }, {
-      "url": "https://rimnersbadet.se/rimnersbadet/delfinen-50-metersbassang.html",
-      "title": "Banindelning i Delfinen",
-      "selector": "main li",
-      "rules": [{
-        "pattern": "^Delfinen kan konfigureras så att exempelvis 6 banor används som en 25-metersbassäng, medan 4 banor används som en 50-metersbassäng\\.$",
-        "text": "Delfinen kan delas så att sex banor är 25 meter och fyra banor är 50 meter."
-      }]
     }],
     "name": "Rimnersbadet",
     "municipalityCode": "1485",
