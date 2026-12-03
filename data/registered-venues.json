@@ -406,6 +406,12 @@
   },
   {
     "id": "flogstabadet",
+    "amenitiesPage": {
+      "url": "https://www.hogakusten.com/sv/flogstabadet",
+      "selector": "main .description",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "En 50 m bassäng, en undervisningsbassäng och en barnbassäng\\. Vattenrutschbana, bastu och kiosk\\." }
+    },
     "name": "Flogstabadet",
     "municipalityCode": "2282",
     "operator": "Kramfors kommun",
@@ -1466,6 +1472,12 @@
   },
   {
     "id": "risobadet",
+    "amenitiesPage": {
+      "url": "https://www.solleftea.se/uppleva--gora/fritid/bad#h-TempereratbadiSollefteaRisobadet",
+      "selector": "main li:contains('Servering och kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Servering och kiosk \\(Sollefteå Allmänna SimSällskap\\)$" }
+    },
     "name": "Risöbadet",
     "municipalityCode": "2283",
     "operator": "Sollefteå kommun",
@@ -1678,6 +1690,21 @@
   },
   {
     "id": "paradiset-ornskoldsvik",
+    "amenitiesPage": {
+      "url": "https://paradisetornskoldsvik.se/ovrigt/menyer/splash-meny",
+      "selector": "main p:contains('sallader & gott fika')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Här hittar du färdiga menyer, sallader & gott fika som passar perfekt för en paus innan äventyret fortsätter\\." }
+    },
+    "visitPages": [{
+      "url": "https://paradisetornskoldsvik.se/om-oss/mat--dryck",
+      "title": "Mat och fika på äventyrsbadet",
+      "selector": "main p:contains('Som gäst på äventyrsbadet')",
+      "rules": [{
+        "pattern": "^Som gäst på äventyrsbadet har du tillgång till restaurangen Splash\\b",
+        "text": "Restaurang Splash serverar fika och mat för äventyrsbadets gäster."
+      }]
+    }],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassängen": {
         "lanes": 8,
@@ -1835,6 +1862,12 @@
   },
   {
     "id": "gasthamnspoolen-ulvohamn",
+    "amenitiesPage": {
+      "url": "https://ulvohotell.se/sv/upptack-ulvon",
+      "selector": "main .cms-text-content:has(p:contains('Gästhamnspoolen')) p:contains('Du köper ditt badband')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Du köper ditt badband i bageriet i den röda sjöboden bredvid poolen och Ulvö Hamnkrog\\." }
+    },
     "name": "Gästhamnspoolen",
     "municipalityCode": "2284",
     "operator": "Ulvö Lakeside Resort",
