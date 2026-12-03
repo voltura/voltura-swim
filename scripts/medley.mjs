@@ -103,6 +103,7 @@ const outdoorSections = {
   hjortensbergsbadet: {
     facilityName: "Hjortensbergsbadet",
     source: "https://www.nykoping.se/uppleva--gora/idrott-motion-och-friluftsliv/badhus-simhall-pool",
+    verifySummerSeason: true,
     gym: true,
     pools: [
       { name: "50-metersbassäng", kind: "lap", length: 50 },
@@ -112,6 +113,7 @@ const outdoorSections = {
   },
   centralbadet: {
     outdoorOnlyLength: 50,
+    verifySummerSeason: true,
     pools: [
       { name: "50-metersbassäng", kind: "lap", length: 50 },
       { name: "Undervisningsbassäng", kind: "teaching", length: 25 },
@@ -537,20 +539,23 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
   const pageSource = { url: website, checkedAt };
   const lines = page ? visitorInfoLines(page) : [];
   const amenities = page ? visitorAmenities(lines) : prior?.amenities;
-  if (page?.("link[rel=canonical]").attr("href") === website &&
-      lines.some(line => /^\d{1,2}\s*[-–]\s*\d{1,2} meters hopptorn$/iu.test(line))) {
+  const officialPage = page?.("link[rel=canonical]").attr("href") === website;
+  if (officialPage && lines.some(line => /^\d{1,2}\s*[-–]\s*\d{1,2} meters hopptorn$/iu.test(line))) {
     amenities.divingTower = { available: true, source: pageSource };
   }
   const seasonal = page && config.parseSeason?.(page, today, pageSource);
   const published = seasonal && (seasonal.closure || seasonal.hours.some(usableSwimWeek)) ? seasonal : undefined;
   const regular = opening.hours.filter(group => usableSwimWeek(group) && outdoorHoursPattern.test(group.label));
-  const retained = !published && !regular.length && prior?.sources.hours?.checkedAt ? prior : undefined;
+  const hasPriorHours = Boolean(prior?.sources.hours?.checkedAt);
+  const summerConfirmed = config.verifySummerSeason
+    ? officialPage && lines.includes("Härliga utomhusbad i sommar") : page && !hasPriorHours;
+  const winterClosure = !published && !regular.length && summerConfirmed
+    ? winterOutdoorClosure(today, website) : undefined;
+  const retained = !published && !regular.length && !winterClosure && hasPriorHours ? prior : undefined;
   const hours = published?.hours ?? retained?.hours ?? regular;
-  const winterClosure = !published && !retained && !regular.length && page
-    ? winterOutdoorClosure(today, config.source ?? website) : undefined;
-  const closure = published?.closure ?? retained?.closure ?? winterClosure;
-  const hoursSource = retained?.sources.hours ?? (published || winterClosure ? pageSource
-    : regular.length ? opening.source : { url: website, checkedAt: "" });
+  const closure = published?.closure ?? winterClosure ?? retained?.closure;
+  const hoursSource = published || winterClosure ? pageSource : retained?.sources.hours ??
+    (regular.length ? opening.source : { url: website, checkedAt: "" });
   return {
     id: section.id + "-utomhusbad", name: config.name ?? "Utomhusbadet", environment: "outdoor",
     address: section.address, website, contact: section.contact, location: section.location, district: section.district,

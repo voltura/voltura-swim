@@ -2027,6 +2027,41 @@ test("Medley's national directory includes reviewed pools and skips gyms and mun
   assert(!roster.some(venue => venue.id === "balsta-simhall"));
 });
 
+test("Medley rechecks the verified winter closure when its outdoor summer page is still current", () => {
+  const home = '<script type="application/ld+json">{"geo":{"latitude":58.4,"longitude":15.6},"address":{"streetAddress":"Gatan 1"}}</script>';
+  const daily = '<td><time datetime="06:00">06:00</time>–<time datetime="19:00">19:00</time></td>'.repeat(7);
+  const opening = outdoorRow => `<table><tbody><tr><td>Simhall</td>${daily}</tr>${outdoorRow
+    ? `<tr><td>Utomhusbad</td>${daily}</tr>` : ""}</tbody></table>`;
+  const today = "2026-12-03";
+  const checkedAt = today + "T12:00Z";
+  const oldCheck = "2026-12-01T12:00Z";
+  for (const [id, name] of [["centralbadet", "Centralbadet"], ["hjortensbergsbadet", "Hjortensbergsbadet"]]) {
+    const url = "https://www.medley.se/" + id + "/";
+    const website = url + "utomhusbad/";
+    const venue = { id, name, url, environment: "indoor" };
+    const season = canonical => `<link rel="canonical" href="${canonical}"><main><h1>Utomhusbad på ${name}</h1>
+      <h3>Härliga utomhusbad i sommar</h3></main>`;
+    const prior = parseMedley(venue, home, opening(false), "", "2026-12-01", oldCheck, undefined, season(website)).sections[1];
+    assert.equal(prior.closure.text, "Stängt för säsongen");
+    const refresh = (page, hasOutdoorHours = false, date = today) =>
+      parseMedley(venue, home, opening(hasOutdoorHours), "", date, checkedAt, undefined, page, prior);
+    const updated = refresh(season(website));
+    const [indoor, outdoor] = updated.sections;
+    assert.deepEqual(outdoor.sources.hours, { url: website, checkedAt });
+    assert.deepEqual(outdoor.closure, { from: "2026-11-01", to: "2027-03-31", text: "Stängt för säsongen", url: website });
+    assert.equal(availability(updated, new Date("2026-12-03T13:00Z"), true, [outdoor]).kind, "closed");
+    assert.equal(availability(updated, new Date("2026-12-03T13:00Z"), true, [indoor]).kind, "open");
+    for (const page of [undefined, season(url), `<link rel="canonical" href="${website}"><main><h1>Utomhusbad</h1></main>`]) {
+      assert.equal(refresh(page).sections[1].sources.hours.checkedAt, oldCheck);
+    }
+    assert.equal(refresh(season(website), false, "2027-04-01").sections[1].sources.hours.checkedAt, oldCheck);
+    const suppliedHours = refresh(season(website), true).sections[1];
+    assert.equal(suppliedHours.closure, undefined);
+    assert.equal(suppliedHours.sources.hours.url, url + "oppettider/");
+    assert.deepEqual(publicHoursFor(suppliedHours, suppliedHours.hours[0], today), [{ start: 360, end: 1140 }]);
+  }
+});
+
 test("Medley Tinnis keeps dated outdoor and indoor 50-meter schedules separate", () => {
   const venue = { id: "tinnerbacksbadet", name: "Tinnerbäcksbadet", url: "https://www.medley.se/tinnerbacksbadet/", environment: "indoor" };
   const home = '<script type="application/ld+json">{"geo":{"latitude":58.4,"longitude":15.6},"address":{"streetAddress":"Folkungaplan 1"}}</script>';
