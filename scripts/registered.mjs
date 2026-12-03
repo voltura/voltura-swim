@@ -9614,6 +9614,30 @@ function parseNorrstrand($, _venue, source, today) {
   return result;
 }
 
+function parsePiteOutdoor($, _venue, source, today) {
+  const block = $("main h2,main h3").filter((_, node) => normal($(node).text()) === "Utomhuspool" &&
+    !$(node).closest(".elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile").length).closest(".elementor-widget-wrap");
+  if (block.length !== 1) return { hours: [] };
+  if (block.find("p,.elementor-tab-title").toArray().some(node => /^Stängt för säsongen$/iu.test(normal($(node).text())))) {
+    return { hours: [], closure: { from: today, to: today, text: "Utomhuspoolen är stängd för säsongen.", url: source.url } };
+  }
+  const timeBlock = block.find(".elementor-toggle-item").filter((_, node) =>
+    /^Öppettider\s*\|/iu.test(normal($(node).find(".elementor-toggle-title").text()))).first();
+  const dates = normal(timeBlock.find(".elementor-toggle-title").text())
+    .match(/(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)(?: (20\d{2}))?$/iu);
+  if (!dates) return { hours: [] };
+  const year = Number(dates[3] ?? today.slice(0, 4));
+  const from = dateOf(dates[1], today, year), to = dateOf(dates[2], today, year);
+  if (!from || !to || from > to || !dates[3] && (today < from || today > to)) return { hours: [] };
+  const content = lines($, timeBlock.find(".elementor-tab-content"));
+  const slots = clockRanges(content.find(row => /^Alla dagar:/iu.test(row)) ?? "");
+  if (!slots?.length) return { hours: [] };
+  const group = makeGroup({ label: "Utomhuspool", kind: "swim" }, weekdays.map(() => slots), source);
+  const weather = content.find(row => /stängt vid dåligt väder/iu.test(row));
+  if (weather) group.notes.push(weather);
+  return { hours: [{ ...group, validFrom: from, validTo: to }] };
+}
+
 function parsePiteHavsbad($, _venue, source, today) {
   const region = heading($, "^Äventyrsbadet$").closest(".elementor-widget-wrap");
   const sections = region.find(".elementor-toggle-item").toArray();
@@ -14529,6 +14553,7 @@ const parsers = {
   piteaIndoor: parsePiteaIndoor,
   datedNorrstrand: parseNorrstrand,
   piteHavsbad: parsePiteHavsbad,
+  datedPiteOutdoor: parsePiteOutdoor,
   lugnetCalendar: parseLugnet,
   bjursasWeek: parseBjursas,
   luleaIndoor: parseLuleaIndoor,
@@ -14727,7 +14752,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
   const { hours = [], exceptions = [], closure, holidays = [], notices = [], visit = venue.visit } = timetable;
   const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "ratansSeason"].includes(venue.format);
-  const scheduleMayBeUnpublished = ["datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer"].includes(venue.format);
+  const scheduleMayBeUnpublished = ["datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
