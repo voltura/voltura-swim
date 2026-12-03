@@ -4,7 +4,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
-import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus,
+import { parseWeek, outdoorLandingClosure, applyOutdoorDirectoryClosure, outdoorDirectory, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus,
   refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
@@ -2227,6 +2227,27 @@ test("official contact details strip email obfuscation and exclude booking links
   assert.deepEqual(parseContact($, $("main"), "https://motionera.stockholm/"), {
     phone: "08-508 40 250", email: "eriksdalsbadet@stockholm.se", facebook: "https://www.facebook.com/Eriksdalsbadet/", source: "https://motionera.stockholm/",
   });
+});
+
+test("Stockholm's seasonal directory covers an expired facility closure across New Year", () => {
+  const url = outdoorDirectory + "utomhusbassang/alvsjobadet/";
+  const item = { id: "alvsjobadet", name: "Älvsjöbadet", environment: "outdoor", url };
+  const text = "Nu är alla våra utomhusbassänger stängda. Välkommen in till våra simhallar istället!";
+  const sourceNotice = outdoorLandingClosure(`<main><p>${text}</p></main>`);
+  const page = "<main><h1>Älvsjöbadet</h1><p>Badet renoveras och är stängt under säsongen 2026.</p></main>";
+  const section = parseSection(page, item, "2026-12-31T10:00Z");
+  applyOutdoorDirectoryClosure(section, sourceNotice, "2026-12-31");
+  assert.deepEqual(section.closure, { text: "Badet renoveras och är stängt under säsongen 2026.", url, to: "2026-12-31" });
+  applyOutdoorDirectoryClosure(section, sourceNotice, "2027-01-01");
+  assert.deepEqual(section.closure, { text, url: outdoorDirectory });
+  const planned = { id: item.id, closure: { text: "Stängt för renovering. Planerad öppning sommaren 2027.", url } };
+  applyOutdoorDirectoryClosure(planned, sourceNotice, "2027-01-01");
+  assert.equal(planned.closure.url, url);
+  for (const id of ["nalstabadet", "nalstabadet-outdoor-directory"]) {
+    const yearRound = { id };
+    applyOutdoorDirectoryClosure(yearRound, sourceNotice, "2027-01-01");
+    assert.equal(yearRound.closure, undefined);
+  }
 });
 
 test("Stockholm outdoor pool contacts select a named visitor card", () => {

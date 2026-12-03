@@ -5,7 +5,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
-  indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus,
+  indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, applyOutdoorDirectoryClosure,
+  parseIndoorStatus, indoorNotices, applyIndoorStatus,
   parseSummerWaterConfidence, summerWaterConfidence,
   applyEriksdalLaneInventory, refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmOutdoorAccess,
   refreshStockholmRenovation } from "./stockholm.mjs";
@@ -236,10 +237,6 @@ for (let index = 0; index < inputs.length; index += 5) {
     } else {
       if (outdoorLanding) updated.sources.directory = { url: outdoorDirectory, checkedAt: stamp };
       else if (prior?.sources.directory) updated.sources.directory = prior.sources.directory;
-      if (!updated.closure && item.facilityId !== "nalstabadet" && seasonalClosure) {
-        updated.closure = { text: seasonalClosure, url: outdoorDirectory };
-      }
-      if (!outdoorLanding && prior?.closure?.url === outdoorDirectory) updated.closure ??= prior.closure;
       const record = status?.get(item.id === "nalstabadet-outdoor-directory" ? "nalstabadet" : item.id);
       if (record) {
         updated.sources.status = { url: outdoorStatus, checkedAt: stamp };
@@ -257,6 +254,10 @@ for (let index = 0; index < inputs.length; index += 5) {
     }
     await refreshStockholmFacilityAmenities(updated, prior, fetchOfficial, trySource, stamp);
     await refreshStockholmRenovation(updated, prior, fetchOfficial, trySource, stamp);
+    if (item.directory === outdoorDirectory) {
+      const previousSeasonalClosure = !outdoorLanding && prior?.closure?.url === outdoorDirectory ? prior.closure.text : undefined;
+      applyOutdoorDirectoryClosure(updated, seasonalClosure ?? previousSeasonalClosure, today);
+    }
     await refreshStockholmOutdoorAccess(updated, prior, fetchOfficial, trySource);
     return { item, section: updated };
   })));

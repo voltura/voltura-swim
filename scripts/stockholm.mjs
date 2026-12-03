@@ -1173,6 +1173,13 @@ export function outdoorLandingClosure(html) {
   return text;
 }
 
+export function applyOutdoorDirectoryClosure(section, text, today) {
+  if (!text || section.id === yearRound || section.id === "nalstabadet-outdoor-directory") return;
+  if (!section.closure || section.closure.to && section.closure.to < today) {
+    section.closure = { text, url: outdoorDirectory };
+  }
+}
+
 export function parseIndoorStatus(html) {
   const $ = load(html);
   const records = new Map();
