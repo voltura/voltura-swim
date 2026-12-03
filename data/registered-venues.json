@@ -5955,6 +5955,7 @@
     "visit": {
       "notes": [
         "Duscharna öppnar och bastun sätts på kl. 08.30 på fredagar efter städning.",
+        "Du kan äta före eller efter badet i cafeterians matsäckshörna i den övre entrén.",
         "Barn under 12 år behöver en simkunnig vuxen som har fyllt 18 år och är ombytt för bad. En vuxen får ta med sig högst två barn under 12 år."
       ],
       "links": [
@@ -5976,6 +5977,8 @@
       { "url": "https://www.huddinge.se/huddingehallen", "keys": ["classes"] },
       {
         "url": "https://www.huddinge.se/huddingehallen/simhall",
+        "keys": ["cafe"],
+        "evidence": { "cafe": "^Du kan äta före eller efter badet i cafeterians matsäckshörna i den övre entrén\\.$" },
         "accessibilityGuide": {
           "heading": "Omklädningsrum",
           "pattern": "Det finns ett flexomklädningsrum\\. Det är inte ett familjeomklädningsrum\\. Prata med receptionen om du vill använda det\\.",
