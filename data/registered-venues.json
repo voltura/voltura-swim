@@ -17162,6 +17162,11 @@
   },
   {
     "id": "arena-skovde",
+    "poolTemperatures": {
+      "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
+      "selector": "main td",
+      "prefixes": { "Vågbassäng": "10. Vågbassäng ", "Drakpool": "19. Drakpool " }
+    },
     "amenitiesPages": [{
       "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/",
       "keys": ["relaxArea"],
@@ -17201,6 +17206,11 @@
   },
   {
     "id": "arena-skovde-motionssim",
+    "poolTemperatures": {
+      "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
+      "selector": "main td",
+      "prefixes": { "Motionsbassäng": "2. Motionsbassäng " }
+    },
     "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
     "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
     "facilityId": "arena-skovde",
@@ -17221,6 +17231,11 @@
   },
   {
     "id": "arena-skovde-multibassang",
+    "poolTemperatures": {
+      "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
+      "selector": "main td",
+      "prefixes": { "Multibassäng": "3. Multibassäng " }
+    },
     "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
     "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
     "facilityId": "arena-skovde",
@@ -17241,6 +17256,11 @@
   },
   {
     "id": "arena-skovde-barnbassang",
+    "poolTemperatures": {
+      "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
+      "selector": "main td",
+      "prefixes": { "Barnbassäng": "1. Barnbassäng " }
+    },
     "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
     "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
     "facilityId": "arena-skovde",
@@ -22645,6 +22665,14 @@
   },
   {
     "id": "boras-simarena",
+    "poolTemperatures": {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/omsimhallen.4.3a190f22158fdcf7b0c93bf2.html",
+      "selector": "main li:contains('Simbassängen är') + li, main li:contains('Undervisningsbassängen är')",
+      "prefixes": {
+        "Tävlings- och motionsbassäng": "Bassängen håller temperaturen ",
+        "Undervisningsbassäng": "Undervisningsbassängen är "
+      }
+    },
     "name": "Borås Simarena",
     "municipalityCode": "1490",
     "operator": "Borås Stad",

@@ -6,7 +6,7 @@ import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus, refreshVallingbyRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
-import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
+import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
@@ -913,6 +913,15 @@ test("official pool galleries retain supplied originals and accept verified phot
   assert.equal(photos[1].preview, "https://example.com/pools/pool-small.jpg");
   assert.equal(photos[1].caption, "Fixture pool");
   assert.equal(photos[1].source, page);
+});
+
+test("Arena Skövde basin temperatures use the degree glyph from the operator's pool map", () => {
+  const source = stamp(new Date("2026-12-03T08:30:00Z"));
+  const section = { pools: [{ name: "Drakpool", kind: "leisure" }] };
+  const config = { selector: "main td", prefixes: { Drakpool: "19. Drakpool " } };
+  const map = '<main><p>19. Drakpool 34º</p><table><tr><td>19. Drakpool 30º</td><td>20. Utebassäng 30º</td></tr></table></main>';
+  refreshNamedPoolTemperatures(section, undefined, config, map, source);
+  assert.deepEqual(section.pools[0], { name: "Drakpool", kind: "leisure", temperature: [30, 30], temperatureSource: source });
 });
 
 test("Actic refreshes the 25-metre pool temperature from the venue's own swim school page", async () => {

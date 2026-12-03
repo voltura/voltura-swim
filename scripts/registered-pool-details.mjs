@@ -93,7 +93,7 @@ export function sorredsbadetPoolDetails($) {
 
 function temperatures(text) {
   const range = text.replace(/\bmellan\s+(\d{1,2}(?:[.,]\d+)?)\s+och\s+(\d{1,2}(?:[.,]\d+)?)/giu, "$1–$2");
-  const match = range.match(/(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:°\s*C\b|°(?!\p{L}|\s*F(?!\p{L}))|[- ]?grad(?:er|igt)\b)/iu);
+  const match = range.match(/(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:[°º]\s*C\b|[°º](?!\p{L}|\s*F(?!\p{L}))|[- ]?grad(?:er|igt)\b)/iu);
   if (!match) return {};
   const min = number(match[1]), max = number(match[2] ?? match[1]);
   return min > 0 && min <= max && max <= 45 ? { temperature: [min, max] } : {};
