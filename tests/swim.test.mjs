@@ -926,6 +926,45 @@ test("Arena Skövde basin temperatures use the degree glyph from the operator's 
   assert.deepEqual(section.pools[0], { name: "Drakpool", kind: "leisure", temperature: [30, 30], temperatureSource: source });
 });
 
+test("municipal basin inventories refresh published water temperatures by name", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const cases = [
+    ["navet-umea", `<h2>Hur varmt är det i bassängerna?</h2><ul><li>50-metersbassängen: 27°C</li>
+      <li>Upplevelsebadet: 30°C</li><li>Hoppbassängen: 28°C</li><li>Multibassängen: 34°C</li>
+      <li>Plupp barnbassäng: 32°C</li><li>Bubbelpool: 38°C</li></ul>
+      <h2>Relax</h2><p>Multibassängen: 38°C</p>`, [[27, 27], [30, 30], [28, 28], [34, 34], [32, 32]]],
+    ["herrljunga-sportcenter", `<h3>Stora bassängen</h3><ul><li>25 x 12,5 meter, 6 banor</li>
+      <li>Temperatur 27,7° C</li></ul><h3>Lilla bassängen</h3><ul><li>Temperatur 34,5°</li></ul>`,
+    [[27.7, 27.7], [34.5, 34.5]]],
+    ["simhallsbadet-malmo", `<h2>50-metersbassäng</h2><ul><li>Djup: 1–1,6 meter.</li>
+      <li>Vattentemperatur: 26–27 grader.</li></ul><h2>Undervisningsbassäng</h2><p>Vattentemperatur: 29–30 grader.</p>`,
+    [[26, 27]]],
+  ];
+  const checkedAt = "2026-12-03T08:30:00Z";
+  for (const [id, markup, expected] of cases) {
+    const { pools, poolTemperatures: config } = registry.find(venue => venue.id === id);
+    const section = { pools };
+    const source = { url: config.url, checkedAt };
+    const html = "<main>" + markup + "</main>";
+    refreshNamedPoolTemperatures(section, undefined, config, html, source);
+    assert.deepEqual(section.pools.map(pool => [pool.temperature, pool.temperatureSource]), expected.map(value => [value, source]), id);
+
+    const refreshedAt = { ...source, checkedAt: "2026-12-04T08:30:00Z" };
+    const carried = { pools };
+    refreshNamedPoolTemperatures(carried, section, config, undefined, refreshedAt);
+    assert.deepEqual(carried, section, id);
+  }
+
+  const { pools, poolTemperatures: config } = registry.find(venue => venue.id === "navet-umea");
+  const section = { pools };
+  const amended = `<main><h2>Hur varmt är det i bassängerna?</h2><ul>
+    <li>50-metersbassängen: cirka 27–28 grader.</li><li>Upplevelsebadet: målet är 30°C</li>
+    <li>Hoppbassängen: 28°C eller varmare</li><li>Multibassängen: 34°C vid babysim</li>
+    <li>Bubbelpool: 38°C</li></ul></main>`;
+  refreshNamedPoolTemperatures(section, undefined, config, amended, { url: config.url, checkedAt });
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[27, 28], undefined, undefined, undefined, undefined]);
+});
+
 test("Actic refreshes the 25-metre pool temperature from the venue's own swim school page", async () => {
   const cases = [
     ["actic-halmstad-simhallsbadet", "Actic Simhallsbadet Halmstad", "gym-i-halmstad/halmstad-simhallsbadet", "Actic Halmstad Simhallsbadet"],

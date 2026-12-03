@@ -91,10 +91,11 @@ export function sorredsbadetPoolDetails($) {
   return { pools, schedules: [], notes: [] };
 }
 
-function temperatures(text) {
-  const range = text.replace(/\bmellan\s+(\d{1,2}(?:[.,]\d+)?)\s+och\s+(\d{1,2}(?:[.,]\d+)?)/giu, "$1–$2");
+function temperatures(text, valueOnly = false) {
+  const value = valueOnly ? text.trim().replace(/^(?:cirka|ca\.?)\s+/iu, "").replace(/\.$/u, "") : text;
+  const range = value.replace(/\bmellan\s+(\d{1,2}(?:[.,]\d+)?)\s+och\s+(\d{1,2}(?:[.,]\d+)?)/giu, "$1–$2");
   const match = range.match(/(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:[°º]\s*C\b|[°º](?!\p{L}|\s*F(?!\p{L}))|[- ]?grad(?:er|igt)\b)/iu);
-  if (!match) return {};
+  if (!match || (valueOnly && match[0] !== range)) return {};
   const min = number(match[1]), max = number(match[2] ?? match[1]);
   return min > 0 && min <= max && max <= 45 ? { temperature: [min, max] } : {};
 }
@@ -158,7 +159,10 @@ function refreshPoolReadings(section, prior, config, html, source, field, read) 
 }
 
 export function refreshNamedPoolTemperatures(section, prior, config, html, source) {
-  refreshPoolReadings(section, prior, config, html, source, "temperature", line => temperatures(line).temperature);
+  refreshPoolReadings(section, prior, config, html, source, "temperature", (line, prefixLength) => {
+    // A standalone reading excludes lower bounds, targets and activity-specific temperatures.
+    return config.valueOnly ? temperatures(line.slice(prefixLength), true).temperature : temperatures(line).temperature;
+  });
 }
 
 export function refreshNamedPoolLaneCounts(section, prior, config, html, source) {

@@ -4871,6 +4871,12 @@
   },
   {
     "id": "herrljunga-sportcenter",
+    "poolTemperatures": {
+      "url": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser/simhallsfakta",
+      "valueOnly": true,
+      "headings": { "Stora bassängen": "Stora bassängen", "Undervisningsbassäng": "Lilla bassängen" },
+      "prefixes": { "Stora bassängen": "Temperatur ", "Undervisningsbassäng": "Temperatur " }
+    },
     "poolLaneCounts": {
       "url": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser",
       "prefixes": { "Stora bassängen": "På tisdagar mellan 18:30-19:30 är fyra av våra" }
@@ -4901,8 +4907,7 @@
       {
         "name": "Undervisningsbassäng",
         "length": 12,
-        "kind": "teaching",
-        "temperature": [34, 34]
+        "kind": "teaching"
       }
     ],
     "amenities": [
@@ -10206,6 +10211,12 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "simhallsbadet-malmo",
+    "poolTemperatures": {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet/Bassanger.html",
+      "valueOnly": true,
+      "headings": { "Motionsbassäng": "50-metersbassäng" },
+      "prefixes": { "Motionsbassäng": "Vattentemperatur:" }
+    },
     "amenitiesPages": [{
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
       "keys": ["divingTower"],
@@ -20747,6 +20758,18 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "navet-umea",
+    "poolTemperatures": {
+      "url": "https://navet.umea.se/sidor/infordittbesok/fragorochsvar.4.cfe8cf1192b3eb72212a1ed.html",
+      "valueOnly": true,
+      "heading": "Hur varmt är det i bassängerna?",
+      "prefixes": {
+        "50-metersbassängen": "50-metersbassängen:",
+        "Upplevelsebad": "Upplevelsebadet:",
+        "Hoppbassäng": "Hoppbassängen:",
+        "Multibassäng": "Multibassängen:",
+        "Pluppbassängen": "Plupp barnbassäng:"
+      }
+    },
     "contactUrl": "https://navet.umea.se/",
     "contactSelector": "#svid12_cfe8cf1192b3eb72212cd36",
     "amenitiesPage": { "url": "https://navet.umea.se/", "keys": ["relaxArea"] },
