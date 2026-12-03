@@ -3435,6 +3435,8 @@ function parseSitevisionPoolWeek($, venue, source, today) {
     return { closure: { text: venue.closureText, url: source.url } };
   }
   const exceptions = [];
+  const notices = [];
+  const paragraphs = lines($, main.find("p"));
   const hours = venue.groups.map(spec => {
     const header = heading($, spec.heading);
     if (!header.length) throw new Error("Missing Sitevision hours for " + spec.label);
@@ -3460,18 +3462,32 @@ function parseSitevisionPoolWeek($, venue, source, today) {
     const group = makeGroup(spec, week, source);
     if (spec.closurePattern) {
       const pattern = new RegExp(spec.closurePattern, "iu");
-      for (const row of lines($, main.find("p"))) {
+      for (const row of paragraphs) {
         const period = row.match(pattern);
         if (!period) continue;
         const from = dateOf(period[1], today);
         const to = dateOf(period[2], today);
         if (!from || !to || from > to) throw new Error("Invalid pool closure dates");
+        if ([[period[1], from], [period[2], to]].some(([text, date]) =>
+          weekdayStart.test(text) && weekdays[weekday(date)] !== text.split(/\s+/u)[0].toLowerCase())) continue;
         exceptions.push({ from, to, kind: group.kind, label: group.label, intervals: [] });
+        if (to >= today) notices.push({ from, to, text: row.replace(/\s+Läs mer här\.?$/iu, ""), url: source.url });
       }
     }
     return group;
   });
-  return { hours, exceptions };
+  if (venue.id === "navet-umea") {
+    for (const row of paragraphs) {
+      const text = row.replace(/^•\s*/u, "");
+      const event = text.match(/^(\p{L}+)\s+(\d{1,2}\s+\p{L}+)\s+.*\bsimtävling\b.*\bMotionssimmet är fortsatt tillgängligt\b.*\b50-metersbassängen\b/iu);
+      if (!event) continue;
+      const date = dateOf(event[2], today);
+      if (date && date >= today && weekdays[weekday(date)] === event[1].toLowerCase()) {
+        notices.push({ from: date, to: date, text, url: source.url });
+      }
+    }
+  }
+  return { hours, exceptions, notices };
 }
 
 function parseKungsorPoolHours($, _venue, source) {
@@ -5252,10 +5268,11 @@ function parseWeekdayAdmission($, _venue, source) {
   const end = minutes(cutoff[1], cutoff[2]);
   if (!(window.start < end && end <= window.end)) throw new Error("Invalid public swimming cutoff");
   const week = span => weekdays.map((_, day) => day < 5 ? [span] : []);
+  const divingClosure = lines($, $(".af-importantMsg h2")).find(text => /^Hoppbassängen avstängd tills vidare$/iu.test(text));
   return { hours: [
     makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap" }, week(window), source),
     makeGroup({ label: "Insläpp", kind: "entry" }, week({ start: window.start, end }), source),
-  ] };
+  ], notices: divingClosure ? [{ text: divingClosure, ongoing: true, url: source.url }] : [] };
 }
 
 function parseNoraHours($, _venue, source, today) {
@@ -11450,6 +11467,9 @@ function parseSavsjoHours($, _venue, source, today) {
 
 function parsePublicPoolTables($, venue, source, today) {
   const exceptions = [];
+  const notices = [];
+  const pageDate = $("#content-footer .last-updated time[datetime]").first().attr("datetime");
+  const referenceDate = /^\d{4}-\d{2}-\d{2}$/u.test(pageDate) && Number.isFinite(Date.parse(pageDate)) ? pageDate : today;
   const hours = venue.groups.map(spec => {
     const tables = heading($, spec.heading).nextUntil("h1,h2,h3,h4", "table").toArray();
     const table = spec.tableHeader ? tables.find(node => tableRows($, node)[0]?.[0] === spec.tableHeader) : tables[0];
@@ -11465,17 +11485,29 @@ function parsePublicPoolTables($, venue, source, today) {
       week[day] = intervals ?? [];
       rows++;
       const holidayHours = note.match(/^(\d{1,2} \p{L}+) är tiderna (.+)$/iu);
-      if (holidayHours) addOverride(exceptions, group, dateOf(holidayHours[1], today), clockRanges(holidayHours[2]));
-      const closure = note.match(/\b(\d{1,2})\s*[-–]\s*(\d{1,2}) (\p{L}+) är bassängen stängd\b/iu);
+      if (holidayHours) addOverride(exceptions, group, dateOf(holidayHours[1], referenceDate), clockRanges(holidayHours[2]));
+      const closure = note.match(/\b(\d{1,2})\s*[-–]\s*(\d{1,2}) (\p{L}+) är bassängen stängd\b[^.]*\.?/iu);
       if (closure) {
-        const from = dateOf(closure[1] + " " + closure[3], today);
-        const to = dateOf(closure[2] + " " + closure[3], today);
-        if (from && to && from <= to) exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: [] });
+        const from = dateOf(closure[1] + " " + closure[3], referenceDate);
+        const to = dateOf(closure[2] + " " + closure[3], referenceDate);
+        if (from && to && from <= to) {
+          exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: [] });
+          if (to >= today) {
+            const text = closure[0].replace(/\bbassängen\b/iu, group.label.toLocaleLowerCase("sv-SE"));
+            notices.push({ from, to, text, url: source.url });
+          }
+        }
       }
     }
     if (!rows) throw new Error("Empty public pool timetable for " + spec.label);
     return group;
   });
+  for (const text of lines($, $("main p.warning"))) {
+    const change = text.match(/^Observera att 50-metersbassängen är stängd från \d{1,2}[.:]\d{2} den (\d{1,2} \p{L}+(?: 20\d{2})?)\b/iu);
+    if (!change) continue;
+    const date = dateOf(change[1], referenceDate);
+    if (date && date >= today) notices.push({ from: date, to: date, text, url: source.url });
+  }
   const holidays = [["^Stängda dagar$", "closed"], ["^Öppet till \\d{1,2}[.:]\\d{2}$", "cap"]].flatMap(([title, kind]) => {
     const header = heading($, title);
     if (!header.length) throw new Error("Public pool holiday timetable missing");
@@ -11484,7 +11516,7 @@ function parsePublicPoolTables($, venue, source, today) {
       name: normal($(node).text()).replace(/\.$/u, ""), kind, ...(end ? { end: minutes(end[1], end[2]) } : {}),
     }));
   });
-  return { hours, holidays, exceptions };
+  return { hours, holidays, exceptions, notices };
 }
 
 function parseTranasHours($, venue, source, today) {

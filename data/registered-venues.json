@@ -20988,7 +20988,7 @@
         "heading": "^Motionssim, 50-metersbassängen och bubbelpoolen$",
         "poolKind": "lap",
         "poolLength": 50,
-        "closurePattern": "från\\s+\\p{L}+\\s+(\\d{1,2}\\s+\\p{L}+)\\s+till och med\\s+\\p{L}+\\s+(\\d{1,2}\\s+\\p{L}+)\\s+håller 50-metersbassängen helt stängt"
+        "closurePattern": "från\\s+(\\p{L}+\\s+\\d{1,2}\\s+\\p{L}+)\\s+till och med\\s+(\\p{L}+\\s+\\d{1,2}\\s+\\p{L}+)\\s+håller 50-metersbassängen helt stängt"
       },
       {
         "label": "Upplevelsebad",
