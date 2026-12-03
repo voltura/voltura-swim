@@ -38,7 +38,7 @@ Run `npm test` for the test suite or `npm run build` to generate the site and sh
 
 ## Data and deployment
 
-The [coverage plan](docs/sweden-rollout.md) records the source strategy and the checklist for Stockholms län. The national geography registry uses SCB codes and the municipality website index comes from SKR. [SCB county and municipality codes](https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/lan-och-kommuner/lan-och-kommuner-i-kodnummerordning/) · [SKR municipality directory](https://skr.se/kommunerochregioner/kommunerlista.8288.html)
+The [source guide](docs/sweden-rollout.md) explains how to verify public access, add a timetable and record municipality coverage. The national geography registry uses SCB codes and the municipality website index comes from SKR. [SCB county and municipality codes](https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/lan-och-kommuner/lan-och-kommuner-i-kodnummerordning/) · [SKR municipality directory](https://skr.se/kommunerochregioner/kommunerlista.8288.html)
 
 The catalogue imports official hours, notices and schedules. Each facility page links to its sources and shows the latest successful checks. Opening status becomes unconfirmed three hours after the last successful check of a required source. **Open now** excludes unconfirmed results. [Swimming halls from Stockholms stad](https://motionera.stockholm/trana-gymma-simma/simhallarna/) · [Outdoor pools from Stockholms stad](https://motionera.stockholm/hitta-utomhusbassang/) · [Medley facilities](https://www.medley.se/vara-anlaggningar/)
 
