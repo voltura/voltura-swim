@@ -12,7 +12,7 @@ import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
-import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
+import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hagabadetPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
@@ -20,7 +20,7 @@ import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
-const factPagePools = { parkbadetKronan: parkbadetKronanDetails, koppelhallan: koppelhallanDetails, ronneby: ronnebyPoolDetails, vallentuna: vallentunaPoolDetails, norrahammar: norrahammarPoolDetails, rosenlund: rosenlundPoolDetails, hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
+const factPagePools = { parkbadetKronan: parkbadetKronanDetails, koppelhallan: koppelhallanDetails, ronneby: ronnebyPoolDetails, vallentuna: vallentunaPoolDetails, norrahammar: norrahammarPoolDetails, rosenlund: rosenlundPoolDetails, hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails, hagabadet: hagabadetPoolDetails };
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
 const sharedFactsDocuments = new Set([...Map.groupBy(venues, factsDocument)]
@@ -15612,7 +15612,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   if (venue.poolDetailsFormat) {
     const details = venue.poolDetailsFormat === "vallentuna" && !venue.hoursUrl ? vallentunaPoolDetails(published, hoursUrl)
-      : parsedFactsPage ? factPagePools[venue.poolDetailsFormat](parsedFactsPage, factsUrl, venue) : undefined;
+      : parsedFactsPage ? factPagePools[venue.poolDetailsFormat](parsedFactsPage, factsUrl, venue, checkedAt) : undefined;
     if (details) {
       section.pools = details.pools.length ? details.pools : venue.pools ?? [];
       if (details.schedules.length || !venue.schedule) section.schedules = details.schedules;

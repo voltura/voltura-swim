@@ -100,6 +100,24 @@ function temperatures(text, valueOnly = false) {
   return min > 0 && min <= max && max <= 45 ? { temperature: [min, max] } : {};
 }
 
+export function hagabadetPoolDetails($, url, venue, checkedAt) {
+  const lines = facilityPageText($, "Badanläggning");
+  const lap = lines.find(line => /^25 meters-bassäng med en temperatur på /iu.test(line));
+  const splash = lines.find(line => /^Plaskbassäng med temperatur på cirka /iu.test(line));
+  const temperature = temperatures(lap?.match(/^25 meters-bassäng med en temperatur på ([\d,]+ grader)\./iu)?.[1] ?? "", true).temperature;
+  const approximate = temperatures(splash?.match(/^Plaskbassäng med temperatur på cirka ([\d,]+ grader)\b/iu)?.[1] ?? "", true).temperature;
+  const thursday = temperatures(lap?.match(/\. Varje torsdag är det ([\d,]+ grader)\./iu)?.[1] ?? "", true).temperature;
+  const temperatureSource = { url, checkedAt };
+  const pools = venue.pools.map(pool => {
+    if (pool.name === "25 m" && temperature) return { ...pool, temperature, temperatureSource };
+    if (pool.name === "Plaskbassäng" && approximate) return { ...pool, temperatureApproximate: approximate[0], temperatureSource };
+    return pool;
+  });
+  if (lines.some(line => /^Bubbelpool\.?$/iu.test(line))) pools.push({ name: "Bubbelpool", kind: "leisure" });
+  const notes = thursday ? [`På torsdagar håller 25-metersbassängen ${String(thursday[0]).replace(".", ",")} grader.`] : [];
+  return { pools, notes, schedules: [] };
+}
+
 export async function collectActicPoolTemperature(venue, section, prior, fetchOfficial, trySource, checkedAt) {
   const { url, heading } = venue.swimSchool;
   const laps = section.pools.filter(pool => pool.kind === "lap" && pool.length === 25);

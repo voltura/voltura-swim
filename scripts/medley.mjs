@@ -45,6 +45,7 @@ const poolFactsPaths = {
   "ramdalens-sportcenter": "bad/familjebad/",
   abybadet: "hyr/",
   rasslabadet: "tillganglighetsinformation-rasslabadet/",
+  "ljungsbro-fritidscenter": "bad/",
 };
 const poolFactsUrl = venue => venue.url + (poolFactsPaths[venue.id] ?? (venue.id === "goco" ? "simning/" : "bad/"));
 const groupedTeachingPools = new Map([
@@ -407,6 +408,16 @@ function localMedleyPools(venue, $, details) {
   } else if (venue.id === "rasslabadet") {
     const basin = text.match(/Här finns en (\d{1,2})-metersbassäng/iu);
     if (basin) details.pools = [{ name: basin[1] + "-metersbassäng", length: Number(basin[1]) }];
+  } else if (venue.id === "ljungsbro-fritidscenter" && $("link[rel=canonical]").attr("href") === poolFactsUrl(venue)) {
+    const inventory = facilityPageText($, "Bassänger");
+    const whirlpool = facilityPageText($, "Bubbelpool");
+    if (!details.pools.some(pool => pool.kind === "diving") && inventory.some(line => /\ben hoppbassäng[.!]$/iu.test(line))) {
+      details.pools.push({ name: "Hoppbassäng", kind: "diving" });
+    }
+    if (!details.pools.some(pool => /^bubbelpool/iu.test(pool.name)) &&
+      whirlpool.some(line => /^I vår Relax har du bland annat tillgång till bubbelpool\./iu.test(line))) {
+      details.pools.push({ name: "Bubbelpool", kind: "leisure" });
+    }
   }
   if (count && ["pingvinen", "ramdalens-sportcenter"].includes(venue.id)) details.count = Number.parseInt(count);
 }

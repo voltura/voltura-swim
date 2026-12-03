@@ -1,8 +1,61 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
+import { load } from "cheerio";
+import { hagabadetPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
 import { importRegistered } from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
+
+test("Hagabadet keeps the nominal, Thursday and approximate readings distinct", () => {
+  const venue = venues.find(item => item.id === "hagabadet-orebro");
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const source = { url: venue.url, checkedAt };
+  const markup = `<main><h4>Badanläggning</h4><ul>
+    <li>25 meters-bassäng med en temperatur på 30 grader. Varje torsdag är det 34 grader.</li>
+    <li>Plaskbassäng med temperatur på cirka 32 grader och vattendjup på 20 cm.</li>
+    <li>Bubbelpool.</li></ul>
+    <h4>Babysim och Minisim</h4><p>Temperaturen är 34 grader.</p></main>`;
+  const details = hagabadetPoolDetails(load(markup), source.url, venue, checkedAt);
+  assert.deepEqual(details.pools, [
+    { ...venue.pools[0], temperature: [30, 30], temperatureSource: source },
+    { ...venue.pools[1], temperatureApproximate: 32, temperatureSource: source },
+    { name: "Bubbelpool", kind: "leisure" },
+  ]);
+  assert.deepEqual(details.notes, ["På torsdagar håller 25-metersbassängen 34 grader."]);
+  const removed = markup.replace("<h4>Badanläggning</h4>", "<h4>Tidigare badinformation</h4>");
+  assert.deepEqual(hagabadetPoolDetails(load(removed), source.url, venue, checkedAt).pools, venue.pools);
+});
+
+test("named basin temperatures refresh for Tranås, Skepplanda and Motala", () => {
+  const cases = [
+    ["tranas-simhall", `<h2>Varmare temperatur i lilla bassängen</h2>
+      <p>Lilla bassängen är nu tempererad till 34,5 grader. För att besöka lilla bassängen under minibad behöver du uppfylla villkoren.</p>`,
+    [undefined, [34.5, 34.5], undefined]],
+    ["skepplanda-simhall", `<h2>Om Skepplanda simhall</h2>
+      <p>Bassängen är 25 m lång och 10 m bred. Djupet är 90 cm. Normaltemperaturen på vattnet är 29 °C,
+      men vissa perioder erbjuds varmvattenbad då temperaturen höjs till 34 °C.</p>`, [[29, 29]]],
+    ["motala-simhall", `<h2>Stora bassängen</h2><p>Stora bassängen är 25 gånger 12,5 meter och vattentemperaturen är 27,6 grader.</p>
+      <h2>Lilla bassängen</h2><p>Lilla bassängen är 12,5 gånger 6 meter och vattentemperaturen är 32 grader.</p>`, [[27.6, 27.6], [32, 32]]],
+  ];
+  for (const [id, markup, expected] of cases) {
+    const venue = venues.find(item => item.id === id);
+    const config = venue.poolTemperatures;
+    const source = { url: config.url ?? venue.url, checkedAt: "2026-12-03T08:30:00Z" };
+    const section = { pools: venue.pools };
+    refreshNamedPoolTemperatures(section, undefined, config, "<main>" + markup + "</main>", source);
+    assert.deepEqual(section.pools.map(pool => pool.temperature), expected, id);
+    assert.deepEqual(section.pools.map(pool => pool.temperatureSource), expected.map(reading => reading && source), id);
+    const outage = { pools: venue.pools };
+    refreshNamedPoolTemperatures(outage, section, config, undefined, { ...source, checkedAt: "2026-12-04T08:30:00Z" });
+    assert.deepEqual(outage, section, id);
+  }
+
+  const skepplanda = venues.find(item => item.id === "skepplanda-simhall");
+  const activityOnly = `<main><p>Bassängen är 25 m lång och 10 m bred. Djupet är 90 cm.
+    Vissa perioder erbjuds varmvattenbad då temperaturen höjs till 34 °C.</p></main>`;
+  const section = { pools: skepplanda.pools };
+  refreshNamedPoolTemperatures(section, undefined, skepplanda.poolTemperatures, activityOnly, { url: skepplanda.url });
+  assert.equal(section.pools[0].temperature, undefined);
+});
 
 test("operator water temperature minimums apply to the stated outdoor basins", () => {
   const examples = [

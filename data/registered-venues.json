@@ -3395,6 +3395,11 @@
   },
   {
     "id": "tranas-simhall",
+    "poolTemperatures": {
+      "url": "https://tranas.se/uppleva-och-gora/simhallen/minibad-och-intygsbad/",
+      "heading": "Varmare temperatur i lilla bassängen",
+      "prefixes": { "Undervisningsbassängen": "Lilla bassängen är nu tempererad till " }
+    },
     "poolLaneCounts": {
       "url": "https://tranas.se/uppleva-och-gora/simhallen/",
       "prefixes": { "Stora bassängen": "Välkommen till Tranås simhall!" }
@@ -5267,6 +5272,10 @@
   },
   {
     "id": "skepplanda-simhall",
+    "poolTemperatures": {
+      "selector": "main p:contains('Normaltemperaturen på vattnet är')",
+      "prefixes": { "Simbassäng": "Bassängen är 25 m lång och 10 m bred. Djupet är" }
+    },
     "name": "Skepplanda simhall",
     "municipalityCode": "1440",
     "operator": "Ale kommun",
@@ -6537,6 +6546,13 @@
   },
   {
     "id": "motala-simhall",
+    "poolTemperatures": {
+      "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/besoka-motala-simhall/",
+      "prefixes": {
+        "Stora bassängen": "Stora bassängen är 25 gånger 12,5 meter och vattentemperaturen är ",
+        "Lilla bassängen": "Lilla bassängen är 12,5 gånger 6 meter och vattentemperaturen är "
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/relaxen/",
       "keys": ["relaxArea"],
@@ -6562,8 +6578,8 @@
       { "heading": "^Lek i stora bassängen$", "label": "Lek i stora bassängen", "kind": "swim", "poolKind": "leisure" }
     ],
     "pools": [
-      { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap", "temperature": [27.6, 27.6] },
-      { "name": "Lilla bassängen", "length": 12.5, "kind": "teaching", "temperature": [32, 32] }
+      { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap" },
+      { "name": "Lilla bassängen", "length": 12.5, "kind": "teaching" }
     ],
     "amenities": ["sauna", "gym", "classes"],
     "visit": {
@@ -21223,6 +21239,7 @@
   },
   {
     "id": "hagabadet-orebro",
+    "poolDetailsFormat": "hagabadet",
     "name": "Hagabadet",
     "municipalityCode": "1880",
     "operator": "Örebro kommun",
