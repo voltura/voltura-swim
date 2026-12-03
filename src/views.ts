@@ -7,7 +7,8 @@ import { amenityKeys, visitorAmenityKeys, facilityAmenity, stockholmOperator, ty
 import { facilityOperatorLogo } from "./operator-branding";
 import { formatDistance, formatLengths, type DistanceUnits } from "./preferences";
 import type { PoolRating } from "./ratings";
-import { localizedSource, sourceTextIsOriginal } from "./source-text";
+import { localizedSource } from "./catalogue-localization";
+import { sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;

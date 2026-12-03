@@ -3,7 +3,7 @@ import test from "node:test";
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { parseRegistered } from "../scripts/registered.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { englishForSource } from "../src/source-english.ts";
+import { reviewedCatalogueEnglish } from "../src/catalogue-phrases.ts";
 
 const venue = venues.find(item => item.id === "arvika-simhall");
 const pdf = (week, version, id = "18.file") => `/download/${id}/${Date.parse(version)}/Badschema%20v.${week}.pdf`;
@@ -39,7 +39,7 @@ test("Arvika links only current, scoped kombibassängen PDFs and retains its exi
     [new URL(week50, venue.url).href, "2026-12-07", "2026-12-13"],
     [fallback, undefined, undefined],
   ]);
-  assert.equal(englishForSource(section.schedules[0].title), "Combination pool · week 49 (PDF)");
+  assert.equal(reviewedCatalogueEnglish(section.schedules[0].title), "Combination pool · week 49 (PDF)");
   assert.equal(section.hours.length, 1);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-03"), [
     { start: 375, end: 480, restricted: true, note: "Morgonsim med giltigt periodkort" },

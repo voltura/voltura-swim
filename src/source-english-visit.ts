@@ -5,22 +5,6 @@ Badentré|Pool admission
 Renovering och återöppning|Renovation and reopening
 Badentré och biljettpriser|Pool admission and ticket prices
 Priser och badregler|Prices and pool rules
-Spabad|Spa pools
-Relaxens priser och öppettider|Spa prices and opening hours
-Barnbassängens öppettider|Children’s pool opening hours
-Tider för hopptorn och sviktar|Diving platform and springboard hours
-Familjebad i varmbadet|Family swimming in the warm pool
-Familjebad för en vuxen med ett till tre barn under sju år.|Family swimming for an adult with one to three children under seven.
-Varmbadet är 10 meter brett och 78–110 centimeter djupt.|The warm pool is 10 metres wide and 78–110 centimetres deep.
-25-metershallen stängd|25-metre hall closed
-Det finns en kiosk på området som drivs i privat regi.|There is an independently operated kiosk on the premises.
-Tillgänglighet – Bryggorna kan nås med rullstol via branta ramper. En av bassängerna har manuell lift.|Accessibility – The jetties can be reached by wheelchair via steep ramps. One pool has a manual lift.
-Tillgänglighet – Entrén och entréhallen är tillgängliga med rullstol. Tillgänglig hiss, toalett med plats för elrullstol och flexrum finns. Ledarhundar och assistanshundar är välkomna.|Accessibility – The entrance and entrance hall are wheelchair accessible. There is an accessible lift, a toilet with space for a powered wheelchair and a flexible changing room. Guide dogs and assistance dogs are welcome.
-Tillgänglighet – Flexomklädningsrum finns för besökare med rörelsenedsättning. Bassängerna saknar ramp och lift ner i vattnet.|Accessibility – A flexible changing room is available for visitors with reduced mobility. There are no ramps or lifts into the pools.
-Tillgänglighet – Fråga i receptionen om du behöver använda flexomklädningsrummet.|Accessibility – Ask at reception if you need to use the flexible changing room.
-Tillgänglighet – Entrén har en ramp. Dörröppnare och entrékort ger tillträde till omklädningsrummet. Det finns hjälpmedel vid rehabbassängen.|Accessibility – There is a ramp at the entrance. Door-opening buttons and an access card provide access to the changing room. Assistive equipment is available at the rehabilitation pool.
-Tillgänglighet – En ramp leder ner till anläggningen. Rullstol kan användas på stenplattorna runt bassängerna. Tillgänglig toalett finns på dam- och herrsidan. En trappa leder ner i stora bassängen.|Accessibility – A ramp leads down to the facility. The paved areas around the pools are wheelchair accessible. An accessible toilet is available on both the women’s and men’s sides. Steps lead into the large pool.
-Anläggningen är kontantfri. Bubbelpoolen finns i relaxavdelningen, som har egen entrébiljett och 18-årsgräns.|The facility is cashless. The hot tub is in the spa area, which has a separate admission ticket and is for ages 18 and over.
 Öppettider och helgdagar|Opening hours and public holidays
 Öppet bad och priser|Public swimming and prices
 Öppettider och badentré|Opening hours and pool admission
@@ -87,7 +71,6 @@ Information om dagsentré|Day admission information
 Badkort och information|Swim passes and information
 Kurser och träning|Courses and training
 Kontakta Haggårdsbadet för bokning|Contact Haggårdsbadet to book
-Kontakta Rockhammars IK|Contact Rockhammars IK
 Besöksregler|Visitor rules
 Badkalender|Swimming calendar
 Bad, bastu och bokning|Swimming, sauna and bookings
@@ -110,10 +93,6 @@ Tillgänglighet|Accessibility
 Bassänger och badregler|Pools and pool rules
 Aktuella öppettider från IK Elmer|Current opening hours from IK Elmer
 Badhusets information om öppettider|Opening hours from the swimming hall
-Naturkartan anger att badet kan vara tillfälligt stängt. Kontrollera med badet före besöket.|Naturkartan indicates that the pool may be temporarily closed. Check with the pool before visiting.
-Jörns Evenemang & Samhällsservice listar allmänt bad måndag, tisdag och fredag 15.00–19.00. Kontrollera aktuella tider med badet.|Jörns Evenemang & Samhällsservice lists public swimming on Mondays, Tuesdays and Fridays from 15:00 to 19:00. Check current hours with the pool.
-Allmänt bad enligt Jörns Evenemang & Samhällsservice|Public swimming listed by Jörns Evenemang & Samhällsservice
-Aktuella öppettider från Jörns Bad & Sport|Current opening hours from Jörns Bad & Sport
 Sommaraktiviteter i Junsele|Summer activities in Junsele
 Schema och bokning för Kaitumbadet|Kaitumbadet timetable and bookings
 Öppettider för bad och motionssim|Opening hours for swimming and lap swimming
@@ -133,7 +112,6 @@ Boka via BokaMera|Book through BokaMera
 Besöksinformation och bassängschema|Visitor information and pool timetable
 Hitta hit|Getting here
 Aktuellt från Kälarne Badet|Latest updates from Kälarne Badet
-Kommunen anger öppet bad måndagar och torsdagar under terminstid. Kontrollera aktuella klockslag med badet.|The municipality lists public swimming on Mondays and Thursdays during school terms. Check current hours with the pool.
 Bassänger och vattenrutschbana|Pools and waterslide
 Entré och öppettider|Admission and opening hours
 Relaxavdelning|Relaxation area

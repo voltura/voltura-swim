@@ -25,6 +25,8 @@ The helper checks the SHA against the official GitHub main reference. It validat
 
 Routine releases cover source collection modules, data registries, the catalogue schema, availability and facility models, and the offline seed. Changes to publisher or dependency files require an administrator to install a new baseline. UI changes are handled by Pages. A change to the installed release policy also requires an administrator installation.
 
+Add reviewed English catalogue phrases in `data/catalogue-english.json`. The app uses that dictionary for source notes and labels, and ordinary collector releases can carry it without modifying the protected translation modules.
+
 ## Roll back
 
 Use the full SHA of the currently active collector. The helper verifies it and restores that runtime's immediate predecessor. Existing publisher snapshots follow their normal publication lifecycle.
