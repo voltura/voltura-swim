@@ -9566,8 +9566,11 @@
     "id": "svedala-friluftsbad",
     "amenitiesPage": {
       "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^Välkommen till Svedala friluftsbad!.+en kiosk där du kan köpa enklare mat, dryck, godis och badartiklar\\." }
+      "keys": ["cafe", "sauna"],
+      "evidence": {
+        "cafe": "^Välkommen till Svedala friluftsbad!.+en kiosk där du kan köpa enklare mat, dryck, godis och badartiklar\\.",
+        "sauna": "Omklädningsrummen är utrustade med duschar, bastu, toaletter och låsbara skåp\\."
+      }
     },
     "name": "Svedala friluftsbad",
     "municipalityCode": "1263",
@@ -11616,6 +11619,19 @@
         "summary": "En portabel lift kan användas i alla bassänger. Du behöver ta med en assistent som kan hjälpa till. Säg till i kassan om du vill låna liften."
       }
     },
+    "amenitiesPages": [{
+      "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/",
+      "keys": ["sauna", "hotTub", "relaxArea"],
+      "evidence": {
+        "sauna": "Vill du koppla av finns det bubbelpool, ångbastu, vanlig bastu och en relaxavdelning\\.",
+        "hotTub": "Vill du koppla av finns det bubbelpool, ångbastu, vanlig bastu och en relaxavdelning\\.",
+        "relaxArea": "Vill du koppla av finns det bubbelpool, ångbastu, vanlig bastu och en relaxavdelning\\."
+      }
+    }, {
+      "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/vattengymnastik/",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vi erbjuder vattengympa terminsvis på badhuset\\." }
+    }],
     "name": "Trelleborgs badhus",
     "operator": "Trelleborgs kommun",
     "municipalityCode": "1287",
@@ -11635,11 +11651,13 @@
       "notes": [
         "Kassan stänger en timme innan bassängerna stänger.",
         "Äventyrsbadet är till för vuxna från 18 år efter kl. 17 på onsdagar. På fredagens familjekväll ska barn och ungdomar ha vuxens sällskap.",
-        "Rehabbassängen har begränsat antal platser och kostar extra."
+        "Rehabbassängen har begränsat antal platser och kostar extra.",
+        "Relaxavdelningen kräver gratis medlemskap i relaxklubben. Medlemskapet gäller i ett år."
       ],
       "links": [
         { "title": "Priser på badhuset", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/priser-pa-badhuset/" },
-        { "title": "Inför ditt besök", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/" }
+        { "title": "Inför ditt besök", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/" },
+        { "title": "Regler för relaxavdelningen", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/sakerhet-och-regler-pa-badhuset/" }
       ]
     },
     "photoSources": [{
@@ -12622,6 +12640,10 @@
       "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/oppettider-och-kontakt",
       "keys": ["cafe"],
       "unavailableEvidence": { "cafe": "^Vårt café är stängt tills\\s*vidare\\b" }
+    }, {
+      "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/vattengymnastik",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattengymnastiken hålls på (?:måndagar|tisdagar|onsdagar|torsdagar|fredagar|lördagar|söndagar)(?: jämna veckor)? klockan [0-9]{1,2}[.:][0-9]{2}\\b" }
     }],
     "directory": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus",
     "address": "Västerbrogatan 40",
@@ -12789,9 +12811,6 @@
           28
         ]
       }
-    ],
-    "amenities": [
-      "classes"
     ],
     "visit": {
       "notes": [],

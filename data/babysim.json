@@ -16,6 +16,10 @@
     "evidence": "Plats: Oxievångsbadet.{0,400}leds av utbildade babysiminstruktörer"
   },
   "trampoolin-kungsholmstorg": { "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/", "evidence": "På Kungsholmen har vi alla simkurser.{0,220}Babysim 3[-–]12 mån" },
+  "vanningen": {
+    "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/simskola-babysim-och-minisim",
+    "evidence": "Alla kurser arrangeras av Vellinge-Näsets simklubb \\(VNSK\\)\\..{0,500}Babysim [–-] för barn 3[–-]24 månader"
+  },
   "vattenhuset-alvsjo": { "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo", "evidence": "Våra anläggningar [»›] Älvsjö .{0,1600}?Kursutbud Här har vi kurserna babysim(?:sim)?skola nybörjare till 3" },
   "vattenhuset-bergshamra": { "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra", "evidence": "badanläggningar för babysimskola och småbarnssim" },
   "vattenhuset-hammarby-sjostad": { "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad", "evidence": "Våra anläggningar [»›] Hammarby Sjöstad .{0,1600}?Kursutbud Här har vi kurserna babysim(?:sim)?skola nybörjare till 3" },
