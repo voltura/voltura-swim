@@ -1249,6 +1249,11 @@
     "format": "datedOrnskoldsvik",
     "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
     "supplementalPoolsUrl": "https://ornskoldsvik.ibgo.se/APIBooking/GetFacilityObjectInformation/90",
+    "reviewedPoolLength": 20,
+    "pools": [{ "name": "Simbassäng", "kind": "lap" }],
+    "visit": {
+      "links": [{ "title": "SKL:s fallstudie om renoveringen av simhallen", "url": "https://intranet.skr.se/download/18.45167e4317e2b341b24acd02/1642679562507/7585-197-6.pdf#page=23" }]
+    },
     "address": "Köpmangatan 68",
     "district": "Bredbyn",
     "location": [
@@ -1264,6 +1269,9 @@
     "format": "datedOrnskoldsvik",
     "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
     "supplementalPoolsUrl": "https://ornskoldsvik.ibgo.se/APIBooking/GetFacilityObjectInformation/91",
+    "visit": {
+      "links": [{ "title": "SKL:s fallstudie om renoveringen av simhallen", "url": "https://intranet.skr.se/download/18.45167e4317e2b341b24acd02/1642679562507/7585-197-6.pdf#page=23" }]
+    },
     "address": "Bruksvägen 169",
     "district": "Husum",
     "location": [

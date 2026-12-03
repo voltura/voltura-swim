@@ -898,6 +898,24 @@ test("Örnsköldsvik refreshes verified pool measurements and splits municipal s
   assert.equal(removed.amenities.sauna.available, null);
 });
 
+test("Bredbyn withholds conflicting lengths and retains corroborated lanes and sauna", async () => {
+  const name = "Bredbyns simhall";
+  const url = "https://ornskoldsvik.ibgo.se/APIBooking/GetFacilityObjectInformation/90";
+  const page = '<main><p><strong>' + name + '</strong></p><p>Allmänhetens bad helgfria fredagar 17:30–20:30.</p>'
+    + '<p>Tiderna gäller: 4 september–18 december.</p></main>';
+  const run = async (length, previous) => (await importRegistered(async key => key === url ? {
+    facilityName: "Simhallar", objectName: "Bredbyn Simhall", generalInformation: "Storlek 8 x " + length + " meter Banor 4st Bastu 1st",
+  } : page, async (key, fn) => {
+    if (key === name || key === url && length) return fn();
+  }, previous, "2026-12-03T08:30:00Z", "2026-12-03"))[0];
+  const facility = await run(16), [section] = facility.sections;
+  assert.deepEqual(section.pools, [{ name: "Simbassäng", kind: "lap", lanes: 4 }]);
+  assert.equal(section.amenities.sauna.count, 1);
+  section.pools[0].length = 16;
+  assert.equal((await run(undefined, { facilities: [facility] })).sections[0].pools[0].length, undefined);
+  assert.equal((await run(20)).sections[0].pools[0].length, 20);
+});
+
 test("registered, dated public hours do not repeat and missing required sources stay unconfirmed", () => {
   const venue = { id: "fixture-dated", name: "Dated", operator: "Fixture", municipalityCode: "0192",
     format: "datedList", url: "https://example.com/",

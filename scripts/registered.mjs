@@ -14944,6 +14944,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             if (prior.contact?.source === url) section.contact = prior.contact;
             section.sources.details = prior.sources.details;
           }
+          if (venue.reviewedPoolLength) {
+            section.pools = section.pools.map(({ length, ...pool }) => length === venue.reviewedPoolLength ? { ...pool, length } : pool);
+          }
         } else if (venue.supplementalPoolsUrl) {
           const section = facility.sections[0], url = venue.supplementalPoolsUrl;
           const parsePools = venue.format === "botkyrkaTable" ? botkyrkaPoolDetails : norrtaljePoolDetails;
