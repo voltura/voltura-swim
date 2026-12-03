@@ -11,6 +11,38 @@ const site = (labels, url = venue.url, extra = "") => {
     + labels.map(([label, text = label]) => '<li><span title="' + label + '">' + text + '</span></li>').join("") + "</ul></header>" + extra;
 };
 
+test("Medley reports confirmed pool lifts, preserves the guide on outage, and withdraws it when only a reception lift remains", async () => {
+  const homepage = "https://www.medley.se/jarfallabadet/";
+  const access = homepage + "tillganglighetsinformation/";
+  const names = ["jarfallabadet", ...Array.from({ length: 11 }, (_, i) => "test-" + i)];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + "</div>";
+  const lifts = "Direkt via FLEX, når du Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol kan ta sig ner i bassängerna. "
+    + "Du behöver säga till om assistans från personalen för att nyttja dessa lyftplan. Även 50 m bassängen har lyftplan.";
+  const refresh = async (poolGuide, previous) => {
+    const result = await importMedley(async url => {
+      if (url.endsWith("/vara-anlaggningar/")) return directory;
+      if (url.endsWith("/sitemap-0.xml")) return `<urlset><url><loc>${access}</loc></url></urlset>`;
+      if (url === homepage) return site([], homepage);
+      if (url === homepage + "oppettider/") return week;
+      if (url === access && poolGuide !== undefined) return `<link rel="canonical" href="${access}"><main>
+        <h4>Inne i badhuset</h4><p>Hiss finns till receptionen.</p><h4>Till bassängrummet</h4><p>${poolGuide}</p></main>`;
+      throw new Error("Source unavailable");
+    }, async (_url, read) => { try { return await read(); } catch { return undefined; } }, previous,
+    previous ? date + "T13:00Z" : checkedAt, date);
+    return result.venues[0];
+  };
+  const confirmed = await refresh(lifts);
+  const section = confirmed.sections[0];
+  assert.deepEqual(section.amenities.accessible, { available: true, source: { url: access, checkedAt } });
+  assert.ok(section.visit.notes.some(note => note.includes("Multibassäng 1 och 50-metersbassängen har lyftplattformar")));
+  const previous = { facilities: [confirmed] };
+  const outage = (await refresh(undefined, previous)).sections[0];
+  assert.deepEqual(outage.amenities.accessible, section.amenities.accessible);
+  assert.deepEqual(outage.visit.notes, section.visit.notes);
+  const removed = (await refresh("Multibassäng 1 nås från flexomklädningsrummet.", previous)).sections[0];
+  assert.ok(!removed.visit.notes.some(note => note.startsWith("Tillgänglighet – ")));
+});
+
 test("Medley reads explicit features at the current venue and requires specific evidence for a diving tower", () => {
   const labels = [["Bastu", "2 Bastur"], ["Bastu"], ["Café"], ["Gym"], ["Bubbelpool", "Bubbelpooler"], ["Relax"],
     ["Vattenträning"], ["Gruppträning"], ["Tillgänglighet"], ["Hopptorn & trampolin"], ["Trampolin"], ["Simskola & Simkurser"]];

@@ -2639,6 +2639,14 @@
         "url": "https://www.ekero.se/uppleva-gora/badhuset/grupptraning-och-vattenfys",
         "keys": ["classes"],
         "evidence": { "classes": "I bokningssystemet ser du vilka dagar och tider som vi erbjuder gruppträning och vattenfys" }
+      },
+      {
+        "url": "https://www.ekero.se/uppleva-gora/badhuset/tillganglighet-i-badhuset",
+        "accessibilityGuide": {
+          "heading": "Exempel på tillgänglighet för dig med fysiska tillgänglighetsvariationer",
+          "pattern": "en plattform som kan sänkas ner i den så kallade multibassängen.*mobil lyft i alla bassänger\\. Glöm inte att ta med en egen sele och en ledsagare \\(har du ledsagare får hen följa med in gratis\\)",
+          "summary": "Alla bassänger kan nås med mobil lift. Ta med egen sele och en ledsagare. Ledsagaren går in gratis. Multibassängen har även en lyftplattform."
+        }
       }
     ],
     "poolDetailsFormat": "ekero",
@@ -2777,6 +2785,13 @@
       "keys": ["relaxArea", "sauna", "hotTub", "cafe"],
       "evidence": { "sauna": "Relaxens bastur, bubbelpool", "hotTub": "Relaxens bastur, bubbelpool", "cafe": "^Kassa, café och shop$" }
     },
+    "amenitiesPages": [{
+      "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html",
+      "accessibilityGuide": {
+        "pattern": "Undervisningsbassängen\\s*Det finns även en bassäng med höj- och sänkbar botten och lyft för upp till 135 kg\\..*ofta reserverad för simskola, men är den ledig gäller din biljett även här\\.",
+        "summary": "Undervisningsbassängen har en lift för upp till 135 kg. Bassängen är ofta bokad för simskola. Din badbiljett gäller där när bassängen är ledig."
+      }
+    }],
     "name": "Gustavsbergsbadet",
     "municipalityCode": "0120",
     "operator": "Gustavsbergsbadet AB",
@@ -3179,6 +3194,14 @@
   },
   {
     "id": "kvarnbadet",
+    "amenitiesPage": {
+      "url": "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/utebad-kvarnbadet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "Det finns även en bassänglift som kan användas för att enkelt förflytta en person direkt från rullstolen ner i vattnet\\.",
+        "summary": "Det finns en bassänglift för att komma från rullstol ner i vattnet. Fråga personalen vilken bassäng liften kan användas i."
+      }
+    },
     "poolLaneCounts": {
       "url": "https://www.tabysim.se/var-verksamhet/simskola/simskola-kvarnbadet-vallentuna/",
       "heading": "Simskola - Kvarnbadet Vallentuna",
@@ -4415,7 +4438,13 @@
       "selector": "main table:has(caption:contains('Öppettider för hopptorn och vattenrutschbana'))",
       "evidence": { "divingTower": "^\\d{1,2}\\.\\d{2}\\s*[–-]\\s*\\d{1,2}\\.\\d{2}$" }
     }],
-    "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/", "accessibilityGuide": { "pattern": "^En flyttbar handikapplift finns till fyra av våra pooler\\b" } },
+    "amenitiesPage": {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+      "accessibilityGuide": {
+        "pattern": "Till undervisningsbassängen finns ett lyftbord\\.\\s*Kontakta badhuset för mer information om när bassängen är ledig\\..*En flyttbar handikapplift finns till fyra av våra pooler, bubbelpoolen, rekreationsbassängen, varmpoolen och motionsbassängen\\.",
+        "summary": "En mobil lift kan användas i motionsbassängen, rekreationsbassängen, bubbelpoolen och varmpoolen. Undervisningsbassängen har en egen lyftplattform. Kontakta badhuset för att få veta när undervisningsbassängen är ledig."
+      }
+    },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
     "name": "Norrtälje badhus",
     "municipalityCode": "0188",

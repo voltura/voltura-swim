@@ -53,6 +53,51 @@ const groupedTeachingPools = new Map([
 ]);
 const nackenbadetMunicipalPage = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
 const nackenbadetProjectFaq = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/nya-nackenbadet/faq/";
+const poolAccessibility = {
+  jarfallabadet: {
+    heading: "Till bassängrummet",
+    pattern: /Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen.*Även 50 m bassängen har lyftplan\./iu,
+    summary: "Multibassäng 1 och 50-metersbassängen har lyftplattformar ner i vattnet. Be personalen om hjälp. Multibassäng 1 nås från flexomklädningsrummet och lyftplattformen används med en särskild rullstol.",
+  },
+  "lidingo-simhall": {
+    heading: "Till bassängrummet",
+    pattern: /Direkt via KOMBI, når du Multibassängen som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen/iu,
+    summary: "Från kombiomklädningsrummet kommer du till multibassängens lyftplattform. Plattformen används med en särskild rullstol. Be personalen om hjälp.",
+  },
+  "nacka-simhall": {
+    heading: "Bassängerna",
+    pattern: /Det finns en mobil lift från bassängkanten ner till bassängen\./iu,
+    summary: "En mobil bassänglift går från bassängkanten ner i vattnet.",
+  },
+  nackenbadet: {
+    url: nackenbadetMunicipalPage,
+    heading: "Fakta",
+    pattern: /Tillgänglighetsanpassad bassänghiss\./iu,
+    summary: "Nacka kommun uppger att det finns en bassänglift. Fråga personalen vilken bassäng liften kan användas i.",
+  },
+  "sollentuna-sim-och-sporthall": {
+    heading: "Till bassängrummet",
+    pattern: /Vid den stora bassängen och undervisningsbassängen finns det patient hissar.*säga till om assistans från personalen.*om du inte har en egen assistans med dig\./iu,
+    summary: "Det finns bassängliftar vid 25-metersbassängen och undervisningsbassängen. Be personalen om hjälp om du kommer utan egen assistans.",
+  },
+  solskiftesbadet: {
+    pattern: /Solskiftesbadet är endast öppet i samband med bokade aktiviteter\..*En lyft finns för att ta sig i och ur bassängerna, samt en stolslyft till stora bassängen\./iu,
+    summary: "Badet är öppet vid bokade aktiviteter. Det finns en lift för att komma i och ur bassängerna och en stollift vid 12-metersbassängen.",
+  },
+  "taby-simhall": {
+    heading: "Plan 2 - Bassäng",
+    pattern: /Multibassäng 1 och 2 samt stora bassäng är tillgänglighetsanpassade med trappa och hiss ner i bassäng\./iu,
+    summary: "50-metersbassängen och multibassäng 1 och 2 har trappor och hiss ner i vattnet. Se bassängernas egna öppettider inför besöket.",
+  },
+  "tyreso-aquarena": {
+    pattern: /Multibassängen är utrustad av en hiss för rullstolsbundna\. Be personal om hjälp för att använda den\./iu,
+    summary: "Multibassängen har en bassänglift. Be personalen om hjälp att använda den och se öppettiderna för lek i multibassängen inför besöket.",
+  },
+  vilundabadet: {
+    pattern: /Multibassängen är utrustad med en taklyft för rullstolsburna\..*I familjebadet finns en handikappramp så man kan köra ner med rullstol i bassängen\./iu,
+    summary: "Multibassängen har en taklift. I familjebadet finns en ramp ner i vattnet som kan användas med rullstol.",
+  },
+};
 const outdoorSections = {
   hjortensbergsbadet: {
     facilityName: "Hjortensbergsbadet",
@@ -746,6 +791,18 @@ async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
   });
 }
 
+async function collectMedleyPoolAccessibility(venue, section, prior, sourceUrl, fetchOfficial, trySource, checkedAt) {
+  const { url = sourceUrl, heading, pattern, summary } = poolAccessibility[venue.id];
+  if (!url) return;
+  const guide = await trySource(url, async () => {
+    const page = load(await fetchOfficial(url));
+    if (page("link[rel=canonical]").attr("href") !== url) throw new Error("Unrecognized accessibility page");
+    const lines = heading ? facilityPageText(page, heading) : visitorInfoLines(page);
+    return { description: pattern.test(lines.join(" ")) ? summary : "" };
+  });
+  applyAccessibilityGuide(section, prior, url, checkedAt, guide);
+}
+
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley" && !municipalSwimming.has(facility.id.replace(/^medley-/u, ""))).map(facility => [facility.id, facility]));
   const [roster, sitemap] = await Promise.all([
@@ -794,6 +851,10 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         const access = officialLinks.get(venue.id);
         await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource,
           access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? []);
+        if (Object.hasOwn(poolAccessibility, venue.id)) {
+          const accessUrl = access?.url ?? (sitemap ? undefined : prior?.sections[0].amenities.accessible?.source?.url);
+          await collectMedleyPoolAccessibility(venue, updated.sections[0], prior?.sections[0], accessUrl, fetchOfficial, trySource, stamp);
+        }
         return updated;
       });
       return result ?? prior;
