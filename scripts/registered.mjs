@@ -7,7 +7,7 @@ import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
-import { addDays, holidayDates, weekday } from "../src/availability.ts";
+import { addDays, holidayDates, localClock, weekday } from "../src/availability.ts";
 import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
@@ -7909,7 +7909,43 @@ function parseArbogaHours($, venue, source, today, factsPage) {
   return { hours, notices };
 }
 
-function parseArvika($, _venue, source, today) {
+function arvikaComboSchedules($, venue, source, today) {
+  const links = $("main .sv-text-portlet-content").filter((_, node) =>
+    lines($, node).some(row => /^De tider som anges är kombibassängen öppen för allmänheten\./iu.test(row)))
+    .find("a[href]");
+  const origin = new URL(source.url).origin;
+  const weeks = new Map();
+  for (const link of links) {
+    const url = URL.parse($(link).attr("href"), source.url);
+    if (!url || url.origin !== origin || url.username || url.password) continue;
+    const file = url.pathname.match(/^\/download\/[^/]+\/(\d{13})\/Badschema%20v\.(\d{1,2})\.pdf$/iu);
+    const title = normal($(link).clone().children().remove().end().text()).match(/^Öppettider vecka (\d{1,2})$/iu);
+    if (!file || !title || Number(file[2]) !== Number(title[1])) continue;
+    const week = Number(file[2]);
+    if (week < 1 || week > 53) continue;
+
+    // The PDF identifies the week but omits the year. Use the dated Sitevision file version
+    // to select the nearby ISO week, including a December upload for week 1.
+    const version = Number(file[1]);
+    const published = localClock(new Date(version)).date;
+    const year = Number(published.slice(0, 4));
+    const starts = [year - 1, year, year + 1].flatMap(candidate => {
+      const start = isoWeekStart(candidate, week);
+      return start < isoWeekStart(candidate + 1, 1) ? [start] : [];
+    });
+    const from = starts.find(start => start <= addDays(published, 31) && addDays(start, 6) >= published);
+    if (!from) continue;
+    const to = addDays(from, 6);
+    if (to < today || (weeks.get(from)?.version ?? 0) >= version) continue;
+    weeks.set(from, { version, schedule: { title: `Kombibassängen · vecka ${week} (PDF)`, url: url.href,
+      from, to, checkedAt: source.checkedAt } });
+  }
+  const schedules = [...weeks.values()].map(({ schedule }) => schedule).sort((a, b) => a.from.localeCompare(b.from));
+  if (venue.schedule) schedules.push({ title: "Alla veckoscheman för kombibassängen", url: new URL(venue.schedule, venue.url).href });
+  return schedules;
+}
+
+function parseArvika($, venue, source, today) {
   const rows = lines($, $("main"));
   const schedule = rows.filter(row => weekdayStart.test(row) && /:\s*kl\.?\s*\d/iu.test(row));
   const week = parseWeek(schedule.map(row => row.replace(/:\s*kl\.?\s*/iu, ": ")));
@@ -7953,7 +7989,7 @@ function parseArvika($, _venue, source, today) {
     const to = addDays(isoWeekStart(value, Number(summer[2])), 6);
     exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: [] });
   }
-  return { hours: [group], holidays, exceptions };
+  return { hours: [group], holidays, exceptions, schedules: arvikaComboSchedules($, venue, source, today) };
 }
 
 function parseGrums($, _venue, source) {

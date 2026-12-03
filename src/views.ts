@@ -269,9 +269,9 @@ function facilityNotices(facility: Facility, ctx: ViewContext, expanded: boolean
 function scheduleRows(section: Section, ctx: ViewContext) {
   const { t, now, locale, online } = ctx;
   const today = localClock(now).date;
-  if (!section.schedules.length) return `<p class="muted">${e(t("schedulesMissing"))}</p>`;
-  return section.schedules.map((schedule, index) => {
-    const active = online && schedule.to && schedule.to >= today && schedule.checkedAt && fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
+  const rows = section.schedules.map((schedule, index) => {
+    if (schedule.to && schedule.to < today) return "";
+    const active = online && schedule.to && schedule.checkedAt && fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
       ? schedule.windows?.filter(window => window.date >= today) ?? [] : [];
     const dates = [...new Set(active.map(window => window.date))];
     const datedTitle = !sourceTextIsOriginal() && locale === "en" && schedule.from && schedule.to && (schedule.length || /simhoppsbassäng/iu.test(schedule.title))
@@ -284,6 +284,7 @@ function scheduleRows(section: Section, ctx: ViewContext) {
         <dl class="hours-grid lane-grid" data-windows="${e(section.id)}:${index}">${laneRows(dates[0], active, ctx)}</dl>
       </details>` : ""}</div>`;
   }).join("");
+  return rows ? `<h3>${e(t("schedule"))}</h3>${rows}` : "";
 }
 
 export function laneRows(date: string, windows: NonNullable<Section["schedules"][number]["windows"]>, { t, locale }: ViewContext) {
@@ -313,7 +314,7 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
       const entries = section.hours.filter(group => group.kind === "swim").flatMap(group => publicHoursFor(section, group, day) ?? []).filter(interval => !interval.restricted);
       const unique = [...new Map(entries.map(entry => [`${entry.start}:${entry.end}`, entry])).values()];
       return `<div><dt>${e(formattedDate(day, ctx.locale))}</dt><dd>${intervals(unique, t)}</dd></div>`;
-    }).join("")}</dl></details>` : ""}${section.schedules.length ? `<h3>${e(t("schedule"))}</h3>${scheduleRows(section, ctx)}` : ""}
+    }).join("")}</dl></details>` : ""}${scheduleRows(section, ctx)}
   </section>`;
 }
 

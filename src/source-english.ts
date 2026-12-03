@@ -126,6 +126,7 @@ Priser|Prices
 Hitta hit/kontakt|Directions and contact information
 Trivselregler|Pool rules
 Bassängschema|Pool schedule
+Alla veckoscheman för kombibassängen|All weekly schedules for the combination pool
 Skola|School session
 Avrigg|Equipment removal
 Polo USM Grundserie|Swedish youth water polo league
@@ -314,6 +315,7 @@ const policies: [RegExp, (...values: string[]) => string][] = [
   [/^endast kvinnor ([\d.–]+) och bassängerna stänger (\d{1,2}\.\d{2})$/u,
     (window, end) => `Women only ${clocks(window)}. Pools close at ${clocks(end)}.`],
   [/^inget motionssim från (\d{1,2}\.\d{2})$/u, time => `No lap swimming from ${clocks(time)}`],
+  [/^kombibassängen · vecka (\d{1,2}) \(pdf\)$/u, week => `Combination pool · week ${week} (PDF)`],
 ];
 
 export function englishForSource(text: string): string | undefined {
