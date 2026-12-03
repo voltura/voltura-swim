@@ -6909,7 +6909,27 @@
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^Här finns svikter på \\d+ och \\d+ meter (?:och|samt) plattform på \\d+, \\d+ och \\d+ meter\\." }
     }],
-    "poolTemperatures": { "headings": { "Multibassäng": "Multibassäng" } },
+    "poolTemperatures": [
+      { "headings": { "Multibassäng": "Multibassäng" } },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/bassang-50-meter/",
+        "heading": "Bassäng 50 meter",
+        "prefixes": { "50 m": "Vattentemperatur:" },
+        "valueOnly": true
+      },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/bassang-25-meter/",
+        "heading": "Bassäng 25 meter",
+        "prefixes": { "25 m": "Vattentemperatur:" },
+        "valueOnly": true
+      },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/",
+        "heading": "Hoppbassäng",
+        "prefixes": { "Hoppbassäng": "Vattentemperatur:" },
+        "valueOnly": true
+      }
+    ],
     "poolLaneCounts": [
       {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/bassang-50-meter/",
