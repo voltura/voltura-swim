@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { dividedGroups, dividedLaneWindows } from "./medley-divided-lanes.mjs";
+import { dividedGroups, dividedLaneWindows, jarfallabadetShortCourses } from "./medley-divided-lanes.mjs";
 import { hoursFor, noticeApplies, publicHoursFor } from "../src/availability.ts";
 import { stockholmTime } from "./classes.mjs";
 
@@ -277,17 +277,31 @@ export async function collectMedleyLanes(section, previous, homeHtml, fetchOffic
     const windows = admittedLanes(current.windows);
     Object.assign(link, { from: today, to, windows, checkedAt });
     lanes = current.lanes;
+    for (const { title, length, windows } of current.shortCourses ?? []) {
+      const admitted = publicWindows(section, windows, length, today);
+      if (admitted.length) section.schedules.push({ title, url, length, from: today, to, checkedAt, windows: admitted });
+    }
     for (const { pool, title, windows } of current.secondary ?? []) {
       const admitted = publicWindows(section, windows, undefined, today, pool);
       if (admitted.length) section.schedules.push({ title, url, from: today, to, checkedAt, windows: admitted });
     }
   } else if (current === undefined) {
     const old = previous?.schedules.find(item => item.url === url && item.title !== lidingoMultiPool.title
+      && !jarfallabadetShortCourses.some(course => course.title === item.title)
       && item.from <= today && item.to >= today && item.windows && item.checkedAt);
     if (!old) return;
     const windows = admittedLanes(old.windows);
     Object.assign(link, { from: old.from, to: old.to, windows, checkedAt: old.checkedAt });
     if (old.length === length) lanes = previous.pools.find(item => item.length === length)?.lanes;
+    if (slug === "jarfallabadet") {
+      for (const { title, length } of jarfallabadetShortCourses) {
+        const schedule = previous.schedules.find(item => item.url === url && item.title === title && item.length === length
+          && item.from <= today && item.to >= today && item.windows && item.checkedAt);
+        if (!schedule) continue;
+        const windows = publicWindows(section, schedule.windows, length, today);
+        if (windows.length) section.schedules.push({ ...schedule, windows });
+      }
+    }
     if (isSolna) for (const { pool, title } of solnaSecondaryPools) {
       const schedule = previous.schedules.find(item => item.url === url && item.title === title && item.from <= today && item.to >= today && item.windows && item.checkedAt);
       if (!schedule) continue;

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseMedley } from "../scripts/medley.mjs";
 import { dividedGroups, dividedLaneWindows } from "../scripts/medley-divided-lanes.mjs";
+import { collectMedleyLanes } from "../scripts/medley-lanes.mjs";
 
 const date = "2026-12-03";
 function booking(label, from, to) {
@@ -28,6 +29,68 @@ test("a full-length lane requires agreeing simultaneous bookings on both halves 
   assert.deepEqual(dividedLaneWindows("jarfallabadet", data, date, date).windows, []);
   data.get(shallow).resources.pop();
   assert.throws(() => dividedLaneWindows("jarfallabadet", data, date, date), /differ/u);
+});
+
+test("Järfällabadet separates the booked short-course lanes from full-length and transverse formats", async () => {
+  const slug = "jarfallabadet";
+  const [deep, shallow] = dividedGroups(slug);
+  const deepMotion = booking(".Motionssim 25m", "06:00", "10:00");
+  const shortFast = booking(".Snabb-bana 25m", "06:00", "10:00");
+  const whole = booking(".Motionssim 50m", "06:00", "07:00");
+  const deepData = group(["Bana0, 25:an", "Bana1, 25:an", "Bana2, 25:an"], [[deepMotion], [shortFast], [whole]], 100);
+  const shallowData = group(["Bana0, 23.5:an", "Bana1, 23.5:an", "Bana2, 23.5:an"], [
+    [booking(".Motionssim 23,5m", "06:00", "10:00")],
+    [booking("50 m, Järfällaförening", "07:00", "08:00"), booking(".Snabb-bana 23,5m", "08:00", "10:00")],
+    [whole, booking(".Snabb-bana tvären 25m", "08:15", "08:45")],
+  ], 200);
+  const result = dividedLaneWindows(slug, new Map([[deep, deepData], [shallow, shallowData]]), date, date);
+  const counts = windows => windows.map(window => [window.start, window.end, window.publicLanes]);
+  assert.equal(result.lanes, 3);
+  assert.deepEqual(counts(result.windows), [[420, 480, 1]]);
+  assert.deepEqual(result.shortCourses.map(course => course.length), [25, 23.5]);
+  assert.deepEqual(counts(result.shortCourses[0].windows), [[420, 480, 2], [480, 540, 1], [540, 660, 2]]);
+  assert.deepEqual(counts(result.shortCourses[1].windows), [[420, 540, 1], [540, 555, 2], [585, 660, 2]]);
+
+  const website = "https://www.medley.se/jarfallabadet/";
+  const url = website + "bassangschema/";
+  const config = '<script>const facility = {"slug":"jarfallabadet","key":12443};</script>';
+  const home = '<link rel="canonical" href="' + website + '">' + config;
+  const page = '<link rel="canonical" href="' + url + '">' + config + "<medley-pool-schedule></medley-pool-schedule>";
+  const base = "https://api-brp.medley.se/BusinessUnits/12443/BookableResources";
+  const query = "/Schedule?itemId=0&periodStart=2026-12-03&periodEnd=2026-12-09";
+  const feeds = new Map([
+    [url, page], [base, [{ id: 315, name: deep }, { id: 316, name: shallow }]],
+    [base + "/315/Items", deepData.resources], [base + "/315" + query, deepData.schedule],
+    [base + "/316/Items", shallowData.resources], [base + "/316" + query, shallowData.schedule],
+  ]);
+  const section = () => ({
+    website, schedules: [{ title: "Bassängschema", url }], pools: [{ name: "50 m", length: 50, kind: "lap" }],
+    holidays: [], notices: [], exceptions: [],
+    hours: [
+      { kind: "swim", label: "Simhall & Gym", week: Array(7).fill([{ start: 450, end: 645 }]) },
+      { kind: "entry", label: "Reception & Café", week: Array(7).fill([{ start: 420, end: 600 }]) },
+    ],
+  });
+  const stamp = date + "T06:00:00Z";
+  const fresh = section();
+  await collectMedleyLanes(fresh, undefined, home, async request => {
+    assert(feeds.has(request));
+    return feeds.get(request);
+  }, (_, fn) => fn(), stamp, date);
+  assert.deepEqual(fresh.pools.map(pool => [pool.length, pool.lanes]), [[50, 3]]);
+  assert.deepEqual(fresh.schedules.map(schedule => [schedule.length, counts(schedule.windows)]), [
+    [50, [[450, 480, 1]]],
+    [25, [[450, 480, 2], [480, 540, 1], [540, 600, 2]]],
+    [23.5, [[450, 540, 1], [540, 555, 2], [585, 600, 2]]],
+  ]);
+
+  const retry = section();
+  retry.exceptions.push({ label: "Reception & Café", kind: "entry", from: date, to: date, intervals: [{ start: 480, end: 600 }] });
+  await collectMedleyLanes(retry, fresh, home, async () => { throw Error("offline"); }, async (_, fn) => {
+    try { return await fn(); } catch { return undefined; }
+  }, date + "T07:00:00Z", date);
+  assert.ok(retry.schedules.every(schedule => schedule.checkedAt === stamp));
+  assert.deepEqual(retry.schedules.map(schedule => counts(schedule.windows)[0]?.[0]), [undefined, 480, 480]);
 });
 
 test("Munktell only reports explicitly activated full-length tracks without treating them as the pool capacity", () => {

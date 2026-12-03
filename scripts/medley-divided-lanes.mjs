@@ -4,6 +4,12 @@ import { stockholmTime } from "./classes.mjs";
 // lane number on its other side independently agrees for the same minutes.
 const public50 = /^(?:motions?sim|snabb-?bana) 50\s*m(?: 2,0m bredd)?\.?$/iu;
 const tabyPublic = /^(?:Motionssim|Snabbana)$/iu;
+export const jarfallabadetShortCourses = [
+  { title: "Bassängschema · Djupa 25:an", length: 25, lap: /^(?:motionssim|snabb-?bana) 25\s*m$/iu },
+  { title: "Bassängschema · Grunda 23,5:an", length: 23.5, lap: /^(?:motionssim|snabb-?bana) 23[,.]5\s*m$/iu },
+];
+const fullCourse = /\b50\s*m(?:\b|eter)/iu;
+const transverse = /\btvär\p{L}*/iu;
 const layouts = {
   jarfallabadet: [
     ["2 Simhallen Djupa 25:an", /^Bana(\d+), 25:an$/u, public50],
@@ -59,6 +65,7 @@ export function dividedLaneWindows(slug, data, from, to) {
   }
   // Munktell's five bookable 50 m tracks form only part of its physical pool.
   const snapshot = { ...(slug !== "munktellbadet" && { lanes: numbers.length }), windows: [] };
+  if (slug === "jarfallabadet") snapshot.shortCourses = jarfallabadetShortCourses.map(({ title, length }) => ({ title, length, windows: [] }));
   if (sides.some(({ group }) => !group.schedule.length)) return snapshot;
   const events = [];
   for (const [side, { numbers: items, group }] of sides.entries()) {
@@ -87,17 +94,36 @@ export function dividedLaneWindows(slug, data, from, to) {
         bookings.push(event);
         byLane.set(event.number, bookings);
       }
-      const confirmed = [...byLane.values()].filter(bookings => bookings.every(event => event.public)
+      const activeLanes = [...byLane.values()];
+      const confirmed = activeLanes.filter(bookings => bookings.every(event => event.public)
         && bookings.some(event => event.side === 0) && bookings.some(event => event.side === 1)
         && (!isTaby || sameTabyBooking(bookings)));
-      if (!confirmed.length) continue;
-      const activities = [...new Set(confirmed.flat().filter(event => event.side === 0).map(event => event.label))].sort();
-      const last = snapshot.windows.at(-1), publicLanes = confirmed.length;
-      if (last?.date === date && last.end === start && last.publicLanes === publicLanes && last.activities.join("\n") === activities.join("\n")) last.end = end;
-      else snapshot.windows.push({ date, start, end, publicLanes, activities });
+      addLaneWindow(snapshot.windows, date, start, end, 0, confirmed);
+      if (snapshot.shortCourses) {
+        for (const [side, course] of snapshot.shortCourses.entries()) {
+          addLaneWindow(course.windows, date, start, end, side, shortCourseLanes(activeLanes, side));
+        }
+      }
     }
   }
   return snapshot;
+}
+
+function addLaneWindow(windows, date, start, end, side, lanes) {
+  if (!lanes.length) return;
+  const activities = [...new Set(lanes.flat().filter(event => event.side === side).map(event => event.label))].sort();
+  const last = windows.at(-1), publicLanes = lanes.length;
+  if (last?.date === date && last.end === start && last.publicLanes === publicLanes && last.activities.join("\n") === activities.join("\n")) last.end = end;
+  else windows.push({ date, start, end, publicLanes, activities });
+}
+
+function shortCourseLanes(activeLanes, side) {
+  const { lap } = jarfallabadetShortCourses[side];
+  // The shallow section also schedules transverse swimming. Its longitudinal
+  // lane rows cannot establish how many of those transverse lanes are open.
+  if (side === 1 && activeLanes.some(bookings => bookings.some(event => event.side === side && transverse.test(event.label)))) return [];
+  return activeLanes.filter(bookings => bookings.some(event => event.side === side)
+    && bookings.every(event => event.side === side ? lap.test(event.label) : !fullCourse.test(event.label)));
 }
 
 function sameTabyBooking([first, second, extra]) {
