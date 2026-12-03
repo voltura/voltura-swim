@@ -11391,6 +11391,7 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "simhallsbadet-malmo",
+    "ignoredAmenityLinks": ["https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Relaxavdelningen.html"],
     "poolTemperatures": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet/Bassanger.html",
       "valueOnly": true,
@@ -22046,6 +22047,7 @@
   },
   {
     "id": "flobybadet",
+    "ignoredAmenityLinks": ["https://www.falkoping.se/odenbadet/relaxavdelningen"],
     "name": "Flobybadet",
     "operator": "Falköpings kommun",
     "municipalityCode": "1499",
@@ -22087,6 +22089,7 @@
   },
   {
     "id": "stenstorpsbadet",
+    "ignoredAmenityLinks": ["https://www.falkoping.se/odenbadet/relaxavdelningen"],
     "name": "Stenstorpsbadet",
     "operator": "Falköpings kommun",
     "municipalityCode": "1499",

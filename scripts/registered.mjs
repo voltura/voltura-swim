@@ -16122,7 +16122,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           section.exceptions.push(...gymSchedule?.exceptions.filter(override => override.kind === "gym") ?? []);
         }
         if (!sharedFactsDocuments.has(factsDocument(venue))) {
-          await addLinkedVisitorAmenities(facility.sections[0], factsHtml, facts, prior, fetchOfficial, trySource);
+          await addLinkedVisitorAmenities(facility.sections[0], factsHtml, facts, prior, fetchOfficial, trySource, {
+            ignoredLinks: venue.ignoredAmenityLinks,
+          });
         }
         if (serviceGuide) await collectGoteborgAccessibility(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp);
         if (venue.photoSources?.length === 0) facility.sections[0].photos = [];

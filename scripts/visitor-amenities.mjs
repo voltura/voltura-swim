@@ -135,7 +135,9 @@ export function visitorInfoLines($) {
     .map(node => normalize($(node).text()));
 }
 
-export async function addLinkedVisitorAmenities(section, html, url, previous, fetchOfficial, trySource, officialLinks = [], { skipAccessible = false } = {}) {
+export async function addLinkedVisitorAmenities(section, html, url, previous, fetchOfficial, trySource, {
+  officialLinks = [], ignoredLinks = [], skipAccessible = false,
+} = {}) {
   const missing = Object.entries(relatedPageTitles).filter(([key]) => !section.amenities[key] && !(skipAccessible && key === "accessible"));
   if (!missing.length || !html) return;
   const $ = load(html);
@@ -155,6 +157,7 @@ export async function addLinkedVisitorAmenities(section, html, url, previous, fe
       return target.protocol === "https:" && target.hostname === source.hostname && !target.port &&
         !target.username && !target.password && target.pathname !== source.pathname &&
         !/redog.relse|deklaration|\.pdf$/iu.test(target.pathname) && !checked.has(target.href) &&
+        !ignoredLinks.includes(target.href) &&
         (source.hostname !== "www.medley.se" || target.pathname.startsWith("/" + source.pathname.split("/")[1] + "/"));
     });
     if (!link) continue;

@@ -1015,9 +1015,41 @@ test("visitor amenities require evidence in the venue content or a related offic
     async target => {
       assert.equal(target, url);
       return "<main><p>Här finns en bassänglift.</p><p>Café Jacky's erbjuder mat och fika.</p></main>";
-    }, (_name, run) => run(), [{ title: "Tillgänglighetsinformation", url }]);
+    }, (_name, run) => run(), { officialLinks: [{ title: "Tillgänglighetsinformation", url }] });
   assert.deepEqual(section.amenities, { accessible: { available: true }, cafe: { available: true } });
   assert.equal(section.visit.links[0].url, url);
+});
+
+test("shared municipal menus do not add another pool's relaxation area", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const malmo = "https://malmo.se/Uppleva-och-gora/Bada-och-simma/";
+  const falkoping = "https://www.falkoping.se/odenbadet";
+  const hylliebadetRelax = malmo + "Hylliebadet/Relaxavdelningen.html";
+  const odenbadetRelax = falkoping + "/relaxavdelningen";
+  const discover = async (venue, target) => {
+    const ignoredLinks = registry.find(entry => entry.url === venue).ignoredAmenityLinks;
+    const section = { amenities: {} };
+    const requested = [];
+    const html = `<main><nav><a href="${target}">Relaxavdelningen</a></nav></main>`;
+    await addLinkedVisitorAmenities(section, html, venue, undefined, async url => {
+      requested.push(url);
+      return "<main><p>Här finns en relaxavdelning.</p></main>";
+    }, (_name, run) => run(), { ignoredLinks });
+    return { section, requested };
+  };
+  for (const [venue, target] of [
+    [malmo + "Simhallsbadet.html", hylliebadetRelax],
+    [falkoping + "/flobybadet", odenbadetRelax],
+    [falkoping + "/stenstorpsbadet", odenbadetRelax],
+  ]) {
+    assert.deepEqual(await discover(venue, target), { section: { amenities: {} }, requested: [] });
+  }
+  for (const [venue, target] of [[malmo + "Hylliebadet.html", hylliebadetRelax], [falkoping, odenbadetRelax]]) {
+    const { section, requested } = await discover(venue, target);
+    assert.deepEqual(requested, [target]);
+    assert.deepEqual(section.amenities.relaxArea, { available: true });
+    assert.equal(section.visit.links[0].url, target);
+  }
 });
 
 test("reviewed offer pages can explicitly rule out café or baby swimming", () => {

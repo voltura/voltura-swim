@@ -1113,9 +1113,10 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           const accessUrl = access?.url ?? (sitemap ? undefined : prior?.sections[0].amenities.accessible?.source?.url);
           await collectMedleyPoolAccessibility(venue, updated.sections[0], prior?.sections[0], accessUrl, fetchOfficial, trySource, stamp);
         }
-        await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource,
-          access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? [],
-          reviewedAccess || venue.id === "svedenbadet" ? { skipAccessible: true } : undefined);
+        await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource, {
+          officialLinks: access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? [],
+          skipAccessible: reviewedAccess || venue.id === "svedenbadet",
+        });
         return updated;
       });
       return result ?? prior;
