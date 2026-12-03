@@ -130,13 +130,15 @@ export async function collectSydpoolenDetails(section, previous, url, today, sta
     section.pools = previous.pools;
     section.sources.details = previous.sources.details;
     for (const key of ["sauna", "cafe", "hotTub"]) {
-      if (previous.amenities[key]?.available) section.amenities[key] = previous.amenities[key];
+      if (!section.amenities[key]?.source && previous.amenities[key]?.available) section.amenities[key] = previous.amenities[key];
     }
   } else if (page) {
     section.pools = page.pools.map(pool => calendar.counts?.has(pool.name) ? { ...pool, lanes: calendar.counts.get(pool.name) } : pool);
     if (calendar.teachingPool) section.pools.push({ name: "Undervisningsbassängen", kind: "teaching" });
     section.sources.details = { url, checkedAt: stamp };
-    for (const key of page.amenities) section.amenities[key] = { available: true };
+    for (const key of page.amenities) {
+      if (!section.amenities[key]?.source) section.amenities[key] = { available: true };
+    }
   }
 }
 

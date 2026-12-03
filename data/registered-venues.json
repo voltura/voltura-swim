@@ -670,8 +670,9 @@
     "amenitiesPage": { "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/sakerhet-och-trivselregler/", "keys": ["accessible"] },
     "amenitiesPages": [{
       "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "\\(\\**Hopptornet \\d{1,2}" }
+      "keys": ["divingTower", "cafe"],
+      "evidence": { "divingTower": "\\(\\**Hopptornet \\d{1,2}" },
+      "unavailableEvidence": { "cafe": "^Badet har ingen egen kiosk, men badets besökare kan handla i bowlinghallens bistro" }
     }, {
       "url": "https://www.actic.se/hitta-gym/gym-i-eslov/eslov-karlsrobadet/",
       "keys": ["gym"],
@@ -2466,6 +2467,11 @@
   },
   {
     "id": "morbybadet",
+    "amenitiesPage": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "caféet erbjuder fika och lättare mat" }
+    },
     "poolTemperatures": {
       "selector": "main .page-component-center-benefits > div",
       "prefixes": { "Barnpool": "Barnpool (" }
@@ -2537,6 +2543,11 @@
   },
   {
     "id": "sydpoolen",
+    "amenitiesPages": [{
+      "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/cafe/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Välkommen till vårt café på Actic Södertälje Sydpoolen" }
+    }],
     "amenitiesPage": {
       "url": "https://www.farledare.se/arrangor/arrangorer-a-o/profile/actic-sodertalje-sydpoolen%2C618",
       "selector": ".profile_row.row_arrangrsinformation .profile_row_value",
@@ -3495,6 +3506,11 @@
   },
   {
     "id": "tranas-simhall",
+    "amenitiesPage": {
+      "url": "https://tranas.se/uppleva-och-gora/simhallen/trivselregler-i-simhallen/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Går bra att använda mobilen när du swishar caféet\\.$" }
+    },
     "poolTemperatures": {
       "url": "https://tranas.se/uppleva-och-gora/simhallen/minibad-och-intygsbad/",
       "heading": "Varmare temperatur i lilla bassängen",
@@ -4269,6 +4285,11 @@
   },
   {
     "id": "nordpoolen",
+    "amenitiesPage": {
+      "url": "https://nordpoolen.com/aventyrsbad",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "vid starten av Vildforsen, ligger Poolcaféet" }
+    },
     "poolTemperatures": {
       "url": "https://nordpoolen.com/motionssim",
       "heading": "Undervisningsbassäng",
@@ -8134,6 +8155,10 @@
         "pattern": "I två av omklädningsrummen finns handikapplift och duschstolar\\. Undervisningsbassängen har höj- och sänkbar botten med hiss\\.",
         "summary": "Två omklädningsrum har lift och duschstolar. Undervisningsbassängen har höj- och sänkbar botten och hiss."
       }
+    }, {
+      "url": "https://www.actic.se/hitta-gym/finspang/grosvad/cafe/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Välkommen till vårt café på Actic Grosvad i Finspång" }
     }],
     "name": "Arena Grosvad",
     "municipalityCode": "0562",
@@ -9258,6 +9283,10 @@
       "url": "https://lund.se/hogevall/aventyrsbad",
       "keys": ["hotTub"],
       "evidence": { "hotTub": "Varmpoolen är igång 15 minuter varje hel och halvtimme" }
+    }, {
+      "url": "https://lund.se/hogevall/cafe-jackys",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Café Jacky's erbjuder ett brett och varierat sortiment för alla badgäster" }
     }],
     "contactUrl": "https://lund.se/hogevall/oppettider-priser-och-kontakt/kontakta-oss-pa-hogevall",
     "contactSelector": "#svid12_1b96f42f1900fd87515277e8 p:contains(\"E-post för bokning:\") a[href*=\"hogevall\"]",
@@ -9314,7 +9343,6 @@
       "sauna",
       "gym",
       "divingTower",
-      "cafe",
       "accessible"
     ],
     "visit": {
@@ -9786,6 +9814,11 @@
     "operator": "Lunds kommun",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "emmaboda-simhall",
+    "amenitiesPage": {
+      "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/om-oss.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Utöver träning och bad kan du även ta en fika i vår cafeteria" }
+    },
     "name": "Emmaboda bad- och träningscenter",
     "municipalityCode": "0862",
     "operator": "Emmaboda kommun",
@@ -9945,6 +9978,8 @@
     "id": "larkans-familjebad",
     "amenitiesPage": {
       "url": "https://www.sala.se/info/14135",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I receptionen kan du köpa fika, glass och lättare förtäring" },
       "accessibilityGuide": {
         "heading": "Tillgänglighet till bassängerna",
         "pattern": "^Vi har en lift som kan hjälpa dig med förflyttningen i och ur bassängerna\\."
@@ -17518,6 +17553,10 @@
       "accessibilityGuide": {
         "pattern": "^Simhallen är utrustad med en lift som löper mellan stora bassängen och mellanbassängen\\.$"
       }
+    }, {
+      "url": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/vi-finns-i-sporthallen",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Café Sporthallen välkomnar dig på fika och lunch" }
     }],
     "name": "Ludvikabadet",
     "operator": "Ludvika kommun",
@@ -19149,6 +19188,10 @@
       "url": "https://www.arenaskovde.se/bad--simning/hopptorn/",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^Vårt hopptorn har fast hoppplatå \\d+ meter" }
+    }, {
+      "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/ata/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Badcaféet är öppet under de tider upplevelsebadet har öppet" }
     }],
     "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
     "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
@@ -21849,6 +21892,8 @@
     "id": "eyrabadet",
     "amenitiesPage": {
       "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I anläggning finns Eyra Café och Bistro\\.$" },
       "accessibilityGuide": {
         "heading": "Tillgänglig anläggning",
         "pattern": "Till bubbelpoolen så är det ramp upp till bassängen\\. Vi erbjuder även en bassänglyft till både stora och lilla bassängen med två olika säten\\b",
@@ -21930,6 +21975,11 @@
   },
   {
     "id": "hagabadet-orebro",
+    "amenitiesPage": {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Hagabadet har ett café som har samma öppettider som badet" }
+    },
     "poolDetailsFormat": "hagabadet",
     "name": "Hagabadet",
     "municipalityCode": "1880",
@@ -24116,6 +24166,10 @@
       "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
       "keys": ["divingTower", "hotTub"],
       "evidence": { "divingTower": "Hoppbassäng med ett fem meter högt hopptorn", "hotTub": "^(?<count>\\d+) bubbelpooler som håller \\d+ grader\\.$" }
+    }, {
+      "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/kiosk-och-badshop.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Ekbacksbadets kiosk har samma öppettider som badet" }
     }],
     "name": "Ekbacksbadet",
     "municipalityCode": "1984",
@@ -24879,8 +24933,11 @@
       }
     }, {
       "url": "https://nybrosimhall.se/infor-besoket/",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "Vi har en enmeterssvikt samt en tre meters plattform att hoppa och dyka ifrån" }
+      "keys": ["divingTower", "cafe"],
+      "evidence": {
+        "divingTower": "Vi har en enmeterssvikt samt en tre meters plattform att hoppa och dyka ifrån",
+        "cafe": "^Hos oss kan du även köpa kaffe glass och lättare fika\\.$"
+      }
     }],
     "name": "Nybro simhall",
     "municipalityCode": "0881",
@@ -27823,6 +27880,11 @@
         "summary": "Ett anpassat omklädningsrum har direkt ingång till simhallen. Lift med sele finns."
       }
     },
+    "amenitiesPages": [{
+      "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Reception och café$" }
+    }],
     "name": "Väggabadet",
     "operator": "Karlshamns kommun",
     "municipalityCode": "1082",
@@ -29414,6 +29476,10 @@
       "url": "https://vara.se/varabadhus/motionssimochvattengymnastik/gym.1316.html",
       "keys": ["gym"],
       "evidence": { "gym": "^Actic driver det moderna gymmet i Vara badhus\\." }
+    }, {
+      "url": "https://vara.se/varabadhus/matochdryck.1236.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Köket stänger 30 minuter innan Vara badhus stänger" }
     }],
     "name": "Vara badhus",
     "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html",
@@ -29983,8 +30049,11 @@
     "id": "flens-simhall",
     "amenitiesPage": {
       "url": "https://flen.se/uppleva--gora/simhall",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "^Lugna avdelningen \\(Engångsbesök\\)$" },
+      "keys": ["relaxArea", "cafe"],
+      "evidence": {
+        "relaxArea": "^Lugna avdelningen \\(Engångsbesök\\)$",
+        "cafe": "En kopp färskbryggt kaffe eller varför inte en glass\\? Detta kan du köpa i kassan eller luckan i simhallen"
+      },
       "accessibilityGuide": {
         "pattern": "På de lugna avdelningarna finns det anpassade toaletter\\..*Har du en assistent eller annan personal som hjälper dig så betalar ni endast entré för en person\\. Mot uppvisande av intyg eller motsvarande\\.",
         "summary": "Anpassade toaletter finns på de lugna avdelningarna. Om du kommer med assistent eller annan personal som hjälper dig betalar ni entré för en person mot intyg eller motsvarande."
@@ -30230,6 +30299,11 @@
   },
   {
     "id": "farila-sim-och-sporthall",
+    "amenitiesPage": {
+      "url": "https://www.ljusdal.se/simhall",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Caféet erbjuder enklare förtäring som pizza, toast" }
+    },
     "name": "Färila sim- och sporthall",
     "municipalityCode": "2161",
     "operator": "Ljusdals kommun",

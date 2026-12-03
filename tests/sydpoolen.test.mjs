@@ -6,6 +6,7 @@ import { collectMorbybadetCalendar, collectSydpoolenDetails } from "../scripts/s
 test("Sydpoolen refreshes named pools, amenities and complete lane counts within public opening hours", async () => {
   const url = "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/";
   const date = "2026-12-03", stamp = date + "T10:00:00Z";
+  const cafe = { available: true, source: { url: new URL("../cafe/", url).href, checkedAt: stamp } };
   const page = `<div class="page-component-center-bath"><div class="page-component-center-bath-top">
     <h1>Bada &amp; simma på Actic Sydpoolen</h1><p>Här finns motionsbassäng, vågbassäng och en vattenrutschbana.</p></div>
     <h3>Utbud</h3><div class="page-component-center-benefits"><div>Café</div><div>Bastu</div></div></div>
@@ -20,8 +21,9 @@ test("Sydpoolen refreshes named pools, amenities and complete lane counts within
     row("Undervisningsbassängen", "", slot("08:00-10:00", "Ledig"));
   const seed = () => ({ amenities: {}, sources: {}, hours: [{ label: "Bad", kind: "swim",
     week: Array(7).fill([{ start: 510, end: 660 }]) }], exceptions: [], holidays: [] });
-  const refresh = async (rows, prior, today = date, start = 510) => {
+  const refresh = async (rows, prior, today = date, start = 510, amenities = {}) => {
     const section = seed();
+    section.amenities = { ...amenities };
     section.hours[0].week = Array(7).fill([{ start, end: 660 }]);
     await collectSydpoolenDetails(section, prior, url, today, prior ? date + "T10:30:00Z" : stamp, async (source, format) => {
       if (source === url) return today === date ? page : page.replace(date, today);
@@ -37,9 +39,11 @@ test("Sydpoolen refreshes named pools, amenities and complete lane counts within
     ["Motionsbassängen", 2], ["Vågbassängen", undefined], ["Undervisningsbassängen", undefined],
   ]);
   assert.deepEqual(section.amenities, { sauna: { available: true }, cafe: { available: true } });
+  assert.deepEqual((await refresh(rows, undefined, date, 510, { cafe })).amenities.cafe, cafe);
   const counts = section => section.schedules[0].windows.map(window => [window.start, window.end, window.publicLanes]);
   assert.deepEqual(counts(section), [[510, 540, 2], [540, 600, 1]]);
-  const outage = await refresh(rows + row("Motionsbassängen", "bana 1", ""), section, date, 540);
+  const outage = await refresh(rows + row("Motionsbassängen", "bana 1", ""), section, date, 540, { cafe });
+  assert.deepEqual(outage.amenities.cafe, cafe);
   assert.deepEqual(counts(outage), [[540, 600, 1]]);
   assert.equal(outage.schedules[0].checkedAt, stamp);
   assert.equal(outage.sources.details.checkedAt, stamp);
