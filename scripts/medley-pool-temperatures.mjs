@@ -23,9 +23,9 @@ function basin(label) {
   if (matches.length === 1) return { name: matches[0][0], kind: matches[0][1] };
 }
 
-function temperature(line) {
+export function waterTemperature(line) {
   if (/just nu|för tillfället|idag|i dag|(?:är|håller) nu|under .*veckor|tidigare|(?:vid|under) babysim|stängd|utomhus|lufttemperatur/iu.test(line)) return;
-  const match = line.match(/\b(\d{1,2}(?:[.,]\d+)?)(?:\s*(?:[-–]|till)\s*\+?(\d{1,2}(?:[.,]\d+)?))?\s*(?:grader(?:s värme)?\b|(?:[º°]|gr)\s*C\b)/iu);
+  const match = line.match(/\b(\d{1,2}(?:[.,]\d+)?)(?:\s*(?:[-–]|till)\s*\+?(\d{1,2}(?:[.,]\d+)?))?\s*(?:graders?\b|(?:[º°]|gr)\s*C\b)/iu);
   if (!match) return;
   const min = Number(match[1].replace(",", ".")), max = Number((match[2] ?? match[1]).replace(",", "."));
   if (min > 0 && max >= min && max <= 45) return [min, max];
@@ -41,7 +41,7 @@ function panelObservations($) {
     const label = line.split(/[.(]/u)[0];
     const pool = basin(label);
     if (!pool || !/\bTemperatur\s*:?\s*\d/iu.test(line)) return;
-    const degrees = temperature(line);
+    const degrees = waterTemperature(line);
     const lanes = label.match(/\bmed (\d{1,2}) banor\b/iu);
     return degrees && { ...pool, temperature: degrees, ...(lanes && { lanes: Number(lanes[1]) }) };
   }).filter(Boolean);
@@ -58,7 +58,7 @@ function proseObservations($, venue) {
     if (!candidate.length && candidate.kind === "lap" && lapSentence) candidate = basin(lapSentence);
     const following = sentences[index + 1] ?? "";
     const passage = /^Den är \d/iu.test(following) ? sentence + " " + following : sentence;
-    const degrees = temperature(passage);
+    const degrees = waterTemperature(passage);
     if (!degrees) return [];
     const lanes = candidate.kind === "lap" && lapSentence?.match(/\bmed (fyra|\d{1,2}) banor\b/iu);
     return [{ ...candidate, temperature: degrees, ...(lanes && { lanes: lanes[1] === "fyra" ? 4 : Number(lanes[1]) }) }];
@@ -69,7 +69,7 @@ function refreshChildrensPool($, pools) {
   const panel = $("main h3").filter((_, node) => normal($(node).text()) === "Barnplask").first().next();
   const values = panel.find("p").toArray().map(node => normal($(node).text()))
     .filter(text => /(?:leklandskap med|[Tt]emperatur(?:en)?|[Vv]attentemperatur)\s+/u.test(text))
-    .map(temperature).filter(Boolean);
+    .map(waterTemperature).filter(Boolean);
   if (!values.length || values.some(range => range[0] !== values[0][0] || range[1] !== values[0][1])) return;
   const matches = pools.filter(pool => /^(?:[Bb]arnbassäng(?:en)?|[Bb]arnpool(?:en)?|[Bb]arnplask|[Pp]laskbassäng(?:en)?)$/u.test(pool.name));
   if (matches.length === 1) matches[0].temperature = values[0];

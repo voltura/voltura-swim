@@ -27,6 +27,7 @@ export type Pool = {
   quantity?: number;
   length?: number;
   temperature?: [number, number];
+  temperatureSource?: Source;
   lanes?: number;
   lanesSource?: Source;
   kind?: "lap" | "teaching" | "diving" | "leisure";

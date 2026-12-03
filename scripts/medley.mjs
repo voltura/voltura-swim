@@ -1,6 +1,7 @@
 import { load } from "cheerio";
 import { hasNamedTemperatureSource, refreshMedleyPoolTemperatures } from "./medley-pool-temperatures.mjs";
 import { collectMedleyLanes } from "./medley-lanes.mjs";
+import { collectFamilyPoolTemperatures } from "./medley-family-temperatures.mjs";
 import { collectSkarblacka } from "./skarblacka.mjs";
 import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sourceAddress } from "./stockholm.mjs";
@@ -652,6 +653,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         if (venue.id === "solskiftesbadet") await solskiftePoolDetails(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);
+        await collectFamilyPoolTemperatures(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource, stamp);
         const access = officialLinks.get(venue.id);
         await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource,
           access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? []);
