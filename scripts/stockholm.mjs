@@ -133,8 +133,8 @@ export function parseContact($, scope, source, social = []) {
     [normal($(node).text()).toLowerCase(), $(node).next("dd")]));
   const phoneRow = rows.get("telefon");
   const mailRow = rows.get("e-post");
-  const phoneCandidates = [phoneRow?.text(), scope.find("a[href^='tel:']").first().text(),
-    scope.find("a[href^='tel:']").first().attr("href")];
+  const phoneCandidates = [phoneRow?.text(), ...scope.find("a[href^='tel:']").toArray().flatMap(node =>
+    [$(node).text(), $(node).attr("href")])];
   const phone = phoneCandidates.map(value => normal(value ?? "").replace(/^telefon\s*|^tel:/iu, "")).find(value =>
     /^\+?\d[\d ()-]{5,24}$/u.test(value));
   const rawEmail = mailRow?.find("a[href^='mailto:']").first().attr("href") ?? mailRow?.text()

@@ -2410,6 +2410,9 @@ test("official contact details strip email obfuscation and exclude booking links
   assert.deepEqual(parseContact($, $("main"), "https://motionera.stockholm/"), {
     phone: "08-508 40 250", email: "eriksdalsbadet@stockholm.se", facebook: "https://www.facebook.com/Eriksdalsbadet/", source: "https://motionera.stockholm/",
   });
+  const phone = load('<main><a href="tel:4626122244026122244467035277590703527759"></a>'
+    + '<a href="tel:+4626122244">026-12 22 44</a><a href="tel:+46703527759">070-352 77 59</a></main>');
+  assert.equal(parseContact(phone, phone("main"), "https://www.gavle.se/").phone, "026-12 22 44");
 });
 
 test("Stockholm's seasonal directory covers an expired facility closure across New Year", () => {
@@ -4509,6 +4512,35 @@ test("Sundsvall keeps swim and gym hours separate and stops using a past season"
   assert.deepEqual(hoursFor(section, hours, "2026-12-05"), []);
   assert.deepEqual(hoursFor(section, hours, "2026-12-24"), []);
   assert.equal(hoursFor(section, hours, "2027-06-07"), null);
+});
+
+test("Sundsvall's shared outdoor pool page does not share contacts between facilities", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const season = '<h3>Öppettider 13 juni–23 augusti 2026</h3>'
+    + '<ul><li>Måndag–fredag klockan 10.00–18.00</li><li>Lördag–söndag klockan 10.00–16.00</li></ul>';
+  const html = '<main><h2 id="h-Kubenbadet">Kubenbadet</h2><p>Kubenbadets intresseförening</p>'
+    + '<p><a href="https://www.facebook.com/kubenbadet/">Kubenbadet</a></p>'
+    + '<h2 id="h-Malandsbadet">Malandsbadet</h2>' + season + '<p><a href="tel:0730677901">073-067 79 01</a></p>'
+    + '<h2 id="h-Nackstabadet">Nackstabadet</h2>' + season + '<p><a href="https://www.facebook.com/Badetnacksta">Nackstabadet</a></p></main>';
+  const get = id => parseRegistered(venues.find(item => item.id === id), html, html,
+    "2026-12-03", "2026-12-03T08:00:00Z").sections[0].contact;
+  assert.equal(get("malandsbadet").phone, "073-067 79 01");
+  assert.equal(get("malandsbadet").facebook, undefined);
+  assert.equal(get("nackstabadet").facebook, "https://www.facebook.com/Badetnacksta");
+  assert.equal(get("nackstabadet").phone, undefined);
+  assert.equal(get("kubenbadet").facebook, "https://www.facebook.com/kubenbadet/");
+  assert.equal(get("kubenbadet").phone, undefined);
+});
+
+test("Lillhagsbadet marks the published father-and-child swim as restricted", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "lillhagsbadet");
+  const opening = '<main><h2>Öppettider och adress</h2><div>Tisdag: 8.00–11.00<br>Fredag: 16.00–19.00<br>Söndag: 16.00–19.00</div>';
+  const withActivity = opening + '<h2>Badaktiviteter</h2><ul><li>Pappa-barn bad fredagar klockan 16:00-19:00.</li></ul></main>';
+  const parse = html => parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T08:00:00Z").sections[0];
+  assert.deepEqual(parse(withActivity).hours[0].week[4], [{ start: 960, end: 1140, note: "Pappa-barnbad", restricted: true }]);
+  assert.deepEqual(parse(withActivity).hours[0].week[6], [{ start: 960, end: 1140 }]);
+  assert.deepEqual(parse(opening + '</main>').hours[0].week[4], [{ start: 960, end: 1140 }]);
 });
 
 test("public outdoor seasons use only their own published calendar edition", async () => {

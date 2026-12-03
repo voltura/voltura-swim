@@ -1188,6 +1188,7 @@
   },
   {
     "id": "kubenbadet",
+    "outdoorHeading": "#h-Kubenbadet",
     "outdoorSummerOnly": "Badet drivs av Kubenbadets intresseförening och är öppet under sommarlovet.",
     "name": "Kubenbadet",
     "municipalityCode": "2281",
@@ -19277,6 +19278,17 @@
   },
   {
     "id": "lillhagsbadet",
+    "contactUrl": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/lillhagsbadet/",
+    "contactSelector": ".gk-item-place-container:has(.place-address:contains('Depkens väg 23'))",
+    "visitPages": [{
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/lillhagsbadet/",
+      "title": "Badregler på Lillhagsbadet",
+      "rules": [{
+        "heading": "Regler för bad på Lillhagsbadet",
+        "pattern": "^För att bada själv ska du ha fyllt 12 år och kunna simma minst 200 meter\\.$",
+        "text": "Du måste vara minst 12 år och kunna simma 200 meter för att bada utan vuxet sällskap."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/lillhagsbadet/",
       "keys": ["relaxArea"],
@@ -20327,6 +20339,16 @@
   },
   {
     "id": "valbobadet",
+    "visitPages": [{
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/babysim/",
+      "title": "Babysim på Valbobadet",
+      "requiredText": "^Valbobadet$",
+      "rules": [{
+        "heading": "Klädsel och temperatur i vattnet",
+        "pattern": "^Vattnet håller en temperatur på 34 grader och alla vuxna bottnar i bassängen\\.$",
+        "text": "Vid babysim håller vattnet 34 °C enligt Gävle kommun."
+      }]
+    }],
     "name": "Valbobadet",
     "municipalityCode": "2180",
     "operator": "Gävle kommun",

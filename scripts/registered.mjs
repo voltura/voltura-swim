@@ -3251,6 +3251,15 @@ function parseHeadedWeek($, venue, source, today) {
     return makeGroup(spec, week, source);
   });
   if (venue.id === "gustavsbergsbadet") return gustavsbergHolidayHours($, hours, today);
+  if (venue.id === "lillhagsbadet") {
+    const groups = facilityPageText($, "Badaktiviteter");
+    const friday = hours[0].week[4];
+    const session = groups.find(line => /^Pappa-barn\s*bad fredagar klockan\b/iu.test(line));
+    const [window] = session ? clockRanges(session.replace(/\.$/u, "")) ?? [] : [];
+    if (friday?.length === 1 && window?.start === friday[0].start && window.end === friday[0].end) {
+      hours[0].week[4] = restrictPoolWindows(friday, "Pappa-barnbad");
+    }
+  }
   const holidayRows = lines($, heading($, "^Avvikande öppettider").nextUntil("h2,h3", "p,ul,div"));
   const exceptions = [];
   for (const row of holidayRows) {
@@ -10542,9 +10551,12 @@ function parsePiteHavsbad($, _venue, source, today) {
   return { hours: [group], exceptions };
 }
 
+function sundsvallOutdoorBlock($, venue) {
+  return $(venue.outdoorHeading).filter("h2").first().nextUntil("h2");
+}
+
 function parseSundsvallOutdoors($, venue, source, today) {
-  const place = $(venue.outdoorHeading).filter("h2").first();
-  const block = place.nextUntil("h2");
+  const block = sundsvallOutdoorBlock($, venue);
   const title = block.filter("h3").filter((_, node) => /^Öppettider\b/iu.test(normal($(node).text()))).first();
   const dates = title.text().match(/(\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+) (20\d{2})/u);
   if (!dates) throw new Error("Missing published Sundsvall outdoor season");
@@ -15824,7 +15836,8 @@ function publishedCoordinates(latitude, longitude) {
 }
 
 function parsedFacts($, venue, url) {
-  const region = venue.factsSelector ? $(venue.factsSelector).first() : $("main").length ? $("main") : $("body");
+  const region = venue.outdoorHeading ? sundsvallOutdoorBlock($, venue)
+    : venue.factsSelector ? $(venue.factsSelector).first() : $("main").length ? $("main") : $("body");
   const structured = $("script[type='application/ld+json']").toArray().flatMap(node => {
     try { return [JSON.parse($(node).text())]; } catch { return []; }
   }).find(entry => entry?.geo && entry.address);
@@ -16150,13 +16163,14 @@ async function refreshLundKamratkort(section, prior, venue, fetchOfficial, trySo
 }
 
 async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial, trySource) {
-  for (const { url, title, rules, selector } of pages) {
+  for (const { url, title, rules, selector, requiredText } of pages) {
     const confirmed = await trySource(url, async () => {
       const page = load(await fetchOfficial(url));
       const content = selector ? page(selector).clone() : undefined;
       content?.find("script, style, template, noscript").remove();
       content?.find("br").replaceWith("\n");
       const visible = content ? content.toArray().flatMap(node => page(node).text().split("\n").map(normal)) : visitorInfoLines(page);
+      if (requiredText && !visible.some(line => new RegExp(requiredText, "iu").test(line))) return [];
       return rules.filter(({ pattern, heading }) => {
         const match = new RegExp(pattern, "iu");
         return (heading ? facilityPageText(page, heading) : visible).some(line => match.test(line));
