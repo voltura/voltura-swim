@@ -16,8 +16,8 @@ Opening [Voltura Swim](https://swim.voltura.se/) downloads the app from GitHub P
 | --- | --- |
 | [swim.voltura.se](https://swim.voltura.se/) | The app. A facility has its own shareable address, for example [Bålsta simhall](https://swim.voltura.se/bad/medley-balsta-simhall/). |
 | [Current release](https://voltura.se/swim/data/current.v1.json) | A small JSON file. Its `release` identifies the active directory, `generatedAt` dates the catalogue, and `publishedAt` records when the publisher activated it. |
-| [Ratings](https://voltura.se/swim-ratings.php) | The app reads rating totals and submits vote changes here. PHP validates the facility against the active release’s ID index. |
-| [Missing-pool reports](https://voltura.se/swim-report.php) | The app submits its report form here using HTTP POST. |
+| [Ratings](https://voltura.se/swim/swim-ratings.php) | The app reads rating totals and submits vote changes here. PHP validates the facility against the active release’s ID index. |
+| [Missing-pool reports](https://voltura.se/swim/swim-report.php) | The app submits its report form here using HTTP POST. |
 
 To find a release file, take the exact `release` value from the pointer. Under `https://voltura.se/swim/data/releases/<release>/`, the publisher writes the following files.
 
@@ -28,6 +28,10 @@ To find a release file, take the exact `release` value from the pointer. Under `
 | `source-text/<locale>.v1.json` | A dictionary for one language when available. For example, `source-text/nb.v1.json` contains Norwegian Bokmål translations of source excerpts. |
 
 ## Ratings and the database
+
+The public PHP handlers live alongside the data directory under `/swim/`. The shared website routes requests from older app installations to the same handlers, preserving their HTTP method and body. The company website repository maintains the root rewrite rule.
+
+Production and staging each have their own SQLite file in a dedicated private Swim folder on one.com. PHP opens the appropriate file through the PDO SQLite driver. A test vote in staging changes only the staging database.
 
 Each facility can receive one to five stars. The browser keeps a randomly generated voter identifier and the last rating it submitted for each facility. Using the same browser, a visitor can change or remove their vote. Clearing the browser’s local storage removes its link to that vote.
 

@@ -1,7 +1,7 @@
 export type PoolRating = { average: number; count: number };
 export type PoolRatings = ReadonlyMap<string, PoolRating>;
 
-const endpoint = "https://voltura.se/swim-ratings.php";
+const endpoint = "https://voltura.se/swim/swim-ratings.php";
 const voterKey = "voltura-swim-rating-voter";
 const voteKey = (id: string) => "voltura-swim-rating:" + id;
 

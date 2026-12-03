@@ -222,11 +222,12 @@ function handleSwimRatings(): void
                 return;
             }
         }
-        $storage = dirname(__DIR__) . '/httpd.private';
+        $staging = basename(__DIR__) === 'staging';
+        $storage = dirname(__DIR__, $staging ? 3 : 2) . '/httpd.private/voltura-swim';
         if (!is_dir($storage) || !is_writable($storage)) {
             throw new RuntimeException('Private rating storage unavailable');
         }
-        $db = swimRatingsDb($storage . '/voltura-swim-ratings.sqlite');
+        $db = swimRatingsDb($storage . ($staging ? '/voltura-swim-ratings-staging.sqlite' : '/voltura-swim-ratings.sqlite'));
         if ($method === 'GET') {
             $body = json_encode(['ratings' => (object)swimRatingSummary($db)], JSON_THROW_ON_ERROR);
             header('Cache-Control: public, max-age=30');
@@ -236,7 +237,7 @@ function handleSwimRatings(): void
         $time = time();
         $known = swimRatingFacility($vote['facility'], static function (string $path): ?array {
             $limit = $path === 'current.v1.json' ? 2048 : 262144;
-            $body = @file_get_contents(__DIR__ . '/swim/data/' . $path, false, null, 0, $limit + 1);
+            $body = @file_get_contents(__DIR__ . '/data/' . $path, false, null, 0, $limit + 1);
             $json = is_string($body) && strlen($body) <= $limit ? json_decode($body, true, 6) : null;
             return is_array($json) ? $json : null;
         });

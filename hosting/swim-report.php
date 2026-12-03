@@ -167,7 +167,9 @@ function handlePoolReport(): void
         if ($report === null) {
             $status = 400;
         } else {
-            $storage = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'voltura-swim-' . substr(hash('sha256', __FILE__), 0, 20);
+            // Keep the existing delivery ledger across the move from the web root.
+            $ledgerKey = dirname(__DIR__) . '/swim-report.php';
+            $storage = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'voltura-swim-' . substr(hash('sha256', $ledgerKey), 0, 20);
             try {
                 $status = deliverPoolReport($report, $_SERVER['REMOTE_ADDR'] ?? '', 'sendPoolReport', $storage, time());
             } catch (Throwable $failure) {

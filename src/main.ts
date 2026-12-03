@@ -29,7 +29,7 @@ const root = document.querySelector<HTMLElement>("#app")!;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
 let release = "", retryTimer = 0, retryCount = 0;
-const reportUrl = "https://voltura.se/swim-report.php";
+const reportUrl = "https://voltura.se/swim/swim-report.php";
 let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
 const defaultSort: Sort = "availability";
 let sort: Sort = defaultSort, view: "list" | "map" = "list", detailTab: DetailTab = "hours";
