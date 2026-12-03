@@ -156,6 +156,10 @@
       "url": "https://karlstad.se/sundstabadet/driftinformation",
       "keys": ["divingTower"],
       "unavailableEvidence": { "divingTower": "^Sundstabadets hopptorn med tillhörande sviktar är avstängda för allmänheten tills vidare\\." }
+    }, {
+      "url": "https://karlstad.se/sundstabadet/mat-och-dryck-pa-sundstabadet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Sundstabadets cafeteria är öppen för alla – dig som är här för träning, ett bad eller bara går förbi\\b" }
     }],
     "name": "Aktivitetsbassängen",
     "municipalityCode": "1780",
@@ -26606,6 +26610,12 @@
   },
   {
     "id": "storsjobadet",
+    "amenitiesPage": {
+      "url": "https://www.storsjobadet.se/upplev/mat-och-dryck/",
+      "selector": ".elementor-widget-theme-post-content",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Simhallsluckan och grillen$" }
+    },
     "poolTemperatures": {
       "url": "https://www.storsjobadet.se/om-oss/bra-att-veta/",
       "selector": ".elementor-widget-theme-post-content p",
@@ -26721,6 +26731,12 @@
   },
   {
     "id": "storsjobadet-sommarbad",
+    "amenitiesPage": {
+      "url": "https://www.storsjobadet.se/upplev/sommarbadet/",
+      "selector": ".elementor-widget-theme-post-content",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Här finns Café Korallens utomhusservering," }
+    },
     "facilityId": "storsjobadet",
     "name": "Sommarbadet",
     "municipalityCode": "2380",
@@ -29239,6 +29255,12 @@
   },
   {
     "id": "rodeby-simhall",
+    "amenitiesPage": {
+      "url": "https://www.visitkarlskrona.se/sv/rodeby-simhall",
+      "selector": "main .cbis-product-page .col-12.mb-4:contains('Övriga faciliteter')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "(?:^|\\. )Övriga faciliteter är, gym, bordtennis, café, idrottshall\\b" }
+    },
     "name": "Rödeby simhall",
     "operator": "Karlskrona kommun",
     "municipalityCode": "1080",
