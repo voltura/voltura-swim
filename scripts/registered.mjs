@@ -699,6 +699,7 @@ function parseHebyArena($, _venue, source, today) {
 
 function parseLandskronaTables($, venue, source, today) {
   const exceptions = [];
+  const notices = [];
   const hours = venue.groups.map(spec => {
     const table = $("table").filter((_, node) => new RegExp(spec.caption, "iu").test(normal($(node).children("caption").text()))).first();
     if (!table.length) throw new Error("Missing Landskrona pool timetable");
@@ -712,11 +713,16 @@ function parseLandskronaTables($, venue, source, today) {
     }
     const group = makeGroup(spec, week, source);
     for (const [label, time = ""] of rows) {
-      if (/^stängt\b/iu.test(time) && /^\d{1,2}\s/u.test(label)) addOverride(exceptions, group, dateOf(label, today), []);
+      if (!/^stängt\b/iu.test(time) || !/^\d{1,2}\s/u.test(label)) continue;
+      const date = dateOf(label, today);
+      addOverride(exceptions, group, date, []);
+      if (date && date >= today && /\bsimtävling\b/iu.test(time)) {
+        notices.push({ from: date, to: date, text: group.label + ": " + time, url: source.url });
+      }
     }
     return group;
   });
-  return { hours, exceptions };
+  return { hours, exceptions, notices };
 }
 
 function parseStenungsundArena($, _venue, source) {
@@ -5837,17 +5843,23 @@ function parseBalstaHours($, venue, source, today) {
   const notices = [];
   for (const [label, time, information] of special.rows.slice(1)) {
     if (!label || !time) continue;
-    const weekday = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
+    const publishedDay = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
     const explicit = label.match(/\b20\d{2}\b/u);
     const date = (explicit ? [Number(explicit[0])] : years).map(year => dateOf(label, today, year))
-      .find(day => day && (weekday < 0 || (new Date(day).getUTCDay() + 6) % 7 === weekday));
+      .find(day => day && (publishedDay < 0 || weekday(day) === publishedDay));
     if (!date) throw new Error("Unrecognized date in Bålsta special timetable: " + label);
     const intervals = clockRanges(time);
     if (!intervals) throw new Error("Unrecognized interval in Bålsta special timetable: " + time);
     addOverride(exceptions, entry, date, intervals.map(item => ({ ...item, end: item.end - cutoff })).filter(item => item.start < item.end));
     addOverride(exceptions, lap, date, intervals);
-    if (!intervals.length) {
-      for (const group of hours.filter(group => group.kind === "swim" && group !== lap)) addOverride(exceptions, group, date, []);
+    if (!intervals.length || /^Simtävling fram till klockan\b/iu.test(information ?? "")) {
+      const day = weekday(date);
+      for (const group of hours.filter(group => group.kind === "swim" && group !== lap)) {
+        const windows = (group.week[day] ?? []).flatMap(window => intervals.map(({ start, end }) =>
+          ({ ...window, start: Math.max(window.start, start), end: Math.min(window.end, end) })))
+          .filter(window => window.start < window.end);
+        addOverride(exceptions, group, date, windows);
+      }
     }
     if (information) notices.push({ from: date, to: date, text: information, url: source.url });
   }
@@ -6882,6 +6894,7 @@ function parseGotlandCalendar($, venue, source, today) {
     return { ...windows[0], ...(note && { note }), ...(/\d+[-– ]årsgräns|endast|bokad|pensionär/iu.test(note) && { restricted: true }) };
   };
   const exceptions = [];
+  const notices = [];
   const hours = venue.groups.map(spec => {
     const payload = states.get(spec.calendar);
     if (!payload) throw new Error("Missing Region Gotland calendar " + spec.calendar);
@@ -6905,13 +6918,17 @@ function parseGotlandCalendar($, venue, source, today) {
         throw new Error("Missing times in Region Gotland calendar exception");
       }
       addOverride(exceptions, group, row.date, windows);
+      if (row.date >= today && row.closed && /\bsimtävling\b/iu.test(row.title ?? "")) {
+        const text = venue.groups.length > 1 ? group.label + ": " + row.title : row.title;
+        notices.push({ from: row.date, to: row.date, text, url: source.url });
+      }
     }
     if (!Number.isFinite(checkedWeek) || checkedWeek < Date.parse(earliest) || group.validTo < today) {
       throw new Error("Stale Region Gotland calendar");
     }
     return group;
   });
-  return { hours, exceptions };
+  return { hours, exceptions, notices };
 }
 
 function parseVetlandaHours($, venue, source, today) {
@@ -9875,17 +9892,29 @@ function parsePiteaIndoor($, venue, source, today) {
     return group;
   });
   const exceptions = [];
-  const competition = text.map(row => row.match(/Den (\d{1,2})\s*[-–]\s*(\d{1,2}) (\p{L}+) är stora bassängen stängd på grund av simtävling/iu)).find(Boolean);
-  if (competition && venue.groups[0].calendarName === "ÖJEBYN") {
+  const notices = [];
+  const eventPattern = /Den (\d{1,2})\s*[-–]\s*(\d{1,2}) (\p{L}+) är stora bassängen stängd på grund av simtävling\b/iu;
+  const lap = hours[0];
+  if (venue.groups[0].calendarName === "ÖJEBYN") {
+    const event = text.find(row => eventPattern.test(row));
+    const competition = event?.match(eventPattern);
+    if (!competition) return { hours, exceptions, notices };
     const [, first, last, month] = competition;
-    const group = hours[0];
     const from = dateOf(first + " " + month, today);
     const to = dateOf(last + " " + month, today);
-    if (from && to && from >= group.validFrom && to <= group.validTo) {
-      for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, []);
+    if (from && to && from <= to && from >= lap.validFrom && to <= lap.validTo) {
+      for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, lap, date, []);
+      if (to >= today) {
+        const paragraph = $(".mainbody").first().find("p").filter((_, node) => normal($(node).text()) === event).first();
+        const heading = paragraph.next("p");
+        const warmHeading = normal(heading.text());
+        const warmHours = /^Öppettider i varmbadet:$/iu.test(warmHeading)
+          ? lines($, heading.next("ul").children("li")).join(", ") : "";
+        notices.push({ from, to, text: warmHours ? event + " " + warmHeading + " " + warmHours : event, url: source.url });
+      }
     }
   }
-  return { hours, exceptions };
+  return { hours, exceptions, notices };
 }
 
 function piteaHolidayHours(venue, html, today, hours) {
@@ -11864,6 +11893,14 @@ function parseVarnamoIndoor($, venue, source, today) {
       }
     }
     notices.push({ from, to, text, url: source.url });
+  }
+  for (const text of lines($, $("h2 + p"))) {
+    const event = text.match(/^Simhallen och bastun är stängda (\p{L}+) (\d{1,2} \p{L}+(?: 20\d{2})?) på grund av simtävling\b/iu);
+    if (!event) continue;
+    const date = dateOf(event[2], today);
+    if (!date || date < today || weekdays[weekday(date)] !== event[1].toLowerCase()) continue;
+    for (const group of hours.filter(group => group.kind === "swim")) addOverride(exceptions, group, date, []);
+    notices.push({ from: date, to: date, text, url: source.url });
   }
   return { hours, exceptions, notices };
 }

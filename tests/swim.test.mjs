@@ -1857,6 +1857,54 @@ test("Landskrona separates the lap timetable from family swim, pool cutoff and a
     { start: 1140, end: 1230, note: "insläpp 18.45" }]);
   assert.deepEqual(hoursFor(section, section.hours[1], "2026-12-12"), [{ start: 780, end: 930 }]);
   assert.deepEqual(hoursFor(section, section.hours[1], "2026-12-19"), []);
+  assert.deepEqual(section.notices, [{ from: "2026-12-19", to: "2026-12-19",
+    text: "Allmänhetens bad: Stängt på grund av simtävling", url: venue.url }]);
+});
+
+test("Bålsta starts all public pool hours at the published reopening time after the competition", () => {
+  const venue = { id: "balsta", name: "Bålsta simhall", municipalityCode: "0305", operator: "Håbo kommun",
+    url: "https://example.com/", format: "balstaHours", groups: [
+      { heading: "^Reception$", label: "Reception", kind: "entry" },
+      { heading: "^Stora bassängen$", label: "25-metersbassängen", kind: "swim", poolKind: "lap", poolLength: 25 },
+      { heading: "^Barnbadet$", label: "Småbarnsbassängen", kind: "swim", poolKind: "leisure" },
+      { heading: "^Gym$", label: "Gym", kind: "gym" },
+    ] };
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const hoursTable = (heading, time) => `<table><tr><th>Dag</th><th>${heading}</th></tr>
+    ${days.map(day => `<tr><td>${day}</td><td>${time}</td></tr>`).join("")}</table>`;
+  const html = `<main>${hoursTable("Reception", "09.00-16.30")}${hoursTable("Stora bassängen", "09.00-16.30")}
+    ${hoursTable("Barnbadet", "09.00-16.00")}${hoursTable("Gym", "07.00-20.00")}
+    <div class="sv-collapsible-content"><p>Ändrade öppettider 2026 &amp; 2027</p>
+    <p>Sista insläpp 60 minuter innan stängning.</p>
+    <table><tr><th>Dag</th><th>Tid</th><th>Information</th></tr>
+    <tr><td>Söndag 13 december</td><td>14.00-17.00</td><td>Simtävling fram till klockan 14.00. Gym egen ingång.</td></tr></table>
+    </div></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T19:00Z").sections;
+  assert.deepEqual(section.hours.map(group => hoursFor(section, group, "2026-12-13")), [
+    [{ start: 840, end: 960 }], [{ start: 840, end: 1020 }], [{ start: 840, end: 960 }], [{ start: 420, end: 1200 }],
+  ]);
+});
+
+test("Värnamo reads a dated competition closure from the hours page when the disruption list omits it", () => {
+  const venue = { id: "varnamo", name: "Värnamo simhall", municipalityCode: "0683", operator: "Värnamo kommun",
+    url: "https://example.com/", hoursUrl: "/hours", exceptionsUrl: "https://example.com/notices", format: "varnamoIndoor",
+    groups: [{ heading: "Stora bassängen", label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 25 },
+      { heading: "Mellanbassängen", label: "Mellanbassängen", kind: "swim", poolKind: "teaching" }] };
+  const days = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+  const competition = "Simhallen och bastun är stängda lördag 5 december på grund av simtävling.";
+  const html = `<main>${days.map(day => `<div class="vmo-accordion">Öppettider ${day}ar</div>
+    <div><div class="sv-decoration-content"><h3>Receptionen</h3><p>12.00–15.30</p></div></div>
+    ${venue.groups.map(group => `<table><caption>Öppettider i ${group.heading}, ${day}ar.</caption>
+      <tr><td>12.00–16.00</td><td>Öppet</td></tr></table>`).join("")}`).join("")}
+    <h2>Lördag 5 december är simhallen och bastun är stängda</h2><p>${competition}</p>
+    <table><caption>Ändrade öppettider</caption><tr><td>Julafton 24 december</td>
+    <td>Simhallen, bastun, receptionen och gymmet är stängda.</td></tr></table></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T19:00Z",
+    "<h1>Driftmeddelanden</h1>").sections;
+  assert.deepEqual(section.hours.map(group => hoursFor(section, group, "2026-12-05")),
+    [[], [], [{ start: 720, end: 930 }]]);
+  assert.ok(section.notices.some(notice => notice.from === "2026-12-05" &&
+    notice.text === competition && notice.url === "https://example.com/hours"));
 });
 
 test("Gävle opening lists preserve the evening access rule and apply holiday hours instead", () => {
