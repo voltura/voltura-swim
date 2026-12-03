@@ -12,6 +12,7 @@ import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } fro
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 import { botkyrkaPoolDetails, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
+import { varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
@@ -7674,13 +7675,13 @@ function parseHindasgarden($, _venue, source) {
   return { hours: [makeGroup({ label: "Spa och bassäng", kind: "swim", poolKind: "leisure" }, week, source)] };
 }
 
-function parseClub($, _venue, source) {
+function parseClub($, venue, source) {
   const scope = $("main").length ? $("main") : $("body");
   const week = emptyWeek();
   const table = scope.find("table").first();
   let day = -1;
   for (const row of tableRows($, table)) {
-    const [label, raw = "", activity = ""] = row;
+    const [label, raw = "", activity = "", comment = ""] = row;
     if (label) {
       day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
       if (day >= 0) week[day] = [];
@@ -7690,15 +7691,17 @@ function parseClub($, _venue, source) {
     const access = activity.split(/(?<=\p{L})\s+(?=(?:motionssim|kvinnosim|familjebad)\b)/giu);
     for (const [index, window] of windows.entries()) {
       if (/kvinnosim/iu.test(access[index] ?? activity)) {
-        week[day].push({ ...window, restricted: true, note: access[index] ?? activity });
-      } else week[day].push(window);
+        week[day].push({ ...window, restricted: true, note: [access[index] ?? activity, venue.id === "varby-simhall" && comment].filter(Boolean).join(" – ") });
+      } else week[day].push(venue.id === "varby-simhall" && /^Lilla bassängen\b/iu.test(comment) ? { ...window, note: comment } : window);
     }
   }
+  const hours = [makeGroup({ label: "Simhall", kind: "swim" }, week, source)];
+  if (venue.id === "varby-simhall") return { hours, ...varbyHoursDetails($, source) };
   const holidays = ["julafton","juldagen","annandag jul","nyårsafton","nyårsdagen","midsommarafton","midsommardagen"]
     .filter(name => scope.find("li,p").toArray().some(node =>
       new RegExp("^" + name + "\\.?$", "iu").test(normal($(node).text()))))
     .map(name => ({ name, kind: "closed" }));
-  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)], holidays };
+  return { hours, holidays };
 }
 
 function parseHagfors($, _venue, source) {
@@ -14611,7 +14614,7 @@ function parsedFacts($, venue, url) {
     facebook: foundContact?.facebook ?? venue.contact.facebook,
     source: url,
   } : foundContact;
-  return { address, location, contact, photos };
+  return { address, location, contact: venue.id === "varby-simhall" ? varbyReception($, url, contact) : contact, photos };
 }
 
 function municipalReception($, heading, source) {
@@ -14678,7 +14681,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     },
     statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
     ...(venue.reservationOnly && { reservationOnly: true }),
-    schedules: venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [],
+    schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
     booking: venue.booking ?? [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
@@ -14908,6 +14911,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             const html = await fetchOfficial(url);
             if (serviceGuide) return goteborgPoolDetails(section, html);
             if (venue.format === "harjedalenMunicipalSwim") return harjedalenPoolDetails(load(html), venue);
+            if (venue.id === "varby-simhall") return varbyPoolDetails(load(html));
             return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), url, today, stamp) : parsePools(section, html, factsHtml);
           });
           if (details) {
@@ -14923,7 +14927,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules;
             else if (venue.format === "harjedalenMunicipalSwim") {
               if (prior.amenities.sauna?.available) section.amenities.sauna = prior.amenities.sauna;
-            } else for (const key of serviceGuide ? ["divingTower", "relaxArea", "hotTub"] : ["cafe", "sauna", "hotTub"]) {
+            } else for (const key of serviceGuide ? ["divingTower", "relaxArea", "hotTub"] : venue.id === "varby-simhall" ? ["sauna", "classes"] : ["cafe", "sauna", "hotTub"]) {
               if (prior.amenities[key]?.available && !section.amenities[key]?.available) section.amenities[key] = prior.amenities[key];
             }
           }
