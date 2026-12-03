@@ -1,4 +1,6 @@
 import { counties, municipalityCode, municipalities } from "./geography";
+import { countyMap } from "./county-map";
+import { icon } from "./icons";
 import { base, escape as e } from "./html";
 import type { Catalog } from "./model";
 import type { ViewContext } from "./views";
@@ -30,7 +32,17 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a href="${base}">${e(t("back"))}</a>
     ${page === "statistics" || region ? `<a href="${coveragePath("counties")}">${e(t("browseCounties"))}</a>` : ""}
     ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
-  const header = `${links}<div class="title"><h1>${e(title)}</h1></div>`;
+  let header = `${links}<div class="title"><h1>${e(title)}</h1></div>`;
+  const countyPath = (code: string) => coveragePath("counties", code);
+  if (page === "counties" && !region) {
+    const map = new URLSearchParams(location.search).get("view") === "map";
+    const listUrl = coveragePath("counties");
+    header += `<nav class="tabs county-switch" aria-label="${e(title)}">
+      <a class="button" href="${e(listUrl)}"${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(t("list"))}</a>
+      <a class="button" href="${e(listUrl)}&amp;view=map"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
+    </nav>`;
+    if (map) return header + countyMap(title, countyPath);
+  }
   if (!catalog) return `${header}<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
     ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}`;
 
@@ -65,7 +77,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     <h2 class="coverage-heading">${e(t("mostListedPools"))}</h2>
     ${rows(withListings, municipalityCounts, code => directoryPath(code.slice(0, 2), code))}`;
   }
-  if (!region) return `${header}${rows([...counties].sort(byName), countyCounts, code => coveragePath("counties", code))}`;
+  if (!region) return `${header}${rows([...counties].sort(byName), countyCounts, countyPath)}`;
   if (!countyCounts.has(region.code)) return `${header}<p class="coverage-explainer">${e(t("noPoolsListed"))}</p>`;
   const inCounty = municipalities.filter(({ code }) => code.startsWith(region.code) && municipalityCounts.has(code)).sort(byName);
   return `${header}<p class="coverage-explainer"><a href="${e(directoryPath(region.code))}">${e(t("allPoolsInCounty", { county: region.name }))}</a></p>

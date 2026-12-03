@@ -178,9 +178,13 @@ function shell(content: string) {
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
   <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button></div>
-    <p id="catalogue-age">${catalogue ? e(t("updated", { date: formattedDate(catalogue.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) })) : ""}</p>
+    <p id="catalogue-age">${e(catalogueAge())}</p>
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
+}
+
+function catalogueAge() {
+  return catalogue ? t("updated", { date: formattedDate(catalogue.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) }) : "";
 }
 
 function ordinalOptions(items: [string | number, string][], active: string | number) {
@@ -1495,7 +1499,12 @@ async function loadCatalogue(showBusy = true) {
   if (fetchingCatalogue) return;
   fetchingCatalogue = true;
   clearTimeout(retryTimer);
-  if (showBusy) { loading = true; if (!catalogue) render(); }
+  // The county map can be used while the catalogue loads. Keep its active link focused.
+  const renderCatalogueState = () => {
+    if (root.querySelector(".county-map")) root.querySelector("#catalogue-age")!.textContent = catalogueAge();
+    else render();
+  };
+  if (showBusy) { loading = true; if (!catalogue) renderCatalogueState(); }
   try {
     if (!catalogue && !import.meta.env.DEV) {
       const saved = await offlineCatalogue().catch(() => undefined);
@@ -1506,7 +1515,7 @@ async function loadCatalogue(showBusy = true) {
         thumbnails = facilityThumbnails(catalogue.facilities);
         loading = false;
         void loadSourceCopy();
-        render();
+        renderCatalogueState();
       }
     }
     const result = await liveCatalogue(release);
@@ -1522,10 +1531,10 @@ async function loadCatalogue(showBusy = true) {
     void loadSourceCopy();
     if (changed) thumbnails = facilityThumbnails(data.facilities);
     fetchFailed = false;
-    if (first) render();
+    if (first) renderCatalogueState();
     else if (changed) {
       const age = root.querySelector<HTMLElement>("#catalogue-age");
-      if (age) age.textContent = t("updated", { date: formattedDate(data.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) });
+      if (age) age.textContent = catalogueAge();
       const browse = coveragePage();
       if (selectedFacility) {
         if (data.facilities.some(facility => facility.id === selectedFacility)) updateDetail();
@@ -1535,7 +1544,7 @@ async function loadCatalogue(showBusy = true) {
         const main = root.querySelector<HTMLElement>("#main");
         const focusedLink = document.activeElement instanceof HTMLAnchorElement && main?.contains(document.activeElement)
           ? document.activeElement.href : "";
-        if (main) {
+        if (main && !main.querySelector(".county-map")) {
           main.innerHTML = coverageView(browse, data, ctx(), false);
           if (focusedLink) [...main.querySelectorAll("a")].find(link => link.href === focusedLink)?.focus({ preventScroll: true });
         }
@@ -1545,7 +1554,7 @@ async function loadCatalogue(showBusy = true) {
     fetchFailed = true;
     if (!catalogue) {
       loading = true;
-      render();
+      renderCatalogueState();
       if (document.visibilityState === "visible") retryTimer = window.setTimeout(() => {
         if (document.visibilityState === "visible") void loadCatalogue(false);
       }, [1000, 3000, 8000][retryCount++] ?? 30000);

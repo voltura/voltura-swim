@@ -166,6 +166,30 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-note a { display:inline-block; padding-block:5px; }
 .coverage-nav { display:flex; flex-wrap:wrap; gap:0 20px; margin-bottom:12px; }
 .coverage-nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+.county-switch { width:fit-content; margin-bottom:16px; }
+.county-switch a { flex:1; min-width:90px; border:0; border-radius:8px 0 0 8px; }
+.county-switch a:last-child { border-radius:0 8px 8px 0; }
+.county-switch a:hover { background:var(--tint); }
+.county-switch a[aria-current] { background:var(--accent-strong); color:var(--on-accent); }
+.county-map { display:block; width:100%; max-width:760px; height:auto; max-height:900px; border:1px solid var(--edge);
+  border-radius:12px; background:var(--surface); }
+.county-color-0 { --county-fill:#82c3c4; }
+.county-color-1 { --county-fill:#aaca94; }
+.county-color-2 { --county-fill:#e6bc89; }
+.county-color-3 { --county-fill:#b4a9d8; }
+.county-link { cursor:pointer; }
+.county-land use { fill:var(--county-fill); stroke:#45595a; stroke-width:1; stroke-linejoin:round; }
+.county-shape { fill:transparent; }
+.county-leader { fill:none; stroke:var(--subtle); stroke-width:1.6; stroke-linecap:round; pointer-events:none; }
+.county-link text { font-size:17px; font-weight:650; fill:var(--ink); stroke:var(--surface); stroke-width:4px;
+  paint-order:stroke; stroke-linejoin:round; pointer-events:all; }
+.county-link:focus-visible { outline:0; }
+.county-link:is(:hover, :focus-visible) .county-shape { fill:var(--accent); stroke:var(--ink); stroke-width:2.5; }
+.county-link:is(:hover, :focus-visible) text { fill:var(--accent-strong); text-decoration:underline; }
+.county-link:is(:hover, :focus-visible) .county-leader { stroke:var(--accent-strong); stroke-width:2.5; }
+@media (max-width:540px) {
+  .county-link text { font-size:19px; }
+}
 .coverage-list { list-style:none; padding:0; margin:0; max-width:760px; display:grid; gap:7px; }
 .coverage-list a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; min-height:48px; padding:8px 14px; border:1px solid var(--line); border-radius:9px; background:var(--surface); font-weight:650; }
 .coverage-list a:hover { border-color:currentColor; }
