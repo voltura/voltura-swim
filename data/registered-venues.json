@@ -773,7 +773,8 @@
     "amenitiesPages": [{
       "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
       "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "motionspass, relax, bubbelpool och ångbastu" }
+      "evidence": { "relaxArea": "motionspass, relax, bubbelpool och ångbastu" },
+      "accessibilityGuide": { "pattern": "^(?:Dörröppnare på båda entrédörrarna|Duschstol)\\.$" }
     }],
     "name": "Njurundahallen",
     "municipalityCode": "2281",
@@ -3972,6 +3973,7 @@
   },
   {
     "id": "norrtalje-badhus",
+    "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/", "accessibilityGuide": { "pattern": "^En flyttbar handikapplift finns till fyra av våra pooler\\b" } },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
     "name": "Norrtälje badhus",
     "municipalityCode": "0188",
@@ -4412,6 +4414,7 @@
   },
   {
     "id": "hallstavik-badhus",
+    "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/", "accessibilityGuide": { "pattern": "^Med anledning av lokalernas storlek och utformning .*Det finns dock tillgång till bland annat duschrullstol och lift\\." } },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/",
     "name": "Hallstavik badhus",
     "municipalityCode": "0188",
@@ -7187,7 +7190,7 @@
       "email": "badhuset@skara.se"
     },
     "id": "vilanbadet",
-    "amenitiesPage": { "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html", "keys": ["relaxArea"] },
+    "amenitiesPage": { "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html", "keys": ["relaxArea"], "accessibilityGuide": { "pattern": "^Varmbassängen håller behagliga \\d+ grader och har höj- och sänkbar botten samt handikapplift\\." } },
     "name": "Vilanbadet",
     "format": "datedLimeparkCalendar",
     "groups": [
@@ -10278,6 +10281,9 @@
       "url": "https://klitterbadet.se/bada/badfakta",
       "keys": ["cafe"],
       "evidence": { "cafe": "Du bokar din plats via receptionen eller cafét" }
+    }, {
+      "url": "https://klitterbadet.se/om-vara-bad/klitterbadet",
+      "accessibilityGuide": { "pattern": "^Hissar finns för att komma i och ur bassängerna samt ramp för att komma in och ut ur ångbastun\\." }
     }],
     "poolTemperatures": {
       "prefixes": {
@@ -11745,7 +11751,8 @@
     "amenitiesPages": [{
       "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/orebadet.html",
       "keys": ["divingTower"],
-      "evidence": { "divingTower": "^Hopptorn \\d+ m och \\d+ m$" }
+      "evidence": { "divingTower": "^Hopptorn \\d+ m och \\d+ m$" },
+      "accessibilityGuide": { "pattern": "^Vi har även handikappshiss till vår stora bassäng\\." }
     }],
     "name": "Orebadet",
     "municipalityCode": "1265",
@@ -13490,6 +13497,7 @@
   },
   {
     "id": "krokoms-badhus",
+    "amenitiesPage": { "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/krokom.html", "accessibilityGuide": { "heading": "Fakta badhus", "pattern": "^Handikappanpassad med ramp och lift\\. Det finns även hiss i samband med entrén\\." } },
     "name": "Krokoms badhus",
     "operator": "Krokoms kommun",
     "municipalityCode": "2309",
@@ -22296,6 +22304,7 @@
   },
   {
     "id": "nybro-simhall",
+    "amenitiesPage": { "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/", "accessibilityGuide": { "pattern": "^Bassänglift finns att tillgå till stora motionsbassängen och undervisningsbassängen\\b" } },
     "name": "Nybro simhall",
     "municipalityCode": "0881",
     "operator": "Nybro kommun",
@@ -24211,6 +24220,7 @@
   },
   {
     "id": "ljungby-simhall",
+    "amenitiesPage": { "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad", "accessibilityGuide": { "pattern": "^Både simhallen och äventyrsdelens pooler är tillgängliga för personer med funktionsnedsättning och duschvagn finns\\. Rutschbana och spacebowl nås enbart med trappa\\." } },
     "name": "Ljungby simhall och äventyrsbad",
     "municipalityCode": "0781",
     "operator": "Ljungby kommun",
@@ -26570,6 +26580,7 @@
     "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
     "format": "datedLimeparkCalendar",
     "id": "vara-badhus",
+    "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html", "accessibilityGuide": { "pattern": "^Portabel lift finns till flertalet pooler\\. Detta kräver att badgästen har en medföljande ledsagare/assistent\\b" } },
     "name": "Vara badhus",
     "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html",
     "address": "Allégatan 45",
@@ -27190,7 +27201,8 @@
     "amenitiesPage": {
       "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
       "keys": ["cafe", "relaxArea", "divingTower"],
-      "evidence": { "divingTower": "Bassängens djup är \\d+[.,]\\d+ meter\\.\\s*Hopptorn \\d+ meter" }
+      "evidence": { "divingTower": "Bassängens djup är \\d+[.,]\\d+ meter\\.\\s*Hopptorn \\d+ meter" },
+      "accessibilityGuide": { "pattern": "^12[.,]5 meters lång bassäng med en handikappramp\\b" }
     },
     "name": "Aquarena Hällåsen",
     "municipalityCode": "2182",

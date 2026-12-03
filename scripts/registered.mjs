@@ -15041,19 +15041,25 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           else if (contact && facility.sections[0].contact?.source === url) delete facility.sections[0].contact;
         }
         const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
-        for (const { url, keys, selector, evidence, unavailableEvidence } of amenityPages) {
+        for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide } of amenityPages) {
           const section = facility.sections[0];
           const confirmed = await trySource(url, async () => {
             const page = load(await fetchOfficial(url));
             const scope = selector && page(selector).first();
             if (scope) scope.find("br").replaceWith("\n");
             const lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
-            return reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence });
+            const offers = keys.length ? reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence }) : {};
+            if (!accessibilityGuide) return { offers };
+            const { heading, pattern } = accessibilityGuide;
+            const accessLines = heading ? facilityPageText(page, heading) : lines;
+            const match = new RegExp(pattern, "iu");
+            const description = [...new Set(accessLines.filter(line => match.test(line)))].join(" ");
+            return { offers, guide: { description } };
           });
           if (confirmed) {
             const source = { url, checkedAt: stamp };
-            for (const key of keys) if (confirmed[key]) section.amenities[key] = { ...confirmed[key], source };
-            section.sources.amenities ??= source;
+            for (const key of keys) if (confirmed.offers[key]) section.amenities[key] = { ...confirmed.offers[key], source };
+            if (keys.length) section.sources.amenities ??= source;
           } else if (prior) {
             for (const key of keys) {
               const value = prior.amenities[key];
@@ -15064,6 +15070,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
               }
             }
           }
+          if (accessibilityGuide) applyAccessibilityGuide(section, prior, url, stamp, confirmed?.guide);
         }
         if (venue.id === "sydpoolen") {
           await collectSydpoolenDetails(facility.sections[0], prior, venue.supplementalPoolsUrl, today, stamp, fetchOfficial, trySource);
