@@ -7,6 +7,7 @@ import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, par
 import { medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
+import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
 import { fetchSourceResponse } from "../scripts/source-response.mjs";
@@ -32,6 +33,27 @@ const { facilityAmenity, normalizeCatalogueTemperatures } = await import("../src
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
+
+test("Norrtälje measurements belong to the named basin and exclude attractions", () => {
+  const venue = { id: "norrtalje-badhus", name: "Norrtälje badhus" };
+  const source = `<main><h1>Fakta om Norrtälje badhus</h1>
+    <h2>Stora bassängen</h2><p>Bassängen är 25 x 20,5 meter och har åtta simbanor.</p>
+    <h2>Vattenrutschbanan</h2><p>Banan är 95 meter lång.</p>
+    <h2>Torrbastu</h2><p>Bastun håller 80 grader.</p>
+    <h2>Undervisningsbassäng</h2><p>Bassängen är 10 x 6 meter. Kontakta badhuset för mer information om när bassängen är ledig.</p></main>`;
+  const details = norrtaljePoolDetails(venue, source);
+  assert.deepEqual(details.pools, [{ name: "Stora bassängen", kind: "lap", length: 25, lanes: 8 },
+    { name: "Undervisningsbassäng", kind: "teaching", length: 10 }]);
+  assert.deepEqual(details.amenities, ["sauna"]);
+  assert.match(details.notes[0], /undervisningsbassängen/u);
+  const rimbo = { id: "rimbo-badhus", name: "Rimbo badhus" };
+  const source2 = `<main><h1>Fakta om Rimbo badhus</h1><h2>Bassänger</h2><p>En stor bassäng med 25–metersbanor.</p>
+    <p>En liten undervisningsbassäng med en temperatur runt cirka 32–34 grader.</p></main>`;
+  const landing = `<main><p class="ingress">Här finns en 25-metersbassäng med fyra banor. Vattnet håller 27 grader.</p></main>`;
+  assert.deepEqual(norrtaljePoolDetails(rimbo, source2, landing).pools.map(p => p.temperature), [[27, 27], [32, 34]]);
+  assert.equal(norrtaljePoolDetails(rimbo, source2).pools[0].temperature, undefined);
+  assert.throws(() => norrtaljePoolDetails(rimbo, source), /facility heading/u);
+});
 
 test("facility schedules and pool measurements follow the current operator page", () => {
   const site = "https://example.com/swim/";

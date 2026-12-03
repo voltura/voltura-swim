@@ -9,6 +9,7 @@ import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from ".
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 import { skellefteaPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
+import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
@@ -14741,6 +14742,23 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = old.get(venue.id)?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return old.get(venue.id);
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
+        if (venue.norrtaljePoolsUrl) {
+          const section = facility.sections[0], url = venue.norrtaljePoolsUrl;
+          const details = await trySource(url, async () => norrtaljePoolDetails(section, await fetchOfficial(url), factsHtml));
+          if (details) {
+            section.pools = details.pools;
+            section.sources.details = { url, checkedAt: stamp };
+            if (details.notes.length) section.visit = { notes: [...(section.visit?.notes ?? []), ...details.notes], links: section.visit?.links ?? [] };
+            for (const key of details.amenities) section.amenities[key] = { available: true };
+          } else if (prior?.sources.details?.url === url) {
+            section.pools = prior.pools;
+            section.sources.details = prior.sources.details;
+            section.visit = prior.visit;
+            for (const key of ["cafe", "sauna", "hotTub"]) {
+              if (prior.amenities[key]?.available && !section.amenities[key]?.available) section.amenities[key] = prior.amenities[key];
+            }
+          }
+        }
         if (gymUrl) {
           const gymSchedule = gym ?? prior;
           const section = facility.sections[0];

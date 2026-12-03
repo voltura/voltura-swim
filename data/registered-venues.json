@@ -3811,6 +3811,7 @@
   },
   {
     "id": "norrtalje-badhus",
+    "norrtaljePoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
     "name": "Norrtälje badhus",
     "municipalityCode": "0188",
     "operator": "Norrtälje kommun",
@@ -3854,6 +3855,7 @@
   },
   {
     "id": "rimbo-badhus",
+    "norrtaljePoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/fakta-om-rimbo-badhus/",
     "name": "Rimbo badhus",
     "municipalityCode": "0188",
     "operator": "Norrtälje kommun",
@@ -4244,6 +4246,7 @@
   },
   {
     "id": "hallstavik-badhus",
+    "norrtaljePoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/",
     "name": "Hallstavik badhus",
     "municipalityCode": "0188",
     "operator": "Norrtälje kommun",
@@ -4286,6 +4289,7 @@
   },
   {
     "id": "hallstavik-utomhusbad",
+    "norrtaljePoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/fakta-om-hallstavik-utomhusbad/",
     "name": "Hallstavik utomhusbad",
     "municipalityCode": "0188",
     "operator": "Norrtälje kommun",
