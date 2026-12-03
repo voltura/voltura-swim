@@ -974,6 +974,57 @@ test("Stockholm diving towers need explicit hardware and Eriksdalsbadet public a
   assert.equal(clubOnly.amenities.divingTower, undefined);
 });
 
+test("Stockholm visitor offers use the named café and booking evidence", async () => {
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const hours = `<div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${weekdays
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("")}</dl></div>`;
+  const checkedAt = "2026-12-03T19:30:00Z";
+  const parse = (id, body, environment = "indoor") => parseSection(`<main><h1>${id}</h1>${hours}${body}</main>`,
+    { id, name: id, environment, url: `https://motionera.stockholm/trana-gymma-simma/${id}/` }, checkedAt);
+  const accordion = (heading, body) => `<button class="accordion-item__header"><span class="accordion-item__title">${heading}</span></button>
+    <div class="accordion-item__body">${body}</div>`;
+  const maintenance = "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/fragor-och-svar-om-eriksdalsbadets-renovering/";
+  const eriksBody = `<a href="${maintenance}">Frågor och svar</a>${accordion("Besök av grupper och skolor",
+    '<p>Besök av grupper och skolor förbokas via e-post till: <a href="mailto:skolbokning.eriksdalsbadet@stockholm.se">E-post</a></p>')}`;
+  const eriks = parse("eriksdalsbadet", eriksBody);
+  assert.match(eriks.visit.notes[0], /skolbokning\.eriksdalsbadet@stockholm\.se/u);
+  const cafeEvidence = answer => `<main><h1>Frågor och svar om underhållsarbeten på Eriksdalsbadet</h1>${accordion(
+    "Kommer jag kunna köpa fika, frukt eller dricka i caféet under underhållsarbetena?", `<p>${answer}</p>`)}</main>`;
+  const trySource = async (_url, run) => run();
+  await refreshStockholmFacilityAmenities(eriks, undefined, async url => {
+    assert.equal(url, maintenance);
+    return cafeEvidence("Ja, cafeterian kommer att vara öppen under underhållsarbetet.");
+  }, trySource, checkedAt);
+  assert.deepEqual(eriks.amenities.cafe, { available: true, source: { url: maintenance, checkedAt } });
+  const changed = parse("eriksdalsbadet", eriksBody);
+  await refreshStockholmFacilityAmenities(changed, eriks, async () => cafeEvidence("Nej, cafeterian kommer vara stängd."), trySource, checkedAt);
+  assert.equal(changed.amenities.cafe, undefined);
+  const outage = parse("eriksdalsbadet", eriksBody);
+  await refreshStockholmFacilityAmenities(outage, eriks, undefined, async () => undefined, "2026-12-04T19:30:00Z");
+  assert.deepEqual(outage.amenities.cafe, eriks.amenities.cafe);
+
+  for (const [id, name] of [["akeshovs-simhall", "Café Mirbaz"], ["farsta-simhall", "Farstabaren"]]) {
+    const section = parse(id, "");
+    assert.equal(section.amenities.cafe.available, true);
+    assert.match(section.amenities.cafe.source.url, /kioskvaltaren-final\.pdf#page=31$/u);
+    assert.equal(section.visit.notes[0], `${name} finns i anläggningen.`);
+    assert.equal(parse(id, "", "outdoor").amenities.cafe, undefined);
+  }
+
+  const groupEmail = '<a href="mailto:husbybadet.idrott@stockholm.se">E-post</a>';
+  const husby = parse("husbybadet", accordion("Föranmäl ert gruppbesök",
+    `<p>När ni ska besöka oss med en grupp ska ni alltid föranmäla besöket.</p><p>${groupEmail}</p>`));
+  assert.match(husby.visit.notes[0], /husbybadet\.idrott@stockholm\.se/u);
+  assert.deepEqual(parse("husbybadet", accordion("Konferensbokning", `<p>${groupEmail}</p>`)).visit.notes, []);
+
+  const url = "https://motionerawebbutik.stockholm.se/ticketshop/simhall";
+  const webShop = `<ul><li><a href="${url}">Boka plats på simhall, webbutiken</a></li></ul>`;
+  const tensta = parse("tensta-simhall", `<h3>Öppettider för kvinnosim</h3><h4>Grupp 2</h4>${webShop}`);
+  assert.deepEqual(tensta.visit.links, [{ title: "Boka kvinnosim (grupp 2)", url }]);
+  assert.deepEqual(tensta.booking, tensta.visit.links);
+  assert.deepEqual(parse("tensta-simhall", `<h3>Öppettider för alla</h3>${webShop}`).visit.links, []);
+});
+
 test("Stockholm lane inventory supplements the matching published lap pools", () => {
   const checkedAt = "2026-12-03T19:21:55Z";
   const id = "akeshovs-simhall";

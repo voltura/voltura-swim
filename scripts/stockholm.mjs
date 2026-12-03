@@ -15,6 +15,11 @@ const alvsjobadetPoolBuilder = "https://www.berndorf-baederbau.com/en/referenzen
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=4";
 const jarvabadetLapPhoto = "https://motionera.stockholm/optimized/serviceunitspage/filer/hitta/6187e272-9fc9-48a3-975f-9f5e7a9ef362.jpeg";
 const eriksdalVenue = "https://foretagsservice.stockholm/hitta-plats-lokal-och-anlaggning-for-evenemang/evenemangsanlaggning/eriksdalsbadet/";
+const eriksdalMaintenance = city + "/trana-gymma-simma/eriksdalsbadet/fragor-och-svar-om-eriksdalsbadets-renovering/";
+// The City and WWF report names the year-round cafés and reproduces their leases on page 31.
+const cityCafeReport = "https://www.wwf.se/app/uploads/2026/05/kioskvaltaren-final.pdf#page=31";
+const cityCafeReviewedAt = "2026-12-03T19:28:03Z";
+const cityCafes = { "akeshovs-simhall": "Café Mirbaz", "farsta-simhall": "Farstabaren" };
 const hogdalenPoolBuilder = "https://peab.se/projekt/hogdalens-simhall-stockholm/";
 const hogdalenGymProject = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-10-20/agenda/signerad-verksamhetsanpassning-i-hogdalens-sim-och-idrottshall-del-av-orby-41-inriktningsbeslutpdf-50268?downloadMode=open";
 const publicDivingHours = /^Allmänheten har tillgång till simhoppsbassängen på /iu;
@@ -336,6 +341,20 @@ export async function refreshVallingbyRenovation(section, previous, fetchOfficia
 
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
   if (section.id === theatre) {
+    if (!section.amenities.cafe && section.visit.links.some(link => link.url === eriksdalMaintenance)) {
+      const cafe = await trySource(eriksdalMaintenance, async () => {
+        const $ = load(await fetchOfficial(eriksdalMaintenance));
+        if (normal($("main h1").text()) !== "Frågor och svar om underhållsarbeten på Eriksdalsbadet") {
+          throw new Error("Unexpected Eriksdalsbadet maintenance page");
+        }
+        const answer = accordion($, $("main")).find(([title]) => /köpa fika, frukt eller dricka i caféet/iu.test(title))?.[1];
+        return /^Ja, cafeterian kommer att vara öppen under underhållsarbetet\.$/iu.test(normal(answer?.text() ?? ""));
+      });
+      if (cafe) section.amenities.cafe = { available: true, source: fieldSource(eriksdalMaintenance, checkedAt) };
+      else if (cafe === undefined && previous?.amenities.cafe?.source?.url === eriksdalMaintenance) {
+        section.amenities.cafe = previous.amenities.cafe;
+      }
+    }
     const publicDiving = section.visit.notes.some(note => publicDivingHours.test(note));
     if (!publicDiving && section.sources.details?.checkedAt === checkedAt) return;
     const tower = publicDiving ? await trySource(eriksdalVenue, async () => {
@@ -425,6 +444,15 @@ export async function refreshEriksdalAdventureTemperature(section, previous, fet
   const adventure = section.pools.find(pool => pool.name === "Äventyrsbadet");
   if (adventure) Object.assign(adventure, { temperature, temperatureSource });
   else section.pools.push({ name: "Äventyrsbadet", kind: "leisure", temperature, temperatureSource });
+}
+
+function groupVisitNotes($, main, id) {
+  const title = { [theatre]: "Besök av grupper och skolor", husbybadet: "Föranmäl ert gruppbesök" }[id];
+  if (!title) return [];
+  const group = accordion($, main).find(([heading]) => heading === title)?.[1];
+  if (!group || !/grupp[^.!?]*(?:förbokas via e-post|föranmäla besöket)/iu.test(normal(group.text()))) return [];
+  const email = group.find("a[href^='mailto:']").first().attr("href")?.match(/^mailto:([a-z0-9._-]+@stockholm\.se)$/iu)?.[1];
+  return email ? [`${id === theatre ? "Grupper och skolor bokar i förväg" : "Gruppbesök föranmäls"} via ${email}.`] : [];
 }
 
 export function parseSection(html, item, checkedAt, extras = {}) {
@@ -554,6 +582,12 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const links = safeLinks($, main);
   if (detail) links.push(...safeLinks(detail, detail("main")));
+  const womensSwimming = item.id === "tensta-simhall"
+    ? main.find("h3").filter((_, node) => normal($(node).text()) === "Öppettider för kvinnosim").first() : $();
+  const womensGroup = womensSwimming.nextUntil("h3", "h4").filter((_, node) => normal($(node).text()) === "Grupp 2").first();
+  const womensBooking = safeLinks($, womensGroup.nextUntil("h3, h4")).find(link =>
+    link.url === "https://motionerawebbutik.stockholm.se/ticketshop/simhall");
+  if (womensBooking) womensBooking.title = "Boka kvinnosim (grupp 2)";
   const schedules = [...new Map(links.filter(link => /bassängschema|schema\s.*(?:bassäng|simhopp)|bassangschema/iu.test(link.title + " " + link.url)
     && !/öppettider|#/.test(link.url)).map(link => [link.url, link])).values()].map(link => {
     const datedYear = link.title.match(/\b20\d{2}\b/u)?.[0];
@@ -562,7 +596,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     return { ...link, ...(from && to && from < to ? { from, to } : {}), ...(length ? { length } : {}) };
   });
   const booking = [...new Map(links.filter(link => /aktivitetsbokningen\.stockholm\.se|\/ticketshop\/|\/simskola\//iu.test(link.url)
-    && !link.url.endsWith("simhallarna/")).map(link => [link.url, link])).values()].slice(0, 6);
+    && !link.url.endsWith("simhallarna/")).map(link => [link.url, womensBooking?.url === link.url ? womensBooking : link])).values()].slice(0, 6);
   const address = item.address ?? normal(lines($, main.find("h3, h2").filter((_index, element) =>
     normal($(element).text()) === "Besöksadress").first().next().find("li").first())[0] ?? "");
   const count = facts.join(" ").match(/\b(\d+|två|tre|fyra|fem) bassänger\b/iu);
@@ -576,6 +610,8 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     gym: hours.some(group => group.kind === "gym") ? { available: true } : amenity(scopeEvidence, /\bgym(?:met)?\b/iu),
     classes: amenity([...scopeEvidence, ...groups.map(([label]) => label)], /\bgruppträning(?:ssal|spass)?\b|\bvattengympa\b|\bträningspass\b/iu),
   };
+  const cityCafe = item.environment === "indoor" && Object.hasOwn(cityCafes, item.id) && cityCafes[item.id];
+  if (cityCafe) amenities.cafe ??= { available: true, source: fieldSource(cityCafeReport, cityCafeReviewedAt) };
   if (facts.some(line => /^Hopptorn på \d+(?:[,.]\d+)? meter$/iu.test(line))) {
     amenities.divingTower = { available: true, source };
   }
@@ -602,6 +638,8 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const accessEquipment = accessDetails.filter(note =>
     /^(?:lyft till (?:bassängerna|stora bassängen|stora \(50-meters\) bassängen)|mobil lyft|duschstol (?:på|utan) hjul|duschstol\/pall utan hjul)$/iu.test(note) &&
       !(note === "Lyft till stora (50-meters) bassängen" && poolAccessNotes.some(detail => /^Simbassängen 50 meter – /iu.test(detail))));
+  const visitOffers = groupVisitNotes($, main, item.id);
+  if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = [];
   if (swimmingFloorAccess) {
     const accessibleToilet = visitorInfo.some(line => /^Toalett med plats för eldriven rullstol \(i entrén\)\.?$/iu.test(line));
@@ -632,6 +670,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
     .map(link => [link.url, link])).values()].slice(0, 5);
+  const maintenance = item.id === theatre && links.find(link => link.url === eriksdalMaintenance);
+  if (maintenance) visitLinks.push(maintenance);
+  if (womensBooking) visitLinks.push(womensBooking);
   const projectUrl = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject }[item.id];
   const projectLink = closure && links.find(link => link.url === projectUrl);
   if (projectLink) {
@@ -654,7 +695,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos,
-    visit: { notes: [...new Set([...poolAccessNotes, ...accessEquipment, ...generalVisitNotes])], links: visitLinks },
+    visit: { notes: [...new Set([...visitOffers, ...poolAccessNotes, ...accessEquipment, ...generalVisitNotes])], links: visitLinks },
     sources: { hours: source, facts: item.id === "vallingby-simhall" && projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
     outdoorStatusRequired: item.environment === "outdoor",
