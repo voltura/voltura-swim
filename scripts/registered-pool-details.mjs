@@ -147,11 +147,15 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
   section.sources.details ??= temperatureSource;
 }
 
-function refreshPoolReadings(section, prior, config, html, source, field, read) {
-  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector } = config;
-  const sourceField = field + "Source";
+function refreshPoolReadings(section, prior, config, html, source, field, read, sourceField = field + "Source") {
+  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector, splitLineBreaks } = config;
   const $ = html === undefined ? undefined : load(html);
-  const selected = $ && selector ? $(selector).toArray().map(node => normal($(node).text())) : undefined;
+  const selected = $ && selector ? $(selector).toArray().flatMap(node => {
+    if (!splitLineBreaks) return [normal($(node).text())];
+    const copy = $(node).clone();
+    copy.find("br").replaceWith("\n");
+    return copy.text().split("\n").map(normal);
+  }) : undefined;
   const lines = selected ?? ($ ? (heading ? facilityPageText($, heading) : visitorInfoLines($)) : []);
   section.pools = section.pools.map(pool => {
     const poolHeading = headings[pool.name];
@@ -168,7 +172,7 @@ function refreshPoolReadings(section, prior, config, html, source, field, read) 
     if (readings.length && readings.every(value => String(value) === String(readings[0]))) {
       return { ...pool, [field]: readings[0], [sourceField]: source };
     }
-    if (pool[sourceField]?.url !== source.url) return pool;
+    if (!pool[field] || pool[sourceField]?.url !== source.url) return pool;
     const updated = { ...pool };
     delete updated[field];
     delete updated[sourceField];
@@ -177,13 +181,16 @@ function refreshPoolReadings(section, prior, config, html, source, field, read) 
 }
 
 export function refreshNamedPoolTemperatures(section, prior, config, html, source) {
-  refreshPoolReadings(section, prior, config, html, source, "temperature", (line, prefixLength) => {
+  const field = config.approximate ? "temperatureApproximate" : "temperature";
+  refreshPoolReadings(section, prior, config, html, source, field, (line, prefixLength) => {
     // A standalone reading excludes lower bounds, targets and activity-specific temperatures.
     const text = config.valueOnly ? line.slice(prefixLength) : line;
     // This source separates its seasonal water temperatures with a slash.
     const reading = config.seasonalRange ? text.replace(/(?<=\d)\s*\/\s*(?=\d)/gu, "–") : text;
-    return temperatures(reading, config.valueOnly).temperature;
-  });
+    const temperature = temperatures(reading, config.valueOnly).temperature;
+    if (!config.approximate) return temperature;
+    return temperature && temperature[0] === temperature[1] ? temperature[0] : undefined;
+  }, "temperatureSource");
 }
 
 export function refreshNamedPoolTemperatureMinimums(section, prior, config, html, source) {

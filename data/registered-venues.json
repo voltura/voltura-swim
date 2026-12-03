@@ -2919,6 +2919,18 @@
   },
   {
     "id": "gustavsbergsbadet",
+    "poolTemperatures": [{
+      "url": "https://www.varmdo.se/gustavsbergsbadet/simmatrana.4.4e920ca319618e167edfcd6.html",
+      "approximate": true,
+      "valueOnly": true,
+      "prefixes": { "25 m": "Vattnets temperatur: ~" }
+    }, {
+      "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html",
+      "selector": "main p:contains('Temperaturer i anläggningen')",
+      "splitLineBreaks": true,
+      "valueOnly": true,
+      "prefixes": { "Varm bubbelpool": "Varm bubbelpool:" }
+    }],
     "poolLaneCounts": {
       "url": "https://docs.google.com/spreadsheets/d/1UFRQQRbcO0rVXEvb93pXrqU3WzUZHy1rKFOvoB_NX3s/gviz/tq?tqx=out:html&headers=0",
       "selector": "table td",
@@ -2996,16 +3008,23 @@
           30,
           32
         ]
+      },
+      {
+        "name": "Varm bubbelpool",
+        "kind": "leisure"
       }
     ],
     "visit": {
       "notes": [
+        "Simbassängen är 25 × 12,5 meter. Upp till tre banor är öppna för motions- och snabbsim beroende på bokningar.",
+        "Undervisningsbassängen är 10 × 6 meter och har höj- och sänkbar botten.",
         "Undervisningsbassängen är ofta reserverad för simskola, men kan användas av badgäster när den är ledig.",
         "Relaxens bastur kräver relaxentré och har 18-årsgräns. Förboka för garanterad plats på helgen.",
         "Babyplask ingår i äventyrsbadet. Barn under tre år behöver tätslutande babybadbyxor. För att bada själv behöver barnet ha fyllt 12 år och vara simkunnigt."
       ],
       "links": [
         { "title": "Relaxentré och bokning", "url": "https://www.varmdo.se/gustavsbergsbadet/relaxharmoni.4.4e920ca319618e167edfc95.html" },
+        { "title": "Simbassängens mått och motionsbanor", "url": "https://www.varmdo.se/gustavsbergsbadet/simmatrana.4.4e920ca319618e167edfcd6.html#h-Sugenpaattsimma" },
         {
           "title": "Äventyrsbad och undervisningsbassäng",
           "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html"
@@ -6007,6 +6026,17 @@
     "municipalityCode": "0191",
     "operator": "Sigtuna kommun",
     "id": "midgardsbadet",
+    "poolTemperatures": {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/bra-att-veta-infor-besoket/karta-over-midgardsbadet.html",
+      "valueOnly": true,
+      "headings": {
+        "25 m": "1. Motionsbassäng",
+        "Barnbassäng": "2. Barnbassäng",
+        "Undervisningsbassäng": "3. Undervisningsbassäng",
+        "Rehabbassäng": "4. Rehabbassäng"
+      },
+      "allPoolsPrefix": "Temperatur:"
+    },
     "amenitiesPages": [{
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet.html",
       "keys": ["hotTub", "gym"],
@@ -6059,8 +6089,13 @@
     ],
     "exceptionsUrl": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet/avvikande-oppettider-for-midgardsbadet.html",
     "visit": {
-      "notes": ["Relaxens bastur kräver relaxentré. Barn under 18 år behöver en vuxen. Onsdagar och fredagar från 18.30 är relaxen endast för vuxna."],
+      "notes": [
+        "Motionsbassängen är 25 × 20,5 meter och 1,2–2,0 meter djup.",
+        "Undervisningsbassängen och rehabbassängen är vardera 12 × 6 meter. Djupet kan justeras ned till 1,9 meter.",
+        "Relaxens bastur kräver relaxentré. Barn under 18 år behöver en vuxen. Onsdagar och fredagar från 18.30 är relaxen endast för vuxna."
+      ],
       "links": [
+        { "title": "Bassängkarta och vattentemperaturer", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/bra-att-veta-infor-besoket/karta-over-midgardsbadet.html" },
         { "title": "Relaxens åldersgränser", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/relaxavdelning.html" },
         { "title": "Biljetter till gym och bad", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html" }
       ]
@@ -6080,7 +6115,8 @@
         "kind": "lap"
       },
       { "name": "Undervisningsbassäng", "kind": "teaching", "length": 12 },
-      { "name": "Rehabbassäng", "kind": "teaching", "length": 12, "restricted": true }
+      { "name": "Rehabbassäng", "kind": "teaching", "length": 12, "restricted": true },
+      { "name": "Barnbassäng", "kind": "leisure" }
     ],
     "photoSources": [
       {
@@ -6167,10 +6203,15 @@
       {
         "name": "Barnbassäng",
         "kind": "leisure"
+      },
+      {
+        "name": "Varm bubbelpool",
+        "kind": "leisure"
       }
     ],
     "visit": {
       "notes": [
+        "Den stora bassängen är 25 × 10 meter och 1,2–4 meter djup.",
         "Bastun är öppen i 20 minuter efter simhallens stängning.",
         "Barn får bada utan vuxet sällskap från 12 års ålder om de är simkunniga. Föräldrar ansvarar för barn som inte kan simma."
       ],

@@ -90,6 +90,58 @@ test("Delsbo's published starting temperature is a minimum for the main outdoor 
   assert.deepEqual(section.pools, venue.pools);
 });
 
+test("Midgårdsbadet reads each indoor basin temperature from its own map heading", () => {
+  const venue = venues.find(item => item.id === "midgardsbadet");
+  const config = venue.poolTemperatures;
+  const section = { pools: venue.pools };
+  const source = { url: config.url, checkedAt: "2026-12-03T20:20:00Z" };
+  const map = `<main><h2>Förklaring av delarna i kartan</h2>
+    <h3>1. Motionsbassäng</h3><ul><li>8 simbanor.</li><li>Temperatur: 28 grader.</li></ul>
+    <h3>2. Barnbassäng</h3><ul><li>Temperatur: 30 grader.</li></ul>
+    <h3>3. Undervisningsbassäng</h3><ul><li>Temperatur: 32 grader.</li></ul>
+    <h3>4. Rehabbassäng</h3><ul><li>Temperatur: 34 grader.</li></ul></main>`;
+  refreshNamedPoolTemperatures(section, undefined, config, map, source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[28, 28], [32, 32], [34, 34], [30, 30]]);
+  assert.ok(section.pools.every(pool => pool.temperatureSource === source && pool.temperatureMinimum === undefined));
+  assert.equal(section.pools[2].restricted, true);
+
+  refreshNamedPoolTemperatures(section, undefined, config, map.replace("Temperatur: 34 grader.", "Temperatur: minst 34 grader."), source);
+  assert.equal(section.pools[2].temperature, undefined);
+  assert.equal(section.pools[2].temperatureSource, undefined);
+  assert.deepEqual(section.pools[1].temperature, [32, 32]);
+});
+
+test("Gustavsbergsbadet distinguishes approximate water temperature and the named hot-tub range", () => {
+  const venue = venues.find(item => item.id === "gustavsbergsbadet");
+  const [lapConfig, adventureConfig] = venue.poolTemperatures;
+  const section = { pools: venue.pools };
+  const checkedAt = "2026-12-03T20:20:00Z";
+  const lapSource = { url: lapConfig.url, checkedAt };
+  const adventureSource = { url: adventureConfig.url, checkedAt };
+  const lap = `<main><ul><li>Bassängens storlek: 25x12,5 meter</li><li>Vattnets temperatur: ~ 27°C</li>
+    <li>Temperatur i luften: ~ 28°C</li></ul></main>`;
+  const adventure = `<main><p>Temperaturer i anläggningen<br>Äventyrsbad: 28-30°C<br>Babyplask: 30-32°C<br>
+    Varm bubbelpool: 35-37°C<br>I luften: ~ 30°C</p></main>`;
+  const apply = (target, prior, lapHtml, adventureHtml, stamp) => {
+    refreshNamedPoolTemperatures(target, prior, lapConfig, lapHtml, { ...lapSource, checkedAt: stamp });
+    refreshNamedPoolTemperatures(target, prior, adventureConfig, adventureHtml, { ...adventureSource, checkedAt: stamp });
+  };
+  apply(section, undefined, lap, adventure, checkedAt);
+  const mainPool = section.pools.find(pool => pool.kind === "lap");
+  const hotTub = section.pools.find(pool => pool.name === "Varm bubbelpool");
+  assert.deepEqual(mainPool, { ...venue.pools[0], temperatureApproximate: 27, temperatureSource: lapSource });
+  assert.deepEqual(hotTub, { name: "Varm bubbelpool", kind: "leisure", temperature: [35, 37], temperatureSource: adventureSource });
+
+  const prior = { pools: section.pools };
+  const later = "2026-12-04T20:20:00Z";
+  const outage = { pools: venue.pools };
+  apply(outage, prior, undefined, undefined, later);
+  assert.deepEqual(outage, prior);
+
+  apply(section, prior, lap.replace("~ 27°C", "minst 27°C"), adventure.replace("Varm bubbelpool:", "Ångbastu:"), later);
+  assert.deepEqual(section.pools, venue.pools);
+});
+
 test("Hörby imports named basin minimums and keeps their original source date during an outage", async () => {
   const venue = venues.find(item => item.id === "lagedammsbadet");
   const sourceUrl = venue.poolTemperatureMinimums.url;
