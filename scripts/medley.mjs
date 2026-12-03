@@ -81,6 +81,16 @@ const poolAccessibility = {
     pattern: /Direkt via KOMBI, når du Multibassängen som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen/iu,
     summary: "Från kombiomklädningsrummet kommer du till multibassängens lyftplattform. Plattformen används med en särskild rullstol. Be personalen om hjälp.",
   },
+  "ljungsbro-fritidscenter": {
+    url: medley + "/ljungsbro-fritidscenter/tillganglighetsinformation/",
+    title: "Tillgänglighetsinformation Ljungsbro fritidscenter",
+    checks: [
+      { heading: "Till simhallen", pattern: /Handikappstege finns till 25-m bassängen\b/iu },
+      { heading: "Till omklädningsrummen", pattern: /I anslutning till herr- damomklädningsrum finns förutom duschavdelning också bastu samt RWC\b/iu },
+      { heading: "Hitta till Ljungsbro fritidscenter", pattern: /Dörröppnare på väggen till höger om entrén\b/iu },
+    ],
+    summary: "25-metersbassängen har en anpassad badstege. Tillgänglig toalett finns vid omklädningsrummen. Dörröppnaren sitter till höger om entrén.",
+  },
   munktellbadet: {
     url: medley + "/munktellbadet/tillganglighetsinformation-munktellbadet/",
     title: "Tillgänglighetsinformation Munktellbadet",
@@ -142,6 +152,16 @@ const poolAccessibility = {
     heading: "Plan 2 - Bassäng",
     pattern: /Multibassäng 1 och 2 samt stora bassäng är tillgänglighetsanpassade med trappa och hiss ner i bassäng\./iu,
     summary: "50-metersbassängen och multibassäng 1 och 2 har trappor och hiss ner i vattnet. Se bassängernas egna öppettider inför besöket.",
+  },
+  tinnerbacksbadet: {
+    url: medley + "/tinnerbacksbadet/tillganglighetsinformation-tinnerbacksbadet/",
+    title: "Tillgänglighetsinformation Tinnerbäcksbadet",
+    pattern: /BASSÄNGERNA Vi har möjlighet att använda lift i fler av våra bassänger som underlättar när en rörelsehindrad person ska hjälpas ner i vattnet\. Det finns i:(?: 50 m bassäng){1,2}(?: 25 m bassäng){1,2}(?: Undervisningsbassäng){1,2} Varmbassäng\b/iu,
+    summary: "Bassänglift finns vid de båda inomhusbassängerna på 50 och 25 meter, undervisningsbassängen och varmbassängen.",
+    changingRoom: {
+      pattern: /special omklädningsrum med dusch och toalett\..*Ett av dessa omklädningsrum är även utrustat med brits och taklift\..*möjlighet att låna badrullstolar\./iu,
+      summary: "Det finns anpassade omklädningsrum med dusch och toalett. Ett har brits och taklift. Badrullstol finns att låna.",
+    },
   },
   "tyreso-aquarena": {
     title: "Tillgänglighetsinformation Tyresö Aquarena",

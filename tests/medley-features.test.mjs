@@ -104,17 +104,25 @@ test("Medley accessibility refresh verifies facility identity, water-entry scope
   const nacken = operator + "nackenbadet/tillganglighetsinformation-nacka-simhall/";
   const solna = operator + "solna-simhall/tillganglighetsinformation-solna-simhall/";
   const sora = operator + "sora-simhall/tillganglighetsinformation-sora-simhall/";
+  const ljungsbro = operator + "ljungsbro-fritidscenter/tillganglighetsinformation/";
+  const tinnerbacks = operator + "tinnerbacksbadet/tillganglighetsinformation-tinnerbacksbadet/";
   const municipal = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
-  const ids = ["nackenbadet", "solna-simhall", "sora-simhall", "norskogsbadet"];
+  const ids = ["nackenbadet", "solna-simhall", "sora-simhall", "norskogsbadet", "ljungsbro-fritidscenter", "tinnerbacksbadet"];
   const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + [...ids, ...Array.from({ length: 8 }, (_, i) => "other-" + i)]
     .map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
   const guide = (url, title, body) => `<link rel="canonical" href="${url}"><main><h1>${title}</h1>${body}</main>`;
   const nackenTitle = "Tillgänglighetsinformation Näckenbadet";
   const lift = "<h3>Hiss</h3><ul><li>Inne i simhallen finns det hiss för att komma ner i bägge bassängerna.</li></ul>";
+  const tinnerbacksTitle = "Tillgänglighetsinformation Tinnerbäcksbadet";
+  const tinnerbacksChanging = "<p>I anläggningen finns special omklädningsrum med dusch och toalett. Ett av dessa omklädningsrum är även utrustat med brits och taklift. I omklädningsrummen finns skåp och möjlighet att låna badrullstolar.</p>";
+  const tinnerbacksLift = "<p>BASSÄNGERNA</p><p>Vi har möjlighet att använda lift i fler av våra bassänger som underlättar när en rörelsehindrad person ska hjälpas ner i vattnet. Det finns i:</p><ul><li><p>50 m bassäng</p></li><li><p>25 m bassäng</p></li><li><p>Undervisningsbassäng</p></li><li>Varmbassäng <a>Läs mer</a></li></ul>";
   const sources = {
     [nacken]: guide(nacken, nackenTitle, lift),
     [solna]: guide(solna, "Tillgänglighetsinformation Solna simhall", "<h3>Till bassängrummet</h3><p>Direkt via FLEX, når du simhallen.</p>"),
     [sora]: guide(sora, "Tillgänglighetsinformation Söra Simhall", "<h3>Inne i badhuset</h3><p>Receptionen ligger en trappa upp och nås via trappor eller hiss i entréplan.</p><h3>Till omklädningsrummen</h3><p>En duschstol finns i anslutning till herrarnas duschrum.</p>"),
+    [ljungsbro]: guide(ljungsbro, "Tillgänglighetsinformation Ljungsbro fritidscenter",
+      "<h4>Hitta till Ljungsbro fritidscenter</h4><p>Dörröppnare på väggen till höger om entrén</p><h4>Till omklädningsrummen</h4><p>I anslutning till herr- damomklädningsrum finns förutom duschavdelning också bastu samt RWC</p><h4>Till simhallen</h4><p>Handikappstege finns till 25-m bassängen</p>"),
+    [tinnerbacks]: guide(tinnerbacks, tinnerbacksTitle, tinnerbacksChanging + tinnerbacksLift),
     [municipal]: guide(municipal, "Näckenbadet", "<h2>Fakta</h2><ul><li>Tillgänglighetsanpassad bassänghiss.</li></ul>"),
   };
   const stamp = date + "T13:15Z", later = date + "T17:15Z";
@@ -145,10 +153,22 @@ test("Medley accessibility refresh verifies facility identity, water-entry scope
   assert.match(note(result, "sora-simhall"), /från entréplanet till receptionen/u);
   assert.doesNotMatch(note(result, "sora-simhall"), /bassänglift|ner i vattnet/u);
   assert.equal(flag(result, "norskogsbadet"), undefined);
+  assert.deepEqual(flag(result, "ljungsbro-fritidscenter"), { available: true, source: { url: ljungsbro, checkedAt: stamp } });
+  assert.match(note(result, "ljungsbro-fritidscenter"), /25-metersbassängen har en anpassad badstege.*toalett.*höger om entrén/u);
+  assert.doesNotMatch(note(result, "ljungsbro-fritidscenter"), /lift|hiss/u);
+  assert.deepEqual(flag(result, "tinnerbacksbadet"), { available: true, source: { url: tinnerbacks, checkedAt: stamp } });
+  assert.match(note(result, "tinnerbacksbadet"), /inomhusbassängerna på 50 och 25 meter, undervisningsbassängen och varmbassängen.*brits och taklift.*Badrullstol/u);
+  assert.equal(result.venues.find(venue => venue.id === "medley-tinnerbacksbadet").sections[1].amenities.accessible, undefined);
 
   const missing = await refresh({ ...sources, [nacken]: undefined }, later, { facilities: result.venues });
   assert.deepEqual(flag(missing, "nackenbadet"), flag(result, "nackenbadet"));
   assert.equal(note(missing, "nackenbadet"), note(result, "nackenbadet"));
+  const reduced = await refresh({ ...sources,
+    [tinnerbacks]: guide(tinnerbacks, tinnerbacksTitle, tinnerbacksChanging + tinnerbacksLift.replace("Varmbassäng", "Hoppbassäng")),
+  }, later, { facilities: result.venues });
+  assert.deepEqual(flag(reduced, "tinnerbacksbadet"), { available: true, source: { url: tinnerbacks, checkedAt: later } });
+  assert.match(note(reduced, "tinnerbacksbadet"), /brits och taklift/u);
+  assert.doesNotMatch(note(reduced, "tinnerbacksbadet"), /bassänglift|varmbassängen/iu);
   const corrected = await refresh({ ...sources,
     [nacken]: guide(nacken, nackenTitle, "<h3>Omklädningsrum</h3><p>Här finns en tillgänglighetsanpassad toalett.</p>"),
   }, later, { facilities: result.venues });
