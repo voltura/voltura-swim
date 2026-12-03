@@ -3509,6 +3509,11 @@
   },
   {
     "id": "first-camp-sommarvik-utomhusbad",
+    "amenitiesPages": [{
+      "url": "https://firstcamp.se/destinationer/sommarvik-arjang/restaurang",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Poolbaren ligger precis intill poolområdet\\b[^.]+\\. Här serveras glass och enklare rätter\\b" }
+    }],
     "name": "First Camp Sommarvik utomhusbad",
     "operator": "First Camp",
     "municipalityCode": "1765",
@@ -11245,6 +11250,11 @@
   },
   {
     "id": "arcusbadet",
+    "amenitiesPages": [{
+      "url": "https://firstcamp.se/destinationer/arcus-lulea/arcusbadet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Äventyrsbadet ligger bara några hundra meter från stugbyn och campingområdet\\. Här finns även en kiosk fylld med godis, snacks, dryck\\b" }
+    }],
     "name": "Arcusbadet",
     "municipalityCode": "2580",
     "operator": "First Camp",
@@ -15792,6 +15802,11 @@
   },
   {
     "id": "enabadet-rattvik",
+    "amenitiesPages": [{
+      "url": "https://www.enabadet.se/om-badet/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Inne på badet finns en mysig servering med sittplatser intill barnpoolen\\." }
+    }],
     "name": "Enåbadet",
     "municipalityCode": "2031",
     "operator": "First Camp",
@@ -16175,6 +16190,11 @@
   },
   {
     "id": "sunne-sommarland",
+    "amenitiesPages": [{
+      "url": "https://www.sunnesommarland.se/infor-besoket/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kioskerna erbjuder hamburgare, korv med bröd\\b" }
+    }],
     "contactUrl": "https://www.sunnesommarland.se/",
     "contactSelector": ".footer__content__block:has(a[href^='mailto:'])",
     "name": "Sunne Sommarland",
@@ -17249,6 +17269,11 @@
   },
   {
     "id": "first-camp-orsa-utomhusbad",
+    "amenitiesPages": [{
+      "url": "https://firstcamp.se/destinationer/orsa-dalarna/restaurang",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "\\bglassbar\\b.{0,280}Du når oss direkt från både poolområdet och stranden\\b" }
+    }],
     "name": "First Camp Orsa utomhusbad",
     "operator": "First Camp",
     "municipalityCode": "2034",
