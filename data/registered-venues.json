@@ -15582,7 +15582,8 @@
     "visit": {
       "notes": [
         "Den grundare delen för yngre barn är 0,7 meter djup.",
-      "Barn under 10 år ska bada tillsammans med en vuxen. Äldre barn som badar själva måste vara simkunniga."
+        "Barn under 10 år ska bada tillsammans med en vuxen. Äldre barn som badar själva måste vara simkunniga.",
+        "Sista insläpp är 60 minuter före badets stängning. Du ska lämna anläggningen senast 20 minuter efter att badet stänger."
       ]
     },
     "photoSources": [
@@ -26601,7 +26602,12 @@
     "schedule": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/simhall/schema-for-simhallen",
     "visit": {
       "notes": [
-        "Under skolloven öppnar allmänt bad kl. 08.30. Se simhallens schema."
+        "Under skolloven öppnar allmänt bad kl. 08.30. Se simhallens schema.",
+        "På dagar med avvikande öppettider visas receptionens tider under Ingång."
+      ],
+      "links": [
+        { "title": "Öppettider på helgdagar", "url": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/om-halsohuset/roda-dagar" },
+        { "title": "Skollovsaktiviteter", "url": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/lovaktiviteter" }
       ]
     },
     "photoSources": [

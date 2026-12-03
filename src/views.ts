@@ -313,9 +313,11 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
     ${section.hours.some(group => group.kind === "entry") ? `<details class="entry"><summary>${e(t("publicHours"))}</summary>${section.hours.filter(group => group.kind === "entry").map(group => weekly(section, group, ctx)).join("")}</details>` : ""}
     ${section.hours.filter(group => group.kind === "swim").map(group => weekly(section, group, ctx)).join("")}
     ${holidayRows(section, ctx)}${overrides.length ? `<details class="holiday"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">${overrides.map(day => {
-      const entries = section.hours.filter(group => group.kind === "swim").flatMap(group => publicHoursFor(section, group, day) ?? []).filter(interval => !interval.restricted);
+      const windows = section.hours.filter(group => group.kind === "swim").map(group => publicHoursFor(section, group, day));
+      const entries = windows.flatMap(window => window ?? []).filter(interval => !interval.restricted);
       const unique = [...new Map(entries.map(entry => [`${entry.start}:${entry.end}`, entry])).values()];
-      return `<div><dt>${e(formattedDate(day, ctx.locale))}</dt><dd>${intervals(unique, t)}</dd></div>`;
+      const published = unique.length || windows.every(window => window !== null) ? unique : null;
+      return `<div><dt>${e(formattedDate(day, ctx.locale))}</dt><dd>${intervals(published, t)}</dd></div>`;
     }).join("")}</dl></details>` : ""}${scheduleRows(section, ctx)}
   </section>`;
 }

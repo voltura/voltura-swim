@@ -7653,7 +7653,7 @@ function parseExperiumPools($, _venue, source, today) {
   return { hours, exceptions };
 }
 
-function knivstaHolidayHours(html, venue, today, hours) {
+function knivstaHolidayHours(html, source, today, hours) {
   const $ = load(html);
   const rows = $("main table").toArray().map(node => tableRows($, node))
     .find(table => table[0]?.slice(1).join("|") === "Reception|Gym|Simhall");
@@ -7662,6 +7662,9 @@ function knivstaHolidayHours(html, venue, today, hours) {
     "långfredag": "långfredagen", "valborg": "valborgsmässoafton",
     "kristi himmelsfärds dag": "kristi himmelsfärd" };
   let year = Number(today.slice(0, 4));
+  const lastNewYear = rows.findLast(([label]) => /^nyårsdagen\s+1 januari 20\d{2}$/iu.test(label));
+  const christmasYear = lastNewYear && Number(lastNewYear[0].slice(-4)) - 1;
+  const holidaySwim = makeGroup({ label: "Simhallens avvikande tider", kind: "swim" }, weekdays.map(() => []), source);
   const exceptions = [];
   const notices = [];
   for (const [label, reception, gym, swim] of rows.slice(1)) {
@@ -7670,7 +7673,8 @@ function knivstaHolidayHours(html, venue, today, hours) {
     if (!datePart) throw new Error("Unrecognized Hälsohuset holiday date: " + label);
     const title = normal(label.slice(0, datePart.index)).toLowerCase();
     const knownHoliday = aliases[title] ?? title;
-    const years = datePart[1] ? [Number(datePart[1])] : [year, year - 1, year + 1];
+    const december = /\bdecember\b/iu.test(datePart[0]);
+    const years = datePart[1] ? [Number(datePart[1])] : december && christmasYear ? [christmasYear] : [year, year - 1, year + 1];
     const dates = years.map(candidate => dateOf(datePart[0], today, candidate)).filter(Boolean);
     const date = dates.find(day => holidayDates(Number(day.slice(0, 4)))[knownHoliday] === day) ?? dates[0];
     if (!date) throw new Error("Invalid Hälsohuset holiday date: " + label);
@@ -7680,14 +7684,22 @@ function knivstaHolidayHours(html, venue, today, hours) {
       const first = value?.match(/^(?:\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}|stängt)/iu)?.[0];
       if (!first) throw new Error("Unrecognized Hälsohuset holiday hours: " + label);
       const intervals = clockRanges(first);
-      for (const group of hours.filter(group => group.kind === kind)) addOverride(exceptions, group, date, intervals);
+      if (intervals === null) throw new Error("Invalid Hälsohuset holiday hours: " + label);
+      for (const group of hours.filter(group => group.kind === kind)) {
+        if (kind === "swim" && intervals.length) {
+          exceptions.push({ from: date, to: date, label: group.label, kind, unconfirmed: true });
+        } else {
+          addOverride(exceptions, group, date, intervals);
+        }
+      }
+      if (kind === "swim" && intervals.length) addOverride(exceptions, holidaySwim, date, intervals);
       if (kind === "swim" && /\bdisco\b/iu.test(value)) {
         const description = normal(value.slice(first.length)).replace(/^\*+/u, "");
-        notices.push({ from: date, to: date, text: description, url: venue.exceptionsUrl });
+        notices.push({ from: date, to: date, text: description, url: source.url });
       }
     }
   }
-  return { exceptions, notices };
+  return { exceptions, notices, ...(exceptions.some(item => item.label === holidaySwim.label) && { hours: [holidaySwim] }) };
 }
 
 function parseYstadArena($, venue, source, today) {
@@ -11378,13 +11390,19 @@ function parseHoganasHours($, venue, source, today) {
   }
   if (weeks.some(week => week.includes(null))) throw new Error("Incomplete Höganäs swimming timetable");
   const section = heading($, "^Avvikande öppettider$").parent();
-  const closedList = section.find("p").filter((_, node) => /^Stängda dagar$/iu.test(normal($(node).text()))).first().next("ul");
-  const exceptions = lines($, closedList.children("li")).flatMap(row => {
+  const list = pattern => section.children("p").filter((_, node) => pattern.test(normal($(node).text()))).first().next("ul").children("li");
+  const upcoming = rows => lines($, rows).flatMap(row => {
     const label = row.replace(/(\d{1,2})-(\p{L}+)/u, "$1 $2");
     const publishedYear = label.match(/\((20\d{2})\)/u)?.[1];
     const date = publishedYear ? dateOf(label, today, Number(publishedYear)) : osbyPublishedDate(label, today);
-    return date && date >= today ? [{ from: date, to: date, intervals: [] }] : [];
+    return date && date >= today ? [date] : [];
   });
+  const closed = new Set(upcoming(list(/^Stängda dagar$/iu)));
+  const pending = upcoming(list(/^Avvikande öppettider\s*\(Tiderna läggs ut/iu));
+  const exceptions = [
+    ...[...closed].map(date => ({ from: date, to: date, intervals: [] })),
+    ...pending.filter(date => !closed.has(date)).map(date => ({ from: date, to: date, kind: "swim", unconfirmed: true })),
+  ];
   const renovating = /under tiden som simhallen renoveras/iu.test(normal($("main").text()));
   const notices = renovating ? [{
     text: "Den äldre delen av simhallen renoveras. Hopptornsbassängen och multibassängen har öppet enligt det tillfälliga schemat.",
@@ -15623,7 +15641,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     throw new Error("Incomplete opening hours");
   }
   const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim"].includes(venue.format)
-    ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead) : { exceptions: [], notices: [] };
+    ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead, checkedAt) : { exceptions: [], notices: [] };
   const priorStatus = previousSection?.sources.status;
   const previousStatus = priorStatus?.url === venue.exceptionsUrl ? priorStatus : undefined;
   const factsData = parsedFactsPage ? parsedFacts(parsedFactsPage, venue, factsUrl) : {
@@ -15641,7 +15659,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   ]);
   const section = {
     id: venue.id, name: venue.name, environment: venue.environment ?? "indoor", website: venue.url,
-    district: venue.district, ...factsData, hours, exceptions: [...exceptions, ...irregular.exceptions], closure, holidays,
+    district: venue.district, ...factsData, hours: [...hours, ...(irregular.hours ?? [])], exceptions: [...exceptions, ...irregular.exceptions], closure, holidays,
     notices: [...notices, ...irregular.notices], pools: venue.pools ?? [],
     amenities: {
       ...supplementalAmenities, ...reviewedAmenities,
@@ -15700,6 +15718,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     }
   }
   if (venue.exceptionsUrl && venue.format !== "datedArenaSkovde" && !specialHours && previousStatus) {
+    if (venue.format === "knivstaWeek") {
+      section.hours.push(...previousSection.hours.filter(group => group.source.url === previousStatus.url));
+    }
     // Older catalogues store both sources together, so prefer a newly verified override for the same scope.
     const overrideKey = ({ from, to, kind, label }) => JSON.stringify([from, to, kind, label]);
     const freshOverrides = new Set(section.exceptions.map(overrideKey));
@@ -15720,7 +15741,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   };
 }
 
-function registeredExceptions(venue, html, today, hours, admissionLead) {
+function registeredExceptions(venue, html, today, hours, admissionLead, checkedAt) {
   if (venue.format === "radahallenWeek") return radahallenHolidayHours(html, today, hours);
   if (venue.format === "borgholmHours") return borgholmNotices(venue, html);
   if (venue.format === "gnestaSwim") return gnestaHolidaySwim(html, today, hours);
@@ -15731,7 +15752,7 @@ function registeredExceptions(venue, html, today, hours, admissionLead) {
   if (venue.format === "arjeplogWeek") return arjeplogClosureNews(venue, html, today, hours);
   if (venue.format === "kumlaIndoor") return kumlaHolidayHours(html, today, hours);
   if (venue.format === "balstaHours") return balstaClosureNews(html, venue.exceptionsUrl, today, hours);
-  if (venue.format === "knivstaWeek") return knivstaHolidayHours(html, venue, today, hours);
+  if (venue.format === "knivstaWeek") return knivstaHolidayHours(html, { url: venue.exceptionsUrl, checkedAt }, today, hours);
   if (venue.format === "stenungsundArena") return stenungsundArenaNotices(html, venue.exceptionsUrl, today);
   if (venue.format === "varnamoIndoor") return varnamoNotices(venue, html, today);
   if (venue.format === "nordpoolen") return nordpoolenLapNotices(venue, html, today, hours);

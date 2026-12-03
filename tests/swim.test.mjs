@@ -2120,6 +2120,53 @@ test("Medley keeps the grouped teaching pools separate from Täby's splash pool"
   assert.deepEqual(parse(facts.replace("/taby-simhall/bad/", "/nacka-simhall/bad/")), [{ name: "50 m", length: 50, kind: "lap" }]);
 });
 
+test("Hälsohuset keeps verified holiday pool hours separate from activity and reception times", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "halsohuset-knivsta");
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const regular = `<main><table><tr><th></th><th>Reception</th><th>Gymmet</th><th>Allmänt bad</th><th>Motionssim</th><th>Ytterdörr</th></tr>${
+    weekdays.map(day => `<tr><th>${day}</th><td>08:00-17:00</td><td>08:00-18:00</td><td>13:00-17:00</td><td>08:00-17:45</td><td>08:00-17:00</td></tr>`).join("")}</table></main>`;
+  const holiday = `<main><table><tr><th></th><th>Reception</th><th>Gym</th><th>Simhall</th></tr>
+    <tr><th>Trettondag jul 6 januari 2027</th><td>08.00-15.00</td><td>08.00-16.00</td><td>08.00-15.45</td></tr>
+    <tr><th>Skärtorsdag 25 mars</th><td>08.00-15.00</td><td>08.00-16.00</td><td>08.00-15.45</td></tr>
+    <tr><th>"Dan före dopparedan"23 december</th><td>06.30-19.00</td><td>06.10-20.00</td><td>06.10-19.45</td></tr>
+    <tr><th>Julafton 24 december</th><td>STÄNGT</td><td>STÄNGT</td><td>STÄNGT</td></tr>
+    <tr><th>Nyårsdagen 1 januari 2027</th><td>STÄNGT</td><td>STÄNGT</td><td>STÄNGT</td></tr></table></main>`;
+  const parse = (date, status, previous) => parseRegistered(venue, regular, undefined, date, `${date}T10:00:00Z`, status, previous).sections[0];
+  const first = parse("2026-12-03", holiday);
+  const windows = (section, label, date) => hoursFor(section, section.hours.find(group => group.label === label), date);
+  assert.deepEqual(windows(first, "Ingång", "2026-12-23"), [{ start: 390, end: 1140 }]);
+  assert.deepEqual(windows(first, "Simhallens avvikande tider", "2026-12-23"), [{ start: 370, end: 1185 }]);
+  assert.equal(windows(first, "Motionssim", "2026-12-23"), null);
+  assert.equal(windows(first, "Allmänt bad", "2026-12-23"), null);
+  assert.deepEqual(windows(first, "Allmänt bad", "2026-12-24"), []);
+  assert.deepEqual(windows(first, "Simhallens avvikande tider", "2027-01-06"), [{ start: 480, end: 945 }]);
+  assert.deepEqual(windows(first, "Allmänt bad", "2027-01-07"), [{ start: 780, end: 1020 }]);
+  assert.ok(!first.exceptions.some(item => item.from === "2027-12-23"));
+  assert.ok(!parse("2027-12-03", holiday).exceptions.some(item => item.from === "2027-12-23"));
+  const retry = parse("2026-12-04", undefined, first);
+  const kept = retry.hours.find(group => group.label === "Simhallens avvikande tider");
+  assert.equal(kept.source.checkedAt, "2026-12-03T10:00:00Z");
+  assert.deepEqual(windows(retry, kept.label, "2026-12-23"), [{ start: 370, end: 1185 }]);
+});
+
+test("Höganäs marks published holiday changes with no times unconfirmed across the pool groups", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "hoganas-sportcenter");
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const page = `<main><table>${weekdays.map(day => `<tr><th>${day}</th><td>06.00-08.00 motionssim<br>13.00-17.00 bad för alla<br>09.00-10.00 Rehab-bad</td></tr>`).join("")}</table>
+    <div><h2>Avvikande öppettider</h2><p>Stängda dagar</p><ul><li>Torsdag 24-dec Julafton (2026)</li></ul>
+    <p>Avvikande öppettider<br>(Tiderna läggs ut i samband med respektive dag)</p><ul>
+    <li>Tisdag 5-jan Trettondagsafton (2027)</li><li>Onsdag 23-dec Lillejulafton (2026)</li><li>Lördag 26-dec Annandag jul (2026)</li></ul></div></main>`;
+  const facility = parseRegistered(venue, page, undefined, "2026-12-03", "2026-12-03T10:00:00Z");
+  const section = facility.sections[0];
+  for (const group of section.hours) {
+    for (const date of ["2026-12-23", "2026-12-26", "2027-01-05"]) assert.equal(hoursFor(section, group, date), null);
+    assert.deepEqual(hoursFor(section, group, "2026-12-24"), []);
+    assert.ok(hoursFor(section, group, "2027-01-06").length);
+  }
+});
+
 test("dated municipal calendars retain public hours and never repeat them the following week", () => {
   const venue = { id: "fixture-sitevision", name: "Municipal pool", operator: "Skellefteå kommun", municipalityCode: "2482",
     format: "datedSitevision", url: "https://example.com/", groups: [{ calendar: "Public pool", label: "Simhall", kind: "swim" }] };
