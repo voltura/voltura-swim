@@ -54,11 +54,12 @@ const namedIndoorPool = /^(?:Tävlingsbassängen 25|Simbassängen 50|Undervisnin
 const indoorPoolDepth = /^(?:(?:Bassängen|Undervisningssimbassängen) har justerbart djup, i regel |Djup |När det är vattengymnastik har bassängen normalt sett ett djup av )\d/iu;
 const cityFacilityInventory = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2026-04-21/agenda/bilaga-4-behov-av-och-planerade-idrottsanlaggningar-2026-2045pdf?downloadMode=open";
 const kampementsbadetInventory = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2026-06-15/agenda/r2r7-utl-renovering-och-utveckling-av-kampementsbadet-norra-djurgarden-11-reviderat-inriktningsbeslutpdf?downloadMode=open#page=7";
+const kampementsbadetReportTitle = /Reviderat inriktningsbeslut för projekt Renovering och utveckling av Kampementsbadet/iu;
 const outdoorAccessReports = new Map([
   ["kampementsbadet", {
     url: kampementsbadetInventory,
     page: 7,
-    title: /Reviderat inriktningsbeslut för projekt Renovering och utveckling av Kampementsbadet/iu,
+    title: kampementsbadetReportTitle,
     passage: /badet anpassas för att möta dagens tillgänglighets(?:[- ]\s*)?krav\./iu,
     note: "Tillgänglighet – Stadens rapport från 2026 anger att badet behöver anpassas för att uppfylla dagens tillgänglighetskrav.",
   }],
@@ -609,6 +610,19 @@ export async function refreshStockholmFacilityAmenities(section, previous, fetch
       section.amenities.cafe = previous.amenities.cafe;
     }
   }
+  if (section.id === "kampementsbadet" && section.environment === "outdoor" &&
+      section.amenities.sauna.available === null && !/renover|ombygg/iu.test(section.closure?.text ?? "")) {
+    const sauna = await trySource(kampementsbadetInventory, async () => {
+      const bytes = await fetchOfficial(kampementsbadetInventory, "bytes");
+      const { text } = await extractText(bytes.slice());
+      return kampementsbadetReportTitle.test(normal(text[0] ?? "")) &&
+        /\bBadet består av\b[^.]+omklädningsrum\s*•\s*bastu\s*•\s*toaletter\b/iu.test(normal(text[6] ?? ""));
+    });
+    if (sauna) section.amenities.sauna = { available: true, source: fieldSource(kampementsbadetInventory, checkedAt) };
+    else if (sauna === undefined && previous?.amenities.sauna?.source?.url === kampementsbadetInventory) {
+      section.amenities.sauna = previous.amenities.sauna;
+    }
+  }
   if (section.environment === "indoor" && !section.closure && section.amenities.sauna.available === null && Object.hasOwn(citySaunas, section.id)) {
     section.amenities.sauna = { available: true, source: fieldSource(citySaunas[section.id], citySaunasReviewedAt) };
   }
@@ -941,7 +955,8 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     normal($(element).text()) === "Besöksadress").first().next().find("li").first())[0] ?? "");
   const count = facts.join(" ").match(/\b(\d+|två|tre|fyra|fem) bassänger\b/iu);
   const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
-  const scopeEvidence = [...facts, ...poolDetails, ...(item.id === "vallingby-simhall" ? [] : lead)];
+  const venueLead = item.id === "vallingby-simhall" || item.id === "eriksdalsbadets-utomhusbassanger" ? [] : lead;
+  const scopeEvidence = [...facts, ...poolDetails, ...venueLead];
   const visitorInfo = visitorInfoLines($);
   const amenities = {
     ...visitorAmenities([...scopeEvidence, ...visitorInfo, ...(detail ? visitorInfoLines(detail) : [])]),
@@ -950,6 +965,16 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     gym: hours.some(group => group.kind === "gym") ? { available: true } : amenity(scopeEvidence, /\bgym(?:met)?\b/iu),
     classes: amenity([...scopeEvidence, ...groups.map(([label]) => label)], /\bgruppträning(?:ssal|spass)?\b|\bvattengympa\b|\bträningspass\b/iu),
   };
+  if (item.id === "eriksdalsbadets-utomhusbassanger" && facts.some(line => /^Bastu\.?$/iu.test(line))) {
+    amenities.sauna = { available: true, source };
+  }
+  const nalstaMotion = item.id === yearRound && visitorGuidance.find(line =>
+    /^I anslutning till badet ligger Nälsta Motion där gruppträning och bastu finns\.$/iu.test(line));
+  if (nalstaMotion) {
+    amenities.sauna = { available: true, source };
+    amenities.classes = { available: true, source };
+  }
+  if (item.id === yearRound && hours.some(group => group.kind === "gym")) amenities.gym.source = source;
   const cityCafe = item.environment === "indoor" && Object.hasOwn(cityCafes, item.id) && cityCafes[item.id];
   if (cityCafe) amenities.cafe ??= { available: true, source: fieldSource(cityCafeReport, cityCafeReviewedAt) };
   if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) {
@@ -992,6 +1017,11 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const visitOffers = groupVisitNotes($, main, item.id);
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
+  if (nalstaMotion) visitNotes.push(nalstaMotion);
+  if (item.id === "stora-skondals-bassangbad" && item.environment === "outdoor") {
+    const outdoorGym = visitorGuidance.find(line => /^I anslutning till badet finns även ett anpassat utegym och motionsspår\.$/iu.test(line));
+    if (outdoorGym) visitNotes.push(outdoorGym);
+  }
   if (item.environment === "outdoor") {
     visitNotes.push(...visitorGuidance.filter(line =>
       /^Ingen badbevakning förekommer,? men livräddningskunnig personal finns på området under (?:ovanstående )?öppettider(?:na)?\.$/iu.test(line)));

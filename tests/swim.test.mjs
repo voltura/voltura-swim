@@ -598,6 +598,47 @@ test("Stockholm outdoor pool facts verify refreshments separately from an unspec
   }
 });
 
+test("Stockholm outdoor pool amenities follow the named facilities and their access boundaries", async () => {
+  const checkedAt = "2026-12-03T22:13:00Z";
+  const root = "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/";
+  const parse = (id, body, environment = "outdoor") => parseSection(
+    `<main><h1>${id}</h1>${body}</main>`, { id, name: id, url: `${root}${id}/`, environment }, checkedAt);
+  const closed = "<p>Anläggningen är stängd för säsongen.</p>";
+  const eriksdal = parse("eriksdalsbadets-utomhusbassanger", `${closed}
+    <h2>Fakta om anläggningen</h2><ul><li>Bastu</li></ul>
+    <h2>Bra att veta</h2><p>Utomhusbassängerna är en del av Eriksdalsbadet, som också har gruppträning och gym.</p>`);
+  assert.deepEqual(eriksdal.amenities.sauna, { available: true, source: eriksdal.sources.facts });
+  assert.equal(eriksdal.amenities.gym.available, null);
+  assert.equal(eriksdal.amenities.classes.available, null);
+  const outdoorGym = "I anslutning till badet finns även ett anpassat utegym och motionsspår.";
+  const skondal = parse("stora-skondals-bassangbad", `${closed}<h2>Bra att veta</h2><ul><li>${outdoorGym}</li></ul>`);
+  assert.equal(skondal.amenities.gym.available, null);
+  assert.ok(skondal.visit.notes.includes(outdoorGym));
+
+  const fitness = "I anslutning till badet ligger Nälsta Motion där gruppträning och bastu finns.";
+  const nalsta = parse("nalstabadet", `<div><h2>Öppettider</h2><button class="accordion-item__header">
+    <span class="accordion-item__title">Ordinarie tider</span></button><div class="accordion-item__body">
+    <h3>Stora bassängen</h3><p>Måndag–söndag 09.00–16.00</p>
+    <h3>Gym, bastu och reception</h3><p>Måndag–söndag 09.00–18.00</p></div></div>
+    <h2>Bra att veta</h2><ul><li>${fitness}</li></ul>`, "indoor");
+  for (const key of ["gym", "sauna", "classes"]) {
+    assert.deepEqual(nalsta.amenities[key], { available: true, source: nalsta.sources.facts });
+  }
+  assert.ok(nalsta.visit.notes.includes(fitness));
+
+  const kamp = parse("kampementsbadet", closed);
+  const firstChecked = "2026-08-03T12:00:00Z";
+  const official = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2026-06-15/agenda/" +
+    "r2r7-utl-renovering-och-utveckling-av-kampementsbadet-norra-djurgarden-11-reviderat-inriktningsbeslutpdf?downloadMode=open#page=7";
+  const prior = { amenities: { sauna: { available: true, source: { url: official, checkedAt: firstChecked } } } };
+  const outage = async () => undefined;
+  await refreshStockholmFacilityAmenities(kamp, prior, undefined, outage, checkedAt);
+  assert.deepEqual(kamp.amenities.sauna, prior.amenities.sauna);
+  const renovation = parse("kampementsbadet", "<p>Badet är stängt för renovering.</p>");
+  await refreshStockholmFacilityAmenities(renovation, prior, undefined, outage, checkedAt);
+  assert.equal(renovation.amenities.sauna.available, null);
+});
+
 test("Stockholm outdoor pool temperatures retain the City’s weather qualification", () => {
   const date = "2026-07-07";
   const checkedAt = date + "T10:00:00Z";
