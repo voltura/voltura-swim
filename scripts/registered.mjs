@@ -15040,15 +15040,15 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           else if (!contact && prior?.contact?.source === url) facility.sections[0].contact = prior.contact;
           else if (contact && facility.sections[0].contact?.source === url) delete facility.sections[0].contact;
         }
-        const amenityPages = venue.amenitiesPages ?? (venue.amenitiesPage ? [venue.amenitiesPage] : []);
-        for (const { url, keys, selector } of amenityPages) {
+        const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
+        for (const { url, keys, selector, evidence, unavailableEvidence } of amenityPages) {
           const section = facility.sections[0];
           const confirmed = await trySource(url, async () => {
             const page = load(await fetchOfficial(url));
             const scope = selector && page(selector).first();
             if (scope) scope.find("br").replaceWith("\n");
             const lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
-            return reviewedAmenityOffers(lines, venue.name);
+            return reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence });
           });
           if (confirmed) {
             const source = { url, checkedAt: stamp };

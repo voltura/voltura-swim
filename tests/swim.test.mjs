@@ -283,6 +283,18 @@ test("reviewed offer pages can explicitly rule out café or baby swimming", () =
   assert.deepEqual(reviewedAmenityOffers(["Det finns ett trevligt café med enklare förtäring."], "Herrljunga Sportcenter"), { cafe: { available: true } });
 });
 
+test("venue-specific visitor offers respect a documented closure on the same page", () => {
+  const config = {
+    evidence: { cafe: "Tillgång till kafé under badets öppettider", relaxArea: "Välj ett pass på relaxavdelningen Utsikten" },
+    unavailableEvidence: { cafe: "För tillfället håller kaféet stängt" },
+  };
+  const lines = ["Tillgång till kafé under badets öppettider.", "Välj ett pass på relaxavdelningen Utsikten."];
+  assert.deepEqual(reviewedAmenityOffers(lines, "Exempelbadet", config), { cafe: { available: true }, relaxArea: { available: true } });
+  assert.deepEqual(reviewedAmenityOffers([...lines, "För tillfället håller kaféet stängt."], "Exempelbadet", config), {
+    cafe: { available: false }, relaxArea: { available: true },
+  });
+});
+
 function openTestVenue(date) {
   const source = stamp(date);
   const open = Array.from({ length: 7 }, () => [{ start: 360, end: 1020 }]);

@@ -74,8 +74,16 @@ export function publishedFacilityOffers(entries) {
     .map(([key]) => [key, { available: true }]));
 }
 
-export function reviewedAmenityOffers(entries, facilityName) {
+export function reviewedAmenityOffers(entries, facilityName, { evidence = {}, unavailableEvidence = {} } = {}) {
   const offers = { ...visitorAmenities(entries), ...publishedFacilityOffers(entries) };
+  for (const [key, expression] of Object.entries(evidence)) {
+    const pattern = new RegExp(expression, "iu");
+    if (entries.some(line => !unavailable.test(line) && pattern.test(line))) offers[key] = { available: true };
+  }
+  for (const [key, expression] of Object.entries(unavailableEvidence)) {
+    const pattern = new RegExp(expression, "iu");
+    if (entries.some(line => pattern.test(line))) offers[key] = { available: false };
+  }
   const venue = facilityName.toLocaleLowerCase("sv");
   if (entries.some(line => {
     const match = line.match(/^Det finns inget (?:café|kafé) på ([^.,!]+)[.,!]?/iu);

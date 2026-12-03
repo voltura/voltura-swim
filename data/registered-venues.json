@@ -1,6 +1,11 @@
 [
   {
     "id": "arvika-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html",
+      "keys": ["cafe"],
+      "unavailableEvidence": { "cafe": "För tillfället håller café(?:t|et) i simhallen stängt" }
+    }],
     "name": "Arvika simhall",
     "municipalityCode": "1784",
     "operator": "Arvika kommun",
@@ -85,6 +90,11 @@
   },
   {
     "id": "sundstabadet",
+    "amenitiesPages": [{
+      "url": "https://karlstad.se/sundstabadet",
+      "keys": ["relaxArea", "cafe"],
+      "evidence": { "relaxArea": "Sundstabadets relaxavdelning erbjuder", "cafe": "Hos Kafé Källan finns" }
+    }],
     "name": "Sundstabadet",
     "municipalityCode": "1780",
     "operator": "Karlstads kommun",
@@ -294,6 +304,11 @@
   },
   {
     "id": "harnosands-simhall",
+    "amenitiesPages": [{
+      "url": "https://harnosandssimhall.se/simskola-och-babysim/",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "på vår härliga relaxavdelning med bastu" }
+    }],
     "amenitiesPage": { "url": "https://harnosandssimhall.se/bassanger/", "keys": ["divingTower"] },
     "name": "Härnösands Simhall",
     "municipalityCode": "2280",
@@ -372,7 +387,11 @@
     "operator": "Filipstads kommun",
     "format": "filipstadSwim",
     "url": "https://www.filipstad.se/simhall",
-    "amenitiesPages": [{ "url": "https://www.filipstad.se/simhall", "keys": ["babysim"] }],
+    "amenitiesPages": [{
+      "url": "https://www.filipstad.se/simhall",
+      "keys": ["babysim", "relaxArea"],
+      "evidence": { "relaxArea": "Tillgång till relaxavdelningen ingår i entréavgiften" }
+    }],
     "address": "Spångbergsvägen 1",
     "location": [59.70871, 14.16521],
     "amenities": ["sauna", "hotTub", "classes"],
@@ -425,6 +444,11 @@
   },
   {
     "id": "duveholmshallens-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sportcentrum-anlaggningar-och-hallar/simhallen.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "äventyrsbad med barnlagun och kafeteria" }
+    }],
     "name": "Duveholmshallens simhall",
     "municipalityCode": "0483",
     "operator": "Katrineholms kommun",
@@ -801,6 +825,11 @@
   },
   {
     "id": "timra-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.timra.se/simhall",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "Aufgussbastun är på relaxavdelningen" }
+    }],
     "name": "Timrå simhall",
     "municipalityCode": "2262",
     "operator": "Timrå kommun",
@@ -2345,6 +2374,11 @@
   },
   {
     "id": "ekero-badhus",
+    "amenitiesPages": [{
+      "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "Den består av flera delar, en bubbelpool" }
+    }],
     "poolDetailsFormat": "ekero",
     "name": "Ekerö badhus",
     "municipalityCode": "0125",
@@ -2452,7 +2486,11 @@
   },
   {
     "id": "gustavsbergsbadet",
-    "amenitiesPage": { "url": "https://www.varmdo.se/gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html", "keys": ["relaxArea"] },
+    "amenitiesPage": {
+      "url": "https://www.varmdo.se/gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html",
+      "keys": ["relaxArea", "sauna", "hotTub", "cafe"],
+      "evidence": { "sauna": "Relaxens bastur, bubbelpool", "hotTub": "Relaxens bastur, bubbelpool", "cafe": "^Kassa, café och shop$" }
+    },
     "name": "Gustavsbergsbadet",
     "municipalityCode": "0120",
     "operator": "Gustavsbergsbadet AB",
@@ -5151,6 +5189,11 @@
     "municipalityCode": "0191",
     "operator": "Sigtuna kommun",
     "id": "midgardsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet.html",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "relaxavdelning med ångbastu, torrbastu, kallpool, bubbelpool" }
+    }],
     "name": "Midgårdsbadet",
     "format": "weekSpans",
     "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet.html",
@@ -5452,6 +5495,11 @@
   },
   {
     "id": "hemsebadet",
+    "amenitiesPages": [{
+      "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "^Bubbelpoolen:\\s*\\d+\\s*kr/timme" }
+    }],
     "name": "Hemsebadet",
     "operator": "Region Gotland",
     "municipalityCode": "0980",
@@ -6523,6 +6571,11 @@
   },
   {
     "id": "eddahallen",
+    "amenitiesPages": [{
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "njuta av lyxig relaxavdelning" }
+    }],
     "poolDetailsFormat": "skelleftea",
     "name": "Eddahallen",
     "operator": "Skellefteå kommun",
@@ -7665,6 +7718,11 @@
     "operator": "Actic",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "delphinenbadet",
+    "amenitiesPages": [{
+      "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "njuta en stund i bastun efter ditt träningspass" }
+    }],
     "poolLaneCounts": {
       "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
       "prefixes": { "25 m": "Med ett gymkort hos Actic Delphinenbadet får du" }
@@ -11451,6 +11509,11 @@
   },
   {
     "id": "sjobo-simanlaggning",
+    "amenitiesPages": [{
+      "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning.html",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "relaxavdelning med bastu och bubbelpool" }
+    }],
     "amenitiesPage": { "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning/bassanger-och-temperaturer.html", "keys": ["accessible"] },
     "name": "Sjöbo Simanläggning",
     "municipalityCode": "1265",
@@ -16421,6 +16484,11 @@
   },
   {
     "id": "vetlanda-badhus",
+    "amenitiesPages": [{
+      "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/vetlanda-badhus",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "en hel relaxavdelning för dig" }
+    }],
     "name": "Vetlanda badhus",
     "operator": "Bad & Gym",
     "municipalityCode": "0685",
@@ -16646,6 +16714,11 @@
   },
   {
     "id": "arena-skovde",
+    "amenitiesPages": [{
+      "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "på relaxavdelningen Aqua Vitalis" }
+    }],
     "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
     "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
     "name": "Arena Skövde",
@@ -20237,6 +20310,11 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "umelagun",
+    "amenitiesPages": [{
+      "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/bassanger.4.27a2de8b172da059ace1c81.html",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "En stor rund bubbelpool" }
+    }],
     "poolTemperatures": {
       "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/bassanger.4.27a2de8b172da059ace1c81.html",
       "prefixes": {
@@ -20566,6 +20644,11 @@
       "classes"
     ],
     "id": "iksu-spa",
+    "amenitiesPages": [{
+      "url": "https://www.iksu.se/anlaggningar/iksu-spa",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "vi bjuder dig i relaxavdelningen på våning 2" }
+    }],
     "poolTemperatures": {
       "url": "https://www.iksu.se/utbud/simning/",
       "prefixes": {
@@ -20832,6 +20915,11 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "attarpsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/attarpsbadet-bankeryd",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "Omklädningsrum, bastu och dusch" }
+    }],
     "name": "Attarpsbadet",
     "format": "seasonNotice",
     "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/attarpsbadet-bankeryd",
@@ -21147,6 +21235,11 @@
   },
   {
     "id": "holjebadet",
+    "amenitiesPages": [{
+      "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "Massagepool i en nyrenoverad relaxavdelning" }
+    }],
     "name": "Holjebadet",
     "municipalityCode": "1060",
     "operator": "Olofströms kommun",
@@ -25391,6 +25484,11 @@
   },
   {
     "id": "abybadet-molndal",
+    "amenitiesPages": [{
+      "url": "https://www.molndal.se/abybadet/oppettider/alla-oppettider",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "I relaxavdelningen vid 50-metersbassängen finns tre slags öppettider" }
+    }],
     "name": "Åbybadet",
     "municipalityCode": "1481",
     "operator": "Mölndals stad",
@@ -27018,6 +27116,11 @@
   },
   {
     "id": "freja-bad-gym",
+    "amenitiesPages": [{
+      "url": "https://www.gnesta.se/kulturfritid/frejabadgym/shopochcafe.4.13b5260615878b2eccc5bc79.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I vårt café kan du ta en fika" }
+    }],
     "name": "Freja Bad & Gym",
     "municipalityCode": "0461",
     "operator": "Gnesta kommun",
@@ -27046,6 +27149,11 @@
   },
   {
     "id": "vingakersbadet",
+    "amenitiesPages": [{
+      "url": "https://vingaker.se/kultur--fritid/vingakersbadet",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "Här finns ett lekland, rutschkana, bubbelpool" }
+    }],
     "name": "Vingåkersbadet",
     "municipalityCode": "0428",
     "operator": "Vingåkers kommun",
@@ -28299,6 +28407,11 @@
   },
   {
     "id": "bjornbadet",
+    "amenitiesPages": [{
+      "url": "https://bjornrikeskiclub.se/pool-och-bastu/",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "relaxavdelning där du kan sitta ner och beställa något att dricka" }
+    }],
     "name": "Björnbadet",
     "municipalityCode": "2361",
     "operator": "Björnrike Ski Club",
