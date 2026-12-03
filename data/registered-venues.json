@@ -2528,6 +2528,13 @@
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/",
       "keys": ["cafe"],
       "evidence": { "cafe": "I vårt kafé kan du fika eller köpa enklare mat" }
+    }, {
+      "url": "https://www.haninge.se/uppleva-och-gora/idrott-och-friluftsliv/idrottsanlaggningar/torvalla-sporthallar/",
+      "accessibilityGuide": {
+        "heading": "Mobil lift i simhallen",
+        "pattern": "I simhallen finns en mobil lift som hjälper dig med rörelsenedsättning att bekvämt komma ner och upp ur bassängen\\.",
+        "summary": "En mobil lift hjälper dig i och ur bassängen."
+      }
     }],
     "poolTemperatures": {
       "prefixes": {
@@ -2621,6 +2628,11 @@
   },
   {
     "id": "fittjabadet",
+    "amenitiesPage": {
+      "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/fittjabadet",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^I bastun får man inte ha badkläder på sig\\. Sitt alltid på en handduk\\. Om denna regel ej följs så kommer personalen att stänga av bastun\\.$" }
+    },
     "supplementalPoolsUrl": "https://www.botkyrka.se/bad",
     "name": "Fittjabadet",
     "municipalityCode": "0127",
@@ -12655,6 +12667,12 @@
       "url": "https://www.stenungsund.se/arenan/stenungsund-arena/gym-och-grupptraning",
       "keys": ["gym"],
       "evidence": { "gym": "^STC driver en träningsanläggning i Stenungsund Arena\\." }
+    }, {
+      "url": "https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger",
+      "accessibilityGuide": {
+        "pattern": "I Varmbassängen finns ett lyftplan för dig i behov av hjälp att komma i och ur bassängen\\. Bassängen är under vissa tider reserverad",
+        "summary": "Varmbassängen har ett lyftplan. Vissa tider är reserverade. Se varmbassängens öppettider inför besöket."
+      }
     }],
     "name": "Stenungsund Arena simhall",
     "municipalityCode": "1415",
@@ -15580,6 +15598,14 @@
   },
   {
     "id": "djupadalsbadet",
+    "amenitiesPage": {
+      "url": "https://www.djupadalsbadet.se/bad/undervisningsbassangen.html",
+      "accessibilityGuide": {
+        "heading": "Undervisningsbassängen",
+        "pattern": "Denna bassäng ingår i samtliga entréer!.*Med lift, ramp och räcken att hålla sig i erbjuder bassängen hög tillgänglighet\\..*Vissa tider är undervisningsbassängen uppbokad",
+        "summary": "Undervisningsbassängen inomhus har lift, ramp och räcken. Den ingår i alla entréer. Kontrollera när bassängen är uppbokad."
+      }
+    },
     "poolLaneCounts": {
       "url": "https://www.djupadalsbadet.se/bad/motionsbadet.html",
       "prefixes": { "Motionsbassäng": "I den här delen av anläggningen finns en 25-meters bassäng med tillgång till" }
@@ -17544,6 +17570,11 @@
   },
   {
     "id": "sydpoolen-saxnas",
+    "amenitiesPage": {
+      "url": "https://kcsaxnas.se/sydpoolen/bastu",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "Vid stranden hittar du vår vedeldade bastu" }
+    },
     "name": "Sydpoolen Saxnäs",
     "municipalityCode": "0840",
     "operator": "KronoCamping Saxnäs",
@@ -17576,8 +17607,11 @@
       ]
     }],
     "visit": {
-      "notes": ["Dagsbesökare kan köpa badbiljett. Säsongens tidigaste öppning kan bero på vädret."],
-      "links": [{ "title": "Badentré", "url": "https://kcsaxnas.se/sydpoolen/entrpriser-sydpoolen" }]
+      "notes": ["Dagsbesökare kan köpa badbiljett. Säsongens tidigaste öppning kan bero på vädret.", "Den vedeldade bastun ligger vid stranden och bokas separat i campingens reception."],
+      "links": [
+        { "title": "Badentré", "url": "https://kcsaxnas.se/sydpoolen/entrpriser-sydpoolen" },
+        { "title": "Bastubokning", "url": "https://kcsaxnas.se/sydpoolen/bastu" }
+      ]
     }
   },
   {
@@ -22168,6 +22202,14 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "rosenlundsbadet",
+    "amenitiesPage": {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/besoka-rosenlundsbadet/tillganglighet-besoka-badhuset-med-funktionsnedsattning",
+      "accessibilityGuide": {
+        "heading": "Bassänger",
+        "pattern": "Äventyrsbad: I entréplan, sluttande bassäng\\. Simbassäng: Lift finns ned till bassäng\\.",
+        "summary": "Simbassängen har lift. Äventyrsbadet ligger på entréplan och har en sluttande bassäng."
+      }
+    },
     "poolDetailsFormat": "rosenlund",
     "contactUrl": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/oppettider-och-kontakt",
     "contactSelector": "main",
@@ -24594,6 +24636,14 @@
     "contactUrl": "https://arenaalvhogsborg.se/kontakt/",
     "contactSelector": "p:contains(\"Badet:\"):has(a[href^=\"tel:\"])",
     "amenitiesPage": { "url": "https://arenaalvhogsborg.se/oppettider-bad/", "keys": ["relaxArea"] },
+    "amenitiesPages": [{
+      "url": "https://arenaalvhogsborg.se/nyhet/personlift-pa-varmbadet-ur-funktion/",
+      "accessibilityGuide": {
+        "heading": "Uppdatering om personlift på varmbadet",
+        "pattern": "vår nya personlift på plats i varmbadet igen\\.",
+        "summary": "Varmbadet inomhus har en personlift."
+      }
+    }],
     "name": "Arena Älvhögsborg",
     "operator": "Arena Älvhögsborg",
     "municipalityCode": "1488",
