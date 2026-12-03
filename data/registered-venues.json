@@ -8475,13 +8475,13 @@
     "operator": "Gällivare kommun",
     "format": "gallivareSwim",
     "url": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
-    "factsUrl": "https://gallivare.se/turismen/languages/visit-gallivare-english/companies---list/2024-01-17-hakkas-simhall",
+    "factsUrl": "https://gallivare.se/turismen/visit-gallivare/foretag/2023-11-20-hakkas-simhall",
     "factsSelector": "main",
+    "poolDetailsFormat": "hakkas",
     "address": "980 41 Hakkas",
     "district": "Hakkas",
     "location": [66.915256, 21.574199],
-    "contact": { "phone": "0970-818 477" },
-    "amenities": ["sauna"]
+    "contact": { "phone": "0970-818 477" }
   },
   {
     "id": "midnattssolsbadet",
@@ -8709,7 +8709,7 @@
     ],
     "visit": {
       "notes": [
-        "Motionssim på måndagar och onsdagar från 15 år. Badhusen i byarna är stängda under skolornas sommarlov."
+        "Badhusen i byarna är stängda under skolornas sommarlov."
       ],
       "links": [
         {

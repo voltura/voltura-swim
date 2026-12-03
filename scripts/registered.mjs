@@ -10,12 +10,12 @@ import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
-import { botkyrkaPoolDetails, ekeroPoolDetails, huddingePoolDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
+import { botkyrkaPoolDetails, ekeroPoolDetails, hakkasPoolDetails, huddingePoolDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
-const factPagePools = { huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
+const factPagePools = { hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
 const sharedFactsDocuments = new Set([...Map.groupBy(venues, factsDocument)]
@@ -2494,6 +2494,28 @@ function parseGallivareSwim($, venue, source, today) {
   return { hours: [hours], exceptions };
 }
 
+function kirunaSwimWindows(opening, activity, listsSessions) {
+  if (listsSessions) {
+    const sessions = activity.split(/(?=\b\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2})/u);
+    return sessions.flatMap(session => {
+      const windows = clockRanges(session) ?? [];
+      if (!/motionssimning/iu.test(session)) return windows;
+      const age = session.match(/från\s+(\d+)\s+år/iu)?.[1];
+      return windows.map(window => ({ ...window, note: age ? "Motionssimning från " + age + " år" : "Motionssimning",
+        ...(age && { restricted: true }) }));
+    });
+  }
+  if (!/vuxensim/iu.test(activity)) return opening;
+  // The municipal table sometimes separates two complete clocks with a period.
+  const adult = clockRanges(activity.replace(/(\d{1,2}\.\d{2})\.(\d{1,2}\.\d{2})/u, "$1-$2"))?.[0];
+  if (!adult || !opening.some(window => adult.start >= window.start && adult.end <= window.end)) {
+    throw new Error("Unrecognized Kiruna adult swim hours");
+  }
+  return opening.flatMap(window => adult.start < window.start || adult.end > window.end ? [window] : [
+    { start: window.start, end: adult.start }, { ...adult, restricted: true, note: "Vuxensim" }, { start: adult.end, end: window.end },
+  ].filter(interval => interval.start < interval.end));
+}
+
 function parseKirunaSwim($, venue, source, today) {
   const main = $("main");
   const advertisedWeek = emptyWeek().map(() => []);
@@ -2508,10 +2530,10 @@ function parseKirunaSwim($, venue, source, today) {
       for (const [label, time = "", activity = ""] of tableRows($, header.nextAll("table").first())) {
         const day = weekdays.indexOf(label.toLowerCase());
         if (day < 0) continue;
-        const windows = clockRanges(spec.activity ? activity : time);
-        if (windows === null) throw new Error("Unrecognized Kiruna swim hours");
-        week[day] = windows;
-        if (spec.activity) advertisedWeek[day] = clockRanges(time);
+        const opening = clockRanges(time);
+        if (opening === null || spec.activity && clockRanges(activity) === null) throw new Error("Unrecognized Kiruna swim hours");
+        advertisedWeek[day] = opening;
+        week[day] = kirunaSwimWindows(opening, activity, spec.activity);
       }
     } else {
       week = parseWeek(lines($, header.nextAll("ul").first().children("li")));
@@ -2534,7 +2556,7 @@ function parseKirunaSwim($, venue, source, today) {
   const shorten = (windows, minutes) => windows?.map(window => ({ start: window.start, end: window.end - minutes }))
     .filter(window => window.start < window.end) ?? null;
   if (lead) {
-    const regular = venue.groups.some(spec => spec.activity) && groups[0].week.some(Boolean) ? advertisedWeek : groups[0].week;
+    const regular = venue.groups[0].table && groups[0].week.some(Boolean) ? advertisedWeek : groups[0].week;
     const admissionWeek = regular.map(windows => shorten(windows, lead));
     const entry = makeGroup({ label: "Insläpp", kind: "entry" }, admissionWeek, source);
     if (groups[0].validTo) entry.validTo = groups[0].validTo;
@@ -14667,6 +14689,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
         }
       }
       if (details.notes.length) section.visit = { notes: [...(section.visit?.notes ?? []), ...details.notes], links: section.visit?.links ?? [] };
+      for (const key of details.amenities ?? []) section.amenities[key] = { available: true };
       if (details.pools.some(pool => /^bubbelpool/iu.test(pool.name))) section.amenities.hotTub = { available: true };
     } else if (previousSection?.sources.facts.url === factsUrl) {
       section.pools = previousSection.pools;

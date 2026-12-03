@@ -4,6 +4,17 @@ import { facilityPageText } from "./visitor-amenities.mjs";
 
 const number = value => Number(value.replace(",", "."));
 
+export function hakkasPoolDetails($, _url, venue) {
+  const inventory = facilityPageText($, venue.name).find(line => /^Här finns en /iu.test(line) && /bassäng/iu.test(line)) ?? "";
+  const items = inventory.replace(/^Här finns /iu, "").replace(/\.$/u, "").split(/,\s+|\s+(?:samt|och)\s+/iu);
+  const length = items[0].match(/^en (\d{1,2}(?:[.,]\d+)?)\s*[-– ]meters?\s*bassäng$/iu);
+  const amenities = [];
+  if (items.some(item => /^(?:ett )?(?:mini)?gym$/iu.test(item))) amenities.push("gym");
+  if (items.some(item => /^(?:en )?bastu$/iu.test(item))) amenities.push("sauna");
+  const pools = length ? [{ name: "Simbassäng", kind: "lap", length: number(length[1]) }] : [];
+  return { pools, amenities, notes: [], schedules: [] };
+}
+
 export function lundOutdoorPoolDetails($, _url, venue) {
   const inventory = facilityPageText($, venue.name).find(line =>
     (line.startsWith("På " + venue.name + " finns ") || line.startsWith(venue.name + " är ett friluftsbad med ")) && /bassäng/iu.test(line));
