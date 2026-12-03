@@ -133,29 +133,31 @@ test("Laholm contacts select each pool's phone alongside equipment lending", asy
   }
 });
 
-test("a reviewed visitor contact overrides the city directory and only verified contact survives an outage", async () => {
+test("Tärnabadet refreshes operator facts and retains only verified visitor contact during an outage", async () => {
   const { importRegistered } = await import("../scripts/registered.mjs");
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(v => v.id === "tarnabadet");
   const stamp = "2026-12-03T08:00:00Z";
   const opening = "<h2>Sommaren 2026</h2><p>Öppet dagligen 15/6 - 15/8 kl 11.00-18.00</p><p>Entrén stänger kl 17.30.</p>";
   const visitor = opening + '<ws-text><p><a href="mailto:pool@example.org">Pool</a></p>'
-    + '<p><a href="tel:0764254270">076-4254270</a></p></ws-text><p><a href="mailto:jobs@example.org">Jobs</a></p>';
-  const city = '<main><a href="mailto:city@example.org">City</a></main>';
+    + '<p><a href="tel:0764254270">076-4254270</a></p></ws-text><p><a href="mailto:jobs@example.org">Jobs</a></p>'
+    + "<ws-text><h3>Om Tärnabadet</h3><p>Tärnabadet har 3 bassänger. Kiosk, omklädningsrum, lekutrustning och ställplatser finns.</p></ws-text>";
+  const cityUrl = "https://www.sala.se/contactother/15459/";
   const trySource = async (label, run) => {
-    if (label === venue.name || label === venue.url || label === venue.factsUrl) {
+    if (label === venue.name || label === venue.url || label === cityUrl) {
       try { return await run(); } catch { return undefined; }
     }
   };
   const refresh = async (page, prior) => (await importRegistered(async url => {
     if (url === venue.url && page) return page;
-    if (url === venue.factsUrl) return city;
     throw new Error("offline");
   }, trySource, { facilities: prior ? [prior] : [] }, stamp, "2026-12-03"))[0];
   const fresh = await refresh(visitor);
   const section = fresh.sections[0];
   assert.deepEqual(section.contact, { phone: "076-4254270", email: "pool@example.org", facebook: undefined, source: venue.url });
-  const stale = { ...fresh, sections: [{ ...section, contact: { email: "city@example.org", source: venue.factsUrl } }] };
+  assert.deepEqual(section.sources.facts, { url: venue.url, checkedAt: stamp });
+  assert.deepEqual(section.amenities.cafe, { available: true, source: section.sources.facts });
+  const stale = { ...fresh, sections: [{ ...section, contact: { email: "city@example.org", source: cityUrl } }] };
   assert.equal((await refresh(opening, stale)).sections[0].contact, undefined);
   assert.equal((await refresh(undefined, stale)).sections[0].contact, undefined);
   assert.deepEqual((await refresh(undefined, fresh)).sections[0].contact, section.contact);

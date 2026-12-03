@@ -9618,13 +9618,17 @@
       "url": "https://www.sala.se/contactother/15459/",
       "keys": ["classes"],
       "evidence": { "classes": "Under sommaren anordnas simskolor, vattengymnastik och grillkvällar" }
+    }, {
+      "url": "https://www.tarnabadet.se/",
+      "selector": "ws-text:has(> h3:contains('Om Tärnabadet')) > p:contains('Kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "(?:^|\\. )Kiosk, omklädningsrum, lekutrustning och ställplatser finns\\." }
     }],
     "name": "Tärnabadet",
     "operator": "Kumla-Tärna Bygdeutveckling",
     "municipalityCode": "1981",
     "format": "datedTarnabadet",
     "url": "https://www.tarnabadet.se/",
-    "factsUrl": "https://www.sala.se/contactother/15459/",
     "contactUrl": "https://www.tarnabadet.se/",
     "contactSelector": "ws-text:has(> p > a[href^='tel:'])",
     "contactSourceOnly": true,
