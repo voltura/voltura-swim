@@ -13,7 +13,7 @@ import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from ".
 
 registerHooks({
   resolve(specifier, context, next) {
-    if (context.parentURL?.includes("/src/") && /^\.\/[a-z-]+$/.test(specifier)) return next(specifier + ".ts", context);
+    if (context.parentURL?.includes("/src/") && /^\.\/[a-z0-9-]+$/.test(specifier)) return next(specifier + ".ts", context);
     return next(specifier, context);
   },
 });
@@ -22,6 +22,7 @@ const { availability, fresh, hoursFor, holidayDates, localClock, minutesUntilLoc
 const { counties, municipalities } = await import("../src/geography.ts");
 const { findFacilities, initialFilters, directions } = await import("../src/directory.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
+const { tourCopy } = await import("../src/tour-copy.ts");
 const { englishForSource } = await import("../src/source-english.ts");
 const { formatDistance, formatLengths, installGuidance, languageFlags } = await import("../src/preferences.ts");
 const { reviewedSource } = await import("../src/source-reviewed.ts");
@@ -984,6 +985,27 @@ test("all 16 locales cover every UI key and preserve replacement fields", () => 
     assert.ok(translated, `${locale}: ${key}`);
     const keys = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
     assert.deepEqual(keys(translated), keys(value), `${locale}: ${key}`);
+  }
+});
+
+test("the seven tour steps and replay action are localized in every app language", () => {
+  const englishTour = tourCopy("en");
+  for (const locale of Object.keys(languages)) {
+    const copy = tourCopy(locale);
+    assert.deepEqual(Object.keys(copy.steps), Object.keys(englishTour.steps));
+    for (const key of ["welcome", "invitation", "hint", "start", "skip", "back", "next", "exit", "finish", "replay", "demo"]) {
+      assert.ok(copy[key]?.trim(), locale + " " + key);
+    }
+    if (locale !== "en") assert.notEqual(copy.welcome, englishTour.welcome);
+    assert.doesNotMatch(copy.progress(4, 7), /[{}]/u);
+    assert.ok(copy.move("Arena Skövde").includes("Arena Skövde"));
+    for (const { title, body } of Object.values(copy.steps)) {
+      assert.ok(title.trim() && body.trim(), locale);
+      assert.doesNotMatch(body, /[{}]/u, locale);
+    }
+    for (const key of ["hours", "pools", "classes", "photos", "map"]) {
+      assert.ok(copy.steps.details.body.includes(translate(locale, key)), locale + " " + key);
+    }
   }
 });
 

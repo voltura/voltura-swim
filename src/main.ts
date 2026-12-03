@@ -17,6 +17,7 @@ import { formatLengths, installGuidance, languageFlags, type DistanceUnits } fro
 import { installPointerLight } from "./pointer-light";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { localizedSource, refreshSourceText, toggleSourceOriginal } from "./source-text";
+import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { watchForAppUpdates } from "./updates";
 import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
@@ -33,6 +34,7 @@ const reportUrl = "https://voltura.se/swim/swim-report.php";
 let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
 const defaultSort: Sort = "availability";
 const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).get("mapPreview") : null;
+const forceWelcome = import.meta.env.DEV && new URLSearchParams(location.search).get("tourPreview") === "replay";
 let sort: Sort = defaultSort, view: "list" | "map" = mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
 let detailTab: DetailTab = "hours";
 let settings = restoreSettings();
@@ -62,6 +64,8 @@ let modal: "settings" | "photo" | "directions" | "update" | "report" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
+let tourOffered = false;
+let tourOpen = false;
 let activePhotoFacility: Facility | undefined;
 let selectedFacility = facilityId();
 let extraOpen = false;
@@ -250,22 +254,22 @@ function planner() {
     <p class="muted">${tHtml("planNote")}</p></div>`;
 }
 
-function catalogueView() {
+function catalogueView(activeView = view, sampleCard?: string) {
+  const example = sampleCard !== undefined;
   return `<div class="directory">
     <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
     <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a></p></div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
-    <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${e(filters.query)}"></label>
+    <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${example ? "" : e(filters.query)}"></label>
     <div class="controls"><div class="quick-filters">
        <button class="button open-filter" data-action="open-filter" aria-pressed="${filters.open}">${icon("clock", 20)}${tHtml("openNow")}</button>
        <button class="button" data-action="filters" aria-expanded="${extraOpen}" aria-controls="extra-filters">${icon("sliders", 19)}${tHtml("filters")}<span class="filter-count" hidden></span>${icon("down", 14)}</button>
        <button class="button plan-button" data-action="plan" aria-expanded="${plannerOpen}" aria-controls="planner">${icon("calendar", 19)}${tHtml("plan")}${icon("down", 14)}</button>
     </div><div class="view-options"><div class="tabs view-switch">
-      <button data-view="list" aria-pressed="${view === "list"}">${icon("list", 20)}${tHtml("list")}</button>
-      <button data-view="map" aria-pressed="${view === "map"}">${icon("map", 20)}${tHtml("map")}</button>
-    </div><button class="button density-toggle" data-action="density" aria-controls="results" aria-pressed="${settings.compact}"${view === "map" ? " hidden" : ""}>${icon("compact", 17)}${tHtml("compactList")}</button></div></div>
-    ${filtersForm()}
-    ${planner()}
+      <button data-view="list" aria-pressed="${activeView === "list"}">${icon("list", 20)}${tHtml("list")}</button>
+      <button data-view="map" aria-pressed="${activeView === "map"}">${icon("map", 20)}${tHtml("map")}</button>
+    </div><button class="button density-toggle" data-action="density" aria-controls="results" aria-pressed="${settings.compact}"${activeView === "map" ? " hidden" : ""}>${icon("compact", 17)}${tHtml("compactList")}</button></div></div>
+    ${example ? "" : filtersForm() + planner()}
     <div id="chips" class="chips"></div>
     <div class="result-bar"><div class="result-summary"><p id="result-count" role="status"></p>
       <button class="button nearest-sort" data-action="nearest-sort" aria-pressed="${sort === "nearest"}">${icon("nearby", 17)}${tHtml("nearest")}</button>
@@ -273,7 +277,7 @@ function catalogueView() {
     ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")], ["popular", t("popular")]], sort)}</select></label></div>
     <p id="location-state" class="muted" role="status" hidden></p>
     <p id="ratings-state" class="muted" role="status" hidden></p>
-    <div id="results"></div>
+    <div id="results">${example ? `<div class="cards${settings.compact ? " compact-list" : ""}">${sampleCard}</div>` : ""}</div>
   </div>`;
 }
 
@@ -307,6 +311,56 @@ function render() {
   if (venue && detailTab === "map") renderDetailMap(venue);
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
   if (venue || !browse && sort === "popular") void loadRatings();
+  maybeOfferWelcome();
+}
+
+function maybeOfferWelcome() {
+  if (tourOffered || tourOpen || dialog.open || selectedFacility || coveragePage() || !root.isConnected || !catalogue?.facilities.length) return;
+  try {
+    if (!forceWelcome && localStorage.getItem(welcomeSeenKey)) { tourOffered = true; return; }
+  } catch {}
+  void openWelcomeTour(false);
+}
+
+async function openWelcomeTour(replay: boolean) {
+  const data = catalogue;
+  const example = data?.facilities.find(facility => facility.id === "eriksdalsbadet") ?? data?.facilities[0];
+  if (tourOpen || !data || !example) return;
+  tourOpen = true;
+  let started = false;
+  try {
+    const { showWelcomeTour } = await import("./welcome-tour");
+    if (replay ? !dialog.open || modal !== "settings" : dialog.open || selectedFacility || coveragePage()) return;
+    if (replay) dialog.close();
+    showWelcomeTour({
+      app: root, locale, replay,
+      renderPage: sample => {
+        const context = ctx();
+        if (sample) return shell(facilityDetail(example, data.facilities, "hours", context, undefined, false, undefined,
+          { vote: null, pending: false, unavailable: false }));
+        const filters = initialFilters();
+        const [result] = findFacilities([example], filters, "name", undefined, context.now, context.online);
+        const card = facilityCard(result, context, thumbnails, filters.amenities, {
+          compact: settings.compact, expanded: false, favorite: false, reorderable: false, index: 0, previewsToSkip,
+        });
+        return shell(catalogueView("list", card));
+      },
+      onClose: () => {
+        tourOpen = false;
+        if (map) map.resize();
+        else if (selectedFacility && detailTab === "map") {
+          const facility = catalogue?.facilities.find(venue => venue.id === selectedFacility);
+          if (facility) renderDetailMap(facility);
+        } else if (view === "map") renderResults();
+        if (!appUpdates?.resumeReload()) showWaitingUpdate();
+      },
+    });
+    started = tourOffered = true;
+  } catch (error) {
+    console.warn("Voltura Swim tour unavailable", error);
+  } finally {
+    if (!started) tourOpen = false;
+  }
 }
 
 function selectedArea() {
@@ -771,7 +825,7 @@ async function submitReport(form: HTMLFormElement) {
 }
 
 function showWaitingUpdate(fromSettings = false) {
-  if ((dialog.open && !(fromSettings && modal === "settings")) || !waitingUpdate || waitingUpdate === deferredUpdate || waitingUpdate.state !== "installed") return;
+  if (tourOpen || (dialog.open && !(fromSettings && modal === "settings")) || !waitingUpdate || waitingUpdate === deferredUpdate || waitingUpdate.state !== "installed") return;
   modalContent("update", t("updateReady"), `<p class="update-hint">${tHtml("updateHint")}</p>
     <p class="update-hint update-status" role="status"></p>
     <div class="update-actions"><button class="button update-primary" data-action="update-now">${tHtml("updateNow")}</button>
@@ -821,7 +875,9 @@ function showSettings(showInstall = false) {
       <label><span>${tHtml("theme")}</span><select name="preference-theme">${ordinalOptions(themes, settings.theme)}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${flags}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
-    </div>${installation}${appUpdates ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}</div>`);
+    </div>${installation}
+    ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${e(replayTourLabel[locale])}</button>` : ""}
+    ${appUpdates ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}</div>`);
 }
 
 function showDirections(venue: Facility, area?: string) {
@@ -1187,6 +1243,7 @@ document.addEventListener("click", event => {
   if (action === "clear") clearFilters();
   if (action === "report") showReportForm();
   if (action === "settings" || action === "install") showSettings(action === "install");
+  if (action === "replay-tour") void openWelcomeTour(true);
   if (action === "close") dialog.close();
   if (action === "check-update") void checkUpdates();
   if (action === "update-now") void applyUpdate();
@@ -1325,8 +1382,10 @@ dialog.addEventListener("close", () => {
   if (modal === "update") deferredUpdate = waitingUpdate;
   modal = "";
   activePhotoFacility = undefined;
+  if (tourOpen) return;
   restoreFocus?.focus();
   if (!appUpdates?.resumeReload()) showWaitingUpdate();
+  maybeOfferWelcome();
 });
 dialog.addEventListener("submit", event => {
   const form = event.target;
@@ -1461,4 +1520,4 @@ document.addEventListener("visibilitychange", () => {
 const appUpdates = watchForAppUpdates(base + "sw.js", worker => {
   waitingUpdate = worker;
   showWaitingUpdate(checkingForAppUpdate);
-}, () => !(dialog.open && modal === "report"));
+}, () => !tourOpen && !(dialog.open && modal === "report"));

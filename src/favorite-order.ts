@@ -13,7 +13,7 @@ type Drag = {
   frame?: number;
 };
 
-export function bindFavoriteReorder(list: HTMLElement, changed: (ids: string[]) => void) {
+export function bindFavoriteReorder(list: HTMLElement, changed: (ids: string[]) => void, ghostHost = document.body) {
   let drag: Drag | undefined;
   let listeners: AbortController | undefined;
   const cards = () => [...list.querySelectorAll<HTMLElement>(":scope > [data-facility]")];
@@ -84,7 +84,7 @@ export function bindFavoriteReorder(list: HTMLElement, changed: (ids: string[]) 
       Object.assign(ghost.style, { width: current.rect.width + "px", left: current.rect.left + "px", top: current.rect.top + "px" });
       current.ghost = ghost;
       current.card.classList.add("favorite-reorder-slot");
-      document.body.append(ghost);
+      ghostHost.append(ghost);
     }
     event.preventDefault();
     place(current);

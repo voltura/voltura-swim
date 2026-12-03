@@ -1,0 +1,275 @@
+import { translate, type Language } from "./i18n";
+import { replayTourLabel } from "./tour-menu";
+
+type Step = "settings" | "filters" | "map" | "details" | "rating" | "favorite" | "reorder";
+type TourText = {
+  welcome: string; invitation: string; hint: string; start: string; skip: string;
+  back: string; exit: string; finish: string; progress: string; demo: string;
+  details: string; rating: string; reorder: string;
+  body: Record<Step, string>;
+};
+
+const text: Record<Language, TourText> = {
+  en: {
+    welcome: "Welcome to Voltura Swim", invitation: "Want a quick tour of the app?",
+    hint: "You can replay this tour in Settings.", start: "Show me around", skip: "Skip",
+    back: "Back", exit: "End tour", finish: "Done", progress: "{step} of {total}",
+    demo: "Try it with these examples", details: "Pool details", rating: "Ratings", reorder: "Reorder favorites",
+    body: {
+      settings: "Change the app’s language, theme, or light and dark mode here.",
+      filters: "Narrow your search by pool length, location, or features like a sauna.",
+      map: "Switch to the map to see where the pools are. Tap a group of pins to zoom in.",
+      details: "Tap a pool’s name to open this page. Start with Hours to check when you can swim. Open Pools & amenities to see what’s there. Some pools also have Classes, Photos, or a Map tab.",
+      rating: "After a swim, use the stars on the pool’s page to leave your rating.",
+      favorite: "Tap the heart to save a pool. Your favorites appear at the top of the list.",
+      reorder: "Drag the handle to move a favorite. With a keyboard, focus the handle and use the up and down arrow keys.",
+    },
+  },
+  sv: {
+    welcome: "Välkommen till Voltura Swim", invitation: "Vill du ha en snabb rundtur i appen?",
+    hint: "Du kan starta rundturen igen i Inställningar.", start: "Visa mig runt", skip: "Hoppa över",
+    back: "Tillbaka", exit: "Avsluta rundturen", finish: "Klar", progress: "{step} av {total}",
+    demo: "Prova med de här exemplen", details: "Om badet", rating: "Betyg", reorder: "Ändra ordning på favoriter",
+    body: {
+      settings: "Här kan du ändra appens språk, tema och ljust eller mörkt läge.",
+      filters: "Filtrera efter till exempel bassänglängd, plats eller bastu.",
+      map: "Byt till kartan för att se var baden ligger. Tryck på en grupp markörer för att zooma in.",
+      details: "Tryck på ett bads namn för att öppna den här sidan. Börja med {hours} för att se när du kan simma. Under {pools} ser du vad som finns. Vissa bad har också flikarna {classes}, {photos} eller {map}.",
+      rating: "Efter besöket kan du ge badet ett betyg med stjärnorna på den här sidan.",
+      favorite: "Tryck på hjärtat för att spara ett bad. Dina favoriter visas överst i listan.",
+      reorder: "Dra i handtaget för att flytta en favorit. Med tangentbordet väljer du handtaget och använder upp- och nedpilarna.",
+    },
+  },
+  da: {
+    welcome: "Velkommen til Voltura Swim", invitation: "Vil du have en hurtig rundvisning i appen?",
+    hint: "Du kan starte rundvisningen igen under Indstillinger.", start: "Vis mig rundt", skip: "Spring over",
+    back: "Tilbage", exit: "Afslut rundvisning", finish: "Færdig", progress: "{step} af {total}",
+    demo: "Prøv med disse eksempler", details: "Om svømmebadet", rating: "Bedømmelser", reorder: "Sortér favoritter",
+    body: {
+      settings: "Her kan du ændre appens sprog, tema og lyse eller mørke tilstand.",
+      filters: "Filtrér efter bassinlængde, placering eller faciliteter som sauna.",
+      map: "Skift til kortet for at se, hvor svømmebadene ligger. Tryk på en gruppe markører for at zoome ind.",
+      details: "Tryk på svømmebadets navn for at åbne denne side. Start med {hours} for at se, hvornår du kan svømme. Se tilbuddene under {pools}. Nogle svømmebade har også fanerne {classes}, {photos} eller {map}.",
+      rating: "Efter besøget kan du bedømme svømmebadet med stjernerne på denne side.",
+      favorite: "Tryk på hjertet for at gemme et svømmebad. Dine favoritter vises øverst på listen.",
+      reorder: "Træk i håndtaget for at flytte en favorit. På tastaturet vælger du håndtaget og bruger pil op eller pil ned.",
+    },
+  },
+  nb: {
+    welcome: "Velkommen til Voltura Swim", invitation: "Vil du ha en rask omvisning i appen?",
+    hint: "Du kan starte omvisningen på nytt i Innstillinger.", start: "Vis meg rundt", skip: "Hopp over",
+    back: "Tilbake", exit: "Avslutt omvisningen", finish: "Ferdig", progress: "{step} av {total}",
+    demo: "Prøv med disse eksemplene", details: "Om svømmehallen", rating: "Vurderinger", reorder: "Endre rekkefølgen på favoritter",
+    body: {
+      settings: "Her kan du endre appens språk, tema og lys eller mørk modus.",
+      filters: "Filtrer etter bassenglengde, sted eller fasiliteter som badstue.",
+      map: "Bytt til kartet for å se hvor badene ligger. Trykk på en gruppe markører for å zoome inn.",
+      details: "Trykk på navnet til et bad for å åpne denne siden. Start med {hours} for å se når du kan svømme. Se hva som finnes under {pools}. Noen bad har også fanene {classes}, {photos} eller {map}.",
+      rating: "Etter besøket kan du gi badet en vurdering med stjernene på denne siden.",
+      favorite: "Trykk på hjertet for å lagre et bad. Favorittene dine vises øverst på listen.",
+      reorder: "Dra i håndtaket for å flytte en favoritt. Med tastaturet velger du håndtaket og bruker pil opp eller pil ned.",
+    },
+  },
+  de: {
+    welcome: "Willkommen bei Voltura Swim", invitation: "Möchtest du die App kurz kennenlernen?",
+    hint: "Du kannst die Tour in den Einstellungen erneut starten.", start: "Tour starten", skip: "Überspringen",
+    back: "Zurück", exit: "Tour beenden", finish: "Fertig", progress: "{step} von {total}",
+    demo: "Probiere es mit diesen Beispielen aus", details: "Infos zum Schwimmbad", rating: "Bewertungen", reorder: "Favoriten sortieren",
+    body: {
+      settings: "Hier kannst du Sprache und Design der App ändern und zwischen hellem und dunklem Modus wechseln.",
+      filters: "Filtere nach Beckenlänge, Ort oder Ausstattung wie einer Sauna.",
+      map: "Wechsle zur Karte, um zu sehen, wo die Schwimmbäder liegen. Tippe auf eine Gruppe von Markierungen, um näher heranzuzoomen.",
+      details: "Tippe auf den Namen eines Bads, um diese Seite zu öffnen. Unter „{hours}“ siehst du, wann du schwimmen kannst. „{pools}“ zeigt dir die Ausstattung. Manche Bäder haben auch die Reiter „{classes}“, „{photos}“ oder „{map}“.",
+      rating: "Nach deinem Besuch kannst du das Bad mit den Sternen auf dieser Seite bewerten.",
+      favorite: "Tippe auf das Herz, um ein Bad zu speichern. Deine Favoriten stehen oben in der Liste.",
+      reorder: "Ziehe am Griff, um einen Favoriten zu verschieben. Wähle mit der Tastatur den Griff aus und nutze die Pfeiltasten nach oben oder unten.",
+    },
+  },
+  es: {
+    welcome: "Te damos la bienvenida a Voltura Swim", invitation: "¿Quieres hacer un recorrido rápido por la app?",
+    hint: "Puedes repetir el recorrido desde Ajustes.", start: "Empezar el recorrido", skip: "Omitir",
+    back: "Atrás", exit: "Salir del recorrido", finish: "Listo", progress: "{step} de {total}",
+    demo: "Pruébalo con estos ejemplos", details: "Detalles de la piscina", rating: "Valoraciones", reorder: "Reordenar favoritos",
+    body: {
+      settings: "Aquí puedes cambiar el idioma, el tema y el modo claro u oscuro de la app.",
+      filters: "Acota la búsqueda por longitud de la piscina, ubicación o servicios como la sauna.",
+      map: "Cambia a la vista de mapa para ver dónde están las piscinas. Toca un grupo de marcadores para acercar el mapa.",
+      details: "Toca el nombre de una piscina para abrir esta página. Consulta «{hours}» para saber cuándo puedes nadar. En «{pools}» verás qué hay. Algunas piscinas también tienen las pestañas «{classes}», «{photos}» o «{map}».",
+      rating: "Después de nadar, usa las estrellas en la página de la piscina para dejar tu valoración.",
+      favorite: "Toca el corazón para guardar una piscina. Tus favoritas aparecen al principio de la lista.",
+      reorder: "Arrastra el asa para mover una piscina favorita. Con el teclado, selecciona el asa y usa las flechas arriba y abajo.",
+    },
+  },
+  fr: {
+    welcome: "Bienvenue dans Voltura Swim", invitation: "Envie d’une visite rapide de l’application ?",
+    hint: "Vous pouvez relancer la visite dans les paramètres.", start: "Commencer la visite", skip: "Passer",
+    back: "Retour", exit: "Quitter la visite", finish: "Terminer", progress: "{step} sur {total}",
+    demo: "Essayez avec ces exemples", details: "Détails de la piscine", rating: "Notes", reorder: "Réorganiser les favoris",
+    body: {
+      settings: "Changez ici la langue, le thème et le mode clair ou sombre de l’application.",
+      filters: "Affinez la recherche par longueur de bassin, lieu ou équipement, comme un sauna.",
+      map: "Passez à la carte pour situer les piscines. Touchez un groupe de repères pour zoomer.",
+      details: "Touchez le nom d’une piscine pour ouvrir cette page. Consultez « {hours} » pour savoir quand nager et « {pools} » pour découvrir les équipements. Certaines piscines ont aussi les onglets « {classes} », « {photos} » ou « {map} ».",
+      rating: "Après votre visite, utilisez les étoiles sur la page de la piscine pour la noter.",
+      favorite: "Touchez le cœur pour enregistrer une piscine. Vos favoris apparaissent en haut de la liste.",
+      reorder: "Faites glisser la poignée pour déplacer un favori. Au clavier, sélectionnez-la et utilisez les flèches haut et bas.",
+    },
+  },
+  is: {
+    welcome: "Velkomin í Voltura Swim", invitation: "Viltu fá stutta kynningu á appinu?",
+    hint: "Þú getur skoðað kynninguna aftur í Stillingum.", start: "Sýna mér appið", skip: "Sleppa",
+    back: "Til baka", exit: "Hætta kynningu", finish: "Lokið", progress: "{step} af {total}",
+    demo: "Prófaðu með þessum dæmum", details: "Um sundlaugina", rating: "Einkunnir", reorder: "Endurraða eftirlætum",
+    body: {
+      settings: "Hér geturðu breytt tungumáli og þema appsins og valið ljósa eða dökka stillingu.",
+      filters: "Þrengdu leitina eftir lengd laugar, staðsetningu eða aðstöðu á borð við gufubað.",
+      map: "Opnaðu kortið til að sjá hvar sundlaugarnar eru. Ýttu á hóp merkja til að þysja inn.",
+      details: "Ýttu á heiti sundlaugar til að opna þessa síðu. Skoðaðu „{hours}“ til að sjá hvenær hægt er að synda og „{pools}“ til að kanna aðstöðuna. Sumar laugar eru líka með flipana „{classes}“, „{photos}“ eða „{map}“.",
+      rating: "Eftir sundferð geturðu gefið sundlauginni einkunn með stjörnunum á síðu hennar.",
+      favorite: "Ýttu á hjartað til að vista sundlaug. Eftirlætin þín birtast efst á listanum.",
+      reorder: "Dragðu handfangið til að færa eftirlæti. Á lyklaborði velurðu handfangið og notar upp- og niðurörvarnar.",
+    },
+  },
+  it: {
+    welcome: "Ti diamo il benvenuto in Voltura Swim", invitation: "Vuoi fare un breve tour dell’app?",
+    hint: "Puoi ripetere il tour dalle Impostazioni.", start: "Inizia il tour", skip: "Salta",
+    back: "Indietro", exit: "Esci dal tour", finish: "Fine", progress: "{step} di {total}",
+    demo: "Prova con questi esempi", details: "Dettagli della piscina", rating: "Valutazioni", reorder: "Riordina i preferiti",
+    body: {
+      settings: "Qui puoi cambiare la lingua, il tema e la modalità chiara o scura dell’app.",
+      filters: "Restringi la ricerca per lunghezza della vasca, località o servizi come la sauna.",
+      map: "Passa alla mappa per vedere dove sono le piscine. Tocca un gruppo di indicatori per ingrandire.",
+      details: "Tocca il nome di una piscina per aprire questa pagina. Consulta «{hours}» per sapere quando puoi nuotare e «{pools}» per vedere cosa offre la struttura. Alcune piscine hanno anche le schede «{classes}», «{photos}» o «{map}».",
+      rating: "Dopo la visita, usa le stelle nella pagina della piscina per lasciare una valutazione.",
+      favorite: "Tocca il cuore per salvare una piscina. I preferiti compaiono in cima all’elenco.",
+      reorder: "Trascina la maniglia per spostare un preferito. Con la tastiera, seleziona la maniglia e usa le frecce su e giù.",
+    },
+  },
+  ja: {
+    welcome: "Voltura Swim へようこそ", invitation: "アプリの使い方を簡単に見てみませんか？",
+    hint: "ツアーは設定からいつでも見直せます。", start: "ツアーを始める", skip: "スキップ",
+    back: "戻る", exit: "ツアーを終了", finish: "完了", progress: "{total}ステップ中{step}",
+    demo: "サンプルで試してみましょう", details: "プールの詳細", rating: "評価", reorder: "お気に入りを並べ替える",
+    body: {
+      settings: "ここでアプリの言語、テーマ、ライト・ダークモードを変更できます。",
+      filters: "プールの長さ、場所、サウナなどの設備で検索結果を絞り込めます。",
+      map: "地図に切り替えてプールの場所を確認できます。マーカーのグループをタップすると拡大します。",
+      details: "プール名をタップするとこのページが開きます。「{hours}」で泳げる時間を、「{pools}」で設備を確認できます。施設によっては「{classes}」「{photos}」「{map}」のタブもあります。",
+      rating: "利用後はプールのページにある星を使って評価を付けられます。",
+      favorite: "ハートをタップしてプールを保存できます。お気に入りは一覧の先頭に表示されます。",
+      reorder: "ハンドルをドラッグして順番を変えます。キーボードではハンドルにフォーカスし、上下の矢印キーを使います。",
+    },
+  },
+  nl: {
+    welcome: "Welkom bij Voltura Swim", invitation: "Wil je een korte rondleiding door de app?",
+    hint: "Je kunt de rondleiding opnieuw starten via Instellingen.", start: "Start de rondleiding", skip: "Overslaan",
+    back: "Terug", exit: "Rondleiding stoppen", finish: "Klaar", progress: "{step} van {total}",
+    demo: "Probeer het met deze voorbeelden", details: "Zwembadinformatie", rating: "Beoordelingen", reorder: "Favorieten ordenen",
+    body: {
+      settings: "Hier wijzig je de taal, het thema en de lichte of donkere modus van de app.",
+      filters: "Filter op badlengte, locatie of voorzieningen zoals een sauna.",
+      map: "Schakel over naar de kaart om te zien waar de zwembaden liggen. Tik op een groep markeringen om in te zoomen.",
+      details: "Tik op de naam van een zwembad om deze pagina te openen. Kijk bij ‘{hours}’ wanneer je kunt zwemmen en bij ‘{pools}’ wat er is. Sommige zwembaden hebben ook de tabbladen ‘{classes}’, ‘{photos}’ of ‘{map}’.",
+      rating: "Na je bezoek kun je het zwembad beoordelen met de sterren op deze pagina.",
+      favorite: "Tik op het hartje om een zwembad op te slaan. Je favorieten staan bovenaan de lijst.",
+      reorder: "Sleep de greep om een favoriet te verplaatsen. Gebruik je een toetsenbord, selecteer dan de greep en druk op pijl omhoog of omlaag.",
+    },
+  },
+  pl: {
+    welcome: "Witamy w Voltura Swim", invitation: "Chcesz szybko poznać aplikację?",
+    hint: "Możesz ponownie uruchomić przewodnik w ustawieniach.", start: "Pokaż mi aplikację", skip: "Pomiń",
+    back: "Wstecz", exit: "Zakończ przewodnik", finish: "Gotowe", progress: "{step} z {total}",
+    demo: "Wypróbuj na tych przykładach", details: "Informacje o pływalni", rating: "Oceny", reorder: "Zmień kolejność ulubionych",
+    body: {
+      settings: "Tutaj zmienisz język, motyw oraz jasny lub ciemny tryb aplikacji.",
+      filters: "Zawęź wyszukiwanie według długości basenu, lokalizacji lub udogodnień, takich jak sauna.",
+      map: "Przełącz na mapę, aby zobaczyć, gdzie są pływalnie. Dotknij grupy znaczników, aby powiększyć mapę.",
+      details: "Dotknij nazwy pływalni, aby otworzyć tę stronę. W zakładce „{hours}” sprawdzisz, kiedy można pływać, a w „{pools}” znajdziesz informacje o obiekcie. Niektóre pływalnie mają również zakładki „{classes}”, „{photos}” lub „{map}”.",
+      rating: "Po wizycie użyj gwiazdek na stronie pływalni, aby ją ocenić.",
+      favorite: "Dotknij serca, aby zapisać pływalnię. Ulubione znajdziesz na górze listy.",
+      reorder: "Przeciągnij uchwyt, aby przesunąć pozycję. Na klawiaturze wybierz uchwyt i użyj strzałek w górę lub w dół.",
+    },
+  },
+  fi: {
+    welcome: "Tervetuloa Voltura Swimiin", invitation: "Haluatko tutustua sovellukseen lyhyellä kierroksella?",
+    hint: "Voit aloittaa kierroksen uudelleen asetuksista.", start: "Aloita kierros", skip: "Ohita",
+    back: "Takaisin", exit: "Lopeta kierros", finish: "Valmis", progress: "{step}/{total}",
+    demo: "Kokeile näillä esimerkeillä", details: "Uimapaikan tiedot", rating: "Arviot", reorder: "Järjestä suosikit",
+    body: {
+      settings: "Täällä voit vaihtaa sovelluksen kielen ja teeman sekä valita vaalean tai tumman tilan.",
+      filters: "Rajaa hakua altaan pituuden, sijainnin tai esimerkiksi saunan perusteella.",
+      map: "Katso kartalta, missä uimapaikat ovat. Lähennä napauttamalla merkkiryhmää.",
+      details: "Avaa tämä sivu napauttamalla uimapaikan nimeä. Katso kohdasta ”{hours}”, milloin voit uida, ja kohdasta ”{pools}”, mitä uimapaikassa on. Joillakin paikoilla on myös välilehdet ”{classes}”, ”{photos}” tai ”{map}”.",
+      rating: "Uintikäynnin jälkeen voit antaa arvion uimapaikan sivulla olevilla tähdillä.",
+      favorite: "Tallenna uimapaikka napauttamalla sydäntä. Suosikkisi näkyvät listan yläosassa.",
+      reorder: "Siirrä suosikkia vetämällä kahvasta. Näppäimistöllä valitse kahva ja käytä ylä- tai alanuolta.",
+    },
+  },
+  "pt-BR": {
+    welcome: "Boas-vindas ao Voltura Swim", invitation: "Quer conhecer o app em um tour rápido?",
+    hint: "Você pode repetir o tour nas Configurações.", start: "Começar o tour", skip: "Pular",
+    back: "Voltar", exit: "Sair do tour", finish: "Concluir", progress: "{step} de {total}",
+    demo: "Experimente com estes exemplos", details: "Detalhes da piscina", rating: "Avaliações", reorder: "Reorganizar favoritos",
+    body: {
+      settings: "Aqui você pode mudar o idioma, o tema e o modo claro ou escuro do app.",
+      filters: "Refine a busca por comprimento da piscina, localização ou comodidades como sauna.",
+      map: "Mude para o mapa para ver onde ficam as piscinas. Toque em um grupo de marcadores para aproximar.",
+      details: "Toque no nome de uma piscina para abrir esta página. Em “{hours}”, veja quando você pode nadar. Em “{pools}”, veja o que o local oferece. Algumas piscinas também têm as abas “{classes}”, “{photos}” ou “{map}”.",
+      rating: "Depois da visita, use as estrelas na página da piscina para deixar sua avaliação.",
+      favorite: "Toque no coração para salvar uma piscina. Seus favoritos aparecem no topo da lista.",
+      reorder: "Arraste a alça para mover um favorito. Com o teclado, selecione a alça e use as setas para cima e para baixo.",
+    },
+  },
+  "pt-PT": {
+    welcome: "Boas-vindas ao Voltura Swim", invitation: "Queres fazer uma visita guiada rápida à aplicação?",
+    hint: "Podes repetir a visita guiada nas Definições.", start: "Começar a visita", skip: "Ignorar",
+    back: "Voltar", exit: "Sair da visita", finish: "Concluir", progress: "{step} de {total}",
+    demo: "Experimenta com estes exemplos", details: "Detalhes da piscina", rating: "Avaliações", reorder: "Reordenar favoritos",
+    body: {
+      settings: "Aqui podes alterar o idioma, o tema e o modo claro ou escuro da aplicação.",
+      filters: "Refina a pesquisa por comprimento da piscina, localização ou comodidades como a sauna.",
+      map: "Muda para o mapa para veres onde ficam as piscinas. Toca num grupo de marcadores para aproximar o mapa.",
+      details: "Toca no nome de uma piscina para abrir esta página. Em «{hours}», vê quando podes nadar. Em «{pools}», vê o que o local oferece. Algumas piscinas também têm os separadores «{classes}», «{photos}» ou «{map}».",
+      rating: "Depois da visita, usa as estrelas na página da piscina para deixares a tua avaliação.",
+      favorite: "Toca no coração para guardar uma piscina. Os teus favoritos aparecem no topo da lista.",
+      reorder: "Arrasta a pega para mover um favorito. Com o teclado, seleciona a pega e usa as setas para cima e para baixo.",
+    },
+  },
+  "zh-TW": {
+    welcome: "歡迎使用 Voltura Swim", invitation: "想快速了解這個應用程式的用法嗎？",
+    hint: "你可以隨時在「設定」中重新觀看導覽。", start: "開始導覽", skip: "略過",
+    back: "上一步", exit: "結束導覽", finish: "完成", progress: "第 {step} 步，共 {total} 步",
+    demo: "用這些範例試試看", details: "泳池詳細資訊", rating: "評分", reorder: "調整收藏順序",
+    body: {
+      settings: "在這裡變更應用程式的語言、主題或淺色與深色模式。",
+      filters: "依泳池長度、地點或三溫暖等設施篩選結果。",
+      map: "切換到地圖就能看到泳池的位置。點一下成組的標記即可放大。",
+      details: "點一下泳池名稱即可開啟這個頁面。到「{hours}」查看可以游泳的時段，到「{pools}」查看有哪些設施。部分泳池也有「{classes}」、「{photos}」或「{map}」分頁。",
+      rating: "去過泳池後，可以在泳池頁面點選星星留下評分。",
+      favorite: "點一下愛心即可收藏泳池。收藏的泳池會顯示在清單最上方。",
+      reorder: "拖曳握把即可移動收藏項目。使用鍵盤時，先將焦點移到握把，再按向上或向下方向鍵。",
+    },
+  },
+};
+
+export function tourCopy(locale: Language) {
+  const copy = text[locale];
+  const t = (key: "settings" | "filters" | "map" | "hours" | "pools" | "classes" | "photos" | "favorites" | "next") => translate(locale, key);
+  const number = new Intl.NumberFormat(locale);
+  return {
+    ...copy,
+    replay: replayTourLabel[locale],
+    next: t("next"),
+    progress: (step: number, total: number) => copy.progress.replace("{step}", number.format(step)).replace("{total}", number.format(total)),
+    move: (name: string) => translate(locale, "reorderFavorite", { name }),
+    steps: {
+      settings: { title: t("settings"), body: copy.body.settings },
+      filters: { title: t("filters"), body: copy.body.filters },
+      map: { title: t("map"), body: copy.body.map },
+      details: { title: copy.details, body: copy.body.details.replace(/\{(hours|pools|classes|photos|map)\}/gu, (_, key) => t(key)) },
+      rating: { title: copy.rating, body: copy.body.rating },
+      favorite: { title: t("favorites"), body: copy.body.favorite },
+      reorder: { title: copy.reorder, body: copy.body.reorder },
+    },
+  };
+}

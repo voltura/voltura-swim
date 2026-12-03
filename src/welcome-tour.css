@@ -1,0 +1,31 @@
+.welcome-tour { width:min(390px, calc(100% - 24px)); max-height:none; overflow:visible; }
+.welcome-tour.tour-anchored { position:fixed; inset:auto; top:var(--tour-top); left:var(--tour-left); margin:0; }
+.welcome-tour.tour-anchored::backdrop { background:transparent; }
+.tour-spotlight { display:none; }
+.tour-anchored .tour-spotlight {
+  display:block; position:fixed; z-index:-1; pointer-events:none; box-sizing:border-box; border:2px solid #fff;
+  border-radius:12px; box-shadow:0 0 0 100vmax #081821ab;
+}
+.tour-anchored::before {
+  content:""; position:absolute; width:12px; height:12px; left:var(--tour-arrow); bottom:-7px;
+  transform:translateX(-50%) rotate(45deg); background:var(--surface);
+  border:solid var(--edge); border-width:0 1px 1px 0;
+}
+.tour-anchored.tour-below::before { top:-7px; bottom:auto; border-width:1px 0 0 1px; }
+.tour-card { padding:18px; max-height:calc(100dvh - 26px); overflow:auto; }
+.tour-card h2 { font-size:1.26rem; margin:0 0 6px; }
+.tour-card > p, .tour-welcome p { margin:0; color:var(--subtle); }
+.tour-card .tour-hint { margin-top:8px; font-size:.875rem; }
+.tour-card h2:focus { outline:none; }
+.tour-logo { display:grid; place-items:center; width:48px; height:48px; margin-bottom:12px; color:var(--accent-strong); background:var(--tint); border-radius:13px; }
+.tour-step-header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; color:var(--subtle); font-size:.875rem; }
+.tour-step-header .text-button { min-height:32px; }
+.tour-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:14px; }
+.tour-demo { margin-top:12px; }
+.tour-demo > p { margin:0 0 5px; font-size:.875rem; color:var(--subtle); }
+.tour-demo-list { display:grid; gap:5px; }
+.tour-demo-row { display:flex; align-items:center; gap:7px; padding-inline:4px 10px; border:1px solid var(--edge); border-radius:9px; background:var(--surface); }
+.tour-demo-row > span { flex:1; }
+.tour-demo-row > svg { color:var(--accent-strong); }
+.tour-demo-row.favorite-reorder-slot { border-style:dashed; border-color:var(--accent); background:var(--tint); }
+.welcome-tour > .tour-demo-row.favorite-drag-ghost { position:fixed; z-index:1; box-sizing:border-box; margin:0; pointer-events:none; box-shadow:var(--shadow); }
