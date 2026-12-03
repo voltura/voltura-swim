@@ -127,8 +127,9 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
   section.sources.details ??= temperatureSource;
 }
 
-export function refreshNamedPoolTemperatures(section, prior, config, html, source) {
+function refreshPoolReadings(section, prior, config, html, source, field, read) {
   const { heading, prefixes = {}, allPoolsPrefix } = config;
+  const sourceField = field + "Source";
   const $ = html === undefined ? undefined : load(html);
   const lines = $ ? (heading ? facilityPageText($, heading) : visitorInfoLines($)) : [];
   section.pools = section.pools.map(pool => {
@@ -136,20 +137,28 @@ export function refreshNamedPoolTemperatures(section, prior, config, html, sourc
     if (!prefix) return pool;
     if (!$) {
       const last = prior?.pools?.find(item => item.name === pool.name && item.kind === pool.kind
-        && item.temperatureSource?.url === source.url);
-      return last?.temperature ? { ...pool, temperature: last.temperature, temperatureSource: last.temperatureSource } : pool;
+        && item[sourceField]?.url === source.url);
+      return last?.[field] ? { ...pool, [field]: last[field], [sourceField]: last[sourceField] } : pool;
     }
     const readings = lines.filter(line => line.toLocaleLowerCase("sv").startsWith(prefix))
-      .map(line => temperatures(line).temperature).filter(Boolean);
-    if (readings.length && readings.every(value => value.join() === readings[0].join())) {
-      return { ...pool, temperature: readings[0], temperatureSource: source };
+      .map(line => read(line, prefix.length)).filter(Boolean);
+    if (readings.length && readings.every(value => String(value) === String(readings[0]))) {
+      return { ...pool, [field]: readings[0], [sourceField]: source };
     }
-    if (pool.temperatureSource?.url !== source.url) return pool;
+    if (pool[sourceField]?.url !== source.url) return pool;
     const updated = { ...pool };
-    delete updated.temperature;
-    delete updated.temperatureSource;
+    delete updated[field];
+    delete updated[sourceField];
     return updated;
   });
+}
+
+export function refreshNamedPoolTemperatures(section, prior, config, html, source) {
+  refreshPoolReadings(section, prior, config, html, source, "temperature", line => temperatures(line).temperature);
+}
+
+export function refreshNamedPoolLaneCounts(section, prior, config, html, source) {
+  refreshPoolReadings(section, prior, config, html, source, "lanes", (line, prefixLength) => poolMeasurements(line.slice(prefixLength)).lanes);
 }
 
 function scheduleLinks($, anchors, source, titleFor, origin = new URL(source).origin) {

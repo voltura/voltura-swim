@@ -1,6 +1,28 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
+import { refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
+
+test("lane refresh reads facility capacity separately from reserved lanes", () => {
+  const section = { pools: [
+    { name: "Stora bassängen", kind: "lap" },
+    { name: "Barnbassängen", kind: "leisure" },
+  ] };
+  const source = { url: "https://example.com/simhall", checkedAt: "2026-12-03T08:30:00Z" };
+  const config = { prefixes: { "Stora bassängen": "Fyra banor är bokade av våra" } };
+  const page = "<main><p>Fyra banor är bokade av våra sex banor.</p></main>";
+  refreshNamedPoolLaneCounts(section, undefined, config, page, source);
+  assert.equal(section.pools[0].lanes, 6);
+  assert.deepEqual(section.pools[0].lanesSource, source);
+  assert.equal(section.pools[1].lanes, undefined);
+
+  const prior = structuredClone(section);
+  const later = { ...source, checkedAt: "2026-12-03T09:00:00Z" };
+  refreshNamedPoolLaneCounts(section, prior, config, undefined, later);
+  assert.deepEqual(section, prior);
+  refreshNamedPoolLaneCounts(section, prior, config, page.replace("sex banor", "åtta banor"), later);
+  assert.equal(section.pools[0].lanes, 8);
+  assert.deepEqual(section.pools[0].lanesSource, later);
+});
 
 test("an explicit shared water temperature applies to all named basins", () => {
   const section = { pools: [

@@ -209,6 +209,10 @@
   },
   {
     "id": "bollstahallen-simhall",
+    "poolLaneCounts": {
+      "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/bollstahallen.html",
+      "prefixes": { "Motionsbassängen": "Simhallen har en tempererad bassäng som är 25 meter lång med" }
+    },
     "name": "Bollstahallen simhall",
     "municipalityCode": "2282",
     "operator": "Kramfors kommun",
@@ -2782,6 +2786,10 @@
   },
   {
     "id": "tranas-simhall",
+    "poolLaneCounts": {
+      "url": "https://tranas.se/uppleva-och-gora/simhallen/",
+      "prefixes": { "Stora bassängen": "Välkommen till Tranås simhall!" }
+    },
     "name": "Tranås simhall",
     "operator": "Tranås kommun",
     "municipalityCode": "0687",
@@ -4650,6 +4658,10 @@
   },
   {
     "id": "herrljunga-sportcenter",
+    "poolLaneCounts": {
+      "url": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser",
+      "prefixes": { "Stora bassängen": "På tisdagar mellan 18:30-19:30 är fyra av våra" }
+    },
     "name": "Herrljunga Sportcenter",
     "municipalityCode": "1466",
     "operator": "Herrljunga kommun",
@@ -6901,6 +6913,10 @@
   },
   {
     "id": "askims-simhall",
+    "poolLaneCounts": {
+      "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20156301710382",
+      "prefixes": { "25-metersbassängen": "I 25-metersbassängen finns" }
+    },
     "contactUrl": "https://goteborg.se/wps/portal/enheter/askims-simhall/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A20251113134112214",
     "name": "Askims simhall",
@@ -7493,6 +7509,10 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "oxievangsbadet",
+    "poolLaneCounts": {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet.html",
+      "prefixes": { "25 m": "Under vissa tider används två av" }
+    },
     "contactUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser.html",
     "contactSelector": "main",
     "name": "Oxievångsbadet",
@@ -7641,6 +7661,10 @@
     "operator": "Actic",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "delphinenbadet",
+    "poolLaneCounts": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
+      "prefixes": { "25 m": "Med ett gymkort hos Actic Delphinenbadet får du" }
+    },
     "swimSchool": {
       "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/simskola/",
       "heading": "Actic Lund Delphinenbadet"
@@ -9996,6 +10020,10 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "lindangsbadet",
+    "poolLaneCounts": {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Besoka-Lindangsbadet.html",
+      "prefixes": { "50 m": "Lindängsbadet består av en 50-metersbassäng" }
+    },
     "contactUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Besoka-Lindangsbadet.html",
     "contactSelector": "main",
     "name": "Lindängsbadet",
@@ -14894,6 +14922,10 @@
   },
   {
     "id": "eksjo-simhall",
+    "poolLaneCounts": {
+      "url": "https://visiteksjo.se/upplev/artikelarkiv/upplev/2025-06-11-prastangshallens-simhall",
+      "prefixes": { "Stora bassängen": "Prästängens simhall i Eksjö har en 25-metersbassäng" }
+    },
     "name": "Eksjö simhall",
     "operator": "Eksjö kommun",
     "municipalityCode": "0686",
@@ -21645,6 +21677,10 @@
   },
   {
     "id": "borgholms-badhus",
+    "poolLaneCounts": {
+      "url": "https://borgholmsbadhus.se/bad-sim/badhuset/",
+      "prefixes": { "Motionsbassängen": "I Borgholms badhus är det alltid 28 grader i vattnet" }
+    },
     "name": "Borgholms Badhus",
     "municipalityCode": "0885",
     "operator": "Borgholms Badhus",
@@ -22346,6 +22382,11 @@
   },
   {
     "id": "brunflobadet",
+    "poolLaneCounts": {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+      "heading": "Brunflobadet",
+      "prefixes": { "Stora bassängen": "Stora bassängen (" }
+    },
     "contactUrl": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
     "contactSelector": "#svid12_1c9eb4ca16b237f846c224f6",
     "name": "Brunflobadet",
@@ -22404,6 +22445,10 @@
   },
   {
     "id": "litsbadet",
+    "poolLaneCounts": {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+      "prefixes": { "Simhallen": "På Litsbadet vid Treälvsskolan badar du gratis" }
+    },
     "name": "Litsbadet",
     "municipalityCode": "2380",
     "operator": "Östersunds kommun",
@@ -24560,6 +24605,10 @@
   },
   {
     "id": "vattenpalatset-monsteras",
+    "poolLaneCounts": {
+      "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/",
+      "prefixes": { "Motionsbassängen": "Simma snabbt för att träna hjärta och lungor" }
+    },
     "name": "Vattenpalatset i Mönsterås",
     "municipalityCode": "0861",
     "operator": "Vattenpalatset i Mönsterås AB",
@@ -27541,6 +27590,10 @@
   },
   {
     "id": "sporthallens-simhall-hallstahammar",
+    "poolLaneCounts": {
+      "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/sporthallen",
+      "prefixes": { "Motionsbassäng": "På Sporthallens anläggning finns både simhall" }
+    },
     "name": "Sporthallens simhall",
     "municipalityCode": "1961",
     "directory": "https://www.hallstahammar.se/kultur-och-fritid/bad",

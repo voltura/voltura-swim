@@ -12,7 +12,7 @@ import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
-import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
+import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
@@ -15115,10 +15115,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.swimSchool) {
           await collectActicPoolTemperature(venue, facility.sections[0], prior, fetchOfficial, trySource, stamp);
         }
-        if (venue.poolTemperatures) {
-          const url = new URL(venue.poolTemperatures.url ?? facts).href;
+        for (const [config, apply] of [[venue.poolTemperatures, refreshNamedPoolTemperatures], [venue.poolLaneCounts, refreshNamedPoolLaneCounts]]) {
+          if (!config) continue;
+          const url = new URL(config.url ?? facts).href;
           const html = url === facts ? factsHtml : await trySource(url, () => fetchOfficial(url));
-          refreshNamedPoolTemperatures(facility.sections[0], prior, venue.poolTemperatures, html, { url, checkedAt: stamp });
+          apply(facility.sections[0], prior, config, html, { url, checkedAt: stamp });
         }
         if (gymUrl) {
           const gymSchedule = gym ?? prior;
