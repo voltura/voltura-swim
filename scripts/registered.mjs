@@ -12732,6 +12732,10 @@ function parseOrmobadet($, _venue, source, today) {
 }
 
 function parseSeason($, venue, source, today) {
+  if (venue.requiredSourceHeading && ($("link[rel=canonical]").attr("href") !== source.url ||
+    normal($("h1").first().text()) !== venue.requiredSourceHeading)) {
+    throw new Error("Unrecognized facility page for " + venue.name);
+  }
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
   if (venue.summerHoursPattern) {

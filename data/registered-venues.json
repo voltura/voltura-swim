@@ -31089,9 +31089,8 @@
     "municipalityCode": "0184",
     "format": "factsOnly",
     "reservationOnly": true,
-    "requiredText": "med eller utan instruktör",
+    "requiredSourceHeading": "Solna/Bergshamra",
     "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra",
-    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
     "directory": "https://vattenhuset.com/vara-anlaggningar",
     "address": "Bockholmsvägen 1",
     "district": "Bergshamra",
@@ -31120,13 +31119,30 @@
     },
     "booking": [
       {
-        "title": "Hyr hela bassängen",
-        "url": "https://vattenhuset.com/andra-aktiviteter"
+        "title": "Kurstider och bokning",
+        "url": "https://vattenhuset.com/registrera/simskola"
+      },
+      {
+        "title": "Fråga om bassänghyra",
+        "url": "https://vattenhuset.com/om-vattenhuset/kontakt"
       }
     ],
     "visit": {
       "notes": [
-        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+        "Välj anläggning i kursbokningen för aktuella tider. Drop-in gäller vattengymnastik.",
+        "Bassängen är 12,5 × 5 meter med sluttande botten och ett djup på 0,80–1,70 meter.",
+        "Ta med hänglås till skåpet.",
+        "Barnvagnsparkering finns inomhus utanför bassängen."
+      ],
+      "links": [
+        {
+          "title": "Kurspriser och bassänghyra",
+          "url": "https://vattenhuset.com/priser-villkor"
+        },
+        {
+          "title": "Badkalas",
+          "url": "https://vattenhuset.com/andra-aktiviteter/badkalas"
+        }
       ]
     },
     "photoSources": [
@@ -31149,9 +31165,8 @@
     "municipalityCode": "0138",
     "format": "factsOnly",
     "reservationOnly": true,
-    "requiredText": "med eller utan instruktör",
+    "requiredSourceHeading": "Tyresö",
     "url": "https://vattenhuset.com/vara-anlaggningar/tyreso",
-    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
     "directory": "https://vattenhuset.com/vara-anlaggningar",
     "address": "Industrivägen 24",
     "district": "Tyresö",
@@ -31180,13 +31195,30 @@
     },
     "booking": [
       {
-        "title": "Hyr hela bassängen",
-        "url": "https://vattenhuset.com/andra-aktiviteter"
+        "title": "Kurstider och bokning",
+        "url": "https://vattenhuset.com/registrera/simskola"
+      },
+      {
+        "title": "Fråga om bassänghyra",
+        "url": "https://vattenhuset.com/om-vattenhuset/kontakt"
       }
     ],
     "visit": {
       "notes": [
-        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+        "Välj anläggning i kursbokningen för aktuella tider. Drop-in gäller vattengymnastik.",
+        "Bassängen är 12,5 × 6,5 meter med sluttande botten och ett djup på 0,80–1,50 meter.",
+        "Ta med hänglås till skåpet.",
+        "Barnvagnar kan låsas fast under tak till höger om entrén. Ta med eget lås."
+      ],
+      "links": [
+        {
+          "title": "Kurspriser och bassänghyra",
+          "url": "https://vattenhuset.com/priser-villkor"
+        },
+        {
+          "title": "Badkalas",
+          "url": "https://vattenhuset.com/andra-aktiviteter/badkalas"
+        }
       ]
     },
     "photoSources": [
@@ -31209,9 +31241,8 @@
     "municipalityCode": "0181",
     "format": "factsOnly",
     "reservationOnly": true,
-    "requiredText": "med eller utan instruktör",
+    "requiredSourceHeading": "Saltskog/Södertälje",
     "url": "https://vattenhuset.com/vara-anlaggningar/saltskogsodertalje",
-    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
     "directory": "https://vattenhuset.com/vara-anlaggningar",
     "address": "Barrtorpsvägen 1",
     "district": "Saltskog",
@@ -31224,10 +31255,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 10,
-        "temperature": [
-          32,
-          32
-        ]
+        "temperatureMinimum": 32
       }
     ],
     "amenities": [
@@ -31240,13 +31268,30 @@
     },
     "booking": [
       {
-        "title": "Hyr hela bassängen",
-        "url": "https://vattenhuset.com/andra-aktiviteter"
+        "title": "Kurstider och bokning",
+        "url": "https://vattenhuset.com/registrera/simskola"
+      },
+      {
+        "title": "Fråga om bassänghyra",
+        "url": "https://vattenhuset.com/om-vattenhuset/kontakt"
       }
     ],
     "visit": {
       "notes": [
-        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+        "Välj anläggning i kursbokningen för aktuella tider. Drop-in gäller vattengymnastik.",
+        "Bassängen är 10 × 10 meter och har sluttande botten.",
+        "Ta med hänglås till skåpet.",
+        "Barnvagnsparkering finns utomhus."
+      ],
+      "links": [
+        {
+          "title": "Kurspriser och bassänghyra",
+          "url": "https://vattenhuset.com/priser-villkor"
+        },
+        {
+          "title": "Badkalas",
+          "url": "https://vattenhuset.com/andra-aktiviteter/badkalas"
+        }
       ]
     },
     "photoSources": [
@@ -31269,9 +31314,8 @@
     "municipalityCode": "0182",
     "format": "factsOnly",
     "reservationOnly": true,
-    "requiredText": "med eller utan instruktör",
+    "requiredSourceHeading": "Sickla-Curanten",
     "url": "https://vattenhuset.com/vara-anlaggningar/sickla-curanten",
-    "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
     "directory": "https://vattenhuset.com/vara-anlaggningar",
     "address": "Smedjegatan 18",
     "district": "Sickla",
@@ -31300,13 +31344,26 @@
     },
     "booking": [
       {
-        "title": "Hyr hela bassängen",
-        "url": "https://vattenhuset.com/andra-aktiviteter"
+        "title": "Kurstider och bokning",
+        "url": "https://vattenhuset.com/registrera/simskola"
+      },
+      {
+        "title": "Fråga om bassänghyra",
+        "url": "https://vattenhuset.com/om-vattenhuset/kontakt"
       }
     ],
     "visit": {
       "notes": [
-        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+        "Välj anläggning i kursbokningen för aktuella tider. Drop-in gäller vattengymnastik.",
+        "Bassängen är 10 × 5 meter och cirka 1,10–1,40 meter djup.",
+        "Ta med hänglås till skåpet.",
+        "Använd Curantens svängdörrar. På helger och efter kl. 18.00 används kod vid dörren till höger. Koden finns på Mina sidor."
+      ],
+      "links": [
+        {
+          "title": "Kurspriser och bassänghyra",
+          "url": "https://vattenhuset.com/priser-villkor"
+        }
       ]
     },
     "photoSources": [
