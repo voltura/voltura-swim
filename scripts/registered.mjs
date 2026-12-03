@@ -12097,6 +12097,12 @@ function parseSeason($, venue, source, today) {
   if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(closureText)) {
     return { closure: { text: venue.closureText ?? "Stängt för säsongen", url: source.url } };
   }
+  if (venue.closedOnDatePattern) {
+    const date = closureText.match(new RegExp(venue.closedOnDatePattern, "iu"))?.[1];
+    if (date && dateOf(date, today) === today) {
+      return { closure: { from: today, to: today, text: "Stängt", url: source.url } };
+    }
+  }
   if (venue.seasonPattern) {
     const season = text.match(new RegExp(venue.seasonPattern, "iu"));
     if (!season) throw new Error("No published outdoor season found");

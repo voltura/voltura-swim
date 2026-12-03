@@ -5571,6 +5571,7 @@
     "url": "https://www.aminnefritid.se/aktiviteter.html",
     "factsUrl": "https://www.aminnefritid.se/kontakt.html",
     "requiredText": "Poolen ligger",
+    "outdoorSummerOnly": "t.o.med 16 augusti",
     "address": "Gothem Åminnevägen 2",
     "district": "Åminne",
     "location": [57.613908, 18.756644],
@@ -7166,6 +7167,8 @@
     "url": "https://www.sommarland.se/attraktioner/vagpoolen",
     "directory": "https://www.sommarland.se",
     "hoursUrl": "https://www.sommarland.se/oppettider",
+    "closedSelector": "[data-contentful-label-id='parkClosedHeading']",
+    "closedOnDatePattern": "^Tyvärr är parken stängd (\\d{1,2}\\s+\\p{L}+)",
     "address": "Skara Sommarland, Axvall",
     "district": "Axvall",
     "location": [
@@ -11921,6 +11924,8 @@
     "format": "factsOnly",
     "url": "https://www.grimsas.com/bassangforeningen/",
     "directory": "https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottshallar-och-fritidsanlaggningar",
+    "hoursUrl": "https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottshallar-och-fritidsanlaggningar",
+    "outdoorSummerOnly": "Vid skolan i Grimsås finns en sommaröppen uppvärmd bassäng",
     "address": "Norra vägen 8",
     "district": "Grimsås",
     "location": [
@@ -21716,6 +21721,7 @@
     "format": "factsOnly",
     "url": "https://lundegard.se/aktiviteter/beachpoolen/",
     "requiredText": "Dagsentré",
+    "outdoorSummerOnly": "Poolen har öppet sista dagen för säsongen",
     "address": "Lundegård 1",
     "district": "Köpingsvik",
     "location": [56.905822, 16.732601],
@@ -21723,7 +21729,7 @@
     "contact": { "phone": "0485-827 00", "email": "info@lundegard.se" },
     "pools": [
       { "name": "Beachpoolen", "kind": "leisure", "length": 30 },
-      { "name": "Barnpoolerna", "kind": "leisure" }
+      { "name": "Barnpoolerna", "kind": "leisure", "quantity": 2 }
     ],
     "visit": {
       "notes": ["Säsongsöppet. Dagsentré säljs för besökare även utan campingboende. Kontrollera årets säsongsdatum med Lundegård."],

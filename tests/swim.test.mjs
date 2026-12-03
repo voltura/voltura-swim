@@ -226,6 +226,20 @@ test("Landbadet can confirm its published off-season without the separate regula
   assert.throws(() => parseRegistered(venue, page, undefined, "2027-01-03", checkedAt), /Incomplete Landbadet/u);
 });
 
+test("Skara Sommarland's park-closed calendar applies only to the displayed date", async () => {
+  const registered = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registered.find(entry => entry.id === "skara-sommarland-vattenpark");
+  const page = '<main><p data-contentful-label-id="parkClosedHeading">Tyvärr är parken stängd 3 december 😕</p></main>';
+  const stamp = "2026-12-03T08:30:00Z";
+  const [closed] = parseRegistered(venue, page, undefined, "2026-12-03", stamp).sections;
+  assert.deepEqual(closed.closure, { from: "2026-12-03", to: "2026-12-03", text: "Stängt", url: venue.hoursUrl });
+  assert.equal(availability({ ...venue, sections: [closed] }, new Date(stamp), true).kind, "closed");
+
+  const [unconfirmed] = parseRegistered(venue, page, undefined, "2026-12-04", "2026-12-04T08:30:00Z").sections;
+  assert.equal(unconfirmed.closure, undefined);
+  assert.equal(unconfirmed.sources.hours.checkedAt, "");
+});
+
 test("visitor amenities require evidence in the venue content or a related official page", async () => {
   const directory = load("<main><h1>Bad</h1><p>Vi har ett gym.</p><div><h3>Dalbybadet</h3></div><p>En simbassäng.</p>" +
     "<div><h3>Källbybadet</h3></div><p>En hoppbassäng med hopptorn.</p></main>");
