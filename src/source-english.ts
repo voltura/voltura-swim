@@ -17,6 +17,7 @@ Simhall|Swimming hall
 Öppet bara för personer med funktionsnedsättning|Open only to people with disabilities
 bara öppet för personer med funktionsnedsättning|Open only to people with disabilities
 Öppet för alla|Open to everyone
+När badet är öppet går en stödperson in gratis med Kamratkortet. Du som har kortet betalar ordinarie inträde.|When the pool is open, a support person enters free with the Kamratkortet. The cardholder pays regular admission.
 Bad och gym|Swimming and gym
 Stora bassängen|Main pool
 Undervisningsbassängen|Teaching pool

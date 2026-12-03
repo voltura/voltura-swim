@@ -3248,6 +3248,53 @@ test("Lund outdoor pool depths stay within the facility's own accordion", async 
   assert.ok(section.closure);
 });
 
+test("Lund Kamratkortet admission follows the named outdoor pool independently of its season", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const dalby = registry.find(venue => venue.id === "dalbybadet");
+  const genarp = registry.find(venue => venue.id === "genarpsbadet");
+  const directory = dalby.url;
+  const source = "https://lund.se/omsorg-och-stod/funktionsnedsattning/stod-for-dig-med-funktionsnedsattning/kamratkortet";
+  const link = { title: "Kamratkortet", url: source + "#h-DalbybadetFriluftsbad" };
+  const note = "När badet är öppet går en stödperson in gratis med Kamratkortet. Du som har kortet betalar ordinarie inträde.";
+  const programme = (venueHeading) => `<main><h1>Kamratkortet</h1>
+    <p>Med Kamratkortet kan du som har en funktionsnedsättning gratis ta med dig en stödperson till aktiviteter i Lund.
+    Kortinnehavaren betalar ordinarie avgift.</p>${venueHeading}
+    <h3 id="h-GenarpsbadetGym">Genarpsbadet (Gym)</h3>
+    <h3 id="h-ActicDelphinenbadetGym">Actic Delphinenbadet (Gym)</h3></main>`;
+  const participant = '<h3 id="h-DalbybadetFriluftsbad">Dalbybadet (Friluftsbad)</h3>';
+  const read = async (date, cardPage, previous) => {
+    const markup = "<main><h1>Bad</h1><h3>Dalbybadet</h3><h3>Genarpsbadet</h3>" +
+      (date === "2027-03-15" ? "<p>Alla friluftsbad i Lunds kommun är stängda för säsongen.</p>" : "") + "</main>";
+    const facilities = await importRegistered(async url => {
+      if (url === directory) return markup;
+      if (url === source && cardPage) return cardPage;
+      if (url === source) throw new Error("Source unavailable");
+      return "";
+    }, (label, run) => {
+      if ([dalby.name, genarp.name, directory, source].includes(label)) return run().catch(() => undefined);
+    }, previous, date + "T12:00Z", date);
+    return { facilities };
+  };
+  const section = (catalogue, venue) => catalogue.facilities.find(facility => facility.id === venue.id).sections[0];
+  const spring = await read("2027-03-15", programme(participant));
+  const summer = await read("2027-07-15", programme(participant));
+  assert.ok(section(spring, dalby).closure);
+  assert.equal(section(summer, dalby).closure, undefined);
+  for (const result of [spring, summer]) {
+    assert.ok(section(result, dalby).visit.notes.includes(note));
+    assert.ok(section(result, dalby).visit.links.some(item => item.url === link.url && item.title === link.title));
+    assert.equal(section(result, dalby).amenities.accessible, undefined);
+    assert.ok(!section(result, genarp).visit?.notes.includes(note));
+  }
+  const stale = await read("2027-03-15", undefined, spring);
+  assert.equal(section(stale, dalby).visit.notes.filter(item => item === note).length, 1);
+  assert.equal(section(stale, dalby).visit.links.filter(item => item.url === link.url).length, 1);
+  const removed = await read("2027-03-15", programme(""), spring);
+  assert.ok(!section(removed, dalby).visit?.notes.includes(note));
+  assert.ok(!section(removed, dalby).visit?.links.some(item => item.url === link.url));
+  assert.equal(section(spring, dalby).visit.notes.filter(item => item === note).length, 1);
+});
+
 test("Medley conflicting holiday listings leave pool hours unconfirmed", () => {
   const cells = '<td><time datetime="07:00">07:00</time><time datetime="20:00">20:00</time></td>'.repeat(7);
   const items = ["07:00–11:30", "Stängt", "07:00–11:30"].map(value =>

@@ -22,6 +22,8 @@ import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
+const lundKamratkortUrl = "https://lund.se/omsorg-och-stod/funktionsnedsattning/stod-for-dig-med-funktionsnedsattning/kamratkortet";
+const lundKamratkortNote = "När badet är öppet går en stödperson in gratis med Kamratkortet. Du som har kortet betalar ordinarie inträde.";
 const factPagePools = { parkbadetKronan: parkbadetKronanDetails, koppelhallan: koppelhallanDetails, ronneby: ronnebyPoolDetails, vallentuna: vallentunaPoolDetails, norrahammar: norrahammarPoolDetails, rosenlund: rosenlundPoolDetails, hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails, hagabadet: hagabadetPoolDetails };
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
@@ -15965,6 +15967,29 @@ async function refreshRegisteredContact(venue, section, prior, fetchOfficial, tr
   else if (contact && section.contact?.source === url) delete section.contact;
 }
 
+async function refreshLundKamratkort(section, prior, venue, fetchOfficial, trySource) {
+  const confirmed = await trySource(lundKamratkortUrl, async () => {
+    const page = load(await fetchOfficial(lundKamratkortUrl));
+    const terms = visitorInfoLines(page).some(line =>
+      /^Med Kamratkortet kan du som har en funktionsnedsättning gratis ta med dig en stödperson\b/iu.test(line) &&
+      /Kortinnehavaren betalar ordinarie avgift\./iu.test(line));
+    const title = (venue.name + " (friluftsbad)").toLocaleLowerCase("sv");
+    const heading = page("main h3[id]").filter((_, node) =>
+      normal(page(node).text()).toLocaleLowerCase("sv") === title).first();
+    const anchor = heading.attr("id");
+    return { link: terms && anchor ? { title: "Kamratkortet", url: lundKamratkortUrl + "#" + encodeURIComponent(anchor) } : undefined };
+  });
+  const link = confirmed ? confirmed.link : prior?.visit?.notes.includes(lundKamratkortNote) &&
+    prior.visit.links.find(item => item.url.startsWith(lundKamratkortUrl + "#"));
+  const notes = (section.visit?.notes ?? []).filter(note => note !== lundKamratkortNote);
+  const links = (section.visit?.links ?? []).filter(item => !item.url.startsWith(lundKamratkortUrl + "#"));
+  if (link) {
+    notes.push(lundKamratkortNote);
+    links.push(link);
+  }
+  if (section.visit || link) section.visit = { notes, links };
+}
+
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
@@ -16089,6 +16114,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         if (venue.contactUrl) {
           await refreshRegisteredContact(venue, facility.sections[0], prior, fetchOfficial, trySource);
+        }
+        if (venue.poolDetailsFormat === "lundOutdoor") {
+          await refreshLundKamratkort(facility.sections[0], prior, venue, fetchOfficial, trySource);
         }
         for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide, reviewedMap,
           pdfPage = accessibilityGuide?.pdfPage, validTo } of amenityPages) {
