@@ -2081,6 +2081,16 @@
     "format": "datedMarieviksbadet",
     "environment": "outdoor",
     "url": "https://parker.stockholm/hitta-badplats/badplats/marieviksbadet/",
+    "amenitiesPage": {
+      "url": "https://parker.stockholm/hitta-badplats/badplats/marieviksbadet/",
+      "keys": ["accessible"],
+      "evidence": { "accessible": "\\bVid en av bassängerna finns en manuell lift för rullstolsburna\\." },
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "ramperna ut till bryggorna är branta\\..*manuell lift för rullstolsburna",
+        "summary": "Bryggorna kan nås med rullstol via branta ramper. En av bassängerna har manuell lift."
+      }
+    },
     "contactUrl": "https://parker.stockholm/hitta-badplats/badplats/marieviksbadet/",
     "contactSelector": ".unit-contact:has(> .unit-contact__name:contains('Trafikkontoret'))",
     "contactSourceOnly": true,
@@ -2105,7 +2115,8 @@
       },
       {
         "name": "Barnbassäng",
-        "kind": "leisure"
+        "kind": "leisure",
+        "depth": [0.8, 1]
       }
     ],
     "visit": {
