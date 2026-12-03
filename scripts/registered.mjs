@@ -15034,7 +15034,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           const url = venue.contactUrl;
           const contact = await trySource(url, async () => {
             const html = await fetchOfficial(url);
-            return { value: serviceGuide ? goteborgContact(html, venue.name, url) : receptionContact(html, venue.contactSelector, url) };
+            return { value: serviceGuide ? goteborgContact(html, venue.name, url) : receptionContact(html, venue.contactSelector, url, venue.name) };
           });
           if (contact?.value) facility.sections[0].contact = contact.value;
           else if (!contact && prior?.contact?.source === url) facility.sections[0].contact = prior.contact;

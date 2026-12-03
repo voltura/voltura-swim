@@ -2177,6 +2177,8 @@
   },
   {
     "id": "haparanda-simhall",
+    "contactUrl": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
+    "contactSelector": "#svid12_59a3dedb19a7bbde07fa1f8 p:contains('E-post:')",
     "name": "Haparanda simhall",
     "operator": "Haparanda stad",
     "municipalityCode": "2583",
@@ -2256,6 +2258,8 @@
   },
   {
     "id": "cape-east-utomhuspool",
+    "contactUrl": "https://capeeast.se/sv/kontakta-oss/",
+    "contactSelector": "p:contains('Telefon'):contains('+46'), p:contains('E-post'):contains('@')",
     "name": "Cape East utomhuspool",
     "operator": "Cape East",
     "municipalityCode": "2583",
@@ -2901,6 +2905,8 @@
   },
   {
     "id": "kvarnparksbadet",
+    "contactUrl": "https://www.kvarnparksbadet.org/?page_id=42",
+    "contactSelector": "#content .article",
     "name": "Kvarnparksbadet",
     "municipalityCode": "0162",
     "operator": "Föreningen Kvarnparksbadets Vänner",
@@ -3733,6 +3739,8 @@
   },
   {
     "id": "sikfors-utomhuspool",
+    "contactUrl": "https://www.destinationsikfors.se/om-oss/kontakta-oss/",
+    "contactSelector": "section.widget p:contains('Org. nr')",
     "hoursUrl": "https://www.destinationsikfors.se/om-oss/ordnings-trivselregler/",
     "outdoorSummerOnly": "Den tempererade utomhuspoolen är öppen under sommaren då vädret tillåter.",
     "name": "Destination Sikfors utomhuspool",
@@ -6687,6 +6695,8 @@
   },
   {
     "id": "jorns-badhus",
+    "contactUrl": "https://jornsbadochsport.se/",
+    "contactSelector": ".elementor-element-9c012f5",
     "visit": {
       "notes": [
         "Badet hänvisar till sitt Instagramkonto eller till personalen för aktuella öppettider och priser."
@@ -7426,6 +7436,8 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "hylliebadet",
+    "contactUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Oppettider--priser.html",
+    "contactSelector": ".sv-se-soleil-contactBox:has(a[href^='mailto:']):has(a[href^='tel:'])",
     "name": "Hylliebadet",
     "format": "malmoHours",
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet.html",
@@ -8464,6 +8476,8 @@
   },
   {
     "id": "abborrtrask-utebad",
+    "contactUrl": "https://www.uia.se/",
+    "contactSelector": "p:contains('Kontakta Upplevelser i Abborrträsk')",
     "name": "Abborrträsk utebad",
     "municipalityCode": "2505",
     "operator": "Bygdeföreningen Abborrträsk",
@@ -10101,6 +10115,8 @@
   },
   {
     "id": "vessigebrobadet",
+    "contactUrl": "https://klitterbadet.se/om-vara-bad/vessigebrobadet",
+    "contactSelector": "p:contains('Vessigebrobadet:')",
     "name": "Vessigebrobadet",
     "municipalityCode": "1382",
     "operator": "Falkenbergs kommun",
@@ -10669,6 +10685,8 @@
   },
   {
     "id": "balingebadet",
+    "contactUrl": "https://www.simkraften.se/",
+    "contactSelector": ".contact-wrapper:has(a:contains('Bälingebadet'))",
     "name": "Bälingebadet",
     "municipalityCode": "0380",
     "operator": "Simkraften AB",
@@ -14261,6 +14279,8 @@
   },
   {
     "id": "sunne-sommarland",
+    "contactUrl": "https://www.sunnesommarland.se/",
+    "contactSelector": ".footer__content__block:has(a[href^='mailto:'])",
     "name": "Sunne Sommarland",
     "municipalityCode": "1766",
     "operator": "First Camp",
@@ -14297,6 +14317,8 @@
   },
   {
     "id": "fredriksbergsbadet",
+    "contactUrl": "https://www.vasterassim.nu/fredriksbergsbadet/",
+    "contactSelector": "p:contains('Kontakt till Fredriksbergsbadet'), p:contains('Kontakt till Fredriksbergsbadet') + p:has(a[href^='mailto:'])",
     "hoursUrl": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/fredriksbergsbadet.html",
     "poolTemperatures": {
       "url": "https://www.vasterassim.nu/fredriksbergsbadet/",
@@ -14824,6 +14846,8 @@
   },
   {
     "id": "vivallabadet",
+    "contactUrl": "https://www.ledateamet.se/17/3/vivallabadet/",
+    "contactSelector": ".cards-wrapper:has(.card-body p:contains('@'))",
     "name": "Vivallabadet",
     "municipalityCode": "1880",
     "operator": "Leda Teamet AB",
@@ -14844,6 +14868,8 @@
   },
   {
     "id": "voxbadet",
+    "contactUrl": "https://www.ledateamet.se/17/4/voxbadet/",
+    "contactSelector": ".cards-wrapper:has(.card-body p:contains('@'))",
     "name": "Voxbadet",
     "municipalityCode": "1880",
     "operator": "Leda Teamet AB",
@@ -16069,6 +16095,8 @@
   },
   {
     "id": "forshedabadet",
+    "contactUrl": "https://forshedabadet.se/kontakt/",
+    "contactSelector": ".elementor-118 .elementor-widget-text-editor:has(a[href^='mailto:'])",
     "name": "Forshedabadet",
     "operator": "Stiftelsen Forshedabadet",
     "municipalityCode": "0683",
@@ -17386,6 +17414,8 @@
   },
   {
     "id": "tosselilla-vattenlandet",
+    "contactUrl": "https://tosselilla.se/biljetter-priser/",
+    "contactSelector": "p:has(a[href^='mailto:'])",
     "name": "Tosselilla Vattenlandet",
     "operator": "Tosselilla Sommarland",
     "municipalityCode": "1270",
@@ -18501,6 +18531,8 @@
   },
   {
     "id": "raa-vallar",
+    "contactUrl": "https://firstcamp.se/destinationer/raa-vallar-helsingborg",
+    "contactSelector": "div:has(> a[href^='mailto:']):has(> a[href^='tel:'])",
     "name": "Råå Vallars utomhusbad",
     "municipalityCode": "1283",
     "operator": "First Camp",
@@ -21580,6 +21612,8 @@
   },
   {
     "id": "dafto-resort-poolomrade",
+    "contactUrl": "https://www.dafto.se/gora/poolomrade",
+    "contactSelector": "footer",
     "name": "Daftö Resorts poolområde",
     "municipalityCode": "1486",
     "operator": "Daftö Resort",
@@ -22612,6 +22646,8 @@
   },
   {
     "id": "vattnets-hus-kalmar",
+    "contactUrl": "https://vattnetshuskalmar.se/simhall/",
+    "contactSelector": "div[class*='contentContainer']:has(> p:contains('Mejl:')):has(> p:contains('Telefon:'))",
     "name": "Vattnets Hus Kalmar",
     "operator": "Kunskapsporten AB",
     "municipalityCode": "0880",
@@ -22684,6 +22720,8 @@
   },
   {
     "id": "vattnets-hus-kalmar-vattenlandet",
+    "contactUrl": "https://vattnetshuskalmar.se/simhall/",
+    "contactSelector": "div[class*='contentContainer']:has(> p:contains('Mejl:')):has(> p:contains('Telefon:'))",
     "facilityId": "vattnets-hus-kalmar",
     "name": "Vattenlandet",
     "operator": "Kunskapsporten AB",

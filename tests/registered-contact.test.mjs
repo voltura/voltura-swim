@@ -2,6 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { receptionContact } from "../scripts/registered-contact.mjs";
 
+test("reads the named facility's printed phone and preserves Swedish phone formats", () => {
+  const source = "https://example.org/bath";
+  const details = `<main><p>Kontakt till Badet vid skolan: 0722520740<br>Kontakt till Idrottshallen: 0723550181</p>
+    <p>Mejl: pool@example.org</p></main>`;
+  assert.deepEqual(receptionContact(details, "main", source, "Badet vid skolan"), {
+    phone: "0722520740", email: "pool@example.org", source,
+  });
+  assert.equal(receptionContact('<p>Telefon.nr till Bälingebadet 018-35 53 29</p>', "p", source, "Bälingebadet").phone, "018-35 53 29");
+  assert.equal(receptionContact('<p>Telefon<br>+46 42–182 600 (under öppettider)</p>', "p", source).phone, "+46 42-182 600");
+});
+
 test("reception collects contact text within the selected facility block", () => {
   const page = '<main><p>Telefon: 0451-26 82 25</p><p>info@pool.se</p></main><footer><a href="tel:08123456">08123456</a></footer>';
   const contact = receptionContact(page, "main", "https://example.org/pool");
