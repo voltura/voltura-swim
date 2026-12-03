@@ -403,7 +403,8 @@
     "operator": "Storfors kommun",
     "format": "datedStorforsSwim",
     "url": "https://www.storfors.se/upplevaochgora/idrottsanlaggningar.4.55cd3a5d147583335eb1835.html",
-    "factsUrl": "https://www.storfors.se/barnochutbildning/lasarstider.4.77c9f5d914487e726e131f9.html",
+    "hoursCalendarUrl": "https://www.storfors.se/barnochutbildning/lasarstider.4.77c9f5d914487e726e131f9.html",
+    "factsSelector": "#svid12_7d72dbd418df2bd93422785",
     "address": "Skolgatan 2",
     "location": [59.544553, 14.280621],
     "amenities": ["sauna", "classes"],
@@ -7176,18 +7177,14 @@
     "url": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/",
     "directory": "https://karlsborg.se/kultur--fritid/arena-moliden",
     "hoursUrl": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/simhallens-oppettider/",
-    "factsUrl": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/simhallens-oppettider/jullov/",
-    "factsSelector": "main h1",
+    "hoursCalendarUrl": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/simhallens-oppettider/jullov/",
+    "factsSelector": ".contact-card-organization:has(.heading:contains(\"Arena Moliden\"))",
     "address": "Flottiljvägen 1",
     "district": "Karlsborg",
     "location": [
       58.527,
       14.516
     ],
-    "contact": {
-      "phone": "0505-17204",
-      "email": "fritid@karlsborg.se"
-    },
     "pools": [
       {
         "name": "Motionsbassäng",
@@ -11894,18 +11891,15 @@
     "url": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun/simhallen",
     "directory": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun",
     "hoursUrl": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun/simhallen/oppettider-och-priser-simhallen",
-    "factsUrl": "https://toreboda.se/forskola-skola-och-utbildning/grundskola-och-fritidshem/lasarstider-och-lov",
-    "factsSelector": "main h3",
+    "hoursCalendarUrl": "https://toreboda.se/forskola-skola-och-utbildning/grundskola-och-fritidshem/lasarstider-och-lov",
+    "factsUrl": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun/simhallen/oppettider-och-priser-simhallen",
+    "factsSelector": "#svid12_41bad2218e5fb1936816d6",
     "address": "Kilsgatan 17",
     "district": "Töreboda",
     "location": [
       58.711076,
       14.121833
     ],
-    "contact": {
-      "phone": "0506-182 53",
-      "email": "simhallen@toreboda.se"
-    },
     "pools": [
       {
         "name": "Motionsbassäng",
@@ -13816,13 +13810,12 @@
     "operator": "Säters kommun",
     "directory": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/",
     "district": "Säter",
-    "contact": {
-      "phone": "+4622555311"
-    },
     "format": "skonvikPublicWeek",
     "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/",
     "hoursUrl": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/",
-    "factsUrl": "https://sater.se/barn-utbildning/lasarstider/",
+    "hoursCalendarUrl": "https://sater.se/barn-utbildning/lasarstider/",
+    "factsUrl": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/reception-och-cafe/",
+    "factsSelector": "#article",
     "address": "Jönshyttevägen 2",
     "location": [
       60.34428,
@@ -26423,7 +26416,8 @@
     "format": "soderhamnAquarena",
     "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
     "hoursUrl": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen/oppettider-aquarena.html",
-    "factsUrl": "https://www.soderhamn.se/sidor/forskola-skola-och-utbildning/grundskola/lov-ledighet-och-lasarstider.html",
+    "hoursCalendarUrl": "https://www.soderhamn.se/sidor/forskola-skola-och-utbildning/grundskola/lov-ledighet-och-lasarstider.html",
+    "factsSelector": "#svid12_4450dd8019ed44e114539592_svid30_4450dd8019ed44e11453961c",
     "directory": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar.html",
     "address": "Hällåsen 606",
     "district": "Söderhamn",
@@ -26431,10 +26425,6 @@
       61.288906,
       17.070951
     ],
-    "contact": {
-      "phone": "0270-751 23",
-      "email": "aquarena@soderhamn.se"
-    },
     "groups": [
       {
         "label": "Entré",

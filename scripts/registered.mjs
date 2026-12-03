@@ -14647,13 +14647,14 @@ function municipalReception($, heading, source) {
   return phone || email || facebook ? { phone, email, facebook, source } : undefined;
 }
 
-export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection) {
+export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection, hoursCalendar) {
   const hoursUrl = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
-  const supportingPage = ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedStorforsSwim", "soderhamnAquarena", "datedToreboda", "datedMoliden", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikPublicWeek", "skonvikWarmWeek"].includes(venue.format) ? parsedFactsPage : specialHours;
+  const supportingPage = venue.hoursCalendarUrl ? hoursCalendar && load(hoursCalendar)
+    : ["datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikWarmWeek"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
   const reference = missingOptionalHours && venue.format === "datedKarlskronaSwim" && venue.referenceHours;
   if (reference) {
@@ -14859,6 +14860,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
     while (next < venues.length) {
       const index = next++;
       const venue = venues[index];
+      let fallback = old.get(venue.id);
+      const previousSection = fallback?.sections[0];
+      if (venue.hoursCalendarUrl && previousSection?.contact?.source === venue.hoursCalendarUrl) {
+        fallback = { ...fallback, sections: [{ ...previousSection, contact: undefined }] };
+      }
       const verified = await trySource(venue.name, async () => {
         if (!venue.operator || !municipalityNames.has(venue.municipalityCode)) {
           throw new Error("Missing registered operator or municipality: " + venue.id);
@@ -14885,17 +14891,18 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return "<main>" + text.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</main>";
           }) : venue.hoursOptional ? trySource(hours, () => fetchOfficial(hours)) : fetchOfficial(hours);
         const gymUrl = venue.medleyGymUrl && new URL("oppettider/", venue.medleyGymUrl).href;
-        const [openingHtml, factsHtml, special, gym] = await Promise.all([opening,
+        const [openingHtml, factsHtml, hoursCalendar, special, gym] = await Promise.all([opening,
           facts === hours && !serviceGuide ? limepark ? opening.then(pages => pages[0]) : opening : trySource(facts, () => fetchOfficial(facts)),
+          venue.hoursCalendarUrl ? trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl)) : undefined,
           venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchRegisteredExceptions(venue, fetchOfficial)) : undefined,
           gymUrl ? trySource(gymUrl, async () => {
             const parsed = medleyHours(load(await fetchOfficial(gymUrl)), { id: venue.id, url: venue.medleyGymUrl }, today, stamp);
             if (!parsed.hours.some(group => group.kind === "gym")) throw new Error("Missing Medley gym opening hours");
             return parsed;
           }) : undefined]);
-        const prior = old.get(venue.id)?.sections[0];
-        if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return old.get(venue.id);
-        const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
+        const prior = fallback?.sections[0];
+        if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return fallback;
+        const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior, hoursCalendar);
         if (venue.format === "datedStromsundIndoor") {
           const details = await trySource(stromsundBookingUrl, async () => ({
             link: stromsundPoolBooking(await fetchOfficial(stromsundBookingUrl), venue.district),
@@ -14994,7 +15001,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         return facility;
       });
-      results[index] = verified ?? old.get(venue.id);
+      results[index] = verified ?? fallback;
     }
   }));
   const facilities = new Map();

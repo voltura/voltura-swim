@@ -10,3 +10,33 @@ test("reception collects contact text within the selected facility block", () =>
   assert.equal(receptionContact(page, ".missing", "https://example.org/pool"), undefined);
   assert.equal(receptionContact("<main><p>info@pool.se</p><p>other@pool.se</p></main>", "main", "https://example.org/pool"), undefined);
 });
+
+test("the school calendar sets swimming dates while reception comes from the pool page", async () => {
+  const { importRegistered } = await import("../scripts/registered.mjs");
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "storfors-simbassang");
+  const stamp = "2026-12-03T08:00:00Z";
+  const opening = '<main><div id="svid12_7d72dbd418df2bd93422785"><p>Hösten 2026 bedrivs följande verksamhet:</p><p>Motionssim för vuxna på torsdagar klockan 19.00–20.00. Drop-in.</p><a href="mailto:pool@example.org">Pool</a></div></main>';
+  const school = '<p>Elevernas hösttermin 2026-08-20 – 2026-12-21</p><a href="mailto:school@example.org">School</a>';
+  const previous = { facilities: [] };
+  const fetchPool = fail => async url => {
+    if (fail) throw new Error("offline");
+    if (url === venue.url) return opening;
+    if (url === venue.hoursCalendarUrl) return school;
+    throw new Error("unavailable");
+  };
+  const trySource = async (label, run) => {
+    if (label === venue.name || label.startsWith("https://")) {
+      try { return await run(); } catch { return undefined; }
+    }
+  };
+  const [fresh] = await importRegistered(fetchPool(false), trySource, previous, stamp, "2026-12-03");
+  const section = fresh.sections[0];
+  assert.equal(section.hours[0].validTo, "2026-12-21");
+  assert.equal(section.contact.email, "pool@example.org");
+  assert.equal(section.contact.source, venue.url);
+  previous.facilities.push({ ...fresh, sections: [{ ...section, contact: { email: "school@example.org", source: venue.hoursCalendarUrl } }] });
+  const [outage] = await importRegistered(fetchPool(true), trySource, previous, stamp, "2026-12-03");
+  assert.deepEqual(outage.sections[0].hours, section.hours);
+  assert.equal(outage.sections[0].contact, undefined);
+});
