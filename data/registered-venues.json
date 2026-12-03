@@ -21726,6 +21726,11 @@
   },
   {
     "id": "gamlegardsbadet",
+    "amenitiesPage": {
+      "url": "https://www.abk.se/hyresgast/formaner-och-aktiviteter/gamlegardsbadet---gratis-for-alla",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk där det säljs dryck, chips och glass$" }
+    },
     "name": "Gamlegårdsbadet",
     "municipalityCode": "1290",
     "operator": "AB Kristianstadsbyggen",
@@ -22855,6 +22860,11 @@
   },
   {
     "id": "drottninghogsbadet",
+    "amenitiesPage": {
+      "url": "https://helsingborgshem.se/artikel/drottninghogsbadet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^På Drottninghögsbadet finns en 25-metersbassäng, en 10-metersbassäng, en plaskpool för de allra minsta barnen, kiosk, omklädningsrum och toaletter\\." }
+    },
     "name": "Drottninghögsbadet",
     "municipalityCode": "1283",
     "operator": "Helsingborgshem",
@@ -26420,6 +26430,11 @@
       "keys": ["divingTower"],
       "evidence": { "divingTower": "Alidebergsbadet i Borås är ett tempererat utomhusbad, med 50 metersbassäng, djup hoppbassäng med upp till \\d+ meter högt hopptorn\\b" }
     },
+    "amenitiesPages": [{
+      "url": "https://www.boras.com/upplevelser/alidebergsbadet/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Alidebergsbadet är ett uppvärmt utomhusbad.*Det finns dessutom stora gräsytor med gott om plats för alla, en beachvolleyplan och en kiosk\\." }
+    }],
     "name": "Alidebergsbadet",
     "municipalityCode": "1490",
     "operator": "Borås Stad",
