@@ -2058,6 +2058,15 @@
   },
   {
     "id": "simstadion-brottet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 10,
+        "lanesSource": {
+          "url": "https://www.usm50.se/explorer/files/PM/Update%20PM%20USM%2050m%202025%20Halmstad.pdf#page=1",
+          "checkedAt": "2026-12-03T22:26:00.000Z"
+        }
+      }
+    },
     "poolTemperatures": {"allPoolsPrefix": "Alla bassänger är uppvärmda till"},
     "amenitiesPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
@@ -2308,6 +2317,15 @@
   },
   {
     "id": "furulundsbadet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.halmstad.se/images/18.274a43f91773eab648115cb/1710423906222/furulundsbadet-anders-andersson.webp",
+          "checkedAt": "2026-12-03T22:26:00.000Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
       "keys": ["cafe"],
@@ -11611,6 +11629,22 @@
   },
   {
     "id": "trelleborgs-badhus",
+    "reviewedLapPoolLaneCounts": {
+      "Gamla 25:an": {
+        "lanes": 5,
+        "lanesSource": {
+          "url": "https://commons.wikimedia.org/wiki/File:Trelleborgs_badhus,_Gamla_bass%C3%A4ngen.jpg",
+          "checkedAt": "2026-12-03T22:26:00.000Z"
+        }
+      },
+      "Nya 25:an": {
+        "lanes": 7,
+        "lanesSource": {
+          "url": "https://www.trelleborg.se/app/uploads/2020/05/nya_bassangen.jpg",
+          "checkedAt": "2026-12-03T22:26:00.000Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/",
       "accessibilityGuide": {
@@ -11642,7 +11676,8 @@
     "district": "Trelleborg",
     "location": [55.374695, 13.161327],
     "pools": [
-      { "name": "25-metersbassänger", "length": 25, "quantity": 2, "kind": "lap" },
+      { "name": "Gamla 25:an", "length": 25, "kind": "lap" },
+      { "name": "Nya 25:an", "length": 25, "kind": "lap" },
       { "name": "Äventyrsbad", "kind": "leisure" },
       { "name": "Rehabbassäng", "kind": "teaching" }
     ],
