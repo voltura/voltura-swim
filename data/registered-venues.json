@@ -1015,6 +1015,7 @@
   },
   {
     "id": "kubenbadet",
+    "outdoorSummerOnly": "Badet drivs av Kubenbadets intresseförening och är öppet under sommarlovet.",
     "name": "Kubenbadet",
     "municipalityCode": "2281",
     "operator": "Kubenbadets intresseförening",
@@ -3700,6 +3701,8 @@
   },
   {
     "id": "sikfors-utomhuspool",
+    "hoursUrl": "https://www.destinationsikfors.se/om-oss/ordnings-trivselregler/",
+    "outdoorSummerOnly": "Den tempererade utomhuspoolen är öppen under sommaren då vädret tillåter.",
     "name": "Destination Sikfors utomhuspool",
     "municipalityCode": "2581",
     "operator": "Destination Sikfors",
@@ -16573,6 +16576,8 @@
   },
   {
     "id": "tidanbadet",
+    "outdoorSummerSelector": "main .skovdeBody",
+    "outdoorSummerOnly": "Badet har två bassänger och är öppet varje dag under sommaren.",
     "name": "Tidanbadet",
     "operator": "Skövde Simsällskap",
     "municipalityCode": "1496",
@@ -16672,6 +16677,8 @@
   },
   {
     "id": "nybobadet",
+    "outdoorSummerSelector": "main .skovdeBody",
+    "outdoorSummerOnly": "är en branddamm som under sommaren används för allmänna bad.",
     "name": "Nybobadet",
     "operator": "Nybo samhällsförening",
     "municipalityCode": "1496",

@@ -14755,8 +14755,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const { hours = [], exceptions = [], holidays = [], notices = [], visit = venue.visit } = timetable;
   const month = Number(today.slice(5, 7));
   const summerOutdoor = venue.environment === "outdoor" && venue.outdoorSummerOnly && (month >= 11 || month <= 3)
-    && !hours.some(group => group.kind === "swim") && visitorInfoLines(published).some(line =>
-      line.includes(venue.outdoorSummerOnly));
+    && !hours.some(group => group.kind === "swim") && (venue.outdoorSummerSelector
+      ? lines(published, published(venue.outdoorSummerSelector))
+      : visitorInfoLines(published)).some(line => line.includes(venue.outdoorSummerOnly));
   const nextWeek = summerOutdoor && addDays(today, 7);
   const closure = timetable.closure ?? (summerOutdoor ? {
     from: today, to: month === 3 && nextWeek.slice(5) > "03-31" ? today.slice(0, 4) + "-03-31" : nextWeek,
