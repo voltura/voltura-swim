@@ -166,3 +166,28 @@ test("Actic partner pool guides preserve the named basin and the assistant admis
   const changed = await refresh(confirmed);
   assert.doesNotMatch(section(changed, flen).visit?.notes.join(" ") ?? "", /entré för en person/u);
 });
+
+test("Fredriksbergsbadet's ramp evidence belongs to the named outdoor pool", async () => {
+  const venue = venues.find(item => item.id === "fredriksbergsbadet");
+  const date = "2026-12-03", checkedAt = date + "T19:00:00Z";
+  const pool = "<p>Två bassänger varav en är barn/ bebisbassäng med 20 cm djup och en stor bassäng på 25m med ett djup från 90 till 140 cm.</p>";
+  const access = "<p>Finns en ramp för funktionshindrade i den stora bassängen. Bassängerna har en temperatur på ca 28 grader.</p>"
+    + "<p>Två uteduschar finns på badplatsen och vi har även tre omklädningsrum med toalett varav en herr-, en dam- och en RWC-toalett.</p>";
+  const refresh = async (operatorBody, previous) => {
+    const facilities = await importRegistered(async url => {
+      if (url === venue.url) return "<article><h2>Fredriksbergsbadet</h2>" + operatorBody + "</article>";
+      if (url === venue.hoursUrl) return "<main><p>" + venue.outdoorSummerOnly + ".</p></main>";
+      return "";
+    }, (label, run) => {
+      if ([venue.name, venue.url, venue.hoursUrl].includes(label)) return run();
+    }, previous, checkedAt, date);
+    return { facilities };
+  };
+  const section = ({ facilities }) => facilities.find(facility => facility.id === venue.id).sections[0];
+  const confirmed = await refresh(pool + access);
+  assert.deepEqual(section(confirmed).amenities.accessible, { available: true, source: { url: venue.url, checkedAt } });
+  assert.match(section(confirmed).visit.notes.join(" "), /25-metersbassängen har ramp ner i vattnet/u);
+  const unrelated = await refresh(pool + "<h2>Ett annat bad</h2>" + access, confirmed);
+  assert.equal(section(unrelated).amenities.accessible, undefined);
+  assert.doesNotMatch(section(unrelated).visit.notes.join(" "), /ramp ner i vattnet/u);
+});

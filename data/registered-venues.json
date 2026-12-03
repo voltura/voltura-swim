@@ -7169,6 +7169,21 @@
       "url": "https://gottsundabadet.se/bad/aktiviteter/virtuell-vattentraning/",
       "keys": ["classes"],
       "evidence": { "classes": "^Prova virtuell vattenträning .*ett träningspass i badet som leds av en instruktör via bilds?skärm\\." }
+    }, {
+      "url": "https://gottsundabadet.se/om-oss/tillganglighet/",
+      "accessibilityGuide": {
+        "pattern": "För badgäster med funktionsnedsättning finns lift för i- och urstigning i bassängerna\\. Vi har separata omklädningsrum att låna för de som vill byta om enskilt, vi kallar dem flexomklädnad\\. Du som behöver kan gå med rollator \\(hjälpmedel\\) fram till bassängen\\.",
+        "summary": "Bassänglift finns. Du kan ta med rollator fram till bassängen och byta om i flexomklädningsrummet."
+      }
+    }],
+    "visitPages": [{
+      "url": "https://gottsundabadet.se/bad/",
+      "title": "Flexomklädningsrum på Gottsundabadet",
+      "rules": [{
+        "heading": "Flexomklädningrum",
+        "pattern": "Meddela alltid personalen i förväg om du vill nyttja flexomklädningsrummet\\. Observera att dörrarna till flexomklädningsrummet inte går att låsa\\.",
+        "text": "Meddela personalen i förväg om du vill använda flexomklädningsrummet. Dörrarna går inte att låsa."
+      }]
     }],
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",
@@ -7252,6 +7267,30 @@
       "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/fragor-och-svar/",
       "keys": ["sauna"],
       "evidence": { "sauna": "^Ja, det finns en gemensam bastu där du har badkläder på dig\\. Bastun ligger intill 50-metersbassängen\\.$" }
+    }, {
+      "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/tillganglighet-uppsala-arenan/",
+      "accessibilityGuide": {
+        "heading": "Bassänger",
+        "pattern": "Alla bassänger når du med mobillyft\\. Multibassängen har höj- och sänkbar botten, trappa, lyftbord och taklyft\\.",
+        "summary": "De fyra inomhusbassängerna nås med mobillyft. Multibassängen har även lyftbord och taklyft."
+      }
+    }],
+    "visitPages": [{
+      "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/tillganglighet-uppsala-arenan/",
+      "title": "Anpassad omklädning på simarenan",
+      "rules": [{
+        "heading": "Omklädning",
+        "pattern": "Omklädningsrummen är tillgängliga och har rullstolsanpassad WC \\(RWC\\) och duschar\\. De kombinerade omklädningsrummen har större rum med taklyft, duschsäng",
+        "text": "Kombi-omklädningsrummen har rum med taklyft och duschsäng. Det finns rullstolsanpassade toaletter och duschar."
+      }]
+    }, {
+      "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/trivsel--och-ordningsregler/",
+      "title": "Simarenans trivsel- och ordningsregler",
+      "rules": [{
+        "heading": "Allmänna trivsel- och ordningsregler",
+        "pattern": "^Djur är inte tillåtna inomhus eller vid utomhusbassängen \\(undantag för ledarhund\\)\\.$",
+        "text": "Ledarhund är tillåten."
+      }]
     }],
     "poolTemperatures": [
       { "headings": { "Multibassäng": "Multibassäng" } },
@@ -13109,6 +13148,15 @@
   },
   {
     "id": "balingebadet",
+    "visitPages": [{
+      "url": "https://www.simkraften.se/balingebadet",
+      "title": "Bälingebadets entréregler",
+      "selector": ".terms-box:has(h4:contains('Åldersgräns för barn utan vuxen')) > .opacity-70",
+      "rules": [{
+        "pattern": "^Barn och ungdomar utan sällskap av vuxen ska ha fyllt 12 år, kunna simma 200 meter samt förstå säkerhetsinstruktioner och skyltar\\. Om dessa krav inte uppfylls ska barnet ha med sig en simkunnig vuxen som är minst 18 år och ansvarig under hela badbesöket\\.$",
+        "text": "Barn och unga som badar utan vuxen ska ha fyllt 12 år, kunna simma 200 meter och förstå säkerhetsregler och skyltar. Annars krävs en simkunnig vuxen som har fyllt 18 år."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.simkraften.se/kiosk",
       "keys": ["cafe"],
@@ -17167,7 +17215,12 @@
     "amenitiesPage": {
       "url": "https://www.vasterassim.nu/fredriksbergsbadet/",
       "keys": ["cafe"],
-      "evidence": { "cafe": "^Kiosk finns, där det kommer att säljas glass, dricka och lättare mat\\." }
+      "evidence": { "cafe": "^Kiosk finns, där det kommer att säljas glass, dricka och lättare mat\\." },
+      "accessibilityGuide": {
+        "heading": "Fredriksbergsbadet",
+        "pattern": "en stor bassäng på 25m med ett djup från .*?Finns en ramp för funktionshindrade i den stora bassängen\\..*?vi har även tre omklädningsrum med toalett varav en herr-, en dam- och en RWC-toalett\\.",
+        "summary": "25-metersbassängen har ramp ner i vattnet. Det finns en rullstolsanpassad toalett vid omklädningsrummen."
+      }
     },
     "contactUrl": "https://www.vasterassim.nu/fredriksbergsbadet/",
     "contactSelector": "p:contains('Kontakt till Fredriksbergsbadet'), p:contains('Kontakt till Fredriksbergsbadet') + p:has(a[href^='mailto:'])",

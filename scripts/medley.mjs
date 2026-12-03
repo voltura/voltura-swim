@@ -75,6 +75,17 @@ const poolAccessibility = {
     pattern: /Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen.*Även 50 m bassängen har lyftplan\./iu,
     summary: "Multibassäng 1 och 50-metersbassängen har lyftplattformar ner i vattnet. Be personalen om hjälp. Multibassäng 1 nås från flexomklädningsrummet och lyftplattformen används med en särskild rullstol.",
   },
+  logarangsbadet: {
+    url: medley + "/logarangsbadet/tillganglighetsinformation/",
+    title: "Tillgänglighetsinformation Lögarängsbadet",
+    heading: "Till bassängrummet",
+    pattern: /Till samtliga bassänger finns lyftplan för att man via särskild rullstol kan ta sig ner i bassängerna\. Du behöver säga till om assistans från personalen för att nyttja dessa lyftplan\./iu,
+    summary: "Inomhusbassängerna har lyftplattformar för en särskild rullstol. Be personalen om hjälp med lyftplattformen.",
+    changingRoom: {
+      pattern: /kombi-omklädningsrummen utrustade med hytter där en har telfer \(lyftanordning\) och duschbrits\./iu,
+      summary: "En hytt i kombi-omklädningsrummet har taklift och duschbrits.",
+    },
+  },
   "lidingo-simhall": {
     title: "Tillgänglighetsinformation Lidingö Simhall",
     heading: "Till bassängrummet",
