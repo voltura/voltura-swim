@@ -9721,6 +9721,13 @@
   },
   {
     "id": "svedala-friluftsbad",
+    "poolDetailsFormat": "svedalaOutdoor",
+    "poolTemperatures": {
+      "heading": "Vattentemperatur",
+      "prefixes": { "Simbassängen": "Normaltemperaturen i vattnet är ", "Undervisningsbassängen": "Normaltemperaturen i vattnet är " },
+      "approximate": true,
+      "valueOnly": true
+    },
     "amenitiesPage": {
       "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/",
       "keys": ["cafe", "sauna"],
@@ -9747,20 +9754,12 @@
       {
         "name": "Simbassängen",
         "kind": "lap",
-        "length": 50,
-        "temperature": [
-          22,
-          22
-        ]
+        "length": 50
       },
       {
         "name": "Undervisningsbassängen",
         "kind": "teaching",
-        "length": 25,
-        "temperature": [
-          22,
-          22
-        ]
+        "length": 25
       },
       {
         "name": "Barnbassängen",
@@ -9775,8 +9774,12 @@
       "email": "kulturfritid@svedala.se"
     },
     "visit": {
-      "notes": [],
+      "notes": ["Kommunen anger 24 °C under sommarsimskolan."],
       "links": [
+        {
+          "title": "Kommunens information om sommarsimskolan",
+          "url": "https://www.svedala.se/paverka/kommun/vanliga-fragor-och-svar-svedala-kommun/?exp=11213"
+        },
         {
           "title": "Badentré och biljettpriser",
           "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/avgifter-svedala-friluftsbad/"
@@ -9803,6 +9806,13 @@
   },
   {
     "id": "bara-badsjo",
+    "poolDetailsFormat": "svedalaOutdoor",
+    "poolTemperatures": {
+      "heading": "Vattentemperatur",
+      "prefixes": { "Stora bassängen": "Normaltemperaturen i vattnet är " },
+      "approximate": true,
+      "valueOnly": true
+    },
     "amenitiesPage": {
       "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/",
       "keys": ["cafe"],
@@ -9825,11 +9835,7 @@
     "pools": [
       {
         "name": "Stora bassängen",
-        "kind": "leisure",
-        "temperature": [
-          22,
-          22
-        ]
+        "kind": "leisure"
       },
       {
         "name": "Barnbassängen",
@@ -9842,8 +9848,12 @@
       "email": "kulturfritid@svedala.se"
     },
     "visit": {
-      "notes": [],
+      "notes": ["Kommunen anger 24 °C under sommarsimskolan."],
       "links": [
+        {
+          "title": "Kommunens information om sommarsimskolan",
+          "url": "https://www.svedala.se/paverka/kommun/vanliga-fragor-och-svar-svedala-kommun/?exp=11213"
+        },
         {
           "title": "Badentré och biljettpriser",
           "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/avgifter-bara-badsjo/"
@@ -11771,6 +11781,13 @@
   },
   {
     "id": "trelleborgs-badhus",
+    "poolTemperatures": {
+      "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/",
+      "heading": "Tillgänglighet",
+      "prefixes": { "Rehabbassäng": "Varmvattenbassängen håller " },
+      "valueOnly": true,
+      "valueBefore": " och har inställbart djup"
+    },
     "reviewedLapPoolLaneCounts": {
       "Gamla 25:an": {
         "lanes": 5,
@@ -11829,11 +11846,14 @@
         "Kassan stänger en timme innan bassängerna stänger.",
         "Äventyrsbadet är till för vuxna från 18 år efter kl. 17 på onsdagar. På fredagens familjekväll ska barn och ungdomar ha vuxens sällskap.",
         "Rehabbassängen har begränsat antal platser och kostar extra.",
+        "Rehabbassängen har justerbart djup ned till 1,5 meter.",
+        "Gamla 25:an har en djupdel på 4,1 meter.",
         "Relaxavdelningen kräver gratis medlemskap i relaxklubben. Medlemskapet gäller i ett år."
       ],
       "links": [
         { "title": "Priser på badhuset", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/priser-pa-badhuset/" },
         { "title": "Inför ditt besök", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/" },
+        { "title": "Djupdelen i Gamla 25:an", "url": "https://www.ssdf.se/verksamheter/uv-rugby/kalender/kalender/2025-12-01-junior-sm-2026-trelleborg" },
         { "title": "Regler för relaxavdelningen", "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/sakerhet-och-regler-pa-badhuset/" }
       ]
     },
@@ -11862,7 +11882,7 @@
       { "name": "Barnpool", "kind": "leisure" }
     ],
     "amenities": ["classes"],
-    "visit": { "notes": ["Kassan stänger 60 minuter före området stänger och bassängen stänger 30 minuter före."] },
+    "visit": { "notes": ["Kassan stänger 60 minuter före området stänger och bassängen stänger 30 minuter före.", "Barnpoolen har sluttande botten."] },
     "photoSources": [{
       "images": [{
         "url": "/app/uploads/2020/05/anderslovsfriluftsbadovanweb.jpg",
@@ -12942,12 +12962,17 @@
     },
     "visit": {
       "notes": [
-        "Vattengymnastik bokas per telefon."
+        "Vattengymnastik bokas per telefon.",
+        "Bassängen har sluttande botten och är 0,65–1,30 meter djup."
       ],
       "links": [
         {
           "title": "Entrépriser och badregler",
           "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/badhuset-vastra-ingelstad"
+        },
+        {
+          "title": "Bassängdjup hos Aquasund",
+          "url": "https://aquasund.se/vastra-ingelstad/"
         }
       ]
     },
@@ -13003,11 +13028,15 @@
       }
     ],
     "visit": {
-      "notes": [],
+      "notes": ["25-metersbassängen är 8 meter bred och 0,92–1,40 meter djup."],
       "links": [
         {
           "title": "Entrépriser och badregler",
           "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool"
+        },
+        {
+          "title": "Bassängmått i Vellinge kommuns underlag",
+          "url": "https://www.vellinge.se/siteassets/kommun-och-politik/pdf/utredning-tangvallaskolan-inkl.-bilagor-2020-10-23.pdf#page=2"
         }
       ]
     },

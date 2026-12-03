@@ -4,6 +4,28 @@ import { facilityPageText, visitorInfoLines } from "./visitor-amenities.mjs";
 
 const number = value => Number(value.replace(",", "."));
 
+export function svedalaOutdoorPoolDetails($, _url, venue) {
+  const rows = facilityPageText($, "Bassänger");
+  const notes = [];
+  const pools = venue.pools.map(pool => {
+    const label = { lap: "Simbassäng", teaching: "Undervisnings-?bassäng" }[pool.kind];
+    if (!label) return pool;
+    const pattern = new RegExp(`^${label}, (\\d+(?:,\\d+)?)\\s*[x×]\\s*(\\d+(?:,\\d+)?) meter\\. Djup (\\d+(?:,\\d+)?)\\s*[-–]\\s*(\\d+(?:,\\d+)?) meter\\.$`, "iu");
+    const readings = rows.flatMap(row => pattern.exec(row)?.slice(1) ?? []);
+    if (readings.length !== 4) return pool;
+    const [length, width, minimum, maximum] = readings;
+    if (number(width) <= 0 || number(length) < number(width) || number(minimum) > number(maximum)) return pool;
+    notes.push(`${pool.name} är ${length} × ${width} meter och ${minimum}–${maximum} meter djup.`);
+    return { ...pool, length: number(length) };
+  });
+  if (venue.id === "bara-badsjo" && rows.includes("En stor bassäng som är rundformad med sluttande golv")) {
+    notes.push("Stora bassängen är rund och har sluttande botten.");
+  }
+  const weather = facilityPageText($, "Vattentemperatur").some(line => /^Temperaturen kan skilja sig något från dag till dag beroende på vädret/iu.test(line));
+  if (weather) notes.push("Vattentemperaturen varierar med vädret.");
+  return { pools, notes, schedules: [] };
+}
+
 export function parkbadetKronanDetails($, _url, venue) {
   const lines = facilityPageText($, venue.name);
   const description = lines.find(line => /^Huvudbassängen\b/iu.test(line)) ?? "";
