@@ -36,3 +36,14 @@ test("Norrahammar scopes water temperature to the named basin inventory", () => 
     { name: "Massagepool i relaxavdelningen", kind: "leisure" },
   ]);
 });
+
+test("Jönköping confirms venue amenities only from scoped positive descriptions", () => {
+  const signs = "<p>I hoppbassängen finns trampoliner samt hopptorn med avsatser upp till 10 meter.</p>"
+    + "<p>Café Doppet ligger intill entrékassan och har en kiosklucka från badhuset.</p>"
+    + "<p>Här finns allt från motionssim till en relaxavdelningen med en varmare bassäng och bubbelpool.</p>";
+  assert.deepEqual(rosenlundPoolDetails(page(signs), source).amenities, ["divingTower", "cafe", "hotTub"]);
+  assert.deepEqual(rosenlundPoolDetails(page("<h3>Café och kiosk</h3><p>Det finns inget hopptorn.</p>"), source).amenities, []);
+  const rows = '<div class="sv-text-portlet-content"><ul><li>Simbassäng: 25 x 8,5 meter.</li><li>Relaxavdelning: Massagepool.</li></ul></div>';
+  assert.deepEqual(norrahammarPoolDetails(page(rows), source).amenities, ["relaxArea"]);
+  assert.deepEqual(norrahammarPoolDetails(page(rows.replace("Massagepool", "Stängd")), source).amenities, []);
+});

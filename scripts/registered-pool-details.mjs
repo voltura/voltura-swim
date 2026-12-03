@@ -204,8 +204,12 @@ const rosenlundBasins = new Map([
 ]);
 
 export function rosenlundPoolDetails($, source) {
-  const pools = [], notes = [];
+  const pools = [], notes = [], amenities = [];
   if ($("link[rel=canonical]").attr("href") === source) {
+    const descriptions = $("main p").toArray().map(node => normal($(node).text()));
+    if (descriptions.some(row => /I hoppbassängen finns [^.]*hopptorn med avsatser/iu.test(row))) amenities.push("divingTower");
+    if (descriptions.some(row => /^Café Doppet ligger intill entrékassan/iu.test(row))) amenities.push("cafe");
+    if (descriptions.some(row => /^Här finns [^.]*relaxavdelning\p{L}* med en varmare bassäng och bubbelpool/iu.test(row))) amenities.push("hotTub");
     for (const heading of $("main .sol-collapsible-header h2")) {
       const name = normal($(heading).text()), kind = rosenlundBasins.get(name);
       if (!kind) continue;
@@ -222,11 +226,11 @@ export function rosenlundPoolDetails($, source) {
       if (massage) pools.push({ name: "Massagepool i äventyrsbadet", kind: "leisure", ...poolMeasurements(/^Massagepool:\s*[\d., –-]+ grader\.?$/iu.test(massage) ? massage : "") });
     }
   }
-  return { pools, notes, schedules: [] };
+  return { pools, notes, amenities, schedules: [] };
 }
 
 export function norrahammarPoolDetails($, source) {
-  const pools = [], notes = [];
+  const pools = [], notes = [], amenities = [];
   if ($("link[rel=canonical]").attr("href") === source) {
     const inventory = $("main .sv-text-portlet-content li").filter((_, node) => /^Simbassäng:/iu.test(normal($(node).text()))).first().parent("ul");
     for (const node of inventory.children("li")) {
@@ -236,8 +240,11 @@ export function norrahammarPoolDetails($, source) {
       const water = row.match(/\bVattentemperatur\s+(\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)? grader)(?:\.|$)/iu);
       const size = row.match(/^Simbassäng:\s*(\d+(?:[.,]\d+)?)\s*x\s*\d+(?:[.,]\d+)? meter\b/iu);
       pools.push({ name, kind: name === "Simbassäng" ? "lap" : "leisure", ...poolMeasurements(water?.[1] ?? ""), ...(size && { length: number(size[1]) }) });
-      if (row.startsWith("Relaxavdelning:") && row.includes("Åldersgräns")) notes.push("Relaxavdelning – " + row.slice(row.indexOf("Åldersgräns")));
+      if (name === "Massagepool i relaxavdelningen") {
+        amenities.push("relaxArea");
+        if (row.includes("Åldersgräns")) notes.push("Relaxavdelning – " + row.slice(row.indexOf("Åldersgräns")));
+      }
     }
   }
-  return { pools, notes, schedules: [] };
+  return { pools, notes, amenities, schedules: [] };
 }
