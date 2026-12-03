@@ -972,8 +972,11 @@ test("Örnsköldsvik refreshes verified pool measurements and splits municipal s
   const retry = (await run({ ...record, objectName: "Björna Simhall" }, { facilities }, "2026-12-03T09:00:00Z"))[0].sections[0];
   assert.deepEqual(retry.pools, section.pools);
   assert.deepEqual(retry.sources.details, { url: endpoint, checkedAt: stamp });
-  const removed = (await run({ ...record, generalInformation: "Banor Omklädningsrum Dusch Bastu" }, { facilities }, stamp))[0].sections[0];
-  assert.deepEqual(removed.pools, []);
+  const listed = (await run({ ...record, generalInformation: "<h5>Köpmanholmens simhall</h5>Banor Omklädningsrum Dusch Bastu<br>" },
+    { facilities }, stamp))[0].sections[0];
+  assert.deepEqual(listed.pools, []);
+  assert.deepEqual(listed.amenities.sauna, { available: true, source: { url: endpoint, checkedAt: stamp } });
+  const removed = (await run({ ...record, generalInformation: "Banor Omklädningsrum Dusch. Bastu saknas." }, { facilities }, stamp))[0].sections[0];
   assert.equal(removed.amenities.sauna.available, null);
 });
 

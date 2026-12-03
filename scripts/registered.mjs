@@ -15073,6 +15073,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           if (details) {
             section.pools = details.pools;
             if (details.sauna > 0) section.amenities.sauna = { available: true, count: details.sauna };
+            else if (details.saunaListed) section.amenities.sauna = { available: true, source: { url, checkedAt: stamp } };
             if (details.phone) section.contact = { phone: details.phone, source: url };
             section.sources.details = { url, checkedAt: stamp };
           } else if (prior?.sources.details?.url === url) {
