@@ -1812,9 +1812,12 @@ test("Stora Sköndal retains the swim pass, certificate and guest requirements",
   const checkedAt = "2026-12-03T19:00:00Z";
   const html = `<main><h1>Stora Sköndals bassängbad</h1><p>Anläggningen är stängd för säsongen.</p>
     <p>Har du en funktionsnedsättning, är du välkommen att hämta ditt badkort på badet.</p>
-    <h2>Fakta om anläggningen</h2><ul><li>På badet finns hjälpmedel som duschbädd, duschstolar, stolslift ner i bassängen med mera.</li></ul>
+    <h2>Fakta om anläggningen</h2><ul><li>På badet finns hjälpmedel som duschbädd, duschstolar, stolslift ner i bassängen med mera.</li>
+    <li>Handikapparkering, cirka 15 platser.</li></ul>
     <h2>Bra att veta</h2><ul><li>Intyg krävs för dig som inte har en synlig funktionsnedsättning.</li>
-    <li>Kortinnehavaren måste vara med vid varje badtillfälle och får ta med sig upp till fyra medföljande</li></ul></main>`;
+    <li>Kortinnehavaren måste vara med vid varje badtillfälle och får ta med sig upp till fyra medföljande</li>
+    <li>Tillfälliga begränsningar av en persons funktionsförmåga, som till exempel arm- eller benbrott, är inte en funktionsnedsättning.</li>
+    <li>Åldersrelaterade åkommor, som till exempel artros, räknas inte som en funktionsnedsättning</li></ul></main>`;
   const section = parseSection(html, item, checkedAt);
   assert.equal(section.amenities.accessible.available, true);
   assert.deepEqual(section.visit.notes.slice(0, 3), [
@@ -1822,8 +1825,26 @@ test("Stora Sköndal retains the swim pass, certificate and guest requirements",
     "Intyg krävs för dig som inte har en synlig funktionsnedsättning.",
     "Kortinnehavaren måste vara med vid varje badtillfälle och får ta med sig upp till fyra medföljande.",
   ]);
+  assert.ok(section.visit.notes.includes("Handikapparkering, cirka 15 platser."));
+  assert.ok(section.visit.notes.includes("Staden undantar tillfälliga skador och åldersrelaterade åkommor när den bedömer rätten till badkort."));
+  assert.ok(section.visit.links.some(link => link.url === item.url && link.title === "Badkort och tillgänglighet"));
   const updated = parseSection(html.replace("fyra medföljande", "tre medföljande"), item, checkedAt);
   assert.ok(!updated.visit.notes.some(note => note.includes("fyra medföljande")));
+});
+
+test("Stockholm outdoor pool admission notes stay with the named source section", () => {
+  const stamp = "2026-12-03T19:00:00Z";
+  const eriks = { id: "eriksdalsbadets-utomhusbassanger", name: "Eriksdalsbadets utomhusbassänger", environment: "outdoor",
+    url: "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/eriksdalsbadets-utomhusbassanger/" };
+  const nalsta = { id: "nalstabadet", name: "Nälstabadet", environment: "outdoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/nalstabadet/" };
+  const page = (item, content) => `<main><h1>${item.name}</h1><p>Anläggningen är stängd för säsongen.</p>${content}</main>`;
+  const extraFee = "<h2>Bra att veta</h2><p>Utomhusbadet är en rökfri zon, lämnas området erläggs ny avgift.</p>";
+  const cityPass = "<h2>Priser</h2><p>Om du har ett kort som gäller på våra vanliga simhallar så gäller det också för Nälstabadet.</p>";
+  assert.ok(parseSection(page(eriks, extraFee), eriks, stamp).visit.notes.includes("Du betalar ny entréavgift om du lämnar utebadet och går in igen."));
+  assert.ok(parseSection(page(nalsta, cityPass), nalsta, stamp).visit.notes.includes("Kort som gäller på Stockholms stads vanliga simhallar gäller också på Nälstabadet."));
+  assert.ok(!parseSection(page(eriks, cityPass), eriks, stamp).visit.notes.some(note => note.includes("Nälstabadet")));
+  assert.ok(!parseSection(page(nalsta, extraFee), nalsta, stamp).visit.notes.some(note => note.includes("ny entréavgift")));
 });
 
 test("Stockholm diving towers need explicit hardware and Eriksdalsbadet public access", async () => {
@@ -2289,6 +2310,8 @@ test("Älvsjöbadet uses the city’s explicit seasonal reopening plan without p
     url: "https://sites.google.com/view/statusutomhusbassanger/startsida", ongoing: true });
   const opening = "Sommaren 2027 – Älvsjöbadet planerar att öppna igen.";
   const projectHtml = `<link rel="canonical" href="${project}"><main><h2>Tidsplan för renoveringen</h2>
+    <p>Efter renoveringen kommer badet att ha fräscha bassänger, nya utomhusduschar och flexomklädningsrum. När badet öppnar igen kommer det att vara entréavgift.</p>
+    <p>För att öka tillgängligheten har viktiga gångstråk kompletterats med taktila ledstråk.</p>
     <p>Planering pågår och tidsplanen kan förändras.</p><ul><li>Sommaren 2026 – Stängt för renovering.</li>
     <li>${opening}</li></ul><p class="last-updated"><time datetime="2026-09-14"></time></p></main>`;
   const trySource = async (url, run) => { assert.equal(url, project); return run(); };
@@ -2297,17 +2320,21 @@ test("Älvsjöbadet uses the city’s explicit seasonal reopening plan without p
   assert.deepEqual(site.notices, []);
   assert.deepEqual(site.pools, []);
   assert.equal(site.poolCount, undefined);
+  assert.equal(site.amenities.accessible, undefined);
   assert.deepEqual(site.hours, []);
   assert.deepEqual(site.schedules, []);
   assert.match(site.visit.notes[0], /planeras tre uppvärmda bassänger.*25 × 13,2 m.*20 × 12 m.*7 × 7 m/u);
+  assert.match(site.visit.notes.at(-1), /flexomklädningsrum och taktila ledstråk.*entréavgift/u);
   assert.deepEqual(site.visit.links.map(link => link.url), [project, "https://www.berndorf-baederbau.com/en/referenzen/2586"]);
   const completion = parseSection(siteHtml, item, stamp);
   await refreshStockholmRenovation(completion, site, () => projectHtml.replace(opening, "Sommaren 2027 – Byggarbetet beräknas vara klart."), trySource, stamp);
   assert.equal(completion.closure.url, item.url);
+  assert.ok(!completion.visit.notes.some(note => note.includes("flexomklädningsrum")));
   const outage = parseSection(siteHtml, item, stamp);
   await refreshStockholmRenovation(outage, site, undefined, async () => undefined, "2026-12-03T09:00:00Z");
   assert.deepEqual(outage.closure, site.closure);
   assert.deepEqual(outage.sources.details, site.sources.details);
+  assert.deepEqual(outage.visit.notes, site.visit.notes);
   const noProject = parseSection(heading + "</main>", item, stamp);
   assert.deepEqual(noProject.visit, { notes: [], links: [] });
 });

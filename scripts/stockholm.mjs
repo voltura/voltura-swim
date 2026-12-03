@@ -17,6 +17,7 @@ const alvsjobadetPoolBuilder = "https://www.berndorf-baederbau.com/en/referenzen
 const nytorpsbadetDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-03-24/agenda/signerad-renovering-av-vattenrening-och-bassang-nytorpsbadet-del-av-hammarbyhojden-11-genomforandebeslutpdf-78816?downloadMode=open#page=5";
 const nytorpsbadetPark = "https://parker.stockholm/parker/nytorps-garde/";
 const renovationProjects = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject };
+const alvsjobadetPlannedAccess = "Efter renoveringen planerar staden flexomklädningsrum och taktila ledstråk. När badet öppnar igen ska det ha entréavgift.";
 const alvsjobadetSeasonClosure = /^Badet renoveras och är stängt (?:under säsongen )?(20\d{2})\.$/iu;
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=4";
 const jarvabadetAccessibilityReport = jarvabadetCompletionReport.replace("#page=4", "#page=6");
@@ -557,16 +558,24 @@ export async function refreshStockholmRenovation(section, previous, fetchOfficia
     const $ = load(await fetchOfficial(url));
     if ($("link[rel=canonical]").attr("href") !== url) throw new Error("Unexpected renovation project");
     const text = section.id === "alvsjobadet" ? alvsjobadetRenovationText($, section.closure.text) : vallingbyRenovationText($);
-    return text ? { closure: { text, url }, source: { url, checkedAt, referenceDate: pageUpdateDate($) } } : null;
+    if (!text) return null;
+    const projectLines = section.id === "alvsjobadet" ? visitorInfoLines($) : [];
+    const plannedAccess = [
+      /Efter renoveringen kommer badet att ha [^.]*\bflexomklädningsrum\b/iu,
+      /viktiga gångstråk kompletterats med taktila ledstråk\./iu,
+      /När badet öppnar igen kommer det att vara entréavgift\./iu,
+    ].every(pattern => projectLines.some(line => pattern.test(line)));
+    return { closure: { text, url }, source: { url, checkedAt, referenceDate: pageUpdateDate($) }, plannedAccess };
   });
   const project = update === undefined && previous?.closure?.url === url
-    ? { closure: previous.closure, source: previous.sources.details } : update;
+    ? { closure: previous.closure, source: previous.sources.details, plannedAccess: previous.visit?.notes.includes(alvsjobadetPlannedAccess) } : update;
   if (!project?.source?.referenceDate || !section.sources.facts.referenceDate
       || project.source.referenceDate < section.sources.facts.referenceDate) return;
   // The operator status feed can repeat the older venue announcement verbatim.
   section.notices = section.notices.filter(notice => notice.text !== section.closure.text);
   section.closure = project.closure;
   section.sources.details = project.source;
+  if (project.plannedAccess) section.visit.notes.push(alvsjobadetPlannedAccess);
 }
 
 export async function refreshStockholmOutdoorAccess(section, previous, fetchOfficial, trySource) {
@@ -969,6 +978,14 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const variablePoolHours = visitorGuidance.find(line =>
     /^Öppettiderna kan variera på grund av simskola och andra aktiviteter, se separata anslag på anläggningen för mer information\.$/iu.test(line));
   if (variablePoolHours && hours.some(group => group.poolKind === "teaching")) visitNotes.push(variablePoolHours);
+  if (item.id === "eriksdalsbadets-utomhusbassanger" && visitorGuidance.some(line =>
+    /^Utomhusbadet är en rökfri zon, lämnas området erläggs ny avgift\.$/iu.test(line))) {
+    visitNotes.push("Du betalar ny entréavgift om du lämnar utebadet och går in igen.");
+  }
+  if (item.id === yearRound && facilityPageText($, "Priser").some(line =>
+    /^Om du har ett kort som gäller på våra vanliga simhallar så gäller det också för Nälstabadet\.$/iu.test(line))) {
+    visitNotes.push("Kort som gäller på Stockholms stads vanliga simhallar gäller också på Nälstabadet.");
+  }
   if (swimmingFloorAccess) {
     const accessibleToilet = visitorInfo.some(line => /^Toalett med plats för eldriven rullstol \(i entrén\)\.?$/iu.test(line));
     visitNotes.push("Tillgänglighet – Simhallen ligger på ett annat plan utan hiss eller ramp." + (accessibleToilet ? " Entrén har anpassad toalett." : ""));
@@ -977,9 +994,14 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     if (lead.some(line => /Har du en funktionsnedsättning, är du välkommen att hämta ditt badkort på badet\./iu.test(line))) {
       visitNotes.push("Hämta ditt badkort på badet om du har en funktionsnedsättning.");
     }
-    visitNotes.push(...facilityPageText($, "Bra att veta").filter(line =>
+    visitNotes.push(...visitorGuidance.filter(line =>
       /^Intyg krävs för dig som inte har en synlig funktionsnedsättning\.$|^Kortinnehavaren måste vara med vid varje badtillfälle och får ta med sig upp till fyra medföljande\.?$/iu.test(line))
       .map(line => line.endsWith(".") ? line : line + "."));
+    if (visitorGuidance.some(line => /^Tillfälliga begränsningar av en persons funktionsförmåga, som till exempel arm- eller benbrott, är inte en funktionsnedsättning\.$/iu.test(line)) &&
+        visitorGuidance.some(line => /^Åldersrelaterade åkommor, som till exempel artros, räknas inte som en funktionsnedsättning\.?$/iu.test(line))) {
+      visitNotes.push("Staden undantar tillfälliga skador och åldersrelaterade åkommor när den bedömer rätten till badkort.");
+    }
+    visitNotes.push(...facts.filter(line => /^Handikapparkering, cirka \d{1,2} platser\.$/iu.test(line)));
   }
   if (item.id === "stora-skondals-bassangbad" && pools.length === 1 && pools[0].kind === "lap" && pools[0].length === 25) {
     const readings = facts.map(line => line.match(/^Temperaturen ligger på cirka (\d{1,2}(?:[.,]\d+)?) grader, beroende på väder och vind\.?$/iu)).filter(Boolean);
@@ -1035,6 +1057,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     .map(link => [link.url, link])).values()].slice(0, 5);
   if (accessibleToilets.length && !visitLinks.some(link => link.url === source.url)) {
     visitLinks.push({ title: "Tillgänglighet på anläggningen", url: source.url });
+  }
+  if (item.id === "stora-skondals-bassangbad" && item.environment === "outdoor" && visitNotes.some(note => note.includes("badkort")) &&
+      !visitLinks.some(link => link.url === source.url)) {
+    visitLinks.push({ title: "Badkort och tillgänglighet", url: source.url });
   }
   const safetyRules = links.find(link => link.url === city + "/trana-gymma-simma/trivsel-och-trygghet/");
   if (safetyRules && teachingPoolClosure) visitLinks.push(safetyRules);
