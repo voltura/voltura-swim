@@ -14,6 +14,7 @@ import { botkyrkaPoolDetails, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoo
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
+import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
 const factPagePools = { hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
@@ -4065,6 +4066,23 @@ function ornskoldsvikPeriod(first, last, today) {
   return { validFrom: start, validTo };
 }
 
+function ornskoldsvikSessions(group) {
+  const day = group.week.findIndex(ranges => ranges?.length);
+  if (!group.notes.length || group.week[day]?.length !== 1) return [group];
+  const [whole] = group.week[day];
+  const sessions = [];
+  let next = whole.start;
+  for (const part of group.notes.flatMap(row => row.split(/,\s*/u))) {
+    const label = part.match(/\b(bad och lek|motionssim|familjebad|allmänt bad)\b/iu)?.[0];
+    const times = clockRanges(part.replace(/\.$/u, ""));
+    if (!label || times?.length !== 1 || times[0].start !== next) return [group];
+    next = times[0].end;
+    sessions.push(makeGroup({ label: label[0].toUpperCase() + label.slice(1).toLowerCase(), kind: "swim" },
+      weekdays.map((_, index) => index === day ? times : []), group.source));
+  }
+  return next === whole.end ? sessions : [group];
+}
+
 function parseOrnskoldsvik($, venue, source, today) {
   const start = $("main p > strong").filter((_, node) => normal($(node).text()) === venue.name).first().parent();
   const rows = lines($, start.nextUntil("p:has(> strong:only-child),table,h3", "p"));
@@ -4087,7 +4105,8 @@ function parseOrnskoldsvik($, venue, source, today) {
     if (!/^Tiderna gäller\b/iu.test(row)) continue;
     const periods = [...row.matchAll(ornskoldsvikDateRange)].map(([, from, to]) => ornskoldsvikPeriod(from, to, today));
     if (!periods.length || !pending.length) throw new Error("Missing municipal term schedule: " + row);
-    hours.push(...periods.flatMap(period => pending.map(group => ({ ...group, ...period }))));
+    const sessions = pending.flatMap(ornskoldsvikSessions);
+    hours.push(...periods.flatMap(period => sessions.map(group => ({ ...group, ...period }))));
     pending = [];
   }
   if (!hours.length || pending.length) throw new Error("Missing complete municipal term schedule for " + venue.name);
@@ -14686,6 +14705,13 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
+  if (venue.format === "datedOrnskoldsvik") {
+    const booking = published("main a[href]").filter((_, node) => normal(published(node).text()) === "Boka lokal").first().attr("href");
+    if (booking) {
+      const url = new URL(booking, hoursUrl);
+      if (url.origin === new URL(hoursUrl).origin) section.booking = [{ title: "Lokalbokningen", url: url.href }];
+    }
+  }
   if (venue.id === "sundbybergs-simhall") {
     if (heading(published, "^Kaféet och receptionens öppettider$").length) section.amenities.cafe = { available: true };
     if (descriptions.some(line => /det finns både torr-\s*och våtbastu/iu.test(line))) section.amenities.sauna = { available: true };
@@ -14904,6 +14930,20 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         if (venue.id === "sydpoolen") {
           await collectSydpoolenDetails(facility.sections[0], prior, venue.supplementalPoolsUrl, today, stamp, fetchOfficial, trySource);
+        } else if (venue.format === "datedOrnskoldsvik" && venue.supplementalPoolsUrl) {
+          const section = facility.sections[0], url = venue.supplementalPoolsUrl;
+          const details = await trySource(url, async () => bookingPoolDetails(venue, await fetchOfficial(url, "json")));
+          if (details) {
+            section.pools = details.pools;
+            if (details.sauna > 0) section.amenities.sauna = { available: true, count: details.sauna };
+            if (details.phone) section.contact = { phone: details.phone, source: url };
+            section.sources.details = { url, checkedAt: stamp };
+          } else if (prior?.sources.details?.url === url) {
+            section.pools = prior.pools;
+            section.amenities.sauna = prior.amenities.sauna;
+            if (prior.contact?.source === url) section.contact = prior.contact;
+            section.sources.details = prior.sources.details;
+          }
         } else if (venue.supplementalPoolsUrl) {
           const section = facility.sections[0], url = venue.supplementalPoolsUrl;
           const parsePools = venue.format === "botkyrkaTable" ? botkyrkaPoolDetails : norrtaljePoolDetails;

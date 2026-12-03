@@ -863,6 +863,41 @@ test("Sundbyberg keeps seasonal water temperatures and dated activity restrictio
   assert.deepEqual(retry.sources.details, section.sources.details);
 });
 
+test("Örnsköldsvik refreshes verified pool measurements and splits municipal swimming sessions", async () => {
+  const name = "Köpmanholmens simhall";
+  const endpoint = "https://ornskoldsvik.ibgo.se/APIBooking/GetFacilityObjectInformation/92";
+  const page = '<main><p><strong>' + name + '</strong></p><p>Allmänhetens bad: Helgfria fredagar 17:00 - 20:00.</p>'
+    + '<p>Familjebad 17.00 - 18.00, allmänt bad 18:00 - 20:00.</p><p>Allmänhetens motionssim: Helgfria onsdagar 18:00–19:30.</p>'
+    + '<p>Tiderna gäller: 11 september–18 december och 6 januari–28 april.</p><a href="/boka">Boka lokal</a></main>';
+  const record = { facilityName: "Simhallar", objectName: "Köpmanholmen Simhall",
+    generalInformation: "Storlek 6 x 16,3 m Banor 4st Bastu 2st<br>Hyrning av tider sker via Kultur o Fritid 0660-88 114" };
+  const run = (details, previous, stamp) => importRegistered(async (url, format) => {
+    if (url !== endpoint) return page;
+    assert.equal(format, "json");
+    return details;
+  }, async (key, fn) => {
+    if (key === name) return fn();
+    if (key === endpoint) {
+      try { return await fn(); } catch { return undefined; }
+    }
+  }, previous, stamp, "2026-12-03");
+  const stamp = "2026-12-03T08:30:00Z";
+  const facilities = await run(record, undefined, stamp), section = facilities[0].sections[0];
+  assert.deepEqual(section.hours.filter(group => group.validTo === "2026-12-18").map(group => [group.label, ...group.week.flat()]), [
+    ["Familjebad", { start: 1020, end: 1080 }], ["Allmänt bad", { start: 1080, end: 1200 }], ["Motionssim", { start: 1080, end: 1170 }],
+  ]);
+  assert.deepEqual(section.pools, [{ name: "Simbassäng", kind: "lap", length: 16.3, lanes: 4 }]);
+  assert.deepEqual(section.amenities.sauna, { available: true, count: 2 });
+  assert.equal(section.contact.phone, "0660-88 114");
+  assert.equal(section.booking[0].url, "https://www.ornskoldsvik.se/boka");
+  const retry = (await run({ ...record, objectName: "Björna Simhall" }, { facilities }, "2026-12-03T09:00:00Z"))[0].sections[0];
+  assert.deepEqual(retry.pools, section.pools);
+  assert.deepEqual(retry.sources.details, { url: endpoint, checkedAt: stamp });
+  const removed = (await run({ ...record, generalInformation: "Banor Omklädningsrum Dusch Bastu" }, { facilities }, stamp))[0].sections[0];
+  assert.deepEqual(removed.pools, []);
+  assert.equal(removed.amenities.sauna.available, null);
+});
+
 test("registered, dated public hours do not repeat and missing required sources stay unconfirmed", () => {
   const venue = { id: "fixture-dated", name: "Dated", operator: "Fixture", municipalityCode: "0192",
     format: "datedList", url: "https://example.com/",
