@@ -10,6 +10,8 @@ Relaxens priser och öppettider|Spa prices and opening hours
 Barnbassängens öppettider|Children’s pool opening hours
 Tider för hopptorn och sviktar|Diving platform and springboard hours
 Familjebad i varmbadet|Family swimming in the warm pool
+Familjebad för en vuxen med ett till tre barn under sju år.|Family swimming for an adult with one to three children under seven.
+Varmbadet är 10 meter brett och 78–110 centimeter djupt.|The warm pool is 10 metres wide and 78–110 centimetres deep.
 25-metershallen stängd|25-metre hall closed
 Anläggningen är kontantfri. Bubbelpoolen finns i relaxavdelningen, som har egen entrébiljett och 18-årsgräns.|The facility is cashless. The hot tub is in the spa area, which has a separate admission ticket and is for ages 18 and over.
 Öppettider och helgdagar|Opening hours and public holidays

@@ -4959,6 +4959,83 @@ function parseValhalla($, venue, source, today) {
   return { hours, exceptions, notices, schedules };
 }
 
+function valhallaFamilyPeriod(label, today) {
+  const range = label.match(/^Ändrade öppettider för familjebad\s+v\.?\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\s*\(([^()]+?)\s*[-–]\s*([^()]+?)\)$/iu);
+  if (!range) throw new Error("Unrecognized Varmbadet family holiday period: " + label);
+  const [, startWeek, endWeek, start, end] = range;
+  const weeks = [Number(startWeek), Number(endWeek)];
+  if (weeks.some(week => week < 1 || week > 53)) throw new Error("Invalid Varmbadet family holiday weeks");
+  const year = Number(today.slice(0, 4));
+  // The source omits the year. Require both printed dates to agree with their ISO weeks.
+  for (const candidate of [year - 1, year]) {
+    const endYear = candidate + Number(weeks[1] < weeks[0]);
+    const from = dateOf(start, today, candidate);
+    const to = dateOf(end, today, endYear);
+    if (!from || !to || to < today || to < from || from > addDays(today, 180) || to > addDays(from, 90)) continue;
+    const matchingWeek = (date, weekYear, week) =>
+      addDays(date, -weekday(date)) === isoWeekStart(weekYear, week);
+    if (matchingWeek(from, candidate, weeks[0]) && matchingWeek(to, endYear, weeks[1])) return { from, to };
+  }
+}
+
+function parseValhallaFamily($, venue, source, today) {
+  const content = heading($, "^Familjebad i varmbadet$");
+  const first = $("main .rich-text p").first();
+  const rows = lines($, first.add(first.nextUntil("h1,h2,h3", "p")));
+  const regular = rows.findIndex(row => /^Ordinarie öppettider$/iu.test(row));
+  if (!content.length || regular < 0 ||
+    !/minst en vuxen\b.*max tre barn\b.*under sju år\b/iu.test(rows.slice(0, regular).join(" "))) {
+    throw new Error("Missing Varmbadet family opening hours or admission rule");
+  }
+  const different = rows.findIndex(row => /^Ändrade öppettider för familjebad\b/iu.test(row));
+  const dated = rows.findIndex(row => /^Dagar med ändrade öppettider$/iu.test(row));
+  const readWeek = block => {
+    if (!/^Bassängtid en halvtimme därefter\.$/iu.test(block.at(-1) ?? "")) {
+      throw new Error("Missing Varmbadet pool closing time");
+    }
+    const week = weekdays.map(() => []);
+    for (const row of block.slice(0, -1)) {
+      const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+      const intervals = clockRanges(row);
+      if (day < 0 || intervals === null) throw new Error("Unrecognized Varmbadet family hours: " + row);
+      week[day].push(...intervals);
+    }
+    if (!week.some(day => day.length)) throw new Error("Missing Varmbadet family sessions");
+    return week;
+  };
+  const admissionWeek = readWeek(rows.slice(regular + 1, different >= 0 ? different : dated >= 0 ? dated : undefined));
+  const poolTime = intervals => intervals.map(interval => ({ ...interval, end: Math.min(1440, interval.end + 30) }));
+  const swim = makeGroup({ label: "Familjebad i varmbadet", kind: "swim", poolLength: venue.pools[0].length },
+    admissionWeek.map(poolTime), source);
+  swim.notes.push("Familjebad för en vuxen med ett till tre barn under sju år.");
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, admissionWeek, source);
+  const exceptions = [];
+  if (different >= 0) {
+    const week = readWeek(rows.slice(different + 1, dated >= 0 ? dated : undefined));
+    const period = valhallaFamilyPeriod(rows[different], today);
+    if (period) {
+      const { from, to } = period;
+      for (const { label, kind } of [swim, entry]) exceptions.push({ from, to, label, kind, intervals: [] });
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        const intervals = week[weekday(date)];
+        if (!intervals.length) continue;
+        addOverride(exceptions, swim, date, poolTime(intervals));
+        addOverride(exceptions, entry, date, intervals);
+      }
+    }
+  }
+  if (dated >= 0) for (const row of rows.slice(dated + 1)) {
+    const date = dateOf(row, today);
+    const day = row.match(weekdayStart)?.[0].toLowerCase();
+    const intervals = clockRanges(row);
+    if (!date || !day || intervals === null) throw new Error("Unrecognized Varmbadet family exception: " + row);
+    if (date < today || weekdays[weekday(date)] !== day) continue;
+    addOverride(exceptions, swim, date, poolTime(intervals));
+    addOverride(exceptions, entry, date, intervals);
+  }
+  return { hours: [swim, entry], exceptions };
+}
+
 function parseVaggerydWeek($, _venue, source, today) {
   const table = $("main caption").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first().parent("table");
   const rule = lines($, $("main p")).find(line => /får du vara kvar i bassängen i \d+ minuter/iu.test(line));
@@ -14889,6 +14966,7 @@ const parsers = {
   maserhallen: parseMaserhallen,
   hogevallHours: parseHogevall,
   valhallaHours: parseValhalla,
+  valhallaFamily: parseValhallaFamily,
   parkbadetTables: parseParkbadetTables,
   kumlaIndoor: parseKumlaIndoor,
   datedKumlaOutdoor: parseKumlaOutdoor,

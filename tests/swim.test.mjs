@@ -160,6 +160,60 @@ test("Valhallabadet shows a dated closure for Relaxbadet while swimming hours re
   assert.deepEqual(parsed(page.replace("torsdag", "fredag"), "2026-12-03").notices, []);
 });
 
+test("Valhallabadet plans warm family swimming from its own admission and dated holiday hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "valhallabadet-varmbadet");
+  const hall = venues.find(entry => entry.id === venue.facilityId);
+  const page = `<main><div><h2>Familjebad i varmbadet</h2></div><div class="rich-text">
+    <p>I varmbadet måste alla barn ha sällskap av minst en vuxen, som får ha med sig max tre barn.
+    Alla medföljande barn ska vara under sju år.</p>
+    <p>Ordinarie öppettider</p><p>Måndag kl. 17.00-18.00</p><p>Torsdag kl. 13.30-15.00</p>
+    <p>Fredag kl. 14.00-19.00</p><p>Söndag kl. 12.00-15.00</p><p>Bassängtid en halvtimme därefter.</p>
+    <p>Ändrade öppettider för Familjebad V51-3 (14 december- 22 januari)</p>
+    <p>Tisdag&nbsp; kl. 09.00 - 13.00</p><p>Torsdag kl. 09.00 - 13.00</p><p>Bassängtid en halvtimme därefter.</p>
+    <p>Dagar med ändrade öppettider</p><p>Torsdag 24/12 Julafton Stängt</p>
+    <h3>Priser</h3><p>Ett besök kostar 100 kronor.</p></div></main>`;
+  const hallPage = `<main><p>${["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => day + ": 10.00–17.00").join("<br>")}</p><p>Simhall och bastur stänger en halvtimme därefter.</p>
+    <h2>Avvikande öppettider 2026</h2></main>`;
+  const facts = "<main><ul><li>Temperatur: 34°.</li></ul></main>";
+  const today = "2026-12-03", checkedAt = today + "T11:00:00Z";
+  const fetch = async url => ({ [hall.url]: "<main></main>", [hall.hoursUrl]: hallPage, [venue.url]: facts, [venue.hoursUrl]: page })[url];
+  const imported = await importRegistered(fetch, async (label, run) => {
+    try { return await run(); }
+    catch (error) {
+      if ([hall.name, venue.name].includes(label)) throw error;
+    }
+  }, undefined, checkedAt, today);
+  const facility = imported.find(entry => entry.id === hall.id);
+  const [mainHall, warm] = facility.sections;
+  assert.equal(mainHall.id, hall.id);
+  assert.equal(warm.id, venue.id);
+  assert.deepEqual(warm.pools[0].temperature, [34, 34]);
+  assert.equal(warm.pools[0].temperatureSource.url, venue.url);
+  assert.equal(warm.pools[0].length, 16.8);
+  const [swim] = warm.hours;
+  assert.deepEqual(swim.notes, ["Familjebad för en vuxen med ett till tre barn under sju år."]);
+  assert.deepEqual(hoursFor(warm, swim, "2026-12-10"), [{ start: 810, end: 930 }]);
+  assert.deepEqual(publicHoursFor(warm, swim, "2026-12-10"), [{ start: 810, end: 900 }]);
+  assert.deepEqual(publicHoursFor(warm, swim, "2026-12-14"), []);
+  assert.deepEqual(publicHoursFor(warm, swim, "2026-12-15"), [{ start: 540, end: 780 }]);
+  assert.deepEqual(publicHoursFor(warm, swim, "2026-12-24"), []);
+  assert.deepEqual(publicHoursFor(warm, swim, "2027-01-21"), [{ start: 540, end: 780 }]);
+  assert.deepEqual(publicHoursFor(warm, swim, "2027-01-22"), []);
+  assert.deepEqual(publicHoursFor(warm, swim, "2027-01-24"), [{ start: 720, end: 900 }]);
+  const january = parseRegistered(venue, page, facts, "2027-01-01", "2027-01-01T11:00:00Z").sections[0];
+  assert.deepEqual(publicHoursFor(january, january.hours[0], "2027-01-05"), [{ start: 540, end: 780 }]);
+  const later = parseRegistered(venue, page, facts, "2027-12-03", "2027-12-03T11:00:00Z").sections[0];
+  assert.deepEqual(later.exceptions, []);
+  const plan = (date, minute, criteria) => findFacilities([facility],
+    { ...initialFilters(), ...criteria, plan: { date, minute } }, "name", undefined, new Date(checkedAt), true);
+  assert.deepEqual(plan("2026-12-15", 560, { temperature: 32 })[0].sections.map(section => section.id), [venue.id]);
+  assert.equal(plan("2026-12-15", 800, { temperature: 32 }).length, 0);
+  assert.equal(plan("2026-12-14", 700, { temperature: 32 }).length, 0);
+  assert.equal(plan("2026-12-14", 700, { length: 50 }).length, 1);
+});
+
 test("Valhallabadet hides only the closed 25 m hall from competition-weekend swim plans", () => {
   const url = "https://gotevent.se/arenor/valhallabadet/oeppettider/";
   const schedule = "https://gotevent.se/arenor/valhallabadet/50-metershallen/";

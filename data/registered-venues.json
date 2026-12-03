@@ -8036,6 +8036,29 @@
     ]
   },
   {
+    "id": "valhallabadet-varmbadet",
+    "facilityId": "valhallabadet",
+    "name": "Varmbadet",
+    "municipalityCode": "1480",
+    "operator": "Got Event",
+    "format": "valhallaFamily",
+    "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/",
+    "hoursUrl": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/",
+    "address": "Valhallagatan 3",
+    "district": "Heden",
+    "location": [57.7001754, 11.9899526],
+    "pools": [{ "name": "Varmbadet", "kind": "leisure", "length": 16.8 }],
+    "poolTemperatures": {
+      "selector": "main li",
+      "prefixes": { "Varmbadet": "Temperatur:" },
+      "valueOnly": true
+    },
+    "visit": {
+      "notes": ["Varmbadet är 10 meter brett och 78–110 centimeter djupt."],
+      "links": [{ "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" }]
+    }
+  },
+  {
     "municipalityCode": "1280",
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
