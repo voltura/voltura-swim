@@ -14,6 +14,7 @@ import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
 import { salaBrowserSource } from "./sala-browser-source.mjs";
+import { karlskronaBrowserSource } from "./karlskrona-browser-source.mjs";
 import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -142,7 +143,9 @@ async function downloadOfficial(url, format, init) {
       }
       if (!response.ok) {
         await response.body?.cancel();
-        throw new Error(`HTTP ${response.status} for ${url}`);
+        const error = new Error(`HTTP ${response.status} for ${url}`);
+        error.status = response.status;
+        throw error;
       }
       return await readSourceResponse(response, format);
     } catch (error) {
@@ -155,8 +158,9 @@ async function downloadOfficial(url, format, init) {
     return await request();
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;
-    const salaSource = salaBrowserSource(url, format, options.method, error);
-    if (salaSource) return await salaSource;
+    const browserSource = salaBrowserSource(url, format, options.method, error)
+      ?? karlskronaBrowserSource(url, format, options.method, error.status);
+    if (browserSource) return await browserSource;
     const reason = error.message.includes(url) ? error.message : error.message + " for " + url;
     throw new Error(reason, { cause: error.cause });
   }

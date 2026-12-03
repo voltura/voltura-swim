@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "../scripts/source-response.mjs";
 import { salaBrowserSource } from "../scripts/sala-browser-source.mjs";
+import { karlskronaBrowserSource } from "../scripts/karlskrona-browser-source.mjs";
 
 test("Sala browser fallback only reads reviewed HTML pages after an issuer failure", async () => {
   const url = "https://www.sala.se/info/14135";
@@ -14,6 +15,27 @@ test("Sala browser fallback only reads reviewed HTML pages after an issuer failu
   assert.equal(salaBrowserSource(url + "?redirect=1", "text", "GET", certificate, read), undefined);
   assert.equal(salaBrowserSource(url, "text", "GET", new Error("HTTP 403"), read), undefined);
   assert.deepEqual(reads, [url]);
+});
+
+test("Karlskrona uses a browser only for exact reviewed public HTML URLs after HTTP 403", async () => {
+  const directory = "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/";
+  const hours = directory + "oppettider/";
+  const companion = "https://www.karlskrona.se/omsorg-och-stod/funktionsnedsattning/aktiviteter/kompiskortet/";
+  const calls = [];
+  const read = async (url, heading) => { calls.push([url, heading]); return "<main></main>"; };
+  assert.equal(await karlskronaBrowserSource(directory, "text", undefined, 403, read), "<main></main>");
+  await karlskronaBrowserSource(hours, "text", "GET", 403, read);
+  await karlskronaBrowserSource(companion, "text", "GET", 403, read);
+  assert.equal(karlskronaBrowserSource(hours, "text", "POST", 403, read), undefined);
+  assert.equal(karlskronaBrowserSource(hours, "json", "GET", 403, read), undefined);
+  assert.equal(karlskronaBrowserSource(hours, "text", "GET", 429, read), undefined);
+  assert.equal(karlskronaBrowserSource(hours + "?query=1", "text", "GET", 403, read), undefined);
+  assert.equal(karlskronaBrowserSource(new URL("/kontakt/", hours).href, "text", "GET", 403, read), undefined);
+  assert.deepEqual(calls, [
+    [directory, "Simhallar och utebad"],
+    [hours, "Öppettider"],
+    [companion, "Kompiskortet Karlskrona"],
+  ]);
 });
 
 test("reads legacy Swedish HTML from the declared encoding", async () => {

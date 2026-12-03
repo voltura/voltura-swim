@@ -16282,8 +16282,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const facts = new URL(venue.factsUrl ?? venue.url, venue.url).href;
         const serviceGuide = venue.format === "datedServiceGuide";
         const limepark = venue.format === "datedLimeparkCalendar";
-        const opening = venue.referenceHours ? Promise.resolve(undefined)
-          : venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
+        const opening = venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
           : venue.format === "datedHjortvikenPass" ? fetchHjortvikenPass(hours, today, fetchOfficial)
           : serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
@@ -16313,7 +16312,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return parsed;
           }) : undefined]);
         const prior = fallback?.sections[0];
-        if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return fallback;
+        const previouslyFetchedHours = prior?.sources.hours?.url === hours && prior.sources.hours.checkedAt;
+        if (!openingHtml && venue.hoursOptional && prior?.hours.length
+          && (!venue.referenceHours || previouslyFetchedHours)) return fallback;
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior, hoursCalendar);
         const section = facility.sections[0];
         if (venue.id === "fyrishov" && section.closure) {
