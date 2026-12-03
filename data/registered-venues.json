@@ -1808,6 +1808,14 @@
   },
   {
     "id": "actic-friskvagen-varberg",
+    "amenitiesPage": {
+      "url": "https://varbergsfastighets.se/fastigheter/fastighetsbestand/varmbadhuset",
+      "accessibilityGuide": {
+        "heading": "Varmbadhuset",
+        "pattern": "Anpassad parkering finns i anslutning till huset, ramp till entrén med hiss \\(till höger om den stora entrén\\) samt RWC i samtliga verksamheter\\.",
+        "summary": "Den tillgängliga entrén med ramp och hiss ligger till höger om huvudentrén. Anpassad toalett och parkering finns."
+      }
+    },
     "name": "Varmbadhuset Friskvågen",
     "municipalityCode": "1383",
     "operator": "Actic",
@@ -2487,7 +2495,10 @@
         "Engångsentré finns. Även medföljande som inte badar betalar entré.",
         "Badet har två gemensamma omklädningsrum och saknar enskilda omklädningsutrymmen."
       ],
-      "links": [{ "title": "Badentré", "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/#priser" }]
+      "links": [
+        { "title": "Badentré", "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/#priser" },
+        { "title": "Omklädning på Mörbybadet", "url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-och-bassangbad/" }
+      ]
     },
     "pools": [
       {
@@ -2520,6 +2531,14 @@
   },
   {
     "id": "sydpoolen",
+    "amenitiesPage": {
+      "url": "https://www.farledare.se/arrangor/arrangorer-a-o/profile/actic-sodertalje-sydpoolen%2C618",
+      "selector": ".profile_row.row_arrangrsinformation .profile_row_value",
+      "accessibilityGuide": {
+        "pattern": "Till vår terapibassäng finns det hiss ner till vattnet\\. Anläggningen är handikappanpassad både för rullstol och rullator\\. Vi har även anpassade omklädningsrum i anslutning till bassängen\\.",
+        "summary": "Terapibassängen har hiss ner i vattnet. Anpassade omklädningsrum finns intill bassängen."
+      }
+    },
     "name": "Sydpoolen",
     "municipalityCode": "0181",
     "operator": "Actic",
@@ -8048,6 +8067,13 @@
       "selector": "main .site-content li:contains('Leklördag')",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "öppnar hopptornet och svikten\\b" }
+    }, {
+      "url": "https://www.actic.se/actic-grosvad-viktig-information/",
+      "accessibilityGuide": {
+        "heading": "Viktig information inför ditt besök på Actic Grosvad",
+        "pattern": "I två av omklädningsrummen finns handikapplift och duschstolar\\. Undervisningsbassängen har höj- och sänkbar botten med hiss\\.",
+        "summary": "Två omklädningsrum har lift och duschstolar. Undervisningsbassängen har höj- och sänkbar botten och hiss."
+      }
     }],
     "name": "Arena Grosvad",
     "municipalityCode": "0562",
@@ -13948,6 +13974,13 @@
       "url": "https://www.hemso.se/press/nyheter/hemso-raddade-vasterasarnas-favoritbad/",
       "keys": ["divingTower"],
       "unavailableEvidence": { "divingTower": "hopptornet är kvar, men utan trappan upp\\." }
+    }, {
+      "url": "https://www.1177.se/Vastmanland/liv--halsa/fysisk-aktivitet-och-traning/far-aktiviteter-i-vastmanland/",
+      "accessibilityGuide": {
+        "heading": "Actic Kristiansborgsbadet",
+        "pattern": "Hissar, ramp i gym, trapp ner i bassäng samt omklädningsrum med dusch i närhet till bassängen för att undvika trappor\\.",
+        "summary": "Det finns hissar i anläggningen och en trappa ner i bassängen. Ett omklädningsrum med dusch ligger nära bassängen så att du kan undvika trappor på vägen dit."
+      }
     }],
     "swimSchool": {
       "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/simskola/",
@@ -21258,6 +21291,13 @@
   {
     "id": "actic-vaxjo-simhall",
     "amenitiesPages": [{
+      "url": "https://vaxjo-anslagstavla.ciceron.cloud/download/document?filename=UHJvdG9rb2xsIEtGTiAyNjA5MTYuc2lnbmVyYWQucHViLnBkZg%3D%3D&id=11271#page=13",
+      "accessibilityGuide": {
+        "pdfPage": 13,
+        "pattern": "Medborgarförslag om stege i Växjö simhall för tillgängligheten.*Vid behov av stöd vid i- och urstigning finns alternativa lösningar, exempelvis lift och tillgänglighetsanpassad stege\\.",
+        "summary": "Växjö kommun uppger att det finns lift och tillgänglighetsanpassad stege för i- och urstigning."
+      }
+    }, {
       "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/bad/",
       "selector": "main .page-component-center-bath-top > p:contains('Välkommen till Actic Växjö Simhall')",
       "keys": ["relaxArea"],

@@ -16024,14 +16024,25 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           // A current offer at Mörbybadet takes precedence over Actic's takeover announcement.
           if (venue.id === "morbybadet" && unavailableEvidence?.gym && section.amenities.gym.available) continue;
           const confirmed = await trySource(url, async () => {
-            const page = load(await fetchOfficial(url));
-            const scope = selector && page(selector).first();
-            if (scope) scope.find("br").replaceWith("\n");
-            const lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
-            const offers = keys.length ? reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence }) : {};
+            let offers = {};
+            let accessLines;
+            if (accessibilityGuide?.pdfPage) {
+              const bytes = await fetchOfficial(url, "bytes");
+              const { text } = await extractText(bytes.slice(), { mergePages: false });
+              const pageText = normal(text[accessibilityGuide.pdfPage - 1] ?? "");
+              if (!pageText) throw new Error("Missing text on reviewed accessibility PDF page");
+              accessLines = [pageText];
+            } else {
+              const page = load(await fetchOfficial(url));
+              const scope = selector && page(selector).first();
+              if (scope) scope.find("br").replaceWith("\n");
+              const lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
+              if (keys.length) offers = reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence });
+              const heading = accessibilityGuide?.heading;
+              accessLines = heading ? facilityPageText(page, heading) : lines;
+            }
             if (!accessibilityGuide) return { offers };
-            const { heading, pattern, summary } = accessibilityGuide;
-            const accessLines = heading ? facilityPageText(page, heading) : lines;
+            const { pattern, summary } = accessibilityGuide;
             const match = new RegExp(pattern, "iu");
             if (summary) {
               // Keep a reviewed summary only while the facility's page confirms all of its details.
