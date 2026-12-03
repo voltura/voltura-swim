@@ -9228,6 +9228,15 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "hylliebadet",
+    "reviewedLapPoolLaneCounts": {
+      "Simmet": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://aqualevel.se/home/produkter%20%26%20tj%C3%A4nster-2/aqualevel%C2%AE-avdelare.html",
+          "checkedAt": "2026-12-03T22:35:00.000Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Traning--motionssim/Grupptraning-vattentraning.html",
       "keys": ["classes"],
@@ -9458,6 +9467,15 @@
         "text": "Registrera dig på nytt om ditt medlemskap registrerades före bytet av bokningssystem hösten 2026."
       }]
     }],
+    "reviewedLapPoolLaneCounts": {
+      "50 m": {
+        "lanes": 10,
+        "lanesSource": {
+          "url": "https://stadsatlas.malmo.se/geoserver/malmows/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=malmo_orto_2024_resample&STYLES=&SRS=EPSG%3A3008&BBOX=121112%2C6162229%2C121292%2C6162409&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T22:35:00.000Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://malmo.se/rosengardsbadet",
       "keys": ["cafe"],
@@ -12720,6 +12738,15 @@
   },
   {
     "id": "fyrishov",
+    "reviewedLapPoolLaneCounts": {
+      "50 m": {
+        "lanes": 10,
+        "lanesSource": {
+          "url": "https://fyrishov.se/aktivitet/jons-svanberg-50m/",
+          "checkedAt": "2026-12-03T22:35:00.000Z"
+        }
+      }
+    },
     "poolTemperatures": {
       "url": "https://fyrishov.se/bad/aventyrsbad/",
       "selector": "main h1.flush--top",
@@ -25646,9 +25673,14 @@
     }],
     "visit": {
       "notes": [
+        "I ordinarie läge har tävlingsbassängen sex 50-metersbanor och fyra 25-metersbanor.",
         "Tävlingsbassängen delas upp i 25-metersbanor ungefär från mitten av oktober till mitten av december."
       ],
       "links": [
+        {
+          "title": "Banindelning på Borås Simarena",
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/omsimhallen.4.3a190f22158fdcf7b0c93bf2.html"
+        },
         {
           "title": "Badentré",
           "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/priserborassimarena.4.4594961516078acac0223863.html"

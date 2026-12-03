@@ -1226,8 +1226,9 @@ test("Hylliebadet verifies the temporary course length and amenities in their na
   }, previous, checkedAt, "2026-12-03");
   const facilities = await review(true);
   const [section] = facilities[0].sections;
+  const { lanesSource } = venue.reviewedLapPoolLaneCounts.Simmet;
   assert.deepEqual(section.pools.filter(pool => pool.kind === "lap"),
-    [{ name: "Simmet", kind: "lap", length: 50, swimLength: 25 }]);
+    [{ name: "Simmet", kind: "lap", length: 50, swimLength: 25, lanes: 8, lanesSource }]);
   assert.equal(section.schedules.length, 0);
   const findLength = (length, catalogue = facilities) => findFacilities(catalogue, { ...initialFilters(), length },
     "name", undefined, new Date(checkedAt), true).length;
@@ -1239,6 +1240,7 @@ test("Hylliebadet verifies the temporary course length and amenities in their na
   assert.deepEqual(refreshed.sections[0].amenities.hotTub, { available: null });
   assert.equal(refreshed.sections[0].amenities.divingTower, undefined);
   assert.equal(refreshed.sections[0].pools[0].swimLength, undefined);
+  assert.equal(refreshed.sections[0].pools[0].lanes, 8);
   assert.equal(findLength(50, [refreshed]), 1);
 });
 
