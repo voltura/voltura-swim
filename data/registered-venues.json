@@ -6758,6 +6758,14 @@
       "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/besoka-motala-simhall/",
       "keys": ["cafe"],
       "unavailableEvidence": { "cafe": "^För närvarande har vi ingen försäljning i kaféet\\." }
+    }, {
+      "url": "https://www.actic.se/hitta-gym/gym-i-motala/motala-simhallen/",
+      "selector": ".page-component-center-info-holder > p:contains('Actic Motala Simhall erbjuder')",
+      "keys": ["gym", "classes"],
+      "evidence": {
+        "gym": "^Actic Motala Simhall erbjuder .*ett fullutrustat gym\\b",
+        "classes": "^Actic Motala Simhall erbjuder .*gym, gruppträning och tillgång till simhall\\b"
+      }
     }],
     "name": "Motala simhall",
     "municipalityCode": "0583",
@@ -6778,12 +6786,13 @@
       { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap" },
       { "name": "Lilla bassängen", "length": 12.5, "kind": "teaching" }
     ],
-    "amenities": ["sauna", "gym", "classes"],
+    "amenities": ["sauna"],
     "visit": {
       "notes": ["Fredag–söndag är badtiden högst två timmar."],
       "links": [
         { "title": "Badentré och tillgänglighet", "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/besoka-motala-simhall/" },
-        { "title": "Relaxens öppettider", "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/relaxen/" }
+        { "title": "Relaxens öppettider", "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/relaxen/" },
+        { "title": "Gym och gruppträning hos Actic", "url": "https://www.actic.se/hitta-gym/gym-i-motala/motala-simhallen/" }
       ]
     },
     "photoSources": [
@@ -23759,6 +23768,11 @@
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport.html",
       "keys": ["hotTub"],
       "unavailableEvidence": { "hotTub": "^Relaxens bubbelpool avstängd\\b|^Bubbelpoolen på relaxen har fått tekniska problem och måste hållas stängd" }
+    }, {
+      "url": "https://www.actic.se/hitta-gym/gym-i-koping/koping-kristinelundsbadet/",
+      "selector": ".page-component-center-info-holder > p:contains('gym i anslutning till Köpings bad och sport')",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Ett nytt och fräscht gym i anslutning till Köpings bad och sport!" }
     }],
     "name": "Köpings Bad & Sport",
     "municipalityCode": "1983",
@@ -23825,6 +23839,10 @@
         {
           "title": "Badentré",
           "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/infor-ditt-besok-hos-oss/priser.html"
+        },
+        {
+          "title": "Gym och gruppträning hos Actic",
+          "url": "https://www.actic.se/hitta-gym/gym-i-koping/koping-kristinelundsbadet/"
         },
         {
           "title": "Bassänger och vattenrutschbana",
