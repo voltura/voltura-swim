@@ -7,14 +7,10 @@
     "evidence": "(?=.*Lärkans familjebad)Babysim\\s*/\\s*minisim \\(0-3 år\\)\\s*-\\s*Bokning"
   },
   "medley-ljungsbro-fritidscenter": {
-    "url": "https://www.medley.se/ljungsbro-fritidscenter/babysimskola/",
-    "evidence": "Simskola för baby Ljungsbro Fritidscenter.{0,2200}Boka och läs mer om våra olika babysimskolor"
+    "url": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad/",
+    "evidence": "I Linköpings simhall och i Ljungsbro fritidscenter erbjuds simskolor för barn i alla åldrar\\. De allra yngsta som kommer hit för att bli vattenvana är bebisar från 2[–-]3 månaders ålder"
   },
   "medley-solskiftesbadet": { "url": "https://www.medley.se/solskiftesbadet/bad/", "evidence": "bedrivs(?: även)? babysimskola(?: och|,) minisimskola" },
-  "medley-sollentuna-sim-och-sporthall": {
-    "url": "https://www.medley.se/sollentuna-sim-och-sporthall/babysimskola/",
-    "evidence": "Simskola för baby Sollentuna Simhall.{0,2200}Boka och läs mer om våra olika babysimskolor"
-  },
   "medley-tinnerbacksbadet": {
     "url": "https://www.medley.se/tinnerbacksbadet/babysimskola/",
     "evidence": "Simskola för baby Tinnerbäcksbadet.{0,2200}Boka och läs mer om våra olika babysimskolor"

@@ -911,8 +911,11 @@
     },
     "amenitiesPages": [{
       "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "motionspass, relax, bubbelpool och ångbastu" },
+      "keys": ["relaxArea", "classes"],
+      "evidence": {
+        "relaxArea": "motionspass, relax, bubbelpool och ångbastu",
+        "classes": "^Medryckande och inspirerande stationsträning i grupp i vårt gym\\."
+      },
       "accessibilityGuide": { "pattern": "^(?:Dörröppnare på båda entrédörrarna|Duschstol)\\.$" }
     }],
     "visitPages": [{
@@ -946,7 +949,7 @@
       "links": [{ "title": "Bassängmått hos Sundsvalls kommun", "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/boka-lokal/hyror-och-villkor-for-idrottsanlaggningar-och-lokaler" }]
     },
     "swimHeadings": ["Stora bassängen", "Lilla bassängen"],
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "amenities": ["sauna", "hotTub", "gym"],
     "photoSources": [{
       "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/njurundahallen-bad-och-idrottshall",
       "images": [
@@ -1894,7 +1897,38 @@
         "pattern": "\\bMobila lyftar till samtliga bassänger, även till utebadet\\b",
         "summary": "Utebadet har tillgång till mobila bassängliftar."
       }
-    }],
+    },
+      {
+        "url": "https://himlabadet.se/boka/vattentraning/",
+        "keys": ["classes"],
+        "selector": "main h2:contains('Vi kör pass i olika bassänger') + p",
+        "evidence": { "classes": "^Utebadet, \\d+[-–]\\d+ cm djup, \\d+ grader\\.$" }
+      },
+      {
+        "url": "https://himlabadet.se/trana/utegym/",
+        "keys": ["gym"],
+        "evidence": { "gym": "Ingång till utegymmet finns från parkeringen vid Himlabadet samt via en passage för de som löst in sig på utebadet" }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://himlabadet.se/boka/vattentraning/",
+        "title": "Himlabadets vattenträningsschema",
+        "selector": "main h2:contains('Vi kör pass i olika bassänger') + p",
+        "rules": [{
+          "pattern": "^Utebadet, \\d+[-–]\\d+ cm djup, \\d+ grader\\.$",
+          "text": "Utebadet används för vattenträning under badsäsongen. Se träningsschemat för aktuella pass."
+        }]
+      },
+      {
+        "url": "https://himlabadet.se/trana/utegym/",
+        "title": "Utegym vid Himlabadet",
+        "rules": [{
+          "pattern": "Kom och träna kostnadsfritt! Ingång till utegymmet finns från parkeringen vid Himlabadet samt via en passage för de som löst in sig på utebadet",
+          "text": "Utegymmet är gratis och kan nås från utebadet under badsäsongen."
+        }]
+      }
+    ],
     "facilityId": "himlabadet",
     "name": "Himlabadets utebad",
     "municipalityCode": "2281",
@@ -20666,6 +20700,14 @@
   },
   {
     "id": "valbobadet",
+    "amenitiesPages": [{
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/bada/",
+      "keys": ["sauna", "classes"],
+      "evidence": {
+        "sauna": "Det finns basturum i varje omklädningsrum",
+        "classes": "^Vattengymnastik \\(Valbo gymnastikförening\\)\\.$"
+      }
+    }],
     "visitPages": [{
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/babysim/",
       "title": "Babysim på Valbobadet",
@@ -20695,7 +20737,6 @@
     "address": "Fritidsvägen 6",
     "district": "Valbo",
     "location": [60.6372454, 17.0064405],
-    "amenities": ["sauna", "classes"],
     "closedDays": [0, 2, 5, 6],
     "closesPublicHolidays": true,
     "groups": [
