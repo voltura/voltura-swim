@@ -74,6 +74,7 @@ Information om dagsentré|Day admission information
 Badkort och information|Swim passes and information
 Kurser och träning|Courses and training
 Kontakta Haggårdsbadet för bokning|Contact Haggårdsbadet to book
+Kontakta Rockhammars IK|Contact Rockhammars IK
 Besöksregler|Visitor rules
 Badkalender|Swimming calendar
 Bad, bastu och bokning|Swimming, sauna and bookings

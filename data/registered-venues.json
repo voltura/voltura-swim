@@ -13367,6 +13367,14 @@
       15.44877
     ],
     "requiredText": "Öppettider badet 20",
+    "visit": {
+      "links": [
+        {
+          "title": "Kontakta Rockhammars IK",
+          "url": "https://www.rockhammar.nu/index.php?Itemid=120&catid=39&id=1:rockhammars-ik&option=com_contact&view=contact"
+        }
+      ]
+    },
     "pools": [
       {
         "name": "Stora bassängen",
