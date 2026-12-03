@@ -4849,10 +4849,12 @@ function parseMalmoHours($, _venue, source, today) {
   const holiday = heading($, "^Avvikande öppettider$");
   if (!holiday.length) throw new Error("Missing Malmö holiday hours");
   const specialRows = lines($, holiday.nextUntil("h2,h3", "p"));
-  const closedNames = closed.length ? lines($, closed) : (specialRows.find(row => /^Stängt:/iu.test(row)) ?? "")
-    .replace(/^Stängt:\s*/iu, "").replace(/\.$/u, "").split(/,\s*/u);
+  const closedNames = (closed.length ? lines($, closed) : (specialRows.find(row => /^Stängt:/iu.test(row)) ?? "")
+    .replace(/^Stängt:\s*/iu, "").replace(/\.$/u, "").split(/,\s*/u)).map(name => name.toLowerCase());
   const shorter = lines($, heading($, "^Begränsade öppettider$").next("ul"));
   const allPublic = specialRows.find(row => /^Begränsade öppettider:\s*Övriga röda dagar/iu.test(row));
+  const reducedPublicHours = allPublic && clockRanges(allPublic.replace(/\.$/u, ""));
+  const additionalDate = allPublic?.match(/\bröda dagar och (\d{1,2} \p{L}+)/iu)?.[1];
   const maintenanceWeeks = page.match(/vecka (\d{1,2}) och (\d{1,2}) varje år är hela anläggningen stängd/iu);
   const maintenanceDates = page.match(/hela anläggningen håller stängt under perioden (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)/iu);
   const apply = (date, windows, exceptions) => hours.forEach((group, i) => addOverride(exceptions, group, date, shorten(windows, specs[i][1])));
@@ -4860,16 +4862,17 @@ function parseMalmoHours($, _venue, source, today) {
   const thisYear = Number(today.slice(0, 4));
   for (const year of [thisYear, thisYear + 1]) {
     const dates = holidayDates(year);
-    if (allPublic) {
-      const windows = clockRanges(allPublic);
-      for (const name of ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
-        "nationaldagen", "midsommardagen", "alla helgons dag", "dag före julafton", "juldagen", "annandag jul"]) apply(dates[name], windows, exceptions);
+    if (reducedPublicHours?.length) {
+      for (const name of publicHolidays) {
+        if (!closedNames.includes(name)) apply(dates[name], reducedPublicHours, exceptions);
+      }
+      if (additionalDate) apply(dateOf(additionalDate, today, year), reducedPublicHours, exceptions);
     }
     for (const row of shorter) {
       const name = row.split(":")[0].toLowerCase().replace(/^kristi himmelsfärdsdag$/u, "kristi himmelsfärd");
       apply(dates[name], clockRanges(row), exceptions);
     }
-    for (const name of closedNames) apply(dates[name.toLowerCase()], [], exceptions);
+    for (const name of closedNames) apply(dates[name], [], exceptions);
     const janFour = `${year}-01-04`;
     const firstMonday = addDays(janFour, -(new Date(janFour).getUTCDay() + 6) % 7);
     const from = maintenanceWeeks ? addDays(firstMonday, (Number(maintenanceWeeks[1]) - 1) * 7) : maintenanceDates && dateOf(maintenanceDates[1], today, year);
@@ -4905,6 +4908,17 @@ function parseHogevall($, _venue, source, today) {
   const exceptions = [];
   const holidayHeader = heading($, "^Öppettider jul och nyår 20\\d{2}");
   const christmasYear = Number(holidayHeader.text().match(/20\d{2}/u)?.[0]);
+  const published = visitorInfoLines($);
+  const regularLapAdmission = published.some(line =>
+    /^Tiderna visar när insläppet till motionssimmet är öppet\. Vid stängning får du vara kvar i poolen ytterligare 30 minuter\./iu.test(line));
+  const holidayLapAdmission = published.some(line =>
+    /^\*?Du får stanna kvar i bassängen 30 minuter efter angivet klockslag i tabellen\./iu.test(line));
+  if (regularLapAdmission && (!christmasYear || holidayLapAdmission)) {
+    laps.notes.push("Tiderna gäller insläpp till motionssimmet. Du får simma i 30 minuter efter sista insläpp.");
+  }
+  if (published.some(line => /\bVi släpper tider för de olika bokningsbara passen tidigast sju dagar i förväg\./iu.test(line))) {
+    leisure.notes.push("Pass på helger, helgdagar och lov kan bokas tidigast sju dagar i förväg.");
+  }
   if (christmasYear) for (const group of hours) {
     const title = heading($, "^" + group.label + "$");
     const table = title.closest("caption").closest("table").add(title.next("table")).first();
@@ -5503,11 +5517,14 @@ function parseWeekdayAdmission($, _venue, source) {
   const end = minutes(cutoff[1], cutoff[2]);
   if (!(window.start < end && end <= window.end)) throw new Error("Invalid public swimming cutoff");
   const week = span => weekdays.map((_, day) => day < 5 ? [span] : []);
+  const holidayClosed = visitorInfoLines($).some(line =>
+    /^På Simhallsbadet kan du som privatperson motionssimma\b[^.]*\bvarje helgfri vardag\b/iu.test(line));
   const divingClosure = lines($, $(".af-importantMsg h2")).find(text => /^Hoppbassängen avstängd tills vidare$/iu.test(text));
   return { hours: [
     makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap" }, week(window), source),
     makeGroup({ label: "Insläpp", kind: "entry" }, week({ start: window.start, end }), source),
-  ], notices: divingClosure ? [{ text: divingClosure, ongoing: true, url: source.url }] : [] };
+  ], holidays: holidayClosed ? publicHolidays.map(name => ({ name, kind: "closed" })) : [],
+  notices: divingClosure ? [{ text: divingClosure, ongoing: true, url: source.url }] : [] };
 }
 
 function parseNoraHours($, _venue, source, today) {
