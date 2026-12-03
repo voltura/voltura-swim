@@ -9158,6 +9158,7 @@
       22.474385
     ],
     "schoolYearEnds": "2027-06-10",
+    "pools": [{ "name": "Simbassäng" }],
     "groups": [
       {
         "heading": "^Öppettider",
@@ -9173,6 +9174,10 @@
         {
           "title": "Öppettider och kontakt",
           "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/karesuando-simhall.html"
+        },
+        {
+          "title": "Skolans bassäng i kommunens planbeskrivning",
+          "url": "https://kiruna.se/download/18.33a785d317487303393e41f2/1600857093849/P2011-000013%20Karesuando%2010_3mfl.%20Antagande%20PB.pdf#page=7"
         }
       ]
     },
@@ -28251,6 +28256,7 @@
     "format": "datedStromsundIndoor",
     "url": "https://www.stromsund.se/bad",
     "factsSelector": ".sv-decoration-content",
+    "pools": [{ "name": "Simbassäng" }],
     "contact": {
       "phone": "+4667016406",
       "email": "kommun@stromsund.se"
@@ -28282,6 +28288,7 @@
     "format": "datedStromsundIndoor",
     "url": "https://www.stromsund.se/bad",
     "factsSelector": ".sv-decoration-content",
+    "pools": [{ "name": "Simbassäng" }],
     "contact": {
       "phone": "+4667016406",
       "email": "kommun@stromsund.se"
@@ -28313,6 +28320,7 @@
     "format": "datedStromsundIndoor",
     "url": "https://www.stromsund.se/bad",
     "factsSelector": ".sv-decoration-content",
+    "pools": [{ "name": "Simbassäng" }],
     "contact": {
       "phone": "+4667016406",
       "email": "kommun@stromsund.se"
@@ -28344,6 +28352,7 @@
     "format": "datedStromsundIndoor",
     "url": "https://www.stromsund.se/bad",
     "factsSelector": ".sv-decoration-content",
+    "pools": [{ "name": "Simbassäng" }],
     "contact": {
       "phone": "+4667016406",
       "email": "kommun@stromsund.se"
