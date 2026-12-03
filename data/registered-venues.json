@@ -9290,6 +9290,12 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "rosengardsbadet",
+    "amenitiesPages": [{
+      "url": "https://malmo.se/rosengardsbadet",
+      "keys": ["cafe"],
+      "selector": ".pagecontent p.preamble",
+      "evidence": { "cafe": "^Ta med hela familjen till Rosengårdsbadet! .+Det finns kiosk och aktiviteter på området\\." }
+    }],
     "amenitiesPage": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Tillganglighet-pa-Rosengardsbadet.html",
       "accessibilityGuide": {
@@ -9550,6 +9556,11 @@
   },
   {
     "id": "svedala-friluftsbad",
+    "amenitiesPage": {
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Välkommen till Svedala friluftsbad!.+en kiosk där du kan köpa enklare mat, dryck, godis och badartiklar\\." }
+    },
     "name": "Svedala friluftsbad",
     "municipalityCode": "1263",
     "operator": "Svedala kommun",
@@ -9624,6 +9635,11 @@
   },
   {
     "id": "bara-badsjo",
+    "amenitiesPage": {
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Välkommen till Bara badsjö\\..+en kiosk där du kan köpa enklare mat, dryck, godis och badartiklar\\." }
+    },
     "name": "Bara badsjö",
     "municipalityCode": "1263",
     "operator": "Svedala kommun",
@@ -13150,6 +13166,11 @@
   },
   {
     "id": "burlovsbadet",
+    "amenitiesPage": {
+      "url": "https://burlov.se/kulturfritid/burlovsbadet/badetsbistro.4.5261febd17e2ec582e87fc61.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Välkommen till badets bistro!.+Vi har ett brett utbud av snacks, lunchrätter, kall- och varm dryck, fika och glass\\." }
+    },
     "name": "Burlövsbadet",
     "operator": "Burlövs kommun",
     "municipalityCode": "1231",
