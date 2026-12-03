@@ -347,7 +347,7 @@ test("Valhallabadet shows a dated closure for Relaxbadet while swimming hours re
   assert.deepEqual(parsed(page.replace("torsdag", "fredag"), "2026-12-03").notices, []);
 });
 
-test("Valhallabadet plans warm family swimming from its own admission and dated holiday hours", async () => {
+test("Valhallabadet plans warm family swimming separately from dated referral sessions", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "valhallabadet-varmbadet");
   const hall = venues.find(entry => entry.id === venue.facilityId);
@@ -363,9 +363,21 @@ test("Valhallabadet plans warm family swimming from its own admission and dated 
   const hallPage = `<main><p>${["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
     .map(day => day + ": 10.00–17.00").join("<br>")}</p><p>Simhall och bastur stänger en halvtimme därefter.</p>
     <h2>Avvikande öppettider 2026</h2></main>`;
-  const facts = "<main><ul><li>Temperatur: 34°.</li></ul></main>";
+  const facts = `<main><ul><li>Temperatur: 34°.</li></ul>
+    <div class="contact-person__content"><p>Frågor? Kontakta oss på varmbadet!</p>
+    <a href="mailto:varmbadet@gotevent.se">varmbadet@gotevent.se</a><a href="tel:031 368 45 26">031 368 45 26</a></div>
+    <div class="contact-person__content"><p>Got Event</p><a href="tel:031 368 45 00">031 368 45 00</a></div></main>`;
+  const referral = `<main><h1>Remissbad</h1><h2>Bassängträning i varmbadet</h2>
+    <p class="article-page__preamble">Du som har fysisk aktivitet på recept (FaR) eller ett badintyg från legitimerad vårdpersonal är välkommen att nyttja varmbadet för bassängträning.</p>
+    <div class="rich-text"><p>Ordinarie öppettider</p><p>Tisdag kl.14.00-18.00</p>
+    <p>Torsdag kl. 10.00-13.00 och 17.00-18.00</p><p>Fredag kl. 09.00-13.00</p><p>Bassängtid en halvtimme därefter.</p>
+    <p>Ändrade öppettider för Remissbad V51-3 (14 december- 22 januari)</p><p>Måndag kl. 09.00 - 13.00</p>
+    <p>Onsdag kl. 09.00 - 13.00</p><p>Fredag kl. 09.00 - 13.00</p><p>Bassängtid en halvtimme därefter.</p>
+    <p>Dagar med ändrade öppettider</p><p>Fredag 25/12 Juldagen Stängt</p><p>Fredag 1/1 Nyårsdagen Stängt</p>
+    <p>Onsdag 6/1 Trettondagen kl. 12.00 - 15.00</p><h3>Priser</h3></div></main>`;
   const today = "2026-12-03", checkedAt = today + "T11:00:00Z";
-  const fetch = async url => ({ [hall.url]: "<main></main>", [hall.hoursUrl]: hallPage, [venue.url]: facts, [venue.hoursUrl]: page })[url];
+  const fetch = async url => ({ [hall.url]: "<main></main>", [hall.hoursUrl]: hallPage, [venue.url]: facts,
+    [venue.hoursUrl]: page, [venue.referralHoursUrl]: referral })[url];
   const imported = await importRegistered(fetch, async (label, run) => {
     try { return await run(); }
     catch (error) {
@@ -376,6 +388,7 @@ test("Valhallabadet plans warm family swimming from its own admission and dated 
   const [mainHall, warm] = facility.sections;
   assert.equal(mainHall.id, hall.id);
   assert.equal(warm.id, venue.id);
+  assert.deepEqual(warm.contact, { phone: "031 368 45 26", email: "varmbadet@gotevent.se", facebook: undefined, source: venue.url });
   assert.deepEqual(warm.pools[0].temperature, [34, 34]);
   assert.equal(warm.pools[0].temperatureSource.url, venue.url);
   assert.equal(warm.pools[0].length, 16.8);
@@ -389,6 +402,21 @@ test("Valhallabadet plans warm family swimming from its own admission and dated 
   assert.deepEqual(publicHoursFor(warm, swim, "2027-01-21"), [{ start: 540, end: 780 }]);
   assert.deepEqual(publicHoursFor(warm, swim, "2027-01-22"), []);
   assert.deepEqual(publicHoursFor(warm, swim, "2027-01-24"), [{ start: 720, end: 900 }]);
+  const [schedule] = warm.schedules;
+  const sessions = date => schedule.windows.filter(window => window.date === date)
+    .map(({ start, end, activities, publicLanes }) => [start, end, activities[0], publicLanes]);
+  assert.equal(schedule.url, venue.referralHoursUrl);
+  assert.equal(schedule.checkedAt, checkedAt);
+  assert.equal(schedule.to, "2027-01-22");
+  assert.deepEqual(sessions("2026-12-03"), [
+    [600, 780, "Insläpp med FaR eller badintyg", null], [1020, 1080, "Insläpp med FaR eller badintyg", null],
+    [600, 810, "Bassängtid med FaR eller badintyg", null], [1020, 1110, "Bassängtid med FaR eller badintyg", null],
+  ]);
+  assert.deepEqual(sessions("2026-12-25"), []);
+  assert.deepEqual(sessions("2027-01-01"), []);
+  assert.deepEqual(sessions("2027-01-06"), [
+    [720, 900, "Insläpp med FaR eller badintyg", null], [720, 930, "Bassängtid med FaR eller badintyg", null],
+  ]);
   const january = parseRegistered(venue, page, facts, "2027-01-01", "2027-01-01T11:00:00Z").sections[0];
   assert.deepEqual(publicHoursFor(january, january.hours[0], "2027-01-05"), [{ start: 540, end: 780 }]);
   const later = parseRegistered(venue, page, facts, "2027-12-03", "2027-12-03T11:00:00Z").sections[0];
@@ -397,6 +425,7 @@ test("Valhallabadet plans warm family swimming from its own admission and dated 
     { ...initialFilters(), ...criteria, plan: { date, minute } }, "name", undefined, new Date(checkedAt), true);
   assert.deepEqual(plan("2026-12-15", 560, { temperature: 32 })[0].sections.map(section => section.id), [venue.id]);
   assert.equal(plan("2026-12-15", 800, { temperature: 32 }).length, 0);
+  assert.equal(plan("2026-12-03", 630, { temperature: 32 }).length, 0);
   assert.equal(plan("2026-12-14", 700, { temperature: 32 }).length, 0);
   assert.equal(plan("2026-12-14", 700, { length: 50 }).length, 1);
 });
