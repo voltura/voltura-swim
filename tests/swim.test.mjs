@@ -325,17 +325,25 @@ test("Stockholm outdoor pools retain the published half hour after their last ad
 });
 
 test("Stockholm outdoor pool facts verify refreshments separately from an unspecified kiosk", () => {
-  const url = "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/jarvabadet/";
-  const item = { id: "jarvabadet", name: "Järvabadet", url, environment: "outdoor" };
   const checkedAt = "2026-07-07T10:00:00Z";
-  const site = (facts, note) => `<main><h1>Järvabadet</h1><p>Anläggningen är stängd för säsongen.</p>
-    <h2>Fakta om anläggningen</h2><ul><li>${facts}</li></ul><h2>Bra att veta</h2><ul><li>${note}</li></ul></main>`;
+  const parse = (id, name, facts, note, heading = "Bra att veta") => {
+    const url = `https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/${id}/`;
+    const html = `<main><h1>${name}</h1><p>Anläggningen är stängd för säsongen.</p>
+      <h2>Fakta om anläggningen</h2><ul><li>${facts}</li></ul><h2>${heading}</h2><ul><li>${note}</li></ul></main>`;
+    return parseSection(html, { id, name, url, environment: "outdoor" }, checkedAt);
+  };
   const kiosk = "Det finns en kiosk på området som drivs i privat regi.";
-  const withServing = parseSection(site("Servering", kiosk), item, checkedAt);
-  assert.deepEqual(withServing.amenities.cafe, { available: true, source: { url, checkedAt } });
-  const withKiosk = parseSection(site("Livräddningskunnig personal på området", kiosk), item, checkedAt);
+  const withServing = parse("jarvabadet", "Järvabadet", "Servering", kiosk);
+  assert.deepEqual(withServing.amenities.cafe, { available: true, source: withServing.sources.facts });
+  const withKiosk = parse("jarvabadet", "Järvabadet", "Livräddningskunnig personal på området", kiosk);
   assert.equal(withKiosk.amenities.cafe, undefined);
   assert.ok(withKiosk.visit.notes.includes(kiosk));
+  for (const [id, name] of [["kampementsbadet", "Kampementsbadet"], ["vanadisbadet", "Vanadisbadet"]]) {
+    const section = parse(id, name, "Toaletter finns.", kiosk);
+    assert.deepEqual(section.amenities.cafe, { available: true, source: section.sources.facts });
+    assert.ok(section.visit.notes.includes(kiosk));
+    assert.equal(parse(id, name, "Toaletter finns.", kiosk, "Andra bassänger").amenities.cafe, undefined);
+  }
 });
 
 test("Stockholm outdoor pool temperatures retain the City’s weather qualification", () => {

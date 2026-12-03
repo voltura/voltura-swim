@@ -27,6 +27,8 @@ const eriksdalMaintenance = city + "/trana-gymma-simma/eriksdalsbadet/fragor-och
 const cityCafeReport = "https://www.wwf.se/app/uploads/2026/05/kioskvaltaren-final.pdf#page=31";
 const cityCafeReviewedAt = "2026-12-03T19:28:03Z";
 const cityCafes = { "akeshovs-simhall": "Café Mirbaz", "farsta-simhall": "Farstabaren" };
+// The kiosks at these two pools have been verified as food service. The venue pages confirm the kiosks remain present.
+const outdoorRefreshmentKiosks = new Set(["kampementsbadet", "vanadisbadet"]);
 // City property records identify the saunas. Bruce Studios lists each sauna with single-visit admission.
 const citySaunasReviewedAt = "2026-12-03T19:45:30Z";
 const citySaunas = {
@@ -821,7 +823,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) amenities.hotTub = { available: false };
   if (notices.some(notice => /bastu är igång/iu.test(notice.text))) amenities.sauna = { available: true };
   if (amenities.sauna.available === null && saunaOperatingNormally) amenities.sauna = { available: true, source };
-  if (item.environment === "outdoor" && facts.some(line => /^servering(?: som ligger i anslutning till badet\.)?$/iu.test(line))) {
+  const confirmedKiosk = item.environment === "outdoor" && outdoorRefreshmentKiosks.has(item.id)
+    && facilityPageText($, "Bra att veta").some(line => /^Det finns en kiosk på området som drivs i privat regi\.$/iu.test(line));
+  if (item.environment === "outdoor" &&
+      (confirmedKiosk || facts.some(line => /^servering(?: som ligger i anslutning till badet\.)?$/iu.test(line)))) {
     amenities.cafe = { available: true, source };
   }
   const divingTower = facts.find(line => /^Hopptorn på \d+(?:[,.]\d+)? meter\.?$/iu.test(line));
