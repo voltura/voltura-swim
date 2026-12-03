@@ -8842,6 +8842,11 @@
         "url": "https://gotevent.se/arenor/valhallabadet/relaxbadet/",
         "keys": ["relaxArea"],
         "evidence": { "relaxArea": "^(?:Det nya )?Relaxbadet är öppet för alla\\b" }
+      },
+      {
+        "url": "https://gotevent.se/mat-dryck/cafe-valhalla/",
+        "keys": ["cafe"],
+        "evidence": { "cafe": "Café Valhalla hittar du intill Valhallabadets 50-metersbassäng" }
       }
     ],
     "contactUrl": "https://gotevent.se/arenor/valhallabadet/kontakt/",
@@ -8877,7 +8882,8 @@
         { "title": "Stadens kartläggning av bassängerna", "url": "https://www5.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/93ec9160f537fa30c12572aa004b6c1a/7064b0652a23019bc1258ab6004e4b1f/%24FILE/7.%20Bilaga%201%20Rapport.002.pdf#page=4" },
         { "title": "Tider för hopptorn och sviktar", "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/hopptornet/" },
         { "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" },
-        { "title": "Tillgänglighet på Valhallabadet", "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/" }
+        { "title": "Tillgänglighet på Valhallabadet", "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/" },
+        { "title": "Café", "url": "https://gotevent.se/mat-dryck/cafe-valhalla/" }
       ]
     },
     "schedule": "https://gotevent.se/arenor/valhallabadet/50-metershallen/",
@@ -12614,6 +12620,11 @@
   },
   {
     "id": "balingebadet",
+    "amenitiesPage": {
+      "url": "https://www.simkraften.se/kiosk",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk & Café$" }
+    },
     "contactUrl": "https://www.simkraften.se/",
     "contactSelector": ".contact-wrapper:has(a:contains('Bälingebadet'))",
     "name": "Bälingebadet",
@@ -12637,6 +12648,12 @@
       }
     ],
     "closedPattern": "Badet är stängt för säsongen|Badsäsongen 20\\d{2} är avslutad",
+    "visit": {
+      "notes": ["Kiosken på badområdet är öppen under badsäsongen."],
+      "links": [
+        { "title": "Caféets utbud", "url": "https://www.simkraften.se/kiosk" }
+      ]
+    },
     "photoSources": [
       {
         "url": "https://www.simkraften.se/balingebadet",
@@ -12721,6 +12738,11 @@
   },
   {
     "id": "valkebobadet",
+    "amenitiesPage": {
+      "url": "https://www.valkebobadet.se/Start",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Badkiosken har en hel del gott" }
+    },
     "name": "Valkebobadet",
     "municipalityCode": "0580",
     "operator": "Föreningen Valkebobadet",
@@ -12786,6 +12808,11 @@
     "directory": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
     "environment": "outdoor",
     "id": "himnabadet",
+    "amenitiesPage": {
+      "url": "https://himnabadet.se/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I kiosken erbjuder vi bland annat enklare luncher" }
+    },
     "name": "Himnabadet",
     "operator": "Himnabadets stödförening",
     "format": "datedOutdoorCalendar",
