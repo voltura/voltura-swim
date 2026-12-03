@@ -1,5 +1,6 @@
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
+import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
 import { receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
@@ -14818,6 +14819,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     const freshNotices = new Set(section.notices.map(noticeKey));
     section.notices.push(...previousSection.notices.filter(notice =>
       notice.url !== previousSection.sources.hours.url && !freshNotices.has(noticeKey(notice))));
+  }
+  if (venue.format === "luleaIndoor" || venue.municipalityCode === "2482" && venue.format === "datedSitevision") {
+    applyAccessibilityGuide(section, previousSection, factsUrl, checkedAt, parsedFactsPage && sitevisionAccessibility(parsedFactsPage, venue.name));
   }
   return {
     id: venue.id, name: venue.name, operator: venue.operator, municipality: municipalityNames.get(venue.municipalityCode),
