@@ -20552,7 +20552,12 @@
     "district": "Skövde",
     "location": [58.393858, 13.839017],
     "groups": [{ "label": "Motionsbassäng", "kind": "swim", "poolKind": "lap", "poolLength": 25 }],
-    "pools": [{ "name": "Motionsbassäng", "kind": "lap", "length": 25, "lanes": 7 }],
+    "pools": [
+      { "name": "Motionsbassäng", "kind": "lap", "length": 25, "lanes": 7,
+        "lanesSource": { "url": "https://www.arenaskovde.se/bad--simning/motionssim/om-motionssim/", "checkedAt": "2026-12-03T23:19:00Z" } },
+      { "name": "Träningsbassäng (ledarledda grupper)", "kind": "lap", "length": 25, "lanes": 8, "restricted": true,
+        "lanesSource": { "url": "https://www.arenaskovde.se/bad--simning/motionssim/om-motionssim/", "checkedAt": "2026-12-03T23:19:00Z" } }
+    ],
     "photoSources": [{
       "images": [{ "url": "/contentassets/183a1959f4444ceba2cd9b08a76b84f7/motionssim_251110-92.jpg", "caption": "Motionssim på Arena Skövde" }]
     }]
@@ -20625,6 +20630,15 @@
   },
   {
     "id": "billingebadet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1538547%2C8052708%2C1538857%2C8053018&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:19:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
       "keys": ["cafe"],
@@ -28602,6 +28616,15 @@
   },
   {
     "id": "arena-alvhogsborg",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 7,
+        "lanesSource": {
+          "url": "https://svensksimidrott.se/download/18.7cdb6c5519ff3c8a9d39bb2a/1787039393720/Inbjudan%20Trollsim%202026.docx.pdf#page=2",
+          "checkedAt": "2026-12-03T23:19:00Z"
+        }
+      }
+    },
     "contactUrl": "https://arenaalvhogsborg.se/kontakt/",
     "contactSelector": "p:contains(\"Badet:\"):has(a[href^=\"tel:\"])",
     "amenitiesPage": { "url": "https://arenaalvhogsborg.se/oppettider-bad/", "keys": ["relaxArea"] },
@@ -28679,7 +28702,13 @@
       },
       {
         "name": "Multibassäng",
-        "kind": "teaching"
+        "kind": "teaching",
+        "length": 25,
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://svensksimidrott.se/download/18.7cdb6c5519ff3c8a9d39bb2a/1787039393720/Inbjudan%20Trollsim%202026.docx.pdf#page=2",
+          "checkedAt": "2026-12-03T23:19:00Z"
+        }
       },
       {
         "name": "Varmbad",
@@ -28819,6 +28848,10 @@
   },
   {
     "id": "rimnersbadet",
+    "poolLaneCounts": {
+      "selector": "main p",
+      "prefixes": { "Delfinen": "50-metersbassängen har " }
+    },
     "poolTemperatures": {
       "url": "https://rimnersbadet.se/rimnersbadet/salen---vattenvana-bassang.html",
       "heading": "Sälen - vattenvana bassäng",
@@ -28850,6 +28883,14 @@
         "pattern": "^Varm vattengymnastik i Sälen digitalt behöver förbokas\\.$",
         "text": "Digital vattengymnastik i den varma bassängen Sälen behöver förbokas."
       }]
+    }, {
+      "url": "https://rimnersbadet.se/rimnersbadet/delfinen-50-metersbassang.html",
+      "title": "Banindelning i Delfinen",
+      "selector": "main li",
+      "rules": [{
+        "pattern": "^Delfinen kan konfigureras så att exempelvis 6 banor används som en 25-metersbassäng, medan 4 banor används som en 50-metersbassäng\\.$",
+        "text": "Delfinen kan delas så att sex banor är 25 meter och fyra banor är 50 meter."
+      }]
     }],
     "name": "Rimnersbadet",
     "municipalityCode": "1485",
@@ -28873,8 +28914,7 @@
       {
         "name": "Delfinen",
         "kind": "lap",
-        "length": 50,
-        "lanes": 10
+        "length": 50
       },
       {
         "name": "Sälen",
@@ -29139,6 +29179,15 @@
   },
   {
     "id": "framnasbadet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://images.vastsverige.com/publishedmedia/bs2d3fgfi9rfa7kaa9jl/Framna-sbadet-26052023-0792_MS.jpg",
+          "checkedAt": "2026-12-03T23:19:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
       "keys": ["divingTower", "sauna"],

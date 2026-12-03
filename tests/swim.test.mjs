@@ -3155,6 +3155,41 @@ test("dated municipal calendars retain public hours and never repeat them the fo
   assert.throws(() => parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00Z"), /Missing current public calendar/u);
 });
 
+test("Arena Skövde counts explicitly available lanes within its dated lap schedule", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "arena-skovde-motionssim");
+  const timestamp = "2026-12-11T08:00:00Z";
+  const notice = "Lördagen den 12 december kommer 3 banor i motionsbassängen vara uppbokade mellan klockan 09:00-10:30. Bana 4-7 finns tillgängliga för motionssim.";
+  const calendar = [
+    ["fredag", "11 december", "06:30–16:30"],
+    ["lördag", "12 december", "09:15–18:00"],
+    ["söndag", "13 december", "Stängt"],
+    ["måndag", "14 december", "06:30–19:30"],
+  ].map(([day, date, time]) => '<li class="week-day-list">' +
+    '<span class="day">' + day + '</span><span class="short-date">' + date +
+    '</span><span class="time">' + time + "</span></li>").join("");
+  const page = posts => '<main><h2>Påverkan motionssim under närtid</h2><div>' +
+    posts.map(post => "<h1>" + post + "</h1>").join("") +
+    '</div><h2>Öppettider</h2><ol class="week-list">' + calendar + "</ol></main>";
+  const parse = (posts, date = "2026-12-11", project) =>
+    parseRegistered(venue, page(posts), undefined, date, timestamp, project).sections[0];
+  const sameDateMissingPublic = notice.replace(/\. Bana .+/u, ".");
+  const closedDate = notice.replace("Lördagen den 12", "Söndagen den 13");
+  const wrongWeekday = notice.replace("Lördagen den 12", "Fredagen den 12");
+  const outOfBounds = notice.replace("4-7", "4-8");
+  const section = parse([notice, notice, sameDateMissingPublic, closedDate, wrongWeekday, outOfBounds]);
+  assert.deepEqual(section.schedules, [{
+    title: "Motionssim och banor", url: venue.url, checkedAt: timestamp, length: 25,
+    from: "2026-12-12", to: "2026-12-12",
+    windows: [{ date: "2026-12-12", start: 555, end: 630, publicLanes: 4, activities: ["Motionssim"] }],
+  }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-11"), [{ start: 390, end: 990 }]);
+  assert.deepEqual(parse([notice], "2026-12-14").schedules, []);
+  const project = "<main><p>Viktiga datum:</p><p>12 december 2026: Hela Arena Skövde Bad stänger för renovering</p>" +
+    "<p>Oktober 2028: Motionsbassängen beräknas kunna öppna</p></main>";
+  assert.deepEqual(parse([notice], "2026-12-11", project).schedules, []);
+});
+
 test("Kälarne reports a break in regular public swimming between published school terms", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(item => item.id === "kalarne-simhall");
