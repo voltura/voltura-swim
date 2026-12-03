@@ -387,10 +387,6 @@
     "url": "https://www.storsjobadet.se/simskola/bokning-babysim/",
     "evidence": "I babysimmet får barnet träna sin vattenvana"
   },
-  "actic-vaxjo-simhall": {
-    "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/simskola/",
-    "evidence": "från babysim och minisim"
-  },
   "navet-umea": {
     "url": "https://www.umeplurret.se/",
     "evidence": "Navet multibassäng.{0,55}Babysim"
@@ -420,8 +416,8 @@
     "evidence": "Boka babysim, simskola|Babysim riktar sig till barn"
   },
   "vattnets-hus-kalmar": {
-    "url": "https://vattnetshuskalmar.actorsmartbook.se/",
-    "evidence": "simskolor och babysim"
+    "url": "https://www.vattnetshuskalmar.se/simhall/kurser/sm-barnssim",
+    "evidence": "Släpp på webb för baby- och småbarnssim.{0,220}Kursstart.{0,200}Tillfällen"
   },
   "osterasbadet": {
     "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/vattenaktiviteter/babysim-och-minisim",

@@ -2314,13 +2314,17 @@
     "id": "halmstad-arena-bad",
     "amenitiesPages": [{
       "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
-      "keys": ["divingTower", "gym", "sauna", "hotTub"],
+      "keys": ["divingTower", "gym", "hotTub"],
       "evidence": {
         "divingTower": "Badet har en hoppbassäng med en enmeterssvikt och ett tremeters hopptorn",
         "gym": "Dessutom rymmer badet en friskvårdsavdelning med gym",
-        "sauna": "^ång- och torrbastu$",
         "hotTub": "I äventyrsbaddelen finns bubbelpoolen vars 37-gradiga vatten ger skön avkoppling\\."
       }
+    }, {
+      "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+      "selector": "main .lp-faq-a span:contains('bastur på badet')",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Vi har (?<count>\\d+) bastur på badet\\." }
     }, {
       "url": "https://www.halmstadarena.se/bad/regler-och-information.html",
       "keys": ["relaxArea"],
@@ -22847,6 +22851,15 @@
   },
   {
     "id": "actic-vaxjo-simhall",
+    "visitPages": [{
+      "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/simskola/",
+      "title": "Actics simkurser i Växjö",
+      "rules": [{
+        "heading": "Simskola Solvändan",
+        "pattern": "^På Solvändan simmar vi [^.]+\\. Vi erbjuder simkurser i alla åldrar: babysim, minisim och simskola\\.$",
+        "text": "Actic håller sitt babysim på Solvändan."
+      }]
+    }],
     "poolTemperatures": {
       "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/simskola/",
       "selector": "main p",
@@ -22989,6 +23002,10 @@
         "divingTower": "Lammhultsbadet har två 25-metersbassänger, två hopptorn",
         "cafe": "^Lammhultsbadet har två 25-metersbassänger, två hopptorn och en kiosk\\."
       }
+    }, {
+      "url": "https://www.vaxjo.se/sidor/politik-och-demokrati/nyheter---politik-och-demokrati/arkiv/2025-04-30-positivt-resultat-2024-for-vaxjo-kommun---insatser-for-skola-trygghet-och-service.html",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Förbättringar av Lammhultsbadet, med nya hoppanläggningar, bastu och omklädningsrum\\.$" }
     }],
     "name": "Lammhultsbadet",
     "municipalityCode": "0780",
@@ -27339,8 +27356,23 @@
       "evidence": { "divingTower": "^Hopptornet hittar ni med avsats på \\d+ och \\d+ meter\\." }
     }, {
       "url": "https://www.vattnetshuskalmar.se/spa/",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "^Här kan du njuta av jacuzzi, Infinitypool, torrbastu, ångbastu och Hamamrum\\." }
+      "keys": ["relaxArea", "hotTub"],
+      "evidence": {
+        "relaxArea": "^Välkommen till vårt spa – en plats där kropp och sinne får vila\\.",
+        "hotTub": "^Här kan du njuta av jacuzzi, Infinitypool, torrbastu, ångbastu och Hamamrum\\."
+      }
+    }],
+    "visitPages": [{
+      "url": "https://www.vattnetshuskalmar.se/spa/",
+      "title": "Vattnets Hus Spa",
+      "requiredText": "^Spa entré$",
+      "rules": [{
+        "pattern": "^Ni tar er till spaavdelningen via utomhusingången\\.",
+        "text": "Spat har egen entré utifrån."
+      }, {
+        "pattern": "^Åldersgräns 16 år$",
+        "text": "Åldersgränsen för spat är 16 år."
+      }]
     }],
     "contactUrl": "https://vattnetshuskalmar.se/simhall/",
     "contactSelector": "div[class*='contentContainer']:has(> p:contains('Mejl:')):has(> p:contains('Telefon:'))",
@@ -27498,6 +27530,21 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^Stora grönområden att vara på samt gungställning och kiosk\\." }
     },
+    "amenitiesPages": [{
+      "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+      "selector": "#contentContainer .section-content.published p:contains('vattengympan på onsdagar')",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Missa inte vattengympan på onsdagar start V\\d+\\." }
+    }],
+    "visitPages": [{
+      "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+      "title": "Vattengympa på Pårydsbadet",
+      "selector": "#contentContainer .section-content.published p:contains('vattengympan på onsdagar')",
+      "rules": [{
+        "pattern": "^Missa inte vattengympan på onsdagar start V\\d+\\. Kl 18\\.30\\b",
+        "text": "IFK Påryd erbjuder vattengympa på onsdagskvällar under badsäsongen."
+      }]
+    }],
     "name": "Pårydsbadet",
     "operator": "IFK Påryd",
     "municipalityCode": "0880",
