@@ -10697,7 +10697,6 @@ function parseNordpoolen($, _venue, source) {
   return { hours: [
     makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, swim, source),
     makeGroup({ label: "Äventyrsbad", kind: "swim", poolKind: "leisure" }, adventure, source),
-    makeGroup({ label: "Gym", kind: "gym" }, posted, source),
   ] };
 }
 

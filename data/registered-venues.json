@@ -4316,10 +4316,20 @@
     ],
     "amenities": [
       "sauna",
-      "hotTub",
-      "gym",
-      "classes"
+      "hotTub"
     ],
+    "amenitiesPages": [{
+      "url": "https://nordpoolen.com/gym/",
+      "keys": ["gym"],
+      "validTo": "2027-01-31",
+      "unavailableEvidence": {
+        "gym": "Gymleverantören flyttar in i början av januari, då installation av utrustning och de sista förberedelserna påbörjas\\."
+      }
+    }, {
+      "url": "https://nordpoolen.com/kalender",
+      "keys": ["classes"],
+      "evidence": { "classes": "\\bVattengympa, Bodens Simförening, bana\\b" }
+    }],
     "schedule": "https://nordpoolen.com/kalender",
     "visit": {
       "notes": [
@@ -4342,6 +4352,10 @@
         {
           "title": "Aktuellt på Nordpoolen",
           "url": "https://nordpoolen.com/aktuellt/"
+        },
+        {
+          "title": "Gym på Nordpoolen",
+          "url": "https://nordpoolen.com/gym/"
         }
       ]
     },
@@ -18094,7 +18108,13 @@
     },
     "amenitiesPages": [
       {"url": "https://www.lugnet.se/aktiviteter/bad/badhuset/badhuscafeet.html", "keys": ["cafe"]},
-      { "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html", "keys": ["accessible"] }
+      { "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html", "keys": ["accessible"] },
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-falun/falun-lugnets-sporthall/",
+        "keys": ["gym"],
+        "selector": "main .page-component-center-info-holder p",
+        "evidence": { "gym": "^Actic Lugnets Sporthall i Falun.*I anslutning till gymmet finns simhall\\b" }
+      }
     ],
     "name": "Lugnets badhus",
     "municipalityCode": "2080",
@@ -18182,6 +18202,10 @@
         {
           "title": "Så funkar det",
           "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/sa-funkar-det.html"
+        },
+        {
+          "title": "Actic gym och medlemskap",
+          "url": "https://www.actic.se/hitta-gym/gym-i-falun/falun-lugnets-sporthall/"
         }
       ]
     },
@@ -30952,10 +30976,25 @@
     },
     "closedPattern": "Sporthallen är för tillfället stängd",
     "closureText": "Tillfälligt stängt. Inget öppningsdatum har meddelats.",
-    "amenities": [
-      "sauna",
-      "gym"
-    ],
+    "amenitiesPage": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-hallstahammar/hallstahammar-sporthallen/",
+      "keys": ["gym", "sauna", "hotTub", "relaxArea"],
+      "evidence": { "gym": "\\bActics gym samt omklädningsrummen har öppet som vanligt\\." },
+      "unavailableEvidence": {
+        "sauna": "^Simhallen är tillsvidare stängd, vilket även inkluderar bastu\\b",
+        "hotTub": "^Simhallen är tillsvidare stängd, vilket även inkluderar bastu, ångbastu och bubbelpoolen\\.",
+        "relaxArea": "^Simhallen är tillsvidare stängd, vilket även inkluderar bastu, ångbastu och bubbelpoolen\\."
+      }
+    },
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Actic gym och medlemskap",
+          "url": "https://www.actic.se/hitta-gym/gym-i-hallstahammar/hallstahammar-sporthallen/"
+        }
+      ]
+    },
     "groups": [
       {
         "label": "Simhall",

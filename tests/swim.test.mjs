@@ -2997,6 +2997,40 @@ test("municipal basin inventories refresh published water temperatures by name",
   assert.deepEqual(section.pools.map(pool => pool.temperature), [[27, 28], undefined, undefined, undefined, undefined, [38, 38]]);
 });
 
+test("Actic partner pool statuses preserve the difference between gym and swimming access", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const nord = venues.find(venue => venue.id === "nordpoolen");
+  const hall = venues.find(venue => venue.id === "sporthallens-simhall-hallstahammar");
+  const nordGym = nord.amenitiesPages.find(page => page.keys.includes("gym")).url;
+  const date = "2026-12-03";
+  const checkedAt = date + "T21:55:00Z";
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const pages = new Map([
+    [nord.url, `<main><div class="sv-text-portlet"><h2 id="h-Oppettider">Öppettider</h2></div>
+      <div class="sv-text-portlet">${days.map(day => `<p>${day} 08.00–20.00</p>`).join("")}</div>
+      <p>Samtliga bassänger stänger 30 minuter före ordinarie öppettider.</p>
+      <p>På måndagar öppnar äventyret 10.00.</p></main>`],
+    [nordGym, "<main><p>Gymleverantören flyttar in i början av januari, då installation av utrustning och de sista förberedelserna påbörjas.</p></main>"],
+    [nord.schedule, "<main><p>16.00–16.45 Vattengympa, Bodens Simförening, bana 1–4</p></main>"],
+    [hall.url, "<main><p>Sporthallen är för tillfället stängd.</p><p>Här finns också en relaxavdelning med ångbastu.</p></main>"],
+    [hall.amenitiesPage.url, `<main><p>Simhallen är tillsvidare stängd, vilket även inkluderar bastu, ångbastu och bubbelpoolen.
+      Actics gym samt omklädningsrummen har öppet som vanligt.</p></main>`],
+  ]);
+  const results = await importRegistered(async url => {
+    assert.ok(pages.has(url), "Unexpected fixture URL " + url);
+    return pages.get(url);
+  }, async (label, read) => [nord.name, hall.name].includes(label) || pages.has(label) ? read() : undefined, undefined, checkedAt, date);
+  const amenities = (id, key) => results.find(facility => facility.id === id).sections[0].amenities[key];
+  const source = url => ({ url, checkedAt });
+  assert.deepEqual(amenities(nord.id, "gym"), { available: false, source: source(nordGym) });
+  assert.deepEqual(amenities(nord.id, "classes"), { available: true, source: source(nord.schedule) });
+  assert.equal(results.find(facility => facility.id === nord.id).sections[0].hours.some(group => group.kind === "gym"), false);
+  assert.deepEqual(amenities(hall.id, "gym"), { available: true, source: source(hall.amenitiesPage.url) });
+  for (const key of ["sauna", "hotTub", "relaxArea"]) {
+    assert.deepEqual(amenities(hall.id, key), { available: false, source: source(hall.amenitiesPage.url) });
+  }
+});
+
 test("Pontusbadet and Nordpoolen scope small-pool temperatures to the published readings", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const pontus = registry.find(venue => venue.id === "pontusbadet");
