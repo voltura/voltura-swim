@@ -7,6 +7,7 @@ import { addDays, holidayDates } from "../src/availability.ts";
 import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
+import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
@@ -66,6 +67,46 @@ function heading($, pattern) {
 
 function makeGroup({ label, kind, poolKind, poolLength }, week, source) {
   return { label, kind, ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength } : {}), week, source, notes: [] };
+}
+
+function parseErsbodabadet($, _venue, source, today) {
+  $("script,style").remove();
+  const rows = [...new Set(lines($, $("body")))];
+  const groups = new Map([
+    ["motionssim", "Motionssim"],
+    ["allmänbad", "Allmänbad"],
+    ["babybad", "Babybad"],
+  ].map(([activity, label]) => [activity, makeGroup({ label, kind: "swim" }, weekdays.map(() => []), source)]));
+  if (!rows.some(row => /^övriga dagar och tider /iu.test(row))) throw new Error("Missing Ersbodabadet weekly schedule");
+  for (const row of rows) {
+    const match = row.match(weekdayStart);
+    if (!match) continue;
+    const session = row.slice(match[0].length).match(/^(?:ar)?\s+(motionssim|allmänbad|babybad)\s+(.+)$/iu);
+    if (!session) continue;
+    const [, label, times] = session;
+    const activity = label.toLowerCase();
+    const day = weekdays.indexOf(match[0].toLowerCase());
+    const intervals = clockRanges(times.replace(/(?<![\d.:])(\d{1,2})\s*[-–—]\s*(\d{1,2})(?![\d.:])/gu, "$1:00–$2:00"));
+    if (!intervals?.length) throw new Error("Missing times for Ersbodabadet " + label);
+    const group = groups.get(activity);
+    for (const { start, end } of intervals) {
+      if (!group.week[day].some(slot => slot.start === start && slot.end === end)) {
+        group.week[day].push({ start, end, ...(activity === "babybad" && { restricted: true }) });
+      }
+    }
+  }
+  const hours = [...groups.values()].filter(group => group.week.some(day => day.length));
+  if (!hours.some(group => group.label !== "Babybad")) throw new Error("Missing Ersbodabadet public swimming hours");
+  const notices = [];
+  const exceptions = [];
+  for (const row of rows.filter(row => /^badet (?:är )?stängt\b/iu.test(row))) {
+    const date = dateOf(row, today);
+    if (!date) throw new Error("Undated Ersbodabadet closure");
+    if (date < today) continue;
+    exceptions.push({ from: date, to: date, intervals: [] });
+    notices.push({ from: date, to: date, text: row, url: source.url });
+  }
+  return { hours, exceptions, notices };
 }
 
 function addOverride(exceptions, group, date, intervals) {
@@ -14386,6 +14427,7 @@ const parsers = {
   seasonNotice: parseSeason,
   datedOrmobadet: parseOrmobadet,
   osterasbadet: parseOsterasbadet,
+  ersbodabadet: parseErsbodabadet,
   factsOnly: parseSeason,
 };
 
@@ -14601,6 +14643,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const serviceGuide = venue.format === "datedServiceGuide";
         const limepark = venue.format === "datedLimeparkCalendar";
         const opening = venue.referenceHours ? Promise.resolve(undefined)
+          : venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
           : serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
           : venue.format === "datedFalkenbergCalendar" ? fetchFalkenbergCalendar(venue.calendarUrl, today, fetchOfficial)

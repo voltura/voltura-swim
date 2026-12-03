@@ -19881,10 +19881,9 @@
     "operator": "Umeå Simsällskap",
     "id": "ersbodabadet",
     "name": "Ersbodabadet",
-    "format": "factsOnly",
+    "format": "ersbodabadet",
     "url": "https://umesim.web.sportadmin.se/sida/?ID=594388",
-    "factsUrl": "https://umesim.web.sportadmin.se/sida/?ID=592051",
-    "requiredText": "aktuella öppettider",
+    "hoursUrl": "https://ersbodabadet.valei.com/",
     "address": "Trattgränd 1E",
     "location": [
       63.856988,

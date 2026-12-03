@@ -31,6 +31,37 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("Ersbodabadet imports public Valei sessions separately from baby swimming", () => {
+  const venue = {
+    id: "ersbodabadet", name: "Ersbodabadet", operator: "Umeå Simsällskap", municipalityCode: "2480",
+    format: "ersbodabadet", url: "https://example.com/facility", hoursUrl: "https://ersbodabadet.valei.com/",
+  };
+  const schedule = `<p>Öppettider</p>
+    <p>Torsdag motionssim 7:40-8:10,8:10-8:40 132 cm djupt</p>
+    <p>Torsdag babybad 120 cm djupt 11:15-12:45</p>
+    <p>Fredagar motionssim 10:15-11:00 132 cm djupt</p>
+    <p>Fredagar allmänbad 14:45-16:30 90 cm djupt</p>
+    <p>Söndagar allmänbad 10:15-12 och 12-15 90 cm djupt</p>
+    <p>Övriga dagar och tider så har vi babysim/minisim/simskola/kalas/uthyrningar mm.</p>`;
+  const page = `<main><h1>Badet stängt idag söndag den 15/11 pga låga klorvärden.</h1>${schedule}${schedule}</main>`;
+  const now = new Date("2026-12-03T07:00:00Z");
+  const parse = html => parseRegistered(venue, html, undefined, "2026-12-03", now.toISOString());
+  const pool = parse(page);
+  const [section] = pool.sections;
+  assert.equal(section.sources.hours.url, venue.hoursUrl);
+  assert.equal(section.sources.hours.checkedAt, now.toISOString());
+  assert.deepEqual(section.hours.map(group => group.label), ["Motionssim", "Allmänbad", "Babybad"]);
+  assert.deepEqual(section.hours[0].week[3], [{ start: 460, end: 490 }, { start: 490, end: 520 }]);
+  assert.deepEqual(section.hours[1].week[6], [{ start: 615, end: 720 }, { start: 720, end: 900 }]);
+  assert.deepEqual(section.hours[2].week[3], [{ start: 675, end: 765, restricted: true }]);
+  assert.deepEqual(section.exceptions, []);
+  assert.equal(availability(pool, now, true).kind, "open");
+  assert.equal(availability(pool, now, true, [section], { date: "2026-12-03", minute: 700 }).kind, "opens");
+  const closed = parse(`<h1>Badet stängt idag torsdag den 3/12.</h1>${schedule}`);
+  assert.equal(availability(closed, now, true).kind, "opens");
+  assert.throws(() => parse("<h1>Just a moment...</h1>"), /Missing Ersbodabadet weekly schedule/u);
+});
+
 test("Landbadet can confirm its published off-season without the separate regular-hours page", () => {
   const venue = { id: "landbadet", name: "Landbadet", municipalityCode: "1485", operator: "Uddevalla Sim",
     format: "datedLandbadet", url: "https://example.com/landbadet", environment: "outdoor" };
