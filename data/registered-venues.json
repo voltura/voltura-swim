@@ -3441,6 +3441,11 @@
   },
   {
     "id": "norrstrandspoolen",
+    "poolTemperatures": {
+      "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/norrstrands-pool--camping/fragor-och-svar/",
+      "heading": "Hur varmt är det i poolen?",
+      "prefixes": { "Motionsbassäng": "Temperaturen varierar mellan " }
+    },
     "name": "Norrstrandspoolen",
     "municipalityCode": "2581",
     "operator": "Piteå kommun",
@@ -10498,6 +10503,11 @@
   },
   {
     "id": "aronsbadet",
+    "poolTemperatures": {
+      "heading": "Svar på vanligt förekommande frågor om Aronsbadet",
+      "allPoolsPrefix": "Hur varmt är vattnet i poolerna? Det håller omkring ",
+      "valueOnly": true
+    },
     "name": "Aronsbadet",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -10509,7 +10519,7 @@
     "format": "datedLuleaSummer",
     "environment": "outdoor",
     "pools": [
-      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
       { "name": "Barnbassängen", "kind": "leisure" }
     ],
     "visit": { "notes": ["Fri entré."], "links": [] },
@@ -10520,6 +10530,11 @@
   },
   {
     "id": "ranepoolen",
+    "poolTemperatures": {
+      "heading": "Svar på vanligt förekommande frågor om Rånepoolen",
+      "allPoolsPrefix": "Hur varmt är vattnet i poolerna? Det håller omkring ",
+      "valueOnly": true
+    },
     "name": "Rånepoolen",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -10533,7 +10548,7 @@
     "format": "datedLuleaSummer",
     "environment": "outdoor",
     "pools": [
-      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [28, 28] },
+      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
       { "name": "Barnbassängen", "kind": "leisure" }
     ],
     "visit": { "notes": ["Fri entré."], "links": [] },
@@ -27400,6 +27415,12 @@
   },
   {
     "id": "delsbo-utebad",
+    "poolTemperatureMinimums": {
+      "prefixes": { "Utebassängen": "Utebadet i Delsbo erbjuder tempererat bad från " },
+      "statement": "^Utebadet i Delsbo erbjuder tempererat bad",
+      "minimumLabel": "från",
+      "suffix": "\\.(?:\\s|$)"
+    },
     "name": "Utebadet i Delsbo",
     "operator": "Hudiksvalls kommun",
     "municipalityCode": "2184",
@@ -27424,10 +27445,6 @@
         "name": "Utebassängen",
         "kind": "lap",
         "length": 25,
-        "temperature": [
-          27,
-          27
-        ],
         "depth": [
           1.3,
           1.6

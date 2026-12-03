@@ -22,6 +22,21 @@ test("operator water temperature minimums apply to the stated outdoor basins", (
   }
 });
 
+test("Delsbo's published starting temperature is a minimum for the main outdoor basin", () => {
+  const venue = venues.find(item => item.id === "delsbo-utebad");
+  const section = { pools: venue.pools };
+  const source = { url: venue.url, checkedAt: "2026-12-03T08:30:00Z" };
+  const page = "<main><p>Utebadet i Delsbo erbjuder tempererat bad från 27 grader. Vi har även en barnpool.</p></main>";
+  refreshNamedPoolTemperatureMinimums(section, undefined, venue.poolTemperatureMinimums, page, source);
+  assert.deepEqual(section.pools.map(pool => pool.temperatureMinimum), [27, undefined]);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [undefined, undefined]);
+  assert.deepEqual(section.pools[0].temperatureMinimumSource, source);
+
+  refreshNamedPoolTemperatureMinimums(section, undefined, venue.poolTemperatureMinimums,
+    page.replace("från 27 grader", "från 27 grader under simskolan"), source);
+  assert.deepEqual(section.pools, venue.pools);
+});
+
 test("Hörby imports named basin minimums and keeps their original source date during an outage", async () => {
   const venue = venues.find(item => item.id === "lagedammsbadet");
   const sourceUrl = venue.poolTemperatureMinimums.url;

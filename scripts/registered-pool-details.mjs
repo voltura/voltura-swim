@@ -169,7 +169,8 @@ export function refreshNamedPoolTemperatures(section, prior, config, html, sourc
 }
 
 export function refreshNamedPoolTemperatureMinimums(section, prior, config, html, source) {
-  const value = String.raw`\s+minst\s+(\d{1,2}(?:[.,]\d+)?)\s*(?:grader|°\s*C)`;
+  const label = config.minimumLabel === "från" ? "från" : "minst";
+  const value = String.raw`\s+${label}\s+(\d{1,2}(?:[.,]\d+)?)\s*(?:grader|°\s*C)`;
   const end = config.suffix ?? String.raw`[.!]?$`;
   const pattern = new RegExp(config.statement + value + "(?=" + end + ")", "iu");
   refreshPoolReadings(section, prior, config, html, source, "temperatureMinimum", line => {
