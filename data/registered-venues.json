@@ -918,6 +918,14 @@
   },
   {
     "id": "hoors-bad-och-sportcentrum",
+    "amenitiesPage": {
+      "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/tillganglighetsanpassning/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighetsanpassning",
+        "pattern": "ett enskilt omklädningsrum för en person med assistent\\. Vi har även en lift.*höj- och sänkbar brits för ombyte\\. Medtag egen sele\\. I simhallen har vi en flyttbar lift.*både 25-metersbassängen samt undervisningsbassängen\\..*uppskattar vi om du ringer oss i förväg",
+        "summary": "En flyttbar lift når 25-metersbassängen och undervisningsbassängen. Ett enskilt omklädningsrum har lift och höj- och sänkbar brits för ombyte med assistent. Ta med egen sele till omklädningsliften. Personalen uppskattar om du ringer i förväg."
+      }
+    },
     "name": "Höörs Bad och Sportcentrum",
     "operator": "Höörs kommun",
     "municipalityCode": "1267",
@@ -8488,6 +8496,14 @@
       }
     },
     "amenitiesPage": { "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/bad-och-anlaggning", "keys": ["cafe", "relaxArea"] },
+    "amenitiesPages": [{
+      "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/infor-ditt-besok/tillganglighet-pa-lundbybadet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet på Lundbybadet",
+        "pattern": "Du kan låna rullstol som kan köras ner i äventyrsbadet\\. Därifrån kan man simma till bassängen för motionssim\\..*Önskar du använda golvlyften, ta med en egen lyftsele\\. Kunden är själv ansvarig för förflyttningar\\..*Lyft finns vid varmvattenbassängen\\..*Denna bassäng är inte alltid öppen för allmänheten\\. Ring därför i förväg",
+        "summary": "Lånerullstol kan köras ner i äventyrsbadet. Därifrån går det att simma till motionsbassängen. Lyft finns vid varmvattenbassängen. Ring i förväg för att fråga när den är öppen för allmänheten. Ta med egen sele till golvlyften. Du ansvarar själv för förflyttningar."
+      }
+    }],
     "name": "Lundbybadet",
     "municipalityCode": "0586",
     "operator": "Mjölby kommun",
@@ -10240,6 +10256,14 @@
   },
   {
     "id": "trelleborgs-badhus",
+    "amenitiesPage": {
+      "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "En portabel lift finns att låna och kan användas i alla bassänger\\. För att använda den krävs att badgästen har med sig en assistent som kan hjälpa till\\. Meddela personalen i kassan om du önskar låna liften\\.",
+        "summary": "En portabel lift kan användas i alla bassänger. Du behöver ta med en assistent som kan hjälpa till. Säg till i kassan om du vill låna liften."
+      }
+    },
     "name": "Trelleborgs badhus",
     "operator": "Trelleborgs kommun",
     "municipalityCode": "1287",
@@ -14471,6 +14495,13 @@
       "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
       "keys": ["cafe"],
       "evidence": { "cafe": "Alléhallens cafeteria och kassa" }
+    }, {
+      "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/tillgangligheten-pa-allehallen.html",
+      "accessibilityGuide": {
+        "heading": "Tillgängligheten på Alléhallen",
+        "pattern": "Ledsagare går in gratis på Alléhallen mot uppvisande av ledsagarkort\\..*Vi har två tillgänglighetsanpassade omklädningsrum\\. I duschrummen finns bland annat hjälpmedel som.*liftanordning\\. Från omklädningsrummen tar du dig direkt ut till undervisningsbassängen\\. Du bör boka ett omklädningsrum innan ditt besök\\.",
+        "summary": "Två anpassade omklädningsrum leder direkt till undervisningsbassängen. Lift finns bland hjälpmedlen i duschrummen. Kommunen rekommenderar att du bokar omklädningsrum i förväg. Ledsagare går in gratis mot ledsagarkort."
+      }
     }],
     "name": "Alléhallen",
     "municipalityCode": "1861",
@@ -19506,6 +19537,14 @@
   {
     "id": "medley-balsta-simhall",
     "amenitiesPage": { "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/oppettider-och-priser/oppettider.html", "keys": ["relaxArea", "cafe"] },
+    "amenitiesPages": [{
+      "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/infor-besoket/tillganglighet.html",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "ett rullstolsbytarrum.*byter till en ren inomhusrullstol\\. Vi erbjuder också kombiomklädningsrum för dig med behov av hjälp vid omklädning och dusch\\..*hissplan ner i multibassängen och 25-metersbassängen\\..*Hur är tillgängligheten till rehabbassängen\\?.*Vid behov av hjälp ner i bassäng finns en lyft\\. Prata med personalen\\.",
+        "summary": "Byt till en ren inomhusrullstol i rullstolsbytarrummet. Kombiomklädningsrum finns för dig som behöver hjälp vid ombyte och dusch. Hissplan leder ner i multibassängen och 25-metersbassängen. Prata med personalen om du behöver lyften till rehabbassängen."
+      }
+    }],
     "name": "Bålsta simhall",
     "operator": "Håbo kommun",
     "municipalityCode": "0305",
@@ -27155,6 +27194,14 @@
   {
     "id": "hallefors-badhus",
     "amenitiesPage": { "url": "https://www.hellefors.se/badhuset.html", "keys": ["cafe"] },
+    "amenitiesPages": [{
+      "url": "https://www.hellefors.se/om_badhus.html",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighetsanpassning",
+        "pattern": "Anpassade omklädningsutrymmen Fastmonterat lyftbord i rehabbassängen Portabel lyftanordning i stora bassängen",
+        "summary": "Anpassade omklädningsutrymmen finns. Rehabbassängen har ett fast lyftbord, och stora bassängen har en portabel lyft."
+      }
+    }],
     "name": "Hällefors badhus",
     "municipalityCode": "1863",
     "operator": "Hällefors kommun",
