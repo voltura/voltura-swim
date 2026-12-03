@@ -1743,7 +1743,7 @@ test("municipal basin inventories refresh published water temperatures by name",
     ["navet-umea", `<h2>Hur varmt är det i bassängerna?</h2><ul><li>50-metersbassängen: 27°C</li>
       <li>Upplevelsebadet: 30°C</li><li>Hoppbassängen: 28°C</li><li>Multibassängen: 34°C</li>
       <li>Plupp barnbassäng: 32°C</li><li>Bubbelpool: 38°C</li></ul>
-      <h2>Relax</h2><p>Multibassängen: 38°C</p>`, [[27, 27], [30, 30], [28, 28], [34, 34], [32, 32]]],
+      <h2>Relax</h2><p>Multibassängen: 38°C</p>`, [[27, 27], [30, 30], [28, 28], [34, 34], [32, 32], [38, 38]]],
     ["herrljunga-sportcenter", `<h3>Stora bassängen</h3><ul><li>25 x 12,5 meter, 6 banor</li>
       <li>Temperatur 27,7° C</li></ul><h3>Lilla bassängen</h3><ul><li>Temperatur 34,5°</li></ul>`,
     [[27.7, 27.7], [34.5, 34.5]]],
@@ -1775,7 +1775,7 @@ test("municipal basin inventories refresh published water temperatures by name",
     <li>Hoppbassängen: 28°C eller varmare</li><li>Multibassängen: 34°C vid babysim</li>
     <li>Bubbelpool: 38°C</li></ul></main>`;
   refreshNamedPoolTemperatures(section, undefined, config, amended, { url: config.url, checkedAt });
-  assert.deepEqual(section.pools.map(pool => pool.temperature), [[27, 28], undefined, undefined, undefined, undefined]);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[27, 28], undefined, undefined, undefined, undefined, [38, 38]]);
 });
 
 test("Actic refreshes the 25-metre pool temperature from the venue's own swim school page", async () => {

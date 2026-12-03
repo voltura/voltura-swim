@@ -1449,6 +1449,15 @@
   },
   {
     "id": "paradiset-ornskoldsvik",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassängen": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://rekab.se/project/10109/simhallen-paradiset/",
+          "checkedAt": "2026-12-03T19:46:00.000Z"
+        }
+      }
+    },
     "name": "Paradiset",
     "municipalityCode": "2284",
     "operator": "Örnsköldsviks kommun",
@@ -1503,13 +1512,16 @@
     "visit": {
       "notes": [
         "Äventyrsbadet har drop-in i mån av plats. Förbokning är möjlig.",
-        "Äventyrsbadet öppnar kl. 10.00 under lokala skollov."
+        "Äventyrsbadet öppnar kl. 10.00 under lokala skollov.",
+        "I den nya simhallen är 2–3 banor avsatta för motionssim."
       ],
       "links": [
         {
           "title": "Öppettider och priser",
           "url": "https://paradisetornskoldsvik.se/om-oss/oppettider-och-priser"
-        }
+        },
+        { "title": "Motionssim på Paradiset", "url": "https://paradisetornskoldsvik.se/traning" },
+        { "title": "Den nya simhallen", "url": "https://rekab.se/project/10109/simhallen-paradiset/" }
       ]
     },
     "photoSources": [
@@ -1627,6 +1639,13 @@
   },
   {
     "id": "himlabadet",
+    "poolTemperatures": [{
+      "url": "https://himlabadet.se/motionssim/motions-och-traningsbassangen/",
+      "prefixes": { "Motions- och träningsbassängen": "Den nya tränings- och motionsbassängen är" }
+    }, {
+      "url": "https://himlabadet.se/boka/vattentraning/",
+      "prefixes": { "Multibassängen": "Multibassängen (multi), höj- och sänkbar botten," }
+    }],
     "amenitiesPages": [{
       "url": "https://himlabadet.se/boka/",
       "keys": ["relaxArea"],
@@ -1650,7 +1669,9 @@
     "location": [62.39426, 17.28896],
     "pools": [
       { "name": "Motions- och träningsbassängen", "length": 25, "kind": "lap" },
-      { "name": "Äventyrsbadet", "kind": "leisure" },
+      { "name": "Äventyrsbadet", "kind": "leisure", "temperatureApproximate": 30 },
+      { "name": "Småbarnsområdet", "kind": "leisure", "quantity": 2, "temperature": [32, 32] },
+      { "name": "Bubbelpoolerna i äventyrsbadet", "kind": "leisure", "temperature": [34, 34] },
       { "name": "Multibassängen", "kind": "teaching" }
     ],
     "groups": [
@@ -1659,8 +1680,12 @@
     ],
     "amenities": ["sauna", "hotTub", "classes"],
     "visit": {
-      "notes": [],
-      "links": [{ "title": "Badentré och biljettpriser", "url": "https://himlabadet.se/priser/" }]
+      "notes": ["Motions- och träningsbassängen är 25 × 25 meter och kan delas in i 12 träningsbanor eller 10 tävlingsbanor."],
+      "links": [
+        { "title": "Badentré och biljettpriser", "url": "https://himlabadet.se/priser/" },
+        { "title": "Motions- och träningsbassängen", "url": "https://himlabadet.se/motionssim/motions-och-traningsbassangen/" },
+        { "title": "Äventyrsbadets bassänger", "url": "https://himlabadet.se/aventrysbad/" }
+      ]
     },
     "photoSources": [
       {
@@ -9742,8 +9767,16 @@
         "kind": "leisure"
       },
       {
-        "name": "Multibassänger",
+        "name": "Varmpooler i familje- och hoppdelen",
         "quantity": 2,
+        "kind": "leisure"
+      },
+      {
+        "name": "Multibassäng 1",
+        "kind": "teaching"
+      },
+      {
+        "name": "Multibassäng 2",
         "kind": "teaching"
       }
     ],
@@ -9757,7 +9790,9 @@
     ],
     "visit": {
       "notes": [
-        "Anläggningen är kontantfri. Bubbelpoolen finns i relaxavdelningen, som har egen entrébiljett och 18-årsgräns."
+        "Anläggningen är kontantfri. Relaxavdelningen har egen entrébiljett och 18-årsgräns.",
+        "Motionsbassängen är 25 × 20 meter. Hopp- och lekbassängen är 1,2–4,45 meter djup.",
+        "Multibassäng 1 används för simundervisning, träning och lek. Multibassäng 2 har varmare vatten och kan bokas."
       ],
       "links": [
         {"title":"Mat och dryck","url":"https://kiruna.se/midnattssolsbadet/startsida/mat--dryck.html"},
@@ -21833,7 +21868,8 @@
         "Upplevelsebad": "Upplevelsebadet:",
         "Hoppbassäng": "Hoppbassängen:",
         "Multibassäng": "Multibassängen:",
-        "Pluppbassängen": "Plupp barnbassäng:"
+        "Pluppbassängen": "Plupp barnbassäng:",
+        "Bubbelpool": "Bubbelpool:"
       }
     },
     "contactUrl": "https://navet.umea.se/",
@@ -21867,14 +21903,20 @@
       },
       {
         "name": "Hoppbassäng",
+        "length": 16.5,
         "kind": "diving"
       },
       {
         "name": "Multibassäng",
+        "length": 16.5,
         "kind": "teaching"
       },
       {
         "name": "Pluppbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
         "kind": "leisure"
       }
     ],
@@ -21918,13 +21960,15 @@
     ],
     "visit": {
       "notes": [
-        "Inträde före 08.00 på vardagar kräver Navetkort eller klippkort."
+        "Inträde före 08.00 på vardagar kräver Navetkort eller klippkort.",
+        "Hoppbassängen är 16,5 × 16,5 meter och 4 meter djup. Multibassängen är 16,5 × 12,5 meter och har höj- och sänkbar botten."
       ],
       "links": [
         {
           "title": "Öppettider och avvikelser",
           "url": "https://navet.umea.se/sidor/infordittbesok/oppettider.4.cfe8cf1192b3eb72212a32d.html"
-        }
+        },
+        { "title": "Bassängmått", "url": "https://www.umea.se/upplevaochgora/evenemang/arrangeraevenemang/lokalerinomhus/navetbadhus.4.39959517ddadc65082873.html" }
       ]
     },
     "photoSources": [
@@ -22117,7 +22161,8 @@
         "25-metersbassäng": "En 25 meter lång motions- och träningsbassäng",
         "Stranden": "Stranden sluttar långsamt nedåt",
         "Barnpool": "Här kan de små barnen roa sig med gungor",
-        "Runda poolerna": "Fyra stycken små runda pooler där vattnet"
+        "Runda poolerna": "Fyra stycken små runda pooler där vattnet",
+        "Lagunen": "En stor rund bubbelpool med"
       }
     },
     "name": "Umelagun",
@@ -22134,6 +22179,7 @@
       {"name": "25-metersbassäng", "length": 25, "lanes": 6, "kind": "lap"},
       {"name": "Stranden", "kind": "leisure"},
       {"name": "Barnpool", "kind": "leisure"},
+      {"name": "Lagunen", "kind": "leisure"},
       {"name": "Runda poolerna", "kind": "leisure", "quantity": 4}
     ],
     "closedPattern": "Umelagun är stängt för sommaren",
@@ -24566,6 +24612,17 @@
   },
   {
     "id": "storsjobadet",
+    "poolTemperatures": {
+      "url": "https://www.storsjobadet.se/om-oss/bra-att-veta/",
+      "selector": ".elementor-widget-theme-post-content p",
+      "valueOnly": true,
+      "prefixes": {
+        "Motionsbassängen": "Motionsbassäng ",
+        "Undervisningsbassängen": "Undervisningsbassäng ",
+        "Äventyrsbassängen": "Äventyrsbassäng ",
+        "Barnlandskapet": "Barnlandskap "
+      }
+    },
     "name": "Storsjöbadet",
     "municipalityCode": "2380",
     "operator": "Östersunds kommun",
@@ -24592,6 +24649,10 @@
       },
       {
         "name": "Äventyrsbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnlandskapet",
         "kind": "leisure"
       }
     ],
@@ -24648,7 +24709,8 @@
         {
           "title": "Badentré och biljettpriser",
           "url": "https://www.storsjobadet.se/priser-oppettider/"
-        }
+        },
+        { "title": "Bassängernas vattentemperaturer", "url": "https://www.storsjobadet.se/om-oss/bra-att-veta/" }
       ]
     },
     "photoSources": [
