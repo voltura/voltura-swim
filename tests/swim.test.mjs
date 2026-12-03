@@ -2509,6 +2509,84 @@ test("Värnamo reads a dated competition closure from the hours page when the di
     notice.text === competition && notice.url === "https://example.com/hours"));
 });
 
+test("Nybro keeps the whole-hall holiday hours separate from the regular swimming activities", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "nybro-simhall");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const week = days.map(day => `<p>${day}: 12:00–15:00</p>`).join("");
+  const faq = (label, content) => `<button class="faq-button">${label}</button><div class="faq_answer">${content}</div>`;
+  const html = `<main id="mainContent"><ul><li>Kassan stänger 60 minuter innan badet.</li></ul>
+    ${faq("Receptionstider", week)}${faq("Stora bassängen", "<h3>Motionssim</h3>" + week + "<h3>Frisim</h3>" + week)}
+    ${faq("Familjebad", week)}
+    ${faq("Avvikande tider", `<h2>Stängda/ändrade öppettider för simhallen:</h2>
+      <p>23 december 06:00–17:00</p><p>Annandag jul 26 december: Stängt</p>
+      <p>6/1 Trettondag jul 10:00–14:00</p><h2>2027</h2><p>Långfredagen: Stängt för klorering</p>`)}</main>`;
+  const parse = today => parseRegistered(venue, html, undefined, today, today + "T12:00:00Z").sections[0];
+  const section = parse("2026-12-03");
+  const [reception, lap, free, family, holiday] = section.hours;
+  assert.deepEqual(hoursFor(section, reception, "2026-12-23"), [{ start: 360, end: 960 }]);
+  assert.deepEqual(hoursFor(section, holiday, "2026-12-23"), [{ start: 360, end: 1020 }]);
+  assert.deepEqual(publicHoursFor(section, holiday, "2027-01-06"), [{ start: 600, end: 780 }]);
+  for (const activity of [lap, free, family]) {
+    assert.equal(hoursFor(section, activity, "2026-12-23"), null);
+    assert.deepEqual(hoursFor(section, activity, "2026-12-26"), []);
+    assert.deepEqual(hoursFor(section, activity, "2026-12-27"), [{ start: 720, end: 900 }]);
+  }
+  const nextWinter = parse("2027-12-03");
+  assert.equal(nextWinter.exceptions.some(item => item.from >= "2027-12-03"), false);
+  assert.equal(nextWinter.hours.some(group => group.label === holiday.label), false);
+});
+
+test("Åmål limits rehab swimming to the shortened holiday hall hours and retains last admission", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "amals-simhall");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const table = (heading, window) => `<h2>${heading}</h2><table><caption>Gäller för perioden 1/10, 2026 – 28/3, 2027</caption>
+    ${days.map(day => `<tr><td>${day}${day === "Onsdag" ? " *18-årsgräns från 18:00" : ""}</td><td>${window}</td></tr>`).join("")}</table>`;
+  const html = `<main>${table("Simhallens öppettider", "06:30–10:00, 13:00–19:30")}
+    <p>Efter att kassan är stängd får du bada en halvtimme.</p>
+    <h3>Avvikande öppettider</h3><p>Ändrade öppettider</p><table>
+    <tr><td>2026</td><td></td></tr><tr><td>23/12 Dag före julafton</td><td>06:30–15:00</td></tr>
+    <tr><td>24/12 Julafton</td><td>Stängt</td></tr><tr><td>2027</td><td></td></tr>
+    <tr><td>6/1 Trettondag jul</td><td>06:30–15:00</td></tr></table>
+    ${table("Rehab bassängens öppettider", "06:30–08:30, 14:00–19:00")}</main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00:00Z").sections;
+  const [reception, hall, rehab] = section.hours;
+  assert.deepEqual(hoursFor(section, reception, "2026-12-23"), [{ start: 390, end: 900 }]);
+  assert.deepEqual(hoursFor(section, hall, "2026-12-23"), [{ start: 390, end: 930 }]);
+  assert.deepEqual(hoursFor(section, rehab, "2026-12-23"), [{ start: 390, end: 510 }, { start: 840, end: 930 }]);
+  assert.deepEqual(publicHoursFor(section, rehab, "2027-01-06"), [{ start: 390, end: 510 }, { start: 840, end: 900 }]);
+  assert.deepEqual(hoursFor(section, rehab, "2026-12-24"), []);
+  assert.equal(hoursFor(section, rehab, "2026-12-16").at(-1).restricted, true);
+});
+
+test("Säffle uses the dated reception change and preserves the published lap and age restrictions", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "saffle-simhall");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const html = `<main><p>Gäller från vecka 35, 2026.</p><table><tr><th>Dag</th><th>Reception</th></tr>
+    ${days.map(day => `<tr><td>${day}</td><td>12:00–19:30${day === "Torsdag" ? " (18 årsgräns 18:00–20:00)" : ""}</td></tr>`).join("")}</table>
+    <p>Efter att receptionen är stängd får man bada en halvtimme.</p>
+    <p>Tisdag erbjuder vi motionssim på 25m och 50m fram till och med kl 11:00.</p>
+    <p>Onsdag erbjuder vi motionssim på 25m.</p>
+    <table><tr><th>Datum</th><th>Dag</th><th>Öppettid</th></tr>
+    <tr><td>10:e december</td><td>Torsdag (öppnar senare)</td><td>16:00–19:30</td></tr>
+    <tr><td>23 december</td><td>Dag före julafton</td><td>10:00–15:00</td></tr>
+    <tr><td>24 december</td><td>Julafton</td><td>Stängt</td></tr>
+    <tr><td>29 december</td><td></td><td>10:00–17:00</td></tr>
+    <tr><td>6 januari 2027</td><td>Trettondag jul</td><td>10:00–15:00</td></tr></table></main>`;
+  const [section] = parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00:00Z").sections;
+  const [leisure, lap25, lap50, reception] = section.hours;
+  assert.deepEqual(hoursFor(section, reception, "2026-12-10"), [{ start: 960, end: 1170 }]);
+  assert.deepEqual(hoursFor(section, leisure, "2026-12-10"), [{ start: 960, end: 1080 },
+    { start: 1080, end: 1200, restricted: true, note: "18-årsgräns" }]);
+  assert.deepEqual(hoursFor(section, lap25, "2026-12-23"), [{ start: 600, end: 930 }]);
+  assert.deepEqual(hoursFor(section, lap50, "2026-12-23"), []);
+  assert.deepEqual(hoursFor(section, lap50, "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, lap50, "2026-12-29"), [{ start: 600, end: 660 }]);
+  assert.deepEqual(hoursFor(section, lap50, "2027-01-06"), []);
+});
+
 test("Gävle opening lists preserve the evening access rule and apply holiday hours instead", () => {
   const venue = { id: "gavle", name: "Gävle pool", municipalityCode: "2180", operator: "Gävle kommun",
     url: "https://example.com/", format: "gavleOpeningLists",

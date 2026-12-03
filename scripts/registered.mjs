@@ -9081,12 +9081,19 @@ function parseAmalSimhall($, _venue, source, today) {
     const normalDay = ordinary.from <= date && date <= ordinary.to ? ordinary.week[weekday] : undefined;
     const publicDay = teaching.from <= date && date <= teaching.to ? teaching.week[weekday] : undefined;
     const admission = special ?? normalDay?.intervals;
+    const poolHours = admission?.map(interval => ({ ...interval, end: interval.end + 30 }));
     if (admission) {
       addOverride(exceptions, entry, date, admission);
-      addOverride(exceptions, pool, date, ageRule(admission.map(interval => ({ ...interval, end: interval.end + 30 })), special ? undefined : normalDay.adultFrom));
+      addOverride(exceptions, pool, date, ageRule(poolHours, special ? undefined : normalDay.adultFrom));
     }
-    if (special?.length === 0 || publicDay) {
-      addOverride(exceptions, rehab, date, special?.length === 0 ? [] : ageRule(publicDay.intervals, publicDay.adultFrom));
+    if (special?.length === 0) {
+      addOverride(exceptions, rehab, date, []);
+    } else if (publicDay) {
+      const regularRehab = ageRule(publicDay.intervals, publicDay.adultFrom);
+      const rehabHours = special ? regularRehab.flatMap(interval => poolHours.map(hall => ({
+        ...interval, start: Math.max(hall.start, interval.start), end: Math.min(hall.end, interval.end),
+      })).filter(window => window.start < window.end)) : regularRehab;
+      addOverride(exceptions, rehab, date, rehabHours);
     }
   }
   return { hours: [entry, pool, rehab], exceptions };
@@ -13728,26 +13735,37 @@ function parseNybroHours($, _venue, source, today) {
   ];
   const exceptions = [];
   const cutoff = lines($, $("#mainContent li")).map(row => row.match(/stänger (\d+) minuter innan badet/iu)?.[1]).find(Boolean);
+  const holidayRows = lines($, answer("Avvikande tider").children("h2,p"));
+  const firstYear = Number(holidayRows.find(row => /^20\d{2}$/u.test(row)));
+  const holidaySwim = makeGroup({ label: "Simhallens avvikande tider", kind: "swim" }, weekdays.map(() => []), source);
+  const [reception, ...activities] = hours;
   let year;
-  for (const row of lines($, answer("Avvikande tider").children("h2,p"))) {
+  for (const row of holidayRows) {
     if (/^20\d{2}$/u.test(row)) {
       year = Number(row);
       continue;
     }
     const label = row.split(":")[0].toLowerCase();
-    const date = dateOf(row, today, year) ?? (year ? holidayDates(year)[label] : undefined);
+    const detectedDate = dateOf(row, today);
+    const month = detectedDate?.slice(5, 7);
+    // The Christmas block precedes the new year's dated holiday list.
+    const seasonYear = firstYear && (month === "12" ? firstYear - 1 : month === "01" ? firstYear : undefined);
+    const date = (year || seasonYear || /\b20\d{2}\b/u.test(row) ? dateOf(row, today, year ?? seasonYear) : undefined)
+      ?? (year ? holidayDates(year)[label] : undefined);
     if (!date) continue;
     const intervals = clockRanges(row);
     if (!intervals) throw new Error("Missing Nybro holiday hours for " + row);
-    for (const group of hours) {
-      if (group.kind === "swim" || !intervals.length) addOverride(exceptions, group, date, intervals);
-      else if (cutoff) {
-        const entry = intervals.map(({ start, end }) => ({ start, end: end - Number(cutoff) }))
-          .filter(({ start, end }) => start < end);
-        addOverride(exceptions, group, date, entry);
-      }
+    if (!intervals.length) {
+      for (const group of hours) addOverride(exceptions, group, date, []);
+      continue;
     }
+    addOverride(exceptions, holidaySwim, date, intervals);
+    if (cutoff) addOverride(exceptions, reception, date, intervals.map(({ start, end }) => ({ start, end: end - Number(cutoff) }))
+      .filter(({ start, end }) => start < end));
+    else exceptions.push({ from: date, to: date, label: reception.label, kind: reception.kind, unconfirmed: true });
+    for (const group of activities) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
   }
+  if (exceptions.some(item => item.label === holidaySwim.label && item.from >= addDays(today, -6))) hours.push(holidaySwim);
   return { hours, exceptions };
 }
 
@@ -13908,26 +13926,32 @@ function parseSaffleHours($, venue, source, today) {
   const week = [emptyWeek(), emptyWeek(), emptyWeek(), emptyWeek()];
   const last50OnTuesday = text.match(/Tisdag erbjuder vi motionssim på 25m och 50m fram till och med kl\s*(\d{1,2})[.:](\d{2})/iu);
   const no50OnWednesday = /Onsdag erbjuder vi motionssim på 25m\./iu.test(text);
+  const agePeriods = emptyWeek();
+  const swimmerHours = (windows, agePeriod) => windows.flatMap(({ start, end }) => {
+    const poolEnd = end + lateSwim;
+    if (!agePeriod || agePeriod.start >= poolEnd) return [{ start, end: poolEnd }];
+    return [
+      ...(start < agePeriod.start ? [{ start, end: agePeriod.start }] : []),
+      { start: Math.max(start, agePeriod.start), end: poolEnd, restricted: true, note: "18-årsgräns" },
+    ];
+  });
+  const lap50Hours = (swim, day) => {
+    if (day === 2 && no50OnWednesday) return [];
+    const lapEnd = day === 1 && last50OnTuesday ? minutes(...last50OnTuesday.slice(1)) : 1440;
+    return swim.map(interval => ({ ...interval, end: Math.min(interval.end, lapEnd) }))
+      .filter(interval => interval.start < interval.end);
+  };
   for (const [label, time] of regular.slice(1)) {
     const day = weekdays.indexOf(label.toLowerCase());
     if (day < 0) continue;
     const windows = clockRanges(time);
     if (!windows) continue;
-    const agePeriod = clockRanges(time.match(/\(18 årsgräns\s+([^)]*)\)/iu)?.[1] ?? "")?.[0];
+    agePeriods[day] = clockRanges(time.match(/\(18 årsgräns\s+([^)]*)\)/iu)?.[1] ?? "")?.[0];
     week[3][day] = windows;
-    const swim = windows.flatMap(({ start, end }) => {
-      const poolEnd = end + lateSwim;
-      if (!agePeriod || agePeriod.start >= poolEnd) return [{ start, end: poolEnd }];
-      return [
-        ...(start < agePeriod.start ? [{ start, end: agePeriod.start }] : []),
-        { start: Math.max(start, agePeriod.start), end: poolEnd, restricted: true, note: "18-årsgräns" },
-      ];
-    });
+    const swim = swimmerHours(windows, agePeriods[day]);
     week[0][day] = swim;
     week[1][day] = swim;
-    const lapEnd = day === 1 && last50OnTuesday ? minutes(...last50OnTuesday.slice(1)) : 1440;
-    week[2][day] = day === 2 && no50OnWednesday ? [] : swim.map(interval =>
-      ({ ...interval, end: Math.min(interval.end, lapEnd) })).filter(interval => interval.start < interval.end);
+    week[2][day] = lap50Hours(swim, day);
   }
   const hours = [leisure, lap25, lap50, entry].map((group, index) => makeGroup(group, week[index], source));
   const exceptions = [];
@@ -13936,17 +13960,20 @@ function parseSaffleHours($, venue, source, today) {
   for (const [dates, , time] of holiday?.slice(1) ?? []) {
     const intervals = clockRanges(time);
     if (intervals === null) continue;
-    const [start, end = start] = dates.split(/\s+[-–]\s+/u);
+    const [start, end = start] = dates.replace(/\b(\d{1,2}):[ae](?=\s+\p{L})/giu, "$1").split(/\s+[-–]\s+/u);
     const first = dateOf(start, today);
     if (!first) continue;
     const month = Number(first.slice(5, 7));
     const year = season && (season + (month <= 6 ? 1 : 0));
     const from = dateOf(start, today, year);
     const to = dateOf(end, today, year);
-    if (!from || !to || to < from) continue;
-    for (const group of hours) {
-      const published = group.kind === "entry" ? intervals : intervals.map(interval => ({ ...interval, end: interval.end + lateSwim }));
-      exceptions.push({ from, to, kind: group.kind, label: group.label, intervals: published });
+    if (!from || !to || to < from || to > addDays(from, 31)) continue;
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      const day = weekday(date);
+      const swim = swimmerHours(intervals, agePeriods[day]);
+      for (const [index, published] of [swim, swim, lap50Hours(swim, day), intervals].entries()) {
+        addOverride(exceptions, hours[index], date, published);
+      }
     }
   }
   return { hours, exceptions };
