@@ -6,6 +6,7 @@ import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus } from "../scripts/stockholm.mjs";
 import { medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
+import { skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
 import { fetchSourceResponse } from "../scripts/source-response.mjs";
@@ -31,6 +32,35 @@ const { facilityAmenity, normalizeCatalogueTemperatures } = await import("../src
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
+
+test("facility schedules and pool measurements follow the current operator page", () => {
+  const site = "https://example.com/swim/";
+  const club = (file, temp) => load(`<p>Stora bassängen: 6 banor – 25×12,5 meter – 120-180cm djup – ${temp}°C<br>
+    Bubbelpoolen: För max 9 personer – 35-36°C</p><a href="${file}">Schema simhall</a>
+    <a href="${file}">Schema simhall</a><a href="/gym">Schema gym</a><a href="https://elsewhere.test/">Schema simhall</a>`);
+  const first = vallentunaPoolDetails(club("/autumn.jpg", 27), site);
+  const next = vallentunaPoolDetails(club("/spring.pdf", 28), site);
+  assert.deepEqual(first.pools[0], { name: "Stora bassängen", kind: "lap", length: 25, lanes: 6, temperature: [27, 27] });
+  assert.deepEqual(next.pools[0].temperature, [28, 28]);
+  assert.deepEqual(next.pools[1].temperature, [35, 36]);
+  assert.deepEqual(next.schedules.map(s => s.url), ["https://example.com/spring.pdf"]);
+  const venue = { id: "club", name: "Club", municipalityCode: "0115", operator: "Club", format: "factsOnly",
+    poolDetailsFormat: "vallentuna", url: site, requiredText: "Stora bassängen" };
+  const imported = parseRegistered(venue, club("/spring.pdf", 28).html(), "<main>Kontakt</main>", "2026-12-03", "2026-12-03T10:00:00Z").sections[0];
+  assert.deepEqual(imported.schedules, next.schedules);
+  assert.deepEqual(imported.hours, []);
+  assert.equal(imported.sources.hours.checkedAt, "");
+  const municipal = load(`<h2>Besöksregler</h2><p>Simma minst 25 meter</p>
+    <div class="sol-collapsible"><h2><button>Våra bassänger</button></h2><div class="sv-decoration-content">
+    <p>Vi har en 16,6 meters simbassäng och en härlig bubbelpool och en barnbassäng.</p>
+    <p><strong>Varmvattenbassängen</strong>, en 34 grader varm bassäng. Dom allmänna tiderna är bara för dig med speciella behov.</p>
+    <p><a href="/schema">Här hittar du schemat för varmvattenbassängen</a></p></div></div>`);
+  const details = skellefteaPoolDetails(municipal, site);
+  assert.deepEqual(details.pools.map(p => p.length), [16.6, undefined, undefined, undefined]);
+  assert.match(details.pools[3].name, /särskilda behov/u);
+  assert.deepEqual(details.pools[3].temperature, [34, 34]);
+  assert.equal(details.schedules[0].url, "https://example.com/schema");
+});
 
 test("Ersbodabadet imports public Valei sessions separately from baby swimming", () => {
   const venue = {

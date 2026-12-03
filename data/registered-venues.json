@@ -5294,6 +5294,7 @@
   },
   {
     "id": "sports-club-vallentuna",
+    "poolDetailsFormat": "vallentuna",
     "name": "Sports Club Vallentuna",
     "operator": "Sports Club Vallentuna",
     "municipalityCode": "0115",
@@ -6150,6 +6151,7 @@
   },
   {
     "id": "burea-badhus",
+    "poolDetailsFormat": "skelleftea",
     "name": "Bureå badhus",
     "operator": "Skellefteå kommun",
     "municipalityCode": "2482",
@@ -6196,6 +6198,7 @@
   },
   {
     "id": "burtrask-badhus",
+    "poolDetailsFormat": "skelleftea",
     "name": "Burträsk badhus",
     "operator": "Skellefteå kommun",
     "municipalityCode": "2482",
@@ -6374,6 +6377,7 @@
   },
   {
     "id": "byske-badhus",
+    "poolDetailsFormat": "skelleftea",
     "name": "Byske badhus",
     "operator": "Skellefteå kommun",
     "municipalityCode": "2482",
@@ -6420,6 +6424,7 @@
   },
   {
     "id": "eddahallen",
+    "poolDetailsFormat": "skelleftea",
     "name": "Eddahallen",
     "operator": "Skellefteå kommun",
     "municipalityCode": "2482",
@@ -6460,6 +6465,7 @@
   },
   {
     "id": "orjanshallen",
+    "poolDetailsFormat": "skelleftea",
     "name": "Örjanshallen",
     "operator": "Skellefteå kommun",
     "municipalityCode": "2482",
@@ -6605,6 +6611,17 @@
   },
   {
     "id": "jorns-badhus",
+    "visit": {
+      "notes": [
+        "Badet hänvisar till sitt Instagramkonto eller till personalen för aktuella öppettider och priser."
+      ],
+      "links": [
+        {
+          "title": "Aktuella öppettider från Jörns Bad & Sport",
+          "url": "https://www.instagram.com/jorns_bad_sport/"
+        }
+      ]
+    },
     "name": "Jörns badhus",
     "operator": "Jörns Bad & Sport AB",
     "municipalityCode": "2482",
@@ -17434,6 +17451,18 @@
   },
   {
     "id": "bjuvs-friluftsbad",
+    "location": [
+      56.08637,
+      12.9102
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Adresspunkt på Lantmäteriets karta",
+          "url": "https://minkarta.lantmateriet.se/plats/3006/v2.0/?e=369965.47&n=6217660.5&z=15"
+        }
+      ]
+    },
     "name": "Friluftsbadet i Bjuv",
     "municipalityCode": "1260",
     "operator": "Bjuvs kommun",

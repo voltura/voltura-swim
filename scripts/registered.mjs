@@ -8,6 +8,7 @@ import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
+import { skellefteaPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
@@ -14576,6 +14577,21 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
+  if (venue.poolDetailsFormat) {
+    const details = venue.poolDetailsFormat === "vallentuna" ? vallentunaPoolDetails(published, hoursUrl)
+      : parsedFactsPage ? skellefteaPoolDetails(parsedFactsPage, factsUrl) : undefined;
+    if (details) {
+      section.pools = details.pools.length ? details.pools : venue.pools ?? [];
+      section.schedules = details.schedules;
+      if (details.notes.length) section.visit = { notes: [...(section.visit?.notes ?? []), ...details.notes], links: section.visit?.links ?? [] };
+      if (details.pools.some(pool => /^bubbelpool/iu.test(pool.name))) section.amenities.hotTub = { available: true };
+    } else if (previousSection?.sources.facts.url === factsUrl) {
+      section.pools = previousSection.pools;
+      section.schedules = previousSection.schedules;
+      section.visit = previousSection.visit;
+      section.amenities.hotTub = previousSection.amenities.hotTub;
+    }
+  }
   if (venue.exceptionsUrl && venue.format !== "datedArenaSkovde" && !specialHours && previousStatus) {
     // Older catalogues store both sources together, so prefer a newly verified override for the same scope.
     const overrideKey = ({ from, to, kind, label }) => JSON.stringify([from, to, kind, label]);
