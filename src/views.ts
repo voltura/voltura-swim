@@ -324,7 +324,8 @@ function poolDetails(section: Section, ctx: ViewContext) {
     ${section.poolCount === undefined ? "" : `<span class="feature length">${e(t("poolCount", { count: section.poolCount }))}</span>`}</div>
     ${section.pools.length ? `<ul class="pool-list">${section.pools.map(pool => `<li><strong>${sourceSpan(pool.name, locale, accessWording(pool.name))}</strong>
       <div class="tags">${pool.length ? `<span class="feature length">${icon("length", 16)}${e(formatLengths([pool.length], locale, units))}</span>` : ""}
-      ${pool.temperature ? `<span class="feature">${e(pool.temperature.filter((value, i, range) => i === 0 || value !== range[0]).map(value => format.format(value)).join("–"))} °C</span>` : ""}
+      ${pool.temperature ? `<span class="feature">${e(pool.temperature.filter((value, i, range) => i === 0 || value !== range[0]).map(value => format.format(value)).join("–"))} °C</span>`
+        : pool.temperatureMinimum === undefined ? "" : `<span class="feature">≥ ${e(format.format(pool.temperatureMinimum))} °C</span>`}
       ${pool.lanes ? `<span class="feature">${e(t("lanes", { count: pool.lanes }))}</span>` : ""}</div></li>`).join("")}</ul>`
       : `<p class="muted">${e(t("unpublished"))}</p>`}</section>`;
 }
@@ -398,7 +399,9 @@ function sources(facility: Facility, ctx: ViewContext) {
   const { t, locale } = ctx;
   const found = new Map<string, Source>();
   if (facility.classes) found.set(facility.classes.source.url, facility.classes.source);
-  for (const section of facility.sections) for (const source of Object.values(section.sources)) {
+  for (const section of facility.sections) for (const source of [
+    ...Object.values(section.sources), ...section.pools.map(pool => pool.temperatureMinimumSource),
+  ]) {
     if (source && (!found.has(source.url) || (found.get(source.url)?.checkedAt ?? "") < source.checkedAt)) found.set(source.url, source);
   }
   return `<details class="panel sources"><summary>${e(t("sources"))}</summary>

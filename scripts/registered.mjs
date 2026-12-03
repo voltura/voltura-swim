@@ -12,7 +12,7 @@ import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
-import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
+import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
@@ -15274,7 +15274,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return pool.kind === "lap" && pool.length === undefined && length ? { ...pool, length } : pool;
           });
         }
-        for (const [configs, apply] of [[venue.poolTemperatures, refreshNamedPoolTemperatures], [venue.poolLaneCounts, refreshNamedPoolLaneCounts]]) {
+        for (const [configs, apply] of [
+          [venue.poolTemperatures, refreshNamedPoolTemperatures],
+          [venue.poolTemperatureMinimums, refreshNamedPoolTemperatureMinimums],
+          [venue.poolLaneCounts, refreshNamedPoolLaneCounts],
+        ]) {
           if (!configs) continue;
           for (const config of [configs].flat()) {
             const url = new URL(config.url ?? facts).href;

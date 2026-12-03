@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus, refreshVallingbyRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
@@ -423,9 +424,27 @@ test("pool temperatures support cached catalogues and the warm-water filter", ()
   assert.deepEqual(lap.temperature, [26, 28]);
   assert.equal(findFacilities([venue], { ...initialFilters(), temperature: 32 }, "name", undefined, now, true).length, 1);
   assert.equal(findFacilities([venue], { ...initialFilters(), temperature: 35 }, "name", undefined, now, true).length, 0);
+  assert.equal(findFacilities([venue], { ...initialFilters(), length: 25, temperature: 27 }, "name", undefined, now, true).length, 0);
+  lap.temperatureMinimum = 28;
+  delete lap.temperature;
+  assert.equal(findFacilities([venue], { ...initialFilters(), length: 25, temperature: 28 }, "name", undefined, now, true).length, 1);
+  assert.equal(findFacilities([venue], { ...initialFilters(), length: 25, temperature: 29 }, "name", undefined, now, true).length, 0);
   for (const { id, sections } of fixture.facilities) for (const { pools } of sections) for (const { temperature } of pools) {
     assert.ok(temperature === undefined || Array.isArray(temperature) && temperature.length === 2 && temperature.every(Number.isFinite), id);
   }
+});
+
+test("the public catalogue accepts old readings and a distinct published water temperature minimum", () => {
+  const catalogue = { ...fixture, facilities: [structuredClone(fixture.facilities[0])] };
+  const [pool] = catalogue.facilities[0].sections[0].pools;
+  pool.temperature = 28;
+  assert.equal(isCatalogue(catalogue), true);
+  delete pool.temperature;
+  pool.temperatureMinimum = 28;
+  pool.temperatureMinimumSource = { url: "https://example.com/pool/", checkedAt: "2026-12-03T08:30:00Z" };
+  assert.equal(isCatalogue(catalogue), true);
+  pool.temperatureMinimum = "28";
+  assert.equal(isCatalogue(catalogue), false);
 });
 
 test("location refinement keeps the newest more accurate fix and stops at ten metres", () => {

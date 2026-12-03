@@ -1,8 +1,68 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
+import { refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
 import { importRegistered } from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
+
+test("operator water temperature minimums apply to the stated outdoor basins", () => {
+  const examples = [
+    ["mellanselsbadet", "Mellansels tempererade utomhusbad består av 3 pooler med en vattentemperatur av minst 26 °C, i följande storlekar:", 26],
+    ["fjardhundrabadet", "Ett säsongsöppet, uppvärmt utomhusbad i lugn miljö i Fjärdhundra. Vattentemperaturen är minst 25 grader. I år är poolerna dessutom ommålade.", 25],
+    ["valkebobadet", "Bassängerna värms miljövänligt med fjärrvärme från Tekniska verken. Alltid minst 25 grader i vattnet!", 25],
+    ["malenbadet", "Bassängerna är fyllda med friskt havsvatten och håller minst 25 grader.", 25],
+  ];
+  for (const [id, description, minimum] of examples) {
+    const venue = venues.find(item => item.id === id);
+    const source = { url: venue.url, checkedAt: "2026-12-03T08:30:00Z" };
+    const section = { pools: venue.pools };
+    refreshNamedPoolTemperatureMinimums(section, undefined, venue.poolTemperatureMinimums, "<main><p>" + description + "</p></main>", source);
+    assert.deepEqual(section.pools, venue.pools.map(pool => ({
+      ...pool, temperatureMinimum: minimum, temperatureMinimumSource: source,
+    })), id);
+  }
+});
+
+test("Hörby imports named basin minimums and keeps their original source date during an outage", async () => {
+  const venue = venues.find(item => item.id === "lagedammsbadet");
+  const sourceUrl = venue.poolTemperatureMinimums.url;
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const hours = "<main><table><tr><th>Öppettider Allmänt Bad</th></tr>"
+    + weekdays.map(day => "<tr><td>" + day + "</td><td>12:00–20:00</td></tr>").join("") + "</table></main>";
+  const facts = "<main><h1>Lågedammsbadet</h1></main>";
+  const child = "Vår barnbassäng är populär. Bassängen har ett djup på 25cm och håller minst 32grader.";
+  const teaching = "Vår övningsbassäng har en sluttande botten. Bassängen håller minst 32grader och är 7m bred och 10m lång.";
+  const page = (childDescription, teachingDescription) =>
+    "<main><p>" + childDescription + "</p><p>" + teachingDescription + "</p><p>Vattnet i 50-metersbassängen håller minst 29 grader.</p></main>";
+  let basinPage = page(child, teaching);
+  const refresh = (previous, checkedAt) => importRegistered(async url => {
+    if (url === venue.url) return facts;
+    if (url === venue.hoursUrl) return hours;
+    if (url === sourceUrl && basinPage) return basinPage;
+    throw new Error("Unreachable source: " + url);
+  }, async (label, run) => {
+    if (label === venue.name) return run();
+    if (label.startsWith("https:")) return run().catch(() => undefined);
+  }, previous, checkedAt, "2026-12-03");
+
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const facilities = await refresh(undefined, checkedAt);
+  const pools = facilities[0].sections[0].pools;
+  const existing = { facilities };
+  assert.deepEqual(pools.map(pool => pool.temperatureMinimum), [undefined, undefined, 32, 32, undefined]);
+  assert.deepEqual(pools[2].temperatureMinimumSource, { url: sourceUrl, checkedAt });
+  assert.deepEqual(pools[3].temperatureMinimumSource, { url: sourceUrl, checkedAt });
+  assert.deepEqual(pools[1].temperature, [27, 28]);
+
+  const later = "2026-12-03T09:00:00Z";
+  basinPage = undefined;
+  const outage = await refresh(existing, later);
+  assert.deepEqual(outage[0].sections[0].pools, pools);
+
+  basinPage = page(child.replace("håller minst", "har som mål att hålla minst"),
+    teaching.replace("minst 32grader", "minst 32grader under simskolan"));
+  const changed = await refresh(existing, later);
+  assert.deepEqual(changed[0].sections[0].pools, venue.pools);
+});
 
 test("lane refresh reads facility capacity separately from reserved lanes", () => {
   const section = { pools: [

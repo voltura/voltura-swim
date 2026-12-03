@@ -168,6 +168,17 @@ export function refreshNamedPoolTemperatures(section, prior, config, html, sourc
   });
 }
 
+export function refreshNamedPoolTemperatureMinimums(section, prior, config, html, source) {
+  const value = String.raw`\s+minst\s+(\d{1,2}(?:[.,]\d+)?)\s*(?:grader|°\s*C)`;
+  const end = config.suffix ?? String.raw`[.!]?$`;
+  const pattern = new RegExp(config.statement + value + "(?=" + end + ")", "iu");
+  refreshPoolReadings(section, prior, config, html, source, "temperatureMinimum", line => {
+    const match = pattern.exec(line);
+    const minimum = match && number(match[1]);
+    if (minimum > 0 && minimum <= 45) return minimum;
+  });
+}
+
 export function refreshNamedPoolLaneCounts(section, prior, config, html, source) {
   refreshPoolReadings(section, prior, config, html, source, "lanes", (line, prefixLength) => {
     const description = line.slice(prefixLength);

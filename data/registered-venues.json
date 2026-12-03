@@ -1486,6 +1486,11 @@
     "environment": "outdoor",
     "url": "https://mellansel.se/badet/",
     "factsSelector": "footer",
+    "poolTemperatureMinimums": {
+      "allPoolsPrefix": "Mellansels tempererade utomhusbad består av",
+      "statement": "^Mellansels tempererade utomhusbad består av 3 pooler med en vattentemperatur av",
+      "suffix": ", i följande storlekar:$"
+    },
     "directory": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
     "address": "Badhusvägen 1",
     "district": "Mellansel",
@@ -6052,6 +6057,11 @@
     "format": "datedFjardhundra",
     "environment": "outdoor",
     "url": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad/fjardhundrabadet.html",
+    "poolTemperatureMinimums": {
+      "allPoolsPrefix": "Ett säsongsöppet, uppvärmt utomhusbad i lugn miljö i Fjärdhundra.",
+      "statement": "(?:^|\\. )Vattentemperaturen är",
+      "suffix": "\\.(?:$| I år är poolerna )"
+    },
     "directory": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad.html",
     "factsSelector": ".pagecontent .sv-text-portlet-content:has(a[href='mailto:pepparrotsbadet@enkoping.se'])",
     "address": "Stora vägen",
@@ -9842,6 +9852,15 @@
       13.65438
     ],
     "format": "horbyIndoor",
+    "poolTemperatureMinimums": {
+      "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/vara-trivselregler/",
+      "prefixes": {
+        "Barnbassängen": "Vår barnbassäng är",
+        "Övningsbassängen": "Vår övningsbassäng har"
+      },
+      "statement": "(?:^|\\. )Bassängen (?:har ett djup på \\d+\\s*cm och )?håller",
+      "suffix": "[.!]?$| och är \\d+(?:[.,]\\d+)?\\s*m bred och \\d+(?:[.,]\\d+)?\\s*m lång\\.$"
+    },
     "pools": [
       {
         "name": "25-metersbassängen",
@@ -11404,6 +11423,11 @@
     "environment": "outdoor",
     "format": "datedOutdoorCalendar",
     "url": "https://www.valkebobadet.se/Start",
+    "poolTemperatureMinimums": {
+      "allPoolsPrefix": "Bassängerna värms",
+      "statement": "(?:^|\\. )Alltid",
+      "suffix": " i vattnet!$"
+    },
     "directory": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
     "address": "Odlaregatan 4",
     "district": "Vikingstad",
@@ -13885,6 +13909,10 @@
     "environment": "outdoor",
     "requiredText": "Malenbadet ligger centralt i Båstad",
     "closedPattern": "Malenbadet har stängt för säsongen",
+    "poolTemperatureMinimums": {
+      "allPoolsPrefix": "Bassängerna är fyllda med",
+      "statement": "^Bassängerna är fyllda med [^.!?]+ havsvatten och håller"
+    },
     "contact": {
       "phone": "0431-772 34"
     },
@@ -13909,7 +13937,7 @@
     ],
     "visit": {
       "notes": [
-        "Bassängerna fylls med havsvatten och håller minst 25 grader."
+        "Bassängerna fylls med havsvatten."
       ],
       "links": []
     },
