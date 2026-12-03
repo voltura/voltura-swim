@@ -2713,8 +2713,14 @@
     "address": "Dalarövägen 66",
     "district": "Handen",
     "visit": {
-      "notes": ["Romerska badet ingår i kombientrén, har 16-årsgräns och är öppet olika dagar för kvinnor och män."],
+      "notes": [
+        "Äventyrsplasken passar barn upp till fem år. Små barn behöver badblöja eller blöjbadbyxor.",
+        "Barn under 12 år och barn som inte kan simma behöver ha med sig en betalande vuxen över 18 år.",
+        "Romerska badet ingår i kombientrén, har 16-årsgräns och är öppet olika dagar för kvinnor och män."
+      ],
       "links": [
+        { "title": "Om Äventyrsplasken", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/" },
+        { "title": "Badregler för barn", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/trivselregler-och-sakerhet/" },
         { "title": "Romerska badets öppettider", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/oppettider/" },
         { "title": "Priser och kombientré", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/priser/" }
       ]
