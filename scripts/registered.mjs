@@ -13618,6 +13618,9 @@ function parseMarkarydIndoor($, _venue, source, today) {
     const nextMonth = new Date(group.validFrom);
     nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
     group.validTo = addDays(nextMonth.toISOString().slice(0, 10), -1);
+    if (group.validTo < today) return { hours: [group], notices: [{
+      text: "De publicerade badtiderna gäller en tidigare period. Kontakta Hannabadet för aktuella tider.", url: source.url,
+    }] };
   }
   return { hours: [group] };
 }

@@ -1098,6 +1098,8 @@ test("Actic amenity checks use the named bath content and release a finished ren
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const vaxjo = registry.find(entry => entry.id === "actic-vaxjo-simhall");
   const lerum = registry.find(entry => entry.id === "vattenpalatset-lerum");
+  const vaxjoHotTubPage = vaxjo.amenitiesPages.find(page => page.keys?.includes("hotTub")).url;
+  const vaxjoTowerPage = vaxjo.amenitiesPages.find(page => page.keys?.includes("divingTower")).url;
   const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
   const rows = days.map(day => `<li>${day} 08.00–16.00</li>`).join("");
   const vaxjoHours = vaxjo.groups.map(({ heading }) => `<ul class="list-opening-hours"><li>${heading}</li>${rows}</ul>`).join("");
@@ -1110,10 +1112,10 @@ test("Actic amenity checks use the named bath content and release a finished ren
   const run = async (relevant, checkedAt, previous) => importRegistered(async url => {
     if (url === vaxjo.hoursUrl) return vaxjoHours;
     if (url === vaxjo.url) return `<main><div class="page-component-center-bath-top"><p></p><p>${vaxjoDescription}</p></div></main>`;
-    if (url === vaxjo.amenitiesPages[1].url) return `<main><div class="page-component-center-card"><p>${hotTub}</p>
+    if (url === vaxjoHotTubPage) return `<main><div class="page-component-center-card"><p>${hotTub}</p>
       <a href="/annan-simhall/bad/">Annat bad</a></div>${relevant ? `<div class="page-component-center-card"><p>${hotTub}</p>
       <a href="${vaxjo.url}">Växjö simhall</a></div>` : ""}</main>`;
-    if (url === vaxjo.amenitiesPages[2].url) return `<main><div class="pagecontent"><p>${tower}</p></div></main>`;
+    if (url === vaxjoTowerPage) return `<main><div class="pagecontent"><p>${tower}</p></div></main>`;
     if (url === lerum.url) return relevant ? "<main><p>Badet är stängt för en längre renovering.</p></main>" : lerumHours;
     if (url === lerum.amenitiesPage.url) return `<main><div class="pagecontent"><ul><li>${relevant ? renovation : "Badet har öppnat igen."}</li></ul></div></main>`;
     throw new Error("Unrelated Actic fixture URL");
@@ -1127,8 +1129,8 @@ test("Actic amenity checks use the named bath content and release a finished ren
   const facilities = await run(true, first);
   const vaxjoFlags = flags(facilities, vaxjo.id);
   assert.deepEqual(vaxjoFlags.relaxArea, { available: true, source: { url: vaxjo.url, checkedAt: first } });
-  assert.deepEqual(vaxjoFlags.hotTub, { available: true, source: { url: vaxjo.amenitiesPages[1].url, checkedAt: first } });
-  assert.deepEqual(vaxjoFlags.divingTower, { available: true, source: { url: vaxjo.amenitiesPages[2].url, checkedAt: first } });
+  assert.deepEqual(vaxjoFlags.hotTub, { available: true, source: { url: vaxjoHotTubPage, checkedAt: first } });
+  assert.deepEqual(vaxjoFlags.divingTower, { available: true, source: { url: vaxjoTowerPage, checkedAt: first } });
   assert.deepEqual(flags(facilities, lerum.id).hotTub, { available: false, source: { url: lerum.amenitiesPage.url, checkedAt: first } });
   const refreshed = await run(false, next, { facilities });
   assert.deepEqual(flags(refreshed, vaxjo.id).hotTub, { available: null });
@@ -2383,6 +2385,23 @@ test("Medley publishes verified open-swim booking separately from ordinary openi
   assert.equal(dropIn.sections[0].reservationOnly, undefined);
   assert.equal(availability(dropIn, new Date(checkedAt), true).kind, "open");
   assert.ok(dropIn.sections[0].visit.links.some(link => link.url === bookingUrl));
+});
+
+test("Hannabadet explains an expired monthly timetable and imports its replacement", async () => {
+  const { default: registered } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = registered.find(venue => venue.id === "hannabadet");
+  const rows = "<p>Tisdag-Fredag 12.00-19.00</p><p>Lördag 12.30-15.30</p><p>Söndag 11.00-15.30</p>";
+  const parse = month => {
+    const opening = `<main><h1>Hannabadet ${month} 2026</h1>${rows}</main>`;
+    return parseRegistered(venue, opening, opening, "2026-12-03", "2026-12-03T08:00:00Z").sections[0];
+  };
+  const expired = parse("november");
+  assert.equal(expired.hours[0].validTo, "2026-11-30");
+  assert.equal(publicHoursFor(expired, expired.hours[0], "2026-12-03"), null);
+  assert.match(expired.notices.find(notice => notice.url === venue.url).text, /tidigare period/u);
+  const current = parse("december");
+  assert.deepEqual(publicHoursFor(current, current.hours[0], "2026-12-03"), [{ start: 720, end: 1140 }]);
+  assert.equal(current.notices.some(notice => /tidigare period/u.test(notice.text)), false);
 });
 
 test("Kristineberg reads only dated pool times credited to its operator", async () => {
