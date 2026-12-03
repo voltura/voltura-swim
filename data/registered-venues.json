@@ -4438,6 +4438,15 @@
   },
   {
     "id": "ojeby-simhall",
+    "visitPages": [{
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/fragor-och-svar/",
+      "title": "Entré för medföljande assistent",
+      "rules": [{
+        "heading": "Måste jag som medföljande assistent betala inträde?",
+        "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
+        "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
+      }]
+    }],
     "poolDetailsFormat": "pitea",
     "poolPanel": "Öjebyns bassänger",
     "amenitiesPages": [{
@@ -4483,6 +4492,15 @@
   },
   {
     "id": "munksunds-simhall",
+    "visitPages": [{
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/fragor-och-svar/",
+      "title": "Entré för medföljande assistent",
+      "rules": [{
+        "heading": "Måste jag som medföljande assistent betala inträde?",
+        "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
+        "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
+      }]
+    }],
     "poolDetailsFormat": "pitea",
     "poolPanel": "Munksund bassäng",
     "amenitiesPages": [{
@@ -4519,6 +4537,15 @@
   },
   {
     "id": "hortlax-simhall",
+    "visitPages": [{
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/fragor-och-svar/",
+      "title": "Entré för medföljande assistent",
+      "rules": [{
+        "heading": "Måste jag som medföljande assistent betala inträde?",
+        "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
+        "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
+      }]
+    }],
     "poolDetailsFormat": "pitea",
     "poolPanel": "Hortlax bassäng",
     "amenitiesPages": [{
@@ -12076,6 +12103,27 @@
   },
   {
     "id": "gammelstads-badhus",
+    "visitPages": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+      "title": "Omklädning och lift på Gammelstads badhus",
+      "rules": [{
+        "heading": "Tillgänglighet",
+        "pattern": "^Portabel lift och duschstolar\\.$",
+        "text": "Portabel lift och duschstolar finns."
+      }, {
+        "heading": "Tillgänglighet",
+        "pattern": "^Flex-rum finns\\.$",
+        "text": "Ett flexomklädningsrum finns."
+      }]
+    }, {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
+      "title": "Entréregler på Luleås badhus",
+      "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
+      "rules": [{
+        "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
+        "text": "Även medföljande som inte badar betalar entré."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
       "keys": ["hotTub"],
@@ -12107,6 +12155,27 @@
   },
   {
     "id": "pontusbadet",
+    "visitPages": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+      "title": "Omklädning och bassänghjälp på Pontusbadet",
+      "rules": [{
+        "heading": "Tillgänglighet på Pontusbadet",
+        "pattern": "^3 mindre omklädningsrum med lift, brits, duschstol, handikapptoalett\\. Möjlighet att nyttja dessa helt själv vid behov\\.$",
+        "text": "Tre mindre omklädningsrum har lift, brits, duschstol och tillgänglig toalett. Rummen kan användas enskilt."
+      }, {
+        "heading": "Tillgänglighet på Pontusbadet",
+        "pattern": "^Personal är närvarande vid bassängområdet vid behov av hjälp\\.$",
+        "text": "Personal finns vid bassängen om du behöver hjälp."
+      }]
+    }, {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
+      "title": "Entréregler på Luleås badhus",
+      "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
+      "rules": [{
+        "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
+        "text": "Även medföljande som inte badar betalar entré."
+      }]
+    }],
     "poolTemperatures": {
       "heading": "Vattentemperatur",
       "prefixes": { "Lilla bassängen": "Våra bassänger håller en temperatur på omkring" }
@@ -12145,6 +12214,23 @@
   },
   {
     "id": "hertso-badhus",
+    "visitPages": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+      "title": "Omklädning på Hertsö badhus",
+      "rules": [{
+        "heading": "Tillgänglighet",
+        "pattern": "^Vi har fem flexomklädningsrum, tillgängliga för vem som helst att använda\\. I ett av dem finns lift och duschbädd\\.$",
+        "text": "Ett av fem flexomklädningsrum har lift och duschbädd. Alla besökare får använda flexrummen."
+      }]
+    }, {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
+      "title": "Entréregler på Luleås badhus",
+      "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
+      "rules": [{
+        "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
+        "text": "Även medföljande som inte badar betalar entré."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
       "keys": ["cafe"],
@@ -12324,6 +12410,27 @@
   },
   {
     "id": "ranea-badhus",
+    "visitPages": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+      "title": "Omklädning och bassänghjälp på Råneå badhus",
+      "rules": [{
+        "heading": "Tillgänglighet",
+        "pattern": "^Finns ett dam samt herr omklädningsrum, handikapptoalett finns utanför dessa och en stol finns som hjälpmedel vid duschning i vardera duschrum\\.$",
+        "text": "Det finns duschstol i båda duschrummen och en tillgänglig toalett utanför omklädningsrummen."
+      }, {
+        "heading": "Tillgänglighet",
+        "pattern": "^Personal närvarande vid bassängområdet vid behov av hjälp\\.$",
+        "text": "Personal finns vid bassängen om du behöver hjälp."
+      }]
+    }, {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
+      "title": "Entréregler på Luleås badhus",
+      "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
+      "rules": [{
+        "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
+        "text": "Även medföljande som inte badar betalar entré."
+      }]
+    }],
     "name": "Råneå badhus",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
