@@ -284,6 +284,17 @@ test("Högevall scopes adventure temperatures and competition lanes to the named
   ]);
 });
 
+test("Kristinedal reads its basin temperature after the general exercise advice", () => {
+  const venue = venues.find(item => item.id === "kristinedals-simhall");
+  const section = { pools: venue.pools };
+  const source = { url: venue.url, checkedAt: "2026-12-03T08:30:00Z" };
+  const html = `<div class="quart-article-text"><p>En bra vattentemperatur för vattenträning är mellan 25-34 grader.
+    Vi på Kristinedals Träningscenter har en motionsbassäng som har en temperatur på 27,5 grader vilket är optimalt.
+    Djupet på bassängen börjar på 1,2 meter och sträcker sig till 1,8 meter.</p></div>`;
+  refreshNamedPoolTemperatures(section, undefined, venue.poolTemperatures, html, source);
+  assert.deepEqual(section.pools[0], { ...venue.pools[0], temperature: [27.5, 27.5], temperatureSource: source });
+});
+
 test("an explicit shared water temperature applies to all named basins", () => {
   const section = { pools: [
     { name: "Stora bassängen", kind: "lap" },

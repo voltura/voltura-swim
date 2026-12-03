@@ -15,6 +15,30 @@ export function goteborgContact(html, name, url) {
 }
 
 const numeric = value => Number(value.replace(",", "."));
+const swedishNumber = value => value.replace(".", ",");
+
+function basinDimensions($, node, name, length) {
+  const paragraph = $(node).clone();
+  paragraph.find("br").replaceWith("\n");
+  const lines = paragraph.text().split("\n").map(normal);
+  const widthLine = lines.find(line => line.startsWith("Bredd:"));
+  const depthLine = lines.find(line => line.startsWith("Djup:"));
+  const width = widthLine?.match(/^Bredd:\s*(\d{1,2}(?:[.,]\d+)?) meter$/u)?.[1];
+  const depth = depthLine?.match(
+    /^Djup:\s*(\d{1,3}(?:[.,]\d+)?)(?:\s*[-–—]\s*(\d{1,3}(?:[.,]\d+)?))? (meter|centimeter)(?: \((djupaste delen|höj[-–—] och sänkbar botten)\))?\.?$/iu);
+  const size = length && width && `${swedishNumber(length)} × ${swedishNumber(width)} m`;
+  const qualifier = depth?.[4];
+  const depthLabel = qualifier === "djupaste delen" ? "maxdjup" : qualifier ? "justerbart djup" : "djup";
+  const reading = depth && [depth[1], depth[2]].filter(Boolean).map(swedishNumber).join("–");
+  const measure = depth && `${depthLabel} ${reading} ${depth[3].toLowerCase() === "meter" ? "m" : "cm"}`;
+  const dimensions = [size, measure].filter(Boolean).join(", ");
+  if (dimensions) return `${name} – ${dimensions}.`;
+
+  // The Lilla Amundön basin is wider at the shallow end. Keep the two ends distinct.
+  const ends = widthLine?.match(/^Bredd: (\d{1,2}) meter bred på det grunda och (\d{1,2}) meter på det djupa\.$/u);
+  const depths = depthLine?.match(/^Djup: Cirka (\d{1,3}) centimeter djup på det grunda och (\d{1,3}) centimeter på det djupa\.$/u);
+  if (ends && depths) return `${name} – ${ends[1]} m bred och cirka ${depths[1]} cm djup vid grunda änden, ${ends[2]} m bred och ${depths[2]} cm djup vid djupa änden.`;
+}
 
 export function goteborgPoolDetails(section, html) {
   const $ = cityPage(html, section.name);
@@ -57,6 +81,8 @@ export function goteborgPoolDetails(section, html) {
     const min = value && numeric(value[1]), max = value && numeric(value[2] ?? value[1]);
     pools.push({ name, ...(kind && { kind }), ...(length && { length: numeric(length[1]) }),
       ...(lanes && Number(lanes[1]) > 0 && { lanes: Number(lanes[1]) }), ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) });
+    const dimensions = basinDimensions($, node, name, length?.[1]);
+    if (dimensions) notes.push(dimensions);
   }
   if (!pools.length) throw new Error("No Göteborg pool descriptions found");
   return { pools, amenities: [...amenities], notes };

@@ -175,7 +175,7 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
 }
 
 function refreshPoolReadings(section, prior, config, html, source, field, read, sourceField = field + "Source") {
-  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector, splitLineBreaks } = config;
+  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector, splitLineBreaks, splitSentences } = config;
   const $ = html === undefined ? undefined : load(html);
   const selected = $ && selector ? $(selector).toArray().flatMap(node => {
     if (!splitLineBreaks) return [normal($(node).text())];
@@ -193,7 +193,8 @@ function refreshPoolReadings(section, prior, config, html, source, field, read, 
         && item[sourceField]?.url === source.url);
       return last?.[field] ? { ...pool, [field]: last[field], [sourceField]: last[sourceField] } : pool;
     }
-    const poolLines = poolHeading ? facilityPageText($, poolHeading) : lines;
+    const scopedLines = poolHeading ? facilityPageText($, poolHeading) : lines;
+    const poolLines = splitSentences ? scopedLines.flatMap(line => line.split(/(?<=[.!?])\s+/u)) : scopedLines;
     const readings = poolLines.filter(line => !prefix || line.toLocaleLowerCase("sv").startsWith(prefix))
       .map(line => read(line, prefix?.length ?? 0)).filter(Boolean);
     if (readings.length && readings.every(value => String(value) === String(readings[0]))) {

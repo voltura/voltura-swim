@@ -8866,11 +8866,15 @@
       "prefixes": { "25 m": "Temperatur i 25-metersbassängen,", "50 m": "Temperatur i 50-metersbassäng," }
     },
     "visit": {
-      "notes": ["Relaxbadet har egen biljett, 18-årsgräns och egna öppettider på vardagar. Besöket får vara högst tre timmar."],
+      "notes": [
+        "Relaxbadet har egen biljett, 18-årsgräns och egna öppettider på vardagar. Besöket får vara högst tre timmar.",
+        "25-metersbassängen är 2–5 meter djup enligt Göteborgs Stads kartläggning från 2024."
+      ],
       "links": [
         { "title": "Relaxbadets öppettider och besöksregler", "url": "https://gotevent.se/arenor/valhallabadet/relaxbadet/" },
         { "title": "Bad- och relaxpriser", "url": "https://gotevent.se/arenor/valhallabadet/priser/" },
         { "title": "Barnbassängens öppettider", "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/barnbassangen/" },
+        { "title": "Stadens kartläggning av bassängerna", "url": "https://www5.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/93ec9160f537fa30c12572aa004b6c1a/7064b0652a23019bc1258ab6004e4b1f/%24FILE/7.%20Bilaga%201%20Rapport.002.pdf#page=4" },
         { "title": "Tider för hopptorn och sviktar", "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/hopptornet/" },
         { "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" },
         { "title": "Tillgänglighet på Valhallabadet", "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/" }
@@ -22438,6 +22442,11 @@
     "contactUrl": "https://kristinedal.nu/kontakt",
     "contactSelector": "p:has(> strong:contains('E-post:')), p:has(> strong:contains('Telefon:')):contains('(reception)')",
     "contactSourceOnly": true,
+    "poolTemperatures": {
+      "selector": ".quart-article-text p",
+      "splitSentences": true,
+      "prefixes": { "25-meters saltvattensbassäng": "Vi på Kristinedals Träningscenter har en motionsbassäng som har en temperatur på" }
+    },
     "district": "Gamlestaden",
     "address": "Byfogdegatan 4",
     "location": [
@@ -22471,7 +22480,8 @@
     ],
     "visit": {
       "notes": [
-        "Ett träningskort krävs. Dagkort kan köpas. Du måste vara simkunnig och använder de banor som är lediga."
+        "Ett träningskort krävs. Dagkort kan köpas. Du måste vara simkunnig och använder de banor som är lediga.",
+        "Saltvattensbassängen är 1,2–1,8 meter djup."
       ],
       "links": [
         {
