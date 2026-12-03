@@ -70,6 +70,17 @@ test("reads Tidanbadet's operator email from its public contact block", async ()
   assert.equal(read(office + other), undefined);
 });
 
+test("Falsterbo reads the operator's general enquiries alongside its separate club roles", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "falsterbo-utomhuspool");
+  const page = '<div class="sa-paragraph__body"><p>Maila gärna din fråga på '
+    + '<a href="/cdn-cgi/l/email-protection"><span class="__cf_email__" data-cfemail="214e4747484244614459404c514d440f4e5346">[email protected]</span></a></p>'
+    + '<p>Vårt telefonnummer 040 - 45 78 60</p><p><a href="tel:040123456">Tävlingsansvarig</a></p></div>';
+  assert.deepEqual(receptionContact(page, venue.contactSelector, venue.contactUrl), {
+    phone: "040 - 45 78 60", email: "office@example.org", source: venue.contactUrl,
+  });
+});
+
 test("Laholm contacts select each pool's phone alongside equipment lending", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const heading = (id, number) => `<div class="sv-text-portlet-content"><h2 id="${id}">Pool</h2>

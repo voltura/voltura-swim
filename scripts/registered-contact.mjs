@@ -30,7 +30,7 @@ export function receptionContact(html, selector, source, venueName) {
       const direct = (venueLabel ? line.replace(venueLabel, "") : line).replace(/[–—]/gu, "-");
       // Some clubs list two visitor contacts together. Keep the first published phone.
       const enquiry = /^vid frågor kontakta [^()\d]+?\s+\(([\d -]+)\)(?:\s+eller\s+.+)?\.?$/iu.exec(direct);
-      const phone = /^(?:(?:telefon(?:nummer|,? reception|\.?nr till badet(?: under öppettiderna)? är)?|(?:tel|tfn)\.?|badet|receptionen|(?:har du andra frågor, )?kontakta vår reception)\s*:?\s*)?((?:0\d{1,3}[- ]?|\+46\s*(?:\(0\)\s*)?)\d[\d -]{3,11}\d)(?:\s*\([^()]+\))?\.?$/iu.exec(enquiry?.[1] ?? direct);
+      const phone = /^(?:(?:telefon(?:nummer|,? reception|\.?nr till badet(?: under öppettiderna)? är)?|vårt telefonnummer|(?:tel|tfn)\.?|badet|receptionen|(?:har du andra frågor, )?kontakta vår reception)\s*:?\s*)?((?:0\d{1,3}(?:\s*-\s*| )?|\+46\s*(?:\(0\)\s*)?)\d[\d -]{3,11}\d)(?:\s*\([^()]+\))?\.?$/iu.exec(enquiry?.[1] ?? direct);
       if (phone) phones.add(phone[1]);
       const email = /^(?:(?:e-?post|mejl)\s*:\s*)?([\w.%+-]+@[\w.-]+\.[a-z]{2,})$/iu.exec(line)
         ?? /^bokning:\s+skicka din bokningsförfrågan(?: i god tid)? via mejl till\s+([\w.%+-]+@[\w.-]+\.[a-z]{2,})(?=\s|\.?$)/iu.exec(line);
