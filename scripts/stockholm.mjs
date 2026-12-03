@@ -12,7 +12,10 @@ export const indoorStatus = "https://sites.google.com/view/statussimhallarna/";
 export const summerWaterConfidence = city + "/trana-gymma-simma/simskola/ova-vattenvana-i-sommar/";
 const supportAdmissionSource = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2025-12-16/agenda/delegationsbeslut-avseende-allmanna-villkorpdf?downloadMode=open#page=2";
 const supportAdmissionNote = "Ledsagare och personliga assistenter i tjänst går in gratis mot arbetslegitimation eller intyg. De betalar entré för eget bad, träning, dusch eller bastu.";
-const supportAdmissionVenues = new Set(["akeshovs-simhall", "skarholmens-simhall", "vastertorps-simhall", "sandsborgsbadet", "tensta-simhall"]);
+const supportAdmissionVenues = new Set([
+  "akeshovs-simhall", "skarholmens-simhall", "vastertorps-simhall", "sandsborgsbadet", "tensta-simhall",
+  "beckomberga-simhall", "eriksdalsbadet", "forsgrenska-badet", "gih-badet",
+]);
 const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-av-vallingby-sim--och-idrottshall/";
 const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2024-09-23/agenda/r2r5-utl-upprustning-och-ombyggnad-av-vallingby-sim-och-idrottshallpdf?downloadMode=open#page=9";
 const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
@@ -1055,6 +1058,21 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const assistanceDogRules = accessibility.filter(note =>
     /^Ledar- och assistanshundar är välkomna, dock inte i dusch och bassängutrymmen\.(?: Förvaring av dessa hundar är också möjlig\.)?$/iu.test(note));
   const visitOffers = groupVisitNotes($, main, item.id);
+  if (item.id === theatre) {
+    visitOffers.push(...accessibility.filter(note => /^Tillgänglig entré och entréhall\.?$/iu.test(note)));
+    if (facilityPageText($, "Motionskurser för dig som har en funktionsnedsättning").some(line =>
+      /^Vi erbjuder motionskurser som är anpassade för dig som har en funktionsnedsättning\. Du hittar mer information och bokar kursen i Aktivitetsbokningen\. Du kan också prata med oss i receptionen eller i bad- och servicedisken för att få hjälp eller tips\.$/iu.test(line))) {
+      visitOffers.push("Du kan få hjälp med anpassade motionskurser i receptionen eller vid bad- och servicedisken. Kurserna bokas i Aktivitetsbokningen.");
+    }
+  }
+  if (item.id === "gih-badet" && visitorGuidance.some(line =>
+    /^Vi erbjuder dig med Fysisk aktivitet på recept ett gratis samtal och rundvandring i anläggningen\. Boka i vår reception eller ring oss!$/iu.test(line))) {
+    visitOffers.push("Du som har fysisk aktivitet på recept kan boka ett kostnadsfritt samtal och en rundvandring per telefon eller i receptionen.");
+  }
+  if (item.id === "beckomberga-simhall" && visitorGuidance.some(line =>
+    /^Motionskurser för personer som har en funktionsnedsättning finns på flera av Stockholms stads simhallar\. Även på Beckomberga\.$/iu.test(line))) {
+    visitOffers.push("Beckomberga simhall erbjuder motionskurser för personer med funktionsnedsättning.");
+  }
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
   if (nalstaMotion) visitNotes.push(nalstaMotion);

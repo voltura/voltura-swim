@@ -1905,9 +1905,11 @@ test("Stockholm applies the verified assistant admission terms to the reviewed i
   });
   const sandsborg = entry("sandsborgsbadet", "indoor");
   const tensta = entry("tensta-simhall", "indoor");
-  const outdoor = entry("sandsborgsbadet", "outdoor");
+  const central = ["beckomberga-simhall", "eriksdalsbadet", "forsgrenska-badet", "gih-badet"].map(id => entry(id, "indoor"));
+  const outdoor = entry("eriksdalsbadet", "outdoor");
+  const closed = entry("kronobergsbadet", "indoor");
   const unrelated = entry("farsta-simhall", "indoor");
-  const entries = [sandsborg, tensta, outdoor, unrelated];
+  const entries = [sandsborg, tensta, ...central, outdoor, closed, unrelated];
   let requests = 0;
   const read = confirmed => async url => {
     assert.match(url, /delegationsbeslut-avseende-allmanna-villkorpdf\?downloadMode=open#page=2$/u);
@@ -1916,11 +1918,12 @@ test("Stockholm applies the verified assistant admission terms to the reviewed i
   };
   await refreshStockholmSupportAdmission(entries, new Map(), undefined, read(true));
   assert.equal(requests, 1);
-  for (const { section } of [sandsborg, tensta]) {
+  for (const { section } of [sandsborg, tensta, ...central]) {
     assert.match(section.visit.notes[1], /i tjänst går in gratis mot arbetslegitimation eller intyg.*eget bad, träning, dusch eller bastu/u);
     assert.equal(section.visit.links[0].title, "Stockholms stads entrévillkor för ledsagare");
   }
   assert.deepEqual(outdoor.section.visit.notes, ["Meddelande"]);
+  assert.deepEqual(closed.section.visit.notes, ["Meddelande"]);
   assert.deepEqual(unrelated.section.visit.notes, ["Meddelande"]);
   const checked = sandsborg.section;
   const prior = new Map([[checked.id, checked]]);
@@ -1930,6 +1933,28 @@ test("Stockholm applies the verified assistant admission terms to the reviewed i
   await refreshStockholmSupportAdmission([fresh], prior, undefined, read(false));
   assert.deepEqual(fresh.section.visit, { notes: ["Meddelande"], links: [] });
   assert.equal(checked.visit.notes.length, 2);
+});
+
+test("Stockholm central pools preserve their own access and reception details", () => {
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const eriks = `<h2>För dig som har en funktionsnedsättning</h2><ul><li>Tillgänglig entré och entréhall</li></ul>
+    <h3>Motionskurser för dig som har en funktionsnedsättning</h3><p>Vi erbjuder motionskurser som är anpassade för dig som har en funktionsnedsättning. Du hittar mer information och bokar kursen i Aktivitetsbokningen. Du kan också prata med oss i receptionen eller i bad- och servicedisken för att få hjälp eller tips.</p>`;
+  const advice = `<h2>Bra att veta</h2><ul><li>Vi erbjuder dig med Fysisk aktivitet på recept ett gratis samtal och rundvandring i anläggningen. Boka i vår reception eller ring oss!</li>
+    <li>Motionskurser för personer som har en funktionsnedsättning finns på flera av Stockholms stads simhallar. Även på Beckomberga.</li></ul>`;
+  const render = (id, name) => parseSection(
+    `<main><h1>${name}</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>${eriks}${advice}</main>`,
+    { id, name, url: `https://motionera.stockholm/trana-gymma-simma/${id}/`, environment: "indoor" }, checkedAt).visit.notes.join(" ");
+  const eriksNotes = render("eriksdalsbadet", "Eriksdalsbadet");
+  assert.match(eriksNotes, /Tillgänglig entré och entréhall.*receptionen eller vid bad- och servicedisken/u);
+  assert.doesNotMatch(eriksNotes, /kostnadsfritt samtal|Beckomberga simhall erbjuder/u);
+  const gihNotes = render("gih-badet", "GIH-badet");
+  assert.match(gihNotes, /kostnadsfritt samtal och en rundvandring per telefon eller i receptionen/u);
+  assert.doesNotMatch(gihNotes, /bad- och servicedisken|Beckomberga simhall erbjuder/u);
+  const beckNotes = render("beckomberga-simhall", "Beckomberga simhall");
+  assert.match(beckNotes, /Beckomberga simhall erbjuder motionskurser för personer med funktionsnedsättning/u);
+  assert.doesNotMatch(beckNotes, /bad- och servicedisken|kostnadsfritt samtal/u);
 });
 
 test("Stockholm keeps Sandsborg's alternative transport address and Tensta's booking conditions venue-specific", () => {
