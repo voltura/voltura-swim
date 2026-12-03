@@ -23,6 +23,12 @@ const nalstabadetLapPhoto = "/siteassets/motionera-simma-och-trana/simhallar/nal
 const vanadisbadetPoolBuilder = "https://www.mynewsdesk.com/se/arcona/pressreleases/arcona-rustar-upp-vanadisbadet-970259";
 const eriksdalVenue = "https://foretagsservice.stockholm/hitta-plats-lokal-och-anlaggning-for-evenemang/evenemangsanlaggning/eriksdalsbadet/";
 const eriksdalMaintenance = city + "/trana-gymma-simma/eriksdalsbadet/fragor-och-svar-om-eriksdalsbadets-renovering/";
+const eriksdalDivingEquipmentLink = {
+  title: "Utrustning för simhopp enligt Svensk Simidrott",
+  url: "https://www.swiss-aquatics.ch/wp-content/uploads/2026/03/9-Nations-Youth-Diving-Meet-2026-Information-Bulletin-2.pdf#page=2",
+};
+const eriksdalDivingEquipmentNote =
+  "Svensk Simidrott anger fyra sviktar på 1 meter, tre sviktar på 3 meter och plattformar på 3, 5, 7,5 och 10 meter.";
 // The City and WWF report names the year-round cafés and reproduces their leases on page 31.
 const cityCafeReport = "https://www.wwf.se/app/uploads/2026/05/kioskvaltaren-final.pdf#page=31";
 const cityCafeReviewedAt = "2026-12-03T19:28:03Z";
@@ -39,6 +45,8 @@ const hogdalenPoolBuilder = "https://peab.se/projekt/hogdalens-simhall-stockholm
 const hogdalenGymProject = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-10-20/agenda/signerad-verksamhetsanpassning-i-hogdalens-sim-och-idrottshall-del-av-orby-41-inriktningsbeslutpdf-50268?downloadMode=open";
 const publicDivingHours = /^Allmänheten har tillgång till simhoppsbassängen på /iu;
 const publicDivingRestrictions = /^(?:Vid tävling utgår allmänhetens tid\.|Simhoppsbassängen har stängt för allmänheten under sommarperioden )/iu;
+const namedIndoorPool = /^(?:Tävlingsbassängen 25|Simbassängen 50|Undervisningsbassängen 17) meter$/u;
+const indoorPoolDepth = /^(?:(?:Bassängen|Undervisningssimbassängen) har justerbart djup, i regel |Djup |När det är vattengymnastik har bassängen normalt sett ett djup av )\d/iu;
 const cityFacilityInventory = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2026-04-21/agenda/bilaga-4-behov-av-och-planerade-idrottsanlaggningar-2026-2045pdf?downloadMode=open";
 const kampementsbadetInventory = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2026-06-15/agenda/r2r7-utl-renovering-och-utveckling-av-kampementsbadet-norra-djurgarden-11-reviderat-inriktningsbeslutpdf?downloadMode=open#page=7";
 // Counts come from the physical size column of the 2026 existing-facility tables.
@@ -839,15 +847,16 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const photos = venuePhotos($, item, source.url);
   if (detail) photos.push(...venuePhotos(detail, item, extras.poolsUrl));
   const uniquePhotos = [...new Map(photos.map(photo => [new URL(photo.url).pathname.replace(/^.*?(?=\/(?:siteassets|filer)\/)/u, ""), photo])).values()];
-  const poolAccessNotes = detail ? poolSections.flatMap(({ title, contents }) =>
+  const poolDetailNotes = detail ? poolSections.flatMap(({ title, contents }) =>
     contents.find("li").toArray().map(node => normal(detail(node).text()))
-      .filter(note => note.length < 230 && /bassänglift/iu.test(note)).map(note => title + " – " + note))
-    : (extras.priorPoolNotes ?? []).filter(note => /^(?:Tävlings|Sim|Undervisnings)bassängen \d+ meter – .*\bbassänglift\b/iu.test(note));
+      .filter(note => note.length < 230 && (/bassänglift/iu.test(note) || namedIndoorPool.test(title) && indoorPoolDepth.test(note)))
+      .map(note => title + " – " + note))
+    : (extras.priorPoolNotes ?? []).filter(note => namedIndoorPool.test(note.split(" – ", 1)[0]));
   const accessDetails = main.find("h3").filter((_index, element) => normal($(element).text()) === "Mer om tillgängligheten")
     .nextUntil("h2, h3", "ul").children("li").toArray().map(node => normal($(node).text()));
   const accessEquipment = accessDetails.filter(note =>
     /^(?:lyft till (?:bassängerna|stora bassängen|stora \(50-meters\) bassängen)|mobil lyft|duschstol (?:på|utan) hjul|duschstol\/pall utan hjul)$/iu.test(note) &&
-      !(note === "Lyft till stora (50-meters) bassängen" && poolAccessNotes.some(detail => /^Simbassängen 50 meter – /iu.test(detail))));
+      !(note === "Lyft till stora (50-meters) bassängen" && poolDetailNotes.some(detail => /^Simbassängen 50 meter – .*\bbassänglift\b/iu.test(detail))));
   const visitOffers = groupVisitNotes($, main, item.id);
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
@@ -884,6 +893,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (divingPool) {
     const accessNotes = divingPool.contents.find("li").toArray().map(node => normal(detail(node).text()));
     visitNotes.push(...accessNotes.filter(note => note.length < 230 && (publicDivingHours.test(note) || publicDivingRestrictions.test(note))));
+  }
+  if (item.id === "forsgrenska-badet") {
+    const adjustable = facts.find(line => /^Två undervisningsbassänger med höj- och sänkbara bottnar\.$/iu.test(line));
+    if (adjustable) visitNotes.push(adjustable);
   }
   if (jarvabadetLayout) {
     visitNotes.push("Motionsbassängen är den djupare delen av den stora bassängen, som är delad med en fast vägg.");
@@ -925,6 +938,12 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   if (jarvabadetLayout) visitLinks.push({ title: "Bassängernas mått", url: jarvabadetCompletionReport });
   if (vanadisBuilderLength) visitLinks.push({ title: "Bassängernas mått enligt entreprenören", url: vanadisbadetPoolBuilder });
+  if (extras.poolsUrl && (poolDetailNotes.length || divingPool)) {
+    visitLinks.push({ title: "Bassänginformation från Stockholms stad", url: extras.poolsUrl });
+  }
+  const divingEquipment = item.id === theatre &&
+    (divingPool || !detail && extras.priorPoolNotes?.includes(eriksdalDivingEquipmentNote));
+  if (divingEquipment) visitLinks.push(eriksdalDivingEquipmentLink);
   const generalVisitNotes = [...new Set(visitNotes)].slice(0, 10);
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
     contact: stockholmVisitorContact($, main, item),
@@ -933,7 +952,8 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos,
-    visit: { notes: [...new Set([...visitOffers, ...poolAccessNotes, ...accessEquipment, ...generalVisitNotes])], links: visitLinks },
+    visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...generalVisitNotes,
+      ...(divingEquipment ? [eriksdalDivingEquipmentNote] : [])])], links: visitLinks },
     sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
     outdoorStatusRequired: item.environment === "outdoor",

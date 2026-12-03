@@ -1098,7 +1098,7 @@ test("Stockholm source parsers decode the seasonal alert and recognize plain-tex
   assert.equal(parseOutdoorStatus(rows).get("nalstabadet"), "Inga rapporterade driftstörningar");
 });
 
-test("Eriksdalsbadet keeps lift availability under the named pool ahead of general equipment", () => {
+test("Eriksdalsbadet keeps depth and lift information under the named indoor pool", () => {
   const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
     .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
   const html = `<main><h1>Eriksdalsbadet</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>
@@ -1108,18 +1108,30 @@ test("Eriksdalsbadet keeps lift availability under the named pool ahead of gener
     url: "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/" };
   const poolsUrl = new URL("bassanger/", item.url).href;
   const poolsHtml = `<main><h1>Bassänger</h1>
-    <h2>Tävlingsbassängen 25 meter</h2><ul><li>En portabel bassänglift finns.</li></ul>
-    <h2>Simbassängen 50 meter</h2><ul><li>En bassänglift finns och är i bruk fram till klockan 15.00 på vardagar.</li></ul>
+    <h2>Tävlingsbassängen 25 meter</h2><ul><li>Bassängen har justerbart djup, i regel 2,6 meter.</li><li>En portabel bassänglift finns.</li></ul>
+    <h2>Simbassängen 50 meter</h2><ul><li>Djup 2,20 meter längs kanterna och 2,60 meter i mitten.</li>
+    <li>En bassänglift finns och är i bruk fram till klockan 15.00 på vardagar.</li></ul>
+    <h2>Undervisningsbassängen 17 meter</h2><ul><li>Undervisningssimbassängen har justerbart djup, i regel 0,90 meter.</li>
+    <li>När det är vattengymnastik har bassängen normalt sett ett djup av 1,30–1,40 meter.</li></ul>
+    <h2>Eriksdalsbadets utomhusbassänger</h2><ul><li>Djup 1,50 meter.</li></ul>
     <h2>Bassängscheman</h2><ul><li>Fråga oss om bassänglift.</li></ul></main>`;
   const checkedAt = "2026-12-03T19:00:00Z";
   const section = parseSection(html, item, checkedAt, { poolsHtml, poolsUrl });
   assert.deepEqual(section.visit.notes, [
+    "Tävlingsbassängen 25 meter – Bassängen har justerbart djup, i regel 2,6 meter.",
     "Tävlingsbassängen 25 meter – En portabel bassänglift finns.",
+    "Simbassängen 50 meter – Djup 2,20 meter längs kanterna och 2,60 meter i mitten.",
     "Simbassängen 50 meter – En bassänglift finns och är i bruk fram till klockan 15.00 på vardagar.",
+    "Undervisningsbassängen 17 meter – Undervisningssimbassängen har justerbart djup, i regel 0,90 meter.",
+    "Undervisningsbassängen 17 meter – När det är vattengymnastik har bassängen normalt sett ett djup av 1,30–1,40 meter.",
     "Mobil lyft",
     "Duschstol på hjul",
   ]);
-  assert.deepEqual(parseSection(html, item, checkedAt, { priorPoolNotes: section.visit.notes }).visit.notes, section.visit.notes);
+  assert.ok(section.pools.every(pool => pool.temperature === undefined));
+  assert.ok(section.visit.links.some(link => link.url === poolsUrl));
+  const unavailable = parseSection(html, item, checkedAt, { poolsUrl, priorPoolNotes: section.visit.notes });
+  assert.deepEqual(unavailable.visit, section.visit);
+  assert.equal(unavailable.sources.details, undefined);
   assert.deepEqual(parseSection(html, item, checkedAt).visit.notes, [
     "Lyft till stora (50-meters) bassängen",
     "Mobil lyft",
@@ -1151,11 +1163,29 @@ test("Stockholm diving towers need explicit hardware and Eriksdalsbadet public a
   const publicTower = parseSection(venue, item, checkedAt, { poolsUrl, poolsHtml: access(publicHours) });
   await refreshStockholmFacilityAmenities(publicTower, undefined, evidence, trySource, checkedAt);
   assert.equal(publicTower.amenities.divingTower?.available, true);
-  assert.deepEqual(publicTower.visit.notes, [publicHours]);
+  assert.deepEqual(publicTower.visit.notes, [publicHours,
+    "Svensk Simidrott anger fyra sviktar på 1 meter, tre sviktar på 3 meter och plattformar på 3, 5, 7,5 och 10 meter."]);
+  assert.ok(publicTower.visit.links.some(link => link.url.startsWith("https://www.swiss-aquatics.ch/")));
+  const unavailable = parseSection(venue, item, checkedAt, { poolsUrl, priorPoolNotes: publicTower.visit.notes });
+  assert.deepEqual(unavailable.visit.notes, publicTower.visit.notes.slice(1));
 
   const clubOnly = parseSection(venue, item, checkedAt, { poolsUrl, poolsHtml: access("Bassängen är bokad av föreningar.") });
   await refreshStockholmFacilityAmenities(clubOnly, publicTower, evidence, trySource, checkedAt);
   assert.equal(clubOnly.amenities.divingTower, undefined);
+});
+
+test("Forsgrénska badet keeps the 27 degree reading on the main pool", () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const floors = "Två undervisningsbassänger med höj- och sänkbara bottnar.";
+  const html = `<main><h1>Forsgrénska badet</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>
+    <h2>Fakta om anläggningen</h2><ul><li>En 25-metersbassäng, djup 1,2 meter–3 meter. Temperatur 27 grader.</li><li>${floors}</li></ul></main>`;
+  const item = { id: "forsgrenska-badet", name: "Forsgrénska badet", environment: "indoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/forsgrenska-badet/" };
+  const section = parseSection(html, item, "2026-12-03T19:00:00Z");
+  assert.deepEqual(section.pools.map(pool => [pool.kind, pool.quantity, pool.temperature]),
+    [["lap", undefined, [27, 27]], ["teaching", 2, undefined]]);
+  assert.ok(section.visit.notes.includes(floors));
 });
 
 test("Stockholm sauna evidence fills only gaps at the named indoor facilities", async () => {

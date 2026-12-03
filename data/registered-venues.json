@@ -615,12 +615,17 @@
     "visit": {
       "notes": [
         "Naturistbad på föreningens söndagstider. Gästbiljett finns. Ta med legitimation och en handduk.",
-        "Ingång B 1 på Bredängshallens gavel."
+        "Ingång B 1 på Bredängshallens gavel.",
+        "Simbassängen är 0,9–1,4 meter djup enligt Monas simskola."
       ],
       "links": [
         {
           "title": "Gästentré och badtider hos Eos",
           "url": "https://nfeos.se/bredangsbadet/"
+        },
+        {
+          "title": "Bassängdjup hos Monas simskola",
+          "url": "https://monasimskola.com/platser/simskola-stockholm/bredangshallen/"
         }
       ]
     },
@@ -2092,7 +2097,11 @@
         "temperature": [
           27,
           27.5
-        ]
+        ],
+        "temperatureSource": {
+          "url": "https://alvsjoaiksimning.se/langbrohallen",
+          "checkedAt": "2026-12-03T20:01:36Z"
+        }
       }
     ],
     "visit": {
