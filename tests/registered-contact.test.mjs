@@ -48,6 +48,14 @@ test("reads the operator's pool enquiry phone and the municipality's pool bookin
   assert.equal(receptionContact(bookings.replace("booking@example.org", ""), ekobadet.contactSelector, ekobadet.contactUrl), undefined);
 });
 
+test("Junsele selects the club office's published pool enquiries number", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "junsele-utomhusbad");
+  const page = '<span class="text_exposed_show"><span>Tele Badet: 0621-11111 (under säsong)</span>'
+    + '<br><span>Övrig tid Kansliet: 0621-22222</span></span>';
+  assert.equal(receptionContact(page, venue.contactSelector, venue.contactUrl).phone, "0621-22222");
+});
+
 test("reception reads a phone and email printed side by side", () => {
   const source = "https://example.org/bath";
   assert.deepEqual(receptionContact("<span>019-196900 | pool@example.org</span>", "span", source), {
