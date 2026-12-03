@@ -5,7 +5,11 @@
       "url": "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html",
       "keys": ["cafe", "relaxArea"],
       "evidence": { "relaxArea": "^Simhallen har en särskild handikappanpassad avdelning med relaxrum, bastu och en uppvärmd" },
-      "unavailableEvidence": { "cafe": "För tillfället håller café(?:t|et) i simhallen stängt" }
+      "unavailableEvidence": { "cafe": "För tillfället håller café(?:t|et) i simhallen stängt" },
+      "accessibilityGuide": {
+        "pattern": "Simhallen har en särskild handikappanpassad avdelning med [^.]+kombibassäng på [^.]+med höj- och sänkbar botten\\..*?De tider som anges är kombibassängen öppen för allmänheten\\. Tiderna varierar från vecka till vecka\\.",
+        "summary": "Kombibassängen ligger i en tillgänglighetsanpassad avdelning och har höj- och sänkbar botten. Se bassängens veckoschema för tider för allmänheten."
+      }
     }],
     "name": "Arvika simhall",
     "municipalityCode": "1784",
@@ -10990,6 +10994,10 @@
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
     "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/aronsbadet.html",
+    "contactUrl": "https://visitlulea.se/destinationer/aronsbadet/",
+    "contactSelector": "div:has(> h2:contains('Kontaktinformation'))",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad.html",
     "address": "Örnäsvägen 115",
     "district": "Örnäset",
@@ -23594,6 +23602,14 @@
     "format": "ronnebyTable",
     "poolDetailsFormat": "ronneby",
     "contactHeading": "Ronneby simhall",
+    "amenitiesPage": {
+      "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Tillganglighet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "I Ronneby simhall finns en stollift som hjälpmedel[^.]+\\. Kontakta oss gärna i förväg för att säkerställa att utrustningen är tillgänglig vid ert besök\\.",
+        "summary": "Det finns en stollift i Ronneby simhall. Kontakta simhallen i förväg för att säkerställa att liften är tillgänglig vid ditt besök."
+      }
+    },
     "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Ronnebysimhall",
     "hoursUrl": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
     "directory": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html",
@@ -24473,6 +24489,13 @@
     "municipalityCode": "1463",
     "operator": "Marks kommun",
     "format": "markKaskad",
+    "amenitiesPage": {
+      "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/bassanger-pa-kaskad",
+      "accessibilityGuide": {
+        "pattern": "\\bTerapibassängen Denna bassäng [^.]+\\..*?har höj- och sänkbar botten[^.]*\\..*?Bassängen är utrustad med lift\\. Bassängen har tider för allmänheten[^.]*\\. Nya terapibassängen Nya terapibassängen [^.]+\\..*?bassängbotten går att höja och sänka[^.]*\\. Bassängen är utrustad med lift\\.",
+        "summary": "Båda terapibassängerna har lift och höj- och sänkbar botten. Den äldre terapibassängen har särskilda tider för allmänheten."
+      }
+    },
     "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad",
     "hoursUrl": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/oppettider-badhuset-kaskad",
     "poolLaneCounts": {
