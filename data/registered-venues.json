@@ -1833,6 +1833,12 @@
       "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "Badet har en hoppbassäng med en enmeterssvikt och ett tremeters hopptorn" }
+    }, {
+      "url": "https://www.halmstadarena.se/om-halmstad-arena/tillganglighet.html",
+      "accessibilityGuide": {
+        "heading": "Badbassänger",
+        "pattern": "^Vi hjälper dig gärna med vår mobila lift som går att använda till alla bassänger förutom bubbelpoolen\\. Liften kräver dock att du har en medföljande assistent som hjälper till\\."
+      }
     }],
     "name": "Halmstad Arena Bad",
     "municipalityCode": "1380",
@@ -4130,6 +4136,13 @@
   },
   {
     "id": "lycksele-simhall",
+    "amenitiesPage": {
+      "url": "https://www.lyckselesimhall.se/tillgaumlnglighet.html",
+      "selector": "div.paragraph",
+      "accessibilityGuide": {
+        "pattern": "(?<description>Till stora bassängen, mellanbassängen och bubbelpoolen finns en bassänglyft[^.]*\\.|Vill du ta med din rullstol in i simhallen måste hjulskydd sättas på\\.)"
+      }
+    },
     "name": "Lycksele simhall",
     "operator": "Lycksele kommun",
     "municipalityCode": "2481",
@@ -8511,6 +8524,13 @@
   },
   {
     "id": "larkans-familjebad",
+    "amenitiesPage": {
+      "url": "https://www.sala.se/info/14135",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet till bassängerna",
+        "pattern": "^Vi har en lift som kan hjälpa dig med förflyttningen i och ur bassängerna\\."
+      }
+    },
     "name": "Lärkans familjebad",
     "operator": "Sala kommun",
     "municipalityCode": "1981",
@@ -10404,6 +10424,13 @@
   },
   {
     "id": "ornahallens-halsocenter",
+    "amenitiesPage": {
+      "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "(?<description>I simhallen finns en mobil bassänglyft som kan användas vid stora och lilla bassängen\\. Personal hjälper till att ta fram lyften och visar hur den fungerar\\.)"
+      }
+    },
     "name": "Örnahallens Hälsocenter",
     "municipalityCode": "1315",
     "operator": "Hylte kommun",
@@ -12152,6 +12179,13 @@
   },
   {
     "id": "fagerstahallen",
+    "amenitiesPage": {
+      "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/tillganglighet",
+      "accessibilityGuide": {
+        "heading": "Bassänglyft",
+        "pattern": "^(?<description>I simhallen finns en bassänglyft som kan användas för att lätt kunna ta sig ner i bassängen\\. Vi har även en separat lyft för bubbelpoolen\\.)"
+      }
+    },
     "poolTemperatures": {
       "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall",
       "heading": "Inomhusbadet",
@@ -12235,6 +12269,13 @@
   },
   {
     "id": "fagerstahallen-utebad",
+    "amenitiesPage": {
+      "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/tillganglighet",
+      "accessibilityGuide": {
+        "heading": "Bassänglyft",
+        "pattern": "(?<description>När vi har öppet utomhus finns även en lyft i anslutning till stora bassängen\\.)$"
+      }
+    },
     "outdoorSummerOnly": "Utomhusbadet är endast öppet på sommaren.",
     "poolTemperatures": {
       "heading": "Utomhusbadet",
@@ -24680,6 +24721,13 @@
   },
   {
     "id": "kronoskogsbadet",
+    "amenitiesPage": {
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-TillganglighetenpaKronoskogsbadetforbattras",
+      "accessibilityGuide": {
+        "heading": "Tillgängligheten på Kronoskogsbadet förbättras",
+        "pattern": "(?<description>Det finns en mobil ramp och bassänglift som kan användas av den som behöver hjälp att ta sig i och ur vattnet\\. Kontakta personalen om du behöver använda dessa hjälpmedel\\.)"
+      }
+    },
     "name": "Kronoskogsbadet",
     "municipalityCode": "0781",
     "operator": "Ljungby kommun",
@@ -24722,7 +24770,7 @@
     },
     "visit": {
       "notes": [
-        "Fri entré under sommarsäsongen. Mobil bassängramp och lift finns."
+        "Fri entré under sommarsäsongen."
       ],
       "links": []
     },
@@ -26633,6 +26681,13 @@
   },
   {
     "id": "ulricehamns-simhall",
+    "amenitiesPage": {
+      "url": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/regler-sakerhet-och-tillganglighet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet och säkerhet",
+        "pattern": "^(?:anpassade omklädningsrum med duschar, brits och duschstolar|bassänglift)\\.$"
+      }
+    },
     "name": "Ulricehamns simhall",
     "municipalityCode": "1491",
     "operator": "Ulricehamns kommun",
@@ -27021,7 +27076,13 @@
         "Motionsbassäng": "Välkommen till Nästegårdsbadet i Kvänum!"
       }
     },
-    "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html", "keys": ["accessible"] },
+    "amenitiesPage": {
+      "url": "https://vara.se/varabadhus/infordittbesok/tillganglighet.1313.html",
+      "accessibilityGuide": {
+        "heading": "Nästegårdsbadet",
+        "pattern": "^(?:Ramp finns för att komma in i byggnaden|Lift ner till poolen finns, be personalen om hjälp)\\.$"
+      }
+    },
     "name": "Nästegårdsbadet",
     "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
     "hoursUrl": "https://vara.se/varabadhus/oppettiderochpriser/oppettidernastegardsbadet.1350.html",
@@ -27089,7 +27150,13 @@
       "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
       "prefixes": { "Motionsbassäng": "Välkommen till Vara utomhusbad" }
     },
-    "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html", "keys": ["accessible"] },
+    "amenitiesPage": {
+      "url": "https://vara.se/varabadhus/infordittbesok/tillganglighet.1313.html",
+      "accessibilityGuide": {
+        "heading": "Vara utomhusbad",
+        "pattern": "^(?:Hela anläggningen är på markplan|Stora bassängen har en bred trappa med kraftiga ledstänger, dock finns ingen personlyft eller hiss ner i vattnet)\\.$"
+      }
+    },
     "name": "Vara utomhusbad",
     "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
     "hoursUrl": "https://vara.se/varabadhus/oppettiderochpriser/oppettiderutomhusbadet.1351.html",

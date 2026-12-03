@@ -15056,7 +15056,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             const { heading, pattern } = accessibilityGuide;
             const accessLines = heading ? facilityPageText(page, heading) : lines;
             const match = new RegExp(pattern, "iu");
-            const description = [...new Set(accessLines.filter(line => match.test(line)))].join(" ");
+            const descriptions = accessLines.flatMap(line => {
+              const found = match.exec(line);
+              if (!found) return [];
+              const description = found.groups?.description ?? line;
+              return [description.charAt(0).toLocaleUpperCase("sv") + description.slice(1)];
+            });
+            const description = [...new Set(descriptions)].join(" ");
             return { offers, guide: { description } };
           });
           if (confirmed) {
