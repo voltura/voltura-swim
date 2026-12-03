@@ -5,7 +5,7 @@ import { waterTemperature } from "./medley-pool-temperatures.mjs";
 // The family-bath descriptions link the water temperature to a named pool.
 // A venue-wide minimum/maximum also appears on many pages and is never a pool reading.
 const reviewedFamilyPages = new Set(["centralbadet", "hjortensbergsbadet", "jarfallabadet", "logarangsbadet",
-  "munktellbadet", "sollentuna-sim-och-sporthall", "tyreso-aquarena", "vilundabadet"]);
+  "munktellbadet", "sollentuna-sim-och-sporthall", "taby-simhall", "tyreso-aquarena", "vilundabadet"]);
 
 const names = new Map([
   ["stora bassängen", ["Simbassäng", "lap"]], ["äventyret", ["Äventyrsbad", "leisure"]],
@@ -49,6 +49,10 @@ export function familyPoolTemperatures($) {
     if (label && /temperatur(?:en)?\s+(?:i undervisningsbassängen\s+)?(?:håller |är )?\d/iu.test(line)) add(...names.get(label), line);
     if (/^(?:Den (?:stora bassängen|största simbassängen)|Här i [^.]*har vi (?:en )?\d+-metersbassäng)\b/iu.test(line)
       && /(?:temperatur(?:en)? (?:på |är )?\d|håller \d+(?:[.,]\d+)? graders temperatur)/iu.test(line)) add("Simbassäng", "lap", line);
+  }
+  for (const node of $("main article li")) {
+    const adultHotTub = normal($(node).text()).match(/^Vuxenbubbelpool (\d+(?:[.,]\d+)?)\s*[°º]$/iu);
+    if (adultHotTub) add("Vuxenbubbelpool", "leisure", adultHotTub[1] + "°C");
   }
   return [...pools.values()].filter(Boolean);
 }

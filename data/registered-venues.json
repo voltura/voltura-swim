@@ -2314,6 +2314,10 @@
   },
   {
     "id": "morbybadet",
+    "poolTemperatures": {
+      "selector": "main .page-component-center-benefits > div",
+      "prefixes": { "Barnpool": "Barnpool (" }
+    },
     "poolLaneCounts": {
       "selector": "main .page-component-center-benefits > div",
       "prefixes": { "25 m": "25-meters bassäng (" }
@@ -2954,6 +2958,11 @@
   },
   {
     "id": "bro-simhall",
+    "poolTemperatures": {
+      "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/vara-bassanger.html",
+      "headings": { "25 m": "Stora bassängen" },
+      "prefixes": { "25 m": "Den stora bassängen är en 25-metersbassäng med" }
+    },
     "name": "Bro simhall",
     "municipalityCode": "0139",
     "operator": "Upplands-Bro kommun",
