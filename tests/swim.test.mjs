@@ -258,6 +258,24 @@ test("Harads requests its event calendar from the start of the current Stockholm
   assert.deepEqual(hoursFor(section, section.hours[0], date), [{ start: 1020, end: 1170 }]);
 });
 
+test("Stockholm outdoor pools retain the published half hour after their last admission", () => {
+  const url = "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/kampementsbadet/";
+  const item = { id: "kampementsbadet", name: "Kampementsbadet", url, environment: "outdoor" };
+  const date = "2026-07-07";
+  const page = rule => `<main><h1>Kampementsbadet</h1><h2>Bra att veta</h2><ul><li>${rule}</li></ul>
+    <div><h2>Öppettider</h2><dl class="regular-opening-hours-list"><dt>Måndag–söndag</dt><dd>09:00–18:00</dd></dl></div></main>`;
+  for (const rule of ["Du får träna och simma en halvtimme efter receptionens stängning.",
+    "Aktivitet möjlig en halvtimme efter receptionens stängning."]) {
+    const section = parseSection(page(rule), item, date + "T10:00:00Z");
+    const [swim, entry] = section.hours;
+    assert.equal(entry.kind, "entry");
+    assert.deepEqual(hoursFor(section, swim, date), [{ start: 540, end: 1110 }]);
+    assert.deepEqual(publicHoursFor(section, swim, date), [{ start: 540, end: 1080 }]);
+  }
+  const section = parseSection(page("Receptionen tar endast kort."), item, date + "T10:00:00Z");
+  assert.equal(section.hours.length, 1);
+});
+
 test("Karlsrobadet preserves reception hours and imports pre-purchased pass entry during the holiday", () => {
   const venue = { id: "karlsrobadet", name: "Karlsrobadet", municipalityCode: "1285", format: "karlsrobadet",
     url: "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/" };

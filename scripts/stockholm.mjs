@@ -356,9 +356,16 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     const text = hoursRoot.find(".regular-opening-hours-list dt").toArray().map(element => normal($(element).text() + " " + $(element).next("dd").text()));
     const week = parseWeek(text);
     const restricted = item.id === "stora-skondals-bassangbad";
-    if (week.every(day => day !== null)) hours.push({ label: "", kind: "swim",
-      week: restricted ? week.map(day => day.map(interval => ({ ...interval, restricted: true }))) : week,
-      notes: restricted ? ["Tillträde för personer med funktionsnedsättning och deras gäster."] : [], source });
+    const receptionHours = item.environment === "outdoor" && main.find("li").toArray().some(element =>
+      /^(?:Du får (?:träna och )?simma|Aktivitet möjlig) en halvtimme efter receptionens stängning\.$/iu.test(normal($(element).text())));
+    if (week.every(day => day !== null)) {
+      hours.push({ label: "", kind: "swim", week: week.map(day => day.map(interval => ({
+        ...interval,
+        ...(restricted && { restricted: true }),
+        ...(receptionHours && { end: Math.min(1440, interval.end + 30) }),
+      }))), notes: restricted ? ["Tillträde för personer med funktionsnedsättning och deras gäster."] : [], source });
+      if (receptionHours) hours.push({ label: "Insläpp", kind: "entry", week, notes: [], source });
+    }
   }
   const heading = normal(main.find("h1").text());
   const lead = main.find("p").toArray().slice(0, 8).map(node => normal($(node).text()));
