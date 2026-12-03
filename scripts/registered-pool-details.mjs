@@ -183,3 +183,18 @@ export function midgardsbadetOutdoorDetails($) {
   }
   return { pools, schedules: [], notes: note ? [note] : [] };
 }
+
+export function harjedalenPoolDetails($, venue) {
+  const card = $("main li a[href]").filter((_, node) => {
+    const href = $(node).attr("href");
+    return URL.canParse(href, venue.directory) && new URL(href, venue.directory).href === venue.url;
+  });
+  const description = normal(card.find("p").text());
+  if (card.length !== 1 || !description) throw new Error("Missing municipal directory entry for " + venue.name);
+  const items = description.toLocaleLowerCase("sv").split(/\s*[,;]\s*/u);
+  return {
+    pools: items.includes("simbassäng") ? [{ name: "Simbassäng" }] : [],
+    amenities: items.includes("bastu") ? ["sauna"] : [],
+    notes: [],
+  };
+}

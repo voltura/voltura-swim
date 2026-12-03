@@ -10,7 +10,7 @@ import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
-import { botkyrkaPoolDetails, ekeroPoolDetails, hakkasPoolDetails, huddingePoolDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
+import { botkyrkaPoolDetails, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
 
@@ -14881,6 +14881,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           const details = await trySource(url, async () => {
             const html = await fetchOfficial(url);
             if (serviceGuide) return goteborgPoolDetails(section, html);
+            if (venue.format === "harjedalenMunicipalSwim") return harjedalenPoolDetails(load(html), venue);
             return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), url, today, stamp) : parsePools(section, html, factsHtml);
           });
           if (details) {
@@ -14892,9 +14893,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           } else if (prior?.sources.details?.url === url) {
             section.pools = prior.pools;
             section.sources.details = prior.sources.details;
-            section.visit = prior.visit;
+            if (venue.format !== "harjedalenMunicipalSwim") section.visit = prior.visit;
             if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules;
-            else for (const key of serviceGuide ? ["divingTower", "relaxArea", "hotTub"] : ["cafe", "sauna", "hotTub"]) {
+            else if (venue.format === "harjedalenMunicipalSwim") {
+              if (prior.amenities.sauna?.available) section.amenities.sauna = prior.amenities.sauna;
+            } else for (const key of serviceGuide ? ["divingTower", "relaxArea", "hotTub"] : ["cafe", "sauna", "hotTub"]) {
               if (prior.amenities[key]?.available && !section.amenities[key]?.available) section.amenities[key] = prior.amenities[key];
             }
           }
