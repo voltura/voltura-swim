@@ -612,16 +612,13 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   };
   const cityCafe = item.environment === "indoor" && Object.hasOwn(cityCafes, item.id) && cityCafes[item.id];
   if (cityCafe) amenities.cafe ??= { available: true, source: fieldSource(cityCafeReport, cityCafeReviewedAt) };
-  if (facts.some(line => /^Hopptorn på \d+(?:[,.]\d+)? meter$/iu.test(line))) {
-    amenities.divingTower = { available: true, source };
-  }
   if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) amenities.hotTub = { available: false };
   if (notices.some(notice => /bastu är igång/iu.test(notice.text))) amenities.sauna = { available: true };
   if (amenities.sauna.available === null && saunaOperatingNormally) amenities.sauna = { available: true, source };
   if (item.environment === "outdoor" && facts.some(line => /^servering(?: som ligger i anslutning till badet\.)?$/iu.test(line))) {
     amenities.cafe = { available: true, source };
   }
-  const divingTower = facts.find(line => /^Hopptorn på \d+(?:,\d+)? meter\.?$/iu.test(line));
+  const divingTower = facts.find(line => /^Hopptorn på \d+(?:[,.]\d+)? meter\.?$/iu.test(line));
   if (divingTower) amenities.divingTower = { available: true, source };
   const swimmingFloorAccess = item.id === "vastertorps-simhall" && visitorInfo.find(line =>
     /^Simhallen ligger på ett helt separat plan, utan hiss eller ramp\./iu.test(line));
