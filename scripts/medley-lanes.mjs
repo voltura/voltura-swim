@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { dividedGroups, dividedLaneWindows, jarfallabadetShortCourses } from "./medley-divided-lanes.mjs";
-import { hoursFor, noticeApplies, publicHoursFor } from "../src/availability.ts";
+import { hoursFor, noticeApplies, publicHoursFor, weekday } from "../src/availability.ts";
 import { stockholmTime } from "./classes.mjs";
 
 // A booking unit can contain several pools, divided lanes, outdoor areas or training rooms.
@@ -241,6 +241,25 @@ function tabyPublicWindows(section, windows, today) {
   });
 }
 
+function sollentunaPublicWindows(section, windows) {
+  const group = section.hours.find(item => item.kind === "swim" && item.label === "Simhallen (25 m bassäng)");
+  const days = ["måndagar", "tisdagar", "onsdagar", "torsdagar", "fredagar", "lördagar", "söndagar"];
+  const restrictions = (group?.notes ?? []).flatMap(note => {
+    const match = /^(\p{L}+)\s+(\d{1,2})[.:](\d{2})\s*[-–]\s*(\d{1,2})[.:](\d{2})\s+(?:lek \(ingen motionssim\)|familjebad \(inga motionsbanor\))/iu.exec(note);
+    if (!match) return [];
+    const [, day, hourFrom, minuteFrom, hourTo, minuteTo] = match;
+    return [{ day: days.indexOf(day.toLowerCase()), start: Number(hourFrom) * 60 + Number(minuteFrom),
+      end: Number(hourTo) * 60 + Number(minuteTo) }];
+  });
+  return windows.flatMap(window => {
+    const restriction = restrictions.find(item => item.day === weekday(window.date) && item.start < window.end && item.end > window.start);
+    if (!restriction) return [window];
+    // Both official sources apply here. Keep the known counts outside the disputed period.
+    return [{ ...window, end: Math.min(window.end, restriction.start) },
+      { ...window, start: Math.max(window.start, restriction.end) }].filter(item => item.start < item.end);
+  });
+}
+
 export async function collectMedleyLanes(section, previous, homeHtml, fetchOfficial, trySource, checkedAt, today) {
   const slug = section.website?.split("/").at(-2);
   const isSolna = slug === "solna-simhall";
@@ -269,8 +288,11 @@ export async function collectMedleyLanes(section, previous, homeHtml, fetchOffic
   const length = divided || outdoor50m.has(slug) ? 50 : 25;
   const pools = section.pools.filter(pool => pool.length === length && (!pool.kind || pool.kind === "lap"));
   const pool = pools.length === 1 ? pools[0] : undefined;
-  const admittedLanes = windows => isTaby ? tabyPublicWindows(section, windows, today)
-    : publicWindows(section, windows, length, today, isSolna ? 2 : undefined);
+  const admittedLanes = windows => {
+    if (isTaby) return tabyPublicWindows(section, windows, today);
+    const admitted = publicWindows(section, windows, length, today, isSolna ? 2 : undefined);
+    return slug === "sollentuna-sim-och-sporthall" ? sollentunaPublicWindows(section, admitted) : admitted;
+  };
   let lanes;
   if (current) {
     if (pool?.lanes && current.lanes && pool.lanes !== current.lanes) return;

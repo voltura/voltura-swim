@@ -74,6 +74,35 @@ test("Medley whole-lane numbers handle zero-based inventories, ambiguous layouts
   assert.throws(() => medleyLaneWindows([...resources, { id: 3, name: "Bana 0 Grunda" }], schedule, summer, summer, "harjagersbadet"), /Ambiguous/u);
 });
 
+test("Sollentuna does not publish lane counts where Medley's own hours exclude lap swimming", async () => {
+  const slug = "sollentuna-sim-och-sporthall";
+  const site = `https://www.medley.se/${slug}/`;
+  const url = site + "bassangschema/";
+  const config = `<script>const facility = {"slug":"${slug}","key":1};</script>`;
+  const base = "https://api-brp.medley.se/BusinessUnits/1/BookableResources";
+  const resource = { id: 1, name: "Bana 1" };
+  const booking = (date, start, end) => ({ duration: { start: `${date}T${start}:00Z`, end: `${date}T${end}:00Z` },
+    product: { name: "*Motionssim" } });
+  const section = {
+    website: site, schedules: [{ title: "Bassängschema", url }], pools: [{ name: "25 m", length: 25, kind: "lap" }],
+    exceptions: [], holidays: [], hours: [{ kind: "swim", label: "Simhallen (25 m bassäng)", poolLength: 25,
+      week: Array(7).fill([{ start: 360, end: 1290 }]), notes: ["Torsdagar 15.45 - 19.00 Lek (ingen motionssim)",
+        "Fredagar 15.00 - 18.00 Familjebad (inga motionsbanor) 18.00 - 20.30 Lek & Motionssim"] }],
+  };
+  const contents = new Map([
+    [url, `<link rel="canonical" href="${url}">${config}<medley-pool-schedule></medley-pool-schedule>`],
+    [base, [{ id: 379, name: "Simhall Internet" }]], [base + "/379/Items", [resource]],
+    [base + "/379/Schedule?itemId=0&periodStart=2026-12-03&periodEnd=2026-12-09", [{ resource: { ...resource,
+      bookings: [booking(date, "14:30", "19:00"), booking("2026-12-04", "14:00", "14:45"), booking("2026-12-04", "17:00", "18:00")],
+    } }]],
+  ]);
+  await collectMedleyLanes(section, undefined, `<link rel="canonical" href="${site}">${config}`,
+    async request => { assert(contents.has(request)); return contents.get(request); }, (_, read) => read(), stamp, date);
+  assert.deepEqual(section.schedules[0].windows.map(w => [w.date, w.start, w.end, w.publicLanes]),
+    [[date, 930, 945, 1], [date, 1140, 1200, 1], ["2026-12-04", 1080, 1140, 1]]);
+  assert.equal(section.pools[0].lanes, 1);
+});
+
 test("Täby only reports a matched full-length booking during the advertised 50 m hours", async () => {
   const slug = "taby-simhall", site = `https://www.medley.se/${slug}/`, url = site + "bassangschema/";
   const today = "2026-12-03";
