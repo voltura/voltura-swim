@@ -13002,6 +13002,21 @@ function parseSeason($, venue, source, today) {
     if (today < opens) return { closure: { from: year > currentYear ? today : `${year}-01-01`, to: addDays(opens, -1), text: "Stängt för säsongen", url: source.url } };
     if (today > closes && currentYear === year) return { closure: { from: addDays(closes, 1), to: `${year}-12-31`, text: "Stängt för säsongen", url: source.url } };
   }
+  const reservation = venue.reservationEvidence;
+  if (reservation) {
+    const rule = new RegExp(reservation.pattern, "iu");
+    if (!lines($, $(reservation.selector)).some(line => rule.test(line))) return {};
+    const url = reservation.url ?? source.url;
+    const linked = !reservation.url || $("a[href]").toArray().some(node => {
+      const href = $(node).attr("href");
+      return URL.canParse(href, source.url) && new URL(href, source.url).href === url;
+    });
+    return {
+      reservationOnly: true,
+      booking: linked ? [{ title: reservation.title, url }] : [],
+      bookingSource: { ...source },
+    };
+  }
   return {};
 }
 
@@ -15882,6 +15897,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
     booking: timetable.booking ?? venue.booking ?? [], sources: { hours: timetable.hoursSource ?? source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
+      ...(timetable.bookingSource && { booking: timetable.bookingSource }),
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };

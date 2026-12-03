@@ -3803,6 +3803,30 @@ test("Actic applies shared holiday hours within the bath and gym carousels", asy
   assert.throws(() => parse(html.replace("Actic Grosvad", "Actic Södertälje Sydpoolen")), /Missing Actic opening-hours page/u);
 });
 
+test("Private pool bookings use the operator's current rule and named booking link", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const varvet = registry.find(entry => entry.id === "varvets-bad-ellos");
+  const kaitum = registry.find(entry => entry.id === "kaitumbadet");
+  const date = "2026-12-03", checkedAt = date + "T10:00Z";
+  const parse = (venue, html) => parseRegistered(venue, html, undefined, date, checkedAt).sections[0];
+  const privateRule = "När du bokar hos oss har du alltid hela badanläggningen helt för dig själv.";
+  const bookingUrl = "https://www.timecenter.se/hotellvarvet/";
+  const hotel = `<h2>Simbassängen helt för er själva!</h2><p>${privateRule}</p><a href="${bookingUrl}">BOKA HÄR</a>`;
+  const hall = parse(varvet, hotel);
+  assert.equal(hall.reservationOnly, true);
+  assert.deepEqual(hall.hours, []);
+  assert.deepEqual(hall.booking, [{ title: "Lediga badtider och priser", url: bookingUrl }]);
+  assert.deepEqual(hall.sources.booking, { url: varvet.url, checkedAt });
+  assert.equal(parse(varvet, hotel.replace(privateRule, "Se våra öppettider för allmänheten.")).reservationOnly, undefined);
+  assert.deepEqual(parse(varvet, hotel.replace(bookingUrl, "https://www.timecenter.se/massage/")).booking, []);
+  const closed = parse({ ...varvet, closedPattern: "Badanläggningen har stängt", closureText: "Tillfälligt stängt" },
+    hotel + "<p>Badanläggningen har stängt</p>");
+  assert.equal(closed.closure.text, "Tillfälligt stängt");
+  const municipal = parse(kaitum, "<main><p>Föreningar, privatpersoner och företag är välkomna att boka vår varmvattenbassäng vid Kaitumgården, Östra skolans simhall samt sporthall.</p></main>");
+  assert.equal(municipal.reservationOnly, true);
+  assert.deepEqual(municipal.booking, [{ title: "Schema och bokning för Kaitumbadet", url: kaitum.url }]);
+});
+
 test("Simhallsbadet keeps public lap hours on non-holiday weekdays alongside the diving basin closure", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(entry => entry.id === "simhallsbadet-malmo");

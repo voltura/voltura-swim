@@ -5787,6 +5787,10 @@
           "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/oppettider.html"
         },
         {
+          "title": "Boka simhallen eller vattenträning",
+          "url": "https://prod.e-srv.se/facilities/nossebrobadet"
+        },
+        {
           "title": "Simskola, babysim och minisim",
           "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/simskola-babysim-och-minisim.html"
         }
@@ -10712,6 +10716,11 @@
     "directory": "https://www.jokkmokk.se/kultur-och-fritid/idrott-och-motion/bad-och-idrottsanlaeggningar/",
     "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
     "requiredText": "Föreningar, privatpersoner och företag är välkomna att boka vår varmvattenbassäng",
+    "reservationEvidence": {
+      "selector": "main p",
+      "pattern": "^Föreningar, privatpersoner och företag är välkomna att boka vår varmvattenbassäng vid Kaitumgården\\b",
+      "title": "Schema och bokning för Kaitumbadet"
+    },
     "address": "Storgatan 47",
     "district": "Jokkmokk",
     "location": [66.605550, 19.836940],
@@ -10719,11 +10728,7 @@
     "contact": { "email": "bokning.kulturochfritid@jokkmokk.se" },
     "factsSelector": "p:contains('Föreningar, privatpersoner och företag är välkomna att boka')",
     "visit": {
-      "notes": ["Privatpersoner kan boka bassängen i mån av plats. Förbokning krävs."],
-      "links": [{
-        "title": "Schema och bokning för Kaitumbadet",
-        "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/"
-      }]
+      "notes": ["Privatpersoner kan boka bassängen i mån av plats. Förbokning krävs."]
     },
     "photoSources": [
       {
@@ -12199,6 +12204,12 @@
     },
     "factsSelector": "p:has(a[href='mailto:relax@hotellvarvet.se'])",
     "requiredText": "Simbassängen helt för er själva!",
+    "reservationEvidence": {
+      "selector": "p",
+      "pattern": "\\bnär du bokar hos oss har du alltid hela badanläggningen helt för dig själv\\.",
+      "title": "Lediga badtider och priser",
+      "url": "https://www.timecenter.se/hotellvarvet/"
+    },
     "pools": [
       {
         "name": "Simbassäng",
@@ -12217,12 +12228,6 @@
       "notes": [
         "Förboka en egen badtid i bassängen. Aktuella lediga tider och priser visas i bokningen.",
         "Barn under 13 år och personer som inte är simkunniga ska bada med en vuxen."
-      ],
-      "links": [
-        {
-          "title": "Lediga badtider och priser",
-          "url": "https://www.timecenter.se/hotellvarvet/"
-        }
       ]
     },
     "photoSources": [
