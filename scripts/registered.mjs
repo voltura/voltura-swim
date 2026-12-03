@@ -856,7 +856,12 @@ function parseHedensBy($, _venue, source, today) {
     return { from: term.until, ...(next && { to: addDays(next.from, -1) }), text: term.reason, url: source.url };
   });
   const closure = breaks.find(period => period.from <= today && (!period.to || today <= period.to));
-  return { hours: [group], exceptions, closure, notices: breaks.filter(period => period.from > today) };
+  const reservationOnly = $("main p").toArray().some(node =>
+    /varje timm[ae] är bokad för olika grupper och föreningar/iu.test(normal($(node).text())));
+  const link = $("main a[href]").toArray().find(node => /^Boka bassängen\b/iu.test(normal($(node).text())));
+  const url = link && URL.parse($(link).attr("href"), source.url);
+  const booking = url?.origin === "https://minasidor.ockero.se" && !url.username && !url.password ? [{ title: "Boka bassängen", url: url.href }] : [];
+  return { hours: [group], exceptions, closure, notices: breaks.filter(period => period.from > today), reservationOnly, booking };
 }
 
 function parsePartilleBjorndammen($, _venue, source, today) {
@@ -14741,9 +14746,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       ...Object.fromEntries(visitorAmenityKeys.filter(key => venue.amenities?.includes(key)).map(key => [key, { available: true }])),
     },
     statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
-    ...(venue.reservationOnly && { reservationOnly: true }),
+    ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
-    booking: venue.booking ?? [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
+    booking: timetable.booking ?? venue.booking ?? [], sources: { hours: source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
