@@ -10019,6 +10019,14 @@
   },
   {
     "id": "klitterbadet",
+    "poolTemperatures": {
+      "prefixes": {
+        "Motionsbassäng": "Vår 50-metersbassäng har",
+        "Undervisningsbassäng": "För de yngsta barnen har vi en undervisningsbassäng",
+        "Aktivitetsbassäng": "Aktivitetsbassängen innehåller sötvatten och har en temperatur",
+        "Barnbassäng": "Bassängen är cirka 65 kvadratmeter stor och håller en temperatur"
+      }
+    },
     "contactUrl": "https://klitterbadet.se/om-vara-bad/klitterbadet",
     "contactSelector": "[id=\"footer#0\"]",
     "name": "Klitterbadet",
@@ -10035,10 +10043,11 @@
     "location": [56.8895, 12.4954],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "pools": [
-      { "name": "Motionsbassäng", "kind": "lap", "length": 50, "lanes": 8 },
-      { "name": "Aktivitetsbassäng", "kind": "teaching", "temperature": [34, 34] },
-      { "name": "Barnbassäng", "kind": "leisure" },
-      { "name": "Vattenlekland", "kind": "leisure" }
+      {"name": "Motionsbassäng", "kind": "lap", "length": 50, "lanes": 8},
+      {"name": "Undervisningsbassäng", "kind": "teaching"},
+      {"name": "Aktivitetsbassäng", "kind": "teaching", "length": 12},
+      {"name": "Barnbassäng", "kind": "leisure"},
+      {"name": "Bubbelpool", "kind": "leisure"}
     ],
     "groups": [
       { "calendar": "Reception", "label": "Reception", "kind": "entry" },
@@ -20103,6 +20112,15 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "umelagun",
+    "poolTemperatures": {
+      "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/bassanger.4.27a2de8b172da059ace1c81.html",
+      "prefixes": {
+        "25-metersbassäng": "En 25 meter lång motions- och träningsbassäng",
+        "Stranden": "Stranden sluttar långsamt nedåt",
+        "Barnpool": "Här kan de små barnen roa sig med gungor",
+        "Runda poolerna": "Fyra stycken små runda pooler där vattnet"
+      }
+    },
     "name": "Umelagun",
     "format": "seasonNotice",
     "url": "https://www.umea.se/umelagun",
@@ -20114,16 +20132,10 @@
     ],
     "environment": "outdoor",
     "pools": [
-      {
-        "name": "25-metersbassäng",
-        "length": 25,
-        "lanes": 6,
-        "kind": "lap"
-      },
-      {
-        "name": "Barn- och lekbassänger",
-        "kind": "leisure"
-      }
+      {"name": "25-metersbassäng", "length": 25, "lanes": 6, "kind": "lap"},
+      {"name": "Stranden", "kind": "leisure"},
+      {"name": "Barnpool", "kind": "leisure"},
+      {"name": "Runda poolerna", "kind": "leisure", "quantity": 4}
     ],
     "closedPattern": "Umelagun är stängt för sommaren",
     "photoSources": [

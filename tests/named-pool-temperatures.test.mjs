@@ -19,4 +19,6 @@ test("municipal readings stay with their basin and the correct part of a shared 
   assert.deepEqual(outage.pools[0].temperatureSource, source);
   refreshNamedPoolTemperatures(outage, section, config, html.replace("32 grader", "läs mer"), next);
   assert.equal(outage.pools[0].temperature, undefined);
+  refreshNamedPoolTemperatures(outage, undefined, config, html.replace("32 grader", "mellan 31 och 33 grader"), next);
+  assert.deepEqual(outage.pools[0].temperature, [31, 33]);
 });
