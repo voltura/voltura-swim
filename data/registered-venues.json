@@ -25346,6 +25346,12 @@
   },
   {
     "id": "sorsele-simhall",
+    "amenitiesPage": {
+      "url": "https://www.sorsele.se/kultur-och-fritid/simhall/",
+      "selector": "main p:contains('I simhallen finns enklare försäljning')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I simhallen finns enklare försäljning av fika och glass under badtiderna\\." }
+    },
     "name": "Sorsele simhall",
     "operator": "Sorsele kommun",
     "municipalityCode": "2422",
