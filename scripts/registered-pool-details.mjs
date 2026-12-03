@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
-import { facilityPageText } from "./visitor-amenities.mjs";
+import { facilityPageText, visitorInfoLines } from "./visitor-amenities.mjs";
 
 const number = value => Number(value.replace(",", "."));
 
@@ -124,6 +124,31 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
   const { temperature, temperatureSource } = reading;
   section.pools = section.pools.map(pool => pool === lap ? { ...pool, temperature, temperatureSource } : pool);
   section.sources.details ??= temperatureSource;
+}
+
+export function refreshNamedPoolTemperatures(section, prior, config, html, source) {
+  const { heading, prefixes } = config;
+  const $ = html === undefined ? undefined : load(html);
+  const lines = $ ? (heading ? facilityPageText($, heading) : visitorInfoLines($)) : [];
+  section.pools = section.pools.map(pool => {
+    const prefix = prefixes[pool.name]?.toLocaleLowerCase("sv");
+    if (!prefix) return pool;
+    if (!$) {
+      const last = prior?.pools?.find(item => item.name === pool.name && item.kind === pool.kind
+        && item.temperatureSource?.url === source.url);
+      return last?.temperature ? { ...pool, temperature: last.temperature, temperatureSource: last.temperatureSource } : pool;
+    }
+    const readings = lines.filter(line => line.toLocaleLowerCase("sv").startsWith(prefix))
+      .map(line => temperatures(line).temperature).filter(Boolean);
+    if (readings.length && readings.every(value => value.join() === readings[0].join())) {
+      return { ...pool, temperature: readings[0], temperatureSource: source };
+    }
+    if (pool.temperatureSource?.url !== source.url) return pool;
+    const updated = { ...pool };
+    delete updated.temperature;
+    delete updated.temperatureSource;
+    return updated;
+  });
 }
 
 function scheduleLinks($, anchors, source, titleFor, origin = new URL(source).origin) {

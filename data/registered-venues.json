@@ -7790,6 +7790,11 @@
   },
   {
     "id": "forshallen",
+    "poolTemperatures": {
+      "prefixes": {
+        "Multibassäng": "Den höj- och sänkbara bassängen håller"
+      }
+    },
     "name": "Badhuset Forshallen",
     "municipalityCode": "1498",
     "operator": "Tidaholms kommun",
@@ -11612,6 +11617,14 @@
   },
   {
     "id": "fagerstahallen",
+    "poolTemperatures": {
+      "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall",
+      "heading": "Inomhusbadet",
+      "prefixes": {
+        "Undervisningsbassängen": "Undervisningsbassäng,",
+        "Knattelandet": "Plaskbassängen,"
+      }
+    },
     "name": "Fagerstahallen",
     "municipalityCode": "1982",
     "operator": "Fagersta kommun",
@@ -11687,6 +11700,12 @@
   },
   {
     "id": "fagerstahallen-utebad",
+    "poolTemperatures": {
+      "heading": "Utomhusbadet",
+      "prefixes": {
+        "Hoppbassängen": "Hoppbassäng,"
+      }
+    },
     "facilityId": "fagerstahallen",
     "name": "Fagerstahallens utomhusbad",
     "municipalityCode": "1982",
@@ -18905,6 +18924,12 @@
   },
   {
     "id": "eyrabadet",
+    "poolTemperatures": {
+      "prefixes": {
+        "25 m": "25 meters-bassäng med en temperatur",
+        "Barnbassäng": "Barnbassängen är 12 m"
+      }
+    },
     "name": "Eyrabadet",
     "municipalityCode": "1880",
     "operator": "Örebro kommun",
@@ -19036,6 +19061,12 @@
   },
   {
     "id": "brickebackens-bad",
+    "poolTemperatures": {
+      "prefixes": {
+        "16 m": "Stora bassängen är 16 meter lång",
+        "Barnbassäng": "Det finns även en mindre barnbassäng"
+      }
+    },
     "name": "Brickebackens bad",
     "municipalityCode": "1880",
     "operator": "Örebro kommun",
@@ -27001,6 +27032,11 @@
   },
   {
     "id": "bergsjo-simhall",
+    "poolTemperatures": {
+      "prefixes": {
+        "Simbassäng": "Bassängen i simhallen är"
+      }
+    },
     "name": "Bergsjö simhall",
     "municipalityCode": "2132",
     "operator": "Nordanstigs kommun",

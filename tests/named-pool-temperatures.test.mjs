@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
+
+test("municipal readings stay with their basin and the correct part of a shared site", () => {
+  const config = { heading: "Inomhusbadet", prefixes: { "Undervisningsbassängen": "Undervisningsbassäng," } };
+  const pools = [{ name: "Undervisningsbassängen", kind: "teaching" }, { name: "Knattelandet", kind: "leisure" }];
+  const source = { url: "https://example.se/simhall", checkedAt: "2026-12-03T08:00:00Z" };
+  const html = "<main><h2>Inomhusbadet</h2><h3>Undervisningsbassäng, 32 grader</h3>"
+    + "<h2>Utomhusbadet</h2><h3>Undervisningsbassäng, 27 grader</h3></main>";
+  const section = { pools };
+  refreshNamedPoolTemperatures(section, undefined, config, html, source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[32, 32], undefined]);
+  assert.equal(pools[0].temperature, undefined);
+  assert.deepEqual(section.pools[0].temperatureSource, source);
+  const outage = { pools };
+  const next = { ...source, checkedAt: "2026-12-03T08:30:00Z" };
+  refreshNamedPoolTemperatures(outage, section, config, undefined, next);
+  assert.deepEqual(outage.pools[0].temperatureSource, source);
+  refreshNamedPoolTemperatures(outage, section, config, html.replace("32 grader", "läs mer"), next);
+  assert.equal(outage.pools[0].temperature, undefined);
+});
