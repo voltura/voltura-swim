@@ -5965,13 +5965,15 @@
     "reviewedPeriod": { "from": "2026-06-06", "to": "2026-08-30" },
     "pools": [
       { "name": "25-metersbassängen", "length": 25, "kind": "lap" },
-      { "name": "Övriga bassänger", "quantity": 2, "kind": "leisure" }
+      { "name": "Undervisningsbassängen", "kind": "teaching" },
+      { "name": "Småbarnsbassängen", "kind": "leisure" }
     ],
     "amenities": ["sauna"],
     "visit": {
       "notes": [],
       "links": [
-        { "title": "Badentré", "url": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad/fjardhundrabadet.html#h-Betalningochpriser" }
+        { "title": "Badentré", "url": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad/fjardhundrabadet.html#h-Betalningochpriser" },
+        { "title": "Bassänger", "url": "https://enkoping.se/download/18.1a3f4dd318fe7bf3f0d6faa/1717761959395/arende-12-uppdrag-till-namnd.pdf" }
       ]
     },
     "photoSources": [{
@@ -19876,6 +19878,15 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
+      },
+      {
+        "name": "Mellanpoolen",
+        "length": 10,
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskpoolen",
+        "kind": "leisure"
       }
     ],
     "seasonPattern": "Säsongsöppning (\\d{1,2} \\p{L}+) 20\\d{2}.*?15 augusti\\s*[-–]\\s*(\\d{1,2} augusti)",
@@ -23126,6 +23137,14 @@
         "length": 25
       },
       {
+        "name": "Nya 25-metersbassängen (främst bokade aktiviteter)",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 4,
+        "temperature": [26, 26],
+        "restricted": true
+      },
+      {
         "name": "Lekbassäng",
         "kind": "leisure"
       },
@@ -23146,6 +23165,10 @@
         {
           "title": "Badavgifter",
           "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/oppettider-badhuset-kaskad"
+        },
+        {
+          "title": "Bassänger och lediga bantider",
+          "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/bassanger-pa-kaskad"
         }
       ]
     },

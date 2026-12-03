@@ -485,6 +485,30 @@ test("future plans combine the exact pool and entry time with facility-wide amen
   assert.equal(findFacilities([venue], filters, "name", undefined, date, false).length, 0);
 });
 
+test("Kaskad's mainly booked basin does not count toward public swim availability", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const kaskad = registry.find(venue => venue.id === "badhuset-kaskad");
+  const now = new Date("2026-12-03T12:00Z");
+  const venue = openTestVenue(now);
+  const [section] = venue.sections;
+  const bookedBasin = kaskad.pools.find(pool => pool.name.startsWith("Nya 25-metersbassängen"));
+  section.pools.push(bookedBasin);
+  const filters = { ...initialFilters(), length: 25, plan: { date: "2026-12-03", minute: 780 } };
+  const results = () => findFacilities([venue], filters, "name", undefined, now, true);
+
+  assert.equal(results().length, 1);
+  filters.temperature = bookedBasin.temperature[0];
+  assert.equal(results().length, 0);
+
+  filters.temperature = 0;
+  section.schedules.push({
+    title: "25 m", url: section.sources.hours.url, checkedAt: now.toISOString(), length: 25,
+    from: "2026-12-03", to: "2026-12-03",
+    windows: [{ date: "2026-12-03", start: 720, end: 840, publicLanes: 0, activities: [] }],
+  });
+  assert.equal(results().length, 0);
+});
+
 test("the babysim filter requires a verified offering at the facility", () => {
   const now = new Date("2026-12-02T09:00Z");
   const venue = openTestVenue(now);

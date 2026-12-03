@@ -34,7 +34,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     const code = municipalityCode(facility);
     if (filters.county && !code.startsWith(filters.county) || filters.municipality && code !== filters.municipality) return [];
     if (amenities.some(key => facilityAmenity(facility, key).available !== true)) return [];
-    const matchingPools = (section: Section) => section.pools.filter(pool => (!filters.length || pool.length === filters.length)
+    const matchingPools = (section: Section) => section.pools.filter(pool => !pool.restricted && (!filters.length || pool.length === filters.length)
       && (!filters.temperature || Boolean(pool.temperature && pool.temperature[0] >= filters.temperature)));
     const currentWindows = (section: Section) => !at ? [] : section.schedules.flatMap(schedule => {
       if (!schedule.checkedAt || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
@@ -51,7 +51,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
         const blocked = currentWindows(section).filter(item => item.length && item.window.publicLanes === 0)
           .map(item => item.length);
         return pools.some(pool => !blocked.includes(pool.length) ||
-          section.pools.reduce((count, entry) => count + (entry.length === pool.length ? entry.quantity ?? 1 : 0), 0) > 1);
+          section.pools.reduce((count, entry) => count + (!entry.restricted && entry.length === pool.length ? entry.quantity ?? 1 : 0), 0) > 1);
       }
       return true;
     });
