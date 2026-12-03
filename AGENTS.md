@@ -17,6 +17,11 @@ Keep requested animations and visual effects enabled when the operating system o
 - Reuse a matching source format in [the registered-venue importer](scripts/registered.mjs). Check parser changes with representative source content and an explicit Stockholm date, as shown in [the fixture tests](tests/swim.test.mjs). Run one case with `node --test --test-name-pattern="dated municipal calendars" tests/swim.test.mjs` and substitute your test name. A full `npm run import` fetches live data and rewrites the checked-in catalogue.
 - Brand assets live in [public/operators](public/operators) and [src/assets/operators](src/assets/operators). Register logos and facility aliases in [operator-branding.ts](src/operator-branding.ts).
 
+## Browser fallback for public sources
+
+- If a public operator page loads in Chrome but the collector fails, reproduce the ordinary download failure on Lenovo and test the exact URL with Playwright's headless Chromium there. Verify the final HTTPS URL, response status, and the fields produced by the real importer. Chrome-style headers can help with an HTTP rejection, as in [Ersbodabadet](scripts/ersbodabadet.mjs). Sala's issuer error persisted with those same headers. [The Sala fallback](scripts/sala-browser-source.mjs) uses Chromium with certificate validation enabled for the three reviewed pages.
+- Keep ordinary downloads as the default. Limit browser fallbacks to verified public pages and the observed failure mode. If both clients fail, preserve any valid previous data with its original check timestamp and record the facility, URL, and error.
+
 ## Worktrees and subagents
 
 - Create temporary worktrees as subfolders of `C:\Users\joaki\source\repos\voltura-swim-worktrees`. Remove them with `git worktree remove` once the work is integrated and the checkout is clean. Preserve worktrees with local changes or unfinished work.
