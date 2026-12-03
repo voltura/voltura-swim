@@ -69,10 +69,32 @@ export function lundOutdoorPoolDetails($, _url, venue) {
   for (const [name, kind] of [["Undervisningsbassäng", "teaching"], ["Barnbassäng", "leisure"], ["Plaskbassäng", "leisure"], ["Hoppbassäng", "diving"]]) {
     if (inventory.toLocaleLowerCase("sv").includes(name.toLocaleLowerCase("sv"))) pools.push({ name, kind });
   }
+  if (!pools.length) return undefined;
   const hasKiosk = descriptions.flatMap(line => line.split(/(?<=[.!?])\s+/u)).some(sentence =>
     sentence.startsWith(namedStart) && /(?:,|\boch)\s+(?:en )?kiosk\.?$/iu.test(sentence));
   const amenities = hasKiosk ? ["cafe"] : [];
-  return pools.length ? { pools, notes: [], amenities, schedules: [] } : undefined;
+  const temperature = facilityPageText($, "Vattentemperatur").find(line =>
+    /^Temperaturen på friluftsbaden är generellt \d{2} grader men det är väderberoende\.$/iu.test(line));
+  const notes = temperature ? [temperature] : [];
+  const panel = $("main h3").filter((_, node) => normal($(node).text()) === venue.name)
+    .closest(".consid-accordion").next(".consid-accordion__content");
+  const depthRows = panel.find("h3").filter((_, node) => normal($(node).text()) === "Bassängmått").next("ul").children("li");
+  const dimensions = depthRows.toArray().flatMap(node => {
+    const match = normal($(node).text()).match(/^(?:(\d{2})-metersbassäng|(Undervisningsbassäng(?:en)?|Hoppbassäng|Plasken))\. Djup (\d{1,3}(?:[-–]\d{1,3}){0,2}) cm\.$/iu);
+    if (!match) return [];
+    const [, length, label, depth] = match;
+    const pool = length ? { name: `${length}-metersbassäng`, length: Number(length), kind: "lap" }
+      : /^Undervisning/iu.test(label) ? { name: "Undervisningsbassäng", kind: "teaching" }
+      : /^Hoppbassäng$/iu.test(label) ? { name: "Hoppbassäng", kind: "diving" }
+      : { name: "Plaskbassäng", kind: "leisure" };
+    return [{ pool, note: `${pool.name}. Djup ${depth.replaceAll("-", "–")} cm.` }];
+  });
+  // Use the more specific depth list only when it accounts for the complete basin inventory.
+  if (dimensions.length === pools.length && new Set(dimensions.map(({ pool }) => pool.name)).size === pools.length) {
+    notes.unshift(...dimensions.map(({ note }) => note));
+    return { pools: dimensions.map(({ pool }) => pool), notes, amenities, schedules: [] };
+  }
+  return { pools, notes, amenities, schedules: [] };
 }
 
 const swedishCounts = new Map([["en", 1], ["två", 2], ["tre", 3], ["fyra", 4], ["fem", 5], ["sex", 6], ["sju", 7], ["åtta", 8], ["nio", 9], ["tio", 10]]);
@@ -99,7 +121,7 @@ export function sorredsbadetPoolDetails($) {
 function temperatures(text, valueOnly = false) {
   const value = valueOnly ? text.trim().replace(/^(?:cirka|ca\.?)\s+/iu, "").replace(/\.$/u, "") : text;
   const range = value.replace(/\bmellan\s+(\d{1,2}(?:[.,]\d+)?)\s+och\s+(\d{1,2}(?:[.,]\d+)?)/giu, "$1–$2");
-  const match = range.match(/(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:[°º]\s*C\b|[°º](?!\p{L}|\s*F(?!\p{L}))|(?:- ?|varma\s+)?grad(?:er|igt)\b)/iu);
+  const match = range.match(/(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:[°º]\s*C\b|[°º](?!\p{L}|\s*F(?!\p{L}))|(?:- ?|varma\s+)?grad(?:er|ig[at])\b)/iu);
   if (!match || (valueOnly && match[0] !== range)) return {};
   const min = number(match[1]), max = number(match[2] ?? match[1]);
   return min > 0 && min <= max && max <= 45 ? { temperature: [min, max] } : {};

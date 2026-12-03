@@ -261,6 +261,29 @@ test("Uppsala Simarena refreshes each indoor basin's lane count from its own pag
   assert.equal(unconfirmed.lanesSource, undefined);
 });
 
+test("Högevall scopes adventure temperatures and competition lanes to the named basins", () => {
+  const venue = venues.find(item => item.id === "hogevall");
+  const section = { pools: venue.pools };
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const [inventory, adventure] = venue.poolTemperatures;
+  const indoor = `<main><h1>Våra bassänger på Högevall</h1>
+    <h2>Träningsbassäng</h2><p>Vi har en 50-meters träningsbassäng med 6 banor. Vattentemperaturen är 27 grader.</p>
+    <h2>Tävlingsbassäng</h2><p>Tävlingsbassängen är 25 meter lång och 12,5 meter bred fördelat på 8 banor. Vattentemperaturen är 27 grader.</p>
+    <h2>Kombibassäng</h2><p>Vattentemperaturen är 32–33 grader.</p>
+    <h2>Undervisningsbassäng</h2><p>Vattentemperaturen är 33 grader.</p></main>`;
+  const leisure = `<main><h2>Vågpool</h2><p>Här är vattnet 28 grader varmt.</p>
+    <h2>Varmpool</h2><p>Njut av det 38 gradiga vattnet.</p><h2>Utomhuspool</h2><p>Simma med strömmen.</p>
+    <h2>Djungelbad för de minsta barnen</h2><p>Temperaturen i Djungelbadet är 33–34 grader.</p></main>`;
+  refreshNamedPoolTemperatures(section, undefined, inventory, indoor, { url: inventory.url, checkedAt });
+  refreshNamedPoolTemperatures(section, undefined, adventure, leisure, { url: adventure.url, checkedAt });
+  refreshNamedPoolLaneCounts(section, undefined, venue.poolLaneCounts, indoor, { url: inventory.url, checkedAt });
+  assert.deepEqual(section.pools.map(pool => [pool.name, pool.temperature, pool.lanes]), [
+    ["50 m", [27, 27], 6], ["Tävlingsbassäng", [27, 27], 8], ["Vågpool", [28, 28], undefined],
+    ["Varmpool", [38, 38], undefined], ["Djungelbadet", [33, 34], undefined], ["Utomhuspool", undefined, undefined],
+    ["Kombibassäng", [32, 33], undefined], ["Undervisningsbassäng", [33, 33], undefined],
+  ]);
+});
+
 test("an explicit shared water temperature applies to all named basins", () => {
   const section = { pools: [
     { name: "Stora bassängen", kind: "lap" },

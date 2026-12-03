@@ -3171,6 +3171,30 @@ test("Lund's shared directory attributes reception numbers, basin inventories an
   assert.equal(parseRegistered(venue, kioskAfterBasin, kioskAfterBasin, "2026-12-03", "2026-12-03T12:00Z").sections[0].amenities.cafe.available, true);
 });
 
+test("Lund outdoor pool depths stay within the facility's own accordion", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "kallbybadet");
+  const markup = `<main><h1>Bad</h1><h3>Vattentemperatur</h3>
+    <p>Temperaturen på friluftsbaden är generellt 24 grader men det är väderberoende.</p>
+    <p>Alla friluftsbad i Lunds kommun är stängda för säsongen.</p>
+    <div class="consid-accordion"><h3>Dalbybadet</h3><p>På Dalbybadet finns 50-metersbassäng, undervisningsbassäng och barnbassäng.</p></div>
+    <div class="consid-accordion__content"><h3>Bassängmått</h3><ul><li>Plasken. Djup 20 cm.</li></ul></div>
+    <div class="consid-accordion"><h3>Källbybadet</h3><p>Källbybadet är ett friluftsbad med fyra bassänger – en simbassäng, en barnbassäng, en plaskbassäng och en hoppbassäng.</p></div>
+    <div class="consid-accordion__content"><h3>Bassängmått</h3><ul><li>50-metersbassäng. Djup 110–180 cm.</li>
+    <li>Hoppbassäng. Djup 400 cm.</li><li>Undervisningsbassängen. Djup 60–80 cm.</li><li>Plasken. Djup 30 cm.</li></ul></div></main>`;
+  const section = parseRegistered(venue, markup, markup, "2026-12-03", "2026-12-03T12:00Z").sections[0];
+  assert.deepEqual(section.pools, [
+    { name: "50-metersbassäng", length: 50, kind: "lap" },
+    { name: "Hoppbassäng", kind: "diving" },
+    { name: "Undervisningsbassäng", kind: "teaching" },
+    { name: "Plaskbassäng", kind: "leisure" },
+  ]);
+  assert.deepEqual(section.visit.notes, ["50-metersbassäng. Djup 110–180 cm.", "Hoppbassäng. Djup 400 cm.",
+    "Undervisningsbassäng. Djup 60–80 cm.", "Plaskbassäng. Djup 30 cm.",
+    "Temperaturen på friluftsbaden är generellt 24 grader men det är väderberoende."]);
+  assert.ok(section.closure);
+});
+
 test("Medley conflicting holiday listings leave pool hours unconfirmed", () => {
   const cells = '<td><time datetime="07:00">07:00</time><time datetime="20:00">20:00</time></td>'.repeat(7);
   const items = ["07:00–11:30", "Stängt", "07:00–11:30"].map(value =>

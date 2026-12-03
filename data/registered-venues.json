@@ -9139,9 +9139,22 @@
     "format": "hogevallHours",
     "url": "https://lund.se/hogevall",
     "hoursUrl": "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall",
+    "poolTemperatures": [{
+      "url": "https://lund.se/hogevall/vara-bassanger",
+      "headings": {
+        "50 m": "Träningsbassäng",
+        "Tävlingsbassäng": "Tävlingsbassäng",
+        "Kombibassäng": "Kombibassäng",
+        "Undervisningsbassäng": "Undervisningsbassäng"
+      }
+    }, {
+      "url": "https://lund.se/hogevall/aventyrsbad",
+      "headings": { "Vågpool": "Vågpool", "Varmpool": "Varmpool", "Djungelbadet": "Djungelbad för de minsta barnen" }
+    }],
     "poolLaneCounts": {
       "url": "https://lund.se/hogevall/vara-bassanger",
-      "prefixes": { "50 m": "Vi har en 50-meters träningsbassäng med" }
+      "headings": { "50 m": "Träningsbassäng", "Tävlingsbassäng": "Tävlingsbassäng" },
+      "prefixes": { "50 m": "Vi har en 50-meters träningsbassäng med", "Tävlingsbassäng": "Tävlingsbassängen är" }
     },
     "address": "Högevallsgatan 3",
     "district": "Lund",
@@ -9155,27 +9168,20 @@
         "length": 50,
         "kind": "lap"
       },
-      {
-        "name": "Äventyrsbad",
-        "kind": "leisure"
-      },
+      { "name": "Tävlingsbassäng", "kind": "diving", "length": 25 },
+      { "name": "Vågpool", "kind": "leisure" },
+      { "name": "Varmpool", "kind": "leisure" },
+      { "name": "Djungelbadet", "kind": "leisure" },
+      { "name": "Utomhuspool", "kind": "leisure" },
       {
         "name": "Kombibassäng",
         "kind": "teaching",
-        "length": 10,
-        "temperature": [
-          32,
-          33
-        ]
+        "length": 10
       },
       {
         "name": "Undervisningsbassäng",
         "kind": "teaching",
-        "length": 12.5,
-        "temperature": [
-          33,
-          33
-        ]
+        "length": 12.5
       }
     ],
     "amenities": [
@@ -9187,7 +9193,11 @@
     ],
     "visit": {
       "notes": [
-        "Familjesim i kombibassängen och undervisningsbassängen har särskilda tider."
+        "Familjesim i kombibassängen och undervisningsbassängen har särskilda tider.",
+        "Träningsbassängen är 120–180 cm djup och kan delas i två 25-metersdelar.",
+        "Tävlingsbassängen är 25 × 12,5 meter och 1,8–5 meter djup. Allmänheten kan bada när hopptornet är öppet enligt schemat.",
+        "Kombibassängen är 10 × 7 meter och undervisningsbassängen är 12,5 × 6 meter. Båda har höj- och sänkbar botten från 0 till 170 cm.",
+        "Vågpoolen är som djupast 1,8 meter."
       ],
       "links": [
         {
@@ -9201,6 +9211,10 @@
         {
           "title": "Bassänger",
           "url": "https://lund.se/hogevall/vara-bassanger"
+        },
+        {
+          "title": "Äventyrsbadets bassänger",
+          "url": "https://lund.se/hogevall/aventyrsbad#h-Bassangerochaktiviteter"
         }
       ]
     },
