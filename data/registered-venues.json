@@ -665,6 +665,8 @@
   },
   {
     "id": "karlsrobadet",
+    "contactUrl": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/kompiskortet/",
+    "contactSelector": ".c-accordion__item__content:has(p:contains('Receptionen på Karlsrobadet'))",
     "amenitiesPage": { "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/sakerhet-och-trivselregler/", "keys": ["accessible"] },
     "amenitiesPages": [{
       "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
@@ -2547,6 +2549,7 @@
     "municipalityCode": "0181",
     "operator": "Actic",
     "format": "acticCarousel",
+    "acticSharedHolidayHours": { "facilityHeading": "Actic Södertälje Sydpoolen" },
     "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/",
     "supplementalPoolsUrl": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/",
     "hoursUrl": "oppettider/",
@@ -8135,8 +8138,10 @@
     "name": "Arena Grosvad",
     "municipalityCode": "0562",
     "operator": "Actic",
-    "format": "acticTabs",
+    "format": "acticCarousel",
+    "acticSharedHolidayHours": { "facilityHeading": "Actic Grosvad" },
     "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
+    "hoursUrl": "https://www.actic.se/hitta-gym/finspang/grosvad/oppettider/",
     "factsUrl": "https://www.actic.se/hitta-gym/finspang/grosvad/",
     "factsSelector": "main .page-component-center-info-contact",
     "directory": "https://finspang.se/kulturochfritid/idrott-motion-och-friluftsliv/arena-grosvad---en-multisportarena",
@@ -18098,6 +18103,8 @@
   },
   {
     "id": "lugnets-badhus",
+    "contactUrl": "https://www.lugnet.se/aktiviteter/bad/badhuset/kontakta-badhuset.html",
+    "contactSelector": ".pagecontent .sv-text-portlet-content:has(h2:contains('Kontaktuppgifter till badhuset')), .pagecontent .env-flex:has(a[href^='mailto:']:contains('Mejl till receptionen'))",
     "poolTemperatures": {
       "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html",
       "prefixes": {
@@ -24084,6 +24091,8 @@
   },
   {
     "id": "ekbacksbadet",
+    "contactUrl": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/oppettider.html",
+    "contactSelector": ".pagecontent .contact-card-wrapper:has(.contact-card-name:contains('Ekbacksbadet'))",
     "amenitiesPages": [{
       "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
       "keys": ["divingTower", "hotTub"],

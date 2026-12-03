@@ -462,6 +462,10 @@ function parseJokkmokkSummer($, venue, source, today) {
 }
 
 function parseActic($, venue, source, today) {
+  const sharedHolidayHours = venue.acticSharedHolidayHours;
+  if (sharedHolidayHours && !heading($, "^" + RegExp.escape(sharedHolidayHours.facilityHeading) + "$").length) {
+    throw new Error("Missing Actic opening-hours page for " + venue.name);
+  }
   if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(normal($("main").text()))) {
     return { closure: { text: venue.closureText, url: source.url } };
   }
@@ -482,14 +486,21 @@ function parseActic($, venue, source, today) {
   const entry = [];
   const exceptions = [];
   const exceptionLists = [];
+  const listLabel = list => {
+    const header = $(list).children("li").first();
+    return normal(header.find("span").first().text() || header.text()).replace(/\s+idag.*$/iu, "").replace(/^Öppettider\s+/iu, "");
+  };
   for (const list of lists) {
     const rows = tabs ? $(list).find("ul").first().children("li") : $(list).children("li").slice(1);
-    const header = $(list).children("li").first();
-    const label = normal(header.find("span").first().text() || header.text()).replace(/\s+idag.*$/iu, "").replace(/^Öppettider\s+/iu, "");
+    const label = listLabel(list);
     const configured = venue.groups?.find(group => group.heading === label);
     const kind = configured?.kind ?? (/^Kassan$/iu.test(label) ? "entry" : /^(?:Bassäng(?:en)?|Bad|Äventyrsbad|Simhall öppen)$/iu.test(label) ? "swim" : /^Gym$/iu.test(label) ? "gym" : "");
     if (!kind) {
-      if (/^Avvikande tider$/iu.test(label)) exceptionLists.push(rows.toArray());
+      if (/^Avvikande tider$/iu.test(label)) {
+        const primaryLabel = listLabel($(list).closest(".opening-hours-center-carousel").find(".list-opening-hours").first());
+        const area = primaryLabel === "Bad" ? "swim" : primaryLabel === "Gym" ? "gym" : undefined;
+        exceptionLists.push({ rows: rows.toArray(), area });
+      }
       continue;
     }
     const poolKind = label === "Äventyrsbad" ? "leisure" : (label === "Bad" ? "lap" : undefined);
@@ -507,19 +518,30 @@ function parseActic($, venue, source, today) {
   }
   if (venue.groups?.some(spec => !entry.some(group => group.label === spec.label))) throw new Error("Missing required Actic timetable");
   for (let index = 0; index < exceptionLists.length; index++) {
-    let groups = entry.filter(group => index === 0 ? group.kind === "swim" : group.kind === "gym");
-    for (const node of exceptionLists[index]) {
+    const { rows, area } = exceptionLists[index];
+    const fallbackKind = index === 0 ? "swim" : "gym";
+    const defaults = entry.filter(group => group.kind === (sharedHolidayHours && area ? area : fallbackKind));
+    let groups = defaults;
+    let common = false;
+    for (const node of rows) {
       const cells = $(node).find("span").toArray().map(element => normal($(element).text()));
       const date = dateOf(cells[0] ?? "", today);
       if (!date && cells.length === 1) {
         const label = venue.groups?.find(group => group.heading === cells[0])?.label ?? cells[0];
-        groups = entry.filter(group => group.label === label);
+        common = Boolean(sharedHolidayHours && area && label === "Hela gymmet");
+        groups = common ? defaults : (sharedHolidayHours && area ? defaults : entry).filter(group => group.label === label);
         continue;
       }
       const intervals = clockRanges(cells.slice(1).join(" "));
       for (const group of groups) {
         const restricted = venue.groups?.some(spec => spec.label === group.label && spec.restricted);
-        addOverride(exceptions, group, date, restricted && intervals ? intervals.map(interval => ({ ...interval, restricted: true })) : intervals);
+        // The common bath timetable can shorten the pool times. Individual pool schedules still control when they start.
+        const windows = common && area === "swim" && date && intervals?.length
+          ? group.week[weekday(date)].flatMap(window => intervals.map(limit => ({
+            ...window, start: Math.max(window.start, limit.start), end: Math.min(window.end, limit.end),
+          })).filter(window => window.start < window.end))
+          : restricted && intervals ? intervals.map(interval => ({ ...interval, restricted: true })) : intervals;
+        addOverride(exceptions, group, date, windows);
       }
     }
   }

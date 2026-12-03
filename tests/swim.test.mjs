@@ -3738,6 +3738,36 @@ test("Högevall explains last lap admission and the adventure pool booking relea
   assert.deepEqual(parse(html.replace(holidayLapRule, "")).hours[0].notes, []);
 });
 
+test("Actic applies shared holiday hours within the bath and gym carousels", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "arena-grosvad");
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const list = (title, rows) => `<ul class="list-opening-hours"><li><span>${title}</span></li>${rows.join("")}</ul>`;
+  const week = (title, time) => list(title, weekdays.map(day => `<li><span>${day}</span><span>${time}</span></li>`));
+  const entry = (date, time) => `<li><span>${date}</span><span>${time}</span></li>`;
+  const group = name => `<li><span>${name}</span></li>`;
+  const html = `<main><h2>Actic Grosvad</h2>
+    <div class="opening-hours-center-carousel">${week("Gym", "04:00–22:00")}
+      ${list("Avvikande tider", [group("Hela gymmet"), entry("22 Dec", "04:00–14:00"), entry("24 Dec", "Stängt")])}
+    </div><div class="opening-hours-center-carousel">${week("Bad", "06:00–20:00")}${week("Äventyrsbad", "10:00–19:30")}
+      ${list("Avvikande tider", [group("Hela gymmet"), entry("23 Dec", "06:00–16:00"), entry("24 Dec", "Stängt"),
+        group("Bad"), entry("25 Dec", "Stängt"), entry("6 Jan", "10:00–18:00")])}
+    </div></main>`;
+  const parse = page => parseRegistered(venue, page, undefined, "2026-12-03", "2026-12-03T10:00Z").sections[0];
+  const section = parse(html);
+  const [gym, swim, adventure] = section.hours;
+  assert.deepEqual(hoursFor(section, gym, "2026-12-22"), [{ start: 240, end: 840 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-22"), [{ start: 360, end: 1200 }]);
+  assert.deepEqual(hoursFor(section, gym, "2026-12-23"), [{ start: 240, end: 1320 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-23"), [{ start: 360, end: 960 }]);
+  assert.deepEqual(hoursFor(section, adventure, "2026-12-23"), [{ start: 600, end: 960 }]);
+  assert.deepEqual(section.hours.map(hours => hoursFor(section, hours, "2026-12-24")), [[], [], []]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-25"), []);
+  assert.deepEqual(hoursFor(section, adventure, "2026-12-25"), [{ start: 600, end: 1170 }]);
+  assert.deepEqual(hoursFor(section, swim, "2027-01-06"), [{ start: 600, end: 1080 }]);
+  assert.throws(() => parse(html.replace("Actic Grosvad", "Actic Södertälje Sydpoolen")), /Missing Actic opening-hours page/u);
+});
+
 test("Simhallsbadet keeps public lap hours on non-holiday weekdays alongside the diving basin closure", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(entry => entry.id === "simhallsbadet-malmo");
