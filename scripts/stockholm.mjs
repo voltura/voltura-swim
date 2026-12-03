@@ -1,7 +1,7 @@
 import { load } from "cheerio";
 import proj4 from "proj4";
 import { extractText } from "unpdf";
-import { visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
+import { facilityPageText, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 
 export const city = "https://motionera.stockholm";
 export const indoorDirectory = city + "/trana-gymma-simma/simhallarna/";
@@ -390,6 +390,24 @@ function amenity(entries, expression) {
   const count = evidence.match(/\b(\d+|två|tre|fyra|fem)\s+(?:stycken\s+)?(?:bastu(?:r)?|bastur|bubbelpooler|bubbelbad)\b/iu);
   const words = { två: 2, tre: 3, fyra: 4, fem: 5 };
   return { available: true, ...(count ? { count: words[count[1].toLowerCase()] ?? Number(count[1]) } : {}) };
+}
+
+export async function refreshEriksdalAdventureTemperature(section, previous, fetchOfficial, trySource, checkedAt) {
+  const url = city + "/trana-gymma-simma/eriksdalsbadet/aventyrsbadet/";
+  const current = await trySource(url, async () => {
+    const $ = load(await fetchOfficial(url));
+    if (normal($("main h1").text()) !== "Äventyrsbadet") throw new Error("Unexpected Eriksdalsbadet adventure page");
+    const readings = facilityPageText($, "Fakta om äventyrsbadet")
+      .map(line => line.match(/^Vattnet är cirka (\d{2}) grader varmt\.?$/iu)).filter(Boolean);
+    const degrees = readings.length === 1 && Number(readings[0][1]);
+    return degrees > 0 && degrees <= 45 ? { temperature: [degrees, degrees], temperatureSource: fieldSource(url, checkedAt) } : {};
+  });
+  const reading = current ?? previous?.pools.find(pool => pool.temperatureSource?.url === url);
+  if (!reading?.temperature) return;
+  const { temperature, temperatureSource } = reading;
+  const adventure = section.pools.find(pool => pool.name === "Äventyrsbadet");
+  if (adventure) Object.assign(adventure, { temperature, temperatureSource });
+  else section.pools.push({ name: "Äventyrsbadet", kind: "leisure", temperature, temperatureSource });
 }
 
 export function parseSection(html, item, checkedAt, extras = {}) {

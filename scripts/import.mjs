@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus,
-  refreshStockholmFacilityAmenities, refreshVallingbyRenovation } from "./stockholm.mjs";
+  refreshEriksdalAdventureTemperature, refreshStockholmFacilityAmenities, refreshVallingbyRenovation } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
@@ -210,6 +210,7 @@ for (let index = 0; index < inputs.length; index += 5) {
         updated.sources.details = prior.sources.details;
         updated.photos = [...updated.photos, ...(prior.photos ?? []).filter(photo => photo.source === eriksPools)];
       }
+      await refreshEriksdalAdventureTemperature(updated, prior, fetchOfficial, trySource, stamp);
       for (const schedule of updated.schedules) {
         if (![25, 50].includes(schedule.length) || !schedule.to || schedule.to < today
           || !schedule.url.startsWith(city + "/siteassets/") || !schedule.url.endsWith(".pdf")) continue;
