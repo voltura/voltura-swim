@@ -461,7 +461,8 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
     holidays: [],
     pools: config.pools,
     poolCount: config.pools.length,
-    amenities: { sauna: { available: null }, hotTub: { available: null }, gym: { available: config.gym ?? null }, classes: { available: null } },
+    amenities: { ...(page ? visitorAmenities(visitorInfoLines(page)) : prior?.amenities),
+      sauna: { available: null }, hotTub: { available: null }, gym: { available: config.gym ?? null }, classes: { available: null } },
     booking: [], schedules: [],
     photos: [...new Map(photos.map(photo => [photo.url, photo])).values()].slice(0, 10),
     visit: {
@@ -516,6 +517,10 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     gym: hours.some(group => group.kind === "gym") ? { available: true } : { available: null },
     classes: has(/\bvattenträning|simskola|gruppträning/iu),
   };
+  if (!amenities.hotTub.available && factsPage("main h3").toArray().some(node =>
+    /^Bubbelpool$/iu.test(normal(factsPage(node).text())) && /bubblor i vår värmebassäng/iu.test(factsPage(node).next().text()))) {
+    amenities.hotTub = { available: true };
+  }
   const links = $("a[href]").toArray().flatMap(element => {
     const href = $(element).attr("href");
     const url = new URL(href, medley);

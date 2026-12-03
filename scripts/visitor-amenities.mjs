@@ -1,8 +1,9 @@
 import { load } from "cheerio";
 
 const patterns = {
-  divingTower: [/\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet)\b/iu],
+  divingTower: [/\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet|hopptorn om \d+ meter|hoppbassäng.{0,65}\d+-ans hopptorn|barnplask, hopptorn, svikter)\b/iu],
   cafe: [
+    /besök vårt (?:helt )?egna caf[ée](?!\p{L})/iu,
     /^(?:café|kafé|cafeteria|caféet|kaféet|kafeterian)(?:\s*(?:&|och)\s*restaurang)?$/iu,
     /\b(?:finns (?:också |även )?|har )(?:(?:ett|en) )?(?:café|kafé|cafeteria)(?!\p{L})/iu,
     /(?:caféet|kaféet|kafeterian|i vårt café|i vårt kafé|i vår cafeteria) (?:har öppet|är öppet|serverar|erbjuder|kan du köpa|finns)/iu,
@@ -11,6 +12,7 @@ const patterns = {
     /(?:handla|köpa|serveras)\s+[^.!?]{0,80}(?:i|på)\s+(?:vårt\s+)?(?:kaf[eé]|caf[eé]|cafeteria)\p{L}*/iu,
   ],
   accessible: [
+    /\b(?:toaletter|toalett)[^.!?]{0,40}varav en är rullstolsanpassad\b/iu,
     /^(?:entré och entréhall|entrén) (?:tillgänglig )?för rullstolsbur(?:en|na)\b/iu,
     /\b(?:anläggningen|simhallen|badet) är (?:väl )?anpassad för personer med (?:syn-,? )?(?:rörelse- och hörsel|rörelse|hörsel)nedsättning\b/iu,
     /\b(?:simhallen|badhuset|anläggningen|lokalerna) är (?:handikappanpassad\p{L}*|tillgänglighetsanpassad\p{L}*|anpassad\p{L}* för (?:dig|personer) med (?:funktions|rörelse)nedsättning\p{L}*)/iu,
@@ -25,6 +27,12 @@ const patterns = {
   ],
   relaxArea: [/^(?:boka )?relaxavdelning(?:en)?$|\b(?:en|vår|med) relax(?:avdelning|område)\b|\brelaxavdelningen (?:har|är öppen)\b|\b(?:åldersgräns|åldersgränsen) för relaxavdelningen\b/iu],
 };
+const facilityOffers = {
+  sauna: /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en |två |tre )?(?:torr|ång|vedeldad )?bastu(?:r)?\b/iu,
+  hotTub: /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en )?(?:varm )?(?:bubbelpool|jacuzzi)\b/iu,
+  gym: /\b(?:vi har ett (?:välutrustat )?gym|tillgång till (?:vårt |ett )(?:välutrustade? )?gym)\b/iu,
+  classes: /\b(?:har vattengympa i varmbassängen|priserna för gruppträningspass och vattengympa|vi erbjuder (?:även )?(?:vattengympa|vattengymnastik|gruppträning))\b/iu,
+};
 const relatedPageTitles = {
   accessible: /^(?:tillgänglighet|för dig (?:som har|med) (?:en )?funktionsnedsättning)|och tillgänglighet$/iu,
   cafe: /^(?:(?:café|kafé)(?:et)?|cafeterian?|mat (?:&|och) dryck)(?!\p{L})/iu,
@@ -37,6 +45,33 @@ export function visitorAmenities(entries) {
   const available = entries.filter(entry => typeof entry === "string" && !unavailable.test(entry)).map(normalize);
   return Object.fromEntries(Object.entries(patterns).flatMap(([key, expressions]) =>
     available.some(entry => expressions.some(pattern => pattern.test(entry))) ? [[key, { available: true }]] : []));
+}
+
+export function publishedFacilityOffers(entries) {
+  return Object.fromEntries(Object.entries(facilityOffers).filter(([, pattern]) =>
+    entries.some(line => !unavailable.test(line) && pattern.test(line))).map(([key]) => [key, { available: true }]));
+}
+
+// Municipal directories often publish several pools under sibling headings on one page.
+// Follow the document outline even when the CMS puts the next heading in a different wrapper.
+export function facilityPageText($, name) {
+  const region = $("main").length ? $("main") : $("article").length ? $("article") : $("body");
+  const title = normalize(name).toLocaleLowerCase("sv");
+  let level = 0;
+  const lines = [];
+  for (const node of region.find("h1,h2,h3,h4,h5,h6,p,li,dd,td")) {
+    if ($(node).closest("nav,aside,footer,header,[role='navigation'],.or-sibling-pages").length) continue;
+    const text = normalize($(node).text());
+    const depth = /^h[1-6]$/u.test(node.name) ? Number(node.name[1]) : 0;
+    if (depth) {
+      if (level && depth <= level) level = 0;
+      const heading = text.toLocaleLowerCase("sv");
+      if (heading === title || heading.startsWith(title + ",") || heading.startsWith(title + " i ")) level = depth;
+    }
+    const namedDescription = node.name === "p" && text.toLocaleLowerCase("sv").startsWith(title + "s bassäng ");
+    if ((level || namedDescription) && text && !$(node).find("h1,h2,h3,h4,h5,h6").length) lines.push(text);
+  }
+  return lines;
 }
 
 export function visitorInfoLines($) {

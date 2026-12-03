@@ -11,7 +11,7 @@ import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
 import { fetchSourceResponse } from "../scripts/source-response.mjs";
-import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
+import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -207,6 +207,12 @@ test("Landbadet can confirm its published off-season without the separate regula
 });
 
 test("visitor amenities require evidence in the venue content or a related official page", async () => {
+  const directory = load("<main><h1>Bad</h1><p>Vi har ett gym.</p><div><h3>Dalbybadet</h3></div><p>En simbassäng.</p>" +
+    "<div><h3>Källbybadet</h3></div><p>En hoppbassäng med hopptorn.</p></main>");
+  assert.deepEqual(visitorAmenities(facilityPageText(directory, "Dalbybadet")), {});
+  assert.deepEqual(visitorAmenities(facilityPageText(directory, "Källbybadet")), { divingTower: { available: true } });
+  assert.deepEqual(publishedFacilityOffers(facilityPageText(directory, "Dalbybadet")), {});
+  assert.deepEqual(publishedFacilityOffers(["Som gäst har du tillgång till vårt välutrustade gym."]), { gym: { available: true } });
   for (const evidence of ["Entré och entréhall för rullstolsburen", "Anläggningen är väl anpassad för personer med rörelse- och hörselnedsättning."]) {
     assert.deepEqual(visitorAmenities([evidence]).accessible, { available: true });
   }

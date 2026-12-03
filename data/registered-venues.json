@@ -291,6 +291,7 @@
   },
   {
     "id": "harnosands-simhall",
+    "amenitiesPage": { "url": "https://harnosandssimhall.se/bassanger/", "keys": ["divingTower"] },
     "name": "Härnösands Simhall",
     "municipalityCode": "2280",
     "operator": "Hernö Gin Hotell",
@@ -2404,6 +2405,7 @@
   },
   {
     "id": "gustavsbergsbadet",
+    "amenitiesPage": { "url": "https://www.varmdo.se/gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html", "keys": ["relaxArea"] },
     "name": "Gustavsbergsbadet",
     "municipalityCode": "0120",
     "operator": "Gustavsbergsbadet AB",
@@ -5542,6 +5544,7 @@
   },
   {
     "id": "pepparrotsbadet",
+    "amenitiesPage": { "url": "https://enkoping.se/underwebbar/pepparrotsbadet.html", "keys": ["relaxArea"] },
     "name": "Pepparrotsbadet",
     "municipalityCode": "0381",
     "operator": "Enköpings kommun",
@@ -6765,6 +6768,7 @@
   },
   {
     "id": "angered-arena",
+    "amenitiesPage": { "url": "https://goteborg.se/wps/portal?uri=gbglnk%3a20156301631430", "keys": ["relaxArea", "hotTub"] },
     "name": "Angered Arena",
     "municipalityCode": "1480",
     "operator": "Göteborgs Stad",
@@ -6944,6 +6948,7 @@
       "email": "badhuset@skara.se"
     },
     "id": "vilanbadet",
+    "amenitiesPage": { "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html", "keys": ["relaxArea"] },
     "name": "Vilanbadet",
     "format": "datedLimeparkCalendar",
     "groups": [
@@ -7822,6 +7827,7 @@
   },
   {
     "id": "lundbybadet-mjolby",
+    "amenitiesPage": { "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/bad-och-anlaggning", "keys": ["cafe", "relaxArea"] },
     "name": "Lundbybadet",
     "municipalityCode": "0586",
     "operator": "Mjölby kommun",
@@ -13934,6 +13940,7 @@
   },
   {
     "id": "saffle-simhall",
+    "amenitiesPage": { "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall.html", "keys": ["relaxArea"] },
     "name": "Säffle simhall",
     "municipalityCode": "1785",
     "operator": "Säffle kommun",
@@ -16317,6 +16324,7 @@
   },
   {
     "id": "fjarran-hojderbadet",
+    "amenitiesPage": { "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/", "keys": ["relaxArea"] },
     "name": "Fjärran Höjderbadet",
     "municipalityCode": "2180",
     "operator": "Gävle kommun",
@@ -18121,6 +18129,7 @@
   },
   {
     "id": "medley-balsta-simhall",
+    "amenitiesPage": { "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/oppettider-och-priser/oppettider.html", "keys": ["relaxArea", "cafe"] },
     "name": "Bålsta simhall",
     "operator": "Håbo kommun",
     "municipalityCode": "0305",
@@ -19655,6 +19664,7 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "navet-umea",
+    "amenitiesPage": { "url": "https://navet.umea.se/", "keys": ["relaxArea"] },
     "name": "Navet",
     "format": "sitevisionPoolWeek",
     "url": "https://navet.umea.se/",
@@ -22559,6 +22569,7 @@
   },
   {
     "id": "arena-alvhogsborg",
+    "amenitiesPage": { "url": "https://arenaalvhogsborg.se/oppettider-bad/", "keys": ["relaxArea"] },
     "name": "Arena Älvhögsborg",
     "operator": "Arena Älvhögsborg",
     "municipalityCode": "1488",
@@ -25402,6 +25413,7 @@
   },
   {
     "id": "hallefors-badhus",
+    "amenitiesPage": { "url": "https://www.hellefors.se/badhuset.html", "keys": ["cafe"] },
     "name": "Hällefors badhus",
     "municipalityCode": "1863",
     "operator": "Hällefors kommun",
@@ -25847,6 +25859,7 @@
     "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
     "format": "datedLimeparkCalendar",
     "id": "nastegardsbadet",
+    "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html", "keys": ["accessible"] },
     "name": "Nästegårdsbadet",
     "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
     "hoursUrl": "https://vara.se/varabadhus/oppettiderochpriser/oppettidernastegardsbadet.1350.html",
@@ -25905,6 +25918,7 @@
     "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
     "format": "datedLimeparkCalendar",
     "id": "vara-utomhusbad",
+    "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html", "keys": ["accessible"] },
     "name": "Vara utomhusbad",
     "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
     "hoursUrl": "https://vara.se/varabadhus/oppettiderochpriser/oppettiderutomhusbadet.1351.html",
@@ -26289,6 +26303,7 @@
   },
   {
     "id": "larslunda-simhall",
+    "amenitiesPage": { "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/oppettider-i-larslunda-simhall", "keys": ["cafe"] },
     "name": "Larslunda simhall",
     "municipalityCode": "0486",
     "operator": "Strängnäs kommun",
@@ -26342,6 +26357,7 @@
   },
   {
     "id": "aquarena-soderhamn",
+    "amenitiesPage": { "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html", "keys": ["cafe", "relaxArea"] },
     "name": "Aquarena Hällåsen",
     "municipalityCode": "2182",
     "operator": "Söderhamns kommun",

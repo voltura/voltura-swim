@@ -5,7 +5,7 @@ import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates } from "../src/availability.ts";
 import { visitorAmenityKeys } from "../src/model.ts";
-import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
+import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 import { botkyrkaPoolDetails, ekeroPoolDetails, huddingePoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
@@ -15,6 +15,9 @@ import { collectSydpoolenDetails } from "./sydpoolen.mjs";
 const municipalityNames = new Map(geography.municipalities);
 const factPagePools = { huddinge: huddingePoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
+const sharedFactsDocuments = new Set([...Map.groupBy(venues, factsDocument)]
+  .filter(([, entries]) => new Set(entries.map(entry => entry.facilityId ?? entry.id)).size > 1).map(([url]) => url));
 const publicHolidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
   "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
 const weekdayStart = new RegExp("^(" + weekdays.join("|") + ")", "iu");
@@ -14600,7 +14603,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     address: previousSection?.address ?? venue.address, location: previousSection?.location ?? venue.location,
     contact: previousSection?.contact, photos: previousSection?.photos,
   };
-  const descriptions = parsedFactsPage ? visitorInfoLines(parsedFactsPage) : [];
+  const descriptions = !parsedFactsPage ? [] : sharedFactsDocuments.has(factsDocument(venue))
+    ? facilityPageText(parsedFactsPage, venue.name) : visitorInfoLines(parsedFactsPage);
+  const offers = facts ? publishedFacilityOffers(descriptions) : previousSection?.amenities ?? {};
   const supplementalAmenities = facts ? visitorAmenities(descriptions) : Object.fromEntries(
     visitorAmenityKeys.filter(key => previousSection?.amenities[key]).map(key => [key, previousSection.amenities[key]]));
   const reviewedAmenities = visitorAmenities([
@@ -14614,7 +14619,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     amenities: {
       ...supplementalAmenities, ...reviewedAmenities,
       ...Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key =>
-        [key, { available: venue.amenities?.includes(key) || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
+        [key, { available: venue.amenities?.includes(key) || offers[key]?.available || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
       ...Object.fromEntries(visitorAmenityKeys.filter(key => venue.amenities?.includes(key)).map(key => [key, { available: true }])),
     },
     statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
@@ -14807,6 +14812,21 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = old.get(venue.id)?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return old.get(venue.id);
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
+        if (venue.amenitiesPage) {
+          const { url, keys } = venue.amenitiesPage;
+          const section = facility.sections[0];
+          const confirmed = await trySource(url, async () => {
+            const lines = visitorInfoLines(load(await fetchOfficial(url)));
+            return { ...visitorAmenities(lines), ...publishedFacilityOffers(lines) };
+          });
+          if (confirmed) {
+            for (const key of keys) if (confirmed[key]) section.amenities[key] = confirmed[key];
+            section.sources.amenities = { url, checkedAt: stamp };
+          } else if (prior?.sources.amenities?.url === url) {
+            for (const key of keys) if (prior.amenities[key]?.available) section.amenities[key] = prior.amenities[key];
+            section.sources.amenities = prior.sources.amenities;
+          }
+        }
         if (venue.id === "sydpoolen") {
           await collectSydpoolenDetails(facility.sections[0], prior, venue.supplementalPoolsUrl, today, stamp, fetchOfficial, trySource);
         } else if (venue.supplementalPoolsUrl) {
@@ -14838,7 +14858,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           section.hours.push(...gymSchedule?.hours.filter(group => group.kind === "gym") ?? []);
           section.exceptions.push(...gymSchedule?.exceptions.filter(override => override.kind === "gym") ?? []);
         }
-        await addLinkedVisitorAmenities(facility.sections[0], factsHtml, facts, prior, fetchOfficial, trySource);
+        if (!sharedFactsDocuments.has(factsDocument(venue))) {
+          await addLinkedVisitorAmenities(facility.sections[0], factsHtml, facts, prior, fetchOfficial, trySource);
+        }
         if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
         else if (venue.photoSources) {
           const photos = await registeredPhotos(venue, prior, fetchOfficial, trySource);

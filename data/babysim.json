@@ -1,4 +1,8 @@
 {
+  "allehallen": {
+    "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
+    "evidence": "Du gör anmälan till babysim i en e-tjänst"
+  },
   "radahallen": {
     "url": "https://www.radahallen.se/",
     "evidence": "Babysim[\\s\\S]*Nästkommande kurs vt1"
@@ -91,8 +95,8 @@
     "evidence": "finns både babysim och simskola för barn"
   },
   "vaggabadet": {
-    "url": "https://vaggabadet.karlshamn.se/",
-    "evidence": "Operatören erbjuder babysim och publicerar anmälningsdatum."
+    "url": "https://vaggabadet.karlshamn.se/simskola/babysim/",
+    "evidence": "när du anmäler ditt barn till babysim"
   },
   "vattenpalatset-monsteras": {
     "url": "https://vattenpalatset.monsteras.se/simskola/babysim/",
@@ -120,7 +124,7 @@
   },
   "vasterviks-simhall": {
     "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/simskola-och-babysim/",
-    "evidence": "Kommunen publicerar babysim i Västerviks simhall."
+    "evidence": "Babysim nybörjare passar barn mellan"
   },
   "arjangs-bad-och-friskvardscenter": {
     "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/babysim.9257.html",
