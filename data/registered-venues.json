@@ -1880,8 +1880,14 @@
     "amenities": ["sauna", "gym", "classes"],
     "schedule": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/#bassangschema",
     "visit": {
-      "notes": ["Engångsentré från 16 år. Helgens familjesim är för barn som deltar i anläggningens simskola, tillsammans med en vuxen."],
-      "links": [{ "title": "Renovering och återöppning", "url": "https://www.actic.se/renovering-actic-halmstad-simhallsbadet/" }]
+      "notes": [
+        "Engångsentré från 16 år. Helgens familjesim är för barn som deltar i anläggningens simskola, tillsammans med en vuxen.",
+        "25-metersbassängen är 150–170 cm djup."
+      ],
+      "links": [
+        { "title": "Renovering och återöppning", "url": "https://www.actic.se/renovering-actic-halmstad-simhallsbadet/" },
+        { "title": "Simskola och bassängdjup", "url": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/simskola/" }
+      ]
     },
     "photoSources": [{ "selector": "main img[src*='halmstad_simhallsbadet_bassang']" }]
   },
@@ -2033,11 +2039,13 @@
     "visit": {
       "notes": [
         "Alla besökare betalar entré. Anläggningen är kontantfri.",
-        "Undervisningsbassängen är avsedd för bokade gruppaktiviteter."
+        "Undervisningsbassängen är avsedd för bokade gruppaktiviteter.",
+        "Hoppbassängen är 3,8 meter djup."
       ],
       "links": [
         { "title": "Priser", "url": "https://www.halmstadarena.se/bad/priser.html" },
-        { "title": "Besöksregler", "url": "https://www.halmstadarena.se/bad/regler-och-information.html" }
+        { "title": "Besöksregler", "url": "https://www.halmstadarena.se/bad/regler-och-information.html" },
+        { "title": "Bassänger och djup", "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html" }
       ]
     },
     "photoSources": [{
@@ -6976,7 +6984,7 @@
     ],
     "amenities": ["sauna", "gym", "classes"],
     "visit": {
-      "notes": ["Badet har 16-årsgräns och kräver simkunnighet motsvarande 200 meter."],
+      "notes": ["Badet har 16-årsgräns och kräver simkunnighet motsvarande 200 meter.", "Varmbassängen är cirka 80 cm djup."],
       "links": [{ "title": "Badentré", "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/#priser" }]
     },
     "photoSources": [{
@@ -14326,6 +14334,10 @@
       "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/simskola/",
       "heading": "Actic Kristiansborgsbadet"
     },
+    "visit": {
+      "notes": ["25-metersbassängen är 140 cm djup i hela bassängen."],
+      "links": [{ "title": "Bassängdjup efter renoveringen", "url": "https://www.hemso.se/projekt/kristiansborgsbadet/" }]
+    },
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/",
     "contactSelector": ".page-component-center-info-contact",
     "name": "Kristiansborgsbadet",
@@ -15079,6 +15091,11 @@
   },
   {
     "id": "maserhallen",
+    "poolTemperatures": {
+      "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang",
+      "selector": "main p",
+      "prefixes": { "Multibassängen": "Multibassängen är 25 x 8 meter och har en vattentemperatur på " }
+    },
     "contactUrl": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang",
     "contactSelector": "#svid12_465ec8eb17228a28c9d1b75c p:contains(\"vår reception\")",
     "name": "Maserhallen och Aqua Nova",
@@ -15103,12 +15120,18 @@
       { "name": "Undervisningsbassängen", "kind": "teaching" },
       { "name": "Aqua Nova", "kind": "leisure" },
       { "name": "Aqua Novas utebassäng", "kind": "leisure" },
-      { "name": "Multibassängen", "kind": "teaching", "temperature": [33, 33] }
+      { "name": "Multibassängen", "kind": "teaching", "length": 25 }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "visit": {
-      "notes": ["Aqua Novas utebassäng håller stängt vid kraftig vind, åska och temperaturer på −10 grader eller kallare."],
-      "links": [{ "title": "Priser och biljetter", "url": "https://www.maserhallen.se/infor-besoket/priser" }]
+      "notes": [
+        "Aqua Novas utebassäng håller stängt vid kraftig vind, åska och temperaturer på −10 grader eller kallare.",
+        "Multibassängen är 25 × 8 meter och har två golv som kan justeras oberoende av varandra ned till 180 cm djup."
+      ],
+      "links": [
+        { "title": "Priser och biljetter", "url": "https://www.maserhallen.se/infor-besoket/priser" },
+        { "title": "Multibassängens mått och djup", "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang" }
+      ]
     },
     "photoSources": [{
       "url": "https://www.maserhallen.se/aventyrsbad-och-relax/aventyrsbad-aqua-nova",
@@ -21572,7 +21595,10 @@
       { "name": "Barnbassäng", "kind": "leisure" }
     ],
     "visit": {
-      "notes": ["Motionssim i 25-metersbassängen kräver att du är 18 år och kan simma 200 meter. Barn och ungdomar kan bada under tiderna för allmänt bad."]
+      "notes": [
+        "Motionssim i 25-metersbassängen kräver att du är 18 år och kan simma 200 meter. Barn och ungdomar kan bada under tiderna för allmänt bad.",
+        "25-metersbassängen är 1,3–4 meter djup. Barnbassängen är 0,7–0,8 meter djup."
+      ]
     },
     "photoSources": [{
       "images": [
@@ -21687,6 +21713,12 @@
   },
   {
     "id": "actic-vaxjo-simhall",
+    "poolTemperatures": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/simskola/",
+      "selector": "main p",
+      "prefixes": { "Multibassäng": "På simskolan i Växjö simhall simmar vi i multibassängen där vattnet är " },
+      "approximate": true
+    },
     "amenitiesPages": [{
       "url": "https://vaxjo-anslagstavla.ciceron.cloud/download/document?filename=UHJvdG9rb2xsIEtGTiAyNjA5MTYuc2lnbmVyYWQucHViLnBkZg%3D%3D&id=11271#page=13",
       "accessibilityGuide": {
@@ -21731,7 +21763,7 @@
       { "name": "Motionsbassäng", "kind": "lap", "length": 25 },
       { "name": "Äventyrsbad", "kind": "leisure" },
       { "name": "Barnpool", "kind": "leisure" },
-      { "name": "Multibassäng", "kind": "teaching", "temperature": [29, 29] }
+      { "name": "Multibassäng", "kind": "teaching" }
     ],
     "visit": {
       "notes": [],
@@ -30304,6 +30336,15 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^Caféet erbjuder enklare förtäring som pizza, toast" }
     },
+    "poolTemperatures": {
+      "selector": ".pagecontent p",
+      "splitSentences": true,
+      "prefixes": {
+        "Stora bassängen": "Simbassängen i Färila simhall är ",
+        "Undervisningsbassängen": "Undervisningsbassängen är "
+      },
+      "approximate": true
+    },
     "name": "Färila sim- och sporthall",
     "municipalityCode": "2161",
     "operator": "Ljusdals kommun",
@@ -30338,20 +30379,12 @@
       {
         "name": "Stora bassängen",
         "kind": "lap",
-        "length": 16,
-        "temperature": [
-          28,
-          28
-        ]
+        "length": 16
       },
       {
         "name": "Undervisningsbassängen",
         "kind": "teaching",
-        "length": 8,
-        "temperature": [
-          33,
-          33
-        ]
+        "length": 8
       }
     ],
     "amenities": [
@@ -30361,7 +30394,8 @@
     ],
     "visit": {
       "notes": [
-        "Medtag eget hänglås. Omklädningsrum, bastu och dusch stänger 30 minuter efter badet."
+        "Medtag eget hänglås. Omklädningsrum, bastu och dusch stänger 30 minuter efter badet.",
+        "Stora bassängen är 16 × 8 meter och undervisningsbassängen är 8 × 5 meter."
       ],
       "links": [
         {
