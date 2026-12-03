@@ -10,6 +10,7 @@ import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } fro
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 import { botkyrkaPoolDetails, ekeroPoolDetails, huddingePoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
+import { collectSydpoolenDetails } from "./sydpoolen.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
 const factPagePools = { huddinge: huddingePoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
@@ -14806,7 +14807,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = old.get(venue.id)?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return old.get(venue.id);
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
-        if (venue.supplementalPoolsUrl) {
+        if (venue.id === "sydpoolen") {
+          await collectSydpoolenDetails(facility.sections[0], prior, venue.supplementalPoolsUrl, today, stamp, fetchOfficial, trySource);
+        } else if (venue.supplementalPoolsUrl) {
           const section = facility.sections[0], url = venue.supplementalPoolsUrl;
           const parsePools = venue.format === "botkyrkaTable" ? botkyrkaPoolDetails : norrtaljePoolDetails;
           const details = await trySource(url, async () => {

@@ -2124,6 +2124,7 @@
     "operator": "Actic",
     "format": "acticCarousel",
     "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/",
+    "supplementalPoolsUrl": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/",
     "hoursUrl": "oppettider/",
     "amenities": [
       "gym",
