@@ -7070,6 +7070,15 @@ function parseWeeklyTables($, venue, source, today) {
     return makeGroup(spec, week, source);
   });
   const exceptions = [];
+  const admissionLead = venue.operator === "Norrtälje kommun" && venue.exceptionsUrl
+    ? Number(normal($("main").text()).match(
+      /(?:Kassan stänger|Reception och café stänger|Reception, café och entrédörr stänger) (\d+) minuter (?:före badtidens slut|innan (?:simhallen|stora bassängen) stänger)/iu,
+    )?.[1])
+    : undefined;
+  if (Number.isFinite(admissionLead)) {
+    const admission = hours[0].week.map(windows => windows && listedAdmission(windows, admissionLead));
+    hours.push(makeGroup({ label: "Insläpp", kind: "entry" }, admission, source));
+  }
   if (venue.id === "huddingehallen") {
     const dated = tables.map(node => tableRows($, node)).find(rows => rows[0]?.[0] === "Datum") ?? [];
     for (const [label, , ...cells] of dated.slice(1)) {
@@ -7081,7 +7090,7 @@ function parseWeeklyTables($, venue, source, today) {
       }
     }
   }
-  return { hours, exceptions };
+  return { hours, exceptions, admissionLead };
 }
 
 function parseAvestaPool($, venue, source, today) {
@@ -7420,10 +7429,23 @@ function parseNybrostrand($, _venue, source, today) {
   return publishedSummer([{ from, to, week }], year, today, source);
 }
 
-function listedExceptions(html, url, today, hours) {
+function listedAdmission(windows, lead, cutoff = 1440) {
+  const staffed = windows.filter(window => !listedMemberHours(window))
+    .map(({ start, end }) => ({ start, end }));
+  return combineSwimWindows(staffed).map(({ start, end }) => ({ start, end: Math.min(end - lead, cutoff) }))
+    .filter(({ start, end }) => start < end);
+}
+
+function listedMemberHours(window) {
+  return /meröppet/iu.test(window.note ?? "");
+}
+
+function listedExceptions(html, url, today, hours, admissionLead) {
   const $ = load(html);
   const notices = [];
   const exceptions = [];
+  const swimming = hours.filter(group => group.kind === "swim");
+  const entry = hours.find(group => group.kind === "entry");
   for (const node of $("main li").toArray()) {
     const line = normal($(node).text());
     if (!weekdayStart.test(line)) continue;
@@ -7442,19 +7464,48 @@ function listedExceptions(html, url, today, hours) {
     const close = line.match(/\b(?:badhuset|badet) stänger (?:klockan )?(\d{1,2})[.:](\d{2})/iu);
     const gate = line.match(/\bkassan stänger (?:klockan )?(\d{1,2})[.:](\d{2})/iu);
     const first = line.match(/\b(?:badhuset|badet) öppnar (?:redan )?(?:klockan )?(\d{1,2})[.:](\d{2})/iu);
-    const cap = Math.min(close ? minutes(close[1], close[2]) : 1440, gate ? minutes(gate[1], gate[2]) : 1440);
-    for (const group of hours.filter(group => group.kind === "swim")) {
-      if (intervals?.length || intervals && /\bstängt\b/iu.test(swimmable)) addOverride(exceptions, group, date, intervals);
-      if (cap < 1440) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, cap });
-      if (first && !intervals?.length && group.week[weekday]?.length) {
-        const regular = group.week[weekday][0];
+    const swimEnd = close ? minutes(close[1], close[2]) : 1440;
+    const entryEnd = gate ? minutes(gate[1], gate[2]) : 1440;
+    const hasExactHours = intervals?.length || intervals && /\bstängt\b/iu.test(swimmable);
+    const memberHoursCancelled = $(node).siblings("li").toArray().some(item => /^meröppet utgår/iu.test(normal($(item).text())));
+    if (!hasExactHours && !close && !gate && !first &&
+      /information kommer inom kort|^\s*\d[\d.:]*\s*[-–—]/iu.test(swimmable)) {
+      for (const group of hours) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+    }
+    for (const [index, group] of swimming.entries()) {
+      let windows = hasExactHours ? intervals : group.week[weekday];
+      if (first && !hasExactHours && windows?.length) {
+        const [regular, ...rest] = windows;
         const start = minutes(first[1], first[2]);
-        if (start < regular.end) addOverride(exceptions, group, date, [{ ...regular, start }, ...group.week[weekday].slice(1)]);
+        if (start < regular.end) windows = [{ ...regular, start }, ...rest];
       }
+      if (windows && (hasExactHours || close || first)) {
+        const scheduled = memberHoursCancelled ? windows.filter(window => !listedMemberHours(window)) : windows;
+        const limited = scheduled.map(interval => ({ ...interval, end: Math.min(interval.end, swimEnd) }))
+          .filter(({ start, end }) => start < end);
+        addOverride(exceptions, group, date, limited);
+        if (!index && entry) addOverride(exceptions, entry, date, listedAdmission(limited, admissionLead, entryEnd));
+      }
+    }
+    if (gate && !hasExactHours && !close && !first && entry) {
+      exceptions.push({ from: date, to: date, label: entry.label, kind: entry.kind, cap: entryEnd });
     }
     if (!intervals && !close && !gate && !first) notices.push({ text: line, url, from: date, to: date });
   }
   return { exceptions, notices };
+}
+
+function rimboHolidayNotice(html, { date, url }) {
+  const $ = load(html);
+  const text = lines($, $("main p"));
+  const time = text.find(row => /^Tid:\s/iu.test(row));
+  const announcedDate = text.find(row => /^Datum:\s/iu.test(row));
+  if (!heading($, "^Rimbo badhus bjuder in till En jul för alla").length ||
+    !text.includes("Plats: Rimbo badhus") || !time || !clockRanges(time)?.length ||
+    !announcedDate || dateOf(announcedDate, date) !== date || !text.some(row => /möjlighet att bada/iu.test(row))) {
+    throw new Error("Missing Rimbo holiday event confirmation");
+  }
+  return { from: date, to: date, text: "En jul för alla med möjlighet att bada " + time.slice(5) + ".", url };
 }
 
 function parseVellingeHours($, venue, source, today) {
@@ -14787,7 +14838,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     throw new Error("Incomplete opening hours");
   }
   const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim"].includes(venue.format)
-    ? registeredExceptions(venue, specialHours, today, hours) : { exceptions: [], notices: [] };
+    ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead) : { exceptions: [], notices: [] };
   const priorStatus = previousSection?.sources.status;
   const previousStatus = priorStatus?.url === venue.exceptionsUrl ? priorStatus : undefined;
   const factsData = parsedFactsPage ? parsedFacts(parsedFactsPage, venue, factsUrl) : {
@@ -14884,7 +14935,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   };
 }
 
-function registeredExceptions(venue, html, today, hours) {
+function registeredExceptions(venue, html, today, hours, admissionLead) {
   if (venue.format === "radahallenWeek") return radahallenHolidayHours(html, today, hours);
   if (venue.format === "borgholmHours") return borgholmNotices(venue, html);
   if (venue.format === "gnestaSwim") return gnestaHolidaySwim(html, today, hours);
@@ -14909,7 +14960,7 @@ function registeredExceptions(venue, html, today, hours) {
   if (venue.format === "himlabadet") return himlabadetCalendar(venue, html, today, hours);
   if (venue.format !== "weekSpans") {
     if (!/avvikande\s+öppettider/iu.test(html)) throw new Error("Unrecognized exception schedule");
-    return listedExceptions(html, venue.exceptionsUrl, today, hours);
+    return listedExceptions(html, venue.exceptionsUrl, today, hours, admissionLead);
   }
   const $ = load(html);
   const table = $("main table").first();
@@ -15026,6 +15077,17 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = fallback?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return fallback;
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior, hoursCalendar);
+        if (venue.id === "rimbo-badhus" && venue.holidayEvent?.date >= today) {
+          const event = venue.holidayEvent;
+          const notice = await trySource(event.url, async () => rimboHolidayNotice(await fetchOfficial(event.url), event))
+            ?? prior?.notices.find(item => item.url === event.url && item.from === event.date);
+          if (notice) {
+            const section = facility.sections[0];
+            section.notices = section.notices.filter(item =>
+              item.from !== event.date || item.url !== venue.exceptionsUrl || !/information kommer inom kort/iu.test(item.text));
+            section.notices.push(notice);
+          }
+        }
         if (venue.format === "datedStromsundIndoor") {
           const details = await trySource(stromsundBookingUrl, async () => ({
             link: stromsundPoolBooking(await fetchOfficial(stromsundBookingUrl), venue.district),

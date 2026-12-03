@@ -1095,6 +1095,73 @@ test("registered, dated public hours do not repeat and missing required sources 
   assert.equal(availability(incomplete, at, true).kind, "unconfirmed");
 });
 
+test("Norrtälje municipal holiday hours preserve pool closing and last admission separately", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const weekday = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const table = (caption, labels, week) => `<table><caption>${caption}</caption>
+    <tr><th>Dag</th>${labels.map(label => `<th>${label}</th>`).join("")}</tr>
+    ${week.map((row, day) => `<tr><th>${weekday[day]}</th>${row.map(time => `<td>${time}</td>`).join("")}</tr>`).join("")}</table>`;
+  const holiday = (december, extra = "") => `<main><h1>Avvikande öppettider</h1><ul>
+    <li>Onsdag 23 december: ${december}</li>
+    ${extra}
+    <li>Fredag 25 december: stängt</li>
+    <li>Tisdag 5 januari: badhuset stänger klockan 18.00. Kassan stänger klockan 17.30.</li>
+    <li>Meröppet utgår hela perioden</li>
+    </ul></main>`;
+  const close = "Vuxensim utgår, badhuset stänger klockan 18.00. Kassan stänger klockan 17.30.";
+  const fixtures = [
+    { id: "rimbo-badhus",
+      opening: table("Öppettider för vuxensim och allmänt bad", ["Vuxensim", "Allmänt bad"], [
+        ["Stängt", "Stängt"], ["06.00–09.00", "09.00–13.00 Meröppet* 13.00–19.00"], ["18.00–20.30", "10.00–18.00"],
+        ["-", "13.00–19.00"], ["06.00–09.00", "09.00–19.30"], ["10.00–11.00", "11.00–16.00"], ["-", "10.00–16.00"],
+      ]) + "<p>Kassan stänger 30 minuter före badtidens slut.</p>",
+      exceptions: holiday(close, "<li>Torsdag 24 december, julafton: information kommer inom kort.</li>"),
+      morningEnd: 540, unknownDate: "2026-12-24" },
+    { id: "hallstavik-badhus",
+      opening: table("Ordinarie öppettider", ["Öppettider"], [
+        ["Stängt"], ["06.00–10.30 13.00–19.00"], ["13.00–18.00 18.00–20.30 motionssim från 16 år"],
+        ["11.45–13.00 Meröppet* 13.00–19.00"], ["06.00–11.30 13.00–19.30"], ["10.00–16.00"], ["10.00–16.00"],
+      ]) + "<p>Reception och café stänger 30 minuter innan simhallen stänger.</p>",
+      exceptions: holiday("10.00–18.00 " + close, "<li>Torsdag 7 januari: 10.001–9.00</li>"),
+      morningEnd: 630, unknownDate: "2027-01-07" },
+  ];
+  for (const { id, opening, exceptions, morningEnd, unknownDate } of fixtures) {
+    const venue = registry.find(item => item.id === id);
+    const openingPage = "<main>" + opening + "</main>";
+    const facility = parseRegistered(venue, openingPage, undefined, "2026-12-03", "2026-12-03T19:00Z", exceptions);
+    const [section] = facility.sections;
+    const [swim, entry] = section.hours;
+    assert.deepEqual(hoursFor(section, swim, "2026-12-23"), [{ start: 600, end: 1080 }]);
+    assert.deepEqual(hoursFor(section, entry, "2026-12-23"), [{ start: 600, end: 1050 }]);
+    assert.deepEqual(hoursFor(section, swim, "2027-01-05"), [{ start: 360, end: morningEnd }, { start: 780, end: 1080 }]);
+    assert.deepEqual(hoursFor(section, swim, "2026-12-25"), []);
+    assert.deepEqual(hoursFor(section, entry, "2026-12-25"), []);
+    assert.equal(publicHoursFor(section, swim, unknownDate), null);
+    assert.equal(availability(facility, new Date("2026-12-03T19:00Z"), true, [section],
+      { date: "2026-12-23", minute: 1020 }).lastEntry, true);
+    if (venue.holidayEvent) {
+      const { date, url } = venue.holidayEvent;
+      const pages = new Map([[venue.hoursUrl, openingPage], [venue.exceptionsUrl, exceptions], [url,
+        "<main><h1>Rimbo badhus bjuder in till En jul för alla</h1><p>Det finns också möjlighet att bada.</p>" +
+        "<p>Plats: Rimbo badhus <br>Datum: Torsdag 24 december <br>Tid: 11.00–14.00</p></main>"]]);
+      const [imported] = await importRegistered(async address => pages.get(address), (key, read) =>
+        key === venue.name || pages.has(key) ? read() : undefined, undefined, "2026-12-03T19:00Z", "2026-12-03");
+      assert.deepEqual(imported.sections[0].notices.find(note => note.url === url),
+        { from: date, to: date, url, text: "En jul för alla med möjlighet att bada 11.00–14.00." });
+      assert.equal(publicHoursFor(imported.sections[0], imported.sections[0].hours[0], date), null);
+    }
+  }
+  const mainBath = registry.find(item => item.id === "norrtalje-badhus");
+  const opening = "<main>" + table("Öppettider för vuxensim och alla åldrar", ["Vuxensim", "Alla åldrar"],
+    Array.from({ length: 7 }, () => ["06.30–10.00", "10.00–20.00"])) +
+    table("Öppettider för familjedelen", ["Familjedelen"], Array.from({ length: 7 }, () => ["10.00–20.00"])) +
+    "<p>Reception, café och entrédörr stänger 30 minuter innan stora bassängen stänger.</p></main>";
+  const [section] = parseRegistered(mainBath, opening, undefined, "2026-12-03", "2026-12-03T19:00Z",
+    "<main><h1>Avvikande öppettider</h1><ul><li>Torsdag 31 december: 10.00–17.00</li></ul></main>").sections;
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-31"), [{ start: 600, end: 1020 }]);
+  assert.deepEqual(hoursFor(section, section.hours[2], "2026-12-31"), [{ start: 600, end: 990 }]);
+});
+
 test("Lund's shared directory attributes reception numbers and basin inventories to their named pool", () => {
   const venue = { id: "sandbybadet", name: "Sandbybadet", format: "factsOnly", municipalityCode: "1281",
     url: "https://example.com/bad", poolDetailsFormat: "lundOutdoor", contactHeading: "Kontakta Sandbybadet" };

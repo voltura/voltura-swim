@@ -4120,6 +4120,10 @@
     "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/",
     "hoursUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/",
     "exceptionsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/alla-planerade-avvikande-oppettider-rimbo-badhus/",
+    "holidayEvent": {
+      "date": "2026-12-24",
+      "url": "https://www.norrtalje.se/nyheterna/2026-11/rimbo-badhus-bjuder-in-till-en-jul-for-alla/"
+    },
     "address": "Krögaregången 3",
     "location": [
       59.744512,
