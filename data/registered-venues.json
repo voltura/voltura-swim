@@ -5556,6 +5556,14 @@
     "district": "Salem",
     "closedPattern": "Anläggningen är nedstängd",
     "closureText": "Stängt för renovering",
+    "pools": [{ "name": "Planerad 25-metersbassäng", "length": 25, "kind": "lap" }],
+    "visit": {
+      "notes": [],
+      "links": [{
+        "title": "Beslut om bassängens mått",
+        "url": "https://www.salem.se/download/18.122e248b199c9254310f6ad/1760684186484/Sammantr%C3%A4desprotokoll%20Kultur-%20och%20fritidsn%C3%A4mnden%202025-10-09.pdf#page=11"
+      }]
+    },
     "photoSources": [
       {
         "url": "https://salem.se/byggaboochmiljo/planerochprojekt/pagaendeplanochbyggprojekt/byggprojekt/sabysimochsporthall.4.1d24c383194d8521899113d2.html",
@@ -8854,6 +8862,7 @@
       21.053421
     ],
     "schoolYearEnds": "2027-06-10",
+    "pools": [{ "name": "Simbassängen" }],
     "groups": [
       {
         "heading": "^Öppettider för Simhallen i Svappavaara$",
@@ -8963,6 +8972,7 @@
       21.638706
     ],
     "schoolYearEnds": "2027-06-10",
+    "pools": [{ "name": "Simbassängen", "kind": "lap" }],
     "groups": [
       {
         "heading": "^Öppettider Vittangi simhall$",
@@ -9982,7 +9992,8 @@
     "pools": [
       {
         "name": "Motionsbassäng",
-        "kind": "lap"
+        "kind": "lap",
+        "length": 50
       }
     ],
     "amenities": [
@@ -9992,7 +10003,10 @@
       "notes": [
         "Motionssim för privatpersoner. Månadskort säljs i receptionen."
       ],
-      "links": []
+      "links": [{
+        "title": "Bassänger och mått",
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet/Bassanger.html"
+      }]
     },
     "photoSources": [
       {
