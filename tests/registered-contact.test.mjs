@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { interbookPoolContact, receptionContact } from "../scripts/registered-contact.mjs";
+import { interbookPoolContact, pdfReceptionContact, receptionContact } from "../scripts/registered-contact.mjs";
 
 test("the public booking response must name the pool object at the registered address", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
@@ -350,4 +350,17 @@ test("Trampoolin Stockholm uses the shared swim school contact instead of privat
   }] }));
   assert.ok((await refresh(undefined, stale)).every(facility => !facility.sections[0].contact));
   assert.ok((await refresh(undefined, fresh)).every(facility => facility.sections[0].contact.source === source));
+});
+
+test("a reviewed PDF extracts only the named pool contact", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(venue => venue.id === "vilhelmina-simhall");
+  const gym = "Level Fitness FaR-erbjudande Beskrivning Gym. Kontaktuppgifter 076-1287795 Plats Videvägen 65, Vilhelmina";
+  const namedPool = "Vilhelmina - Simhall FaR-erbjudande Beskrivning Bad och simträning. Läs mer "
+    + "www.vilhelmina.se/uppleva-och-gora/simhallen Kontaktuppgifter ";
+  const pool = namedPool + "0940-14143 Plats Tingsgatan 8, Vilhelmina";
+  const read = text => pdfReceptionContact(text, venue.contactPdf.pattern, venue.contactUrl);
+  assert.deepEqual(read(gym + "\n" + pool + "\n" + gym), { phone: "0940-14143", source: venue.contactUrl });
+  assert.equal(read(pool.replace("Tingsgatan 8", "Videvägen 65") + "\n" + gym), undefined);
+  assert.equal(read(pool.replace("0940-14143", "") + "\n" + gym), undefined);
 });

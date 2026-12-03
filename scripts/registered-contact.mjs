@@ -9,6 +9,12 @@ export function interbookPoolContact(details, { contactObjectName, address, cont
   return /^\+?\d{7,15}$/u.test(phone.replace(/[ -]/gu, "")) ? { phone, source: contactUrl } : undefined;
 }
 
+export function pdfReceptionContact(text, pattern, source) {
+  const phone = new RegExp(pattern, "iu").exec(normal(text ?? ""))?.groups?.phone;
+  if (!phone || !/^\+?\d{7,15}$/u.test(phone.replace(/[ -]/gu, ""))) return undefined;
+  return { phone, source };
+}
+
 // Some operator pages use Cloudflare's public email markup in place of a mailto link.
 function protectedEmail(encoded) {
   if (!/^(?:[\da-f]{2}){2,255}$/iu.test(encoded)) return undefined;

@@ -1802,7 +1802,8 @@
       "links": [{
         "title": "Om renoveringen och återöppningen",
         "url": "https://varberg.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/fritid-och-lekplatser/veddige-simhall-och-vidhogehallen"
-      }]
+      },
+      { "title": "Kontakt för frågor om renoveringen", "url": "https://varberg.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/fritid-och-lekplatser/veddige-simhall-och-vidhogehallen#h-Kontakt" }]
     },
     "photoSources": [{
       "url": "https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/veddige-simhall-vidhogehallen",
@@ -4425,7 +4426,10 @@
         ],
         "publisher": "Ragunda kommun"
       }
-    ]
+    ],
+    "visit": {
+      "links": [{ "title": "Bad i Indalsälven vid Koppelhällan", "url": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html#h-KoppelhallanHammarstrand-0" }]
+    }
   },
   {
     "id": "nordpoolen",
@@ -4637,7 +4641,7 @@
       "classes"
     ],
     "visit": {
-      "notes": [],
+      "notes": ["Fråga personalen om bokning och annat under badets öppettider."],
       "links": [
         {
           "title": "Badkalender",
@@ -4646,7 +4650,8 @@
         {
           "title": "Bad, bastu och bokning",
           "url": "https://edeforsbygden.se/motesplats/"
-        }
+        },
+        { "title": "Edefors Bad & Sporthall på Facebook", "url": "https://www.facebook.com/edeforsbadsporthall" }
       ]
     },
     "photoSources": [
@@ -17896,6 +17901,13 @@
   },
   {
     "id": "vilhelmina-simhall",
+    "contactUrl": "https://regionvasterbotten.se/VLL/Filer/Aktivitetslista%20f%C3%B6r%20S%C3%B6dra%20Lappland%20v%C3%A5ren%202026.pdf#page=10",
+    "contactPdf": {
+      "page": 10,
+      "pattern": "\\bVilhelmina\\s*[-–]\\s*Simhall FaR-erbjudande Beskrivning .{1,250}? Läs mer (?:https?://)?www\\.vilhelmina\\.se/uppleva-och-gora/simhallen/? Kontaktuppgifter (?<phone>\\+?\\d[\\d -]{5,23}\\d) Plats Tingsgatan 8, Vilhelmina\\b"
+    },
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "name": "Vilhelmina simhall",
     "operator": "Vilhelmina kommun",
     "municipalityCode": "2462",
@@ -22374,7 +22386,10 @@
           }
         ]
       }
-    ]
+    ],
+    "visit": {
+      "links": [{ "title": "Sommarsimskola på Drottninghögsbadet", "url": "https://hssim.com/start/?ID=606510" }]
+    }
   },
   {
     "id": "eyrabadet",

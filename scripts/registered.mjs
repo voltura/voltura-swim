@@ -4,7 +4,7 @@ import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } fr
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
 import { vattenhusetAccessibility } from "./vattenhuset.mjs";
 import { collectValhallaLanes } from "./valhalla-lanes.mjs";
-import { interbookPoolContact, receptionContact } from "./registered-contact.mjs";
+import { interbookPoolContact, pdfReceptionContact, receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -16113,6 +16113,11 @@ async function refreshRegisteredContact(venue, section, prior, fetchOfficial, tr
   const url = venue.contactUrl;
   const contact = await trySource(url, async () => {
     if (venue.contactObjectName) return { value: interbookPoolContact(await fetchOfficial(url, "json"), venue) };
+    if (venue.contactPdf) {
+      const bytes = await fetchOfficial(url, "bytes");
+      const { text } = await extractText(bytes.slice(), { mergePages: false });
+      return { value: pdfReceptionContact(text[venue.contactPdf.page - 1], venue.contactPdf.pattern, url) };
+    }
     const html = await fetchOfficial(url);
     return { value: venue.format === "datedServiceGuide" ? goteborgContact(html, venue.name, url) : receptionContact(html, venue.contactSelector, url, venue.name) };
   });
