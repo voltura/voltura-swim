@@ -329,6 +329,7 @@ function poolDetails(section: Section, ctx: ViewContext) {
       <div class="tags">${pool.length ? `<span class="feature length">${icon("length", 16)}${e(formatLengths([pool.length], locale, units))}</span>` : ""}
       ${pool.temperature ? `<span class="feature">${e(pool.temperature.filter((value, i, range) => i === 0 || value !== range[0]).map(value => format.format(value)).join("–"))} °C</span>`
         : pool.temperatureMinimum === undefined ? "" : `<span class="feature">≥ ${e(format.format(pool.temperatureMinimum))} °C</span>`}
+      ${pool.temperatureApproximate === undefined ? "" : `<span class="feature">≈ ${e(format.format(pool.temperatureApproximate))} °C</span>`}
       ${pool.lanes ? `<span class="feature">${e(t("lanes", { count: pool.lanes }))}</span>` : ""}</div></li>`).join("")}</ul>`
       : `<p class="muted">${e(t("unpublished"))}</p>`}</section>`;
 }

@@ -27,6 +27,7 @@ export type Pool = {
   quantity?: number;
   length?: number;
   temperature?: [number, number];
+  temperatureApproximate?: number;
   temperatureSource?: Source;
   temperatureMinimum?: number;
   temperatureMinimumSource?: Source;

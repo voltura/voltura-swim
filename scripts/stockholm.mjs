@@ -398,7 +398,7 @@ export async function refreshStockholmFacilityAmenities(section, previous, fetch
 
 export function parsePools(entries) {
   const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
-  return entries.flatMap((text, index) => {
+  return entries.flatMap(text => {
     if (/bubbelpool|bubbelbad|plaskdamm/iu.test(text) && !/plaskdamm/iu.test(text)) return [];
     const parts = text.match(/^(?:(?:en|två|tre|fyra|året-runt-öppen)\s+)?(?:\d+\s*[-– ]\s*meters?\s*bassäng|\d+\s*m\s+bassäng|(?:tävling|sim|undervisning|motions|hopp|terapi|varmvatten|barn|lek|plask)\p{L}*bassäng\p{L}*|(?:stora|lilla) bassängen|(?:litet )?(?:äventyrs(?:bad|del)|småbarnsäventyr)|plaskdamm)[^:.,]*/iu);
     if (!parts) return [];
@@ -406,8 +406,7 @@ export function parsePools(entries) {
       .replace(/\s+\d+$/u, tail => new RegExp(tail + "(?:,(?!\\d)|:)", "u").test(text) ? tail : "").trim();
     const length = text.match(/(?<![\d.,x×])(\d{1,2})\s*(?:[-–]\s*meters?\s*bassäng|meter lång|m(?:eters)?\b)/iu)
       ?? name.match(/(?<![\d.,])(\d{1,2})\s+meter$/iu);
-    const nextTemperature = entries[index + 1]?.match(/^temperaturen ligger på cirka (\d{2}) grader/iu);
-    const temperature = text.match(/(?<![\d.,])(\d{2})(?:\s*[-–]\s*(\d{2}))?\s*(?:°\s*C|grader)/iu) ?? nextTemperature;
+    const temperature = text.match(/(?<![\d.,])(\d{2})(?:\s*[-–]\s*(\d{2}))?\s*(?:°\s*C|grader)/iu);
     const lanes = text.match(/\b(\d+)\s+simbanor\b/iu);
     const quantity = numbers[text.toLowerCase().split(" ")[0]];
     const kind = /undervisning|terapi|varm(?:vatten|bassäng)/iu.test(name) ? "teaching" : /hopp/iu.test(name) ? "diving"
@@ -641,6 +640,19 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (swimmingFloorAccess) {
     const accessibleToilet = visitorInfo.some(line => /^Toalett med plats för eldriven rullstol \(i entrén\)\.?$/iu.test(line));
     visitNotes.push("Tillgänglighet – Simhallen ligger på ett annat plan utan hiss eller ramp." + (accessibleToilet ? " Entrén har anpassad toalett." : ""));
+  }
+  if (item.id === "stora-skondals-bassangbad" && pools.length === 1 && pools[0].kind === "lap" && pools[0].length === 25) {
+    const readings = facts.map(line => line.match(/^Temperaturen ligger på cirka (\d{1,2}(?:[.,]\d+)?) grader, beroende på väder och vind\.?$/iu)).filter(Boolean);
+    const degrees = readings.length === 1 ? Number(readings[0][1].replace(",", ".")) : 0;
+    if (degrees > 0 && degrees <= 45) {
+      Object.assign(pools[0], { temperatureApproximate: degrees, temperatureSource: source });
+      visitNotes.push("Vattentemperaturen varierar med väder och vind.");
+    }
+  }
+  if (item.id === "hagerstensbadet") {
+    const heating = facilityPageText($, "Bra att veta").find(line =>
+      /^Bassäng och duschvatten värms upp av solceller och varierar därför i temperatur beroende på väder\.$/iu.test(line));
+    if (heating) visitNotes.push(heating);
   }
   if (divingTower) visitNotes.push(divingTower.endsWith(".") ? divingTower : divingTower + ".");
   const divingHours = hoursRoot.find("p").toArray().flatMap(node => lines($, node)).find(line =>

@@ -291,6 +291,35 @@ test("Stockholm outdoor pool facts verify refreshments separately from an unspec
   assert.ok(withKiosk.visit.notes.includes(kiosk));
 });
 
+test("Stockholm outdoor pool temperatures retain the City’s weather qualification", () => {
+  const date = "2026-07-07";
+  const checkedAt = date + "T10:00:00Z";
+  const skondal = "stora-skondals-bassangbad";
+  const parse = (id, facts, notes = "") => {
+    const url = `https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/${id}/`;
+    const html = `<main><h1>${id}</h1><p>Anläggningen är stängd för säsongen.</p>
+      <h2>Fakta om anläggningen</h2><ul>${facts}</ul><h2>Bra att veta</h2><ul>${notes}</ul></main>`;
+    return parseSection(html, { id, name: id, url, environment: "outdoor" }, checkedAt);
+  };
+  const basin = "<li>25-metersbassäng. Djup 1,60 meter.</li>";
+  const reading = "<li>Temperaturen ligger på cirka 30 grader, beroende på väder och vind.</li>";
+  const section = parse(skondal, basin + reading, "<li>Vattnet i Drevviken mättes till 22 grader.</li>");
+  assert.deepEqual(section.pools, [{ name: "25-metersbassäng", kind: "lap", length: 25,
+    temperatureApproximate: 30, temperatureSource: section.sources.facts }]);
+  assert.equal(section.pools[0].temperatureSource.checkedAt, checkedAt);
+  assert.deepEqual(section.visit.notes, ["Vattentemperaturen varierar med väder och vind."]);
+  assert.equal(parse(skondal, basin, reading).pools[0].temperatureApproximate, undefined);
+  assert.equal(parse(skondal, basin + "<li>Plaskdamm.</li>" + reading).pools[0].temperatureApproximate, undefined);
+  assert.equal(parse("vanadisbadet", basin + reading).pools[0].temperature, undefined);
+
+  const heating = "Bassäng och duschvatten värms upp av solceller och varierar därför i temperatur beroende på väder.";
+  const hagersten = parse("hagerstensbadet", basin + "<li>Plaskdamm.</li>", `<li>${heating}</li>`);
+  assert.deepEqual(hagersten.visit.notes, [heating]);
+  assert.ok(hagersten.pools.every(pool => pool.temperature === undefined && pool.temperatureApproximate === undefined));
+  const venue = { ...facility(skondal), sections: [section] };
+  assert.equal(findFacilities([venue], { ...initialFilters(), temperature: 30 }, "name", undefined, new Date(checkedAt), true).length, 0);
+});
+
 test("Karlsrobadet preserves reception hours and imports pre-purchased pass entry during the holiday", () => {
   const venue = { id: "karlsrobadet", name: "Karlsrobadet", municipalityCode: "1285", format: "karlsrobadet",
     url: "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/" };
