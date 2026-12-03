@@ -1037,6 +1037,7 @@
   },
   {
     "id": "stodehuset-utebad",
+    "outdoorSummerOnly": "Sommartid finns även en utomhusbassäng och en barnplask.",
     "facilityId": "stodehuset",
     "name": "Stödehusets utebad",
     "municipalityCode": "2281",
@@ -8940,6 +8941,7 @@
   },
   {
     "id": "ugglebadet-utomhus",
+    "outdoorSummerOnly": "Under sommaren öppnar vi utomhusbadet",
     "facilityId": "ugglebadet",
     "name": "Ugglebadet utomhus",
     "operator": "Perstorps kommun",
@@ -9282,6 +9284,7 @@
   },
   {
     "id": "lagedammsbadet-utomhus",
+    "outdoorSummerOnly": "Vi har bassänger inomhus och sommartid även utomhus.",
     "facilityId": "lagedammsbadet",
     "name": "50-metersbassängen utomhus",
     "operator": "Hörby kommun",
@@ -11700,6 +11703,7 @@
   },
   {
     "id": "fagerstahallen-utebad",
+    "outdoorSummerOnly": "Utomhusbadet är endast öppet på sommaren.",
     "poolTemperatures": {
       "heading": "Utomhusbadet",
       "prefixes": {
