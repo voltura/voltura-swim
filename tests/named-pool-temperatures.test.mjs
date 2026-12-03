@@ -611,3 +611,55 @@ test("Smögens Hafvsbad keeps the seasonal outdoor range separate from other spa
   assert.equal(updated.pools[2].temperature, undefined);
   assert.equal(updated.pools[2].temperatureSource, undefined);
 });
+
+test("Sundstabadet keeps the operating ranges and the approximate warm-pool temperature", () => {
+  const venue = venues.find(item => item.id === "sundstabadet");
+  const section = { pools: venue.pools };
+  const [published, warm] = venue.poolTemperatures;
+  const checkedAt = "2026-12-03T22:00:00Z";
+  const rules = `<main><h3>Inför och under ditt besök</h3><ul><li>Temperaturen i våra bassänger är följande:
+    Aktivitetsbassängen: 32-33 grader, Stora bassängen och Motionsbassängen: 27-28 grader,
+    Upplevelsebadet: 30 grader, barnlandet i Upplevelsebadet: 32-33 grader.</li></ul></main>`;
+  const experience = `<main><h2>Utomhuspool med strömvirvel</h2><p>Här håller vattnet temperaturen cirka 30 grader.</p>
+    <h2>Varmpool med sittplatser</h2><p>Mellan poolerna finns en rund pool. Här håller vattnet temperaturen cirka 34 grader.</p></main>`;
+  refreshNamedPoolTemperatures(section, undefined, published, rules, { url: published.url, checkedAt });
+  refreshNamedPoolTemperatures(section, undefined, warm, experience, { url: warm.url, checkedAt });
+  assert.deepEqual(section.pools.map(pool => pool.temperature ?? pool.temperatureApproximate),
+    [[27, 28], [27, 28], [30, 30], [32, 33], 34]);
+  assert.equal(section.pools.at(-1).temperatureSource.url, warm.url);
+});
+
+test("Karlskrona and Rödeby keep the municipal measurements with the named indoor and outdoor pools", async () => {
+  const ids = ["karlskrona-simhall", "rodeby-simhall", "rodeby-utebad"];
+  const [central, indoor, outdoor] = ids.map(id => venues.find(venue => venue.id === id));
+  const date = "2026-12-03", checkedAt = date + "T22:00:00Z";
+  const municipal = `<main><h2>Karlskrona simhall och varmbadhus</h2>
+    <p>25-metersbassängen är 1,20 meter djup på den grunda delen och 4,0 meter i den djupaste delen.</p>
+    <h2>Rödeby simhall och utebad</h2>
+    <p>Rödeby simhall har en 25-metersbassäng. Temperaturen i vattnet är mellan 28-29°C och bassängen är 0,90-1,80 meter djup.</p>
+    <p>Under sommaren är utebadet öppet och 25-metersbassängen har 26 grader i vattnet. Bassängen är 0,90-3,40 meter djup.</p></main>`;
+  const centralTourism = `<main><div class="cbis-product-page"><div class="col-12 mb-4">
+    25-metersbassängen är 1,20 meter djup på den grunda delen och 4,0 meter i den djupaste delen av bassängen.
+    Temperaturen i vattnet är 26,5-27,5°C.<br>Förutom 25 metersbassängen finns en avskild och uppvärmd barnbassäng 32 grader, redskapsträning och löpband.
+    </div></div></main>`;
+  const sources = new Map([
+    [indoor.url, municipal],
+    [central.factsUrl, centralTourism],
+    [outdoor.url, "<main>Här finns simhall och tempererat utebad under sommaren.</main>"],
+  ]);
+  const names = [central.name, indoor.name, outdoor.name];
+  const facilities = await importRegistered(async url => sources.get(url),
+    (label, read) => names.includes(label) || sources.has(label) ? read() : undefined, undefined, checkedAt, date);
+  const sections = facilities.flatMap(facility => facility.sections);
+  const [mainHall, indoorPool, outdoorPool] = ids.map(id => sections.find(section => section.id === id));
+  assert.deepEqual(mainHall.pools.map(pool => pool.temperature), [[26.5, 27.5], [32, 32]]);
+  assert.ok(mainHall.pools.every(pool => pool.temperatureSource?.url === central.factsUrl));
+  assert.ok(mainHall.visit.notes.includes("Motionsbassängen är 1,20 meter djup på den grunda delen och 4,0 meter som djupast."));
+  assert.deepEqual(indoorPool.pools.map(pool => pool.temperature), [[28, 29], undefined]);
+  assert.equal(indoorPool.pools[0].temperatureSource?.url, indoor.url);
+  assert.ok(indoorPool.visit.notes.includes("Motionsbassängen inomhus är 0,90–1,80 meter djup."));
+  assert.deepEqual(outdoorPool.pools.map(pool => pool.temperature), [[26, 26]]);
+  assert.equal(outdoorPool.pools[0].temperatureSource?.url, indoor.url);
+  assert.ok(outdoorPool.visit.notes.includes("Utomhusbassängen är 0,90–3,40 meter djup."));
+  assert.equal(outdoorPool.closure.text, "Stängt för säsongen");
+});

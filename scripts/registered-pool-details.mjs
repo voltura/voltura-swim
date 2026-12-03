@@ -43,12 +43,17 @@ export function svedalaOutdoorPoolDetails($, _url, venue) {
   return { pools, notes, schedules: [] };
 }
 
-export function parkbadetKronanDetails($, _url, venue) {
+export function parkbadetKronanDetails($, url, venue, checkedAt) {
   const lines = facilityPageText($, venue.name);
   const description = lines.find(line => /^Huvudbassängen\b/iu.test(line)) ?? "";
   const size = description.match(/^Huvudbassängen är (\d{1,2})\s*[x×]\s*(\d{1,2}) meter\b/iu);
-  const pools = size ? [{ name: "Huvudbassäng", kind: "lap", length: Number(size[1]),
-    ...temperatures(description.match(/vattentemperatur på (?:cirka )?[\d., –-]+(?:grader|°\s*C)/iu)?.[0] ?? "") }] : [];
+  const water = description.match(/vattentemperatur på (cirka )?([\d., –-]+(?:grader|°\s*C))/iu);
+  const temperature = water && temperatures(water[2], true).temperature;
+  const reading = temperature && (water[1] && temperature[0] === temperature[1]
+    ? { temperatureApproximate: temperature[0] }
+    : { temperature });
+  const pools = size ? [{ name: "Huvudbassäng", kind: "lap", length: Number(size[1]), ...reading,
+    ...(reading && { temperatureSource: { url, checkedAt } }) }] : [];
   if (/För de små barnen finns en liten badbassäng/iu.test(lines.join(" "))) {
     pools.push({ name: "Barnbassäng", kind: "leisure" });
   }
@@ -288,7 +293,7 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
 }
 
 function refreshPoolReadings(section, prior, config, html, source, field, read, sourceField = field + "Source") {
-  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector, splitLineBreaks, splitSentences } = config;
+  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector, splitLineBreaks, splitSentences, splitOn } = config;
   const $ = html === undefined ? undefined : load(html);
   const selected = $ && selector ? $(selector).toArray().flatMap(node => {
     if (!splitLineBreaks) return [normal($(node).text())];
@@ -307,7 +312,8 @@ function refreshPoolReadings(section, prior, config, html, source, field, read, 
       return last?.[field] ? { ...pool, [field]: last[field], [sourceField]: last[sourceField] } : pool;
     }
     const scopedLines = poolHeading ? facilityPageText($, poolHeading) : lines;
-    const poolLines = splitSentences ? scopedLines.flatMap(line => line.split(/(?<=[.!?])\s+/u)) : scopedLines;
+    const groups = splitOn ? scopedLines.flatMap(line => line.split(splitOn)) : scopedLines;
+    const poolLines = splitSentences ? groups.flatMap(line => line.split(/(?<=[.!?])\s+/u)) : groups;
     const readings = poolLines.filter(line => !prefix || line.toLocaleLowerCase("sv").startsWith(prefix))
       .map(line => read(line, prefix?.length ?? 0)).filter(Boolean);
     if (readings.length && readings.every(value => String(value) === String(readings[0]))) {

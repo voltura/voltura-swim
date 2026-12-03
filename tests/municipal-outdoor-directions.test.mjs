@@ -7,11 +7,16 @@ test("Kronan reads the named pool dimensions and directions on Karlstad's shared
   const page = "<main><h2>Vålbergs simhall</h2><p>Besöksadress: Långgatan 23</p><h2>Parkbadet Kronan</h2>"
     + "<p>Huvudbassängen är 25 x 10 meter och har en vattentemperatur på cirka 27.5 grader. För de små barnen finns en liten badbassäng.</p>"
     + "<p>Parkbadet Kronan ligger i Kronoparkens centrum.</p></main>";
-  const parse = html => parkbadetKronanDetails(load(html), "", { name: "Parkbadet Kronan" });
+  const temperatureSource = {
+    url: "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-ParkbadetKronan",
+    checkedAt: "2026-12-03T22:00:00Z",
+  };
+  const parse = html => parkbadetKronanDetails(load(html), temperatureSource.url, { name: "Parkbadet Kronan" }, temperatureSource.checkedAt);
   const facts = parse(page);
-  assert.deepEqual(facts.pools, [{ name: "Huvudbassäng", kind: "lap", length: 25, temperature: [27.5, 27.5] }, { name: "Barnbassäng", kind: "leisure" }]);
+  assert.deepEqual(facts.pools, [{ name: "Huvudbassäng", kind: "lap", length: 25, temperatureApproximate: 27.5, temperatureSource },
+    { name: "Barnbassäng", kind: "leisure" }]);
   assert.deepEqual(facts.notes, ["Huvudbassängen är 25 × 10 meter.", "Parkbadet Kronan ligger i Kronoparkens centrum."]);
-  assert.equal(parse(page.replace("27.5 grader", "okänd temperatur")).pools[0].temperature, undefined);
+  assert.equal(parse(page.replace("27.5 grader", "okänd temperatur")).pools[0].temperatureApproximate, undefined);
 });
 
 test("Koppelhällan excludes the river site with the same name", () => {

@@ -104,12 +104,39 @@
   },
   {
     "id": "sundstabadet",
+    "poolTemperatures": [{
+      "url": "https://karlstad.se/sundstabadet/sa-funkar-det-hos-oss",
+      "heading": "Inför och under ditt besök",
+      "splitOn": ", ",
+      "valueOnly": true,
+      "prefixes": {
+        "Stora bassängen": "Stora bassängen och Motionsbassängen: ",
+        "Motionsbassängen": "Stora bassängen och Motionsbassängen: ",
+        "Upplevelsebad": "Upplevelsebadet: ",
+        "Barnlandet": "barnlandet i Upplevelsebadet: "
+      }
+    }, {
+      "url": "https://karlstad.se/sundstabadet/bada/upplevelsebad",
+      "headings": { "Varmpool": "Varmpool med sittplatser" },
+      "prefixes": { "Varmpool": "Här håller vattnet temperaturen cirka " },
+      "splitSentences": true,
+      "valueOnly": true,
+      "approximate": true
+    }],
     "visitPages": [{
       "url": "https://karlstad.se/sundstabadet/bada/motionssim",
       "title": "Motionssim på Sundstabadet",
       "rules": [{
         "pattern": "finns alltid minst en bana öronmärkt för just crawl\\.",
         "text": "Under motionssimstiderna finns minst en bana avsatt för crawl."
+      }, {
+        "heading": "Stora bassängen",
+        "pattern": "I den djupaste delen är bassängen 3,8 meter djup\\.",
+        "text": "Stora bassängen är som djupast 3,8 meter."
+      }, {
+        "heading": "Motionsbassängen",
+        "pattern": "höj- och sänkbar botten och djupet varierar mellan 1[-–]2 meter\\.",
+        "text": "Motionsbassängen har höj- och sänkbar botten och är 1–2 meter djup."
       }]
     }, {
       "url": "https://karlstad.se/sundstabadet/sa-funkar-det-hos-oss",
@@ -154,12 +181,17 @@
     "pools": [
       { "name": "Stora bassängen", "length": 25, "kind": "lap" },
       { "name": "Motionsbassängen", "length": 25, "kind": "lap" },
-      { "name": "Upplevelsebad", "kind": "leisure" }
+      { "name": "Upplevelsebad", "kind": "leisure" },
+      { "name": "Barnlandet", "kind": "leisure" },
+      { "name": "Varmpool", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "visit": {
       "notes": [],
-      "links": [{ "title": "Badentré och biljettpriser", "url": "https://karlstad.se/sundstabadet/priser" }]
+      "links": [
+        { "title": "Badentré och biljettpriser", "url": "https://karlstad.se/sundstabadet/priser" },
+        { "title": "Bassängernas vattentemperaturer", "url": "https://karlstad.se/sundstabadet/sa-funkar-det-hos-oss" }
+      ]
     },
     "photoSources": [{
       "url": "https://karlstad.se/sundstabadet/bada",
@@ -172,6 +204,15 @@
   {
     "id": "sundstabadet-aktivitetsbassangen",
     "facilityId": "sundstabadet",
+    "visitPages": [{
+      "url": "https://karlstad.se/sundstabadet/bada/motionssim",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Aktivitetsbassängen",
+        "pattern": "höj- och sänkbar botten och djupet varierar mellan 90 cm\\s*[-–]\\s*120 cm\\.",
+        "text": "Aktivitetsbassängen har höj- och sänkbar botten och är 90–120 centimeter djup."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://karlstad.se/sundstabadet/bada/motionssim",
       "keys": ["classes"],
@@ -26854,6 +26895,19 @@
         "summary": "Det finns en anpassad hiss i anläggningen."
       }
     },
+    "visitPages": [{
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Brunflobadet",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Brunflobadet",
+        "pattern": "^Stora bassängen \\(.*25 meter lång,\\s*12,5 meter bred, djup mellan 1,20[-–]1,70 meter(?:,|\\))",
+        "text": "Stora bassängen är 25 × 12,5 meter och 1,20–1,70 meter djup."
+      }, {
+        "heading": "Brunflobadet",
+        "pattern": "^Lilla bassängen \\(12 meter lång, 8 meter bred, djup mellan 0,6[-–]0,9 meter(?:,|\\))",
+        "text": "Lilla bassängen är 12 × 8 meter och 0,6–0,9 meter djup."
+      }]
+    }],
     "poolLaneCounts": {
       "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
       "heading": "Brunflobadet",
@@ -26981,6 +27035,15 @@
         "summary": "Det finns en anpassad hiss i anläggningen."
       }
     },
+    "visitPages": [{
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#ostbergsbadet",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Östbergsbadet",
+        "pattern": "Bassängen är 16 meter lång, 4 meter bred och 90[-–]210 centimeter djup\\.",
+        "text": "Bassängen är 16 × 4 meter och 90–210 centimeter djup."
+      }]
+    }],
     "name": "Östbergsbadet",
     "municipalityCode": "2380",
     "operator": "Östersunds kommun",
@@ -27092,7 +27155,8 @@
         "Motionsbassängen": "Motionsbassäng ",
         "Undervisningsbassängen": "Undervisningsbassäng ",
         "Äventyrsbassängen": "Äventyrsbassäng ",
-        "Barnlandskapet": "Barnlandskap "
+        "Barnlandskapet": "Barnlandskap ",
+        "Bubbelpool vid äventyrsbadet": "Bubbelpool nere "
       }
     },
     "name": "Storsjöbadet",
@@ -27125,6 +27189,10 @@
       },
       {
         "name": "Barnlandskapet",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool vid äventyrsbadet",
         "kind": "leisure"
       }
     ],
@@ -27208,6 +27276,15 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://www.storsjobadet.se/upplev/sommarbadet/",
+      "title": "Bassänger och djup",
+      "selector": ".elementor-widget-theme-post-content p",
+      "rules": [{
+        "pattern": "en 50-metersbassäng, en hoppbassäng och en grund lekbassäng för barnen\\.",
+        "text": "Lekbassängen utomhus är grund och avsedd för barn."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.storsjobadet.se/upplev/sommarbadet/",
       "selector": ".elementor-widget-theme-post-content",
@@ -29605,6 +29682,18 @@
   },
   {
     "id": "karlskrona-simhall",
+    "poolTemperatures": {
+      "url": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
+      "selector": "main .cbis-product-page .col-12.mb-4",
+      "splitLineBreaks": true,
+      "splitSentences": true,
+      "valueOnly": true,
+      "valueBefore": ", ",
+      "prefixes": {
+        "Motionsbassängen": "Temperaturen i vattnet är ",
+        "Barnbassängen": "Förutom 25 metersbassängen finns en avskild och uppvärmd barnbassäng "
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
       "selector": "main .cbis-product-page .col-12.mb-4:contains('Hopptorn och trampolin')",
@@ -29618,6 +29707,14 @@
       "rules": [{
         "pattern": "^Karlskrona simhall, varmbadhuset och Rödeby simhall$",
         "text": "Avtalet för Kompiskortet förnyas. Kontrollera med simhallen före biljettköp om din stödperson kan gå in gratis."
+      }]
+    }, {
+      "url": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
+      "title": "Bassänger och djup",
+      "selector": "main .cbis-product-page .col-12.mb-4",
+      "rules": [{
+        "pattern": "25-metersbassängen är 1,20 meter djup på den grunda delen och 4,0 meter i den djupaste delen",
+        "text": "Motionsbassängen är 1,20 meter djup på den grunda delen och 4,0 meter som djupast."
       }]
     }],
     "name": "Karlskrona simhall",
@@ -29772,6 +29869,13 @@
   },
   {
     "id": "rodeby-simhall",
+    "poolTemperatures": {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/",
+      "heading": "Rödeby simhall och utebad",
+      "prefixes": {
+        "Motionsbassängen": "Rödeby simhall har en 25-metersbassäng. Temperaturen i vattnet är "
+      }
+    },
     "reviewedLapPoolLaneCounts": {
       "Motionsbassängen": {
         "lanes": 4,
@@ -29788,6 +29892,14 @@
       "rules": [{
         "pattern": "^Karlskrona simhall, varmbadhuset och Rödeby simhall$",
         "text": "Avtalet för Kompiskortet förnyas. Kontrollera med simhallen före biljettköp om din stödperson kan gå in gratis."
+      }]
+    }, {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Rödeby simhall och utebad",
+        "pattern": "^Rödeby simhall har en 25-metersbassäng\\. Temperaturen i vattnet är [^.]+ och bassängen är 0,90[-–]1,80 meter djup\\.",
+        "text": "Motionsbassängen inomhus är 0,90–1,80 meter djup."
       }]
     }],
     "amenitiesPage": {
@@ -29885,6 +29997,22 @@
         }
       }
     },
+    "poolTemperatures": {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/",
+      "heading": "Rödeby simhall och utebad",
+      "prefixes": {
+        "Utomhusbassängen": "Under sommaren är utebadet öppet och 25-metersbassängen har "
+      }
+    },
+    "visitPages": [{
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Rödeby simhall och utebad",
+        "pattern": "^Under sommaren är utebadet öppet och 25-metersbassängen har [^.]+\\. Bassängen är 0,90[-–]3,40 meter djup\\.",
+        "text": "Utomhusbassängen är 0,90–3,40 meter djup."
+      }]
+    }],
     "name": "Rödeby utebad",
     "operator": "Karlskrona kommun",
     "municipalityCode": "1080",
