@@ -21774,8 +21774,34 @@
       "evidence": { "cafe": "Vi har servering i entrén, vattenlandet och relaxen\\." }
     }, {
       "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "^På vår relax hittar du flera olika välgörande sätt att basta på och flera olika pooler, inne och ute\\." }
+      "keys": ["relaxArea", "sauna"],
+      "evidence": {
+        "relaxArea": "^På vår relax hittar du flera olika välgörande sätt att basta på och flera olika pooler, inne och ute\\.",
+        "sauna": "^Kelo - Stor aufguss-bastu\\b"
+      }
+    }, {
+      "url": "https://www.kristianstad.se/upplevaochgora/ungikristianstad/aktiviteterforunga.5495.html#h-Kristianstadsbadrike",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "^Vi är badriket för vänner och familjer, [^.]+\\. Här hittar du fartfyllda rutschbanor, hopptorn och bubbelpool och relaxavdelning\\." }
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/vattentraning.4852.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Våra träningspass ingår för dig som har ett årskort och du bokar in dig via bokningslänken ovan\\." }
+    }],
+    "visitPages": [{
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html",
+      "title": "Badrikets relaxavdelning",
+      "rules": [{
+        "pattern": "^Till relaxen är det 18-årsgräns\\. Vid speciella dagar och tider öppnar vi upp relaxavdelningen för hela familjen\\b",
+        "text": "Relaxen har vanligtvis 18-årsgräns."
+      }]
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/familjedagarparelaxen.4867.html",
+      "title": "Familjedagar på relaxen",
+      "rules": [{
+        "pattern": "^Under familjedagarna är det åldersgräns 10 år, ungdomar från 10 år - fram tills du fyller 18 år kommer i sällskap av vuxen\\.",
+        "text": "På relaxens familjedagar är åldersgränsen 10 år. Besökare under 18 år kommer med en vuxen."
+      }]
     }],
     "name": "Kristianstads badrike",
     "municipalityCode": "1290",
@@ -21812,11 +21838,6 @@
         "name": "Barnbassäng",
         "kind": "leisure"
       }
-    ],
-    "amenities": [
-      "sauna",
-      "hotTub",
-      "classes"
     ],
     "visit": {
       "notes": [
@@ -22763,6 +22784,15 @@
   },
   {
     "id": "helsingborg-simhallsbadet",
+    "amenitiesPage": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/",
+      "keys": ["sauna", "gym", "classes"],
+      "evidence": {
+        "sauna": "Simhallen erbjuder en 25-metersbassäng, barnpool och bastu\\b",
+        "gym": "^På Actic Helsingborg Simhallsbadet får du [^-]+- ett fullt utrustat gym\\b",
+        "classes": "\\bdelta i inspirerande gruppträning eller njut av skonsam vattengympa\\."
+      }
+    },
     "poolLaneCounts": {
       "url": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/bad/",
       "selector": "main .page-component-center-benefits > div",
@@ -22778,7 +22808,6 @@
     "address": "Södergatan 60",
     "district": "Söder",
     "location": [56.039232, 12.702603],
-    "amenities": ["sauna", "gym", "classes"],
     "groups": [
       { "heading": "Motionssim (18+)", "label": "Motionssim (18+)", "kind": "swim", "poolKind": "lap" },
       { "heading": "Allmänt bad (0 -17)", "label": "Allmänt bad (0–17 år)", "kind": "swim", "poolKind": "leisure" }
@@ -26484,6 +26513,14 @@
   },
   {
     "id": "stadsparksbadet",
+    "visitPages": [{
+      "url": "https://svensonshalsocenter.se/priser.html",
+      "title": "Svensons gymmedlemskap",
+      "rules": [{
+        "pattern": "\\bAllkort ger dig tillgång till båda gymmen, alla bad i Borås och all gruppträning\\.",
+        "text": "Svensons Allkort omfattar gym, gruppträning och bad."
+      }]
+    }],
     "name": "Stadsparksbadet",
     "municipalityCode": "1490",
     "operator": "Borås Stad",
