@@ -17,7 +17,7 @@ export function receptionContact(html, selector, source, venueName) {
     for (const value of copy.text().split("\n")) {
       const line = normal(value);
       const direct = (venueLabel ? line.replace(venueLabel, "") : line).replace(/[–—]/gu, "-");
-      const phone = /^(?:(?:telefon(?:nummer|,? reception)?|tel\.?|badet|receptionen|(?:har du andra frågor, )?kontakta vår reception)\s*:?\s*)?((?:0\d{1,3}[- ]?|\+46\s*(?:\(0\)\s*)?)\d[\d -]{3,11}\d)(?:\s*\([^()]+\))?\.?$/iu.exec(direct);
+      const phone = /^(?:(?:telefon(?:nummer|,? reception|\.?nr till badet(?: under öppettiderna)? är)?|tel\.?|badet|receptionen|(?:har du andra frågor, )?kontakta vår reception)\s*:?\s*)?((?:0\d{1,3}[- ]?|\+46\s*(?:\(0\)\s*)?)\d[\d -]{3,11}\d)(?:\s*\([^()]+\))?\.?$/iu.exec(direct);
       if (phone) phones.add(phone[1]);
       const email = /^(?:(?:e-?post|mejl)\s*:\s*)?([\w.%+-]+@[\w.-]+\.[a-z]{2,})$/iu.exec(line);
       if (email) emails.add(email[1]);

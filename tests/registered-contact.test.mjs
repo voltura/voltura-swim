@@ -13,6 +13,13 @@ test("reads the named facility's printed phone and preserves Swedish phone forma
   assert.equal(receptionContact('<p>Telefon<br>+46 42–182 600 (under öppettider)</p>', "p", source).phone, "+46 42-182 600");
 });
 
+test("reception recognizes the seasonal bath phone and ignores the swim-school number", () => {
+  const source = "https://example.org/bath";
+  const page = "<main><p><strong>T</strong><strong>elefonnr till badet under öppettiderna är 073-146 02 23</strong></p>"
+    + "<p>Telefonnr för adm frågor kring simskolan ring 0736492596</p></main>";
+  assert.equal(receptionContact(page, "main", source).phone, "073-146 02 23");
+});
+
 test("reception collects contact text within the selected facility block", () => {
   const page = '<main><p>Telefon: 0451-26 82 25</p><p>info@pool.se</p></main><footer><a href="tel:08123456">08123456</a></footer>';
   const contact = receptionContact(page, "main", "https://example.org/pool");
