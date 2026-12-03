@@ -2,7 +2,7 @@ import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, isTheme, themeIds, type Theme } from "./appearance";
 import { coveragePage, coveragePath, coverageView, readDirectoryArea } from "./coverage-view";
-import { directions, findFacilities, initialFilters, type Sort } from "./directory";
+import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { counties, countyName, municipalities, municipalityCode, municipalityName } from "./geography";
 import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./html";
@@ -937,17 +937,18 @@ function showSettings(showInstall = false) {
 
 function showDirections(venue: Facility, area?: string) {
   const areas = area ? venue.sections.filter(section => section.id === area) : venue.sections;
+  const destinations = directionDestinations(areas);
   const modes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
     ["walking", "walking", "walking"], ["cycling", "cycling", "bicycle"]] as const;
   const options = modes.map(([value, name, glyph]) => `<option value="${value}">${icon(glyph, 18)}<span>${tHtml(name)}</span></option>`).join("");
   modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select name="travel-mode">${options}</select></label>
-    <div class="directions-options">${areas
-    .filter(section => section.location || section.address).map(section => {
-      const { location, address } = section;
-      return `<section><h3>${e(venue.sections.length > 1 ? t(section.environment) : venue.name)}</h3>
+    <div class="directions-options">${destinations.map(({ sections, location, address }) => {
+      const label = destinations.length === 1 && !area ? venue.name : sections.map(section => section.name).join(" / ");
+      const routeAddress = address && [address, venue.municipality].filter(Boolean).join(", ");
+      return `<section><h3>${e(label)}</h3>
         ${address ? `<p>${e(address)}</p>` : ""}
-        <a class="button" data-provider="apple" href="${href(directions("apple", location, address))}" target="_blank" rel="noopener">${icon("directions", 17)} Apple Maps</a>
-        <a class="button" data-provider="google" href="${href(directions("google", location, address))}" target="_blank" rel="noopener">${icon("directions", 17)} Google Maps</a></section>`;
+        <a class="button" data-provider="apple" href="${href(directions("apple", location, routeAddress))}" target="_blank" rel="noopener">${icon("directions", 17)} Apple Maps</a>
+        <a class="button" data-provider="google" href="${href(directions("google", location, routeAddress))}" target="_blank" rel="noopener">${icon("directions", 17)} Google Maps</a></section>`;
     }).join("")}</div>`);
 }
 

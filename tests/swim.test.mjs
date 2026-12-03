@@ -22,7 +22,7 @@ registerHooks({
 
 const { availability, fresh, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, upcomingHolidays, visitDisruption } = await import("../src/availability.ts");
 const { counties, municipalities } = await import("../src/geography.ts");
-const { findFacilities, initialFilters, directions } = await import("../src/directory.ts");
+const { findFacilities, initialFilters, directions, directionDestinations } = await import("../src/directory.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
 const { tourCopy } = await import("../src/tour-copy.ts");
 const { englishForSource } = await import("../src/source-english.ts");
@@ -1333,6 +1333,20 @@ test("catalogue includes both operators, verified entrances, schedules and the r
   assert.equal(facility("medley-nackenbadet").sections[0].pools.find(pool => pool.length === 25).lanes, 6);
   assert.match(directions("google", eriks.sections[1].location), /dir_action=navigate/u);
   assert.match(directions("apple", eriks.sections[0].location), /^https:\/\/maps.apple.com\/directions/u);
+});
+
+test("directions group repeated visitor addresses and preserve distinct destinations", () => {
+  const [shared] = directionDestinations(facility("medley-hjortensbergsbadet").sections);
+  assert.equal(shared.address, "Stockholmsvägen 36");
+  assert.equal(shared.sections.length, 2);
+  assert.deepEqual(shared.location, shared.sections[0].location);
+  const [a, b] = [shared.location, [58.77, 17.03]];
+  const grouped = directionDestinations([{ address: " A   1 ", location: a }, { address: "a 1", location: b },
+    { location: b }, { address: "B 2", location: a }, {}, { location: [59, 18] }, { location: [59, 18] }]);
+  assert.deepEqual(grouped.map(item => item.sections.length), [3, 1, 2]);
+  assert.equal(grouped[0].location, undefined);
+  assert.equal(grouped[1].location, undefined);
+  assert.deepEqual(grouped[2].location, [59, 18]);
 });
 
 test("registered and published visit links have nonempty titles", async () => {

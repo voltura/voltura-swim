@@ -109,6 +109,38 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
 
 export type DirectoryResult = ReturnType<typeof findFacilities>[number];
 
+export function directionDestinations(sections: Section[]) {
+  const addressKey = (address?: string) => address?.normalize("NFC").trim().replace(/\s+/gu, " ").toLocaleLowerCase("sv");
+  const addressesAtPin = new Map<string, Set<string>>();
+  for (const section of sections) {
+    const address = addressKey(section.address);
+    if (!address || !section.location) continue;
+    const pin = section.location.join(",");
+    const addresses = addressesAtPin.get(pin) ?? new Set<string>();
+    addresses.add(address);
+    addressesAtPin.set(pin, addresses);
+  }
+  const groups = new Map<string, Section[]>();
+  for (const section of sections) {
+    const pin = section.location?.join(",");
+    const atPin = pin ? addressesAtPin.get(pin) : undefined;
+    const address = addressKey(section.address) || (atPin?.size === 1 ? [...atPin][0] : undefined);
+    if (!address && !pin) continue;
+    const key = address ? "address:" + address : "pin:" + pin;
+    const group = groups.get(key);
+    if (group) group.push(section);
+    else groups.set(key, [section]);
+  }
+  return [...groups.values()].map(group => {
+    const address = group.find(section => section.address?.trim())?.address?.trim();
+    const pins = group.flatMap(section => section.location ? [section.location] : []);
+    const firstPin = pins[0]?.join(",");
+    const location = firstPin && pins.every(pin => pin.join(",") === firstPin) && (addressesAtPin.get(firstPin)?.size ?? 0) <= 1
+      ? pins[0] : undefined;
+    return { sections: group, address, location };
+  });
+}
+
 export function directions(provider: "google" | "apple", point: Point | undefined, address: string | undefined) {
   const destination = point?.join(",") || address;
   if (!destination) return "";
