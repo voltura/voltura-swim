@@ -25856,6 +25856,21 @@
     "operator": "Parken Zoo",
     "directory": "https://www.eskilstuna.se/kultur-och-fritid/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/icke-kommunala-idrottsanlaggningar-och-hallar",
     "id": "parkenbadet",
+    "amenitiesPage": {
+      "url": "https://parkenzoo.se/poolcafeet/",
+      "selector": "div.text-center > p:contains('Poolcaféet')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Poolcaféet ligger precis i anslutning till Parkenbadet\\." }
+    },
+    "visitPages": [{
+      "url": "https://parkenzoo.se/poolcafeet/",
+      "title": "Poolcaféets meny och öppettider",
+      "selector": ".text-image__item__content > p",
+      "rules": [{
+        "pattern": "^Parkenbadet och caféet har öppet under parkens högsäsong juli[-–]augusti\\b",
+        "text": "Poolcaféet är öppet under parkens högsäsong i juli och augusti."
+      }]
+    }],
     "name": "Parkenbadet",
     "format": "seasonNotice",
     "url": "https://parkenzoo.se/att-gora/parkenbadet/",
@@ -31828,6 +31843,12 @@
   },
   {
     "id": "akersbadet",
+    "amenitiesPage": {
+      "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet",
+      "selector": ".sv-text-portlet-content > p:contains('Åkersbadet i Åkers Styckebruk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Åkersbadet i Åkers Styckebruk ligger vid Åkerskolan och är en mindre anläggning med en 16 meters bassäng, bastu och en cafeteria\\." }
+    },
     "name": "Åkersbadet",
     "municipalityCode": "0486",
     "operator": "Strängnäs kommun",
