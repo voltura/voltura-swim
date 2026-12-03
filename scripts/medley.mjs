@@ -238,7 +238,7 @@ function medleyPools($, hours) {
   const text = $("main p, main li").toArray().map(item => normal($(item).text())).filter(line => line && line.length <= 550);
   const candidates = text.flatMap(line => {
     const fragments = [];
-    const metric = /(?<![\d.,])(\d{1,2})\s*[-– ]*meters?\s*bassäng(?:en)?\b/iu.exec(line);
+    const metric = /(?<![\d.,])(?<![x×]\s*)(\d{1,2})\s*[-– ]*(?:meters?|m)\s*[-– ]*bassäng(?:en)?\b/iu.exec(line);
     if (metric) {
       const after = line.slice(metric.index).split(/(?:,\s+|\boch\s+)(?:en\s+)?(?:undervisnings|barn|multi|varm)\p{L}+/iu)[0];
       fragments.push(`${metric[1]}-metersbassäng. ${after}`);

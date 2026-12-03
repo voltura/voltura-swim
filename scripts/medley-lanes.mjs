@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { dividedGroups, dividedLaneWindows } from "./medley-divided-lanes.mjs";
 import { publicHoursFor } from "../src/availability.ts";
 import { stockholmTime } from "./classes.mjs";
 
@@ -91,19 +92,27 @@ function venueConfig($) {
   try { return config && JSON.parse(config); } catch { return undefined; }
 }
 
-async function readLaneSchedule(link, slug, home, fetchOfficial, from, to) {
+async function readLaneSchedule(link, slug, home, fetchOfficial, from, to, divided) {
   const $ = load(await fetchOfficial(link.url)), venue = venueConfig($);
   if ($("link[rel=canonical]").attr("href") !== link.url || !$("medley-pool-schedule").length || venue?.slug !== slug || venue.key !== home.key) return null;
   if (!Number.isInteger(venue.key)) throw new Error("Missing Medley booking unit");
   const api = "https://api-brp.medley.se/BusinessUnits/" + venue.key + "/BookableResources";
-  const pools = (await fetchOfficial(api, "json")).filter(pool => pool.name === groups[slug]);
-  if (!pools.length) return null;
-  if (pools.length !== 1 || !Number.isInteger(pools[0].id)) throw new Error("Ambiguous Medley swim hall resource");
-  const base = api + "/" + pools[0].id;
-  const [resources, schedule] = await Promise.all([fetchOfficial(base + "/Items", "json"),
-    fetchOfficial(base + "/Schedule?itemId=0&periodStart=" + from + "&periodEnd=" + to, "json")]);
-  if (!Array.isArray(resources)) throw new Error("Unrecognized Medley lane resources");
-  return resources.length ? medleyLaneWindows(resources, schedule, from, to, slug) : null;
+  const poolGroups = await fetchOfficial(api, "json");
+  const requested = divided ?? [groups[slug]];
+  const selected = requested.map(name => poolGroups.filter(pool => pool.name === name));
+  if (selected.some(matches => !matches.length)) return null;
+  if (selected.some(matches => matches.length !== 1 || !Number.isInteger(matches[0].id))) throw new Error("Ambiguous Medley swim hall resource");
+  const responses = await Promise.all(selected.map(async ([group]) => {
+    const base = api + "/" + group.id;
+    const [resources, schedule] = await Promise.all([fetchOfficial(base + "/Items", "json"),
+      fetchOfficial(base + "/Schedule?itemId=0&periodStart=" + from + "&periodEnd=" + to, "json")]);
+    if (!Array.isArray(resources) || !Array.isArray(schedule)) throw new Error("Unrecognized Medley lane resources");
+    return [group.name, { resources, schedule }];
+  }));
+  if (responses.some(([, group]) => !group.resources.length)) return null;
+  if (divided) return dividedLaneWindows(slug, new Map(responses), from, to);
+  const { resources, schedule } = responses[0][1];
+  return medleyLaneWindows(resources, schedule, from, to, slug);
 }
 
 function publicWindows(section, windows, length, today) {
@@ -132,7 +141,8 @@ function publicWindows(section, windows, length, today) {
 
 export async function collectMedleyLanes(section, previous, homeHtml, fetchOfficial, trySource, checkedAt, today) {
   const slug = section.website?.split("/").at(-2);
-  if (!Object.hasOwn(groups, slug)) return;
+  const divided = dividedGroups(slug);
+  if (!divided && !Object.hasOwn(groups, slug)) return;
   const url = section.website + "bassangschema/";
   // A facts-page outage may have left these schedule-derived counts in the prior pool inventory.
   section.pools = section.pools.map(pool => {
@@ -145,13 +155,13 @@ export async function collectMedleyLanes(section, previous, homeHtml, fetchOffic
   const $ = load(homeHtml), home = venueConfig($);
   if ($('link[rel=canonical]').attr('href') !== section.website || home?.slug !== slug || !Number.isInteger(home.key)) return;
   const to = new Date(Date.parse(today) + 6 * 86_400_000).toISOString().slice(0, 10);
-  const current = await trySource(url, () => readLaneSchedule(link, slug, home, fetchOfficial, today, to));
-  const length = outdoor50m.has(slug) ? 50 : 25;
+  const current = await trySource(url, () => readLaneSchedule(link, slug, home, fetchOfficial, today, to, divided));
+  const length = divided || outdoor50m.has(slug) ? 50 : 25;
   const pools = section.pools.filter(pool => pool.length === length && (!pool.kind || pool.kind === "lap"));
   const pool = pools.length === 1 ? pools[0] : undefined;
   let lanes;
   if (current) {
-    if (pool?.lanes && pool.lanes !== current.lanes) return;
+    if (pool?.lanes && current.lanes && pool.lanes !== current.lanes) return;
     Object.assign(link, { from: today, to, windows: publicWindows(section, current.windows, length, today), checkedAt });
     lanes = current.lanes;
   } else if (current === undefined) {
