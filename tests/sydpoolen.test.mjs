@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { importRegistered } from "../scripts/registered.mjs";
-import { collectMorbybadetCalendar, collectSydpoolenDetails } from "../scripts/sydpoolen.mjs";
+import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "../scripts/sydpoolen.mjs";
 
 test("Sydpoolen refreshes named pools, amenities and complete lane counts within public opening hours", async () => {
   const url = "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/";
@@ -80,6 +80,73 @@ test("Mörbybadet uses dated lane counts within admission hours and applies the 
   assert.equal(section.schedules[0].length, 25);
   assert.deepEqual(section.schedules[0].windows.map(w => [w.date, w.start, w.end, w.publicLanes]), [
     [today, 990, 1140, 6], [wednesday, 990, 1020, 6], [wednesday, 1020, 1110, 2], [wednesday, 1110, 1140, 6],
+  ]);
+});
+
+test("Actic counts explicitly grouped lanes by physical basin without making public allocations", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "actic-vaxjo-simhall");
+  const config = venue.acticLaneCalendar;
+  const today = "2026-12-03", stamp = today + "T10:00:00Z";
+  const page = '<div id="bassangschema" class="page-component-bathcalendar" data-centerid="9262">' +
+    '<span data-date="2026-12-03" class="jsChangeDateBath"></span>' +
+    '<span data-date="2026-12-04" class="jsChangeDateBath"></span></div>';
+  const lapLabels = ["25m bana 1-2", "25m bana 3", "25m bana 4", "25m bana 5", "25m bana 6-7"];
+  const makeRows = (name, labels) => labels.map(label => '<div class="page-component-bathcalendar-bath-row">' +
+    "<div><div>" + name + "</div><div>" + label + "</div></div>" +
+    '<div class="page-component-bathcalendar-times"><div><div>09:00-11:00</div><div>Ledig</div></div></div></div>').join("");
+  const refresh = async (secondDayLabels, prior, checkedAt = stamp) => {
+    const section = { pools: venue.pools, hours: [{ label: "Motionsbassäng 25 m", kind: "swim",
+      week: Array(7).fill([{ start: 540, end: 660 }]) }], exceptions: [], holidays: [] };
+    await collectActicLaneCalendar(section, prior, config, today, checkedAt, async source => {
+      if (source === config.url) return page;
+      const date = new URL(source).searchParams.get("date");
+      const labels = date === today ? lapLabels : secondDayLabels;
+      if (!labels) throw new Error("Actic calendar temporarily unavailable");
+      return { html: '<div id="page-component-bathcalendar-main-holder">' +
+        makeRows("Motionsbassängen", labels) + makeRows("Multibassängen", ["bana 1", "bana 2", "bana 3 + 4"]) +
+        makeRows("Djupdel", ["halv", "hel"]) + "</div>" };
+    }, async (_source, fn) => { try { return await fn(); } catch { return undefined; } });
+    return section;
+  };
+  const section = await refresh(lapLabels);
+  assert.deepEqual(section.pools.map(pool => [pool.name, pool.lanes]), [
+    ["Motionsbassäng", 7], ["Äventyrsbad", undefined], ["Barnpool", undefined], ["Multibassäng", 4],
+  ]);
+  assert.deepEqual(section.schedules, [{ title: "Bassängschema", url: config.url + "#bassangschema" }]);
+  const unavailable = await refresh(undefined, section, today + "T11:00:00Z");
+  assert.equal(unavailable.pools[0].lanesSource.checkedAt, stamp);
+  const changed = await refresh([...lapLabels.slice(0, -1), "25m bana 6"], section, today + "T11:00:00Z");
+  assert.equal(changed.pools[0].lanes, undefined);
+  assert.equal(changed.pools[3].lanes, 4);
+});
+
+test("Grosvad shows public lap lane closures from its notices within swimming hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "arena-grosvad");
+  const config = venue.acticLaneCalendar;
+  const today = "2026-12-03", saturday = "2026-12-05", stamp = today + "T10:00:00Z";
+  const page = '<main><div class="site-content"><ul><li>Leklördag – en dag full av äventyr! Varje lördag, tillsvidare, ' +
+    'är det Leklördag i simhallen! Mellan kl. 12:00 och 17:00 erbjuder vi massor av roliga aktiviteter. ' +
+    'Vi tar bort linorna i 25-metersbassängen, öppnar hopptornet och svikten.</li></ul></div>' +
+    '<div id="bassangschema" class="page-component-bathcalendar" data-centerid="9269"><h2>Bassängschema</h2>' +
+    '<p>OBS! Torsdagar kl. 17:30-19:00 är samtliga våra banor upptagna.</p>' +
+    [today, "2026-12-04", saturday, "2026-12-10"].map(day => '<span data-date="' + day +
+      '" class="jsChangeDateBath"></span>').join("") + "</div></main>";
+  const section = { pools: venue.pools, hours: [
+    { label: "Bad", kind: "swim", week: Array(7).fill([{ start: 540, end: 1080 }]) },
+    { label: "Äventyrsbad", kind: "swim", week: Array(7).fill([{ start: 600, end: 1140 }]) },
+  ], exceptions: [{ label: "Bad", from: saturday, to: saturday, intervals: [{ start: 780, end: 1020 }] }], holidays: [] };
+  const rows = Array.from({ length: 6 }, (_, index) => '<div class="page-component-bathcalendar-bath-row">' +
+    "<div><div>Motionsbassäng</div><div>bana " + (index + 1) + "</div></div>" +
+    '<div class="page-component-bathcalendar-times"><div><div>09:00-20:00</div><div>Ledig</div></div></div></div>').join("");
+  await collectActicLaneCalendar(section, undefined, config, today, stamp, async source =>
+    source === config.url ? page : { html: '<div id="page-component-bathcalendar-main-holder">' + rows + "</div>" },
+  (_source, fn) => fn());
+  assert.equal(section.pools[0].lanes, 6);
+  assert.equal(section.schedules[0].length, 25);
+  assert.deepEqual(section.schedules[0].windows.map(window => [window.date, window.start, window.end, window.publicLanes]), [
+    [today, 1050, 1080, 0], [saturday, 780, 1020, 0],
   ]);
 });
 

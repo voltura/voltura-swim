@@ -8146,6 +8146,12 @@
   },
   {
     "id": "arena-grosvad",
+    "acticLaneCalendar": {
+      "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
+      "center": 9269,
+      "pools": { "25-metersbassängen": "Motionsbassäng" },
+      "closedLaneNotices": "grosvad"
+    },
     "amenitiesPages": [{
       "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
       "selector": "main .page-component-center-bath-top > p:contains('Actic Finspång Grosvad')",
@@ -9401,6 +9407,11 @@
     "operator": "Actic",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "delphinenbadet",
+    "acticLaneCalendar": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/",
+      "center": 24,
+      "pools": { "25 m": "Motionsbassängen" }
+    },
     "amenitiesPages": [{
       "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
       "keys": ["sauna"],
@@ -14318,6 +14329,11 @@
   },
   {
     "id": "kristiansborgsbadet",
+    "acticLaneCalendar": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/",
+      "center": 32,
+      "pools": { "25 m": "Motionsbassängen" }
+    },
     "amenitiesPages": [{
       "url": "https://www.hemso.se/press/nyheter/hemso-raddade-vasterasarnas-favoritbad/",
       "keys": ["divingTower"],
@@ -14360,6 +14376,13 @@
         "kind": "lap"
       }
     ],
+    "visit": {
+      "notes": ["En dubbelbana för rundsim och tre singelbanor."],
+      "links": [{
+        "title": "Bad och bassängens banindelning",
+        "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/bad/"
+      }]
+    },
     "amenities": [
       "gym",
       "sauna",
@@ -21719,6 +21742,11 @@
       "prefixes": { "Multibassäng": "På simskolan i Växjö simhall simmar vi i multibassängen där vattnet är " },
       "approximate": true
     },
+    "acticLaneCalendar": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/bad/",
+      "center": 9262,
+      "pools": { "Motionsbassäng": "Motionsbassängen", "Multibassäng": "Multibassängen" }
+    },
     "amenitiesPages": [{
       "url": "https://vaxjo-anslagstavla.ciceron.cloud/download/document?filename=UHJvdG9rb2xsIEtGTiAyNjA5MTYuc2lnbmVyYWQucHViLnBkZg%3D%3D&id=11271#page=13",
       "accessibilityGuide": {
@@ -21944,6 +21972,13 @@
     "format": "poolScheduleTable",
     "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
     "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
+    "visit": {
+      "notes": ["Två banor är reserverade för motionssim i 25-metersbassängen."],
+      "links": [{
+        "title": "Bad och bassängens banindelning",
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html"
+      }]
+    },
     "address": "Eyragatan 3",
     "district": "Öster",
     "location": [
