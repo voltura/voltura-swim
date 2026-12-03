@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { load } from "cheerio";
-import { refreshMedleyPoolTemperatures } from "../scripts/medley-pool-temperatures.mjs";
+import { collectSoraPoolTemperatures, refreshMedleyPoolTemperatures } from "../scripts/medley-pool-temperatures.mjs";
 
 function refresh(id, html, pools = []) {
   const url = "https://www.medley.se/" + id + "/";
@@ -55,4 +55,35 @@ test("Medley reads the children's pool component independently from other pool t
     [{ name: "Barnbassäng", kind: "leisure" }]);
   assert.deepEqual(refresh("taby-simhall", child("Plaska och lek i vår plaskpool."),
     [{ name: "Plaskpoolen", kind: "leisure" }]), [{ name: "Plaskpoolen", kind: "leisure" }]);
+});
+
+test("Medley Söra takes only nominal basin readings from the verified organizer profile", async () => {
+  const venue = { id: "sora-simhall", url: "https://www.medley.se/sora-simhall/" };
+  const section = () => ({ pools: [
+    { name: "25 m", kind: "lap", length: 25 },
+    { name: "undervisningsbassäng", kind: "teaching" },
+    { name: "Barnplask", kind: "leisure" },
+  ] });
+  const trySource = async (_url, read) => read().catch(() => undefined);
+  const stamp = "2026-12-03T19:00:00.000Z";
+  const next = "2026-12-04T19:00:00.000Z";
+  const profile = text => '<h2 class="profile_name">Medley Söra simhall</h2><div class="profile_data">'
+    + '<div class="row_arrangrsinformation"><span class="profile_row_value">' + text + '</span></div>'
+    + '<span class="profile_row_value"><a href="' + venue.url + '">Medley</a></span></div>';
+  const first = section();
+  await collectSoraPoolTemperatures(venue, first, undefined, async () => profile(
+    "Vår stora bassäng är 25 meter och vi har 6 banor med 28 grader i vattnet. "
+    + "Vår undervisningsbassäng är ca 90 cm och där är det 32 grader i vattnet. "
+    + "På lördagar vid babysim är vattnet 34 grader."), trySource, stamp);
+  assert.deepEqual(first.pools.map(pool => pool.temperature), [[28, 28], [32, 32], undefined]);
+  assert.equal(first.pools[0].temperatureSource.checkedAt, stamp);
+
+  const outage = section();
+  await collectSoraPoolTemperatures(venue, outage, first, async () => { throw new Error("offline"); }, trySource, next);
+  assert.deepEqual(outage, first);
+
+  const changed = structuredClone(first);
+  await collectSoraPoolTemperatures(venue, changed, first, async () => profile(
+    "Vår stora bassäng är 25 meter. Vid babysim är undervisningsbassängen 34 grader."), trySource, next);
+  assert.deepEqual(changed, section());
 });

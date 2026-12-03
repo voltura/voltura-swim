@@ -1,3 +1,4 @@
+import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
 
 const panelVenues = new Set(["tinnerbacksbadet", "lidingo-simhall"]);
@@ -104,4 +105,34 @@ export function refreshMedleyPoolTemperatures(venue, $, details) {
     else details.pools.push(reading);
   }
   refreshChildrensPool($, details.pools);
+}
+
+const soraProfile = "https://www.farledare.se/arrangor/arrangorer-a-o/profile/camilla-vallberg-medley-se%2C626";
+const soraLapStatement = /^Vår stora bassäng är 25 meter och vi har \d+ banor med \d+(?:[.,]\d+)? grader i vattnet\.$/iu;
+const soraTeachingStatement = /^Vår undervisningsbassäng är ca \d+ cm och där är det \d+(?:[.,]\d+)? grader i vattn[ea]t\.$/iu;
+
+export async function collectSoraPoolTemperatures(venue, section, prior, fetchOfficial, trySource, checkedAt) {
+  const sentences = await trySource(soraProfile, async () => {
+    const $ = load(await fetchOfficial(soraProfile));
+    if (normal($("h2.profile_name").text()) !== "Medley Söra simhall"
+      || !$(".profile_data .profile_row_value a").toArray().some(link => $(link).attr("href") === venue.url)) {
+      throw new Error("Unrecognized Medley Söra simhall organizer profile");
+    }
+    return normal($(".profile_data .row_arrangrsinformation > .profile_row_value").text()).split(/(?<=[.!?])\s+/u);
+  });
+  const source = { url: soraProfile, checkedAt };
+  section.pools = section.pools.map(pool => {
+    const statement = pool.kind === "lap" && pool.length === 25 ? soraLapStatement
+      : pool.kind === "teaching" && /^undervisningsbassäng(?:en)?$/iu.test(pool.name) ? soraTeachingStatement : undefined;
+    if (!statement || pool.temperature && pool.temperatureSource?.url !== soraProfile) return pool;
+    if (sentences === undefined) {
+      const last = prior?.pools?.find(previous => previous.name === pool.name && previous.kind === pool.kind
+        && previous.temperatureSource?.url === soraProfile);
+      return last ? { ...pool, temperature: last.temperature, temperatureSource: last.temperatureSource } : pool;
+    }
+    const readings = sentences.filter(line => statement.test(line)).map(waterTemperature).filter(Boolean);
+    if (readings.length === 1) return { ...pool, temperature: readings[0], temperatureSource: source };
+    const { temperature: _temperature, temperatureSource: _source, ...rest } = pool;
+    return rest;
+  });
 }
