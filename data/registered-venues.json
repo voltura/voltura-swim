@@ -22685,8 +22685,11 @@
     }, {
       "url": "https://upplev.vaxjo.se/se--gora/sport-lek-och-motion/sim-och-bad/vaxjo-simhall",
       "selector": ".pagecontent p:contains('25-meters bassäng med hopptorn')",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "^Anläggningen har ett häftigt äventyrsbad med en 25-meters bassäng med hopptorn\\." }
+      "keys": ["divingTower", "cafe"],
+      "evidence": {
+        "divingTower": "^Anläggningen har ett häftigt äventyrsbad med en 25-meters bassäng med hopptorn\\.",
+        "cafe": "\\bDet finns även en multibassäng för undervisning, simskola, gym/gruppträning, solarier och servering\\."
+      }
     }],
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/",
     "contactSelector": ".page-component-center-info-contact",
@@ -22788,8 +22791,11 @@
     "id": "lammhultsbadet",
     "amenitiesPages": [{
       "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "Lammhultsbadet har två 25-metersbassänger, två hopptorn" }
+      "keys": ["divingTower", "cafe"],
+      "evidence": {
+        "divingTower": "Lammhultsbadet har två 25-metersbassänger, två hopptorn",
+        "cafe": "^Lammhultsbadet har två 25-metersbassänger, två hopptorn och en kiosk\\."
+      }
     }],
     "name": "Lammhultsbadet",
     "municipalityCode": "0780",
@@ -27180,6 +27186,12 @@
   },
   {
     "id": "parydsbadet",
+    "amenitiesPage": {
+      "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+      "selector": "#contentContainer .section-content.published p:contains('Stora grönområden')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Stora grönområden att vara på samt gungställning och kiosk\\." }
+    },
     "name": "Pårydsbadet",
     "operator": "IFK Påryd",
     "municipalityCode": "0880",
