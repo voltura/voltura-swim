@@ -1153,6 +1153,36 @@ test("list notice dates preserve separate events and the published maintenance d
   assert.deepEqual(entries.map(({ from, to }) => [from, to]), [["2026-11-13", "2026-11-26"]]);
 });
 
+test("Stockholm late-opening notices limit all venue hours only on the confirmed date", () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<li>${day}: 12.00–21.00</li>`).join("");
+  const url = "https://motionera.stockholm/trana-gymma-simma/sandsborgsbadet/";
+  const item = { id: "sandsborgsbadet", name: "Sandsborgsbadet", environment: "indoor", url };
+  const text = "Måndag 14 december öppnar Sandsborgsbadet först klockan 15.00 på grund av en personalutbildning.";
+  const parse = (message, stamp = "2026-12-03T19:00:00Z") => parseSection(`<main><h1>Sandsborgsbadet</h1>
+    <div><h2>Öppettider</h2><button class="accordion-item__header">
+    <span class="accordion-item__title">Simhall och gym (ordinarie tider)</span></button>
+    <div class="accordion-item__body"><ul>${rows}</ul></div></div>
+    <h2>Vi öppnar senare måndag 14 december</h2><p>${message}</p></main>`, item, stamp);
+  const date = "2026-12-14";
+  const section = parse(text);
+  assert.deepEqual(section.notices, [{ text, url, from: date, to: date }]);
+  assert.deepEqual(section.exceptions, [{ from: date, to: date, floor: 900 }]);
+  assert.deepEqual(section.hours.map(group => group.kind), ["swim", "gym"]);
+  for (const group of section.hours) {
+    assert.deepEqual(publicHoursFor(section, group, date), [{ start: 900, end: 1260 }]);
+    assert.deepEqual(publicHoursFor(section, group, "2026-12-07"), [{ start: 720, end: 1260 }]);
+  }
+  const venue = { ...facility(item.id), sections: [section] };
+  assert.ok(isCatalogue({ ...fixture, facilities: [venue] }));
+  const now = new Date(section.sources.hours.checkedAt);
+  assert.equal(availability(venue, now, true, [section], { date, minute: 899 }).start, 900);
+  assert.equal(availability(venue, now, true, [section], { date, minute: 900 }).kind, "open");
+  assert.deepEqual(parse(text, "2027-01-03T19:00:00Z").exceptions, []);
+  assert.deepEqual(parse(text.replace("öppnar Sandsborgsbadet", "öppnar undervisningsbassängen")).exceptions, []);
+  assert.deepEqual(parse(text.replace("15.00", "15.99")).exceptions, []);
+});
+
 test("Farsta confirms its public sauna separately from the pool maintenance closure", () => {
   const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
     .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");

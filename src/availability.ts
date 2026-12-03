@@ -117,9 +117,10 @@ export function hoursFor(section: Section, hours: Hours, date: string): Interval
   }
   const rules = normalizeHolidayRules(section.holidays).filter(rule => scheduleHolidayDates[rule.name.toLowerCase()] === date);
   if (!exact && rules.some(rule => rule.kind === "closed")) return [];
+  const latestFloor = Math.max(0, ...published.flatMap(override => override.floor ?? []));
   const earliestCap = Math.min(...rules.filter(rule => !exact && rule.kind === "cap").map(rule => rule.end ?? 1440),
     ...published.flatMap(override => override.cap ?? []));
-  return regular?.map(interval => ({ ...interval, end: Math.min(interval.end, earliestCap) }))
+  return regular?.map(interval => ({ ...interval, start: Math.max(interval.start, latestFloor), end: Math.min(interval.end, earliestCap) }))
     .filter(interval => interval.start < interval.end) ?? null;
 }
 

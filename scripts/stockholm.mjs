@@ -298,6 +298,19 @@ function dateSpan(value, year) {
   return date ? [date, date] : [];
 }
 
+const lateOpening = new RegExp("^(" + days.join("|") + ") (?:den )?(\\d{1,2} \\p{L}+(?: 20\\d{2})?) "
+  + "öppnar (.+?) först klockan ((?:[01]?\\d|2[0-3])[.:][0-5]\\d)\\b", "iu");
+
+function laterOpeningOverride(text, name, year) {
+  const match = lateOpening.exec(text);
+  if (!match || (folded(match[3]) !== folded(name) && !/^(?:vi|hela anläggningen|anläggningen|simhallen|badet)$/iu.test(match[3]))) return;
+  const from = namedDate(match[2], year);
+  if (!from) return;
+  const date = new Date(from);
+  if (days[(date.getUTCDay() + 6) % 7] !== match[1].toLowerCase() || date.toISOString().slice(0, 10) !== from) return;
+  return { from, to: from, floor: minute(match[4]) };
+}
+
 function safeLinks($, scope) {
   return scope.find("a[href]").toArray().flatMap(element => {
     const title = normal($(element).text());
@@ -501,6 +514,14 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   let saunaOperatingNormally = false;
   for (const top of main.find("h2").toArray()) {
     const title = normal($(top).text());
+    if (/^vi öppnar senare\b/iu.test(title)) {
+      const text = normal($(top).next("p").text());
+      const override = laterOpeningOverride(text, item.name, year);
+      if (override) {
+        alertDetails.push(override);
+        notices.unshift({ text, url: item.url, from: override.from, to: override.to });
+      }
+    }
     if (/pågående underhåll|driftstörning i|stängd för renovering|stängt för renovering|stängda \d|vi stänger tidigare/iu.test(title)) {
       const detail = $(top).next("p");
       const text = detail.length ? normal(detail.text()) : title;

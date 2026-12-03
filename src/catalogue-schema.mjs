@@ -50,7 +50,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
         && list(group.week, day => day === null || list(day, interval)) && group.week.length === 7)
       && list(section.holidays, holiday)
       && list(section.exceptions, value => date(value?.from) && date(value.to) && validDates(value)
-        && optional(value.label, text) && optional(value.kind, kind) && optional(value.cap, minute)
+        && optional(value.label, text) && optional(value.kind, kind) && optional(value.floor, minute) && optional(value.cap, minute)
         && optional(value.unconfirmed, flag => flag === true)
         && optional(value.intervals, entries => list(entries, interval)))
       && optional(section.closure, notice) && list(section.notices, notice)
