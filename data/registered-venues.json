@@ -8700,6 +8700,10 @@
     "environment": "outdoor",
     "format": "factsOnly",
     "url": "https://www.sommarland.se/attraktioner/vagpoolen",
+    "factsUrl": "https://www.sommarland.se/attraktioner",
+    "poolDetailsFormat": "sommarland",
+    "contactUrl": "https://faq.sommarland.se/article/2460-far-barn-vara-i-parken-utan-vardnadshavare",
+    "contactSelector": "#fullArticle",
     "directory": "https://www.sommarland.se",
     "hoursUrl": "https://www.sommarland.se/oppettider",
     "closedSelector": "[data-contentful-label-id='parkClosedHeading']",
@@ -8728,6 +8732,10 @@
         {
           "title": "Biljetter och besöksvillkor",
           "url": "https://www.sommarland.se/kopvillkor"
+        },
+        {
+          "title": "Sagopoolerna och badregler",
+          "url": "https://www.sommarland.se/attraktioner/sagopoolerna"
         }
       ]
     },

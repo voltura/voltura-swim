@@ -496,3 +496,11 @@ export function norrahammarPoolDetails($, source) {
   }
   return { pools, notes, amenities, schedules: [] };
 }
+export function sommarlandPoolDetails($, url) {
+  if ($("link[rel=canonical]").attr("href") !== url || normal($("main h1").first().text()) !== "Attraktioner") return;
+  // The park describes Nedre Sagopool as a slide landing pool only.
+  const attractions = [["vagpoolen", "Vågpoolen"], ["ovre-sagopool", "Övre Sagopool"], ["mellan-sagopool", "Mellan Sagopool"]];
+  const linked = new Set($("main a[href^='/attraktioner/']").toArray().map(node => $(node).attr("href").split("/").at(-1)));
+  const pools = attractions.filter(([path]) => linked.has(path)).map(([, name]) => ({ name, kind: "leisure" }));
+  if (pools.length) return { pools, notes: [], schedules: [] };
+}

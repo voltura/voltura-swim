@@ -1107,10 +1107,15 @@ test("Skara Sommarland's park-closed calendar applies only to the displayed date
   const registered = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registered.find(entry => entry.id === "skara-sommarland-vattenpark");
   const page = '<main><p data-contentful-label-id="parkClosedHeading">Tyvärr är parken stängd 3 december 😕</p></main>';
+  const facts = `<link rel="canonical" href="${venue.factsUrl}"><main><h1>Attraktioner</h1>
+    <a href="/attraktioner/vagpoolen">Vågpoolen</a><a href="/attraktioner/ovre-sagopool">Övre Sagopool</a>
+    <a href="/attraktioner/mellan-sagopool">Mellan Sagopool</a><a href="/attraktioner/nedre-sagopool">Nedre Sagopool</a></main>`;
   const stamp = "2026-12-03T08:30:00Z";
-  const [closed] = parseRegistered(venue, page, undefined, "2026-12-03", stamp).sections;
+  const [closed] = parseRegistered(venue, page, facts, "2026-12-03", stamp).sections;
   assert.deepEqual(closed.closure, { from: "2026-12-03", to: "2026-12-03", text: "Stängt", url: venue.hoursUrl });
   assert.equal(availability({ ...venue, sections: [closed] }, new Date(stamp), true).kind, "closed");
+  assert.deepEqual(closed.pools.map(pool => pool.name), ["Vågpoolen", "Övre Sagopool", "Mellan Sagopool"]);
+  assert.deepEqual(closed.sources.facts, { url: venue.factsUrl, checkedAt: stamp });
 
   const [unconfirmed] = parseRegistered(venue, page, undefined, "2026-12-04", "2026-12-04T08:30:00Z").sections;
   assert.equal(unconfirmed.closure, undefined);
