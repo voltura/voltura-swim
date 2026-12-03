@@ -10,6 +10,7 @@ const patterns = {
     /besök vårt (?:helt )?egna caf[ée](?!\p{L})/iu,
     /^(?:café|kafé|cafeteria|caféet|kaféet|kafeterian)(?:\s*(?:&|och)\s*restaurang)?$/iu,
     /\b(?:finns (?:också |även )?|har )(?:(?:ett|en) )?(?:café|kafé|cafeteria)(?!\p{L})/iu,
+    /\bdet finns ett trevligt café(?!\p{L})|^på [\p{L}-]+ finns [^.!?]{1,140}, (?:kafé|café) och bastu\b/iu,
     /(?:caféet|kaféet|kafeterian|i vårt café|i vårt kafé|i vår cafeteria) (?:har öppet|är öppet|serverar|erbjuder|kan du köpa|finns)/iu,
     /^(?:café|kafé|cafeteria)\s+[^.!?]{1,60}\s+(?:serverar|erbjuder|säljer|har öppet)\b/iu,
     /\bfinns\s+[\p{Lu}][\p{L}-]*(?:\s+[\p{Lu}][\p{L}-]*)?\s+(?:Café|Kafé)\b/u,
@@ -37,10 +38,17 @@ const patterns = {
   relaxArea: [/^(?:boka )?relaxavdelning(?:en)?$|\b(?:en|vår|med) relax(?:avdelning|område)\b|\bvår (?:avkopplande|fantastiska|fina|lyxiga) relaxavdelning\b|\brelaxavdelningen (?:har|är öppen)\b|\b(?:åldersgräns|åldersgränsen) för relaxavdelningen\b/iu],
 };
 const facilityOffers = {
-  sauna: /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en |två |tre )?(?:torr|ång|vedeldad )?bastu(?:r)?\b/iu,
-  hotTub: /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en )?(?:varm )?(?:bubbelpool|jacuzzi)\b/iu,
-  gym: /\b(?:vi har ett (?:välutrustat )?gym|tillgång till (?:vårt |ett )(?:välutrustade? )?gym|gymmet på [^.!?]{1,60} är ett [^.!?]{0,30}gym utrustat med)\b/iu,
-  classes: /\b(?:har vattengympa i varmbassängen|priserna för gruppträningspass och vattengympa|vi erbjuder (?:även )?(?:vattengympa|vattengymnastik|gruppträning))\b/iu,
+  sauna: [
+    /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en |två |tre )?(?:torr|ång|vedeldad )?bastu(?:r)?\b/iu,
+    /\bvi har också [^.!?]{1,180}, bastu och ett café(?!\p{L})/iu,
+    /(?<!\p{L})(?:öppnar dusch och bastu klockan|i duschrummen finns bastu|hos oss kan du njuta av både våt- och torrbastu)\b/iu,
+  ],
+  hotTub: [
+    /\b(?:här finns|vi har|det finns|tillgång till) (?:också |även )?(?:en )?(?:varm )?(?:bubbelpool|jacuzzi)\b/iu,
+    /\bi relaxen har vi två bubbelpooler\b/iu,
+  ],
+  gym: [/\b(?:vi har ett (?:välutrustat )?gym|tillgång till (?:vårt |ett )(?:välutrustade? )?gym|gymmet på [^.!?]{1,60} är ett [^.!?]{0,30}gym utrustat med)\b/iu],
+  classes: [/\b(?:har vattengympa i varmbassängen|priserna för gruppträningspass och vattengympa|vi erbjuder (?:även )?(?:vattengympa|vattengymnastik|gruppträning))\b/iu],
 };
 const relatedPageTitles = {
   accessible: /^(?:tillgänglighet|för dig (?:som har|med) (?:en )?funktionsnedsättning)|och tillgänglighet$/iu,
@@ -57,8 +65,9 @@ export function visitorAmenities(entries) {
 }
 
 export function publishedFacilityOffers(entries) {
-  return Object.fromEntries(Object.entries(facilityOffers).filter(([, pattern]) =>
-    entries.some(line => !unavailable.test(line) && pattern.test(line))).map(([key]) => [key, { available: true }]));
+  return Object.fromEntries(Object.entries(facilityOffers).filter(([, expressions]) =>
+    entries.some(line => !unavailable.test(line) && expressions.some(pattern => pattern.test(line))))
+    .map(([key]) => [key, { available: true }]));
 }
 
 export function reviewedAmenityOffers(entries, facilityName) {
@@ -71,6 +80,7 @@ export function reviewedAmenityOffers(entries, facilityName) {
   if (entries.some(line => /^(?:tyvärr har|har) vi inte möjlighet att erbjuda babysim(?:skola)?(?!\p{L})/iu.test(line))) {
     offers.babysim = { available: false };
   }
+  if (entries.some(line => /^bubbelpoolen är avstängd tills\s*vidare\b/iu.test(line))) offers.hotTub = { available: false };
   return offers;
 }
 

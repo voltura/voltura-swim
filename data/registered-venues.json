@@ -5079,6 +5079,7 @@
     "factsUrl": "https://www.huddinge.se/huddingehallen/simhall",
     "poolDetailsFormat": "huddinge",
     "hoursUrl": "https://www.huddinge.se/huddingehallen/oppettider",
+    "amenitiesPages": [{ "url": "https://www.huddinge.se/huddingehallen/oppettider", "keys": ["sauna"] }],
     "address": "Gymnasietorget 2",
     "groups": [
       {
@@ -5246,6 +5247,7 @@
     "name": "Skogås simhall",
     "format": "clubWeek",
     "url": "https://www.sodertornsim.se/start/?ID=495740",
+    "amenitiesPages": [{ "url": "https://www.sodertornsim.se/start/?ID=495740", "keys": ["sauna"] }],
     "hoursUrl": "https://www.sodertornsim.se/sida/?ID=504515",
     "address": "Laduvägen 2",
     "district": "Skogås",
@@ -10440,6 +10442,10 @@
     "format": "vellingeHours",
     "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen",
     "hoursUrl": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/oppettider-och-kontakt",
+    "amenitiesPages": [{
+      "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
+      "keys": ["sauna", "hotTub"]
+    }],
     "directory": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus",
     "address": "Västerbrogatan 40",
     "district": "Vellinge",

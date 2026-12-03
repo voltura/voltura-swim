@@ -261,6 +261,10 @@ test("reviewed offer pages can explicitly rule out café or baby swimming", () =
   assert.deepEqual(reviewedAmenityOffers([babysim], "Spångbergshallen Bad"), { babysim: { available: false } });
   assert.deepEqual(reviewedAmenityOffers(["Vad är babysimskola?"], "Spångbergshallen Bad"), {});
   assert.deepEqual(reviewedAmenityOffers(["Här finns ett café."], "Hammarbadet"), { cafe: { available: true } });
+  assert.deepEqual(reviewedAmenityOffers(["Här finns en bubbelpool.", "Bubbelpoolen är avstängd tillsvidare."], "Vanningen"), { hotTub: { available: false } });
+  assert.deepEqual(reviewedAmenityOffers(["Vi har också en barnpool, bastu och ett café."], "Ekerö badhus"), { sauna: { available: true } });
+  assert.deepEqual(reviewedAmenityOffers(["På grund av storstädning öppnar dusch och bastu klockan 08.30."], "Huddingehallen"), { sauna: { available: true } });
+  assert.deepEqual(reviewedAmenityOffers(["Det finns ett trevligt café med enklare förtäring."], "Herrljunga Sportcenter"), { cafe: { available: true } });
 });
 
 function openTestVenue(date) {
