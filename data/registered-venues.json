@@ -1215,6 +1215,19 @@
     "location": [
       63.547243,
       18.602178
+    ],
+    "photoSources": [
+      {
+        "url": "https://static.bonniernews.se/ba/ae1ef306-a279-47a7-9e69-a64e1e2a5e2b.jpeg",
+        "publisher": "Bonnier News",
+        "images": [
+          {
+            "url": "?width=1400&format=pjpg&auto=avif",
+            "preview": "?width=640&format=pjpg&auto=avif",
+            "caption": "Björna simhall"
+          }
+        ]
+      }
     ]
   },
   {
@@ -3777,6 +3790,17 @@
     ],
     "amenities": [
       "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://overtornea.se/kultur-fritid/fritid-idrott-och-anlaggningar/#ekobadet",
+        "images": [
+          {
+            "url": "https://overtornea.se/wp-content/uploads/2023/03/ekobadet-scaled.jpg",
+            "caption": "Ekobadets utomhusbassäng och rutschbana"
+          }
+        ]
+      }
     ]
   },
   {
@@ -8661,7 +8685,18 @@
         "title": "Schema och bokning för Kaitumbadet",
         "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/"
       }]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://www.jokkmokk.se/nyheter/2025/kaitumbadet-oeppnar-10-november/",
+        "images": [
+          {
+            "url": "https://www.jokkmokk.se/media/zoseabcn/pool3.jpg",
+            "caption": "Bassängbild från kommunens öppningsbesked"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "arctic-camp-utebad",
@@ -10034,7 +10069,6 @@
         }
       ]
     },
-    "photoSources": [],
     "format": "brahogsbadetIndoor",
     "url": "https://brahogsbadet.staffanstorp.se/",
     "factsUrl": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/inomhusbadet/",
@@ -10065,6 +10099,17 @@
     "amenities": [
       "sauna",
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/inomhusbadet/",
+        "images": [
+          {
+            "url": "https://brahogsbadet.staffanstorp.se/app/uploads/sites/2/2021/11/inomhusbadet.jpg",
+            "caption": "Inomhusbassängen på Bråhögsbadet"
+          }
+        ]
+      }
     ]
   },
   {
@@ -10093,7 +10138,6 @@
         }
       ]
     },
-    "photoSources": [],
     "environment": "outdoor",
     "format": "datedBrahogsbadetOutdoor",
     "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/utomhusbadet/",
@@ -10111,6 +10155,17 @@
       {
         "name": "Plaskbassängen",
         "kind": "leisure"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/utomhusbadet/",
+        "images": [
+          {
+            "url": "https://brahogsbadet.staffanstorp.se/app/uploads/sites/2/2021/11/utebadet-2.jpg",
+            "caption": "Utomhusbassängen på Bråhögsbadet"
+          }
+        ]
       }
     ]
   },
@@ -10667,7 +10722,18 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://digitaltmuseum.se/0210116903185/barnbassang-cirkular-bassang-for-barn-utomhusbadet-glyttingebadet-i-linkoping",
+        "publisher": "Matilda Ahl / Bild Linköping",
+        "images": [
+          {
+            "url": "https://ems.dimu.org/image/069ELjfT92pYo?dimension=1200x1200",
+            "caption": "Barnbassängen på Glyttingebadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "korsavads-simhall",
@@ -11297,7 +11363,17 @@
         "kind": "leisure"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/frenningebadet.html",
+        "images": [
+          {
+            "url": "https://www.sjobo.se/images/200.2cd9cbfe199370ebb8017683/1759213406751/sjobo_sim-72.jpg",
+            "caption": "Simning – bild från Sjöbo kommun"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "ostra-farsbadet",
@@ -11326,7 +11402,17 @@
         "length": 25
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/ostra-farsbadet.html",
+        "images": [
+          {
+            "url": "https://www.sjobo.se/images/200.2cd9cbfe199370ebb80175b1/1759212717333/sjobo_sim-31.jpg",
+            "caption": "Simning – bild från Sjöbo kommun"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "stenungsund-arena",
@@ -13714,7 +13800,18 @@
           "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/"
         }
       ]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
+        "images": [
+          {
+            "url": "https://sater.se/wp-content/uploads/2017/07/img_1489-1920x1440.webp",
+            "caption": "Bassängen på Skönviks varmbad"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "haggardsbadet",
@@ -17287,7 +17384,18 @@
     "district": "Billesholm",
     "location": [56.064347, 12.974536],
     "pools": [{ "name": "Simbassäng" }],
-    "visit": { "notes": ["Kassan stänger 30 minuter före slutet av varje badpass."] }
+    "visit": { "notes": ["Kassan stänger 30 minuter före slutet av varje badpass."] },
+    "photoSources": [
+      {
+        "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/simhallen-i-billesholm.html",
+        "images": [
+          {
+            "url": "https://www.bjuv.se/images/18.5b899160171ac5273c751c33/1764755600546/Simskola%20barn.webp",
+            "caption": "Simning – bild från Bjuvs kommun"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "bjuvs-friluftsbad",
@@ -17324,7 +17432,18 @@
       { "caption": "allmänhetens bad", "label": "Allmänhetens bad", "kind": "swim", "poolKind": "leisure" }
     ],
     "pools": [{ "name": "25-metersbassäng", "kind": "lap", "length": 25, "lanes": 7 }],
-    "visit": { "notes": ["Under allmänhetens bad på lördagar måste barn under 18 år ha en vuxen med sig."] }
+    "visit": { "notes": ["Under allmänhetens bad på lördagar måste barn under 18 år ha en vuxen med sig."] },
+    "photoSources": [
+      {
+        "url": "https://www.landskrona.se/nyheter/tillfalliga-simhall-oppnar-idag/",
+        "images": [
+          {
+            "url": "https://cms.landskrona.se/wp-content/uploads/2026/01/260107-provbad_37_toppbild.jpg",
+            "caption": "Provbad i den tillfälliga simhallen"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "gullringens-simhall",
@@ -17900,7 +18019,19 @@
       { "name": "Hoppbassäng", "kind": "diving" }
     ],
     "closedPattern": "Stängt för säsongen",
-    "visit": { "notes": ["Insläpp senast en timme före stängning. Vattnet stänger 30 minuter före anläggningen."] }
+    "visit": { "notes": ["Insläpp senast en timme före stängning. Vattnet stänger 30 minuter före anläggningen."] },
+    "photoSources": [
+      {
+        "url": "https://ilandskrona.se/besoka/kultur/arkitekturintresserad/",
+        "publisher": "I Landskrona",
+        "images": [
+          {
+            "url": "https://ilandskrona.se/wp-content/uploads/2023/10/citadellbadet-1.jpg",
+            "caption": "Citadellbadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "medley-balsta-simhall",
@@ -20023,7 +20154,18 @@
           "url": "https://www.iksu.se/utbud/simning/"
         }
       ]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://www.iksu.se/anlaggningar/iksu-spa",
+        "images": [
+          {
+            "url": "https://cdn.iksu.se/media/r5bgksb0/96b2628c340765c7c8e76811368f8c54.jpg?width=1920&autoorient=true&format=webp",
+            "caption": "Bassäng på IKSU spa"
+          }
+        ]
+      }
+    ]
   },
   {
     "municipalityCode": "0680",
