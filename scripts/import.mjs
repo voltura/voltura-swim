@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus,
+  parseSummerWaterConfidence, summerWaterConfidence,
   refreshEriksdalAdventureTemperature, refreshStockholmFacilityAmenities, refreshVallingbyRenovation } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
@@ -168,13 +169,14 @@ async function trySource(name, run) {
   }
 }
 
-const [indoor, outdoor, status, detail, outdoorLanding, statusIndoor] = await Promise.all([
+const [indoor, outdoor, status, detail, outdoorLanding, statusIndoor, waterConfidence] = await Promise.all([
   trySource(indoorDirectory, async () => indoorRoster(await fetchOfficial(indoorDirectory))),
   trySource(outdoorApi, async () => outdoorRoster(await fetchOfficial(outdoorApi, "json"))),
   trySource(outdoorStatus, async () => parseOutdoorStatus(await fetchOfficial(outdoorStatus))),
   trySource(eriksPools, () => fetchOfficial(eriksPools)),
   trySource(outdoorDirectory, () => fetchOfficial(outdoorDirectory)),
   trySource(indoorStatus, async () => parseIndoorStatus(await fetchOfficial(indoorStatus))),
+  trySource(summerWaterConfidence, async () => parseSummerWaterConfidence(await fetchOfficial(summerWaterConfidence), today, stamp)),
 ]);
 if ((!indoor || !outdoor) && !previous) throw new Error("Both official directories are required for the initial import");
 
@@ -288,6 +290,17 @@ for (const { item, section } of sections) {
   }
   byFacility.set(facility.id, facility);
 }
+for (const facility of byFacility.values()) {
+  for (const section of facility.sections) {
+    const activity = waterConfidence?.get(section.id) ?? (waterConfidence === undefined
+      ? previousSections.get(section.id)?.schedules.find(schedule =>
+        schedule.url === summerWaterConfidence && schedule.from && schedule.to >= today)
+      : undefined);
+    section.schedules = section.schedules.filter(schedule => schedule.url !== summerWaterConfidence);
+    if (activity) section.schedules.push(activity);
+  }
+}
+
 const [medley, registered, verifiedBabysim] = await Promise.all([medleyImport, registeredImport, babysimImport]);
 const municipalityCodes = new Map(geography.municipalities.map(([code, name]) => [name, code]));
 const babysimById = new Map(verifiedBabysim);

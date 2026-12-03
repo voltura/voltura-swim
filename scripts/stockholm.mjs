@@ -1,6 +1,7 @@
 import { load } from "cheerio";
 import proj4 from "proj4";
 import { extractText } from "unpdf";
+import { addDays, weekday } from "../src/availability.ts";
 import { facilityPageText, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 
 export const city = "https://motionera.stockholm";
@@ -8,6 +9,7 @@ export const indoorDirectory = city + "/trana-gymma-simma/simhallarna/";
 export const outdoorDirectory = city + "/hitta-utomhusbassang/";
 export const outdoorStatus = "https://sites.google.com/view/statusutomhusbassanger/startsida";
 export const indoorStatus = "https://sites.google.com/view/statussimhallarna/";
+export const summerWaterConfidence = city + "/trana-gymma-simma/simskola/ova-vattenvana-i-sommar/";
 const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-av-vallingby-sim--och-idrottshall/";
 const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2024-09-23/agenda/r2r5-utl-upprustning-och-ombyggnad-av-vallingby-sim-och-idrottshallpdf?downloadMode=open#page=9";
 const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
@@ -296,6 +298,77 @@ function dateSpan(value, year) {
   }
   const date = namedDate(value, year);
   return date ? [date, date] : [];
+}
+
+const waterConfidencePeriod = /På samtliga platser gäller det utvalda veckodagar under perioden (\d{1,2}(?: [\p{L}]+)?)\s*[–-]\s*(\d{1,2} [\p{L}]+ (20\d{2}))(?: \(förutom (\d{1,2} [\p{L}]+)\))?\.$/iu;
+const waterConfidencePoolPath = /^\/hitta-utomhusbassang\/utomhusbassang\/([a-z0-9-]+)\/?$/u;
+const clockTime = "(?:[01]?\\d|2[0-3])[.:][0-5]\\d";
+const activityInterval = clockTime + "\\s*[–-]\\s*" + clockTime;
+const waterConfidenceRow = new RegExp(
+  "^(?:" + days.slice(0, 5).join("|") + "):\\s*" + activityInterval + "(?:(?:,\\s*| och )" + activityInterval + ")*$", "iu");
+
+export function parseSummerWaterConfidence(html, today, checkedAt) {
+  const $ = load(html);
+  const heading = $("main h2").filter((_, node) => normal($(node).text()) === "Platser och tider med instruktionerna");
+  const period = waterConfidencePeriod.exec(normal(heading.next("p").text()));
+  if (!period) return new Map();
+  const [, start, end, year, skip] = period;
+  const [from, to] = dateSpan(`${start}–${end}`, Number(year));
+  const excluded = skip && namedDate(skip, Number(year));
+  const dateIsValid = date => Number.isFinite(Date.parse(date)) && addDays(date, 0) === date;
+  if (![from, to, ...(skip ? [excluded] : [])].every(dateIsValid) || from.slice(0, 4) !== year || from > to || to < today
+    || (excluded && (excluded < from || excluded > to))) return new Map();
+
+  const schedules = new Map();
+  const duplicates = new Set();
+  const activity = "Vattenvana för barn";
+  for (const venue of heading.next("p").next(".accordion").find(".accordion-item__body > h3").toArray()) {
+    const timetable = $(venue).next("p");
+    const link = timetable.next("p").find("a");
+    const href = link.attr("href");
+    if (!href || link.length !== 1 || folded($(venue).text()) !== folded(link.text())) continue;
+    const target = URL.parse(href, city);
+    if (target?.origin !== city) continue;
+    const id = target.pathname === "/trana-gymma-simma/nalstabadet/" ? yearRound : waterConfidencePoolPath.exec(target.pathname)?.[1];
+    if (!id) continue;
+    if (schedules.has(id)) duplicates.add(id);
+
+    const rows = timetable.toArray().flatMap(node => lines($, node));
+    if (!rows.length || !rows.every(row => waterConfidenceRow.test(row))) continue;
+    const week = parseWeek(rows);
+    const listedIntervals = rows.reduce((count, row) => count + (row.match(/[–-]/gu)?.length ?? 0), 0);
+    if (week.filter(day => day?.length).length !== rows.length || week.some(day =>
+      day?.some((interval, index) => index > 0 && day[index - 1].end > interval.start))
+      || week.flat().filter(Boolean).length !== listedIntervals) continue;
+    const windows = [];
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      if (date === excluded) continue;
+      for (const interval of week[weekday(date)] ?? []) {
+        windows.push({ date, ...interval, publicLanes: null, activities: [activity] });
+      }
+    }
+    if (windows.length) schedules.set(id, { title: activity, url: summerWaterConfidence, from, to, windows, checkedAt });
+  }
+  for (const id of duplicates) schedules.delete(id);
+  return schedules;
+}
+
+function outdoorSwimmingGuidance($, id) {
+  if (!["jarvabadet", "kampementsbadet", "vanadisbadet"].includes(id)) return [];
+  const rules = facilityPageText($, "Bra att veta");
+  const notes = [];
+  if (id === "jarvabadet" && rules.some(rule =>
+    /^Banor för motionssim finns tillgängligt klockan 06\.30–09\.00 under vardagar\. Därefter kan personalen inte garantera möjlighet för motionssim\.$/iu.test(rule))) {
+    notes.push("När badet är öppet finns motionsbanor vardagar 06.30–09.00. Därefter är motionssim inte garanterat.");
+  }
+  if (id === "kampementsbadet" && rules.some(rule =>
+    /^Måndag–fredag, klockan 08\.30–10\.30, delar motionssimmare och lek banor\.$/iu.test(rule))) {
+    notes.push("När badet är öppet delar motionssim och lek på banorna vardagar 08.30–10.30.");
+  }
+  if (rules.some(rule => /^Vid många lekande barn tar vi bort banorna för motionssim\.$/iu.test(rule))) {
+    notes.push("Motionsbanorna kan tas bort när många barn leker i bassängen.");
+  }
+  return notes;
 }
 
 const lateOpening = new RegExp("^(" + days.join("|") + ") (?:den )?(\\d{1,2} \\p{L}+(?: 20\\d{2})?) "
@@ -657,7 +730,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       !(note === "Lyft till stora (50-meters) bassängen" && poolAccessNotes.some(detail => /^Simbassängen 50 meter – /iu.test(detail))));
   const visitOffers = groupVisitNotes($, main, item.id);
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
-  const visitNotes = [];
+  const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
   if (swimmingFloorAccess) {
     const accessibleToilet = visitorInfo.some(line => /^Toalett med plats för eldriven rullstol \(i entrén\)\.?$/iu.test(line));
     visitNotes.push("Tillgänglighet – Simhallen ligger på ett annat plan utan hiss eller ramp." + (accessibleToilet ? " Entrén har anpassad toalett." : ""));
