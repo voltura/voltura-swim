@@ -34,6 +34,84 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("Skogåshallen applies posted holiday closures and per-session admission cutoffs", () => {
+  const venue = { id: "skogas-simhall", name: "Skogåshallen", municipalityCode: "0126", format: "clubWeek",
+    url: "https://www.sodertornsim.se/sida/?ID=504515" };
+  const row = day => `<tr><td>${day}</td><td>12:00–15:00</td><td>Motionssim</td></tr>`;
+  const page = `<table><tr><td rowspan="2">Måndagar</td><td>06:30–08:30</td><td>Motionssim</td></tr>
+    <tr><td><p>14:30–16:00</p><p>18:30:21:00</p></td><td><p>Motionssim</p><p>Motionssim</p></td></tr>
+    ${["Tisdagar", "Onsdagar", "Torsdagar", "Fredagar", "Lördagar", "Söndagar"].map(row).join("")}</table>
+    <p>Insläpp stänger 30min före bassängtidens slut.</p>
+    <div><h2 class="sa-paragraph__title">Avvikande öppettider</h2><p>Stängt följande helgdagar:</p><ul>
+    <li>24 december – Julafton</li><li>25 december – Juldagen</li><li>26 december – Annandag jul</li>
+    <li>31 december – Nyårsafton</li><li>1 januari – Nyårsdagen</li><li>6 januari – Trettondedag jul</li></ul></div>`;
+  const section = parseRegistered(venue, page, undefined, "2026-12-03", "2026-12-03T10:00:00Z").sections[0];
+  const [swim, entry] = section.hours;
+  assert.deepEqual(hoursFor(section, swim, "2026-12-21"), [
+    { start: 390, end: 510 }, { start: 870, end: 960 }, { start: 1110, end: 1260 },
+  ]);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-21"), [
+    { start: 390, end: 480 }, { start: 870, end: 930 }, { start: 1110, end: 1230 },
+  ]);
+  for (const date of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"]) {
+    assert.deepEqual(hoursFor(section, swim, date), []);
+    assert.deepEqual(hoursFor(section, entry, date), []);
+  }
+});
+
+test("Karlsrobadet preserves reception hours and imports pre-purchased pass entry during the holiday", () => {
+  const venue = { id: "karlsrobadet", name: "Karlsrobadet", municipalityCode: "1285", format: "karlsrobadet",
+    url: "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/" };
+  const table = (title, rows, after = "") => `<div class="c-accordion__item"><h3>${title}</h3><table>
+    <tr><th>Dag</th><th>Öppettider</th></tr>${rows.map(([day, time]) => `<tr><td>${day}</td><td>${time}</td></tr>`).join("")}
+    </table>${after}</div>`;
+  const ordinary = ["Mån", "Tis", "Ons", "Tors", "Fre", "Lör", "Sön"].map(day => [day, "10:00–16:00"]);
+  const dates = ["Onsdag 23/12", "Onsdag 30/12", "Torsdag 31/12", "Onsdag 6/1", "Torsdag 7/1"];
+  const holiday = times => dates.map((day, index) => [day, times[index]]);
+  const page = `<main><time datetime="2026-12-01">1 december 2026</time>
+    ${["Äventyrsbadet", "Simhallen & Undervisningsbassängen", "Reception"].map(title => table(title, ordinary)).join("")}
+    ${table("Äventyrsbadet", holiday(["10:00–16:00", "10:00–19:30", "Stängd", "10:00–19:30", "10:00–19:30"]))}
+    ${table("Simhallen & Undervisningsbassängen", holiday(["06:00–16:00", "06:15–19:30", "Stängd", "06:15–19:30", "08:00–19:30"]))}
+    ${table("Reception", holiday(["06:00–15:30", "10:00–19:00", "Stängd", "10:00–19:00", "10:00–19:00"]),
+      "<p>Måndag, tisdag, onsdag & fredag erbjuder vi alla som har förköpt badkort att motionsimma mellan 08-10 när receptionen är obemannad.</p>")}</main>`;
+  const section = parseRegistered(venue, page, undefined, "2026-12-03", "2026-12-03T10:00:00Z").sections[0];
+  const [leisure, swim, entry] = section.hours;
+  assert.deepEqual(hoursFor(section, entry, "2026-12-23"), [{ start: 360, end: 930 }]);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-31"), []);
+  assert.deepEqual(hoursFor(section, entry, "2027-01-07"), [{ start: 600, end: 1140 }]);
+  for (const date of ["2026-12-30", "2027-01-06"]) {
+    assert.deepEqual(hoursFor(section, swim, date), [{ start: 375, end: 1170 }]);
+    assert.deepEqual(publicHoursFor(section, swim, date), [
+      { start: 480, end: 600, restricted: true, note: "Förköpt badkort krävs" }, { start: 600, end: 1140 },
+    ]);
+    assert.deepEqual(publicHoursFor(section, leisure, date), [{ start: 600, end: 1140 }]);
+  }
+});
+
+test("Fittjabadet imports the age restriction for holiday Softsim and the published reception cutoff", () => {
+  const venue = { id: "fittjabadet", name: "Fittjabadet", municipalityCode: "0127", format: "botkyrkaTable",
+    url: "https://www.botkyrka.se/uppleva-och-gora/simhallar/fittjabadet/oppettider-fb" };
+  const row = (day, lap = "06:30–21:00") => `<tr><td>${day}</td><td>${lap}</td><td>10:00–18:00</td>
+    <td>06:30–21:00</td><td>06:30–20:30</td></tr>`;
+  const table = rows => `<table><tr><th>Dag</th><th>Motionssim</th><th>Bad & lek</th><th>Gym</th><th>Reception</th></tr>${rows}</table>`;
+  const page = `<main>${table(["Mån", "Tis", "Ons", "Tors", "Fre", "Lör", "Sön"].map(day => row(day)).join(""))}
+    <p>*Softsim från kl. 19.00. Lugn & ro. Åldersgräns från 16 år.</p><h2>Julöppettider 2026 - 2027</h2>
+    ${table(row("Måndag<br>21 dec", "06:30–21:00<br>Softsim 19-21") + row("Tisdag<br>22 dec") +
+      row("Måndag<br>28 dec", "06:30–21:00<br>Softsim 19-21") + row("Måndag<br>4 jan", "06:30–21:00<br>Softsim 19-21"))}</main>`;
+  const section = parseRegistered(venue, page, undefined, "2026-12-03", "2026-12-03T10:00:00Z").sections[0];
+  const [lap, family] = section.hours;
+  for (const date of ["2026-12-21", "2026-12-28", "2027-01-04"]) {
+    assert.deepEqual(hoursFor(section, lap, date), [
+      { start: 390, end: 1140 }, { start: 1140, end: 1260, restricted: true, note: "Softsim från 16 år" },
+    ]);
+    assert.deepEqual(publicHoursFor(section, lap, date), [
+      { start: 390, end: 1140 }, { start: 1140, end: 1230, restricted: true, note: "Softsim från 16 år" },
+    ]);
+    assert.deepEqual(publicHoursFor(section, family, date), [{ start: 600, end: 1080 }]);
+  }
+  assert.deepEqual(publicHoursFor(section, lap, "2026-12-22"), [{ start: 390, end: 1230 }]);
+});
+
 test("Strömsund refreshes indoor admission, visitor rules and district-specific pool booking contacts", () => {
   const venue = { id: "hammerdals-simhall", name: "Hammerdals simhall", municipalityCode: "2313", district: "Hammerdal",
     operator: "Strömsunds kommun", format: "datedStromsundIndoor", url: "https://www.stromsund.se/bad" };

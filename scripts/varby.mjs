@@ -41,13 +41,16 @@ export function varbyHoursDetails($, source) {
       /^\/845\/[\w.-]+\.(?:webp|jpe?g|png)$/iu.test(url.pathname) && /^Bassängschema\b/iu.test(title)
       ? [{ title, url: url.href, checkedAt: source.checkedAt }] : [];
   });
+  return { schedules, holidays: sodertornClosedHolidays($) };
+}
+
+export function sodertornClosedHolidays($) {
   const closed = block($, /^Avvikande öppettider$/iu).find("p").filter((_, node) =>
     /^Stängt följande helgdagar:?$/iu.test(normal($(node).text()))).nextAll("ul").first();
-  const holidays = closed.find("li").toArray().flatMap(node => {
+  return closed.find("li").toArray().flatMap(node => {
     const name = normal($(node).text()).toLowerCase().match(/^\d{1,2} (?:december|januari) [–-] (julafton|juldagen|annandag jul|nyårsafton|nyårsdagen|trettondedag jul)$/u)?.[1];
     return name ? [{ name: name === "trettondedag jul" ? "trettondagen" : name, kind: "closed" }] : [];
   });
-  return { schedules, holidays };
 }
 
 export function varbyReception($, source, contact) {

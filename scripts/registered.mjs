@@ -14,7 +14,7 @@ import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } fro
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
-import { varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
+import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
@@ -6620,6 +6620,8 @@ function parseBotkyrka($, source, today) {
     }
     return makeGroup(spec, week, source);
   });
+  const softSwimAge = lines($, $("main p")).find(row => /^\*?Softsim från/iu.test(row))
+    ?.match(/(?:åldersgräns )?från (\d+) år/iu)?.[1];
   const exceptions = [];
   for (const table of tables.filter(value => value !== ordinary)) {
     for (const [label, ...cells] of table.slice(1)) {
@@ -6628,8 +6630,26 @@ function parseBotkyrka($, source, today) {
       const condensed = label.toLowerCase().replace(/[^\p{L}]/gu, "");
       const dates = dateOf(label, today) ? [dateOf(label, today)] : fixedDates.filter(([name]) => condensed.includes(name))
         .map(([, date]) => dateOf(date, today));
+      if (!dates.length) continue;
+      const byColumn = hours.map((_, column) => {
+        const time = cells[column] ?? "";
+        const softSwim = column === 0 && softSwimAge && time.match(/\bSoftsim\s+(.+)$/iu);
+        const intervals = clockRanges(softSwim ? time.slice(0, softSwim.index) : time);
+        const session = softSwim && outdoorClockRanges(softSwim[1])?.[0];
+        if (softSwim && !session) throw new Error("Unrecognized Botkyrka holiday Softsim hours: " + time);
+        return session && intervals ? intervals.flatMap(window => {
+          const start = Math.max(window.start, session.start);
+          const end = Math.min(window.end, session.end);
+          if (start >= end) return [window];
+          return [
+            { ...window, end: start },
+            { start, end, restricted: true, note: `Softsim från ${softSwimAge} år` },
+            { ...window, start: end },
+          ].filter(slot => slot.start < slot.end);
+        }) : intervals;
+      });
       for (const date of dates) {
-        for (const [column, group] of hours.entries()) addOverride(exceptions, group, date, clockRanges(cells[column] ?? ""));
+        for (const [column, group] of hours.entries()) addOverride(exceptions, group, date, byColumn[column]);
       }
     }
   }
@@ -7759,7 +7779,7 @@ function parseClub($, venue, source) {
   const table = scope.find("table").first();
   let day = -1;
   for (const row of tableRows($, table)) {
-    const [label, raw = "", activity = "", comment = ""] = row;
+    const [label, raw = "", activity = "", comment = ""] = venue.id === "skogas-simhall" && row.length === 2 ? ["", ...row] : row;
     if (label) {
       day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
       if (day >= 0) week[day] = [];
@@ -7775,11 +7795,18 @@ function parseClub($, venue, source) {
   }
   const hours = [makeGroup({ label: "Simhall", kind: "swim" }, week, source)];
   if (venue.id === "varby-simhall") return { hours, ...varbyHoursDetails($, source) };
-  const holidays = ["julafton","juldagen","annandag jul","nyårsafton","nyårsdagen","midsommarafton","midsommardagen"]
+  const cutoff = lines($, scope.find("p")).map(row => row.match(/^Insläpp stänger (\d+)\s*min(?:uter)? före bassängtidens slut\.?$/iu)).find(Boolean);
+  if (cutoff) {
+    const entryWeek = week.map(windows => windows && combineSwimWindows(windows)
+      .map(window => ({ ...window, end: window.end - Number(cutoff[1]) })).filter(window => window.start < window.end));
+    hours.push(makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source));
+  }
+  const holidays = sodertornClosedHolidays($);
+  const namedClosures = ["julafton","juldagen","annandag jul","nyårsafton","nyårsdagen","midsommarafton","midsommardagen"]
     .filter(name => scope.find("li,p").toArray().some(node =>
       new RegExp("^" + name + "\\.?$", "iu").test(normal($(node).text()))))
-    .map(name => ({ name, kind: "closed" }));
-  return { hours, holidays };
+    .filter(name => !holidays.some(holiday => holiday.name === name));
+  return { hours, holidays: [...holidays, ...namedClosures.map(name => ({ name, kind: "closed" }))] };
 }
 
 function parseHagfors($, _venue, source) {
@@ -8963,10 +8990,20 @@ function parseKarlsrobadet($, _venue, source, today) {
       group.notes.push("Vid vattengymnastik och när hopptornet är öppet finns inga banor avsatta för motionssim.");
     }
     for (const table of variants) {
+      const passRule = spec.kind === "entry" && lines($, $(table).closest(".c-accordion__item").find("p"))
+        .map(row => row.match(/^([\p{L}, &]+) erbjuder vi alla som har förköpt badkort att motions{1,2}imma mellan (.+) när receptionen är obemannad\./iu))
+        .find(Boolean);
+      const passWindow = passRule && outdoorClockRanges(passRule[2])?.[0];
       for (const [label, value] of tableRows($, table).slice(1)) {
         const [day, month] = label.match(/\d{1,2}\/\d{1,2}/u)?.[0].split("/") ?? [];
         const date = day && year ? dateOf(day + "/" + month, today, year + Number(month === "1")) : undefined;
-        addOverride(exceptions, group, date, windows(value ?? ""));
+        const intervals = windows(value ?? "");
+        const weekday = label.match(weekdayStart)?.[0].toLowerCase();
+        if (passWindow && intervals?.length && passRule[1].toLowerCase().split(/[^\p{L}]+/u).includes(weekday)) {
+          const end = Math.min(passWindow.end, intervals[0].start);
+          if (passWindow.start < end) intervals.unshift({ ...passWindow, end, restricted: true, note: "Förköpt badkort krävs" });
+        }
+        addOverride(exceptions, group, date, intervals);
       }
     }
     return group;
