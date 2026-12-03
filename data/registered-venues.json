@@ -594,6 +594,11 @@
   },
   {
     "id": "bredangsbadet",
+    "amenitiesPage": {
+      "url": "https://nfeos.se/bredangsbadet/",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Tillgång till omklädningsrum kl .* samt bastu ca kl " }
+    },
     "name": "Bredängsbadet",
     "operator": "Naturistföreningen Eos",
     "municipalityCode": "0180",
@@ -621,12 +626,11 @@
       }
     ],
     "amenities": [
-      "sauna",
       "classes"
     ],
     "visit": {
       "notes": [
-        "Naturistbad på Eos söndagstider.",
+        "Bastun är tillgänglig för gäster under Eos naturistbad på söndagar. Se föreningens sida för bastutider.",
         "Kom under insläppstiden. Ta med legitimation och egen handduk. Ingång B 1 på Bredängshallens gavel.",
         "Älvsjö AIK erbjuder prova på-simidrott med terminsanmälan.",
         "Simbassängen är 0,9–1,4 meter djup enligt Monas simskola."
@@ -2090,6 +2094,11 @@
   },
   {
     "id": "langbrohallen",
+    "amenitiesPage": {
+      "url": "https://www.langbrohallen.se/",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Tider gäller för tillgången till poolen\\b.*tillgång till dusch,? bastu och omklädningsrum\\.$" }
+    },
     "name": "Långbrohallen",
     "operator": "Långbrohallen AB",
     "municipalityCode": "0180",
@@ -2111,7 +2120,6 @@
     "contactSelector": ".entry-content:has(p:contains('Stora Kvinns väg 93'))",
     "contactSourceOnly": true,
     "amenities": [
-      "sauna",
       "classes"
     ],
     "pools": [
@@ -2131,9 +2139,14 @@
     ],
     "visit": {
       "notes": [
-        "Enstaka bad betalas med Swish på plats. Du kan byta om och duscha cirka 15 minuter före angiven simtid."
+        "Enstaka bad betalas med Swish på plats. Du kan byta om och duscha cirka 15 minuter före angiven simtid.",
+        "Bastun är tillgänglig efter allmänhetens badtid."
       ],
       "links": [
+        {
+          "title": "Allmänhetens badtider och bastu",
+          "url": "https://www.langbrohallen.se/"
+        },
         {
           "title": "Älvsjö AIK:s öppna simning för barn och ungdomar",
           "url": "https://alvsjoaiksimning.se/oppet-hus"
@@ -2374,6 +2387,8 @@
     "id": "osmo-simhall",
     "amenitiesPage": {
       "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "Dusch och bastu kan bara användas under simhallens öppettider\\." },
       "accessibilityGuide": {
         "pattern": "med bland annat bassänglift och hiss till gymmet\\..*ett gemensamt omklädningsrum vid behov, anpassat för personer i rullstol\\.",
         "summary": "Bassänglift och hiss till gymmet finns. Ett gemensamt omklädningsrum anpassat för rullstol finns vid behov."
@@ -2393,9 +2408,14 @@
     "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
     "visit": {
       "notes": [
-        "Mellanbassängen och småbarnsbassängen är öppna även under motionssimmet."
+        "Mellanbassängen och småbarnsbassängen är öppna även under motionssimmet.",
+        "Bastun följer simhallens öppettider även för dig som har gymkort."
       ],
       "links": [
+        {
+          "title": "Bastutider för gymbesökare",
+          "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall#h-Gymmet"
+        },
         {
           "title": "Öppettider för stora och små bassänger",
           "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall#h-OppettiderOsmosimhall"
@@ -2419,7 +2439,6 @@
       {"name": "Småbarnsbassäng", "kind": "leisure"}
     ],
     "amenities": [
-      "sauna",
       "gym",
       "classes"
     ],
@@ -3587,6 +3606,11 @@
   },
   {
     "id": "kvarnparksbadet",
+    "amenitiesPage": {
+      "url": "https://www.kvarnparksbadet.org/?page_id=93",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "I båda omklädningsrummen finns också varsin bastu\\.$" }
+    },
     "contactUrl": "https://www.kvarnparksbadet.org/?page_id=42",
     "contactSelector": "#content .article",
     "name": "Kvarnparksbadet",
@@ -3606,9 +3630,14 @@
       }
     ],
     "amenities": [
-      "sauna",
       "classes"
     ],
+    "visit": {
+      "notes": ["Det finns en bastu i varje omklädningsrum."],
+      "links": [
+        { "title": "Omklädningsrum och bastu", "url": "https://www.kvarnparksbadet.org/?page_id=93" }
+      ]
+    },
     "location": [
       59.404763,
       18.021803
