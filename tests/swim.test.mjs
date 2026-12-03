@@ -3151,7 +3151,8 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
 
 test("Lund's shared directory attributes reception numbers, basin inventories and kiosks to their named pool", () => {
   const venue = { id: "sandbybadet", name: "Sandbybadet", format: "factsOnly", municipalityCode: "1281",
-    url: "https://example.com/bad", poolDetailsFormat: "lundOutdoor", contactHeading: "Kontakta Sandbybadet" };
+    url: "https://example.com/bad", poolDetailsFormat: "lundOutdoor", contactHeading: "Kontakta Sandbybadet",
+    pools: [{ name: "25 m", kind: "lap", length: 25 }] };
   const page = "<main><h1>Bad</h1><h3>Dalbybadet</h3><p>På Dalbybadet finns 50-metersbassäng och kiosk.</p>" +
     "<h3>Kontakta Dalbybadet</h3><p>Telefon: 046-359 54 36</p>" +
     "<h3>Sandbybadet</h3><p>På Sandbybadet finns 25 metersbassäng, undervisningsbassäng, barnbassäng.</p>" +
@@ -3165,6 +3166,9 @@ test("Lund's shared directory attributes reception numbers, basin inventories an
   const withKiosk = page.replace("undervisningsbassäng, barnbassäng.", "undervisningsbassäng, barnbassäng och kiosk.");
   const updated = parseRegistered(venue, withKiosk, withKiosk, "2026-12-03", "2026-12-03T12:00Z").sections[0];
   assert.deepEqual(updated.amenities.cafe, { available: true, source: { url: venue.url, checkedAt: "2026-12-03T12:00Z" } });
+  const kioskAfterBasin = page.replace("På Sandbybadet finns 25 metersbassäng, undervisningsbassäng, barnbassäng.",
+    "Sandbybadet är ett friluftsbad med en simbassäng, undervisningsbassäng och barnbassäng. På Sandbybadet finns även värdeskåp och kiosk.");
+  assert.equal(parseRegistered(venue, kioskAfterBasin, kioskAfterBasin, "2026-12-03", "2026-12-03T12:00Z").sections[0].amenities.cafe.available, true);
 });
 
 test("Medley conflicting holiday listings leave pool hours unconfirmed", () => {
