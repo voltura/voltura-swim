@@ -7195,6 +7195,36 @@ function parseAvestaPool($, venue, source, today) {
   return { hours, exceptions, notices };
 }
 
+function parseAvestaTeachingPool($, source) {
+  const content = $(".page-content-main").first();
+  const paragraphs = lines($, content.find("p"));
+  const publicOpening = paragraphs.some(row =>
+    /^Tiderna nedan är undervisnings?bassängen öppen för allmänheten\./iu.test(row));
+  const [header, ...rows] = tableRows($, content.find("table").first());
+  if (!publicOpening || !header?.length ||
+    !header.every(cell => /^\d[\d,\s-]*m djup \((?:Lek och skoj|Endast träning och relax)\)\.?$/iu.test(cell))) {
+    throw new Error("Missing Metropoolen public teaching-pool schedule");
+  }
+  const week = Array.from({ length: 7 }, () => []);
+  for (const row of rows) {
+    for (const [column, value] of row.entries()) {
+      if (!value) continue;
+      const day = weekdays.indexOf(value.split(" ")[0].toLowerCase());
+      const intervals = clockRanges(value);
+      if (day < 0 || !header[column] || !intervals?.length) throw new Error("Invalid Metropoolen teaching-pool hours: " + value);
+      const note = header[column].replace(/\.$/u, "");
+      week[day].push(...intervals.map(interval => ({ ...interval, note })));
+    }
+  }
+  if (week.some(day => !day.length)) throw new Error("Incomplete Metropoolen teaching-pool schedule");
+  const group = makeGroup({ label: "Undervisningsbassängen", kind: "swim", poolKind: "teaching" },
+    week.map(day => day.sort((a, b) => a.start - b.start)), source);
+  if (paragraphs.some(row => /Under lov sänker vi inte botten på kvällarna\./iu.test(row))) {
+    group.notes.push("Under lov sänks bassängbotten inte på kvällarna.");
+  }
+  return group;
+}
+
 function moraSwimWindows(text, note) {
   const windows = clockRanges(text);
   if (!windows || !note) return windows;
@@ -7626,14 +7656,31 @@ function parseVellingeHours($, venue, source, today) {
     const date = currentYear && currentYear < updated ? dateOf(plainLabel, updated, year + 1) : currentYear;
     const intervals = clockRanges(value ?? "");
     if (!date || !intervals) continue;
+    if (!intervals.length) {
+      addOverride(exceptions, {}, date, []);
+      continue;
+    }
     const checkout = value.match(/kassan stänger (?:kl\.\s*)?(\d{1,2})[.:](\d{2})/iu);
-    if (intervals.length && !checkout) throw new Error("Missing Vanningen holiday admission cutoff: " + value);
+    if (!checkout) throw new Error("Missing Vanningen holiday admission cutoff: " + value);
     const gates = intervals.map(({ start, end }) => ({ start, end: Math.min(end, minutes(checkout[1], checkout[2])) }));
     if (gates.some(gate => gate.end <= gate.start)) throw new Error("Invalid Vanningen holiday admission cutoff: " + value);
     addOverride(exceptions, swim, date, intervals);
     addOverride(exceptions, entry, date, gates);
   }
   return { hours: [swim, entry], exceptions, notices };
+}
+
+function parseVellingeTeachingPool($, source) {
+  const table = heading($, "^Öppettider undervisningsbassängen$").closest(".sv-collapsible-content").find("table");
+  const publicOpening = lines($, $("main p")).some(row =>
+    /^Bassängen är öppen för barn under sju år och har särskilda öppettider för allmänheten\./iu.test(row));
+  const week = parseWeek(tableRows($, table).map(([day, value]) => day + " " + value));
+  if (!publicOpening || table.length !== 1 || week.some(day => day === null) || !week.some(day => day.length)) {
+    throw new Error("Incomplete Vanningen public teaching-pool schedule");
+  }
+  const restriction = "För barn under 7 år med vuxen i bassängen";
+  return makeGroup({ label: "Undervisningsbassängen", kind: "swim", poolKind: "teaching" },
+    week.map(day => restrictPoolWindows(day, restriction)), source);
 }
 
 function parseHalsansHus($, _venue, source, today) {
@@ -7731,16 +7778,30 @@ function parseAlvsbynWeeks($, venue, source, today) {
   return { hours, exceptions, notices };
 }
 
+function weekSpanTable($, { table = 0, tableCaption }) {
+  const tables = $("main table");
+  return tableCaption ? tables.filter((_, node) => normal($(node).children("caption").text()) === tableCaption).first() : tables.eq(table);
+}
+
+function restrictPoolWindows(intervals, restriction) {
+  return intervals && (restriction ? intervals.map(interval => ({ ...interval, restricted: true, note: restriction })) : intervals);
+}
+
 function parseWeekSpans($, venue, source, today) {
-  const tables = $("main table").toArray();
   const hours = venue.groups.map(spec => {
-    const rows = tableRows($, tables[spec.table]).slice(1).map(([label, range = ""]) =>
+    const rows = tableRows($, weekSpanTable($, spec)).slice(1).map(([label, range = ""]) =>
       label.replace(/\btill\b/iu, "–").replaceAll("*", "") + " " + range);
-    return makeGroup(spec, parseWeek(rows), source);
+    const week = parseWeek(rows);
+    if (spec.sparse && (!week.some(day => day?.length) || rows.some(row => !parseWeek([row]).some(day => day !== null)))) {
+      throw new Error("Incomplete public timetable for " + spec.label);
+    }
+    const group = makeGroup(spec, week.map(day => restrictPoolWindows(spec.sparse ? day ?? [] : day, spec.restriction)), source);
+    group.notes.push(...spec.notes ?? []);
+    return group;
   });
   const exceptions = [];
   if (!venue.exceptionsUrl) {
-    for (const row of tableRows($, tables[1]).slice(1)) {
+    for (const row of tableRows($, weekSpanTable($, { table: 1 })).slice(1)) {
       addOverride(exceptions, hours[0], dateOf(row.at(-2) ?? "", today), clockRanges(row.at(-1) ?? ""));
     }
   }
@@ -15201,11 +15262,24 @@ function registeredExceptions(venue, html, today, hours, admissionLead) {
     return listedExceptions(html, venue.exceptionsUrl, today, hours, admissionLead);
   }
   const $ = load(html);
-  const table = $("main table").first();
-  if (!table.length) throw new Error("Unrecognized table of temporary opening hours");
+  const published = $('meta[name="rek:moddate"]').attr("content")?.slice(0, 10);
+  const separatePoolTables = venue.groups.some(spec => spec.tableCaption);
+  if (separatePoolTables && (!/^\d{4}-\d{2}-\d{2}$/u.test(published ?? "") || !Number.isFinite(Date.parse(published)))) {
+    throw new Error("Missing publication date for temporary pool hours");
+  }
   const exceptions = [];
-  for (const [label, range] of tableRows($, table).slice(1)) {
-    addOverride(exceptions, hours[0], dateOf(label, today), clockRanges(range ?? ""));
+  for (const [index, spec] of venue.groups.entries()) {
+    const table = weekSpanTable($, spec);
+    if (!table.length) throw new Error("Unrecognized table of temporary opening hours for " + spec.label);
+    for (const [label, range] of tableRows($, table).slice(1)) {
+      const date = dateOf(label, separatePoolTables ? published : today);
+      if (!date) continue;
+      const weekday = label.match(weekdayStart)?.[0].toLowerCase();
+      if (separatePoolTables && weekday !== weekdays[(new Date(date).getUTCDay() + 6) % 7]) continue;
+      const intervals = clockRanges(range ?? "");
+      if (separatePoolTables && intervals === null) throw new Error("Invalid temporary pool hours: " + label);
+      addOverride(exceptions, hours[index], date, restrictPoolWindows(intervals, spec.restriction));
+    }
   }
   return { exceptions, notices: [] };
 }
@@ -15315,6 +15389,21 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = fallback?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return fallback;
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior, hoursCalendar);
+        if (venue.secondaryPoolHoursUrl) {
+          const url = venue.secondaryPoolHoursUrl;
+          const parsePool = venue.format === "avestaPool" ? parseAvestaTeachingPool : parseVellingeTeachingPool;
+          const verifiedPool = await trySource(url, async () => parsePool(load(await fetchOfficial(url)), { url, checkedAt: stamp }));
+          const pool = verifiedPool ?? prior?.hours.find(group => group.source.url === url);
+          if (pool) {
+            const section = facility.sections[0];
+            section.hours.push(pool);
+            if (venue.format === "vellingeHours") {
+              const label = venue.groups[0].label;
+              section.exceptions.push(...section.exceptions.filter(override => override.label === label).map(({ from, to }) =>
+                ({ from, to, label: pool.label, kind: pool.kind, unconfirmed: true })));
+            }
+          }
+        }
         if (venue.id === "rimbo-badhus" && venue.holidayEvent?.date >= today) {
           const event = venue.holidayEvent;
           const notice = await trySource(event.url, async () => rimboHolidayNotice(await fetchOfficial(event.url), event))

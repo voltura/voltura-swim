@@ -35,6 +35,91 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("Midgårdsbadet keeps separate weekly and dated teaching and rehab hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "midgardsbadet");
+  const table = (caption, rows) => '<table><caption>' + caption + '</caption><tr><th>Dag</th><th>Tid</th></tr>'
+    + rows.map(([day, range]) => "<tr><td>" + day + "</td><td>" + range + "</td></tr>").join("") + "</table>";
+  const group = "Motions- och barnbassänger, friskvård och relaxavdelning";
+  const teaching = "Undervisningsbassäng för allmänheten";
+  const rehab = "Rehabbassäng för allmänhet med rehabbehov";
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const opening = "<main>" + table(group, [["Måndagar till fredagar*", "06.00-21.30*"], ["Lördagar och söndagar", "10.00-18.00"]])
+    + table(teaching, [["Måndag", "17.00-21.30"], ["Fredag", "16.00-18.30"]])
+    + table(rehab, weekdays.map(day => [day, "07.00-08.00<br>11.00-12.00"])) + "</main>";
+  const special = '<meta name="rek:moddate" content="2026-11-27T09:14:55.000Z"><main>'
+    + table(group, [["Fredag 1 januari", "10.00-16.00"]])
+    + table(rehab, [["Tisdag 22 december", "10.00-13.30, 16.00-21.00"]])
+    + table(teaching, [["Tisdag 22 december", "10.00-21.00"], ["Fredag 1 januari", "10.00-16.00"],
+      ["Lördag 3 januari", "11.00-14.00"]]) + "</main>";
+  const parse = today => parseRegistered(venue, opening, undefined, today, today + "T10:00:00Z", special).sections[0];
+  const section = parse("2026-12-03");
+  const [hall, teachingPool, rehabPool] = section.hours;
+  assert.deepEqual(hoursFor(section, teachingPool, "2026-12-15"), []);
+  assert.deepEqual(hoursFor(section, teachingPool, "2026-12-22"), [{ start: 600, end: 1260 }]);
+  assert.deepEqual(hoursFor(section, hall, "2026-12-22"), [{ start: 360, end: 1290 }]);
+  assert.deepEqual(hoursFor(section, rehabPool, "2026-12-22").map(({ start, end, restricted }) => [start, end, restricted]),
+    [[600, 810, true], [960, 1260, true]]);
+  assert.deepEqual(hoursFor(section, teachingPool, "2027-01-01"), [{ start: 600, end: 960 }]);
+  assert.deepEqual(hoursFor(section, teachingPool, "2027-01-03"), []);
+  const later = parse("2027-12-03");
+  assert.deepEqual(hoursFor(later, later.hours[1], "2027-12-22"), []);
+});
+
+test("Avesta and Vellinge refresh secondary public teaching-pool schedules independently", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const avesta = venues.find(entry => entry.id === "metropoolen");
+  const vellinge = venues.find(entry => entry.id === "vanningen");
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const row = (...cells) => "<tr>" + cells.map(cell => "<td>" + cell + "</td>").join("") + "</tr>";
+  const avestaPool = '<main class="page-content-main"><p>Tiderna nedan är undervisningbassängen öppen för allmänheten.</p><table>'
+    + row("0,85 m djup (Lek och skoj).", "1,8 m djup (Endast träning och relax).")
+    + weekdays.map(day => row(day + " 17:00-19:00", day === "Måndag" ? "Måndag 06:00-08:00" : "")).join("")
+    + "</table></main>";
+  const avestaMain = '<main class="page-content-main"><table>'
+    + weekdays.map(day => row(day, "06.00-21.00")).join("") + "</table></main>";
+  const vellingePool = '<main><p>Bassängen är öppen för barn under sju år och har särskilda öppettider för allmänheten.</p>'
+    + '<div class="sv-collapsible-content"><h3>Öppettider undervisningsbassängen</h3><table>'
+    + weekdays.map(day => row(day, day === "Onsdag" ? "Stängt" : "12.00-14.00")).join("") + "</table></div></main>";
+  const vellingeMain = '<main><table>' + weekdays.map(day => row(day, "10.00-16.00 Lek och bad")).join("")
+    + '</table><table>' + row("25 december", "Stängt") + row("26 december", "10.00-16.00 (kassan stänger 15.00)")
+    + '</table><time datetime="2026-11-27">27 november</time></main>';
+  const secondary = new Set([avesta.secondaryPoolHoursUrl, vellinge.secondaryPoolHoursUrl]);
+  const pages = new Map([
+    [avesta.url, avestaMain], [avesta.secondaryPoolHoursUrl, avestaPool],
+    [vellinge.hoursUrl, vellingeMain], [vellinge.secondaryPoolHoursUrl, vellingePool],
+  ]);
+  const run = (checkedAt, previous) => importRegistered(async url =>
+    previous && secondary.has(url) ? "<main>Simskola och bokning</main>" : pages.get(url) ?? "<main></main>",
+  async (source, fn) => {
+    if (source !== avesta.name && source !== vellinge.name && !secondary.has(source)) return;
+    try { return await fn(); } catch { return undefined; }
+  }, previous, checkedAt, "2026-12-03");
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const facilities = await run(checkedAt);
+  const sectionFor = (result, id) => result.find(facility => facility.id === id).sections[0];
+  const section = sectionFor(facilities, avesta.id);
+  const teachingPool = section.hours.find(group => group.poolKind === "teaching");
+  assert.deepEqual(teachingPool.source, { url: avesta.secondaryPoolHoursUrl, checkedAt });
+  assert.deepEqual(hoursFor(section, teachingPool, "2026-12-07"), [
+    { start: 360, end: 480, note: "1,8 m djup (Endast träning och relax)" },
+    { start: 1020, end: 1140, note: "0,85 m djup (Lek och skoj)" },
+  ]);
+  const vanningen = sectionFor(facilities, vellinge.id);
+  const childrenPool = vanningen.hours.find(group => group.poolKind === "teaching");
+  assert.equal(hoursFor(vanningen, childrenPool, "2026-12-07")[0].restricted, true);
+  assert.deepEqual(hoursFor(vanningen, childrenPool, "2026-12-09"), []);
+  assert.deepEqual(hoursFor(vanningen, childrenPool, "2026-12-25"), []);
+  assert.equal(hoursFor(vanningen, childrenPool, "2026-12-26"), null);
+  const newer = "2026-12-03T09:00:00Z";
+  const retry = await run(newer, { facilities });
+  for (const id of [avesta.id, vellinge.id]) {
+    const updated = sectionFor(retry, id);
+    assert.equal(updated.hours[0].source.checkedAt, newer);
+    assert.equal(updated.hours.find(group => group.poolKind === "teaching").source.checkedAt, checkedAt);
+  }
+});
+
 test("Skogåshallen applies posted holiday closures and per-session admission cutoffs", () => {
   const venue = { id: "skogas-simhall", name: "Skogåshallen", municipalityCode: "0126", format: "clubWeek",
     url: "https://www.sodertornsim.se/sida/?ID=504515" };

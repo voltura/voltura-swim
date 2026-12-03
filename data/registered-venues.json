@@ -5515,6 +5515,23 @@
         "table": 0,
         "label": "Simhall",
         "kind": "swim"
+      },
+      {
+        "tableCaption": "Undervisningsbassäng för allmänheten",
+        "label": "Undervisningsbassäng",
+        "kind": "swim",
+        "poolKind": "teaching",
+        "poolLength": 12,
+        "sparse": true
+      },
+      {
+        "tableCaption": "Rehabbassäng för allmänhet med rehabbehov",
+        "label": "Rehabbassäng",
+        "kind": "swim",
+        "poolKind": "teaching",
+        "poolLength": 12,
+        "restriction": "För besökare med funktionsnedsättning, rehabiliteringsbehov eller smärta",
+        "notes": ["På onsdagar och fredagar gäller 16-årsgräns från kl. 18.30."]
       }
     ],
     "exceptionsUrl": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet/avvikande-oppettider-for-midgardsbadet.html",
@@ -5537,7 +5554,9 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
-      }
+      },
+      { "name": "Undervisningsbassäng", "kind": "teaching", "length": 12 },
+      { "name": "Rehabbassäng", "kind": "teaching", "length": 12, "restricted": true }
     ],
     "photoSources": [
       {
@@ -11234,6 +11253,7 @@
     "format": "vellingeHours",
     "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen",
     "hoursUrl": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/oppettider-och-kontakt",
+    "secondaryPoolHoursUrl": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
     "amenitiesPages": [{
       "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
       "keys": ["sauna", "hotTub"]
@@ -16089,6 +16109,7 @@
     "municipalityCode": "2084",
     "format": "avestaPool",
     "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/",
+    "secondaryPoolHoursUrl": "https://www.avesta.se/gora-och-uppleva/metropoolen/undervisningsbassangen/",
     "directory": "https://www.avesta.se/gora-och-uppleva/aktivitet-och-friluftsliv/sport-motion-och-bad/",
     "address": "Engelbrektsgatan 17",
     "district": "Avesta",
