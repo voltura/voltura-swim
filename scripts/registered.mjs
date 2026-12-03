@@ -6531,7 +6531,26 @@ function parseStromsundIndoor($, venue, source, today) {
       addClosure(date, date, row, intervals);
     }
   }
-  return { hours, exceptions, notices };
+  const rules = heading($, "^ordningsregler\\s*i simhallarna$").nextUntil("h2");
+  const admission = $("main p").toArray().map(node => normal($(node).text())).find(text =>
+    /^(?:gratis bad|fri entré) i alla simhallar[.!]?$/iu.test(text));
+  const visitNotes = lines($, rules.filter("ul,p")).filter(text =>
+    /^max \d+ personer får bada samtidigt/iu.test(text) || /barn under \d+ år.*ansvarig vuxen/iu.test(text));
+  return { hours, exceptions, notices, visit: { notes: [admission, ...visitNotes].filter(Boolean), links: [] } };
+}
+
+const stromsundBookingUrl = "https://www.stromsund.se/1666.html";
+
+export function stromsundPoolBooking(html, district) {
+  const $ = load(html);
+  const heading = $("main h2").filter((_, node) => normal($(node).text()) === district);
+  if (heading.length !== 1) return;
+  const pools = heading.nextUntil("h2").filter("p").filter((_, node) => /\bsimhall\b/iu.test(lines($, node).join(" ")));
+  if (pools.length !== 1) return;
+  const booking = normal(pools.next("ul").children("li").first().text());
+  if (!/^bokning:\s*\S/iu.test(booking) || booking.length > 200) return;
+  const anchor = heading.attr("id");
+  return { title: booking.replace(/^bokning:/iu, "Bokning av simhallen:"), url: stromsundBookingUrl + (anchor ? "#" + encodeURIComponent(anchor) : "") };
 }
 
 function parseStromsundOutdoor($, _venue, source, today) {
@@ -14848,6 +14867,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = old.get(venue.id)?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return old.get(venue.id);
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
+        if (venue.format === "datedStromsundIndoor") {
+          const details = await trySource(stromsundBookingUrl, async () => ({
+            link: stromsundPoolBooking(await fetchOfficial(stromsundBookingUrl), venue.district),
+          }));
+          const link = details ? details.link : prior?.visit?.links.find(item => item.url.split("#")[0] === stromsundBookingUrl);
+          if (link) facility.sections[0].visit.links.push(link);
+        }
         if (venue.contactUrl) {
           const url = venue.contactUrl;
           const contact = await trySource(url, async () => {

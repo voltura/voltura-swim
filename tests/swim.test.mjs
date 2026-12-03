@@ -5,7 +5,7 @@ import test from "node:test";
 import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus, refreshVallingbyRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
-import { importRegistered, parseRegistered, registeredImages } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
@@ -33,6 +33,26 @@ const { facilityAmenity, normalizeCatalogueTemperatures } = await import("../src
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
+
+test("Strömsund refreshes indoor admission, visitor rules and district-specific pool booking contacts", () => {
+  const venue = { id: "hammerdals-simhall", name: "Hammerdals simhall", municipalityCode: "2313", district: "Hammerdal",
+    operator: "Strömsunds kommun", format: "datedStromsundIndoor", url: "https://www.stromsund.se/bad" };
+  const page = `<main><p>Gratis bad i alla simhallar!</p><h2>Öppettider allmänna badet i Hammerdal</h2>
+    <p>(31 augusti–21 december 2026 och 11 januari–30 maj 2027) med reservation för ändringar</p>
+    <p>Måndag<br>19.00–20.00 Familjebad</p><h2>Ordningsregler i simhallarna</h2>
+    <ul><li>Max 30 personer får bada samtidigt.</li></ul><p>Barn under 12 år måste bada med en ansvarig vuxen.</p></main>`;
+  const visit = html => parseRegistered(venue, html, html, "2026-12-03", "2026-12-03T10:00:00Z").sections[0].visit;
+  assert.deepEqual(visit(page).notes, ["Gratis bad i alla simhallar!", "Max 30 personer får bada samtidigt.",
+    "Barn under 12 år måste bada med en ansvarig vuxen."]);
+  assert.deepEqual(visit(page.replace("Gratis bad i alla simhallar!", "Betalning i kassan").replace("30 personer", "25 personer")).notes,
+    ["Max 25 personer får bada samtidigt.", "Barn under 12 år måste bada med en ansvarig vuxen."]);
+  const bookings = `<main><h2 id="h-Gaddede">Gäddede</h2><p>Simhall</p><ul><li>Bokning: A</li></ul>
+    <h2 id="h-Hammerdal">Hammerdal</h2><p>Sporthall</p><ul><li>Bokning: B</li></ul>
+    <p>Grevåkerskolan</p><p>Simhall</p><ul><li>Bokning: Hammerdals IF, 0644-102 06</li></ul></main>`;
+  assert.deepEqual(stromsundPoolBooking(bookings, "Hammerdal"), { title: "Bokning av simhallen: Hammerdals IF, 0644-102 06",
+    url: "https://www.stromsund.se/1666.html#h-Hammerdal" });
+  assert.equal(stromsundPoolBooking(bookings.replace("<p>Simhall</p><ul><li>Bokning: Hammerdals", "<p>Tennishall</p><ul><li>Bokning: Hammerdals"), "Hammerdal"), undefined);
+});
 
 test("municipal pool pages separate basin notices, venues and treatment water", () => {
   const section = name => ({ name });
