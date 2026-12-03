@@ -534,6 +534,28 @@ test("Stockholm source parsers decode the seasonal alert and recognize plain-tex
   assert.equal(parseOutdoorStatus(rows).get("nalstabadet"), "Inga rapporterade driftstörningar");
 });
 
+test("Järvabadet supplements the three listed pools with as-built dimensions", () => {
+  const inventory = "Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool";
+  const html = `<main><h1>Järvabadet</h1><p>Anläggningen är stängd för säsongen.</p>
+    <h2>Fakta om anläggningen</h2><ul><li>${inventory}</li><li>Motionsbassängen är 0,9–1,8 meter djup</li>
+    <li>Undervisningsbassängen är 0,7–0,9 meter djup</li></ul></main>`;
+  const item = { id: "jarvabadet", name: "Järvabadet", environment: "outdoor",
+    url: "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/jarvabadet/" };
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const section = parseSection(html, item, checkedAt);
+  assert.deepEqual(section.pools, [
+    { name: "Motionsbassängen", kind: "lap", length: 25 },
+    { name: "Undervisningsbassängen", kind: "teaching", length: 12.5 },
+    { name: "Plaskpool", kind: "leisure" },
+  ]);
+  assert.equal(section.poolCount, 3);
+  assert.match(section.visit.notes[0], /delad med en fast vägg/u);
+  assert.match(section.visit.links[0].url, /slutredovisningpdf-85165/u);
+  assert.match(section.closure?.text ?? "", /stängd för säsongen/u);
+  assert.equal(parseSection(html.replace(inventory, "Badet har två bassänger"), item, checkedAt).pools[0].length, undefined);
+  assert.equal(parseSection(html, { ...item, id: "other" }, checkedAt).pools[0].length, undefined);
+});
+
 test("list notice dates preserve separate events and the published maintenance duration", () => {
   const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
     .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");

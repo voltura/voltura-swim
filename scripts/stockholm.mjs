@@ -8,6 +8,7 @@ export const outdoorDirectory = city + "/hitta-utomhusbassang/";
 export const outdoorStatus = "https://sites.google.com/view/statusutomhusbassanger/startsida";
 export const indoorStatus = "https://sites.google.com/view/statussimhallarna/";
 const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-av-vallingby-sim--och-idrottshall/";
+const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=3";
 export const outdoorApi = city + "/api/serviceunitsapi/serviceunits?page%5Blimit%5D=50&page%5Boffset%5D=0&sort=Name&filter%5Bservicetype.id%5D=128";
 const theatre = "eriksdalsbadet";
 const yearRound = "nalstabadet";
@@ -415,6 +416,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     return [normal(title + ". " + detail(element).nextUntil("h2").text())];
   }) : [];
   const pools = parsePools([...facts, ...poolDetails]);
+  const jarvabadetLayout = item.id === "jarvabadet" && facts.some(line =>
+    /^Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool\b/iu.test(line));
+  if (jarvabadetLayout) {
+    const lap = pools.find(pool => /^motionsbassäng(?:en)?$/iu.test(pool.name));
+    const teaching = pools.find(pool => /^undervisningsbassäng(?:en)?$/iu.test(pool.name));
+    if (lap) lap.length ??= 25;
+    if (teaching) teaching.length ??= 12.5;
+    if (!pools.some(pool => /^plask/iu.test(pool.name))) pools.push({ name: "Plaskpool", kind: "leisure" });
+  }
   const links = safeLinks($, main);
   if (detail) links.push(...safeLinks(detail, detail("main")));
   const schedules = [...new Map(links.filter(link => /bassängschema|schema\s.*(?:bassäng|simhopp)|bassangschema/iu.test(link.title + " " + link.url)
@@ -444,6 +454,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (detail) photos.push(...venuePhotos(detail, item, extras.poolsUrl));
   const uniquePhotos = [...new Map(photos.map(photo => [new URL(photo.url).pathname.replace(/^.*?(?=\/(?:siteassets|filer)\/)/u, ""), photo])).values()];
   const visitNotes = [];
+  if (jarvabadetLayout) visitNotes.push("Motionsbassängen är den djupare delen av den stora bassängen, som är delad med en fast vägg.");
   for (const element of main.find("h2, h3").toArray()) {
     const heading = normal($(element).text());
     if (!/^(?:bra att veta|för dig (?:som har en|med) funktionsnedsättning|tillgänglighet|fakta om anläggningen)/iu.test(heading)) continue;
@@ -460,6 +471,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     .map(link => [link.url, link])).values()].slice(0, 5);
   const projectLink = item.id === "vallingby-simhall" && closure && links.find(link => link.url === vallingbyProject);
   if (projectLink) visitLinks.push(projectLink);
+  if (jarvabadetLayout) visitLinks.push({ title: "Bassängernas mått", url: jarvabadetCompletionReport });
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
     contact: parseContact($, item.environment === "outdoor" && item.id !== "nalstabadet" ? $("body") : main, item.url),
     location: item.location ?? coordinates(mapPoints(html).find(feature =>
