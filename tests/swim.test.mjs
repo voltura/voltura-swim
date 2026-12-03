@@ -284,6 +284,28 @@ test("Stockholm indoor activity can continue after last admission when the opera
   assert.deepEqual(hoursFor(vastertorp, reception, saturday), [{ start: 540, end: 1200 }]);
 });
 
+test("Skärholmen keeps basin closing times separate from the gym and reception", () => {
+  const id = "skarholmens-simhall", name = "Skärholmens simhall";
+  const block = (title, body) => `<button class="accordion-item__header"><span class="accordion-item__title">${title}</span></button>
+    <div class="accordion-item__body">${body}</div>`;
+  const regular = `<ul><li>Måndag–torsdag: 06.30–21.00</li><li>Fredag: 06.30–20.00 (bassängerna stänger 17.30)</li>
+    <li>Lördag: 10.00–17.00 (endast kvinnor 08.30–10.00 och bassängerna stänger 16.00)</li><li>Söndag: 10.00–17.00</li></ul>
+    <p>Efter receptionens stängning är aktivitet möjlig i 30 minuter och dusch och omklädning i 60 minuter.</p>`;
+  const html = `<main><h1>${name}</h1><div><h2>Öppettider</h2>${block("Gym och simhall (ordinarie tider)", regular)}
+    ${block("Undervisningsbassängen (ordinarie tider)", "<p>Måndag–söndag 12.00–16.00</p>")}</div></main>`;
+  const section = parseSection(html, { id, name, environment: "indoor", url: `https://motionera.stockholm/trana-gymma-simma/${id}/` },
+    "2026-12-03T19:47:00Z");
+  const [swim, gym, admission, teaching] = section.hours;
+  assert.equal(hoursFor(section, swim, "2026-12-07")[0].end, 1290);
+  assert.equal(hoursFor(section, gym, "2026-12-11")[0].end, 1230);
+  assert.equal(publicHoursFor(section, swim, "2026-12-11")[0].end, 1050);
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-12").map(({ start, end, restricted }) => [start, end, restricted]),
+    [[510, 600, true], [600, 960, undefined]]);
+  assert.deepEqual(hoursFor(section, gym, "2026-12-12"), [{ start: 600, end: 1050 }]);
+  assert.equal(hoursFor(section, admission, "2026-12-12").at(-1).end, 1020);
+  assert.deepEqual(hoursFor(section, teaching, "2026-12-12"), [{ start: 720, end: 960 }]);
+});
+
 test("Stockholm outdoor pools retain the published half hour after their last admission", () => {
   const url = "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/kampementsbadet/";
   const item = { id: "kampementsbadet", name: "Kampementsbadet", url, environment: "outdoor" };

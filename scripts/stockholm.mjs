@@ -211,6 +211,31 @@ function accordion($, root) {
     [normal($(button).find(".accordion-item__title").text()), $(button).next(".accordion-item__body")]);
 }
 
+function combinedReceptionSchedule(group) {
+  const days = group.week.map(day => day?.reduce((result, interval) => {
+    const note = interval.note ?? "";
+    const closing = note.match(/\bbassängerna stänger (\d{1,2}[.:]\d{2})\b/iu);
+    const womenOnly = note.match(/^endast kvinnor (\d{1,2}[.:]\d{2})[–-](\d{1,2}[.:]\d{2})(?:\s|$)/iu);
+    const start = womenOnly && minute(womenOnly[1]);
+    if (womenOnly && start !== null && start < interval.start && minute(womenOnly[2]) === interval.start) {
+      const women = { start, end: interval.start, restricted: true, note: "Endast kvinnor" };
+      result.swim.push(women);
+      result.entry.push(women);
+    }
+    const end = Math.min(interval.end + 30, 1440);
+    const swimEnd = closing ? Math.min(end, minute(closing[1])) : end;
+    if (swimEnd > interval.start) result.swim.push({ ...interval, end: swimEnd });
+    result.gym.push({ start: interval.start, end });
+    result.entry.push({ start: interval.start, end: interval.end });
+    return result;
+  }, { swim: [], gym: [], entry: [] }) ?? null);
+  return [
+    { ...group, week: days.map(day => day?.swim ?? null) },
+    { ...group, label: "Gym", kind: "gym", week: days.map(day => day?.gym ?? null) },
+    { label: "Insläpp", kind: "entry", week: days.map(day => day?.entry ?? null), notes: [], source: group.source },
+  ];
+}
+
 function parseHours($, body, title, source) {
   const blocks = new Map([[title, { text: [], notes: [], context: title }]]);
   let label = title;
@@ -272,6 +297,9 @@ function parseHours($, body, title, source) {
     const group = { label: gymAfterReception ? "Gym" : heading, kind: gym ? "gym" : entry ? "entry" : "swim",
       week: activityWeek, notes, source,
       ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength: Number(poolLength) } : {}) };
+    if (combined && block.text.some(line => /^Efter receptionens stängning är aktivitet möjlig i 30 minuter\b/iu.test(line))) {
+      return combinedReceptionSchedule(group);
+    }
     if (combined) return [group, { ...group, label: "", kind: "gym" }];
     if (gym && entry) return [group, { ...group, label: gymAfterReception ? "Reception" : heading, kind: "entry", week: adjusted }];
     if (weekdayActivity && !gym) return [group, { label: "Insläpp", kind: "entry", week: adjusted, notes: [], source }];
