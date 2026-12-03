@@ -5904,12 +5904,17 @@
   },
   {
     "id": "kneippbyn-vattenland",
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://kneippbyn.se/utbud/lagunen/",
       "keys": ["cafe"],
       "selector": ".avia_textblock p:contains('Lagunen Pool Club')",
       "evidence": { "cafe": "Lagunen Pool Club[”\"]? serverar välsmakande lite mindre rätter" }
-    },
+    }, {
+      "url": "https://kneippbyn.se/utbud/bubbelpoolen/",
+      "selector": ".avia_textblock p:contains('vår bubbelpool')",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "dopp i vår bubbelpool[!.] Poolen ligger mitt i Vattenland" }
+    }],
     "poolTemperatures": {
       "url": "https://kneippbyn.se/utbud/lagunen/",
       "selector": ".avia_textblock p",
@@ -9176,15 +9181,18 @@
       "classes",
       "divingTower",
       "cafe",
-      "relaxArea"
+      "relaxArea",
+      "hotTub"
     ],
     "visit": {
       "notes": [
-        "Anläggningen är kontantfri. Åldersgränsen för relaxavdelningen är 18 år."
+        "Anläggningen är kontantfri. Bubbelpoolen finns i relaxavdelningen, som har egen entrébiljett och 18-årsgräns."
       ],
       "links": [
         {"title":"Mat och dryck","url":"https://kiruna.se/midnattssolsbadet/startsida/mat--dryck.html"},
         {"title":"Relaxavdelning","url":"https://kiruna.se/midnattssolsbadet/startsida/relax.html"},
+        { "title": "Spabad", "url": "https://kiruna.se/midnattssolsbadet/startsida/relax/spabad.html" },
+        { "title": "Relaxens priser och öppettider", "url": "https://kiruna.se/midnattssolsbadet/startsida/relax/priser-och-oppettider.html" },
         {
           "title": "Öppettider och priser",
           "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html"
@@ -14213,6 +14221,11 @@
       "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/renovering-av-simhallen.html",
       "keys": ["sauna"],
       "unavailableEvidence": { "sauna": "^Nej, både torrbastus? och ångbastu omfattas av renoveringen\\." }
+    }, {
+      "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/renovering-av-simhallen.html",
+      "selector": "main:has(p:contains('Under byggtiden är delar av anläggningen avstängda')) li:contains('Bassänger, jacuzzi och ångbastu')",
+      "keys": ["hotTub"],
+      "unavailableEvidence": { "hotTub": "^Juni 2026: Bassänger, jacuzzi och ångbastu stänger efter midsommar\\.$" }
     }],
     "name": "Höganäs Sportcenter",
     "operator": "Höganäs kommun",
@@ -22846,6 +22859,13 @@
   },
   {
     "id": "borgholms-badhus",
+    "amenitiesPage": {
+      "url": "https://borgholmsbadhus.se/bad-sim/badhuset/",
+      "selector": ".wp-site-blocks",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "2024 satte vi in en helt ny bubbelpool i badhuset\\." },
+      "unavailableEvidence": { "hotTub": "Bubbelpoolen är (?:ur drift tills\\s*vidare|trasig)\\b" }
+    },
     "poolLaneCounts": {
       "url": "https://borgholmsbadhus.se/bad-sim/badhuset/",
       "prefixes": { "Motionsbassängen": "I Borgholms badhus är det alltid 28 grader i vattnet" }
@@ -22874,7 +22894,7 @@
       { "name": "Barnpoolen", "kind": "leisure" },
       { "name": "Lek- och plaskhörnan", "kind": "leisure", "temperature": [35, 35] }
     ],
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "amenities": ["sauna", "gym", "classes"],
     "visit": {
       "notes": ["Motionssim utanför bad- och lektiderna är för dig över 16 år. Under bad och lek finns två motionsbanor."],
       "links": [
@@ -27163,6 +27183,8 @@
     "id": "ulricehamns-simhall",
     "amenitiesPages": [{
       "url": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/regler-sakerhet-och-tillganglighet",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "^Simhallen har två bassänger, en bubbelpool och ett lekland\\.$" },
       "accessibilityGuide": {
         "heading": "Tillgänglighet och säkerhet",
         "pattern": "^(?:anpassade omklädningsrum med duschar, brits och duschstolar|bassänglift)\\.$"
