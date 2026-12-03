@@ -1313,6 +1313,29 @@ test("reviewed amenity counts require an explicit quantity and yield to an indef
   });
 });
 
+function municipalDocument(lines, pageCount = 1) {
+  const stream = `BT /F1 8 Tf 10 80 Td 12 TL (${lines.join(") Tj T* (")}) Tj ET`;
+  const pages = Array.from({ length: pageCount }, () =>
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 640 100] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>");
+  const pageReferences = pages.map((_, index) => `${index + 5} 0 R`).join(" ");
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    `<< /Type /Pages /Count ${pages.length} /Kids [${pageReferences}] >>`,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+    ...pages,
+  ];
+  let file = "%PDF-1.4\n";
+  const offsets = objects.map((object, index) => {
+    const offset = String(file.length).padStart(10, "0");
+    file += `${index + 1} 0 obj\n${object}\nendobj\n`;
+    return offset + " 00000 n \n";
+  });
+  const xref = file.length;
+  file += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.join("")}trailer\n`;
+  return Uint8Array.from(Buffer.from(file + `<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`, "latin1"));
+}
+
 test("Borås amenity evidence respects venue closure and isolates PDF sentences", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const stad = venues.find(venue => venue.id === "stadsparksbadet");
@@ -1320,33 +1343,11 @@ test("Borås amenity evidence respects venue closure and isolates PDF sentences"
   const tower = stad.amenitiesPages.find(page => page.pdfPage);
   const date = "2026-12-03";
   const checkedAt = date + "T22:04:00Z";
-  const PDF = text => {
-    const stream = `BT /F1 8 Tf 10 50 Td (${text}) Tj ET`;
-    const pages = Array.from({ length: tower.pdfPage }, () =>
-      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 640 100] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>");
-    const pageReferences = pages.map((_, index) => `${index + 5} 0 R`).join(" ");
-    const objects = [
-      "<< /Type /Catalog /Pages 2 0 R >>",
-      `<< /Type /Pages /Count ${pages.length} /Kids [${pageReferences}] >>`,
-      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
-      `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
-      ...pages,
-    ];
-    let file = "%PDF-1.4\n";
-    const offsets = objects.map((object, index) => {
-      const offset = String(file.length).padStart(10, "0");
-      file += `${index + 1} 0 obj\n${object}\nendobj\n`;
-      return offset + " 00000 n \n";
-    });
-    const xref = file.length;
-    file += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.join("")}trailer\n`;
-    return Uint8Array.from(Buffer.from(file + `<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`, "latin1"));
-  };
   const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
   const pages = new Map([
     [stad.url, "<main><p>Välkommen till Stadsparksbadet.</p></main>"],
     [stad.hoursUrl, `<main class="pagecontent"><ul>${days.map(day => `<li>${day}: 09.00–16.00</li>`).join("")}</ul></main>`],
-    [tower.url, PDF("En annan anläggning saknar livräddningsutrustning. Stadsparksbadet är ett upplevelsebad som även har vattenrutschkanor, vågmaskin och hopptorn.")],
+    [tower.url, municipalDocument(["En annan anläggning saknar livräddningsutrustning. Stadsparksbadet är ett upplevelsebad som även har vattenrutschkanor, vågmaskin och hopptorn."], tower.pdfPage)],
     [dalsjo.url, `<main><p>Badet har ett hopptorn och en gemensam utebastu med soldäck.</p>
       <p>Vi har stängt Dalsjöbadet på grund av renovering fram till hösten 2028. Idrottshallen är öppen.</p></main>`],
     [dalsjo.hoursUrl, `<main class="pagecontent"><p>Stängt på grund av renovering fram till hösten 2028.</p></main>`],
@@ -1479,6 +1480,56 @@ test("Actic amenity checks use the named bath content and release a finished ren
   assert.deepEqual(flags(refreshed, vaxjo.id).hotTub, { available: null });
   assert.deepEqual(flags(refreshed, lerum.id).hotTub, { available: null });
   assert.equal(refreshed.find(entry => entry.id === lerum.id).sections[0].closure, undefined);
+});
+
+test("Växjö pool admission requires the named row in the currently linked municipal PDF", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "actic-vaxjo-simhall");
+  const { linkedFrom, url, title, rules } = venue.visitPages.find(page => page.pdfPage);
+  const note = rules[0].text;
+  const date = "2026-12-04";
+  const checkedAt = date + "T08:30:00Z";
+  const titleLine = "Här gäller Kompiskortet i Växjö kommun";
+  const admissionRow = "Actic Simhall www.actic.se 010-1839865 vaxjosimhall@actic.se Entré vid bad";
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const rows = days.map(day => `<li>${day} 08.00–16.00</li>`).join("");
+  const hours = venue.groups.map(({ heading }) => `<ul class="list-opening-hours"><li>${heading}</li>${rows}</ul>`).join("");
+  const expectedDocumentLink = `<main><a href="${new URL(url).pathname}">Här gäller kortet</a></main>`;
+  const run = async (index, pdf, previous) => {
+    let documentReads = 0;
+    const facilities = await importRegistered(async (requested, format) => {
+      if (requested === venue.hoursUrl) return hours;
+      if (requested === venue.url) return "<main><h1>Actic Växjö Simhall</h1></main>";
+      if (requested === linkedFrom && index !== undefined) return index;
+      if (requested === url && format === "bytes") {
+        documentReads++;
+        return pdf;
+      }
+      throw new Error("Unrelated or unavailable fixture URL");
+    }, async (label, read) => {
+      if (label !== venue.name && !URL.canParse(label)) return;
+      try { return await read(); } catch { return undefined; }
+    }, previous, checkedAt, date);
+    const visit = facilities.find(entry => entry.id === venue.id).sections[0].visit;
+    return { facilities, visit, documentReads };
+  };
+  const pdf = municipalDocument([titleLine, admissionRow]);
+  const current = await run(expectedDocumentLink, pdf);
+  assert.ok(current.visit.notes.includes(note));
+  assert.ok(current.visit.links.some(link => link.url === url && link.title === title));
+  assert.equal(current.documentReads, 1);
+
+  const previous = { facilities: current.facilities };
+  const replaced = await run('<main><a href="/download/current.pdf">Här gäller kortet</a></main>', pdf, previous);
+  assert.ok(!replaced.visit.notes.includes(note));
+  assert.ok(!replaced.visit.links.some(link => link.url === url));
+  assert.equal(replaced.documentReads, 0);
+
+  const otherPool = await run(expectedDocumentLink, municipalDocument([titleLine, admissionRow.replace("Actic Simhall", "Annat bad")]), previous);
+  assert.ok(!otherPool.visit.notes.includes(note));
+  const unavailable = await run(undefined, pdf, previous);
+  assert.ok(unavailable.visit.notes.includes(note));
+  assert.equal(unavailable.documentReads, 0);
 });
 
 test("Ekbacksbadet refreshes the indoor hot tub count and preserves its source on a request failure", async () => {

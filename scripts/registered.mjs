@@ -16308,20 +16308,35 @@ async function refreshJonkopingPluspolare(section, prior, name, fetchOfficial, t
 }
 
 async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial, trySource) {
-  for (const { url, title, rules, selector, requiredText } of pages) {
+  for (const { url, title, rules, selector, requiredText, pdfPage, linkedFrom } of pages) {
     const confirmed = await trySource(url, async () => {
-      const page = load(await fetchOfficial(url));
+      if (linkedFrom) {
+        const index = load(await fetchOfficial(linkedFrom));
+        const documentUrl = url.split("#")[0];
+        const current = index("a[href]").toArray().some(node => {
+          const href = index(node).attr("href");
+          return URL.canParse(href, linkedFrom) && new URL(href, linkedFrom).href.split("#")[0] === documentUrl;
+        });
+        if (!current) return [];
+      }
+      let page, visible;
       const selectedLines = selection => {
         const content = page(selection).clone();
         content.find("script, style, template, noscript").remove();
         content.find("br").replaceWith("\n");
         return content.toArray().flatMap(node => page(node).text().split("\n").map(normal));
       };
-      const visible = selector ? selectedLines(selector) : visitorInfoLines(page);
+      if (pdfPage) {
+        const { text } = await extractText((await fetchOfficial(url, "bytes")).slice(), { mergePages: false });
+        visible = (text[pdfPage - 1] ?? "").split("\n").map(normal);
+      } else {
+        page = load(await fetchOfficial(url));
+        visible = selector ? selectedLines(selector) : visitorInfoLines(page);
+      }
       if (requiredText && !visible.some(line => new RegExp(requiredText, "iu").test(line))) return [];
       return rules.filter(({ pattern, heading, selector: ruleSelector }) => {
         const match = new RegExp(pattern, "iu");
-        const lines = ruleSelector ? selectedLines(ruleSelector) : heading ? facilityPageText(page, heading) : visible;
+        const lines = page && ruleSelector ? selectedLines(ruleSelector) : page && heading ? facilityPageText(page, heading) : visible;
         return lines.some(line => match.test(line));
       }).map(rule => rule.text);
     });

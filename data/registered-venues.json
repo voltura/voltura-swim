@@ -2166,6 +2166,14 @@
   },
   {
     "id": "folkhalsocentrum-laholm",
+    "visitPages": [{
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+      "title": "Badregler på Folkhälsocentrum",
+      "rules": [{
+        "pattern": "^Från och med det kalenderår du fyller 12 år och är simkunnig \\(kan simma 200 meter varav 50 meter på rygg\\) får du vara i anläggningen utan vårdnadshavare eller annan vuxen",
+        "text": "För att bada utan vuxen ska du kunna simma 200 meter, varav 50 meter på rygg."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
       "keys": ["sauna", "hotTub", "gym", "classes"],
@@ -2203,6 +2211,15 @@
   },
   {
     "id": "flammabadet",
+    "visitPages": [{
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared",
+      "title": "Boka badrullstol",
+      "rules": [{
+        "heading": "Flammabadet i Knäred",
+        "pattern": "^Fritidsbanken har en badrullstol som du kan boka antingen via mejl eller telefon\\.$",
+        "text": "En badrullstol kan bokas hos Fritidsbanken."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared",
       "keys": ["cafe"],
@@ -2247,6 +2264,15 @@
   },
   {
     "id": "veingebadet",
+    "visitPages": [{
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet",
+      "title": "Boka badrullstol",
+      "rules": [{
+        "heading": "Veingebadet",
+        "pattern": "^Fritidsbanken har en badrullstol som du kan boka antingen via mejl eller telefon\\.$",
+        "text": "En badrullstol kan bokas hos Fritidsbanken."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet",
       "keys": ["cafe"],
@@ -2351,6 +2377,24 @@
         "pattern": "djupet kan varieras från 0 till 165 centimeter\\.\\s*Bassängen är 12,5 meter lång och 8 meter bred\\.",
         "text": "Undervisningsbassängen är 12,5 × 8 meter och har ställbart djup på 0–165 centimeter."
       }]
+    }, {
+      "url": "https://www.halmstadarena.se/om-halmstad-arena/tillganglighet.html",
+      "title": "Anpassad omklädning på Halmstad Arena Bad",
+      "rules": [{
+        "heading": "Anpassade omklädningsrum på badet",
+        "pattern": "I duschrummen finns bland annat hjälpmedel som duschstol, liftanordning, handtag på väggarna samt duschpallar\\. Från omklädningsrummen tar du dig direkt ut till undervisningsbassängen med våra automatiska dörröppnare\\.",
+        "text": "De anpassade omklädningsrummen har duschstol och lift. Automatiska dörröppnare leder direkt till undervisningsbassängen."
+      }]
+    }, {
+      "url": "https://www.halmstadarena.se/bad/regler-och-information/registrering-for-bad-utan-vuxen-galler-12-17-ar.html",
+      "title": "Registrering för bad utan vuxen",
+      "rules": [{
+        "pattern": "^Du som är 12–17 år måste från och med 2 maj 2023 vara registrerad för att bada utan vuxet sällskap på Halmstad Arena\\. Registreringen innebär att en förälder\\* godkänner att barnet: får bada utan medföljande vuxen, är simkunnigt",
+        "text": "Besökare som är 12–17 år behöver vara simkunniga och ha en godkänd registrering för att bada utan vuxen."
+      }, {
+        "pattern": "För den som inte har Mobilt BankID finns det även möjlighet att signera en fysisk blankett på plats på badet\\.",
+        "text": "Vårdnadshavare kan skriva under en blankett på badet utan Mobilt BankID."
+      }]
     }],
     "amenitiesPages": [{
       "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
@@ -2446,6 +2490,13 @@
         "pattern": "^Brottet(?:\\s*\\*)?$",
         "text": "Kontakta SK Laxen vid frågor om sommarsimskolan."
       }]
+    }, {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
+      "title": "Badregler för utebadet",
+      "rules": [{
+        "pattern": "^Barn under 12 år eller icke simkunniga besökare måste ha badande vuxet sällskap\\.$",
+        "text": "Barn under 12 år och besökare som inte kan simma behöver ha en vuxen med sig i vattnet."
+      }]
     }],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassäng": {
@@ -2539,6 +2590,13 @@
       "rules": [{
         "pattern": "^Getingebadet(?:\\s*\\*)?$",
         "text": "Kontakta SK Laxen vid frågor om sommarsimskolan."
+      }]
+    }, {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/getingebadet.n1182.html",
+      "title": "Badregler för utebadet",
+      "rules": [{
+        "pattern": "^Barn under 12 år eller icke simkunniga besökare måste ha badande vuxet sällskap\\.$",
+        "text": "Barn under 12 år och besökare som inte kan simma behöver ha en vuxen med sig i vattnet."
       }]
     }],
     "poolDetailsFormat": "halmstadOutdoor",
@@ -2789,6 +2847,13 @@
       "rules": [{
         "pattern": "^Furulundsbadet(?:\\s*\\*)?$",
         "text": "Kontakta SK Laxen vid frågor om sommarsimskolan."
+      }]
+    }, {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
+      "title": "Badregler för utebadet",
+      "rules": [{
+        "pattern": "^Barn under 12 år eller icke simkunniga besökare måste ha badande vuxet sällskap\\.$",
+        "text": "Barn under 12 år och besökare som inte kan simma behöver ha en vuxen med sig i vattnet."
       }]
     }],
     "reviewedLapPoolLaneCounts": {
@@ -10979,6 +11044,17 @@
   },
   {
     "id": "arena-oskarshamn-simhall",
+    "visitPages": [{
+      "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/trivselregler/",
+      "title": "Badregler på Arena Oskarshamn",
+      "rules": [{
+        "pattern": "^Barn under 12 år ska alltid ha en simkunnig vuxen \\(minst 18 år\\) med sig\\.$",
+        "text": "Barn under 12 år behöver sällskap av en simkunnig vuxen som fyllt 18."
+      }, {
+        "pattern": "^Besökare under 18 år som inte är simkunniga ska också ha en simkunnig vuxen med sig\\.$",
+        "text": "Besökare under 18 år som inte kan simma behöver sällskap av en simkunnig vuxen."
+      }]
+    }],
     "contactUrl": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/",
     "contactSelector": ".main-contact-body p:has(a[href*=\"simhallen@\"])",
     "name": "Arena Oskarshamn simhall",
@@ -22896,6 +22972,14 @@
   },
   {
     "id": "virda-bad-och-sportcenter",
+    "amenitiesPage": {
+      "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/virda-bad-och-sportcenter/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet i arenan",
+        "pattern": "REHAB-omklädningsrum med tillhörande lift Lift och ramp finns tillgängliga i simbassängerna\\b",
+        "summary": "Det finns tillgång till lift och ramp i simbassängerna. Rehabomklädningsrummet har egen lift."
+      }
+    },
     "name": "Virda bad- och sportcenter",
     "municipalityCode": "0764",
     "operator": "Alvesta kommun",
@@ -22928,6 +23012,14 @@
   },
   {
     "id": "vislandabadet",
+    "visitPages": [{
+      "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/vislandabadet/",
+      "title": "Badregler på Vislandabadet",
+      "rules": [{
+        "pattern": "^Från det år ditt barn fyller 12 år och kan simma 200 meter får barnet bada på egen hand\\.",
+        "text": "Du får bada på egen hand från det år du fyller 12, om du kan simma 200 meter."
+      }]
+    }],
     "name": "Vislandabadet",
     "municipalityCode": "0764",
     "operator": "Alvesta kommun",
@@ -22965,6 +23057,16 @@
         "heading": "Simskola Solvändan",
         "pattern": "^På Solvändan simmar vi [^.]+\\. Vi erbjuder simkurser i alla åldrar: babysim, minisim och simskola\\.$",
         "text": "Actic håller sitt babysim på Solvändan."
+      }]
+    }, {
+      "url": "https://www.vaxjo.se/download/18.4519ac0d16ec5fc8043170db/1772206041251/H%C3%A4r%20g%C3%A4ller%20kompiskortet%20i%20V%C3%A4xj%C3%B6%20kommun.pdf#page=1",
+      "linkedFrom": "https://www.vaxjo.se/sidor/politik-och-demokrati/lattlasta-sidor/se-och-gora/oms-fritid/kompiskortet-gratis-entre-for-din-kompis.html",
+      "pdfPage": 1,
+      "requiredText": "^Här gäller Kompiskortet i Växjö kommun$",
+      "title": "Växjö kommuns Kompiskortet",
+      "rules": [{
+        "pattern": "^Actic Simhall www\\.actic\\.se [\\d -]+ vaxjosimhall@actic\\.se Entré vid bad$",
+        "text": "Växjö kommun listar Kompiskortet för badentré. Kontrollera villkoren med simhallen före besöket."
       }]
     }],
     "poolTemperatures": [{
@@ -23137,6 +23239,13 @@
         "heading": "Lammhultsbadet",
         "pattern": "två 25-metersbassänger\\s*[-–]\\s*varav en som är grundare för barn\\.",
         "text": "En av de två 25-metersbassängerna är grundare för barn."
+      }]
+    }, {
+      "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet/viktig-information-och-badregler-for-lammhultsbadet.html",
+      "title": "Badregler på Lammhultsbadet",
+      "rules": [{
+        "pattern": "^Barn som önskar komma in på anläggningen utan sällskap av vuxen måste vara över 12 år och simkunnig \\(dvs kunna simma 200 meter\\)\\.$",
+        "text": "Barn som kommer utan vuxen ska vara över 12 år och kunna simma 200 meter."
       }]
     }],
     "amenitiesPages": [{
@@ -26459,6 +26568,14 @@
   },
   {
     "id": "nybro-simhall",
+    "visitPages": [{
+      "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/",
+      "title": "Duschstol och bassänglift på Nybro simhall",
+      "rules": [{
+        "pattern": "^Kontakta alltid bad- eller receptionspersonalen om du vill använda duschstol eller lift till våra bassänger\\.$",
+        "text": "Kontakta bad- eller receptionspersonalen om du behöver duschstol eller bassänglift."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/",
       "accessibilityGuide": {
@@ -27527,6 +27644,14 @@
         }
       }
     },
+    "amenitiesPage": {
+      "url": "https://www.vattnetshuskalmar.se/om-oss/regler-s-kerhet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "Rullstolsanpassade toaletter \\(WHC\\) finns tillgängliga i anslutning till både omklädningsrum och gemensamma utrymmen\\. Med hjälp av portabla liftar finns möjlighet att komma i samtliga bassänger på ett säkert och bekvämt sätt\\.",
+        "summary": "Portabla bassängliftar kan användas i alla bassänger. Rullstolsanpassade toaletter finns vid omklädningsrummen och i gemensamma utrymmen."
+      }
+    },
     "poolTemperatures": {
       "url": "https://vattnetshuskalmar.se/simhall/",
       "selectors": {
@@ -27563,6 +27688,24 @@
       }, {
         "pattern": "^Åldersgräns 16 år$",
         "text": "Åldersgränsen för spat är 16 år."
+      }]
+    }, {
+      "url": "https://www.vattnetshuskalmar.se/om-oss/regler-s-kerhet",
+      "title": "Tillgänglighet och entré på Vattnets Hus Kalmar",
+      "rules": [{
+        "heading": "Flexomklädningsrum",
+        "pattern": "Måndag–fredag kl\\. 07\\.00–10\\.00 finns ett icke-könsbestämt flexomklädningsrum\\.",
+        "text": "Ett flexomklädningsrum är öppet för alla kön vardagar kl. 07.00–10.00."
+      }, {
+        "heading": "Flexomklädningsrum",
+        "pattern": "Meddela alltid receptionen innan ni använder flexomklädningsrummet\\.",
+        "text": "Meddela receptionen innan du använder flexomklädningsrummet."
+      }, {
+        "pattern": "^Alla besökare i simhallen betalar entré – oavsett om du ska bada eller följer med som sällskap\\.$",
+        "text": "Även medföljande som inte badar betalar entré."
+      }, {
+        "pattern": "^Barn under 12 år måste ha sällskap av en simkunnig vuxen och ska aldrig lämnas utan uppsikt\\.$",
+        "text": "Barn under 12 år måste komma med en simkunnig vuxen och hållas under uppsikt."
       }]
     }],
     "amenitiesPages": [{
@@ -27689,6 +27832,14 @@
         "text": "Bubbelpoolen är 0,9 meter djup."
       }]
     }],
+    "amenitiesPage": {
+      "url": "https://www.vattnetshuskalmar.se/om-oss/regler-s-kerhet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "Rullstolsanpassade toaletter \\(WHC\\) finns tillgängliga i anslutning till både omklädningsrum och gemensamma utrymmen\\. Med hjälp av portabla liftar finns möjlighet att komma i samtliga bassänger på ett säkert och bekvämt sätt\\.",
+        "summary": "Portabla bassängliftar kan användas i alla bassänger. Rullstolsanpassade toaletter finns vid omklädningsrummen och i gemensamma utrymmen."
+      }
+    },
     "contactUrl": "https://vattnetshuskalmar.se/simhall/",
     "contactSelector": "div[class*='contentContainer']:has(> p:contains('Mejl:')):has(> p:contains('Telefon:'))",
     "facilityId": "vattnets-hus-kalmar",
@@ -29662,6 +29813,17 @@
   },
   {
     "id": "vattenpalatset-monsteras",
+    "visitPages": [{
+      "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/bra-att-veta-nar-du-besoker-oss/",
+      "title": "Badregler på Vattenpalatset Mönsterås",
+      "rules": [{
+        "pattern": "^Gränsen för inträde utan målsman är från årskurs 5\\. Du ska också kunna simma 200 meter\\.$",
+        "text": "Du får bada utan vårdnadshavare från årskurs 5, om du kan simma 200 meter."
+      }, {
+        "pattern": "^Målsman ansvarar för sina barns säkerhet\\. För ej simkunniga ska vuxen vara med i vattnet\\.$",
+        "text": "Besökare som inte kan simma behöver ha en vuxen med sig i vattnet."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/",
       "keys": ["cafe"],
