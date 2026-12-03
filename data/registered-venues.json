@@ -867,6 +867,10 @@
       { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
       { "name": "Äventyrsplask", "kind": "leisure" }
     ],
+    "visit": {
+      "notes": ["Äventyrsplask är 20–40 cm djupt och har små rutschkanor och sprutande näckrosor."],
+      "links": [{ "title": "Om Äventyrsplask", "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet#h-Aventyrsplask" }]
+    },
     "amenities": ["sauna", "gym", "classes"],
     "photoSources": [{
       "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/alnobadet",
@@ -4253,6 +4257,12 @@
   },
   {
     "id": "nordpoolen",
+    "poolTemperatures": {
+      "url": "https://nordpoolen.com/motionssim",
+      "heading": "Undervisningsbassäng",
+      "prefixes": { "Undervisningsbassängen": "Djupet varierar mellan" },
+      "approximate": true
+    },
     "name": "Nordpoolen",
     "municipalityCode": "2582",
     "operator": "Bodens kommun",
@@ -4280,11 +4290,7 @@
       {
         "name": "Undervisningsbassängen",
         "length": 12,
-        "kind": "teaching",
-        "temperature": [
-          30,
-          30
-        ]
+        "kind": "teaching"
       },
       {
         "name": "Äventyrsbadet",
@@ -4308,9 +4314,14 @@
     "schedule": "https://nordpoolen.com/kalender",
     "visit": {
       "notes": [
+        "Undervisningsbassängen är 50–80 cm djup.",
         "Utomhusbassängen har köldgräns −15 °C."
       ],
       "links": [
+        {
+          "title": "Undervisningsbassängens djup och temperatur",
+          "url": "https://nordpoolen.com/motionssim#h-Undervisningsbassang"
+        },
         {
           "title": "Badregler",
           "url": "https://nordpoolen.com/bra-att-veta"
@@ -10823,6 +10834,10 @@
   },
   {
     "id": "pontusbadet",
+    "poolTemperatures": {
+      "heading": "Vattentemperatur",
+      "prefixes": { "Lilla bassängen": "Våra bassänger håller en temperatur på omkring" }
+    },
     "amenitiesPages": [{
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
       "keys": ["cafe", "divingTower"],
@@ -10845,6 +10860,10 @@
       { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [27, 28] },
       { "name": "Lilla bassängen", "kind": "leisure" }
     ],
+    "visit": {
+      "notes": ["Lilla bassängen håller omkring 32–33 °C när den är markerad som extra uppvärmd i schemat."],
+      "links": [{ "title": "Bassängernas vattentemperaturer", "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html#vattentemperatur" }]
+    },
     "amenities": ["sauna", "gym", "classes"],
     "photoSources": [{
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",

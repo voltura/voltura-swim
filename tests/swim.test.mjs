@@ -2813,6 +2813,27 @@ test("municipal basin inventories refresh published water temperatures by name",
   assert.deepEqual(section.pools.map(pool => pool.temperature), [[27, 28], undefined, undefined, undefined, undefined, [38, 38]]);
 });
 
+test("Pontusbadet and Nordpoolen scope small-pool temperatures to the published readings", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const pontus = registry.find(venue => venue.id === "pontusbadet");
+  const pontusSection = { pools: pontus.pools };
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const pontusSource = { url: pontus.url, checkedAt };
+  refreshNamedPoolTemperatures(pontusSection, undefined, pontus.poolTemperatures, `<main>
+    <h3>Vattentemperatur</h3><p>Våra bassänger håller en temperatur på omkring 27–28 grader.
+    När det står att lilla bassängen är uppvärmd ligger temperaturen runt 32–33 grader.</p></main>`, pontusSource);
+  assert.deepEqual(pontusSection.pools[1], { ...pontus.pools[1], temperature: [27, 28], temperatureSource: pontusSource });
+
+  const nord = registry.find(venue => venue.id === "nordpoolen");
+  const nordSection = { pools: nord.pools };
+  const nordSource = { url: nord.poolTemperatures.url, checkedAt };
+  refreshNamedPoolTemperatures(nordSection, undefined, nord.poolTemperatures, `<main>
+    <h2>Undervisningsbassäng</h2><p>Djupet varierar mellan 50 och 80 centimeter och vattnet håller cirka 30 grader.</p>
+    <h2>Barnbassäng</h2><p>Djupet varierar mellan 15 och 25 centimeter och vattnet håller cirka 33 grader.</p></main>`, nordSource);
+  assert.deepEqual(nordSection.pools.map(pool => pool.temperatureApproximate), [undefined, 30, undefined, undefined, undefined]);
+  assert.deepEqual(nordSection.pools[1].temperatureSource, nordSource);
+});
+
 test("Åbybadet refreshes each play pool from its own municipal page", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const { pools, poolTemperatures } = registry.find(venue => venue.id === "abybadet-molndal");
