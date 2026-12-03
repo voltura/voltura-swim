@@ -22573,6 +22573,7 @@
     "contactUrl": "https://umesim.web.sportadmin.se/sida/?ID=575964",
     "contactSelector": ".sa-paragraph__body h2:contains('Ersbodabadet') ~ p:has(> strong:is(:contains('E-post:'), :contains('Telefonnummer:'))):not(h2:contains('Ersbodabadet') ~ h2 ~ p) + p",
     "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "hoursUrl": "https://ersbodabadet.valei.com/",
     "address": "Trattgränd 1E",
     "location": [
