@@ -8,7 +8,146 @@ import { facilityOperatorLogo } from "./operator-branding";
 export type SwimMap = ReturnType<typeof createMap>;
 
 type MarkerStatus = { kind: string; label: string; hours: string };
+type MapLocation = { section: Section; location: Point; status: MarkerStatus; detailUrl: string };
+type ClusterLocation = MapLocation & { pin: L.Marker };
 const poolIcon = (kind: string) => L.divIcon({ className: `pool-marker ${kind}`, iconSize: [25, 30], iconAnchor: [12, 27] });
+
+function clusterList(locations: MapLocation[]) {
+  const list = document.createElement("ul");
+  list.className = "pool-cluster-list";
+  for (const { section, status, detailUrl } of locations) {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = detailUrl;
+    link.dataset.nav = "detail";
+    link.dataset.mapSection = section.id;
+    link.className = "pool-popup-title";
+    link.textContent = section.name;
+    const badge = document.createElement("span");
+    badge.className = "badge " + status.kind;
+    badge.textContent = status.label;
+    row.append(link, badge);
+    list.append(row);
+  }
+  return list;
+}
+
+function createClusters(map: L.Map, markers: L.LayerGroup, label: (count: number) => string) {
+  const layer = L.layerGroup().addTo(map);
+  const clusters = new Map<string, { marker: L.Marker; locations: ClusterLocation[] }>();
+  const clusterBySection = new Map<string, L.Marker>();
+  let locations: ClusterLocation[] = [];
+  let openList: { key: string; popup: L.Popup } | undefined;
+
+  function activate(key: string) {
+    const cluster = clusters.get(key)!;
+    const bounds = L.latLngBounds(cluster.locations.map(item => item.location));
+    const center = bounds.getCenter();
+    const zoom = map.getZoom();
+    if (zoom < map.getMaxZoom() && !bounds.getSouthWest().equals(bounds.getNorthEast())) {
+      const restoreFocus = document.activeElement === cluster.marker.getElement();
+      const first = cluster.locations[0];
+      map.setView(center, Math.min(map.getMaxZoom(), zoom + 2), { animate: false });
+      if (restoreFocus) (clusterBySection.get(first.section.id) ?? first.pin).getElement()?.focus({ preventScroll: true });
+      return;
+    }
+
+    const popup = L.popup({ maxWidth: 280 }).setLatLng(cluster.marker.getLatLng()).setContent(clusterList(cluster.locations)).openOn(map);
+    openList = { key, popup };
+    const element = popup.getElement();
+    element?.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      popup.remove();
+    });
+    if (document.activeElement === cluster.marker.getElement()) {
+      element?.querySelector<HTMLAnchorElement>(".pool-cluster-list a")?.focus({ preventScroll: true });
+    }
+  }
+
+  map.on("popupclose", ({ popup }: L.PopupEvent) => {
+    if (popup !== openList?.popup) return;
+    const marker = clusters.get(openList.key)?.marker;
+    openList = undefined;
+    const active = document.activeElement;
+    if (active === document.body || popup.getElement()?.contains(active)) marker?.getElement()?.focus({ preventScroll: true });
+  });
+
+  const render = () => {
+    clusterBySection.clear();
+    const groups: { anchor: L.Point; locations: ClusterLocation[] }[] = [];
+    for (const location of locations) {
+      const anchor = map.project(location.location);
+      const group = groups.find(candidate => candidate.anchor.distanceTo(anchor) <= 48);
+      if (group) group.locations.push(location);
+      else groups.push({ anchor, locations: [location] });
+    }
+
+    const activeKeys = new Set<string>();
+    for (const { locations: members } of groups) {
+      if (members.length === 1) {
+        const { pin } = members[0];
+        if (!markers.hasLayer(pin)) markers.addLayer(pin);
+        continue;
+      }
+      for (const { pin } of members) markers.removeLayer(pin);
+      const key = JSON.stringify(members.map(item => item.section.id));
+      activeKeys.add(key);
+      // Keep circles at the separated group anchors. Zooming still uses the group's center.
+      const location = members[0].location;
+      let cluster = clusters.get(key);
+      if (cluster) {
+        cluster.locations = members;
+        if (!cluster.marker.getLatLng().equals(location)) cluster.marker.setLatLng(location);
+      } else {
+        const count = members.length;
+        const size = count >= 100 ? 48 : count >= 10 ? 42 : 36;
+        const text = label(count);
+        const marker = L.marker(location, {
+          title: text,
+          icon: L.divIcon({ className: "pool-cluster", html: String(count), iconSize: [size, size] }),
+        }).addTo(layer);
+        marker.getElement()?.setAttribute("aria-label", text);
+        marker.getElement()?.addEventListener("keydown", event => {
+          if (event.key !== " " && event.key !== "Enter") return;
+          event.preventDefault();
+          activate(key);
+        });
+        marker.on("click", () => activate(key));
+        cluster = { marker, locations: members };
+        clusters.set(key, cluster);
+      }
+      for (const { section } of members) clusterBySection.set(section.id, cluster.marker);
+    }
+    for (const [key, { marker }] of clusters) {
+      if (activeKeys.has(key)) continue;
+      layer.removeLayer(marker);
+      clusters.delete(key);
+    }
+
+    if (!openList) return;
+    const { key, popup } = openList;
+    const cluster = clusters.get(key);
+    if (!cluster) {
+      popup.remove();
+      return;
+    }
+    const list = clusterList(cluster.locations);
+    const focused = document.activeElement;
+    const section = focused instanceof HTMLElement && popup.getElement()?.contains(focused) ? focused.dataset.mapSection : undefined;
+    popup.setLatLng(cluster.marker.getLatLng()).setContent(list);
+    if (section) [...list.querySelectorAll("a")].find(link => link.dataset.mapSection === section)?.focus({ preventScroll: true });
+  };
+  map.on("zoomend", render);
+  return {
+    markerFor(section: string) { return clusterBySection.get(section); },
+    update(next: ClusterLocation[]) {
+      locations = next;
+      render();
+    },
+  };
+}
 
 function poolPopup(facility: Facility, section: Section, status: MarkerStatus, detailUrl: string, directions: string) {
   const popup = document.createElement("div");
@@ -113,7 +252,8 @@ function addFullscreenToggle(map: L.Map, surface: HTMLDialogElement, labels: { o
 
 export function createMap(container: HTMLElement, surface: HTMLDialogElement, onError: (failed: boolean) => void,
   controls: { fullscreen: { open: string; close: string }; locateLabel: string; locateError: string;
-    requestLocation: (complete: (found: boolean) => void) => void; fitPoolAndLocation: boolean }) {
+    requestLocation: (complete: (found: boolean) => void) => void; fitPoolAndLocation: boolean;
+    clusterLabel?: (count: number) => string }) {
   const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false }).setView([59.33, 18.02], 11);
   addFullscreenToggle(map, surface, controls.fullscreen);
   const attribution = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -126,6 +266,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   base.addTo(map);
   const markers = L.layerGroup().addTo(map);
   const markerBySection = new Map<string, { point: L.Marker; kind: string; payload: string }>();
+  const clusters = controls.clusterLabel ? createClusters(map, markers, controls.clusterLabel) : undefined;
   let userLocation: L.Marker | undefined;
   let lastIds = "";
   let markerSignature = "";
@@ -212,7 +353,12 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         const popup = poolPopup(facility, section, status, detailUrl, directions);
         const point = existing?.point ?? L.marker(location, { title: label, alt: label, icon: poolIcon(status.kind) });
         if (existing) updatePoolMarker(point, popup, location, label, status.kind, existing.kind);
-        else point.bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 }).addTo(markers);
+        else point.on("add", () => {
+          const element = point.getElement();
+          if (!element) return;
+          element.setAttribute("aria-label", point.options.title ?? "");
+          element.dataset.mapSection = section.id;
+        }).bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 }).addTo(markers);
         markerBySection.set(section.id, { point, kind: status.kind, payload });
         const element = point.getElement();
         if (element) {
@@ -222,6 +368,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         }
       }
       const ids = [...visibleIds].join("|");
+      clusters?.update(items.map(item => ({ ...item, pin: markerBySection.get(item.section.id)!.point })));
       if (position && (controls.fitPoolAndLocation || !bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
       if ((ids !== lastIds || positionChanged || positionMovedOut) && bounds.isValid()) {
         map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
@@ -238,7 +385,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     },
     restoreViewport(viewport: { center: Point; zoom: number }, section?: string) {
       map.setView(viewport.center, viewport.zoom, { animate: false });
-      if (section) markerBySection.get(section)?.point.getElement()?.focus({ preventScroll: true });
+      if (section) (clusters?.markerFor(section) ?? markerBySection.get(section)?.point)?.getElement()?.focus({ preventScroll: true });
     },
     resize() { map.invalidateSize(); },
     destroy() { surface.close(); map.remove(); },

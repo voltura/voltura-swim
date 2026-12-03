@@ -32,7 +32,9 @@ let release = "", retryTimer = 0, retryCount = 0;
 const reportUrl = "https://voltura.se/swim/swim-report.php";
 let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
 const defaultSort: Sort = "availability";
-let sort: Sort = defaultSort, view: "list" | "map" = "list", detailTab: DetailTab = "hours";
+const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).get("mapPreview") : null;
+let sort: Sort = defaultSort, view: "list" | "map" = mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
+let detailTab: DetailTab = "hours";
 let settings = restoreSettings();
 let favorites = restoreFavorites();
 let cancelFavoriteReorder: (() => void) | undefined;
@@ -654,6 +656,8 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
       fullscreen: { open: t("fullscreenMap"), close: t("exitFullscreenMap") },
       locateLabel: t("mapLocate"), locateError: t("mapLocationUnavailable"),
       requestLocation: useLocation, fitPoolAndLocation: target.id === "detail-map",
+      ...(target.id !== "detail-map" && mapPreview !== "pins"
+        ? { clusterLabel: (count: number) => t("results", { count }) } : {}),
     });
     updateMap(map, results);
     map.resize();
