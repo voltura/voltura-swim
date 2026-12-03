@@ -1,5 +1,6 @@
 import { load } from "cheerio";
 import { goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
+import { receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -14826,7 +14827,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
         if (venue.contactUrl) {
           const url = venue.contactUrl;
-          const contact = await trySource(url, async () => ({ value: goteborgContact(await fetchOfficial(url), venue.name, url) }));
+          const contact = await trySource(url, async () => {
+            const html = await fetchOfficial(url);
+            return { value: serviceGuide ? goteborgContact(html, venue.name, url) : receptionContact(html, venue.contactSelector, url) };
+          });
           if (contact?.value) facility.sections[0].contact = contact.value;
           else if (!contact && prior?.contact?.source === url) facility.sections[0].contact = prior.contact;
           else if (contact && facility.sections[0].contact?.source === url) delete facility.sections[0].contact;
