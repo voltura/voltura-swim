@@ -914,10 +914,12 @@ test("Stockholm source parsers decode the seasonal alert and recognize plain-tex
   assert.equal(parseOutdoorStatus(rows).get("nalstabadet"), "Inga rapporterade driftstörningar");
 });
 
-test("Eriksdalsbadet keeps lift availability under the named pool", () => {
+test("Eriksdalsbadet keeps lift availability under the named pool ahead of general equipment", () => {
   const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
     .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
-  const html = `<main><h1>Eriksdalsbadet</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div></main>`;
+  const html = `<main><h1>Eriksdalsbadet</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>
+    <h2>För dig som har en funktionsnedsättning</h2><div class="accordion-item__body"><h3>Mer om tillgängligheten</h3>
+    <ul><li>Lyft till stora (50-meters) bassängen</li><li>Mobil lyft</li><li>Duschstol på hjul</li></ul></div></main>`;
   const item = { id: "eriksdalsbadet", name: "Eriksdalsbadet", environment: "indoor",
     url: "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/" };
   const poolsUrl = new URL("bassanger/", item.url).href;
@@ -925,10 +927,19 @@ test("Eriksdalsbadet keeps lift availability under the named pool", () => {
     <h2>Tävlingsbassängen 25 meter</h2><ul><li>En portabel bassänglift finns.</li></ul>
     <h2>Simbassängen 50 meter</h2><ul><li>En bassänglift finns och är i bruk fram till klockan 15.00 på vardagar.</li></ul>
     <h2>Bassängscheman</h2><ul><li>Fråga oss om bassänglift.</li></ul></main>`;
-  const section = parseSection(html, item, "2026-12-03T19:00:00Z", { poolsHtml, poolsUrl });
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const section = parseSection(html, item, checkedAt, { poolsHtml, poolsUrl });
   assert.deepEqual(section.visit.notes, [
     "Tävlingsbassängen 25 meter – En portabel bassänglift finns.",
     "Simbassängen 50 meter – En bassänglift finns och är i bruk fram till klockan 15.00 på vardagar.",
+    "Mobil lyft",
+    "Duschstol på hjul",
+  ]);
+  assert.deepEqual(parseSection(html, item, checkedAt, { priorPoolNotes: section.visit.notes }).visit.notes, section.visit.notes);
+  assert.deepEqual(parseSection(html, item, checkedAt).visit.notes, [
+    "Lyft till stora (50-meters) bassängen",
+    "Mobil lyft",
+    "Duschstol på hjul",
   ]);
 });
 

@@ -187,8 +187,9 @@ for (let index = 0; index < inputs.length; index += 5) {
     const prior = previousSections.get(item.id);
     let updated = await trySource(item.url, async () => {
       const html = await fetchOfficial(item.url);
-      return parseSection(html, item, stamp, item.id === "eriksdalsbadet" && detail
-        ? { poolsHtml: detail, poolsUrl: eriksPools } : {});
+      return parseSection(html, item, stamp, item.id === "eriksdalsbadet"
+        ? { poolsHtml: detail, poolsUrl: eriksPools, priorPoolNotes: prior?.sources.details?.url === eriksPools ? prior.visit?.notes : undefined }
+        : {});
     });
     if (!updated) {
       if (prior) return { item, section: prior };

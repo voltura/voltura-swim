@@ -589,6 +589,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const photos = venuePhotos($, item, source.url);
   if (detail) photos.push(...venuePhotos(detail, item, extras.poolsUrl));
   const uniquePhotos = [...new Map(photos.map(photo => [new URL(photo.url).pathname.replace(/^.*?(?=\/(?:siteassets|filer)\/)/u, ""), photo])).values()];
+  const poolAccessNotes = detail ? poolSections.flatMap(({ title, contents }) =>
+    contents.find("li").toArray().map(node => normal(detail(node).text()))
+      .filter(note => note.length < 230 && /bassänglift/iu.test(note)).map(note => title + " – " + note))
+    : (extras.priorPoolNotes ?? []).filter(note => /^(?:Tävlings|Sim|Undervisnings)bassängen \d+ meter – .*\bbassänglift\b/iu.test(note));
+  const accessDetails = main.find("h3").filter((_index, element) => normal($(element).text()) === "Mer om tillgängligheten")
+    .nextUntil("h2, h3", "ul").children("li").toArray().map(node => normal($(node).text()));
+  const accessEquipment = accessDetails.filter(note =>
+    /^(?:lyft till (?:bassängerna|stora bassängen|stora \(50-meters\) bassängen)|mobil lyft|duschstol (?:på|utan) hjul|duschstol\/pall utan hjul)$/iu.test(note) &&
+      !(note === "Lyft till stora (50-meters) bassängen" && poolAccessNotes.some(detail => /^Simbassängen 50 meter – /iu.test(detail))));
   const visitNotes = [];
   if (divingTower) visitNotes.push(divingTower.endsWith(".") ? divingTower : divingTower + ".");
   const divingPool = item.id === theatre && poolSections.find(({ title }) => title === "Hoppbassängen");
@@ -608,12 +617,6 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       if (note.length < 310 && /lift|hiss|rullstol|anpassad|omklädningsrum|hänglås|barn under|sällskap|stegfri|entréavgift|hörselteknisk|kontrastmarkering|nedsatt rörelseförmåga|assistanshund|^det finns en kiosk på området/iu.test(note)) visitNotes.push(note);
     }
   }
-  for (const { title, contents } of poolSections) {
-    for (const node of contents.find("li").toArray()) {
-      const note = normal(detail(node).text());
-      if (note.length < 230 && /bassänglift/iu.test(note)) visitNotes.push(title + " – " + note);
-    }
-  }
   const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
     .map(link => [link.url, link])).values()].slice(0, 5);
   const projectUrl = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject }[item.id];
@@ -630,13 +633,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     }
   }
   if (jarvabadetLayout) visitLinks.push({ title: "Bassängernas mått", url: jarvabadetCompletionReport });
+  const generalVisitNotes = [...new Set(visitNotes)].slice(0, 10);
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
     contact: parseContact($, item.environment === "outdoor" && item.id !== "nalstabadet" ? $("body") : main, item.url),
     location: item.location ?? coordinates(mapPoints(html).find(feature =>
       feature.properties.url && slug(feature.properties.url) === item.id || folded(feature.properties.name ?? "") === folded(item.name))?.geometry.coordinates),
     hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
-    amenities, schedules, booking, photos: uniquePhotos, visit: { notes: [...new Set(visitNotes)].slice(0, 10), links: visitLinks },
+    amenities, schedules, booking, photos: uniquePhotos,
+    visit: { notes: [...new Set([...poolAccessNotes, ...accessEquipment, ...generalVisitNotes])], links: visitLinks },
     sources: { hours: source, facts: item.id === "vallingby-simhall" && projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
     outdoorStatusRequired: item.environment === "outdoor",
