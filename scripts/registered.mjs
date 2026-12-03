@@ -15123,6 +15123,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.swimSchool) {
           await collectActicPoolTemperature(venue, facility.sections[0], prior, fetchOfficial, trySource, stamp);
         }
+        if (venue.reviewedLapPoolLengths) {
+          const section = facility.sections[0];
+          section.pools = section.pools.map(pool => {
+            const length = venue.reviewedLapPoolLengths[pool.name];
+            return pool.kind === "lap" && pool.length === undefined && length ? { ...pool, length } : pool;
+          });
+        }
         for (const [config, apply] of [[venue.poolTemperatures, refreshNamedPoolTemperatures], [venue.poolLaneCounts, refreshNamedPoolLaneCounts]]) {
           if (!config) continue;
           const url = new URL(config.url ?? facts).href;

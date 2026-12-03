@@ -1051,6 +1051,30 @@ test("Bredbyn withholds conflicting lengths and retains corroborated lanes and s
   assert.equal((await run(20)).sections[0].pools[0].length, 20);
 });
 
+test("Eddahallen fills the reviewed lap length on fresh and retained pool inventories", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "eddahallen");
+  const openingHours = ["torsdag 3", "fredag 4", "lördag 5", "söndag 6", "måndag 7", "tisdag 8", "onsdag 9"].map((day, index) =>
+    ({ date: day + " december", time: "07:00–09:00", isToday: index === 0 }));
+  const opening = '<main><script type="application/json" data-id="app_data_test">' +
+    JSON.stringify({ items: [{ name: "Eddahallen", openingHours }] }) + "</script></main>";
+  const facts = `<div class="sol-collapsible"><h2><button>Våra bassänger</button></h2><div class="sv-decoration-content">
+    <p><strong>Motions-/simbassängen</strong>, Eddahallens största bassäng.</p>
+    <p><strong>Multibassängen</strong>, aktivitets- och utbildningsbassäng.</p></div></div>`;
+  const run = async (factsReadable, prior) => (await importRegistered(async url => url === venue.hoursUrl ? opening : facts,
+    (key, fn) => key === venue.name || key === venue.url && factsReadable ? fn() : undefined,
+    prior, "2026-12-03T08:30:00Z", "2026-12-03"))[0];
+  const refreshed = await run(true);
+  assert.deepEqual(refreshed.sections[0].pools, [
+    { name: "Motions-/simbassängen", kind: "lap", length: 25 }, { name: "Multibassängen", kind: "teaching" },
+  ]);
+  const prior = structuredClone(refreshed);
+  delete prior.sections[0].pools[0].length;
+  const retained = await run(false, { facilities: [prior] });
+  assert.deepEqual(retained.sections[0].pools, refreshed.sections[0].pools);
+  assert.equal(prior.sections[0].pools[0].length, undefined);
+});
+
 test("registered, dated public hours do not repeat and missing required sources stay unconfirmed", () => {
   const venue = { id: "fixture-dated", name: "Dated", operator: "Fixture", municipalityCode: "0192",
     format: "datedList", url: "https://example.com/",
