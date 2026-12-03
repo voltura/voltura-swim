@@ -104,6 +104,14 @@
   },
   {
     "id": "sundstabadet",
+    "visitPages": [{
+      "url": "https://karlstad.se/sundstabadet/bada/motionssim",
+      "title": "Motionssim på Sundstabadet",
+      "rules": [{
+        "pattern": "finns alltid minst en bana öronmärkt för just crawl\\.",
+        "text": "Under motionssimstiderna finns minst en bana avsatt för crawl."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://karlstad.se/sundstabadet",
       "keys": ["relaxArea", "cafe"],
@@ -26897,6 +26905,24 @@
   },
   {
     "id": "storsjobadet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.storsjobadet.se/wp-content/uploads/2026/02/Badet-oversikt.png",
+          "checkedAt": "2026-12-03T22:58:00Z"
+        }
+      }
+    },
+    "visitPages": [{
+      "url": "https://www.storsjobadet.se/simma/motionsbassang/",
+      "title": "Motionssim på Storsjöbadet",
+      "selector": ".elementor-widget-theme-post-content p.wp-block-paragraph",
+      "rules": [{
+        "pattern": "finns en 25-metersbassäng\\. Två av banorna är öppna .* för dig som vill motionssimma\\.",
+        "text": "Två banor i 25-metersbassängen är avsatta för motionssim under ordinarie motionssimstider."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.storsjobadet.se/upplev/mat-och-dryck/",
       "selector": ".elementor-widget-theme-post-content",
@@ -27018,6 +27044,15 @@
   },
   {
     "id": "storsjobadet-sommarbad",
+    "reviewedLapPoolLaneCounts": {
+      "Utomhusbassängen": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1633317%2C9139570%2C1633587%2C9139840&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T22:56:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.storsjobadet.se/upplev/sommarbadet/",
       "selector": ".elementor-widget-theme-post-content",
@@ -29548,6 +29583,15 @@
   },
   {
     "id": "rodeby-simhall",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassängen": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://www.karlskronasimsallskap.se/explorer/files/Styrelsen/Skrivelse%20gaellande%20nybyggnad%20av%20simhall%20i%20Roedeby%20240816.pdf#page=1",
+          "checkedAt": "2026-12-03T22:52:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.visitkarlskrona.se/sv/rodeby-simhall",
       "selector": "main .cbis-product-page .col-12.mb-4:contains('Övriga faciliteter')",
@@ -29634,6 +29678,15 @@
   },
   {
     "id": "rodeby-utebad",
+    "reviewedLapPoolLaneCounts": {
+      "Utomhusbassängen": {
+        "lanes": 5,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1739093%2C7611436%2C1739223%2C7611566&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T22:56:00Z"
+        }
+      }
+    },
     "name": "Rödeby utebad",
     "operator": "Karlskrona kommun",
     "municipalityCode": "1080",
