@@ -1,0 +1,40 @@
+# Lenovo collector releases
+
+Each 30-minute refresh uses the collector runtime active when the run starts. The timer continues to publish when GitHub is unavailable. The checked-in catalogue remains the offline seed and the publisher keeps its existing snapshots and data rollback.
+
+## Install once
+
+Run this on the Lenovo from a trusted copy of this directory after reviewing the release helper. Supply the full upstream commit corresponding to the installed Swim runtime as BASELINE_SHA and the reviewed current upstream main commit containing the helper as SHA. Run `git rev-parse <revision>` in the development checkout to get the full SHA. Transfer shell and Python files with LF line endings. On the Lenovo, run:
+
+```sh
+sudo bash deploy/collector-release/install.sh "$BASELINE_SHA" "$SHA"
+```
+
+The installer verifies the Node version, dependency manifests, publisher scripts and refresh units against the public upstream commit. The release account fetches the Git manifest and changed collector files over HTTPS. The installer stages the selected commit, keeps the original runtime, installs a launcher that pins the physical runtime path for refresh and snapshot rollback, and gives `joakim` access to one command as the dedicated release account. This account can write collector releases and has no access to the publisher's state or SFTP credentials. Root retains ownership of the helper, baseline and service definition.
+
+## Publish a collector change
+
+Review the commit, run the project's tests and push to `voltura/voltura-swim` main. From a shell with access to the Lenovo, pass the full commit SHA shown by `git rev-parse HEAD`. Replace `lenovo` with the SSH host or alias used for deployment.
+
+```sh
+printf 'deploy %s\n' "$SHA" | ssh lenovo 'sudo -n -u voltura-swim-release /usr/local/bin/voltura-swim-release'
+ssh lenovo 'readlink -e /opt/voltura-swim/current; systemctl list-timers voltura-swim-refresh.timer'
+```
+
+The helper checks the SHA against the official GitHub main reference. It validates each collector against the immutable commit's Git blob, parses JSON, checks changed collector syntax and validates the catalogue seed against its staged schema. An atomic symlink switch activates the release for the next scheduled run. The ordinary refresh never fetches code. Confirm the new values in the catalogue release referenced by `https://voltura.se/swim/data/current.v1.json` after that run.
+
+Routine releases cover source collection modules, data registries, the catalogue schema, availability and facility models, and the offline seed. Changes to publisher or dependency files require an administrator to install a new baseline. UI changes are handled by Pages. A change to the installed release policy also requires an administrator installation.
+
+## Roll back
+
+Use the full SHA of the currently active collector. The helper verifies it and restores that runtime's immediate predecessor. Existing publisher snapshots follow their normal publication lifecycle.
+
+```sh
+printf 'rollback %s\n' "$SHA" | ssh lenovo 'sudo -n -u voltura-swim-release /usr/local/bin/voltura-swim-release'
+```
+
+The bootstrap baseline and earlier release directories remain on disk so in-flight runs finish against the version they started with. To retire the helper, an administrator can point `/opt/voltura-swim/current` back to the original physical runtime recorded in `/usr/local/lib/voltura-swim-release/baseline.json` and remove `/etc/sudoers.d/voltura-swim-release`.
+
+## Test locally
+
+On Linux with Node 26 on PATH, run `python3 -B -m unittest discover -s deploy/collector-release`. The tests use temporary directories, fixture GitHub responses, the repository's catalogue and the real Node syntax and schema checks.

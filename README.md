@@ -27,6 +27,8 @@ When updating the runtime, check the current Node 26 LTS release, run `npm outda
 
 On an existing publisher installation, pass `--use-installed-system-deps` to `prepare-runtime.sh` to build a new private runtime using the installed Ubuntu packages. The script checks Python, Chromium and a live Medley timetable. Publish from that runtime in staging before switching the production runtime. Check Ubuntu's installed and candidate versions for host-package warnings.
 
+See [Lenovo collector releases](deploy/collector-release/README.md) for the one-time setup, password-free routine releases and rollback.
+
 Run `npm run lint` for JavaScript and TypeScript checks and `npm test` for the Node test suite. To fetch current hours, photos and class timetables, install Chromium and run the importer.
 
 ```sh
