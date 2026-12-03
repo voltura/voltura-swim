@@ -3285,6 +3285,43 @@ test("outdoor season applies dated holiday hours and separate entry and pool cut
   assert.equal(winter.closure.from, "2026-08-17");
 });
 
+test("Breviksbadet publishes public lane allocation only during confirmed in-season swimming hours", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "breviksbadet");
+  const opening = `<main class="entry-content"><p>Säsongen 2026, håller vi öppet 6/6-16/8.</p>
+    <h6>Pooler och omklädningsrum</h6><p>6/6-16/8 - 09:00-19:00 alla dagar.<br>
+    Stängt midsommarafton och midsommardagen.</p></main>`;
+  const statement = "Vi har 3 banor avspärrade för motionssim 09:00-11:00 och 17:00-19:00. Övrig tid är 1 bana tillgänglig för motionssim, men man får ta hänsyn till att barn leker i bassängen.";
+  const venueFacts = text => `<main class="entry-content"><p>${text}</p></main>`;
+  const parse = (day, facts = venueFacts(statement), homepage = opening) => parseRegistered(venue,
+    homepage, facts, day, day + "T08:00:00Z").sections[0];
+  const section = parse("2026-06-18");
+  const [schedule] = section.schedules;
+  assert.equal(section.pools[0].lanes, undefined);
+  assert.equal(schedule.length, 25);
+  assert.equal(schedule.url, venue.factsUrl);
+  assert.equal(schedule.checkedAt, "2026-06-18T08:00:00Z");
+  assert.equal(schedule.to, "2026-06-24");
+  assert.deepEqual(schedule.windows.filter(window => window.date === "2026-06-18").map(window =>
+    [window.start, window.end, window.publicLanes, window.activities]), [
+    [540, 660, 3, []], [660, 1020, 1, ["Barn kan leka i bassängen"]], [1020, 1140, 3, []],
+  ]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-06-19"), []);
+  assert.ok(schedule.windows.every(window => !["2026-06-19", "2026-06-20"].includes(window.date)));
+  const clipped = parse("2026-08-16", venueFacts(statement), opening.replace("09:00-19:00", "10:00-18:00")).schedules[0];
+  assert.equal(clipped.to, "2026-08-16");
+  assert.deepEqual(clipped.windows.map(window => [window.start, window.end, window.publicLanes]),
+    [[600, 660, 3], [660, 1020, 1], [1020, 1080, 3]]);
+  for (const facts of [null, venueFacts("Vi har 3 banor."), venueFacts(statement.replace("09:00-11:00", "09:00-08:00"))]) {
+    const changed = parse("2026-06-18", facts);
+    assert.deepEqual(changed.schedules, []);
+    assert.deepEqual(publicHoursFor(changed, changed.hours[0], "2026-06-18"), [{ start: 540, end: 1140 }]);
+  }
+  const winter = parse("2026-12-03");
+  assert.equal(winter.closure.from, "2026-08-17");
+  assert.deepEqual(winter.schedules, []);
+});
+
 test("a dated outdoor calendar preserves season gaps, holiday closures and separate cutoffs", () => {
   const venue = { id: "outdoor-calendar", name: "Outdoor calendar", municipalityCode: "0580", operator: "Club",
     url: "https://example.com/", format: "datedOutdoorCalendar", calendar: "article", calendarYear: "h1" };

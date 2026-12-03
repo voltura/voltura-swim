@@ -13095,7 +13095,7 @@ function parseBosonPool($, _venue, source, today) {
   return { hours: [group], exceptions };
 }
 
-function parseBreviksbadet($, _venue, source, today) {
+function parseBreviksbadet($, venue, source, today, factsPage) {
   const rows = lines($, $(".entry-content p"));
   const season = rows.map(row => row.match(/Säsongen\s+(20\d{2}),?\s+håller vi öppet\s+(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})/iu)).find(Boolean);
   const schedule = $("h4,h5,h6").filter((_, node) => normal($(node).text()) === "Pooler och omklädningsrum").first().next("p");
@@ -13113,7 +13113,41 @@ function parseBreviksbadet($, _venue, source, today) {
       if ([midsommarafton, midsommardagen].includes(exception.from)) exception.intervals = [];
     }
   }
+  if (factsPage && !result.closure && result.exceptions?.length) {
+    const factsUrl = new URL(venue.factsUrl, venue.url).href;
+    const schedule = breviksbadetPublicLanes(factsPage, factsUrl, today, to, result.exceptions, source.checkedAt);
+    if (schedule) result.schedules = [schedule];
+  }
   return result;
+}
+
+function breviksbadetPublicLanes($, url, today, seasonEnd, exceptions, checkedAt) {
+  const timeRange = String.raw`(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})`;
+  const pattern = new RegExp(String.raw`^Vi har ([1-9]\d?) banor avspärrade för motionssim ${timeRange} och ${timeRange}\. Övrig tid är ([1-9]\d?) ban(?:a|or) tillgänglig(?:a)? för motionssim\b`, "iu");
+  const matches = lines($, $(".entry-content p")).map(line => line.match(pattern)).filter(Boolean);
+  if (matches.length !== 1) return;
+  const reading = matches[0];
+  const [, peakCount, firstHour, firstMinute, middayHour, middayMinute,
+    eveningHour, eveningMinute, finalHour, finalMinute, otherCount] = reading;
+  const morningStart = minutes(firstHour, firstMinute), morningEnd = minutes(middayHour, middayMinute);
+  const eveningStart = minutes(eveningHour, eveningMinute), eveningEnd = minutes(finalHour, finalMinute);
+  if (!(morningStart < morningEnd && morningEnd <= eveningStart && eveningStart < eveningEnd && eveningEnd <= 1440)) return;
+  const shared = /barn leker i bassängen/iu.test(reading.input) ? ["Barn kan leka i bassängen"] : [];
+  const allocations = [
+    { start: 0, end: morningStart, publicLanes: Number(otherCount), activities: shared },
+    { start: morningStart, end: morningEnd, publicLanes: Number(peakCount), activities: [] },
+    { start: morningEnd, end: eveningStart, publicLanes: Number(otherCount), activities: shared },
+    { start: eveningStart, end: eveningEnd, publicLanes: Number(peakCount), activities: [] },
+    { start: eveningEnd, end: 1440, publicLanes: Number(otherCount), activities: shared },
+  ];
+  const horizon = addDays(today, 6);
+  const to = seasonEnd < horizon ? seasonEnd : horizon;
+  const windows = exceptions.filter(({ from }) => from >= today && from <= to)
+    .flatMap(({ from: date, intervals }) => intervals.flatMap(interval => allocations.flatMap(allocation => {
+      const start = Math.max(interval.start, allocation.start), end = Math.min(interval.end, allocation.end);
+      return start < end ? [{ ...allocation, date, start, end }] : [];
+    })));
+  if (windows.length) return { title: "Motionssim och information", url, from: today, to, length: 25, windows, checkedAt };
 }
 
 function parseIdreFjallPool($, _venue, source, today) {
@@ -15663,7 +15697,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
   const supportingPage = venue.hoursCalendarUrl ? hoursCalendar && load(hoursCalendar)
-    : ["datedMarieviksbadet", "datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikWarmWeek"].includes(venue.format) ? parsedFactsPage : specialHours;
+    : ["datedMarieviksbadet", "datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikWarmWeek", "datedBreviksbadet"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
   const reference = missingOptionalHours && venue.format === "datedKarlskronaSwim" && venue.referenceHours;
   if (reference) {
