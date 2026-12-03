@@ -3118,10 +3118,11 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
   assert.deepEqual(hoursFor(section, section.hours[1], "2026-12-21"), section.hours[1].week[0]);
 });
 
-test("Lund's shared directory attributes reception numbers and basin inventories to their named pool", () => {
+test("Lund's shared directory attributes reception numbers, basin inventories and kiosks to their named pool", () => {
   const venue = { id: "sandbybadet", name: "Sandbybadet", format: "factsOnly", municipalityCode: "1281",
     url: "https://example.com/bad", poolDetailsFormat: "lundOutdoor", contactHeading: "Kontakta Sandbybadet" };
-  const page = "<main><h1>Bad</h1><h3>Kontakta Dalbybadet</h3><p>Telefon: 046-359 54 36</p>" +
+  const page = "<main><h1>Bad</h1><h3>Dalbybadet</h3><p>På Dalbybadet finns 50-metersbassäng och kiosk.</p>" +
+    "<h3>Kontakta Dalbybadet</h3><p>Telefon: 046-359 54 36</p>" +
     "<h3>Sandbybadet</h3><p>På Sandbybadet finns 25 metersbassäng, undervisningsbassäng, barnbassäng.</p>" +
     "<h3>Kontakta Sandbybadet</h3><p>Telefon: 046-359 38 30<br>E-post: bad@example.com<br>Hitta hit</p></main>";
   const section = parseRegistered(venue, page, page, "2026-12-03", "2026-12-03T12:00Z").sections[0];
@@ -3129,6 +3130,10 @@ test("Lund's shared directory attributes reception numbers and basin inventories
   assert.equal(section.contact.email, "bad@example.com");
   assert.deepEqual(section.pools.map(pool => pool.kind), ["lap", "teaching", "leisure"]);
   assert.equal(section.pools[0].length, 25);
+  assert.notEqual(section.amenities.cafe?.available, true);
+  const withKiosk = page.replace("undervisningsbassäng, barnbassäng.", "undervisningsbassäng, barnbassäng och kiosk.");
+  const updated = parseRegistered(venue, withKiosk, withKiosk, "2026-12-03", "2026-12-03T12:00Z").sections[0];
+  assert.deepEqual(updated.amenities.cafe, { available: true, source: { url: venue.url, checkedAt: "2026-12-03T12:00Z" } });
 });
 
 test("Medley conflicting holiday listings leave pool hours unconfirmed", () => {

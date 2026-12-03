@@ -15799,7 +15799,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
         }
       }
       if (details.notes.length) section.visit = { notes: [...(section.visit?.notes ?? []), ...details.notes], links: section.visit?.links ?? [] };
-      for (const key of details.amenities ?? []) section.amenities[key] = { available: true };
+      for (const key of details.amenities ?? []) {
+        section.amenities[key] = { available: true, ...(venue.poolDetailsFormat === "lundOutdoor" && { source: section.sources.facts }) };
+      }
       if (details.pools.some(pool => /^bubbelpool/iu.test(pool.name))) section.amenities.hotTub = { available: true };
     } else if (previousSection && (previousSection.sources.facts.url === factsUrl ||
       venue.poolDetailsFormat === "vallentuna" && previousSection.sources.facts.url === venue.contactUrl)) {

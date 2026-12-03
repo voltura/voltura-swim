@@ -11418,6 +11418,12 @@
     "id": "veberodsbadet",
     "contactHeading": "Kontakta Veberödsbadet",
     "poolDetailsFormat": "lundOutdoor",
+    "amenitiesPages": [{
+      "url": "https://lund.se/download/18.103dce5519e636938b5108fc/1781092769219/Taxor%20och%20avgifter%20verksamheter%20inom%20idrott%2C%20ungdom%2C%20kultur%2C%20bibliotek%20samt%20%C3%B6vriga%20verksamhetslokaler%202026.pdf#page=11",
+      "pdfPage": 11,
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "\\bVeberödsbadet med hopptorn\\b" }
+    }],
     "name": "Veberödsbadet",
     "district": "Veberöd",
     "address": "Näckrosvägen",

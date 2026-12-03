@@ -57,8 +57,10 @@ export function hakkasPoolDetails($, _url, venue) {
 }
 
 export function lundOutdoorPoolDetails($, _url, venue) {
-  const inventory = facilityPageText($, venue.name).find(line =>
-    (line.startsWith("På " + venue.name + " finns ") || line.startsWith(venue.name + " är ett friluftsbad med ")) && /bassäng/iu.test(line));
+  const descriptions = facilityPageText($, venue.name);
+  const namedInventory = descriptions.filter(line => line.startsWith("På " + venue.name + " finns "));
+  const inventory = descriptions.find(line =>
+    (namedInventory.includes(line) || line.startsWith(venue.name + " är ett friluftsbad med ")) && /bassäng/iu.test(line));
   if (!inventory) return;
   const pools = [];
   const lap = inventory.match(/(\d{1,2})[- ]metersbassäng/iu);
@@ -67,7 +69,8 @@ export function lundOutdoorPoolDetails($, _url, venue) {
   for (const [name, kind] of [["Undervisningsbassäng", "teaching"], ["Barnbassäng", "leisure"], ["Plaskbassäng", "leisure"], ["Hoppbassäng", "diving"]]) {
     if (inventory.toLocaleLowerCase("sv").includes(name.toLocaleLowerCase("sv"))) pools.push({ name, kind });
   }
-  return pools.length ? { pools, notes: [], schedules: [] } : undefined;
+  const amenities = namedInventory.some(line => /(?:,|\boch)\s+(?:en )?kiosk\.?$/iu.test(line)) ? ["cafe"] : [];
+  return pools.length ? { pools, notes: [], amenities, schedules: [] } : undefined;
 }
 
 const swedishCounts = new Map([["en", 1], ["två", 2], ["tre", 3], ["fyra", 4], ["fem", 5], ["sex", 6], ["sju", 7], ["åtta", 8], ["nio", 9], ["tio", 10]]);
