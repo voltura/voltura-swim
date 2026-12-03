@@ -1066,6 +1066,37 @@ test("reviewed offer pages can explicitly rule out café or baby swimming", () =
   assert.deepEqual(reviewedAmenityOffers(["Det finns ett trevligt café med enklare förtäring."], "Herrljunga Sportcenter"), { cafe: { available: true } });
 });
 
+test("Hylliebadet verifies bubbles and diving equipment in their named pool sections", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "hylliebadet");
+  const hotTub = venue.amenitiesPages.find(page => page.keys.includes("hotTub"));
+  const tower = venue.amenitiesPages.find(page => page.keys.includes("divingTower"));
+  const hours = `<main><h2>Ordinarie öppettider</h2><p>Måndag–söndag: 09.00–20.00</p>
+    <h2>Avvikande öppettider</h2><p>Stängt: Julafton.</p>
+    <p>45 minuter innan stängning: kassan stänger.</p><p>30 minuter innan stängning: bassänger stänger.</p></main>`;
+  const poolText = "I familjebadet Bubblan finns det massor att göra för alla åldrar. Det finns även en varmpool med bubblor.";
+  const towerText = "I bassängen Simmet finns även ett tre meter högt hopptorn och svikt.";
+  const page = (description, menu) => `<main><nav><p>${menu}</p></nav><div class="pagecontent"><p>${description}</p></div></main>`;
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const review = async (published, previous) => importRegistered(async url => {
+    if (url === venue.url) return "<main><h1>Hylliebadet</h1></main>";
+    if (url === venue.hoursUrl) return hours;
+    if (url === hotTub.url) return page(published ? poolText : poolText.replace(" med bubblor", ""), poolText);
+    if (url === tower.url) return page(published ? towerText : "I bassängen Simmet ordnar vi vattenaktiviteter.", towerText);
+    throw new Error("Unrelated Malmö fixture URL");
+  }, async (label, read) => {
+    if (label !== venue.name && !URL.canParse(label)) return;
+    try { return await read(); } catch { return undefined; }
+  }, previous, checkedAt, "2026-12-03");
+  const facilities = await review(true);
+  const [section] = facilities[0].sections;
+  assert.deepEqual(section.amenities.hotTub, { available: true, source: { url: hotTub.url, checkedAt } });
+  assert.deepEqual(section.amenities.divingTower, { available: true, source: { url: tower.url, checkedAt } });
+  const [refreshed] = await review(false, { facilities });
+  assert.deepEqual(refreshed.sections[0].amenities.hotTub, { available: null });
+  assert.equal(refreshed.sections[0].amenities.divingTower, undefined);
+});
+
 test("venue-specific visitor offers respect a documented closure on the same page", () => {
   const config = {
     evidence: { cafe: "Tillgång till kafé under badets öppettider", relaxArea: "Välj ett pass på relaxavdelningen Utsikten" },

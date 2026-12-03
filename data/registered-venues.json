@@ -8900,6 +8900,26 @@
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Traning--motionssim/Grupptraning-vattentraning.html",
       "keys": ["classes"],
       "evidence": { "classes": "Testa klassisk vattengympa i Simmet" }
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Familjebad--vattenlek/Barn--och-familjebad.html",
+      "selector": "main .pagecontent p:contains('I familjebadet Bubblan')",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "^I familjebadet Bubblan\\b.*\\bDet finns även en varmpool med bubblor\\.$" }
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Familjebad--vattenlek/Hinderbana-och-vattensport.html",
+      "selector": "main .pagecontent p:contains('I bassängen Simmet')",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "I bassängen Simmet finns även ett tre meter högt hopptorn och svikt\\.$" }
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
+      "selector": "main .pagecontent li:contains('Torrbastu vid omklädningsrum')",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Torrbastu vid omklädningsrum nr 1 \\(herr\\) och nr 6 \\(dam\\)\\.$" }
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
+      "selector": "main .pagecontent p:contains('På ovanvåningen hittar du relaxavdelningen')",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^På ovanvåningen hittar du relaxavdelningen\\b" }
     }],
     "contactUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Oppettider--priser.html",
     "contactSelector": ".sv-se-soleil-contactBox:has(a[href^='mailto:']):has(a[href^='tel:'])",
@@ -8913,6 +8933,14 @@
         {
           "title": "Tillgänglighet, kafé och relax",
           "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html"
+        },
+        {
+          "title": "Familjebadet Bubblan",
+          "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Familjebad--vattenlek/Barn--och-familjebad.html"
+        },
+        {
+          "title": "Tider för hopptorn och svikt i Simmet",
+          "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Familjebad--vattenlek/Hinderbana-och-vattensport.html"
         }
       ]
     },
@@ -8934,8 +8962,7 @@
       }
     ],
     "amenities": [
-      "gym",
-      "sauna"
+      "gym"
     ],
     "photoSources": [
       {
@@ -8962,6 +8989,11 @@
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Traning--motionssim/Vattentraning.html",
       "keys": ["classes"],
       "evidence": { "classes": "På Oxievångsbadet erbjuder vi vattengympa och cirkelträning i vatten" }
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Badets-olika-delar.html",
+      "selector": "main .pagecontent li:contains('En torrbastu på herrsidan')",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^En torrbastu på herrsidan och en på damsidan\\.$" }
     }],
     "poolLaneCounts": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet.html",
@@ -8983,6 +9015,10 @@
         {
           "title": "Kafé",
           "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Kafe.html"
+        },
+        {
+          "title": "Morgon- och kvällsrelax",
+          "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Relax--avkoppling.html"
         }
       ]
     },
@@ -8998,9 +9034,6 @@
         "length": 25,
         "kind": "lap"
       }
-    ],
-    "amenities": [
-      "sauna"
     ],
     "photoSources": [
       {
@@ -11474,6 +11507,11 @@
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
       "keys": ["divingTower"],
       "unavailableEvidence": { "divingTower": "^Hoppbassängen avstängd tills vidare$" }
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
+      "selector": "main .pagecontent li:contains('våra bastur i omklädningsrummen')",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Under öppettiderna för allmänheten håller våra bastur i omklädningsrummen öppet\\b" }
     }],
     "name": "Simhallsbadet",
     "format": "weekdayAdmission",
@@ -11490,9 +11528,6 @@
         "kind": "lap",
         "length": 50
       }
-    ],
-    "amenities": [
-      "sauna"
     ],
     "visit": {
       "notes": [

@@ -167,7 +167,8 @@ export async function addLinkedVisitorAmenities(section, html, url, previous, fe
     const confirmed = evidence ? visitorAmenities(visitorInfoLines(load(evidence))) :
       previous?.visit?.links.some(item => item.url === target) && previous.amenities;
     const additions = Object.entries(confirmed || {}).filter(([name, value]) => name in patterns && !section.amenities[name] &&
-      !(skipAccessible && name === "accessible") && value.available === true);
+      !(skipAccessible && name === "accessible") && value.available === true &&
+      (evidence || !value.source || value.source.url.split("#")[0] === target.split("#")[0]));
     if (!additions.length) continue;
     Object.assign(section.amenities, Object.fromEntries(additions));
     const visit = section.visit ?? { notes: [], links: [] };
