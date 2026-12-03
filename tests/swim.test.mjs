@@ -2840,14 +2840,20 @@ test("Hannabadet explains an expired monthly timetable and imports its replaceme
   const { default: registered } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = registered.find(venue => venue.id === "hannabadet");
   const rows = "<p>Tisdag-Fredag 12.00-19.00</p><p>Lördag 12.30-15.30</p><p>Söndag 11.00-15.30</p>";
+  const rules = "<h2>Viktig information</h2><ul><li>Medtag eget hänglås.</li>"
+    + "<li>Alla betalar inträde och byter om, även de som inte badar.</li>"
+    + "<li>Vuxna till icke simkunniga barn måste vara i vattnet .</li></ul>";
   const parse = month => {
-    const opening = `<main><h1>Hannabadet ${month} 2026</h1>${rows}</main>`;
+    const opening = `<main><h1>Hannabadet ${month} 2026</h1>${rows}${rules}</main>`;
     return parseRegistered(venue, opening, opening, "2026-12-03", "2026-12-03T08:00:00Z").sections[0];
   };
   const expired = parse("november");
   assert.equal(expired.hours[0].validTo, "2026-11-30");
   assert.equal(publicHoursFor(expired, expired.hours[0], "2026-12-03"), null);
   assert.match(expired.notices.find(notice => notice.url === venue.url).text, /tidigare period/u);
+  assert.deepEqual(expired.visit.notes, ["Ta med eget hänglås.",
+    "Alla besökare betalar inträde och byter om, även de som inte badar.",
+    "Vuxna som följer med barn som inte kan simma måste vara med i vattnet."]);
   const current = parse("december");
   assert.deepEqual(publicHoursFor(current, current.hours[0], "2026-12-03"), [{ start: 720, end: 1140 }]);
   assert.equal(current.notices.some(notice => /tidigare period/u.test(notice.text)), false);

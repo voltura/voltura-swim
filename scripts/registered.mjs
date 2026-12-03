@@ -13764,6 +13764,14 @@ function parseMarkarydIndoor($, _venue, source, today) {
     /^Hannabadet (?:är (?:tillfälligt |för närvarande )?stängt|stängt för)/iu.test(row));
   if (closed) return { closure: { text: closed, url: source.url } };
 
+  const rules = facilityPageText($, "Viktig information");
+  const visit = { notes: [
+    rules.some(row => /^Medtag eget hänglås\.$/iu.test(row)) && "Ta med eget hänglås.",
+    rules.some(row => /^Alla betalar inträde och byter om, även de som inte badar\.$/iu.test(row)) &&
+      "Alla besökare betalar inträde och byter om, även de som inte badar.",
+    rules.some(row => /^Vuxna till icke simkunniga barn måste vara i vattnet\s*\./iu.test(row)) &&
+      "Vuxna som följer med barn som inte kan simma måste vara med i vattnet.",
+  ].filter(Boolean) };
   const week = parseWeek(rows);
   const weekdayRange = rows.find(row => /^tisdag\s*[-–]\s*fredag\b/iu.test(row));
   if (weekdayRange) for (const day of [1, 2, 3, 4]) week[day] = clockRanges(weekdayRange);
@@ -13809,11 +13817,11 @@ function parseMarkarydIndoor($, _venue, source, today) {
     const nextMonth = new Date(group.validFrom);
     nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
     group.validTo = addDays(nextMonth.toISOString().slice(0, 10), -1);
-    if (group.validTo < today) return { hours: [group], notices: [{
+    if (group.validTo < today) return { hours: [group], visit, notices: [{
       text: "De publicerade badtiderna gäller en tidigare period. Kontakta Hannabadet för aktuella tider.", url: source.url,
     }] };
   }
-  return { hours: [group] };
+  return { hours: [group], visit };
 }
 
 function parseMarkarydOutdoor($, _venue, source, today) {
