@@ -207,6 +207,10 @@ test("Landbadet can confirm its published off-season without the separate regula
 });
 
 test("visitor amenities require evidence in the venue content or a related official page", async () => {
+  for (const evidence of ["Entré och entréhall för rullstolsburen", "Anläggningen är väl anpassad för personer med rörelse- och hörselnedsättning."]) {
+    assert.deepEqual(visitorAmenities([evidence]).accessible, { available: true });
+  }
+  assert.equal(visitorAmenities(["Anläggningen är inte anpassad för personer med rörelsenedsättning.", "Tillgänglighet i lokalerna"]).accessible, undefined);
   const homepage = `<main><nav><h2>Café</h2></nav><p>Här finns ingen cafeteria.</p>
     <a href="/webb/tillganglighetsdeklaration/">Tillgänglighetsdeklaration</a>
     <a href="https://elsewhere.example/cafe/">Café</a></main>`;

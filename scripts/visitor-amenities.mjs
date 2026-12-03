@@ -11,6 +11,8 @@ const patterns = {
     /(?:handla|köpa|serveras)\s+[^.!?]{0,80}(?:i|på)\s+(?:vårt\s+)?(?:kaf[eé]|caf[eé]|cafeteria)\p{L}*/iu,
   ],
   accessible: [
+    /^(?:entré och entréhall|entrén) (?:tillgänglig )?för rullstolsbur(?:en|na)\b/iu,
+    /\b(?:anläggningen|simhallen|badet) är (?:väl )?anpassad för personer med (?:syn-,? )?(?:rörelse- och hörsel|rörelse|hörsel)nedsättning\b/iu,
     /\b(?:simhallen|badhuset|anläggningen|lokalerna) är (?:handikappanpassad\p{L}*|tillgänglighetsanpassad\p{L}*|anpassad\p{L}* för (?:dig|personer) med (?:funktions|rörelse)nedsättning\p{L}*)/iu,
     /(?:tillgänglig(?:hetsanpassad)?|rullstolsanpassad|handikappanpassad)\s+(?:entré\p{L}*|toalett|dusch|omklädningsrum|bassäng)|(?:entré\p{L}*|toalett|dusch|omklädningsrum|bassäng).{0,55}tillgänglig för rullstol/iu,
     /\b(?:finns|låna|med|har)\s+(?:(?:en|ett|mobil|portabel)\s+){0,3}(?:bassäng(?:lift|lyft)|bad(?:lift|lyft|rullstol\p{L}*)|duschstol\p{L}*|RWC)\b/iu,

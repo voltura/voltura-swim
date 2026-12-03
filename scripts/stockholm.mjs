@@ -446,10 +446,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const visitNotes = [];
   for (const element of main.find("h2, h3").toArray()) {
     const heading = normal($(element).text());
-    if (!/^(?:bra att veta|för dig som har en funktionsnedsättning|tillgänglighet|fakta om anläggningen)/iu.test(heading)) continue;
+    if (!/^(?:bra att veta|för dig (?:som har en|med) funktionsnedsättning|tillgänglighet|fakta om anläggningen)/iu.test(heading)) continue;
     for (const node of $(element).nextUntil("h2, h3").find("li").toArray()) {
       const note = normal($(node).text());
-      if (note.length < 310 && /lift|hiss|rullstol|anpassad|omklädningsrum|hänglås|barn under|sällskap|stegfri|entréavgift/iu.test(note)) visitNotes.push(note);
+      if (note.length < 310 && /lift|hiss|rullstol|anpassad|omklädningsrum|hänglås|barn under|sällskap|stegfri|entréavgift|hörselteknisk|kontrastmarkering|nedsatt rörelseförmåga|assistanshund/iu.test(note)) visitNotes.push(note);
     }
   }
   if (detail) for (const node of detail("main li").toArray()) {
