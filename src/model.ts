@@ -28,6 +28,7 @@ export type Pool = {
   length?: number;
   temperature?: [number, number];
   lanes?: number;
+  lanesSource?: Source;
   kind?: "lap" | "teaching" | "diving" | "leisure";
 };
 export type Amenity = { available: boolean | null; count?: number; source?: Source };

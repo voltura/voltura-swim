@@ -1,0 +1,169 @@
+import { load } from "cheerio";
+import { publicHoursFor } from "../src/availability.ts";
+import { stockholmTime } from "./classes.mjs";
+
+// A booking unit can contain several pools, divided lanes, outdoor areas or training rooms.
+// Each reviewed group below represents whole lanes in one basin.
+const groups = {
+  centralbadet: "Simhall & Oasen", "fjaras-simhall": "2 Simhall", goco: "Simhall",
+  harjagersbadet: "2. Simhall", hjortensbergsbadet: "4. Simhallen Internet", huvudstabadet: "Huvudstabadet",
+  "lidingo-simhall": "1. Simhall", "ljungsbro-fritidscenter": "Simhall", "nacka-simhall": "Simhall",
+  nackenbadet: "Simhall", "ramdalens-sportcenter": "6 Simhall internet", safiren: "1.Simhall",
+  simstadion: "Simstadion", skarblackabadet: "1 Simhall", "sollentuna-sim-och-sporthall": "Simhall Internet",
+  "solna-simhall": "1. Simhall", svedenbadet: "Simhall", "sora-simhall": "1 Simhall",
+  tinnerbacksbadet: "2. 25:an", "tyreso-aquarena": "Simhall Internet", vilundabadet: "Simhall",
+};
+const zeroBased = new Set(["harjagersbadet", "lidingo-simhall", "solna-simhall"]);
+const outdoor50m = new Set(["huvudstabadet", "simstadion"]);
+const publicActivity = /^(?:motions?sim(?:ning)?(?: för allmänheten|\/crawl)?|crawlbana|snabb-?bana|snabbsim(?:\/crawl)?)$/iu;
+const reservedActivity = /^(?:bokat|bokad(?: bana)?|simbana bokad|skol(?:sim|bad)|simskola|(?:sim)?förening|stängt|avstängt)$/iu;
+
+function laneResources(resources, slug) {
+  const pattern = slug === "tinnerbacksbadet" ? /^Bassäng 25:an Bana (\d{1,2})$/iu : /^(?:sim)?bana\s*(\d{1,2})$/iu;
+  const lanes = [];
+  for (const item of resources) {
+    const name = item.name.trim(), number = name.match(pattern)?.[1];
+    if (number !== undefined) lanes.push({ id: item.id, name, number: Number(number) });
+    else if (/(?:^|\s)(?:sim)?bana\s*\d/iu.test(name) && !(slug === "fjaras-simhall" && /^Skola bana 4-6$/iu.test(name))) {
+      throw new Error("Ambiguous Medley lane resource: " + name);
+    }
+  }
+  lanes.sort((a, b) => a.number - b.number);
+  const first = zeroBased.has(slug) ? 0 : 1;
+  if (!lanes.length || new Set(lanes.map(lane => lane.id)).size !== lanes.length ||
+    !lanes.every((lane, i) => Number.isInteger(lane.id) && lane.number === first + i)) throw new Error("Unrecognized Medley lane inventory");
+  return lanes;
+}
+
+export function medleyLaneWindows(resources, schedule, from, to, slug = "skarblackabadet") {
+  const lanes = laneResources(resources, slug);
+  if (!Array.isArray(schedule)) throw new Error("Unrecognized Medley schedule response");
+  if (!schedule.length) return { lanes: lanes.length, windows: [] };
+  const events = [];
+  function add(row, laneIds, composite = false) {
+    if (!Array.isArray(row.resource.bookings)) throw new Error("Incomplete Medley bookings");
+    for (const booking of row.resource.bookings) {
+      const start = stockholmTime(booking.duration?.start), end = stockholmTime(booking.duration?.end);
+      const activity = booking.product?.name?.trim().replace(/^[*.]+/u, "").trim();
+      if (!activity || !start || !end || start.date !== end.date || start.minute >= end.minute) throw new Error("Unrecognized Medley lane booking");
+      if (start.date >= from && start.date <= to) {
+        for (const lane of laneIds) events.push({ date: start.date, start: start.minute, end: end.minute, activity, lane, composite });
+      }
+    }
+  }
+  for (const lane of lanes) {
+    const rows = schedule.filter(row => row.resource?.id === lane.id && row.resource.name.trim() === lane.name);
+    if (rows.length !== 1) throw new Error("Incomplete Medley lane timetable");
+    add(rows[0], [lane.id]);
+  }
+  // Fjärås also offers school and whole-basin bookings as composite resources.
+  if (slug === "fjaras-simhall") {
+    for (const row of schedule) {
+      const name = row.resource.name.trim();
+      if (name === "Skola bana 4-6") add(row, lanes.filter(lane => lane.number >= 4 && lane.number <= 6).map(lane => lane.id), true);
+      if (name === "Motionsbassäng" || name === "Simhallen") add(row, lanes.map(lane => lane.id), true);
+    }
+  }
+  const windows = [];
+  for (const date of [...new Set(events.map(booking => booking.date))].sort()) {
+    const day = events.filter(booking => booking.date === date);
+    const times = [...new Set(day.flatMap(booking => [booking.start, booking.end]))].sort((a, b) => a - b);
+    for (const [i, start] of times.slice(0, -1).entries()) {
+      const end = times[i + 1], active = day.filter(item => item.start <= start && end <= item.end);
+      if (!active.length) continue;
+      const activities = [...new Set(active.map(item => item.activity))].sort();
+      const publicCount = lanes.filter(lane => {
+        const labels = active.filter(booking => booking.lane === lane.id);
+        return labels.some(booking => !booking.composite) && labels.every(booking => publicActivity.test(booking.activity));
+      }).length;
+      const allReserved = new Set(active.map(booking => booking.lane)).size === lanes.length && activities.every(label => reservedActivity.test(label));
+      const publicLanes = publicCount || (allReserved ? 0 : null);
+      const last = windows.at(-1);
+      if (last?.date === date && last.end === start && last.publicLanes === publicLanes && last.activities.join("\n") === activities.join("\n")) last.end = end;
+      else windows.push({ date, start, end, publicLanes, activities });
+    }
+  }
+  return { lanes: lanes.length, windows };
+}
+
+function venueConfig($) {
+  const config = $("script").map((_, node) => $(node).text().match(/const facility\s*=\s*(\{[^;]+\});/u)?.[1]).get().at(0);
+  try { return config && JSON.parse(config); } catch { return undefined; }
+}
+
+async function readLaneSchedule(link, slug, home, fetchOfficial, from, to) {
+  const $ = load(await fetchOfficial(link.url)), venue = venueConfig($);
+  if ($("link[rel=canonical]").attr("href") !== link.url || !$("medley-pool-schedule").length || venue?.slug !== slug || venue.key !== home.key) return null;
+  if (!Number.isInteger(venue.key)) throw new Error("Missing Medley booking unit");
+  const api = "https://api-brp.medley.se/BusinessUnits/" + venue.key + "/BookableResources";
+  const pools = (await fetchOfficial(api, "json")).filter(pool => pool.name === groups[slug]);
+  if (!pools.length) return null;
+  if (pools.length !== 1 || !Number.isInteger(pools[0].id)) throw new Error("Ambiguous Medley swim hall resource");
+  const base = api + "/" + pools[0].id;
+  const [resources, schedule] = await Promise.all([fetchOfficial(base + "/Items", "json"),
+    fetchOfficial(base + "/Schedule?itemId=0&periodStart=" + from + "&periodEnd=" + to, "json")]);
+  if (!Array.isArray(resources)) throw new Error("Unrecognized Medley lane resources");
+  return resources.length ? medleyLaneWindows(resources, schedule, from, to, slug) : null;
+}
+
+function publicWindows(section, windows, length, today) {
+  if (section.reservationOnly) return [];
+  const swim = section.hours.filter(group => group.kind === "swim");
+  const dedicated = swim.filter(group => group.poolLength === length || !group.poolLength && group.poolKind === "lap");
+  const groups = dedicated.length ? dedicated : swim.filter(group => !group.poolLength && !group.poolKind);
+  const open = new Map();
+  return windows.filter(window => window.date >= today).flatMap(window => {
+    if (!open.has(window.date)) {
+      const slots = groups.flatMap(group => publicHoursFor(section, group, window.date) ?? []).filter(slot => !slot.restricted);
+      const merged = [];
+      for (const { start, end } of slots.sort((a, b) => a.start - b.start)) {
+        const last = merged.at(-1);
+        if (last && last.end >= start) last.end = Math.max(last.end, end);
+        else merged.push({ start, end });
+      }
+      open.set(window.date, merged);
+    }
+    return open.get(window.date).flatMap(slot => {
+      const start = Math.max(window.start, slot.start), end = Math.min(window.end, slot.end);
+      return start < end ? [{ ...window, start, end }] : [];
+    });
+  });
+}
+
+export async function collectMedleyLanes(section, previous, homeHtml, fetchOfficial, trySource, checkedAt, today) {
+  const slug = section.website?.split("/").at(-2);
+  if (!Object.hasOwn(groups, slug)) return;
+  const url = section.website + "bassangschema/";
+  // A facts-page outage may have left these schedule-derived counts in the prior pool inventory.
+  section.pools = section.pools.map(pool => {
+    if (pool.lanesSource?.url !== url) return pool;
+    const { lanes: _lanes, lanesSource: _source, ...facts } = pool;
+    return facts;
+  });
+  const link = section.schedules.find(item => item.url === url);
+  if (!link) return;
+  const $ = load(homeHtml), home = venueConfig($);
+  if ($('link[rel=canonical]').attr('href') !== section.website || home?.slug !== slug || !Number.isInteger(home.key)) return;
+  const to = new Date(Date.parse(today) + 6 * 86_400_000).toISOString().slice(0, 10);
+  const current = await trySource(url, () => readLaneSchedule(link, slug, home, fetchOfficial, today, to));
+  const length = outdoor50m.has(slug) ? 50 : 25;
+  const pools = section.pools.filter(pool => pool.length === length && (!pool.kind || pool.kind === "lap"));
+  const pool = pools.length === 1 ? pools[0] : undefined;
+  let lanes;
+  if (current) {
+    if (pool?.lanes && pool.lanes !== current.lanes) return;
+    Object.assign(link, { from: today, to, windows: publicWindows(section, current.windows, length, today), checkedAt });
+    lanes = current.lanes;
+  } else if (current === undefined) {
+    const old = previous?.schedules.find(item => item.url === url && item.from <= today && item.to >= today && item.windows && item.checkedAt);
+    if (!old) return;
+    Object.assign(link, { from: old.from, to: old.to, windows: publicWindows(section, old.windows, length, today), checkedAt: old.checkedAt });
+    if (old.length === length) lanes = previous.pools.find(item => item.length === length)?.lanes;
+  } else return;
+  if (pool) {
+    link.length = length;
+    if (lanes && !pool.lanes) {
+      section.pools = section.pools.map(item => item === pool ? { ...pool, lanes, lanesSource: { url, checkedAt: link.checkedAt } } : item);
+    }
+  }
+}

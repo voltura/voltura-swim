@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { collectSkarblacka, medleyLaneWindows } from "../scripts/skarblacka.mjs";
+import { collectSkarblacka } from "../scripts/skarblacka.mjs";
+import { collectMedleyLanes, medleyLaneWindows } from "../scripts/medley-lanes.mjs";
 
 const date = "2026-12-03", stamp = date + "T06:00:00Z";
 const site = "https://www.medley.se/skarblackabadet/", url = site + "bassangschema/";
@@ -23,10 +24,11 @@ test("Medley's dated lane windows count explicit lap swimming and omit unproven 
 
 test("Skärblacka refresh updates venue features and dates independently of source outages", async () => {
   const source = { url: "https://norrkoping.se/download/example.pdf#page=7", checkedAt: "2026-11-30T12:00:00Z" };
-  const make = () => ({ website: site, pools: [], amenities: {}, sources: { hours: { url: site + "oppettider/", checkedAt: stamp } },
+  const make = () => ({ website: site, exceptions: [], holidays: [],
+    hours: [{ kind: "swim", week: Array(7).fill([{ start: 0, end: 1440 }]) }], pools: [], amenities: {}, sources: { hours: { url: site + "oppettider/", checkedAt: stamp } },
     schedules: [{ title: "Bassängschema", url }] });
   const old = { ...make(), pools: [{ kind: "lap", length: 25 }], sources: { details: source } };
-  const home = '<link rel="canonical" href="' + site + '"><header class="header-v2-facility-hero"><ul class="feature-list">' +
+  const home = '<script>const facility = {"slug":"skarblackabadet","key":17174};</script>' + '<link rel="canonical" href="' + site + '"><header class="header-v2-facility-hero"><ul class="feature-list">' +
     ["Bastu", "Café", "Barnplask", "Hopptorn & trampolin"].map(label => '<li><span title="' + label + '"></span></li>').join("") +
     '</ul></header><article class="post-footer"><h3>Skärblackabadet driftas av Medley.</h3><p>Här finns två bassänger.</p></article>';
   const fetchPage = async request => {
@@ -37,18 +39,23 @@ test("Skärblacka refresh updates venue features and dates independently of sour
     throw new Error("Temporary source outage");
   };
   const attempt = async (_, read) => { try { return await read(); } catch { return undefined; } };
+  const collect = async (section, prior, fetchPage, checkedAt, today) => {
+    await collectSkarblacka(section, prior, home, fetchPage, attempt, checkedAt);
+    await collectMedleyLanes(section, prior, home, fetchPage, attempt, checkedAt, today);
+  };
   const fresh = make();
-  await collectSkarblacka(fresh, old, home, fetchPage, attempt, stamp, date);
-  assert.deepEqual(fresh.pools, [{ name: "25-metersbassäng", kind: "lap", length: 25, lanes: 2 }, { name: "Barnplask", kind: "leisure" }]);
+  await collect(fresh, old, fetchPage, stamp, date);
+  assert.deepEqual(fresh.pools, [{ name: "25-metersbassäng", kind: "lap", length: 25, lanes: 2, lanesSource: { url, checkedAt: stamp } }, { name: "Barnplask", kind: "leisure" }]);
   assert.equal(fresh.poolCount, 2);
   assert.equal(fresh.amenities.divingTower, undefined);
   assert.deepEqual(fresh.sources.details, source);
   assert.equal(fresh.schedules[0].windows.length, 3);
   assert.equal(fresh.schedules[0].checkedAt, stamp);
   const retry = make();
-  await collectSkarblacka(retry, fresh, home, async () => { throw new Error("Unavailable"); }, attempt, "2026-12-04T06:00:00Z", "2026-12-04");
-  assert.deepEqual(retry.schedules, fresh.schedules);
+  await collect(retry, fresh, async () => { throw new Error("Unavailable"); }, "2026-12-04T06:00:00Z", "2026-12-04");
+  assert.equal(retry.schedules[0].checkedAt, stamp);
+  assert.deepEqual(retry.schedules[0].windows, []);
   const expired = make();
-  await collectSkarblacka(expired, fresh, home, async () => { throw new Error("Unavailable"); }, attempt, "2026-12-10T06:00:00Z", "2026-12-10");
+  await collect(expired, fresh, async () => { throw new Error("Unavailable"); }, "2026-12-10T06:00:00Z", "2026-12-10");
   assert.equal(expired.schedules[0].windows, undefined);
 });
