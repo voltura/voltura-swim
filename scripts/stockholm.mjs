@@ -71,10 +71,14 @@ const outdoorAccessReports = new Map([
     note: "Tillgänglighet – Stadens utredning från 2025 beskriver stora brister vid angöringen till entrén och inne i byggnaden.",
   }],
 ]);
-// Counts come from the physical size column of the 2026 existing-facility tables.
+// Counts come from municipal facility inventories or full-basin photographs of fixed lane markings.
 const cityLapLanes = {
   "akeshovs-simhall": { page: 23, count: 6, pools: 2 },
   "beckomberga-simhall": { page: 22, count: 4, pools: 1 },
+  "eriksdalsbadets-utomhusbassanger": {
+    url: "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2024-04-23/agenda/signerad-upprustning-och-ombyggnation-av-eriksdalsbadet-reviderat-inriktningsbeslutpdf?downloadMode=open#page=4",
+    length: 50, count: 8, pools: 1, checkedAt: "2026-12-03T22:12:56Z",
+  },
   "farsta-simhall": { page: 48, count: 6, pools: 1 },
   "forsgrenska-badet": { page: 36, count: 6, pools: 1 },
   "gih-badet": { page: 33, count: 6, pools: 1 },
@@ -83,6 +87,10 @@ const cityLapLanes = {
   sandsborgsbadet: { page: 40, count: 5, pools: 1 },
   "skarholmens-simhall": { page: 56, count: 6, pools: 1 },
   "tensta-simhall": { page: 15, count: 6, pools: 1 },
+  vanadisbadet: {
+    url: "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2025-10-20/agenda/projektdirektiv-vanadisbadet2226501-0pdf?downloadMode=open#page=4",
+    count: 4, pools: 1, checkedAt: "2026-12-03T22:12:56Z",
+  },
   "vastertorps-simhall": { page: 52, count: 6, pools: 1 },
 };
 export const outdoorApi = city + "/api/serviceunitsapi/serviceunits?page%5Blimit%5D=50&page%5Boffset%5D=0&sort=Name&filter%5Bservicetype.id%5D=128";
@@ -895,11 +903,12 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const laneInventory = cityLapLanes[item.id];
   if (laneInventory) {
-    const lapPools = pools.filter(pool => pool.kind === "lap" && pool.length === 25 && pool.quantity === undefined);
+    const lapPools = pools.filter(pool => pool.kind === "lap" && pool.length === (laneInventory.length ?? 25) && pool.quantity === undefined);
     if (lapPools.length === laneInventory.pools) for (const pool of lapPools) {
       if (pool.lanes !== undefined) continue;
       pool.lanes = laneInventory.count;
-      pool.lanesSource = fieldSource(laneInventory.url ?? `${cityFacilityInventory}#page=${laneInventory.page}`, "2026-12-03T19:21:55Z");
+      pool.lanesSource = fieldSource(laneInventory.url ?? `${cityFacilityInventory}#page=${laneInventory.page}`,
+        laneInventory.checkedAt ?? "2026-12-03T19:21:55Z");
     }
   }
   if (item.id === yearRound && main.find(`img[src*='${nalstabadetLapPhoto}']`).length) {

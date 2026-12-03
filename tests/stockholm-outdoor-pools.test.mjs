@@ -56,6 +56,22 @@ test("Stockholm reads outdoor depths from named basin facts rather than visitor 
   assert.deepEqual(parseSection(html, { id, url, name: id, environment: "outdoor" }, checkedAt).visit.notes, []);
 });
 
+test("Reviewed city photographs establish outdoor lane counts for the pictured basin", () => {
+  const sections = [
+    parsePoolPage("eriksdalsbadets-utomhusbassanger", [
+      "50-metersbassäng avsedd för motionssim och lek, djup 190 cm",
+      "25-metersbassäng, djup 120 cm",
+    ]),
+    parsePoolPage("vanadisbadet", ["25-meters bassäng, djup 0,9–1,9 meter", "Barnbassäng, djup 0,6–1,15 meter"]),
+  ];
+  assert.deepEqual(sections.map(section => section.pools.map(pool => pool.lanes)), [[8, undefined], [4, undefined]]);
+  assert.ok(sections[0].pools[0].lanesSource.url.endsWith("eriksdalsbadet-reviderat-inriktningsbeslutpdf?downloadMode=open#page=4"));
+  assert.ok(sections[1].pools[0].lanesSource.url.endsWith("projektdirektiv-vanadisbadet2226501-0pdf?downloadMode=open#page=4"));
+  assert.ok(sections.every(section => section.closure && !section.schedules.some(schedule => schedule.windows?.length)));
+  assert.equal(parsePoolPage("eriksdalsbadets-utomhusbassanger", ["25-metersbassäng"]).pools[0].lanes, undefined);
+  assert.equal(parsePoolPage("vanadisbadet", ["25-meters bassäng med 5 simbanor"]).pools[0].lanes, 5);
+});
+
 test("Hägerstensbadet reports its large pool dimensions and diving rule together", () => {
   const largePool = "Stora bassängen är 25 meter lång och 12,5 meter bred. Bottendjupet är endast 1–1,40 meter, vilket innebär att dykförbud gäller på Hägerstensbadet.";
   const { pools, visit, amenities } = parsePoolPage("hagerstensbadet", [largePool, "Plaskdamm."]);
