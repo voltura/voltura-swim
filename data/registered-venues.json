@@ -7188,6 +7188,19 @@
     }],
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",
+    "visitPages": [{
+      "url": "https://gottsundabadet.se/bad/",
+      "title": "Motionssim på Gottsundabadet",
+      "rules": [{
+        "heading": "Motionssim",
+        "pattern": "Vi har alltid minst en motionsbana",
+        "text": "Under badets öppettider finns minst en bana för motionssim i stora bassängen."
+      }, {
+        "heading": "Motionssim",
+        "pattern": "under lördagens pooldisco har vi två banor för motionssim\\.",
+        "text": "Under lördagens pooldisco finns två banor för motionssim."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://gottsundabadet.se/bad/kiosk/",
       "keys": ["cafe"],
@@ -13904,6 +13917,15 @@
     "id": "alundabadet",
     "name": "Alundabadet",
     "operator": "Östhammars kommun",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 5,
+        "lanesSource": {
+          "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/alundabadet/",
+          "checkedAt": "2026-12-03T22:37:00Z"
+        }
+      }
+    },
     "municipalityCode": "0382",
     "format": "osthammarPools",
     "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
@@ -16693,6 +16715,14 @@
   {
     "id": "ekangsbadet",
     "name": "Ekängsbadet",
+    "visitPages": [{
+      "url": "https://surahammar.se/kultur-fritid-och-turism/ekangsbadet/oppettider-pa-ekangsbadet.html",
+      "title": "Motionssim på Ekängsbadet",
+      "rules": [{
+        "pattern": "då vuxensim /lunchsim pågår samtidigt som hydrohex finns det 2 st banor för rundsim",
+        "text": "När vuxensim eller lunchsim sammanfaller med Hydrohex finns två banor för rundsim."
+      }]
+    }],
     "municipalityCode": "1907",
     "operator": "Surahammars kommun",
     "format": "ekangsbadetHours",
@@ -16740,6 +16770,15 @@
       }
     },
     "name": "Tillbergabadet",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 3,
+        "lanesSource": {
+          "url": "https://www.vasteras.se/images/18.3f374f36172a20f31192462f/1592463806300/Tillbergabadet-webb.jpg",
+          "checkedAt": "2026-12-03T22:42:00Z"
+        }
+      }
+    },
     "municipalityCode": "1980",
     "operator": "Tillberga Grannskap",
     "amenitiesPage": {
@@ -24581,6 +24620,15 @@
   },
   {
     "id": "kopings-bad-och-sport",
+    "visitPages": [{
+      "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/bassanger-och-vattenrutchkanor.html",
+      "title": "Bassänger och vattenrutschbana",
+      "rules": [{
+        "heading": "Stora bassängen",
+        "pattern": "^Den största bassängen är 25 meter med 6 alternativt 8 banor\\.",
+        "text": "Stora bassängen kan delas in i 6 eller 8 banor på 25 meter."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/infor-ditt-besok-hos-oss/oppettider.html",
       "keys": ["cafe", "relaxArea", "divingTower"],
