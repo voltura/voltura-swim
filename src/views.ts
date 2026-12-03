@@ -299,6 +299,8 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
   const { t, locale, now, online } = ctx;
   const status = availability(facility, now, online, [section]);
   const reservationOnly = section.reservationOnly && status.kind === "unconfirmed";
+  const booking = facility.operator === "Medley"
+    ? section.booking.filter(link => link.url === section.sources.booking?.url) : section.booking;
   const publicToday = status.kind === "unconfirmed" && !status.today.length ? null : status.today;
   const date = localClock(now).date;
   const overrides = [...new Set(section.exceptions.filter(item => item.to >= date).flatMap(item => [item.from, item.to]))].sort().slice(0, 7);
@@ -307,7 +309,7 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
     ${section.address ? `<p class="muted">${e(section.address)}</p>` : ""}
     ${section.sources.hours.referenceDate ? `<p class="muted">${e(t("checked", { date: formattedDate(section.sources.hours.referenceDate, locale) }))} ·
       <a href="${href(section.sources.hours.url)}" target="_blank" rel="noopener">${e(t("currentHours"))}</a></p>` : ""}
-    ${reservationOnly ? (section.booking?.length ? `<ul class="links">${section.booking.map(link =>
+    ${reservationOnly ? (booking?.length ? `<ul class="links">${booking.map(link =>
       `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : "")
       : `<div class="section-today"><strong>${e(t("todayHours"))}</strong>${intervals(publicToday, t)}</div>`}
     ${section.hours.some(group => group.kind === "entry") ? `<details class="entry"><summary>${e(t("publicHours"))}</summary>${section.hours.filter(group => group.kind === "entry").map(group => weekly(section, group, ctx)).join("")}</details>` : ""}

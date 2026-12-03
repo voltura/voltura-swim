@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { parseMedley } from "../scripts/medley.mjs";
+import { collectStockholmMedleyPoolFacts } from "../scripts/medley-stockholm-pool-facts.mjs";
+
+const today = "2026-12-03";
+const checkedAt = today + "T19:00:00Z";
+const home = '<script type="application/ld+json">{"geo":{"latitude":59.4,"longitude":18.1},"address":{"streetAddress":"Gatan 1"}}</script>';
+const publicWeek = '<table><tbody><tr><td>Simhall</td>' + '<td class="closed">Stängt</td>'.repeat(7) + '</tr></tbody></table>';
+const venue = id => ({ id, name: id, url: `https://www.medley.se/${id}/`, environment: "indoor" });
+const page = (url, article) => `<link rel="canonical" href="${url}"><main><article>${article}</article></main>`;
+
+test("Medley reads basin-specific teaching lengths and keeps Myrsjö's basins planned", () => {
+  const solna = venue("solna-simhall");
+  const facts = "<p>Nya Solna simhall invigdes i september 2022. I familjevänliga Solna simhall finns gott om plats i den stora 25 metersbassängen med 12 banor som håller 27 grader (djup 1,2-1,8 meter). Undervisningsbassängen som är 12x7,5 meter med 0,9 meters djup håller 29 grader. Simhallen har också en flexibel multibassäng med höj- och sänkbar botten. Den är 10x5 meter med 2 meters djup och håller 33 graders värme.</p>";
+  const section = parseMedley(solna, home, publicWeek, page(solna.url + "bad/", facts), today, checkedAt).sections[0];
+  assert.deepEqual(section.pools.map(pool => [pool.kind, pool.length, pool.temperature]), [
+    ["lap", 25, [27, 27]], ["teaching", 12, [29, 29]], ["teaching", 10, [33, 33]],
+  ]);
+  assert.equal(section.pools[0].lanes, 12);
+
+  const myrsjo = venue("myrsjo-badhus");
+  const planned = "<p>1 motions- och träningsbassäng om 25 x 20 meter</p>"
+    + "<p>12,5 meter multibassäng med höj- och sänkbar botten</p>"
+    + "<p>1 familjebad med barnbassäng för de minsta och en undervisningsbassäng</p>"
+    + "<p>8–10 simbanor</p><p>Vattnet håller härliga 28 - 34 °C grader.</p>";
+  const facility = parseMedley(myrsjo, home + "<main><h1>Snart öppnar Myrsjö badhus</h1></main>", "",
+    page(myrsjo.url + "bad/", planned), today, checkedAt);
+  assert.equal(facility.upcoming, true);
+  assert.deepEqual(facility.sections[0].pools.find(pool => pool.name === "Multibassäng"),
+    { name: "Multibassäng", kind: "teaching", length: 12.5 });
+  assert.equal(facility.sections[0].pools.some(pool => pool.lanes || pool.temperature), false);
+});
+
+test("Medley keeps the operator's weather-dependent readings approximate", async () => {
+  const huvudsta = venue("huvudstabadet");
+  const url = huvudsta.url + "bassangschema/";
+  const blank = () => ({ sources: {}, pools: [
+    { name: "barnbassäng", kind: "leisure" }, { name: "50-metersbassäng", kind: "lap", length: 50, lanes: 8 },
+  ] });
+  const refresh = async (html, prior, time) => {
+    const section = blank();
+    await collectStockholmMedleyPoolFacts(huvudsta, section, prior,
+      async requested => { assert.equal(requested, url); return html; },
+      async (_url, read) => html === undefined ? undefined : read(), time);
+    return section;
+  };
+  const first = await refresh(page(url, "<h4>Fakta</h4><ul><li>Barnplask: Djup 15-34 cm, cirka 25 grader beroende på väderlek</li>"
+    + "<li>50-metersbassäng: Undervisningsdel: Djup 60 cm, Bana 1-8 : Djup 120-180cm. Vattentemp cirka 25 grader beroende på väderlek.</li></ul>"),
+  undefined, checkedAt);
+  assert.deepEqual(first.pools.map(pool => [pool.temperature, pool.temperatureApproximate, pool.temperatureSource?.checkedAt]),
+    [[undefined, 25, checkedAt], [undefined, 25, checkedAt]]);
+  assert.equal(first.pools[1].lanes, 8);
+  assert.deepEqual(await refresh(undefined, first, today + "T20:00:00Z"), first);
+  assert.deepEqual(await refresh(page(url, "<h4>Fakta</h4><p>Vattentemperatur 25 grader</p>"), first, checkedAt), blank());
+});

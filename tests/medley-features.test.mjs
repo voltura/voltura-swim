@@ -25,7 +25,7 @@ test("Medley reports confirmed pool lifts, preserves the guide on outage, and wi
       if (url === homepage) return site([], homepage);
       if (url === homepage + "oppettider/") return week;
       if (url === access && poolGuide !== undefined) return `<link rel="canonical" href="${access}"><main>
-        <h4>Inne i badhuset</h4><p>Hiss finns till receptionen.</p><h4>Till bassängrummet</h4><p>${poolGuide}</p></main>`;
+        <h1>Tillgänglighetsinformation Järfällabadet</h1><h4>Inne i badhuset</h4><p>Hiss finns till receptionen.</p><h4>Till bassängrummet</h4><p>${poolGuide}</p></main>`;
       throw new Error("Source unavailable");
     }, async (_url, read) => { try { return await read(); } catch { return undefined; } }, previous,
     previous ? date + "T13:00Z" : checkedAt, date);
@@ -41,6 +41,68 @@ test("Medley reports confirmed pool lifts, preserves the guide on outage, and wi
   assert.deepEqual(outage.visit.notes, section.visit.notes);
   const removed = (await refresh("Multibassäng 1 nås från flexomklädningsrummet.", previous)).sections[0];
   assert.ok(!removed.visit.notes.some(note => note.startsWith("Tillgänglighet – ")));
+});
+
+test("Medley accessibility refresh verifies facility identity, water-entry scope and source dates", async () => {
+  const operator = "https://www.medley.se/";
+  const nacken = operator + "nackenbadet/tillganglighetsinformation-nacka-simhall/";
+  const solna = operator + "solna-simhall/tillganglighetsinformation-solna-simhall/";
+  const sora = operator + "sora-simhall/tillganglighetsinformation-sora-simhall/";
+  const municipal = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
+  const ids = ["nackenbadet", "solna-simhall", "sora-simhall", "norskogsbadet"];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + [...ids, ...Array.from({ length: 8 }, (_, i) => "other-" + i)]
+    .map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
+  const guide = (url, title, body) => `<link rel="canonical" href="${url}"><main><h1>${title}</h1>${body}</main>`;
+  const nackenTitle = "Tillgänglighetsinformation Näckenbadet";
+  const lift = "<h3>Hiss</h3><ul><li>Inne i simhallen finns det hiss för att komma ner i bägge bassängerna.</li></ul>";
+  const sources = {
+    [nacken]: guide(nacken, nackenTitle, lift),
+    [solna]: guide(solna, "Tillgänglighetsinformation Solna simhall", "<h3>Till bassängrummet</h3><p>Direkt via FLEX, når du simhallen.</p>"),
+    [sora]: guide(sora, "Tillgänglighetsinformation Söra Simhall", "<h3>Inne i badhuset</h3><p>Receptionen ligger en trappa upp och nås via trappor eller hiss i entréplan.</p><h3>Till omklädningsrummen</h3><p>En duschstol finns i anslutning till herrarnas duschrum.</p>"),
+    [municipal]: guide(municipal, "Näckenbadet", "<h2>Fakta</h2><ul><li>Tillgänglighetsanpassad bassänghiss.</li></ul>"),
+  };
+  const stamp = date + "T13:15Z", later = date + "T17:15Z";
+  const refresh = (pages, stamp, previous) => importMedley(async url => {
+    if (url === operator + "vara-anlaggningar/") return directory;
+    if (url === operator + "sitemap-0.xml") return `<urlset><url><loc>${nacken}</loc></url></urlset>`;
+    if (Object.hasOwn(pages, url)) {
+      if (!pages[url]) throw new Error("Source unavailable");
+      return pages[url];
+    }
+    const [, id, path] = new URL(url).pathname.split("/");
+    if (!ids.includes(id)) throw new Error("Unconfigured venue");
+    if (!path) return site([], url);
+    if (path === "oppettider") return week;
+    throw new Error("Unconfigured source");
+  }, async (_url, fn) => { try { return await fn(); } catch { return undefined; } }, previous, stamp, date);
+  const section = ({ venues }, id) => venues.find(venue => venue.id === "medley-" + id).sections[0];
+  const note = (result, id) => section(result, id).visit?.notes.find(note => note.startsWith("Tillgänglighet – "));
+  const flag = (result, id) => section(result, id).amenities.accessible;
+  const result = await refresh(sources, stamp);
+  assert.deepEqual(flag(result, "nackenbadet"), { available: true, source: { url: nacken, checkedAt: stamp } });
+  assert.match(note(result, "nackenbadet"), /hiss ner i vattnet i två bassänger/u);
+  assert.doesNotMatch(note(result, "nackenbadet"), /25-meters|undervisning|småbarn/u);
+  assert.ok(section(result, "nackenbadet").visit.links.some(link => link.url === nacken));
+  assert.deepEqual(flag(result, "solna-simhall"), { available: true, source: { url: solna, checkedAt: stamp } });
+  assert.match(note(result, "solna-simhall"), /direkt ingång till simhallen/u);
+  assert.deepEqual(flag(result, "sora-simhall"), { available: true, source: { url: sora, checkedAt: stamp } });
+  assert.match(note(result, "sora-simhall"), /från entréplanet till receptionen/u);
+  assert.doesNotMatch(note(result, "sora-simhall"), /bassänglift|ner i vattnet/u);
+  assert.equal(flag(result, "norskogsbadet"), undefined);
+
+  const missing = await refresh({ ...sources, [nacken]: undefined }, later, { facilities: result.venues });
+  assert.deepEqual(flag(missing, "nackenbadet"), flag(result, "nackenbadet"));
+  assert.equal(note(missing, "nackenbadet"), note(result, "nackenbadet"));
+  const corrected = await refresh({ ...sources,
+    [nacken]: guide(nacken, nackenTitle, "<h3>Omklädningsrum</h3><p>Här finns en tillgänglighetsanpassad toalett.</p>"),
+  }, later, { facilities: result.venues });
+  assert.equal(note(corrected, "nackenbadet"), undefined);
+  assert.equal(flag(corrected, "nackenbadet"), undefined);
+  const wrongVenue = await refresh({ ...sources,
+    [nacken]: guide(nacken, "Tillgänglighetsinformation Nacka simhall", lift),
+  }, later);
+  assert.deepEqual(flag(wrongVenue, "nackenbadet"), { available: true, source: { url: municipal, checkedAt: later } });
+  assert.match(note(wrongVenue, "nackenbadet"), /Nacka kommun uppger att det finns en bassänglift/u);
 });
 
 test("Medley reads explicit features at the current venue and requires specific evidence for a diving tower", () => {

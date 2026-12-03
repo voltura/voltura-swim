@@ -185,9 +185,30 @@ function publicWindows(section, windows, length, today, solnaPool) {
   });
 }
 
+function tabyPublicWindows(section, windows, today) {
+  if (section.reservationOnly) return [];
+  return windows.filter(window => window.date >= today).flatMap(window => {
+    let segments = [window];
+    // Both halves are under a single order. Only publish counts during the
+    // 50 m hours that Medley advertises for each activity in that count.
+    for (const activity of window.activities) {
+      const label = activity.toLowerCase() === "snabbana" ? "50-m snabbsim" : "50-m motionssim";
+      const group = section.hours.find(item => item.kind === "swim" && item.poolLength === 50 && item.label.toLowerCase() === label);
+      if (!group) return [];
+      const slots = (publicHoursFor(section, group, window.date) ?? []).filter(slot => !slot.restricted);
+      segments = segments.flatMap(segment => slots.flatMap(slot => {
+        const start = Math.max(segment.start, slot.start), end = Math.min(segment.end, slot.end);
+        return start < end ? [{ ...segment, start, end }] : [];
+      }));
+    }
+    return segments;
+  });
+}
+
 export async function collectMedleyLanes(section, previous, homeHtml, fetchOfficial, trySource, checkedAt, today) {
   const slug = section.website?.split("/").at(-2);
   const isSolna = slug === "solna-simhall";
+  const isTaby = slug === "taby-simhall";
   const divided = dividedGroups(slug);
   if (!divided && !Object.hasOwn(groups, slug)) return;
   const url = section.website + "bassangschema/";
@@ -206,10 +227,12 @@ export async function collectMedleyLanes(section, previous, homeHtml, fetchOffic
   const length = divided || outdoor50m.has(slug) ? 50 : 25;
   const pools = section.pools.filter(pool => pool.length === length && (!pool.kind || pool.kind === "lap"));
   const pool = pools.length === 1 ? pools[0] : undefined;
+  const admittedLanes = windows => isTaby ? tabyPublicWindows(section, windows, today)
+    : publicWindows(section, windows, length, today, isSolna ? 2 : undefined);
   let lanes;
   if (current) {
     if (pool?.lanes && current.lanes && pool.lanes !== current.lanes) return;
-    const windows = publicWindows(section, current.windows, length, today, isSolna ? 2 : undefined);
+    const windows = admittedLanes(current.windows);
     Object.assign(link, { from: today, to, windows, checkedAt });
     lanes = current.lanes;
     for (const { pool, title, windows } of current.secondary ?? []) {
@@ -219,7 +242,7 @@ export async function collectMedleyLanes(section, previous, homeHtml, fetchOffic
   } else if (current === undefined) {
     const old = previous?.schedules.find(item => item.url === url && item.from <= today && item.to >= today && item.windows && item.checkedAt);
     if (!old) return;
-    const windows = publicWindows(section, old.windows, length, today, isSolna ? 2 : undefined);
+    const windows = admittedLanes(old.windows);
     Object.assign(link, { from: old.from, to: old.to, windows, checkedAt: old.checkedAt });
     if (old.length === length) lanes = previous.pools.find(item => item.length === length)?.lanes;
     if (isSolna) for (const { pool, title } of solnaSecondaryPools) {

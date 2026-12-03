@@ -1,7 +1,9 @@
 import { load } from "cheerio";
+import { addDays, weekday } from "../src/availability.ts";
 import { collectSoraPoolTemperatures, hasNamedTemperatureSource, refreshMedleyPoolTemperatures } from "./medley-pool-temperatures.mjs";
 import { collectMedleyLanes, solnaMaintenancePool } from "./medley-lanes.mjs";
 import { collectFamilyPoolTemperatures } from "./medley-family-temperatures.mjs";
+import { applyStockholmMedleyPoolLengths, collectStockholmMedleyPoolFacts } from "./medley-stockholm-pool-facts.mjs";
 import { collectSkarblacka } from "./skarblacka.mjs";
 import { applyAccessibilityGuide } from "./municipal-accessibility.mjs";
 import { addLinkedVisitorAmenities, facilityPageText, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
@@ -10,6 +12,8 @@ import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sour
 const medley = "https://www.medley.se";
 export const medleyDirectory = medley + "/vara-anlaggningar/";
 const medleySitemap = medley + "/sitemap-0.xml";
+const bookedActivityHours = /^öppet (?:endast )?i samband med bokad(?: aktivitet|e aktiviteter)$/iu;
+const openSwimUrl = website => website + "oppet-bad/";
 
 function accessibilityLinks(xml) {
   const links = new Map();
@@ -24,6 +28,7 @@ function accessibilityLinks(xml) {
 
 const municipalSwimming = new Set(["alvsbyns-sportcenter", "balsta-simhall", "orjanshallen", "vattenpalatset-kaskad"]);
 const outdoor = new Set(["norskogsbadet", "svedenbadet", "huvudstabadet", "simstadion"]);
+const outdoorAdmissionLabels = new Map([["huvudstabadet", "Huvudstabadet"], ["svedenbadet", "Öppettider"]]);
 const municipalities = {
   jarfallabadet: "Järfälla", "nacka-simhall": "Nacka", nackenbadet: "Nacka",
   "sollentuna-sim-och-sporthall": "Sollentuna", "tyreso-aquarena": "Tyresö", "taby-simhall": "Täby",
@@ -54,47 +59,81 @@ const groupedTeachingPools = new Map([
 ]);
 const nackenbadetMunicipalPage = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
 const nackenbadetProjectFaq = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/nya-nackenbadet/faq/";
+const myrsjoProjectPage = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/orminge-centrum/myrsjosportcentrum/";
+const soraCoursesPage = medley + "/sora-simhall/simskola-simkurser/";
 const poolAccessibility = {
   jarfallabadet: {
+    title: "Tillgänglighetsinformation Järfällabadet",
     heading: "Till bassängrummet",
     pattern: /Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen.*Även 50 m bassängen har lyftplan\./iu,
     summary: "Multibassäng 1 och 50-metersbassängen har lyftplattformar ner i vattnet. Be personalen om hjälp. Multibassäng 1 nås från flexomklädningsrummet och lyftplattformen används med en särskild rullstol.",
   },
   "lidingo-simhall": {
+    title: "Tillgänglighetsinformation Lidingö Simhall",
     heading: "Till bassängrummet",
     pattern: /Direkt via KOMBI, når du Multibassängen som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen/iu,
     summary: "Från kombiomklädningsrummet kommer du till multibassängens lyftplattform. Plattformen används med en särskild rullstol. Be personalen om hjälp.",
   },
   "nacka-simhall": {
+    title: "Tillgänglighetsinformation Nacka simhall",
     heading: "Bassängerna",
     pattern: /Det finns en mobil lift från bassängkanten ner till bassängen\./iu,
     summary: "En mobil bassänglift går från bassängkanten ner i vattnet.",
   },
   nackenbadet: {
-    url: nackenbadetMunicipalPage,
-    heading: "Fakta",
-    pattern: /Tillgänglighetsanpassad bassänghiss\./iu,
-    summary: "Nacka kommun uppger att det finns en bassänglift. Fråga personalen vilken bassäng liften kan användas i.",
+    url: medley + "/nackenbadet/tillganglighetsinformation-nacka-simhall/",
+    title: "Tillgänglighetsinformation Näckenbadet",
+    heading: "Hiss",
+    pattern: /Inne i simhallen finns det hiss för att komma ner i bägge bassängerna\./iu,
+    summary: "Medley uppger att det finns hiss ner i vattnet i två bassänger. Fråga personalen vilka bassänger det gäller.",
+    fallback: {
+      url: nackenbadetMunicipalPage,
+      title: "Näckenbadet",
+      heading: "Fakta",
+      pattern: /Tillgänglighetsanpassad bassänghiss\./iu,
+      summary: "Nacka kommun uppger att det finns en bassänglift. Fråga personalen vilken bassäng liften kan användas i.",
+    },
   },
   "sollentuna-sim-och-sporthall": {
+    title: "Tillgänglighetsinformation Sollentuna sim- och sporthall",
     heading: "Till bassängrummet",
     pattern: /Vid den stora bassängen och undervisningsbassängen finns det patient hissar.*säga till om assistans från personalen.*om du inte har en egen assistans med dig\./iu,
     summary: "Det finns bassängliftar vid 25-metersbassängen och undervisningsbassängen. Be personalen om hjälp om du kommer utan egen assistans.",
   },
+  "solna-simhall": {
+    url: medley + "/solna-simhall/tillganglighetsinformation-solna-simhall/",
+    title: "Tillgänglighetsinformation Solna simhall",
+    heading: "Till bassängrummet",
+    pattern: /Direkt via FLEX, når du simhallen\./iu,
+    summary: "Flexomklädningsrummet har direkt ingång till simhallen.",
+  },
   solskiftesbadet: {
+    title: "Tillgänglighetsinformation Solskiftesbadet",
     pattern: /Solskiftesbadet är endast öppet i samband med bokade aktiviteter\..*En lyft finns för att ta sig i och ur bassängerna, samt en stolslyft till stora bassängen\./iu,
     summary: "Badet är öppet vid bokade aktiviteter. Det finns en lift för att komma i och ur bassängerna och en stollift vid 12-metersbassängen.",
   },
+  "sora-simhall": {
+    url: medley + "/sora-simhall/tillganglighetsinformation-sora-simhall/",
+    title: "Tillgänglighetsinformation Söra Simhall",
+    checks: [
+      { heading: "Inne i badhuset", pattern: /Receptionen ligger en trappa upp och nås via trappor eller hiss i entréplan\./iu },
+      { heading: "Till omklädningsrummen", pattern: /En duschstol finns i anslutning till herrarnas duschrum\./iu },
+    ],
+    summary: "Det finns hiss från entréplanet till receptionen. En duschstol finns vid herrarnas duschrum.",
+  },
   "taby-simhall": {
+    title: "Tillgänglighetsinformation Täby simhall",
     heading: "Plan 2 - Bassäng",
     pattern: /Multibassäng 1 och 2 samt stora bassäng är tillgänglighetsanpassade med trappa och hiss ner i bassäng\./iu,
     summary: "50-metersbassängen och multibassäng 1 och 2 har trappor och hiss ner i vattnet. Se bassängernas egna öppettider inför besöket.",
   },
   "tyreso-aquarena": {
+    title: "Tillgänglighetsinformation Tyresö Aquarena",
     pattern: /Multibassängen är utrustad av en hiss för rullstolsbundna\. Be personal om hjälp för att använda den\./iu,
     summary: "Multibassängen har en bassänglift. Be personalen om hjälp att använda den och se öppettiderna för lek i multibassängen inför besöket.",
   },
   vilundabadet: {
+    title: "Tillgänglighetsinformation Vilundabadet",
     pattern: /Multibassängen är utrustad med en taklyft för rullstolsburna\..*I familjebadet finns en handikappramp så man kan köra ner med rullstol i bassängen\./iu,
     summary: "Multibassängen har en taklift. I familjebadet finns en ramp ner i vattnet som kan användas med rullstol.",
   },
@@ -166,7 +205,7 @@ function rowKind(label, isOutdoor) {
   if (/entré|insläpp|^reception/iu.test(label) && !/simhall/iu.test(label)) return "entry";
   if (/^gym\b/iu.test(label)) return "gym";
   if (/^(?:(?:öppettider\s+)?simhall|(?:öppet|öppettider)(?: för)? allmänhet|bemannade öppettider för simhallen|\d{2}\s*[- ]?m(?:eter[s]?)?[- ]+.*(?:bassäng|motionssim|snabbsim)|(?:stora |lilla |varm|hopp|undervisnings|multi)bassäng|äventyrs|aktivitetsbad|familjebad|kvinnosim|(?:endast )?motions(?:sim|bassäng)|öppet i samband)/iu.test(label)
-      || (isOutdoor && !/café|kafé|kiosk/iu.test(label))) return "swim";
+      || bookedActivityHours.test(label) || (isOutdoor && !/café|kafé|kiosk/iu.test(label))) return "swim";
 }
 
 function timePairs(values) {
@@ -198,8 +237,37 @@ function isoDate(label, today) {
   return date;
 }
 
+function lidingoMultiHours(group, lines, exceptions, today) {
+  const validity = lines.find(line => /^Dessa tider gäller fram till v\s*\d{1,2}\b/iu.test(line));
+  const finalWeek = Number(validity?.match(/\d+/u)?.[0]);
+  const thursday = group.week[3];
+  const oddPlay = thursday?.find(interval => /gäller ojämna veckor/iu.test(interval.note ?? ""));
+  const evenPlay = lines.find(line => /^Torsdagar jämna veckor är öppen för lek/iu.test(line));
+  group.notes.push(...[validity, evenPlay].filter(Boolean));
+  if (oddPlay) group.week[3] = null;
+  if (finalWeek < 2 || finalWeek > 53 || !Number.isInteger(finalWeek)) return;
+
+  const year = isoDate("(24 Dec)", today).slice(0, 4);
+  const januaryFourth = `${year}-01-04`;
+  const weekOne = addDays(januaryFourth, -weekday(januaryFourth));
+  group.validTo = addDays(weekOne, (finalWeek - 1) * 7 - 1);
+  if (!oddPlay) return;
+  const clocks = evenPlay?.match(/\b\d{1,2}:\d{2}\b/gu) ?? [];
+  const evenWindows = clocks.length === 4 ? timePairs(clocks) : null;
+  const morning = thursday.filter(interval => interval !== oddPlay);
+  const currentThursday = addDays(today, 3 - weekday(today));
+  for (let date = currentThursday; date <= group.validTo; date = addDays(date, 7)) {
+    if (exceptions.some(row => row.label === group.label && row.from === date)) continue;
+    const isoWeek = 1 + Math.floor((Date.parse(date) - Date.parse(weekOne)) / (7 * 86_400_000));
+    const intervals = isoWeek % 2 ? thursday
+      : evenWindows && [...morning, ...evenWindows.map(interval => ({ ...interval, note: "Lek" }))];
+    if (intervals) exceptions.push({ label: group.label, kind: group.kind, from: date, to: date, intervals });
+  }
+}
+
 export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
+  const currentMonday = addDays(today, -weekday(today));
   const amenityHours = new Set();
   const info = new Map($("main h4").toArray().flatMap(header => {
     const nodes = $(header).nextUntil("h4,h3", "p,ul");
@@ -215,12 +283,16 @@ export function medleyHours($, venue, today, checkedAt) {
     const amenity = /^(?:café|kafé)$/iu.test(label) ? "cafe"
       : /^hopptorn$/iu.test(label) ? "divingTower" : undefined;
     if ((!kind && !amenity) || cells.length !== 8) return [];
-    const restricted = /kvinnosim|bokad aktivitet|endast motionssim från/iu.test(label) || venue.id === "solskiftesbadet";
+    const restricted = /kvinnosim|bokad aktivitet|endast motionssim från/iu.test(label) || bookedActivityHours.test(label);
     const week = cells.slice(1).map(cell => {
       const el = $(cell);
-      const values = el.find("time[datetime]").toArray().map(node => $(node).attr("datetime"));
-      if (!values.length) return el.find(".closed").length || /stängt/iu.test(el.text()) ? [] : null;
-      return timePairs(values)?.map(interval => ({ ...interval, ...(restricted ? { restricted: true } : {}) })) ?? null;
+      const clocks = el.find("time[datetime]").toArray();
+      if (!clocks.length) return el.find(".closed").length || /stängt/iu.test(el.text()) ? [] : null;
+      return timePairs(clocks.map(node => $(node).attr("datetime")))?.map((interval, index) => {
+        const note = kind === "swim" && (venue.id === "lidingo-simhall" || venue.id === "taby-simhall")
+          ? normal($(clocks[index * 2 + 1]).next("small.oh-info").text()) : "";
+        return { ...interval, ...(restricted && { restricted: true }), ...(note && { note }) };
+      }) ?? null;
     });
     if (amenity) {
       if (week.some(day => day?.length)) amenityHours.add(amenity);
@@ -234,6 +306,9 @@ export function medleyHours($, venue, today, checkedAt) {
     if (play || venue.id === "tyreso-aquarena" && label === "Simhall") {
       notes.push(...(info.get(label) ?? []).filter(line => /endast öppet för simning|åldersgräns/iu.test(line)));
     }
+    if (venue.id === "sollentuna-sim-och-sporthall" && label === "Simhallen (25 m bassäng)") {
+      notes.push(...(info.get(label) ?? []).filter(line => /motionssim|vuxensim|familjebad/iu.test(line)));
+    }
     const group = { label, kind, week, notes, source,
       ...(poolLength ? { poolLength: Number(poolLength) } : {}), ...(poolKind ? { poolKind } : {}) };
     return kind === "swim" && /\bgym\b/iu.test(label) ? [group, { ...group, kind: "gym" }] : [group];
@@ -243,6 +318,7 @@ export function medleyHours($, venue, today, checkedAt) {
   const hours = groups.filter(group => !explicit || group.kind !== "entry" || /entré|insläpp/iu.test(group.label));
   const exceptions = [];
   const notices = [];
+  const tabyHolidayDates = new Set();
   for (const header of $(".info-box h4").toArray()) {
     const label = normal($(header).text());
     const group = hours.find(entry => entry.label.toLowerCase() === label.toLowerCase());
@@ -256,10 +332,20 @@ export function medleyHours($, venue, today, checkedAt) {
       const closed = /\bstängt\b/iu.test(value) || !value && /\bstängt\b/iu.test(name);
       const intervals = closed ? [] : times.length ? timePairs(times) : null;
       if (!intervals) continue;
+      const holiday = /julafton|juldagen|annandag\s*jul|nyårs\s*(?:dagen|afton)|trettondag|påsk|midsommar/iu.test(name);
+      if (venue.id === "taby-simhall" && holiday && label === "Familjebad") tabyHolidayDates.add(date);
       const restricted = group.notes.includes(group.label);
       if (venue.id === "solna-simhall" && group.label === "Simhall" && closed && solnaMaintenancePool(name)) {
         notices.push({ text: `${name} · ${value}`, url: source.url, from: date, to: date });
         continue;
+      }
+      const day = weekday(date);
+      const weekly = group.week[day];
+      if (Object.hasOwn(municipalities, venue.id) && venue.environment === "indoor" && group.kind !== "gym" &&
+          /simtävling|endast för simskola|stänger tidigare/iu.test(name) && currentMonday === addDays(date, -day) &&
+          weekly?.length === intervals.length && weekly.every((time, index) => time.start === intervals[index].start && time.end === intervals[index].end)) {
+        // The weekly table can repeat this week's special hours in the ordinary weekday cell.
+        group.week[day] = null;
       }
       const override = { label: group.label, kind: group.kind, from: date, to: date,
         intervals: restricted ? intervals.map(interval => ({ ...interval, restricted: true })) : intervals };
@@ -275,11 +361,31 @@ export function medleyHours($, venue, today, checkedAt) {
         }
       } else {
         exceptions.push(override);
-        if (!/jul|nyår|trettondag|påsk|midsommar/iu.test(name)) {
+        if (!holiday) {
           notices.push({ text: `${label}: ${name} · ${value}`, url: source.url, from: date, to: date });
         }
       }
     }
+  }
+  const leaveUnconfirmed = (group, date) => {
+    if (!exceptions.some(row => row.label === group.label && row.kind === group.kind && row.from === date)) {
+      exceptions.push({ label: group.label, kind: group.kind, from: date, to: date, unconfirmed: true });
+    }
+  };
+  for (const date of tabyHolidayDates) {
+    for (const group of hours.filter(group => group.kind === "swim" || group.kind === "entry")) leaveUnconfirmed(group, date);
+  }
+  if (venue.id === "sora-simhall") {
+    const teaching = hours.find(group => group.label === "Undervisningsbassäng");
+    if (teaching && exceptions.some(row => row.label === teaching.label)) {
+      for (const { from } of exceptions.filter(row => row.label === "Simhall" && row.intervals?.length)) {
+        leaveUnconfirmed(teaching, from);
+      }
+    }
+  }
+  if (venue.id === "lidingo-simhall") {
+    const multi = hours.find(group => group.label === "Multibassängen");
+    if (multi) lidingoMultiHours(multi, info.get(multi.label) ?? [], exceptions, today);
   }
   for (const group of hours) {
     if (group.kind !== "swim") continue;
@@ -287,7 +393,31 @@ export function medleyHours($, venue, today, checkedAt) {
     if (counterpart) exceptions.push(...exceptions.filter(exception => exception.label === group.label && exception.kind === "swim")
       .map(exception => ({ ...exception, kind: "gym" })));
   }
-  return { hours, exceptions, notices, source, cafeHours: amenityHours.has("cafe"),
+  let closure;
+  if (venue.environment === "outdoor" && $("link[rel=canonical]").attr("href") === source.url) {
+    const admissionLabel = outdoorAdmissionLabels.get(venue.id);
+    const swimming = hours.find(group => group.kind === "swim" && group.label === admissionLabel);
+    const policy = (info.get(admissionLabel) ?? []).find(line => /^Sista insläpp 45 min innan stängning\.$/iu.test(line));
+    if (swimming && policy && !hours.some(group => group.kind === "entry")) {
+      const admission = intervals => intervals && intervals.map(interval => ({ ...interval, end: interval.end - 45 }))
+        .filter(interval => interval.start < interval.end);
+      const label = "Insläpp";
+      hours.push({ label, kind: "entry", week: swimming.week.map(admission), notes: [policy], source });
+      exceptions.push(...exceptions.filter(exception => exception.kind === "swim" && exception.label === swimming.label)
+        .map(exception => ({ ...exception, label, kind: "entry",
+          ...(exception.intervals && { intervals: admission(exception.intervals) }) })));
+    }
+    if (venue.id === "norskogsbadet" && (info.get("") ?? []).some(line =>
+      line.startsWith("Norskogsbadet har nu stängt för säsongen.") && line.includes("ett fortsatt bra " + today.slice(0, 4)))
+      && hours.some(group => group.kind === "swim")
+      && hours.filter(group => group.kind === "swim").every(group => group.week.every(day => day?.length === 0))
+      && !exceptions.some(exception => exception.kind === "swim" && exception.from === today
+        && (exception.unconfirmed || exception.intervals?.length))) {
+      // Date the observation only. The operator has not specified the next opening.
+      closure = { from: today, to: today, text: "Stängt för säsongen", url: source.url };
+    }
+  }
+  return { hours, exceptions, notices, source, closure, cafeHours: amenityHours.has("cafe"),
     divingTowerHours: amenityHours.has("divingTower") };
 }
 
@@ -424,24 +554,45 @@ function localMedleyPools(venue, $, details) {
   if (count && ["pingvinen", "ramdalens-sportcenter"].includes(venue.id)) details.count = Number.parseInt(count);
 }
 
-async function solskiftePoolDetails(section, previous, fetchOfficial, trySource, checkedAt) {
-  const url = section.website + "oppet-bad/";
-  const pools = await trySource(url, async () => {
+async function collectMedleyOpenSwim(venue, section, previous, fetchOfficial, trySource, checkedAt) {
+  const url = openSwimUrl(venue.url);
+  const page = await trySource(url, async () => {
     const $ = load(await fetchOfficial(url));
     if ($("link[rel=canonical]").attr("href") !== url) throw new Error("Unexpected Medley open swim page");
-    const text = visitorInfoLines($).find(line => /Vattentemperaturen i bassängen på Solskiftesbadet/iu.test(line)) ?? "";
+    return $;
+  });
+  const lines = page ? visitorInfoLines(page) : [];
+  if (venue.id === "solskiftesbadet") {
+    const text = lines.find(line => /Vattentemperaturen i bassängen på Solskiftesbadet/iu.test(line)) ?? "";
     const warm = text.match(/Vattentemperaturen i bassängen på Solskiftesbadet är (?:sköna )?(\d{1,2}(?:[.,]\d+)?) grader/iu);
     const tub = text.match(/bubbelpoolen,? som är (?:cirka )?(\d{1,2}(?:[.,]\d+)?) grader/iu);
-    return [...(warm ? [measuredPool("Varmbassäng", "teaching", warm[1])] : []),
+    const pools = [...(warm ? [measuredPool("Varmbassäng", "teaching", warm[1])] : []),
       ...(tub ? [measuredPool("Bubbelpool", "leisure", tub[1])] : [])];
-  });
-  if (pools?.length) {
-    section.pools = pools;
-    section.sources.details = { url, checkedAt };
-  } else if (!pools && previous?.sources.details?.url === url) {
-    section.pools = previous.pools;
-    section.sources.details = previous.sources.details;
+    if (pools.length) {
+      section.pools = pools;
+      section.sources.details = { url, checkedAt };
+    } else if (!page && previous?.sources.details?.url === url) {
+      section.pools = previous.pools.map(pool => ({ ...pool }));
+      section.sources.details = previous.sources.details;
+    }
   }
+  const publicBooking = page && /^öppet bad$/iu.test(normal(page("main h1").text()))
+    && page('main medley-product-search[enable-event-search="true"][event-search-name="*öppet*"]').length > 0
+    && lines.some(line => /\bTiderna är öppna för allmänheten och bokas och betalas för varje tillfälle\./iu.test(line));
+  if (publicBooking) {
+    section.sources.booking = { url, checkedAt };
+    const includesChanging = lines.some(line => /under två timmar\. Tiden inkluderar ombyte före och efter badet\./iu.test(line));
+    const text = "Öppet bad bokas och betalas per tillfälle." + (includesChanging ? " Två timmar inklusive ombyte." : "");
+    section.notices.push({ text, url });
+  } else if (!page && previous?.sources.booking?.url === url) {
+    section.sources.booking = previous.sources.booking;
+    const notice = previous.notices.find(item => item.url === url);
+    if (notice) section.notices.push(notice);
+  }
+  if (!section.sources.booking) return;
+  const link = { title: "Boka öppet bad", url };
+  if (section.reservationOnly) section.booking.unshift(link);
+  else section.visit.links.push(link);
 }
 
 function photosFor($, source, selector = ".header-content img") {
@@ -628,18 +779,23 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   } : openingData;
   const upcomingHeading = $("main h1, main h2").toArray().map(element => normal($(element).text())).find(text => /snart öppnar/iu.test(text));
   const hasSwim = hours.some(usableSwimWeek);
+  const swimHours = hours.filter(group => group.kind === "swim");
+  // The recurring table can mark every weekday closed when all swims are booked separately.
+  const reservationOnly = hoursPage("link[rel=canonical]").attr("href") === source.url
+    && swimHours.length === 1 && bookedActivityHours.test(swimHours[0].label);
   const isSimstadion = venue.id === simstadion.id;
-  const offSeason = isSimstadion && !hasSwim ? winterOutdoorClosure(today, simstadion.municipalSource) : undefined;
+  const offSeason = isSimstadion && !hasSwim ? winterOutdoorClosure(today, simstadion.municipalSource) : openingData.closure;
   const upcoming = venue.id === "myrsjo-badhus" && !hasSwim && Boolean(upcomingHeading);
   if (upcoming) notices.push({ text: upcomingHeading, url: venue.url });
-  if (venue.id === "solskiftesbadet") {
+  if (venue.id === "solskiftesbadet" && !reservationOnly) {
     const bookingText = factsPage("main p").toArray().map(item => normal(factsPage(item).text())).find(line => /öppet i samband med bokade aktiviteter/iu.test(line));
     if (bookingText) notices.push({ text: bookingText, url: poolFactsUrl(venue) });
   }
-  if (!hasSwim && !upcoming && !offSeason) throw new Error("Medley swimming hours missing");
+  if (!hasSwim && !upcoming && !offSeason && !reservationOnly) throw new Error("Medley swimming hours missing");
   const details = medleyPools(factsPage, hours);
   localMedleyPools(venue, factsPage, details);
   refreshMedleyPoolTemperatures(venue, factsPage, details);
+  applyStockholmMedleyPoolLengths(venue, factsPage, details);
   const groupedTeaching = groupedTeachingPools.get(venue.id);
   if (groupedTeaching && factsPage("link[rel=canonical]").attr("href") === poolFactsUrl(venue)
     && details.text.some(line => groupedTeaching.evidence.test(line))) {
@@ -693,14 +849,22 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   const section = {
     id, name, environment: venue.environment, address: sourceAddress(jsonLd.address.streetAddress), website: venue.url, contact,
     location: [Number(jsonLd.geo.latitude), Number(jsonLd.geo.longitude)], district,
-    hours, exceptions, notices, holidays: [], amenities,
+    hours: reservationOnly ? hours.filter(group => group.kind !== "swim") : hours,
+    exceptions: reservationOnly ? exceptions.filter(exception => exception.kind !== "swim") : exceptions,
+    notices, holidays: [], amenities,
     pools: isSimstadion ? simstadion.pools : outdoorConfig?.outdoorOnlyLength
       ? details.pools.filter(pool => pool.length !== outdoorConfig.outdoorOnlyLength) : details.pools,
     poolCount: isSimstadion ? simstadion.pools.length : details.count,
     ...(offSeason ? { closure: offSeason } : {}),
+    ...(reservationOnly ? { reservationOnly: true } : {}),
     photos: isSimstadion ? [simstadion.photo] : medleyPhotos($, factsPage, venue), booking, schedules, visit,
     sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
   };
+  if (venue.id === "myrsjo-badhus" && $("link[rel=canonical]").attr("href") === venue.url
+    && visitorInfoLines($).some(line =>
+      /^Med gym, gruppträning, simskola och härliga badmöjligheter skapar vi en ny mötesplats för ett liv i rörelse\.$/iu.test(line))) {
+    section.amenities.classes = { available: true, source: { url: venue.url, checkedAt } };
+  }
   if (!upcoming) {
     const facilityLines = [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text];
     collectFacilityFeatures(section, $, checkedAt, facilityLines);
@@ -734,11 +898,49 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
 function retainPoolPageAmenities(section, prior) {
   const merged = { ...section.amenities };
   for (const [key, value] of Object.entries(prior.amenities)) {
-    if ([section.website, section.sources.hours.url, nackenbadetMunicipalPage, nackenbadetProjectFaq].includes(value.source?.url)) continue;
+    if ([section.website, section.sources.hours.url, nackenbadetMunicipalPage, nackenbadetProjectFaq,
+      myrsjoProjectPage, soraCoursesPage].includes(value.source?.url)) continue;
     // The failed pool page can still supply an independent count or confirmation from the last successful refresh.
     if (!merged[key]?.available || (value.count !== undefined && merged[key].count === undefined)) merged[key] = value;
   }
   return merged;
+}
+
+async function collectReviewedAmenities(venue, updated, prior, fetchOfficial, trySource, checkedAt) {
+  const myrsjo = venue.id === "myrsjo-badhus";
+  const url = myrsjo ? myrsjoProjectPage : soraCoursesPage;
+  const fields = myrsjo ? ["cafe", "divingTower", "relaxArea", ...(updated.upcoming ? ["babysim"] : [])] : ["babysim"];
+  const reviewed = await trySource(url, async () => {
+    const page = load(await fetchOfficial(url));
+    if (page("link[rel=canonical]").attr("href") !== url) throw new Error("Unrecognized Medley amenity source");
+    const lines = visitorInfoLines(page);
+    if (!myrsjo) {
+      return {
+        babysim: lines.some(line =>
+          /^Observera att babysimskola och minisimskola genomförs på Solskiftesbadet[,.]/iu.test(line)) ? false : undefined,
+      };
+    }
+    const answer = question => {
+      const heading = page("main h2").filter((_, node) => normal(page(node).text()) === question);
+      return heading.length === 1 ? normal(heading.next("p").text()) : "";
+    };
+    return {
+      cafe: /^Ja, det kommer att finnas café med sittplatser i receptionen på övre plan samt för badande gäster i familjebadet\.$/iu
+        .test(answer("Kommer det finnas servering/café?")) ? true : undefined,
+      divingTower: /^Nej\.$/iu.test(answer("Kommer badet att ha ett hopptorn?")) ? false : undefined,
+      relaxArea: /^Nej\.$/iu.test(answer("Kommer det att finnas relax?")) ? false : undefined,
+      babysim: lines.some(line =>
+        /^Myrsjö badhus kommer kunna ta emot .*erbjuda kurser och aktiviteter för Nackabor i alla åldrar, från babysim till seniorverksamhet\./iu
+          .test(line)) ? true : undefined,
+    };
+  });
+  const { amenities } = updated.sections[0];
+  for (const key of fields) {
+    if (amenities[key]?.available != null) continue;
+    const available = reviewed?.[key];
+    if (typeof available === "boolean") amenities[key] = { available, source: { url, checkedAt } };
+    else if (reviewed === undefined && prior?.amenities[key]?.source?.url === url) amenities[key] = prior.amenities[key];
+  }
 }
 
 async function collectNackenbadetSauna(section, prior, fetchOfficial, trySource, checkedAt) {
@@ -776,7 +978,11 @@ async function collectNackenbadetDivingTower(section, prior, fetchOfficial, tryS
 async function collectSvedenbadetAccessibility(section, prior, fetchOfficial, trySource, checkedAt) {
   const url = medley + "/svedenbadet/infor-besoket/";
   const guide = await trySource(url, async () => {
-    const lines = facilityPageText(load(await fetchOfficial(url)), "Tillgänglighetsinformation");
+    const page = load(await fetchOfficial(url));
+    if (page("link[rel=canonical]").attr("href") !== url || normal(page("main h1").text()) !== "Inför besöket på Svedenbadet") {
+      throw new Error("Unrecognized Svedenbadet visitor page");
+    }
+    const lines = facilityPageText(page, "Tillgänglighetsinformation");
     const confirmed = [
       /^RWC finns för dam o herr\.?$/iu,
       /^Ramp ner till badanläggningen finns\.?$/iu,
@@ -807,15 +1013,30 @@ async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
   });
 }
 
-async function collectMedleyPoolAccessibility(venue, section, prior, sourceUrl, fetchOfficial, trySource, checkedAt) {
-  const { url = sourceUrl, heading, pattern, summary } = poolAccessibility[venue.id];
-  if (!url) return;
-  const guide = await trySource(url, async () => {
+function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary }, fetchOfficial, trySource) {
+  return trySource(url, async () => {
     const page = load(await fetchOfficial(url));
-    if (page("link[rel=canonical]").attr("href") !== url) throw new Error("Unrecognized accessibility page");
-    const lines = heading ? facilityPageText(page, heading) : visitorInfoLines(page);
-    return { description: pattern.test(lines.join(" ")) ? summary : "" };
+    if (page("link[rel=canonical]").attr("href") !== url || normal(page("main h1").text()).toLocaleLowerCase("sv") !== title.toLocaleLowerCase("sv")) {
+      throw new Error("Unrecognized accessibility page");
+    }
+    const confirmed = checks.every(({ heading, pattern }) => {
+      const lines = heading ? facilityPageText(page, heading) : visitorInfoLines(page);
+      return pattern.test(lines.join(" "));
+    });
+    return { description: confirmed ? summary : "" };
   });
+}
+
+async function collectMedleyPoolAccessibility(venue, section, prior, sourceUrl, fetchOfficial, trySource, checkedAt) {
+  const source = poolAccessibility[venue.id];
+  const { url = sourceUrl, fallback } = source;
+  if (!url) return;
+  const guide = await readMedleyAccessibilityGuide(url, source, fetchOfficial, trySource);
+  if (!guide && fallback && prior?.amenities.accessible?.source?.url !== url) {
+    const alternate = await readMedleyAccessibilityGuide(fallback.url, fallback, fetchOfficial, trySource);
+    applyAccessibilityGuide(section, prior, fallback.url, checkedAt, alternate);
+    return;
+  }
   applyAccessibilityGuide(section, prior, url, checkedAt, guide);
 }
 
@@ -827,6 +1048,8 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
   ]);
   if (!roster) return { venues: [...old.values()], source: previous?.directories.find(item => item.url === medleyDirectory) };
   const officialLinks = sitemap ? accessibilityLinks(sitemap) : new Map();
+  const xml = load(sitemap ?? "", { xml: true });
+  const openSwimPages = new Set(xml("url > loc").map((_, node) => xml(node).text().trim()).get());
   const venues = [];
   for (let index = 0; index < roster.length; index += 4) {
     const batch = await Promise.all(roster.slice(index, index + 4).map(async venue => {
@@ -844,8 +1067,8 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         updated.sections[0].address ??= prior?.sections[0].address;
         if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
         if (!facts && prior && (!poolFactsPaths[venue.id] && venue.id !== "skarblackabadet" || prior.sections[0].sources.facts.url === factsUrl)) Object.assign(updated.sections[0], {
-          pools: outdoorSections[venue.id]?.outdoorOnlyLength
-            ? prior.sections[0].pools.filter(pool => pool.length !== outdoorSections[venue.id].outdoorOnlyLength) : prior.sections[0].pools,
+          pools: prior.sections[0].pools.filter(pool => !outdoorSections[venue.id]?.outdoorOnlyLength
+            || pool.length !== outdoorSections[venue.id].outdoorOnlyLength).map(pool => ({ ...pool })),
           poolCount: prior.sections[0].poolCount,
           amenities: retainPoolPageAmenities(updated.sections[0], prior.sections[0]),
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
@@ -858,19 +1081,41 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         if (venue.id === "myrsjo-badhus" && updated.upcoming) {
           await collectMyrsjoOpening(updated.sections[0], today, fetchOfficial, trySource);
         }
+        if (venue.id === "taby-simhall") {
+          const section = updated.sections[0];
+          const url = venue.url + "infor-besoket/";
+          const visitor = await trySource(url, () => fetchOfficial(url));
+          const page = visitor && load(visitor);
+          const admission = page && page("link[rel=canonical]").attr("href") === url && visitorInfoLines(page).find(line =>
+            /^Sista insläpp sker \d+ minuter innan stängning\. Reception stänger \d+ timme(?:r)? innan anläggningen stänger\.$/iu.test(line));
+          if (admission) {
+            section.visit.notes.push(admission);
+            if (!section.visit.links.some(link => link.url === url)) section.visit.links.push({ title: "Inför ditt besök", url });
+          }
+        }
+        if (venue.id === "myrsjo-badhus" || venue.id === "sora-simhall") {
+          await collectReviewedAmenities(venue, updated, prior?.sections[0], fetchOfficial, trySource, stamp);
+        }
         if (venue.id === "svedenbadet") await collectSvedenbadetAccessibility(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
-        if (venue.id === "solskiftesbadet") await solskiftePoolDetails(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
+        const bookingUrl = openSwimUrl(venue.url);
+        if (venue.id === "solskiftesbadet" || updated.sections[0].reservationOnly || openSwimPages.has(bookingUrl)
+          || !sitemap && prior?.sections[0].sources.booking?.url === bookingUrl) {
+          await collectMedleyOpenSwim(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
+        }
+        await collectStockholmMedleyPoolFacts(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);
         await collectFamilyPoolTemperatures(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource, stamp);
         if (venue.id === "sora-simhall") await collectSoraPoolTemperatures(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         const access = officialLinks.get(venue.id);
-        await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource,
-          access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? []);
-        if (Object.hasOwn(poolAccessibility, venue.id)) {
+        const reviewedAccess = Object.hasOwn(poolAccessibility, venue.id);
+        if (reviewedAccess) {
           const accessUrl = access?.url ?? (sitemap ? undefined : prior?.sections[0].amenities.accessible?.source?.url);
           await collectMedleyPoolAccessibility(venue, updated.sections[0], prior?.sections[0], accessUrl, fetchOfficial, trySource, stamp);
         }
+        await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource,
+          access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? [],
+          reviewedAccess || venue.id === "svedenbadet" ? { skipAccessible: true } : undefined);
         return updated;
       });
       return result ?? prior;

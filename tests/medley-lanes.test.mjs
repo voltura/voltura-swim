@@ -73,6 +73,39 @@ test("Medley whole-lane numbers handle zero-based inventories, ambiguous layouts
   assert.throws(() => medleyLaneWindows([...resources, { id: 3, name: "Bana 0 Grunda" }], schedule, summer, summer, "harjagersbadet"), /Ambiguous/u);
 });
 
+test("Täby only reports a matched full-length booking during the advertised 50 m hours", async () => {
+  const slug = "taby-simhall", site = `https://www.medley.se/${slug}/`, url = site + "bassangschema/";
+  const today = "2026-12-03";
+  const config = `<script>const facility = {"slug":"${slug}","key":512};</script>`;
+  const schedule = { title: "Bassängschema", url };
+  const hours = (label, start, end) => ({ label, kind: "swim", poolLength: 50, poolKind: "lap",
+    week: Array.from({ length: 7 }, () => [{ start, end }]) });
+  const section = { website: site, schedules: [schedule], notices: [], exceptions: [], holidays: [],
+    hours: [hours("50-m motionssim", 360, 960), hours("50-m snabbsim", 480, 900)],
+    pools: [{ name: "50 m", length: 50, kind: "lap", lanes: 3 }] };
+  const resources = ["Bana 0, grund", "Bana 0, djup", "Bana 1, grund", "Bana 1, djup", "Bana 2, grund", "Bana 2, djup"]
+    .map((name, id) => ({ id, name }));
+  const booking = (order, label) => ({ duration: { start: today + "T05:00:00Z", end: today + "T17:00:00Z" },
+    product: { name: label }, order: { id: order } });
+  const bookings = [booking(1, "Motionssim"), booking(1, "Motionssim"), booking(2, "Snabbana"), booking(2, "Snabbana"),
+    booking(3, "Motionssim"), booking(4, "Motionssim")];
+  const api = "https://api-brp.medley.se/BusinessUnits/512/BookableResources";
+  const sources = new Map([
+    [url, `<link rel="canonical" href="${url}">${config}<medley-pool-schedule></medley-pool-schedule>`],
+    [api, [{ id: 389, name: "2. Simhallen 50:an" }]],
+    [api + "/389/Items", resources],
+    [api + "/389/Schedule?itemId=0&periodStart=2026-12-03&periodEnd=2026-12-09",
+      resources.map((resource, index) => ({ resource: { ...resource, bookings: [bookings[index]] } }))],
+  ]);
+  await collectMedleyLanes(section, undefined, `<link rel="canonical" href="${site}">${config}`, request => {
+    assert(sources.has(request));
+    return sources.get(request);
+  }, (_, fn) => fn(), stamp, today);
+  assert.equal(section.pools[0].lanes, 3);
+  assert.equal(schedule.length, 50);
+  assert.deepEqual(schedule.windows, [{ date: today, start: 480, end: 900, publicLanes: 2, activities: ["Motionssim", "Snabbana"] }]);
+});
+
 test("Medley imports advertised play without using play hours to clip lap lanes", () => {
   const row = (name, day) => `<tr><td>${name}</td>${day.repeat(7)}</tr>`;
   const play = '<td><time datetime="11:15"></time><time datetime="15:30"></time><time datetime="16:00"></time><time datetime="17:00"></time></td>';

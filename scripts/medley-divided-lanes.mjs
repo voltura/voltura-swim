@@ -3,6 +3,7 @@ import { stockholmTime } from "./classes.mjs";
 // A booking for half a divided pool only certifies a 50 m lane when the matching
 // lane number on its other side independently agrees for the same minutes.
 const public50 = /^(?:motions?sim|snabb-?bana) 50\s*m(?: 2,0m bredd)?\.?$/iu;
+const tabyPublic = /^(?:Motionssim|Snabbana)$/iu;
 const layouts = {
   jarfallabadet: [
     ["2 Simhallen Djupa 25:an", /^Bana(\d+), 25:an$/u, public50],
@@ -15,6 +16,10 @@ const layouts = {
   logarangsbadet: [
     ["2 Simhallen 50:a", /^Bana (\d+) Djupa$/u, public50],
     ["2 Simhallen 50:a", /^Bana (\d+) Grunda$/u, public50],
+  ],
+  "taby-simhall": [
+    ["2. Simhallen 50:an", /^Bana (\d+), grund$/u, tabyPublic],
+    ["2. Simhallen 50:an", /^Bana (\d+), djup$/u, tabyPublic],
   ],
   // Munktellbadet separately lists full-length resources and, for the matching
   // numbers, short-course resources carrying "Se 50 m" when the boom is open.
@@ -30,6 +35,7 @@ export function dividedGroups(slug) {
 
 export function dividedLaneWindows(slug, data, from, to) {
   const layoutsForPool = layouts[slug];
+  const isTaby = slug === "taby-simhall";
   const sides = layoutsForPool.map(([name, pattern]) => {
     const group = data.get(name);
     const numbers = new Map(), ids = new Set();
@@ -66,7 +72,7 @@ export function dividedLaneWindows(slug, data, from, to) {
         const start = stockholmTime(booking.duration?.start), end = stockholmTime(booking.duration?.end);
         if (!label || !start || !end || start.date !== end.date || start.minute >= end.minute) throw new Error("Unrecognized Medley divided booking");
         if (start.date >= from && start.date <= to) events.push({ date: start.date, start: start.minute, end: end.minute,
-          number, side, label, public: approved.test(label) });
+          number, side, label, public: approved.test(label), order: booking.order?.id });
       }
     }
   }
@@ -82,7 +88,8 @@ export function dividedLaneWindows(slug, data, from, to) {
         byLane.set(event.number, bookings);
       }
       const confirmed = [...byLane.values()].filter(bookings => bookings.every(event => event.public)
-        && bookings.some(event => event.side === 0) && bookings.some(event => event.side === 1));
+        && bookings.some(event => event.side === 0) && bookings.some(event => event.side === 1)
+        && (!isTaby || sameTabyBooking(bookings)));
       if (!confirmed.length) continue;
       const activities = [...new Set(confirmed.flat().filter(event => event.side === 0).map(event => event.label))].sort();
       const last = snapshot.windows.at(-1), publicLanes = confirmed.length;
@@ -91,4 +98,11 @@ export function dividedLaneWindows(slug, data, from, to) {
     }
   }
   return snapshot;
+}
+
+function sameTabyBooking([first, second, extra]) {
+  // Täby reuses the same activity names for short swimming. A single order for
+  // both halves is required before checking the separately advertised 50 m hours.
+  return !extra && Number.isInteger(first.order) && first.order > 0 && first.order === second.order
+    && first.label.toLowerCase() === second.label.toLowerCase() && first.start === second.start && first.end === second.end;
 }

@@ -135,8 +135,8 @@ export function visitorInfoLines($) {
     .map(node => normalize($(node).text()));
 }
 
-export async function addLinkedVisitorAmenities(section, html, url, previous, fetchOfficial, trySource, officialLinks = []) {
-  const missing = Object.entries(relatedPageTitles).filter(([key]) => !section.amenities[key]);
+export async function addLinkedVisitorAmenities(section, html, url, previous, fetchOfficial, trySource, officialLinks = [], { skipAccessible = false } = {}) {
+  const missing = Object.entries(relatedPageTitles).filter(([key]) => !section.amenities[key] && !(skipAccessible && key === "accessible"));
   if (!missing.length || !html) return;
   const $ = load(html);
   const source = new URL(url);
@@ -163,7 +163,8 @@ export async function addLinkedVisitorAmenities(section, html, url, previous, fe
     const evidence = await trySource(target, () => fetchOfficial(target));
     const confirmed = evidence ? visitorAmenities(visitorInfoLines(load(evidence))) :
       previous?.visit?.links.some(item => item.url === target) && previous.amenities;
-    const additions = Object.entries(confirmed || {}).filter(([name, value]) => name in patterns && !section.amenities[name] && value.available === true);
+    const additions = Object.entries(confirmed || {}).filter(([name, value]) => name in patterns && !section.amenities[name] &&
+      !(skipAccessible && name === "accessible") && value.available === true);
     if (!additions.length) continue;
     Object.assign(section.amenities, Object.fromEntries(additions));
     const visit = section.visit ?? { notes: [], links: [] };

@@ -2019,6 +2019,58 @@ test("Medley refresh keeps a municipal diving tower answer only while supported"
   assert.equal(flag(await refresh("Nej.", previous, true)).available, true);
 });
 
+test("Medley refresh uses Myrsjö's named plans and Söra's off-site baby swimming statement", async () => {
+  const myrsjo = "https://www.medley.se/myrsjo-badhus/";
+  const sora = "https://www.medley.se/sora-simhall/";
+  const project = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/orminge-centrum/myrsjosportcentrum/";
+  const courses = sora + "simskola-simkurser/";
+  const date = "2026-12-03", stamp = date + "T08:30:00Z";
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + ["myrsjo-badhus", "sora-simhall",
+    ...Array.from({ length: 10 }, (_, i) => "other-" + i)].map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
+  const geo = '<script type="application/ld+json">{"geo":{"latitude":59,"longitude":18},"address":{"streetAddress":"Gatan 1"}}</script>';
+  const page = (url, content) => '<link rel="canonical" href="' + url + '"><main>' + content + "</main>";
+  const plans = "<h2>Kommer badet att ha ett hopptorn?</h2><p>Nej.</p>"
+    + "<h2>Kommer det att finnas relax?</h2><p>Nej.</p>"
+    + "<h2>Kommer det finnas servering/café?</h2><p>Ja, det kommer att finnas café med sittplatser i receptionen på övre plan samt för badande gäster i familjebadet.</p>"
+    + "<p>Myrsjö badhus kommer kunna ta emot 200 000 besök per år och erbjuda kurser och aktiviteter för Nackabor i alla åldrar, från babysim till seniorverksamhet.</p>";
+  const offsite = "<p>Observera att babysimskola och minisimskola genomförs på Solskiftesbadet, så även vissa simskolor.</p>";
+  const refresh = (state, previous, checkedAt = stamp) => importMedley(async target => {
+    if (target.endsWith("/vara-anlaggningar/")) return directory;
+    if (target.endsWith("/sitemap-0.xml")) return "<urlset/>";
+    if (target === myrsjo) return geo + page(myrsjo, "<h2>Snart öppnar Myrsjö badhus</h2>"
+      + "<p>Med gym, gruppträning, simskola och härliga badmöjligheter skapar vi en ny mötesplats för ett liv i rörelse.</p>");
+    if (target === sora) return geo;
+    if (target === myrsjo + "oppettider/") return "<main></main>";
+    if (target === sora + "oppettider/") return '<table><tbody><tr><td>Simhall</td>'
+      + '<td class="closed">Stängt</td>'.repeat(7) + "</tr></tbody></table>";
+    if (target === project && state !== "outage") return page(target, state === "current" ? plans : "<p>Projektet har ny information.</p>");
+    if (target === courses && state !== "outage") return page(target, state === "current" ? offsite : "<p>Boka simskola.</p>");
+    throw new Error("Source unavailable");
+  }, async (_url, run) => { try { return await run(); } catch { return undefined; } }, previous, checkedAt, date);
+  const snapshot = result => Object.fromEntries(result.venues.map(venue => [venue.id, venue.sections[0].amenities]));
+  const first = await refresh("current");
+  const initial = snapshot(first);
+  const planned = initial["medley-myrsjo-badhus"];
+  const offer = (available, url) => ({ available, source: { url, checkedAt: stamp } });
+  assert.deepEqual(planned.cafe, offer(true, project));
+  assert.deepEqual(planned.babysim, offer(true, project));
+  assert.deepEqual(planned.divingTower, offer(false, project));
+  assert.deepEqual(planned.relaxArea, offer(false, project));
+  assert.deepEqual(planned.classes, offer(true, myrsjo));
+  assert.equal(planned.hotTub.available, null);
+  assert.deepEqual(initial["medley-sora-simhall"].babysim, offer(false, courses));
+
+  const previous = { facilities: first.venues };
+  const outage = snapshot(await refresh("outage", previous, date + "T09:00:00Z"));
+  assert.deepEqual(outage["medley-myrsjo-badhus"].cafe, planned.cafe);
+  assert.deepEqual(outage["medley-myrsjo-badhus"].divingTower, planned.divingTower);
+  assert.deepEqual(outage["medley-sora-simhall"].babysim, initial["medley-sora-simhall"].babysim);
+  const removed = snapshot(await refresh("removed", previous));
+  assert.equal(removed["medley-myrsjo-badhus"].cafe, undefined);
+  assert.equal(removed["medley-myrsjo-badhus"].divingTower, undefined);
+  assert.equal(removed["medley-sora-simhall"].babysim, undefined);
+});
+
 test("Medley refresh reads venue-specific pool details and keeps their source on a temporary outage", async () => {
   const cases = {
     pingvinen: ["bad/familjebad/", "<p>Simhallen består av en 50-meters bassäng.</p><p><strong>Temperatur i bassängerna</strong><br>50:an: 27 grader<br>Multi1: 32,5 grader<br>Multi2: 30 grader</p><div class='fact-box'><h4>Fakta</h4><ul><li>Bubbelpool</li></ul></div>"],
@@ -2075,6 +2127,166 @@ test("Medley entry rows and dated exceptions keep swim-closing time distinct", (
   assert.deepEqual(parsed.hours.map(item => item.label), ["Entré & insläpp", "Simhall"]);
   assert.deepEqual(parsed.exceptions[0], { kind: "entry", label: "Entré & insläpp", from: "2027-01-01", to: "2027-01-01", intervals: [] });
   assert.equal(publicHoursFor({ ...parsed, holidays: [] }, parsed.hours[1], "2026-12-02")[0].end, 1230);
+});
+
+test("Medley outdoor admission uses the venue information and preserves dated swim hours", () => {
+  const row = (label, end) => "<tr><td>" + label + "</td>"
+    + (end ? '<td><time datetime="10:00">10:00</time><time datetime="' + end + '">' + end + "</time></td>"
+      : "<td>Stängt</td>").repeat(7) + "</tr>";
+  const date = "2026-12-03";
+  const today = new Date(date + "T12:00Z");
+  const home = '<script type="application/ld+json">{"geo":{"latitude":59.3,"longitude":18.0},"address":{"streetAddress":"Gatan 1"}}</script>';
+  for (const [id, label] of [["huvudstabadet", "Huvudstabadet"], ["svedenbadet", "Öppettider"]]) {
+    const venue = { id, name: id, url: "https://www.medley.se/" + id + "/", environment: "outdoor" };
+    const source = venue.url + "oppettider/";
+    const policy = "<p>Sista insläpp 45 min innan stängning.</p><p>Omklädningsrummen stänger 30 min innan stängning.</p>";
+    const parse = (canonical, times, explicit = "") => parseMedley(venue, home,
+      '<link rel="canonical" href="' + canonical + '"><main><table><tbody>' + row(label, times) + row("Cafée", "20:00")
+      + explicit + '</tbody></table><h4>' + label + "</h4>" + policy
+      + '<div class="info-box"><h4>' + label + '</h4><div class="price-item">'
+      + '<span class="price-label">Lördag (5 Dec)</span><span class="price-value">11:00–15:00</span></div></div></main>',
+      "", date, today.toISOString());
+    const facility = parse(source, "18:00");
+    const [section] = facility.sections;
+    const [swimming, entry] = section.hours;
+    assert.equal(entry.label, "Insläpp");
+    assert.equal(entry.source.url, source);
+    assert.deepEqual(hoursFor(section, swimming, date), [{ start: 600, end: 1080 }]);
+    assert.deepEqual(publicHoursFor(section, swimming, date), [{ start: 600, end: 1035 }]);
+    assert.deepEqual(publicHoursFor(section, swimming, "2026-12-05"), [{ start: 660, end: 855 }]);
+    assert.equal(availability(facility, today, true, [section], { date, minute: 1034 }).lastEntry, true);
+    assert.deepEqual(parse(source).sections[0].hours[1].week, Array.from({ length: 7 }, () => []));
+    assert.deepEqual(parse(venue.url, "18:00").sections[0].hours.map(group => group.label), [label]);
+    assert.deepEqual(parse(source, "18:00", row("Entré", "17:45")).sections[0].hours.map(group => group.label), [label, "Entré"]);
+  }
+});
+
+test("Norskogsbadet confirms the published season closure on the check date", () => {
+  const venue = { id: "norskogsbadet", name: "Norskogsbadet", url: "https://www.medley.se/norskogsbadet/", environment: "outdoor" };
+  const source = venue.url + "oppettider/";
+  const today = "2026-12-03";
+  const home = '<script type="application/ld+json">{"geo":{"latitude":59.3,"longitude":18.0},"address":{"streetAddress":"Gatan 1"}}</script>';
+  const closure = "<h4></h4><p>Norskogsbadet har nu stängt för säsongen. Vi tackar alla som besökt oss och önskar er ett fortsatt bra 2026 så ses vi nästa säsong.</p>";
+  const parse = (canonical, cell, date = today) => parseMedley(venue, home,
+    '<link rel="canonical" href="' + canonical + '"><main><table><tbody><tr><td></td>' + cell.repeat(7)
+    + "</tr></tbody></table>" + closure + "</main>", "<main><p>Vi öppnar utebadet 25 maj!</p></main>",
+    date, date + "T12:00Z").sections[0];
+  assert.deepEqual(parse(source, "<td>Stängt</td>").closure, {
+    from: today, to: today, text: "Stängt för säsongen", url: source,
+  });
+  assert.equal(parse(source, "<td>Stängt</td>", "2027-01-03").closure, undefined);
+  assert.equal(parse(venue.url, "<td>Stängt</td>").closure, undefined);
+  assert.equal(parse(source, '<td><time datetime="10:00">10:00</time><time datetime="18:00">18:00</time></td>').closure, undefined);
+});
+
+test("Medley county weekly cells do not repeat temporary closing hours", () => {
+  const normal = '<td><time datetime="06:30"></time><time datetime="20:45"></time></td>';
+  const early = '<td><time datetime="06:30"></time><time datetime="16:45"></time></td>';
+  const closed = '<td><span class="closed">Stängt</span></td>';
+  const check = (id, index, temporary, name, value, date, next, expected) => {
+    const week = Array(7).fill(normal);
+    week[index] = temporary;
+    const page = `<table><tbody><tr><td>Simhall</td>${week.join("")}</tr></tbody></table>
+      <div class="info-box"><div><h4>Simhall</h4><div class="price-item">
+      <span class="price-label">${name}</span><span class="price-value">${value}</span></div></div></div>`;
+    const result = medleyHours(load(page), { id, url: `https://www.medley.se/${id}/`, environment: "indoor" }, "2026-12-03", "2026-12-03T17:00Z");
+    const section = { ...result, holidays: [] };
+    assert.deepEqual(hoursFor(section, section.hours[0], date), expected);
+    assert.equal(hoursFor(section, section.hours[0], next), null);
+  };
+  check("solna-simhall", 4, early, "Stänger tidigare pga personal julbord (4 Dec)", "06:30-16:45", "2026-12-04", "2026-12-11", [{ start: 390, end: 1005 }]);
+  check("taby-simhall", 5, closed, "Simtävling (5 Dec)", "Stängt", "2026-12-05", "2026-12-12", []);
+  check("nacka-simhall", 6, closed, "Simtävling (6 Dec)", "Stängt", "2026-12-06", "2026-12-13", []);
+});
+
+test("Medley holiday hours in Täby and Söra stay with named pools and admission rows", () => {
+  const cells = '<td><time datetime="08:00"></time><time datetime="18:00"></time></td>'.repeat(7);
+  const row = label => `<tr><td>${label}</td>${cells}</tr>`;
+  const listing = (label, name, value) => `<div class="info-box"><div><h4>${label}</h4><div class="price-item">
+    <span class="price-label">${name}</span><span class="price-value">${value}</span></div></div></div>`;
+  const parse = (id, labels, listings) => ({ ...medleyHours(load(`<table><tbody>${labels.map(row).join("")}</tbody></table>${listings}`),
+    { id, url: `https://www.medley.se/${id}/`, environment: "indoor" }, "2026-12-03", "2026-12-03T17:00Z"), holidays: [] });
+  const taby = parse("taby-simhall", ["Simhall", "Familjebad", "Reception", "50-m motionssim", "Gym"],
+    listing("Familjebad", "Julafton (24 Dec)", "08:00-13:00"));
+  const group = (section, label) => section.hours.find(entry => entry.label === label);
+  assert.deepEqual(hoursFor(taby, group(taby, "Familjebad"), "2026-12-24"), [{ start: 480, end: 780 }]);
+  assert.equal(publicHoursFor(taby, group(taby, "Familjebad"), "2026-12-24"), null);
+  assert.equal(hoursFor(taby, group(taby, "50-m motionssim"), "2026-12-24"), null);
+  assert.deepEqual(hoursFor(taby, group(taby, "50-m motionssim"), "2026-12-23"), [{ start: 480, end: 1080 }]);
+  assert.deepEqual(hoursFor(taby, group(taby, "Gym"), "2026-12-24"), [{ start: 480, end: 1080 }]);
+
+  const sora = parse("sora-simhall", ["Simhall", "Undervisningsbassäng"],
+    listing("Simhall", "Annandag jul (26 Dec)", "11:00-16:00") + listing("Undervisningsbassäng", "Julafton (24 Dec)", "Stängt"));
+  assert.deepEqual(hoursFor(sora, group(sora, "Simhall"), "2026-12-26"), [{ start: 660, end: 960 }]);
+  assert.equal(hoursFor(sora, group(sora, "Undervisningsbassäng"), "2026-12-26"), null);
+  assert.deepEqual(hoursFor(sora, group(sora, "Undervisningsbassäng"), "2026-12-24"), []);
+});
+
+test("Medley Lidingö shows separate Thursday weeks within the stated multipool season", () => {
+  const cell = '<td><time datetime="06:00"></time><time datetime="07:45"></time></td>';
+  const thursday = `<td><time datetime="06:00"></time><time datetime="07:45"></time><small class="oh-info">Motionssim 130cm djup</small>
+    <time datetime="09:15"></time><time datetime="14:50"></time><small class="oh-info">Lek: dessa tider gäller ojämna veckor.</small></td>`;
+  const page = `<main><table><tbody><tr><td>Multibassängen</td>${cell.repeat(3)}${thursday}${cell.repeat(3)}</tr></tbody></table>
+    <h4>Multibassängen</h4><p>Dessa tider gäller fram till v51.</p>
+    <p>Torsdagar jämna veckor är öppen för lek 10:15-11:45 samt 14:10-15:00</p></main>`;
+  const section = { ...medleyHours(load(page), { id: "lidingo-simhall", url: "https://www.medley.se/lidingo-simhall/", environment: "indoor" },
+    "2026-12-03", "2026-12-03T17:00Z"), holidays: [] };
+  const clockPairs = day => hoursFor(section, section.hours[0], day)?.map(({ start, end }) => [start, end]);
+  assert.deepEqual(clockPairs("2026-12-03"), [[360, 465], [555, 890]]);
+  assert.deepEqual(clockPairs("2026-12-10"), [[360, 465], [615, 705], [850, 900]]);
+  assert.equal(hoursFor(section, section.hours[0], "2026-12-17"), null);
+});
+
+test("Medley publishes verified open-swim booking separately from ordinary opening hours and classes", async () => {
+  const today = "2026-12-03", checkedAt = today + "T08:30:00Z";
+  const url = "https://www.medley.se/solskiftesbadet/", bookingUrl = url + "oppet-bad/", classUrl = url + "boka-pass/";
+  const ids = ["solskiftesbadet", ...Array.from({ length: 11 }, (_, i) => "other-" + i)];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>'
+    + ids.map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
+  const bookable = '<main><h1>Öppet bad</h1><p>Tiderna är öppna för allmänheten och bokas och betalas för varje tillfälle. Du har tillgång till bassäng, bubbelpool och bastu under två timmar. Tiden inkluderar ombyte före och efter badet.</p>'
+    + '<medley-product-search enable-event-search="true" event-search-name="*öppet*"></medley-product-search></main>';
+  const canonical = address => '<link rel="canonical" href="' + address + '">';
+  const run = async ({ offer = bookable, outage = false, regularHours = false, previous, stamp = checkedAt } = {}) => {
+    const result = await importMedley(async target => {
+      if (target.endsWith("/vara-anlaggningar/")) return directory;
+      if (target.endsWith("/sitemap-0.xml")) return "<urlset><url><loc>" + bookingUrl + "</loc></url></urlset>";
+      if (target === url) return '<script type="application/ld+json">{"geo":{"latitude":59,"longitude":18},"address":{"streetAddress":"Gatan 1"}}</script>'
+        + '<a href="' + classUrl + '">Boka pass</a>';
+      if (target === url + "oppettider/") {
+        const label = regularHours ? "Simhall" : "Öppet i samband med bokad aktivitet";
+        const times = regularHours ? '<td><time datetime="08:00"></time><time datetime="16:00"></time></td>' : '<td class="closed">Stängt</td>';
+        return canonical(target) + "<table><tbody><tr><td>" + label + "</td>" + times.repeat(7) + "</tr></tbody></table>";
+      }
+      if (target === bookingUrl && !outage) return canonical(target) + offer;
+      throw new Error("Source unavailable");
+    }, async (_url, fn) => { try { return await fn(); } catch { return undefined; } }, previous, stamp, today);
+    return result.venues.find(facility => facility.id === "medley-solskiftesbadet");
+  };
+  const venue = await run();
+  const [booked] = venue.sections;
+  assert.equal(booked.reservationOnly, true);
+  assert.deepEqual(booked.hours, []);
+  assert.deepEqual(booked.exceptions, []);
+  assert.deepEqual(availability(venue, new Date(checkedAt), true), { kind: "unconfirmed", today: [] });
+  assert.deepEqual(booked.booking, [
+    { title: "Boka öppet bad", url: bookingUrl },
+    { title: "Boka pass", url: classUrl },
+  ]);
+  assert.deepEqual(booked.sources.booking, { url: bookingUrl, checkedAt });
+  assert.deepEqual(booked.notices, [{ text: "Öppet bad bokas och betalas per tillfälle. Två timmar inklusive ombyte.", url: bookingUrl }]);
+  const previous = { facilities: [venue] };
+  const [retried] = (await run({ previous, outage: true, stamp: today + "T09:00:00Z" })).sections;
+  assert.deepEqual(retried.sources.booking, booked.sources.booking);
+  assert.deepEqual(retried.booking, booked.booking);
+  assert.deepEqual(retried.notices, booked.notices);
+  const [unconfirmed] = (await run({ previous, offer: "<main><h1>Öppet bad</h1></main>" })).sections;
+  assert.equal(unconfirmed.reservationOnly, true);
+  assert.equal(unconfirmed.sources.booking, undefined);
+  assert.deepEqual(unconfirmed.booking, [{ title: "Boka pass", url: classUrl }]);
+  const dropIn = await run({ regularHours: true });
+  assert.equal(dropIn.sections[0].reservationOnly, undefined);
+  assert.equal(availability(dropIn, new Date(checkedAt), true).kind, "open");
+  assert.ok(dropIn.sections[0].visit.links.some(link => link.url === bookingUrl));
 });
 
 test("Medley's national directory includes reviewed pools and skips gyms and municipally run pools", () => {
