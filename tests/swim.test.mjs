@@ -121,6 +121,53 @@ test("Avesta and Vellinge refresh secondary public teaching-pool schedules indep
   }
 });
 
+test("Långbrohallen keeps dated youth open house separate from general public swimming", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "langbrohallen");
+  const opening = `<div class="entry-content"><p>Öppettider simhallen allmänhetens bad:</p>
+    <p>HT 2026 25/8-18/12</p><p>Fre:15:00-16:00</p><p>Tider gäller för tillgången till poolen.</p></div>`;
+  const club = `<main><section><p>Alla barn och ungdomar upp till 20 år är välkomna.</p>
+    <p>Fredagar kl. 17.00–18.00</p><p>Gratis, ingen anmälan</p><p>Tider gäller höstterminen 2026.</p></section>
+    <section><h2>Veckoprogram för Öppet hus</h2>
+    <div><p>Vecka 40</p><p>Provträning Vuxen</p></div>
+    <div><p>Vecka 44</p><p>Halloweensim</p></div>
+    <div><p>Vecka 50</p><p>Provträning barn</p></div>
+    <div><p>Vecka 51</p><p>Terminsavslut</p></div></section></main>`;
+  const contactHtml = `<div class="entry-content"><p>Telefon: 08-88 11 00</p>
+    <p>Stora Kvinns väg 93. 125 59 Älvsjö</p><p>info@langbrohallen.se</p></div>`;
+  const sources = new Set([venue.name, venue.clubHoursUrl, venue.contactUrl]);
+  const run = (today, previous, clubPage = club) => importRegistered(async url => {
+    if (url === venue.url) return opening;
+    if (url === venue.clubHoursUrl) return clubPage;
+    if (url === venue.contactUrl) return contactHtml;
+    throw new Error("Unrelated test source");
+  }, async (source, fn) => {
+    if (!sources.has(source)) return;
+    try { return await fn(); } catch { return undefined; }
+  }, previous, today + "T08:30:00Z", today);
+  const facilities = await run("2026-12-03");
+  const section = facilities[0].sections[0];
+  const [publicSwim, youth] = section.hours;
+  assert.deepEqual(section.contact, { phone: "08-88 11 00", email: "info@langbrohallen.se", source: venue.contactUrl });
+  assert.deepEqual(publicSwim.source, { url: venue.url, checkedAt: "2026-12-03T08:30:00Z" });
+  assert.deepEqual(youth.source, { url: venue.clubHoursUrl, checkedAt: "2026-12-03T08:30:00Z" });
+  assert.deepEqual(hoursFor(section, publicSwim, "2026-12-18"), [{ start: 900, end: 960 }]);
+  const youthWindow = [{ start: 1020, end: 1080, restricted: true, note: "Gratis för barn och unga upp till 20 år. Ingen föranmälan." }];
+  assert.deepEqual(hoursFor(section, youth, "2026-10-02"), []);
+  assert.deepEqual(hoursFor(section, youth, "2026-10-30"), youthWindow);
+  assert.deepEqual(hoursFor(section, youth, "2026-12-04"), []);
+  assert.deepEqual(hoursFor(section, youth, "2026-12-18"), youthWindow);
+  assert.deepEqual(hoursFor(section, youth, "2026-12-25"), []);
+  assert.deepEqual(hoursFor(section, youth, "2027-01-01"), []);
+  assert.notEqual(availability(facilities[0], new Date("2026-12-18T16:30:00Z"), true, [section],
+    { date: "2026-12-18", minute: 1050 }).kind, "open");
+  const retry = (await run("2026-12-04", { facilities }, "<main>Simskola</main>"))[0].sections[0];
+  assert.equal(retry.hours[0].source.checkedAt, "2026-12-04T08:30:00Z");
+  assert.deepEqual(retry.hours[1].source, youth.source);
+  assert.deepEqual(hoursFor(retry, retry.hours[1], "2026-12-18"), youthWindow);
+  assert.equal((await run("2026-12-19", { facilities }))[0].sections[0].hours.length, 1);
+});
+
 test("Skogåshallen applies posted holiday closures and per-session admission cutoffs", () => {
   const venue = { id: "skogas-simhall", name: "Skogåshallen", municipalityCode: "0126", format: "clubWeek",
     url: "https://www.sodertornsim.se/sida/?ID=504515" };

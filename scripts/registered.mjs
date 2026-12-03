@@ -14373,6 +14373,38 @@ function parseLangbrohallen($, _venue, source, today) {
   return { hours: [pool], exceptions };
 }
 
+function parseLangbrohallenOpenHouse($, source, today) {
+  const programme = heading($, "^Veckoprogram för Öppet hus$").closest("section");
+  const intro = lines($, programme.prev("section"));
+  const term = intro.find(row => /^Tider gäller (?:vår|höst)terminen 20\d{2}\.$/iu.test(row));
+  const year = Number(term?.match(/20\d{2}/u)?.[0]);
+  const time = intro.find(row => /^Fredagar kl\./iu.test(row));
+  const windows = time && clockRanges(time);
+  const rows = programme.find("p").toArray().flatMap(node => {
+    const week = normal($(node).text()).match(/^Vecka\s+(\d{1,2})$/iu);
+    if (!week) return [];
+    return [{ week: Number(week[1]), activity: normal($(node).next("p").text()) }];
+  });
+  if (!year || windows?.length !== 1 || !rows.length || !intro.some(row => /upp till 20 år/iu.test(row))
+    || !intro.some(row => /^Gratis, ingen anmälan$/iu.test(row))) {
+    throw new Error("Missing Långbrohallen youth open house term or admission information");
+  }
+  const weekCount = (Date.parse(isoWeekStart(year + 1, 1)) - Date.parse(isoWeekStart(year, 1))) / (7 * 86400000);
+  if (rows.some(({ week, activity }) => week < 1 || week > weekCount || !activity)
+    || new Set(rows.map(({ week }) => week)).size !== rows.length) {
+    throw new Error("Invalid Långbrohallen youth open house weeks");
+  }
+  const swim = makeGroup({ label: "Öppet hus för barn och unga", kind: "swim", poolKind: "lap", poolLength: 25 },
+    weekdays.map(() => []), source);
+  const interval = { ...windows[0], restricted: true, note: "Gratis för barn och unga upp till 20 år. Ingen föranmälan." };
+  const exceptions = [];
+  for (const { week, activity } of rows) {
+    if (/inställt|stängt|uppehåll|provträning vuxen/iu.test(activity)) continue;
+    addOverride(exceptions, swim, addDays(isoWeekStart(year, week), 4), [interval]);
+  }
+  return exceptions.some(({ to }) => to >= today) ? { hours: [swim], exceptions } : { hours: [], exceptions: [] };
+}
+
 function parseStugunTerms($, _venue, source, today) {
   const period = /^(\d{1,2} \p{L}+)\s+till och med\s+(\d{1,2} \p{L}+) (20\d{2})$/iu;
   const anchor = heading($, "^Inomhusbadet i Stugun$").closest(".sv-text-portlet");
@@ -15723,6 +15755,23 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = fallback?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return fallback;
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior, hoursCalendar);
+        if (venue.clubHoursUrl) {
+          const url = venue.clubHoursUrl;
+          const openHouse = await trySource(url, async () =>
+            parseLangbrohallenOpenHouse(load(await fetchOfficial(url)), { url, checkedAt: stamp }, today));
+          const section = facility.sections[0];
+          if (openHouse) {
+            section.hours.push(...openHouse.hours);
+            section.exceptions.push(...openHouse.exceptions);
+          } else {
+            const priorGroup = prior?.hours.find(group => group.source.url === url);
+            const priorDates = priorGroup && prior.exceptions.filter(override => override.label === priorGroup.label && override.kind === priorGroup.kind);
+            if (priorDates?.some(({ to }) => to >= today)) {
+              section.hours.push(priorGroup);
+              section.exceptions.push(...priorDates);
+            }
+          }
+        }
         if (venue.secondaryPoolHoursUrl) {
           const url = venue.secondaryPoolHoursUrl;
           const parsePool = venue.format === "avestaPool" ? parseAvestaTeachingPool : parseVellingeTeachingPool;

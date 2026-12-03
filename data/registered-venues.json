@@ -527,9 +527,9 @@
     "district": "Kungsholmen",
     "format": "factsOnly",
     "reservationOnly": true,
-    "requiredText": "Hyr hela simbassängen",
+    "requiredText": "Hos oss på Södra Agnegatan 20 kan ni både boka hela bassängen för er själva eller komma på familjesim.",
     "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/",
-    "hoursUrl": "https://trampoolin.com/hyra-bassang-badkalas/",
+    "hoursUrl": "https://trampoolin.com/",
     "address": "Södra Agnegatan 20",
     "location": [
       59.328857,
@@ -561,11 +561,15 @@
     ],
     "visit": {
       "notes": [
-        "Bassängen kan bokas för privat bad med familj eller vänner. Förbokningsbart familjesim erbjuds vid vissa tillfällen.",
+        "Familjesim bokas per tillfälle. Du kan också boka hela bassängen för privat bad.",
         "Bassängen är 12 × 6 meter och 1,20 meter djup.",
         "Barnvagnar kan låsas fast vid rampen ner till badet."
       ],
-      "links": [{ "title": "Trampoolins gemensamma kundservice", "url": "https://trampoolin.com/kontakt/" }]
+      "links": [
+        { "title": "Familjesim hos Trampoolin", "url": "https://trampoolin.com/" },
+        { "title": "Villkor för privat bassänghyra", "url": "https://trampoolin.com/hyra-bassang-badkalas/" },
+        { "title": "Trampoolins gemensamma kundservice", "url": "https://trampoolin.com/kontakt/" }
+      ]
     },
     "photoSources": [
       {
@@ -614,8 +618,9 @@
     ],
     "visit": {
       "notes": [
-        "Naturistbad på föreningens söndagstider. Gästbiljett finns. Ta med legitimation och en handduk.",
-        "Ingång B 1 på Bredängshallens gavel.",
+        "Naturistbad på Eos söndagstider. Gästbiljett kostar 80 kr. Barn och unga under 18 år badar gratis i målsmans sällskap.",
+        "Kom under insläppstiden. Ta med legitimation och egen handduk. Ingång B 1 på Bredängshallens gavel.",
+        "Älvsjö AIK erbjuder prova på-simidrott med terminsanmälan.",
         "Simbassängen är 0,9–1,4 meter djup enligt Monas simskola."
       ],
       "links": [
@@ -626,6 +631,10 @@
         {
           "title": "Bassängdjup hos Monas simskola",
           "url": "https://monasimskola.com/platser/simskola-stockholm/bredangshallen/"
+        },
+        {
+          "title": "Prova på simidrott med Älvsjö AIK",
+          "url": "https://alvsjoaiksimning.se/prova-pa-simidrott"
         }
       ]
     },
@@ -2075,16 +2084,16 @@
     "municipalityCode": "0180",
     "format": "datedLangbrohallen",
     "url": "https://www.langbrohallen.se/",
+    "clubHoursUrl": "https://alvsjoaiksimning.se/oppet-hus",
     "address": "Stora Kvinns väg 93",
     "district": "Älvsjö",
     "location": [
       59.27818,
       17.97638
     ],
-    "contact": {
-      "phone": "08-88 11 00",
-      "email": "info@langbrohallen.se"
-    },
+    "contactUrl": "https://www.langbrohallen.se/kontakt/",
+    "contactSelector": ".entry-content:has(p:contains('Stora Kvinns väg 93'))",
+    "contactSourceOnly": true,
     "amenities": [
       "sauna",
       "classes"
