@@ -1,6 +1,6 @@
 import { availability, fresh, localClock } from "./availability";
 import { countyName, municipalityCode } from "./geography";
-import { facilityAmenity, type AmenityKey, type Facility, type Hours, type Section } from "./model";
+import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Section } from "./model";
 import type { PoolRatings } from "./ratings";
 
 export type Point = [number, number];
@@ -34,7 +34,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     const code = municipalityCode(facility);
     if (filters.county && !code.startsWith(filters.county) || filters.municipality && code !== filters.municipality) return [];
     if (amenities.some(key => facilityAmenity(facility, key).available !== true)) return [];
-    const matchingPools = (section: Section) => section.pools.filter(pool => !pool.restricted && (!filters.length || pool.length === filters.length)
+    const matchingPools = (section: Section) => section.pools.filter(pool => !pool.restricted && (!filters.length || swimmingLength(pool) === filters.length)
       && (!filters.temperature || (pool.temperature?.[0] ?? pool.temperatureMinimum ?? -Infinity) >= filters.temperature));
     const currentWindows = (section: Section) => !at ? [] : section.schedules.flatMap(schedule => {
       if (!schedule.checkedAt || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
@@ -50,8 +50,8 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
         const pools = matchingPools(section);
         const blocked = currentWindows(section).filter(item => item.length && item.window.publicLanes === 0)
           .map(item => item.length);
-        return pools.some(pool => !blocked.includes(pool.length) ||
-          section.pools.reduce((count, entry) => count + (!entry.restricted && entry.length === pool.length ? entry.quantity ?? 1 : 0), 0) > 1);
+        return pools.some(pool => !blocked.includes(swimmingLength(pool)) ||
+          section.pools.reduce((count, entry) => count + (!entry.restricted && swimmingLength(entry) === swimmingLength(pool) ? entry.quantity ?? 1 : 0), 0) > 1);
       }
       return true;
     });
@@ -65,12 +65,12 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       if (!filters.length && !filters.temperature) return true;
       const pools = matchingPools(section);
       if (group.poolName) return pools.some(pool => pool.name === group.poolName);
-      if (group.poolLength) return pools.some(pool => pool.length === group.poolLength);
+      if (group.poolLength) return pools.some(pool => swimmingLength(pool) === group.poolLength);
       if (group.poolKind) return pools.some(pool => pool.kind === group.poolKind);
       // When dedicated pool hours exist, broad hours cannot extend them.
       return !section.hours.some(hours => hours.kind === "swim" &&
         pools.some(pool => hours.poolName === pool.name ||
-          hours.poolLength === pool.length && Boolean(pool.length) || hours.poolKind === pool.kind && Boolean(pool.kind)));
+          hours.poolLength === swimmingLength(pool) && Boolean(hours.poolLength) || hours.poolKind === pool.kind && Boolean(pool.kind)));
     };
     const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], filters.plan, includeHours)]));
     const status = sections.length === 1 ? sectionStatuses.get(sections[0].id)!

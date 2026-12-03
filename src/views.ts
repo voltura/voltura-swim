@@ -3,7 +3,7 @@ import type { DirectoryResult } from "./directory";
 import { areaPath, base, escape as e, facilityPath, href } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
-import { amenityKeys, visitorAmenityKeys, facilityAmenity, stockholmOperator, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
+import { amenityKeys, visitorAmenityKeys, facilityAmenity, stockholmOperator, swimmingLength, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
 import { facilityOperatorLogo } from "./operator-branding";
 import { formatDistance, formatLengths, type DistanceUnits } from "./preferences";
 import type { PoolRating } from "./ratings";
@@ -143,10 +143,13 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const today = localClock(now).date;
   const found = nearest ?? sections.find(section => section.address) ?? sections[0];
   const entry = nearest ? result.sectionStatuses.get(nearest.id) ?? status : status;
-  const measuredPools = sections.flatMap(section => section.pools).filter(pool => pool.length && pool.length > 0);
+  const measuredPools = sections.flatMap(section => section.pools.flatMap(pool => {
+    const length = swimmingLength(pool);
+    return length && length > 0 ? [{ length, kind: pool.kind }] : [];
+  }));
   const primaryLengths = measuredPools.filter(pool => pool.kind === "lap" || pool.length === 25 || pool.length === 50);
-  const lengths = primaryLengths.length ? [...new Set(primaryLengths.map(pool => pool.length!))].sort((a, b) => a - b)
-    : measuredPools.length ? [Math.max(...measuredPools.map(pool => pool.length!))] : [];
+  const lengths = primaryLengths.length ? [...new Set(primaryLengths.map(pool => pool.length))].sort((a, b) => a - b)
+    : measuredPools.length ? [Math.max(...measuredPools.map(pool => pool.length))] : [];
   const settings = [...new Set(sections.map(section => section.environment))];
   const disruption = sections.some(section => [section.closure, ...section.notices]
     .some(notice => notice && visitDisruption(section, notice, today)));

@@ -4884,6 +4884,47 @@ function parseMalmoHours($, _venue, source, today) {
   return { hours, exceptions: exceptions.filter(entry => entry.to >= today) };
 }
 
+const simmetDivision = "Simmet är en 50-metersbassäng som tillfälligt är delad i två 25-metersdelar.";
+
+function hylliePoolDetails($, section) {
+  const simmet = heading($, "^Simbassängen Simmet$").closest(".sv-text-portlet");
+  const inventory = simmet.nextUntil(".sv-text-portlet:has(h2,h3)").find("li");
+  const divided = lines($, inventory).some(text => /^50-metersbassäng \(tillfälligt omställd till två 25-metersbassänger\)\.?$/iu.test(text));
+  const pools = divided ? section.pools.map(pool => pool.kind === "lap" && pool.name === "Simmet" && pool.length === 50
+    ? { ...pool, swimLength: 25 } : pool) : section.pools;
+  return { pools, amenities: [], notes: divided ? [simmetDivision] : [] };
+}
+
+function oxieLaneSchedule($, section, url, today, checkedAt) {
+  const school = heading($, "^Kommande tider för skolsim$").closest(".sv-text-portlet");
+  const allocation = lines($, $("main .pagecontent p")).some(text =>
+    /\bDå används två av bassängens fyra banor för undervisning, medan de två övriga banorna är öppna för motionssim\./iu.test(text));
+  const swim = section.hours.find(group => group.kind === "swim");
+  if (!allocation || !school.length || !swim) return [];
+  const reservations = [];
+  for (const yearHeading of school.find("h4").toArray()) {
+    const year = Number(normal($(yearHeading).text()));
+    if (!Number.isInteger(year) || year < Number(today.slice(0, 4)) || year > Number(today.slice(0, 4)) + 1) continue;
+    for (const row of lines($, $(yearHeading).nextUntil("h2,h3,h4", "ul"))) {
+      const dayName = row.match(weekdayStart)?.[0].toLowerCase();
+      const date = dateOf(row, today, year);
+      if (!date || date < today || weekdays[weekday(date)] !== dayName) continue;
+      const intervals = clockRanges(row);
+      if (intervals?.length === 1) reservations.push({ date, ...intervals[0], publicLanes: 2, activities: ["Skolsim"] });
+    }
+  }
+  const windows = clipMalmoLaneWindows(section, swim, reservations);
+  return windows.length ? [{ title: "Tider med färre banor för motionssim", url, length: 25,
+    from: windows[0].date, to: windows.at(-1).date, checkedAt, windows }] : [];
+}
+
+function clipMalmoLaneWindows(section, swim, windows) {
+  return windows.flatMap(window => (hoursFor(section, swim, window.date) ?? []).flatMap(open => {
+    const start = Math.max(window.start, open.start), end = Math.min(window.end, open.end);
+    return !open.restricted && start < end ? [{ ...window, start, end }] : [];
+  })).sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+}
+
 const fullClock = text => text.replace(/(?<![\d.:])\b(\d{1,2})(?=\s*[–-]|$)/gu, "$1.00")
   .replace(/([–-]\s*\d{1,2})(?![\d.:])/gu, "$1.00");
 
@@ -5531,7 +5572,7 @@ function parseEmmabodaHours($, _venue, source) {
   return { hours: [swim, group("Reception", "entry", /^Reception\b/iu), group("Gym", "gym", /^Gym\b/iu)].filter(Boolean) };
 }
 
-function parseWeekdayAdmission($, _venue, source) {
+function parseWeekdayAdmission($, venue, source, today) {
   const paragraph = $("p").toArray().map(node => normal($(node).text())).find(text =>
     /motionssim för privatpersoner mellan klockan .* på vardagar/iu.test(text));
   const hoursText = paragraph?.match(/mellan klockan (.+?) på vardagar/iu)?.[1];
@@ -5542,14 +5583,27 @@ function parseWeekdayAdmission($, _venue, source) {
   const end = minutes(cutoff[1], cutoff[2]);
   if (!(window.start < end && end <= window.end)) throw new Error("Invalid public swimming cutoff");
   const week = span => weekdays.map((_, day) => day < 5 ? [span] : []);
-  const holidayClosed = visitorInfoLines($).some(line =>
-    /^På Simhallsbadet kan du som privatperson motionssimma\b[^.]*\bvarje helgfri vardag\b/iu.test(line));
   const divingClosure = lines($, $(".af-importantMsg h2")).find(text => /^Hoppbassängen avstängd tills vidare$/iu.test(text));
-  return { hours: [
-    makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap" }, week(window), source),
+  const swim = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap" }, week(window), source);
+  const hours = [swim,
     makeGroup({ label: "Insläpp", kind: "entry" }, week({ start: window.start, end }), source),
-  ], holidays: holidayClosed ? publicHolidays.map(name => ({ name, kind: "closed" })) : [],
-  notices: divingClosure ? [{ text: divingClosure, ongoing: true, url: source.url }] : [] };
+  ];
+  const notices = divingClosure ? [{ text: divingClosure, ongoing: true, url: source.url }] : [];
+  const publicSwim = visitorInfoLines($).find(text =>
+    /^På Simhallsbadet kan du som privatperson motionssimma\b[^.]*\bvarje helgfri vardag\b/iu.test(text));
+  const holidays = publicSwim ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
+  const pools = (venue.pools ?? []).filter(pool => pool.kind === "lap" && pool.length);
+  if (pools.length !== 1 || !publicSwim || !/ På badet finns två banor tillgängliga att simma i\.$/iu.test(publicSwim)) {
+    return { hours, holidays, notices };
+  }
+  const to = addDays(today, 6);
+  const dates = Array.from({ length: 7 }, (_, index) => addDays(today, index));
+  const windows = clipMalmoLaneWindows({ holidays, exceptions: [] }, swim, dates.map(date => ({
+    date, ...window, publicLanes: 2, activities: [],
+  })));
+  const schedules = [{ title: "Motionssim och banor", url: source.url, from: today, to, length: pools[0].length,
+    checkedAt: source.checkedAt, windows }];
+  return { hours, holidays, notices, schedules };
 }
 
 function parseNoraHours($, _venue, source, today) {
@@ -16250,6 +16304,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             if (serviceGuide) return goteborgPoolDetails(section, html);
             if (venue.format === "harjedalenMunicipalSwim") return harjedalenPoolDetails(load(html), venue);
             if (venue.id === "varby-simhall") return varbyPoolDetails(load(html));
+            if (venue.id === "hylliebadet") return hylliePoolDetails(load(html), section);
+            if (venue.id === "oxievangsbadet") return {
+              pools: section.pools, amenities: [], notes: [], schedules: oxieLaneSchedule(load(html), section, url, today, stamp),
+            };
             return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), url, today, stamp) : parsePools(section, html, factsHtml);
           });
           if (details) {
@@ -16261,9 +16319,16 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           } else if (prior?.sources.details?.url === url) {
             section.pools = prior.pools;
             section.sources.details = prior.sources.details;
-            if (venue.format !== "harjedalenMunicipalSwim") section.visit = prior.visit;
+            if (venue.id === "hylliebadet") {
+              if (prior.visit?.notes.includes(simmetDivision)) section.visit.notes.push(simmetDivision);
+            } else if (venue.format !== "harjedalenMunicipalSwim" && venue.id !== "oxievangsbadet") section.visit = prior.visit;
             if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules;
-            else if (venue.format === "harjedalenMunicipalSwim") {
+            else if (venue.id === "oxievangsbadet") {
+              const swim = section.hours.find(group => group.kind === "swim");
+              section.schedules = prior.schedules.filter(schedule => schedule.url === url && schedule.to >= today)
+                .map(schedule => ({ ...schedule, windows: clipMalmoLaneWindows(section, swim,
+                  (schedule.windows ?? []).filter(window => window.date >= today)) }));
+            } else if (venue.format === "harjedalenMunicipalSwim") {
               if (prior.amenities.sauna?.available) section.amenities.sauna = prior.amenities.sauna;
             } else for (const key of serviceGuide ? ["divingTower", "relaxArea", "hotTub"] : venue.id === "varby-simhall" ? ["sauna", "classes"] : ["cafe", "sauna", "hotTub"]) {
               if (prior.amenities[key]?.available && !section.amenities[key]?.available) section.amenities[key] = prior.amenities[key];

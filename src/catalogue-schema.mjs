@@ -56,6 +56,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
         && optional(value.intervals, entries => list(entries, interval)))
       && optional(section.closure, notice) && list(section.notices, notice)
       && list(section.pools, pool => text(pool?.name) && optional(pool.temperature, temperature)
+        && optional(pool.swimLength, value => Number.isFinite(value) && value > 0)
         && optional(pool.temperatureApproximate, value => Number.isFinite(value) && value > 0 && value <= 45)
         && optional(pool.temperatureMinimum, value => Number.isFinite(value) && value > 0 && value <= 45)
         && optional(pool.temperatureMinimumSource, source)

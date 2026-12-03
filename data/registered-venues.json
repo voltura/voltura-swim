@@ -9025,9 +9025,14 @@
     "format": "malmoHours",
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet.html",
     "hoursUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Oppettider--priser.html",
+    "supplementalPoolsUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
     "visit": {
       "notes": [],
       "links": [
+        {
+          "title": "Omställningen av bassängen Simmet",
+          "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Forandringar-i-bassangverksamheten-pa-Hylliebadet.html"
+        },
         {
           "title": "Tillgänglighet, kafé och relax",
           "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html"
@@ -9128,6 +9133,7 @@
     "format": "malmoHours",
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet.html",
     "hoursUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser.html",
+    "supplementalPoolsUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Traning--motionssim/Motionssim.html",
     "visit": {
       "notes": [],
       "links": [
@@ -11645,6 +11651,16 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "simhallsbadet-malmo",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://historical.api.jobtechdev.se/ad/3b1355cafcef8d388fb86c1183a888b684557610",
+          "checkedAt": "2026-12-03T21:47:21.000Z",
+          "referenceDate": "2022-07-22"
+        }
+      }
+    },
     "ignoredAmenityLinks": ["https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Relaxavdelningen.html"],
     "poolTemperatures": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet/Bassanger.html",

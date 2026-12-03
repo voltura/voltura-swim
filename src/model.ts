@@ -29,6 +29,7 @@ export type Pool = {
   name: string;
   quantity?: number;
   length?: number;
+  swimLength?: number;
   temperature?: [number, number];
   temperatureApproximate?: number;
   temperatureSource?: Source;
@@ -39,6 +40,7 @@ export type Pool = {
   kind?: "lap" | "teaching" | "diving" | "leisure";
   restricted?: true;
 };
+export const swimmingLength = (pool: Pool) => pool.swimLength ?? pool.length;
 export type Amenity = { available: boolean | null; count?: number; source?: Source };
 export const visitorAmenityKeys = ["divingTower", "cafe", "accessible", "relaxArea"] as const;
 type VisitorAmenityKey = (typeof visitorAmenityKeys)[number];

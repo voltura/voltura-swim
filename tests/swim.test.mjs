@@ -1095,7 +1095,7 @@ test("reviewed offer pages can explicitly rule out café or baby swimming", () =
   assert.deepEqual(reviewedAmenityOffers(["Det finns ett trevligt café med enklare förtäring."], "Herrljunga Sportcenter"), { cafe: { available: true } });
 });
 
-test("Hylliebadet verifies bubbles and diving equipment in their named pool sections", async () => {
+test("Hylliebadet verifies the temporary course length and amenities in their named pools", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(entry => entry.id === "hylliebadet");
   const hotTub = venue.amenitiesPages.find(page => page.keys.includes("hotTub"));
@@ -1105,6 +1105,7 @@ test("Hylliebadet verifies bubbles and diving equipment in their named pool sect
     <p>45 minuter innan stängning: kassan stänger.</p><p>30 minuter innan stängning: bassänger stänger.</p></main>`;
   const poolText = "I familjebadet Bubblan finns det massor att göra för alla åldrar. Det finns även en varmpool med bubblor.";
   const towerText = "I bassängen Simmet finns även ett tre meter högt hopptorn och svikt.";
+  const divided = "50-metersbassäng (tillfälligt omställd till två 25-metersbassänger).";
   const page = (description, menu) => `<main><nav><p>${menu}</p></nav><div class="pagecontent"><p>${description}</p></div></main>`;
   const checkedAt = "2026-12-03T08:30:00Z";
   const review = async (published, previous) => importRegistered(async url => {
@@ -1112,6 +1113,10 @@ test("Hylliebadet verifies bubbles and diving equipment in their named pool sect
     if (url === venue.hoursUrl) return hours;
     if (url === hotTub.url) return page(published ? poolText : poolText.replace(" med bubblor", ""), poolText);
     if (url === tower.url) return page(published ? towerText : "I bassängen Simmet ordnar vi vattenaktiviteter.", towerText);
+    if (url === venue.supplementalPoolsUrl) return '<main><div class="sv-text-portlet"><h3>Simbassängen Simmet</h3></div>' +
+      '<div class="sv-image-portlet"></div><div class="sv-text-portlet"><ul><li>' +
+      (published ? divided : "50-metersbassäng.") + '</li></ul></div><div class="sv-text-portlet"><h3>Annat bad</h3>' +
+      "<ul><li>" + divided + "</li></ul></div></main>";
     throw new Error("Unrelated Malmö fixture URL");
   }, async (label, read) => {
     if (label !== venue.name && !URL.canParse(label)) return;
@@ -1119,11 +1124,56 @@ test("Hylliebadet verifies bubbles and diving equipment in their named pool sect
   }, previous, checkedAt, "2026-12-03");
   const facilities = await review(true);
   const [section] = facilities[0].sections;
+  assert.deepEqual(section.pools.filter(pool => pool.kind === "lap"),
+    [{ name: "Simmet", kind: "lap", length: 50, swimLength: 25 }]);
+  assert.equal(section.schedules.length, 0);
+  const findLength = (length, catalogue = facilities) => findFacilities(catalogue, { ...initialFilters(), length },
+    "name", undefined, new Date(checkedAt), true).length;
+  assert.equal(findLength(25), 1);
+  assert.equal(findLength(50), 0);
   assert.deepEqual(section.amenities.hotTub, { available: true, source: { url: hotTub.url, checkedAt } });
   assert.deepEqual(section.amenities.divingTower, { available: true, source: { url: tower.url, checkedAt } });
   const [refreshed] = await review(false, { facilities });
   assert.deepEqual(refreshed.sections[0].amenities.hotTub, { available: null });
   assert.equal(refreshed.sections[0].amenities.divingTower, undefined);
+  assert.equal(refreshed.sections[0].pools[0].swimLength, undefined);
+  assert.equal(findLength(50, [refreshed]), 1);
+});
+
+test("Oxievångsbadet imports two public lanes only during dated school swimming", async () => {
+  const { default: registry } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = registry.find(entry => entry.id === "oxievangsbadet");
+  const hours = '<main><h2>Ordinarie öppettider</h2><p>Måndag–söndag: 09.00–20.00</p>' +
+    "<h2>Avvikande öppettider</h2><p>Stängt: Julafton.</p>" +
+    "<p>60 minuter innan stängning: kassan stänger.</p><p>30 minuter innan stängning: bassänger stänger.</p></main>";
+  const allocation = "Då används två av bassängens fyra banor för undervisning, medan de två övriga banorna är öppna för motionssim.";
+  const published = '<main><div class="pagecontent"><p>' + allocation + "</p>" +
+    '<div class="sv-text-portlet"><h3>Kommande tider för skolsim</h3><h4>2026</h4>' +
+    "<ul><li>Måndag 26 oktober kl. 08.30–11.00</li><li>Torsdag 24 december kl. 09.00–11.35</li></ul>" +
+    "<h4>2027</h4><ul><li>Måndag 22 februari kl. 08.30–11.00</li><li>Tisdag 23 februari kl. 10.00–12.00</li></ul>" +
+    '</div><div class="sv-text-portlet"><h4>2027</h4><ul><li>Onsdag 24 februari kl. 09.05–11.35</li></ul></div></div></main>';
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const collect = (school, previous, stamp = checkedAt, day = "2026-12-03") => importRegistered(async url => {
+    if (url === venue.url) return "<main><p>Under vissa tider används två av fyra banor i stora bassängen för skolsim.</p></main>";
+    if (url === venue.hoursUrl) return hours;
+    if (url === venue.supplementalPoolsUrl && school) return school;
+    throw new Error("Unrelated or unavailable fixture URL");
+  }, async (label, read) => {
+    if (label !== venue.name && !URL.canParse(label)) return;
+    try { return await read(); } catch { return undefined; }
+  }, previous, stamp, day);
+  const facilities = await collect(published);
+  const [section] = facilities[0].sections;
+  assert.equal(section.pools[0].lanes, 4);
+  assert.deepEqual(section.schedules.map(({ length, windows }) => [length, windows]), [[25, [
+    { date: "2027-02-22", start: 540, end: 660, publicLanes: 2, activities: ["Skolsim"] },
+    { date: "2027-02-23", start: 600, end: 720, publicLanes: 2, activities: ["Skolsim"] },
+  ]]]);
+  const [outage] = await collect(undefined, { facilities }, "2027-02-23T09:00:00Z", "2027-02-23");
+  assert.equal(outage.sections[0].schedules[0].checkedAt, checkedAt);
+  assert.deepEqual(outage.sections[0].schedules[0].windows.map(window => window.date), ["2027-02-23"]);
+  const [changed] = await collect(published.replace(allocation, ""), { facilities });
+  assert.deepEqual(changed.sections[0].schedules, []);
 });
 
 test("venue-specific visitor offers respect a documented closure on the same page", () => {
@@ -3671,6 +3721,19 @@ test("Simhallsbadet keeps public lap hours on non-holiday weekdays alongside the
   const noHolidayRule = parse(html.replace(holidayRule, ""));
   assert.deepEqual(noHolidayRule.holidays, []);
   assert.deepEqual(parse(html).notices, []);
+  assert.deepEqual(section.schedules, []);
+
+  const allocation = '<p class="preamble">På Simhallsbadet kan du som privatperson motionssimma fyra timmar varje helgfri vardag. ' +
+    "På badet finns två banor tillgängliga att simma i.</p>";
+  const source = html.replace("<main>", "<main>" + allocation);
+  const monday = "2026-12-21";
+  const [holidayWeek] = parseRegistered(venue, source, undefined, monday, "2026-12-21T10:00Z").sections;
+  assert.deepEqual(holidayWeek.schedules[0].windows.map(window => [window.date, window.start, window.end, window.publicLanes]), [
+    ["2026-12-21", 540, 780, 2], ["2026-12-22", 540, 780, 2], ["2026-12-23", 540, 780, 2], ["2026-12-24", 540, 780, 2],
+  ]);
+  assert.deepEqual(publicHoursFor(holidayWeek, holidayWeek.hours[0], monday), [{ start: 540, end: 750 }]);
+  assert.deepEqual(hoursFor(holidayWeek, holidayWeek.hours[0], "2026-12-25"), []);
+  assert.equal(venue.reviewedLapPoolLaneCounts["Motionsbassäng"].lanes, 8);
 });
 
 test("Sitevision public hours read split sessions under a stand-alone weekday range", () => {
