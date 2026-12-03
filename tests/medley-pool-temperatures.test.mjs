@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { load } from "cheerio";
+import { refreshMedleyPoolTemperatures } from "../scripts/medley-pool-temperatures.mjs";
+
+function refresh(id, html, pools = []) {
+  const url = "https://www.medley.se/" + id + "/";
+  const $ = load('<link rel="canonical" href="' + url + 'bad/"><main><article>' + html + '</article></main>');
+  const details = { pools };
+  refreshMedleyPoolTemperatures({ id, url }, $, details);
+  return details.pools;
+}
+
+test("Medley reads separate basin ranges and lane counts in the shared panel without borrowing outdoor or sitewide figures", () => {
+  const panel = '<h3>Bassänger</h3><div><p>Vi har 7 bassänger. En 50 m bassäng med 10 banor. Djup 2:30. Temperatur: 27,5º C.'
+    + '<br>En 25 m bassäng med 6 banor. Temperatur: 28-28,5º C.</p><p>Varmbassäng. Temperatur: 36º C.</p></div>'
+    + '<h3>Utomhusbad</h3><div><p>En 50 m bassäng. Temperatur: 25º C.</p></div>';
+  assert.deepEqual(refresh("tinnerbacksbadet", panel), [
+    { name: "50-metersbassäng", kind: "lap", length: 50, lanes: 10, temperature: [27.5, 27.5] },
+    { name: "25-metersbassäng", kind: "lap", length: 25, lanes: 6, temperature: [28, 28.5] },
+    { name: "Varmbassäng", kind: "leisure", temperature: [36, 36] },
+  ]);
+  const intro = "<p>På familjevänliga Lidingö finns två bassänger och vattnet håller 28–34 °C.</p>";
+  const multi = "<h3>Bassänger</h3><div><p>Multibassäng (8*16,67 meter, ställbart djup 0-1,8 m) Temperatur 32-34 grader</p></div>";
+  const before = refresh("lidingo-simhall", multi + intro);
+  assert.deepEqual(before[0].temperature, [32,34]);
+  const after = refresh("lidingo-simhall", multi.replace("Temperatur 32-34 grader", "") + intro, before);
+  assert.equal(after[0].temperature, undefined);
+});
+
+test("Medley applies prose to the named basin, including a direct following description", () => {
+  const solna = "<p>Nya Solna simhall. Den stora 25 metersbassängen med 12 banor som håller 27 grader. Undervisningsbassängen håller 29 grader. Vi har en multibassäng. Den är 10x5 meter och håller 33 graders värme. I barnbassängen är det 30 grader varmt.</p>";
+  const pools = refresh("solna-simhall", solna);
+  assert.deepEqual(pools.map(p => p.temperature), [[27,27],[29,29],[33,33],[30,30]]);
+  assert.equal(pools[0].lanes, 12);
+  const safiren = "<p>Familjevänliga Safiren har en 25-metersbassäng med fyra banor. Temperaturen i motionsbassängen ligger på 27-28 grader. I morgon är tävlingen inställd. I undervisningsbassängen är det just nu 34 grader.</p>"
+    + "<p>Just nu är det 30 grader i vattnet.</p>";
+  assert.deepEqual(refresh("safiren", safiren), [{ name: "25-metersbassäng", kind: "lap", length: 25, temperature: [27,28], lanes: 4 }]);
+});

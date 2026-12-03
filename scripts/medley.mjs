@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { hasNamedTemperatureSource, refreshMedleyPoolTemperatures } from "./medley-pool-temperatures.mjs";
 import { collectSkarblacka } from "./skarblacka.mjs";
 import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sourceAddress } from "./stockholm.mjs";
@@ -288,7 +289,7 @@ function medleyPools($, hours) {
 
 async function fetchMedleyFacts(venue, url, fetchOfficial) {
   const html = await fetchOfficial(url);
-  if (poolFactsPaths[venue.id] && load(html)("link[rel=canonical]").attr("href") !== url) {
+  if ((poolFactsPaths[venue.id] || hasNamedTemperatureSource(venue.id)) && load(html)("link[rel=canonical]").attr("href") !== url) {
     throw new Error("Unexpected Medley pool facts page");
   }
   return html;
@@ -542,6 +543,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   if (!hasSwim && !upcoming && !offSeason) throw new Error("Medley swimming hours missing");
   const details = medleyPools(factsPage, hours);
   localMedleyPools(venue, factsPage, details);
+  refreshMedleyPoolTemperatures(venue, factsPage, details);
   const venueText = normal(details.text.join(" "));
   const sauna = venueText.match(/\b(\d+|två|tre)\s+(?:härliga\s+)?bastur\b/iu);
   const saunaCount = sauna ? ({ två: 2, tre: 3 }[sauna[1].toLowerCase()] ?? Number(sauna[1]))
