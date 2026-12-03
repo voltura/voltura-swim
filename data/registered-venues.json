@@ -2085,6 +2085,11 @@
     "format": "datedLangbrohallen",
     "url": "https://www.langbrohallen.se/",
     "clubHoursUrl": "https://alvsjoaiksimning.se/oppet-hus",
+    "poolTemperatures": {
+      "url": "https://alvsjoaiksimning.se/langbrohallen",
+      "selector": "main dl > div:has(> dt:contains('Temperatur'))",
+      "prefixes": { "Simbassängen": "Temperatur" }
+    },
     "address": "Stora Kvinns väg 93",
     "district": "Älvsjö",
     "location": [
