@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { collectMedleyLanes, medleyLaneWindows } from "../scripts/medley-lanes.mjs";
 import { medleyHours } from "../scripts/medley.mjs";
+import { publicHoursFor } from "../src/availability.ts";
 
 const date = "2026-12-03", stamp = date + "T06:00:00Z";
 const slug = "tinnerbacksbadet", site = "https://www.medley.se/" + slug + "/", url = site + "bassangschema/";
@@ -104,6 +105,86 @@ test("Täby only reports a matched full-length booking during the advertised 50 
   assert.equal(section.pools[0].lanes, 3);
   assert.equal(schedule.length, 50);
   assert.deepEqual(schedule.windows, [{ date: today, start: 480, end: 900, publicLanes: 2, activities: ["Motionssim", "Snabbana"] }]);
+});
+
+test("Lidingö shows dated multipurpose pool activities without extending the expired admission timetable", async () => {
+  const slug = "lidingo-simhall", site = "https://www.medley.se/" + slug + "/", url = site + "bassangschema/";
+  const config = '<script>const facility = {"slug":"lidingo-simhall","key":17357};</script>';
+  const home = '<link rel="canonical" href="' + site + '">' + config;
+  const publication = "2026-12-13T08:00:00Z";
+  const lastRegular = "2026-12-13", monday = "2026-12-14", thursday = "2026-12-17", friday = "2026-12-18", saturday = "2026-12-19";
+  const time = (start, end) => [{ start, end }];
+  const section = () => ({
+    website: site, schedules: [{ title: "Bassängschema", url }],
+    pools: [{ name: "25 m", kind: "lap", length: 25 }, { name: "Multibassängen", kind: "teaching", length: 17 }],
+    notices: [], holidays: [],
+    hours: [
+      { kind: "swim", label: "25m bassängen", poolKind: "lap", poolLength: 25, week: Array(7).fill(time(360, 1290)) },
+      { kind: "swim", label: "Multibassängen", poolKind: "teaching", validTo: lastRegular, week: Array(7).fill(time(360, 465)) },
+    ],
+    exceptions: [
+      { label: "Multibassängen", kind: "swim", from: thursday, to: thursday, intervals: time(390, 600) },
+      { label: "Multibassängen", kind: "swim", from: friday, to: friday, unconfirmed: true },
+      { label: "Multibassängen", kind: "swim", from: saturday, to: saturday, intervals: [] },
+    ],
+  });
+  const base = "https://api-brp.medley.se/BusinessUnits/17357/BookableResources";
+  const booking = (date, start, end, name) => ({
+    duration: { start: date + "T" + start + ":00Z", end: date + "T" + end + ":00Z" }, product: { name },
+  });
+  const resources = [{ id: 6011, name: "Bana 0" }, { id: 6037, name: "Multibassäng" }];
+  const bookings = [
+    [booking(monday, "05:00", "07:00", "*Motionssim")],
+    [
+      booking(lastRegular, "05:00", "06:45", "*Motionssim"),
+      booking(monday, "05:00", "09:00", "*Motionssim"),
+      booking(monday, "07:00", "07:30", "*Skolsim"),
+      booking(monday, "15:00", "17:45", "*Lek"),
+      booking(monday, "18:00", "18:45", "Vattenträning Intervall 45 min"),
+      booking(thursday, "05:00", "06:45", "*Motionssim"),
+      booking(thursday, "08:15", "13:50", "*Lek"),
+      booking(friday, "05:00", "10:00", "*Motionssim"),
+      booking(saturday, "07:00", "14:30", "*Lek"),
+    ],
+  ];
+  const sources = new Map([
+    [url, '<link rel="canonical" href="' + url + '">' + config + "<medley-pool-schedule></medley-pool-schedule>"],
+    [base, [{ id: 463, name: "1. Simhall" }]],
+    [base + "/463/Items", resources],
+    [base + "/463/Schedule?itemId=0&periodStart=2026-12-13&periodEnd=2026-12-19",
+      resources.map((resource, index) => ({ resource: { ...resource, bookings: bookings[index] } }))],
+  ]);
+  const fresh = section();
+  await collectMedleyLanes(fresh, undefined, home, async request => {
+    assert(sources.has(request));
+    return sources.get(request);
+  }, (_, fn) => fn(), publication, lastRegular);
+
+  assert.equal(publicHoursFor(fresh, fresh.hours[1], monday), null);
+  assert.equal(fresh.pools[0].lanes, 1);
+  assert.equal(fresh.pools[1].lanes, undefined);
+  assert.deepEqual(fresh.schedules[0].windows.map(window => window.publicLanes), [1]);
+  const multi = fresh.schedules[1];
+  assert.equal(multi.title, "Multibassängen · Schemalagda aktiviteter");
+  assert.equal(multi.url, url);
+  assert.equal(multi.from, monday);
+  assert.equal(multi.length, undefined);
+  assert.ok(multi.windows.every(window => window.publicLanes === null));
+  assert.deepEqual(multi.windows.map(window => [window.date, window.start, window.end, window.activities]), [
+    [monday, 360, 480, ["Motionssim"]],
+    [monday, 510, 600, ["Motionssim"]],
+    [monday, 960, 1125, ["Lek"]],
+    [thursday, 390, 465, ["Motionssim"]],
+    [thursday, 555, 600, ["Lek"]],
+  ]);
+
+  const retry = section();
+  retry.exceptions.push({ label: "Multibassängen", kind: "swim", from: monday, to: monday, intervals: [] });
+  await collectMedleyLanes(retry, fresh, home, async () => { throw Error("offline"); }, async (_, fn) => {
+    try { return await fn(); } catch { return undefined; }
+  }, "2026-12-14T08:00:00Z", monday);
+  assert.equal(retry.schedules[1].checkedAt, publication);
+  assert.deepEqual(retry.schedules[1].windows.map(window => window.date), [thursday, thursday]);
 });
 
 test("Medley imports advertised play without using play hours to clip lap lanes", () => {

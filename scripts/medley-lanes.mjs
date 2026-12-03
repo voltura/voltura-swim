@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { dividedGroups, dividedLaneWindows } from "./medley-divided-lanes.mjs";
-import { noticeApplies, publicHoursFor } from "../src/availability.ts";
+import { hoursFor, noticeApplies, publicHoursFor } from "../src/availability.ts";
 import { stockholmTime } from "./classes.mjs";
 
 // A booking unit can contain several pools, divided lanes, outdoor areas or training rooms.
@@ -22,6 +22,11 @@ const solnaSecondaryPools = [
   { pool: 2, title: "Bassängschema · Undervisningsbassängen (bassäng 2)", names: ["Bassäng 2A", "Bassäng 2B"] },
   { pool: 3, title: "Bassängschema · Multibassängen (bassäng 3)", names: ["Bassäng 3"] },
 ];
+const lidingoMultiPool = {
+  label: "Multibassängen",
+  title: "Multibassängen · Schemalagda aktiviteter",
+  names: ["Multibassäng"],
+};
 
 export function solnaMaintenancePool(text) {
   const match = /, (25:an \+ Bassäng 2|Bassäng 3) \(\d{1,2} [A-Za-z]{3}\)(?: · Stängt)?$/iu.exec(text);
@@ -96,11 +101,14 @@ export function medleyLaneWindows(resources, schedule, from, to, slug = "skarbla
   return { lanes: lanes.length, windows };
 }
 
-function secondaryPoolWindows(resources, schedule, names, from, to) {
+const allmanhetActivity = label => /^\*?Allmänhet$/iu.test(label) ? "Allmänhet" : undefined;
+const lidingoMultiActivities = new Map([["*motionssim", "Motionssim"], ["*lek", "Lek"]]);
+
+function secondaryPoolWindows(resources, schedule, names, from, to, activityFor = allmanhetActivity) {
   const bookings = [];
   for (const name of names) {
     const matches = resources.filter(resource => resource.name.trim() === name);
-    if (matches.length !== 1) return [];
+    if (matches.length !== 1 || !Number.isInteger(matches[0].id)) return [];
     const rows = schedule.filter(row => row.resource?.id === matches[0].id && row.resource.name.trim() === name);
     if (rows.length !== 1 || !Array.isArray(rows[0].resource.bookings)) return [];
     for (const booking of rows[0].resource.bookings) {
@@ -108,7 +116,7 @@ function secondaryPoolWindows(resources, schedule, names, from, to) {
       if (!start || !end || start.date !== end.date || start.minute >= end.minute) return [];
       if (start.date >= from && start.date <= to) bookings.push({
         date: start.date, start: start.minute, end: end.minute, name,
-        public: /^\*?Allmänhet$/iu.test(booking.product?.name?.trim() ?? ""),
+        activity: activityFor(booking.product?.name?.trim() ?? ""),
       });
     }
   }
@@ -118,10 +126,13 @@ function secondaryPoolWindows(resources, schedule, names, from, to) {
     const times = [...new Set(day.flatMap(booking => [booking.start, booking.end]))].sort((a, b) => a - b);
     for (const [i, start] of times.slice(0, -1).entries()) {
       const end = times[i + 1], active = day.filter(booking => booking.start <= start && end <= booking.end);
-      if (!active.some(booking => booking.public && !active.some(other => other.name === booking.name && !other.public))) continue;
+      const activities = [...new Set(active.filter(booking => booking.activity
+        && !active.some(other => other.name === booking.name && other.activity !== booking.activity))
+        .map(booking => booking.activity))].sort();
+      if (!activities.length) continue;
       const last = windows.at(-1);
-      if (last?.date === date && last.end === start) last.end = end;
-      else windows.push({ date, start, end, publicLanes: null, activities: ["Allmänhet"] });
+      if (last?.date === date && last.end === start && last.activities.join("\n") === activities.join("\n")) last.end = end;
+      else windows.push({ date, start, end, publicLanes: null, activities });
     }
   }
   return windows;
@@ -155,7 +166,32 @@ async function readLaneSchedule(link, slug, home, fetchOfficial, from, to, divid
   const result = medleyLaneWindows(resources, schedule, from, to, slug);
   if (slug === "solna-simhall") result.secondary = solnaSecondaryPools.map(({ pool, title, names }) =>
     ({ pool, title, windows: secondaryPoolWindows(resources, schedule, names, from, to) }));
+  if (slug === "lidingo-simhall") result.multi = secondaryPoolWindows(resources, schedule, lidingoMultiPool.names, from, to,
+    label => lidingoMultiActivities.get(label.toLowerCase()));
   return result;
+}
+
+function addLidingoMultiSchedule(section, schedule, today) {
+  const group = section.hours.find(item => item.kind === "swim" && item.poolKind === "teaching" && item.label === lidingoMultiPool.label);
+  if (!group?.validTo || !schedule?.windows || section.reservationOnly) return;
+  const admissions = section.hours.filter(item => item.kind === "entry");
+  const windows = schedule.windows.filter(window => window.date > group.validTo && window.date >= today).flatMap(window => {
+    const date = window.date;
+    if (section.exceptions.some(override => override.unconfirmed && noticeApplies(override, date)
+      && [group, ...admissions].some(scope => (!override.kind || override.kind === scope.kind)
+        && (!override.label || override.label === scope.label)))) return [];
+    // The operator's dated activities do not replace the expired admission timetable.
+    // If admission is independently published for this date, keep only the overlap.
+    const published = publicHoursFor(section, group, date);
+    const entries = admissions.map(admission => hoursFor(section, admission, date));
+    const slots = published ?? hoursFor(section, group, date) ?? (entries.length && entries.every(Boolean) ? entries.flat() : null);
+    if (slots === null) return [window];
+    return slots.filter(slot => !slot.restricted).flatMap(slot => {
+      const start = Math.max(window.start, slot.start), end = Math.min(window.end, slot.end);
+      return start < end ? [{ ...window, start, end }] : [];
+    });
+  });
+  if (windows.length) section.schedules.push({ ...schedule, from: windows[0].date, windows });
 }
 
 function publicWindows(section, windows, length, today, solnaPool) {
@@ -224,6 +260,12 @@ export async function collectMedleyLanes(section, previous, homeHtml, fetchOffic
   if ($('link[rel=canonical]').attr('href') !== section.website || home?.slug !== slug || !Number.isInteger(home.key)) return;
   const to = new Date(Date.parse(today) + 6 * 86_400_000).toISOString().slice(0, 10);
   const current = await trySource(url, () => readLaneSchedule(link, slug, home, fetchOfficial, today, to, divided));
+  if (slug === "lidingo-simhall") {
+    const title = lidingoMultiPool.title;
+    const schedule = current ? { title, url, to, checkedAt, windows: current.multi }
+      : current === undefined ? previous?.schedules.find(item => item.url === url && item.title === title && item.to >= today && item.checkedAt) : undefined;
+    addLidingoMultiSchedule(section, schedule, today);
+  }
   const length = divided || outdoor50m.has(slug) ? 50 : 25;
   const pools = section.pools.filter(pool => pool.length === length && (!pool.kind || pool.kind === "lap"));
   const pool = pools.length === 1 ? pools[0] : undefined;
@@ -240,7 +282,8 @@ export async function collectMedleyLanes(section, previous, homeHtml, fetchOffic
       if (admitted.length) section.schedules.push({ title, url, from: today, to, checkedAt, windows: admitted });
     }
   } else if (current === undefined) {
-    const old = previous?.schedules.find(item => item.url === url && item.from <= today && item.to >= today && item.windows && item.checkedAt);
+    const old = previous?.schedules.find(item => item.url === url && item.title !== lidingoMultiPool.title
+      && item.from <= today && item.to >= today && item.windows && item.checkedAt);
     if (!old) return;
     const windows = admittedLanes(old.windows);
     Object.assign(link, { from: old.from, to: old.to, windows, checkedAt: old.checkedAt });
