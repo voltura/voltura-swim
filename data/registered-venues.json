@@ -2036,7 +2036,7 @@
     ],
     "visit": {
       "notes": ["Säsongsöppet på sommaren."],
-      "links": [{ "title": "Besöksinformation", "url": "https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/sodra-skummeslov.html" }]
+      "links": [{ "title": "Vägbeskrivning och parkering vid Skummeslövsbadet", "url": "https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/sodra-skummeslov.html#h-Hittahit" }]
     }
   },
   {
@@ -17603,9 +17603,10 @@
           "url": "https://astol.se/aktuellt/"
         },
         {
-          "title": "Badregler",
+          "title": "Badregler och felanmälan",
           "url": "https://astol.se/valkommen-till-astols-badplats/"
-        }
+        },
+        { "title": "Färja till Åstol", "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014636100000/" }
       ]
     },
     "photoSources": [
