@@ -3788,6 +3788,10 @@
   },
   {
     "id": "overkalix-camping-utebad",
+    "poolTemperatures": {
+      "url": "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/",
+      "allPoolsPrefix": "Den härliga poolen och barnpoolen på Överkalix Camping håller"
+    },
     "name": "Överkalix Camping utebad",
     "municipalityCode": "2513",
     "operator": "Explore the North",
@@ -5907,6 +5911,7 @@
   },
   {
     "id": "uppsala-simarena",
+    "poolTemperatures": { "headings": { "Multibassäng": "Multibassäng" } },
     "name": "Uppsala simarena",
     "operator": "Uppsala kommun",
     "municipalityCode": "0380",
@@ -10136,6 +10141,7 @@
     "operator": "Aquasund",
     "directory": "https://aquasund.se/",
     "id": "aquasund-malmo",
+    "poolTemperatures": { "prefixes": { "Varmvattenbassäng": "Du får härligt varmt vatten" } },
     "name": "Aquasund Malmö",
     "format": "aquasundOpenSwim",
     "url": "https://aquasund.se/malmo/",
@@ -10402,6 +10408,12 @@
   },
   {
     "id": "sjovikens-badanlaggning-atran",
+    "poolTemperatures": {
+      "prefixes": {
+        "Motionsbassäng": "Det finns en 25-meters simbassäng och en 25-meters barnbassäng",
+        "Barnbassäng": "Det finns en 25-meters simbassäng och en 25-meters barnbassäng"
+      }
+    },
     "amenitiesPages": [{
       "url": "https://atransturist.se/gora/bad/",
       "keys": ["sauna"],
@@ -12527,6 +12539,10 @@
   },
   {
     "id": "smogens-hafvsbad",
+    "poolTemperatures": {
+      "url": "https://www.smogenshafvsbad.se/spa/",
+      "prefixes": { "Inomhuspool": "Inomhuspoolen med panoramafönster" }
+    },
     "amenitiesPages": [{
       "url": "https://www.smogenshafvsbad.se/faq/",
       "keys": ["relaxArea"],
@@ -19888,6 +19904,7 @@
     "operator": "Göteborgs Stad",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "id": "styrso-simhall",
+    "poolTemperatures": { "prefixes": { "Bassäng": "Temperatur:" } },
     "name": "Styrsö simhall",
     "format": "factsOnly",
     "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048",
@@ -26708,6 +26725,10 @@
     "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
     "format": "datedLimeparkCalendar",
     "id": "vara-utomhusbad",
+    "poolTemperatures": {
+      "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
+      "prefixes": { "Motionsbassäng": "Välkommen till Vara utomhusbad" }
+    },
     "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html", "keys": ["accessible"] },
     "name": "Vara utomhusbad",
     "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",

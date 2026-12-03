@@ -35,6 +35,12 @@ test("an explicit shared water temperature applies to all named basins", () => {
     "<main><p>Vattnet i båda bassängerna håller mellan 22 och 27 grader.</p><p>Bastun håller 80 grader.</p></main>", source);
   assert.deepEqual(section.pools.map(pool => pool.temperature), [[22, 27], [22, 27]]);
   assert.deepEqual(section.pools.map(pool => pool.temperatureSource), [source, source]);
+  refreshNamedPoolTemperatures(section, undefined, config,
+    "<main><p>Vattnet i båda bassängerna håller 27° och är uppvärmt.</p></main>", source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[27, 27], [27, 27]]);
+  refreshNamedPoolTemperatures(section, undefined, config,
+    "<main><p>Vattnet i båda bassängerna håller 27° F.</p></main>", source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [undefined, undefined]);
 });
 
 test("municipal readings stay with their basin and the correct part of a shared site", () => {
