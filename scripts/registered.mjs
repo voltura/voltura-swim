@@ -1,6 +1,7 @@
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
+import { vattenhusetAccessibility } from "./vattenhuset.mjs";
 import { receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
@@ -14822,6 +14823,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   if (venue.format === "luleaIndoor" || venue.municipalityCode === "2482" && venue.format === "datedSitevision") {
     applyAccessibilityGuide(section, previousSection, factsUrl, checkedAt, parsedFactsPage && sitevisionAccessibility(parsedFactsPage, venue.name));
+  } else if (venue.operator === "Vattenhuset") {
+    applyAccessibilityGuide(section, previousSection, factsUrl, checkedAt, parsedFactsPage && vattenhusetAccessibility(parsedFactsPage, factsUrl));
   }
   return {
     id: venue.id, name: venue.name, operator: venue.operator, municipality: municipalityNames.get(venue.municipalityCode),
