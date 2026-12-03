@@ -129,10 +129,11 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
 }
 
 function refreshPoolReadings(section, prior, config, html, source, field, read) {
-  const { heading, headings = {}, prefixes = {}, allPoolsPrefix } = config;
+  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector } = config;
   const sourceField = field + "Source";
   const $ = html === undefined ? undefined : load(html);
-  const lines = $ ? (heading ? facilityPageText($, heading) : visitorInfoLines($)) : [];
+  const selected = $ && selector ? $(selector).toArray().map(node => normal($(node).text())) : undefined;
+  const lines = selected ?? ($ ? (heading ? facilityPageText($, heading) : visitorInfoLines($)) : []);
   section.pools = section.pools.map(pool => {
     const poolHeading = headings[pool.name];
     const prefix = (prefixes[pool.name] ?? allPoolsPrefix)?.toLocaleLowerCase("sv");

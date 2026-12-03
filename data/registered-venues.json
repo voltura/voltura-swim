@@ -3971,6 +3971,9 @@
   },
   {
     "id": "ekobadet-overtornea",
+    "poolTemperatures": {
+      "prefixes": { "Utebassäng med barndel": "Ekobadet värms upp av solvärmepaneler och har alltid kring" }
+    },
     "name": "Ekobadet",
     "operator": "Övertorneå kommun",
     "municipalityCode": "2518",
@@ -16587,6 +16590,11 @@
     "url": "https://forshedabadet.se/",
     "hoursUrl": "https://forshedabadet.se/badet/",
     "factsUrl": "https://forshedabadet.se/kontakt/",
+    "poolTemperatures": {
+      "url": "https://forshedabadet.se/badet/",
+      "selector": ".elementor-widget-text-editor > .elementor-widget-container",
+      "allPoolsPrefix": "Bassängområdet består av fyra tempererade bassänger, uppvärmda till"
+    },
     "poolLaneCounts": {
       "url": "https://forshedabadet.se/badet/",
       "prefixes": { "Tävlingsbassäng": "En 25-metersbassäng med" }
@@ -17044,6 +17052,11 @@
   },
   {
     "id": "hjortviken-pool-club-utomhus",
+    "poolTemperatures": {
+      "url": "https://hjortviken.se/Sommar/",
+      "heading": "Passar Hjortviken för barnfamiljer på sommaren?",
+      "prefixes": { "Uppvärmd utomhusbassäng": "Med övernattning Alla barn som bor hos oss är varmt välkomna att använda vår stora utomhuspool" }
+    },
     "facilityId": "hjortviken-pool-club",
     "name": "Hjortviken Pool Club utomhus",
     "municipalityCode": "1401",
@@ -18354,6 +18367,11 @@
   },
   {
     "id": "vattenlekpark-grodis",
+    "poolTemperatures": {
+      "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
+      "heading": "Om Grodis",
+      "prefixes": { "Tempererade lekbassänger": "I vattenlekparken finns fyra tempererade pooler" }
+    },
     "name": "Vattenlekpark Grodis",
     "municipalityCode": "0884",
     "operator": "Björkbacken",

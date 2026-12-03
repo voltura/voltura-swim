@@ -57,6 +57,30 @@ test("an explicit shared water temperature applies to all named basins", () => {
   assert.deepEqual(section.pools.map(pool => pool.temperature), [undefined, undefined]);
 });
 
+test("selected text reads a temperature published directly before a basin list", () => {
+  const section = { pools: [
+    { name: "Tävlingsbassäng", kind: "lap" },
+    { name: "Undervisningsbassäng", kind: "teaching" },
+    { name: "Hoppbassäng", kind: "leisure" },
+    { name: "Plaskbassäng", kind: "leisure" },
+  ] };
+  const source = { url: "https://forshedabadet.se/badet/", checkedAt: "2026-12-03T08:30:00Z" };
+  const config = {
+    selector: ".elementor-widget-text-editor > .elementor-widget-container",
+    allPoolsPrefix: "Bassängområdet består av fyra tempererade bassänger, uppvärmda till",
+  };
+  const html = `<main><h3>Bassängerna</h3>
+    <div class="elementor-widget-text-editor"><div class="elementor-widget-container">
+      Bassängområdet består av fyra tempererade bassänger, uppvärmda till 27 grader.
+      <ul><li>En 25-metersbassäng</li><li>En hoppbassäng</li>
+        <li>En undervisningsbassäng</li><li>En plaskbassäng</li></ul>
+    </div></div>
+    <footer><p>Bassängområdet består av fyra tempererade bassänger, uppvärmda till 35 grader.</p></footer></main>`;
+  refreshNamedPoolTemperatures(section, undefined, config, html, source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[27, 27], [27, 27], [27, 27], [27, 27]]);
+  assert.deepEqual(section.pools.map(pool => pool.temperatureSource), [source, source, source, source]);
+});
+
 test("municipal readings stay with their basin and the correct part of a shared site", () => {
   const config = { heading: "Inomhusbadet", prefixes: { "Undervisningsbassängen": "Undervisningsbassäng," } };
   const pools = [{ name: "Undervisningsbassängen", kind: "teaching" }, { name: "Knattelandet", kind: "leisure" }];
