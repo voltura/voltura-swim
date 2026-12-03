@@ -3336,6 +3336,11 @@
   },
   {
     "id": "ojeby-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/ojeby-simhall/cafe-och-shop/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I Öjebyns café finns dricka, kaffe, glass\\b" }
+    }],
     "name": "Öjeby simhall",
     "municipalityCode": "2581",
     "operator": "Piteå kommun",
@@ -6861,6 +6866,11 @@
   },
   {
     "id": "burea-badhus",
+    "amenitiesPages": [{
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vi säljer fika, glass och enklare mat\\b" }
+    }],
     "poolDetailsFormat": "skelleftea",
     "name": "Bureå badhus",
     "operator": "Skellefteå kommun",
@@ -6908,6 +6918,11 @@
   },
   {
     "id": "burtrask-badhus",
+    "amenitiesPages": [{
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vi säljer kaffe, dricka, glass och enklare mat\\b" }
+    }],
     "poolDetailsFormat": "skelleftea",
     "name": "Burträsk badhus",
     "operator": "Skellefteå kommun",
@@ -7092,6 +7107,11 @@
   },
   {
     "id": "byske-badhus",
+    "amenitiesPages": [{
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vi säljer fika, godis och enklare mat\\b" }
+    }],
     "poolDetailsFormat": "skelleftea",
     "reviewedLapPoolLengths": { "Simbassäng": 16 },
     "visit": {
@@ -27312,6 +27332,11 @@
   },
   {
     "id": "delsbo-simhall",
+    "amenitiesPages": [{
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I vår kiosk kan du köpa lättare fika\\b" }
+    }],
     "name": "Delsbo simhall",
     "operator": "Hudiksvalls kommun",
     "municipalityCode": "2184",
@@ -27432,6 +27457,11 @@
   },
   {
     "id": "hudik-bad-relax",
+    "amenitiesPages": [{
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I vår kiosk kan du köpa lättare fika\\b" }
+    }],
     "name": "Hudik bad & relax",
     "operator": "Hudiksvalls kommun",
     "municipalityCode": "2184",
@@ -27503,6 +27533,12 @@
   },
   {
     "id": "iggesunds-badhus",
+    "amenitiesPages": [{
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+      "keys": ["cafe", "babysim"],
+      "evidence": { "cafe": "^I vår kiosk kan du köpa lättare fika\\b", "babysim": "^Babysim \\(anmälan krävs\\)\\.?$" },
+      "unavailableEvidence": { "babysim": "^Babysim \\(anmälan krävs\\)\\.\\s*Pausat tills\\s*vidare\\b" }
+    }],
     "name": "Iggesunds badhus",
     "operator": "Hudiksvalls kommun",
     "municipalityCode": "2184",

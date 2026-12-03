@@ -575,5 +575,17 @@
   "uppsala-simarena": {
     "url": "https://upsalasimsallskap.myclub.se/menu/pages/29481/",
     "evidence": "Bassäng:\\s*Multibassängen på Uppsala Simarena"
+  },
+  "korsavads-simhall": {
+    "url": "https://www.osterlensim.se/nyheter/?ID=371271",
+    "evidence": "Babysim och Minisim är på söndagar på Korsav(?:a)?ds simhall i Simrishamn"
+  },
+  "ljungby-simhall": {
+    "url": "https://www.svenskalag.se/almhults-ljungbysvattenpoolare/formular/anmalan-till-vara-grupper-vt27/44194",
+    "evidence": "Babysim Nybörjare Lör"
+  },
+  "vattenhuset-sickla": {
+    "url": "https://vattenhuset.com/simkurser/personalinstruktorer",
+    "evidence": "Babysim leder jag i Bergshamra, Sickla och Östermalm"
   }
 }
