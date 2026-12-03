@@ -1781,6 +1781,55 @@ test("Sundsvall keeps swim and gym hours separate and stops using a past season"
   assert.equal(hoursFor(section, hours, "2027-06-07"), null);
 });
 
+test("public outdoor seasons use only their own published calendar edition", async () => {
+  const venues = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const parse = (id, html, day) => parseRegistered(venues.find(venue => venue.id === id), html, undefined,
+    day, day + "T12:00Z").sections[0];
+  const obbola = '<main><h2>Öppettider</h2><p>Vi öppnar för säsongen onsdag 10 juni. Varmt välkommen till oss!</p>' +
+    '<p>Vi har öppet alla dagar klockan 11–17 fram till 16 augusti. Stängt midsommarhelgen, 19–21 juni.</p>' +
+    '<h2>Badregler</h2><time>2026-08-17</time></main>';
+  const skultuna = '<main><h3>Öppettider 2026</h3>' +
+    '<p>Sommaren 2026 har vi öppet 13 juni - 14 augusti (midsommarafton är det stängt).</p>' +
+    '<ul><li>Badet öppet alla dagar kl 11-17 från 13 juni till 5 juli (sista insläpp en timme innan).</li>' +
+    '<li>Badet öppet alla dagar kl 10-18 från 6 juli till 14 augusti (sista insläpp en timme innan).</li>' +
+    '<li>Caféet stänger en timme före badets stängning.</li></ul></main>';
+  const drottninghog = '<main><h3>Säsongsöppning 1 maj 2026</h3><h4>Öppettider</h4>' +
+    '<p><strong>1 maj - 14 juni</strong><br>måndag-fredag: 14:00-18:00<br>lördag-söndag: 10:00-18:00<br>' +
+    '<strong>15 juni - 3 juli</strong><br>måndag-fredag: 12:00-18:00<br>lördag-söndag: 10:00-18:00<br>' +
+    '<strong>Stängt:</strong><br>5 juni<br>19 juni (midsommarafton)<br>20 juni (midsommardagen)</p></main>';
+  const obbolaSection = parse("obbolabadet", obbola, "2026-06-22");
+  assert.deepEqual(hoursFor(obbolaSection, obbolaSection.hours[0], "2026-06-21"), []);
+  assert.deepEqual(hoursFor(obbolaSection, obbolaSection.hours[0], "2026-06-22"), [{ start: 660, end: 1020 }]);
+  assert.throws(() => parse("obbolabadet", obbola.replace("2026-08-17", "2027-01-15"), "2027-07-01"), /Obbolabadet outdoor season/);
+
+  const skultunaSection = parse("skultunabadet", skultuna, "2026-06-21");
+  const [swim, entry] = skultunaSection.hours;
+  assert.deepEqual(hoursFor(skultunaSection, swim, "2026-06-19"), []);
+  assert.deepEqual(hoursFor(skultunaSection, entry, "2026-06-19"), []);
+  assert.deepEqual(hoursFor(skultunaSection, swim, "2026-07-05"), [{ start: 660, end: 1020 }]);
+  assert.deepEqual(hoursFor(skultunaSection, entry, "2026-07-05"), [{ start: 660, end: 960 }]);
+  assert.deepEqual(hoursFor(skultunaSection, swim, "2026-07-06"), [{ start: 600, end: 1080 }]);
+  assert.deepEqual(hoursFor(skultunaSection, entry, "2026-07-06"), [{ start: 600, end: 1020 }]);
+
+  const drottninghogSection = parse("drottninghogsbadet", drottninghog, "2026-06-13");
+  assert.deepEqual(hoursFor(drottninghogSection, drottninghogSection.hours[0], "2026-06-05"), []);
+  assert.deepEqual(hoursFor(drottninghogSection, drottninghogSection.hours[0], "2026-06-12"), [{ start: 840, end: 1080 }]);
+  assert.deepEqual(hoursFor(drottninghogSection, drottninghogSection.hours[0], "2026-06-13"), [{ start: 600, end: 1080 }]);
+  assert.deepEqual(hoursFor(drottninghogSection, drottninghogSection.hours[0], "2026-06-15"), [{ start: 720, end: 1080 }]);
+
+  for (const [id, html, closedFrom] of [["obbolabadet", obbola, "2026-08-17"],
+    ["skultunabadet", skultuna, "2026-08-15"], ["drottninghogsbadet", drottninghog, "2026-07-04"]]) {
+    const current = parse(id, html, "2026-12-03");
+    assert.equal(current.closure.from, closedFrom);
+    assert.equal(current.closure.to, "2026-12-31");
+    const unpublished = parse(id, html, "2027-07-01");
+    assert.deepEqual(unpublished.hours, []);
+    assert.deepEqual(unpublished.exceptions, []);
+    assert.equal(unpublished.closure, undefined);
+    assert.equal(unpublished.sources.hours.checkedAt, "");
+  }
+});
+
 test("Stödehuset uses dated public summer hours only for the outdoor pool", async () => {
   const registered = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const indoor = registered.find(venue => venue.id === "stodehuset");

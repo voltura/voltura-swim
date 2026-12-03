@@ -13362,7 +13362,7 @@
     "municipalityCode": "1980",
     "operator": "Västerås stad",
     "environment": "outdoor",
-    "format": "seasonNotice",
+    "format": "datedSkultunabadet",
     "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
     "directory": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
     "address": "Vallonvägen 10",
@@ -13378,7 +13378,6 @@
         "kind": "lap"
       }
     ],
-    "closedPattern": "Vi har nu stängt för säsongen",
     "photoSources": [
       {
         "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
@@ -20200,7 +20199,7 @@
     "name": "Drottninghögsbadet",
     "municipalityCode": "1283",
     "operator": "Helsingborgshem",
-    "format": "seasonNotice",
+    "format": "datedDrottninghogsbadet",
     "environment": "outdoor",
     "url": "https://helsingborgshem.se/artikel/drottninghogsbadet",
     "directory": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/",
@@ -20226,7 +20225,6 @@
         "kind": "leisure"
       }
     ],
-    "seasonPattern": "Säsongsöppning (\\d{1,2} \\p{L}+) 20\\d{2}.*?15 augusti\\s*[-–]\\s*(\\d{1,2} augusti)",
     "photoSources": [
       {
         "url": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/drottninghogsbadet/",
@@ -21352,7 +21350,7 @@
     "directory": "https://www.umea.se/bad",
     "id": "obbolabadet",
     "name": "Obbolabadet",
-    "format": "seasonNotice",
+    "format": "datedObbolabadet",
     "url": "https://www.umea.se/obbolabadet",
     "district": "Obbola",
     "address": "Linjevägen 96",
@@ -21372,7 +21370,6 @@
         "kind": "leisure"
       }
     ],
-    "closedPattern": "Obbolabadet har stängt för säsongen",
     "photoSources": [
       {
         "url": "https://www.umea.se/obbolabadet",

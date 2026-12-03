@@ -8960,6 +8960,105 @@ function parseSeasonWeeks($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function parseObbolabadet($, _venue, source, today) {
+  const title = heading($, "^Öppettider$");
+  const rows = lines($, title.nextUntil("h1,h2,h3,h4", "p"));
+  const opening = rows.map(row => row.match(
+    /^Vi öppnar för säsongen (\p{L}+) (\d{1,2} \p{L}+)(?: (20\d{2}))?\./iu)).find(Boolean);
+  const daily = rows.map(row => row.match(
+    /^Vi har öppet alla dagar klockan (.+?) (?:fram till|till och med) (\d{1,2} \p{L}+)\./iu)).find(Boolean);
+  const pageYear = $("time").toArray().map(node => normal($(node).text()).match(/^(20\d{2})-\d{2}-\d{2}$/u)?.[1]).find(Boolean);
+  const year = Number(opening?.[3] ?? pageYear);
+  if (!year) throw new Error("Missing Obbolabadet season year");
+  if (Number(today.slice(0, 4)) > year) return {};
+  const from = opening && dateOf(opening[2], today, year);
+  const to = daily && dateOf(daily[2], today, year);
+  const intervals = daily && clockRanges(eslovClock(daily[1]));
+  if (!from || !to || !intervals?.length || weekdays[(new Date(from).getUTCDay() + 6) % 7] !== opening[1].toLowerCase()) {
+    throw new Error("Missing or inconsistent Obbolabadet outdoor season");
+  }
+  const datedMidsummer = rows.join(" ").match(/stängt midsommarhelgen,\s*(\d{1,2})\s*[-–]\s*(\d{1,2} \p{L}+)/iu);
+  if (/\bmidsommar/iu.test(rows.join(" ")) && !datedMidsummer) throw new Error("Unrecognized Obbolabadet midsummer hours");
+  const result = publishedSummer([{ from, to, week: weekdays.map(() => intervals) }], year, today, source);
+  if (datedMidsummer) {
+    const month = datedMidsummer[2].split(" ")[1];
+    const closedFrom = dateOf(datedMidsummer[1] + " " + month, today, year);
+    const closedTo = dateOf(datedMidsummer[2], today, year);
+    if (!closedFrom || !closedTo || closedFrom < from || closedTo > to || closedFrom > closedTo) {
+      throw new Error("Invalid Obbolabadet midsummer closure");
+    }
+    for (const date of result.exceptions) {
+      if (date.from >= closedFrom && date.from <= closedTo) date.intervals = [];
+    }
+  }
+  return result;
+}
+
+function parseSkultunabadet($, _venue, source, today) {
+  const title = heading($, "^Öppettider 20\\d{2}$");
+  const year = Number(normal(title.text()).slice(-4));
+  if (!year) throw new Error("Missing Skultunabadet season year");
+  if (Number(today.slice(0, 4)) > year) return {};
+  const rows = lines($, title.nextUntil("h1,h2,h3,h4"));
+  const season = rows[0]?.match(/^Sommaren (20\d{2}) har vi öppet (\d{1,2} \p{L}+) *[-–] *(\d{1,2} \p{L}+)/iu);
+  const blocks = rows.filter(row => /^Badet öppet alla dagar\b/iu.test(row)).map(row => {
+    const period = row.match(/^Badet öppet alla dagar kl\.? (.+?) från (\d{1,2} \p{L}+) till (\d{1,2} \p{L}+) \(sista insläpp en timme innan\)/iu);
+    const intervals = period && clockRanges(eslovClock(period[1]));
+    if (intervals?.length !== 1 || intervals[0].end - intervals[0].start <= 60) throw new Error("Invalid Skultunabadet admission hours");
+    return { from: dateOf(period[2], today, year), to: dateOf(period[3], today, year), week: weekdays.map(() => intervals) };
+  });
+  if (!season || Number(season[1]) !== year || !blocks.length ||
+    blocks[0].from !== dateOf(season[2], today, year) || blocks.at(-1).to !== dateOf(season[3], today, year)) {
+    throw new Error("Missing or inconsistent Skultunabadet outdoor season");
+  }
+  const result = publishedSummer(blocks, year, today, source);
+  const midsummer = holidayDates(year).midsommarafton;
+  const closedMidsummer = rows.some(row => /midsommarafton är det stängt/iu.test(row));
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  const admission = [];
+  for (const date of result.exceptions) {
+    if (closedMidsummer && date.from === midsummer) date.intervals = [];
+    addOverride(admission, entry, date.from, date.intervals.map(({ start, end }) => ({ start, end: end - 60 })));
+  }
+  return { ...result, hours: [...result.hours, entry], exceptions: [...result.exceptions, ...admission] };
+}
+
+function parseDrottninghogsbadet($, _venue, source, today) {
+  const opening = normal(heading($, "^Säsongsöppning\\b").text()).match(/^Säsongsöppning (\d{1,2} \p{L}+) (20\d{2})$/iu);
+  const year = Number(opening?.[2]);
+  if (!year) throw new Error("Missing Drottninghogsbadet season year");
+  if (Number(today.slice(0, 4)) > year) return {};
+  const rows = lines($, heading($, "^Öppettider$").next("p"));
+  const blocks = [];
+  const closed = new Set();
+  let closureList = false;
+  for (const row of rows) {
+    if (/^Stängt:?$/iu.test(row)) {
+      closureList = true;
+    } else if (closureList) {
+      const date = dateOf(row, today, year);
+      if (!date) throw new Error("Undated Drottninghögsbadet closure");
+      closed.add(date);
+    } else {
+      const dates = row.match(/^(\d{1,2} \p{L}+) *[-–] *(\d{1,2} \p{L}+)$/u);
+      if (dates) {
+        blocks.push({ from: dateOf(dates[1], today, year), to: dateOf(dates[2], today, year), rows: [] });
+      } else {
+        if (!blocks.length || !parseWeek([row]).some(day => day?.length)) throw new Error("Invalid Drottninghögsbadet opening hours");
+        blocks.at(-1).rows.push(row);
+      }
+    }
+  }
+  if (!blocks.length || blocks[0].from !== dateOf(opening[1], today, year)) {
+    throw new Error("Missing or inconsistent Drottninghögsbadet outdoor season");
+  }
+  const result = publishedSummer(blocks.map(({ from, to, rows }) => ({ from, to, week: parseWeek(rows) })), year, today, source);
+  for (const exception of result.exceptions) {
+    if (closed.has(exception.from)) exception.intervals = [];
+  }
+  return result;
+}
+
 function publishedSummer(blocks, year, today, source, poolEnd) {
   const swim = makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source);
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
@@ -14712,6 +14811,9 @@ const parsers = {
   himlabadet: parseHimlabadet,
   halmstadArena: parseHalmstadArena,
   halmstadOutdoors: parseHalmstadOutdoors,
+  datedObbolabadet: parseObbolabadet,
+  datedSkultunabadet: parseSkultunabadet,
+  datedDrottninghogsbadet: parseDrottninghogsbadet,
   datedSummerSentence: parseSummerSentence,
   datedFirstCampSummer: parseFirstCampSummer,
   ugglebadetIndoor: parseUgglebadetIndoor,
@@ -14911,7 +15013,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "ratansSeason"].includes(venue.format);
-  const scheduleMayBeUnpublished = ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer"].includes(venue.format);
+  const scheduleMayBeUnpublished = ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
