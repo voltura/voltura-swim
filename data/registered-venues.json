@@ -4749,7 +4749,10 @@
     "closedPattern": "Lillpitepoolen har stängt för säsongen",
     "visit": {
       "notes": [],
-      "links": [{ "title": "Lillpite IF", "url": "https://www.lillpite.se/project/lillpite-idrottsforening/" }]
+      "links": [
+        { "title": "Lillpite IF", "url": "https://www.lillpite.se/project/lillpite-idrottsforening/" },
+        { "title": "Lillpite IF på Facebook", "url": "https://www.facebook.com/LillpiteIF/" }
+      ]
     }
   },
   {
@@ -10573,7 +10576,10 @@
       { "name": "Stora utomhusbassängen", "kind": "leisure" },
       { "name": "Barnbassängen", "kind": "leisure" }
     ],
-    "visit": { "notes": ["Fri entré. Badet är obemannat. Barn som inte kan simma ska ha en vuxen med sig."] },
+    "visit": {
+      "notes": ["Fri entré. Badet är obemannat. Barn som inte kan simma ska ha en vuxen med sig."],
+      "links": [{ "title": "Glommersträsk utebads sommartider", "url": "https://glommersbygden.se/service/" }]
+    },
     "photoSources": [{
       "url": "https://glommersbygden.se/glif/",
       "images": [{
@@ -15002,6 +15008,10 @@
   },
   {
     "id": "fellingsbrobadet",
+    "contactUrl": "https://www.laget.se/FellingsbroGoIF/Page/117305",
+    "contactSelector": ".customContent",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "amenitiesPage": {"url": "https://www.laget.se/FellingsbroGoIF/Page/117306", "keys": ["cafe"], "selector": ".customContent"},
     "name": "Fellingsbrobadet",
     "municipalityCode": "1885",
@@ -15047,7 +15057,15 @@
           }
         ]
       }
-    ]
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Frågor om Fellingsbrobadet på Instagram",
+          "url": "https://www.instagram.com/fellingsbrobadet/"
+        }
+      ]
+    }
   },
   {
     "id": "rockhammarsbadet",
@@ -15069,6 +15087,10 @@
     "requiredText": "Öppettider badet 20",
     "visit": {
       "links": [
+        {
+          "title": "Rockhammarsbadets besöksinformation på Facebook",
+          "url": "https://www.facebook.com/rockhammarsbadet"
+        },
         {
           "title": "Kontakta Rockhammars IK",
           "url": "https://www.rockhammar.nu/index.php?Itemid=120&catid=39&id=1:rockhammars-ik&option=com_contact&view=contact"
