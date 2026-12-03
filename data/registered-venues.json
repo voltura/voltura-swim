@@ -7158,6 +7158,11 @@
     "id": "gottsundabadet",
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",
+    "amenitiesPage": {
+      "url": "https://gottsundabadet.se/bad/kiosk/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I simhallen hittar du vår kiosk med barnens favoriter, kaffe, fika och glass\\." }
+    },
     "municipalityCode": "0380",
     "format": "facilityHoursList",
     "url": "https://gottsundabadet.se/bad/",
@@ -16608,6 +16613,11 @@
     "name": "Tillbergabadet",
     "municipalityCode": "1980",
     "operator": "Tillberga Grannskap",
+    "amenitiesPage": {
+      "url": "https://tillberga.se/forbered-ditt-besok/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "\\bvi säljer även fika och lättare mat i vårt kafé\\." }
+    },
     "format": "tillbergaHours",
     "url": "https://tillberga.se/verksamhet/tillbergabadet/",
     "directory": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning.html",
@@ -17074,6 +17084,11 @@
   },
   {
     "id": "fredriksbergsbadet",
+    "amenitiesPage": {
+      "url": "https://www.vasterassim.nu/fredriksbergsbadet/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk finns, där det kommer att säljas glass, dricka och lättare mat\\." }
+    },
     "contactUrl": "https://www.vasterassim.nu/fredriksbergsbadet/",
     "contactSelector": "p:contains('Kontakt till Fredriksbergsbadet'), p:contains('Kontakt till Fredriksbergsbadet') + p:has(a[href^='mailto:'])",
     "hoursUrl": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/fredriksbergsbadet.html",
