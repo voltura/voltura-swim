@@ -4900,7 +4900,15 @@ function parseValhalla($, venue, source, today) {
   const paragraphs = $("main p").toArray();
   const paragraph = paragraphs.find(node => lines($, node).filter(line => weekdayStart.test(line)).length === 7);
   const week = parseWeek(lines($, paragraph));
-  const group = makeGroup({ label: "Insläpp till simhallen", kind: "swim" }, week, source);
+  const closesAfterAdmission = lines($, $(paragraph).next("p"))
+    .some(line => /^Simhall och bastur stänger en halvtimme därefter\.$/iu.test(line));
+  const admission = { label: "Insläpp till simhallen", kind: "entry" };
+  const group = closesAfterAdmission
+    ? makeGroup({ label: "Simhall", kind: "swim" }, week.map(day => day.map(interval => ({
+      ...interval, end: Math.min(1440, interval.end + 30),
+    }))), source)
+    : makeGroup({ ...admission, kind: "swim" }, week, source);
+  const hours = closesAfterAdmission ? [group, makeGroup(admission, week, source)] : [group];
   const exceptionTitle = heading($, "^Avvikande öppettider 20\\d{2}$");
   const year = Number(exceptionTitle.text().match(/20\d{2}/u)?.[0]);
   if (!year) throw new Error("Missing Valhallabadet holiday year");
@@ -4915,7 +4923,7 @@ function parseValhalla($, venue, source, today) {
     if (!value) continue;
     const name = aliases[label.toLowerCase()] ?? label.toLowerCase();
     const date = /^(nyårsdagen|trettondag)/u.test(name) ? upcoming[name] : dates[name];
-    if (date && date >= today) addOverride(exceptions, group, date, clockRanges(value));
+    if (date && date >= today) for (const published of hours) addOverride(exceptions, published, date, clockRanges(value));
   }
   const notices = [];
   const schedules = venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [];
@@ -4938,7 +4946,7 @@ function parseValhalla($, venue, source, today) {
     }
     schedules.push({ title: "25-metershallen stängd", ...source, length: 25, from, to, windows });
   }
-  return { hours: [group], exceptions, notices, schedules };
+  return { hours, exceptions, notices, schedules };
 }
 
 function parseVaggerydWeek($, _venue, source, today) {

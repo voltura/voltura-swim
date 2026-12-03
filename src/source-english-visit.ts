@@ -7,6 +7,10 @@ Badentré och biljettpriser|Pool admission and ticket prices
 Priser och badregler|Prices and pool rules
 Spabad|Spa pools
 Relaxens priser och öppettider|Spa prices and opening hours
+Barnbassängens öppettider|Children’s pool opening hours
+Tider för hopptorn och sviktar|Diving platform and springboard hours
+Familjebad i varmbadet|Family swimming in the warm pool
+25-metershallen stängd|25-metre hall closed
 Anläggningen är kontantfri. Bubbelpoolen finns i relaxavdelningen, som har egen entrébiljett och 18-årsgräns.|The facility is cashless. The hot tub is in the spa area, which has a separate admission ticket and is for ages 18 and over.
 Öppettider och helgdagar|Opening hours and public holidays
 Öppet bad och priser|Public swimming and prices

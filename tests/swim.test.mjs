@@ -83,11 +83,18 @@ test("Valhallabadet hides only the closed 25 m hall from competition-weekend swi
   const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
   const closure = "Fredag 11 december t o m. söndag 13 december är 25M-hallen (25M-bassäng, barnbassäng och plaskpool) stängd för genomförandet av tävlingen Barracuda race. Endast motionssimning i 50M-bassängen och simkunnighet krävs.";
   const page = `<main><p>${weekdays.map(day => day + ": 10.00–17.00").join("<br>")}</p>
-    <p>${closure}</p><h2>Avvikande öppettider 2026</h2></main>`;
+    <p>Simhall och bastur stänger en halvtimme därefter.</p><p>${closure}</p>
+    <h2>Avvikande öppettider 2026</h2><p>Annandag Jul: 11:00–15:00</p></main>`;
   const parse = (date, html = page) => parseRegistered(venue, html, undefined, date, date + "T11:00:00Z");
   const during = parse("2026-12-12");
   assert.deepEqual(during.sections[0].notices, [{ from: "2026-12-11", to: "2026-12-13", text: closure, url }]);
   assert.equal(during.sections[0].schedules[0].url, schedule);
+  const section = during.sections[0];
+  const [swim, entry] = section.hours;
+  assert.equal(entry.kind, "entry");
+  assert.deepEqual(hoursFor(section, swim, "2026-12-13"), [{ start: 600, end: 1050 }]);
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-13"), [{ start: 600, end: 1020 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-26"), [{ start: 660, end: 900 }]);
   const now = new Date("2026-12-12T11:00:00Z");
   const matches = (length, filters) => findFacilities([during], { ...initialFilters(), length, ...filters }, "name", undefined, now, true).length;
   for (const filters of [{ plan: { date: "2026-12-13", minute: 720 } }, { open: true }]) {

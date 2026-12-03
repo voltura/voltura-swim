@@ -7917,6 +7917,11 @@
     "amenitiesPages": [
       { "url": "https://gotevent.se/arenor/valhallabadet/", "keys": ["classes"] },
       {
+        "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/hopptornet/",
+        "keys": ["divingTower"],
+        "evidence": { "divingTower": "Växelvis öppet mellan svikt och hopptorn" }
+      },
+      {
         "url": "https://gotevent.se/arenor/valhallabadet/relaxbadet/",
         "keys": ["relaxArea"],
         "evidence": { "relaxArea": "^(?:Det nya )?Relaxbadet är öppet för alla\\b" }
@@ -7930,11 +7935,18 @@
     "format": "valhallaHours",
     "url": "https://gotevent.se/arenor/valhallabadet/",
     "hoursUrl": "https://gotevent.se/arenor/valhallabadet/oeppettider/",
+    "poolTemperatures": {
+      "url": "https://gotevent.se/arenor/valhallabadet/arenafakta/",
+      "prefixes": { "25 m": "Temperatur i 25-metersbassängen,", "50 m": "Temperatur i 50-metersbassäng," }
+    },
     "visit": {
       "notes": ["Relaxbadet har egen biljett, 18-årsgräns och egna öppettider på vardagar. Besöket får vara högst tre timmar."],
       "links": [
         { "title": "Relaxbadets öppettider och besöksregler", "url": "https://gotevent.se/arenor/valhallabadet/relaxbadet/" },
-        { "title": "Bad- och relaxpriser", "url": "https://gotevent.se/arenor/valhallabadet/priser/" }
+        { "title": "Bad- och relaxpriser", "url": "https://gotevent.se/arenor/valhallabadet/priser/" },
+        { "title": "Barnbassängens öppettider", "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/barnbassangen/" },
+        { "title": "Tider för hopptorn och sviktar", "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/hopptornet/" },
+        { "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" }
       ]
     },
     "schedule": "https://gotevent.se/arenor/valhallabadet/50-metershallen/",
@@ -7954,7 +7966,16 @@
       {
         "name": "50 m",
         "length": 50,
+        "lanes": 10,
         "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskpool",
+        "kind": "leisure"
       }
     ],
     "amenities": [
