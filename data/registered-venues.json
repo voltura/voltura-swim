@@ -161,6 +161,10 @@
     "id": "sundstabadet-aktivitetsbassangen",
     "facilityId": "sundstabadet",
     "amenitiesPages": [{
+      "url": "https://karlstad.se/sundstabadet/bada/motionssim",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Det är i Aktivitetsbassängen vi arrangerar våra vattenträningspass\\b" }
+    }, {
       "url": "https://karlstad.se/sundstabadet/driftinformation",
       "keys": ["divingTower"],
       "unavailableEvidence": { "divingTower": "^Sundstabadets hopptorn med tillhörande sviktar är avstängda för allmänheten tills vidare\\." }
@@ -181,6 +185,14 @@
   },
   {
     "id": "valbergs-simhall",
+    "amenitiesPage": {
+      "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-Valbergssimhall",
+      "keys": ["gym", "classes"],
+      "evidence": {
+        "gym": "^Årskort bad \\+ atleten:",
+        "classes": "^I Vålbergs simhall kan du motionssimma i 25-metersbassängen eller delta i den populära vattengymnastiken\\."
+      }
+    },
     "contactHeading": "Vålbergs simhall",
     "name": "Vålbergs simhall",
     "municipalityCode": "1780",
@@ -192,7 +204,7 @@
     "district": "Vålberg",
     "location": [59.389846, 13.187393],
     "pools": [{ "name": "Motionsbassäng", "length": 25, "kind": "lap" }],
-    "amenities": ["sauna", "gym", "classes"],
+    "amenities": ["sauna"],
     "photoSources": [{
       "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang",
       "images": [{
@@ -26986,6 +26998,12 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^Simhallsluckan och grillen$" }
     },
+    "amenitiesPages": [{
+      "url": "https://www.storsjobadet.se/relaxa/",
+      "selector": ".elementor-widget-theme-post-content",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "Vi hälsar dig varmt välkommen till vår relaxavdelning!" }
+    }],
     "poolTemperatures": {
       "url": "https://www.storsjobadet.se/om-oss/bra-att-veta/",
       "selector": ".elementor-widget-theme-post-content p",
@@ -29497,6 +29515,12 @@
   },
   {
     "id": "karlskrona-simhall",
+    "amenitiesPage": {
+      "url": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
+      "selector": "main .cbis-product-page .col-12.mb-4:contains('Hopptorn och trampolin')",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "(?:^|\\. )Hopptorn och trampolin finns\\." }
+    },
     "name": "Karlskrona simhall",
     "operator": "Karlskrona kommun",
     "municipalityCode": "1080",
@@ -29596,6 +29620,19 @@
   },
   {
     "id": "karlskrona-varmbadhus",
+    "amenitiesPage": {
+      "url": "https://www.visitkarlskrona.se/sv/karlskrona-varmbadhus",
+      "selector": "main .cbis-product-page .col-12.mb-4",
+      "keys": ["sauna", "hotTub"],
+      "evidence": {
+        "sauna": "i varmbadhuset, samt bubbelpool, ång- och torrbastu",
+        "hotTub": "i varmbadhuset, samt bubbelpool, ång- och torrbastu"
+      },
+      "unavailableEvidence": {
+        "sauna": "^OBS! Stängs tillsvidare pga renoveringsbehov!",
+        "hotTub": "^OBS! Stängs tillsvidare pga renoveringsbehov!"
+      }
+    },
     "name": "Karlskrona varmbadhus",
     "operator": "Karlskrona kommun",
     "municipalityCode": "1080",
@@ -29620,10 +29657,6 @@
         "name": "Varmbadhusets bassänger",
         "kind": "leisure"
       }
-    ],
-    "amenities": [
-      "sauna",
-      "hotTub"
     ],
     "photoSources": [
       {
