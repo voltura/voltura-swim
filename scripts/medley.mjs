@@ -63,6 +63,11 @@ const nackenbadetProjectFaq = "https://www.nacka.se/stadsutveckling-trafik/har-p
 const myrsjoProjectPage = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/orminge-centrum/myrsjosportcentrum/";
 const soraCoursesPage = medley + "/sora-simhall/simskola-simkurser/";
 const solnaTechnicalReport2020 = "https://www.solna.se/download/18.6743d768179a8f6cc35cee7a/1623307619135/TN%20%C3%85rsredovisning%202020.pdf";
+const munktellLaneInventory = {
+  url: "https://svensksimidrott.se/download/18.5df203be19e201d56b5a55f2/1779100200179/T%C3%A4vlings-PM%20DM%20UDM%20Para-DM%20%2850m%29%20i%20Eskilstuna%202026.pdf#page=1",
+  checkedAt: "2026-12-03T22:04:00.000Z",
+  referenceDate: "2026-05-23",
+};
 const poolAccessibility = {
   jarfallabadet: {
     title: "Tillgänglighetsinformation Järfällabadet",
@@ -1138,6 +1143,10 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         }
         await collectStockholmMedleyPoolFacts(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);
+        if (venue.id === "munktellbadet") {
+          const pools = updated.sections[0].pools.filter(pool => pool.kind === "lap" && pool.length === 50);
+          if (pools.length === 1 && !pools[0].lanes) Object.assign(pools[0], { lanes: 10, lanesSource: munktellLaneInventory });
+        }
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);
         await collectFamilyPoolTemperatures(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource, stamp);
         if (venue.id === "sora-simhall") await collectSoraPoolTemperatures(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);

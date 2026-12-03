@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseMedley } from "../scripts/medley.mjs";
+import { importMedley, parseMedley } from "../scripts/medley.mjs";
 import { dividedGroups, dividedLaneWindows } from "../scripts/medley-divided-lanes.mjs";
 import { collectMedleyLanes } from "../scripts/medley-lanes.mjs";
 
@@ -103,6 +103,49 @@ test("Munktell only reports explicitly activated full-length tracks without trea
   const result = dividedLaneWindows("munktellbadet", data, date, date);
   assert.equal(result.lanes, undefined);
   assert.deepEqual(result.windows, [{ date, start: 660, end: 720, publicLanes: 1, activities: ["MOTIONSIM - crawl"] }]);
+});
+
+test("Munktellbadet imports independent physical and dated public lane counts", async () => {
+  const slug = "munktellbadet";
+  const website = "https://www.medley.se/munktellbadet/";
+  const url = website + "bassangschema/";
+  const facts = website + "bad/";
+  const api = "https://api-brp.medley.se/BusinessUnits/16781/BookableResources";
+  const config = '<script>const facility = {"slug":"munktellbadet","key":16781};</script>';
+  const canonical = url => '<link rel="canonical" href="' + url + '">';
+  const home = canonical(website) + config +
+    '<script type="application/ld+json">{"geo":{"latitude":59,"longitude":16},"address":{"streetAddress":"Holger Lindmarks plats 4"}}</script>' +
+    '<a href="' + url + '">Bassängschema</a>';
+  const day = '<td><time datetime="11:00">11:00</time>–<time datetime="11:45">11:45</time></td>';
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + Array.from({ length: 12 }, (_, i) =>
+    '<a href="/unused-' + i + '/">Unused</a>').join("") + '</div><div class="region"><h4>Övriga Sverige</h4>' +
+    '<a href="/munktellbadet/">Munktellbadet</a></div>';
+  const [name] = dividedGroups(slug);
+  const data = group(["Bana 0, 50m", "Bana0, 25m"], [[booking("*MOTIONSIM - crawl", "09:00", "12:00")],
+    [booking("*Se 50 m", "10:00", "11:00")]], 1);
+  const feeds = new Map([
+    ["https://www.medley.se/vara-anlaggningar/", directory],
+    ["https://www.medley.se/sitemap-0.xml", "<urlset/>"],
+    [website, home],
+    [website + "oppettider/", "<table><tbody><tr><td>Simhall</td>" + day.repeat(7) + "</tr></tbody></table>"],
+    [facts, canonical(facts) + "<main><p>En delbar 50x25 m bassäng och två multibassänger.</p></main>"],
+    [url, canonical(url) + config + "<medley-pool-schedule></medley-pool-schedule>"],
+    [api, [{ id: 425, name }]],
+    [api + "/425/Items", data.resources],
+    [api + "/425/Schedule?itemId=0&periodStart=2026-12-03&periodEnd=2026-12-09", data.schedule],
+  ]);
+  const stamp = date + "T08:00:00Z";
+  const { venues } = await importMedley(async (request, format) => {
+    assert.equal(format, request.startsWith(api) ? "json" : undefined);
+    return feeds.get(request);
+  }, (source, fn) => feeds.has(source) || source === website ? fn() : undefined, undefined, stamp, date);
+  const [section] = venues.find(venue => venue.id === "medley-" + slug).sections;
+  const [lap] = section.pools.filter(pool => pool.kind === "lap");
+  assert.deepEqual([lap.length, lap.lanes], [50, 10]);
+  assert.ok(section.pools.filter(pool => pool.kind !== "lap").every(pool => pool.lanes === undefined));
+  assert.match(lap.lanesSource.url, /^https:\/\/svensksimidrott.se\/download\//u);
+  assert.deepEqual(section.schedules[0].windows, [{ date, start: 660, end: 705, publicLanes: 1, activities: ["MOTIONSIM - crawl"] }]);
+  assert.equal(section.schedules[0].checkedAt, stamp);
 });
 
 test("abbreviated basin lengths attach lanes to the lap pool without treating its width as another pool", () => {
