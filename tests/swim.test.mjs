@@ -951,6 +951,39 @@ test("Sundsvall keeps swim and gym hours separate and stops using a past season"
   assert.equal(hoursFor(section, hours, "2027-06-07"), null);
 });
 
+test("Stödehuset uses dated public summer hours only for the outdoor pool", async () => {
+  const registered = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const indoor = registered.find(venue => venue.id === "stodehuset");
+  const outdoor = registered.find(venue => venue.id === "stodehuset-utebad");
+  const summer = '<h3>Öppettider sommar 2026</h3><h3>13 juni–23 augusti</h3>' +
+    '<p>Måndag–fredag</p><ul><li>Bad: klockan 10.00–17.00</li><li>Gym: klockan 08.00–17.00</li>' +
+    '<li>Motionssimning: måndag, onsdag, fredag klockan: 09.00–10.0</li></ul>' +
+    '<p>Lördag–söndag</p><ul><li>Bad: klockan 10.00-16.00</li><li>Gym: klockan 10.00–16.00</li>' +
+    '<li>Motionssimning: söndag klockan 09.00-10.00</li></ul><p>Midsommarafton och midsommardagen: Stängt.</p>' +
+    '<h3>Hydrohex vattenträning</h3><p>Måndag–fredag klockan 09.00 Beat måttlig</p>';
+  const html = '<main><p>Utomhus finns en simbassäng</p>' + summer +
+    '<h3>Sommarsimskola 2026</h3><h4>15 juni–26 juni</h4><p>Grupp 1 klockan 8.20–9.00</p></main>';
+  const parse = (venue, page, date) => parseRegistered(venue, page, page, date, date + "T12:00Z").sections[0];
+  const section = parse(outdoor, html, "2026-07-01");
+  const [swim, lap] = section.hours;
+  assert.equal(section.address, "Stödevägen 4, 860 13 Stöde");
+  assert.equal(section.address, indoor.address);
+  assert.deepEqual(hoursFor(section, swim, "2026-08-22"), [{ start: 600, end: 960 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-06-19"), []);
+  assert.deepEqual(hoursFor(section, lap, "2026-06-19"), []);
+  assert.deepEqual(hoursFor(section, lap, "2026-07-01"), [{ start: 540, end: 600 }]);
+  assert.deepEqual(hoursFor(section, lap, "2026-08-22"), []);
+  assert.equal(hoursFor(section, swim, "2027-07-01"), null);
+  const nextSummer = parse(outdoor, html.replace("Öppettider sommar 2026", "Öppettider sommar 2027"), "2027-07-01");
+  assert.deepEqual(hoursFor(nextSummer, nextSummer.hours[0], "2027-07-01"), [{ start: 600, end: 1020 }]);
+  assert.throws(() => parse(indoor, html, "2026-07-01"), /Missing Sundsvall regular season dates/);
+  for (const [page, date] of [[html, "2026-12-03"], [html, "2027-07-01"], [html.replace(summer, ""), "2026-07-01"]]) {
+    const unpublished = parse(outdoor, page, date);
+    assert.deepEqual(unpublished.hours, []);
+    assert.equal(unpublished.sources.hours.checkedAt, "");
+  }
+});
+
 test("catalogue includes both operators, verified entrances, schedules and the renovation alternative", () => {
   assert.equal(fixture.version, 1);
   assert.ok(fixture.facilities.filter(entry => entry.operator === "Stockholms stad").length >= 19);

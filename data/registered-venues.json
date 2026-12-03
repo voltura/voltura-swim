@@ -939,10 +939,15 @@
     "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
     "directory": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar",
     "district": "Stöde",
+    "address": "Stödevägen 4, 860 13 Stöde",
     "location": [62.415697, 16.571512],
     "pools": [{ "name": "Inomhusbassäng", "length": 12.5, "kind": "lap" }],
     "swimHeadings": ["Bad"],
     "amenities": ["sauna", "gym", "classes"],
+    "visit": {
+      "notes": ["På helgerna kan vattentemperaturen i inomhusbassängen nå 32 °C."],
+      "links": [{ "title": "Adress hos Destination Sundsvall", "url": "https://destinationsundsvall.se/destination/se-och-gora/se-och-gora/2026-01-21-stodehuset" }]
+    },
     "photoSources": [{
       "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/stodehuset",
       "images": [
@@ -1034,11 +1039,12 @@
     "name": "Stödehusets utebad",
     "municipalityCode": "2281",
     "operator": "Sundsvalls kommun",
-    "format": "factsOnly",
+    "format": "datedStodeSummer",
     "environment": "outdoor",
     "requiredText": "Utomhus finns en simbassäng",
     "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
     "district": "Stöde",
+    "address": "Stödevägen 4, 860 13 Stöde",
     "location": [62.415697, 16.571512],
     "pools": [
       { "name": "Utomhusbassäng", "length": 25, "kind": "lap" },
@@ -1046,7 +1052,7 @@
     ],
     "visit": {
       "notes": ["Utomhusbassängen är öppen sommartid. Kontakta Stödehuset för aktuella tider."],
-      "links": []
+      "links": [{ "title": "Adress hos Destination Sundsvall", "url": "https://destinationsundsvall.se/destination/se-och-gora/se-och-gora/2026-01-21-stodehuset" }]
     },
     "photoSources": [{
       "url": "https://www.outdooractive.com/en/poi/medelpad/stoedehuset/807006666/",
