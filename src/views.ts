@@ -166,9 +166,9 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
   const matchBadge = matchesFilters ? `<span class="feature filter-match">${icon("check", 14)}${e(t("matchesFilters"))}</span>` : "";
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
-    <div class="compact-title identity">${title}${grab}
+    <div class="compact-title identity">${title}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
-      ${favoriteButton}
+      ${grab}${favoriteButton}
       ${distancePill}
     </div>
     <div class="compact-facts">${cardStatus.badge}${matchBadge}
