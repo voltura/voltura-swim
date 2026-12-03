@@ -513,6 +513,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     gym: hours.some(group => group.kind === "gym") ? { available: true } : amenity(scopeEvidence, /\bgym(?:met)?\b/iu),
     classes: amenity([...scopeEvidence, ...groups.map(([label]) => label)], /\bgruppträning(?:ssal|spass)?\b|\bvattengympa\b|\bträningspass\b/iu),
   };
+  if (facts.some(line => /^Hopptorn på \d+(?:[,.]\d+)? meter$/iu.test(line))) {
+    amenities.divingTower = { available: true, source };
+  }
   if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) amenities.hotTub = { available: false };
   if (notices.some(notice => /bastu är igång/iu.test(notice.text))) amenities.sauna = { available: true };
   if (amenities.sauna.available === null && saunaOperatingNormally) amenities.sauna = { available: true, source };

@@ -52,6 +52,10 @@
       "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet.4.2125f62918bcc1d23309fa6.html",
       "keys": ["cafe"],
       "evidence": { "cafe": "Ta en fika i vårt café" }
+    }, {
+      "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/motioneralekochrelaxapaklaralvsbadet.4.1a345d4018bcc05b9a9213c4.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "finns en enmeterssvikt samt ett tre meter högt hopptorn\\." }
     }],
     "name": "Klarälvsbadet",
     "municipalityCode": "1763",
@@ -4312,6 +4316,10 @@
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/",
       "keys": ["classes"],
       "evidence": { "classes": "^Klassisk vattengympa$" }
+    }, {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Hopptorn och vattenrutschbana: Öppettider$" }
     }],
     "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/", "accessibilityGuide": { "pattern": "^En flyttbar handikapplift finns till fyra av våra pooler\\b" } },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
@@ -4687,6 +4695,11 @@
   },
   {
     "id": "hotell-lappland-pool-relax",
+    "amenitiesPages": [{
+      "url": "https://www.hotelllappland.se/spa/pool-relax",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Inne i vårt pool- och relaxområde finner du en stor pool, jacuzzis, kallpool och bastu" }
+    }],
     "name": "Hotell Lappland Pool & Relax",
     "operator": "Hotell Lappland",
     "municipalityCode": "2481",
@@ -6437,6 +6450,11 @@
   },
   {
     "id": "uppsala-simarena",
+    "amenitiesPages": [{
+      "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Här finns svikter på \\d+ och \\d+ meter (?:och|samt) plattform på \\d+, \\d+ och \\d+ meter\\." }
+    }],
     "poolTemperatures": { "headings": { "Multibassäng": "Multibassäng" } },
     "poolLaneCounts": [
       {
@@ -7476,6 +7494,11 @@
   },
   {
     "id": "arena-grosvad",
+    "amenitiesPages": [{
+      "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "öppnar hopptornet och svikten\\b" }
+    }],
     "name": "Arena Grosvad",
     "municipalityCode": "0562",
     "operator": "Actic",
@@ -9953,6 +9976,11 @@
   },
   {
     "id": "ugglebadet-utomhus",
+    "amenitiesPages": [{
+      "url": "https://www.ugglebadet.se/utomhusbad/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Vårt utomhusbad har en 50-meters bassäng, lek- och plaskbassänger samt hopptorn\\b" }
+    }],
     "outdoorSummerOnly": "Under sommaren öppnar vi utomhusbadet",
     "facilityId": "ugglebadet",
     "name": "Ugglebadet utomhus",
@@ -13576,6 +13604,10 @@
       "url": "https://www.visitlindesberg.se/badhuset-energikallan/bad",
       "keys": ["cafe"],
       "evidence": { "cafe": "Fyll på med energi i vårt café" }
+    }, {
+      "url": "https://www.visitlindesberg.se/badhuset-energikallan/bad/bassanger",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Här finns ett tre meter högt hopptorn och en svikt\\." }
     }],
     "name": "Badhuset Energikällan",
     "municipalityCode": "1885",
@@ -18286,6 +18318,11 @@
   },
   {
     "id": "ystad-arena-bad",
+    "amenitiesPages": [{
+      "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/om-ystad-arena-bad",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "I den djupa delen finns också \\d-meterstrampolin och \\d-metershopptorn\\." }
+    }],
     "name": "Ystad Arena Bad",
     "operator": "Ystads kommun",
     "municipalityCode": "1286",
@@ -18388,6 +18425,11 @@
   },
   {
     "id": "mariestads-badhus",
+    "amenitiesPages": [{
+      "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/oppettider-och-priser-badhuset",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Lördag:\\s*.*\\d{1,2}[.:]\\d{2}:\\s*Lek och hopptorn\\b" }
+    }],
     "name": "Mariestads badhus",
     "operator": "Mariestads kommun",
     "municipalityCode": "1493",
@@ -19931,6 +19973,11 @@
   },
   {
     "id": "citadellbadet",
+    "amenitiesPages": [{
+      "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^7:an och 10:an är öppna cirka \\d+ minuter varje heltimme\\b" }
+    }],
     "poolTemperatures": {"allPoolsPrefix": "Badet är öppet sommartid. Bassängerna är fyllda med renat havsvatten"},
     "name": "Citadellbadet",
     "municipalityCode": "1282",
@@ -22650,8 +22697,8 @@
     "id": "kopings-bad-och-sport",
     "amenitiesPages": [{
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/infor-ditt-besok-hos-oss/oppettider.html",
-      "keys": ["cafe", "relaxArea"],
-      "evidence": { "cafe": "Du är även välkommen till vårt café", "relaxArea": "Bassängerna och relaxen stänger" }
+      "keys": ["cafe", "relaxArea", "divingTower"],
+      "evidence": { "cafe": "Du är även välkommen till vårt café", "relaxArea": "Bassängerna och relaxen stänger", "divingTower": "^Hopptornets öppettider:$" }
     }, {
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/relaxen.html",
       "keys": ["hotTub", "relaxArea"],
@@ -23851,6 +23898,11 @@
   },
   {
     "id": "sandaredsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet.4.3cc917c815870110c12a29e3.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Sandaredsbadet är ett mindre bad med en \\d+ meter lång bassäng med sex banor, ett litet hopptorn\\b" }
+    }],
     "name": "Sandaredsbadet",
     "municipalityCode": "1490",
     "operator": "Borås Stad",
@@ -24484,6 +24536,15 @@
   },
   {
     "id": "vattnets-hus-kalmar",
+    "amenitiesPages": [{
+      "url": "https://vattnetshuskalmar.se/simhall/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Hopptornet hittar ni med avsats på \\d+ och \\d+ meter\\." }
+    }, {
+      "url": "https://www.vattnetshuskalmar.se/spa/",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Här kan du njuta av jacuzzi, Infinitypool, torrbastu, ångbastu och Hamamrum\\." }
+    }],
     "contactUrl": "https://vattnetshuskalmar.se/simhall/",
     "contactSelector": "div[class*='contentContainer']:has(> p:contains('Mejl:')):has(> p:contains('Telefon:'))",
     "name": "Vattnets Hus Kalmar",
@@ -27175,8 +27236,12 @@
     "id": "vattnets-hus-angelholm",
     "amenitiesPages": [{
       "url": "https://vattnetshusangelholm.se/bad/",
-      "keys": ["hotTub"],
-      "evidence": { "hotTub": "Bubbelpoolen är till för avkoppling och inte lek" }
+      "keys": ["hotTub", "divingTower"],
+      "evidence": { "hotTub": "Bubbelpoolen är till för avkoppling och inte lek", "divingTower": "^Öppettider hopptorn$" }
+    }, {
+      "url": "https://vattnetshusangelholm.se/spa/event",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^I dagsentrén ingår gym, gruppträning och simning\\." }
     }],
     "name": "Vattnets Hus Ängelholm",
     "operator": "Kunskapsporten AB",
