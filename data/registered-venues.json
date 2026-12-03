@@ -20561,6 +20561,14 @@
         "summary": "I anslutning till multibassängen finns en hiss för rörelsenedsatta."
       }
     },
+    "amenitiesPages": [{
+      "url": "https://www.arenaskovde.se/bad--simning/multibassang/om-bultibassangen/",
+      "keys": ["classes", "babysim"],
+      "evidence": {
+        "classes": "^I vår multibassäng sker flera aktiviteter såsom rehabträning, vattenträning,",
+        "babysim": "^I vår multibassäng sker flera aktiviteter såsom rehabträning, vattenträning, baby-/minisim och simskolor\\.$"
+      }
+    }],
     "poolTemperatures": {
       "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
       "selector": "main td",
@@ -28191,6 +28199,14 @@
   },
   {
     "id": "sjuntorps-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/sjuntorp-simhall/",
+      "keys": ["hotTub", "gym"],
+      "evidence": {
+        "hotTub": "^Bada bubbelbad$",
+        "gym": "^Gymmets öppettider följer simhallens tider\\."
+      }
+    }],
     "name": "Sjuntorps simhall",
     "operator": "Trollhättans Stad",
     "municipalityCode": "1488",
@@ -28212,11 +28228,6 @@
           34
         ]
       }
-    ],
-    "amenities": [
-      "hotTub",
-      "gym",
-      "classes"
     ],
     "visit": {
       "notes": [],
@@ -28245,12 +28256,30 @@
     "contactSelector": "p:contains(\"Badet:\"):has(a[href^=\"tel:\"])",
     "amenitiesPage": { "url": "https://arenaalvhogsborg.se/oppettider-bad/", "keys": ["relaxArea"] },
     "amenitiesPages": [{
+      "url": "https://arenaalvhogsborg.se/bad/",
+      "selector": "main .elementor-widget-text-editor .elementor-widget-container:contains('Aqualand öppnar vi upp hopptornet')",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Förutom vattenrutschbanor och Aqualand öppnar vi upp hopptornet\\b" }
+    }, {
+      "url": "https://arenaalvhogsborg.se/bad/aqualand/",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "^Bubbelpool\\s*Här kan du njuta i en härlig pool med bubblor\\b" }
+    }, {
       "url": "https://arenaalvhogsborg.se/nyhet/personlift-pa-varmbadet-ur-funktion/",
       "accessibilityGuide": {
         "heading": "Uppdatering om personlift på varmbadet",
         "pattern": "vår nya personlift på plats i varmbadet igen\\.",
         "summary": "Varmbadet inomhus har en personlift."
       }
+    }],
+    "visitPages": [{
+      "url": "https://arenaalvhogsborg.se/bad/",
+      "title": "Kids Night på Arena Älvhögsborg",
+      "selector": "main .elementor-widget-text-editor .elementor-widget-container:contains('Aqualand öppnar vi upp hopptornet')",
+      "rules": [{
+        "pattern": "^Varje fredag kl 15\\.00-19\\.30 är det kids night i badet\\.$",
+        "text": "Det inomhusliggande hopptornet öppnar under Kids Night på fredagar kl. 15.00–19.30."
+      }]
     }],
     "name": "Arena Älvhögsborg",
     "operator": "Arena Älvhögsborg",
@@ -28418,9 +28447,6 @@
         ]
       }
     ],
-    "amenities": [
-      "hotTub"
-    ],
     "visit": {
       "notes": [],
       "links": [
@@ -28454,9 +28480,26 @@
       "evidence": { "cafe": "Café: klockan" }
     }, {
       "url": "https://rimnersbadet.se/infor-ditt-besok.html",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^För att få tillgång till bassängområdet \\(omklädningsrum, bastu och bassäng\\) betalar du en entréavgift\\." },
       "accessibilityGuide": {
         "pattern": "^Delfinen och Sälen är utrustade med lyftplattform och personlift\\.$"
       }
+    }, {
+      "url": "https://rimnersbadet.se/aktiviteter.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Drop-in gäller för rehab-bad, Wetwest, vattengymnastik i Delfinen och bastusittningar\\.$" }
+    }],
+    "visitPages": [{
+      "url": "https://rimnersbadet.se/aktiviteter.html",
+      "title": "Vattengymnastik på Rimnersbadet",
+      "rules": [{
+        "pattern": "^Drop-in gäller för rehab-bad, Wetwest, vattengymnastik i Delfinen och bastusittningar\\.$",
+        "text": "Vattengymnastiken i Delfinen har drop-in."
+      }, {
+        "pattern": "^Varm vattengymnastik i Sälen digitalt behöver förbokas\\.$",
+        "text": "Digital vattengymnastik i den varma bassängen Sälen behöver förbokas."
+      }]
     }],
     "name": "Rimnersbadet",
     "municipalityCode": "1485",
@@ -28476,10 +28519,6 @@
       "phone": "0522-69 62 00",
       "email": "rimnersbadet@uddevalla.se"
     },
-    "amenities": [
-      "sauna",
-      "classes"
-    ],
     "pools": [
       {
         "name": "Delfinen",
@@ -28752,8 +28791,11 @@
     "id": "framnasbadet",
     "amenitiesPages": [{
       "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "Det finns 50-meters bassäng, hopptorn \\(" }
+      "keys": ["divingTower", "sauna"],
+      "evidence": {
+        "divingTower": "Det finns 50-meters bassäng, hopptorn \\(",
+        "sauna": "Omklädningsrum samt dusch och bastu finns att tillgå\\."
+      }
     }],
     "name": "Framnäsbadet",
     "municipalityCode": "1494",
@@ -28791,10 +28833,6 @@
         "name": "Plaskdamm",
         "kind": "leisure"
       }
-    ],
-    "amenities": [
-      "sauna",
-      "classes"
     ],
     "visit": {
       "notes": [],
