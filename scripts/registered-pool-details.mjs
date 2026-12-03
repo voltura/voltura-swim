@@ -161,7 +161,10 @@ function refreshPoolReadings(section, prior, config, html, source, field, read) 
 export function refreshNamedPoolTemperatures(section, prior, config, html, source) {
   refreshPoolReadings(section, prior, config, html, source, "temperature", (line, prefixLength) => {
     // A standalone reading excludes lower bounds, targets and activity-specific temperatures.
-    return config.valueOnly ? temperatures(line.slice(prefixLength), true).temperature : temperatures(line).temperature;
+    const text = config.valueOnly ? line.slice(prefixLength) : line;
+    // This source separates its seasonal water temperatures with a slash.
+    const reading = config.seasonalRange ? text.replace(/(?<=\d)\s*\/\s*(?=\d)/gu, "–") : text;
+    return temperatures(reading, config.valueOnly).temperature;
   });
 }
 

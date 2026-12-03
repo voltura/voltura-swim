@@ -3305,7 +3305,8 @@
     "poolTemperatures": {
       "prefixes": {
         "Äventyrsbassäng": "Stora poolen -",
-        "Barnpool": "Barnpoolen -"
+        "Barnpool": "Barnpoolen -",
+        "Bubbelpoolerna": "Bubbelpoolerna -"
       }
     },
     "name": "Pite Havsbad",
@@ -3318,7 +3319,11 @@
     "address": "Hotellvägen 50",
     "district": "Pite Havsbad",
     "location": [65.23383, 21.53405],
-    "pools": [{ "name": "Äventyrsbassäng", "kind": "leisure" }, { "name": "Barnpool", "kind": "leisure" }],
+    "pools": [
+      { "name": "Äventyrsbassäng", "kind": "leisure" },
+      { "name": "Barnpool", "kind": "leisure" },
+      { "name": "Bubbelpoolerna", "kind": "leisure", "quantity": 3 }
+    ],
     "amenities": ["sauna", "hotTub"],
     "visit": {
       "notes": [],
@@ -5839,6 +5844,11 @@
   },
   {
     "id": "kneippbyn-vattenland",
+    "poolTemperatures": {
+      "url": "https://kneippbyn.se/utbud/lagunen/",
+      "selector": ".avia_textblock p",
+      "prefixes": { "Lagunen": "Lagunen – Vårt härliga uppvärmda poolområde som alltid håller" }
+    },
     "name": "Kneippbyn Vattenland",
     "operator": "Kneippbyn Resort",
     "municipalityCode": "0980",
@@ -5851,7 +5861,10 @@
     "district": "Vibble",
     "location": [57.610306, 18.245278],
     "environment": "outdoor",
-    "pools": [{ "name": "Vattenland med bassänger och rutschkanor", "kind": "leisure" }],
+    "pools": [
+      { "name": "Vattenland med bassänger och rutschkanor", "kind": "leisure" },
+      { "name": "Lagunen", "kind": "leisure", "length": 25 }
+    ],
     "visit": {
       "notes": [],
       "links": [{ "title": "Badentré och biljetter", "url": "https://kneippbyn.se/biljetter/" }]
@@ -12876,10 +12889,25 @@
   },
   {
     "id": "smogens-hafvsbad",
-    "poolTemperatures": {
-      "url": "https://www.smogenshafvsbad.se/spa/",
-      "prefixes": { "Inomhuspool": "Inomhuspoolen med panoramafönster" }
-    },
+    "poolTemperatures": [
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/",
+        "prefixes": { "Inomhuspool": "Inomhuspoolen med panoramafönster" }
+      },
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/",
+        "selector": ".sgpb-main-html-content-wrapper p:contains('bubblande bubbelpool')",
+        "prefixes": { "Bubbelpool": "Sjunk ner i" }
+      },
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/",
+        "prefixes": {
+          "Utomhuspool": "I västerläge, insjunken i vår uteterrass, med utsikt mot havet passar vår utepool både för sommar som vinter. Temperaturen varierar efter säsong men ligger på"
+        },
+        "seasonalRange": true,
+        "valueOnly": true
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.smogenshafvsbad.se/faq/",
       "keys": ["relaxArea"],
@@ -12889,6 +12917,7 @@
     "municipalityCode": "1427",
     "operator": "Smögens Hafvsbad",
     "format": "smogensHafvsbad",
+    "environment": "mixed",
     "reservationOnly": true,
     "url": "https://www.smogenshafvsbad.se/spa/",
     "hoursUrl": "https://www.smogenshafvsbad.se/spa/oppettider/",
@@ -12907,7 +12936,9 @@
       {
         "name": "Inomhuspool",
         "kind": "leisure"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" },
+      { "name": "Utomhuspool", "kind": "leisure" }
     ],
     "amenities": [
       "sauna",
@@ -13999,6 +14030,13 @@
   },
   {
     "id": "kokpunkten",
+    "poolTemperatures": {
+      "url": "https://kokpunkten.se/foretag/abonnera-actionbadet/",
+      "selector": ".wpb_wrapper p:contains('upplevelsepoolen')",
+      "prefixes": {
+        "Upplevelsepoolen": "Slackline – Gå på lina och öva balanssinnet. Ramlar du så landar du mjukt i vattnet i den"
+      }
+    },
     "amenitiesPage": {
       "url": "https://kokpunkten.se/infor-besoket/tillganglighet/",
       "accessibilityGuide": {
@@ -14020,7 +14058,7 @@
     "location": [59.6069999, 16.5668166],
     "amenities": ["hotTub"],
     "pools": [
-      { "name": "Actionbad", "kind": "leisure" },
+      { "name": "Upplevelsepoolen", "kind": "leisure" },
       { "name": "Barnlandet", "kind": "leisure" }
     ],
     "visit": {

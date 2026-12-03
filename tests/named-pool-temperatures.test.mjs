@@ -162,3 +162,30 @@ test("nearby pool headings scope readings that omit the name of the basin", () =
   assert.equal(updated.pools[1].temperature, undefined);
   assert.equal(updated.pools[1].temperatureSource, undefined);
 });
+
+test("Smögens Hafvsbad keeps the seasonal outdoor range separate from other spa temperatures", () => {
+  const venue = venues.find(item => item.id === "smogens-hafvsbad");
+  const section = { pools: venue.pools };
+  const source = { url: venue.url, checkedAt: "2026-12-03T08:30:00Z" };
+  const page = `<main>
+    <div class="sgpb-main-html-content-wrapper">
+      <p>Inomhuspoolen med panoramafönster omfamnas av en temperatur på 31 grader.</p>
+      <p>Sjunk ner i 37 grader, slappna av och frigör stressen i vår bubblande bubbelpool.</p>
+      <p>Sjunk ner i 40 grader i en annan del av spaet.</p>
+      <p>I västerläge, insjunken i vår uteterrass, med utsikt mot havet passar vår utepool både för sommar som vinter.
+        Temperaturen varierar efter säsong men ligger på 35/38 grader.</p>
+    </div>
+  </main>`;
+  for (const config of venue.poolTemperatures) refreshNamedPoolTemperatures(section, undefined, config, page, source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[31, 31], [37, 37], [35, 38]]);
+  assert.deepEqual(section.pools.map(pool => pool.temperatureSource), [source, source, source]);
+
+  const outdoor = venue.poolTemperatures.find(config => config.seasonalRange);
+  const next = { ...source, checkedAt: "2026-12-03T09:30:00Z" };
+  const updated = { pools: venue.pools };
+  refreshNamedPoolTemperatures(updated, section, outdoor, undefined, next);
+  assert.deepEqual(updated.pools[2], section.pools[2]);
+  refreshNamedPoolTemperatures(updated, section, outdoor, page.replace("35/38", "minst 35"), next);
+  assert.equal(updated.pools[2].temperature, undefined);
+  assert.equal(updated.pools[2].temperatureSource, undefined);
+});
