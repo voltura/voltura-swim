@@ -16408,6 +16408,8 @@
   },
   {
     "id": "arena-skovde",
+    "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
+    "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
     "name": "Arena Skövde",
     "operator": "Skövde kommun",
     "municipalityCode": "1496",
@@ -16440,6 +16442,8 @@
   },
   {
     "id": "arena-skovde-motionssim",
+    "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
+    "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
     "facilityId": "arena-skovde",
     "name": "Motionssim",
     "operator": "Skövde kommun",
@@ -16458,6 +16462,8 @@
   },
   {
     "id": "arena-skovde-multibassang",
+    "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
+    "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
     "facilityId": "arena-skovde",
     "name": "Multibassäng",
     "operator": "Skövde kommun",
@@ -16476,6 +16482,8 @@
   },
   {
     "id": "arena-skovde-barnbassang",
+    "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
+    "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
     "facilityId": "arena-skovde",
     "name": "Barnbassäng",
     "operator": "Skövde kommun",
@@ -22079,6 +22087,8 @@
   },
   {
     "id": "brunflobadet",
+    "contactUrl": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+    "contactSelector": "#svid12_1c9eb4ca16b237f846c224f6",
     "name": "Brunflobadet",
     "municipalityCode": "2380",
     "operator": "Östersunds kommun",
@@ -22621,6 +22631,8 @@
   },
   {
     "id": "arena-alvhogsborg",
+    "contactUrl": "https://arenaalvhogsborg.se/kontakt/",
+    "contactSelector": "p:contains(\"Badet:\"):has(a[href^=\"tel:\"])",
     "amenitiesPage": { "url": "https://arenaalvhogsborg.se/oppettider-bad/", "keys": ["relaxArea"] },
     "name": "Arena Älvhögsborg",
     "operator": "Arena Älvhögsborg",
@@ -22723,6 +22735,8 @@
   },
   {
     "id": "arena-alvhogsborg-utebad",
+    "contactUrl": "https://arenaalvhogsborg.se/kontakt/",
+    "contactSelector": "p:contains(\"Badet:\"):has(a[href^=\"tel:\"])",
     "facilityId": "arena-alvhogsborg",
     "name": "Trollhättans utebad",
     "operator": "Arena Älvhögsborg",

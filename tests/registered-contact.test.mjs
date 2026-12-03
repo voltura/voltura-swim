@@ -40,3 +40,19 @@ test("the school calendar sets swimming dates while reception comes from the poo
   assert.deepEqual(outage.sections[0].hours, section.hours);
   assert.equal(outage.sections[0].contact, undefined);
 });
+
+test("arena contacts exclude adjacent departments and other pool sites", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const fixtures = [
+    ["arena-skovde", '<div class="contact-inner"><h2>Personal</h2><a href="mailto:staff@example.org">Staff</a></div><div class="contact-inner"><h2><span>Receptionen</span></h2><p>Telefon: 0500-123456</p><p><a href="mailto:pool@example.org">Pool</a></p></div>', "0500-123456", "pool@example.org"],
+    ["arena-alvhogsborg", '<p>Reception Innovatum: <a href="tel:0520000000">0520-00 00 00</a></p><p>Badet: <a href="tel:0520111111">0520-11 11 11</a></p>', "0520-11 11 11", undefined],
+    ["brunflobadet", '<div id="svid12_1c9eb4ca16b237f846c224f6"><h3>Telefon</h3><p>063-22 22 22</p></div><footer><a href="tel:063111111">063-11 11 11</a></footer>', "063-22 22 22", undefined],
+  ];
+  for (const [id, page, phone, email] of fixtures) {
+    for (const venue of venues.filter(v => v.id === id || v.facilityId === id)) {
+      const contact = receptionContact(page, venue.contactSelector, venue.contactUrl);
+      assert.equal(contact.phone, phone);
+      assert.equal(contact.email, email);
+    }
+  }
+});
