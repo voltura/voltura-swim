@@ -1,7 +1,22 @@
 import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
+import { facilityPageText } from "./visitor-amenities.mjs";
 
 const number = value => Number(value.replace(",", "."));
+
+export function lundOutdoorPoolDetails($, _url, venue) {
+  const inventory = facilityPageText($, venue.name).find(line =>
+    (line.startsWith("På " + venue.name + " finns ") || line.startsWith(venue.name + " är ett friluftsbad med ")) && /bassäng/iu.test(line));
+  if (!inventory) return;
+  const pools = [];
+  const lap = inventory.match(/(\d{1,2})[- ]metersbassäng/iu);
+  if (lap) pools.push({ name: lap[1] + "-metersbassäng", kind: "lap", length: Number(lap[1]) });
+  else if (/\ben simbassäng/iu.test(inventory)) pools.push({ ...venue.pools.find(pool => pool.kind === "lap"), name: "Simbassäng", kind: "lap" });
+  for (const [name, kind] of [["Undervisningsbassäng", "teaching"], ["Barnbassäng", "leisure"], ["Plaskbassäng", "leisure"], ["Hoppbassäng", "diving"]]) {
+    if (inventory.toLocaleLowerCase("sv").includes(name.toLocaleLowerCase("sv"))) pools.push({ name, kind });
+  }
+  return pools.length ? { pools, notes: [], schedules: [] } : undefined;
+}
 
 const swedishCounts = new Map([["en", 1], ["två", 2], ["tre", 3], ["fyra", 4], ["fem", 5], ["sex", 6], ["sju", 7], ["åtta", 8], ["nio", 9], ["tio", 10]]);
 

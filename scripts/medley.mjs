@@ -141,12 +141,14 @@ function isoDate(label, today) {
 
 export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
+  let cafeHours = false;
   const groups = $("table tbody tr").toArray().flatMap(row => {
     const cells = $(row).children("td").toArray();
     const label = normal($(cells[0]).text());
     const kind = Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
       ? "swim" : rowKind(label, venue.environment === "outdoor");
-    if (!kind || cells.length !== 8) return [];
+    const cafe = /^(?:café|kafé)$/iu.test(label);
+    if ((!kind && !cafe) || cells.length !== 8) return [];
     const restricted = /kvinnosim|bokad aktivitet|endast motionssim från/iu.test(label) || venue.id === "solskiftesbadet";
     const week = cells.slice(1).map(cell => {
       const el = $(cell);
@@ -154,6 +156,10 @@ export function medleyHours($, venue, today, checkedAt) {
       if (!values.length) return el.find(".closed").length || /stängt/iu.test(el.text()) ? [] : null;
       return timePairs(values)?.map(interval => ({ ...interval, ...(restricted ? { restricted: true } : {}) })) ?? null;
     });
+    if (cafe) {
+      if (week.some(day => day?.length)) cafeHours = true;
+      return [];
+    }
     const poolLength = label.match(/\b(25|50)[ -]*m(?:eters?)?\b/iu)?.[1];
     const poolKind = poolLength || /motions(?:sim|bassäng)/iu.test(label) ? "lap"
       : /undervisningsbassäng|multibassäng/iu.test(label) ? "teaching"
@@ -203,7 +209,7 @@ export function medleyHours($, venue, today, checkedAt) {
     if (counterpart) exceptions.push(...exceptions.filter(exception => exception.label === group.label && exception.kind === "swim")
       .map(exception => ({ ...exception, kind: "gym" })));
   }
-  return { hours, exceptions, notices, source };
+  return { hours, exceptions, notices, source, cafeHours };
 }
 
 export function medleyRoster(html) {
@@ -512,6 +518,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   const has = (pattern, count) => ({ available: pattern.test(venueText) ? true : null, ...(count !== undefined ? { count } : {}) });
   const amenities = {
     ...visitorAmenities([...details.text, ...visitorInfoLines($), ...visitorInfoLines(factsPage)]),
+    ...(openingData.cafeHours && { cafe: { available: true } }),
     sauna: has(/\b(?:ång|familje|herr|dam)?bastu(?:n|r)?\b/iu, saunaCount),
     hotTub: has(/\bbubbelpool(?:ar|en)?\b|\bjacuzzi\b/iu),
     gym: hours.some(group => group.kind === "gym") ? { available: true } : { available: null },
@@ -587,7 +594,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         if (!facts && prior && (!poolFactsPaths[venue.id] || prior.sections[0].sources.facts.url === factsUrl)) Object.assign(updated.sections[0], {
           pools: outdoorSections[venue.id]?.outdoorOnlyLength
             ? prior.sections[0].pools.filter(pool => pool.length !== outdoorSections[venue.id].outdoorOnlyLength) : prior.sections[0].pools,
-          poolCount: prior.sections[0].poolCount, amenities: prior.sections[0].amenities,
+          poolCount: prior.sections[0].poolCount,
+          amenities: { ...prior.sections[0].amenities,
+            ...(updated.sections[0].amenities.cafe && { cafe: updated.sections[0].amenities.cafe }) },
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });

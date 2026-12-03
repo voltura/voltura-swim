@@ -861,6 +861,28 @@ test("registered, dated public hours do not repeat and missing required sources 
   assert.equal(availability(incomplete, at, true).kind, "unconfirmed");
 });
 
+test("Lund's shared directory attributes reception numbers and basin inventories to their named pool", () => {
+  const venue = { id: "sandbybadet", name: "Sandbybadet", format: "factsOnly", municipalityCode: "1281",
+    url: "https://example.com/bad", poolDetailsFormat: "lundOutdoor", contactHeading: "Kontakta Sandbybadet" };
+  const page = "<main><h1>Bad</h1><h3>Kontakta Dalbybadet</h3><p>Telefon: 046-359 54 36</p>" +
+    "<h3>Sandbybadet</h3><p>På Sandbybadet finns 25 metersbassäng, undervisningsbassäng, barnbassäng.</p>" +
+    "<h3>Kontakta Sandbybadet</h3><p>Telefon: 046-359 38 30<br>E-post: bad@example.com<br>Hitta hit</p></main>";
+  const section = parseRegistered(venue, page, page, "2026-12-03", "2026-12-03T12:00Z").sections[0];
+  assert.equal(section.contact.phone, "046-359 38 30");
+  assert.equal(section.contact.email, "bad@example.com");
+  assert.deepEqual(section.pools.map(pool => pool.kind), ["lap", "teaching", "leisure"]);
+  assert.equal(section.pools[0].length, 25);
+});
+
+test("Medley café rows confirm an amenity only when public times are present", () => {
+  const parse = cell => medleyHours(load("<table><tbody><tr><td>Café</td>" + cell.repeat(7) + "</tr></tbody></table>"),
+    { url: "https://www.medley.se/fjaras-simhall/" }, "2026-12-03", "2026-12-03T12:00Z");
+  const result = parse('<td><time datetime="09:30">09:30</time>–<time datetime="19:00">19:00</time></td>');
+  assert.equal(result.cafeHours, true);
+  assert.equal(result.hours.length, 0);
+  assert.equal(parse('<td class="closed">Stängt</td>').cafeHours, false);
+});
+
 test("registered facts accept structured addresses and coordinates and fall back when fields are invalid", () => {
   const venue = { id: "facts-pool", name: "Facts pool", municipalityCode: "0192", operator: "Fixture",
     url: "https://example.com/", format: "factsOnly", address: "Gatan 1", location: [59.3, 18.1] };

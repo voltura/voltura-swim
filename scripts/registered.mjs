@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -8,12 +9,12 @@ import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
-import { botkyrkaPoolDetails, ekeroPoolDetails, huddingePoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
+import { botkyrkaPoolDetails, ekeroPoolDetails, huddingePoolDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectSydpoolenDetails } from "./sydpoolen.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
-const factPagePools = { huddinge: huddingePoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
+const factPagePools = { huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
 const sharedFactsDocuments = new Set([...Map.groupBy(venues, factsDocument)]
@@ -14561,7 +14562,7 @@ function parsedFacts($, venue, url) {
     const preview = advertisedPreview($, node, new URL(url).origin);
     return [{ url: href.href, ...(preview ? { preview } : {}), source: url, caption: alt, publisher: venue.operator }];
   }).slice(0, 5);
-  const foundContact = parseContact($, region, url);
+  const foundContact = venue.contactHeading ? municipalReception($, venue.contactHeading, url) : parseContact($, region, url);
   const contact = venue.contact ? {
     phone: foundContact?.phone ?? venue.contact.phone,
     email: foundContact?.email ?? venue.contact.email,
@@ -14569,6 +14570,17 @@ function parsedFacts($, venue, url) {
     source: url,
   } : foundContact;
   return { address, location, contact, photos };
+}
+
+function municipalReception($, heading, source) {
+  const lines = facilityPageText($, heading);
+  const row = lines.find(text => /Telefon\s*:?\s*0\d+/iu.test(text));
+  const phone = row?.match(/Telefon\s*:?\s*(0\d{1,3}[- ]\d[\d -]{4,11}\d)/iu)?.[1];
+  const email = lines.join(" ").match(/E-post:\s*([\w.%+-]+@[\w.-]+\.[a-z]{2,})\b/iu)?.[1];
+  const sharedSocial = $("main a[href]").filter((_, node) =>
+    /^Friluftsbad i Lunds kommun \(Facebook\.com\)$/iu.test(normal($(node).text()))).first().attr("href");
+  const facebook = sharedSocial && parseContact($, $([]), source, [sharedSocial])?.facebook;
+  return phone || email || facebook ? { phone, email, facebook, source } : undefined;
 }
 
 export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection) {
@@ -14637,7 +14649,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   if (venue.poolDetailsFormat) {
     const details = venue.poolDetailsFormat === "vallentuna" ? vallentunaPoolDetails(published, hoursUrl)
-      : parsedFactsPage ? factPagePools[venue.poolDetailsFormat](parsedFactsPage, factsUrl) : undefined;
+      : parsedFactsPage ? factPagePools[venue.poolDetailsFormat](parsedFactsPage, factsUrl, venue) : undefined;
     if (details) {
       section.pools = details.pools.length ? details.pools : venue.pools ?? [];
       if (details.schedules.length || !venue.schedule) section.schedules = details.schedules;
@@ -14812,6 +14824,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = old.get(venue.id)?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return old.get(venue.id);
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
+        if (venue.contactUrl) {
+          const url = venue.contactUrl;
+          const contact = await trySource(url, async () => ({ value: goteborgContact(await fetchOfficial(url), venue.name, url) }));
+          if (contact?.value) facility.sections[0].contact = contact.value;
+          else if (!contact && prior?.contact?.source === url) facility.sections[0].contact = prior.contact;
+          else if (contact && facility.sections[0].contact?.source === url) delete facility.sections[0].contact;
+        }
         if (venue.amenitiesPage) {
           const { url, keys } = venue.amenitiesPage;
           const section = facility.sections[0];
@@ -14834,6 +14853,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           const parsePools = venue.format === "botkyrkaTable" ? botkyrkaPoolDetails : norrtaljePoolDetails;
           const details = await trySource(url, async () => {
             const html = await fetchOfficial(url);
+            if (serviceGuide) return goteborgPoolDetails(section, html);
             return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), url, today, stamp) : parsePools(section, html, factsHtml);
           });
           if (details) {
@@ -14847,7 +14867,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             section.sources.details = prior.sources.details;
             section.visit = prior.visit;
             if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules;
-            else for (const key of ["cafe", "sauna", "hotTub"]) {
+            else for (const key of serviceGuide ? ["divingTower", "relaxArea", "hotTub"] : ["cafe", "sauna", "hotTub"]) {
               if (prior.amenities[key]?.available && !section.amenities[key]?.available) section.amenities[key] = prior.amenities[key];
             }
           }

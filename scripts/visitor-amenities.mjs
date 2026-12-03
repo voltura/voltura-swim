@@ -61,7 +61,10 @@ export function facilityPageText($, name) {
   const lines = [];
   for (const node of region.find("h1,h2,h3,h4,h5,h6,p,li,dd,td")) {
     if ($(node).closest("nav,aside,footer,header,[role='navigation'],.or-sibling-pages").length) continue;
-    const text = normalize($(node).text());
+    const element = $(node);
+    const content = element.find("br").length ? element.clone() : element;
+    if (content !== element) content.find("br").replaceWith(" ");
+    const text = normalize(content.text());
     const depth = /^h[1-6]$/u.test(node.name) ? Number(node.name[1]) : 0;
     if (depth) {
       if (level && depth <= level) level = 0;
