@@ -217,9 +217,13 @@ export function medleyHours($, venue, today, checkedAt) {
         intervals: restricted ? intervals.map(interval => ({ ...interval, restricted: true })) : intervals };
       const prior = exceptions.find(entry => entry.label === group.label && entry.from === date);
       if (prior) {
-        if (JSON.stringify(prior.intervals) !== JSON.stringify(override.intervals)) {
-          prior.intervals = [];
-          notices.push({ text: `${label}: ${name} · ${value}`, url: source.url, from: date, to: date });
+        if (!prior.unconfirmed && JSON.stringify(prior.intervals) !== JSON.stringify(override.intervals)) {
+          delete prior.intervals;
+          prior.unconfirmed = true;
+          const text = "Motstridiga öppettider. Kontrollera med simhallen.";
+          if (!notices.some(notice => notice.from === date && notice.text === text)) {
+            notices.push({ text, url: source.url, from: date, to: date });
+          }
         }
       } else {
         exceptions.push(override);

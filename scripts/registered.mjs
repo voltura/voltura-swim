@@ -1467,6 +1467,7 @@ function parseMarkKaskad($, _venue, source) {
 
 function parseOsmo($, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
+  const laps = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
   const split = rows => {
     const groups = [];
     for (const line of rows) {
@@ -1475,28 +1476,55 @@ function parseOsmo($, source, today) {
     }
     return groups;
   };
-  const publicSwim = rows => rows.flatMap(row =>
-    /\b(?:vattengympa|vattenträning)\b/iu.test(row) ? [] : clockRanges(row) ?? []);
+  const publicSwim = (rows, lapOnly = false) => rows.flatMap(row => {
+    if (/\b(?:vattengympa|vattenträning)\b/iu.test(row) ||
+      lapOnly && !/\b(?:motionssim|allmänhe?tens?)\b/iu.test(row)) return [];
+    const note = /gratisbad för alla barn.*ingen motionsbana/iu.test(row)
+      ? "Gratisbad för barn utan motionsbana" : undefined;
+    return (clockRanges(row) ?? []).map(interval => note ? { ...interval, restricted: true, note } : interval);
+  });
   const weekly = heading($, "^Ordinarie öppettider").nextUntil("h2,h3", "p");
   for (const { day, times } of split(lines($, weekly))) {
     for (const [index, weekday] of weekdays.entries()) {
-      if (day.toLowerCase().includes(weekday)) group.week[index] = publicSwim(times);
+      if (day.toLowerCase().includes(weekday)) {
+        group.week[index] = publicSwim(times);
+        laps.week[index] = publicSwim(times, true);
+      }
     }
   }
   const exceptions = [];
-  for (const { day, times } of split(lines($, heading($, "^Öppettider under Jullovet").next()))) {
+  const holiday = heading($, "^Öppettider under Jullovet");
+  const updated = $("time[datetime]").filter((_, node) => /^Sidan senast ändrad:/iu.test(normal($(node).parent().text())))
+    .first().attr("datetime")?.slice(0, 10);
+  const hours = [group, laps];
+  if (!updated || !Number.isFinite(Date.parse(updated))) return { hours, exceptions };
+  const season = normal(holiday.text()).match(/(\d{1,2} december)\s*[-–]\s*(\d{1,2} januari)/iu);
+  const decemberYear = Number(updated.slice(0, 4)) - Number(updated.slice(5, 7) === "01");
+  const from = season && dateOf(season[1], updated, decemberYear);
+  const to = season && dateOf(season[2], updated, decemberYear + 1);
+  const addHoliday = (date, times) => {
+    if (!from || !to || date < from || date > to || date < today) return;
+    addOverride(exceptions, group, date, publicSwim(times));
+    addOverride(exceptions, laps, date, publicSwim(times, true));
+  };
+  for (const { day, times } of split(lines($, holiday.next()))) {
     const dated = [...day.matchAll(/\b(\d{1,2})(?:\s+(januari|december))?\b/giu)];
-    if (!dated.length) continue;
-    const defaultMonth = dated.at(-1)[2];
+    if (!dated.length && from && to && /^Lördagar och söndagar$/iu.test(day)) {
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        if (weekday(date) >= 5) addHoliday(date, times);
+      }
+    }
+    const defaultMonth = dated.at(-1)?.[2];
     for (const [, number, month] of dated) {
-      const date = dateOf(number + " " + (month ?? defaultMonth), today);
+      const monthName = month ?? defaultMonth;
+      const date = dateOf(number + " " + monthName, updated, decemberYear + Number(monthName?.toLowerCase() === "januari"));
       if (!date) continue;
       const weekday = weekdays.indexOf(day.match(weekdayStart)?.[0].toLowerCase());
       if (weekday >= 0 && (new Date(date).getUTCDay() + 6) % 7 !== weekday) continue;
-      if (Math.abs(Date.parse(date) - Date.parse(today)) < 45 * 86_400_000) addOverride(exceptions, group, date, publicSwim(times));
+      addHoliday(date, times);
     }
   }
-  return { hours: [group], exceptions };
+  return { hours, exceptions };
 }
 
 function molndalWeek($, pattern, select = row => clockRanges(row)) {
@@ -6772,9 +6800,11 @@ function parseBotkyrka($, source, today) {
     { label: "Gym", kind: "gym" },
     { label: "Reception", kind: "entry" },
   ];
-  const tables = $("main table").toArray().map(table => tableRows($, table))
-    .filter(([header]) => header?.length === 5 && /motionssim/iu.test(header[1]) && /reception/iu.test(header[4]));
-  const ordinary = tables.find(([, row]) => row && /^mån\.?$/iu.test(row[0]));
+  const tables = $("main table").toArray().map(table => ({
+    title: normal($(table).prevAll("h2,h3").first().text()),
+    rows: tableRows($, table),
+  })).filter(({ rows: [header] }) => header?.length === 5 && /motionssim/iu.test(header[1]) && /reception/iu.test(header[4]));
+  const ordinary = tables.find(({ rows: [, row] }) => row && /^mån\.?$/iu.test(row[0]))?.rows;
   const hours = specs.map((spec, column) => {
     const week = emptyWeek();
     for (const [label, ...cells] of ordinary?.slice(1) ?? []) {
@@ -6786,13 +6816,21 @@ function parseBotkyrka($, source, today) {
   const softSwimAge = lines($, $("main p")).find(row => /^\*?Softsim från/iu.test(row))
     ?.match(/(?:åldersgräns )?från (\d+) år/iu)?.[1];
   const exceptions = [];
-  for (const table of tables.filter(value => value !== ordinary)) {
-    for (const [label, ...cells] of table.slice(1)) {
+  for (const { title, rows } of tables.filter(table => /^Julöppettider\b/iu.test(table.title))) {
+    const season = title.match(/\b(20\d{2})\s*[-–/]\s*(20\d{2})\b/u);
+    if (!season || Number(season[2]) !== Number(season[1]) + 1) continue;
+    for (const [label, ...cells] of rows.slice(1)) {
       const fixedDates = [["julafton","24 dec"], ["juldagen","25 dec"], ["annandagjul","26 dec"],
         ["nyårsafton","31 dec"], ["nyårsdagen","1 jan"], ["trettondagen","6 jan"]];
       const condensed = label.toLowerCase().replace(/[^\p{L}]/gu, "");
-      const dates = dateOf(label, today) ? [dateOf(label, today)] : fixedDates.filter(([name]) => condensed.includes(name))
-        .map(([, date]) => dateOf(date, today));
+      const candidates = dateOf(label, today) ? [label] : fixedDates.filter(([name]) => condensed.includes(name))
+        .map(([, date]) => date);
+      const dates = candidates.map(value => {
+        const month = dateOf(value, today)?.slice(5, 7);
+        const year = month === "12" ? season[1] : month === "01" ? season[2] : undefined;
+        const date = year && dateOf(value, today, Number(year));
+        return date && date.slice(0, 4) === year && date >= today ? date : undefined;
+      }).filter(Boolean);
       if (!dates.length) continue;
       const byColumn = hours.map((_, column) => {
         const time = cells[column] ?? "";
@@ -7674,6 +7712,10 @@ function listedExceptions(html, url, today, hours, admissionLead) {
     const scoped = /undervisningsbassäng|familjedel|hopplagun|relax/iu.test(line);
     if (scoped) {
       notices.push({ text: line, url, from: date, to: date });
+      if (/\bfamiljedel(?:en)?\b.*\bstängda?\b/iu.test(line)) {
+        const family = swimming.find(group => group.label === "Familjedelen");
+        if (family) addOverride(exceptions, family, date, []);
+      }
       continue;
     }
     const swimmable = line.slice(line.indexOf(":") + 1);
@@ -7692,6 +7734,12 @@ function listedExceptions(html, url, today, hours, admissionLead) {
     }
     for (const [index, group] of swimming.entries()) {
       let windows = hasExactHours ? intervals : group.week[weekday];
+      if (hasExactHours && group.label === "Familjedelen") {
+        // The facility-wide holiday window does not replace the family area's separate opening hours.
+        windows = intervals.flatMap(window => (group.week[weekday] ?? []).map(regular => ({
+          ...window, start: Math.max(window.start, regular.start), end: Math.min(window.end, regular.end),
+        })).filter(({ start, end }) => start < end));
+      }
       if (first && !hasExactHours && windows?.length) {
         const [regular, ...rest] = windows;
         const start = minutes(first[1], first[2]);
@@ -7909,6 +7957,53 @@ function restrictPoolWindows(intervals, restriction) {
   return intervals && (restriction ? intervals.map(interval => ({ ...interval, restricted: true, note: restriction })) : intervals);
 }
 
+function sigtunaFritidscenterHours($, swim, source, today) {
+  const paragraphs = lines($, $("main p"));
+  const ageRule = paragraphs.find(row => /Endast för vuxna över \d+ år på tisdagar och torsdagar/iu.test(row))
+    ?.match(/(Endast för vuxna över \d+ år).*?från klockan (\d{1,2})[.:](\d{2})/iu);
+  const usualBreak = paragraphs.find(row => /Inga motionsbanor på lördagar och söndagar/iu.test(row));
+  const holidayBreaks = paragraphs.find(row => /inga motionsbanor vardagar.*under lov/iu.test(row));
+  const breaks = holidayBreaks && clockRanges(holidayBreaks);
+  const weekendBreak = usualBreak && clockRanges(usualBreak)?.[0];
+  const lapWeek = emptyWeek();
+  const laps = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source);
+  const adultOnly = (windows, applies) => {
+    if (!applies || !ageRule) return windows;
+    const cutoff = minutes(ageRule[2], ageRule[3]);
+    return windows.flatMap(window => [
+      { ...window, end: Math.min(window.end, cutoff) },
+      { ...window, start: Math.max(window.start, cutoff), restricted: true, note: ageRule[1] },
+    ].filter(({ start, end }) => start < end));
+  };
+  const lapWindows = (windows, gap) => !gap ? windows : windows.flatMap(window => [
+    { ...window, end: Math.min(window.end, gap.start) },
+    { ...window, start: Math.max(window.start, gap.end) },
+  ].filter(({ start, end }) => start < end));
+  for (const [day, windows] of swim.week.entries()) {
+    if (windows === null) continue;
+    swim.week[day] = adultOnly(windows, day === 1 || day === 3);
+    lapWeek[day] = lapWindows(swim.week[day], day >= 5 ? weekendBreak : undefined);
+  }
+  const holiday = heading($, "^Öppettider Jullov 20\\d{2}$");
+  const year = Number(normal(holiday.text()).slice(-4));
+  const exceptions = [];
+  for (const row of tableRows($, weekSpanTable($, { table: 1 })).slice(1)) {
+    if (!year) break;
+    const [label, range] = row.slice(-2);
+    if (!label || range === undefined) continue;
+    const date = dateOf(label, today, year + Number(/januari\b/iu.test(label)));
+    if (!date || date < today || !["12", "01"].includes(date.slice(5, 7))) continue;
+    const day = weekday(date);
+    if (label.match(weekdayStart)?.[0].toLowerCase() !== weekdays[day]) continue;
+    const windows = clockRanges(range ?? "");
+    if (windows === null) continue;
+    const adjusted = adultOnly(windows, range.includes("*") && (day === 1 || day === 3));
+    addOverride(exceptions, swim, date, adjusted);
+    addOverride(exceptions, laps, date, lapWindows(adjusted, breaks?.[day >= 5 ? 1 : 0]));
+  }
+  return { hours: [swim, laps], exceptions };
+}
+
 function parseWeekSpans($, venue, source, today) {
   const hours = venue.groups.map(spec => {
     const rows = tableRows($, weekSpanTable($, spec)).slice(1).map(([label, range = ""]) =>
@@ -7921,6 +8016,7 @@ function parseWeekSpans($, venue, source, today) {
     group.notes.push(...spec.notes ?? []);
     return group;
   });
+  if (venue.id === "sigtuna-fritidscenter") return sigtunaFritidscenterHours($, hours[0], source, today);
   const exceptions = [];
   if (!venue.exceptionsUrl) {
     for (const row of tableRows($, weekSpanTable($, { table: 1 })).slice(1)) {

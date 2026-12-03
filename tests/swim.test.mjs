@@ -418,6 +418,63 @@ test("Fittjabadet imports the age restriction for holiday Softsim and the publis
     assert.deepEqual(publicHoursFor(section, family, date), [{ start: 600, end: 1080 }]);
   }
   assert.deepEqual(publicHoursFor(section, lap, "2026-12-22"), [{ start: 390, end: 1230 }]);
+  const followingYear = parseRegistered(venue, page, undefined, "2027-12-20", "2027-12-20T10:00:00Z").sections[0];
+  assert.deepEqual(followingYear.exceptions, []);
+});
+
+test("Ösmo holiday hours distinguish children’s play, lap lanes and weekend swimming", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(item => item.id === "osmo-simhall");
+  const page = `<h3>Ordinarie öppettider</h3>
+    <p>Måndag<br>14.30-20.00 Motionssim<br>Tisdag<br>14.30-17.00 Allmänhetens bad<br>
+      Onsdag<br>14.00-19.00 Allmänheten<br>Torsdag<br>Stängt<br>Fredag<br>13.15-18.00 Allmänheten<br>
+      Lördag och söndag<br>11.00-15.00 Allmänheten</p>
+    <h2>Öppettider under Jullovet 21 december - 8 januari</h2>
+    <p>Måndag 21 och 28 december<br>11.00-18.00 Allmänhten<br>18.00-20.00 Motionssim<br>
+      Julafton 24 december och Juldagen 25 december<br>Stängt<br>
+      Onsdag 6 januari<br>11.00-15.00 GRATISBAD för alla barn (endast lek, ingen motionsbana)<br>
+      Lördagar och söndagar<br>11.00-15.00 Allmänheten</p>
+    <p>Sidan senast ändrad: <time datetime="2026-12-01T13:53:44+01:00">2026-12-01</time></p>`;
+  const parse = today => parseRegistered(venue, page, undefined, today, today + "T10:00:00Z").sections[0];
+  const section = parse("2026-12-03");
+  const [swim, lap] = section.hours;
+  assert.deepEqual(hoursFor(section, lap, "2026-12-21"), [{ start: 660, end: 1080 }, { start: 1080, end: 1200 }]);
+  assert.deepEqual(hoursFor(section, lap, "2026-12-25"), []);
+  assert.deepEqual(hoursFor(section, lap, "2026-12-26"), [{ start: 660, end: 900 }]);
+  assert.deepEqual(hoursFor(section, lap, "2027-01-06"), []);
+  assert.deepEqual(hoursFor(section, swim, "2027-01-06"), [
+    { start: 660, end: 900, restricted: true, note: "Gratisbad för barn utan motionsbana" },
+  ]);
+  assert.deepEqual(parse("2027-12-21").exceptions, []);
+});
+
+test("Sigtuna Fritidscenter limits lap lanes and applies published holiday adult evenings", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(item => item.id === "sigtuna-fritidscenter");
+  const page = `<main><h2>Ordinarie öppettider</h2>
+    <table><tr><th>Dag</th><th>Tid</th></tr>
+      <tr><td>Måndag till fredag*</td><td>06.30–08.00<br>14.00–21.30</td></tr>
+      <tr><td>Lördag och söndag**</td><td>10.00–18.00</td></tr></table>
+    <p>* Endast för vuxna över 16 år på tisdagar och torsdagar från klockan 18.30.</p>
+    <p>** Inga motionsbanor på lördagar och söndagar mellan klockan 12.00–16.00 då det är hopp och lek i hela bassängen.</p>
+    <h2>Öppettider Jullov 2026</h2><table><tr><th></th><th>Dag</th><th>Tid</th></tr>
+      <tr><td></td><td>Torsdag 24 december</td><td>Stängt</td></tr>
+      <tr><td></td><td>Tisdag 5 januari</td><td>06.30-08.00, 10.00-21.30*</td></tr>
+      <tr><td></td><td>Onsdag 6 januari</td><td>06.30-08.00<br>10.00-21.30</td></tr></table>
+    <p>Hopp och lek inga motionsbanor vardagar 11.00-15.00 och helg 12.00-16.00 under lov.</p></main>`;
+  const parse = today => parseRegistered(venue, page, undefined, today, today + "T10:00:00Z").sections[0];
+  const section = parse("2026-12-03");
+  const [swim, lap] = section.hours;
+  assert.deepEqual(hoursFor(section, swim, "2027-01-05"), [{ start: 390, end: 480 }, { start: 600, end: 1110 },
+    { start: 1110, end: 1290, restricted: true, note: "Endast för vuxna över 16 år" }]);
+  assert.deepEqual(hoursFor(section, lap, "2027-01-05"), [{ start: 390, end: 480 }, { start: 600, end: 660 },
+    { start: 900, end: 1110 }, { start: 1110, end: 1290, restricted: true, note: "Endast för vuxna över 16 år" }]);
+  assert.deepEqual(hoursFor(section, lap, "2027-01-06"), [
+    { start: 390, end: 480 }, { start: 600, end: 660 }, { start: 900, end: 1290 },
+  ]);
+  assert.deepEqual(hoursFor(section, lap, "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, lap, "2026-12-12"), [{ start: 600, end: 720 }, { start: 960, end: 1080 }]);
+  assert.deepEqual(parse("2027-12-20").exceptions, []);
 });
 
 test("Strömsund refreshes indoor admission, visitor rules and district-specific pool booking contacts", () => {
@@ -1952,9 +2009,17 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
     table("Öppettider för familjedelen", ["Familjedelen"], Array.from({ length: 7 }, () => ["10.00–20.00"])) +
     "<p>Reception, café och entrédörr stänger 30 minuter innan stora bassängen stänger.</p></main>";
   const [section] = parseRegistered(mainBath, opening, undefined, "2026-12-03", "2026-12-03T19:00Z",
-    "<main><h1>Avvikande öppettider</h1><ul><li>Torsdag 31 december: 10.00–17.00</li></ul></main>").sections;
+    "<main><h1>Avvikande öppettider</h1><ul><li>Torsdag 31 december: 10.00–17.00</li>" +
+    "<li>Tisdag 5 januari, trettondagsafton: 06.30–18.00</li>" +
+    "<li>Måndag 11 januari, familjedel, hopplagun, vattenrutschbana och varmpool i relaxavdelning stängda för tekniskt underhåll</li>" +
+    "<li>Måndag 21 december, undervisningsbassäng stängd för tekniskt underhåll</li></ul></main>").sections;
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-31"), [{ start: 600, end: 1020 }]);
   assert.deepEqual(hoursFor(section, section.hours[2], "2026-12-31"), [{ start: 600, end: 990 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-05"), [{ start: 390, end: 1080 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[1], "2027-01-05"), [{ start: 600, end: 1050 }]);
+  assert.deepEqual(hoursFor(section, section.hours[1], "2027-01-11"), []);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-11"), section.hours[0].week[0]);
+  assert.deepEqual(hoursFor(section, section.hours[1], "2026-12-21"), section.hours[1].week[0]);
 });
 
 test("Lund's shared directory attributes reception numbers and basin inventories to their named pool", () => {
@@ -1968,6 +2033,21 @@ test("Lund's shared directory attributes reception numbers and basin inventories
   assert.equal(section.contact.email, "bad@example.com");
   assert.deepEqual(section.pools.map(pool => pool.kind), ["lap", "teaching", "leisure"]);
   assert.equal(section.pools[0].length, 25);
+});
+
+test("Medley conflicting holiday listings leave pool hours unconfirmed", () => {
+  const cells = '<td><time datetime="07:00">07:00</time><time datetime="20:00">20:00</time></td>'.repeat(7);
+  const items = ["07:00–11:30", "Stängt", "07:00–11:30"].map(value =>
+    `<div class="price-item"><span class="price-label">Julafton (24 Dec)</span><span class="price-value">${value}</span></div>`).join("");
+  const page = `<main><table><tbody><tr><td>25m bassängen</td>${cells}</tr>
+    <tr><td>Multibassängen</td>${cells}</tr></tbody></table>
+    <div class="info-box"><section><h4>25m bassängen</h4>${items}</section><section><h4>Multibassängen</h4>${items}</section></div></main>`;
+  const source = { url: "https://www.medley.se/lidingo-simhall/", id: "lidingo-simhall" };
+  const section = medleyHours(load(page), source, "2026-12-03", "2026-12-03T12:00Z");
+  assert.equal(section.notices.length, 1);
+  // medleyHours supplies the data used to construct the section's timetable.
+  section.holidays = [];
+  for (const pool of section.hours) assert.equal(hoursFor(section, pool, "2026-12-24"), null);
 });
 
 test("Medley café rows confirm an amenity only when public times are present", () => {
