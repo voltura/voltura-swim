@@ -555,7 +555,11 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     ...visitorAmenities([...details.text, ...visitorInfoLines($), ...visitorInfoLines(factsPage)]),
     ...(openingData.cafeHours && { cafe: { available: true } }),
     sauna: has(/\b(?:ång|familje|herr|dam)?bastu(?:n|r)?\b/iu, saunaCount),
-    hotTub: has(/\bbubbelpool(?:ar|en)?\b|\bjacuzzi\b/iu),
+    // The family-page introduction can list features absent from the detailed inventory.
+    hotTub: poolFactsPaths[venue.id] === "bad/familjebad/"
+      ? { available: factsPage("main .fact-box li").toArray().some(node =>
+        /^(?:\d+ )?(?:bubbelpool(?:er|ar)?|jacuzzi)(?: \d+(?:[,.]\d+)?\s*(?:°\s*C|grader))?$/iu.test(normal(factsPage(node).text()))) ? true : null }
+      : has(/\bbubbelpool(?:ar|en)?\b|\bjacuzzi\b/iu),
     gym: hours.some(group => group.kind === "gym") ? { available: true } : { available: null },
     classes: has(/\b(?:vattenträning|gruppträning)\b/iu),
   };

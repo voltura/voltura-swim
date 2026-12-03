@@ -700,8 +700,8 @@ test("Älvsjöbadet links replacement pool dimensions while the operator announc
 
 test("Medley refresh reads venue-specific pool details and keeps their source on a temporary outage", async () => {
   const cases = {
-    pingvinen: ["bad/familjebad/", "<p>Simhallen består av en 50-meters bassäng.</p><p><strong>Temperatur i bassängerna</strong><br>50:an: 27 grader<br>Multi1: 32,5 grader<br>Multi2: 30 grader</p>"],
-    "ramdalens-sportcenter": ["bad/familjebad/", "<p>Här finns en 25-metersbassäng, en undervisningsbassäng och en plaskbassäng.</p><ul><li>4 bassänger</li><li>Vattentemperatur 29 °C (3 pooler)</li><li>Kallpool 12°C (relaxen)</li></ul>"],
+    pingvinen: ["bad/familjebad/", "<p>Simhallen består av en 50-meters bassäng.</p><p><strong>Temperatur i bassängerna</strong><br>50:an: 27 grader<br>Multi1: 32,5 grader<br>Multi2: 30 grader</p><div class='fact-box'><h4>Fakta</h4><ul><li>Bubbelpool</li></ul></div>"],
+    "ramdalens-sportcenter": ["bad/familjebad/", "<p>Ramdalens sportcenter har fyra bassänger, barnplask, hopptorn och bubbelpool.</p><p>Här finns en 25-metersbassäng, en undervisningsbassäng och en plaskbassäng.</p><div class='fact-box'><h4>Fakta</h4><ul><li>4 bassänger</li><li>Vattentemperatur 29 °C (3 pooler)</li><li>Kallpool 12°C (relaxen)</li></ul></div>"],
     rasslabadet: ["tillganglighetsinformation-rasslabadet/", "<p>Här finns en 16-metersbassäng vars djup är mellan 90 cm till 1,5 m.</p>"],
     abybadet: ["hyr/", "<p>Du har då tillgång till bassäng, bubbelpool och bastu.</p><p>Vattentemperaturen i rehabbassängen är härliga 31 grader.</p>"],
     solskiftesbadet: ["oppet-bad/", "<p>Vattentemperaturen i bassängen på Solskiftesbadet är sköna 34 grader. Här finns även bubbelpoolen, som är cirka 37 grader.</p>"],
@@ -729,8 +729,10 @@ test("Medley refresh reads venue-specific pool details and keeps their source on
   const ping = section(venues, "pingvinen");
   assert.deepEqual(ping.pools.map(p => p.temperature), [[27, 27], [32.5, 32.5], [30, 30]]);
   assert.equal(ping.pools[0].length, 50);
+  assert.equal(ping.amenities.hotTub.available, true);
   const ram = section(venues, "ramdalens-sportcenter");
   assert.equal(ram.poolCount, 4);
+  assert.equal(ram.amenities.hotTub.available, null);
   assert.deepEqual(ram.pools.map(p => p.temperature), [[29, 29], [29, 29], [29, 29], [12, 12]]);
   assert.equal(section(venues, "rasslabadet").amenities.hotTub.available, null);
   assert.equal(section(venues, "rasslabadet").pools[0].length, 16);
