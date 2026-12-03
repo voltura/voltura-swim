@@ -16100,7 +16100,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             } else {
               const page = load(await fetchOfficial(url));
               const scope = selector && page(selector).first();
-              if (scope) scope.find("br").replaceWith("\n");
+              if (scope) {
+                scope.find("script, style, template, noscript").remove();
+                scope.find("br").replaceWith("\n");
+              }
               lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
               const heading = accessibilityGuide?.heading;
               accessLines = heading ? facilityPageText(page, heading) : lines;

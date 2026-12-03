@@ -50,3 +50,51 @@ test("Fagerstahallen keeps indoor and seasonal outdoor lift details in their own
     assert.deepEqual(section.visit.notes.filter(note => note.startsWith("Tillgänglighet – ")), ["Tillgänglighet – " + description]);
   }
 });
+
+test("Malmö accessibility uses visible features for the public pool section", async () => {
+  const indoor = venues.find(venue => venue.id === "hylliebadet");
+  const outdoor = venues.find(venue => venue.id === "rosengardsbadet");
+  const indoorSource = indoor.amenitiesPages.find(page => page.accessibilityGuide).url;
+  const outdoorSource = outdoor.amenitiesPage.url;
+  const stamp = "2026-12-03T19:00:00Z";
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => "<p>" + day + " 09.00–17.00</p>").join("");
+  const hours = "<main><h2>Ordinarie öppettider</h2>" + rows + "<h2>Avvikande öppettider</h2>"
+    + "<p>60 minuter innan stängning: insläpp</p>\n<p>30 minuter innan stängning: bassänger</p></main>";
+  const loanEquipment = "Du kan bland annat låna badrullstolar, badliftar och flythjälpmedel.";
+  const indoorGuide = (visibleEquipment) => `<div>
+    <div class="af-ng__main"><main><h1>Tillgänglighet på Hylliebadet</h1></main></div>
+    <p>Om du har Malmönyckeln kan du ta med dig en stödperson som inte behöver betala entré.</p>
+    <p>Bassängen Vågen är särskilt anpassad. Här finns en lyftplatta för ned- och uppgång i vattnet, och djupet i bassängen går att anpassa.</p>
+    ${visibleEquipment}<script>const cachedDescription = "${loanEquipment}";</script></div>`;
+  const outdoorGuide = (outdoorLift) => `<main><h1>Tillgänglighet på Rosengårdsbadet</h1>
+    <p>Badrullstolar finns tillgängliga att använda på utomhusbadet samt vid inomhusbassängen.
+    En elektrisk lift för upp- och nedgång i bassängen finns vid inomhusbassängen.
+    ${outdoorLift} Kontakta personalen så hjälper de dig.</p>
+    <h2>Omklädningsrum inomhus</h2><p>Det finns en duschbrits.</p></main>`;
+  const pages = new Map([
+    [indoor.hoursUrl, hours],
+    [outdoor.hoursUrl, "<main><p>Badet håller öppet för allmänheten 1 juni–31 augusti.</p></main>"],
+    [indoorSource, indoorGuide("<p>" + loanEquipment + "</p>")],
+    [outdoorSource, outdoorGuide("Liften går även att använda utomhus.")],
+  ]);
+  const importSections = async previous => {
+    const facilities = await importRegistered(async url => pages.get(url) ?? "", (label, run) => {
+      if (label === indoor.name || label === outdoor.name || pages.has(label)) return run();
+    }, previous, stamp, "2026-12-03");
+    return { facilities };
+  };
+  const confirmed = await importSections();
+  const section = (catalogue, id) => catalogue.facilities.find(facility => facility.id === id).sections[0];
+  assert.deepEqual(section(confirmed, indoor.id).amenities.accessible, {
+    available: true, source: { url: indoorSource, checkedAt: stamp },
+  });
+  assert.deepEqual(section(confirmed, outdoor.id).visit.notes, [
+    "Tillgänglighet – Badrullstolar finns på utebadet. Den elektriska bassängliften går att använda utomhus. Be personalen om hjälp.",
+  ]);
+  pages.set(indoorSource, indoorGuide(""));
+  pages.set(outdoorSource, outdoorGuide("Liften används inomhus."));
+  const changed = await importSections(confirmed);
+  assert.ok(!section(changed, indoor.id).visit.notes.some(note => note.startsWith("Tillgänglighet – ")));
+  assert.ok(!section(changed, outdoor.id).visit?.notes.some(note => note.startsWith("Tillgänglighet – ")));
+});

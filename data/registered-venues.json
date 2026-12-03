@@ -8920,6 +8920,13 @@
       "selector": "main .pagecontent p:contains('På ovanvåningen hittar du relaxavdelningen')",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "^På ovanvåningen hittar du relaxavdelningen\\b" }
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Tillganglighet-pa-Hylliebadet.html",
+      "selector": "div:has(> .af-ng__main)",
+      "accessibilityGuide": {
+        "pattern": "Malmönyckeln kan du ta med dig en stödperson som inte behöver betala entré.*Bassängen Vågen är särskilt anpassad.*lyftplatta för ned- och uppgång i vattnet, och djupet i bassängen går att anpassa.*låna badrullstolar, badliftar och flythjälpmedel",
+        "summary": "Vågen har lyftplatta och anpassningsbart djup. Badrullstolar, badliftar och flythjälpmedel finns att låna. Med Malmönyckeln går en stödperson in gratis."
+      }
     }],
     "contactUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Oppettider--priser.html",
     "contactSelector": ".sv-se-soleil-contactBox:has(a[href^='mailto:']):has(a[href^='tel:'])",
@@ -8941,6 +8948,10 @@
         {
           "title": "Tider för hopptorn och svikt i Simmet",
           "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Familjebad--vattenlek/Hinderbana-och-vattensport.html"
+        },
+        {
+          "title": "Öppettider i bassängen Vågen",
+          "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Tillganglighet-pa-Hylliebadet/Bassangen-Vagen.html"
         }
       ]
     },
@@ -8994,6 +9005,13 @@
       "selector": "main .pagecontent li:contains('En torrbastu på herrsidan')",
       "keys": ["sauna"],
       "evidence": { "sauna": "^En torrbastu på herrsidan och en på damsidan\\.$" }
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Tillganglighet.html",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "I duschrummen finns duschstolar\\. Mobil lift finns för upp- och nedstigning i stora bassängen\\. I omklädningsrummen finns skåp som är tillgängliga från rullstol\\..*Malmönyckeln kan du ta med dig en stödperson som inte behöver betala entré",
+        "summary": "Stora bassängen har mobil lift för i- och urstigning. Det finns duschstolar och skåp som går att nå från rullstol. Med Malmönyckeln går en stödperson in gratis när du ska simma."
+      }
     }],
     "poolLaneCounts": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet.html",
@@ -9056,6 +9074,14 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "rosengardsbadet",
+    "amenitiesPage": {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Tillganglighet-pa-Rosengardsbadet.html",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet på Rosengårdsbadet",
+        "pattern": "Badrullstolar finns tillgängliga att använda på utomhusbadet samt vid inomhusbassängen\\. En elektrisk lift för upp- och nedgång i bassängen finns vid inomhusbassängen\\. Liften går även att använda utomhus\\. Kontakta personalen så hjälper de dig\\.",
+        "summary": "Badrullstolar finns på utebadet. Den elektriska bassängliften går att använda utomhus. Be personalen om hjälp."
+      }
+    },
     "contactUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Besoka-Rosengardsbadet.html",
     "contactSelector": "main",
     "name": "Rosengårdsbadet",
