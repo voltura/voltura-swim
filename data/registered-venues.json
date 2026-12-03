@@ -625,6 +625,11 @@
   {
     "id": "karlsrobadet",
     "amenitiesPage": { "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/sakerhet-och-trivselregler/", "keys": ["accessible"] },
+    "amenitiesPages": [{
+      "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "\\(\\**Hopptornet \\d{1,2}" }
+    }],
     "name": "Karlsrobadet",
     "municipalityCode": "1285",
     "operator": "Eslövs kommun",
@@ -5933,7 +5938,11 @@
   },
   {
     "id": "pepparrotsbadet",
-    "amenitiesPage": { "url": "https://enkoping.se/underwebbar/pepparrotsbadet.html", "keys": ["relaxArea"] },
+    "amenitiesPages": [{
+      "url": "https://enkoping.se/underwebbar/pepparrotsbadet.html",
+      "keys": ["relaxArea", "divingTower"],
+      "evidence": { "divingTower": "våga dig på hopptornet" }
+    }],
     "name": "Pepparrotsbadet",
     "municipalityCode": "0381",
     "operator": "Enköpings kommun",
@@ -9678,8 +9687,8 @@
     "id": "pontusbadet",
     "amenitiesPages": [{
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "Öppettider café och kassa" }
+      "keys": ["cafe", "divingTower"],
+      "evidence": { "cafe": "Öppettider café och kassa", "divingTower": "trampolin \\d+ meter och hopptorn \\d+ meter" }
     }],
     "name": "Pontusbadet",
     "municipalityCode": "2580",
@@ -10828,6 +10837,11 @@
   {
     "id": "brahogsbadet-friluftsbad",
     "facilityId": "brahogsbadet",
+    "amenitiesPages": [{
+      "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/utomhusbadet/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Hopptorn \\d+ meters?, svikt \\d+ meters?\\.?$" }
+    }],
     "name": "Bråhögsbadets friluftsbad",
     "municipalityCode": "1230",
     "operator": "Staffanstorps kommun",
@@ -17392,6 +17406,10 @@
       "url": "https://www.actic.se/hitta-gym/gym-i-skovde/skovde-arena-skovde/",
       "keys": ["gym"],
       "evidence": { "gym": "^Med ett gymkort på Actic Arena får du tillgång till ett modernt och välutrustat gym.*I samma byggnad finns även simhall" }
+    }, {
+      "url": "https://www.arenaskovde.se/bad--simning/hopptorn/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Vårt hopptorn har fast hoppplatå \\d+ meter" }
     }],
     "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
     "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
@@ -18419,6 +18437,11 @@
   {
     "id": "valbobadet-utomhus",
     "facilityId": "valbobadet",
+    "amenitiesPages": [{
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Hopptorn \\d+ meter$" }
+    }],
     "name": "Valbobadets utomhusbad",
     "municipalityCode": "2180",
     "operator": "Gävle kommun",
@@ -18706,6 +18729,11 @@
   },
   {
     "id": "kristianstads-badrike",
+    "amenitiesPages": [{
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^I en del av vårt vattenland finns ett hopptorn med .*en fast trampolin från \\d+ meter" }
+    }],
     "name": "Kristianstads badrike",
     "municipalityCode": "1290",
     "operator": "Kristianstads kommun",
