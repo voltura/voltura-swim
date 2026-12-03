@@ -254,10 +254,22 @@ function parseHours($, body, title, source) {
     const poolKind = !gym && !entry && /^stora bassäng|^25-metersbassäng/iu.test(heading) ? "lap"
       : !gym && !entry && /^(?:lilla )?undervisningsbassäng/iu.test(heading) ? "teaching" : undefined;
     const poolLength = heading.match(/^(25|50)[- ]meter/iu)?.[1];
-    const group = { label: heading, kind: gym ? "gym" : entry ? "entry" : "swim", week: adjusted, notes, source,
+    const weekdayActivity = !combined && !entry && block.text.some(line =>
+      /^Vardagar är aktivitet tillåten i 30 minuter efter stängningstid\./iu.test(line));
+    const gymAfterReception = gym && entry && block.text.some(line =>
+      /^Gymmet är öppet 30 minuter efter att receptionen stängs\.$/iu.test(line));
+    const activityWeek = adjusted.map((day, index) => {
+      if (!day?.length || !(gymAfterReception || weekdayActivity && index < 5)) return day;
+      const lastEnd = Math.max(...day.map(interval => interval.end));
+      return day.map(interval => interval.end === lastEnd ? { ...interval, end: Math.min(lastEnd + 30, 1440) } : interval);
+    });
+    const group = { label: gymAfterReception ? "Gym" : heading, kind: gym ? "gym" : entry ? "entry" : "swim",
+      week: activityWeek, notes, source,
       ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength: Number(poolLength) } : {}) };
     if (combined) return [group, { ...group, label: "", kind: "gym" }];
-    return gym && entry ? [group, { ...group, kind: "entry" }] : [group];
+    if (gym && entry) return [group, { ...group, label: gymAfterReception ? "Reception" : heading, kind: "entry", week: adjusted }];
+    if (weekdayActivity && !gym) return [group, { label: "Insläpp", kind: "entry", week: adjusted, notes: [], source }];
+    return [group];
   });
 }
 

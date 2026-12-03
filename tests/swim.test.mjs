@@ -259,6 +259,31 @@ test("Harads requests its event calendar from the start of the current Stockholm
   assert.deepEqual(hoursFor(section, section.hours[0], date), [{ start: 1020, end: 1170 }]);
 });
 
+test("Stockholm indoor activity can continue after last admission when the operator says so", () => {
+  const rows = "<p>Måndag–söndag 09.00–20.00</p>";
+  const block = (title, body) => `<button class="accordion-item__header"><span class="accordion-item__title">${title}</span></button>
+    <div class="accordion-item__body">${body}</div>`;
+  const read = (id, name, markup) => parseSection(`<main><h1>${name}</h1><div><h2>Öppettider</h2>${markup}</div></main>`,
+    { id, name, environment: "indoor", url: `https://motionera.stockholm/trana-gymma-simma/${id}/` }, "2026-12-03T19:45:00Z");
+  const day = "2026-12-07", saturday = "2026-12-12";
+  const limit = "<p>Vardagar är aktivitet tillåten i 30 minuter efter stängningstid. Dusch och ombyte är tillåtet i 60 minuter efter stängningstid.</p>";
+  const husby = read("husbybadet", "Husbybadet", block("Motionsbassäng, undervisningsbassäng (ordinarie tider)", rows + limit)
+    + block("Gym (ordinarie tider)", rows + limit));
+  const [swim, entry, gym] = husby.hours;
+  assert.deepEqual(hoursFor(husby, swim, day), [{ start: 540, end: 1230 }]);
+  assert.deepEqual(hoursFor(husby, gym, day), [{ start: 540, end: 1230 }]);
+  assert.deepEqual(hoursFor(husby, entry, day), [{ start: 540, end: 1200 }]);
+  assert.deepEqual(publicHoursFor(husby, swim, day), [{ start: 540, end: 1200 }]);
+  assert.deepEqual(hoursFor(husby, swim, saturday), [{ start: 540, end: 1200 }]);
+
+  const vastertorp = read("vastertorps-simhall", "Västertorps simhall", block("Simhall (ordinarie tider)", rows)
+    + block("Reception och gym (ordinarie tider)", rows + "<p>Gymmet är öppet 30 minuter efter att receptionen stängs.</p>"));
+  const [indoor, fitness, reception] = vastertorp.hours;
+  assert.deepEqual(hoursFor(vastertorp, indoor, saturday), [{ start: 540, end: 1200 }]);
+  assert.deepEqual(hoursFor(vastertorp, fitness, saturday), [{ start: 540, end: 1230 }]);
+  assert.deepEqual(hoursFor(vastertorp, reception, saturday), [{ start: 540, end: 1200 }]);
+});
+
 test("Stockholm outdoor pools retain the published half hour after their last admission", () => {
   const url = "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/kampementsbadet/";
   const item = { id: "kampementsbadet", name: "Kampementsbadet", url, environment: "outdoor" };
