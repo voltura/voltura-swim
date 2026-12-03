@@ -368,6 +368,7 @@
     "operator": "Filipstads kommun",
     "format": "filipstadSwim",
     "url": "https://www.filipstad.se/simhall",
+    "amenitiesPages": [{ "url": "https://www.filipstad.se/simhall", "keys": ["babysim"] }],
     "address": "Spångbergsvägen 1",
     "location": [59.70871, 14.16521],
     "amenities": ["sauna", "hotTub", "classes"],
@@ -19301,6 +19302,10 @@
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "id": "hammarbadet",
     "contactUrl": "https://goteborg.se/wps/portal/enheter/hammarbadet/kontakt",
+    "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/infor-ditt-besok/sa-funkar-det-hos-oss",
+      "keys": ["cafe"]
+    }],
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131690244",
     "name": "Hammarbadet",
     "format": "datedServiceGuide",

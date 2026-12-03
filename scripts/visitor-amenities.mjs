@@ -61,6 +61,19 @@ export function publishedFacilityOffers(entries) {
     entries.some(line => !unavailable.test(line) && pattern.test(line))).map(([key]) => [key, { available: true }]));
 }
 
+export function reviewedAmenityOffers(entries, facilityName) {
+  const offers = { ...visitorAmenities(entries), ...publishedFacilityOffers(entries) };
+  const venue = facilityName.toLocaleLowerCase("sv");
+  if (entries.some(line => {
+    const match = line.match(/^Det finns inget (?:café|kafé) på ([^.,!]+)[.,!]?/iu);
+    return match?.[1].trim().toLocaleLowerCase("sv") === venue;
+  })) offers.cafe = { available: false };
+  if (entries.some(line => /^(?:tyvärr har|har) vi inte möjlighet att erbjuda babysim(?:skola)?(?!\p{L})/iu.test(line))) {
+    offers.babysim = { available: false };
+  }
+  return offers;
+}
+
 // Municipal directories often publish several pools under sibling headings on one page.
 // Follow the document outline even when the CMS puts the next heading in a different wrapper.
 export function facilityPageText($, name) {

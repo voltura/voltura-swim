@@ -9,7 +9,7 @@ import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
 import { visitorAmenityKeys } from "../src/model.ts";
-import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
+import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
@@ -15042,7 +15042,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             const scope = selector && page(selector).first();
             if (scope) scope.find("br").replaceWith("\n");
             const lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
-            return { ...visitorAmenities(lines), ...publishedFacilityOffers(lines) };
+            return reviewedAmenityOffers(lines, venue.name);
           });
           if (confirmed) {
             const source = { url, checkedAt: stamp };
@@ -15052,7 +15052,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             for (const key of keys) {
               const value = prior.amenities[key];
               const source = value?.source ?? prior.sources.amenities;
-              if (value?.available && source?.url === url && !section.amenities[key]?.available) {
+              if (value && value.available !== null && source?.url === url && !section.amenities[key]?.available) {
                 section.amenities[key] = { ...value, source };
                 section.sources.amenities ??= source;
               }

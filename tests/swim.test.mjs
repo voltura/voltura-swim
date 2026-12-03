@@ -11,7 +11,7 @@ import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
 import { fetchSourceResponse } from "../scripts/source-response.mjs";
-import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
+import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -251,6 +251,16 @@ test("visitor amenities require evidence in the venue content or a related offic
     }, (_name, run) => run(), [{ title: "Tillgänglighetsinformation", url }]);
   assert.deepEqual(section.amenities, { accessible: { available: true }, cafe: { available: true } });
   assert.equal(section.visit.links[0].url, url);
+});
+
+test("reviewed offer pages can explicitly rule out café or baby swimming", () => {
+  const cafe = "Det finns inget kafé på Hammarbadet, men du kan äta matsäck i foajén.";
+  const babysim = "Tyvärr har vi inte möjlighet att erbjuda babysimskola i dagsläget.";
+  assert.deepEqual(reviewedAmenityOffers([cafe], "Hammarbadet"), { cafe: { available: false } });
+  assert.deepEqual(reviewedAmenityOffers([cafe], "Lundbybadet"), {});
+  assert.deepEqual(reviewedAmenityOffers([babysim], "Spångbergshallen Bad"), { babysim: { available: false } });
+  assert.deepEqual(reviewedAmenityOffers(["Vad är babysimskola?"], "Spångbergshallen Bad"), {});
+  assert.deepEqual(reviewedAmenityOffers(["Här finns ett café."], "Hammarbadet"), { cafe: { available: true } });
 });
 
 function openTestVenue(date) {

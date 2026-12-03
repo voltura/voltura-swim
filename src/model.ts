@@ -76,7 +76,7 @@ export type Section = {
   notices: Notice[];
   pools: Pool[];
   poolCount?: number;
-  amenities: Record<Exclude<AmenityKey, "babysim" | VisitorAmenityKey>, Amenity> & Partial<Record<VisitorAmenityKey, Amenity>>;
+  amenities: Record<Exclude<AmenityKey, "babysim" | VisitorAmenityKey>, Amenity> & Partial<Record<"babysim" | VisitorAmenityKey, Amenity>>;
   schedules: Schedule[];
   booking: { title: string; url: string }[];
   photos?: { url: string; preview?: string; source: string; caption: string; publisher?: string; cover?: boolean }[];
@@ -123,7 +123,7 @@ export function normalizeCatalogueTemperatures(catalogue: Catalog) {
 }
 
 export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
-  if (key === "babysim") return { available: facility.babysim ? true : null };
+  if (key === "babysim" && facility.babysim) return { available: true };
   if (key === "classes" && facility.classes?.sessions.length) return { available: true };
   const reports = facility.sections.map(section => section.amenities[key] ??
     { available: key === "divingTower" && section.pools.some(pool => /\bhopptorn(?:et|s\p{L}+)?\b/iu.test(pool.name)) ? true : null });
