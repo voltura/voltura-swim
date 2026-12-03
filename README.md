@@ -16,12 +16,16 @@ Install Voltura Swim to browse the last saved catalogue offline. Settings includ
 
 ## Run locally
 
-With Node.js 26 LTS, start with the checked-in catalogue snapshot.
+Use the Node.js 26 LTS patch listed in `.node-version` and the npm version in `package.json` to work with the checked-in catalogue snapshot.
 
 ```sh
 npm ci
 npm run dev
 ```
+
+When updating the runtime, check the current Node 26 LTS release, run `npm outdated` and `npm audit`, and check the publisher's installed pip and translation packages against PyPI advisories. Review deprecations in the clean install output. Cheerio 1.2.0 uses an older HTML decoder, so Swim pins the encoding-sniffer version already adopted by Cheerio upstream. Revisit the override when upgrading Cheerio. The optional ssh2 native builds are disabled. The staging upload exercises its JavaScript implementation.
+
+On an existing publisher installation, pass `--use-installed-system-deps` to `prepare-runtime.sh` to build a new private runtime using the installed Ubuntu packages. The script checks Python, Chromium and a live Medley timetable. Publish from that runtime in staging before switching the production runtime. Check Ubuntu's installed and candidate versions for host-package warnings.
 
 Run `npm run lint` for JavaScript and TypeScript checks and `npm test` for the Node test suite. To fetch current hours, photos and class timetables, install Chromium and run the importer.
 
@@ -38,13 +42,11 @@ The [coverage plan](docs/sweden-rollout.md) records the source strategy and the 
 
 The catalogue imports official hours, notices and schedules. Each facility page links to its sources and shows the latest successful checks. Opening status becomes unconfirmed three hours after the last successful check of a required source. **Open now** excludes unconfirmed results. [Swimming halls from Stockholms stad](https://motionera.stockholm/trana-gymma-simma/simhallarna/) · [Outdoor pools from Stockholms stad](https://motionera.stockholm/hitta-utomhusbassang/) · [Medley facilities](https://www.medley.se/vara-anlaggningar/)
 
-The **Refresh and deploy** workflow runs on pushes to `main`, manual dispatches, and automatic dispatches from the Lenovo at 8 and 38 minutes past each hour. It builds the static site for GitHub Pages and leaves the previous deployment live if an automatic import or a build fails. Automatic runs are labelled **Automatic catalogue refresh (Lenovo)**. [Workflow configuration](.github/workflows/refresh-and-deploy.yml)
+The [hosting and data flow guide](docs/architecture.md) covers public DNS, GitHub Pages, the Ubuntu publisher, one.com, translations, public URLs and offline operation.
 
-On the Lenovo, install or renew the timer with `sudo bash deploy/lenovo-refresh/install.sh` from the checkout. The installer prompts privately for a fine-grained GitHub token restricted to `voltura/voltura-swim` with repository **Actions: Read and write** permission. The token stays in a root-only file on the Lenovo. Use the installer's --keep-token option to upgrade an existing installation. The Lenovo sends a small batch of selected public source pages with the refresh request. GitHub tries the official sources first and uses the matching Lenovo copy if a request fails. An automatic refresh keeps the previous deployment live if failures reduce newly verified opening-hours coverage below 75 percent of the best available baseline. A newly started timer makes its first request after one minute. Check the next run with `systemctl list-timers voltura-swim-refresh.timer`.
+The [Pages workflow](.github/workflows/refresh-and-deploy.yml) deploys the app. The publisher runs independently. Maintainers can start a refresh with `sudo systemctl start voltura-swim-refresh.service`, view its result with `journalctl -u voltura-swim-refresh.service -n 50`, and see the next run with `systemctl list-timers voltura-swim-refresh.timer`. A manual start during a refresh uses the running job.
 
-The [missing-pool endpoint](hosting/swim-report.php) runs at `https://voltura.se/swim-report.php` on one.com. The app posts directly from `https://swim.voltura.se`, and the PHP endpoint sends reports to `swim@voltura.se` using the host’s mail function. The endpoint is deployed separately from the GitHub Pages build.
-
-The [ratings endpoint](hosting/swim-ratings.php) also runs on one.com, using PHP with PDO SQLite and a database in `httpd.private`. A browser can update or remove its own rating for each facility.
+Rehearse publishing and rollback in staging before a cutover. Seed and verify public data, retire the previous dispatcher, let in-flight deployments finish, deploy the ratings endpoint and Pages app, then enable the publisher timer after live checks. Use `voltura-swim-rollback.service` to republish the previous confirmed snapshot. An uncertain activation requires operator reconciliation before further writes.
 
 <details>
 <summary>Source translations and offline data</summary>

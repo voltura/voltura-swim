@@ -2,6 +2,13 @@ const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 const sourceHost = url => url.hostname.replace(/^www\./u, "");
 const officialUrl = url => url.protocol === "https:" && !url.port && !url.username && !url.password;
 
+export class SourceWriteRedirect extends Error {
+  constructor(source, destination) {
+    super("Unexpected redirect for a source write at " + source.origin + source.pathname);
+    this.destination = destination.href;
+  }
+}
+
 export async function fetchSourceResponse(url, options, request = fetch) {
   const source = new URL(url);
   let destination = source;
@@ -20,8 +27,9 @@ export async function fetchSourceResponse(url, options, request = fetch) {
     await response.body?.cancel();
     const location = response.headers.get("location");
     if (!location) throw new Error("Official source redirect is missing a destination");
-    if (options.method && options.method !== "GET") throw new Error("Unexpected redirect for a source write");
-    destination = new URL(location, destination);
+    const next = new URL(location, destination);
+    if (options.method && options.method !== "GET") throw new SourceWriteRedirect(destination, next);
+    destination = next;
   }
   throw new Error("Too many redirects for the official source");
 }

@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { expired, nextRelease, publish, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
+
+test("a newly uploaded dictionary waits, retries a delayed 404, and still requires matching bytes", async () => {
+  const headers = { "access-control-allow-origin": "https://swim.voltura.se", "cache-control": "public, immutable" };
+  const waits = [];
+  let attempts = 0;
+  const run = bytes => verifyHttps("https://example.test/", "releases/id/source-text/nb.v1.json", bytes,
+    async () => ++attempts < 3 ? new Response("", { status: 404 }) : new Response("contents", { headers }),
+    async ms => { waits.push(ms); });
+  await run(Buffer.from("contents"));
+  assert.deepEqual(waits, [1000, 2000, 4000]);
+  await assert.rejects(run(Buffer.from("wrong")), /expected 5 bytes.*received 8 bytes/u);
+});
+
+test("release IDs advance and retention is strictly more than ten minutes", () => {
+  const now = Date.parse("2026-12-03T08:30:00Z");
+  assert.equal(nextRelease(now - 100, nextRelease(now)), "20261203T083000001Z");
+  const active = { release: nextRelease(now), publishedAt: new Date(now).toISOString() };
+  const prior = ms => ({ release: nextRelease(now - ms), publishedAt: new Date(now - ms).toISOString() });
+  assert.equal(expired(prior(600000), active), false);
+  assert.equal(expired(prior(600001), active), true);
+  assert.equal(expired(active, active), false);
+});
+
+test("a failed upload is reclaimed on both sides, a cleanup outage resumes, and uncertain activation preserves both sides", async t => {
+  const state = await mkdtemp(join(tmpdir(), "swim-publication-"));
+  t.after(() => rm(state, { recursive: true, force: true }));
+  const catalogue = await readFile(new URL("../public/data/catalog.v1.json", import.meta.url));
+  const data = JSON.parse(catalogue);
+  const index = { version: 1, generatedAt: data.generatedAt, ids: data.facilities.map(f => f.id).sort() };
+  const candidate = join(state, "candidate");
+  async function build() {
+    await mkdir(candidate);
+    await writeFile(join(candidate, "catalog.v1.json"), catalogue);
+    await writeFile(join(candidate, "facility-ids.v1.json"), JSON.stringify(index));
+  }
+  const files = new Map(), folders = new Set(["releases"]);
+  let mode = "upload", denyCleanup = false;
+  const pruned = [];
+  const remote = {
+    async get(path) { return files.get(path); },
+    async dir(path) { assert.ok(folders.has(path)); },
+    async exists(path) { return folders.has(path) || files.has(path); },
+    async verifyNoPointer() { assert.ok(!files.has("current.v1.json")); },
+    async mkdir(path) { assert.ok(!folders.has(path)); folders.add(path); },
+    async put(path, bytes) { files.set(path, bytes); },
+    async verify(path, bytes) {
+      if (mode === "upload" && path.endsWith("facility-ids.v1.json")) throw Error("upload interrupted");
+      if (mode === "uncertain" && path === "current.v1.json") throw Error("activation uncertain");
+      assert.deepEqual(bytes, files.get(path));
+    },
+    async activate(temp) { files.set("current.v1.json", files.get(temp)); files.delete(temp); },
+    async prune(id) {
+      if (denyCleanup) throw Error("cleanup unavailable");
+      pruned.push(id);
+      folders.delete("releases/" + id);
+      for (const file of files.keys()) if (file.startsWith("releases/" + id + "/")) files.delete(file);
+    },
+    async removeTemp(id) { files.delete(".current-" + id + ".json"); },
+  };
+  const ledger = async () => JSON.parse(await readFile(join(state, "publication.json")));
+  await build();
+  await assert.rejects(publish(remote, state, candidate), /upload interrupted/u);
+  assert.deepEqual(await readdir(join(state, "snapshots")), []);
+  assert.equal(folders.size, 1);
+  denyCleanup = true;
+  await build();
+  await assert.rejects(publish(remote, state, candidate), /upload interrupted/u);
+  const abandoned = (await ledger()).uploading;
+  assert.ok(abandoned);
+  denyCleanup = false;
+  mode = "success";
+  await build();
+  await publish(remote, state, candidate);
+  const confirmed = (await ledger()).active.release;
+  assert.ok(pruned.includes(abandoned));
+  assert.deepEqual(await readdir(join(state, "snapshots")), [confirmed]);
+  await build();
+  mode = "uncertain";
+  await assert.rejects(publish(remote, state, candidate), /activation uncertain/u);
+  const pending = (await ledger()).pending.release;
+  await assert.rejects(publish(remote, state, candidate), /Unconfirmed activation/u);
+  assert.deepEqual((await readdir(join(state, "snapshots"))).sort(), [confirmed, pending].sort());
+  assert.ok(folders.has("releases/" + confirmed) && folders.has("releases/" + pending));
+});

@@ -12,30 +12,25 @@ function checkRatings(bool $condition, string $reason): void
 
 $db = swimRatingsDb(':memory:');
 $time = 1_798_000_000;
-$loads = 0;
-$catalogue = ['facilities' => [['id' => 'old-pool']]];
-$load = static function () use (&$loads, &$catalogue): ?array {
-    $loads++;
-    return $catalogue;
-};
-
-checkRatings(swimRatingFacility($db, 'old-pool', $time, $load) === true && $loads === 1,
-    'First vote populates the facility catalogue.');
-checkRatings(swimRatingFacility($db, 'old-pool', $time + 1, $load) === true && $loads === 1,
-    'Known pools reuse the fresh catalogue.');
-$catalogue['facilities'][] = ['id' => 'new-pool'];
-checkRatings(swimRatingFacility($db, 'new-pool', $time + 31, $load) === true && $loads === 2,
-    'Newly published pools refresh before the normal cache expiry.');
-checkRatings(swimRatingFacility($db, 'unknown', $time + 32, $load) === false && $loads === 2,
-    'A confirmed miss reuses the recently checked catalogue.');
-
-$catalogue = null;
-checkRatings(swimRatingFacility($db, 'old-pool', $time + 632, $load) === true && $loads === 3,
-    'Known pools remain rateable when refreshing the stale catalogue fails.');
-checkRatings(swimRatingFacility($db, 'unknown', $time + 633, $load) === null && $loads === 3,
-    'An unknown facility against a stale catalogue is unconfirmed and skips immediate refetch.');
-checkRatings(swimRatingFacility(swimRatingsDb(':memory:'), 'old-pool', $time, $load) === null,
-    'Cold catalogue outage returns unavailable.');
+$stamp = '2026-12-03T00:00:00.000Z';
+$pointer = ['version' => 1, 'release' => '20261203T000000000Z', 'generatedAt' => $stamp, 'publishedAt' => $stamp];
+$index = ['version' => 1, 'generatedAt' => $stamp, 'ids' => ['old-pool']];
+$read = static fn(string $path) => $path === 'current.v1.json' ? $pointer : $index;
+checkRatings(swimRatingFacility('old-pool', $read) === true, 'A published pool accepts votes.');
+checkRatings(swimRatingFacility('missing', $read) === false, 'A valid index confirms a missing ID.');
+checkRatings(swimRatingFacility('old-pool', static fn($path) => null) === null, 'Unavailable files return unknown.');
+checkRatings(swimRatingFacility('old-pool', static fn($path) => $path === 'current.v1.json' ? $pointer
+    : array_replace($index, ['ids' => ['old-pool', 'old-pool']])) === null, 'Duplicate IDs invalidate the index.');
+$reads = 0;
+checkRatings(swimRatingFacility('old-pool', static function ($path) use (&$reads, $pointer, $index) {
+    $reads++;
+    return match ($reads) {
+        1 => $pointer,
+        2 => null,
+        3 => array_replace($pointer, ['release' => '20261203T003000000Z']),
+        4 => $path === 'releases/20261203T003000000Z/facility-ids.v1.json' ? $index : null,
+    };
+}) === true && $reads === 4, 'Pruning races re-read the changed pointer once.');
 
 $vote = ['facility' => 'old-pool', 'voter' => str_repeat('a', 64), 'stars' => 3];
 checkRatings(saveSwimRating($db, $vote, '192.0.2.1', $time) === ['count' => 1, 'average' => 3.0],
@@ -85,4 +80,4 @@ checkRatings(swimRatingSummary($legacy) === [
     'pool-a' => ['count' => 1, 'average' => 3.0], 'pool-b' => ['count' => 1, 'average' => 4.0],
 ], 'Totals stay current with writes from the previous endpoint and a repeated migration.');
 
-echo "Rating catalogue cache and SQLite vote checks passed.\n";
+echo "Rating release index and SQLite vote checks passed.\n";

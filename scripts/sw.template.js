@@ -3,27 +3,8 @@ const prefix = `voltura-swim:${base}:`;
 const cacheName = prefix + "__REVISION__";
 const assets = __ASSETS__;
 const optionalAssets = new Set(__OPTIONAL_ASSETS__);
-const catalog = base + "data/catalog.v1.json";
-const localizedSource = base + "data/source-text/";
-const localizedSourceCache = "voltura-swim-source-text:" + base;
 const shellAssets = assets.filter(asset => asset.includes("/assets/index-"));
 const matchesShell = html => shellAssets.every(asset => html.includes(asset));
-const validateCatalogue = __VALIDATE_CATALOGUE__;
-
-async function expectedData(response, path) {
-  if (response?.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase() !== "application/json") return false;
-  try {
-    const payload = await response.clone().json();
-    if (payload?.version !== 1) return false;
-    if (path === catalog) return validateCatalogue(payload);
-    return path === localizedSource + payload.locale + ".v1.json" &&
-      typeof payload.locale === "string" && payload.texts !== null &&
-      typeof payload.texts === "object" && !Array.isArray(payload.texts);
-  } catch {
-    return false;
-  }
-}
-
 async function openRuntimeCache(name) {
   try { return await caches.open(name); }
   catch { return undefined; }
@@ -45,7 +26,6 @@ self.addEventListener("install", event => {
     await cache.addAll(assets.map(asset => new Request(asset, { cache: "reload" })));
     const root = await cache.match(base, { ignoreVary: true });
     if (!root || !matchesShell(await root.text())) throw new Error("App shell and update files do not match");
-    if (!await expectedData(await cache.match(catalog, { ignoreVary: true }), catalog)) throw new Error("Invalid app catalogue");
   })());
 });
 
@@ -56,8 +36,18 @@ self.addEventListener("message", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name !== cacheName &&
-      (name.startsWith(prefix) || base === "/" && /^voltura-swim-[\da-f]{12}$/u.test(name))).map(name => caches.delete(name)));
+    const old = names.filter(name => name !== cacheName &&
+      (name.startsWith(prefix) || base === "/" && /^voltura-swim-[\da-f]{12}$/u.test(name)));
+    const legacy = base + "data/catalog.v1.json";
+    for (const name of old.reverse()) {
+      const previous = await caches.open(name);
+      const saved = await previous.match(legacy, { ignoreVary: true });
+      if (saved) {
+        const live = await caches.open("voltura-swim-live-v1:" + base);
+        if (!await live.match(legacy)) await live.put(legacy, saved);
+      }
+      await caches.delete(name);
+    }
     await self.clients.claim();
   })());
 });
@@ -65,25 +55,22 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(base)) return;
-  const data = url.pathname === catalog || url.pathname.startsWith(localizedSource);
   const navigation = event.request.mode === "navigate";
-  if (navigation || data) {
+  if (navigation) {
     // Visit dates and area selections are interpreted by the client and share one static document.
-    const cacheKey = navigation ? url.pathname : event.request;
+    const cacheKey = url.pathname;
     const preserve = async () => {
-      const cache = await openRuntimeCache(url.pathname.startsWith(localizedSource) ? localizedSourceCache : cacheName);
+      const cache = await openRuntimeCache(cacheName);
       const fallback = async () => await cachedResponse(cache, cacheKey) ??
-        (navigation ? await cachedResponse(cache, base) : undefined);
+        await cachedResponse(cache, base);
       try {
         const response = await fetch(event.request, { signal: AbortSignal.timeout(8500) });
-        if (navigation && response.status === 404) return response;
+        if (response.status === 404) {
+          if (/^bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
+          return response;
+        }
         if (!response.ok) return await fallback() ?? response;
-        if (data) {
-          if (!await expectedData(response, url.pathname)) {
-            return await fallback() ?? new Response("", { status: 503 });
-          }
-          await cacheResponse(cache, cacheKey, response);
-        } else if (response.headers.get("content-type")?.includes("text/html")) {
+        if (response.headers.get("content-type")?.includes("text/html")) {
           const html = await response.clone().text();
           if (!matchesShell(html)) return await fallback() ?? response;
           await cacheResponse(cache, cacheKey, response);

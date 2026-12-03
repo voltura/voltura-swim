@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { stripTypeScriptTypes } from "node:module";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
+import { transformWithOxc } from "vite";
 
 const source = (await readFile(new URL("../src/updates.ts", import.meta.url), "utf8"))
   .replace("import.meta.env.PROD", "true");
-const script = stripTypeScriptTypes(source).replace("export function", "function") + "\nwatchForAppUpdates;";
+const { code } = await transformWithOxc(source.replace("export function", "function"), "updates.ts");
+const script = code + "\nwatchForAppUpdates;";
 
 function updatesInTab(controller = null) {
   const registration = new EventTarget();

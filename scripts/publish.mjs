@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { colorModes, themeIds } from "../src/appearance.ts";
-import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
 
 const dist = new URL("../dist/", import.meta.url);
@@ -11,6 +10,7 @@ const site = process.env.SWIM_SITE_URL?.replace(/^http:/u, "https:").replace(/\/
 const rootPath = new URL("index.html", dist);
 const root = (await readFile(rootPath, "utf8")).replaceAll(canonical, site);
 const catalogue = JSON.parse(await readFile(new URL("data/catalog.v1.json", dist), "utf8"));
+await rm(new URL("data/", dist), { recursive: true });
 if (!isCatalogSnapshot(catalogue)) throw new Error("Cannot publish an invalid catalogue.");
 const html = value => String(value).replace(/[&<>"']/gu, character =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -29,8 +29,7 @@ for (const facility of catalogue.facilities) {
 await writeFile(rootPath, root);
 await writeFile(new URL("404.html", dist), root);
 const assets = (await readdir(new URL("assets/", dist))).sort().map(path => "assets/" + path);
-const worker = (await readFile(new URL("sw.template.js", import.meta.url), "utf8"))
-  .replace("__VALIDATE_CATALOGUE__", () => isCatalogue.toString());
+const worker = await readFile(new URL("sw.template.js", import.meta.url), "utf8");
 const installIcons = ["apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable.png"];
 const variants = themeIds.flatMap(theme => colorModes.map(mode => `${theme}-${mode}`)).filter(variant => variant !== "baltic-light");
 const branding = ["icon.svg", "manifest.webmanifest", ...installIcons,
@@ -41,7 +40,7 @@ const operatorAssets = (await readdir(new URL("operators/", dist))).sort().map(p
 const source = createHash("sha256").update(assets.join("\n") + worker + base + root);
 for (const path of [...branding, ...optionalIcons, ...flags, ...operatorAssets]) source.update(await readFile(new URL(path, dist)));
 const revision = source.digest("hex").slice(0, 12);
-const initialAssets = ["", ...branding, ...flags, "data/catalog.v1.json", ...assets].map(path => base + path);
+const initialAssets = ["", ...branding, ...flags, ...assets].map(path => base + path);
 await writeFile(new URL("sw.js", dist), worker
   .replace("__REVISION__", revision)
   .replace("__ASSETS__", JSON.stringify(initialAssets))

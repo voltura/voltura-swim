@@ -1,14 +1,22 @@
 [Unit]
-Description=Trigger the Voltura Swim catalogue refresh on GitHub
+Description=Publish the Voltura Swim catalogue over SFTP
 Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=oneshot
-DynamicUser=yes
+User=voltura-swim-publisher
+Group=voltura-swim-publisher
+StateDirectory=voltura-swim-publisher
+StateDirectoryMode=0700
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
 NoNewPrivileges=yes
-LoadCredential=github-curl.conf:/etc/voltura-swim/github-curl.conf
-ExecStart=/bin/bash /usr/local/lib/voltura-swim/dispatch.sh %d/github-curl.conf
+Nice=10
+CPUWeight=25
+TimeoutStartSec=29min
+UMask=0077
+LoadCredential=sftp-password:/etc/voltura-swim/sftp-password
+LoadCredential=host.sha256:/etc/voltura-swim/host.sha256
+ExecStart=/bin/bash /opt/voltura-swim/current/app/deploy/lenovo-refresh/run-publisher.sh

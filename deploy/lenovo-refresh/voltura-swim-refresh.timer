@@ -1,9 +1,8 @@
 [Unit]
-Description=Trigger the Voltura Swim catalogue refresh twice an hour
+Description=Publish the Voltura Swim catalogue twice an hour
 
 [Timer]
 OnCalendar=*-*-* *:08,38:00 UTC
-OnActiveSec=1min
 AccuracySec=5s
 Persistent=true
 

@@ -13,9 +13,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: "26"
+          node-version-file: .node-version
           cache: npm
+      - run: npm install --global --ignore-scripts "$(node -p 'require("./package.json").packageManager')"
       - run: npm ci
+      - run: npm audit --audit-level=low
       - run: npm run lint
       - run: npm test
       - name: Check PHP endpoints

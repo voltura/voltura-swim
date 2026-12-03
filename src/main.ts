@@ -10,7 +10,7 @@ import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
 import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
-import { isCatalogue } from "./catalogue-schema.mjs";
+import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
 import type { SwimMap } from "./map";
 import { operatorLogo } from "./operator-branding";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
@@ -28,7 +28,7 @@ const favoritesKey = "voltura-swim-favorites";
 const root = document.querySelector<HTMLElement>("#app")!;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
-const catalogUrl = base + "data/catalog.v1.json";
+let release = "", retryTimer = 0, retryCount = 0;
 const reportUrl = "https://voltura.se/swim-report.php";
 let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
 const defaultSort: Sort = "availability";
@@ -1362,24 +1362,40 @@ dark.addEventListener("change", applySettings);
 
 async function loadSourceCopy() {
   const activeLocale = locale;
-  await refreshSourceText(activeLocale);
-  if (locale === activeLocale && selectedFacility) updateDetail();
+  const activeRelease = release;
+  await refreshSourceText(activeLocale, release, () => void loadCatalogue(false));
+  if (locale === activeLocale && release === activeRelease && selectedFacility) updateDetail();
 }
 
 async function loadCatalogue(showBusy = true) {
   if (fetchingCatalogue) return;
   fetchingCatalogue = true;
+  clearTimeout(retryTimer);
   if (showBusy) { loading = true; if (!catalogue) render(); }
   try {
-    const response = await fetch(catalogUrl, { cache: "no-cache" });
-    if (!response.ok) throw new Error("Catalogue request failed");
-    const data: unknown = await response.json();
-    if (!isCatalogue(data)) throw new Error("Catalogue format changed");
+    if (!catalogue && !import.meta.env.DEV) {
+      const saved = await offlineCatalogue().catch(() => undefined);
+      if (saved) {
+        normalizeCatalogueTemperatures(saved.data);
+        catalogue = saved.data;
+        release = saved.release;
+        thumbnails = facilityThumbnails(catalogue.facilities);
+        loading = false;
+        void loadSourceCopy();
+        render();
+      }
+    }
+    const result = await liveCatalogue(release);
+    if (!result) { fetchFailed = false; void loadSourceCopy(); return; }
+    const { data } = result;
     loading = false;
     normalizeCatalogueTemperatures(data);
     const first = !catalogue;
-    const changed = catalogue?.generatedAt !== data.generatedAt;
+    const changed = release !== result.release;
+    release = result.release;
     catalogue = data;
+    retryCount = 0;
+    void loadSourceCopy();
     if (changed) thumbnails = facilityThumbnails(data.facilities);
     fetchFailed = false;
     if (first) render();
@@ -1387,7 +1403,10 @@ async function loadCatalogue(showBusy = true) {
       const age = root.querySelector<HTMLElement>("#catalogue-age");
       if (age) age.textContent = t("updated", { date: formattedDate(data.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) });
       const browse = coveragePage();
-      if (selectedFacility) updateDetail();
+      if (selectedFacility) {
+        if (data.facilities.some(facility => facility.id === selectedFacility)) updateDetail();
+        else render();
+      }
       else if (browse) {
         const main = root.querySelector<HTMLElement>("#main");
         const focusedLink = document.activeElement instanceof HTMLAnchorElement && main?.contains(document.activeElement)
@@ -1398,12 +1417,17 @@ async function loadCatalogue(showBusy = true) {
         }
       } else renderResults();
     }
-    void loadSourceCopy();
   } catch {
     fetchFailed = true;
-    if (!catalogue) { loading = false; render(); }
+    if (!catalogue) {
+      loading = true;
+      render();
+      if (document.visibilityState === "visible") retryTimer = window.setTimeout(() => {
+        if (document.visibilityState === "visible") void loadCatalogue(false);
+      }, [1000, 3000, 8000][retryCount++] ?? 30000);
+    }
   } finally {
-    loading = false;
+    loading = !catalogue;
     fetchingCatalogue = false;
   }
 }

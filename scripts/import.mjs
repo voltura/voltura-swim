@@ -2,12 +2,13 @@ import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises
 import { setDefaultResultOrder } from "node:dns";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
+import { pathToFileURL } from "node:url";
 import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
-import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
+import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
 import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -15,9 +16,12 @@ import coverage from "../data/coverage.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
 import { normalizeHolidayRules } from "../src/availability.ts";
-import { importCityClasses, importMedleyClasses, medleyClassesLink } from "./classes.mjs";
+import { importCityClasses, importMedleyClasses, applyClassTimetables } from "./classes.mjs";
 
-const target = new URL("../public/data/catalog.v1.json", import.meta.url);
+const checkedIn = new URL("../public/data/catalog.v1.json", import.meta.url);
+const target = process.env.SWIM_DATA_DIR
+  ? new URL("catalog.v1.json", pathToFileURL(process.env.SWIM_DATA_DIR + "/"))
+  : checkedIn;
 const stamp = new Date().toISOString();
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" }).format(new Date());
 const eriksPools = city + "/trana-gymma-simma/eriksdalsbadet/bassanger/";
@@ -144,6 +148,7 @@ async function downloadOfficial(url, format, init) {
   try {
     return await request();
   } catch (error) {
+    if (error instanceof SourceWriteRedirect) throw error;
     const reason = error.message.includes(url) ? error.message : error.message + " for " + url;
     throw new Error(reason, { cause: error.cause });
   }
@@ -299,20 +304,16 @@ const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
   trySource("Medley group training", () => importMedleyClasses(fetchOfficial, trySource, facilities, today, stamp)),
 ]);
-const previousClasses = new Map((previous?.facilities ?? []).flatMap(facility => facility.classes?.date === today ? [[facility.id, facility.classes]] : []));
-for (const facility of facilities) {
-  const usesMedley = facility.operator === "Medley" || medleyClassesLink(facility);
-  const provider = usesMedley ? medleyClasses : cityClasses;
-  const failed = !provider || usesMedley && provider.has(facility.id) && !provider.get(facility.id);
-  const classes = failed ? previousClasses.get(facility.id) : provider.get(facility.id);
-  if (classes) facility.classes = classes;
-}
+applyClassTimetables(facilities, previous?.facilities ?? [], today, cityClasses, medleyClasses);
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
   success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
 if (medley.source) directories.push(medley.source);
 const freshHours = openingHoursChecked(facilities, stamp);
 if (usedLenovoSources.size) console.log("Used", usedLenovoSources.size, "Lenovo fallback pages after GitHub source failures");
-assertOpeningHoursCoverage(freshHours, sourceFailures.size, local, previous);
+const baseline = process.env.SWIM_BASELINE_CATALOG
+  ? JSON.parse(await readFile(process.env.SWIM_BASELINE_CATALOG, "utf8")) : undefined;
+if (baseline && !isCatalogSnapshot(baseline)) throw new Error("Invalid opening-hours baseline");
+assertOpeningHoursCoverage(freshHours, sourceFailures.size, baseline, local, previous);
 await mkdir(new URL(".", target), { recursive: true });
 const temp = new URL("catalog.v1.tmp", target);
 const catalogue = { version: 1, generatedAt: stamp, directories, facilities, coverage };

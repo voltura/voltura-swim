@@ -1,4 +1,4 @@
-import { base } from "./html";
+import { sourceDictionary } from "./live-catalogue";
 import type { Language } from "./i18n";
 import { englishForSource } from "./source-english";
 import { reviewedSource } from "./source-reviewed";
@@ -14,15 +14,14 @@ export function toggleSourceOriginal() {
   original = !original;
 }
 
-export async function refreshSourceText(locale: Language) {
-  if (locale === "sv") return;
+let sequence = 0, currentRelease = "";
+export async function refreshSourceText(locale: Language, release: string, changed: () => void) {
+  const request = ++sequence;
+  if (release !== currentRelease) { sourceTexts.clear(); currentRelease = release; }
+  if (!release || locale === "sv" || sourceTexts.has(locale)) return;
   try {
-    const response = await fetch(`${base}data/source-text/${locale}.v1.json`, { cache: "no-cache" });
-    if (!response.ok) return;
-    const data = await response.json() as { version: number; locale: string; texts: Record<string, unknown> };
-    if (data.version !== 1 || data.locale !== locale || !data.texts || typeof data.texts !== "object" || Array.isArray(data.texts)) return;
-    const entries = Object.entries(data.texts).filter((entry): entry is [string, string] => typeof entry[1] === "string" && !!entry[1]);
-    sourceTexts.set(locale, new Map(entries));
+    const entries = await sourceDictionary(release, locale, () => { if (request === sequence) changed(); });
+    if (request === sequence && entries) sourceTexts.set(locale, entries);
   } catch {
     // Keep the last locale catalogue while offline or when the translation refresh fails.
   }

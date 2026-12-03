@@ -6,7 +6,6 @@ import os
 import re
 import shutil
 import subprocess
-import tempfile
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -14,7 +13,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "public" / "data"
+DATA = Path(os.environ.get("SWIM_DATA_DIR", ROOT / "public" / "data"))
 OUTPUT = DATA / "source-text"
 CACHE = Path(os.environ.get("SWIM_TRANSLATOR_CACHE", Path.home() / ".cache" / "voltura-swim-translation"))
 PREVIOUS = os.environ.get("SWIM_PREVIOUS_TRANSLATIONS", "").rstrip("/")
@@ -57,8 +56,7 @@ def model_files(name, origin, files):
         path = directory / filename
         if path.exists() and verify(path, algorithm, expected):
             continue
-        with tempfile.NamedTemporaryFile(dir=directory, delete=False) as file:
-            temporary = Path(file.name)
+        temporary = directory / (filename + ".part")
         try:
             with urlopen(f"{origin}/{filename}", timeout=45) as response, temporary.open("wb") as file:
                 shutil.copyfileobj(response, file)
@@ -138,8 +136,11 @@ def read_prior(locale):
     except (OSError, ValueError):
         pass
     for data in candidates:
-        if isinstance(data, dict) and data.get("engine") == ENGINE and data.get("locale") == locale:
-            return data.get("texts", {}), set(data.get("rejected", []))
+        if (isinstance(data, dict) and data.get("version") == 1 and data.get("engine") == ENGINE
+                and data.get("locale") == locale and isinstance(data.get("texts"), dict)
+                and isinstance(data.get("rejected", []), list)
+                and all(isinstance(item, str) for item in data.get("rejected", []))):
+            return data["texts"], set(data.get("rejected", []))
     return {}, set()
 
 
@@ -232,8 +233,11 @@ def main():
                       if isinstance(cached.get(item["text"]), str) and validates(item, cached[item["text"]])}
         if locale == "en":
             translated.update(reviewed_english)
+        rejected = {item["text"] for item in automatic if item["text"] in rejected}
         previous[locale] = translated, rejected
         write_catalogue(locale, translated, rejected)
+    if os.environ.get("SWIM_TRANSLATIONS_REUSE_ONLY") == "1":
+        return
     if any(item["text"] not in copies and item["text"] not in rejected for copies, rejected in previous.values() for item in automatic):
         translate_items(automatic, previous, reviewed_english)
     else:

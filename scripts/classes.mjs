@@ -1,3 +1,5 @@
+import { SourceWriteRedirect } from "./source-response.mjs";
+
 const cityBooking = "https://etjanster.stockholm.se/Aktivitetsbokningen/";
 export const cityClassesPage = cityBooking + "exercise";
 const medleyClassesApi = "https://api-brp.medley.se/Products/ExtendedGroupActivities";
@@ -32,6 +34,16 @@ function snapshot(url, checkedAt, date, sessions) {
 }
 
 export async function importCityClasses(fetchOfficial, facilities, today, checkedAt) {
+  try {
+    return await readCityTimetable(fetchOfficial, facilities, today, checkedAt);
+  } catch (error) {
+    if (!(error instanceof SourceWriteRedirect) || ![cityBooking + "EService-Closed", cityBooking + "base/EService-Closed"].includes(error.destination)) throw error;
+    console.info("Stockholm City group training: Aktivitetsbokningen is closed for maintenance. Reusing verified timetables for " + today + " where available.");
+    return undefined;
+  }
+}
+
+async function readCityTimetable(fetchOfficial, facilities, today, checkedAt) {
   const post = (path, body) => fetchOfficial(cityBooking + path, "json", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   });
@@ -132,4 +144,16 @@ export async function importMedleyClasses(fetchOfficial, trySource, facilities, 
     await browser.close();
   }
   return results;
+}
+
+export function applyClassTimetables(facilities, previousFacilities, today, cityClasses, medleyClasses) {
+  const previousClasses = new Map(previousFacilities.flatMap(facility => facility.classes?.date === today ? [[facility.id, facility.classes]] : []));
+  for (const facility of facilities) {
+    const usesMedley = facility.operator === "Medley" || medleyClassesLink(facility);
+    const provider = usesMedley ? medleyClasses : cityClasses;
+    const failed = !provider || usesMedley && provider.has(facility.id) && !provider.get(facility.id);
+    const classes = failed ? previousClasses.get(facility.id) : provider.get(facility.id);
+    if (classes) facility.classes = classes;
+    else delete facility.classes;
+  }
 }

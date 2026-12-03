@@ -4,8 +4,6 @@ declare(strict_types=1);
 const SWIM_RATINGS_ORIGIN = 'https://swim.voltura.se';
 const SWIM_RATINGS_LIMIT = 60;
 const SWIM_NEW_VOTES_PER_FACILITY_DAILY = 3;
-const SWIM_CATALOGUE_REFRESH_INTERVAL = 600;
-const SWIM_CATALOGUE_RETRY_INTERVAL = 30;
 
 function swimRatingsDb(string $path): PDO
 {
@@ -72,35 +70,45 @@ function swimRatingRequest(string $body): ?array
     return $data;
 }
 
-function swimRatingFacility(PDO $db, string $facility, int $now, callable $load): ?bool
+function swimRatingFacility(string $facility, callable $read): ?bool
 {
-    $saved = $db->query("SELECT value, checked FROM config WHERE name = 'facilities'")->fetch(PDO::FETCH_ASSOC);
-    $ids = $saved ? json_decode($saved['value'], true) : null;
-    $known = is_array($ids) && in_array($facility, $ids, true);
-    if ($known && (int)$saved['checked'] > $now - SWIM_CATALOGUE_REFRESH_INTERVAL) {
-        return true;
+    $pointer = $read('current.v1.json');
+    for ($attempt = 0; $attempt < 2; $attempt++) {
+        $release = $pointer['release'] ?? null;
+        if (($pointer['version'] ?? null) !== 1 || !is_string($release)
+            || !preg_match('/\\A[0-9]{8}T[0-9]{9}Z\\z/', $release)) {
+            return null;
+        }
+        foreach (['generatedAt', 'publishedAt'] as $name) {
+            $value = $pointer[$name] ?? null;
+            if (!is_string($value) || !preg_match('/\\A[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{3})?Z\\z/', $value)
+                || strtotime($value) === false) {
+                return null;
+            }
+        }
+        $index = $read('releases/' . $release . '/facility-ids.v1.json');
+        if ($index === null && $attempt === 0) {
+            $next = $read('current.v1.json');
+            if (($next['release'] ?? null) !== $release) {
+                $pointer = $next;
+                continue;
+            }
+        }
+        $ids = $index['ids'] ?? null;
+        if (($index['version'] ?? null) !== 1 || ($index['generatedAt'] ?? null) !== $pointer['generatedAt']
+            || !is_array($ids) || !array_is_list($ids) || !$ids) {
+            return null;
+        }
+        $known = [];
+        foreach ($ids as $id) {
+            if (!is_string($id) || !preg_match('/\\A[a-z0-9][a-z0-9-]{0,99}\\z/', $id) || isset($known[$id])) {
+                return null;
+            }
+            $known[$id] = true;
+        }
+        return isset($known[$facility]);
     }
-
-    // Reserve a refresh before fetching, including an early refresh for a pool absent from the cache.
-    $attempt = $db->prepare("INSERT INTO config (name, value, checked) VALUES ('facilities_refresh_attempt', '', ?)
-        ON CONFLICT(name) DO UPDATE SET checked = excluded.checked WHERE checked <= ?");
-    $attempt->execute([$now, $now - SWIM_CATALOGUE_RETRY_INTERVAL]);
-    if ($attempt->rowCount() === 0) {
-        $recent = $db->query("SELECT value FROM config WHERE name = 'facilities'
-            AND checked >= (SELECT checked FROM config WHERE name = 'facilities_refresh_attempt')")->fetchColumn();
-        $recentIds = is_string($recent) ? json_decode($recent, true) : null;
-        return is_array($recentIds) ? in_array($facility, $recentIds, true) : ($known ? true : null);
-    }
-
-    $catalogue = $load();
-    $newIds = is_array($catalogue['facilities'] ?? null) ? array_column($catalogue['facilities'], 'id') : [];
-    if (!$newIds) {
-        return $known ? true : null;
-    }
-    $stmt = $db->prepare("INSERT INTO config (name, value, checked) VALUES ('facilities', ?, ?)
-        ON CONFLICT(name) DO UPDATE SET value = excluded.value, checked = excluded.checked WHERE checked <= excluded.checked");
-    $stmt->execute([json_encode($newIds, JSON_THROW_ON_ERROR), $now]);
-    return in_array($facility, $newIds, true);
+    return null;
 }
 
 function swimRatingSummary(PDO $db, ?string $facility = null): array
@@ -226,10 +234,11 @@ function handleSwimRatings(): void
             return;
         }
         $time = time();
-        $known = swimRatingFacility($db, $vote['facility'], $time, static function (): mixed {
-            $context = stream_context_create(['http' => ['timeout' => 5, 'follow_location' => 0]]);
-            $body = @file_get_contents(SWIM_RATINGS_ORIGIN . '/data/catalog.v1.json', false, $context, 0, 8388608);
-            return is_string($body) ? json_decode($body, true) : null;
+        $known = swimRatingFacility($vote['facility'], static function (string $path): ?array {
+            $limit = $path === 'current.v1.json' ? 2048 : 262144;
+            $body = @file_get_contents(__DIR__ . '/swim/data/' . $path, false, null, 0, $limit + 1);
+            $json = is_string($body) && strlen($body) <= $limit ? json_decode($body, true, 6) : null;
+            return is_array($json) ? $json : null;
         });
         if ($known === null) {
             http_response_code(503);

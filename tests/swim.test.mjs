@@ -7,7 +7,8 @@ import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, par
 import { medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
-import { importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
+import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
+import { fetchSourceResponse } from "../scripts/source-response.mjs";
 import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
 
 registerHooks({
@@ -1024,6 +1025,35 @@ test("city classes finish today's pages, exclude cancellations and join official
   const results = await importCityClasses(fetchTimetable, [facility], date, checkedAt);
   assert.deepEqual(results.get(facility.id).sessions, [{ name: "Vattengympa", start: 795, end: 840 }]);
   assert.equal(results.get(facility.id).source.checkedAt, checkedAt);
+});
+
+test("city classes during maintenance retain only same-day checks and never follow a redirected POST", async () => {
+  const date = "2026-12-03";
+  const sameDay = { date, source: { checkedAt: "2026-12-03T05:30:00Z" }, sessions: [] };
+  const stale = { ...sameDay, date: "2026-12-02" };
+  const venues = ["same-day", "yesterday", "unknown"].map(id => ({ id, operator: "Stockholms stad", sections: [] }));
+  const previous = [{ ...venues[0], classes: sameDay }, { ...venues[1], classes: stale }];
+  for (const [location, expectMaintenance] of [
+    ["/Aktivitetsbokningen/base/EService-Closed", true],
+    ["/Aktivitetsbokningen/EService-Closed", true], ["/login", false],
+    ["https://example.org/Aktivitetsbokningen/EService-Closed", false],
+  ]) {
+    let calls = 0;
+    const fetchTimetable = (url, _format, init) => fetchSourceResponse(url, init, async () => {
+      calls++;
+      return new Response(null, { status: 302, headers: { location } });
+    });
+    const request = importCityClasses(fetchTimetable, venues, date, "2026-12-03T06:00:00Z");
+    if (expectMaintenance) {
+      assert.equal(await request, undefined);
+      venues[1].classes = stale;
+      applyClassTimetables(venues, previous, date, undefined, new Map());
+      assert.equal(venues[0].classes, sameDay);
+      assert.equal(venues[1].classes, undefined);
+      assert.equal(venues[2].classes, undefined);
+    } else await assert.rejects(request, /Unexpected redirect/u);
+    assert.equal(calls, 1);
+  }
 });
 
 test("Medley classes use Stockholm time across the clock change and reject wrong facility data", () => {
