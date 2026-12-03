@@ -2067,6 +2067,13 @@
   },
   {
     "id": "osmo-simhall",
+    "poolTemperatures": {
+      "prefixes": {
+        "25 m": "25-metersbassäng med fem banor",
+        "Mellanbassäng": "Mellanbassäng, med djup",
+        "Småbarnsbassäng": "Småbarnsbassäng. Temperaturen"
+      }
+    },
     "name": "Ösmo simhall",
     "municipalityCode": "0192",
     "operator": "Nynäshamns kommun",
@@ -2084,7 +2091,9 @@
         "length": 25,
         "lanes": 5,
         "kind": "lap"
-      }
+      },
+      {"name": "Mellanbassäng"},
+      {"name": "Småbarnsbassäng", "kind": "leisure"}
     ],
     "amenities": [
       "sauna",
@@ -2282,6 +2291,13 @@
   },
   {
     "id": "torvalla-simhall",
+    "poolTemperatures": {
+      "prefixes": {
+        "25 m": "I vår 25-meters bassäng",
+        "Äventyrsplasken": "Äventyrsplasken är en storfavorit",
+        "Undervisningsbassängen": "Bassängen är 12 m lång, 6 m bred"
+      }
+    },
     "name": "Torvalla simhall",
     "municipalityCode": "0136",
     "operator": "Haninge kommun",
@@ -2296,7 +2312,9 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
-      }
+      },
+      {"name": "Äventyrsplasken", "kind": "leisure"},
+      {"name": "Undervisningsbassängen", "kind": "teaching", "length": 12}
     ],
     "amenities": [
       "sauna",
@@ -3080,6 +3098,12 @@
   },
   {
     "id": "pite-havsbad",
+    "poolTemperatures": {
+      "prefixes": {
+        "Äventyrsbassäng": "Stora poolen -",
+        "Barnpool": "Barnpoolen -"
+      }
+    },
     "name": "Pite Havsbad",
     "municipalityCode": "2581",
     "operator": "Pite Havsbad",
@@ -15582,6 +15606,14 @@
   },
   {
     "id": "lugnets-badhus",
+    "poolTemperatures": {
+      "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html",
+      "prefixes": {
+        "Tävlings- och träningsbassäng": "Tävlingsbassängen:",
+        "Multibassäng": "Multibassängen:",
+        "Rehabbassäng": "Rehabbassängen:"
+      }
+    },
     "amenitiesPages": [
       {"url": "https://www.lugnet.se/aktiviteter/bad/badhuset/badhuscafeet.html", "keys": ["cafe"]},
       { "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html", "keys": ["accessible"] }
@@ -16415,6 +16447,11 @@
   },
   {
     "id": "fjarran-hojderbadet",
+    "poolTemperatures": {
+      "prefixes": {
+        "Familjebassäng": "I familjebadet finns två pooler med en temperatur"
+      }
+    },
     "amenitiesPage": { "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/", "keys": ["relaxArea"] },
     "name": "Fjärran Höjderbadet",
     "municipalityCode": "2180",
@@ -20237,6 +20274,12 @@
     "municipalityCode": "2480",
     "operator": "Umeå Simsällskap",
     "id": "ersbodabadet",
+    "poolTemperatures": {
+      "prefixes": {
+        "Bassängen": "Bassängen är 12.5 x 5 m med höj- och sänkbart golv (0-160 cm). Intill bassängen finns också en barnbassäng som heter ”Lilla Havet” med rutschkana och leksaker för det minsta barnen. Bassängerna håller",
+        "Lilla Havet": "Bassängen är 12.5 x 5 m med höj- och sänkbart golv (0-160 cm). Intill bassängen finns också en barnbassäng som heter ”Lilla Havet” med rutschkana och leksaker för det minsta barnen. Bassängerna håller"
+      }
+    },
     "name": "Ersbodabadet",
     "format": "ersbodabadet",
     "url": "https://umesim.web.sportadmin.se/sida/?ID=594388",
@@ -25597,7 +25640,7 @@
     ],
     "pools": [
       { "name": "25-metersbassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [27.5, 27.5] },
-      { "name": "Familjebassängen", "kind": "leisure", "temperature": [34, 34] },
+      { "name": "Familjebassängen", "kind": "leisure" },
       { "name": "Plaskpölen", "kind": "leisure" },
       { "name": "Terapibassängen", "kind": "teaching", "temperature": [34, 34] },
       { "name": "Bubbelpoolen", "kind": "leisure", "temperature": [37, 37] }
