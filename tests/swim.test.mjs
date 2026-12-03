@@ -1146,6 +1146,59 @@ test("Tollarpsbadet drops its season-specific kiosk evidence on a later outage",
   assert.deepEqual(previous.facilities[0].sections[0].amenities.cafe, cafe);
 });
 
+test("non-municipal Malmö amenities require evidence from the named pool or operator", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const kockum = venues.find(venue => venue.id === "kockum-fritid-simhall");
+  const parkmollan = venues.find(venue => venue.id === "trampoolin-parkmollan");
+  const segevang = venues.find(venue => venue.id === "segevangsbadet");
+  const gymUrl = kockum.amenitiesPages.find(page => page.keys.includes("gym")).url;
+  const date = "2026-12-03";
+  const checkedAt = date + "T21:40:00Z";
+  const days = ["Torsdag", "Fredag", "Lördag", "Söndag", "Måndag", "Tisdag", "Onsdag"];
+  const table = (heading, times) => `<div class="rc__main"><h2>${heading}</h2><table>
+    ${days.map(day => `<tr><td>${day}</td><td>${times}</td></tr>`).join("")}</table></div>`;
+  const sauna = "Dusch och bastu stänger 30 min efter simhallen stänger.";
+  const gym = "Kom och upplev energin och gemenskapen på vårt gym.";
+  const cafe = "Friskis & Svettis Parkmöllan har en pool. I anläggningen finns även ett café om man är fikasugen efter badstunden.";
+  const kiosk = "På Segevångsbadet erbjuder vi även simskola. Vår kiosk serverar god grillad korv.";
+  const run = async confirmed => {
+    const pages = new Map([
+      [kockum.url, "<main><h1>Kockum Fritid simhall</h1></main>"],
+      [kockum.hoursUrl, `<main>${table("Öppettider kommande sju dagar", "08.00–16.00")}
+        ${table("Tider vattengympa", "–")}<div class="et_pb_text_inner"><ul>
+        <li>${confirmed ? sauna : "Simhallen stänger 16.00."}</li></ul></div></main>`],
+      [gymUrl, `<nav><p>${gym}</p></nav><main><div class="et_pb_text_inner"><div class="post-header">
+        <p>${confirmed ? gym : "Välkommen till Kockum Fritid."}</p></div></div></main>`],
+      [parkmollan.url, `<nav><p>${cafe}</p></nav><main><h2>Hyr hela bassängen!</h2>
+        <div class="fusion-text"><p>${confirmed ? cafe : "Friskis & Svettis Parkmöllan har en pool."}</p></div></main>`],
+      [segevang.url, `<main><div class="sa-paragraph__body"><p>
+        ${confirmed ? kiosk : "På Segevångsbadet erbjuder vi även simskola."}</p><p>Öppettider</p>
+        <p>30 maj 2026 – 31 augusti 2026</p><ul><li>Måndag–söndag 10.00–20.00</li></ul></div></main>`],
+    ]);
+    const names = [kockum.name, parkmollan.name, segevang.name];
+    const results = await importRegistered(async url => {
+      assert.ok(pages.has(url), "Unexpected fixture URL " + url);
+      return pages.get(url);
+    }, async (label, read) => names.includes(label) || pages.has(label) ? read() : undefined, undefined, checkedAt, date);
+    return id => results.find(venue => venue.id === id).sections[0].amenities;
+  };
+  const available = url => ({ available: true, source: { url, checkedAt } });
+  const verified = await run(true);
+  assert.deepEqual(verified(kockum.id).sauna, available(kockum.hoursUrl));
+  assert.deepEqual(verified(kockum.id).gym, available(gymUrl));
+  assert.deepEqual(verified(parkmollan.id).cafe, available(parkmollan.url));
+  assert.deepEqual(verified(segevang.id).cafe, available(segevang.url));
+  assert.equal(verified(parkmollan.id).gym.available, null);
+  assert.equal(verified(parkmollan.id).sauna.available, null);
+  assert.equal(verified(segevang.id).sauna.available, null);
+
+  const unverified = await run(false);
+  assert.equal(unverified(kockum.id).sauna.available, null);
+  assert.equal(unverified(kockum.id).gym.available, null);
+  assert.equal(unverified(parkmollan.id).cafe, undefined);
+  assert.equal(unverified(segevang.id).cafe, undefined);
+});
+
 test("Actic amenity checks use the named bath content and release a finished renovation closure", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const vaxjo = registry.find(entry => entry.id === "actic-vaxjo-simhall");

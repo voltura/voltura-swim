@@ -11690,14 +11690,24 @@
       }
     ],
     "amenities": [
-      "sauna",
-      "classes",
-      "gym"
+      "classes"
     ],
+    "amenitiesPages": [{
+      "url": "https://kockumfritid.se/aktiviteter/simhall/simhallens-oppettider/",
+      "keys": ["sauna"],
+      "selector": ".et_pb_text_inner li:contains('Dusch och bastu')",
+      "evidence": { "sauna": "^Dusch och bastu stänger \\d+ min efter simhallen stänger\\.$" }
+    }, {
+      "url": "https://kockumfritid.se/aktiviteter/gym-grupptraning/",
+      "keys": ["gym"],
+      "selector": ".et_pb_text_inner .post-header p",
+      "evidence": { "gym": "^Kom och upplev energin och gemenskapen på vårt gym\\." }
+    }],
     "visit": {
       "notes": [
         "Söndag före kl. 11 är stora bassängen endast öppen för motionssim.",
-        "Simskola och vattengympa kan begränsa antalet banor."
+        "Simskola och vattengympa kan begränsa antalet banor.",
+        "Simhallen och gymmet har separata entrépriser."
       ],
       "links": [
         {
@@ -11707,6 +11717,10 @@
         {
           "title": "Avvikande öppettider",
           "url": "https://kockumfritid.se/information/infor-ditt-besok/"
+        },
+        {
+          "title": "Lunchrestaurang",
+          "url": "https://kockumfritid.se/ovrig-verksamhet/restaurang/"
         }
       ]
     },
@@ -11760,6 +11774,12 @@
     "amenities": [
       "classes"
     ],
+    "amenitiesPage": {
+      "url": "https://trampoolin.com/malmo-friskis-svettis/",
+      "keys": ["cafe"],
+      "selector": ".fusion-text p:contains('Friskis & Svettis Parkmöllan')",
+      "evidence": { "cafe": "I anläggningen finns även ett café om man är fikasugen efter badstunden\\." }
+    },
     "booking": [
       {
         "title": "Boka bad eller motionssim på Parkmöllan",
@@ -11770,6 +11790,12 @@
       "notes": [
         "Bassängen kan hyras per timme för privat bad. Motionssim bokas som en återkommande tid under åtta veckor.",
         "Barnvagnsentré med hiss från Friisgatan 45."
+      ],
+      "links": [
+        {
+          "title": "Friskis gym och träningskort",
+          "url": "https://www.friskis.com/sv-se/malmo/friskis-parkmollan?facilityId=491"
+        }
       ]
     },
     "photoSources": [
@@ -22586,6 +22612,12 @@
         "kind": "entry"
       }
     ],
+    "amenitiesPage": {
+      "url": "https://www.skran.se/sida/?ID=281670",
+      "keys": ["cafe"],
+      "selector": ".sa-paragraph__body p:contains('På Segevångsbadet')",
+      "evidence": { "cafe": "\\bVår kiosk serverar\\b" }
+    },
     "visit": {
       "notes": [
         "Badet kan stänga vid dåligt väder."
