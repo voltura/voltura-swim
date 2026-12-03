@@ -1770,7 +1770,7 @@
         "Sommarbad vid hotellbryggan. Dagsbesökare köper badband i konditoriet i den röda sjöboden intill poolen.",
         "Badband ingår för gäster på Ulvö Hotell och hämtas i hotellreceptionen."
       ],
-      "links": [{ "title": "Ulvö Lakeside Resort", "url": "https://ulvolakeside.com/" }]
+      "links": [{ "title": "Ulvö Lakeside Resort på Facebook", "url": "https://www.facebook.com/people/Ulv%C3%B6-Lakeside-Resort/100057232010386/" }]
     },
     "photoSources": [{
       "url": "https://ulvohotell.se/sv/upptack-ulvon",
@@ -2295,6 +2295,25 @@
   },
   {
     "id": "simstadion-brottet",
+    "visitPages": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/bokakommunensidrottsochfritidsanlaggningar/avgifterforidrottsochfritidsanlaggningar.n2638.html#h-SimstadionBrottetGetingebadetochFurulundsbadet",
+      "title": "Priser för banhyra",
+      "selector": "main h3#h-SimstadionBrottetGetingebadetochFurulundsbadet, main table:has(caption:contains('Simstadion, Getingebadet och Furulundsbadet')) th",
+      "requiredText": "^Simstadion Brottet, Getingebadet och Furulundsbadet$",
+      "rules": [{
+        "pattern": "^Avgift \\(per bana\\)$",
+        "text": "Kommunen publicerar priser för hyra av en simbana."
+      }]
+    }, {
+      "url": "https://sklaxen.se/sommarsimskola/",
+      "title": "SK Laxens sommarsimskola",
+      "selector": ".elementor-widget-text-editor li, .elementor-widget-text-editor p:has(a[href^='mailto:'])",
+      "requiredText": "^Har du frågor är du välkommen att kontakta oss: simskola@sklaxen\\.se$",
+      "rules": [{
+        "pattern": "^Brottet(?:\\s*\\*)?$",
+        "text": "Kontakta SK Laxen vid frågor om sommarsimskolan."
+      }]
+    }],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassäng": {
         "lanes": 10,
@@ -2361,6 +2380,25 @@
   },
   {
     "id": "getingebadet",
+    "visitPages": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/bokakommunensidrottsochfritidsanlaggningar/avgifterforidrottsochfritidsanlaggningar.n2638.html#h-SimstadionBrottetGetingebadetochFurulundsbadet",
+      "title": "Priser för banhyra",
+      "selector": "main h3#h-SimstadionBrottetGetingebadetochFurulundsbadet, main table:has(caption:contains('Simstadion, Getingebadet och Furulundsbadet')) th",
+      "requiredText": "^Simstadion Brottet, Getingebadet och Furulundsbadet$",
+      "rules": [{
+        "pattern": "^Avgift \\(per bana\\)$",
+        "text": "Kommunen publicerar priser för hyra av en simbana."
+      }]
+    }, {
+      "url": "https://sklaxen.se/sommarsimskola/",
+      "title": "SK Laxens sommarsimskola",
+      "selector": ".elementor-widget-text-editor li, .elementor-widget-text-editor p:has(a[href^='mailto:'])",
+      "requiredText": "^Har du frågor är du välkommen att kontakta oss: simskola@sklaxen\\.se$",
+      "rules": [{
+        "pattern": "^Getingebadet(?:\\s*\\*)?$",
+        "text": "Kontakta SK Laxen vid frågor om sommarsimskolan."
+      }]
+    }],
     "poolDetailsFormat": "halmstadOutdoor",
     "poolTemperatures": { "heading": "Här finns", "prefixes": { "Motionsbassäng": "Bassängen är uppvärmd till" }, "valueOnly": true },
     "amenitiesPage": {
@@ -2592,6 +2630,25 @@
   },
   {
     "id": "furulundsbadet",
+    "visitPages": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/bokakommunensidrottsochfritidsanlaggningar/avgifterforidrottsochfritidsanlaggningar.n2638.html#h-SimstadionBrottetGetingebadetochFurulundsbadet",
+      "title": "Priser för banhyra",
+      "selector": "main h3#h-SimstadionBrottetGetingebadetochFurulundsbadet, main table:has(caption:contains('Simstadion, Getingebadet och Furulundsbadet')) th",
+      "requiredText": "^Simstadion Brottet, Getingebadet och Furulundsbadet$",
+      "rules": [{
+        "pattern": "^Avgift \\(per bana\\)$",
+        "text": "Kommunen publicerar priser för hyra av en simbana."
+      }]
+    }, {
+      "url": "https://sklaxen.se/sommarsimskola/",
+      "title": "SK Laxens sommarsimskola",
+      "selector": ".elementor-widget-text-editor li, .elementor-widget-text-editor p:has(a[href^='mailto:'])",
+      "requiredText": "^Har du frågor är du välkommen att kontakta oss: simskola@sklaxen\\.se$",
+      "rules": [{
+        "pattern": "^Furulundsbadet(?:\\s*\\*)?$",
+        "text": "Kontakta SK Laxen vid frågor om sommarsimskolan."
+      }]
+    }],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassäng": {
         "lanes": 6,
