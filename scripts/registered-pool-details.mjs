@@ -45,6 +45,34 @@ export function ronnebyPoolDetails($, _url, venue) {
   return { pools, amenities, notes: [depth, lift].filter(Boolean), schedules: [] };
 }
 
+export function piteaPoolDetails($, url, venue, checkedAt) {
+  const rows = $("main .panel").filter((_, panel) =>
+    normal($(panel).children(".panel-heading").text()) === venue.poolPanel).find(".panel-body p");
+  const notes = [];
+  const localized = value => String(value).replace(".", ",");
+  const pools = venue.pools.map(pool => {
+    const scoped = rows.filter((_, row) => {
+      const label = normal($(row).children("strong").text());
+      return label === pool.name || !label && venue.pools.length === 1;
+    });
+    const measurements = scoped.toArray().flatMap(row => {
+      const copy = $(row).clone();
+      copy.children("strong").remove();
+      const text = normal(copy.text());
+      const reading = text.match(/^Bassängens mått (\d{1,2}(?:[.,]\d+)?)\s*[x×]\s*(\d{1,2}(?:[.,]\d+)?) m, djup (\d(?:[.,]\d+)?)\s*[-–]\s*(\d(?:[.,]\d+)?) m, vattentemp (\d{2}(?:[.,]\d+)?)°$/u);
+      return reading ? [reading.slice(1).map(number)] : [];
+    });
+    if (measurements.length !== 1) return pool;
+    const [sideA, sideB, shallow, deep, water] = measurements[0];
+    const length = Math.max(sideA, sideB), width = Math.min(sideA, sideB);
+    if (width <= 0 || shallow > deep || water <= 0 || water > 45) return pool;
+    const sizes = [length, width, shallow, deep].map(localized);
+    notes.push(`${pool.name} är ${sizes[0]} × ${sizes[1]} meter och ${sizes[2]}–${sizes[3]} meter djup.`);
+    return { ...pool, length, temperature: [water, water], temperatureSource: { url, checkedAt } };
+  });
+  if (notes.length) return { pools, notes, schedules: [] };
+}
+
 export function hakkasPoolDetails($, _url, venue) {
   const inventory = facilityPageText($, venue.name).find(line => /^Här finns en /iu.test(line) && /bassäng/iu.test(line)) ?? "";
   const items = inventory.replace(/^Här finns /iu, "").replace(/\.$/u, "").split(/,\s+|\s+(?:samt|och)\s+/iu);

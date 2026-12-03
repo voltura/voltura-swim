@@ -3772,6 +3772,8 @@
   },
   {
     "id": "ojeby-simhall",
+    "poolDetailsFormat": "pitea",
+    "poolPanel": "Öjebyns bassänger",
     "amenitiesPages": [{
       "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/ojeby-simhall/cafe-och-shop/",
       "keys": ["cafe"],
@@ -3815,6 +3817,8 @@
   },
   {
     "id": "munksunds-simhall",
+    "poolDetailsFormat": "pitea",
+    "poolPanel": "Munksund bassäng",
     "amenitiesPages": [{
       "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/",
       "keys": ["cafe"],
@@ -3846,6 +3850,8 @@
   },
   {
     "id": "hortlax-simhall",
+    "poolDetailsFormat": "pitea",
+    "poolPanel": "Hortlax bassäng",
     "amenitiesPages": [{
       "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/",
       "keys": ["cafe"],
@@ -3864,8 +3870,8 @@
     "district": "Hortlax",
     "location": [65.286424, 21.407177],
     "reviewedPeriod": { "heading": "5/10 - 25/4", "from": "2026-10-05", "to": "2027-04-25" },
-    "groups": [{ "heading": "Öppettider Hortlax simhall", "calendarName": "HORTLAX", "label": "Varmvattenbassängen", "kind": "swim", "poolLength": 16 }],
-    "pools": [{ "name": "Varmvattenbassängen", "length": 16, "temperature": [32, 32] }],
+    "groups": [{ "heading": "Öppettider Hortlax simhall", "calendarName": "HORTLAX", "label": "Varmvattenbassängen", "kind": "swim", "poolLength": 16.67 }],
+    "pools": [{ "name": "Varmvattenbassängen", "length": 16.67, "temperature": [32, 32] }],
     "amenities": ["sauna", "classes"],
     "visit": {
       "notes": [],
@@ -12435,6 +12441,11 @@
   },
   {
     "id": "fyrishov",
+    "poolTemperatures": {
+      "url": "https://fyrishov.se/bad/aventyrsbad/",
+      "selector": "main h1.flush--top",
+      "prefixes": { "Äventyrsbad": "Tropisk värme och " }
+    },
     "amenitiesPage": {
       "url": "https://fyrishov.se/bad/relaxavdelning/",
       "keys": ["relaxArea"],

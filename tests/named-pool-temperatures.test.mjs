@@ -1,9 +1,35 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { load } from "cheerio";
-import { hagabadetPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
+import { hagabadetPoolDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
 import { importRegistered } from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
+
+test("Piteå uses the named basin measurements from each facility's pool panel", () => {
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const panel = (title, rows) => `<div class="panel"><div class="panel-heading">${title}</div><div class="panel-body">${rows}</div></div>`;
+  const otherPanel = panel("Priser", "<p>Bassängens mått 15 x 30 m, djup 1 - 4 m, vattentemp 30°</p>");
+  const cases = [
+    ["ojeby-simhall", "<p><strong>Stora bassängen<br></strong>Bassängens mått 10 x 25 m, djup 0,9 - 3.5 m, vattentemp 28°</p>"
+      + "<p><strong>Varmvattenbassängen<br></strong>Bassängens mått 5 x 10 m, djup 0,9 - 1.5 m, vattentemp 34°</p>"
+      + "<p><strong>Annan bassäng</strong>Bassängens mått 15 x 30 m, djup 1 - 4 m, vattentemp 30°</p>",
+    [[25, 28, "25 × 10 meter och 0,9–3,5 meter djup"], [10, 34, "10 × 5 meter och 0,9–1,5 meter djup"]]],
+    ["munksunds-simhall", "<p><span>Bassängens mått 8 x 25 m, djup 0,9 - 3.0 m, vattentemp 28°</span></p>",
+      [[25, 28, "25 × 8 meter och 0,9–3 meter djup"]]],
+    ["hortlax-simhall", "<p>Bassängens mått 16,67 x 5,5 m, djup 0,9 - 1.20 m, vattentemp 32°</p>",
+      [[16.67, 32, "16,67 × 5,5 meter och 0,9–1,2 meter djup"]]],
+  ];
+  for (const [id, markup, expected] of cases) {
+    const venue = venues.find(item => item.id === id);
+    const details = piteaPoolDetails(load(`<main>${otherPanel}${panel(venue.poolPanel, markup)}</main>`), venue.url, venue, checkedAt);
+    assert.deepEqual(details.pools, venue.pools.map((pool, index) => {
+      const reading = expected[index];
+      return reading ? { ...pool, length: reading[0], temperature: [reading[1], reading[1]], temperatureSource: { url: venue.url, checkedAt } } : pool;
+    }));
+    assert.deepEqual(details.notes, expected.map((reading, index) => `${venue.pools[index].name} är ${reading[2]}.`));
+    assert.equal(piteaPoolDetails(load(`<main>${otherPanel}</main>`), venue.url, venue, checkedAt), undefined);
+  }
+});
 
 test("Hagabadet keeps the nominal, Thursday and approximate readings distinct", () => {
   const venue = venues.find(item => item.id === "hagabadet-orebro");
@@ -27,6 +53,8 @@ test("Hagabadet keeps the nominal, Thursday and approximate readings distinct", 
 
 test("named basin temperatures refresh for Tranås, Skepplanda and Motala", () => {
   const cases = [
+    ["fyrishov", `<h1 class="flush--top">Tropisk värme och 30 grader i vattnet</h1>
+      <p>Miljön är tropisk med 32 grader i luften och 30 grader i vattnet.</p>`, [undefined, [30, 30]]],
     ["tranas-simhall", `<h2>Varmare temperatur i lilla bassängen</h2>
       <p>Lilla bassängen är nu tempererad till 34,5 grader. För att besöka lilla bassängen under minibad behöver du uppfylla villkoren.</p>`,
     [undefined, [34.5, 34.5], undefined]],
