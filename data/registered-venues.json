@@ -21134,6 +21134,12 @@
   },
   {
     "id": "varnamobadet",
+    "amenitiesPage": {
+      "url": "https://varnamobadet.se/faq/",
+      "selector": "p:contains('I vår kiosk finns')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I vår kiosk finns GB-glass, läskedryck, kaffe, kakor och bullar samt snacks\\." }
+    },
     "contactUrl": "https://varnamobadet.se/kontakt/",
     "contactSelector": "main",
     "name": "Värnamobadet",
@@ -21163,6 +21169,12 @@
   },
   {
     "id": "forshedabadet",
+    "amenitiesPage": {
+      "url": "https://forshedabadet.se/badet/",
+      "selector": ".elementor-widget-container p:contains('ligger kiosken precis vid huvudentrén')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^För dig som är glass-, kaffe- eller godissugen.*ligger kiosken precis vid huvudentrén" }
+    },
     "contactUrl": "https://forshedabadet.se/kontakt/",
     "contactSelector": ".elementor-118 .elementor-widget-text-editor:has(a[href^='mailto:'])",
     "name": "Forshedabadet",
@@ -21339,6 +21351,12 @@
       "keys": ["sauna"],
       "evidence": { "sauna": "Vid stranden hittar du vår vedeldade bastu" }
     },
+    "amenitiesPages": [{
+      "url": "https://kcsaxnas.se/sydpoolen/oppettider",
+      "selector": "p:contains('Under sommarsäsongen håller vår poolbar')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Under sommarsäsongen håller vår poolbar öppet varje dag.*dryck, glass eller något att äta mellan svalkande dopp" }
+    }],
     "name": "Sydpoolen Saxnäs",
     "municipalityCode": "0840",
     "operator": "KronoCamping Saxnäs",
@@ -22495,6 +22513,12 @@
   },
   {
     "id": "horsjobadet",
+    "amenitiesPage": {
+      "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/utomhusbad-horsjobadet",
+      "selector": ".pagecontent p:contains('Hörsjöbadet har en kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Hörsjöbadet har en kiosk med godis, dricka och glass\\." }
+    },
     "name": "Hörsjöbadet",
     "operator": "Gislaveds kommun",
     "municipalityCode": "0662",
@@ -23319,6 +23343,12 @@
   },
   {
     "id": "vattenlekpark-grodis",
+    "amenitiesPage": {
+      "url": "https://www.bjorkbacken.se/sv/familjevanligt-boende-i-vimmerby-nara-bad-natur-och-upplevelser",
+      "selector": ".article-body p:contains('Vid vattenlekparken finns även servering')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vid vattenlekparken finns även servering, glass, fika och enklare maträtter\\b" }
+    },
     "poolTemperatures": {
       "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
       "heading": "Om Grodis",
@@ -24113,6 +24143,12 @@
   },
   {
     "id": "kosta-lodge-poolomrade",
+    "amenitiesPage": {
+      "url": "https://destinationkosta.se/sv/KostaLodge",
+      "selector": ".cms-text-content p:contains('På sommaren erbjuder vi sommarbuffé vid poolen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "På sommaren erbjuder vi sommarbuffé vid poolen, barer och poolservering, glass & snacks\\." }
+    },
     "name": "Kosta Lodge poolområde",
     "municipalityCode": "0761",
     "operator": "Kosta Lodge",
@@ -28271,6 +28307,12 @@
       "evidence": { "hotTub": "2024 satte vi in en helt ny bubbelpool i badhuset\\." },
       "unavailableEvidence": { "hotTub": "Bubbelpoolen är (?:ur drift tills\\s*vidare|trasig)\\b" }
     },
+    "amenitiesPages": [{
+      "url": "https://borgholmsbadhus.se/cafe-shop/",
+      "selector": ".wp-block-getwid-image-box__content p:contains('Vi har ett litet fik')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vi har ett litet fik med enklare utbud av mat, dryck, snacks och glass\\." }
+    }],
     "poolLaneCounts": {
       "url": "https://borgholmsbadhus.se/bad-sim/badhuset/",
       "prefixes": { "Motionsbassängen": "I Borgholms badhus är det alltid 28 grader i vattnet" }
@@ -28317,6 +28359,12 @@
   },
   {
     "id": "kapelluddens-utomhuspooler",
+    "amenitiesPage": {
+      "url": "https://kapelludden.se/poolbaren/",
+      "selector": ".entry-content p:contains('Poolbaren är den perfekta platsen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Poolbaren är den perfekta platsen för en svalkande paraplydrink, en glass i solsängen eller en härlig lunch tillsammans på uteserveringen\\." }
+    },
     "facilityId": "borgholms-badhus",
     "name": "Kapelluddens utomhuspooler",
     "municipalityCode": "0885",
@@ -28343,6 +28391,12 @@
   },
   {
     "id": "akerbobadet",
+    "amenitiesPage": {
+      "url": "https://www.borgholm.se/akerbobadet/",
+      "selector": ".page-content p:contains('Poolen och kiosken stänger')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Poolen och kiosken stänger 30 minuter innan stängningstid\\.$" }
+    },
     "name": "Åkerbobadet",
     "municipalityCode": "0885",
     "operator": "Borgholms kommun",
@@ -28369,6 +28423,12 @@
   },
   {
     "id": "akerbobadet-utomhus",
+    "amenitiesPage": {
+      "url": "https://www.borgholm.se/akerbobadet/",
+      "selector": ".page-content p:contains('Sommartid har vi en uppvärmd utomhusbassäng')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Sommartid har vi en uppvärmd utomhusbassäng.*Det finns omklädningsrum, duschar och kiosk\\." }
+    },
     "facilityId": "akerbobadet",
     "name": "Åkerbobadets utomhusbad",
     "municipalityCode": "0885",
@@ -31708,6 +31768,12 @@
   },
   {
     "id": "ormobadet",
+    "amenitiesPage": {
+      "url": "https://tingsryd.se/badplatser/ormobadet/",
+      "selector": "article p:contains('Kiosk finns med försäljning')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Kiosk finns med försäljning av kaffe, glass, godis och dricka\\." }
+    },
     "name": "Örmobadet",
     "municipalityCode": "0763",
     "operator": "Konga SK",
@@ -31931,6 +31997,12 @@
   },
   {
     "id": "vastervik-resort-upplevelsebad",
+    "amenitiesPage": {
+      "url": "https://vastervikresort.se/ata/",
+      "selector": ".vt_card__content__top:contains('Upplevelsebadets glass'):contains('intill stora badplatsen och Upplevelsebadet')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Precis intill stora badplatsen och Upplevelsebadet ligger glasskiosken\\. Här säljs alla tänkbara sorters glass och andra godsaker som hör sommaren till\\." }
+    },
     "name": "Upplevelsebadet på Västervik Resort",
     "operator": "Västervik Resort",
     "municipalityCode": "0883",
