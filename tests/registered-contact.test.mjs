@@ -55,6 +55,21 @@ test("reception reads a phone and email printed side by side", () => {
   });
 });
 
+test("reads Tidanbadet's operator email from its public contact block", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "tidanbadet");
+  const protectedLink = code => '<a href="/cdn-cgi/l/email-protection">'
+    + `<span class="__cf_email__" data-cfemail="${code}">[email protected]</span></a>`;
+  const office = protectedLink("214e4747484244614459404c514d440f4e5346");
+  const other = protectedLink("214e55494453614459404c514d440f4e5346");
+  const page = link => `<div class="sa-paragraph__body"><p>Kontakt endast via mail :</p><p>${link}</p>`
+    + `<p>Jobba hos oss ${other}</p></div><footer><a href="mailto:city@example.org">Switchboard</a></footer>`;
+  const read = link => receptionContact(page(link), venue.contactSelector, venue.contactUrl);
+  assert.equal(read(office).email, "office@example.org");
+  assert.equal(read(protectedLink("212")), undefined);
+  assert.equal(read(office + other), undefined);
+});
+
 test("Laholm contacts select each pool's phone alongside equipment lending", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const heading = (id, number) => `<div class="sv-text-portlet-content"><h2 id="${id}">Pool</h2>

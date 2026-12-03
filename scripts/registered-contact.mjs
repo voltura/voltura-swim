@@ -1,6 +1,13 @@
 import { load } from "cheerio";
 import { normal, parseContact } from "./stockholm.mjs";
 
+// Some operator pages use Cloudflare's public email markup in place of a mailto link.
+function protectedEmail(encoded) {
+  if (!/^(?:[\da-f]{2}){2,255}$/iu.test(encoded)) return undefined;
+  const [key, ...bytes] = Buffer.from(encoded, "hex");
+  return Buffer.from(bytes.map(byte => byte ^ key)).toString("utf8");
+}
+
 // Some reception pages print the phone or email as text, without a tel: or mailto: link.
 // Only use a standalone value when the reviewed contact block contains one distinct candidate.
 export function receptionContact(html, selector, source, venueName) {
@@ -11,6 +18,10 @@ export function receptionContact(html, selector, source, venueName) {
   const venue = venueName && RegExp.escape(venueName);
   const venueLabel = venue && new RegExp(`^(?:(?:Kontakt|Telefon\\.?nr) till\\s+${venue}\\s*:?|${venue}\\s*:)\\s*`, "iu");
   const rows = "p, a, li, dd, span";
+  for (const node of scope.find(".__cf_email__[data-cfemail]")) {
+    const email = protectedEmail($(node).attr("data-cfemail"));
+    if (email && /^[\w.%+-]+@[\w.-]+\.[a-z]{2,}$/iu.test(email)) emails.add(email);
+  }
   for (const node of scope.filter(rows).add(scope.find(rows))) {
     const copy = $(node).clone();
     copy.find("br").replaceWith("\n");
