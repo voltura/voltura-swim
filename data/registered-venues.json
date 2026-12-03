@@ -16045,6 +16045,12 @@
   },
   {
     "id": "maserhallen",
+    "amenitiesPage": {
+      "url": "https://www.maserhallen.se/restaurang",
+      "selector": "main h1",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Restaurang Alyas Kök$" }
+    },
     "poolTemperatures": {
       "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang",
       "selector": "main p",
@@ -16084,7 +16090,8 @@
       ],
       "links": [
         { "title": "Priser och biljetter", "url": "https://www.maserhallen.se/infor-besoket/priser" },
-        { "title": "Multibassängens mått och djup", "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang" }
+        { "title": "Multibassängens mått och djup", "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang" },
+        { "title": "Alyas Kök i Maserhallen", "url": "https://www.maserhallen.se/restaurang" }
       ]
     },
     "photoSources": [{
@@ -19353,6 +19360,21 @@
   },
   {
     "id": "lugnets-utebad",
+    "amenitiesPage": {
+      "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html",
+      "selector": "main li:contains('Lugnets restaurang och café')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Lugnets restaurang och café$" }
+    },
+    "visitPages": [{
+      "url": "https://www.lugnet.se/om-lugnet/cafeer-och-restauranger/lugnets-restaurang-och-cafe.html",
+      "title": "Lugnets restaurang och café",
+      "selector": "main p",
+      "rules": [{
+        "pattern": "^Du hittar Lugnets restaurang och café vid huvudentrén till Lugnets sportcenter\\.",
+        "text": "Restaurangen och caféet vid utebadet ligger vid huvudentrén till Lugnets sportcenter."
+      }]
+    }],
     "facilityId": "lugnets-badhus",
     "name": "Lugnets utebad",
     "municipalityCode": "2080",
@@ -30806,6 +30828,12 @@
   },
   {
     "id": "delsbo-utebad",
+    "amenitiesPage": {
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Utebadet-i-Delsbo.html",
+      "selector": "main p:contains('Utebadet i Delsbo erbjuder')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I vår kiosk kan du handla godis, glass, dricka och lättare förtäring\\." }
+    },
     "poolTemperatureMinimums": {
       "prefixes": { "Utebassängen": "Utebadet i Delsbo erbjuder tempererat bad från " },
       "statement": "^Utebadet i Delsbo erbjuder tempererat bad",
@@ -32775,6 +32803,21 @@
   },
   {
     "id": "hassela-badpalatset",
+    "amenitiesPage": {
+      "url": "https://hasselaski.se/badpalatset/",
+      "selector": "main p:has(a[href$='/poolbaren/'])",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I poolbaren serveras bland annat godis, glass samt enklare tilltugg" }
+    },
+    "visitPages": [{
+      "url": "https://hasselaski.se/badpalatset/",
+      "title": "Badpass och priser",
+      "selector": "main p:has(a[href$='/poolbaren/'])",
+      "rules": [{
+        "pattern": "Vid lågsäsong erbjuds förtäring via receptionen\\b",
+        "text": "Under lågsäsong erbjuds förtäring via receptionen."
+      }]
+    }],
     "name": "Badpalatset Hassela",
     "municipalityCode": "2132",
     "operator": "Hassela Ski Resort",
