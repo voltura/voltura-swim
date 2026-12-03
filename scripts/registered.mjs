@@ -12850,6 +12850,18 @@ function parseSeason($, venue, source, today) {
     if (today > year + "-08-31") return { closure: { from: year + "-09-01", to: year + 1 + "-05-31", text: "Stängt för säsongen", url: source.url } };
   }
   const closureText = venue.closedSelector ? normal($(venue.closedSelector).first().text()) : text;
+  if (venue.closedMonthsPattern) {
+    const period = closureText.match(new RegExp(venue.closedMonthsPattern, "iu"));
+    if (period) {
+      const [, firstMonth, lastMonth, year] = period;
+      const from = dateOf("1 " + firstMonth, today, year);
+      const lastMonthStart = dateOf("1 " + lastMonth, today, year);
+      if (!from || !lastMonthStart || lastMonthStart < from) throw new Error("Invalid published closure months");
+      const nextMonthStart = new Date(Date.UTC(Number(year), Number(lastMonthStart.slice(5, 7)), 1)).toISOString().slice(0, 10);
+      const to = addDays(nextMonthStart, -1);
+      if (today <= to) return { closure: { from, to, text: venue.closureText, url: source.url } };
+    }
+  }
   if (venue.closedPattern && new RegExp(venue.closedPattern, "iu").test(closureText)) {
     if (venue.closureNotice) return { notices: [{ text: venue.closureNotice, url: source.url, ongoing: true }] };
     return { closure: { text: venue.closureText ?? "Stängt för säsongen", url: source.url } };

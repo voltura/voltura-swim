@@ -30068,7 +30068,6 @@
     "operator": "Ovanåkers kommun",
     "format": "factsOnly",
     "url": "https://www.ovanaker.se/kulturochfritid/simhallar/alftasimhallhosten2026.18788.html",
-    "hoursUrl": "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
     "directory": "https://www.ovanaker.se/kulturochfritid/simhallar.319.html",
     "address": "Långgatan 67",
     "district": "Alfta",
@@ -30079,8 +30078,9 @@
     "contact": {
       "phone": "0271-572 79"
     },
-    "closedPattern": "Alfta endast är öppen för skolundervisning",
-    "closureText": "Stängt för allmänheten. Kommunen har ännu inte publicerat en tidtabell för återöppning.",
+    "closedSelector": "h1",
+    "closedMonthsPattern": "^Alfta simhall håller stängt ([a-zåäö]+)\\s*[-–]\\s*([a-zåäö]+) (20\\d{2})$",
+    "closureText": "Stängt för allmänheten.",
     "pools": [
       {
         "name": "Simbassäng",

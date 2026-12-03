@@ -277,6 +277,22 @@ test("Bosön requires pool-specific confirmation before displaying training hall
   assert.equal(hoursFor(later, later.hours[0], "2037-12-04"), null);
 });
 
+test("Alfta public-swim closure expires after the published months", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "alfta-sim-och-sporthall");
+  const page = "<h1>Alfta simhall håller stängt september - december 2026</h1>";
+  const parse = today => parseRegistered(venue, page, page, today, today + "T12:00:00Z").sections[0];
+  for (const date of ["2026-12-03", "2026-12-31"]) {
+    assert.deepEqual(parse(date).closure, {
+      from: "2026-09-01", to: "2026-12-31", text: "Stängt för allmänheten.", url: venue.url,
+    });
+  }
+  const january = parse("2027-01-01");
+  assert.equal(january.closure, undefined);
+  assert.deepEqual(january.hours, []);
+  assert.equal(january.sources.hours.checkedAt, "");
+});
+
 test("Valhallabadet shows a dated closure for Relaxbadet while swimming hours remain available", () => {
   const url = "https://gotevent.se/arenor/valhallabadet/oeppettider/";
   const venue = { id: "valhallabadet", name: "Valhallabadet", municipalityCode: "1480", format: "valhallaHours", url };
