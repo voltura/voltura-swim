@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
@@ -16069,13 +16070,22 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.contactUrl) {
           await refreshRegisteredContact(venue, facility.sections[0], prior, fetchOfficial, trySource);
         }
-        for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide,
+        for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide, reviewedMap,
           pdfPage = accessibilityGuide?.pdfPage, validTo } of amenityPages) {
           if (validTo && validTo < today) continue;
           const section = facility.sections[0];
           // A current offer at Mörbybadet takes precedence over Actic's takeover announcement.
           if (venue.id === "morbybadet" && unavailableEvidence?.gym && section.amenities.gym.available) continue;
           const confirmed = await trySource(url, async () => {
+            if (reviewedMap) {
+              // Keep facts transcribed from a map only while the operator still publishes that exact image.
+              const published = typeof openingHtml === "string" && openingHtml.includes(url);
+              const unchanged = published && createHash("sha256").update(await fetchOfficial(url, "bytes")).digest("hex") === reviewedMap.sha256;
+              return {
+                offers: unchanged ? Object.fromEntries(keys.map(key => [key, { available: true }])) : {},
+                guide: { description: unchanged ? reviewedMap.accessibility : "" },
+              };
+            }
             let lines;
             let accessLines;
             if (pdfPage) {
@@ -16127,7 +16137,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
               }
             }
           }
-          if (accessibilityGuide) applyAccessibilityGuide(section, prior, url, stamp, confirmed?.guide);
+          if (accessibilityGuide || reviewedMap?.accessibility) applyAccessibilityGuide(section, prior, url, stamp, confirmed?.guide);
         }
         if (venue.id === "sydpoolen") {
           await collectSydpoolenDetails(facility.sections[0], prior, venue.supplementalPoolsUrl, today, stamp, fetchOfficial, trySource);

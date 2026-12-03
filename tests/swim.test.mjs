@@ -3526,6 +3526,48 @@ test("First Camp's swimming schedule keeps day-visitor admission unconfirmed dur
   assert.equal(publicHoursFor(section, section.hours[0], "2026-06-20"), null);
 });
 
+test("Björknäs keeps map evidence through a download failure and withdraws it when the map changes", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "bjorknas-utebad");
+  const map = venue.amenitiesPages.find(entry => entry.reviewedMap);
+  const html = `<main><h4>Öppettider poolområde</h4><p>18 juni - 10 augusti 2026<br>10:00 - 18:00</p>
+    <p>Här finns en 50-meters simbassäng, rutschkanor, barnpool och bubbelpool.</p></main>`;
+  const oldStamp = "2026-12-03T08:30:00Z";
+  const previous = parseRegistered(venue, html, "<main></main>", "2026-12-03", oldStamp);
+  const old = previous.sections[0];
+  const amenity = { available: true, source: { url: map.url, checkedAt: oldStamp } };
+  const note = "Tillgänglighet – " + map.reviewedMap.accessibility;
+  Object.assign(old.amenities, { sauna: amenity, accessible: amenity });
+  old.visit.notes = [...old.visit.notes, note];
+  const run = async (published, image) => {
+    const mapRequests = [];
+    const [facility] = await importRegistered(async (url, format) => {
+      if (url === venue.url) return html + (published ? `<script>window.siteMap = "${map.url}";</script>` : "");
+      if (url === venue.factsUrl) return "<main></main>";
+      if (url === map.url) {
+        mapRequests.push(format);
+        if (image) return image;
+      }
+      throw new Error("Unavailable fixture source");
+    }, async (label, read) => {
+      if (label !== venue.name && !URL.canParse(label)) return;
+      try { return await read(); } catch { return undefined; }
+    }, { facilities: [previous] }, "2026-12-03T09:00:00Z", "2026-12-03");
+    assert.deepEqual(mapRequests, published ? ["bytes"] : []);
+    return facility.sections[0];
+  };
+  const failed = await run(true);
+  assert.deepEqual(failed.amenities.sauna, amenity);
+  assert.deepEqual(failed.amenities.accessible, amenity);
+  assert.ok(failed.visit.notes.includes(note));
+  for (const section of [await run(true, new Uint8Array([0, 1, 2])), await run(false)]) {
+    assert.deepEqual(section.amenities.sauna, { available: null });
+    assert.equal(section.amenities.accessible, undefined);
+    assert.equal(section.amenities.hotTub.available, true);
+    assert.ok(!section.visit.notes.includes(note));
+  }
+});
+
 test("Billesholm applies separate morning and afternoon admission cutoffs and closes on public holidays", () => {
   const venue = { id: "billesholm", name: "Billesholm", municipalityCode: "1260", operator: "Bjuvs kommun",
     url: "https://example.com/", format: "billesholmWeek" };

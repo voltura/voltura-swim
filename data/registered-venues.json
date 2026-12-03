@@ -3562,7 +3562,6 @@
     "format": "datedFirstCampSummer",
     "environment": "outdoor",
     "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
-    "factsUrl": "https://firstcamp.se/destinationer/sommarvik-arjang",
     "directory": "https://firstcamp.se/aktiviteter/pool",
     "address": "Sommarvik Strand",
     "district": "Årjäng",
@@ -3619,10 +3618,15 @@
       }
     ],
     "visit": {
+      "notes": ["Campingens jacuzzi och ångbastu hör till relaxavdelningen. Poolområdet har egna entrépriser."],
       "links": [
         {
           "title": "Badentré och öppettider",
           "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool"
+        },
+        {
+          "title": "Campingens aktiviteter",
+          "url": "https://firstcamp.se/destinationer/sommarvik-arjang/aktiviteter"
         }
       ]
     }
@@ -4350,6 +4354,19 @@
   },
   {
     "id": "bjorknas-utebad",
+    "amenitiesPages": [{
+      "url": "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade",
+      "selector": "p:contains('Här finns en 50-meters simbassäng')",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "barnpool och bubbelpool\\." }
+    }, {
+      "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/11/FC_Boden_Karta_2026-2048x1382.jpg",
+      "keys": ["sauna"],
+      "reviewedMap": {
+        "sha256": "4d34585eb289a8ad6dc1bb8742e90b8b2fa1f3095ea211911166881a3a8a65a2",
+        "accessibility": "Områdeskartan visar en tillgänglighetsanpassad toalett i omklädningsbyggnaden vid poolområdet."
+      }
+    }],
     "name": "Björknäs utebad",
     "municipalityCode": "2582",
     "operator": "First Camp",
@@ -4378,9 +4395,6 @@
         "name": "Barnbassängen",
         "kind": "leisure"
       }
-    ],
-    "amenities": [
-      "hotTub"
     ],
     "visit": {
       "notes": [
@@ -15895,6 +15909,15 @@
       "url": "https://www.enabadet.se/om-badet/",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Inne på badet finns en mysig servering med sittplatser intill barnpoolen\\." }
+    }, {
+      "url": "https://www.enabadet.se/om-badet/",
+      "selector": ".sectionheader p:contains('25-meters bassängen')",
+      "keys": ["relaxArea", "hotTub", "sauna"],
+      "evidence": {
+        "relaxArea": "även innehåller relaxavdelning,",
+        "hotTub": "barnpool, bubbelpool,",
+        "sauna": "bubbelpool, bastu,"
+      }
     }],
     "name": "Enåbadet",
     "municipalityCode": "2031",
@@ -15914,8 +15937,6 @@
       "email": "enabadet@firstcamp.se"
     },
     "amenities": [
-      "sauna",
-      "hotTub",
       "classes"
     ],
     "pools": [
@@ -16283,6 +16304,11 @@
       "url": "https://www.sunnesommarland.se/infor-besoket/",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Kioskerna erbjuder hamburgare, korv med bröd\\b" }
+    }, {
+      "url": "https://www.sunnesommarland.se/attraktioner/",
+      "selector": ".pageinfo_bodytext p:contains('Sunne Sommarland')",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "så finns bastu och varma källor att värma sig i\\." }
     }],
     "contactUrl": "https://www.sunnesommarland.se/",
     "contactSelector": ".footer__content__block:has(a[href^='mailto:'])",
@@ -16296,7 +16322,6 @@
     "environment": "outdoor",
     "address": "Kolsnäsvägen 4",
     "location": [59.82626, 13.14374],
-    "amenities": ["sauna"],
     "groups": [
       { "label": "Vattenlandet", "kind": "swim", "poolKind": "leisure" },
       { "label": "Motionssim vid Kolsnäs", "kind": "swim", "poolKind": "lap" }
