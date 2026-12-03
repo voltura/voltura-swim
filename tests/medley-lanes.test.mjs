@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { load } from "cheerio";
 import { collectMedleyLanes, medleyLaneWindows } from "../scripts/medley-lanes.mjs";
+import { medleyHours } from "../scripts/medley.mjs";
 
 const date = "2026-12-03", stamp = date + "T06:00:00Z";
 const slug = "tinnerbacksbadet", site = "https://www.medley.se/" + slug + "/", url = site + "bassangschema/";
@@ -69,4 +71,61 @@ test("Medley whole-lane numbers handle zero-based inventories, ambiguous layouts
   assert.deepEqual(result.windows.map(w => [w.start, w.end, w.publicLanes]), [[480, 540, 1]]);
   assert.throws(() => medleyLaneWindows(resources.slice(1), schedule, summer, summer, "harjagersbadet"), /inventory/u);
   assert.throws(() => medleyLaneWindows([...resources, { id: 3, name: "Bana 0 Grunda" }], schedule, summer, summer, "harjagersbadet"), /Ambiguous/u);
+});
+
+test("Medley imports advertised play without using play hours to clip lap lanes", () => {
+  const row = (name, day) => `<tr><td>${name}</td>${day.repeat(7)}</tr>`;
+  const play = '<td><time datetime="11:15"></time><time datetime="15:30"></time><time datetime="16:00"></time><time datetime="17:00"></time></td>';
+  const hall = '<td><time datetime="06:15"></time><time datetime="21:30"></time></td>';
+  const $ = load(`<main><table><tbody>${row("Simhall", hall)}${row("Lek i 25m bassängen", play)}
+    ${row("Lek i multibassängen", play)}</tbody></table>
+    <h4>Simhall</h4><ul><li>Såväl åldersgräns på 12 år som simkunnighet krävs i motionssimmet.</li></ul></main>`);
+  const hours = medleyHours($, { id: "tyreso-aquarena", url: "https://www.medley.se/tyreso-aquarena/" }, date, stamp).hours;
+  assert.equal(hours[0].notes.length, 1);
+  assert.deepEqual(hours.slice(1).map(group => [group.poolKind, group.poolLength, group.week[0]]), [
+    ["leisure", undefined, [{ start: 675, end: 930 }, { start: 960, end: 1020 }]],
+    ["teaching", undefined, [{ start: 675, end: 930 }, { start: 960, end: 1020 }]],
+  ]);
+});
+
+test("Solna distinguishes partial maintenance from full closure and reads timed public teaching and multipool bookings", async () => {
+  const id = "solna-simhall", site = "https://www.medley.se/" + id + "/", url = site + "bassangschema/";
+  const winter = "2026-12-14", stamp = winter + "T06:00:00Z";
+  const config = '<script>const facility = {"slug":"solna-simhall","key":1};</script>';
+  const row = name => `<tr><td>${name}</td>${'<td><time datetime="06:30"></time><time datetime="20:30"></time></td>'.repeat(7)}</tr>`;
+  const exception = name => `<li class="price-item"><span class="price-label">${name}</span><span class="price-value">Stängt</span></li>`;
+  const hours = medleyHours(load(`<main><table><tbody>${row("Entré &amp; insläpp")}${row("Simhall")}</tbody></table>
+    <div class="info-box"><div><h4>Simhall</h4><ul>${exception("Underhåll, 25:an + Bassäng 2 (14 Dec)")}
+    ${exception("Underhåll, Bassäng 3 (17 Dec)")}${exception("Julafton (24 Dec)")}</ul></div></div></main>`),
+  { id, url: site }, winter, stamp);
+  assert.deepEqual(hours.exceptions.map(item => item.from), ["2026-12-24"]);
+  assert.deepEqual(hours.notices.map(item => item.from), [winter, "2026-12-17"]);
+  const section = { ...hours, website: site, holidays: [], schedules: [{ title: "Bassängschema", url }],
+    pools: [{ name: "25 m", length: 25, kind: "lap" }] };
+  const resources = ["Bana 0", "Bassäng 2A", "Bassäng 2B", "Bassäng 3"].map((name, id) => ({ id, name }));
+  const booking = (date, start, end, name) => ({ duration: { start: date + "T" + start + ":00Z", end: date + "T" + end + ":00Z" },
+    product: { name } });
+  const thursday = "2026-12-17";
+  const bookings = [
+    [booking(winter, "05:30", "19:30", "*Stängt")],
+    [booking(winter, "07:00", "12:00", "*Allmänhet"), booking(thursday, "07:00", "08:00", "*Allmänhet")],
+    [booking(thursday, "07:30", "09:00", "*Allmänhet")],
+    [booking(winter, "07:00", "12:00", "*Allmänhet"), booking(winter, "08:00", "09:00", "*Bokat"),
+      booking(thursday, "07:00", "12:00", "*Allmänhet")],
+  ];
+  const api = "https://api-brp.medley.se/BusinessUnits/1/BookableResources";
+  const sources = new Map([
+    [url, '<link rel="canonical" href="' + url + '">' + config + "<medley-pool-schedule></medley-pool-schedule>"],
+    [api, [{ id: 418, name: "1. Simhall" }]],
+    [api + "/418/Items", resources],
+    [api + "/418/Schedule?itemId=0&periodStart=2026-12-14&periodEnd=2026-12-20",
+      resources.map((resource, index) => ({ resource: { ...resource, bookings: bookings[index] } }))],
+  ]);
+  await collectMedleyLanes(section, undefined, '<link rel="canonical" href="' + site + '">' + config, request => {
+    assert(sources.has(request));
+    return sources.get(request);
+  }, (_, fn) => fn(), stamp, winter);
+  assert.deepEqual(section.schedules[0].windows.map(w => w.publicLanes), [0]);
+  assert.deepEqual(section.schedules[1].windows.map(w => [w.date, w.start, w.end]), [[thursday, 480, 600]]);
+  assert.deepEqual(section.schedules[2].windows.map(w => [w.date, w.start, w.end]), [[winter, 480, 540], [winter, 600, 780]]);
 });

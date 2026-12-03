@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { noticeApplies, publicHoursFor } from "../src/availability.ts";
+import { addDays, publicHoursFor, weekday } from "../src/availability.ts";
 import { minute, normal } from "./stockholm.mjs";
 
 const basinNames = [
@@ -22,20 +22,28 @@ function bathPage(html) {
     .next(".page-component-center-benefits").children().map((_, node) => normal($(node).text())).get();
   const amenities = [["sauna", "Bastu"], ["cafe", "Café"], ["hotTub", "Bubbelpool"]]
     .filter(([, label]) => offerings.includes(label)).map(([key]) => key);
-  const calendar = $("#bassangschema.page-component-bathcalendar[data-centerid='102']");
-  return { pools, amenities, calendar: calendar.length === 1,
-    dates: calendar.find(".jsChangeDateBath[data-date]").map((_, node) => $(node).attr("data-date")).get() };
+  return { pools, amenities, dates: calendarDates($, 102) };
 }
 
-function availabilityWindows(lanes, date, open) {
-  const boundaries = [...new Set([...lanes.flat(), ...open].flatMap(slot => [slot.start, slot.end]))].sort((a, b) => a - b);
+function calendarDates($, center) {
+  const calendar = $("#bassangschema.page-component-bathcalendar[data-centerid='" + center + "']");
+  if (calendar.length !== 1) throw new Error("Missing Actic pool calendar");
+  return calendar.find(".jsChangeDateBath[data-date]").map((_, node) => $(node).attr("data-date")).get();
+}
+
+function availabilityWindows(lanes, date, open, limit) {
+  const slots = [...lanes.values()].flat().concat(open, limit ?? []);
+  const boundaries = [...new Set(slots.flatMap(slot => [slot.start, slot.end]))].sort((a, b) => a - b);
   const windows = [];
   for (let i = 1; i < boundaries.length; i++) {
     const start = boundaries[i - 1], end = boundaries[i];
     if (!open.some(slot => slot.start <= start && end <= slot.end)) continue;
-    const covering = lanes.map(row => row.filter(slot => slot.start <= start && end <= slot.end));
+    const limited = limit && limit.start <= start && end <= limit.end;
+    const applicable = limited ? limit.lanes.map(lane => lanes.get(lane) ?? []) : [...lanes.values()];
+    const covering = applicable.map(row => row.filter(slot => slot.start <= start && end <= slot.end));
     if (!covering.every(matches => matches.length === 1)) continue;
     const publicLanes = covering.filter(([slot]) => slot.free).length;
+    if (limited && !publicLanes) continue;
     const prior = windows.at(-1);
     if (prior?.end === start && prior.publicLanes === publicLanes) prior.end = end;
     else windows.push({ date, start, end, publicLanes, activities: [] });
@@ -43,68 +51,124 @@ function availabilityWindows(lanes, date, open) {
   return windows;
 }
 
-function readCalendar(html, pools, url, today, checkedAt, open) {
+function readCalendar(html, names) {
   const $ = load(html);
   const rows = $("#page-component-bathcalendar-main-holder .page-component-bathcalendar-bath-row");
-  if (!rows.length) throw new Error("Missing Sydpoolen pool calendar rows");
-  const byPool = new Map();
+  if (!rows.length) throw new Error("Missing Actic pool calendar rows");
+  const byPool = new Map(names.map(name => [name, new Map()]));
+  let teachingPool = false;
   for (const node of rows) {
     const row = $(node), [name, lane] = row.children().first().children().map((_, child) => normal($(child).text())).get();
-    if (name === "Undervisningsbassängen" && !pools.some(pool => pool.name === name)) pools.push({ name, kind: "teaching" });
-    if (!pools.some(pool => pool.name === name && pool.kind === "lap")) continue;
+    if (name === "Undervisningsbassängen") teachingPool = true;
+    if (!byPool.has(name)) continue;
     const laneNumber = /^bana ([1-9]\d?)$/iu.exec(lane);
-    if (!laneNumber) throw new Error("Unrecognized Sydpoolen lane");
-    const lanes = byPool.get(name) ?? new Map();
+    if (!laneNumber) throw new Error("Unrecognized Actic lane");
+    const lanes = byPool.get(name);
     const id = Number(laneNumber[1]);
-    if (lanes.has(id)) throw new Error("Duplicate Sydpoolen lane");
+    if (lanes.has(id)) throw new Error("Duplicate Actic lane");
     const slots = [];
     for (const cell of row.children(".page-component-bathcalendar-times").children()) {
       const [range, state] = $(cell).children().map((_, field) => normal($(field).text())).get();
       const time = /^([01]\d:[0-5]\d|2[0-3]:[0-5]\d)-([01]\d:[0-5]\d|2[0-3]:[0-5]\d|24:00)$/u.exec(range);
-      if (!time || !["Ledig", "Upptaget"].includes(state) || minute(time[1]) >= minute(time[2])) throw new Error("Unrecognized Sydpoolen lane interval");
+      if (!time || !["Ledig", "Upptaget"].includes(state) || minute(time[1]) >= minute(time[2])) throw new Error("Unrecognized Actic lane interval");
       slots.push({ start: minute(time[1]), end: minute(time[2]), free: state === "Ledig" });
     }
     lanes.set(id, slots);
-    byPool.set(name, lanes);
   }
-  const schedules = [];
-  for (const [name, lanes] of byPool) {
-    if (Math.max(...lanes.keys()) !== lanes.size) throw new Error("Incomplete Sydpoolen lane inventory");
-    pools.find(pool => pool.name === name).lanes = lanes.size;
-    schedules.push({ title: "Bassängschema · " + name, url, from: today, to: today, checkedAt,
-      windows: availabilityWindows([...lanes.values()], today, open) });
+  for (const lanes of byPool.values()) {
+    if (!lanes.size || Math.max(...lanes.keys()) !== lanes.size) throw new Error("Incomplete Actic lane inventory");
   }
-  return schedules;
+  return { byPool, teachingPool };
+}
+
+function publicSwim(section, label, date) {
+  const group = section.hours.find(item => item.kind === "swim" && item.label === label);
+  return group ? publicHoursFor(section, group, date)?.filter(slot => !slot.restricted) ?? [] : [];
+}
+
+async function collectCalendar(section, previous, link, center, dates, names, label, today, checkedAt, fetchOfficial, trySource, limits) {
+  const week = [...new Set(dates)].filter(date => /^\d{4}-\d{2}-\d{2}$/u.test(date) && date >= today && date <= addDays(today, 6)).sort();
+  const snapshots = await Promise.all(week.map(async date => {
+    const api = "https://www.actic.se/wp-admin/admin-ajax.php?action=get_bath_calendar&centerId=" + center + "&date=" + date;
+    return trySource(api, async () => {
+      const { html } = await fetchOfficial(api, "json");
+      return { date, ...readCalendar(html, names) };
+    });
+  }));
+  if (!snapshots.length || snapshots.some(day => !day)) {
+    const prior = previous?.schedules.filter(schedule => schedule.url === link.url && schedule.to >= today && schedule.checkedAt);
+    const schedules = prior?.map(schedule => ({ ...schedule,
+      windows: schedule.windows?.filter(window => window.date >= today).flatMap(window =>
+        publicSwim(section, label, window.date).flatMap(slot => {
+          const start = Math.max(slot.start, window.start), end = Math.min(slot.end, window.end);
+          const limit = limits?.[weekday(window.date)];
+          if (start >= end) return [];
+          return !limit || end <= limit.start || start >= limit.end ? [{ ...window, start, end }] :
+            [{ ...window, start, end: limit.start }, { ...window, start: limit.end, end }].filter(slot => slot.start < slot.end);
+        })),
+    }));
+    return { schedules: schedules?.length ? schedules : [link] };
+  }
+  const counts = new Map();
+  const schedules = names.map(name => {
+    const sizes = new Set(snapshots.map(day => day.byPool.get(name).size));
+    if (sizes.size === 1) counts.set(name, sizes.values().next().value);
+    const windows = sizes.size === 1 ? snapshots.flatMap(({ date, byPool }) =>
+      availabilityWindows(byPool.get(name), date, publicSwim(section, label, date), limits?.[weekday(date)])) : [];
+    return { title: "Bassängschema · " + name, url: link.url, from: week[0], to: week.at(-1), checkedAt, windows };
+  });
+  return { counts, schedules, teachingPool: snapshots.some(day => day.teachingPool) };
 }
 
 export async function collectSydpoolenDetails(section, previous, url, today, stamp, fetchOfficial, trySource) {
   const page = await trySource(url, async () => bathPage(await fetchOfficial(url)));
   const link = { title: "Bassängschema", url: url + "#bassangschema" };
-  const api = "https://www.actic.se/wp-admin/admin-ajax.php?action=get_bath_calendar&centerId=102&date=" + today;
-  const bad = section.hours.find(group => group.kind === "swim" && group.label === "Bad");
-  const closed = section.closure && noticeApplies(section.closure, today);
-  const open = bad && !closed ? publicHoursFor(section, bad, today)?.filter(slot => !slot.restricted) ?? [] : [];
-  const dated = page?.dates.includes(today) ? await trySource(api, async () => {
-    const { html } = await fetchOfficial(api, "json");
-    const pools = page.pools.map(pool => ({ ...pool }));
-    return { pools, schedules: readCalendar(html, pools, link.url, today, stamp, open) };
-  }) : undefined;
-  if ((!page || page.dates.includes(today) && !dated) && previous?.sources.details?.url === url) {
+  const names = page?.pools.filter(pool => pool.kind === "lap").map(pool => pool.name) ?? [];
+  const calendar = await collectCalendar(section, previous, link, 102, page?.dates ?? [], names, "Bad", today, stamp, fetchOfficial, trySource);
+  section.schedules = calendar.schedules;
+  if ((!page || !calendar.counts) && previous?.sources.details?.url === url) {
     section.pools = previous.pools;
     section.sources.details = previous.sources.details;
-    section.schedules = previous.schedules.filter(schedule => !schedule.to || schedule.to === today).map(schedule =>
-      schedule.windows ? { ...schedule, windows: schedule.windows.flatMap(window => open.flatMap(slot => {
-        const start = Math.max(slot.start, window.start), end = Math.min(slot.end, window.end);
-        return start < end ? [{ ...window, start, end }] : [];
-      })) } : schedule);
-    if (!section.schedules.length && previous.schedules.length) section.schedules = [link];
     for (const key of ["sauna", "cafe", "hotTub"]) {
       if (previous.amenities[key]?.available) section.amenities[key] = previous.amenities[key];
     }
   } else if (page) {
-    section.pools = dated?.pools ?? page.pools;
+    section.pools = page.pools.map(pool => calendar.counts?.has(pool.name) ? { ...pool, lanes: calendar.counts.get(pool.name) } : pool);
+    if (calendar.teachingPool) section.pools.push({ name: "Undervisningsbassängen", kind: "teaching" });
     section.sources.details = { url, checkedAt: stamp };
-    section.schedules = dated?.schedules.length ? dated.schedules : page.calendar ? [link] : [];
     for (const key of page.amenities) section.amenities[key] = { available: true };
   }
+}
+
+export async function collectMorbybadetCalendar(section, previous, url, today, checkedAt, fetchOfficial, trySource) {
+  const page = await trySource(url, async () => {
+    const $ = load(await fetchOfficial(url));
+    const dates = calendarDates($, 9271);
+    const activityItems = $(".page-component-accordion-content").filter((_, node) =>
+      normal($(node).children("h2").text()) === "Aktiviteter i bassängen").next().find(".page-component-accordion-item-content");
+    const laneInfo = normal($("#bassangschema h2").next("p").text());
+    const notes = [...(laneInfo ? [laneInfo] : []),
+      ...activityItems.map((_, node) => $(node).children().map((_, item) => normal($(item).text())).get().join(" · ")).get()];
+    const rule = /Måndagar och onsdagar (\d{1,2}[.:]\d{2})[-–](\d{1,2}[.:]\d{2}), samt fredagar (\d{1,2}[.:]\d{2})[-–](\d{1,2}[.:]\d{2}) är det endast motionssim på våra två lediga banor\. Bana ([1-9]\d?) är avsedd för crawl och Bana ([1-9]\d?) för bröstsim\./iu.exec(laneInfo);
+    const limits = {};
+    if (rule) {
+      const [mondayStart, mondayEnd, fridayStart, fridayEnd] = rule.slice(1, 5).map(time => minute(time.replace(".", ":")));
+      const lanes = rule.slice(5).map(Number);
+      if (mondayStart < mondayEnd && fridayStart < fridayEnd && lanes[0] !== lanes[1]) {
+        limits[0] = limits[2] = { start: mondayStart, end: mondayEnd, lanes };
+        limits[4] = { start: fridayStart, end: fridayEnd, lanes };
+      }
+    }
+    return { dates, notes, limits };
+  });
+  const link = { title: "Bassängschema", url: url + "#bassangschema" };
+  const calendar = await collectCalendar(section, previous, link, 9271, page?.dates ?? [], ["Motionsbassängen"], "Bassängen", today, checkedAt, fetchOfficial, trySource, page?.limits);
+  const pool = section.pools.find(item => item.kind === "lap" && item.length === 25);
+  const count = calendar.counts?.get("Motionsbassängen");
+  section.schedules = calendar.schedules.map(schedule => {
+    if (!schedule.windows || !pool || pool.lanes && count && pool.lanes !== count) return link;
+    return { ...schedule, length: 25 };
+  });
+  const hours = section.hours.find(item => item.kind === "swim" && item.label === "Bassängen");
+  if (hours && page) hours.notes.push(...page.notes.filter(note => !hours.notes.includes(note)));
 }

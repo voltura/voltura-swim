@@ -275,7 +275,8 @@ function scheduleRows(section: Section, ctx: ViewContext) {
     const active = online && schedule.to && schedule.checkedAt && fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
       ? schedule.windows?.filter(window => window.date >= today) ?? [] : [];
     const dates = [...new Set(active.map(window => window.date))];
-    const datedTitle = !sourceTextIsOriginal() && locale === "en" && schedule.from && schedule.to && (schedule.length || /simhoppsbassäng/iu.test(schedule.title))
+    const datedTitle = !sourceTextIsOriginal() && locale === "en" && schedule.from && schedule.to && /\.pdf(?:[?#]|$)/iu.test(schedule.url)
+      && (schedule.length || /simhoppsbassäng/iu.test(schedule.title))
       ? `${schedule.length ? `${schedule.length} m pool schedule` : "Diving pool schedule"} · ${formattedDate(schedule.from, locale)}–${formattedDate(schedule.to, locale)} (PDF)` : "";
     return `<div class="schedule-source"><a href="${href(schedule.url)}" target="_blank" rel="noopener">${datedTitle ? e(datedTitle) : sourceSpan(schedule.title, locale)}</a>
       ${dates.length ? `<details class="schedule"><summary>${e(t("scheduled"))}</summary>

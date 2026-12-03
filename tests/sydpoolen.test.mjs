@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { collectSydpoolenDetails } from "../scripts/sydpoolen.mjs";
+import { collectMorbybadetCalendar, collectSydpoolenDetails } from "../scripts/sydpoolen.mjs";
 
 test("Sydpoolen refreshes named pools, amenities and complete lane counts within public opening hours", async () => {
   const url = "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/";
@@ -44,4 +44,36 @@ test("Sydpoolen refreshes named pools, amenities and complete lane counts within
   assert.equal(outage.sources.details.checkedAt, stamp);
   assert.deepEqual((await refresh(undefined, section, "2026-12-04")).schedules,
     [{ title: "Bassängschema", url: url + "#bassangschema" }]);
+});
+
+test("Mörbybadet uses dated lane counts within admission hours and applies the operator's two-lane limit", async () => {
+  const url = "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/";
+  const today = "2026-12-03", wednesday = "2026-12-09", stamp = today + "T10:00:00Z";
+  const days = [today, wednesday, "2026-12-10"];
+  const calendar = `<div id="bassangschema" class="page-component-bathcalendar" data-centerid="9271">
+    <h2>När är det ledigt i våra bassänger?</h2>
+    <p>Måndagar och onsdagar 17.00-18:30, samt fredagar 17:00-19:00 är det endast motionssim på våra två lediga banor.
+    Bana 5 är avsedd för crawl och Bana 6 för bröstsim.</p>
+    ${days.map(date => `<span class="jsChangeDateBath" data-date="${date}"></span>`).join("")}</div>`;
+  const rows = Array.from({ length: 6 }, (_, index) => `<div class="page-component-bathcalendar-bath-row">
+    <div><div>Motionsbassängen</div><div>bana ${index + 1}</div></div>
+    <div class="page-component-bathcalendar-times"><div><div>16:00-20:00</div><div>Ledig</div></div></div></div>`).join("");
+  const html = '<div id="page-component-bathcalendar-main-holder">' + rows + "</div>";
+  const section = { hours: [
+    { kind: "swim", label: "Bassängen", notes: [], week: Array(7).fill([{ start: 960, end: 1170 }]) },
+    { kind: "entry", label: "Kassan", notes: [], week: Array(7).fill([{ start: 990, end: 1140 }]) },
+  ], holidays: [], exceptions: [], pools: [{ name: "25 m", kind: "lap", length: 25, lanes: 6 }] };
+  const fetched = [];
+  await collectMorbybadetCalendar(section, undefined, url, today, stamp, async request => {
+    if (request === url) return calendar;
+    fetched.push(new URL(request).searchParams.get("date"));
+    return { html };
+  }, (_, fn) => fn());
+  assert.deepEqual(fetched, [today, wednesday]);
+  assert.equal(section.schedules[0].to, wednesday);
+  assert.equal(section.schedules[0].url, url + "#bassangschema");
+  assert.equal(section.schedules[0].length, 25);
+  assert.deepEqual(section.schedules[0].windows.map(w => [w.date, w.start, w.end, w.publicLanes]), [
+    [today, 990, 1140, 6], [wednesday, 990, 1020, 6], [wednesday, 1020, 1110, 2], [wednesday, 1110, 1140, 6],
+  ]);
 });

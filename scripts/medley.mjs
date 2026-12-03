@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { collectSoraPoolTemperatures, hasNamedTemperatureSource, refreshMedleyPoolTemperatures } from "./medley-pool-temperatures.mjs";
-import { collectMedleyLanes } from "./medley-lanes.mjs";
+import { collectMedleyLanes, solnaMaintenancePool } from "./medley-lanes.mjs";
 import { collectFamilyPoolTemperatures } from "./medley-family-temperatures.mjs";
 import { collectSkarblacka } from "./skarblacka.mjs";
 import { applyAccessibilityGuide } from "./municipal-accessibility.mjs";
@@ -152,10 +152,16 @@ function isoDate(label, today) {
 export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
   const amenityHours = new Set();
+  const info = new Map($("main h4").toArray().flatMap(header => {
+    const nodes = $(header).nextUntil("h4,h3", "p,ul");
+    const lines = [...nodes.filter("p").toArray(), ...nodes.find("li").toArray()].map(node => normal($(node).text()));
+    return lines.length ? [[normal($(header).text()), lines]] : [];
+  }));
   const groups = $("table tbody tr").toArray().flatMap(row => {
     const cells = $(row).children("td").toArray();
     const label = normal($(cells[0]).text());
-    const kind = Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
+    const play = /^(?:Lek & Rutschkanor|Lek i (?:25\s*m\s+|multi)bassängen)$/iu.test(label);
+    const kind = play || Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
       ? "swim" : rowKind(label, venue.environment === "outdoor");
     const amenity = /^(?:café|kafé)$/iu.test(label) ? "cafe"
       : /^hopptorn$/iu.test(label) ? "divingTower" : undefined;
@@ -171,11 +177,15 @@ export function medleyHours($, venue, today, checkedAt) {
       if (week.some(day => day?.length)) amenityHours.add(amenity);
       return [];
     }
-    const poolLength = label.match(/\b(25|50)[ -]*m(?:eters?)?\b/iu)?.[1];
+    const poolLength = play ? undefined : label.match(/\b(25|50)[ -]*m(?:eters?)?\b/iu)?.[1];
     const poolKind = poolLength || /motions(?:sim|bassäng)/iu.test(label) ? "lap"
       : /undervisningsbassäng|multibassäng/iu.test(label) ? "teaching"
-        : /äventyrs|familjebad|aktivitetsbad/iu.test(label) ? "leisure" : undefined;
-    const group = { label, kind, week, notes: restricted ? [label] : [], source,
+        : play || /äventyrs|familjebad|aktivitetsbad/iu.test(label) ? "leisure" : undefined;
+    const notes = restricted ? [label] : [];
+    if (play || venue.id === "tyreso-aquarena" && label === "Simhall") {
+      notes.push(...(info.get(label) ?? []).filter(line => /endast öppet för simning|åldersgräns/iu.test(line)));
+    }
+    const group = { label, kind, week, notes, source,
       ...(poolLength ? { poolLength: Number(poolLength) } : {}), ...(poolKind ? { poolKind } : {}) };
     return kind === "swim" && /\bgym\b/iu.test(label) ? [group, { ...group, kind: "gym" }] : [group];
   });
@@ -198,6 +208,10 @@ export function medleyHours($, venue, today, checkedAt) {
       const intervals = closed ? [] : times.length ? timePairs(times) : null;
       if (!intervals) continue;
       const restricted = group.notes.includes(group.label);
+      if (venue.id === "solna-simhall" && group.label === "Simhall" && closed && solnaMaintenancePool(name)) {
+        notices.push({ text: `${name} · ${value}`, url: source.url, from: date, to: date });
+        continue;
+      }
       const override = { label: group.label, kind: group.kind, from: date, to: date,
         intervals: restricted ? intervals.map(interval => ({ ...interval, restricted: true })) : intervals };
       const prior = exceptions.find(entry => entry.label === group.label && entry.from === date);

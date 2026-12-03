@@ -15,7 +15,7 @@ import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs
 import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hakkasPoolDetails, harjedalenPoolDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sorredsbadetPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
-import { collectSydpoolenDetails } from "./sydpoolen.mjs";
+import { collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
@@ -15599,6 +15599,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         if (venue.id === "sydpoolen") {
           await collectSydpoolenDetails(facility.sections[0], prior, venue.supplementalPoolsUrl, today, stamp, fetchOfficial, trySource);
+        } else if (venue.id === "morbybadet") {
+          await collectMorbybadetCalendar(facility.sections[0], prior, venue.contactUrl, today, stamp, fetchOfficial, trySource);
         } else if (venue.format === "datedOrnskoldsvik" && venue.supplementalPoolsUrl) {
           const section = facility.sections[0], url = venue.supplementalPoolsUrl;
           const details = await trySource(url, async () => bookingPoolDetails(venue, await fetchOfficial(url, "json")));

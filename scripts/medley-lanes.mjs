@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { dividedGroups, dividedLaneWindows } from "./medley-divided-lanes.mjs";
-import { publicHoursFor } from "../src/availability.ts";
+import { noticeApplies, publicHoursFor } from "../src/availability.ts";
 import { stockholmTime } from "./classes.mjs";
 
 // A booking unit can contain several pools, divided lanes, outdoor areas or training rooms.
@@ -18,6 +18,15 @@ const zeroBased = new Set(["harjagersbadet", "lidingo-simhall", "solna-simhall"]
 const outdoor50m = new Set(["huvudstabadet", "simstadion"]);
 const publicActivity = /^(?:motions?sim(?:ning)?(?: för allmänheten|\/crawl)?|crawlbana|snabb-?bana|snabbsim(?:\/crawl)?)$/iu;
 const reservedActivity = /^(?:bokat|bokad(?: bana)?|simbana bokad|skol(?:sim|bad)|simskola|(?:sim)?förening|stängt|avstängt)$/iu;
+const solnaSecondaryPools = [
+  { pool: 2, title: "Bassängschema · Undervisningsbassängen (bassäng 2)", names: ["Bassäng 2A", "Bassäng 2B"] },
+  { pool: 3, title: "Bassängschema · Multibassängen (bassäng 3)", names: ["Bassäng 3"] },
+];
+
+export function solnaMaintenancePool(text) {
+  const match = /, (25:an \+ Bassäng 2|Bassäng 3) \(\d{1,2} [A-Za-z]{3}\)(?: · Stängt)?$/iu.exec(text);
+  return match && Number(match[1].slice(-1));
+}
 
 function laneResources(resources, slug) {
   const pattern = slug === "tinnerbacksbadet" ? /^Bassäng 25:an Bana (\d{1,2})$/iu : /^(?:sim)?bana\s*(\d{1,2})$/iu;
@@ -45,7 +54,7 @@ export function medleyLaneWindows(resources, schedule, from, to, slug = "skarbla
     if (!Array.isArray(row.resource.bookings)) throw new Error("Incomplete Medley bookings");
     for (const booking of row.resource.bookings) {
       const start = stockholmTime(booking.duration?.start), end = stockholmTime(booking.duration?.end);
-      const activity = booking.product?.name?.trim().replace(/^[*.]+/u, "").trim();
+      const activity = booking.product?.name?.trim().replace(/^[*.]+|\.$/gu, "").trim();
       if (!activity || !start || !end || start.date !== end.date || start.minute >= end.minute) throw new Error("Unrecognized Medley lane booking");
       if (start.date >= from && start.date <= to) {
         for (const lane of laneIds) events.push({ date: start.date, start: start.minute, end: end.minute, activity, lane, composite });
@@ -87,6 +96,37 @@ export function medleyLaneWindows(resources, schedule, from, to, slug = "skarbla
   return { lanes: lanes.length, windows };
 }
 
+function secondaryPoolWindows(resources, schedule, names, from, to) {
+  const bookings = [];
+  for (const name of names) {
+    const matches = resources.filter(resource => resource.name.trim() === name);
+    if (matches.length !== 1) return [];
+    const rows = schedule.filter(row => row.resource?.id === matches[0].id && row.resource.name.trim() === name);
+    if (rows.length !== 1 || !Array.isArray(rows[0].resource.bookings)) return [];
+    for (const booking of rows[0].resource.bookings) {
+      const start = stockholmTime(booking.duration?.start), end = stockholmTime(booking.duration?.end);
+      if (!start || !end || start.date !== end.date || start.minute >= end.minute) return [];
+      if (start.date >= from && start.date <= to) bookings.push({
+        date: start.date, start: start.minute, end: end.minute, name,
+        public: /^\*?Allmänhet$/iu.test(booking.product?.name?.trim() ?? ""),
+      });
+    }
+  }
+  const windows = [];
+  for (const date of [...new Set(bookings.map(booking => booking.date))].sort()) {
+    const day = bookings.filter(booking => booking.date === date);
+    const times = [...new Set(day.flatMap(booking => [booking.start, booking.end]))].sort((a, b) => a - b);
+    for (const [i, start] of times.slice(0, -1).entries()) {
+      const end = times[i + 1], active = day.filter(booking => booking.start <= start && end <= booking.end);
+      if (!active.some(booking => booking.public && !active.some(other => other.name === booking.name && !other.public))) continue;
+      const last = windows.at(-1);
+      if (last?.date === date && last.end === start) last.end = end;
+      else windows.push({ date, start, end, publicLanes: null, activities: ["Allmänhet"] });
+    }
+  }
+  return windows;
+}
+
 function venueConfig($) {
   const config = $("script").map((_, node) => $(node).text().match(/const facility\s*=\s*(\{[^;]+\});/u)?.[1]).get().at(0);
   try { return config && JSON.parse(config); } catch { return undefined; }
@@ -112,16 +152,22 @@ async function readLaneSchedule(link, slug, home, fetchOfficial, from, to, divid
   if (responses.some(([, group]) => !group.resources.length)) return null;
   if (divided) return dividedLaneWindows(slug, new Map(responses), from, to);
   const { resources, schedule } = responses[0][1];
-  return medleyLaneWindows(resources, schedule, from, to, slug);
+  const result = medleyLaneWindows(resources, schedule, from, to, slug);
+  if (slug === "solna-simhall") result.secondary = solnaSecondaryPools.map(({ pool, title, names }) =>
+    ({ pool, title, windows: secondaryPoolWindows(resources, schedule, names, from, to) }));
+  return result;
 }
 
-function publicWindows(section, windows, length, today) {
+function publicWindows(section, windows, length, today, solnaPool) {
   if (section.reservationOnly) return [];
   const swim = section.hours.filter(group => group.kind === "swim");
-  const dedicated = swim.filter(group => group.poolLength === length || !group.poolLength && group.poolKind === "lap");
+  const dedicated = length ? swim.filter(group => group.poolLength === length || !group.poolLength && group.poolKind === "lap") : [];
   const groups = dedicated.length ? dedicated : swim.filter(group => !group.poolLength && !group.poolKind);
   const open = new Map();
   return windows.filter(window => window.date >= today).flatMap(window => {
+    const maintenance = solnaPool && section.notices.some(notice =>
+      solnaMaintenancePool(notice.text) === solnaPool && noticeApplies(notice, window.date));
+    if (maintenance && !length) return [];
     if (!open.has(window.date)) {
       const slots = groups.flatMap(group => publicHoursFor(section, group, window.date) ?? []).filter(slot => !slot.restricted);
       const merged = [];
@@ -134,13 +180,14 @@ function publicWindows(section, windows, length, today) {
     }
     return open.get(window.date).flatMap(slot => {
       const start = Math.max(window.start, slot.start), end = Math.min(window.end, slot.end);
-      return start < end ? [{ ...window, start, end }] : [];
+      return start < end ? [{ ...window, start, end, ...(maintenance && { publicLanes: 0, activities: ["Stängt"] }) }] : [];
     });
   });
 }
 
 export async function collectMedleyLanes(section, previous, homeHtml, fetchOfficial, trySource, checkedAt, today) {
   const slug = section.website?.split("/").at(-2);
+  const isSolna = slug === "solna-simhall";
   const divided = dividedGroups(slug);
   if (!divided && !Object.hasOwn(groups, slug)) return;
   const url = section.website + "bassangschema/";
@@ -162,13 +209,25 @@ export async function collectMedleyLanes(section, previous, homeHtml, fetchOffic
   let lanes;
   if (current) {
     if (pool?.lanes && current.lanes && pool.lanes !== current.lanes) return;
-    Object.assign(link, { from: today, to, windows: publicWindows(section, current.windows, length, today), checkedAt });
+    const windows = publicWindows(section, current.windows, length, today, isSolna ? 2 : undefined);
+    Object.assign(link, { from: today, to, windows, checkedAt });
     lanes = current.lanes;
+    for (const { pool, title, windows } of current.secondary ?? []) {
+      const admitted = publicWindows(section, windows, undefined, today, pool);
+      if (admitted.length) section.schedules.push({ title, url, from: today, to, checkedAt, windows: admitted });
+    }
   } else if (current === undefined) {
     const old = previous?.schedules.find(item => item.url === url && item.from <= today && item.to >= today && item.windows && item.checkedAt);
     if (!old) return;
-    Object.assign(link, { from: old.from, to: old.to, windows: publicWindows(section, old.windows, length, today), checkedAt: old.checkedAt });
+    const windows = publicWindows(section, old.windows, length, today, isSolna ? 2 : undefined);
+    Object.assign(link, { from: old.from, to: old.to, windows, checkedAt: old.checkedAt });
     if (old.length === length) lanes = previous.pools.find(item => item.length === length)?.lanes;
+    if (isSolna) for (const { pool, title } of solnaSecondaryPools) {
+      const schedule = previous.schedules.find(item => item.url === url && item.title === title && item.from <= today && item.to >= today && item.windows && item.checkedAt);
+      if (!schedule) continue;
+      const windows = publicWindows(section, schedule.windows, undefined, today, pool);
+      if (windows.length) section.schedules.push({ ...schedule, windows });
+    }
   } else return;
   if (pool) {
     link.length = length;
