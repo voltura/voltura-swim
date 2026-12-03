@@ -7403,6 +7403,13 @@
         "poolLength": 25
       },
       {
+        "label": "Undervisningsbassängen",
+        "kind": "swim",
+        "calendar": "62712bcd6b2555335dc4fc07",
+        "poolKind": "teaching",
+        "poolLength": 12.5
+      },
+      {
         "label": "Reception",
         "kind": "entry",
         "calendar": "627129716b2555335dc2f231"
@@ -7455,6 +7462,14 @@
         "calendar": "627125466b2555335dbd4cf0",
         "poolKind": "lap",
         "poolLength": 25
+      },
+      {
+        "label": "Undervisningsbassängen",
+        "kind": "swim",
+        "calendar": "627122ed6b2555335dbc57f0",
+        "poolKind": "teaching",
+        "poolLength": 12.5,
+        "publicActivity": "Hopp och lek"
       },
       {
         "label": "Reception",
@@ -7805,6 +7820,15 @@
         "calendar": "623c1d22c73922183f6f275a",
         "poolKind": "lap",
         "poolLength": 25
+      },
+      {
+        "label": "Undervisningsbassängen",
+        "kind": "swim",
+        "calendar": "623c1d56c73922183f6f2db2",
+        "poolKind": "teaching",
+        "poolLength": 10,
+        "publicActivity": "Hopp och lek",
+        "note": "Hopp och lek för barn 0–8 år"
       },
       {
         "label": "Reception",

@@ -1451,6 +1451,8 @@ test("Gothenburg calendars preserve dates, admission and age-restricted sessions
   const venue = { id: "calendar-pool", name: "Calendar pool", municipalityCode: "1480", operator: "Göteborgs Stad",
     url: "https://example.com/", format: "datedServiceGuide", groups: [
       { calendar: "pool", label: "Simhall", kind: "swim" }, { calendar: "reception", label: "Reception", kind: "entry" },
+      { calendar: "teaching", label: "Undervisningsbassängen", kind: "swim", poolKind: "teaching",
+        publicActivity: "Hopp och lek", note: "Hopp och lek för barn 0–8 år" },
     ] };
   const calendar = times => ({ entries: Array.from({ length: 7 }, (_, index) => ({
     date: `2026-12-0${index + 2}`,
@@ -1463,6 +1465,8 @@ test("Gothenburg calendars preserve dates, admission and age-restricted sessions
       { start: "11:00", end: "12:00", comment: "För personer med funktionsnedsättning" },
       { start: "12:00", end: "13:00", comment: "Endast kvinnor" }]),
     reception: calendar([{ start: "08:00", end: "12:30", comment: "" }]),
+    teaching: calendar([{ start: "08:00", end: "09:00", comment: "Småbarnssim" },
+      { start: "09:00", end: "10:00", comment: " Hopp och lek " }]),
   };
   const pool = parseRegistered(venue, feeds, "", today, checkedAt);
   const [section] = pool.sections;
@@ -1474,6 +1478,9 @@ test("Gothenburg calendars preserve dates, admission and age-restricted sessions
   ]);
   assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-03"), []);
   assert.equal(publicHoursFor(section, section.hours[0], "2026-12-09"), null);
+  const teaching = section.hours.find(group => group.poolKind === "teaching");
+  assert.deepEqual(publicHoursFor(section, teaching, today), [{ start: 540, end: 600, note: "Hopp och lek för barn 0–8 år" }]);
+  assert.deepEqual(publicHoursFor(section, teaching, "2026-12-03"), []);
   feeds.pool.entries[2].date = "2026-12-06";
   assert.throws(() => parseRegistered(venue, feeds, "", today, checkedAt), /Unrecognized calendar entry/u);
 });

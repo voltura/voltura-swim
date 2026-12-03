@@ -8745,11 +8745,13 @@ function parseServiceGuide(calendars, venue, source, today) {
         throw new Error("Unrecognized calendar entry for " + spec.label + " on " + row.date);
       }
       const windows = visit.open ? visit.times.flatMap(({ start, end, comment }) => {
-        const note = normal(comment ?? "");
-        if (/\bstäng[dt]\b/iu.test(note)) return [];
+        const activity = normal(comment ?? "");
+        if (/\bstäng[dt]\b/iu.test(activity) ||
+          spec.publicActivity && activity.toLowerCase() !== spec.publicActivity.toLowerCase()) return [];
         const parsed = clockRanges(`${start}–${end}`);
         if (parsed?.length !== 1) throw new Error("Invalid hours for " + spec.label + " on " + row.date);
-        const restricted = spec.restricted || /vuxen\s*kväll|vuxensim|ungdomsbad|åldersgräns|år\s*[-–]?\s*gräns|intygsbad|personer med funktionsneds|endast (?:kvinnor|bok|för förening)/iu.test(note);
+        const restricted = spec.restricted || /vuxen\s*kväll|vuxensim|ungdomsbad|åldersgräns|år\s*[-–]?\s*gräns|intygsbad|personer med funktionsneds|endast (?:kvinnor|bok|för förening)/iu.test(activity);
+        const note = spec.note ?? activity;
         return [{ ...parsed[0], ...(note && { note }), ...(restricted && { restricted }) }];
       }) : [];
       addOverride(exceptions, group, row.date, windows);
