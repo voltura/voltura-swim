@@ -18,6 +18,22 @@ const hogdalenPoolBuilder = "https://peab.se/projekt/hogdalens-simhall-stockholm
 const hogdalenGymProject = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-10-20/agenda/signerad-verksamhetsanpassning-i-hogdalens-sim-och-idrottshall-del-av-orby-41-inriktningsbeslutpdf-50268?downloadMode=open";
 const publicDivingHours = /^Allmänheten har tillgång till simhoppsbassängen på /iu;
 const publicDivingRestrictions = /^(?:Vid tävling utgår allmänhetens tid\.|Simhoppsbassängen har stängt för allmänheten under sommarperioden )/iu;
+const cityFacilityInventory = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2026-04-21/agenda/bilaga-4-behov-av-och-planerade-idrottsanlaggningar-2026-2045pdf?downloadMode=open";
+const kampementsbadetInventory = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2026-06-15/agenda/r2r7-utl-renovering-och-utveckling-av-kampementsbadet-norra-djurgarden-11-reviderat-inriktningsbeslutpdf?downloadMode=open#page=7";
+// Counts come from the physical size column of the 2026 existing-facility tables.
+const cityLapLanes = {
+  "akeshovs-simhall": { page: 23, count: 6, pools: 2 },
+  "beckomberga-simhall": { page: 23, count: 4, pools: 1 },
+  "farsta-simhall": { page: 49, count: 6, pools: 1 },
+  "forsgrenska-badet": { page: 37, count: 6, pools: 1 },
+  "gih-badet": { page: 33, count: 6, pools: 1 },
+  husbybadet: { page: 15, count: 6, pools: 1 },
+  kampementsbadet: { url: kampementsbadetInventory, count: 5, pools: 1 },
+  sandsborgsbadet: { page: 41, count: 5, pools: 1 },
+  "skarholmens-simhall": { page: 57, count: 6, pools: 1 },
+  "tensta-simhall": { page: 15, count: 6, pools: 1 },
+  "vastertorps-simhall": { page: 53, count: 6, pools: 1 },
+};
 export const outdoorApi = city + "/api/serviceunitsapi/serviceunits?page%5Blimit%5D=50&page%5Boffset%5D=0&sort=Name&filter%5Bservicetype.id%5D=128";
 const theatre = "eriksdalsbadet";
 const yearRound = "nalstabadet";
@@ -499,6 +515,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }) : [];
   const poolDetails = poolSections.map(({ title, contents }) => normal(title + ". " + contents.text()));
   const pools = parsePools([...facts, ...poolDetails]);
+  const laneInventory = cityLapLanes[item.id];
+  if (laneInventory) {
+    const lapPools = pools.filter(pool => pool.kind === "lap" && pool.length === 25 && pool.quantity === undefined);
+    if (lapPools.length === laneInventory.pools) for (const pool of lapPools) {
+      if (pool.lanes !== undefined) continue;
+      pool.lanes = laneInventory.count;
+      pool.lanesSource = fieldSource(laneInventory.url ?? `${cityFacilityInventory}#page=${laneInventory.page}`, "2026-12-03T19:21:55Z");
+    }
+  }
   const jarvabadetLayout = item.id === "jarvabadet" && facts.some(line =>
     /^Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool\b/iu.test(line));
   if (jarvabadetLayout) {

@@ -963,6 +963,21 @@ test("Stockholm diving towers need explicit hardware and Eriksdalsbadet public a
   assert.equal(clubOnly.amenities.divingTower, undefined);
 });
 
+test("Stockholm lane inventory supplements the matching published lap pools", () => {
+  const checkedAt = "2026-12-03T19:21:55Z";
+  const id = "akeshovs-simhall";
+  const item = { id, name: "Åkeshovs simhall", environment: "indoor",
+    url: `https://motionera.stockholm/trana-gymma-simma/${id}/` };
+  const page = facts => `<main><h1>Åkeshovs simhall</h1><p>Anläggningen är stängd tills vidare.</p>
+    <h2>Fakta om anläggningen</h2><ul>${facts.map(fact => `<li>${fact}</li>`).join("")}</ul></main>`;
+  const facts = ["25-metersbassäng 1: Djup 1,2–3,5 meter, temperatur 27 grader.",
+    "25-metersbassäng 2: Djup 1,2–1,8 meter, temperatur 27 grader.", "Undervisningsbassäng 1: Temperatur 29 grader."];
+  const { pools } = parseSection(page(facts), item, checkedAt);
+  assert.deepEqual(pools.map(pool => pool.lanes), [6, 6, undefined]);
+  assert.match(pools[0].lanesSource.url, /^https:\/\/meetingspublic\.stockholm\.se\/.*#page=23$/u);
+  assert.equal(parseSection(page(facts.slice(1)), item, checkedAt).pools[0].lanes, undefined);
+});
+
 test("Järvabadet supplements the three listed pools with as-built dimensions", () => {
   const inventory = "Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool";
   const html = `<main><h1>Järvabadet</h1><p>Anläggningen är stängd för säsongen.</p>
