@@ -84,6 +84,52 @@ export function hakkasPoolDetails($, _url, venue) {
   return { pools, amenities, notes: [], schedules: [] };
 }
 
+export function halmstadOutdoorPoolDetails($, _url, venue) {
+  const rows = facilityPageText($, "Bassängdjup");
+  const labels = new Map([
+    ["Stora bassängen", "Motionsbassängen"],
+    ["Mellanbassängen", "Undervisningsbassängen"],
+    ["Lilla bassängen", venue.id === "simstadion-brottet" ? "Småbarnsbassängen" : "Barnbassängen"],
+    ["Lilla bassängens djup", "Barnbassängen"],
+    ["Hopphålan", "Hopphålan"],
+  ]);
+  const depths = new Map();
+  for (const row of rows) {
+    const reading = row.match(/^([^:]+):\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\s*cm$/u);
+    if (!reading) continue;
+    const [, label, minimum, maximum] = reading;
+    const pool = labels.get(label);
+    if (!pool || maximum && Number(maximum) < Number(minimum)) continue;
+    const depth = maximum ? minimum + "–" + maximum : minimum;
+    if (depths.has(pool) && depths.get(pool) !== depth) depths.set(pool, null);
+    else depths.set(pool, depth);
+  }
+  const notes = [...depths].flatMap(([pool, depth]) => depth ? [`${pool} är ${depth} centimeter djup.`] : []);
+  return { pools: venue.pools, notes, schedules: [] };
+}
+
+export function malmoOutdoorPoolDetails($, _url, venue) {
+  if (venue.id === "segevangsbadet") {
+    const sizes = $(".sa-paragraph__body p").toArray().flatMap(node => {
+      const description = normal($(node).text());
+      if (!/^Segevångsbadet byggdes\b/iu.test(description)) return [];
+      const size = description.match(/\ben (\d{1,2})\s*m\s*[x×]\s*(\d{1,2})\s*m undervisningsbassäng\b/iu);
+      return size ? [size.slice(1).map(Number)] : [];
+    });
+    if (sizes.length !== 1 || sizes[0].some(size => size <= 0)) return { pools: venue.pools, notes: [], schedules: [] };
+    const length = Math.max(...sizes[0]), width = Math.min(...sizes[0]);
+    const pools = venue.pools.map(pool => pool.kind === "teaching" ? { ...pool, length } : pool);
+    return { pools, notes: [`Undervisningsbassängen är ${length} × ${width} meter.`], schedules: [] };
+  }
+  const intro = visitorInfoLines($).find(line =>
+    line.startsWith(venue.name + " består av ") && /\b50-metersbassäng\b/iu.test(line))?.split(".")[0] ?? "";
+  const pools = [...venue.pools];
+  if (/\ben undervisningsbassäng\b/iu.test(intro)) pools.push({ name: "Undervisningsbassäng", kind: "teaching" });
+  const splash = intro.match(/\ben (plaskbassäng|plaskpool)\b/iu)?.[1];
+  if (splash) pools.push({ name: splash === "plaskpool" ? "Plaskpool" : "Plaskbassäng", kind: "leisure" });
+  return { pools, notes: [], schedules: [] };
+}
+
 export function lundOutdoorPoolDetails($, _url, venue) {
   const descriptions = facilityPageText($, venue.name);
   const namedStart = "På " + venue.name + " finns ";

@@ -2,8 +2,58 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { load } from "cheerio";
 import { hagabadetPoolDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
-import { importRegistered } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
+
+test("Halmstad scopes the named outdoor depths and the published basin heating targets", async () => {
+  const date = "2026-12-03", checkedAt = date + "T21:40:00Z";
+  const cases = [
+    ["simstadion-brottet", "Alla bassänger är uppvärmda till", ["Stora bassängen: 120–180 cm", "Mellanbassängen: 60–100 cm", "Lilla bassängen: 10–40 cm"], [25, 25, 25],
+      ["Motionsbassängen är 120–180 centimeter djup.", "Undervisningsbassängen är 60–100 centimeter djup.", "Småbarnsbassängen är 10–40 centimeter djup."]],
+    ["getingebadet", "Bassängen är uppvärmd till", ["Stora bassängen: 130–160 cm", "Hopphålan: 350 cm", "Lilla bassängens djup: 75–90 cm"], [25, undefined],
+      ["Motionsbassängen är 130–160 centimeter djup.", "Hopphålan är 350 centimeter djup.", "Barnbassängen är 75–90 centimeter djup."]],
+    ["furulundsbadet", "Bassängen är uppvärmd till", ["Stora bassängen: 120–180 cm", "Mellanbassängen: 80 cm", "Lilla bassängen: 30–40 cm"], [25, undefined, undefined],
+      ["Motionsbassängen är 120–180 centimeter djup.", "Undervisningsbassängen är 80 centimeter djup.", "Barnbassängen är 30–40 centimeter djup."]],
+  ];
+  const season = '<div class="sv-text-portlet-content"><h2>Öppettider och badsäsong</h2><p>Badet har stängt för säsongen.</p></div>';
+  const list = (title, items) => `<h2>${title}</h2><ul>${items.map(row => `<li>${row}</li>`).join("")}</ul>`;
+  const sources = new Map(), names = [];
+  for (const [id, label, rows] of cases) {
+    const venue = venues.find(item => item.id === id);
+    sources.set(venue.url, `<main>${season}${list("Här finns", [label + " 25 grader"])}
+      ${list("Bassängdjup", rows)}${list("Besöksregler", [label + " 40 grader", "Stora bassängen: 500 cm"])}</main>`);
+    names.push(venue.name);
+  }
+  const imported = await importRegistered(async url => sources.get(url),
+    (label, read) => names.includes(label) || sources.has(label) ? read() : undefined, undefined, checkedAt, date);
+  for (const [id, , , temperatures, notes] of cases) {
+    const section = imported.find(v => v.id === id).sections[0];
+    assert.deepEqual(section.pools.map(pool => pool.temperature?.[0]), temperatures);
+    assert.deepEqual(section.visit.notes.filter(note => note.endsWith("centimeter djup.")), notes);
+    assert.ok(section.pools.filter(pool => pool.temperature).every(pool => pool.temperatureSource?.url === section.website));
+    assert.equal(section.closure.text, "Stängt för säsongen");
+  }
+});
+
+test("Malmö attaches the shallow basins and Segevång teaching dimensions to the right outdoor records", () => {
+  const date = "2026-12-03", stamp = date + "T21:40:00Z";
+  const parse = (id, html, prior) => {
+    const venue = venues.find(v => v.id === id);
+    return parseRegistered(venue, html, html, date, stamp, undefined, prior).sections[0];
+  };
+  const segevang = '<div class="sa-paragraph__body"><p>Segevångsbadet byggdes 1969 och inkluderar en 50m bassäng, en 25m x 5m undervisningsbassäng och en plaskdam.</p>'
+    + '<p>Öppettider</p><p>30 maj 2026 – 31 augusti 2026</p><ul><li>Måndag–söndag 10.00–20.00</li></ul></div>';
+  const teaching = parse("segevangsbadet", segevang);
+  assert.deepEqual(teaching.pools.filter(pool => pool.kind === "teaching"), [{ name: "Undervisningsbassäng", kind: "teaching", length: 25 }]);
+  assert.ok(teaching.visit.notes.includes("Undervisningsbassängen är 25 × 5 meter."));
+  assert.equal(parse("segevangsbadet", segevang.replace("25m x 5m ", ""), teaching).pools[1].length, undefined);
+  const season = "<p>Utomhusbadet håller öppet för allmänheten 1 juni – 31 augusti.</p>";
+  const indoor = "<p>Inomhus finns en 25-meters undervisningsbassäng, 1 meter djup.</p>";
+  const rosengard = parse("rosengardsbadet", `<main><p>Rosengårdsbadet består av ett utomhusbad med en 50-metersbassäng och en plaskpool.</p>${indoor}${season}</main>`);
+  assert.deepEqual(rosengard.pools.map(pool => [pool.name, pool.kind]), [["50 m", "lap"], ["Plaskpool", "leisure"]]);
+  const lindangen = parse("lindangsbadet", `<main><p>Lindängsbadet består av en 50-metersbassäng, en undervisningsbassäng och en plaskbassäng.</p>${season}</main>`);
+  assert.deepEqual(lindangen.pools.map(pool => [pool.name, pool.kind]), [["50 m", "lap"], ["Undervisningsbassäng", "teaching"], ["Plaskbassäng", "leisure"]]);
+});
 
 test("Piteå uses the named basin measurements from each facility's pool panel", () => {
   const checkedAt = "2026-12-03T08:30:00Z";

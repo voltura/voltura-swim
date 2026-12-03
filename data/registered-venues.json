@@ -2067,7 +2067,8 @@
         }
       }
     },
-    "poolTemperatures": {"allPoolsPrefix": "Alla bassänger är uppvärmda till"},
+    "poolDetailsFormat": "halmstadOutdoor",
+    "poolTemperatures": { "heading": "Här finns", "allPoolsPrefix": "Alla bassänger är uppvärmda till", "valueOnly": true },
     "amenitiesPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
       "keys": ["cafe"],
@@ -2084,7 +2085,7 @@
     "location": [56.66043, 12.82158],
     "environment": "outdoor",
     "pools": [
-      { "name": "Motionsbassäng", "length": 50, "kind": "lap", "temperature": [25, 25] },
+      { "name": "Motionsbassäng", "length": 50, "kind": "lap" },
       { "name": "Undervisningsbassäng", "kind": "teaching" },
       { "name": "Småbarnsbassäng", "kind": "leisure" }
     ],
@@ -2101,6 +2102,8 @@
   },
   {
     "id": "getingebadet",
+    "poolDetailsFormat": "halmstadOutdoor",
+    "poolTemperatures": { "heading": "Här finns", "prefixes": { "Motionsbassäng": "Bassängen är uppvärmd till" }, "valueOnly": true },
     "name": "Getingebadet",
     "municipalityCode": "1380",
     "operator": "Halmstads kommun",
@@ -2112,7 +2115,7 @@
     "location": [56.82083, 12.7373],
     "environment": "outdoor",
     "pools": [
-      { "name": "Motionsbassäng", "length": 50, "kind": "lap", "temperature": [25, 25] },
+      { "name": "Motionsbassäng", "length": 50, "kind": "lap" },
       { "name": "Barnbassäng", "kind": "leisure" }
     ],
     "visit": { "notes": ["Fri entré. Ingång från Ågatan vid Getingeskolan."], "links": [] },
@@ -2326,6 +2329,8 @@
         }
       }
     },
+    "poolDetailsFormat": "halmstadOutdoor",
+    "poolTemperatures": { "heading": "Här finns", "prefixes": { "Motionsbassäng": "Bassängen är uppvärmd till" }, "valueOnly": true },
     "amenitiesPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
       "keys": ["cafe"],
@@ -2342,7 +2347,7 @@
     "location": [56.79459, 12.97501],
     "environment": "outdoor",
     "pools": [
-      { "name": "Motionsbassäng", "length": 50, "kind": "lap", "temperature": [25, 25] },
+      { "name": "Motionsbassäng", "length": 50, "kind": "lap" },
       { "name": "Undervisningsbassäng", "kind": "teaching" },
       { "name": "Barnbassäng", "kind": "leisure" }
     ],
@@ -9322,6 +9327,8 @@
       "selector": ".pagecontent p.preamble",
       "evidence": { "cafe": "^Ta med hela familjen till Rosengårdsbadet! .+Det finns kiosk och aktiviteter på området\\." }
     }],
+    "poolDetailsFormat": "malmoOutdoor",
+    "factsUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Besoka-Rosengardsbadet.html",
     "amenitiesPage": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Tillganglighet-pa-Rosengardsbadet.html",
       "accessibilityGuide": {
@@ -12123,6 +12130,8 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "lindangsbadet",
+    "poolDetailsFormat": "malmoOutdoor",
+    "factsUrl": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Besoka-Lindangsbadet.html",
     "poolLaneCounts": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Besoka-Lindangsbadet.html",
       "prefixes": { "50 m": "Lindängsbadet består av en 50-metersbassäng" }
@@ -22960,6 +22969,7 @@
   },
   {
     "id": "segevangsbadet",
+    "poolDetailsFormat": "malmoOutdoor",
     "name": "Segevångsbadet",
     "municipalityCode": "1280",
     "operator": "Simklubben Ran",
@@ -22988,7 +22998,8 @@
         "kind": "teaching"
       },
       {
-        "name": "Plaskdamm"
+        "name": "Plaskdamm",
+        "kind": "leisure"
       }
     ],
     "groups": [
