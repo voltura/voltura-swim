@@ -34369,6 +34369,17 @@
       {
         "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
         "title": "Ombyggnad av Aquarenas barn- och äventyrsdel",
+        "validTo": "2026-12-11",
+        "rules": [
+          {
+            "pattern": "^Just nu pågår en ombyggnation i Barn- och äventyrsdelen\\. Följande gäller:.*Barndelen/Lagunen är öppen förutom 8[-–]11/12 \\(v\\. 50\\)",
+            "text": "Lagunen på Aquarena är stängd 8–11 december 2026 på grund av ombyggnad."
+          }
+        ]
+      },
+      {
+        "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
+        "title": "Ombyggnad av Aquarenas barn- och äventyrsdel",
         "validTo": "2026-12-17",
         "rules": [
           {
