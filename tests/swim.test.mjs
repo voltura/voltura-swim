@@ -121,6 +121,19 @@ test("Avesta and Vellinge refresh secondary public teaching-pool schedules indep
   }
 });
 
+test("Bredängsbadet refreshes guest admission terms from the current season page", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "bredangsbadet");
+  const parse = prices => parseRegistered(venue, `<main>
+    <p>Vi har badtid i Bredängsbadet klockan 20.00 – 21.00 på söndagar 4 oktober 2026 – 25 april 2027.</p>
+    <p>Insläpp kl 19.30-20.00.</p>
+    <p>${prices}</p></main>`, undefined, "2026-12-03", "2026-12-03T20:00:00Z").sections[0].visit.notes;
+  const notes = parse("Priser: Eos-medlemmar 50:-, Medlem i annan naturistförening 60:- och gäster 90:-. Barn/ungdomar under 16 år gratis i målsmans sällskap.");
+  assert.ok(notes.includes("Gästbiljett kostar 90 kr."));
+  assert.ok(notes.includes("Barn och unga under 16 år badar gratis i målsmans sällskap."));
+  assert.ok(!parse("Se gällande priser på plats.").some(note => /Gästbiljett kostar|badar gratis/iu.test(note)));
+});
+
 test("Långbrohallen keeps dated youth open house separate from general public swimming", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "langbrohallen");

@@ -14515,7 +14515,7 @@ function parseStugunTerms($, _venue, source, today) {
   return { hours, exceptions };
 }
 
-function parseBredangsbadet($, _venue, source, today) {
+function parseBredangsbadet($, venue, source, today) {
   const rows = lines($, $("main p"));
   const swimRow = rows.find(row => /^Vi har badtid i Bredängsbadet/iu.test(row));
   const entryRow = rows.find(row => /^Insläpp/iu.test(row));
@@ -14527,6 +14527,14 @@ function parseBredangsbadet($, _venue, source, today) {
   if (!from || !to || from > to || swimming?.length !== 1 || admission?.length !== 1) {
     throw new Error("Missing Bredängsbadet guest swim dates or entry hours");
   }
+  const prices = rows.find(row => /^Priser:\s*Eos-medlemmar/iu.test(row));
+  const guestPrice = prices?.match(/\bgäster\s+(\d{1,4}):[-–]/iu)?.[1];
+  const accompaniedAge = prices?.match(/Barn\/ungdomar under (\d{1,2}) år gratis i målsmans sällskap/iu)?.[1];
+  const visit = { ...venue.visit, notes: [
+    ...(venue.visit?.notes ?? []),
+    ...(guestPrice ? [`Gästbiljett kostar ${guestPrice} kr.`] : []),
+    ...(accompaniedAge ? [`Barn och unga under ${accompaniedAge} år badar gratis i målsmans sällskap.`] : []),
+  ] };
 
   const closureText = swimRow.split(/med undantag för/iu)[1] ?? "";
   const years = [...new Set([Number(from.slice(0, 4)), Number(to.slice(0, 4))])];
@@ -14540,7 +14548,7 @@ function parseBredangsbadet($, _venue, source, today) {
     addOverride(exceptions, pool, date, open ? swimming : []);
     addOverride(exceptions, entry, date, open ? admission : []);
   }
-  return { hours: [pool, entry], exceptions };
+  return { hours: [pool, entry], exceptions, visit };
 }
 
 function parseEnaPoolWeek($, _venue, source) {
