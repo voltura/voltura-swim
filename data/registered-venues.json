@@ -7725,6 +7725,12 @@
   },
   {
     "id": "fjardhundrabadet",
+    "amenitiesPage": {
+      "url": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad/fjardhundrabadet.html",
+      "selector": ".pagecontent .sv-text-portlet-content:has(p:contains('Vi tar både kort och swish i kiosken')) li:contains('Glass')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Glass$" }
+    },
     "name": "Fjärdhundrabadet",
     "municipalityCode": "0381",
     "operator": "Enköpings kommun",
@@ -8280,6 +8286,12 @@
   },
   {
     "id": "vendelbadet",
+    "amenitiesPage": {
+      "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
+      "selector": ".pagecontent p:contains('I entrén till badet finns en kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I entrén till badet finns en kiosk där du kan köpa glass, godis, fika och dryck\\." }
+    },
     "name": "Vendelbadet",
     "operator": "Tierps kommun",
     "municipalityCode": "0360",
@@ -8334,6 +8346,12 @@
   },
   {
     "id": "vendelbadet-utomhus",
+    "amenitiesPage": {
+      "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
+      "selector": ".pagecontent p:contains('I entrén till badet finns en kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I entrén till badet finns en kiosk där du kan köpa glass, godis, fika och dryck\\." }
+    },
     "facilityId": "vendelbadet",
     "name": "Vendelbadet utomhusbad",
     "operator": "Tierps kommun",
@@ -8437,6 +8455,12 @@
   },
   {
     "id": "rorholmsbadet",
+    "amenitiesPage": {
+      "url": "https://www.rorholmsbadet.se/services/kiosk-med-mat-glass-fika/",
+      "selector": "main .w-richtext:has(p:contains('Du är välkommen även om du inte bor på campingen')) > p:contains('Kiosken ligger nära både poolen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosken ligger nära både poolen och campingområdet, vilket gör det enkelt att komma förbi under dagen\\." }
+    },
     "name": "Rörholmsbadet",
     "operator": "Rörholmsbadet Camping",
     "municipalityCode": "0360",
@@ -14945,6 +14969,12 @@
   },
   {
     "id": "alundabadet",
+    "amenitiesPage": {
+      "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
+      "selector": "#middle-main li:contains('På området finns en kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^På området finns en kiosk med kaffe, dricka och glass\\.?$" }
+    },
     "name": "Alundabadet",
     "operator": "Östhammars kommun",
     "reviewedLapPoolLaneCounts": {
