@@ -16184,6 +16184,36 @@ async function refreshLundKamratkort(section, prior, venue, fetchOfficial, trySo
   if (section.visit || link) section.visit = { notes, links };
 }
 
+const pluspolareUrl = "https://www.jonkoping.se/fritid-kultur--natur/motesplatser-och-fritidsgardar/traffpunkter-och-fritidsaktiviteter-for-dig-med-funktionsnedsattning/pluspolare-ta-med-nagon-som-stod";
+const pluspolareLink = { title: "Jönköpings Pluspolarkort", url: pluspolareUrl + "#h-Hargallerdittpluspolarkort" };
+const pluspolareNote = "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré.";
+
+async function refreshJonkopingPluspolare(section, prior, name, fetchOfficial, trySource) {
+  const confirmed = await trySource(pluspolareUrl, async () => {
+    const page = load(await fetchOfficial(pluspolareUrl));
+    const terms = visitorInfoLines(page).some(line =>
+      /^Med pluspolarkortet får du ta med dig en "Pluspolare" som extra stöd och hjälp\./iu.test(line) &&
+      /följer pluspolaren med utan kostnad medan du själv betalar ordinarie pris\./iu.test(line));
+    const table = page("main table").filter((_, node) => normal(page(node).find("caption").text()) === "Badanläggningar");
+    const listed = table.find("tbody tr").toArray().some(row => {
+      const cell = page(row).children("td").first();
+      const link = cell.find("a[href]").first();
+      const label = link.length ? link.contents().filter((_, node) => node.type === "text").text() : cell.text();
+      return normal(label).toLocaleLowerCase("sv") === name.toLocaleLowerCase("sv");
+    });
+    return terms && listed;
+  });
+  const included = confirmed ?? (prior?.visit?.notes.includes(pluspolareNote) &&
+    prior.visit.links.some(link => link.url === pluspolareLink.url));
+  const notes = (section.visit?.notes ?? []).filter(note => note !== pluspolareNote);
+  const links = (section.visit?.links ?? []).filter(link => link.url !== pluspolareLink.url);
+  if (included) {
+    notes.push(pluspolareNote);
+    links.push(pluspolareLink);
+  }
+  if (section.visit || included) section.visit = { notes, links };
+}
+
 async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial, trySource) {
   for (const { url, title, rules, selector, requiredText } of pages) {
     const confirmed = await trySource(url, async () => {
@@ -16533,6 +16563,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         if (venue.visitPages) {
           await refreshRegisteredVisitPages(facility.sections[0], prior, venue.visitPages, fetchOfficial, trySource);
+        }
+        if (venue.pluspolareName) {
+          await refreshJonkopingPluspolare(facility.sections[0], prior, venue.pluspolareName, fetchOfficial, trySource);
         }
         if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
         else if (venue.photoSources) {

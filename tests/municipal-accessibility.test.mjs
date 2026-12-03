@@ -5,6 +5,35 @@ import { applyAccessibilityGuide, sitevisionAccessibility } from "../scripts/mun
 import { importRegistered } from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
 
+test("Jönköping Pluspolare applies only to a named venue in the official pool list", async () => {
+  const venue = venues.find(item => item.id === "kumlabybadet");
+  const url = "https://www.jonkoping.se/fritid-kultur--natur/motesplatser-och-fritidsgardar/traffpunkter-och-fritidsaktiviteter-for-dig-med-funktionsnedsattning/pluspolare-ta-med-nagon-som-stod";
+  const date = "2026-12-03", stamp = date + "T19:00:00Z";
+  const terms = 'Med pluspolarkortet får du ta med dig en "Pluspolare" som extra stöd och hjälp. Om arrangemanget eller aktiviteten är avgiftsbelagt, följer pluspolaren med utan kostnad medan du själv betalar ordinarie pris.';
+  const table = (caption, name) => '<table><caption>' + caption + '</caption><tbody><tr><td><a href="/bad">'
+    + name + "<span>Länk till annan webbplats.</span></a></td></tr></tbody></table>";
+  const refresh = async (rows, previous) => {
+    const facilities = await importRegistered(async source => {
+      if (source !== url) return "<main><p>Badet är stängt för säsongen 2026.</p></main>";
+      if (rows === undefined) throw new Error("Source unavailable");
+      return "<main><h1>Pluspolare</h1><p>" + terms + "</p>" + rows + "</main>";
+    }, async (label, run) => {
+      if (![venue.name, venue.url, url].includes(label)) return;
+      try { return await run(); } catch { return undefined; }
+    }, previous, stamp, date);
+    return { facilities };
+  };
+  const section = ({ facilities }) => facilities.find(facility => facility.id === venue.id).sections[0];
+  const note = "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré.";
+  const confirmed = await refresh(table("Badanläggningar", venue.pluspolareName));
+  assert.ok(section(confirmed).visit.notes.includes(note));
+  assert.ok(section(confirmed).visit.links.some(link => link.url === url + "#h-Hargallerdittpluspolarkort"));
+  assert.equal(section(confirmed).amenities.accessible, undefined);
+  assert.deepEqual(section(await refresh(undefined, confirmed)).visit, section(confirmed).visit);
+  const changed = await refresh(table("Badanläggningar", "Annat bad") + table("Organisationer", venue.pluspolareName), confirmed);
+  assert.ok(!section(changed).visit?.notes.includes(note));
+});
+
 test("municipal access pages distinguish actual adaptations, mixed entrance access and a withdrawn lift", () => {
   const source = "https://example.se/pontusbadet";
   const page = body => load("<title>Pontusbadet - Luleå kommun</title><main>" + body + "</main>");

@@ -69,6 +69,24 @@ const munktellLaneInventory = {
   referenceDate: "2026-05-23",
 };
 const poolAccessibility = {
+  abybadet: {
+    url: medley + "/abybadet/hyr/",
+    title: "Hyr Åbybadet",
+    pattern: /Vattentemperaturen i rehabbassängen är härliga 32 grader\..*?Här finns det bassänglyft, sängar och duschstolar\./iu,
+    summary: "Vid privat hyra av rehabbassängen finns bassänglift, britsar och duschstolar.",
+  },
+  centralbadet: {
+    url: medley + "/centralbadet/tillganglighetsinformation/",
+    title: "Tillgänglighetsinformation Centralbadet",
+    heading: "Parkering",
+    pattern: /Ramp anpassad för Barnvagnar och rullstolsbundna finns i anslutning till entren, simhall och utebadet\./iu,
+    summary: "Det finns ramp vid entrén och till simhallen.",
+    changingRoom: {
+      pattern: /I anslutning till herr- damomklädningsrum finns förutom duschavdelning, två bastur och hk-dusch\b/iu,
+      summary: "Det finns en anpassad dusch vid omklädningsrummen.",
+    },
+    outdoorSummary: "Det finns ramp till utebadet.",
+  },
   jarfallabadet: {
     title: "Tillgänglighetsinformation Järfällabadet",
     heading: "Till bassängrummet",
@@ -130,6 +148,13 @@ const poolAccessibility = {
       pattern: /Tillgänglighetsanpassad bassänghiss\./iu,
       summary: "Nacka kommun uppger att det finns en bassänglift. Fråga personalen vilken bassäng liften kan användas i.",
     },
+  },
+  rasslabadet: {
+    url: medley + "/rasslabadet/tillganglighetsinformation-rasslabadet/",
+    title: "Tillgänglighetsinformation Råsslabadet",
+    heading: "Entré, omklädningsrum, sittplatser, toaletter",
+    pattern: /Dörröppnare finns till höger om entrén\..*?RWC finns i entrén\./iu,
+    summary: "Dörröppnaren sitter till höger om entrén. Det finns en rullstolsanpassad toalett i entrén.",
   },
   "sollentuna-sim-och-sporthall": {
     title: "Tillgänglighetsinformation Sollentuna sim- och sporthall",
@@ -1101,7 +1126,7 @@ async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
   });
 }
 
-function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary, changingRoom }, fetchOfficial, trySource) {
+function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary, changingRoom, outdoorSummary }, fetchOfficial, trySource) {
   return trySource(url, async () => {
     const page = load(await fetchOfficial(url));
     if (page("link[rel=canonical]").attr("href") !== url || normal(page("main h1").text()).toLocaleLowerCase("sv") !== title.toLocaleLowerCase("sv")) {
@@ -1112,14 +1137,19 @@ function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [
       return pattern.test(lines.join(" "));
     });
     const changing = changingRoom?.pattern.test(visitorInfoLines(page).join(" ")) ? changingRoom.summary : "";
-    return { description: [confirmed && summary, changing].filter(Boolean).join(" ") };
+    return {
+      description: [confirmed && summary, changing].filter(Boolean).join(" "),
+      outdoor: outdoorSummary && { description: confirmed ? outdoorSummary : "" },
+    };
   });
 }
 
-async function collectMedleyPoolAccessibility(venue, section, prior, sourceUrl, fetchOfficial, trySource, checkedAt) {
+async function collectMedleyPoolAccessibility(venue, sections, previous, sourceUrl, fetchOfficial, trySource, checkedAt) {
   const source = poolAccessibility[venue.id];
   const { url = sourceUrl, fallback } = source;
   if (!url) return;
+  const [section, outdoor] = sections;
+  const [prior, priorOutdoor] = previous ?? [];
   const guide = await readMedleyAccessibilityGuide(url, source, fetchOfficial, trySource);
   if (!guide && fallback && prior?.amenities.accessible?.source?.url !== url) {
     const alternate = await readMedleyAccessibilityGuide(fallback.url, fallback, fetchOfficial, trySource);
@@ -1127,6 +1157,7 @@ async function collectMedleyPoolAccessibility(venue, section, prior, sourceUrl, 
     return;
   }
   applyAccessibilityGuide(section, prior, url, checkedAt, guide);
+  if (outdoor && source.outdoorSummary) applyAccessibilityGuide(outdoor, priorOutdoor, url, checkedAt, guide?.outdoor);
 }
 
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
@@ -1206,7 +1237,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         const reviewedAccess = Object.hasOwn(poolAccessibility, venue.id);
         if (reviewedAccess) {
           const accessUrl = access?.url ?? (sitemap ? undefined : prior?.sections[0].amenities.accessible?.source?.url);
-          await collectMedleyPoolAccessibility(venue, updated.sections[0], prior?.sections[0], accessUrl, fetchOfficial, trySource, stamp);
+          await collectMedleyPoolAccessibility(venue, updated.sections, prior?.sections, accessUrl, fetchOfficial, trySource, stamp);
         }
         await addLinkedVisitorAmenities(updated.sections[0], home, venue.url, prior?.sections[0], fetchOfficial, trySource, {
           officialLinks: access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? [],

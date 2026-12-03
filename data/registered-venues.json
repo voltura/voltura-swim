@@ -17367,6 +17367,19 @@
   },
   {
     "id": "himmelstalundsbadet",
+    "visitPages": [{
+      "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",
+      "title": "Parkering och badregler på Himmelstalundsbadet",
+      "rules": [{
+        "heading": "Vägbeskrivning och parkering",
+        "pattern": "^Cirka 100 p-platser, fyra handikapplatser\\.$",
+        "text": "Fyra tillgängliga parkeringsplatser finns."
+      }, {
+        "heading": "Ordningsregler",
+        "pattern": "^Barn under 12 år måste, oavsett simkunnighet, alltid ha sällskap av ombytt, simkunnig vuxen\\.$",
+        "text": "Barn under 12 år behöver sällskap av en simkunnig vuxen i badkläder."
+      }]
+    }],
     "name": "Himmelstalundsbadet",
     "municipalityCode": "0581",
     "operator": "Norrköpings kommun",
@@ -24321,6 +24334,20 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "rosenlundsbadet",
+    "pluspolareName": "Rosenlundsbadet",
+    "visitPages": [{
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/besoka-rosenlundsbadet/tillganglighet-besoka-badhuset-med-funktionsnedsattning",
+      "title": "Hjälp med bassänglift på Rosenlundsbadet",
+      "rules": [{
+        "heading": "Om du behöver hjälp",
+        "pattern": "Kontakta badpersonalen om du vill använda lift till simbassängen eller relaxbassängen\\.$",
+        "text": "Kontakta badpersonalen för att använda liften till simbassängen eller relaxbassängen."
+      }, {
+        "heading": "Relaxavdelningen",
+        "pattern": "^Lift till 35-gradig bassäng och massagepool, entréplan\\.$",
+        "text": "På relaxavdelningen finns lift till den 35-gradiga bassängen och massagepoolen på entréplan."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/besoka-rosenlundsbadet/tillganglighet-besoka-badhuset-med-funktionsnedsattning",
       "accessibilityGuide": {
@@ -24412,11 +24439,18 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "norrahammar-sportcenter",
+    "pluspolareName": "Norrahammars Sportcenter",
     "amenitiesPages": [{
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt",
       "keys": ["classes"],
       "selector": "main p:has(strong:contains('Vattengympa vecka'))",
       "evidence": { "classes": "^Vattengympa vecka " }
+    }, {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/besoka-norrahammar-sportcenter",
+      "accessibilityGuide": {
+        "pattern": "Toaletterna är inte anpassade för rullstol\\..*?Sittlift till bassäng \\(kontakta personalen om hjälp\\)",
+        "summary": "Bassängen har en sittlift. Be personalen om hjälp. Toaletterna är inte rullstolsanpassade."
+      }
     }],
     "poolDetailsFormat": "norrahammar",
     "name": "Norrahammar Sportcenter",
@@ -24479,6 +24513,14 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "stadsgardsbadet",
+    "pluspolareName": "Stadsgårdsbadet, Råslätt",
+    "amenitiesPage": {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/besoka-stadsgardsbadet/tillganglighet",
+      "accessibilityGuide": {
+        "pattern": "Duschstol finns för utlåning Omklädningsrummet nås med rullstol via personalingång\\..*?Lift till bassänger saknas, smala trappor ned i bassäng",
+        "summary": "Duschstol finns att låna. Omklädningsrummet nås med rullstol via personalingången. Bassängerna har smala trappor och saknar lift."
+      }
+    },
     "name": "Stadsgårdsbadet",
     "format": "jonkopingHours",
     "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt",
@@ -24547,10 +24589,16 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "attarpsbadet",
+    "pluspolareName": "Attarpsbadet, Bankeryd",
     "amenitiesPages": [{
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/attarpsbadet-bankeryd",
       "keys": ["sauna"],
-      "evidence": { "sauna": "Omklädningsrum, bastu och dusch" }
+      "evidence": { "sauna": "Omklädningsrum, bastu och dusch" },
+      "accessibilityGuide": {
+        "heading": "Bassänger",
+        "pattern": "Nivåskillnad, sluttande, från omklädningsrum till bassänger Ledstänger ned till bassäng 40 cm trappsteg Lift till bassäng\\b",
+        "summary": "Det finns en bassänglift. Vägen från omklädningsrummen till bassängerna sluttar."
+      }
     }, {
       "url": "https://jkpg.com/upplevelser/attarpsbadet",
       "keys": ["cafe"],
@@ -24600,6 +24648,7 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "brunstorpsbadet",
+    "pluspolareName": "Brunstorpsbadet, Huskvarna",
     "amenitiesPage": {
       "url": "https://jkpg.com/upplevelser/brunstorpsbadet",
       "keys": ["cafe"],
@@ -24649,6 +24698,7 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "kumlabybadet",
+    "pluspolareName": "Kumlabybadet; Visingsö",
     "amenitiesPage": {
       "url": "https://jkpg.com/upplevelser/kumlabybadet",
       "keys": ["cafe"],

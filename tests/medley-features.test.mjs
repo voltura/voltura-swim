@@ -11,6 +11,37 @@ const site = (labels, url = venue.url, extra = "") => {
     + labels.map(([label, text = label]) => '<li><span title="' + label + '">' + text + '</span></li>').join("") + "</ul></header>" + extra;
 };
 
+test("Centralbadet applies verified access ramps to both areas without implying a ramp into the water", async () => {
+  const operator = "https://www.medley.se/centralbadet/";
+  const url = operator + "tillganglighetsinformation/";
+  const ids = ["centralbadet", ...Array.from({ length: 11 }, (_, i) => "fixture-" + i)];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>'
+    + ids.map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
+  const ramp = "Ramp anpassad för Barnvagnar och rullstolsbundna finns i anslutning till entren, simhall och utebadet.";
+  const shower = "<h4>Omklädningsrum</h4><p>I anslutning till herr- damomklädningsrum finns förutom duschavdelning, två bastur och hk-dusch.</p>";
+  const refresh = (body, previous) => importMedley(async source => {
+    if (source.endsWith("/vara-anlaggningar/")) return directory;
+    if (source === operator) return site([], source);
+    if (source === operator + "oppettider/") return week;
+    if (source === url && body !== undefined) return '<link rel="canonical" href="' + url + '"><main><h1>Tillgänglighetsinformation Centralbadet</h1>' + body + "</main>";
+    throw new Error("Source unavailable");
+  }, async (source, run) => {
+    if (source.includes("/fixture-")) return;
+    try { return await run(); } catch { return undefined; }
+  }, previous, checkedAt, date);
+  const { venues } = await refresh("<h4>Parkering</h4><p>" + ramp + "</p>" + shower);
+  const [indoor, outdoor] = venues[0].sections;
+  assert.deepEqual(outdoor.amenities.accessible, { available: true, source: { url, checkedAt } });
+  assert.match(indoor.visit.notes.join(" "), /ramp vid entrén och till simhallen.*anpassad dusch/u);
+  assert.ok(outdoor.visit.notes.includes("Tillgänglighet – Det finns ramp till utebadet."));
+  assert.doesNotMatch(outdoor.visit.notes.join(" "), /ner i vattnet|anpassad dusch/u);
+  const outage = await refresh(undefined, { facilities: venues });
+  assert.deepEqual(outage.venues[0].sections[1].amenities.accessible, outdoor.amenities.accessible);
+  const changed = await refresh(shower, { facilities: venues });
+  assert.equal(changed.venues[0].sections[0].amenities.accessible.available, true);
+  assert.equal(changed.venues[0].sections[1].amenities.accessible, undefined);
+});
+
 test("Medley reports confirmed pool lifts, preserves the guide on outage, and withdraws it when only a reception lift remains", async () => {
   const homepage = "https://www.medley.se/jarfallabadet/";
   const access = homepage + "tillganglighetsinformation/";
