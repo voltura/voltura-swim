@@ -5,7 +5,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
-  indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus, refreshVallingbyRenovation } from "./stockholm.mjs";
+  indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus,
+  refreshStockholmFacilityAmenities, refreshVallingbyRenovation } from "./stockholm.mjs";
 import { parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
@@ -225,6 +226,7 @@ for (let index = 0; index < inputs.length; index += 5) {
     if (item.directory === indoorDirectory) {
       const entries = indoorNotices(statusIndoor, item, Number(today.slice(0, 4)));
       applyIndoorStatus(updated, entries, stamp, prior);
+      await refreshStockholmFacilityAmenities(updated, prior, fetchOfficial, trySource, stamp);
       if (item.id === "vallingby-simhall") await refreshVallingbyRenovation(updated, prior, fetchOfficial, trySource, stamp);
     } else {
       if (outdoorLanding) updated.sources.directory = { url: outdoorDirectory, checkedAt: stamp };

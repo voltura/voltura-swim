@@ -1,5 +1,6 @@
 import { load } from "cheerio";
 import proj4 from "proj4";
+import { extractText } from "unpdf";
 import { visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 
 export const city = "https://motionera.stockholm";
@@ -12,6 +13,11 @@ const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnde
 const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
 const alvsjobadetPoolBuilder = "https://www.berndorf-baederbau.com/en/referenzen/2586";
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=3";
+const eriksdalVenue = "https://foretagsservice.stockholm/hitta-plats-lokal-och-anlaggning-for-evenemang/evenemangsanlaggning/eriksdalsbadet/";
+const hogdalenPoolBuilder = "https://peab.se/projekt/hogdalens-simhall-stockholm/";
+const hogdalenGymProject = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-10-20/agenda/signerad-verksamhetsanpassning-i-hogdalens-sim-och-idrottshall-del-av-orby-41-inriktningsbeslutpdf-50268?downloadMode=open";
+const publicDivingHours = /^Allmänheten har tillgång till simhoppsbassängen på /iu;
+const publicDivingRestrictions = /^(?:Vid tävling utgår allmänhetens tid\.|Simhoppsbassängen har stängt för allmänheten under sommarperioden )/iu;
 export const outdoorApi = city + "/api/serviceunitsapi/serviceunits?page%5Blimit%5D=50&page%5Boffset%5D=0&sort=Name&filter%5Bservicetype.id%5D=128";
 const theatre = "eriksdalsbadet";
 const yearRound = "nalstabadet";
@@ -311,6 +317,49 @@ export async function refreshVallingbyRenovation(section, previous, fetchOfficia
   section.sources.details = project.source;
 }
 
+export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
+  if (section.id === theatre) {
+    const publicDiving = section.visit.notes.some(note => publicDivingHours.test(note));
+    if (!publicDiving && section.sources.details?.checkedAt === checkedAt) return;
+    const tower = publicDiving ? await trySource(eriksdalVenue, async () => {
+      const $ = load(await fetchOfficial(eriksdalVenue));
+      return normal($("main h1").text()) === "Eriksdalsbadet" &&
+        visitorInfoLines($).some(line => /^Hoppbassäng med hopptorn\.?$/iu.test(line));
+    }) : undefined;
+    if (tower) section.amenities.divingTower = { available: true, source: fieldSource(eriksdalVenue, checkedAt) };
+    else if (tower === undefined && previous?.amenities.divingTower?.source?.url === eriksdalVenue) {
+      section.amenities.divingTower = previous.amenities.divingTower;
+      if (!publicDiving) section.visit.notes.unshift(...(previous.visit?.notes ?? []).filter(note =>
+        publicDivingHours.test(note) || publicDivingRestrictions.test(note)));
+    }
+  }
+  if (section.id !== "hogdalens-simhall") return;
+  const pool = section.pools.find(pool => pool.kind === "lap" && pool.length === 25);
+  const [lanes, formerRelax] = await Promise.all([
+    pool && pool.lanes === undefined ? trySource(hogdalenPoolBuilder, async () => {
+      const $ = load(await fetchOfficial(hogdalenPoolBuilder));
+      if (!/Högdalens simhall/iu.test($("h1").text())) return null;
+      const count = visitorInfoLines($).map(line => line.match(/\bI simhallen finns en 25-metersbassäng med ([1-9]|1\d|sex) banor och hopptorn\b/iu)).find(Boolean)?.[1];
+      return count?.toLowerCase() === "sex" ? 6 : Number(count) || null;
+    }) : null,
+    !section.amenities.relaxArea?.available ? trySource(hogdalenGymProject, async () => {
+      const { text } = await extractText(await fetchOfficial(hogdalenGymProject, "bytes"), { mergePages: true });
+      const document = normal(text);
+      return /Verksamhetsanpassning i Högdalens sim- och idrottshall/iu.test(document) &&
+        /På entréplan finns en tomställd lokal som förut varit en relaxavdelning till badet\./iu.test(document);
+    }) : false,
+  ]);
+  if (lanes) Object.assign(pool, { lanes, lanesSource: fieldSource(hogdalenPoolBuilder, checkedAt) });
+  else if (lanes === undefined) {
+    const priorPool = previous?.pools.find(pool => pool.kind === "lap" && pool.length === 25 && pool.lanesSource?.url === hogdalenPoolBuilder);
+    if (priorPool) Object.assign(pool, { lanes: priorPool.lanes, lanesSource: priorPool.lanesSource });
+  }
+  if (formerRelax) section.amenities.relaxArea = { available: false, source: fieldSource(hogdalenGymProject, checkedAt) };
+  else if (formerRelax === undefined && previous?.amenities.relaxArea?.source?.url === hogdalenGymProject) {
+    section.amenities.relaxArea = previous.amenities.relaxArea;
+  }
+}
+
 export function parsePools(entries) {
   const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
   return entries.flatMap((text, index) => {
@@ -318,7 +367,7 @@ export function parsePools(entries) {
     const parts = text.match(/^(?:(?:en|två|tre|fyra|året-runt-öppen)\s+)?(?:\d+\s*[-– ]\s*meters?\s*bassäng|\d+\s*m\s+bassäng|(?:tävling|sim|undervisning|motions|hopp|terapi|varmvatten|barn|lek|plask)\p{L}*bassäng\p{L}*|(?:stora|lilla) bassängen|(?:litet )?(?:äventyrs(?:bad|del)|småbarnsäventyr)|plaskdamm)[^:.,]*/iu);
     if (!parts) return [];
     const name = normal(parts[0]).replace(/\s+(?:är|med vattentemperatur|med|djup|temperatur|vattentemperatur|\d+\s+grader)\b.*$/iu, "")
-      .replace(/\s+\d+$/u, tail => text.includes(tail + ",") || text.includes(tail + ":") ? tail : "").trim();
+      .replace(/\s+\d+$/u, tail => new RegExp(tail + "(?:,(?!\\d)|:)", "u").test(text) ? tail : "").trim();
     const length = text.match(/(?<![\d.,x×])(\d{1,2})\s*(?:[-–]\s*meters?\s*bassäng|meter lång|m(?:eters)?\b)/iu)
       ?? name.match(/(?<![\d.,])(\d{1,2})\s+meter$/iu);
     const nextTemperature = entries[index + 1]?.match(/^temperaturen ligger på cirka (\d{2}) grader/iu);
@@ -470,10 +519,18 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (item.environment === "outdoor" && facts.some(line => /^servering(?: som ligger i anslutning till badet\.)?$/iu.test(line))) {
     amenities.cafe = { available: true, source };
   }
+  const divingTower = facts.find(line => /^Hopptorn på \d+(?:,\d+)? meter\.?$/iu.test(line));
+  if (divingTower) amenities.divingTower = { available: true, source };
   const photos = venuePhotos($, item, source.url);
   if (detail) photos.push(...venuePhotos(detail, item, extras.poolsUrl));
   const uniquePhotos = [...new Map(photos.map(photo => [new URL(photo.url).pathname.replace(/^.*?(?=\/(?:siteassets|filer)\/)/u, ""), photo])).values()];
   const visitNotes = [];
+  if (divingTower) visitNotes.push(divingTower.endsWith(".") ? divingTower : divingTower + ".");
+  const divingPool = item.id === theatre && poolSections.find(({ title }) => title === "Hoppbassängen");
+  if (divingPool) {
+    const accessNotes = divingPool.contents.find("li").toArray().map(node => normal(detail(node).text()));
+    visitNotes.push(...accessNotes.filter(note => note.length < 230 && (publicDivingHours.test(note) || publicDivingRestrictions.test(note))));
+  }
   if (jarvabadetLayout) visitNotes.push("Motionsbassängen är den djupare delen av den stora bassängen, som är delad med en fast vägg.");
   for (const element of main.find("h2, h3").toArray()) {
     const heading = normal($(element).text());

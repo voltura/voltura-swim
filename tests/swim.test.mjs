@@ -4,7 +4,8 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
-import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus, refreshVallingbyRenovation } from "../scripts/stockholm.mjs";
+import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus,
+  refreshStockholmFacilityAmenities, refreshVallingbyRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
@@ -929,6 +930,37 @@ test("Eriksdalsbadet keeps lift availability under the named pool", () => {
     "Tävlingsbassängen 25 meter – En portabel bassänglift finns.",
     "Simbassängen 50 meter – En bassänglift finns och är i bruk fram till klockan 15.00 på vardagar.",
   ]);
+});
+
+test("Stockholm diving towers need explicit hardware and Eriksdalsbadet public access", async () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const hours = `<div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>`;
+  const checkedAt = "2026-12-03T19:00:00Z";
+  const hogdalenUrl = "https://motionera.stockholm/trana-gymma-simma/hogdalens-simhall/";
+  const hogdalen = parseSection(`<main><h1>Högdalens simhall</h1>${hours}
+    <h2>Fakta om anläggningen</h2><ul><li>25-metersbassäng 1,2–3,80 meter djup, 27 grader</li>
+    <li>Undervisningsbassäng 0,7–0,9 meter djup, 28 grader</li><li>Hopptorn på 3 meter</li></ul></main>`,
+  { id: "hogdalens-simhall", name: "Högdalens simhall", environment: "indoor", url: hogdalenUrl }, checkedAt);
+  assert.deepEqual(hogdalen.amenities.divingTower, { available: true, source: { url: hogdalenUrl, checkedAt } });
+  assert.deepEqual(hogdalen.pools.map(pool => pool.name), ["25-metersbassäng", "Undervisningsbassäng"]);
+
+  const url = "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/";
+  const poolsUrl = url + "bassanger/";
+  const item = { id: "eriksdalsbadet", name: "Eriksdalsbadet", environment: "indoor", url };
+  const venue = `<main><h1>Eriksdalsbadet</h1>${hours}</main>`;
+  const publicHours = "Allmänheten har tillgång till simhoppsbassängen på söndagar mellan klockan 12.00 och 14.00.";
+  const access = note => `<main><h2>Hoppbassängen</h2><ul><li>${note}</li></ul></main>`;
+  const evidence = async () => "<main><h1>Eriksdalsbadet</h1><ul><li>Hoppbassäng med hopptorn</li></ul></main>";
+  const trySource = async (_source, run) => run();
+  const publicTower = parseSection(venue, item, checkedAt, { poolsUrl, poolsHtml: access(publicHours) });
+  await refreshStockholmFacilityAmenities(publicTower, undefined, evidence, trySource, checkedAt);
+  assert.equal(publicTower.amenities.divingTower?.available, true);
+  assert.deepEqual(publicTower.visit.notes, [publicHours]);
+
+  const clubOnly = parseSection(venue, item, checkedAt, { poolsUrl, poolsHtml: access("Bassängen är bokad av föreningar.") });
+  await refreshStockholmFacilityAmenities(clubOnly, publicTower, evidence, trySource, checkedAt);
+  assert.equal(clubOnly.amenities.divingTower, undefined);
 });
 
 test("Järvabadet supplements the three listed pools with as-built dimensions", () => {
