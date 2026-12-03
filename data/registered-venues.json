@@ -4438,22 +4438,43 @@
   },
   {
     "id": "ojeby-simhall",
-    "visitPages": [{
-      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/fragor-och-svar/",
-      "title": "Entré för medföljande assistent",
-      "rules": [{
-        "heading": "Måste jag som medföljande assistent betala inträde?",
-        "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
-        "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
-      }]
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/fragor-och-svar/",
+        "title": "Entré för medföljande assistent",
+        "rules": [
+          {
+            "heading": "Måste jag som medföljande assistent betala inträde?",
+            "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
+            "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
+          }
+        ]
+      },
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
+        "title": "Babybassängen i Öjeby simhall",
+        "selector": ".panel:has(.panel-heading:contains('Öjebyns bassänger')) .panel-body p:has(> strong:contains('Babybassäng')) + p",
+        "rules": [
+          {
+            "pattern": "^Ligger intill stora bassängen\\.?$",
+            "text": "Babybassängen i Öjeby ligger intill stora bassängen."
+          }
+        ]
+      }
+    ],
     "poolDetailsFormat": "pitea",
     "poolPanel": "Öjebyns bassänger",
-    "amenitiesPages": [{
-      "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/ojeby-simhall/cafe-och-shop/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^I Öjebyns café finns dricka, kaffe, glass\\b" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/ojeby-simhall/cafe-och-shop/",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I Öjebyns café finns dricka, kaffe, glass\\b"
+        }
+      }
+    ],
     "name": "Öjeby simhall",
     "municipalityCode": "2581",
     "operator": "Piteå kommun",
@@ -4467,28 +4488,82 @@
     "directory": "https://www.pitea.se/bad/",
     "address": "Norra Björklundavägen 4",
     "district": "Öjebyn",
-    "location": [65.342609, 21.402404],
+    "location": [
+      65.342609,
+      21.402404
+    ],
     "membersOnlyBefore": 480,
     "groups": [
-      { "heading": "Öppettider Stora bassängen Öjebyn", "calendarName": "ÖJEBYN", "label": "Stora bassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
-      { "heading": "Öppettider Varmvattenbassängen", "calendarName": "VARMBADET", "label": "Varmvattenbassängen", "kind": "swim", "poolKind": "teaching", "poolLength": 10 }
+      {
+        "heading": "Öppettider Stora bassängen Öjebyn",
+        "calendarName": "ÖJEBYN",
+        "label": "Stora bassängen",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "Öppettider Varmvattenbassängen",
+        "calendarName": "VARMBADET",
+        "label": "Varmvattenbassängen",
+        "kind": "swim",
+        "poolKind": "teaching",
+        "poolLength": 10
+      }
     ],
     "pools": [
-      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [28, 28] },
-      { "name": "Varmvattenbassängen", "length": 10, "kind": "teaching", "temperature": [34, 34] },
-      { "name": "Babybassäng", "kind": "leisure" }
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Varmvattenbassängen",
+        "length": 10,
+        "kind": "teaching",
+        "temperature": [
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Babybassäng",
+        "kind": "leisure"
+      }
     ],
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes"
+    ],
     "visit": {
       "notes": [],
-      "links": [{ "title": "Badentré och biljettköp", "url": "https://piteabad.entryevent.se/ticketshop" }]
-    },
-    "photoSources": [{
-      "images": [
-        { "url": "/globalassets/tester/webbredaktorer/hanna-widman/ojeby-simhall-800x334.jpg", "caption": "Stora bassängen i Öjeby simhall" },
-        { "url": "/globalassets/tester/webbredaktorer/hanna-widman/varmbadet-800x334.jpg", "caption": "Varmbadet i Öjeby simhall" }
+      "links": [
+        {
+          "title": "Badentré och biljettköp",
+          "url": "https://piteabad.entryevent.se/ticketshop"
+        }
       ]
-    }]
+    },
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/globalassets/tester/webbredaktorer/hanna-widman/ojeby-simhall-800x334.jpg",
+            "caption": "Stora bassängen i Öjeby simhall"
+          },
+          {
+            "url": "/globalassets/tester/webbredaktorer/hanna-widman/varmbadet-800x334.jpg",
+            "caption": "Varmbadet i Öjeby simhall"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "munksunds-simhall",
@@ -4582,6 +4657,19 @@
   },
   {
     "id": "norrstrandspoolen",
+    "visitPages": [
+      {
+        "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/norrstrands-pool--camping/fragor-och-svar/",
+        "title": "Vattentemperatur på Norrstrandspoolen",
+        "rules": [
+          {
+            "heading": "Hur varmt är det i poolen?",
+            "pattern": "^Temperaturen varierar mellan 24[-–]28 grader\\.",
+            "text": "Norrstrandspoolens vattentemperatur varierar mellan 24 och 28 °C under badsäsongen."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/norrstrands-pool--camping/fragor-och-svar/",
       "selector": "main p:contains('Här kan du köpa glass, godis och frukt')",
@@ -4666,6 +4754,19 @@
   },
   {
     "id": "pite-havsbad-utomhuspool",
+    "visitPages": [
+      {
+        "url": "https://pitehavsbad.se/aktiviteter/utomhuspool/",
+        "title": "Bassänger på Pite Havsbads utomhusbad",
+        "selector": ".elementor-widget-theme-post-content p",
+        "rules": [
+          {
+            "pattern": "^Här finns både barnbassäng och en större bassäng som passar för simträning, vattenlek\\b",
+            "text": "Pite Havsbads utomhusbad har en större bassäng för simträning och lek samt en separat barnbassäng."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://pitehavsbad.se/aktiviteter/utomhuspool/",
       "selector": ".elementor-widget-container p:contains('I anslutning till utomhuspoolen')",
@@ -5032,17 +5133,44 @@
             "text": "Gymmet på Nordpoolen är under ombyggnad. Öppning planeras till slutet av januari."
           }
         ]
+      },
+      {
+        "url": "https://nordpoolen.com/aventyrsbad",
+        "title": "Utomhusbad och bubbelpooler på Nordpoolen",
+        "rules": [
+          {
+            "heading": "Utomhusbadet",
+            "pattern": "^Njut av kontrasten mellan kall luft och varmt vatten\\. Köldgräns -15°\\.$",
+            "text": "Äventyrsbadets utomhusbassäng är uppvärmd och har köldgräns −15 °C utomhus."
+          },
+          {
+            "heading": "Bubbelpoolen",
+            "pattern": "^Njut i vår mindre bubbelpool med plats för åtta personer\\.$",
+            "text": "Äventyrsbadets mindre bubbelpool rymmer åtta personer."
+          },
+          {
+            "heading": "Stora bubbelpoolen",
+            "pattern": "^I vår största bubbelpool ryms 20 personer samtidigt\\.$",
+            "text": "Äventyrsbadets stora bubbelpool rymmer 20 personer."
+          }
+        ]
       }
     ],
     "amenitiesPage": {
       "url": "https://nordpoolen.com/aventyrsbad",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "vid starten av Vildforsen, ligger Poolcaféet" }
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "vid starten av Vildforsen, ligger Poolcaféet"
+      }
     },
     "poolTemperatures": {
       "url": "https://nordpoolen.com/motionssim",
       "heading": "Undervisningsbassäng",
-      "prefixes": { "Undervisningsbassängen": "Djupet varierar mellan" },
+      "prefixes": {
+        "Undervisningsbassängen": "Djupet varierar mellan"
+      },
       "approximate": true
     },
     "name": "Nordpoolen",
@@ -5085,29 +5213,45 @@
       {
         "name": "Utomhusbassängen",
         "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpoolen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Stora bubbelpoolen",
+        "kind": "leisure"
       }
     ],
     "amenities": [
       "sauna",
       "hotTub"
     ],
-    "amenitiesPages": [{
-      "url": "https://nordpoolen.com/gym/",
-      "keys": ["gym"],
-      "validTo": "2027-01-31",
-      "unavailableEvidence": {
-        "gym": "Gymleverantören flyttar in i början av januari, då installation av utrustning och de sista förberedelserna påbörjas\\."
+    "amenitiesPages": [
+      {
+        "url": "https://nordpoolen.com/gym/",
+        "keys": [
+          "gym"
+        ],
+        "validTo": "2027-01-31",
+        "unavailableEvidence": {
+          "gym": "Gymleverantören flyttar in i början av januari, då installation av utrustning och de sista förberedelserna påbörjas\\."
+        }
+      },
+      {
+        "url": "https://nordpoolen.com/kalender",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "\\bVattengympa, Bodens Simförening, bana\\b"
+        }
       }
-    }, {
-      "url": "https://nordpoolen.com/kalender",
-      "keys": ["classes"],
-      "evidence": { "classes": "\\bVattengympa, Bodens Simförening, bana\\b" }
-    }],
+    ],
     "schedule": "https://nordpoolen.com/kalender",
     "visit": {
       "notes": [
-        "Undervisningsbassängen är 50–80 cm djup.",
-        "Utomhusbassängen har köldgräns −15 °C."
+        "Undervisningsbassängen är 50–80 cm djup."
       ],
       "links": [
         {
@@ -5146,6 +5290,18 @@
   },
   {
     "id": "bjorknas-utebad",
+    "visitPages": [
+      {
+        "url": "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade",
+        "title": "Bassänger på Björknäs utebad",
+        "rules": [
+          {
+            "pattern": "Poolerna är tempererade[^.]+\\. Här finns en 50-meters simbassäng, .*barnpool och bubbelpool\\.",
+            "text": "Björknäs utebad har tempererade bassänger, med en 50-meters simbassäng, barnpool och bubbelpool."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade",
       "selector": "p:contains('Här finns en 50-meters simbassäng')",
@@ -5186,7 +5342,8 @@
       {
         "name": "Barnbassängen",
         "kind": "leisure"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "visit": {
       "notes": [
@@ -12187,6 +12344,31 @@
             "text": "Bubbelpoolen är stängd tills vidare i väntan på en ny bubbelpool."
           }
         ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+        "title": "Bassänginformation på Gammelstads badhus",
+        "rules": [
+          {
+            "pattern": "^Babybassängen är uppvärmd söndagar\\.$",
+            "text": "Babybassängen i Gammelstad värms upp på söndagar."
+          },
+          {
+            "pattern": "^Bubbelpoolen är stängd tills\\s*vidare\\. En ny bubbelpool ska installeras\\b",
+            "text": "Bubbelpoolen i Gammelstad är stängd tills vidare medan den byts ut."
+          }
+        ]
+      },
+      {
+        "url": "https://visitlulea.se/destinationer/gammelstads-badhus/",
+        "title": "Bassängmått på Gammelstads badhus",
+        "selector": "article.article-destination .article-header p",
+        "rules": [
+          {
+            "pattern": "^På Gammelstads badhus finns det tre olika bassänger; en 25-meters bassäng med bredden 12,5 meter och en barnbassäng på 12,5 x 5 meter samt en plaskbassäng på 8 x 4 meter\\.",
+            "text": "Stora bassängen i Gammelstad är 25 × 12,5 meter, barnbassängen 12,5 × 5 meter och plaskbassängen 8 × 4 meter."
+          }
+        ]
       }
     ],
     "amenitiesPages": [
@@ -12303,7 +12485,7 @@
     }],
     "poolTemperatures": {
       "heading": "Vattentemperatur",
-      "prefixes": { "Lilla bassängen": "Våra bassänger håller en temperatur på omkring" }
+      "allPoolsPrefix": "Våra bassänger håller en temperatur på omkring"
     },
     "amenitiesPages": [
       {
@@ -12388,6 +12570,35 @@
             "text": "Babysim bokas från måndag kl. 18.00 fyra veckor före respektive kursstart."
           }
         ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "title": "Djup och temperatur på Hertsö badhus",
+        "rules": [
+          {
+            "pattern": "^Multibassängen är i grunden inställd på 0,85 meters djup, men dessa tider kommer den vara 1,20 meter djup:\\s*Måndagar 6\\.00-8\\.30, tisdagar 19\\.00-21\\.00 samt torsdagar 6\\.30-8\\.30\\.",
+            "text": "Multibassängen är normalt 0,85 meter djup. Djupet ställs in på 1,2 meter måndag 06.00–08.30, tisdag 19.00–21.00 och torsdag 06.30–08.30."
+          },
+          {
+            "heading": "Vattentemperatur",
+            "pattern": "^Multibassängen kommer vara uppvärmd till ca 33 grader på lördag, söndag samt måndag\\.$",
+            "text": "På Hertsö badhus anger kommunen cirka 33 °C i multibassängen lördag, söndag och måndag."
+          }
+        ]
+      },
+      {
+        "url": "https://www.ncc.se/vara-projekt/hertso-badhus-lulea/",
+        "title": "Bassängmått på Hertsö badhus",
+        "rules": [
+          {
+            "pattern": "^En 25\\s*x\\s*12,5 meters motionsbassäng$",
+            "text": "Motionsbassängen på Hertsö badhus är 25 × 12,5 meter."
+          },
+          {
+            "pattern": "^En 11\\s*x\\s*5,5 meters multibassäng med höj- och sänkbar botten$",
+            "text": "Multibassängen på Hertsö badhus är 11 × 5,5 meter och har höj- och sänkbar botten."
+          }
+        ]
       }
     ],
     "amenitiesPages": [
@@ -12456,28 +12667,16 @@
       {
         "name": "Stora bassängen",
         "length": 25,
-        "kind": "lap",
-        "temperature": [
-          27,
-          28
-        ]
+        "kind": "lap"
       },
       {
         "name": "Plaskbassängen",
-        "kind": "leisure",
-        "temperature": [
-          33,
-          33
-        ]
+        "kind": "leisure"
       },
       {
         "name": "Multibassängen",
         "length": 11,
-        "kind": "teaching",
-        "temperature": [
-          30,
-          30
-        ]
+        "kind": "teaching"
       }
     ],
     "photoSources": [
@@ -12489,6 +12688,29 @@
             "caption": "Hertsö badhus"
           }
         ]
+      }
+    ],
+    "poolTemperatures": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "heading": "Vattentemperatur",
+        "splitOn": ", ",
+        "valueBefore": " och ",
+        "valueOnly": true,
+        "prefixes": {
+          "Stora bassängen": "Stora bassängen håller en temperatur på ",
+          "Multibassängen": "multibassängen "
+        }
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "heading": "Vattentemperatur",
+        "splitOn": " och ",
+        "valueOnly": true,
+        "approximate": true,
+        "prefixes": {
+          "Plaskbassängen": "barnbassängen ca "
+        }
       }
     ]
   },
@@ -12666,6 +12888,17 @@
           {
             "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
             "text": "Även medföljande som inte badar betalar entré."
+          }
+        ]
+      },
+      {
+        "url": "https://visitlulea.se/destinationer/ranea-badhus/",
+        "title": "Bassängmått på Råneå badhus",
+        "selector": "article.article-destination .article-header p",
+        "rules": [
+          {
+            "pattern": "^I Råneå badhus finns det en större bassäng på ca 16 x 8 meter och en plaskbassäng på ca 10 x 2 meter\\.",
+            "text": "Stora bassängen i Råneå är cirka 16 × 8 meter och plaskbassängen cirka 10 × 2 meter."
           }
         ]
       }
@@ -12868,7 +13101,8 @@
     "poolTemperatures": {
       "heading": "Svar på vanligt förekommande frågor om Aronsbadet",
       "allPoolsPrefix": "Hur varmt är vattnet i poolerna? Det håller omkring ",
-      "valueOnly": true
+      "valueOnly": true,
+      "approximate": true
     },
     "name": "Aronsbadet",
     "municipalityCode": "2580",
@@ -12905,7 +13139,8 @@
     "poolTemperatures": {
       "heading": "Svar på vanligt förekommande frågor om Rånepoolen",
       "allPoolsPrefix": "Hur varmt är vattnet i poolerna? Det håller omkring ",
-      "valueOnly": true
+      "valueOnly": true,
+      "approximate": true
     },
     "name": "Rånepoolen",
     "municipalityCode": "2580",
@@ -13045,6 +13280,18 @@
   },
   {
     "id": "arcusbadet",
+    "visitPages": [
+      {
+        "url": "https://firstcamp.se/destinationer/arcus-lulea/arcusbadet",
+        "title": "Bassänger på Arcusbadet",
+        "rules": [
+          {
+            "pattern": "Det tempererade poolområdet på campingen är .* med tre olika pooler, rutschbanor, vågmaskin, barnpool\\b",
+            "text": "Arcusbadets tempererade poolområde har tre pooler, inklusive en barnpool, samt rutschbanor och vågmaskin."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://firstcamp.se/destinationer/arcus-lulea/arcusbadet",
       "keys": ["cafe"],

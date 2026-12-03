@@ -3559,7 +3559,8 @@ test("Pontusbadet and Nordpoolen scope small-pool temperatures to the published 
   refreshNamedPoolTemperatures(pontusSection, undefined, pontus.poolTemperatures, `<main>
     <h3>Vattentemperatur</h3><p>Våra bassänger håller en temperatur på omkring 27–28 grader.
     När det står att lilla bassängen är uppvärmd ligger temperaturen runt 32–33 grader.</p></main>`, pontusSource);
-  assert.deepEqual(pontusSection.pools[1], { ...pontus.pools[1], temperature: [27, 28], temperatureSource: pontusSource });
+  assert.deepEqual(pontusSection.pools, pontus.pools.map(pool =>
+    ({ ...pool, temperature: [27, 28], temperatureSource: pontusSource })));
 
   const nord = registry.find(venue => venue.id === "nordpoolen");
   const nordSection = { pools: nord.pools };
@@ -3567,8 +3568,40 @@ test("Pontusbadet and Nordpoolen scope small-pool temperatures to the published 
   refreshNamedPoolTemperatures(nordSection, undefined, nord.poolTemperatures, `<main>
     <h2>Undervisningsbassäng</h2><p>Djupet varierar mellan 50 och 80 centimeter och vattnet håller cirka 30 grader.</p>
     <h2>Barnbassäng</h2><p>Djupet varierar mellan 15 och 25 centimeter och vattnet håller cirka 33 grader.</p></main>`, nordSource);
-  assert.deepEqual(nordSection.pools.map(pool => pool.temperatureApproximate), [undefined, 30, undefined, undefined, undefined]);
+  assert.deepEqual(nordSection.pools.filter(pool => pool.temperatureApproximate !== undefined)
+    .map(pool => [pool.name, pool.temperatureApproximate]), [["Undervisningsbassängen", 30]]);
   assert.deepEqual(nordSection.pools[1].temperatureSource, nordSource);
+});
+
+test("Luleå basin temperatures retain approximate values and separate Hertsö's extra heating", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const hertso = registry.find(venue => venue.id === "hertso-badhus");
+  const checkedAt = "2026-12-04T08:30:00Z";
+  const source = { url: hertso.url, checkedAt };
+  const section = { pools: hertso.pools };
+  const facts = "<main><h3>Vattentemperatur</h3>" +
+    "<p>Stora bassängen håller en temperatur på 27-28 grader, multibassängen 30 grader och barnbassängen ca 33 grader.</p>" +
+    "<p>Multibassängen kommer vara uppvärmd till ca 33 grader på lördag, söndag samt måndag.</p></main>";
+  for (const config of hertso.poolTemperatures) refreshNamedPoolTemperatures(section, undefined, config, facts, source);
+  assert.deepEqual(section.pools.map(pool => [pool.temperature, pool.temperatureApproximate]), [
+    [[27, 28], undefined], [undefined, 33], [[30, 30], undefined],
+  ]);
+  assert.ok(section.pools.every(pool => pool.temperatureSource.url === hertso.url));
+  const exceptionalOnly = facts.replace(/<p>Stora bassängen[^<]+<\/p>/u, "");
+  const retry = { pools: hertso.pools };
+  for (const config of hertso.poolTemperatures) refreshNamedPoolTemperatures(retry, section, config, exceptionalOnly, source);
+  assert.deepEqual(retry.pools, hertso.pools);
+
+  for (const id of ["aronsbadet", "ranepoolen"]) {
+    const outdoor = registry.find(venue => venue.id === id);
+    const { poolTemperatures } = outdoor;
+    const section = { pools: outdoor.pools };
+    const source = { url: outdoor.url, checkedAt };
+    refreshNamedPoolTemperatures(section, undefined, poolTemperatures, "<main><h2>" + poolTemperatures.heading +
+      "</h2><p>Hur varmt är vattnet i poolerna?<br>Det håller omkring 28 grader.</p></main>", source);
+    assert.deepEqual(section.pools, outdoor.pools.map(pool =>
+      ({ ...pool, temperatureApproximate: 28, temperatureSource: source })));
+  }
 });
 
 test("Åbybadet refreshes each play pool from its own municipal page", async () => {
