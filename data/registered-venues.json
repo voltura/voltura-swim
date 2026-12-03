@@ -1800,6 +1800,11 @@
   },
   {
     "id": "halmstad-arena-bad",
+    "amenitiesPages": [{
+      "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Badet har en hoppbassäng med en enmeterssvikt och ett tremeters hopptorn" }
+    }],
     "name": "Halmstad Arena Bad",
     "municipalityCode": "1380",
     "operator": "Halmstads kommun",
@@ -2230,6 +2235,11 @@
   },
   {
     "id": "haparanda-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "samt hopptorn, svikt och startpallar" }
+    }],
     "contactUrl": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
     "contactSelector": "#svid12_59a3dedb19a7bbde07fa1f8 p:contains('E-post:')",
     "name": "Haparanda simhall",
@@ -11706,6 +11716,11 @@
   },
   {
     "id": "orebadet",
+    "amenitiesPages": [{
+      "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/orebadet.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Hopptorn \\d+ m och \\d+ m$" }
+    }],
     "name": "Orebadet",
     "municipalityCode": "1265",
     "operator": "Sjöbo kommun",
@@ -16292,6 +16307,11 @@
   },
   {
     "id": "parkbadet-sandviken",
+    "amenitiesPages": [{
+      "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Trampoliner på \\d+ och \\d+ meters höjd samt ett \\d+ meters hopptorn" }
+    }],
     "name": "Parkbadet",
     "municipalityCode": "2181",
     "operator": "Sandvikens kommun",
@@ -16873,8 +16893,11 @@
     "id": "fjarran-hojderbadet",
     "amenitiesPages": [{
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "Badkalas anordnas i samarbete med Café Badet" }
+      "keys": ["cafe", "divingTower"],
+      "evidence": {
+        "cafe": "Badkalas anordnas i samarbete med Café Badet",
+        "divingTower": "På helger och under lov är hopptorn och trampolin öppna"
+      }
     }],
     "poolTemperatures": {
       "prefixes": {
@@ -18347,6 +18370,11 @@
   },
   {
     "id": "forsakarsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/forsakarsbadet.4926.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "en plaskbassäng och ett \\d+ meter högt hopptorn" }
+    }],
     "name": "Forsakarsbadet",
     "municipalityCode": "1290",
     "operator": "Kristianstads kommun",
@@ -18546,6 +18574,11 @@
   },
   {
     "id": "torsebrobadet",
+    "amenitiesPages": [{
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/torsebrobadet.4930.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "barnbassäng, \\d+-meters svikt och ett \\d+-meters hopptorn" }
+    }],
     "name": "Torsebrobadet",
     "municipalityCode": "1290",
     "operator": "Torsebro Friluftsbad ekonomisk förening",
@@ -19360,6 +19393,11 @@
   },
   {
     "id": "lammhultsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Lammhultsbadet har två 25-metersbassänger, två hopptorn" }
+    }],
     "name": "Lammhultsbadet",
     "municipalityCode": "0780",
     "operator": "Växjö kommun",
@@ -21505,6 +21543,11 @@
   },
   {
     "id": "ekbacksbadet",
+    "amenitiesPages": [{
+      "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Hoppbassäng med ett fem meter högt hopptorn" }
+    }],
     "name": "Ekbacksbadet",
     "municipalityCode": "1984",
     "operator": "Arboga kommun",
@@ -23729,6 +23772,11 @@
   },
   {
     "id": "framnasbadet",
+    "amenitiesPages": [{
+      "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Det finns 50-meters bassäng, hopptorn \\(" }
+    }],
     "name": "Framnäsbadet",
     "municipalityCode": "1494",
     "operator": "Lidköpings kommun",
@@ -23972,6 +24020,10 @@
       "url": "https://www.kalix.se/Uppleva/SportCity/",
       "keys": ["cafe"],
       "evidence": { "cafe": "konferensrum, café och relaxavdelning" }
+    }, {
+      "url": "https://www.kalix.se/Uppleva/SportCity/Bad/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "I SportCitys stora bassäng.+leka i hopptorn" }
     }],
     "name": "Kalix SportCity",
     "municipalityCode": "2514",
@@ -27100,7 +27152,11 @@
   },
   {
     "id": "aquarena-soderhamn",
-    "amenitiesPage": { "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html", "keys": ["cafe", "relaxArea"] },
+    "amenitiesPage": {
+      "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
+      "keys": ["cafe", "relaxArea", "divingTower"],
+      "evidence": { "divingTower": "Bassängens djup är \\d+[.,]\\d+ meter\\.\\s*Hopptorn \\d+ meter" }
+    },
     "name": "Aquarena Hällåsen",
     "municipalityCode": "2182",
     "operator": "Söderhamns kommun",
