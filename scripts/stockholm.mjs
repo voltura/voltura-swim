@@ -820,8 +820,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   };
   const cityCafe = item.environment === "indoor" && Object.hasOwn(cityCafes, item.id) && cityCafes[item.id];
   if (cityCafe) amenities.cafe ??= { available: true, source: fieldSource(cityCafeReport, cityCafeReviewedAt) };
-  if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) amenities.hotTub = { available: false };
-  if (notices.some(notice => /bastu är igång/iu.test(notice.text))) amenities.sauna = { available: true };
+  if (notices.some(notice => /bubbelpoolen.*stängda/iu.test(notice.text) && !notice.to)) {
+    amenities.hotTub = { available: false, source };
+  }
+  if (notices.some(notice => /bastu är igång/iu.test(notice.text))) amenities.sauna = { available: true, source };
   if (amenities.sauna.available === null && saunaOperatingNormally) amenities.sauna = { available: true, source };
   const confirmedKiosk = item.environment === "outdoor" && outdoorRefreshmentKiosks.has(item.id)
     && facilityPageText($, "Bra att veta").some(line => /^Det finns en kiosk på området som drivs i privat regi\.$/iu.test(line));
