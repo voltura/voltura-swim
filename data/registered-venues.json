@@ -14780,7 +14780,6 @@
     "operator": "Föreningen Kallbadet",
     "format": "kallSwim",
     "url": "https://kallsbadhus.se/",
-    "factsUrl": "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/kalls-badhus",
     "amenities": [
       "sauna",
       "classes"
@@ -14803,6 +14802,16 @@
     "contact": {
       "email": "kallbadet@gmail.com",
       "phone": "+46722006646"
+    },
+    "visit": {
+      "notes": [
+        "Barn och ungdomar som inte kan simma ska alltid vara i målsmans sällskap.",
+        "Hela badet med bastu kan hyras separat."
+      ],
+      "links": [
+        { "title": "Badregler och bassänginformation", "url": "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/kalls-badhus" },
+        { "title": "Priser och privat bokning", "url": "https://kallsbadhus.se/" }
+      ]
     },
     "photoSources": [
       {
@@ -19870,6 +19879,12 @@
   },
   {
     "id": "gullringens-simhall",
+    "amenitiesPages": [{
+      "url": "https://gullringenssimhall.eu/kafeteria",
+      "keys": ["cafe"],
+      "selector": "p:contains('fikabröd')",
+      "evidence": { "cafe": "^Vi tar vårt fikabröd från\\b" }
+    }],
     "name": "Gullringens simhall",
     "municipalityCode": "0884",
     "operator": "Gullringens simhallsförening",
@@ -19895,7 +19910,13 @@
         "caption": "Motionsbassängen i Gullringens simhall"
       }]
     }],
-    "visit": { "links": [{ "title": "Badentré", "url": "https://gullringenssimhall.eu/priser" }] }
+    "visit": {
+      "notes": ["Engångsentré finns. Simhallen kan också hyras privat."],
+      "links": [
+        { "title": "Badentré och hyra", "url": "https://gullringenssimhall.eu/priser" },
+        { "title": "Meny i simhallens kafeteria", "url": "https://gullringenssimhall.eu/kafeteria" }
+      ]
+    }
   },
   {
     "id": "vattenlekpark-grodis",
@@ -20337,6 +20358,10 @@
     "address": "Björnekullavägen 254-18",
     "district": "Torsebro",
     "location": [56.106839, 14.133724],
+    "visit": {
+      "notes": ["Badet är kontantfritt. Betala med Swish eller kort. Kommunens säsongskort för friluftsbad gäller inte här."],
+      "links": [{ "title": "Badentré", "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/torsebrobadet.4930.html#h-Entreavgift" }]
+    },
     "pools": [
       {
         "name": "25-metersbassäng",
