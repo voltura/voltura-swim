@@ -284,7 +284,7 @@ function parseNossebroHours($, venue, source, today) {
     }
   }
   const exceptions = ["julafton", "juldagen", "nyårsafton", "nyårsdagen", "trettondagsafton"]
-    .filter(name => updatedYear && rows.some(row => row.toLowerCase() === name + " stängt"))
+    .filter(name => group === "inomhus" && updatedYear && rows.some(row => row.toLowerCase() === name + " stängt"))
     .map(name => holidayDates(Number(updatedYear) + Number(name === "nyårsdagen" || name === "trettondagsafton"))[name])
     .filter(date => date && date >= today)
     .map(date => ({ from: date, to: date, intervals: [] }));
