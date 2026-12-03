@@ -6501,9 +6501,9 @@
     "operator": "Norsjö kommun",
     "municipalityCode": "2417",
     "format": "datedNorsjo",
-    "url": "https://norsjo.se/kultur-fritid/fritidsanlaggningar/simhall/",
-    "hoursUrl": "https://norsjo.se/kultur-fritid/fritidsanlaggningar/simhall/simhallens-oppettider/",
-    "directory": "https://norsjo.se/kultur-fritid/fritidsanlaggningar/",
+    "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
+    "hoursUrl": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/simhallens-oppettider/",
+    "directory": "https://norsjo.se/kultur-fritid/norsjoarena/",
     "address": "Skolgatan 25",
     "district": "Norsjö",
     "location": [
@@ -6533,7 +6533,7 @@
     },
     "photoSources": [
       {
-        "url": "https://norsjo.se/kultur-fritid/fritidsanlaggningar/simhall/",
+        "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
         "publisher": "Norsjö kommun",
         "images": [
           {
