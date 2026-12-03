@@ -293,7 +293,7 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
 }
 
 function refreshPoolReadings(section, prior, config, html, source, field, read, sourceField = field + "Source") {
-  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, selector, selectors = {}, splitLineBreaks, splitSentences, splitOn } = config;
+  const { heading, headings = {}, prefixes = {}, allPoolsPrefix, suffixes = {}, selector, selectors = {}, splitLineBreaks, splitSentences, splitOn } = config;
   const $ = html === undefined ? undefined : load(html);
   const selectedLines = selection => $(selection).toArray().flatMap(node => {
     if (!splitLineBreaks) return [normal($(node).text())];
@@ -307,7 +307,8 @@ function refreshPoolReadings(section, prior, config, html, source, field, read, 
     const poolHeading = headings[pool.name];
     const poolSelector = selectors[pool.name];
     const prefix = (prefixes[pool.name] ?? allPoolsPrefix)?.toLocaleLowerCase("sv");
-    if (!prefix && !poolHeading) return pool;
+    const suffix = suffixes[pool.name]?.toLocaleLowerCase("sv");
+    if (!prefix && !suffix && !poolHeading) return pool;
     if (!$) {
       const last = prior?.pools?.find(item => item.name === pool.name && item.kind === pool.kind
         && item[sourceField]?.url === source.url);
@@ -316,8 +317,10 @@ function refreshPoolReadings(section, prior, config, html, source, field, read, 
     const scopedLines = poolSelector ? selectedLines(poolSelector) : poolHeading ? facilityPageText($, poolHeading) : lines;
     const groups = splitOn ? scopedLines.flatMap(line => line.split(splitOn)) : scopedLines;
     const poolLines = splitSentences ? groups.flatMap(line => line.split(/(?<=[.!?])\s+/u)) : groups;
-    const readings = poolLines.filter(line => !prefix || line.toLocaleLowerCase("sv").startsWith(prefix))
-      .map(line => read(line, prefix?.length ?? 0)).filter(Boolean);
+    const readings = poolLines.filter(line => {
+      const lower = line.toLocaleLowerCase("sv");
+      return (!prefix || lower.startsWith(prefix)) && (!suffix || lower.endsWith(suffix));
+    }).map(line => read(line, prefix?.length ?? 0)).filter(Boolean);
     if (readings.length && readings.every(value => String(value) === String(readings[0]))) {
       return { ...pool, [field]: readings[0], [sourceField]: source };
     }

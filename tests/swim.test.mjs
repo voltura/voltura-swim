@@ -3655,6 +3655,60 @@ test("Actic and partner pool temperatures follow their named basin and published
   }
 });
 
+test("Aquarena scopes basin temperatures and expires dated renovation details", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "aquarena-soderhamn");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const regular = "<table><caption>Öppettider Aquarena</caption><tr><th>Dag</th><th>Öppet</th></tr>" +
+    days.map(day => "<tr><td>" + day + "</td><td>07.00-20.00</td></tr>").join("") + "</table>";
+  const holidays = "<table><caption>Öppettider helgdagar</caption><tr><th>Helgdag</th><th>Öppet</th></tr>" +
+    "<tr><td>Nyårsdagen</td><td>Stängt</td></tr></table>";
+  const hours = regular + holidays + "<div class='sv-text-portlet-content'>Kassan stänger en timme innan. " +
+    "Bassängerna stänger 30 minuter innan.</div>";
+  const facts = "<main><p>Just nu pågår en ombyggnation i Barn- och äventyrsdelen. Följande gäller:" +
+    "- Barndelen/Lagunen är öppen förutom 8-11/12 (v. 50). - Rutschkanan är stängd. Öppnar fredag 18/12.</p>" +
+    "<h3>Stora bassängen</h3><p>7 stycken 25 meter långa simbanor med varierande djup från 1,2m till 1,8m. " +
+    "Temperatur ca. 26-27 grader.</p><h3>Undervisningsbassängen</h3><p>Temperatur ca. 32-33 grader.</p>" +
+    "<h3>Hoppdelen</h3><p>Bassängens djup är 3.8 meter.</p>" +
+    "<p>Här finns vår barnbassäng Lagunen. Temperatur ca. 33 grader.</p></main>";
+  const stamp = "2026-12-04T08:30:00Z";
+  const run = (today, previous) => importRegistered(async url => {
+    if (url === venue.url) return facts;
+    if (url === venue.hoursUrl) return hours;
+    throw new Error("Unconfigured fixture URL " + url);
+  }, async (name, fn) => {
+    if (name !== venue.name && !name.startsWith(venue.url.split("/aquarena-hallasen")[0])) return;
+    try { return await fn(); } catch { return undefined; }
+  }, previous, stamp, today);
+  const result = await run("2026-12-04");
+  const section = result.find(facility => facility.id === venue.id).sections[0];
+  assert.deepEqual(section.pools.map(pool => [pool.temperature, pool.temperatureApproximate]), [
+    [[26, 27], undefined], [[32, 33], undefined], [undefined, 33], [undefined, undefined],
+  ]);
+  assert.equal(section.pools[0].lanes, 7);
+  assert.deepEqual(section.pools[2].temperatureSource, { url: venue.url, checkedAt: stamp });
+  const [lagoon, slide] = venue.visitPages.filter(page => page.validTo).map(page => page.rules[0].text);
+  assert.ok(section.visit.notes.includes(lagoon));
+  assert.ok(section.visit.notes.includes(slide));
+  const later = await run("2026-12-12", { facilities: result });
+  const laterNotes = later.find(facility => facility.id === venue.id).sections[0].visit.notes;
+  assert.ok(!laterNotes.includes(lagoon));
+  assert.ok(laterNotes.includes(slide));
+  const expired = await run("2026-12-18", { facilities: later });
+  assert.ok(!expired.find(facility => facility.id === venue.id).sections[0].visit.notes.includes(slide));
+});
+
+test("Iggesund assigns both readings from the shared sentence to their named basins", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "iggesunds-badhus");
+  const section = { pools: venue.pools };
+  const source = { url: venue.url, checkedAt: "2026-12-04T08:30:00Z" };
+  refreshNamedPoolTemperatures(section, undefined, venue.poolTemperatures, "<main><ul>" +
+    "<li>en vattentemperatur på 28 grader i stora bassängen och 32,5 grader i barnbassängen.</li>" +
+    "<li>en bubbelpool som håller 38 grader</li></ul></main>", source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[28, 28], [32.5, 32.5], undefined]);
+});
+
 test("Sundbyberg keeps seasonal water temperatures and dated activity restrictions attached to their pool", async () => {
   const home = "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym";
   const hours = ["Simhallens öppettider", "Gymmets öppettider", "Kaféet och receptionens öppettider"].map(title =>

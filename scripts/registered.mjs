@@ -16444,8 +16444,9 @@ async function refreshJonkopingPluspolare(section, prior, name, fetchOfficial, t
   if (section.visit || included) section.visit = { notes, links };
 }
 
-async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial, trySource) {
-  for (const { url, title, rules, selector, requiredText, pdfPage, linkedFrom } of pages) {
+async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial, trySource, today) {
+  for (const { url, title, rules, selector, requiredText, pdfPage, linkedFrom, validTo } of pages) {
+    if (validTo && validTo < today) continue;
     const confirmed = await trySource(url, async () => {
       if (linkedFrom) {
         const index = load(await fetchOfficial(linkedFrom));
@@ -16813,7 +16814,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           await collectGoteborgAccessibility(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp);
         }
         if (venue.visitPages) {
-          await refreshRegisteredVisitPages(facility.sections[0], prior, venue.visitPages, fetchOfficial, trySource);
+          await refreshRegisteredVisitPages(facility.sections[0], prior, venue.visitPages, fetchOfficial, trySource, today);
         }
         if (venue.umeaKompiskortName) {
           await refreshRegisteredVisitPages(facility.sections[0], prior, [{
