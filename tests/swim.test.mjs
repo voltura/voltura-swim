@@ -5,7 +5,7 @@ import test from "node:test";
 import { load } from "cheerio";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus,
-  refreshStockholmFacilityAmenities, refreshVallingbyRenovation } from "../scripts/stockholm.mjs";
+  refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
@@ -1461,17 +1461,15 @@ test("Vällingby's renovation uses the more recent city update and keeps planned
   const section = date => parseSection('<main><h1>Vällingby simhall (stängd för renovering)</h1><p>Simhallen har stängt. Vi räknar med att öppna igen i augusti 2028.</p>' +
     '<h3>Nälstabadet tar över verksamheten</h3><ul><li>50-metersbassäng</li></ul><a href="' + project + '">Renovering av Vällingby simhall</a>' +
     '<p class="last-updated"><time datetime="' + date + '"></time></p></main>', item, stamp);
-  const timeline = '<h2>Preliminär tidsplan</h2><p>Upphandlingen gör att tiden för färdigställande är osäker.</p>';
+  const timeline = '<h2>Preliminär tidsplan</h2><p>Projektet hade byggstart 2025. Just nu pågår en upphandling vilket gör det svårt att uppskatta en tid för färdigställande. Vi återkommer kring detta längre fram.</p>';
   const projectHtml = '<link rel="canonical" href="' + project + '"><main><h2>Renoveringen och ombyggnaden innebär:</h2><ul><li>En ny undervisningsbassäng byggs.</li></ul>' +
     timeline + '<h2>Aktuell information för dig som besökare</h2><p>Anläggningen är stängd under renoveringstiden.</p>' +
     '<p class="last-updated"><time datetime="2026-02-26"></time></p></main>';
   const trySource = async (url, run) => { assert.equal(url, project); return run(); };
   const old = section("2025-06-09");
   old.notices.push({ ...old.closure, url: "https://sites.google.com/view/statussimhallarna/" });
-  await refreshVallingbyRenovation(old, undefined, () => projectHtml, trySource, stamp);
-  assert.equal(old.closure.url, project);
-  assert.match(old.closure.text, /undervisningsbassäng byggs/u);
-  assert.match(old.closure.text, /tiden för färdigställande är osäker/u);
+  await refreshStockholmRenovation(old, undefined, () => projectHtml, trySource, stamp);
+  assert.deepEqual(old.closure, { text: "Stängt för renovering. Staden har ännu inget nytt öppningsdatum.", url: project });
   assert.deepEqual(old.pools, []);
   assert.equal(old.poolCount, undefined);
   assert.match(old.visit.notes[0], /planeras en 25-metersbassäng och två undervisningsbassänger med höj- och sänkbar botten/u);
@@ -1479,33 +1477,68 @@ test("Vällingby's renovation uses the more recent city update and keeps planned
   assert.match(old.visit.links[1].url, /^https:\/\/meetingspublic\.stockholm\.se\/.*mote-2024-09-23/u);
   assert.deepEqual(old.notices, []);
   const outage = section("2025-06-09");
-  await refreshVallingbyRenovation(outage, old, undefined, async () => undefined, "2026-12-03T09:00:00Z");
+  await refreshStockholmRenovation(outage, old, undefined, async () => undefined, "2026-12-03T09:00:00Z");
   assert.deepEqual(outage.closure, old.closure);
   assert.deepEqual(outage.sources.details, old.sources.details);
   const newer = section("2026-10-01");
-  await refreshVallingbyRenovation(newer, old, () => projectHtml, trySource, stamp);
+  await refreshStockholmRenovation(newer, old, () => projectHtml, trySource, stamp);
   assert.equal(newer.closure.url, item.url);
   const withdrawn = section("2025-06-09");
-  await refreshVallingbyRenovation(withdrawn, old, () => projectHtml.replace(timeline, ""), trySource, stamp);
+  await refreshStockholmRenovation(withdrawn, old, () => projectHtml.replace(timeline, ""), trySource, stamp);
   assert.equal(withdrawn.closure.url, item.url);
 });
 
-test("Älvsjöbadet links replacement pool dimensions while the operator announces renovation closure", () => {
+test("Älvsjöbadet uses the city’s explicit seasonal reopening plan without publishing opening hours", async () => {
   const project = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
   const item = { id: "alvsjobadet", name: "Älvsjöbadet", environment: "outdoor",
     url: "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/alvsjobadet/" };
   const stamp = "2026-12-03T08:30:00Z";
-  const heading = "<main><h1>Älvsjöbadet</h1><p>Badet renoveras och är stängt 2026.</p>";
-  const site = parseSection(heading + `<p><a href="${project}">Älvsjöbadet renoveras</a></p></main>`, item, stamp);
-  assert.deepEqual(site.closure, { text: "Badet renoveras och är stängt 2026.", url: item.url, to: "2026-12-31" });
+  const heading = "<main><h1>Älvsjöbadet</h1><p>Badet renoveras och är stängt 2026. Välkommen till våra andra bassänger.</p>"
+    + '<p>Badet renoveras och är stängt under säsongen 2026.</p><p class="last-updated"><time datetime="2026-05-05"></time></p>';
+  const siteHtml = heading + `<p><a href="${project}">Älvsjöbadet renoveras</a></p></main>`;
+  const site = parseSection(siteHtml, item, stamp);
+  assert.deepEqual(site.closure, { text: "Badet renoveras och är stängt under säsongen 2026.", url: item.url, to: "2026-12-31" });
+  site.notices.push({ text: "Undervisninsbassängen är stängd tillsvidare Sommaren 2023 finns ingen kiosk på området",
+    url: "https://sites.google.com/view/statusutomhusbassanger/startsida", ongoing: true });
+  const opening = "Sommaren 2027 – Älvsjöbadet planerar att öppna igen.";
+  const projectHtml = `<link rel="canonical" href="${project}"><main><h2>Tidsplan för renoveringen</h2>
+    <p>Planering pågår och tidsplanen kan förändras.</p><ul><li>Sommaren 2026 – Stängt för renovering.</li>
+    <li>${opening}</li></ul><p class="last-updated"><time datetime="2026-09-14"></time></p></main>`;
+  const trySource = async (url, run) => { assert.equal(url, project); return run(); };
+  await refreshStockholmRenovation(site, undefined, () => projectHtml, trySource, stamp);
+  assert.deepEqual(site.closure, { text: "Stängt för renovering. Planerad öppning sommaren 2027.", url: project });
+  assert.deepEqual(site.notices, []);
   assert.deepEqual(site.pools, []);
   assert.equal(site.poolCount, undefined);
   assert.deepEqual(site.hours, []);
   assert.deepEqual(site.schedules, []);
   assert.match(site.visit.notes[0], /planeras tre uppvärmda bassänger.*25 × 13,2 m.*20 × 12 m.*7 × 7 m/u);
   assert.deepEqual(site.visit.links.map(link => link.url), [project, "https://www.berndorf-baederbau.com/en/referenzen/2586"]);
+  const completion = parseSection(siteHtml, item, stamp);
+  await refreshStockholmRenovation(completion, site, () => projectHtml.replace(opening, "Sommaren 2027 – Byggarbetet beräknas vara klart."), trySource, stamp);
+  assert.equal(completion.closure.url, item.url);
+  const outage = parseSection(siteHtml, item, stamp);
+  await refreshStockholmRenovation(outage, site, undefined, async () => undefined, "2026-12-03T09:00:00Z");
+  assert.deepEqual(outage.closure, site.closure);
+  assert.deepEqual(outage.sources.details, site.sources.details);
   const noProject = parseSection(heading + "</main>", item, stamp);
   assert.deepEqual(noProject.visit, { notes: [], links: [] });
+});
+
+test("Nytorpsbadet reports completion of water treatment works without assigning a reopening date", () => {
+  const item = { id: "nytorpsbadet", name: "Nytorpsbadet", environment: "outdoor",
+    url: "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/nytorpsbadet/" };
+  const works = "Arbete pågår med badets reningssystem för att förbättra kvalitén på badvattnet. Klart sommaren 2027.";
+  const html = `<main><div class="unit-message"><p>${works}</p></div><h1>Nytorpsbadet</h1>
+    <div><h2>Öppettider</h2><dl class="regular-opening-hours-list">
+    <dt>Måndag–fredag</dt><dd>10.00–20.00</dd><dt>Lördag–söndag</dt><dd>10.00–19.00</dd>
+    </dl></div></main>`;
+  const section = parseSection(html, item, "2026-12-03T08:30:00Z");
+  assert.deepEqual(section.notices, [{ text: works, url: item.url, ongoing: true }]);
+  assert.equal(section.closure, undefined);
+  assert.equal(section.hours[0].validFrom, undefined);
+  assert.match(section.visit.links[0].url, /^https:\/\/meetingspublic\.stockholm\.se\/.*mote-2026-03-24/u);
+  assert.deepEqual(parseSection(html.replace("unit-message", "regular-content"), item, "2026-12-03T08:30:00Z").notices, []);
 });
 
 test("Medley refresh keeps a municipal diving tower answer only while supported", async () => {

@@ -14,6 +14,9 @@ const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-a
 const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2024-09-23/agenda/r2r5-utl-upprustning-och-ombyggnad-av-vallingby-sim-och-idrottshallpdf?downloadMode=open#page=9";
 const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
 const alvsjobadetPoolBuilder = "https://www.berndorf-baederbau.com/en/referenzen/2586";
+const nytorpsbadetDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-03-24/agenda/signerad-renovering-av-vattenrening-och-bassang-nytorpsbadet-del-av-hammarbyhojden-11-genomforandebeslutpdf-78816?downloadMode=open#page=5";
+const renovationProjects = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject };
+const alvsjobadetSeasonClosure = /^Badet renoveras och är stängt (?:under säsongen )?(20\d{2})\.$/iu;
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=4";
 const jarvabadetLapPhoto = "https://motionera.stockholm/optimized/serviceunitspage/filer/hitta/6187e272-9fc9-48a3-975f-9f5e7a9ef362.jpeg";
 const eriksdalVenue = "https://foretagsservice.stockholm/hitta-plats-lokal-och-anlaggning-for-evenemang/evenemangsanlaggning/eriksdalsbadet/";
@@ -447,21 +450,43 @@ function pageUpdateDate($) {
   return /^\d{4}-\d{2}-\d{2}$/u.test(date ?? "") ? date : undefined;
 }
 
-export async function refreshVallingbyRenovation(section, previous, fetchOfficial, trySource, checkedAt) {
-  if (!section.closure || !section.visit.links.some(link => link.url === vallingbyProject)) return;
-  const update = await trySource(vallingbyProject, async () => {
-    const $ = load(await fetchOfficial(vallingbyProject));
-    if ($("link[rel=canonical]").attr("href") !== vallingbyProject) throw new Error("Unexpected renovation project");
-    const block = title => $("main h2").filter((_, h) => title.test(normal($(h).text()))).first().next();
-    const closure = normal(block(/^Aktuell information för dig som besökare$/iu).text()).match(/^Anläggningen är stängd under renoveringstiden\./iu)?.[0];
-    const timeline = normal(block(/^Preliminär tidsplan$/iu).filter("p").text());
-    const basin = block(/^Renoveringen och ombyggnaden innebär/iu).children("li").toArray()
-      .map(li => normal($(li).text())).find(line => /^En ny undervisningsbassäng byggs\.$/iu.test(line));
-    if (!closure || !timeline || timeline.length > 500) return null;
-    return { closure: { text: [closure, basin, timeline].filter(Boolean).join(" "), url: vallingbyProject },
-      source: { url: vallingbyProject, checkedAt, referenceDate: pageUpdateDate($) } };
+function vallingbyRenovationText($) {
+  const paragraph = title => $("main h2").filter((_, h) => title.test(normal($(h).text()))).first().next("p");
+  const closure = normal(paragraph(/^Aktuell information för dig som besökare$/iu).text())
+    .match(/^Anläggningen är stängd under renoveringstiden\./iu)?.[0];
+  const timeline = normal(paragraph(/^Preliminär tidsplan$/iu).text());
+  if (!closure || !timeline || timeline.length > 500) return undefined;
+  const uncertainty = /pågår en upphandling vilket gör det svårt att uppskatta en tid för färdigställande/iu.test(timeline);
+  return uncertainty ? "Stängt för renovering. Staden har ännu inget nytt öppningsdatum." : closure + " " + timeline;
+}
+
+function alvsjobadetRenovationText($, facilityClosure) {
+  const closedYear = facilityClosure.match(alvsjobadetSeasonClosure)?.[1];
+  if (!closedYear) return undefined;
+  const timeline = $("main h2").filter((_, h) => /^Tidsplan för renoveringen$/iu.test(normal($(h).text()))).first()
+    .nextUntil("h2").filter("ul").children("li").toArray().map(node => normal($(node).text()));
+  const opening = timeline.find(line =>
+    /^Sommaren 20\d{2} [–-] Älvsjöbadet planerar att öppna igen\.$/iu.test(line));
+  const season = opening?.match(/^Sommaren (20\d{2})/iu)?.[1];
+  if (season && season > closedYear) return "Stängt för renovering. Planerad öppning sommaren " + season + ".";
+}
+
+export async function refreshStockholmRenovation(section, previous, fetchOfficial, trySource, checkedAt) {
+  if (section.id === "alvsjobadet") {
+    // The status feed still displays a notice from the 2023 season for the old facility.
+    section.notices = section.notices.filter(notice => notice.url !== outdoorStatus
+      || !/^Undervisninsbassängen är stängd tillsvidare Sommaren 2023 finns ingen kiosk på området$/iu.test(notice.text));
+  }
+  const url = renovationProjects[section.id];
+  if (!url || !section.closure || !section.visit.links.some(link => link.url === url)) return;
+  if (section.id === "alvsjobadet" && !alvsjobadetSeasonClosure.test(section.closure.text)) return;
+  const update = await trySource(url, async () => {
+    const $ = load(await fetchOfficial(url));
+    if ($("link[rel=canonical]").attr("href") !== url) throw new Error("Unexpected renovation project");
+    const text = section.id === "alvsjobadet" ? alvsjobadetRenovationText($, section.closure.text) : vallingbyRenovationText($);
+    return text ? { closure: { text, url }, source: { url, checkedAt, referenceDate: pageUpdateDate($) } } : null;
   });
-  const project = update === undefined && previous?.closure?.url === vallingbyProject
+  const project = update === undefined && previous?.closure?.url === url
     ? { closure: previous.closure, source: previous.sources.details } : update;
   if (!project?.source?.referenceDate || !section.sources.facts.referenceDate
       || project.source.referenceDate < section.sources.facts.referenceDate) return;
@@ -615,8 +640,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const heading = normal(main.find("h1").text());
   const lead = main.find("p").toArray().slice(0, 8).map(node => normal($(node).text()));
-  const closureText = /stängd för renovering/iu.test(heading) ? lead.find(text => /har stängt|är stängd/iu.test(text)) ?? heading
-    : lead.find(text => /^(?:anläggningen|simhallen|badet|utomhusbadet) (?:är|har) stäng(?:d|t) (?:för säsongen|tills vidare|tillsvidare|för renovering)|^stängt för säsongen|^badet renoveras och är stängt/iu.test(text));
+  const alvsjobadetClosure = item.id === "alvsjobadet" ? lead.find(text => alvsjobadetSeasonClosure.test(text)) : undefined;
+  const closureText = alvsjobadetClosure ?? (/stängd för renovering/iu.test(heading) ? lead.find(text => /har stängt|är stängd/iu.test(text)) ?? heading
+    : lead.find(text => /^(?:anläggningen|simhallen|badet|utomhusbadet) (?:är|har) stäng(?:d|t) (?:för säsongen|tills vidare|tillsvidare|för renovering)|^stängt för säsongen|^badet renoveras och är stängt/iu.test(text)));
   const closureYear = closureText?.match(/\b(?:stängt|säsongen) (20\d{2})\b/iu)?.[1];
   const closure = closureText ? { text: closureText, url: item.url, ...(closureYear ? { to: closureYear + "-12-31" } : {}) } : undefined;
   if (!closure && !hours.some(group => group.kind === "swim") && item.id !== "nalstabadet-outdoor-directory") {
@@ -825,7 +851,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const maintenance = item.id === theatre && links.find(link => link.url === eriksdalMaintenance);
   if (maintenance) visitLinks.push(maintenance);
   if (womensBooking) visitLinks.push(womensBooking);
-  const projectUrl = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject }[item.id];
+  const projectUrl = renovationProjects[item.id];
   const projectLink = closure && links.find(link => link.url === projectUrl);
   if (projectLink) {
     visitLinks.push(projectLink);
@@ -838,6 +864,14 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       visitLinks.push({ title: "Bassängernas mått enligt bassängbyggaren", url: alvsjobadetPoolBuilder });
     }
   }
+  if (item.id === "nytorpsbadet") {
+    const works = main.find(".unit-message p").toArray().map(node => normal($(node).text())).find(text =>
+      /^Arbete pågår med badets reningssystem för att förbättra kvalitén på badvattnet\. Klart sommaren 20\d{2}\.$/iu.test(text));
+    if (works) {
+      notices.unshift({ text: works, url: item.url, ongoing: true });
+      visitLinks.push({ title: "Stadens beslut om renoveringen", url: nytorpsbadetDecision });
+    }
+  }
   if (jarvabadetLayout) visitLinks.push({ title: "Bassängernas mått", url: jarvabadetCompletionReport });
   const generalVisitNotes = [...new Set(visitNotes)].slice(0, 10);
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
@@ -848,7 +882,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos,
     visit: { notes: [...new Set([...visitOffers, ...poolAccessNotes, ...accessEquipment, ...generalVisitNotes])], links: visitLinks },
-    sources: { hours: source, facts: item.id === "vallingby-simhall" && projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
+    sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
     outdoorStatusRequired: item.environment === "outdoor",
   };
