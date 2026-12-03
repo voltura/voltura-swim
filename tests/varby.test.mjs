@@ -29,7 +29,10 @@ test("Vårby operator refresh collects venue-specific pools, public schedules, h
   assert.deepEqual(section.pools.map(p => [p.kind, p.length, p.lanes, p.temperature]), [
     ["lap", 25, 4, [27.5, 27.5]], ["teaching", 9.3, undefined, [31.5, 31.5]],
   ]);
-  assert.match(section.visit.notes[1], /djup 80–100 cm, tillgänglig för allmänheten/);
+  assert.ok(section.visit.notes.some(note => /djup 80–100 cm, tillgänglig för allmänheten/.test(note)));
+  assert.ok(section.visit.notes.includes("Simhallen tar inte emot kontanter."));
+  assert.ok(section.visit.notes.includes("Välj knappval 5 när du ringer simhallen."));
+  assert.deepEqual(section.visit.links, [{ title: "Badentré", url: "https://www.sodertornsim.se/sida/?ID=95121" }]);
   assert.equal(section.amenities.sauna.available, true);
   assert.equal(section.amenities.classes.available, true);
   assert.deepEqual(section.holidays, [{ name: "trettondagen", kind: "closed" }]);

@@ -2458,6 +2458,13 @@
     "format": "acticTabs",
     "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
     "schedule": "#bassangschema",
+    "visit": {
+      "notes": [
+        "Engångsentré finns. Även medföljande som inte badar betalar entré.",
+        "Badet har två gemensamma omklädningsrum och saknar enskilda omklädningsutrymmen."
+      ],
+      "links": [{ "title": "Badentré", "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/#priser" }]
+    },
     "pools": [
       {
         "name": "25 m",
@@ -6297,6 +6304,13 @@
     "district": "Vårby",
     "address": "Vårby Allé 30 A",
     "factsUrl": "https://www.sodertornsim.se/sida/?ID=95061",
+    "visit": {
+      "notes": [
+        "Simhallen tar inte emot kontanter.",
+        "Välj knappval 5 när du ringer simhallen."
+      ],
+      "links": [{ "title": "Badentré", "url": "https://www.sodertornsim.se/sida/?ID=95121" }]
+    },
     "location": [
       59.26478,
       17.88131
