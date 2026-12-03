@@ -555,5 +555,25 @@
   "alvdalens-simhall": {
     "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",
     "evidence": "babysim pågår|märk anmälan med babysim|anmälan (?:till|för) (?:vårens |höstens )?babysim"
+  },
+  "himlabadet": {
+    "url": "https://himlabadet.se/boka/kurser/babysim-minisim/",
+    "evidence": "För att börja babysim ska barnet vara minst 3 månader"
+  },
+  "medley-harjagersbadet": {
+    "url": "https://www.sknereus.se/start/?ID=486558",
+    "evidence": "Babysim på Harjagersbadet"
+  },
+  "medley-logarangsbadet": {
+    "url": "https://www.medley.se/logarangsbadet/babysimskola/",
+    "evidence": "Simskola för baby Lögarängsbadet"
+  },
+  "sydpoolen": {
+    "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/simskola/",
+    "evidence": "På Actic Södertälje Sydpoolen hittar du en lekfull och trygg simskola med babysim"
+  },
+  "uppsala-simarena": {
+    "url": "https://upsalasimsallskap.myclub.se/menu/pages/29481/",
+    "evidence": "Bassäng:\\s*Multibassängen på Uppsala Simarena"
   }
 }
