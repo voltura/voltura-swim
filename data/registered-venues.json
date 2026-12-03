@@ -892,6 +892,15 @@
   },
   {
     "id": "njurundahallen",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://cdn.sportadmin.se/1121/60f15139509212c9431ab446aae23990063bfc58865dff776ddd4729f69d3650.pdf#page=2",
+          "checkedAt": "2026-12-03T22:46:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
       "keys": ["relaxArea"],
@@ -1147,6 +1156,15 @@
   },
   {
     "id": "malandsbadet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 7,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1933917%2C8966714%2C1934057%2C8966854&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T22:50:00Z"
+        }
+      }
+    },
     "name": "Malandsbadet",
     "municipalityCode": "2281",
     "operator": "Sundsvalls kommun",
@@ -1172,6 +1190,15 @@
   },
   {
     "id": "nackstabadet",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1921316%2C8952465%2C1921596%2C8952745&WIDTH=768&HEIGHT=768&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T22:47:00Z"
+        }
+      }
+    },
     "name": "Nackstabadet",
     "municipalityCode": "2281",
     "operator": "Föreningen Nackstabadet",
@@ -1232,6 +1259,15 @@
   },
   {
     "id": "stodehuset-utebad",
+    "reviewedLapPoolLaneCounts": {
+      "Utomhusbassäng": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1844576%2C8958332%2C1844716%2C8958472&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T22:50:00Z"
+        }
+      }
+    },
     "outdoorSummerOnly": "Sommartid finns även en utomhusbassäng och en barnplask.",
     "facilityId": "stodehuset",
     "name": "Stödehusets utebad",
@@ -1779,6 +1815,15 @@
   {
     "id": "himlabadet-utebad",
     "poolDetailsFormat": "himlabadetOutdoor",
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassäng": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://usercontent.one/wp/www.sundsvallsss.se/wp-content/uploads/2025/04/InbjudanSundsvallSim-2025.pdf?media=1705750132#page=2",
+          "checkedAt": "2026-12-03T22:45:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://himlabadet.se/motionssim/utebad/",
       "keys": ["cafe"],
@@ -19841,6 +19886,28 @@
   },
   {
     "id": "fjarran-hojderbadet",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassäng": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
+          "checkedAt": "2026-12-03T22:44:00Z"
+        }
+      }
+    },
+    "visitPages": [{
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/motion-och-kvallssim/",
+      "title": "Motionssim på Fjärran Höjderbadet",
+      "rules": [{
+        "heading": "Motionssimma inomhus",
+        "pattern": "Bana 6 är avsedd för snabba simmare, medan banorna 7 och 8 är till för motionssimmare\\.",
+        "text": "I 25-metersbassängen är bana 6 en snabbana och banorna 7–8 är för motionssim."
+      }, {
+        "heading": "Lediga banor i simhallen",
+        "pattern": "^I receptionen finns en skärm som visar dagens bokningar\\. Om den bana du vill simma på är ledig är du välkommen att använda den\\.$",
+        "text": "Övriga banor i simhallen kan användas när de är obokade. Dagens bokningar visas i receptionen."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
       "keys": ["cafe", "divingTower"],
@@ -19893,6 +19960,15 @@
   },
   {
     "id": "fjarran-hojderbadet-utomhus",
+    "reviewedLapPoolLaneCounts": {
+      "50-metersbassäng": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1906967%2C8549026%2C1907247%2C8549306&WIDTH=768&HEIGHT=768&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T22:49:00Z"
+        }
+      }
+    },
     "facilityId": "fjarran-hojderbadet",
     "name": "Fjärran Höjderbadets utebad",
     "municipalityCode": "2180",
