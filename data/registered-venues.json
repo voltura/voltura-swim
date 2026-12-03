@@ -20327,6 +20327,7 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "rosenlundsbadet",
+    "poolDetailsFormat": "rosenlund",
     "contactUrl": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/oppettider-och-kontakt",
     "contactSelector": "main",
     "name": "Rosenlundsbadet",
@@ -20409,6 +20410,7 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "norrahammar-sportcenter",
+    "poolDetailsFormat": "norrahammar",
     "name": "Norrahammar Sportcenter",
     "format": "jonkopingHours",
     "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter",
@@ -20430,10 +20432,6 @@
         "name": "25-metersbassäng",
         "length": 25,
         "kind": "lap"
-      },
-      {
-        "name": "Undervisningsbassäng",
-        "kind": "teaching"
       }
     ],
     "groups": [
