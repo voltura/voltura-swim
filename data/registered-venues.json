@@ -2554,8 +2554,11 @@
     },
     "amenitiesPages": [{
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "I vårt kafé kan du fika eller köpa enklare mat" }
+      "keys": ["cafe", "relaxArea"],
+      "evidence": {
+        "cafe": "I vårt kafé kan du fika eller köpa enklare mat",
+        "relaxArea": "^Romerska badet är en plats för total avkoppling\\b"
+      }
     }, {
       "url": "https://www.haninge.se/uppleva-och-gora/idrott-och-friluftsliv/idrottsanlaggningar/torvalla-sporthallar/",
       "accessibilityGuide": {
@@ -2580,6 +2583,13 @@
     "factsUrl": "vart-utbud/",
     "address": "Dalarövägen 66",
     "district": "Handen",
+    "visit": {
+      "notes": ["Romerska badet ingår i kombientrén, har 16-årsgräns och är öppet olika dagar för kvinnor och män."],
+      "links": [
+        { "title": "Romerska badets öppettider", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/oppettider/" },
+        { "title": "Priser och kombientré", "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/priser/" }
+      ]
+    },
     "pools": [
       {
         "name": "25 m",

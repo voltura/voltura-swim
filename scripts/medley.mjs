@@ -637,7 +637,18 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
   };
   if (!upcoming) {
-    collectFacilityFeatures(section, $, checkedAt, [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text]);
+    const facilityLines = [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text];
+    collectFacilityFeatures(section, $, checkedAt, facilityLines);
+    if (venue.id === "jarfallabadet" && factsPage("link[rel=canonical]").attr("href") === poolFactsUrl(venue)
+      && !facilityLines.some(line => temporarilyUnavailable.exec(line)?.[1]?.toLowerCase() === "relaxavdelningen")) {
+      const url = venue.url + "relax/boka-aufguss/";
+      const listed = factsPage("main a[href]").toArray().some(node =>
+        [url, new URL(url).pathname].includes(factsPage(node).attr("href")) && normal(factsPage(node).text()) === "Boka aufguss");
+      if (listed) {
+        section.amenities.relaxArea = { available: true, source: section.sources.facts };
+        section.visit.links.push({ title: "Boka aufguss", url });
+      }
+    }
     const towerTimetable = openingData.divingTowerHours && hoursPage("link[rel=canonical]").attr("href") === source.url;
     if (towerTimetable ||
         hoursPage("p").toArray().some(node => /\(\d+:ans hopptorn öppet\)/iu.test(normal(hoursPage(node).text())))) {
