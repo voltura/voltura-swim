@@ -61,6 +61,7 @@ const relatedPageTitles = {
 };
 const unavailable = /\b(?:ingen|inget|inga|saknar|utan|tillfälligt stäng[td]\p{L}*|permanent stäng[td]\p{L}*|stäng[td] tills vidare|finns inte|är inte tillgänglig|får inte)\b/iu;
 const normalize = text => text.replace(/\s+/gu, " ").trim();
+const countWords = { två: 2, tre: 3, fyra: 4 };
 
 export function visitorAmenities(entries) {
   const available = entries.filter(entry => typeof entry === "string" && !unavailable.test(entry)).map(normalize);
@@ -78,7 +79,13 @@ export function reviewedAmenityOffers(entries, facilityName, { evidence = {}, un
   const offers = { ...visitorAmenities(entries), ...publishedFacilityOffers(entries) };
   for (const [key, expression] of Object.entries(evidence)) {
     const pattern = new RegExp(expression, "iu");
-    if (entries.some(line => !unavailable.test(line) && pattern.test(line))) offers[key] = { available: true };
+    const matches = entries.filter(line => !unavailable.test(line)).map(line => pattern.exec(line)).filter(Boolean);
+    if (!matches.length) continue;
+    const counts = [...new Set(matches.map(match => {
+      const count = match.groups?.count?.toLowerCase();
+      return countWords[count] ?? Number(count);
+    }).filter(count => Number.isSafeInteger(count) && count > 0))];
+    offers[key] = { available: true, ...(counts.length === 1 && { count: counts[0] }) };
   }
   for (const [key, expression] of Object.entries(unavailableEvidence)) {
     const pattern = new RegExp(expression, "iu");

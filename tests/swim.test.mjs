@@ -985,6 +985,46 @@ test("venue-specific visitor offers respect a documented closure on the same pag
   });
 });
 
+test("reviewed amenity counts require an explicit quantity and yield to an indefinite closure", () => {
+  const config = { evidence: {
+    sauna: "^(?<count>två|tre|fyra|\\d+) bastur\\.$",
+    hotTub: "^(?<count>\\d+) bubbelpooler\\.$",
+  } };
+  assert.deepEqual(reviewedAmenityOffers(["Fyra bastur.", "2 bubbelpooler."], "Exempelbadet", config), {
+    sauna: { available: true, count: 4 }, hotTub: { available: true, count: 2 },
+  });
+  assert.deepEqual(reviewedAmenityOffers(["Här finns en bubbelpool.", "Två bastur.", "Tre bastur."], "Exempelbadet", config), {
+    sauna: { available: true }, hotTub: { available: true },
+  });
+  assert.deepEqual(reviewedAmenityOffers(["2 bubbelpooler.", "Bubbelpoolen är avstängd tills vidare."], "Exempelbadet", config), {
+    hotTub: { available: false },
+  });
+});
+
+test("Ekbacksbadet refreshes the indoor hot tub count and preserves its source on a request failure", async () => {
+  const home = "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet";
+  const details = home + "/om-badet.html";
+  const opening = "<main><h2>Öppettider inomhusbadet</h2>"
+    + ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"].map(day => "<p>" + day + ": 10.00–16.00</p>").join("")
+    + "<h2>Motionssim</h2><p>Måndag: 10.00–12.00</p><p>Kassan stänger 30 min innan anläggningen</p></main>";
+  const run = (item, checkedAt, previous) => importRegistered(async url => {
+    if (url === home + "/oppettider.html") return opening;
+    if (url === home + ".html") return "<main><h1>Ekbacksbadet</h1></main>";
+    if (url === details && item !== undefined) return "<main><h2>Inomhusbadet</h2><ul><li>" + item + "</li></ul></main>";
+    throw new Error("Unreachable");
+  }, async (label, read) => {
+    if (label === "Ekbacksbadet" || label === details || label === home + ".html") {
+      try { return await read(); } catch { return undefined; }
+    }
+  }, previous, checkedAt, "2026-12-03");
+  const first = "2026-12-03T08:30:00Z", next = "2026-12-03T09:00:00Z";
+  const facilities = await run("2 bubbelpooler som håller 38 grader.", first);
+  const hotTub = results => results[0].sections[0].amenities.hotTub;
+  assert.deepEqual(hotTub(facilities), { available: true, count: 2, source: { url: details, checkedAt: first } });
+  assert.deepEqual(hotTub(await run(undefined, next, { facilities })), hotTub(facilities));
+  assert.deepEqual(hotTub(await run("Bubbelpoolerna håller 38 grader.", next, { facilities })), { available: true });
+});
+
 function openTestVenue(date) {
   const source = stamp(date);
   const open = Array.from({ length: 7 }, () => [{ start: 360, end: 1020 }]);

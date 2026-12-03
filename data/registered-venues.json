@@ -8040,6 +8040,11 @@
       "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/trana/grupptraning/vara-pass",
       "keys": ["classes"],
       "evidence": { "classes": "^Vattenfys$" }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/infor-ditt-besok/omkladning-och-bastu",
+      "keys": ["sauna"],
+      "selector": ".c-text--intro",
+      "evidence": { "sauna": "^I Askims simhall finns [\\p{L}\\d]+ omklädningsrum och (?<count>två|tre|fyra|\\d+) bastur\\.$" }
     }],
     "poolLaneCounts": {
       "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20156301710382",
@@ -18261,6 +18266,10 @@
       "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/vetlanda-badhus",
       "keys": ["relaxArea", "cafe"],
       "evidence": { "relaxArea": "en hel relaxavdelning för dig", "cafe": "ta en enklare fika i caféet i receptionen\\b" }
+    }, {
+      "url": "https://www.vetlanda.se/kampanjsida/bad--gym/relaxa",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "\\bI Vetlanda badhus har vi en fräsch relaxavdelning med bubbelbad och (?<count>två|tre|fyra|\\d+) olika bastur\\." }
     }],
     "name": "Vetlanda badhus",
     "operator": "Bad & Gym",
@@ -18286,7 +18295,11 @@
           { "url": "/images/18.6c3f8ef7197d32c7b9e86b/1751638556042/Misha_och_Mia_i_bubbelpoolen_985A6347.jpg", "caption": "Bubbelpoolen i Vetlanda badhus" }
         ]
       }
-    ]
+    ],
+    "visit": {
+      "notes": ["Bastur och bubbelbad finns i relaxen, som ingår i träningsentrén och är öppen från det år du fyller 16."],
+      "links": [{ "title": "Öppettider och priser för relaxen", "url": "https://www.vetlanda.se/kampanjsida/bad--gym/relaxa/oppettider-och-priser" }]
+    }
   },
   {
     "id": "myresjo-simhall",
@@ -23379,8 +23392,8 @@
     "id": "ekbacksbadet",
     "amenitiesPages": [{
       "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "Hoppbassäng med ett fem meter högt hopptorn" }
+      "keys": ["divingTower", "hotTub"],
+      "evidence": { "divingTower": "Hoppbassäng med ett fem meter högt hopptorn", "hotTub": "^(?<count>\\d+) bubbelpooler som håller \\d+ grader\\.$" }
     }],
     "name": "Ekbacksbadet",
     "municipalityCode": "1984",
