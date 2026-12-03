@@ -233,7 +233,6 @@ for (let index = 0; index < inputs.length; index += 5) {
     if (item.directory === indoorDirectory) {
       const entries = indoorNotices(statusIndoor, item, Number(today.slice(0, 4)));
       applyIndoorStatus(updated, entries, stamp, prior);
-      await refreshStockholmFacilityAmenities(updated, prior, fetchOfficial, trySource, stamp);
     } else {
       if (outdoorLanding) updated.sources.directory = { url: outdoorDirectory, checkedAt: stamp };
       else if (prior?.sources.directory) updated.sources.directory = prior.sources.directory;
@@ -256,6 +255,7 @@ for (let index = 0; index < inputs.length; index += 5) {
         if (prior.closure?.url === outdoorStatus) updated.closure ??= prior.closure;
       }
     }
+    await refreshStockholmFacilityAmenities(updated, prior, fetchOfficial, trySource, stamp);
     await refreshStockholmRenovation(updated, prior, fetchOfficial, trySource, stamp);
     await refreshStockholmOutdoorAccess(updated, prior, fetchOfficial, trySource);
     return { item, section: updated };

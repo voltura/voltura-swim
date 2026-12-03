@@ -15,6 +15,7 @@ const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnde
 const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
 const alvsjobadetPoolBuilder = "https://www.berndorf-baederbau.com/en/referenzen/2586";
 const nytorpsbadetDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-03-24/agenda/signerad-renovering-av-vattenrening-och-bassang-nytorpsbadet-del-av-hammarbyhojden-11-genomforandebeslutpdf-78816?downloadMode=open#page=5";
+const nytorpsbadetPark = "https://parker.stockholm/parker/nytorps-garde/";
 const renovationProjects = { "vallingby-simhall": vallingbyProject, alvsjobadet: alvsjobadetProject };
 const alvsjobadetSeasonClosure = /^Badet renoveras och är stängt (?:under säsongen )?(20\d{2})\.$/iu;
 const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=4";
@@ -587,6 +588,17 @@ export async function refreshStockholmOutdoorAccess(section, previous, fetchOffi
 }
 
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
+  if (section.id === "nytorpsbadet" && !section.amenities.cafe) {
+    const kiosk = await trySource(nytorpsbadetPark, async () => {
+      const $ = load(await fetchOfficial(nytorpsbadetPark));
+      if (normal($("main h1").text()) !== "Nytorps gärde") throw new Error("Unexpected Nytorps gärde park page");
+      return facilityPageText($, "Nytorpsbadet").some(line => /\bHär finns kiosk och omklädningsbyggnader\./iu.test(line));
+    });
+    if (kiosk) section.amenities.cafe = { available: true, source: fieldSource(nytorpsbadetPark, checkedAt) };
+    else if (kiosk === undefined && previous?.amenities.cafe?.source?.url === nytorpsbadetPark) {
+      section.amenities.cafe = previous.amenities.cafe;
+    }
+  }
   if (section.environment === "indoor" && !section.closure && section.amenities.sauna.available === null && Object.hasOwn(citySaunas, section.id)) {
     section.amenities.sauna = { available: true, source: fieldSource(citySaunas[section.id], citySaunasReviewedAt) };
   }

@@ -2027,6 +2027,28 @@ test("Nytorpsbadet reports completion of water treatment works without assigning
   assert.deepEqual(parseSection(html.replace("unit-message", "regular-content"), item, "2026-12-03T08:30:00Z").notices, []);
 });
 
+test("Nytorpsbadet refreshes the kiosk only from its own section of the city park page", async () => {
+  const url = "https://parker.stockholm/parker/nytorps-garde/";
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const later = "2026-12-04T08:30:00Z";
+  const kiosk = "<p>Här finns kiosk och omklädningsbyggnader.</p>";
+  const park = info => `<main><h1>Nytorps gärde</h1><h2>Nytorpsbadet</h2><p>Nytorpsbadet är en utomhusbassäng.</p>
+    ${info}<h2>En annan park</h2>${kiosk}</main>`;
+  const section = () => ({ id: "nytorpsbadet", environment: "outdoor", amenities: {} });
+  const trySource = async (target, run) => { assert.equal(target, url); return run(); };
+  const first = section();
+  await refreshStockholmFacilityAmenities(first, undefined, () => park(kiosk), trySource, checkedAt);
+  assert.deepEqual(first.amenities.cafe, { available: true, source: { url, checkedAt } });
+
+  const changed = section();
+  await refreshStockholmFacilityAmenities(changed, first, () => park(""), trySource, later);
+  assert.equal(changed.amenities.cafe, undefined);
+
+  const outage = section();
+  await refreshStockholmFacilityAmenities(outage, first, undefined, async () => undefined, later);
+  assert.deepEqual(outage.amenities.cafe, first.amenities.cafe);
+});
+
 test("Medley refresh keeps a municipal diving tower answer only while supported", async () => {
   const id = "nackenbadet";
   const url = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/nya-nackenbadet/faq/";
