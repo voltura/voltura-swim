@@ -21919,6 +21919,60 @@
         }
       }
     },
+    "poolTemperatures": {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/varmvattenbassang.61996.html",
+      "heading": "Varmvattenbassäng",
+      "splitSentences": true,
+      "approximate": true,
+      "valueOnly": true,
+      "prefixes": {
+        "Vassen": "För dig som önskar bada i lite varmare vatten finns en separat varmvattenbassäng med en vattentemperatur på ",
+        "Märlan": "För dig som önskar bada i lite varmare vatten finns en separat varmvattenbassäng med en vattentemperatur på "
+      }
+    },
+    "visitPages": [{
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/motionssim.4851.html",
+      "title": "Motionsbassängens djup",
+      "rules": [{
+        "heading": "Motionssim",
+        "pattern": "Motionsbassängen är 25 meter lång och 110 cm till 180 cm djup\\.",
+        "text": "Motionsbassängen är 110–180 centimeter djup."
+      }]
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/skolornassimundervisning/obligatorisksimskola.4883.html",
+      "title": "Skolsim och bassängdjup",
+      "rules": [{
+        "heading": "Årskurs 1",
+        "pattern": "^Undervisningsbassängen heter Uttern och har en höj-\\s*och sänkbar botten",
+        "text": "Undervisningsbassängen Uttern har höj- och sänkbar botten och används för skolsim."
+      }, {
+        "heading": "Årskurs 5",
+        "pattern": "^Eleverna i årskurs 5 håller till i träningsbassängen\\. Den är 25 meter lång[^.]*\\. Bassängen är 1[.,]80 meter djup\\.",
+        "text": "Träningsbassängen är 25 meter lång och 1,80 meter djup. Den används för bland annat skolsim."
+      }]
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
+      "title": "Bassänger och djup i vattenlandet",
+      "rules": [{
+        "heading": "Hoppbassäng",
+        "pattern": "Hoppbassängen är 3[.,]8 meter djup\\.",
+        "text": "Hoppbassängen är 3,8 meter djup."
+      }]
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html",
+      "title": "Badrikets relaxavdelning",
+      "rules": [{
+        "pattern": "^Till relaxen är det 18-årsgräns\\. Vid speciella dagar och tider öppnar vi upp relaxavdelningen för hela familjen\\b",
+        "text": "Relaxen har vanligtvis 18-årsgräns."
+      }]
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/familjedagarparelaxen.4867.html",
+      "title": "Familjedagar på relaxen",
+      "rules": [{
+        "pattern": "^Under familjedagarna är det åldersgräns 10 år, ungdomar från 10 år - fram tills du fyller 18 år kommer i sällskap av vuxen\\.",
+        "text": "På relaxens familjedagar är åldersgränsen 10 år. Besökare under 18 år kommer med en vuxen."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
       "keys": ["divingTower"],
@@ -21942,21 +21996,6 @@
       "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/vattentraning.4852.html",
       "keys": ["classes"],
       "evidence": { "classes": "^Våra träningspass ingår för dig som har ett årskort och du bokar in dig via bokningslänken ovan\\." }
-    }],
-    "visitPages": [{
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html",
-      "title": "Badrikets relaxavdelning",
-      "rules": [{
-        "pattern": "^Till relaxen är det 18-årsgräns\\. Vid speciella dagar och tider öppnar vi upp relaxavdelningen för hela familjen\\b",
-        "text": "Relaxen har vanligtvis 18-årsgräns."
-      }]
-    }, {
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/familjedagarparelaxen.4867.html",
-      "title": "Familjedagar på relaxen",
-      "rules": [{
-        "pattern": "^Under familjedagarna är det åldersgräns 10 år, ungdomar från 10 år - fram tills du fyller 18 år kommer i sällskap av vuxen\\.",
-        "text": "På relaxens familjedagar är åldersgränsen 10 år. Besökare under 18 år kommer med en vuxen."
-      }]
     }],
     "name": "Kristianstads badrike",
     "municipalityCode": "1290",
@@ -21983,7 +22022,7 @@
         "restricted": true
       },
       {
-        "name": "Vattenlandet",
+        "name": "Strandbad",
         "kind": "leisure"
       },
       {
@@ -21991,9 +22030,21 @@
         "kind": "diving"
       },
       {
-        "name": "Varmvattenbassänger",
+        "name": "Vassen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Märlan",
+        "kind": "teaching"
+      },
+      {
+        "name": "Uttern",
         "kind": "teaching",
-        "quantity": 2
+        "restricted": true
+      },
+      {
+        "name": "Varmpool i vattenlandet",
+        "kind": "leisure"
       },
       {
         "name": "Barnbassäng",
@@ -22700,6 +22751,15 @@
   },
   {
     "id": "raa-vallar",
+    "visitPages": [{
+      "url": "https://firstcamp.se/destinationer/raa-vallar-helsingborg/aktiviteter",
+      "title": "Bassänger och bad",
+      "rules": [{
+        "heading": "Pool",
+        "pattern": "^Utomhuspoolen på Råå Vallar har en tempererad 50-meters bassäng",
+        "text": "50-metersbassängen är tempererad."
+      }]
+    }],
     "contactUrl": "https://firstcamp.se/destinationer/raa-vallar-helsingborg",
     "contactSelector": "div:has(> a[href^='mailto:']):has(> a[href^='tel:'])",
     "name": "Råå Vallars utomhusbad",
@@ -22714,7 +22774,8 @@
     "location": [56.0031984, 12.7298384],
     "pools": [
       { "name": "50-metersbassäng", "kind": "lap", "length": 50, "lanes": 6 },
-      { "name": "Barnbassäng", "kind": "leisure" }
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Plaskbassäng", "kind": "leisure" }
     ],
     "visit": {
       "notes": ["Vid hög beläggning under sommaren kan poolområdet reserveras för boende gäster. Kontrollera tillträde med First Camp före dagbesök. Öppettiderna kan ändras vid dåligt väder."]
@@ -22952,6 +23013,19 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://hssim.com/start/?ID=606811",
+      "title": "Multibassängen vid baby- och minisim",
+      "selector": ".sa-paragraph__body p",
+      "requiredText": "^På Filbornabadet är vi i [“”\"]multibassängen[“”\"] som har en höj och sänkbar botten\\.",
+      "rules": [{
+        "pattern": "^I bassängen är det mellan 32\\s*[-–]\\s*34 grader varmt\\.",
+        "text": "Vid baby- och minisim håller Multibassängen 32–34 °C."
+      }, {
+        "pattern": "Den brukar vara inställd på ungefär 120 cm\\.",
+        "text": "Vid baby- och minisim är Multibassängen vanligtvis inställd på cirka 120 centimeters djup."
+      }]
+    }],
     "name": "Filborna Arena",
     "municipalityCode": "1283",
     "operator": "Filborna Arena",
@@ -23409,6 +23483,23 @@
   },
   {
     "id": "drottninghogsbadet",
+    "visitPages": [{
+      "url": "https://helsingborgshem.se/artikel/drottninghogsbadet",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Poolfakta Drottninghögsbadet",
+        "pattern": "^Stora poolen är 25\\s*[x×]\\s*12,5 m och är 135 cm djup\\.",
+        "text": "Stora poolen är 25 × 12,5 meter och 135 centimeter djup."
+      }, {
+        "heading": "Poolfakta Drottninghögsbadet",
+        "pattern": "^Mellanpoolen är 10\\s*[x×]\\s*12,5(?: m)? och 70 cm djup\\.",
+        "text": "Mellanpoolen är 10 × 12,5 meter och 70 centimeter djup."
+      }, {
+        "heading": "Poolfakta Drottninghögsbadet",
+        "pattern": "^Plaskpoolen är 30 cm djup",
+        "text": "Plaskpoolen är 30 centimeter djup."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://helsingborgshem.se/artikel/drottninghogsbadet",
       "keys": ["cafe"],
@@ -26825,6 +26916,22 @@
         "pattern": "\\bAllkort ger dig tillgång till båda gymmen, alla bad i Borås och all gruppträning\\.",
         "text": "Svensons Allkort omfattar gym, gruppträning och bad."
       }]
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/schemaundervisningsbassang.4.3a190f22158fdcf7b0c90dc6.html",
+      "title": "Undervisningsbassängens schema och djup",
+      "rules": [{
+        "heading": "Schema undervisningsbassäng",
+        "pattern": "^Djupet i bassängen varje vardagsmorgon .* är 1[.,]25 meter, övrig tid är det 65 centimeter\\.",
+        "text": "Det ordinarie schemat anger 65 eller 125 centimeters djup i undervisningsbassängen."
+      }]
+    }, {
+      "url": "https://www.boras.com/upplevelser/stadsparksbadet/",
+      "title": "Upplevelsebadets bassänger",
+      "rules": [{
+        "heading": "Stadsparksbadet i Borås",
+        "pattern": "vågmaskin, bubbelpooler, vattenrutschkana och en plaskbassäng med lekyta för de minsta\\.",
+        "text": "Upplevelsebadet har vågbassäng, bubbelpooler och en plaskbassäng för de minsta."
+      }]
     }],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassäng": {
@@ -26856,8 +26963,20 @@
         "length": 25
       },
       {
-        "name": "Lagun och äventyrsbad",
+        "name": "Vågbassäng",
         "kind": "leisure"
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpooler",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
       },
       {
         "name": "Undervisningsbassäng",
@@ -26934,6 +27053,18 @@
         "pattern": "^Bana 1[-–]2 är alltid avsedd för allmänhetens motionssim\\.$",
         "text": "När bassängen har långbanor är bana 1–2 avsedda för allmänhetens motionssim."
       }]
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/omsimhallen.4.3a190f22158fdcf7b0c93bf2.html",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Om simhallen",
+        "pattern": "^Simbassängen är 50\\s*[x×]\\s*25 meter.*Större delen av bassängen är 2 meter djup, medan promenadhyllan är 1,20 meter djup\\.",
+        "text": "Simbassängen är 50 × 25 meter. Större delen är 2 meter djup och promenadhyllan är 1,20 meter djup."
+      }, {
+        "heading": "Om simhallen",
+        "pattern": "^Undervisningsbassängen är 16,5\\s*[x×]\\s*6 meter och har ett djup på 80 centimeter\\.",
+        "text": "Undervisningsbassängen är 16,5 × 6 meter och 80 centimeter djup."
+      }]
     }],
     "poolTemperatures": {
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/omsimhallen.4.3a190f22158fdcf7b0c93bf2.html",
@@ -26972,7 +27103,8 @@
       },
       {
         "name": "Undervisningsbassäng",
-        "kind": "teaching"
+        "kind": "teaching",
+        "length": 16.5
       }
     ],
     "amenitiesPages": [{

@@ -4517,14 +4517,17 @@ test("Nybro keeps the whole-hall holiday hours separate from the regular swimmin
   assert.equal(nextWinter.hours.some(group => group.label === holiday.label), false);
 });
 
-test("Badriket reads named warm-pool hours without extending their holiday availability", async () => {
+test("Badriket scopes warm-pool temperatures and depths without extending holiday availability", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(item => item.id === "kristianstads-badrike");
   const hours = `<main><h3>Motionssim</h3><p>Måndag–söndag kl. 06.00–21.00</p>
     <h3>Vattenlandet</h3><p>Måndag–söndag kl. 10.00–20.00</p>
     <h3>Receptionen</h3><p>Måndag–söndag kl. 09.00–20.00</p>
     <h2>Avvikande öppettider</h2><p>25 december kl. 10.00–17.00<br>1 januari – Stängt</p></main>`;
-  const warm = `<main><div class="sv-text-portlet-content"><p><strong>Öppettider<br></strong>Märlan<br>
+  const warm = `<main><h1>Varmvattenbassäng</h1>
+    <p>För dig som önskar bada i lite varmare vatten finns en separat varmvattenbassäng med en vattentemperatur på ca 34 grader.</p>
+    <p>Våra varmvattenbassänger heter Vassen och Märlan.</p>
+    <div class="sv-text-portlet-content"><p><strong>Öppettider<br></strong>Märlan<br>
     Tisdagar 12.00-13.00<br>Fredagar 12.00-13.00</p>
     <p>Vassen <br>Onsdagar 14.00-15.00<br>Fredagar 18.00-19.00<br>Lördagar 15.00-17.00</p></div>
     <footer><p>Vassen<br>Fredagar 00.00-23.00</p></footer></main>`;
@@ -4541,6 +4544,27 @@ test("Badriket reads named warm-pool hours without extending their holiday avail
   const fallback = parse(undefined, section, "2026-12-05");
   assert.deepEqual(fallback.hours.find(group => group.label === "Vassen").source, vassen.source);
   assert.equal(parse(warm.replace("<p>Vassen", "<p>Other pool"), section).hours.some(group => group.label === "Vassen"), false);
+
+  const [lap, school, waterPark] = venue.visitPages;
+  const sources = new Map([
+    [venue.hoursUrl, hours],
+    [venue.hoursCalendarUrl, warm],
+    [lap.url, "<main><h1>Motionssim</h1><p>Motionsbassängen är 25 meter lång och 110 cm till 180 cm djup.</p></main>"],
+    [school.url, `<main><h2>Årskurs 1</h2><p>Undervisningsbassängen heter Uttern och har en höj-och sänkbar botten.</p>
+      <h2>Årskurs 5</h2><p>Eleverna i årskurs 5 håller till i träningsbassängen. Den är 25 meter lång.
+      Bassängen är 1.80 meter djup.</p></main>`],
+    [waterPark.url, "<main><h2>Hoppbassäng</h2><p>Hoppbassängen är 3.8 meter djup.</p></main>"],
+  ]);
+  const checkedAt = "2026-12-04T12:00Z";
+  const imported = await importRegistered(async url => sources.get(url),
+    (label, read) => label === venue.name || sources.has(label) ? read() : undefined, undefined, checkedAt, "2026-12-04");
+  const verified = imported.find(item => item.id === venue.id).sections[0];
+  assert.deepEqual(verified.pools.filter(pool => pool.temperatureApproximate).map(pool => [pool.name, pool.temperatureApproximate, pool.temperatureSource]),
+    ["Vassen", "Märlan"].map(name => [name, 34, { url: venue.hoursCalendarUrl, checkedAt }]));
+  assert.equal(verified.pools.find(pool => pool.name === "Uttern").restricted, true);
+  assert.ok(verified.visit.notes.includes("Motionsbassängen är 110–180 centimeter djup."));
+  assert.ok(verified.visit.notes.includes("Träningsbassängen är 25 meter lång och 1,80 meter djup. Den används för bland annat skolsim."));
+  assert.ok(verified.visit.notes.includes("Hoppbassängen är 3,8 meter djup."));
 });
 
 test("Lidköping caps warm-pool sessions at holiday basin closing time", async () => {
