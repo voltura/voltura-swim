@@ -23,6 +23,24 @@ checkReport(reportPayload(json_encode(array_replace($body, ['company' => 'spam']
 checkReport(reportPayload(json_encode(array_replace($body, ['website' => 'ftp://example.com/']))) === null, 'Non-web scheme rejected.');
 checkReport(reportPayload(json_encode(array_replace($body, ['name' => "bad\nheader"]))) === null, 'Control character rejected.');
 
+$correction = $body + ['type' => 'correction'];
+$withDetails = static fn(string $text): ?array =>
+    reportPayload(json_encode(array_replace($correction, ['details' => $text]), JSON_THROW_ON_ERROR));
+checkReport($withDetails(str_repeat('å', 1000))['type'] === 'correction', 'Correction accepts exactly 1,000 characters.');
+checkReport($withDetails(str_repeat('a', 1001)) === null, 'The server rejects an overlong correction.');
+checkReport($withDetails(str_repeat('a', 1000) . ' ') === null, 'The limit includes surrounding whitespace.');
+checkReport($withDetails(str_repeat("🏊", 500)) !== null && $withDetails(str_repeat("🏊", 501)) === null,
+    'Correction length matches the textarea for emoji.');
+checkReport($withDetails(" \n ") === null, 'Correction requires a description.');
+checkReport($withDetails("Text\0") === null, 'Corrections reject control characters even at the end.');
+checkReport($withDetails("Bath's timetable\nContact: See operator page.") !== null, 'Quotes and multiline notes are accepted as text.');
+checkReport(reportPayload(json_encode(array_replace($correction, ['type' => 'anything-else']))) === null,
+    'Unrecognized report types are rejected.');
+checkReport(reportPayload(json_encode(array_replace($body, ['details' => str_repeat('x', 1200)]))) !== null,
+    'Existing missing-pool reports keep their original limit.');
+checkReport(reportPayload(json_encode(array_replace($correction, ['website' => 'https://name:secret@example.com/']))) === null,
+    'Source links with credentials are rejected.');
+
 $storage = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'voltura-swim-test-' . bin2hex(random_bytes(6));
 $sent = 0;
 $send = static function (array $current) use (&$sent): bool {

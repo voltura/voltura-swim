@@ -18,6 +18,7 @@ import { installPointerLight } from "./pointer-light";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { localizedSource, refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
+import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
 import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
@@ -31,6 +32,7 @@ const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
 let release = "", retryTimer = 0, retryCount = 0;
 const reportUrl = "https://voltura.se/swim/swim-report.php";
+const correctionMaxLength = 1000;
 let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
 const defaultSort: Sort = "availability";
 const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).get("mapPreview") : null;
@@ -100,7 +102,7 @@ window.addEventListener("keydown", event => {
 }, { capture: true });
 
 const t = (message: Message, values?: Record<string, string | number>) => translate(locale, message, values);
-const tHtml = (message: Message) => e(t(message));
+const tHtml = (message: Message, values?: Record<string, string | number>) => e(t(message, values));
 const ctx = () => ({ t, locale, now: new Date(), online: navigator.onLine, units: settings.units });
 const isInstalled = () => installedHere || matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
@@ -775,26 +777,78 @@ function modalContent(kind: typeof modal, title: string, content: string, closeL
   else if (kind === "update") dialog.querySelector<HTMLElement>('[data-action="update-now"]')?.focus();
 }
 
-function showReportForm() {
-  const suggested = filters.municipality || municipalityCode(catalogue?.facilities.find(facility => facility.id === selectedFacility)
-    ?? { municipality: "" });
+function showReportForm(correction?: Facility) {
+  const suggested = correction ? municipalityCode(correction) : filters.municipality
+    || municipalityCode(catalogue?.facilities.find(facility => facility.id === selectedFacility) ?? { municipality: "" });
   const areas = municipalities.map(({ name }): [string, string] => [name, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"));
-  modalContent("report", t("reportMissing"), `<form id="pool-report" class="report-form">
-    <label>${tHtml("reportName")}<input name="name" required maxlength="120" autocomplete="off"></label>
-    <label>${tHtml("municipality")}<select name="municipality" required>
-      <option value="" disabled${suggested ? "" : " selected"}>${tHtml("reportChooseMunicipality")}</option>${ordinalOptions(areas, municipalityName(suggested))}</select></label>
-    <label>${tHtml("reportWebsite")}<input name="website" type="url" pattern="https?://.+" maxlength="500" inputmode="url" autocomplete="url"></label>
-    <label>${tHtml("reportDetails")}<textarea name="details" maxlength="1200" rows="3"></textarea></label>
+  const details = correction ? `<label>${tHtml("reportCorrectionDetails")}
+    <span class="report-counted-field"><textarea name="details" maxlength="${correctionMaxLength}" rows="4" required aria-describedby="correction-count"></textarea>
+    <span class="report-character-count" id="correction-count">${tHtml("reportCharactersLeft", { remaining: String(correctionMaxLength), limit: String(correctionMaxLength) })}</span></span></label>`
+    : `<label>${tHtml("reportDetails")}<textarea name="details" maxlength="1200" rows="3"></textarea></label>`;
+  modalContent("report", t(correction ? "reportCorrection" : "reportMissing"), `<form id="pool-report" class="report-form"${correction ? " data-correction" : ""}>
+    ${correction ? '<input type="hidden" name="type" value="correction">' : ""}
+    <label>${tHtml("reportName")}<input name="name" required maxlength="120" autocomplete="off"${correction ? ` value="${e(correction.name)}" readonly` : ""}></label>
+    <label>${tHtml("municipality")}${correction
+      ? `<input name="municipality" value="${e(municipalityName(suggested) || correction.municipality)}" readonly>`
+      : `<select name="municipality" required><option value="" disabled${suggested ? "" : " selected"}>${tHtml("reportChooseMunicipality")}</option>${ordinalOptions(areas, municipalityName(suggested))}</select>`}</label>
+    <label>${tHtml(correction ? "reportCorrectionSource" : "reportWebsite")}<input name="website" type="url" pattern="https?://.+" maxlength="500" inputmode="url" autocomplete="url"></label>
+    ${details}
     <label class="report-company" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
     <div class="report-response" role="status" tabindex="-1" hidden></div>
-    <button class="button update-primary" type="submit">${tHtml("reportSend")}</button>
+    <button class="button update-primary" type="submit">${tHtml(correction ? "reportSuggestionSend" : "reportSend")}</button>
   </form>`);
+}
+
+function requestDialogClose() {
+  const form = dialog.querySelector<HTMLFormElement>("#pool-report");
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (form && submit && !submit.hidden) {
+    if (submit.disabled) return;
+    const changed = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+      'input:not([readonly], [type="hidden"], [name="company"]), select, textarea',
+    )].some(field => field instanceof HTMLSelectElement
+      ? [...field.options].some(option => option.selected !== option.defaultSelected)
+      : field.value !== field.defaultValue);
+    if (changed) {
+      if (document.getElementById("report-discard")) return;
+      const confirm = document.createElement("dialog");
+      confirm.id = "report-discard";
+      confirm.className = "report-discard";
+      confirm.setAttribute("aria-labelledby", "report-discard-title");
+      confirm.setAttribute("aria-describedby", "report-discard-body");
+      confirm.innerHTML = `<form method="dialog" class="dialog-frame">
+        <h2 id="report-discard-title">${tHtml("reportDiscardTitle")}</h2>
+        <p id="report-discard-body">${tHtml("reportDiscardBody")}</p>
+        <div class="report-discard-actions">
+          <button type="submit" class="button subtle" value="keep" autofocus>${tHtml("reportKeepEditing")}</button>
+          <button type="submit" class="button report-discard-button" value="discard">${tHtml("reportDiscard")}</button>
+        </div></form>`;
+      confirm.addEventListener("close", () => {
+        confirm.remove();
+        if (confirm.returnValue === "discard") dialog.close();
+      }, { once: true });
+      document.body.append(confirm);
+      confirm.showModal();
+      return;
+    }
+  }
+  dialog.close();
+}
+
+function completeReport(form: HTMLFormElement, message: string) {
+  const response = form.querySelector<HTMLElement>(".report-response")!;
+  response.hidden = false;
+  response.textContent = message;
+  for (const control of Array.from(form.elements)) (control as HTMLElement).hidden = true;
+  for (const label of form.querySelectorAll("label")) label.hidden = true;
+  response.focus();
 }
 
 async function submitReport(form: HTMLFormElement) {
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const response = form.querySelector<HTMLElement>(".report-response")!;
   if (submit.disabled) return;
+  const correction = form.hasAttribute("data-correction");
   submit.disabled = true;
   submit.textContent = t("reportSending");
   response.hidden = true;
@@ -806,14 +860,11 @@ async function submitReport(form: HTMLFormElement) {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
       signal: AbortSignal.timeout(15_000),
     });
-    response.hidden = false;
     if (reply.ok && (await reply.json()).ok === true) {
-      response.textContent = t("reportSent");
-      for (const control of Array.from(form.elements)) (control as HTMLElement).hidden = true;
-      for (const label of form.querySelectorAll("label")) label.hidden = true;
-      response.focus();
+      completeReport(form, t(correction ? "reportSuggestionSent" : "reportSent"));
       return;
     }
+    response.hidden = false;
     response.textContent = t(reply.status === 429 ? "reportRateLimit" : "reportFailed");
   } catch {
     response.hidden = false;
@@ -821,7 +872,7 @@ async function submitReport(form: HTMLFormElement) {
   }
   response.dataset.error = "";
   submit.disabled = false;
-  submit.textContent = t("reportSend");
+  submit.textContent = t(correction ? "reportSuggestionSend" : "reportSend");
 }
 
 function showWaitingUpdate(fromSettings = false) {
@@ -1242,9 +1293,10 @@ document.addEventListener("click", event => {
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") clearFilters();
   if (action === "report") showReportForm();
+  if (action === "suggest-correction" && venue) showReportForm(venue);
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "replay-tour") void openWelcomeTour(true);
-  if (action === "close") dialog.close();
+  if (action === "close") requestDialogClose();
   if (action === "check-update") void checkUpdates();
   if (action === "update-now") void applyUpdate();
   if (action === "native-install" && installEvent) {
@@ -1391,10 +1443,19 @@ dialog.addEventListener("submit", event => {
   const form = event.target;
   if (form instanceof HTMLFormElement && form.id === "pool-report") {
     event.preventDefault();
-    void submitReport(form);
+    if (import.meta.env.DEV && form.hasAttribute("data-correction")) completeReport(form, t("reportSuggestionSent"));
+    else void submitReport(form);
   }
 });
-dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener("input", event => {
+  const field = event.target;
+  if (!(field instanceof HTMLTextAreaElement) || field.name !== "details" || !field.form?.hasAttribute("data-correction")) return;
+  const remaining = Math.max(0, field.maxLength - field.value.length);
+  const count = field.form.querySelector<HTMLElement>("#correction-count");
+  if (count) count.textContent = t("reportCharactersLeft", { remaining: String(remaining), limit: String(field.maxLength) });
+});
+dialog.addEventListener("click", event => { if (event.target === dialog) requestDialogClose(); });
+dialog.addEventListener("cancel", event => { event.preventDefault(); requestDialogClose(); });
 dialog.addEventListener("keydown", event => {
   if (modal === "photo" && activePhotoFacility && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
     event.preventDefault();
@@ -1498,6 +1559,7 @@ async function loadCatalogue(showBusy = true) {
 applySettings();
 render();
 installPointerLight();
+installTooltips();
 void observeLocationPermission();
 void loadCatalogue(false);
 window.setInterval(() => {

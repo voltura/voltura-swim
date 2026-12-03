@@ -50,14 +50,18 @@
 :root[data-mode="dark"][data-theme="sand"] { --background:#292021; --surface:#362a28; --accent:#ffbc9b; --accent-strong:#ffd4bd; --tint:#48332e; --edge:#71564c; --line:#533f39; }
 dialog { --scroll-track: var(--surface); }
 @media (forced-colors: none) {
-  :is(:root, dialog) { scrollbar-width:thin; scrollbar-color:var(--accent) var(--scroll-track); }
+  :is(:root, dialog, .report-counted-field textarea) { scrollbar-width:thin; scrollbar-color:var(--accent) var(--scroll-track); }
   @supports selector(::-webkit-scrollbar) {
-    :is(:root, dialog) { scrollbar-width:auto; scrollbar-color:auto; }
-    :is(:root, dialog)::-webkit-scrollbar { width:12px; height:12px; }
-    :is(:root, dialog)::-webkit-scrollbar-track, :is(:root, dialog)::-webkit-scrollbar-corner { background:var(--scroll-track); }
-    :is(:root, dialog)::-webkit-scrollbar-thumb { background:var(--accent); border:3px solid var(--scroll-track); border-radius:8px; }
-    :is(:root, dialog)::-webkit-scrollbar-thumb:hover { background:var(--accent-strong); }
-    :is(:root, dialog)::-webkit-scrollbar-button { display:none; }
+    :is(:root, dialog, .report-counted-field textarea) { scrollbar-width:auto; scrollbar-color:auto; }
+    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar { width:12px; height:12px; }
+    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-track,
+    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-corner { background:var(--scroll-track); }
+    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-thumb { background:var(--accent); border:3px solid var(--scroll-track); border-radius:8px; }
+    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-thumb:hover { background:var(--accent-strong); }
+    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-button { display:none; }
+    .report-counted-field textarea::-webkit-resizer {
+      background:linear-gradient(135deg, transparent 53%, var(--subtle) 54%, var(--subtle) 61%, transparent 62% 74%, var(--subtle) 75%, var(--subtle) 82%, transparent 83%) var(--surface);
+    }
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -344,6 +348,15 @@ button:is(.map-fullscreen-toggle, .map-location-toggle):hover { background:var(-
   color:var(--accent-strong); font:1.35rem/36px system-ui, sans-serif;
 }
 .leaflet-shell a.leaflet-popup-close-button:is(:hover, :focus-visible) { background:var(--tint); color:var(--accent-strong); }
+.app-tooltip, .leaflet-shell .leaflet-tooltip {
+  padding:6px 9px; border:1px solid var(--edge); border-radius:8px; background:var(--surface);
+  color:var(--ink); font-family:inherit; font-size:.8125rem; line-height:1.35; box-shadow:var(--panel-shadow);
+}
+.app-tooltip { position:fixed; z-index:2000; max-width:min(18rem,calc(100vw - 16px)); overflow-wrap:anywhere; }
+.leaflet-shell .leaflet-tooltip-top::before { border-top-color:var(--surface); }
+.leaflet-shell .leaflet-tooltip-bottom::before { border-bottom-color:var(--surface); }
+.leaflet-shell .leaflet-tooltip-left::before { border-left-color:var(--surface); }
+.leaflet-shell .leaflet-tooltip-right::before { border-right-color:var(--surface); }
 .pool-popup { display:grid; justify-items:start; gap:7px; color:var(--ink); font-size:.875rem; }
 .leaflet-shell .pool-popup-title { padding-inline-end:26px; color:var(--accent-strong); font-size:1rem; font-weight:750; }
 .leaflet-shell .pool-popup p { margin:0; color:var(--subtle); }
@@ -477,10 +490,20 @@ dialog::backdrop { background:#0a1e2bb0; }
 .report-form label { display:grid; gap:4px; font-size:.92rem; font-weight:650; }
 .report-form :is(input, select, textarea) { min-width:0; width:100%; min-height:44px; padding:8px 10px; font:inherit; font-weight:500; color:var(--ink); background:var(--surface); border:1px solid var(--edge); border-radius:8px; }
 .report-form textarea { resize:vertical; }
+.report-counted-field { display:grid; min-width:0; border:1px solid var(--edge); border-radius:8px; overflow:hidden; background:var(--surface); }
+.report-counted-field:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+.report-counted-field textarea { display:block; min-height:96px; border:0; border-radius:0; outline:none; }
+.report-character-count { justify-self:end; padding:2px 10px 6px; font-size:.75rem; font-weight:550; color:var(--subtle); }
 .report-form .report-company { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .report-form button { justify-self:start; }
 .report-response { padding:9px 11px; color:var(--open-ink); background:var(--open-bg); border-radius:8px; }
 .report-response[data-error] { color:var(--closed-ink); background:var(--closed-bg); }
+.report-discard { width:min(390px,calc(100% - 26px)); }
+.report-discard h2 { font-size:1.2rem; }
+.report-discard p { margin-top:5px; color:var(--subtle); }
+.report-discard-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:16px; }
+.report-discard-button { background:var(--closed-bg); color:var(--closed-ink); }
+.report-discard-button:is(:hover, :focus-visible) { background:color-mix(in srgb,var(--closed-bg) 85%,var(--closed-ink)); color:var(--closed-ink); }
 .direction-mode { display:grid; gap:5px; margin-bottom:12px; font-size:.92rem; font-weight:650; }
 .direction-mode option { gap:8px; align-items:center; }
 .direction-mode option svg { color:var(--accent-strong); }

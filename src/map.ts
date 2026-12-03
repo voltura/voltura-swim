@@ -315,7 +315,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       if (position) {
         locateMessage.hidden = true;
         if (!userLocation) {
-          userLocation = L.marker(position, { title: positionLabel, alt: positionLabel, zIndexOffset: 1000,
+          userLocation = L.marker(position, { alt: positionLabel, zIndexOffset: 1000,
             icon: L.divIcon({ className: "user-location-marker", iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
           const description = document.createElement("span");
           description.textContent = positionLabel;

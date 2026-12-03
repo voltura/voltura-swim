@@ -485,5 +485,6 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
       : tab === "classes" ? classesDetails(facility, booking, ctx)
       : tab === "map" ? '<div id="detail-map"></div>' : photosView(facility, ctx)}
     ${visitInformation(shown, ctx)}${contactInformation(shown, t)}${sources(facility, ctx)}
+    <button type="button" class="text-button fallback" data-action="suggest-correction">${e(t("reportCorrection"))}</button>
   </div>`;
 }

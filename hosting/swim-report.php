@@ -4,19 +4,23 @@ declare(strict_types=1);
 const REPORT_ORIGIN = 'https://swim.voltura.se';
 const REPORT_MAILBOX = 'swim@voltura.se';
 const REPORT_MAX_BYTES = 10_240;
+const REPORT_CORRECTION_MAX_LENGTH = 1000;
 
-function reportText(array $input, string $key, int $maxLength, bool $multiLine = false): ?string
+function reportText(array $input, string $key, int $maxLength, bool $multiLine = false, bool $matchTextareaLimit = false): ?string
 {
     $value = $input[$key] ?? '';
     if (!is_string($value) || !preg_match('//u', $value)) {
         return null;
     }
-    $value = trim(str_replace(["\r\n", "\r"], "\n", $value));
-    if (preg_match($multiLine ? '/[\x00-\x08\x0B-\x1F\x7F]/' : '/[\x00-\x1F\x7F]/', $value)) {
+    $normalized = str_replace(["\r\n", "\r"], "\n", $value);
+    $value = trim($normalized);
+    if (preg_match($multiLine ? '/[\x00-\x08\x0B-\x1F\x7F]/' : '/[\x00-\x1F\x7F]/', $matchTextareaLimit ? $normalized : $value)) {
         return null;
     }
-    $length = preg_match_all('/./us', $value);
-    return $length !== false && $length <= $maxLength ? $value : null;
+    $length = preg_match_all('/./us', $matchTextareaLimit ? $normalized : $value);
+    // HTML maxlength counts UTF-16 code units, including two units for supplementary characters.
+    $extra = $matchTextareaLimit ? preg_match_all('/[\x{10000}-\x{10FFFF}]/u', $normalized) : 0;
+    return $length !== false && $extra !== false && $length + $extra <= $maxLength ? $value : null;
 }
 
 function reportPayload(string $body): ?array
@@ -28,13 +32,18 @@ function reportPayload(string $body): ?array
     if (!is_array($input)) {
         return null;
     }
+    $type = array_key_exists('type', $input) ? $input['type'] : 'missing';
+    if ($type !== 'missing' && $type !== 'correction') {
+        return null;
+    }
     $name = reportText($input, 'name', 120);
     $municipality = reportText($input, 'municipality', 90);
     // URL encoding can expand a 500-character input before it reaches PHP.
     $website = reportText($input, 'website', 4600);
-    $details = reportText($input, 'details', 1200, true);
+    $correction = $type === 'correction';
+    $details = reportText($input, 'details', $correction ? REPORT_CORRECTION_MAX_LENGTH : 1200, true, $correction);
     $company = reportText($input, 'company', 200);
-    if (!$name || !$municipality || $website === null || $details === null || $company !== '') {
+    if (!$name || !$municipality || $website === null || $details === null || ($correction && $details === '') || $company !== '') {
         return null;
     }
     if ($website !== '') {
@@ -45,7 +54,8 @@ function reportPayload(string $body): ?array
             return null;
         }
     }
-    return compact('name', 'municipality', 'website', 'details');
+    $report = compact('name', 'municipality', 'website', 'details');
+    return $correction ? $report + ['type' => $type] : $report;
 }
 
 function sendPoolReport(array $report): bool
@@ -57,7 +67,8 @@ function sendPoolReport(array $report): bool
     if ($report['details'] !== '') {
         $message .= "\n\nDetails:\n{$report['details']}";
     }
-    return @mail(REPORT_MAILBOX, 'Voltura Swim: Missing pool', chunk_split(base64_encode($message)), [
+    $subject = ($report['type'] ?? '') === 'correction' ? 'Voltura Swim: Suggested correction' : 'Voltura Swim: Missing pool';
+    return @mail(REPORT_MAILBOX, $subject, chunk_split(base64_encode($message)), [
         'From' => 'Voltura Swim <' . REPORT_MAILBOX . '>',
         'MIME-Version' => '1.0',
         'Content-Type' => 'text/plain; charset=UTF-8',
