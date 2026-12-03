@@ -57,6 +57,31 @@ test("municipal pool pages separate basin notices, venues and treatment water", 
   assert.deepEqual(parsed("2026-12-04").notices, []);
 });
 
+test("Huddingehallen refreshes the basin list separately from opening hours", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(v => v.id === "huddingehallen");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const opening = "<main><table><caption>Reception</caption><tr><th>Dag</th></tr>" +
+    days.map(day => "<tr><td>" + day + "</td>" + "<td>08.00–16.00</td>".repeat(3) + "</tr>").join("") + "</table></main>";
+  const facts = '<main><h2>Våra bassänger</h2><ul><li><strong>25-metersbassäng:</strong> åtta banor, 27 grader. Två motionsbanor är öppna.</li>' +
+    '<li><strong>Hoppbassäng:</strong> 27 grader, 3,5 meter djup.</li><li><strong>Bubbelpool:</strong> 37 grader.</li></ul>' +
+    '<h2>Bubbelpoolen</h2><p>Åldersgränsen för bubbelpoolen är 16 år.</p>' +
+    '<h2>Andra anläggningar</h2><ul><li>Undervisningsbassäng: 29 grader.</li></ul></main>';
+  const parse = (page, stamp, prior) => parseRegistered(venue, opening, page, "2026-12-03", stamp, undefined, prior).sections[0];
+  const first = parse(facts, "2026-12-03T08:00:00Z");
+  assert.deepEqual(first.pools, [{ name: "25-metersbassäng", kind: "lap", length: 25, lanes: 8, temperature: [27, 27] },
+    { name: "Hoppbassäng", kind: "diving", temperature: [27, 27] }, { name: "Bubbelpool", kind: "leisure", temperature: [37, 37] }]);
+  assert.equal(first.amenities.hotTub.available, true);
+  assert.match(first.visit.notes[0], /16 år/u);
+  const updated = parse(facts.replace("åtta banor, 27", "6 banor, 28"), "2026-12-03T08:30:00Z", first);
+  assert.equal(updated.pools[0].lanes, 6);
+  assert.deepEqual(updated.pools[0].temperature, [28, 28]);
+  const outage = parse(undefined, "2026-12-03T09:00:00Z", updated);
+  assert.deepEqual(outage.pools, updated.pools);
+  assert.deepEqual(outage.sources.facts, updated.sources.facts);
+  assert.equal(outage.sources.hours.checkedAt, "2026-12-03T09:00:00Z");
+});
+
 test("Norrtälje measurements belong to the named basin and exclude attractions", () => {
   const venue = { id: "norrtalje-badhus", name: "Norrtälje badhus" };
   const source = `<main><h1>Fakta om Norrtälje badhus</h1>

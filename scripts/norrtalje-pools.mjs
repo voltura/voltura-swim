@@ -1,18 +1,7 @@
 import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
 
-const number = text => Number(text.replace(",", "."));
-const swedishCounts = new Map([["en", 1], ["två", 2], ["tre", 3], ["fyra", 4], ["fem", 5], ["sex", 6], ["sju", 7], ["åtta", 8], ["nio", 9], ["tio", 10]]);
-
-function measurements(text) {
-  const size = text.match(/(\d+(?:[.,]\d+)?)\s*(?:[-– ]meters(?:bassäng|banor)|[x×]\s*\d+(?:[.,]\d+)?\s*meter\b)/iu);
-  const laneCount = text.match(/(?<![\p{L}\d])(\d+|en|två|tre|fyra|fem|sex|sju|åtta|nio|tio)\s+(?:sim)?banor\b/iu);
-  const degrees = text.match(/(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*grader\b/iu);
-  const length = size && number(size[1]);
-  const lanes = laneCount && (swedishCounts.get(laneCount[1].toLowerCase()) ?? Number(laneCount[1]));
-  const min = degrees && number(degrees[1]), max = degrees && number(degrees[2] ?? degrees[1]);
-  return { ...(length > 0 && { length }), ...(lanes > 0 && { lanes }), ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) };
-}
+import { poolMeasurements as measurements } from "./registered-pool-details.mjs";
 
 const headingKinds = new Map([
   ["Stora bassängen", "lap"], ["Hopplagunen", "diving"], ["Rekreationsbassäng", "leisure"],

@@ -3,6 +3,18 @@ import { normal } from "./stockholm.mjs";
 
 const number = value => Number(value.replace(",", "."));
 
+const swedishCounts = new Map([["en", 1], ["två", 2], ["tre", 3], ["fyra", 4], ["fem", 5], ["sex", 6], ["sju", 7], ["åtta", 8], ["nio", 9], ["tio", 10]]);
+
+export function poolMeasurements(text) {
+  const size = text.match(/(\d+(?:[.,]\d+)?)\s*(?:[-– ]meters(?:bassäng|banor)|[x×]\s*\d+(?:[.,]\d+)?\s*meter\b)/iu);
+  const laneCount = text.match(/(?<![\p{L}\d])(\d+|en|två|tre|fyra|fem|sex|sju|åtta|nio|tio)\s+(?:sim)?banor\b/iu);
+  const degrees = text.match(/(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*grader\b/iu);
+  const length = size && number(size[1]);
+  const lanes = laneCount && (swedishCounts.get(laneCount[1].toLowerCase()) ?? Number(laneCount[1]));
+  const min = degrees && number(degrees[1]), max = degrees && number(degrees[2] ?? degrees[1]);
+  return { ...(length > 0 && { length }), ...(lanes > 0 && { lanes }), ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) };
+}
+
 function temperatures(text) {
   const match = text.match(/(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:°\s*C|[- ]?grad(?:er|igt)\b)/iu);
   if (!match) return {};
@@ -88,6 +100,24 @@ export function botkyrkaPoolDetails(section, html) {
   const pools = [{ name: "Simbassäng", kind: "lap", length: Number(main[1]), lanes: Number(main[2]) }];
   if (/grundare bassäng för barn/iu.test(text)) pools.push({ name: "Barnbassäng", kind: "leisure" });
   return { pools, notes: [], amenities: /en liten cafeteria/iu.test(text) ? ["cafe"] : [] };
+}
+
+export function huddingePoolDetails($) {
+  const headings = $("main h2");
+  const block = title => headings.filter((_, node) => normal($(node).text()) === title).first().nextUntil("h2");
+  const kinds = new Map([["Bassäng med vattenrutschkana", "leisure"], ["Bubbelpool", "leisure"], ["Hoppbassäng", "diving"],
+    ["Undervisningsbassäng", "teaching"], ["Djungellandet", "leisure"]]);
+  const pools = [];
+  for (const node of block("Våra bassänger").filter("ul").children("li").toArray()) {
+    const row = normal($(node).text());
+    const name = row.match(/^([^:]+):/u)?.[1];
+    if (!name) continue;
+    const kind = /^\d{1,2}-metersbassäng$/iu.test(name) ? "lap" : kinds.get(name);
+    if (kind) pools.push({ name, kind, ...poolMeasurements(row.split(/(?<=[.!?])\s+/u)[0]) });
+  }
+  const notes = ["Bubbelpoolen", "Vuxensim", "Djungellandet"].map(title => normal(block(title).filter("p").first().text()))
+    .filter(text => text.length > 0 && text.length <= 320);
+  return { pools, schedules: [], notes };
 }
 
 export function ekeroPoolDetails($, source) {

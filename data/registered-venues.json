@@ -5030,6 +5030,8 @@
     "operator": "Huddinge kommun",
     "format": "weeklyTables",
     "url": "https://www.huddinge.se/huddingehallen",
+    "factsUrl": "https://www.huddinge.se/huddingehallen/simhall",
+    "poolDetailsFormat": "huddinge",
     "hoursUrl": "https://www.huddinge.se/huddingehallen/oppettider",
     "address": "Gymnasietorget 2",
     "groups": [
