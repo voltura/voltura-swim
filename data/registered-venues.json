@@ -20295,6 +20295,12 @@
   },
   {
     "id": "arena-skovde-motionssim",
+    "amenitiesPage": {
+      "url": "https://www.arenaskovde.se/om-arena-skovde/infor-besoket/",
+      "selector": "main a[href='/bad--simning/upplevelsebad/ata/']",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Mat & dryck på Upplevelsebadet & Motionssimmet \\(länk\\)$" }
+    },
     "poolTemperatures": {
       "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
       "selector": "main td",
@@ -20378,6 +20384,11 @@
   },
   {
     "id": "billingebadet",
+    "amenitiesPage": {
+      "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^På badet finns även tillgång till soldäck, stor gräsyta intill plaskpoolen, omklädningsrum, bastu, kiosk, dusch och toalett\\." }
+    },
     "name": "Billingebadet",
     "operator": "Skövde kommun",
     "municipalityCode": "1496",
@@ -27625,6 +27636,11 @@
   },
   {
     "id": "arena-alvhogsborg-utebad",
+    "amenitiesPage": {
+      "url": "https://arenaalvhogsborg.se/bad/utomhusbad/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vi har en kiosk på utebadet\\." }
+    },
     "contactUrl": "https://arenaalvhogsborg.se/kontakt/",
     "contactSelector": "p:contains(\"Badet:\"):has(a[href^=\"tel:\"])",
     "facilityId": "arena-alvhogsborg",
@@ -27800,6 +27816,11 @@
   },
   {
     "id": "landbadet-uddevalla",
+    "amenitiesPage": {
+      "url": "https://www.uddevalla.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/landbadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "\\bOmklädningsrum och toalett finns samt kiosk\\." }
+    },
     "name": "Landbadet",
     "municipalityCode": "1485",
     "operator": "Uddevalla Sim",
