@@ -3813,6 +3813,11 @@
   },
   {
     "id": "overkalix-camping-utebad",
+    "amenitiesPages": [{
+      "url": "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I kiosken vid poolen finns gott fika" }
+    }],
     "poolTemperatures": {
       "url": "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/",
       "allPoolsPrefix": "Den härliga poolen och barnpoolen på Överkalix Camping håller"
@@ -9342,6 +9347,14 @@
   },
   {
     "id": "junosuando-badhus",
+    "amenitiesPages": [{
+      "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/idrottsanlaggningar/",
+      "keys": ["cafe", "gym"],
+      "evidence": {
+        "cafe": "I Junosuando finns ett föreningsägt badhus med bastu och café",
+        "gym": "I Junosuando finns ett föreningsägt badhus med bastu och café och i samma byggnad finns också sporthall och gym"
+      }
+    }],
     "name": "Junosuando badhus",
     "municipalityCode": "2521",
     "operator": "UNTEK",
@@ -22358,6 +22371,11 @@
   },
   {
     "id": "sonjas-camping-pool",
+    "amenitiesPages": [{
+      "url": "https://sonjascamping.se/bad/",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "en jacuzzi som ni kan boka i receptionen" }
+    }],
     "name": "Sonjas Campings pool",
     "municipalityCode": "0885",
     "operator": "Sonjas Camping & Stugor",
@@ -25027,6 +25045,11 @@
   },
   {
     "id": "hargebadets-utomhuspool",
+    "amenitiesPages": [{
+      "url": "https://hargeresort.se/poolomrade/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Inne på poolområdet finns en kiosk som säljer korv med bröd" }
+    }],
     "poolTemperatures": { "prefixes": { "25-metersbassäng": "Poolen förväntas hålla" } },
     "name": "Hargebadets utomhuspool",
     "municipalityCode": "1882",
@@ -26837,6 +26860,11 @@
     "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
     "format": "datedLimeparkCalendar",
     "id": "vara-utomhusbad",
+    "amenitiesPages": [{
+      "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I kiosken finns enklare mat som korv med bröd, panpizza och nachochips" }
+    }],
     "poolTemperatures": {
       "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html",
       "prefixes": { "Motionsbassäng": "Välkommen till Vara utomhusbad" }
