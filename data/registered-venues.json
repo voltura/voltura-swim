@@ -566,6 +566,7 @@
   },
   {
     "id": "karlsrobadet",
+    "amenitiesPage": { "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/sakerhet-och-trivselregler/", "keys": ["accessible"] },
     "name": "Karlsrobadet",
     "municipalityCode": "1285",
     "operator": "Eslövs kommun",
@@ -11296,6 +11297,7 @@
   },
   {
     "id": "sjobo-simanlaggning",
+    "amenitiesPage": { "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning/bassanger-och-temperaturer.html", "keys": ["accessible"] },
     "name": "Sjöbo Simanläggning",
     "municipalityCode": "1265",
     "operator": "Sjöbo kommun",
@@ -15537,7 +15539,10 @@
   },
   {
     "id": "lugnets-badhus",
-    "amenitiesPage": {"url": "https://www.lugnet.se/aktiviteter/bad/badhuset/badhuscafeet.html", "keys": ["cafe"]},
+    "amenitiesPages": [
+      {"url": "https://www.lugnet.se/aktiviteter/bad/badhuset/badhuscafeet.html", "keys": ["cafe"]},
+      { "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html", "keys": ["accessible"] }
+    ],
     "name": "Lugnets badhus",
     "municipalityCode": "2080",
     "operator": "Falu kommun",

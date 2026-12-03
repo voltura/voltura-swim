@@ -15,6 +15,11 @@ const patterns = {
     /(?:handla|köpa|serveras)\s+[^.!?]{0,80}(?:i|på)\s+(?:vårt\s+)?(?:kaf[eé]|caf[eé]|cafeteria)\p{L}*/iu,
   ],
   accessible: [
+    /^(?:friluftsbadet är tillgänglighetsanpassat med ramp|alla (?:bassänger|omklädningsrum) är tillgänglighetsanpassade|tillgänglighetsanpassade toaletter$)/iu,
+    /\b(?:tillgänglighetsanpassad handikapptoalett|inomhuspool som är tillgänglighetsanpassad för personer med (?:olika )?funktionsnedsättningar)\b/iu,
+    /\b(?:vi erbjuder (?:även )?en bassänglyft|här finns det bassänglyft|vi har en portabel lift som vi använder för att sänka ner dig i vattnet)\b/iu,
+    /\b(?:tillgänglighetsanpassad trappa ner i vattnet|lyftplanet möjliggör att den rullstolsburne självständigt kan ta sig ner i bassängen)\b/iu,
+    /^(?:toalett med plats för eldriven rullstol|alla omklädningsrum i anläggningen är tillgängliga med rullstol)\b/iu,
     /\b(?:toaletter|toalett)[^.!?]{0,40}varav en är rullstolsanpassad\b/iu,
     /^(?:entré och entréhall|entrén) (?:tillgänglig )?för rullstolsbur(?:en|na)\b/iu,
     /\b(?:anläggningen|simhallen|badet) är (?:väl )?anpassad för personer med (?:syn-,? )?(?:rörelse- och hörsel|rörelse|hörsel)nedsättning\b/iu,
