@@ -363,7 +363,9 @@ export function huddingePoolDetails($) {
   const kinds = new Map([["Bassäng med vattenrutschkana", "leisure"], ["Bubbelpool", "leisure"], ["Hoppbassäng", "diving"],
     ["Undervisningsbassäng", "teaching"], ["Djungellandet", "leisure"]]);
   const pools = [];
-  const lapNotes = [];
+  const poolNotes = [];
+  const divingHours = block("Hoppbassängen").filter("p").toArray().some(node =>
+    /^På lördagar och söndagar är svikten och hoppbassängen öppna under simhallens öppettider\.$/iu.test(normal($(node).text())));
   for (const node of block("Våra bassänger").filter("ul").children("li").toArray()) {
     const row = normal($(node).text());
     const name = row.match(/^([^:]+):/u)?.[1];
@@ -374,12 +376,15 @@ export function huddingePoolDetails($) {
     if (name === "25-metersbassäng") {
       const guaranteed = rules.find(rule => /^Två motionsbanor är alltid öppna för allmänheten under simhallens öppettider\.$/iu.test(rule));
       const extraCrawl = rules.find(rule => /^När det finns plats kan vi även öppna banor för crawl\.$/iu.test(rule));
-      if (guaranteed) lapNotes.push([guaranteed, extraCrawl].filter(Boolean).join(" "));
+      if (guaranteed) poolNotes.push([guaranteed, extraCrawl].filter(Boolean).join(" "));
+    }
+    if (name === "Hoppbassäng" && divingHours && rules.some(rule => /^Där finns en enmeterssvikt\.$/iu.test(rule))) {
+      poolNotes.push("Hoppbassängen har en enmeterssvikt. Svikt och hoppbassäng är öppna under simhallens öppettider på lördagar och söndagar.");
     }
   }
   const notes = ["Bubbelpoolen", "Vuxensim", "Djungellandet"].map(title => normal(block(title).filter("p").first().text()))
     .filter(text => text.length > 0 && text.length <= 320);
-  return { pools, schedules: [], notes: [...lapNotes, ...notes] };
+  return { pools, schedules: [], notes: [...poolNotes, ...notes] };
 }
 
 export function ekeroPoolDetails($, source) {

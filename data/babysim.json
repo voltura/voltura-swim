@@ -7,6 +7,10 @@
     "evidence": "(?=.*Lärkans familjebad)Babysim\\s*/\\s*minisim \\(0-3 år\\)\\s*-\\s*Bokning"
   },
   "medley-solskiftesbadet": { "url": "https://www.medley.se/solskiftesbadet/bad/", "evidence": "bedrivs(?: även)? babysimskola(?: och|,) minisimskola" },
+  "medley-sollentuna-sim-och-sporthall": {
+    "url": "https://www.medley.se/sollentuna-sim-och-sporthall/babysimskola/",
+    "evidence": "Simskola för baby Sollentuna Simhall.{0,2200}Boka och läs mer om våra olika babysimskolor"
+  },
   "oxievangsbadet": {
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Lar-dig-simma/Bad--och-simkurser-for-0-5-ar/Babybad-pa-Oxievangsbadet.html",
     "evidence": "Plats: Oxievångsbadet.{0,400}leds av utbildade babysiminstruktörer"

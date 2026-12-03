@@ -831,9 +831,12 @@ test("Huddingehallen refreshes the basin list separately from opening hours", as
     days.map(day => "<tr><td>" + day + "</td>" + "<td>08.00–16.00</td>".repeat(3) + "</tr>").join("") + "</table></main>";
   const guaranteed = "Två motionsbanor är alltid öppna för allmänheten under simhallens öppettider.";
   const extraCrawl = "När det finns plats kan vi även öppna banor för crawl.";
+  const divingHours = "På lördagar och söndagar är svikten och hoppbassängen öppna under simhallens öppettider.";
+  const divingNote = "Hoppbassängen har en enmeterssvikt. Svikt och hoppbassäng är öppna under simhallens öppettider på lördagar och söndagar.";
   const facts = '<main><h2>Våra bassänger</h2><ul><li><strong>25-metersbassäng:</strong> åtta banor, 27 grader. ' +
     guaranteed + " " + extraCrawl + "</li>" +
-    '<li><strong>Hoppbassäng:</strong> 27 grader, 3,5 meter djup.</li><li><strong>Bubbelpool:</strong> 37 grader.</li></ul>' +
+    '<li><strong>Hoppbassäng:</strong> 27 grader, 3,5 meter djup. Där finns en enmeterssvikt.</li><li><strong>Bubbelpool:</strong> 37 grader.</li></ul>' +
+    '<h2>Hoppbassängen</h2><p>' + divingHours + '</p>' +
     '<h2>Bubbelpoolen</h2><p>Åldersgränsen för bubbelpoolen är 16 år.</p>' +
     '<h2>Andra anläggningar</h2><ul><li>Undervisningsbassäng: 29 grader.</li></ul></main>';
   const parse = (page, stamp, prior) => parseRegistered(venue, opening, page, "2026-12-03", stamp, undefined, prior).sections[0];
@@ -841,8 +844,10 @@ test("Huddingehallen refreshes the basin list separately from opening hours", as
   assert.deepEqual(first.pools, [{ name: "25-metersbassäng", kind: "lap", length: 25, lanes: 8, temperature: [27, 27] },
     { name: "Hoppbassäng", kind: "diving", temperature: [27, 27] }, { name: "Bubbelpool", kind: "leisure", temperature: [37, 37] }]);
   assert.equal(first.amenities.hotTub.available, true);
+  assert.equal(first.amenities.divingTower, undefined);
   assert.ok(first.visit.notes.some(note => /16 år/u.test(note)));
   assert.ok(first.visit.notes.includes(guaranteed + " " + extraCrawl));
+  assert.ok(first.visit.notes.includes(divingNote));
   assert.deepEqual(first.schedules, []);
   const updated = parse(facts.replace("åtta banor, 27", "6 banor, 28").replace(" " + extraCrawl, ""),
     "2026-12-03T08:30:00Z", first);
@@ -851,6 +856,8 @@ test("Huddingehallen refreshes the basin list separately from opening hours", as
   assert.ok(updated.visit.notes.includes(guaranteed));
   const moved = parse(facts.replace(guaranteed, "").replace("37 grader.", "37 grader. " + guaranteed), "2026-12-03T08:40:00Z", first);
   assert.ok(!moved.visit.notes.some(note => note.includes(guaranteed)));
+  const changedDivingHours = parse(facts.replace(divingHours, "Hoppbassängen är stängd på söndagar."), "2026-12-03T08:45:00Z", first);
+  assert.ok(!changedDivingHours.visit.notes.includes(divingNote));
   const outage = parse(undefined, "2026-12-03T09:00:00Z", updated);
   assert.deepEqual(outage.pools, updated.pools);
   assert.ok(outage.visit.notes.includes(guaranteed));

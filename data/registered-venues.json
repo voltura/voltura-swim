@@ -3026,6 +3026,13 @@
       "evidence": { "sauna": "Relaxens bastur, bubbelpool", "hotTub": "Relaxens bastur, bubbelpool", "cafe": "^Kassa, café och shop$" }
     },
     "amenitiesPages": [{
+      "url": "https://www.varmdo.se/gustavsbergsbadet/simmatrana.4.4e920ca319618e167edfcd6.html",
+      "keys": ["gym", "classes"],
+      "evidence": {
+        "gym": "^Hos oss på Gustavsbergsbadet .*gruppträningspass eller i vårt gym\\.",
+        "classes": "^Hos oss på Gustavsbergsbadet .*gruppträningspass eller i vårt gym\\."
+      }
+    }, {
       "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html",
       "accessibilityGuide": {
         "pattern": "Undervisningsbassängen\\s*Det finns även en bassäng med höj- och sänkbar botten och lyft för upp till 135 kg\\..*ofta reserverad för simskola, men är den ledig gäller din biljett även här\\.",
@@ -3274,6 +3281,12 @@
     "hoursUrl": "simhall-och-gym/oppettider",
     "amenitiesPage": {
       "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym",
+      "keys": ["gym", "classes", "sauna"],
+      "evidence": {
+        "gym": "Det finns också ett modernt gym med fria vikter, konditions- och styrkemaskiner\\.",
+        "classes": "Du kan även delta i olika gruppträningspass\\.",
+        "sauna": "Efter ditt gym- eller badbesök är du välkommen att koppla av i bastun\\."
+      },
       "accessibilityGuide": {
         "heading": "Tillgänglighet",
         "pattern": "Följande tillgänglighetsanpassningar finns i Sundbybergs simhall:.*toalett för personer som använder eldriven rullstol entré och entréhall tillgänglig för rullstolsburen tillgänglig hiss ledarhund och assistanshund välkommen flexrum",
@@ -6159,11 +6172,18 @@
       { "url": "https://www.huddinge.se/huddingehallen", "keys": ["classes"] },
       {
         "url": "https://www.huddinge.se/huddingehallen/simhall",
+        "keys": ["hotTub"],
+        "evidence": { "hotTub": "^Åldersgränsen för bubbelpoolen är 16 år\\. Du behöver köpa en entrébiljett till bubbelpoolen" },
         "accessibilityGuide": {
           "heading": "Omklädningsrum",
           "pattern": "Det finns ett flexomklädningsrum\\. Det är inte ett familjeomklädningsrum\\. Prata med receptionen om du vill använda det\\.",
           "summary": "Fråga i receptionen om du behöver använda flexomklädningsrummet."
         }
+      },
+      {
+        "url": "https://www.huddinge.se/huddingehallen/gym",
+        "keys": ["gym"],
+        "evidence": { "gym": "^Huddingehallens gym har maskiner från Gymleco, fria vikter" }
       },
       {
         "url": "https://www.huddinge.se/download/18.cf2ce4e1a12f92ca69a7f1/1791892571387/Del%C3%A5rsrapport%20per%20aug%202026%2C%20KFN.pdf#page=29",
