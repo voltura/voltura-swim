@@ -3264,6 +3264,66 @@ test("dated municipal calendars retain public hours and never repeat them the fo
   assert.throws(() => parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00Z"), /Missing current public calendar/u);
 });
 
+test("Skellefteå calendars apply published pool cutoffs and current outdoor season closures", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const today = "2026-12-24";
+  const parse = (id, openingHours, notes = "") => {
+    const venue = venues.find(item => item.id === id);
+    const html = '<main>' + notes + '<script type="application/json" data-id="app_data_test">'
+      + JSON.stringify({ items: venue.groups.map(({ calendar }) => ({ name: calendar, openingHours })) }) + "</script></main>";
+    return parseRegistered(venue, html, undefined, today, "2026-12-24T11:00:00Z").sections[0];
+  };
+  const openingHours = [
+    { date: "torsdag 24 december", time: "09.00–14.00", isToday: true },
+    { date: "fredag 25 december", time: "09.00–17.00" },
+    { date: "lördag 26 december", time: "09.00–16.00", info: "alla bassänger stänger 30 minuter före utsatt tid" },
+    { date: "söndag 27 december", time: "09.00–16.00" },
+    { date: "måndag 28 december", time: "Stängt" },
+    { date: "tisdag 29 december", time: "Stängt" },
+    { date: "onsdag 30 december", time: "Stängt" },
+  ];
+  const indoor = parse("eddahallen", openingHours,
+    "<p>**Bassänger - Lördagar, söndagar samt helgdagar stänger alla bassänger 30 min före utsatt tid.</p>");
+  assert.deepEqual(indoor.exceptions.slice(0, 4).map(({ intervals }) => intervals), [
+    [{ start: 540, end: 840 }], [{ start: 540, end: 990 }], [{ start: 540, end: 930 }], [{ start: 540, end: 930 }],
+  ]);
+  const closed = openingHours.map(({ date, isToday }) => ({ date, isToday, time: " ", info: "Stängt för säsongen" }));
+  assert.equal(parse("vitbergsbadet", closed).closure.text, "Stängt för säsongen");
+  assert.equal(parse("vitbergsbadet", closed).closure.to, "2026-12-30");
+  assert.equal(parse("byske-utebad", closed.map(row => ({ ...row, time: row.info, info: "" }))).closure.text, "Stängt för säsongen");
+  assert.equal(parse("vitbergsbadet", openingHours).closure, undefined);
+
+  const burea = parse("burea-badhus", [
+    { ...openingHours[0], time: "Endast bokade grupper" },
+    { ...openingHours[1], time: "Stora bassängen: 12:00–18:30", info: "Barnbassängen: 07:00–18:30" },
+    { ...openingHours[2], info: "" }, ...openingHours.slice(3),
+  ]);
+  const childPool = burea.hours.find(group => group.label === "Barnbassängen");
+  assert.deepEqual(hoursFor(burea, childPool, "2026-12-24"), []);
+  assert.deepEqual(hoursFor(burea, childPool, "2026-12-25"), [
+    { start: 420, end: 1110, restricted: true, note: "Barn till och med 7 år i sällskap med en vuxen över 18 år" },
+  ]);
+  assert.equal(hoursFor(burea, childPool, "2026-12-26"), null);
+});
+
+test("Kalix publishes Friday drop-in baby swim separately from general swimming hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "kalix-sportcity");
+  const swim = `<main><table><tr><th>Dag</th><th>Allmänhet</th><th>Motionssim, babybad, vattengympa</th></tr>
+    ${["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"].map(day =>
+    `<tr><td>${day}</td><td>14.00–18.00</td><td>${day === "Fredag" ? "Babybad 0–3 år i lilla bassängen, drop in" : "–"}</td></tr>`).join("")}</table>
+    <table><tr><th>Dag</th><th>Öppet</th></tr><tr><td>Måndag–söndag</td><td>06.00–20.00</td></tr></table></main>`;
+  const facts = "<main><p>Babybad 0-3 år fredagar mellan kl 09.00-11.00 drop in! Ej ledarledd- kom och mys med erat barn i lillabassängen.</p></main>";
+  const parse = (page, supporting = facts) => parseRegistered(venue, page, supporting, "2026-12-04", "2026-12-04T10:00:00Z").sections[0];
+  const { hours } = parse(swim);
+  assert.deepEqual(hours[0].week[4], [{ start: 840, end: 1080 }]);
+  const baby = hours.find(group => group.label === "Babybad");
+  assert.deepEqual(baby.week[4], [{ start: 540, end: 660, restricted: true, note: "Babybad 0–3 år, drop-in" }]);
+  assert.equal(baby.poolName, "Barnbassängen");
+  assert.equal(baby.source.url, venue.url);
+  assert.ok(!parse(swim.replace("Babybad 0–3 år i lilla bassängen, drop in", "–")).hours.some(group => group.label === "Babybad"));
+});
+
 test("Arena Skövde counts explicitly available lanes within its dated lap schedule", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(item => item.id === "arena-skovde-motionssim");

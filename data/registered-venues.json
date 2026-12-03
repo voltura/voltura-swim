@@ -8797,7 +8797,13 @@
     "municipalityCode": "2482",
     "format": "datedSitevision",
     "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
-    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus/oppettider-burea-badhus",
+    "hoursUrl": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/badhusens-oppettider",
+    "visit": {
+      "links": [{
+        "title": "Bureå badhus öppettider och barnbassängens regler",
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus/oppettider-burea-badhus"
+      }]
+    },
     "directory": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus",
     "address": "Norra Kustvägen 12",
     "district": "Bureå",
@@ -8809,7 +8815,8 @@
       {
         "calendar": "Bureå badhus Allmänt bad",
         "label": "Allmänt bad",
-        "kind": "swim"
+        "kind": "swim",
+        "childPoolRestriction": "Barn till och med 7 år i sällskap med en vuxen över 18 år"
       },
       {
         "calendar": "Bureå badhus Motionssim",
@@ -8946,6 +8953,12 @@
       }
     ],
     "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/vitbergsbadet",
+    "visit": {
+      "links": [{
+        "title": "Vitbergsbadets öppettider och områdets kontakt",
+        "url": "https://skellefteacamping.se/skelleftea/om-oss/vara-oppettider"
+      }]
+    },
     "amenities": [
       "hotTub",
       "sauna"
@@ -9157,6 +9170,7 @@
     "poolDetailsFormat": "skelleftea",
     "reviewedLapPoolLengths": { "Motions-/simbassängen": 25 },
     "visit": {
+      "notes": ["Varmvattenbassängens allmänna tider gäller besökare med särskilda behov."],
       "links": [
         { "title": "Bassänglängd i Skellefteå Simklubbs tävlingsinbjudan", "url": "https://cdn.sportadmin.se/1366/c82f6583b0f1852160cc5ee316128a60ff8d33ef7fa75f83b3c028d31ea89749.pdf#page=1" },
         { "title": "Fråga om bassänghyra", "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen/boka-eddahallen" }
@@ -11983,7 +11997,8 @@
     "contact": { "phone": "0961-141 53", "email": "sporthallen@arjeplog.se" },
     "factsSelector": "p.preamble:contains('Arjeplogs sporthall och simhall')",
     "visit": {
-      "notes": ["Motionssimmet är obemannat och kräver simkunnighet. Barn som badar utan vuxen ska vara minst 10 år och simkunniga."],
+      "notes": ["Motionssimmet är obemannat och kräver simkunnighet. Barn som badar utan vuxen ska vara minst 10 år och simkunniga.",
+        "Under öppettiderna nås sporthallspersonalen på 076-144 88 43."],
       "links": [{ "title": "Kommunens öppettider och badregler", "url": "https://arjeplog.se/uppleva-och-gora/friluftsliv-och-motion/sim-och-sporthall/" }]
     },
     "photoSources": [{
@@ -31117,6 +31132,9 @@
     "format": "datedAlvsbynWeeks",
     "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/",
     "hoursUrl": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/oppettider-simhall/",
+    "contactUrl": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/priser-simhall/",
+    "contactSelector": "main h2:contains('Kalaspaket') + p:has(a[href^='tel:']):has(a[href^='mailto:'])",
+    "contactSourceOnly": true,
     "address": "Badhusgatan 2",
     "district": "Älvsbyn",
     "location": [65.673061, 20.959007],
@@ -31133,7 +31151,6 @@
       { "name": "Varmvattenbassängen", "kind": "teaching" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
-    "contact": { "phone": "0929-171 26", "email": "sportcenter@alvsbyn.se" },
     "visit": {
       "notes": ["Barnlandet är för barn upp till och med 6 år i vuxens sällskap. Motionssim har 12-årsgräns."],
       "links": [{
@@ -31168,6 +31185,9 @@
     "format": "kalixSportCity",
     "url": "https://www.kalix.se/Uppleva/SportCity/",
     "hoursUrl": "https://www.kalix.se/Uppleva/SportCity/Oppettider/",
+    "contactUrl": "https://www.kalix.se/Uppleva/Foreningar/Boka-lokal/fritids--och-kulturnamndens--hyror-och-avgifter/",
+    "contactSelector": ".editor-content h3:contains('Simhall, relax och konferensrum') + p",
+    "contactSourceOnly": true,
     "directory": "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Idrott--och-motionshallar/",
     "address": "Centrumvägen 74",
     "district": "Kalix",
@@ -31175,9 +31195,6 @@
       65.85024,
       23.16256
     ],
-    "contact": {
-      "phone": "0923-651 28"
-    },
     "pools": [
       {
         "name": "Stora bassängen",

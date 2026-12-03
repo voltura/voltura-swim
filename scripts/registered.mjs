@@ -4642,7 +4642,8 @@ function parseArjeplogWeek($, venue, source, today) {
     if (!week.some(intervals => intervals?.length) || schedule.some(row => parseWeek([row]).every(intervals => intervals === null))) {
       throw new Error("Incomplete Arjeplog hours for " + group.label);
     }
-    return makeGroup(group, week.map(intervals => intervals ?? []), source);
+    return makeGroup(group, week.map(intervals => (intervals ?? []).map(interval =>
+      /^Barn under \d+ år med målsman$/iu.test(interval.note ?? "") ? { ...interval, restricted: true } : interval)), source);
   });
 
   const exceptions = [];
@@ -9112,32 +9113,53 @@ function parseSitevisionCalendar($, venue, source, today) {
     const data = JSON.parse($(node).text());
     return Array.isArray(data.items) ? data.items : [];
   });
+  const earlyPoolClose = venue.id === "eddahallen" && lines($, $("main p"))
+    .map(row => row.match(/lördagar, söndagar samt helgdagar stänger alla bassänger (\d+) min(?:uter)? före utsatt tid/iu)).find(Boolean);
+  const seasonClosedDays = [];
   const exceptions = [];
-  const hours = venue.groups.map(spec => {
+  const hours = venue.groups.flatMap(spec => {
     const schedule = items.find(item => item.name === spec.calendar)?.openingHours;
-    if (!Array.isArray(schedule) || schedule.length < 7 ||
-      dateOf(schedule.find(row => row.isToday)?.date ?? "", today) !== today) {
+    const current = Array.isArray(schedule) && schedule.find(row => row.isToday);
+    if (!current || schedule.length < 7 || dateOf(current.date, today) !== today) {
       throw new Error("Missing current public calendar for " + spec.calendar);
     }
+    const closedDates = venue.environment === "outdoor" && spec.kind === "swim" ? new Set() : undefined;
+    if (closedDates) seasonClosedDays.push(closedDates);
     const group = makeGroup(spec, emptyWeek(), source);
+    const childPool = spec.childPoolRestriction && makeGroup({ label: "Barnbassängen", kind: "swim", poolKind: "leisure" }, emptyWeek(), source);
     for (const row of schedule) {
       const date = dateOf(row.date, today);
       if (!date) throw new Error("Invalid calendar date: " + row.date);
       const writtenDay = weekdays.indexOf(row.date.toLowerCase().match(weekdayStart)?.[0]);
       if (writtenDay !== (new Date(date).getUTCDay() + 6) % 7) throw new Error("Calendar weekday and date disagree: " + row.date);
+      if (closedDates && /^stängt för säsongen[.!]?$/iu.test(normal(row.time) || normal(row.info ?? ""))) closedDates.add(date);
       const ranges = normal(row.time).split(/,\s*(?=[a-zåäö])/iu).filter(text => !/^(?:dusch|bastu|vattenträning)/iu.test(text));
       const intervals = ranges.length ? clockRanges(ranges.join(", ")) : [];
       const closed = /^(?:[-–—]\s*$|endast (?:för )?bokade grupper\b)/iu.test(normal(row.time)) ||
         (!normal(row.time) && /^stängt för säsongen\b/iu.test(normal(row.info ?? "")));
       if (intervals === null && !closed) throw new Error("Unrecognized calendar hours: " + row.time);
-      const lead = (row.info ?? "").match(/bassänger stänger (\d+) minuter före/iu);
-      const windows = (intervals ?? []).map(interval => lead ? { ...interval, end: interval.end - Number(lead[1]) } : interval)
+      const rowLead = (row.info ?? "").match(/bassänger stänger (\d+) minuter före/iu)?.[1];
+      const holidays = earlyPoolClose && holidayDates(Number(date.slice(0, 4)));
+      const publishedLead = earlyPoolClose && (writtenDay >= 5 || publicHolidays.some(name => holidays[name] === date));
+      const lead = Number(rowLead ?? (publishedLead ? earlyPoolClose[1] : 0));
+      const windows = (intervals ?? []).map(interval => lead ? { ...interval, end: interval.end - lead } : interval)
         .filter(interval => interval.end > interval.start);
       addOverride(exceptions, group, date, windows);
+      if (childPool) {
+        const detail = normal(row.info ?? "").match(/^Barnbassängen:\s*(.+)$/iu)?.[1];
+        if (detail) addOverride(exceptions, childPool, date, restrictPoolWindows(clockRanges(detail), spec.childPoolRestriction));
+        else if (closed || /^stängt[.!]?$/iu.test(normal(row.time))) addOverride(exceptions, childPool, date, []);
+      }
     }
-    return group;
+    return childPool ? [group, childPool] : [group];
   });
-  return { hours, exceptions };
+  let closure;
+  if (seasonClosedDays.length && seasonClosedDays.every(dates => dates.has(today))) {
+    let to = today;
+    while (seasonClosedDays.every(dates => dates.has(addDays(to, 1)))) to = addDays(to, 1);
+    closure = { from: today, to, text: "Stängt för säsongen", url: source.url };
+  }
+  return { hours, exceptions, closure };
 }
 
 function parseMoliden($, _venue, source, today, holiday) {
@@ -10179,7 +10201,7 @@ function parseNordmalingHours($, _venue, source) {
   return { hours };
 }
 
-function parseKalixSportCity($, _venue, source) {
+function parseKalixSportCity($, venue, source, _today, facts) {
   const tables = $("main table").toArray().map(table => tableRows($, table));
   const swimRows = tables.find(rows => rows[0]?.[1] === "Allmänhet");
   const gymRows = tables.find(rows => rows[0]?.[1] === "Öppet");
@@ -10199,6 +10221,14 @@ function parseKalixSportCity($, _venue, source) {
     makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, motion, source),
     makeGroup({ label: "Gym", kind: "gym" }, gym, source),
   ];
+  const babySwim = facts && lines(facts, facts("main p")).map(row => row.match(
+    /^babybad (\d+)\s*[-–]\s*(\d+) år fredagar mellan kl\.?\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s+drop[ -]in\b.*lillabassängen/iu)).find(Boolean);
+  if (babySwim && swimRows.some(([day, , activity]) => /^fredag$/iu.test(day) && /\bbabybad\b/iu.test(activity ?? ""))) {
+    const week = emptyWeek().map(() => []);
+    week[4] = clockRanges(babySwim[3]).map(window => ({ ...window, restricted: true, note: `Babybad ${babySwim[1]}–${babySwim[2]} år, drop-in` }));
+    hours.push(makeGroup({ label: "Babybad", kind: "swim", poolKind: "teaching", poolName: "Barnbassängen" },
+      week, { ...source, url: new URL(venue.factsUrl ?? venue.url, venue.url).href }));
+  }
   const notices = lines($, $("main h2,main h3,main h4,main p")).filter(row => /rutschkanan.*stängd/iu.test(row))
     .map(row => ({ text: row, url: source.url, ongoing: true }));
   return { hours, notices };
@@ -16127,7 +16157,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
   const parsedFactsPage = facts ? load(facts) : undefined;
   const supportingPage = venue.hoursCalendarUrl ? hoursCalendar && load(hoursCalendar)
-    : ["datedMarieviksbadet", "datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikWarmWeek", "datedBreviksbadet"].includes(venue.format) ? parsedFactsPage : specialHours;
+    : ["datedMarieviksbadet", "datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikWarmWeek", "datedBreviksbadet", "kalixSportCity"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
   const reference = missingOptionalHours && venue.format === "datedKarlskronaSwim" && venue.referenceHours;
   if (reference) {
