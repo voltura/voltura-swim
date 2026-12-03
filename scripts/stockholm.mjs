@@ -680,6 +680,12 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const groups = accordion($, hoursRoot);
   const hours = groups.filter(([label]) => /ordinarie/iu.test(label))
     .flatMap(([label, container]) => parseHours($, container, label, source));
+  const visitorGuidance = facilityPageText($, "Bra att veta");
+  const teachingPoolClosure = visitorGuidance.map(line => line.match(
+    /^(?:Under simskolan är undervisningsbassängen upptagen|Undervisningsbassängen är stängd för allmänheten när det är (?:simskola|simundervisning))\./iu)?.[0]).find(Boolean);
+  if (teachingPoolClosure) {
+    for (const group of hours.filter(group => group.poolKind === "teaching")) group.notes.push(teachingPoolClosure);
+  }
   if (hoursRoot.find(".regular-opening-hours-list").length) {
     const text = hoursRoot.find(".regular-opening-hours-list dt").toArray().map(element => normal($(element).text() + " " + $(element).next("dd").text()));
     const week = parseWeek(text);
@@ -885,6 +891,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const visitOffers = groupVisitNotes($, main, item.id);
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
+  const variablePoolHours = visitorGuidance.find(line =>
+    /^Öppettiderna kan variera på grund av simskola och andra aktiviteter, se separata anslag på anläggningen för mer information\.$/iu.test(line));
+  if (variablePoolHours && hours.some(group => group.poolKind === "teaching")) visitNotes.push(variablePoolHours);
   if (swimmingFloorAccess) {
     const accessibleToilet = visitorInfo.some(line => /^Toalett med plats för eldriven rullstol \(i entrén\)\.?$/iu.test(line));
     visitNotes.push("Tillgänglighet – Simhallen ligger på ett annat plan utan hiss eller ramp." + (accessibleToilet ? " Entrén har anpassad toalett." : ""));
@@ -949,6 +958,8 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
     .map(link => [link.url, link])).values()].slice(0, 5);
+  const safetyRules = links.find(link => link.url === city + "/trana-gymma-simma/trivsel-och-trygghet/");
+  if (safetyRules && teachingPoolClosure) visitLinks.push(safetyRules);
   const maintenance = item.id === theatre && links.find(link => link.url === eriksdalMaintenance);
   if (maintenance) visitLinks.push(maintenance);
   if (womensBooking) visitLinks.push(womensBooking);

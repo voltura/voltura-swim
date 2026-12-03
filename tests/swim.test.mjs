@@ -415,6 +415,43 @@ test("Stockholm indoor activity can continue after last admission when the opera
   assert.deepEqual(hoursFor(vastertorp, reception, saturday), [{ start: 540, end: 1200 }]);
 });
 
+test("Stockholm teaching-pool booking restrictions supplement the named public hours", () => {
+  const cases = [
+    { id: "farsta-simhall", name: "Farsta simhall", hours: "06.30–09.00 och 14.15–16.00",
+      monday: [{ start: 390, end: 540 }, { start: 855, end: 960 }],
+      rule: "Under simskolan är undervisningsbassängen upptagen." },
+    { id: "gih-badet", name: "GIH-badet", hours: "06.30–09.00, 11.30–15.15",
+      monday: [{ start: 390, end: 540 }, { start: 690, end: 915 }],
+      rule: "Undervisningsbassängen är stängd för allmänheten när det är simskola." },
+    { id: "hogdalens-simhall", name: "Högdalens simhall", hours: "06.30–08.30, 11.00–12.00, 14.30–15.45, 19.00–20.30",
+      monday: [{ start: 390, end: 510 }, { start: 660, end: 720 }, { start: 870, end: 945 }, { start: 1140, end: 1230 }],
+      rule: "Undervisningsbassängen är stängd för allmänheten när det är simundervisning.",
+      more: " Allmänhetens tider i undervisningsbassängen finns bland öppettiderna på den här sidan." },
+  ];
+  const warning = "Öppettiderna kan variera på grund av simskola och andra aktiviteter, se separata anslag på anläggningen för mer information.";
+  const safetyPath = "/trana-gymma-simma/trivsel-och-trygghet/";
+  for (const { id, name, hours, monday, rule, more = "" } of cases) {
+    const url = `https://motionera.stockholm/trana-gymma-simma/${id}/`;
+    const item = { id, name, url, environment: "indoor" };
+    const extra = more ? `<h3>Bra att veta</h3><ul><li>${warning}</li></ul>` : "";
+    const regular = `<h3>Undervisningsbassängen</h3><p>Måndag ${hours}<br>Tisdag–söndag 09.00–15.00</p>`;
+    const markup = teaching => `<main><h1>${name}</h1><div><h2>Öppettider</h2>
+      <button class="accordion-item__header"><span class="accordion-item__title">Simhall (ordinarie tider)</span></button>
+      <div class="accordion-item__body"><h3>Stora bassängen</h3><p>Måndag–söndag 06.30–20.30</p>${teaching}${extra}</div></div>
+      <h2>Bra att veta</h2><ul><li>${rule}${more}</li></ul><a href="${safetyPath}">Trivsel och trygghet</a></main>`;
+    const checkedAt = "2026-12-03T19:47:00Z";
+    const section = parseSection(markup(regular), item, checkedAt);
+    const [mainPool, teaching] = section.hours;
+    assert.deepEqual(mainPool.notes, [], id);
+    assert.equal(teaching.poolKind, "teaching", id);
+    assert.deepEqual(teaching.notes, [rule], id);
+    assert.deepEqual(publicHoursFor(section, teaching, "2026-12-07"), monday, id);
+    assert.equal(section.visit.notes.includes(warning), Boolean(more), id);
+    assert.deepEqual(section.visit.links, [{ title: "Trivsel och trygghet", url: `https://motionera.stockholm${safetyPath}` }], id);
+    assert.equal(parseSection(markup(""), item, checkedAt).hours.length, 1, id);
+  }
+});
+
 test("Skärholmen keeps basin closing times separate from the gym and reception", () => {
   const id = "skarholmens-simhall", name = "Skärholmens simhall";
   const block = (title, body) => `<button class="accordion-item__header"><span class="accordion-item__title">${title}</span></button>
