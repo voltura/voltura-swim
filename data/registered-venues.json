@@ -8937,6 +8937,11 @@
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "^På ovanvåningen hittar du relaxavdelningen\\b" }
     }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
+      "selector": "main .pagecontent p:contains('den delen av kaféet som ligger i foajén')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^När du kommer in på badet möts du av den delen av kaféet som ligger i foajén\\b" }
+    }, {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Tillganglighet-pa-Hylliebadet.html",
       "selector": "div:has(> .af-ng__main)",
       "accessibilityGuide": {
