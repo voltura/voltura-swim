@@ -4,6 +4,33 @@ import { facilityPageText } from "./visitor-amenities.mjs";
 
 const number = value => Number(value.replace(",", "."));
 
+export function parkbadetKronanDetails($, _url, venue) {
+  const lines = facilityPageText($, venue.name);
+  const description = lines.find(line => /^Huvudbassängen\b/iu.test(line)) ?? "";
+  const size = description.match(/^Huvudbassängen är (\d{1,2})\s*[x×]\s*(\d{1,2}) meter\b/iu);
+  const pools = size ? [{ name: "Huvudbassäng", kind: "lap", length: Number(size[1]),
+    ...temperatures(description.match(/vattentemperatur på (?:cirka )?[\d., –-]+(?:grader|°\s*C)/iu)?.[0] ?? "") }] : [];
+  if (/För de små barnen finns en liten badbassäng/iu.test(lines.join(" "))) {
+    pools.push({ name: "Barnbassäng", kind: "leisure" });
+  }
+  const directions = lines.find(line => /^Parkbadet Kronan ligger i /iu.test(line));
+  const depth = description.match(/vattnet är som djupast (\d+(?:[,.]\d+)?) meter/iu)?.[1];
+  const notes = [size && `Huvudbassängen är ${size[1]} × ${size[2]} meter${depth ? " och som djupast " + depth + " meter" : ""}.`,
+    directions].filter(Boolean);
+  return { pools, notes, schedules: [] };
+}
+
+export function koppelhallanDetails($) {
+  // The river bathing site has the same name elsewhere on the shared municipal page.
+  const lines = facilityPageText($, "Tempererat Utomhusbad");
+  const description = lines.find(line => /^Koppelhällan består av /iu.test(line)) ?? "";
+  const count = description.match(/^Koppelhällan består av (två|tre|fyra|[1-9]\d?) tempererade utomhuspooler\b/iu)?.[1];
+  const pools = count ? [{ name: "Tempererade utomhuspooler", kind: "leisure",
+    quantity: ({ två: 2, tre: 3, fyra: 4 })[count.toLowerCase()] ?? Number(count) }] : [];
+  const directions = description.match(/Området ligger (?:intill|bredvid|vid) [^.!?]+[.!?]?/iu)?.[0];
+  return { pools, notes: directions ? [directions] : [], schedules: [] };
+}
+
 export function ronnebyPoolDetails($, _url, venue) {
   const lines = facilityPageText($, venue.name);
   const text = lines.join(" ");

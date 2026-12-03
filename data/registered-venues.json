@@ -150,6 +150,7 @@
   },
   {
     "id": "parkbadet-kronan",
+    "poolDetailsFormat": "parkbadetKronan",
     "contactHeading": "Parkbadet Kronan",
     "name": "Parkbadet Kronan",
     "municipalityCode": "1780",
@@ -160,10 +161,6 @@
     "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-ParkbadetKronan",
     "district": "Kronoparken",
     "location": [59.402104, 13.571005],
-    "pools": [
-      { "name": "Huvudbassäng", "length": 25, "temperature": [28, 28], "kind": "lap" },
-      { "name": "Barnbassäng", "kind": "leisure" }
-    ],
     "photoSources": [{
       "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang",
       "images": [{
@@ -3393,6 +3390,8 @@
   },
   {
     "id": "koppelhallans-utomhusbad",
+    "poolDetailsFormat": "koppelhallan",
+    "contactHeading": "Tempererat Utomhusbad",
     "name": "Koppelhällans utomhusbad",
     "municipalityCode": "2303",
     "operator": "Ragunda kommun",
@@ -3406,13 +3405,6 @@
       16.344861
     ],
     "environment": "outdoor",
-    "pools": [
-      {
-        "name": "Tempererade utomhuspooler",
-        "kind": "leisure",
-        "quantity": 2
-      }
-    ],
     "photoSources": [
       {
         "url": "https://www.jamtlandstidning.se/ragunda/nu-ska-det-avgoras-renoveras-utomhusbadet-i-hammarstrand/176355",
