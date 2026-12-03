@@ -1,6 +1,14 @@
 import { load } from "cheerio";
 import { normal, parseContact } from "./stockholm.mjs";
 
+export function interbookPoolContact(details, { contactObjectName, address, contactUrl }) {
+  if (details?.fullName !== contactObjectName || details?.address !== address || typeof details?.telephoneNumber !== "string") {
+    return undefined;
+  }
+  const phone = details.telephoneNumber.trim();
+  return /^\+?\d{7,15}$/u.test(phone.replace(/[ -]/gu, "")) ? { phone, source: contactUrl } : undefined;
+}
+
 // Some operator pages use Cloudflare's public email markup in place of a mailto link.
 function protectedEmail(encoded) {
   if (!/^(?:[\da-f]{2}){2,255}$/iu.test(encoded)) return undefined;

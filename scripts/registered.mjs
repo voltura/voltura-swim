@@ -2,7 +2,7 @@ import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
 import { vattenhusetAccessibility } from "./vattenhuset.mjs";
-import { receptionContact } from "./registered-contact.mjs";
+import { interbookPoolContact, receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -15547,6 +15547,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.contactUrl) {
           const url = venue.contactUrl;
           const contact = await trySource(url, async () => {
+            if (venue.contactObjectName) return { value: interbookPoolContact(await fetchOfficial(url, "json"), venue) };
             const html = await fetchOfficial(url);
             return { value: serviceGuide ? goteborgContact(html, venue.name, url) : receptionContact(html, venue.contactSelector, url, venue.name) };
           });

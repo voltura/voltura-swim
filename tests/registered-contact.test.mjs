@@ -1,6 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { receptionContact } from "../scripts/registered-contact.mjs";
+import { interbookPoolContact, receptionContact } from "../scripts/registered-contact.mjs";
+
+test("the public booking response must name the pool object at the registered address", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const cases = [
+    ["ostbergsbadet", "Östbergsskolan / Bad", "Fritzhemsgatan 29", "063-14 35 15"],
+    ["litsbadet", "Treälvsskolan Lit / Bad", "Skolvägen 8", "0642-448 51"],
+  ];
+  for (const [id, fullName, address, telephoneNumber] of cases) {
+    const venue = venues.find(item => item.id === id);
+    const details = { fullName, address, telephoneNumber };
+    assert.deepEqual(interbookPoolContact(details, venue), { phone: telephoneNumber, source: venue.contactUrl });
+    assert.equal(interbookPoolContact({ ...details, fullName: fullName.replace("/ Bad", "/ Sporthall") }, venue), undefined);
+    assert.equal(interbookPoolContact({ ...details, address: "Annan gata 1" }, venue), undefined);
+    assert.equal(interbookPoolContact({ ...details, telephoneNumber: null }, venue), undefined);
+    assert.equal(interbookPoolContact({ ...details, telephoneNumber: "invalid" }, venue), undefined);
+  }
+});
 
 test("reads the named facility's printed phone and preserves Swedish phone formats", () => {
   const source = "https://example.org/bath";
