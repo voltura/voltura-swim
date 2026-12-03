@@ -7768,6 +7768,7 @@
     "format": "valhallaHours",
     "url": "https://gotevent.se/arenor/valhallabadet/",
     "hoursUrl": "https://gotevent.se/arenor/valhallabadet/oeppettider/",
+    "schedule": "https://gotevent.se/arenor/valhallabadet/50-metershallen/",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "district": "Heden",
     "address": "Valhallagatan 3",
@@ -15846,6 +15847,7 @@
     "format": "weeklyTables",
     "url": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/vi-finns-i-sporthallen/simhall-och-familjebad",
     "hoursUrl": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/sporthallen-och-badets-oppettider-och-priser",
+    "schedule": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/sporthallen-och-badets-oppettider-och-priser#h-Tidplaneringistorabassangen",
     "directory": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika",
     "address": "Tingshusgatan 18",
     "district": "Ludvika",
@@ -23636,6 +23638,7 @@
     "format": "vattnetsHus",
     "url": "https://vattnetshuskalmar.se/simhall/",
     "hoursUrl": "https://www.vattnetshuskalmar.se/ppettider/",
+    "schedule": "https://exportservice.actorsmartbook.se/ExportResourceCalendarWeek.aspx?con=69f28333-a963-465a-82d5-afcca5a38b0a&com=1417c97a-0c6f-46f3-bcff-aada6d44bc9b",
     "directory": "https://kalmar.se/uppleva-och-gora/idrott-och-motion/vattnets-hus/om-vattnets-hus.html",
     "address": "Lotusvägen 11",
     "district": "Snurrom",
@@ -23682,7 +23685,7 @@
           "url": "https://www.vattnetshuskalmar.se/priser"
         },
         {
-          "title": "Bassängschema och entréregler",
+          "title": "Entréregler",
           "url": "https://vattnetshuskalmar.se/simhall/"
         }
       ]
