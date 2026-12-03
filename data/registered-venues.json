@@ -559,7 +559,9 @@
     ],
     "visit": {
       "notes": [
-        "Bassängen kan bokas för privat bad med familj eller vänner. Förbokningsbart familjesim erbjuds vid vissa tillfällen."
+        "Bassängen kan bokas för privat bad med familj eller vänner. Förbokningsbart familjesim erbjuds vid vissa tillfällen.",
+        "Bassängen är 12 × 6 meter och 1,20 meter djup.",
+        "Barnvagnar kan låsas fast vid rampen ner till badet."
       ]
     },
     "photoSources": [
@@ -2096,7 +2098,7 @@
     "amenities": ["classes"],
     "pools": [{ "name": "Varmvattenbassäng", "kind": "teaching", "temperature": [32, 32] }],
     "visit": {
-      "notes": ["Privatpersoner kan hyra bassängen vid enstaka tillfällen. Mejla Trampoolin för tillgängliga tider och pris.", "Bassänglyft finns."],
+      "notes": ["Privatpersoner kan hyra bassängen vid enstaka tillfällen. Mejla Trampoolin för tillgängliga tider och pris.", "Använd östra entrén och ta hissen. Följ skyltarna mot Hälsopoolen.", "Bassänglyft finns."],
       "links": [{ "title": "Bokningsinformation", "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/" }]
     },
     "photoSources": [{
@@ -30657,7 +30659,8 @@
     ],
     "visit": {
       "notes": [
-        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid.",
+        "Bassängen är 15 × 5 meter och 1,40 meter djup."
       ]
     },
     "photoSources": [
@@ -30717,7 +30720,8 @@
     ],
     "visit": {
       "notes": [
-        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid.",
+        "Bassängen är 15 × 4 meter och 1,30 meter djup."
       ]
     },
     "photoSources": [
@@ -30786,7 +30790,8 @@
     ],
     "visit": {
       "notes": [
-        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid.",
+        "Båda bassängerna är 10 × 10 meter och 1,20–1,30 meter djupa."
       ]
     },
     "photoSources": [
@@ -30812,6 +30817,21 @@
     "requiredText": "med eller utan instruktör",
     "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
     "hoursUrl": "https://vattenhuset.com/andra-aktiviteter",
+    "amenitiesPages": [
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
+        "accessibilityGuide": {
+          "pattern": "Hela anläggningen är i ett plan, så framkomligheten för handikappade är god\\.",
+          "summary": "Hela anläggningen ligger i ett plan."
+        }
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "selector": ".content p:has(> strong):contains('Gym Östermalm:') + p",
+        "keys": ["gym"],
+        "evidence": { "gym": "^Gym årskort\\b" }
+      }
+    ],
     "directory": "https://vattenhuset.com/vara-anlaggningar",
     "address": "Östermalmsgatan 65",
     "district": "Östermalm",
@@ -30846,7 +30866,12 @@
     ],
     "visit": {
       "notes": [
-        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid."
+        "Bassängen bokas för privat bad. Hela bassängen är reserverad för din grupp under bokad tid.",
+        "Bassängen är 10 × 5 meter med sluttande botten och ett djup på 1,40–1,80 meter.",
+        "Gymmet har ett separat årskort."
+      ],
+      "links": [
+        { "title": "Priser för bassänghyra och gym", "url": "https://vattenhuset.com/priser-villkor" }
       ]
     },
     "photoSources": [
