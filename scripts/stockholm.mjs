@@ -54,16 +54,16 @@ const kampementsbadetInventory = "https://meetingspublic.stockholm.se/welcome-sv
 // Counts come from the physical size column of the 2026 existing-facility tables.
 const cityLapLanes = {
   "akeshovs-simhall": { page: 23, count: 6, pools: 2 },
-  "beckomberga-simhall": { page: 23, count: 4, pools: 1 },
-  "farsta-simhall": { page: 49, count: 6, pools: 1 },
-  "forsgrenska-badet": { page: 37, count: 6, pools: 1 },
+  "beckomberga-simhall": { page: 22, count: 4, pools: 1 },
+  "farsta-simhall": { page: 48, count: 6, pools: 1 },
+  "forsgrenska-badet": { page: 36, count: 6, pools: 1 },
   "gih-badet": { page: 33, count: 6, pools: 1 },
-  husbybadet: { page: 15, count: 6, pools: 1 },
+  husbybadet: { page: 14, count: 6, pools: 1 },
   kampementsbadet: { url: kampementsbadetInventory, count: 5, pools: 1 },
-  sandsborgsbadet: { page: 41, count: 5, pools: 1 },
-  "skarholmens-simhall": { page: 57, count: 6, pools: 1 },
+  sandsborgsbadet: { page: 40, count: 5, pools: 1 },
+  "skarholmens-simhall": { page: 56, count: 6, pools: 1 },
   "tensta-simhall": { page: 15, count: 6, pools: 1 },
-  "vastertorps-simhall": { page: 53, count: 6, pools: 1 },
+  "vastertorps-simhall": { page: 52, count: 6, pools: 1 },
 };
 export const outdoorApi = city + "/api/serviceunitsapi/serviceunits?page%5Blimit%5D=50&page%5Boffset%5D=0&sort=Name&filter%5Bservicetype.id%5D=128";
 const theatre = "eriksdalsbadet";
@@ -296,7 +296,9 @@ function parseHours($, body, title, source) {
     const entry = /(reception)/iu.test(heading) && !/bassäng/iu.test(heading);
     if (!gym && /kvinnosim|grupp \d|simning|lek i bassängen|plats i bassängen|äventyrsbad/iu.test(heading)) return [];
     if (!gym && !entry && heading !== title && !/bassäng|simhall|bad och gym|öppettider för alla|undervisning/iu.test(heading)) return [];
-    let week = parseWeek(block.text);
+    const playOnly = block.text.find(line =>
+      /^Lördagar \d{1,2}[.:]\d{2}[–-]\d{1,2}[.:]\d{2} är hela stora bassängen reserverad för hopp och lek och inga simbanor är tillgängliga då\.$/iu.test(line));
+    let week = parseWeek(block.text.filter(line => line !== playOnly));
     if (/undervisningsbassäng/iu.test(heading) && block.text.some(line => /samma tider som 25-metersbassängen förutom/iu.test(line))) {
       const reference = [...blocks].find(([name]) => /^25-metersbassäng/iu.test(name))?.[1];
       if (reference) {
@@ -314,6 +316,14 @@ function parseHours($, body, title, source) {
     }
     if (week.filter(day => day !== null).length < 5) return [];
     const notes = [...new Set([...(blocks.get(title)?.notes ?? []), ...block.notes])];
+    if (playOnly) notes.push(playOnly);
+    if (/^undervisningsbassäng/iu.test(heading) && block.text.some(line =>
+      /^En av våra två undervisningsbassänger är öppen för allmänheten samma tider som 25-metersbassängen förutom dessa tider:$/iu.test(line))) {
+      notes.push("De angivna tiderna för allmänheten gäller en av de två undervisningsbassängerna.");
+    }
+    if (/^undervisningsbassäng/iu.test(heading) && block.text.includes("Övriga tider är det simskola i bassängen.")) {
+      notes.push("Övriga tider är det simskola i bassängen.");
+    }
     const restricted = /bara för|bara öppet för|endast för|träningskort/iu.test(heading);
     const entryCutoff = notes.map(note => note.match(/(?:sista (?:inpassering|entré)|insläppet|kassan stänger)[^.]{0,80}?(\d+)\s*min(?:uter)? före/iu))
       .find(Boolean);
@@ -644,22 +654,31 @@ export function applyEriksdalLaneInventory(section) {
   }
 }
 
-export async function refreshEriksdalAdventureTemperature(section, previous, fetchOfficial, trySource, checkedAt) {
+export async function refreshEriksdalAdventure(section, previous, fetchOfficial, trySource, checkedAt) {
   const url = city + "/trana-gymma-simma/eriksdalsbadet/aventyrsbadet/";
+  const name = "Äventyrsbadet";
   const current = await trySource(url, async () => {
     const $ = load(await fetchOfficial(url));
-    if (normal($("main h1").text()) !== "Äventyrsbadet") throw new Error("Unexpected Eriksdalsbadet adventure page");
+    if (normal($("main h1").text()) !== name) throw new Error("Unexpected Eriksdalsbadet adventure page");
+    const source = fieldSource(url, checkedAt);
+    const opening = accordion($, $("main")).find(([title]) => title === "Öppettider Äventyrsbadet")?.[1];
+    const week = parseWeek(opening ? opening.find("p").toArray().flatMap(node => lines($, node)) : []);
     const readings = facilityPageText($, "Fakta om äventyrsbadet")
       .map(line => line.match(/^Vattnet är cirka (\d{2}) grader varmt\.?$/iu)).filter(Boolean);
     const degrees = readings.length === 1 && Number(readings[0][1]);
-    return degrees > 0 && degrees <= 45 ? { temperature: [degrees, degrees], temperatureSource: fieldSource(url, checkedAt) } : {};
+    return {
+      hours: { label: name, kind: "swim", poolName: name, week, notes: [], source },
+      ...(degrees > 0 && degrees <= 45 ? { temperature: [degrees, degrees], temperatureSource: source } : {}),
+    };
   });
+  const hours = current?.hours ?? previous?.hours.find(group => group.poolName === name && group.source.url === url);
+  if (hours) section.hours.push(hours);
   const reading = current ?? previous?.pools.find(pool => pool.temperatureSource?.url === url);
   if (!reading?.temperature) return;
   const { temperature, temperatureSource } = reading;
-  const adventure = section.pools.find(pool => pool.name === "Äventyrsbadet");
+  const adventure = section.pools.find(pool => pool.name === name);
   if (adventure) Object.assign(adventure, { temperature, temperatureSource });
-  else section.pools.push({ name: "Äventyrsbadet", kind: "leisure", temperature, temperatureSource });
+  else section.pools.push({ name, kind: "leisure", temperature, temperatureSource });
 }
 
 function groupVisitNotes($, main, id) {

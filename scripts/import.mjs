@@ -7,7 +7,7 @@ import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus,
   parseSummerWaterConfidence, summerWaterConfidence,
-  applyEriksdalLaneInventory, refreshEriksdalAdventureTemperature, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "./stockholm.mjs";
+  applyEriksdalLaneInventory, refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "./stockholm.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
@@ -213,7 +213,7 @@ for (let index = 0; index < inputs.length; index += 5) {
         updated.sources.details = prior.sources.details;
         updated.photos = [...updated.photos, ...(prior.photos ?? []).filter(photo => photo.source === eriksPools)];
       }
-      await refreshEriksdalAdventureTemperature(updated, prior, fetchOfficial, trySource, stamp);
+      await refreshEriksdalAdventure(updated, prior, fetchOfficial, trySource, stamp);
       for (const schedule of updated.schedules) {
         const lap = [25, 50].includes(schedule.length);
         const diving = /^Schema simhoppsbassäng(?:,|\s)/iu.test(schedule.title);

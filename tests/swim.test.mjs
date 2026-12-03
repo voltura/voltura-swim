@@ -5,7 +5,7 @@ import test from "node:test";
 import { load } from "cheerio";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus,
-  refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "../scripts/stockholm.mjs";
+  refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
@@ -119,6 +119,45 @@ test("Avesta and Vellinge refresh secondary public teaching-pool schedules indep
     assert.equal(updated.hours[0].source.checkedAt, newer);
     assert.equal(updated.hours.find(group => group.poolKind === "teaching").source.checkedAt, checkedAt);
   }
+});
+
+test("Stockholm scopes pool access notes and does not turn a play restriction into another opening window", () => {
+  const normalWeek = "<p>Måndag–söndag 09.00–20.00</p>";
+  const group = (title, body) => `<button class="accordion-item__header"><span class="accordion-item__title">${title}</span></button>
+    <div class="accordion-item__body">${body}</div>`;
+  const read = (id, body) => parseSection(`<main><h1>${id}</h1><div><h2>Öppettider</h2>${group("Simhall (ordinarie tider)", body)}</div></main>`,
+    { id, name: id, environment: "indoor", url: "https://example.com/" }, "2026-12-03T20:20:00Z");
+  const play = "Lördagar 12.30–15.00 är hela stora bassängen reserverad för hopp och lek och inga simbanor är tillgängliga då.";
+  const vastertorp = read("vastertorps-simhall", "<h3>Stora bassängen</h3>" + normalWeek + `<ul><li>${play}</li></ul>`);
+  assert.deepEqual(vastertorp.hours[0].week[5], [{ start: 540, end: 1200 }]);
+  assert.ok(vastertorp.hours[0].notes.includes(play));
+  const forsgrenska = read("forsgrenska-badet", "<h3>25-metersbassängen</h3>" + normalWeek
+    + "<h3>Undervisningsbassängerna</h3><p>En av våra två undervisningsbassänger är öppen för allmänheten samma tider som 25-metersbassängen förutom dessa tider:</p>"
+    + "<p>Tisdag: stängd 17.15–18.00</p>");
+  assert.ok(forsgrenska.hours[1].notes.includes("De angivna tiderna för allmänheten gäller en av de två undervisningsbassängerna."));
+  assert.deepEqual(forsgrenska.hours[1].week[1], [{ start: 540, end: 1035 }, { start: 1080, end: 1200 }]);
+  const skarholmen = read("skarholmens-simhall", "<h3>Undervisningsbassängen</h3>" + normalWeek
+    + "<p>Övriga tider är det simskola i bassängen.</p>");
+  assert.ok(skarholmen.hours[0].notes.includes("Övriga tider är det simskola i bassängen."));
+});
+
+test("Eriksdalsbadet refreshes the adventure pool timetable independently", async () => {
+  const now = "2026-12-03T20:20:00Z";
+  const section = { hours: [], pools: [] };
+  const html = `<main><h1>Äventyrsbadet</h1><h2>Fakta om äventyrsbadet</h2><ul><li>Vattnet är cirka 29 grader varmt.</li></ul>
+    <button class="accordion-item__header"><span class="accordion-item__title">Öppettider Äventyrsbadet</span></button>
+    <div class="accordion-item__body"><p>Måndag–torsdag: 09.00–20.00<br>Fredag: 09.00–19.00<br>Lördag–söndag: 09.00–18.00</p></div></main>`;
+  await refreshEriksdalAdventure(section, undefined, async () => html, (_url, read) => read(), now);
+  assert.deepEqual(section.pools[0].temperature, [29, 29]);
+  const [hours] = section.hours;
+  assert.equal(hours.poolName, "Äventyrsbadet");
+  assert.deepEqual(hours.week[0], [{ start: 540, end: 1200 }]);
+  assert.deepEqual(hours.week[4], [{ start: 540, end: 1140 }]);
+  assert.deepEqual(hours.week[5], [{ start: 540, end: 1080 }]);
+  const fallback = { hours: [], pools: [] };
+  await refreshEriksdalAdventure(fallback, section, undefined, async () => undefined, "2026-12-03T20:50:00Z");
+  assert.equal(fallback.hours[0].source.checkedAt, now);
+  assert.equal(fallback.pools[0].temperatureSource.checkedAt, now);
 });
 
 test("Bredängsbadet refreshes pre-swim guest admission and entry prices", async () => {
