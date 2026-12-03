@@ -21113,14 +21113,14 @@
     "municipalityCode": "1081",
     "operator": "Ronneby kommun",
     "format": "ronnebyTable",
+    "poolDetailsFormat": "ronneby",
+    "contactHeading": "Ronneby simhall",
     "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Ronnebysimhall",
     "hoursUrl": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
     "directory": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html",
     "address": "Blasius Königsgatan 29",
     "district": "Ronneby",
     "location": [56.203481, 15.27457],
-    "pools": [{ "name": "Simbassäng", "length": 25, "kind": "lap" }],
-    "amenities": ["sauna", "classes"],
     "visit": {
       "notes": ["Använd huvudingången till Ronneby sporthall. Kontantfri betalning med kort eller Swish."],
       "links": [{ "title": "Priser", "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html" }]
@@ -21142,6 +21142,8 @@
     "municipalityCode": "1081",
     "operator": "Ronneby kommun",
     "format": "ronnebyTable",
+    "poolDetailsFormat": "ronneby",
+    "contactHeading": "Kallinge simhall",
     "swimLabel": "Pensionärsbad",
     "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Kallingesimhall",
     "hoursUrl": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
@@ -21149,8 +21151,6 @@
     "address": "Skolvägen 5",
     "district": "Kallinge",
     "location": [56.2453, 15.2801],
-    "pools": [{ "name": "Simbassäng", "length": 16, "kind": "lap" }],
-    "amenities": ["sauna"],
     "visit": {
       "notes": ["Kommunen publicerar endast badtider för pensionärer här. Betalning med kort eller Swish."],
       "links": [{ "title": "Priser", "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html" }]
