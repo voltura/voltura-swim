@@ -70,12 +70,25 @@ function accessibilityGuide(html, name) {
     return /^Toaletter anpassade för personer med funktionsnedsättning finns (?:i|vid)\b/iu.test(line) ||
       /^(?:En lift i simhallen|Det finns en lift på anläggningen).*upp och ner i vattnet/iu.test(line) ||
       /^Det finns en ramp ned i [\d-]+metersbassängen/iu.test(line) ||
-      /^Det finns taklift på en toalett och i ett duschrum/iu.test(line);
+      /^Det finns taklift på en toalett och i ett duschrum/iu.test(line) ||
+      /^I duschrummen finns duschstolar\.$/iu.test(line);
   });
-  const barrier = scope.find(line => /^Det finns ingen ramp(?: eller lift)? ner i vattnet\./iu.test(line));
-  // Lead with pool entry, including a limitation even when other adaptations qualify.
+  const changingRoom = scope.flatMap(line => {
+    if (/^Två flexomklädningsrum\. Dessa är till för personer med funktionsnedsättning och deras ledsagare\b/iu.test(line)) {
+      return ["Två flexomklädningsrum finns för personer med funktionsnedsättning och deras ledsagare."];
+    }
+    return line.match(/^Det finns ett separat omklädningsrum som två personer med funktionsnedsättning kan använda tillsammans med sina assistenter\. Säg till i receptionen om du vill använda detta omklädningsrum\./iu) ?? [];
+  })[0];
+  if (!positive.length && !changingRoom) return "";
+  const noRamp = scope.find(line => /^Det finns ingen ramp(?: eller lift)? ner i vattnet\./iu.test(line));
+  const noChangingRoom = scope.find(line => /^Det finns inget eget omklädningsrum för personer med funktionsnedsättning\.$/iu.test(line));
   const poolEntry = positive.find(line => /\b(?:lift|ramp|taklift)\b/iu.test(line));
-  return positive.length ? [...new Set([barrier, poolEntry ?? positive[0]].filter(Boolean))].join(" ") : "";
+  const changing = changingRoom ? [changingRoom] : [
+    positive.find(line => /^Toaletter anpassade för/iu.test(line)),
+    positive.find(line => /^I duschrummen finns duschstolar\.$/iu.test(line)),
+    noChangingRoom,
+  ];
+  return [noRamp, poolEntry, ...changing].filter(Boolean).join(" ");
 }
 
 export async function collectGoteborgAccessibility(section, prior, venue, fetchOfficial, trySource, checkedAt) {

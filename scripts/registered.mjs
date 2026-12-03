@@ -16238,7 +16238,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             ignoredLinks: venue.ignoredAmenityLinks,
           });
         }
-        if (serviceGuide) await collectGoteborgAccessibility(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp);
+        const accessSource = facility.sections[0].amenities.accessible?.source?.url;
+        if (serviceGuide && !amenityPages.some(page => page.accessibilityGuide && page.url === accessSource)) {
+          await collectGoteborgAccessibility(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp);
+        }
         if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
         else if (venue.photoSources) {
           const photos = await registeredPhotos(venue, prior, fetchOfficial, trySource);

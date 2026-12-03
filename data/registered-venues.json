@@ -8694,6 +8694,14 @@
         }
       }
     },
+    "amenitiesPage": {
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/infor-ditt-besok/omkladning-och-bastu",
+      "accessibilityGuide": {
+        "heading": "Omklädning och bastu",
+        "pattern": "ett könsneutralt omklädningsrum eller ett omklädningsrum med utrymme för rullstol och duschbrits finns kombiomklädningsrummet\\.",
+        "summary": "Det könsneutrala kombiomklädningsrummet har plats för rullstol och en duschbrits."
+      }
+    },
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/trana/grupptraning/vara-pass-och-schema",
       "keys": ["classes"],
@@ -8864,7 +8872,8 @@
         { "title": "Bad- och relaxpriser", "url": "https://gotevent.se/arenor/valhallabadet/priser/" },
         { "title": "Barnbassängens öppettider", "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/barnbassangen/" },
         { "title": "Tider för hopptorn och sviktar", "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/hopptornet/" },
-        { "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" }
+        { "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" },
+        { "title": "Tillgänglighet på Valhallabadet", "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/" }
       ]
     },
     "schedule": "https://gotevent.se/arenor/valhallabadet/50-metershallen/",
@@ -8931,7 +8940,10 @@
     },
     "visit": {
       "notes": ["Varmbadet är 10 meter brett och 78–110 centimeter djupt."],
-      "links": [{ "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" }]
+      "links": [
+        { "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" },
+        { "title": "Tillgänglighet i Varmbadet", "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/Valhallabadet-Varmbadet/" }
+      ]
     }
   },
   {
@@ -22070,6 +22082,14 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^Det finns ett café som har samma öppettider som badet\\b" }
     }],
+    "amenitiesPage": {
+      "url": "https://goteborg.se/wps/portal/enheter/lilla-amundons-bad/infor-ditt-besok/hjalpmedel",
+      "accessibilityGuide": {
+        "heading": "Hjälpmedel",
+        "pattern": "Du behöver ta med egen lyftsele om du använder taklift eller portabel lift\\..*Takliftar Finns i dusch, toalett och vid havsliften\\..*Det finns en portabel eldriven lift som hjälper dig i och ur bassängen\\.",
+        "summary": "En portabel eldriven lift hjälper dig i och ur bassängen. Taklift finns i duschen, på toaletten och vid havsliften. Ta med egen lyftsele."
+      }
+    },
     "contactUrl": "https://goteborg.se/wps/portal/enheter/lilla-amundons-bad/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A2026324141842626",
     "name": "Lilla Amundöns bad",
@@ -22163,6 +22183,12 @@
     "visit": {
       "notes": [
         "Simhallen hyrs ut efter förbokning. Den är stängd under juni, juli och augusti."
+      ],
+      "links": [
+        {
+          "title": "Tillgänglighet på Styrsö simhall",
+          "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Styrso-simhall/"
+        }
       ]
     },
     "booking": [
