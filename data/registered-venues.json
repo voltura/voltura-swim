@@ -21295,6 +21295,10 @@
     "format": "datedLammhultSummer",
     "environment": "outdoor",
     "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html",
+    "contactUrl": "https://upplev.vaxjo.se/se--gora/sport-lek-och-motion/sim-och-bad/lammhultsbadet",
+    "contactSelector": ".uv-listpage-info__container .uv-listpage-info__value:has(.uv-listpage-info__value-icon--telephone)",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "directory": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad.html",
     "address": "Växjövägen 3",
     "district": "Lammhult",
@@ -24754,6 +24758,10 @@
     "directory": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
     "closedPattern": "Backagårdsbadet och Kungabergsbadet är stängda för säsongen",
     "requiredText": "Backagårdsbadet ligger på Snickaregatan",
+    "contactUrl": "https://mark.e-serve.se/facilities/kaskad",
+    "contactSelector": "dl.dl-info",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "address": "Snickaregatan 21",
     "district": "Kinna",
     "location": [
@@ -24769,7 +24777,8 @@
     ],
     "visit": {
       "notes": [
-        "Anläggningen är obemannad."
+        "Anläggningen är obemannad.",
+        "Badhuset Kaskad är gemensam kontakt för bokningsfrågor."
       ],
       "links": [
         {
@@ -24802,6 +24811,10 @@
     "directory": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
     "closedPattern": "Backagårdsbadet och Kungabergsbadet är stängda för säsongen",
     "requiredText": "Kungabergsbadet ligger på Idrottsvägen",
+    "contactUrl": "https://mark.e-serve.se/facilities/kaskad",
+    "contactSelector": "dl.dl-info",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "address": "Idrottsvägen 10",
     "district": "Fritsla",
     "location": [
@@ -24821,7 +24834,8 @@
     ],
     "visit": {
       "notes": [
-        "Anläggningen är obemannad."
+        "Anläggningen är obemannad.",
+        "Badhuset Kaskad är gemensam kontakt för bokningsfrågor."
       ],
       "links": [
         {
