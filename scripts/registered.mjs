@@ -14140,27 +14140,35 @@ function parseHasselaSwim($, venue, source, today, seasonPage) {
   const year = Number(season[1]);
   const hours = venue.groups.map(spec => makeGroup(spec, emptyWeek(), source));
   const exceptions = [];
+  const premiere = heading($, "^Skid- och badpremiär$").length > 0;
+  const publishedDays = new Set();
   for (const table of $("table").toArray()) {
     const [header, ...rows] = tableRows($, table);
     const weeks = header?.[0]?.match(/^Vecka\s+(\d{1,2})(?:\s*(?:&|och)\s*(\d{1,2}))?/iu);
     if (!weeks) continue;
+    const tableWeeks = weeks.slice(1).filter(Boolean).map(Number);
     for (const [kind, days, time] of rows) {
-      if (!/^bad$/iu.test(kind)) continue;
+      const swim = /^bad(?:\s+v(?:ecka)?\.?\s*(\d{1,2}))?$/iu.exec(kind);
+      if (!swim) continue;
       const spans = clockRanges(time);
       if (spans === null) throw new Error("Missing Hassela pool hours");
-      const [left, right] = days.toLowerCase().split(/[-–]/u);
+      const [left, right] = days.toLowerCase().split(/\s*[-–]\s*/u);
       const first = weekdays.indexOf(left), last = right ? weekdays.indexOf(right) : first;
       if (first < 0 || last < first) continue;
-      for (const week of weeks.slice(1).filter(Boolean).map(Number)) {
+      for (const week of tableWeeks.filter(week => !swim[1] || week === Number(swim[1]))) {
         const start = isoWeekStart(week > 30 ? year : year + 1, week);
         for (let day = first; day <= last; day++) {
           const date = addDays(start, day);
+          if (spans.length) publishedDays.add(date);
           for (const group of hours) addOverride(exceptions, group, date, spans);
         }
       }
     }
   }
-  return { hours, exceptions };
+  const opening = [...publishedDays].sort()[0];
+  const closure = premiere && opening > today && opening <= addDays(today, 14)
+    ? { from: today, to: addDays(opening, -1), text: "Stängt fram till badpremiären", url: source.url } : undefined;
+  return { hours, exceptions, closure };
 }
 
 function parseHasselabadetSummer($, venue, source, today) {

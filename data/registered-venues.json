@@ -14892,6 +14892,7 @@
   },
   {
     "id": "stora-bla-tanumstrand-utomhus",
+    "outdoorSummerOnly": "Under sommarhalvåret finns även en utomhuspool.",
     "facilityId": "stora-bla-tanumstrand",
     "name": "Stora Blå utomhus",
     "municipalityCode": "1435",
