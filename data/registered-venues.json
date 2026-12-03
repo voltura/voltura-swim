@@ -3335,6 +3335,12 @@
   },
   {
     "id": "svenstaviks-simhall",
+    "amenitiesPages": [{
+      "url": "https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar",
+      "selector": "#h-Bubbelpool-0 + p",
+      "keys": ["hotTub"],
+      "unavailableEvidence": { "hotTub": "^Finns ej\\.$" }
+    }],
     "name": "Svenstaviks simhall",
     "municipalityCode": "2326",
     "operator": "Bergs kommun",
@@ -7837,6 +7843,10 @@
       "url": "https://www.parasportlund.se/bad-och-vattengympa/",
       "keys": ["classes"],
       "evidence": { "classes": "vattengympa på Högevallsbadet i Lund varje vecka" }
+    }, {
+      "url": "https://lund.se/hogevall/aventyrsbad",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "Varmpoolen är igång 15 minuter varje hel och halvtimme" }
     }],
     "contactUrl": "https://lund.se/hogevall/oppettider-priser-och-kontakt/kontakta-oss-pa-hogevall",
     "contactSelector": "#svid12_1b96f42f1900fd87515277e8 p:contains(\"E-post för bokning:\") a[href*=\"hogevall\"]",
@@ -9496,6 +9506,11 @@
   },
   {
     "id": "gammelstads-badhus",
+    "amenitiesPages": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+      "keys": ["hotTub"],
+      "unavailableEvidence": { "hotTub": "^Bubbelpoolen är stängd tills\\s*vidare\\b" }
+    }],
     "name": "Gammelstads badhus",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -9514,7 +9529,7 @@
       { "name": "Barnbassängen", "length": 12.5, "kind": "leisure" },
       { "name": "Plaskbassängen", "length": 8, "kind": "leisure" }
     ],
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
+    "amenities": ["sauna", "gym", "classes"],
     "photoSources": [{
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
       "images": [{ "url": "/images/18.70acc4a71932eb01fe8af4a/1732529491055/G-stad-web--2.jpg", "caption": "Gammelstads badhus" }]
@@ -19872,6 +19887,11 @@
   },
   {
     "id": "gustavsvik",
+    "amenitiesPages": [{
+      "url": "https://gustavsvik.se/avvikelser/",
+      "keys": ["hotTub"],
+      "unavailableEvidence": { "hotTub": "Även om Lost City, motionsbadet och Relaxen håller stängt är du fortfarande varmt välkommen till Gustavsvik" }
+    }],
     "name": "Gustavsvik",
     "municipalityCode": "1880",
     "operator": "Gustavsvik Resorts AB",
@@ -21520,6 +21540,14 @@
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/infor-ditt-besok-hos-oss/oppettider.html",
       "keys": ["cafe", "relaxArea"],
       "evidence": { "cafe": "Du är även välkommen till vårt café", "relaxArea": "Bassängerna och relaxen stänger" }
+    }, {
+      "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/relaxen.html",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "Vi har en varm och skön utomhusjacuzzi" }
+    }, {
+      "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport.html",
+      "keys": ["hotTub"],
+      "unavailableEvidence": { "hotTub": "^Relaxens bubbelpool avstängd\\b|^Bubbelpoolen på relaxen har fått tekniska problem och måste hållas stängd" }
     }],
     "name": "Köpings Bad & Sport",
     "municipalityCode": "1983",
@@ -24991,6 +25019,11 @@
   },
   {
     "id": "vastervik-resort-upplevelsebad",
+    "amenitiesPages": [{
+      "url": "https://vastervikresort.se/en/activities/bathing-relaxation/indoor-water-park/",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "Relax in our relaxation area with a Roman spa, Turkish hammam, jacuzzis" }
+    }],
     "name": "Upplevelsebadet på Västervik Resort",
     "operator": "Västervik Resort",
     "municipalityCode": "0883",
@@ -25933,6 +25966,11 @@
   },
   {
     "id": "vattnets-hus-angelholm",
+    "amenitiesPages": [{
+      "url": "https://vattnetshusangelholm.se/bad/",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "Bubbelpoolen är till för avkoppling och inte lek" }
+    }],
     "name": "Vattnets Hus Ängelholm",
     "operator": "Kunskapsporten AB",
     "municipalityCode": "1292",
