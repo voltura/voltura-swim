@@ -2280,7 +2280,7 @@
     "name": "Bosöns simbassäng",
     "operator": "Bosön",
     "municipalityCode": "0186",
-    "format": "bosonPool",
+    "format": "datedBosonPool",
     "url": "https://www.boson.se/traning-och-tester/idrottsytor/pool/",
     "hoursUrl": "https://www.boson.se/traning-och-tester/traning/gym/",
     "directory": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/bad-och-simhallar/lidingo-simhall-och-andra-bassangbad/",
@@ -2291,7 +2291,10 @@
     "amenities": ["sauna", "gym"],
     "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 16, "temperature": [27, 27] }],
     "visit": {
-      "notes": ["Dagsentré till träningsanläggningen inkluderar poolen i mån av plats. Kontrollera lediga tider med idrottshallarnas reception."],
+      "notes": [
+        "Dagsentré till träningsanläggningen inkluderar poolen i mån av plats. Kontrollera lediga tider med idrottshallarnas reception.",
+        "Minderåriga får bada under uppsikt av målsman eller ledare."
+      ],
       "links": [{ "title": "Dagsentré och poolens aktuella tider", "url": "https://www.boson.se/traning-och-tester/traning/gym/" }]
     },
     "photoSources": [{

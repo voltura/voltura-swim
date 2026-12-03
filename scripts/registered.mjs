@@ -13001,21 +13001,30 @@ function parseBosonPool($, _venue, source, today) {
   const panel = $("h3").filter((_, node) => normal($(node).text()) === "Öppettider").first().parent();
   const rows = lines($, panel.children("p"));
   const week = parseWeek(rows);
-  if (week.some(day => day === null)) throw new Error("Missing Bosön pool opening hours");
-  const group = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 16 }, week, source);
+  if (week.some(day => day === null)) throw new Error("Missing Bosön training hall opening hours");
+  const updated = $('meta[property="article:modified_time"]').attr("content")?.match(/^20\d{2}-\d{2}-\d{2}/u)?.[0];
+  const group = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 16 }, emptyWeek(), source);
   const exceptions = [];
+  if (!updated || !Number.isFinite(Date.parse(updated))) return { hours: [group], exceptions };
   for (const [index, row] of rows.entries()) {
-    const booked = row.match(/^\p{L}+\s+(\d{1,2}\/\d{1,2})\s+poo?len är bokad:\s*(.*)$/iu);
-    if (!booked) continue;
-    const date = dateOf(booked[1], today);
-    const blocks = clockRanges((booked[2] || rows[index + 1] || "").replace(/\.$/u, ""));
-    if (!date || !blocks?.length) throw new Error("Invalid Bosön pool booking");
-    const weekday = (new Date(date).getUTCDay() + 6) % 7;
-    const publicTimes = blocks.reduce((remaining, block) => remaining.flatMap(interval => [
-      { start: interval.start, end: Math.min(interval.end, block.start) },
-      { start: Math.max(interval.start, block.end), end: interval.end },
-    ].filter(({ start, end }) => start < end)), week[weekday]);
-    addOverride(exceptions, group, date, publicTimes);
+    const listing = row.match(/^(\p{L}+)\s+(\d{1,2}\/\d{1,2})\s+poolen (?:är )?(.+)$/iu);
+    if (!listing) continue;
+    const date = dateOf(listing[2], updated);
+    if (!date || date < today || weekdays[weekday(date)] !== listing[1].toLowerCase()) continue;
+    const detail = listing[3];
+    const regular = week[weekday(date)];
+    if (/^ledig hela dagen[!.]?$/iu.test(detail)) addOverride(exceptions, group, date, regular);
+    else if (/^stängd(?: hela dagen)?[!.]?$/iu.test(detail)) addOverride(exceptions, group, date, []);
+    else if (/^bokad:/iu.test(detail)) {
+      const announced = detail.replace(/^bokad:\s*/iu, "") || rows[index + 1] || "";
+      const blocks = clockRanges(announced.replace(/\.$/u, ""));
+      if (!blocks?.length) throw new Error("Invalid Bosön pool booking");
+      const publicTimes = blocks.reduce((remaining, block) => remaining.flatMap(interval => [
+        { start: interval.start, end: Math.min(interval.end, block.start) },
+        { start: Math.max(interval.start, block.end), end: interval.end },
+      ].filter(({ start, end }) => start < end)), regular);
+      addOverride(exceptions, group, date, publicTimes);
+    }
   }
   return { hours: [group], exceptions };
 }
@@ -15462,7 +15471,7 @@ const parsers = {
   datedKostaLodge: parseKostaLodge,
   summer: parseSeason,
   datedIdreFjallPool: parseIdreFjallPool,
-  bosonPool: parseBosonPool,
+  datedBosonPool: parseBosonPool,
   datedBreviksbadet: parseBreviksbadet,
   seasonNotice: parseSeason,
   datedOrmobadet: parseOrmobadet,

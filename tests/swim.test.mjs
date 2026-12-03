@@ -245,6 +245,25 @@ test("Gustavsbergsbadet dates published holiday hours and preserves the adventur
   assert.deepEqual(hoursFor(later, later.hours[1], "2027-12-25"), []);
 });
 
+test("Bosön requires pool-specific confirmation before displaying training hall hours as swimming hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "bosons-simbassang");
+  const page = `<meta property="article:modified_time" content="2026-12-03T18:31:19+00:00">
+    <main><div><h3>Öppettider</h3><p>Måndag-Fredag 07.00-21.30</p><p>Lördag-Söndag 08:00-21:00</p>
+    <p>Fredag 4/12 poolen ledig hela dagen!</p><p>Lördag 5/12 poolen är bokad:</p><p>10:00–13:00, 14:30–16:00</p>
+    <p>Söndag 6/12 poolen är stängd</p><p>Tisdag 7/12 poolen ledig hela dagen!</p></div></main>`;
+  const parse = today => parseRegistered(venue, page, undefined, today, today + "T10:00:00Z").sections[0];
+  const section = parse("2026-12-03");
+  const [pool] = section.hours;
+  assert.equal(hoursFor(section, pool, "2026-12-03"), null);
+  assert.deepEqual(hoursFor(section, pool, "2026-12-04"), [{ start: 420, end: 1290 }]);
+  assert.deepEqual(hoursFor(section, pool, "2026-12-05"), [{ start: 480, end: 600 }, { start: 780, end: 870 }, { start: 960, end: 1260 }]);
+  assert.deepEqual(hoursFor(section, pool, "2026-12-06"), []);
+  assert.equal(hoursFor(section, pool, "2026-12-07"), null);
+  const later = parse("2037-12-03");
+  assert.equal(hoursFor(later, later.hours[0], "2037-12-04"), null);
+});
+
 test("Valhallabadet shows a dated closure for Relaxbadet while swimming hours remain available", () => {
   const url = "https://gotevent.se/arenor/valhallabadet/oeppettider/";
   const venue = { id: "valhallabadet", name: "Valhallabadet", municipalityCode: "1480", format: "valhallaHours", url };
