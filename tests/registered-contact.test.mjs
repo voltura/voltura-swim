@@ -33,6 +33,21 @@ test("reception collects contact text within the selected facility block", () =>
   assert.equal(receptionContact(reception, "p.pool", "https://example.org/pool").email, "pool@example.org");
 });
 
+test("reads the operator's pool enquiry phone and the municipality's pool booking address", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const blackstad = venues.find(v => v.id === "blackstadpoolen");
+  const enquiries = '<div class="template-text"><p>Vid frågor kontakta Kaj Simsson (070-111 11 11) eller Estrid Simsson (070-222 22 22)</p></div>'
+    + '<footer><a href="tel:0703333333">Klubben</a></footer>';
+  assert.equal(receptionContact(enquiries, blackstad.contactSelector, blackstad.contactUrl).phone, "070-111 11 11");
+
+  const ekobadet = venues.find(v => v.id === "ekobadet-overtornea");
+  const bookings = '<div class="fusion-panel"><span class="fusion-toggle-heading">Privat uthyrning</span>'
+    + '<p><strong>Bokning:</strong> Skicka din bokningsförfrågan i god tid via mejl till booking@example.org eller prata direkt med badvakterna på Ekobadet.</p>'
+    + '</div><p><strong>Bokning:</strong> <a href="mailto:other@example.org">Övriga anläggningar</a></p>';
+  assert.equal(receptionContact(bookings, ekobadet.contactSelector, ekobadet.contactUrl).email, "booking@example.org");
+  assert.equal(receptionContact(bookings.replace("booking@example.org", ""), ekobadet.contactSelector, ekobadet.contactUrl), undefined);
+});
+
 test("the school calendar sets swimming dates while reception comes from the pool page", async () => {
   const { importRegistered } = await import("../scripts/registered.mjs");
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
