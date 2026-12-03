@@ -2207,6 +2207,7 @@
 
   {
     "id": "bjorbo-utebassang",
+    "outdoorSummerOnly": "I Björbo finns en utebassäng som har öppet under sommaren.",
     "name": "Björbo utebassäng",
     "municipalityCode": "2026",
     "operator": "Gagnefs kommun",
@@ -4787,6 +4788,7 @@
   },
   {
     "id": "jonslundsbadet",
+    "outdoorSummerOnly": "Badet öppnar alltid 6 juni och håller öppet under sommarsäsongen.",
     "name": "Jonslundsbadet",
     "municipalityCode": "1445",
     "operator": "IK Elmer",
@@ -14196,6 +14198,15 @@
   },
   {
     "id": "fredriksbergsbadet",
+    "hoursUrl": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/fredriksbergsbadet.html",
+    "poolTemperatures": {
+      "url": "https://www.vasterassim.nu/fredriksbergsbadet/",
+      "prefixes": {
+        "25-metersbassäng": "Finns en ramp för funktionshindrade i den stora bassängen. Bassängerna har en temperatur",
+        "Barnbassäng": "Finns en ramp för funktionshindrade i den stora bassängen. Bassängerna har en temperatur"
+      }
+    },
+    "outdoorSummerOnly": "Fredriksbergsbadet är ett sommaröppet utomhusbad på Råby",
     "name": "Fredriksbergsbadet",
     "municipalityCode": "1980",
     "operator": "Västerås Simsällskap",
@@ -28082,6 +28093,7 @@
   },
   {
     "id": "hede-camping-utomhusbad",
+    "outdoorSummerOnly": "sommartid har denna öppet som finns vid Hede Camping.",
     "name": "Hede Camping utomhusbad",
     "municipalityCode": "2361",
     "operator": "Hede Camping",
