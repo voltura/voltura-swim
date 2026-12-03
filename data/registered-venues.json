@@ -1441,6 +1441,18 @@
   },
   {
     "id": "solleftea-aquarena",
+    "visitPages": [
+      {
+        "url": "https://www.solleftea.se/solleftea-aquarena/bad",
+        "title": "Rehabbassängens aktiviteter",
+        "rules": [
+          {
+            "pattern": "^Bassängen kan nyttjas av allmänheten när inga akt?iviteter pågår såsom babysim, simskola, simundervisning, vattengympa",
+            "text": "Rehabbassängen är tillgänglig för allmänheten mellan bokade aktiviteter som babysim och vattengympa."
+          }
+        ]
+      }
+    ],
     "name": "Sollefteå Aquarena",
     "municipalityCode": "2283",
     "operator": "Sollefteå kommun",
@@ -1696,6 +1708,23 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^Här hittar du färdiga menyer, sallader & gott fika som passar perfekt för en paus innan äventyret fortsätter\\." }
     },
+    "amenitiesPages": [
+      {
+        "url": "https://paradisetornskoldsvik.se/spa",
+        "keys": ["relaxArea"],
+        "evidence": { "relaxArea": "Varmpool, saltgrotta och infinitypool" }
+      },
+      {
+        "url": "https://1life.se/1life-city",
+        "keys": ["gym"],
+        "evidence": { "gym": "^Gym, gruppträning och PT i cityläge$" }
+      },
+      {
+        "url": "https://1life.se/grupptraning/",
+        "keys": ["classes"],
+        "evidence": { "classes": "vattenträning Aqua i Paradisets varma rehab-bassäng" }
+      }
+    ],
     "visitPages": [{
       "url": "https://paradisetornskoldsvik.se/om-oss/mat--dryck",
       "title": "Mat och fika på äventyrsbadet",
@@ -1704,7 +1733,42 @@
         "pattern": "^Som gäst på äventyrsbadet har du tillgång till restaurangen Splash\\b",
         "text": "Restaurang Splash serverar fika och mat för äventyrsbadets gäster."
       }]
-    }],
+    },
+      {
+        "url": "https://paradisetornskoldsvik.se/om-oss/oppettider-och-priser",
+        "title": "Spaentré och biljettbokning",
+        "rules": [
+          {
+            "pattern": "Entré till spa ger även tillträde till Äventyrsbad och Simhall",
+            "text": "Spaavdelningen har egen entrébiljett som också ger tillträde till äventyrsbadet och simhallen under deras öppettider."
+          }
+        ]
+      },
+      {
+        "url": "https://paradisetornskoldsvik.se/spa",
+        "title": "Spa och Familjemys",
+        "rules": [
+          {
+            "pattern": "18-årsgräns i spaavdelningen",
+            "text": "Spaavdelningen har 18-årsgräns utanför Familjemys."
+          },
+          {
+            "pattern": "^På söndagar och under lokala lovdagar erbjuder vi entrén Familjemys",
+            "text": "Under Familjemys på söndagar och lokala lovdagar får barn besöka spaavdelningen med en vuxen eller målsman kl. 10.00–14.00."
+          }
+        ]
+      },
+      {
+        "url": "https://1life.se/grupptraning/",
+        "title": "1Life och bokning av vattenpass",
+        "rules": [
+          {
+            "pattern": "^Du med Guld- eller Platinakort kan delta i vattenträning Aqua i Paradisets varma rehab-bassäng",
+            "text": "1Life håller bokningsbara Aqua-pass i Paradisets rehabbassäng för deltagare med Guld- eller Platinakort."
+          }
+        ]
+      }
+    ],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassängen": {
         "lanes": 8,
@@ -1761,9 +1825,7 @@
     ],
     "amenities": [
       "sauna",
-      "hotTub",
-      "gym",
-      "classes"
+      "hotTub"
     ],
     "visit": {
       "notes": [
@@ -1841,8 +1903,7 @@
       }
     ],
     "amenities": [
-      "sauna",
-      "classes"
+      "sauna"
     ],
     "photoSources": [
       {
@@ -16419,11 +16480,40 @@
   },
   {
     "id": "holiday-club-are",
-    "amenitiesPages": [{
-      "url": "https://www.holidayclub.se/bad",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "avsvalkningspool, isvak, kneippbad och relaxrum" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://www.holidayclub.se/bad",
+        "keys": ["relaxArea"],
+        "evidence": { "relaxArea": "avsvalkningspool, isvak, kneippbad och relaxrum" }
+      },
+      {
+        "url": "https://www.holidayclub.se/gym/",
+        "keys": ["classes"],
+        "evidence": { "classes": "^Gruppträning i gymmet\\s*Vi erbjuder flera olika pass" }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.holidayclub.se/gym/",
+        "title": "Gruppträning och bokning",
+        "rules": [
+          {
+            "pattern": "^I vårt paket Active Inclusive ingår alla våra tränings- och yogaklasser",
+            "text": "Tränings- och yogapass ingår för gäster med Active Inclusive. Enstaka pass kan köpas och bokas i förväg."
+          }
+        ]
+      },
+      {
+        "url": "https://www.sats.se/gym/ovriga-sverige/are",
+        "title": "SATS Åre och drop-in",
+        "rules": [
+          {
+            "pattern": "^Gruppträningsklasser med lediga platser när du är på gymet$",
+            "text": "SATS Åre säljer drop-in som ger tillgång till gruppträningspass med lediga platser."
+          }
+        ]
+      }
+    ],
     "name": "Holiday Club Åre Aktivitetsbad",
     "municipalityCode": "2321",
     "district": "Åre",
