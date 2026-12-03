@@ -4605,7 +4605,7 @@ test("public outdoor seasons use only their own published calendar edition", asy
   }
 });
 
-test("Stödehuset uses dated public summer hours only for the outdoor pool", async () => {
+test("Stödehuset scopes summer hours and indoor amenities to their respective pools", async () => {
   const registered = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const indoor = registered.find(venue => venue.id === "stodehuset");
   const outdoor = registered.find(venue => venue.id === "stodehuset-utebad");
@@ -4616,10 +4616,13 @@ test("Stödehuset uses dated public summer hours only for the outdoor pool", asy
     '<li>Motionssimning: söndag klockan 09.00-10.00</li></ul><p>Midsommarafton och midsommardagen: Stängt.</p>' +
     '<h3>Hydrohex vattenträning</h3><p>Måndag–fredag klockan 09.00 Beat måttlig</p>';
   const html = '<main><p>Utomhus finns en simbassäng</p>' + summer +
-    '<h3>Sommarsimskola 2026</h3><h4>15 juni–26 juni</h4><p>Grupp 1 klockan 8.20–9.00</p></main>';
+    '<h3>Sommarsimskola 2026</h3><h4>15 juni–26 juni</h4><p>Grupp 1 klockan 8.20–9.00</p>' +
+    '<h2>Tillgänglighet och trivselregler</h2><ul><li>Tillgänglighetsanpassade toaletter</li>' +
+    '<li>Dörröppnare till samtliga dörrar i omklädningsrum och simhall</li></ul></main>';
   const parse = (venue, page, date) => parseRegistered(venue, page, page, date, date + "T12:00Z").sections[0];
   const section = parse(outdoor, html, "2026-07-01");
   const [swim, lap] = section.hours;
+  assert.equal(section.amenities.accessible, undefined);
   assert.equal(section.address, "Stödevägen 4, 860 13 Stöde");
   assert.equal(section.address, indoor.address);
   assert.deepEqual(hoursFor(section, swim, "2026-08-22"), [{ start: 600, end: 960 }]);

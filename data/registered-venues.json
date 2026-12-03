@@ -861,6 +861,14 @@
   },
   {
     "id": "alnobadet",
+    "amenitiesPage": {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet och trivselregler",
+        "pattern": "Duschstol Duschanpassning .*?Ramp \\(ner i vattnet\\).*?Handikappvänlig toalett \\(RWC\\) 2\\.2 meter x 2\\.2 meter, dörr 90 cm\\. Finns vid entrén",
+        "summary": "Det finns en ramp ner i vattnet, en duschstol och en rullstolsanpassad toalett vid entrén."
+      }
+    },
     "name": "Alnöbadet",
     "municipalityCode": "2281",
     "operator": "Sundsvalls kommun",
@@ -906,6 +914,19 @@
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "motionspass, relax, bubbelpool och ångbastu" },
       "accessibilityGuide": { "pattern": "^(?:Dörröppnare på båda entrédörrarna|Duschstol)\\.$" }
+    }],
+    "visitPages": [{
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+      "title": "Tillgänglighet i Njurundahallen",
+      "rules": [{
+        "heading": "Tillgänglighet och trivselregler",
+        "pattern": "^Hiss mellan 3 våningsplan\\.$",
+        "text": "Huset har hiss mellan de tre våningsplanen."
+      }, {
+        "heading": "Tillgänglighet och trivselregler",
+        "pattern": "^6 handikappvänliga toaletter:\\s*3 av dessa finns i entréplan\\.",
+        "text": "Tre av de rullstolsanpassade toaletterna finns på entréplan."
+      }]
     }],
     "name": "Njurundahallen",
     "municipalityCode": "2281",
@@ -1125,7 +1146,12 @@
     "amenitiesPages": [{
       "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
       "keys": ["cafe"],
-      "evidence": { "cafe": "golf- och skyttesimulator, kafé samt fritidsgård" }
+      "evidence": { "cafe": "golf- och skyttesimulator, kafé samt fritidsgård" },
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet och trivselregler",
+        "pattern": "Tillgänglighetsanpassade toaletter Dörröppnare till samtliga dörrar i omklädningsrum och simhall Duschstolar i duscharna\\. Duschsäng\\b",
+        "summary": "Simhallen och omklädningsrummen har dörröppnare. Duschstolar, duschsäng och rullstolsanpassade toaletter finns."
+      }
     }],
     "name": "Stödehuset",
     "municipalityCode": "2281",
@@ -1199,6 +1225,14 @@
         }
       }
     },
+    "amenitiesPage": {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Nackstabadet",
+      "accessibilityGuide": {
+        "heading": "Nackstabadet",
+        "pattern": "Nyrenoverade omklädningsrum, duschar och handikappanpassade toaletter finns\\.",
+        "summary": "Det finns rullstolsanpassade toaletter på utebadet."
+      }
+    },
     "name": "Nackstabadet",
     "municipalityCode": "2281",
     "operator": "Föreningen Nackstabadet",
@@ -1268,6 +1302,7 @@
         }
       }
     },
+    "accessibilityGuideOnly": true,
     "outdoorSummerOnly": "Sommartid finns även en utomhusbassäng och en barnplask.",
     "facilityId": "stodehuset",
     "name": "Stödehusets utebad",
@@ -1738,6 +1773,23 @@
   },
   {
     "id": "himlabadet",
+    "amenitiesPage": {
+      "url": "https://himlabadet.se/om-oss/tillganglighet/",
+      "accessibilityGuide": {
+        "heading": "Multibassäng",
+        "pattern": "Hissar gör det möjligt för funktionshindrade att ta sig ner i bassängen på egen hand\\.",
+        "summary": "Multibassängen har hiss för att själv ta sig ner i vattnet."
+      }
+    },
+    "visitPages": [{
+      "url": "https://himlabadet.se/om-oss/tillganglighet/",
+      "title": "Tillgänglighet på Himlabadet",
+      "rules": [{
+        "heading": "Eget omklädningsrum",
+        "pattern": "^Det finns handikappanpassade enskilda omklädningsrum för en person med assistent\\.",
+        "text": "Det finns enskilda anpassade omklädningsrum för dig som byter om med assistent."
+      }]
+    }],
     "poolTemperatures": [{
       "url": "https://himlabadet.se/motionssim/motions-och-traningsbassangen/",
       "prefixes": { "Motions- och träningsbassängen": "Den nya tränings- och motionsbassängen är" }
@@ -1824,11 +1876,6 @@
         }
       }
     },
-    "amenitiesPage": {
-      "url": "https://himlabadet.se/motionssim/utebad/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "Antingen handlar du i Himlabadets restaurang eller i vår kiosk nere vid plaskbassängen" }
-    },
     "poolTemperatures": {
       "heading": "Sommarbad mitt i stan!",
       "allPoolsPrefix": "Utomhusbadet håller ",
@@ -1836,6 +1883,18 @@
       "valueOnly": true,
       "valueBefore": " varmt"
     },
+    "amenitiesPages": [{
+      "url": "https://himlabadet.se/motionssim/utebad/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Antingen handlar du i Himlabadets restaurang eller i vår kiosk nere vid plaskbassängen" }
+    }, {
+      "url": "https://sundsvall.se/kommun/bygga-bo-och-miljo/bostader-bostadsomraden-mark-och-offentliga-lokaler/offentliga-lokaler/tillganglighet-i-kommunens-lokaler-och-fastigheter",
+      "accessibilityGuide": {
+        "heading": "Himlabadet",
+        "pattern": "\\bMobila lyftar till samtliga bassänger, även till utebadet\\b",
+        "summary": "Utebadet har tillgång till mobila bassängliftar."
+      }
+    }],
     "facilityId": "himlabadet",
     "name": "Himlabadets utebad",
     "municipalityCode": "2281",
@@ -19923,6 +19982,18 @@
         "pattern": "^I receptionen finns en skärm som visar dagens bokningar\\. Om den bana du vill simma på är ledig är du välkommen att använda den\\.$",
         "text": "Övriga banor i simhallen kan användas när de är obokade. Dagens bokningar visas i receptionen."
       }]
+    }, {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/infor-ditt-besok/",
+      "title": "Tillgänglighet på Fjärran Höjderbadet",
+      "rules": [{
+        "heading": "Tillgänglighetsanpassning i badhuset",
+        "pattern": "^Separat omklädningsrum finns med duschstol och duschsäng\\. Du hämtar nyckel i receptionen\\.$",
+        "text": "Ett separat omklädningsrum har duschstol och duschsäng. Hämta nyckeln i receptionen."
+      }, {
+        "heading": "Hjälpmedel till bassängerna",
+        "pattern": "^Vuxen- och barnoasen – möjlighet att dra ner rullstol\\. Anpassad stol finns att låna\\.$",
+        "text": "Det finns en anpassad stol att låna för vuxen- och barnoasen."
+      }]
     }],
     "amenitiesPages": [{
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
@@ -19930,6 +20001,13 @@
       "evidence": {
         "cafe": "Badkalas anordnas i samarbete med Café Badet",
         "divingTower": "På helger och under lov är hopptorn och trampolin öppna"
+      }
+    }, {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/infor-ditt-besok/",
+      "accessibilityGuide": {
+        "heading": "Hjälpmedel till bassängerna",
+        "pattern": "Simbassäng inomhus \\(25 meter\\) – manuell lift\\. Bubbelpool – elektronisk lift\\. Utbildningsbassängen – elektronisk lift\\.",
+        "summary": "25-metersbassängen inomhus har manuell lift. Undervisningsbassängen och bubbelpoolen har elektriska liftar."
       }
     }],
     "poolTemperatures": {
@@ -19983,6 +20061,14 @@
           "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1906967%2C8549026%2C1907247%2C8549306&WIDTH=768&HEIGHT=768&FORMAT=image%2Fpng",
           "checkedAt": "2026-12-03T22:49:00Z"
         }
+      }
+    },
+    "amenitiesPage": {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/infor-ditt-besok/",
+      "accessibilityGuide": {
+        "heading": "Hjälpmedel till bassängerna",
+        "pattern": "\\bUtomhusbassängen \\(50 meter\\) – manuell lift\\.",
+        "summary": "50-metersbassängen utomhus har manuell lift."
       }
     },
     "facilityId": "fjarran-hojderbadet",
@@ -20604,6 +20690,14 @@
         "heading": "Klädsel och temperatur i vattnet",
         "pattern": "^Vattnet håller en temperatur på 34 grader och alla vuxna bottnar i bassängen\\.$",
         "text": "Vid babysim håller vattnet 34 °C enligt Gävle kommun."
+      }]
+    }, {
+      "url": "https://meetingsplus.gavle.se/committees/gavle-kommuns-funktionsrattsrad/mote-2026-04-16",
+      "title": "Gävle kommuns protokoll om Valbobadets duschrum",
+      "selector": "main p:contains('När Valbobadet byggdes om')",
+      "rules": [{
+        "pattern": "När Valbobadet byggdes om installerades ingen lift i duschrummet\\. Det finns endast en lift inne i själva badet\\. Dörrarna från omklädningsrummet ut till badet är dessutom för smala så en duschsäng kan inte passera\\. I dagsläget måste man gå ut genom entrén via receptionen för att ta sig vidare",
+        "text": "Enligt kommunens protokoll från april 2026 saknade duschrummet lift. För att få fram en duschsäng till badet behövde man gå via receptionen."
       }]
     }],
     "name": "Valbobadet",

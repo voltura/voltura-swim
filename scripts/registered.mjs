@@ -15954,6 +15954,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const offers = facts ? publishedFacilityOffers(descriptions) : previousSection?.amenities ?? {};
   const supplementalAmenities = facts ? visitorAmenities(descriptions) : Object.fromEntries(
     visitorAmenityKeys.filter(key => previousSection?.amenities[key]).map(key => [key, previousSection.amenities[key]]));
+  // A shared venue page can list adaptations that only apply to its indoor section.
+  if (venue.accessibilityGuideOnly) delete supplementalAmenities.accessible;
   const reviewedAmenities = visitorAmenities([
     ...(venue.visit?.notes ?? []), ...(venue.visit?.links ?? []).map(link => link.title),
     ...(venue.pools ?? []).map(pool => pool.name),
@@ -16558,6 +16560,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (!sharedFactsDocuments.has(factsDocument(venue))) {
           await addLinkedVisitorAmenities(facility.sections[0], factsHtml, facts, prior, fetchOfficial, trySource, {
             ignoredLinks: venue.ignoredAmenityLinks,
+            skipAccessible: venue.accessibilityGuideOnly,
           });
         }
         const accessSource = facility.sections[0].amenities.accessible?.source?.url;
