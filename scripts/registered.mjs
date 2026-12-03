@@ -16262,8 +16262,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
               const { text } = await extractText(bytes.slice(), { mergePages: false });
               const pageText = normal(text[pdfPage - 1] ?? "");
               if (!pageText) throw new Error("Missing text on reviewed amenity PDF page");
-              lines = [pageText];
-              accessLines = lines;
+              lines = pageText.split(/(?<=[.!?])\s+/u);
+              accessLines = [pageText];
             } else {
               const page = load(await fetchOfficial(url));
               const scope = selector && page(selector).first();

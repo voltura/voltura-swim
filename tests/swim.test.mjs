@@ -1214,6 +1214,56 @@ test("reviewed amenity counts require an explicit quantity and yield to an indef
   });
 });
 
+test("Borås amenity evidence respects venue closure and isolates PDF sentences", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const stad = venues.find(venue => venue.id === "stadsparksbadet");
+  const dalsjo = venues.find(venue => venue.id === "dalsjobadet");
+  const tower = stad.amenitiesPages.find(page => page.pdfPage);
+  const date = "2026-12-03";
+  const checkedAt = date + "T22:04:00Z";
+  const PDF = text => {
+    const stream = `BT /F1 8 Tf 10 50 Td (${text}) Tj ET`;
+    const pages = Array.from({ length: tower.pdfPage }, () =>
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 640 100] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>");
+    const pageReferences = pages.map((_, index) => `${index + 5} 0 R`).join(" ");
+    const objects = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      `<< /Type /Pages /Count ${pages.length} /Kids [${pageReferences}] >>`,
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+      `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+      ...pages,
+    ];
+    let file = "%PDF-1.4\n";
+    const offsets = objects.map((object, index) => {
+      const offset = String(file.length).padStart(10, "0");
+      file += `${index + 1} 0 obj\n${object}\nendobj\n`;
+      return offset + " 00000 n \n";
+    });
+    const xref = file.length;
+    file += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.join("")}trailer\n`;
+    return Uint8Array.from(Buffer.from(file + `<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`, "latin1"));
+  };
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const pages = new Map([
+    [stad.url, "<main><p>Välkommen till Stadsparksbadet.</p></main>"],
+    [stad.hoursUrl, `<main class="pagecontent"><ul>${days.map(day => `<li>${day}: 09.00–16.00</li>`).join("")}</ul></main>`],
+    [tower.url, PDF("En annan anläggning saknar livräddningsutrustning. Stadsparksbadet är ett upplevelsebad som även har vattenrutschkanor, vågmaskin och hopptorn.")],
+    [dalsjo.url, `<main><p>Badet har ett hopptorn och en gemensam utebastu med soldäck.</p>
+      <p>Vi har stängt Dalsjöbadet på grund av renovering fram till hösten 2028. Idrottshallen är öppen.</p></main>`],
+    [dalsjo.hoursUrl, `<main class="pagecontent"><p>Stängt på grund av renovering fram till hösten 2028.</p></main>`],
+  ]);
+  const results = await importRegistered(async url => {
+    assert.ok(pages.has(url), "Unexpected fixture URL " + url);
+    return pages.get(url);
+  }, async (label, read) => [stad.name, dalsjo.name].includes(label) || pages.has(label) ? read() : undefined, undefined, checkedAt, date);
+  const section = id => results.find(facility => facility.id === id).sections[0];
+  assert.deepEqual(section(stad.id).amenities.divingTower, { available: true, source: { url: tower.url, checkedAt } });
+  assert.ok(section(dalsjo.id).closure);
+  for (const key of ["sauna", "divingTower"]) {
+    assert.deepEqual(section(dalsjo.id).amenities[key], { available: false, source: { url: dalsjo.url, checkedAt } });
+  }
+});
+
 test("Tollarpsbadet drops its season-specific kiosk evidence on a later outage", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(entry => entry.id === "tollarpsbadet");

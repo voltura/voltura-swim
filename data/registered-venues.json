@@ -25129,18 +25129,42 @@
         "kind": "teaching"
       }
     ],
-    "amenities": [
-      "sauna",
-      "hotTub",
-      "gym",
-      "classes"
-    ],
+    "amenitiesPages": [{
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/oppettiderstadsparksbadet.4.3a190f22158fdcf7b0c8edbd.html",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "\\bBassängerna, bastun och gym stänger \\d+ minuter innan badhuset stänger\\." }
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/gympastadsparksbadet.4.18596b1818c8ab221f7724e5.html",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Välkommen till Svensons gym som ligger i samma byggnad som Stadsparksbadet\\." }
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/vattentraning.4.7b818c61596b99baec93f26.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Häng med på vattengymnastik med instruktör\\b" }
+    }, {
+      "url": "https://www.boras.se/kampanj/harduanvantdittfriskvardsbidrag.4.3dbe89ed18ec17af785adf1f.html",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "^Mitt i centrala Borås hittar du Stadsparksbadet.*\\bkoppla av i bubbelpoolen\\." }
+    }, {
+      "url": "https://www.boras.se/download/18.4591983b19eaaa7de5e4eb4/1781009990696/Redovisning%20av%20anm%C3%A4lnings%C3%A4renden%202026-06-16.pdf#page=38",
+      "keys": ["divingTower"],
+      "pdfPage": 38,
+      "evidence": { "divingTower": "\\bStadsparksbadet är ett upplevelsebad som även har vattenrutschkanor, vågmaskin och hopptorn\\." }
+    }],
     "visit": {
       "notes": [],
       "links": [
         {
           "title": "Badentré",
           "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/priserstadsparksbadet.4.3a190f22158fdcf7b0c8fbe6.html"
+        },
+        {
+          "title": "Svensons gym",
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/gympastadsparksbadet.4.18596b1818c8ab221f7724e5.html"
+        },
+        {
+          "title": "Ledarledd vattenträning",
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/vattentraning.4.7b818c61596b99baec93f26.html"
         }
       ]
     },
@@ -25198,9 +25222,15 @@
         "kind": "teaching"
       }
     ],
-    "amenities": [
-      "classes"
-    ],
+    "amenitiesPages": [{
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/senior.4.2d58374716d61f9a5cf91c20.html",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^I duschrummen finns förutom duschar även klassisk bastu och ångbastu\\." }
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/vattengymnastik.4.7b818c61596b99baec91a9c.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Alla helgfria vardagar, måndag till fredag, har vi vattengympa på Inez-hyllan\\." }
+    }],
     "visit": {
       "notes": [
         "Tävlingsbassängen delas upp i 25-metersbanor ungefär från mitten av oktober till mitten av december."
@@ -25209,6 +25239,10 @@
         {
           "title": "Badentré",
           "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/priserborassimarena.4.4594961516078acac0223863.html"
+        },
+        {
+          "title": "Ledarledd vattenträning",
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/vattengymnastik.4.7b818c61596b99baec91a9c.html"
         }
       ]
     },
@@ -25230,6 +25264,14 @@
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet.4.3cc917c815870110c12a29e3.html",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^Sandaredsbadet är ett mindre bad med en \\d+ meter lång bassäng med sex banor, ett litet hopptorn\\b" }
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet/trivselregler.4.3a190f22158fdcf7b0c95073.html",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Var försiktig om du ska hälla vatten på bastuaggregatet och använd alltid skopan\\." }
+    }, {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet/vattengymnastik.4.6764815215a82aee5222ea90.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Häng med på ett ledarlett träningspass i vatten!" }
     }],
     "name": "Sandaredsbadet",
     "municipalityCode": "1490",
@@ -25256,16 +25298,16 @@
         "kind": "teaching"
       }
     ],
-    "amenities": [
-      "sauna",
-      "classes"
-    ],
     "visit": {
       "notes": [],
       "links": [
         {
           "title": "Badentré",
           "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet/prisersandaredsbadet.4.3a190f22158fdcf7b0c93de7.html"
+        },
+        {
+          "title": "Ledarledd vattenträning",
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet/vattengymnastik.4.6764815215a82aee5222ea90.html"
         }
       ]
     },
@@ -25283,6 +25325,11 @@
   },
   {
     "id": "alidebergsbadet",
+    "amenitiesPage": {
+      "url": "https://www.alidebergsbadet.se/index.php?page=2",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Alidebergsbadet i Borås är ett tempererat utomhusbad, med 50 metersbassäng, djup hoppbassäng med upp till \\d+ meter högt hopptorn\\b" }
+    },
     "name": "Alidebergsbadet",
     "municipalityCode": "1490",
     "operator": "Borås Stad",
@@ -25349,9 +25396,15 @@
         "kind": "teaching"
       }
     ],
-    "amenities": [
-      "sauna"
-    ],
+    "amenitiesPage": {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/dalsjobadet.4.3cc917c815870110c12a2a00.html",
+      "keys": ["sauna", "divingTower"],
+      "unavailableEvidence": {
+        "sauna": "^Vi har stängt Dalsjöbadet på grund av renovering fram till hösten 2028\\.",
+        "divingTower": "^Vi har stängt Dalsjöbadet på grund av renovering fram till hösten 2028\\."
+      },
+      "evidence": { "sauna": "\\ben gemensam utebastu med soldäck\\." }
+    },
     "visit": {
       "notes": [],
       "links": [
