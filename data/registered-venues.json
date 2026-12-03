@@ -8739,6 +8739,12 @@
   },
   {
     "id": "bjurholms-simhall",
+    "amenitiesPage": {
+      "url": "https://www.bjurholm.se/kommun-och-politik/kommun/forvaltningsorganisation/kultur--och-utbildningsnamndens-verksamheter",
+      "selector": "main p:contains('Verksamheten på simhallen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "försäljning av badkläder och fika i mindre skala\\." }
+    },
     "name": "Bjurholms simhall",
     "operator": "Bjurholms kommun",
     "municipalityCode": "2403",
@@ -24975,6 +24981,12 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "obbolabadet",
+    "amenitiesPage": {
+      "url": "https://www.umea.se/obbolabadet",
+      "selector": "main p:contains('Obbolabadet är ett tempererat utebad')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "finns en kiosk där du kan köpa glass, godis och dricka\\." }
+    },
     "name": "Obbolabadet",
     "format": "datedObbolabadet",
     "url": "https://www.umea.se/obbolabadet",
@@ -25017,6 +25029,11 @@
       "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/bassanger.4.27a2de8b172da059ace1c81.html",
       "keys": ["hotTub"],
       "evidence": { "hotTub": "En stor rund bubbelpool" }
+    }, {
+      "url": "https://www.umea.se/umelagun",
+      "selector": "main p:contains('Umelagun är kontantfritt')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Umelagun är kontantfritt\\. Du kan betala med kort eller swish i receptionen och i restaurangen\\." }
     }],
     "poolTemperatures": {
       "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/bassanger.4.27a2de8b172da059ace1c81.html",
@@ -25300,10 +25317,24 @@
       "classes"
     ],
     "id": "iksu-sport",
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://www.iksu.se/for-alla-medlemmar/tillganglighet/tillganglighet-iksu-sport/",
       "accessibilityGuide": { "pattern": "(?<description>^I våra tillgänglighetsanpassade omklädningsrum.{0,30} finns duschstolar[^.]+\\.|Våra omklädningsrum för dig med allergi eller rörelsenedsättning finns placerad på markplan och med direkt access till simhallen\\. I receptionen får du access hit med ett plastkort som du lånar under besöket\\.)" }
-    },
+    }, {
+      "url": "https://www.iksu.se/for-alla-medlemmar/hitta-hit/hitta-pa-iksu-sport/",
+      "selector": "main p:contains('På entréplan finns receptionen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^På entréplan finns receptionen,.*\\bHansson & Hammar\\b" }
+    }],
+    "visitPages": [{
+      "url": "https://www.iksu.se/for-alla-medlemmar/hitta-hit/hitta-pa-iksu-sport/",
+      "title": "Hitta på IKSU sport",
+      "selector": "main p:contains('På entréplan finns receptionen')",
+      "rules": [{
+        "pattern": "^På entréplan finns receptionen,.*\\bHansson & Hammar\\b",
+        "text": "Hansson & Hammar finns på entréplan på IKSU sport."
+      }]
+    }],
     "poolTemperatures": {
       "url": "https://www.iksu.se/utbud/simning/",
       "prefixes": {
@@ -25343,6 +25374,10 @@
         {
           "title": "Bassänger och badregler",
           "url": "https://www.iksu.se/utbud/simning/"
+        },
+        {
+          "title": "Hansson & Hammar på IKSU sport",
+          "url": "https://www.hanssonohammar.se/iksu-sport/"
         }
       ]
     },
@@ -32653,6 +32688,12 @@
   },
   {
     "id": "vannasbadet",
+    "amenitiesPage": {
+      "url": "https://www.vannas.se/kultur-och-fritid/idrott-motion-och-friluftsliv/badplatser",
+      "selector": "main p:contains('serveringsbyggnaden som både har kiosk och grill')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Möjlighet att fika eller äta enklare maträtter finns i serveringsbyggnaden som både har kiosk och grill\\." }
+    },
     "name": "Vännäsbadet",
     "operator": "Vännäs Fastigheter AB",
     "municipalityCode": "2460",
@@ -32689,6 +32730,9 @@
     "visit": {
       "notes": [
         "Särskild biljett för motionssim. Tider för motionssim och simskola publiceras inför varje sommarsäsong."
+      ],
+      "links": [
+        { "title": "Vännäsbadets servering", "url": "https://www.visitvannas.se/sv/servering-vannasbadet" }
       ]
     },
     "contact": {
