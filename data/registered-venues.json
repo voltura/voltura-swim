@@ -3694,6 +3694,11 @@
   },
   {
     "id": "hoglundabadet",
+    "amenitiesPage": {
+      "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/hoglundabadet/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk: Ja\\.?$" }
+    },
     "name": "Höglundabadet",
     "municipalityCode": "0136",
     "operator": "Haninge kommun",
@@ -6096,13 +6101,17 @@
       { "url": "https://www.huddinge.se/huddingehallen", "keys": ["classes"] },
       {
         "url": "https://www.huddinge.se/huddingehallen/simhall",
-        "keys": ["cafe"],
-        "evidence": { "cafe": "^Du kan äta före eller efter badet i cafeterians matsäckshörna i den övre entrén\\.$" },
         "accessibilityGuide": {
           "heading": "Omklädningsrum",
           "pattern": "Det finns ett flexomklädningsrum\\. Det är inte ett familjeomklädningsrum\\. Prata med receptionen om du vill använda det\\.",
           "summary": "Fråga i receptionen om du behöver använda flexomklädningsrummet."
         }
+      },
+      {
+        "url": "https://www.huddinge.se/download/18.cf2ce4e1a12f92ca69a7f1/1791892571387/Del%C3%A5rsrapport%20per%20aug%202026%2C%20KFN.pdf#page=29",
+        "keys": ["cafe"],
+        "pdfPage": 29,
+        "evidence": { "cafe": "Avtal Café Våga, Huddingehallen Avtalsuppfyllelse och ekonomi" }
       }
     ],
     "address": "Gymnasietorget 2",
