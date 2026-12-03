@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { reviewedCatalogueEnglish } from "../src/catalogue-phrases.ts";
 import { englishForSource } from "../src/source-english.ts";
 import { accessWording, hoursLabelNeedsReview } from "../src/source-policy.ts";
 
@@ -42,7 +43,7 @@ if (process.argv[2] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const names = new Set(catalogue.facilities.flatMap(facility =>
     [facility.name, ...facility.sections.map(section => section.name)]));
   const items = sourceTexts(catalogue).filter(([text]) => !names.has(text)).map(([text, operational]) => ({
-    text, operational, english: englishForSource(text),
+    text, operational, english: reviewedCatalogueEnglish(text) ?? englishForSource(text),
     names: [...names].filter(name => text.toLowerCase().includes(name.toLowerCase())),
   }));
   console.log(JSON.stringify(items));
