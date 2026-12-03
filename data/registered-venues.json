@@ -17451,13 +17451,23 @@
     "directory": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/",
     "address": "Arne Jacobsens plats 16",
     "district": "Karlslund",
+    "location": [55.89093, 12.83632],
     "amenities": ["classes"],
     "groups": [
       { "caption": "motionssim", "label": "Motionssim", "kind": "swim", "poolKind": "lap" },
       { "caption": "allmänhetens bad", "label": "Allmänhetens bad", "kind": "swim", "poolKind": "leisure" }
     ],
     "pools": [{ "name": "25-metersbassäng", "kind": "lap", "length": 25, "lanes": 7 }],
-    "visit": { "notes": ["Under allmänhetens bad på lördagar måste barn under 18 år ha en vuxen med sig."] },
+    "visit": {
+      "notes": [
+        "Under allmänhetens bad på lördagar måste barn under 18 år ha en vuxen med sig.",
+        "Landskrona Simsällskap anger 28 °C för sin simundervisning i den tillfälliga simhallen."
+      ],
+      "links": [
+        { "title": "Arne Jacobsens plats 16 på Lantmäteriets karta", "url": "https://minkarta.lantmateriet.se/plats/3006/v2.0/?e=364688&n=6196056&z=15&mapprofile=karta&name=Arne%20Jacobsens%20plats%2016" },
+        { "title": "Minisim hos Landskrona Simsällskap", "url": "https://www.landskronasimsallskap.nu/minisim/" }
+      ]
+    },
     "photoSources": [
       {
         "url": "https://www.landskrona.se/nyheter/tillfalliga-simhall-oppnar-idag/",
