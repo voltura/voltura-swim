@@ -16,3 +16,14 @@ test("Göteborg reads pool measurements under their own heading and distinguishe
   const contactHtml = '<title>Kontakt - Angered Arena - Göteborgs Stad</title><main><a href="tel:+46313682290">031-368 22 90</a></main>';
   assert.equal(goteborgContact(contactHtml, section.name, "https://goteborg.se/").phone, "031-368 22 90");
 });
+
+test("Lundbybadet reports who operates the mobile lift at the warm pool", () => {
+  const section = { name: "Lundbybadet", pools: [] };
+  const guidance = "Vi tillhandahåller en mobil lift invid varmbassängen. Du som ledsagare ansvarar för att hantera liften, personal finns tillgänglig vid frågor.";
+  const page = heading => '<title>Inomhusbassänger - Lundbybadet - Göteborgs Stad</title><main>' +
+    `<h2>${heading}</h2><p>${guidance}</p><p>Temperatur: cirka 34 grader</p></main>`;
+  assert.deepEqual(goteborgPoolDetails(section, page("Varmbassängen")).notes, [
+    "Varmbassängen – mobil lift finns. Ledsagaren ansvarar för att använda liften.",
+  ]);
+  assert.deepEqual(goteborgPoolDetails(section, page("Undervisningsbassängen")).notes, []);
+});

@@ -18,7 +18,7 @@ const numeric = value => Number(value.replace(",", "."));
 
 export function goteborgPoolDetails(section, html) {
   const $ = cityPage(html, section.name);
-  const pools = [], amenities = new Set();
+  const pools = [], amenities = new Set(), notes = [];
   let heading = "";
   for (const node of $("main h2, main h3, main h4, main p")) {
     const text = normal($(node).text());
@@ -36,6 +36,10 @@ export function goteborgPoolDetails(section, html) {
         if (name === "Bubbelpool") amenities.add("hotTub");
       }
       continue;
+    }
+    if (heading === "Varmbassängen" &&
+        /\bVi tillhandahåller en mobil lift invid varmbassängen\. Du som ledsagare ansvarar för att hantera liften\b/iu.test(text)) {
+      notes.push("Varmbassängen – mobil lift finns. Ledsagaren ansvarar för att använda liften.");
     }
     if (/en hoppbassäng med hopptorn/iu.test(text)) amenities.add("divingTower");
     if (/^Plaskbassäng för de minsta$/iu.test(heading) && /^Det finns en plaskbassäng/iu.test(text)) {
@@ -55,7 +59,7 @@ export function goteborgPoolDetails(section, html) {
       ...(lanes && Number(lanes[1]) > 0 && { lanes: Number(lanes[1]) }), ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) });
   }
   if (!pools.length) throw new Error("No Göteborg pool descriptions found");
-  return { pools, amenities: [...amenities], notes: [] };
+  return { pools, amenities: [...amenities], notes };
 }
 
 function accessibilityGuide(html, name) {

@@ -2190,6 +2190,13 @@
   },
   {
     "id": "osmo-simhall",
+    "amenitiesPage": {
+      "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+      "accessibilityGuide": {
+        "pattern": "med bland annat bassänglift och hiss till gymmet\\..*ett gemensamt omklädningsrum vid behov, anpassat för personer i rullstol\\.",
+        "summary": "Bassänglift och hiss till gymmet finns. Ett gemensamt omklädningsrum anpassat för rullstol finns vid behov."
+      }
+    },
     "poolTemperatures": {
       "prefixes": {
         "25 m": "25-metersbassäng med fem banor",
@@ -16809,6 +16816,13 @@
   },
   {
     "id": "varnamo-simhall",
+    "amenitiesPage": {
+      "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/tillganglighet-i-simhallen.html",
+      "accessibilityGuide": {
+        "pattern": "Du som är i behov av hjälpmedel eller har en ledsagare med kan boka ett rum tidigast en dag innan ditt besök\\..*Det finns liftar i de enskilda omklädningsrummen\\. Vi har även en lift till mellanbassängen och en till stora bassängen\\.",
+        "summary": "Lift finns vid stora bassängen, mellanbassängen och i de enskilda omklädningsrummen. Du som behöver hjälpmedel eller har ledsagare kan boka ett enskilt omklädningsrum tidigast dagen före besöket."
+      }
+    },
     "name": "Värnamo simhall",
     "operator": "Värnamo kommun",
     "municipalityCode": "0683",
@@ -19042,6 +19056,14 @@
   },
   {
     "id": "kantarellbadet",
+    "amenitiesPage": {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad.4924.html",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighetsanpassat bad",
+        "pattern": "Kantarellbadet är tillgänglighetsanpassat med portabel lift till bassängen, familjebad med sluttande botten och handikapptoalett med dusch\\..*Ledsagare i tjänst till person med funktionsnedsättning går in fritt på kommunens friluftsbad\\. Ledsagaren visar upp intyg i kassan på badet\\.",
+        "summary": "Portabel bassänglift och anpassad toalett med dusch finns. Ledsagare i tjänst går in gratis mot intyg i kassan."
+      }
+    },
     "name": "Kantarellbadet",
     "municipalityCode": "1290",
     "operator": "Kristianstads kommun",
@@ -20023,6 +20045,14 @@
   },
   {
     "id": "eyrabadet",
+    "amenitiesPage": {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+      "accessibilityGuide": {
+        "heading": "Tillgänglig anläggning",
+        "pattern": "Till bubbelpoolen så är det ramp upp till bassängen\\. Vi erbjuder även en bassänglyft till både stora och lilla bassängen med två olika säten\\b",
+        "summary": "Bassänglyft med två olika säten finns till stora och lilla bassängen. En ramp leder upp till bubbelpoolen."
+      }
+    },
     "poolTemperatures": {
       "prefixes": {
         "25 m": "25 meters-bassäng med en temperatur",
@@ -22901,7 +22931,9 @@
     "id": "nybro-simhall",
     "amenitiesPages": [{
       "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/",
-      "accessibilityGuide": { "pattern": "^Bassänglift finns att tillgå till stora motionsbassängen och undervisningsbassängen\\b" }
+      "accessibilityGuide": {
+        "pattern": "^(?:Bassänglift finns att tillgå till stora motionsbassängen och undervisningsbassängen\\b|Förbokning krävs för att få nyttja det enskilda omklädningsrummet detta gör man genom att ringa \\d{4}-\\d{5}\\.$)"
+      }
     }, {
       "url": "https://nybrosimhall.se/infor-besoket/",
       "keys": ["divingTower"],

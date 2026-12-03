@@ -418,11 +418,12 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     .nextUntil("h2").toArray().flatMap(element => element.name === "ul"
       ? $(element).children("li").toArray().map(node => normal($(node).text())) : lines($, element));
   const detail = extras.poolsHtml ? load(extras.poolsHtml) : null;
-  const poolDetails = detail ? detail("main h2").toArray().flatMap(element => {
+  const poolSections = detail ? detail("main h2").toArray().flatMap(element => {
     const title = normal(detail(element).text());
     if (!/bassäng|bubbelpool|äventyrsbad/iu.test(title) || /schema|utomhus|underhåll/iu.test(title)) return [];
-    return [normal(title + ". " + detail(element).nextUntil("h2").text())];
+    return [{ title, contents: detail(element).nextUntil("h2") }];
   }) : [];
+  const poolDetails = poolSections.map(({ title, contents }) => normal(title + ". " + contents.text()));
   const pools = parsePools([...facts, ...poolDetails]);
   const jarvabadetLayout = item.id === "jarvabadet" && facts.some(line =>
     /^Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool\b/iu.test(line));
@@ -472,9 +473,11 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       if (note.length < 310 && /lift|hiss|rullstol|anpassad|omklädningsrum|hänglås|barn under|sällskap|stegfri|entréavgift|hörselteknisk|kontrastmarkering|nedsatt rörelseförmåga|assistanshund/iu.test(note)) visitNotes.push(note);
     }
   }
-  if (detail) for (const node of detail("main li").toArray()) {
-    const note = normal(detail(node).text());
-    if (note.length < 230 && /bassänglift/iu.test(note)) visitNotes.push(note);
+  for (const { title, contents } of poolSections) {
+    for (const node of contents.find("li").toArray()) {
+      const note = normal(detail(node).text());
+      if (note.length < 230 && /bassänglift/iu.test(note)) visitNotes.push(title + " – " + note);
+    }
   }
   const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
     .map(link => [link.url, link])).values()].slice(0, 5);

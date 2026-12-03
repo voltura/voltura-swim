@@ -636,6 +636,24 @@ test("Stockholm source parsers decode the seasonal alert and recognize plain-tex
   assert.equal(parseOutdoorStatus(rows).get("nalstabadet"), "Inga rapporterade driftstörningar");
 });
 
+test("Eriksdalsbadet keeps lift availability under the named pool", () => {
+  const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
+    .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
+  const html = `<main><h1>Eriksdalsbadet</h1><div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div></main>`;
+  const item = { id: "eriksdalsbadet", name: "Eriksdalsbadet", environment: "indoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/" };
+  const poolsUrl = new URL("bassanger/", item.url).href;
+  const poolsHtml = `<main><h1>Bassänger</h1>
+    <h2>Tävlingsbassängen 25 meter</h2><ul><li>En portabel bassänglift finns.</li></ul>
+    <h2>Simbassängen 50 meter</h2><ul><li>En bassänglift finns och är i bruk fram till klockan 15.00 på vardagar.</li></ul>
+    <h2>Bassängscheman</h2><ul><li>Fråga oss om bassänglift.</li></ul></main>`;
+  const section = parseSection(html, item, "2026-12-03T19:00:00Z", { poolsHtml, poolsUrl });
+  assert.deepEqual(section.visit.notes, [
+    "Tävlingsbassängen 25 meter – En portabel bassänglift finns.",
+    "Simbassängen 50 meter – En bassänglift finns och är i bruk fram till klockan 15.00 på vardagar.",
+  ]);
+});
+
 test("Järvabadet supplements the three listed pools with as-built dimensions", () => {
   const inventory = "Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool";
   const html = `<main><h1>Järvabadet</h1><p>Anläggningen är stängd för säsongen.</p>
