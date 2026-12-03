@@ -723,6 +723,25 @@ async function collectSvedenbadetAccessibility(section, prior, fetchOfficial, tr
   applyAccessibilityGuide(section, prior, url, checkedAt, guide);
 }
 
+async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
+  const to = "2027-02-28";
+  if (today > to) return;
+  const url = section.website + "vinterkampanj/";
+  const announced = await trySource(url, async () => {
+    const page = load(await fetchOfficial(url));
+    if (page("link[rel=canonical]").attr("href") !== url) return false;
+    const lines = page("main p").toArray().map(node => normal(page(node).text()));
+    return lines.some(line => /\bMyrsjö badhus öppnar i februari\./iu.test(line))
+      && lines.some(line => /^Erbjudandet gäller 27 november 2026 till 1 februari 2027\.?$/iu.test(line));
+  });
+  const notice = section.notices.find(item => item.url === section.website && /^snart öppnar/iu.test(item.text));
+  if (announced && notice) Object.assign(notice, {
+    text: "Medley planerar att öppna Myrsjö badhus i februari 2027.",
+    url,
+    to,
+  });
+}
+
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley" && !municipalSwimming.has(facility.id.replace(/^medley-/u, ""))).map(facility => [facility.id, facility]));
   const [roster, sitemap] = await Promise.all([
@@ -759,6 +778,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
           collectNackenbadetDivingTower(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
         ]);
+        if (venue.id === "myrsjo-badhus" && updated.upcoming) {
+          await collectMyrsjoOpening(updated.sections[0], today, fetchOfficial, trySource);
+        }
         if (venue.id === "svedenbadet") await collectSvedenbadetAccessibility(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "solskiftesbadet") await solskiftePoolDetails(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);

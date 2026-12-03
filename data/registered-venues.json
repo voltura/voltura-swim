@@ -6115,7 +6115,7 @@
     ],
     "district": "Salem",
     "closedPattern": "Anläggningen är nedstängd",
-    "closureText": "Stängt för renovering",
+    "closureText": "Stängt för renovering. Kommunen har ännu inte meddelat något öppningsdatum.",
     "pools": [{ "name": "Planerad 25-metersbassäng", "length": 25, "kind": "lap" }],
     "visit": {
       "notes": [],

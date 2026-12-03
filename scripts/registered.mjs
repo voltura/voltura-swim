@@ -1679,13 +1679,16 @@ function abybadetNotices(venue, html, today, hours) {
   return { exceptions, notices };
 }
 
-function parseTorvalla($, source) {
+function parseTorvalla($, source, today) {
   const groups = [
     ["^Receptionens", "Reception", "entry"],
     ["^Stora bassängens", "Stora bassängen", "swim", "lap"],
     ["^Undervisningsbassängens", "Undervisningsbassäng", "swim", "teaching"],
     ["^Äventyrsplaskens", "Äventyrsplask", "swim", "leisure"],
   ];
+  const updated = $("meta[name='Last-Modified']").attr("content")?.slice(0, 10);
+  const exceptions = [];
+  const notices = new Map();
   const hours = groups.map(([pattern, label, kind, poolKind]) => {
     const part = heading($, pattern).closest(".faq-block").find(".faq-block__body");
     const simple = parseWeek(lines($, part));
@@ -1699,9 +1702,30 @@ function parseTorvalla($, source) {
         week[day] = values.filter(line => !/vattenträning|endast bokad|endast simskola/iu.test(line)).flatMap(line => clockRanges(line) ?? []);
       }
     }
-    return makeGroup({ label, kind, poolKind }, week.some(value => value !== null) ? week : simple, source);
+    const group = makeGroup({ label, kind, poolKind }, week.some(value => value !== null) ? week : simple, source);
+    const special = part.find("h3").filter((_, node) => /^Avvikande öppettider$/iu.test(normal($(node).text())));
+    for (const row of lines($, special.next("ul"))) {
+      const notice = row.match(/^(\d{1,2} \p{L}+(?: 20\d{2})?)\s*[-–]\s*(stängt mellan|bassängen stänger)\s+(\d{1,2})[.:](\d{2})(?:\s*[-–]\s*(\d{1,2})[.:](\d{2}))?\.?$/iu);
+      if (!notice || !/^\d{4}-\d{2}-\d{2}$/u.test(updated ?? "")) continue;
+      const [, day, description, startHour, startMinute, endHour, endMinute] = notice;
+      const date = dateOf(day, updated);
+      const start = minutes(startHour, startMinute);
+      const end = /^stängt mellan$/iu.test(description) && endHour ? minutes(endHour, endMinute)
+        : /^bassängen stänger$/iu.test(description) && !endHour ? 1440 : undefined;
+      if (!date || date < today || !(start < end && end <= 1440)) continue;
+      const regular = group.week[weekday(date)];
+      if (!regular) continue;
+      const open = regular.flatMap(interval => [
+        { ...interval, end: Math.min(interval.end, start) },
+        { ...interval, start: Math.max(interval.start, end) },
+      ].filter(interval => interval.start < interval.end));
+      addOverride(exceptions, group, date, open);
+      const text = endHour ? row : `${label}: ${row}`;
+      notices.set(date + text, { from: date, to: date, text, url: source.url });
+    }
+    return group;
   });
-  return { hours };
+  return { hours, exceptions, notices: [...notices.values()] };
 }
 
 function parseSjuntorp($, _venue, source) {
@@ -14891,7 +14915,7 @@ const parsers = {
   abybadetMolndal: parseAbybadetMolndal,
   streteredsbadet: parseStreteredsbadet,
   tranemoSimhall: parseTranemoSimhall,
-  torvalla: (page, _venue, source) => parseTorvalla(page, source),
+  torvalla: (page, _venue, source, today) => parseTorvalla(page, source, today),
   tumlaren: parseTumlaren,
   smogensHafvsbad: parseSmogensHafvsbad,
   lidkopingsBadhus: parseLidkopingsBadhus,

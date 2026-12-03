@@ -51,6 +51,43 @@ test("Medley withdraws removed homepage features even if the secondary facts pag
   assert.equal(retry.venues[0].sections[0].amenities.sauna.available, null);
 });
 
+test("Medley shows the Myrsjö opening estimate only before regular public swimming starts", async () => {
+  const myrsjo = "https://www.medley.se/myrsjo-badhus/";
+  const campaign = myrsjo + "vinterkampanj/";
+  const names = ["myrsjo-badhus", ...Array.from({ length: 11 }, (_, i) => "test-" + i)];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + "</div>";
+  const open = '<td><time datetime="08:00">08:00</time>–<time datetime="18:00">18:00</time></td>';
+  const regular = "<table><tbody><tr><td>Simhall</td>" + open.repeat(7) + "</tr></tbody></table>";
+  const refresh = async (today, opening, edition) => {
+    const { venues } = await importMedley(async url => {
+      if (url.endsWith("/vara-anlaggningar/")) return directory;
+      if (url === myrsjo) return site([], myrsjo, "<main><h1>Snart öppnar Myrsjö badhus</h1></main>");
+      if (url === myrsjo + "oppettider/") return opening;
+      if (url === campaign && edition) return '<link rel="canonical" href="' + campaign + '"><main>'
+        + "<p>Du köper medlemskapet nu. Det börjar gälla när Myrsjö Badhus öppnar i februari.</p>"
+        + "<ul><li><p>" + edition + "</p></li></ul></main>";
+      throw new Error("Source unavailable");
+    }, async (_, read) => { try { return await read(); } catch { return undefined; } }, undefined, today + "T12:00Z", today);
+    return venues[0];
+  };
+  const edition = "Erbjudandet gäller 27 november 2026 till 1 februari 2027";
+  const before = await refresh(date, "", edition);
+  assert.equal(before.upcoming, true);
+  assert.deepEqual(before.sections[0].hours, []);
+  assert.deepEqual(before.sections[0].notices, [{
+    text: "Medley planerar att öppna Myrsjö badhus i februari 2027.", url: campaign, to: "2027-02-28",
+  }]);
+
+  for (const [today, replacement] of [[date, undefined], [date, edition.replace("2027", "2026")], ["2027-03-01", edition]]) {
+    const unconfirmed = await refresh(today, "", replacement);
+    assert.deepEqual(unconfirmed.sections[0].notices, [{ text: "Snart öppnar Myrsjö badhus", url: myrsjo }]);
+  }
+  const opened = await refresh("2027-02-26", regular, edition);
+  assert.equal(opened.upcoming, undefined);
+  assert.ok(opened.sections[0].hours.some(group => group.kind === "swim"));
+  assert.deepEqual(opened.sections[0].notices, []);
+});
+
 test("Medley assigns a diving tower to the section its sources describe", () => {
   const open = '<td><time datetime="14:00">14:00</time>–<time datetime="18:00">18:00</time></td>';
   const closed = '<td><span class="closed">Stängt</span></td>';
