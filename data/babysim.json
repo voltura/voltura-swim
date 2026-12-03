@@ -7,7 +7,10 @@
     "evidence": "(?=.*Lärkans familjebad)Babysim\\s*/\\s*minisim \\(0-3 år\\)\\s*-\\s*Bokning"
   },
   "medley-solskiftesbadet": { "url": "https://www.medley.se/solskiftesbadet/bad/", "evidence": "bedrivs(?: även)? babysimskola(?: och|,) minisimskola" },
-  "oxievangsbadet": { "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser.html", "evidence": "relaxkvällar, babysim och vattengympa" },
+  "oxievangsbadet": {
+    "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Lar-dig-simma/Bad--och-simkurser-for-0-5-ar/Babybad-pa-Oxievangsbadet.html",
+    "evidence": "Plats: Oxievångsbadet.{0,400}leds av utbildade babysiminstruktörer"
+  },
   "trampoolin-kungsholmstorg": { "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/", "evidence": "Här har vi kurser i babysim" },
   "vattenhuset-alvsjo": { "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo", "evidence": "badanläggningar för babysim(?:sim)?skola och småbarnssim" },
   "vattenhuset-bergshamra": { "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra", "evidence": "badanläggningar för babysimskola och småbarnssim" },
@@ -67,10 +70,6 @@
     "url": "https://www.visitvarmland.com/hagfors/aktiviteter/hagforsbadet/",
     "evidence": "crawlkurs, babysim"
   },
-  "spangbergshallen-bad": {
-    "url": "https://www.filipstad.se/simhall",
-    "evidence": "Babysimskola 3 månader"
-  },
   "vara-badhus": {
     "url": "https://vara.se/varabadhus/varabadhus/varabadhus/upplevelsebadet.1309.html",
     "evidence": "14.45-16.00 Babysim"
@@ -105,7 +104,8 @@
   },
   "karlskrona-simhall": {
     "url": "https://www.karlskronasimsallskap.se/baby-minisim/babysim/babysimgrupper/5551-babysim-7-12-manader-930onsdag/",
-    "evidence": "Babysim 7-12 månader.{0,160}Karlskrona Simhall"
+    "evidence": "Babysim 7-12 månader, onsdag.{0,100}Var Karlskrona Simhall Aktivitet startar ons 13 jan 2027",
+    "validTo": "2027-03-10"
   },
   "energikallan": {
     "url": "https://www.lindesberg.se/uppleva-och-gora/idrott-motion-och-badaktiviteter/badhus",
@@ -122,10 +122,6 @@
   "ugglebadet": {
     "url": "https://www.ugglebadet.se/simskola/",
     "evidence": "Babysim\\s+Lördagar"
-  },
-  "arvika-simhall": {
-    "url": "https://www.arvika.se/nyheter/nyhetsarkiv/anmalanoppentillsimskola.8891.html",
-    "evidence": "Babysim 3.5 månader"
   },
   "klaralvsbadet": {
     "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/motioneralekochrelaxapaklaralvsbadet.4.1a345d4018bcc05b9a9213c4.html",
@@ -152,8 +148,8 @@
     "evidence": "babysim"
   },
   "arena-oskarshamn-simhall": {
-    "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
-    "evidence": "erbjuds bland annat:\\s*babysim"
+    "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/simskola/",
+    "evidence": "Anmälan till simskola och babysim görs via kommunens e-tjänst"
   },
   "nybro-simhall": {
     "url": "https://nybrosimhall.se/babysim/",
@@ -232,8 +228,8 @@
     "evidence": "Babysim leds av en utbildad babysiminstruktör"
   },
   "klitterbadet": {
-    "url": "https://klitterbadet.se/bada/badfakta",
-    "evidence": "Falkenbergs Simklubb använder bassängen för babysim"
+    "url": "https://www.falkenbergsk.se/start/?ID=273775",
+    "evidence": "Falkenbergs simklubb har baby- och minisimskola på Klitterbadet"
   },
   "lundbybadet-mjolby": {
     "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/simskola-och-babysim",
@@ -264,8 +260,8 @@
     "evidence": "babysim är för barn mellan"
   },
   "valhallabadet": {
-    "url": "https://boka.aquabarn.se/bokning/kurstyper/7",
-    "evidence": "Valhallabadet.{0,30}Varmbadet"
+    "url": "https://aquabarn.se/project/valhallabadet/",
+    "evidence": "På Valhallabadet har vi endast babysim"
   },
   "harnosands-simhall": {
     "url": "https://harnosandssimhall.se/simskola-och-babysim/",
@@ -316,8 +312,8 @@
     "evidence": "Vi erbjuder Babysim för barn mellan tre månader"
   },
   "ersbodabadet": {
-    "url": "https://old.umesim.nu/baby-och-minisim/",
-    "evidence": "bedriver babysim och minisim på Ersbodabadet"
+    "url": "https://www.umesim.nu/start/?ID=583512",
+    "evidence": "Ersbodabadet drivs av Umeå Simsällskap.{0,350}Verksamheten omfattar bland annat babysim"
   },
   "rimnersbadet": {
     "url": "https://rimnersbadet.se/aktiviteter/babysim.html",
@@ -328,8 +324,8 @@
     "evidence": "Babysim drop-in-verksamhet"
   },
   "arena-alvhogsborg": {
-    "url": "https://arenaalvhogsborg.se/bad/varmbad/",
-    "evidence": "vattenträning, babysim och sjukgymnastik"
+    "url": "https://www.trollhattesim.se/var-verksamhet/babysim-minisim-simlek/",
+    "evidence": "Babysimgrupper undervisas i Varmbassängen på Arena Älvhögsborg"
   },
   "fjarran-hojderbadet": {
     "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/babysim/",
@@ -429,7 +425,8 @@
   },
   "midnattssolsbadet": {
     "url": "https://kiruna.se/midnattssolsbadet/startsida/kurser/aktuellt/arkiv-kurser/2026-10-23-babysim-hosten-2026.html",
-    "evidence": "Babysim hösten 2026"
+    "evidence": "Kursomgång 2: Vecka 45-52, onsdagar",
+    "validTo": "2026-12-23"
   },
   "ojeby-simhall": {
     "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/babysim-och-minisim/",
@@ -449,7 +446,8 @@
   },
   "brahogsbadet": {
     "url": "https://brahogsbadet.staffanstorp.se/nyheter/anmalan-till-babysimskola/",
-    "evidence": "Babysimskolorna startar"
+    "evidence": "Babysimskolorna startar fredagen den 27 november.{0,250}Datum: 27 november – 12 februari",
+    "validTo": "2027-02-12"
   },
   "hoors-bad-och-sportcentrum": {
     "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/simskolan/",
@@ -632,5 +630,25 @@
     "url": "https://www.medley.se/tyreso-aquarena/babysimskola/",
     "evidence": "Simskola för baby Tyresö Aquarena",
     "validTo": "2027-03-10"
+  },
+  "angered-arena": {
+    "url": "https://aquabarn.se/project/babysim-angered-arena/",
+    "evidence": "Babysim och simskola Angered Arena med Aqua Barn"
+  },
+  "boras-simarena": {
+    "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/simskola.4.77edf482158fdcbba45b50bc.html",
+    "evidence": "Simklubben Elfsborg har simundervisning i Borås Simarena\\. De erbjuder baby- och minisim"
+  },
+  "hylliebadet": {
+    "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Lar-dig-simma/Bad--och-simkurser-for-0-5-ar/Babybad-pa-Hylliebadet.html",
+    "evidence": "leds av utbildade babysiminstruktörer\\.\\s*Babybad på Hylliebadet bokar du per gång"
+  },
+  "stadsparksbadet": {
+    "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/simskola.4.3a190f22158fdcf7b0c91a0e.html",
+    "evidence": "För barn mellan 3-12 månader har vi babysim"
+  },
+  "tibro-varmbadhus": {
+    "url": "https://www.sjojungfrunssimskola.se/bassanger/",
+    "evidence": "Tibro – Varmbadhuset.{0,150}Här erbjuds kurser i:\\s*-Babysim nybörjare"
   }
 }
