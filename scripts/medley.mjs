@@ -742,6 +742,9 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
   const lines = page ? visitorInfoLines(page) : [];
   const amenities = page ? visitorAmenities(lines) : prior?.amenities;
   const officialPage = page?.("link[rel=canonical]").attr("href") === website;
+  const outdoorDimensions = config === outdoorSections.logarangsbadet && officialPage
+    ? lines.find(line => /^Stor bassäng på \d+\s*[x×]\s*\d+ meter$/iu.test(line))
+      ?.match(/(\d+)\s*[x×]\s*(\d+)/u) : undefined;
   if (officialPage && lines.some(line => /^\d{1,2}\s*[-–]\s*\d{1,2} meters hopptorn$/iu.test(line))) {
     amenities.divingTower = { available: true, source: pageSource };
   }
@@ -772,7 +775,8 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
     booking: [], schedules: [],
     photos: [...new Map(photos.map(photo => [photo.url, photo])).values()].slice(0, 10),
     visit: {
-      notes: ["Utomhusbadet är öppet under sommarsäsongen."],
+      notes: ["Utomhusbadet är öppet under sommarsäsongen.",
+        ...(outdoorDimensions ? [`Stora utomhusbassängen är ${outdoorDimensions[1]} × ${outdoorDimensions[2]} meter.`] : [])],
       links: config.source ? [{ title: "Om badet hos Nyköpings kommun", url: config.source }] : [],
     },
     sources: { ...section.sources, hours: hoursSource, facts: page ? { url: website, checkedAt }

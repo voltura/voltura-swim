@@ -7183,21 +7183,27 @@
         "summary": "Bassänglift finns. Du kan ta med rollator fram till bassängen och byta om i flexomklädningsrummet."
       }
     }],
-    "visitPages": [{
-      "url": "https://gottsundabadet.se/bad/",
-      "title": "Flexomklädningsrum på Gottsundabadet",
-      "rules": [{
-        "heading": "Flexomklädningrum",
-        "pattern": "Meddela alltid personalen i förväg om du vill nyttja flexomklädningsrummet\\. Observera att dörrarna till flexomklädningsrummet inte går att låsa\\.",
-        "text": "Meddela personalen i förväg om du vill använda flexomklädningsrummet. Dörrarna går inte att låsa."
-      }]
-    }],
+    "factsUrl": "https://gottsundabadet.se/bad/simhall/",
+    "poolTemperatures": {
+      "selector": "main p:contains('Stora bassängen:')",
+      "splitLineBreaks": true,
+      "valueOnly": true,
+      "prefixes": {
+        "25 m": "Stora bassängen:",
+        "Undervisningsbassäng": "Undervisningsbassängen (Bredvid stora bassängen):",
+        "Träningsbassäng": "Träningsbassängen (Den rostfria bassängen):"
+      }
+    },
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",
     "visitPages": [{
       "url": "https://gottsundabadet.se/bad/",
-      "title": "Motionssim på Gottsundabadet",
+      "title": "Inför ditt besök",
       "rules": [{
+        "heading": "Flexomklädningrum",
+        "pattern": "Meddela alltid personalen i förväg om du vill nyttja flexomklädningsrummet\\. Observera att dörrarna till flexomklädningsrummet inte går att låsa\\.",
+        "text": "Meddela personalen i förväg om du vill använda flexomklädningsrummet. Dörrarna går inte att låsa."
+      }, {
         "heading": "Motionssim",
         "pattern": "Vi har alltid minst en motionsbana",
         "text": "Under badets öppettider finns minst en bana för motionssim i stora bassängen."
@@ -7244,14 +7250,26 @@
         "length": 25
       },
       {
-        "name": "Varmvattenbassäng",
-        "kind": "teaching"
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "length": 10
       },
       {
-        "name": "Barnpool",
-        "kind": "leisure"
+        "name": "Träningsbassäng",
+        "kind": "teaching",
+        "length": 7
       }
     ],
+    "visit": {
+      "notes": [
+        "Simbassängen är 25 × 10 meter och 90–160 centimeter djup.",
+        "Undervisningsbassängen är 10 × 5 meter och träningsbassängen är 7 × 4 meter. Båda är 60–90 centimeter djupa."
+      ],
+      "links": [
+        { "title": "Bassänger och vattentemperaturer", "url": "https://gottsundabadet.se/bad/simhall/" },
+        { "title": "Bassängmått i kommunens inventering", "url": "https://www.uppsala.se/contentassets/ee506e0da3f547f2b9a282879bff26fd/utredning-nya-badanlaggningar-i-uppsala-kommun.pdf#page=10" }
+      ]
+    },
     "amenities": [
       "gym",
       "sauna",
@@ -7279,6 +7297,20 @@
   },
   {
     "id": "uppsala-simarena",
+    "visit": {
+      "notes": [
+        "50-metersbassängen är 50 × 25 meter och 2 meter djup.",
+        "25-metersbassängen är 25 × 10 meter och har höj- och sänkbar botten. Djupet är 0,9–1,3 meter när ingen förening har bokat bassängen.",
+        "Multibassängen är 18 × 12,5 meter och har reglerbart djup 0–2 meter. Under allmänhetens tider är djupet 1,3 meter.",
+        "Hoppbassängen är 20 × 15 meter och 3,8 meter djup."
+      ],
+      "links": [
+        { "title": "50-metersbassängen", "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/bassang-50-meter/" },
+        { "title": "25-metersbassängen", "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/bassang-25-meter/" },
+        { "title": "Multibassängen", "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/multibassang/" },
+        { "title": "Hoppbassängen", "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/" }
+      ]
+    },
     "amenitiesPages": [{
       "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/",
       "keys": ["divingTower"],
@@ -12871,7 +12903,8 @@
     "closureText": "Hela badet är stängt tills vidare.",
     "visit": {
       "links": [
-        { "title": "Relaxbadets stängning", "url": "https://fyrishov.se/bad/relaxavdelning/" }
+        { "title": "Relaxbadets stängning", "url": "https://fyrishov.se/bad/relaxavdelning/" },
+        { "title": "Renovering av Fyrishovs bad", "url": "https://fyrishov.se/om-oss/renovering-av-fyrishovs-bad/" }
       ]
     },
     "photoSources": [
@@ -15300,6 +15333,14 @@
   },
   {
     "id": "skultunabadet",
+    "visit": {
+      "notes": [
+        "Simbassängen är 25 × 12,5 meter och 1,2–1,8 meter djup.",
+        "Undervisningsbassängen är 12,5 × 5 meter och 0,6 meter djup.",
+        "Plaskbassängen är 10 meter i diameter och 0,1–0,4 meter djup.",
+        "Hoppbassängen är 12 meter i diameter och 3,8 meter djup."
+      ]
+    },
     "amenitiesPages": [{
       "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
       "keys": ["cafe", "classes", "divingTower"],
@@ -16769,13 +16810,25 @@
   },
   {
     "id": "tillbergabadet",
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://tillberga.se/verksamhet/tillbergabadet/",
       "keys": ["sauna", "classes"],
       "evidence": {
         "sauna": "^Välkommen till Tillbergabadet och vår 16-metersbassäng med simning och bastubad under våra öppettider\\.",
         "classes": "^Vi erbjuder flera olika vattenträningspass tillsammans med våra inspirerande och kunniga ledare"
       }
+    }],
+    "poolTemperatures": {
+      "heading": "Tillbergabadet",
+      "prefixes": { "Stora bassängen": "Vår bassäng håller " },
+      "valueOnly": true,
+      "valueBefore": ", vilket"
+    },
+    "visit": {
+      "notes": [
+        "Stora bassängen är 16,66 × 6,5 meter och 1,05–1,7 meter djup.",
+        "Lilla bassängen är 16,66 × 2,1 meter och 0,65 meter djup."
+      ]
     },
     "name": "Tillbergabadet",
     "reviewedLapPoolLaneCounts": {
@@ -16809,7 +16862,7 @@
       { "label": "Motionssim", "kind": "swim", "poolKind": "lap" }
     ],
     "pools": [
-      { "name": "Stora bassängen", "kind": "lap", "length": 16.66, "temperature": [31, 31] },
+      { "name": "Stora bassängen", "kind": "lap", "length": 16.66 },
       { "name": "Lilla bassängen", "kind": "leisure", "length": 16.66 }
     ],
     "photoSources": [{
@@ -17275,6 +17328,7 @@
     "hoursUrl": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/fredriksbergsbadet.html",
     "poolTemperatures": {
       "url": "https://www.vasterassim.nu/fredriksbergsbadet/",
+      "approximate": true,
       "prefixes": {
         "25-metersbassäng": "Finns en ramp för funktionshindrade i den stora bassängen. Bassängerna har en temperatur",
         "Barnbassäng": "Finns en ramp för funktionshindrade i den stora bassängen. Bassängerna har en temperatur"
@@ -17297,7 +17351,11 @@
       { "name": "Barnbassäng", "kind": "leisure" }
     ],
     "visit": {
-      "notes": ["Sommaröppet. Kontrollera årets datum och öppettider hos operatören."]
+      "notes": [
+        "Sommaröppet. Kontrollera årets datum och öppettider hos operatören.",
+        "25-metersbassängen är 90–140 centimeter djup.",
+        "Barnbassängen är 20 centimeter djup."
+      ]
     },
     "photoSources": [{
       "images": [

@@ -54,3 +54,27 @@ test("Täby's family fact box gives three named depths alongside the separate ad
   assert.deepEqual(await refresh("", first), first);
   assert.deepEqual(await refresh(page("<p>Vattentemperatur 30–34 °C.</p>").replace(url, familyUrl), first), section());
 });
+
+test("Lögarängsbadet applies each indoor measurement to its named pool", async () => {
+  const loga = { id: "logarangsbadet", url: "https://www.medley.se/logarangsbadet/" };
+  const familyUrl = loga.url + "bad/familjebad/";
+  const contents = "<p>Den stora bassängen passar utmärkt för motionssimning och crawl. Bassängen är 50 x 25 meter och har ett djup på 23an på 1,2 - 2m och 25an på 2m. Denna bassäng har en temperatur på 27 grader.</p>"
+    + "<p>Multibassängen är 11,5x12,5 meter med ett djup på 0-1,8 meter och höj- och sänkbar botten. Temperaturen håller 30 grader.</p>"
+    + "<p>Hoppbassängen är 12,5x12,5 meter med ett djup på 3,8 meter och höj- och sänkbar botten. Temperaturen är 30 grader.</p>"
+    + "<p>Undervisningsbassängen är 9x17meter med ett djup på 0 -1,8 meter och med höj- och sänkbar botten. Temperaturen i undervisningsbassängen är 33 grader.</p>"
+    + "<p>Och för de allra minsta finns ett leklandskap, 0-40 cm, för vattenlek. Här har vattnet en temperatur på 32 grader.</p>";
+  const refresh = async (facts, prior) => {
+    const updated = { pools: [{ name: "50 m", kind: "lap", length: 50 }], sources: {} };
+    await collectFamilyPoolTemperatures(loga, updated, prior, "<main/>", fetch(facts), trySource, stamp);
+    return updated;
+  };
+  const first = await refresh(page(contents).replace(url, familyUrl));
+  assert.deepEqual(first.pools.map(pool => [pool.name, pool.length]), [
+    ["50 m", 50], ["Multibassäng", 12.5], ["Hoppbassäng", 12.5], ["Undervisningsbassäng", 17],
+  ]);
+  assert.equal(first.visit.notes.length, 5);
+  assert.match(first.visit.notes[0], /1,2–2 meter i 23-metersdelen och 2 meter i 25-metersdelen/u);
+  assert.equal(first.visit.links[0].url, familyUrl);
+  assert.deepEqual(await refresh("", first), first);
+  assert.equal((await refresh(page("<p>Temperaturen är 33 grader.</p>").replace(url, familyUrl), first)).visit, undefined);
+});

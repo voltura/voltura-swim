@@ -29,6 +29,7 @@ const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag",
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
 const sharedFactsDocuments = new Set([...Map.groupBy(venues, factsDocument)]
   .filter(([, entries]) => new Set(entries.map(entry => entry.facilityId ?? entry.id)).size > 1).map(([url]) => url));
+const fyrishovRenovationUrl = "https://fyrishov.se/om-oss/renovering-av-fyrishovs-bad/";
 const publicHolidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
   "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
 const weekdayStart = new RegExp("^(" + weekdays.join("|") + ")", "iu");
@@ -15877,6 +15878,27 @@ function municipalReception($, heading, source) {
   return phone || email || facebook ? { phone, email, facebook, source } : undefined;
 }
 
+function enrichFyrishovClosure(closure, project, previousClosure, today) {
+  const previous = previousClosure?.url === fyrishovRenovationUrl ? previousClosure.text : "";
+  let estimate, summer;
+  if (project) {
+    const $ = load(project);
+    if ($("link[rel=canonical]").attr("href") !== fyrishovRenovationUrl) return closure;
+    estimate = facilityPageText($, "När kommer planeringen för åtgärderna av Fyrishovs bad att vara klar?")
+      .map(line => line.match(/\bVår uppskattning just nu är att badet öppnar igen under första delen av (20\d{2})\./u)?.[1]).find(Boolean);
+    summer = facilityPageText($, "Kommer sommarbadet också att vara stängt?")
+      .map(line => line.match(/\bkommer att vara stängt för åtgärder sommaren (20\d{2})\./u)?.[1]).find(Boolean);
+  } else {
+    estimate = previous.match(/Fyrishov bedömer att badet kan öppna tidigt (20\d{2})\./u)?.[1];
+    summer = previous.match(/Sommarbadet är stängt sommaren (20\d{2})\./u)?.[1];
+  }
+  const updates = [
+    estimate && today <= estimate + "-06-30" && `Fyrishov bedömer att badet kan öppna tidigt ${estimate}.`,
+    summer && today <= summer + "-08-31" && `Sommarbadet är stängt sommaren ${summer}.`,
+  ].filter(Boolean);
+  return updates.length ? { ...closure, text: [closure.text, ...updates].join(" "), url: fyrishovRenovationUrl } : closure;
+}
+
 export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection, hoursCalendar) {
   const hoursUrl = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
@@ -16258,6 +16280,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = fallback?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return fallback;
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior, hoursCalendar);
+        const section = facility.sections[0];
+        if (venue.id === "fyrishov" && section.closure) {
+          const project = await trySource(fyrishovRenovationUrl, () => fetchOfficial(fyrishovRenovationUrl));
+          section.closure = enrichFyrishovClosure(section.closure, project, prior?.closure, today);
+        }
         if (venue.clubHoursUrl) {
           const url = venue.clubHoursUrl;
           const openHouse = await trySource(url, async () =>
