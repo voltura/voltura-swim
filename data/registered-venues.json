@@ -24894,8 +24894,8 @@
     "environment": "outdoor",
     "pools": [
       {
-        "name": "25-metersbassäng",
-        "length": 25,
+        "name": "50-metersbassäng",
+        "length": 50,
         "kind": "lap"
       },
       {
@@ -24903,10 +24903,24 @@
         "kind": "teaching"
       },
       {
+        "name": "Hoppbassäng",
+        "kind": "diving"
+      },
+      {
         "name": "Plaskbassäng",
         "kind": "leisure"
       }
     ],
+    "poolTemperatures": {
+      "url": "https://jkpg.com/upplevelser/attarpsbadet",
+      "heading": "Utomhusanläggning med flera pooler",
+      "splitSentences": true,
+      "allPoolsPrefix": "Här håller vattnet alltid ",
+      "valueOnly": true
+    },
+    "visit": {
+      "links": [{ "title": "Bassängernas vattentemperaturer", "url": "https://jkpg.com/upplevelser/attarpsbadet" }]
+    },
     "closedPattern": "Attarpsbadet är stängt för säsongen",
     "photoSources": [
       {

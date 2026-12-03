@@ -39,6 +39,32 @@ test("Fyrishov keeps the closure indefinite and reports the operator's reopening
   assert.deepEqual(expire[0].sections[0].closure, { text: venue.closureText, url: venue.hoursUrl });
 });
 
+test("Attarpsbadet imports the 50 m pool and the published outdoor water temperature", async () => {
+  const venue = venues.find(item => item.id === "attarpsbadet");
+  const date = "2026-12-03", checkedAt = date + "T22:00:00Z";
+  const temperatureUrl = venue.poolTemperatures.url;
+  const season = `<main><p>${venue.closedPattern} 2026 och öppnar i mitten av maj 2027.</p></main>`;
+  const temperatures = `<main><h2>Utomhusanläggning med flera pooler</h2>
+    <p>Attarpsbadet är ett utomhusbad med tempererade bassänger. Här håller vattnet alltid 27 grader.
+    Badet erbjuder allt från sportbassäng och hoppbassäng till plaskbassäng.</p>
+    <h2>En annan anläggning</h2><p>Här håller vattnet alltid 35 grader.</p></main>`;
+  const sources = new Map([[venue.url, season], [temperatureUrl, temperatures]]);
+  const imported = await importRegistered(async url => sources.get(url),
+    (label, read) => label === venue.name || sources.has(label) ? read() : undefined, undefined, checkedAt, date);
+  const section = imported.find(item => item.id === venue.id).sections[0];
+  assert.deepEqual(section.pools.map(pool => [pool.name, pool.kind, pool.length]), [
+    ["50-metersbassäng", "lap", 50],
+    ["Undervisningsbassäng", "teaching", undefined],
+    ["Hoppbassäng", "diving", undefined],
+    ["Plaskbassäng", "leisure", undefined],
+  ]);
+  for (const pool of section.pools) {
+    assert.deepEqual(pool.temperature, [27, 27]);
+    assert.deepEqual(pool.temperatureSource, { url: temperatureUrl, checkedAt });
+  }
+  assert.equal(section.closure.text, "Stängt för säsongen");
+});
+
 test("Fjärran Höjderbadet keeps the operator's approximate temperatures on the named indoor basins", () => {
   const venue = venues.find(v => v.id === "fjarran-hojderbadet");
   const section = { pools: venue.pools };
