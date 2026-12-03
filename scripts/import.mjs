@@ -11,6 +11,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
+import { salaBrowserSource } from "./sala-browser-source.mjs";
 import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -152,6 +153,8 @@ async function downloadOfficial(url, format, init) {
     return await request();
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;
+    const salaSource = salaBrowserSource(url, format, options.method, error);
+    if (salaSource) return await salaSource;
     const reason = error.message.includes(url) ? error.message : error.message + " for " + url;
     throw new Error(reason, { cause: error.cause });
   }

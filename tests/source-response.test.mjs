@@ -1,6 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "../scripts/source-response.mjs";
+import { salaBrowserSource } from "../scripts/sala-browser-source.mjs";
+
+test("Sala browser fallback only reads reviewed HTML pages after an issuer failure", async () => {
+  const url = "https://www.sala.se/info/14135";
+  const certificate = new Error("fetch failed", { cause: { code: "UNABLE_TO_VERIFY_LEAF_SIGNATURE" } });
+  const reads = [];
+  const read = async url => { reads.push(url); return "<h2>Öppettider</h2>"; };
+  assert.equal(await salaBrowserSource(url, "text", undefined, certificate, read), "<h2>Öppettider</h2>");
+  assert.equal(salaBrowserSource(url, "text", "POST", certificate, read), undefined);
+  assert.equal(salaBrowserSource(url, "json", "GET", certificate, read), undefined);
+  assert.equal(salaBrowserSource(url + "?redirect=1", "text", "GET", certificate, read), undefined);
+  assert.equal(salaBrowserSource(url, "text", "GET", new Error("HTTP 403"), read), undefined);
+  assert.deepEqual(reads, [url]);
+});
 
 test("reads legacy Swedish HTML from the declared encoding", async () => {
   const html = '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><p>Öppet för bad</p>';
