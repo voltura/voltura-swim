@@ -15016,8 +15016,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           else if (!contact && prior?.contact?.source === url) facility.sections[0].contact = prior.contact;
           else if (contact && facility.sections[0].contact?.source === url) delete facility.sections[0].contact;
         }
-        if (venue.amenitiesPage) {
-          const { url, keys, selector } = venue.amenitiesPage;
+        const amenityPages = venue.amenitiesPages ?? (venue.amenitiesPage ? [venue.amenitiesPage] : []);
+        for (const { url, keys, selector } of amenityPages) {
           const section = facility.sections[0];
           const confirmed = await trySource(url, async () => {
             const page = load(await fetchOfficial(url));
@@ -15027,11 +15027,18 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return { ...visitorAmenities(lines), ...publishedFacilityOffers(lines) };
           });
           if (confirmed) {
-            for (const key of keys) if (confirmed[key]) section.amenities[key] = confirmed[key];
-            section.sources.amenities = { url, checkedAt: stamp };
-          } else if (prior?.sources.amenities?.url === url) {
-            for (const key of keys) if (prior.amenities[key]?.available) section.amenities[key] = prior.amenities[key];
-            section.sources.amenities = prior.sources.amenities;
+            const source = { url, checkedAt: stamp };
+            for (const key of keys) if (confirmed[key]) section.amenities[key] = { ...confirmed[key], source };
+            section.sources.amenities ??= source;
+          } else if (prior) {
+            for (const key of keys) {
+              const value = prior.amenities[key];
+              const source = value?.source ?? prior.sources.amenities;
+              if (value?.available && source?.url === url && !section.amenities[key]?.available) {
+                section.amenities[key] = { ...value, source };
+                section.sources.amenities ??= source;
+              }
+            }
           }
         }
         if (venue.id === "sydpoolen") {
