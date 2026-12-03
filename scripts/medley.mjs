@@ -147,6 +147,10 @@ const poolAccessibility = {
     title: "Tillgänglighetsinformation Tyresö Aquarena",
     pattern: /Multibassängen är utrustad av en hiss för rullstolsbundna\. Be personal om hjälp för att använda den\./iu,
     summary: "Multibassängen har en bassänglift. Be personalen om hjälp att använda den och se öppettiderna för lek i multibassängen inför besöket.",
+    changingRoom: {
+      pattern: /Varje omkl\. är utrustad med RWC med skötbord och i hk omkl\. finns rullstol att låna anpassad till simhallen\./iu,
+      summary: "Omklädningsrummen har tillgängliga toaletter med skötbord. I det anpassade omklädningsrummet kan du låna en rullstol för simhallen.",
+    },
   },
   vilundabadet: {
     title: "Tillgänglighetsinformation Vilundabadet",
@@ -1051,7 +1055,7 @@ async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
   });
 }
 
-function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary }, fetchOfficial, trySource) {
+function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary, changingRoom }, fetchOfficial, trySource) {
   return trySource(url, async () => {
     const page = load(await fetchOfficial(url));
     if (page("link[rel=canonical]").attr("href") !== url || normal(page("main h1").text()).toLocaleLowerCase("sv") !== title.toLocaleLowerCase("sv")) {
@@ -1061,7 +1065,8 @@ function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [
       const lines = heading ? facilityPageText(page, heading) : visitorInfoLines(page);
       return pattern.test(lines.join(" "));
     });
-    return { description: confirmed ? summary : "" };
+    const changing = changingRoom?.pattern.test(visitorInfoLines(page).join(" ")) ? changingRoom.summary : "";
+    return { description: [confirmed && summary, changing].filter(Boolean).join(" ") };
   });
 }
 

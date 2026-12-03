@@ -66,6 +66,39 @@ test("Medley Munktellbadet identifies different lifts for the two named basins",
   assert.doesNotMatch(section.visit.notes.join(" "), /Multibassäng 2/u);
 });
 
+test("Tyresö Aquarena publishes changing room equipment independently of its confirmed pool lift", async () => {
+  const homepage = "https://www.medley.se/tyreso-aquarena/";
+  const access = homepage + "tillganglighetsinformation/";
+  const names = ["tyreso-aquarena", ...Array.from({ length: 11 }, (_, i) => "test-" + i)];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>'
+    + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + "</div>";
+  const changingRoom = "Varje omkl. är utrustad med RWC med skötbord och i hk omkl. finns rullstol att låna anpassad till simhallen.";
+  const lift = "Multibassängen är utrustad av en hiss för rullstolsbundna. Be personal om hjälp för att använda den.";
+  const refresh = async (publishedText, waterAccess = lift) => {
+    const result = await importMedley(async url => {
+      if (url.endsWith("/vara-anlaggningar/")) return directory;
+      if (url.endsWith("/sitemap-0.xml")) return `<urlset><url><loc>${access}</loc></url></urlset>`;
+      if (url === homepage) return site([], homepage);
+      if (url === homepage + "oppettider/") return week;
+      if (url === access) return `<link rel="canonical" href="${access}"><main><h1>Tillgänglighetsinformation Tyresö Aquarena</h1>
+        <p>${publishedText}</p><p>${waterAccess}</p></main>`;
+      throw new Error("Unconfigured source");
+    }, async (_label, read) => { try { return await read(); } catch { return undefined; } }, undefined, checkedAt, date);
+    return result.venues.find(venue => venue.id === "medley-tyreso-aquarena").sections[0];
+  };
+  const confirmed = await refresh(changingRoom);
+  assert.deepEqual(confirmed.amenities.accessible, { available: true, source: { url: access, checkedAt } });
+  assert.match(confirmed.visit.notes.join(" "), /tillgängliga toaletter med skötbord.*låna en rullstol/u);
+  const changed = await refresh("Fråga personalen om tillgängliga hjälpmedel.");
+  assert.deepEqual(changed.amenities.accessible, confirmed.amenities.accessible);
+  assert.match(changed.visit.notes.join(" "), /Multibassängen har en bassänglift/u);
+  assert.doesNotMatch(changed.visit.notes.join(" "), /låna en rullstol/u);
+  const withoutLift = await refresh(changingRoom, "Multibassängen har höj- och sänkbar botten.");
+  assert.deepEqual(withoutLift.amenities.accessible, confirmed.amenities.accessible);
+  assert.match(withoutLift.visit.notes.join(" "), /låna en rullstol/u);
+  assert.doesNotMatch(withoutLift.visit.notes.join(" "), /bassänglift/u);
+});
+
 test("Medley accessibility refresh verifies facility identity, water-entry scope and source dates", async () => {
   const operator = "https://www.medley.se/";
   const nacken = operator + "nackenbadet/tillganglighetsinformation-nacka-simhall/";

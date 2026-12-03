@@ -1772,7 +1772,7 @@ test("Eriksdalsbadet keeps depth and lift information under the named indoor poo
   ]);
 });
 
-test("Stockholm preserves facility-specific assistance dog and shower access details", () => {
+test("Stockholm preserves facility-specific assistance dog, toilet and shower access details", () => {
   const rows = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"]
     .map(day => `<dt>${day}</dt><dd>06.00–21.00</dd>`).join("");
   const hours = `<div><h2>Öppettider</h2><dl class="regular-opening-hours-list">${rows}</dl></div>`;
@@ -1784,6 +1784,7 @@ test("Stockholm preserves facility-specific assistance dog and shower access det
     url: "https://motionera.stockholm/trana-gymma-simma/forsgrenska-badet/" }, checkedAt);
   assert.equal(forsgrenska.amenities.accessible.available, true);
   assert.equal(forsgrenska.visit.notes.filter(note => note === dogPolicy).length, 1);
+  assert.equal(forsgrenska.visit.notes.filter(note => note === "Toalett med plats för eldriven rullstol").length, 1);
   const skarholmen = parseSection(`<main><h1>Skärholmens simhall</h1>${hours}
     <h2>För dig som har en funktionsnedsättning</h2><ul><li>Toalett med plats för eldriven rullstol</li></ul>
     <h3>Mer om tillgängligheten</h3><div><ul><li>Duschsängar på hjul</li></ul></div></main>`,
@@ -1791,6 +1792,18 @@ test("Stockholm preserves facility-specific assistance dog and shower access det
     url: "https://motionera.stockholm/trana-gymma-simma/skarholmens-simhall/" }, checkedAt);
   assert.ok(skarholmen.visit.notes.includes("Duschsängar på hjul"));
   assert.ok(!skarholmen.visit.notes.includes(dogPolicy));
+  const item = { id: "farsta-simhall", name: "Farsta simhall", environment: "indoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/farsta-simhall/" };
+  const html = `<main><h1>Farsta simhall</h1>${hours}<h2>För dig som har en funktionsnedsättning</h2>
+    <ul><li>Tillgänglig toalett</li></ul><h2>Idrottshallen</h2><p>Toalett med plats för eldriven rullstol</p></main>`;
+  const farsta = parseSection(html, item, checkedAt);
+  assert.ok(farsta.visit.notes.includes("Tillgänglig toalett"));
+  assert.ok(!farsta.visit.notes.includes("Toalett med plats för eldriven rullstol"));
+  assert.deepEqual(farsta.amenities.accessible, { available: true, source: { url: item.url, checkedAt } });
+  assert.ok(farsta.visit.links.some(link => link.url === item.url && link.title === "Tillgänglighet på anläggningen"));
+  const removed = parseSection(html.replace("<li>Tillgänglig toalett</li>", ""), item, checkedAt);
+  assert.ok(!removed.visit.notes.includes("Tillgänglig toalett"));
+  assert.ok(!removed.visit.links.some(link => link.title === "Tillgänglighet på anläggningen"));
 });
 
 test("Stora Sköndal retains the swim pass, certificate and guest requirements", () => {

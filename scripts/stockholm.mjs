@@ -950,9 +950,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const accessEquipment = accessDetails.filter(note =>
     /^(?:lyft till (?:bassängerna|stora bassängen|stora \(50-meters\) bassängen)|mobil lyft|duschstol (?:på|utan) hjul|duschstol\/pall utan hjul|duschsängar på hjul|hörselslinga i 25-metersbassängen och i aktivitetssalarna)$/iu.test(note) &&
       !(note === "Lyft till stora (50-meters) bassängen" && poolDetailNotes.some(detail => /^Simbassängen 50 meter – .*\bbassänglift\b/iu.test(detail))));
-  const assistanceDogRules = ["För dig som har en funktionsnedsättning", "För dig med funktionsnedsättning"]
-    .flatMap(title => facilityPageText($, title)).filter(note =>
-      /^Ledar- och assistanshundar är välkomna, dock inte i dusch och bassängutrymmen\.(?: Förvaring av dessa hundar är också möjlig\.)?$/iu.test(note));
+  const accessibility = ["För dig som har en funktionsnedsättning", "För dig med funktionsnedsättning"]
+    .flatMap(title => facilityPageText($, title));
+  const accessibleToilets = accessibility.filter(note =>
+    /^(?:Tillgänglig toalett|Toalett med plats för eldriven rullstol)\.?$/iu.test(note));
+  if (accessibleToilets.length && amenities.accessible?.available !== false) {
+    amenities.accessible = { available: true, source };
+  }
+  const assistanceDogRules = accessibility.filter(note =>
+    /^Ledar- och assistanshundar är välkomna, dock inte i dusch och bassängutrymmen\.(?: Förvaring av dessa hundar är också möjlig\.)?$/iu.test(note));
   const visitOffers = groupVisitNotes($, main, item.id);
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
@@ -1027,6 +1033,9 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
     .map(link => [link.url, link])).values()].slice(0, 5);
+  if (accessibleToilets.length && !visitLinks.some(link => link.url === source.url)) {
+    visitLinks.push({ title: "Tillgänglighet på anläggningen", url: source.url });
+  }
   const safetyRules = links.find(link => link.url === city + "/trana-gymma-simma/trivsel-och-trygghet/");
   if (safetyRules && teachingPoolClosure) visitLinks.push(safetyRules);
   const maintenance = item.id === theatre && links.find(link => link.url === eriksdalMaintenance);
@@ -1075,7 +1084,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos,
-    visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...assistanceDogRules, ...generalVisitNotes,
+    visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...accessibleToilets, ...assistanceDogRules, ...generalVisitNotes,
       ...(divingEquipment ? [eriksdalDivingEquipmentNote] : [])])], links: visitLinks },
     sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
