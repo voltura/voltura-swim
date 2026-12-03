@@ -1189,6 +1189,12 @@
   {
     "id": "kubenbadet",
     "outdoorHeading": "#h-Kubenbadet",
+    "amenitiesPage": {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Kubenbadet",
+      "selector": "h2#h-Kubenbadet + p",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Tempererade bassänger samt plaskbassäng för de mindre och bastu och kiosk\\." }
+    },
     "outdoorSummerOnly": "Badet drivs av Kubenbadets intresseförening och är öppet under sommarlovet.",
     "name": "Kubenbadet",
     "municipalityCode": "2281",
@@ -11904,6 +11910,8 @@
     },
     "amenitiesPage": {
       "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^På badhuset finns ett kafé där du kan köpa fika som får ätas vid äventyrsbadet\\." },
       "accessibilityGuide": {
         "heading": "Tillgänglighet",
         "pattern": "En portabel lift finns att låna och kan användas i alla bassänger\\. För att använda den krävs att badgästen har med sig en assistent som kan hjälpa till\\. Meddela personalen i kassan om du önskar låna liften\\.",
@@ -19490,6 +19498,11 @@
         "summary": "Anpassad toalett finns vid poolområdet. Bassänglift och vattenrullstolar saknas."
       }
     },
+    "amenitiesPages": [{
+      "url": "https://www.furuvik.se/parken/badet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "\\bPå området finns dessutom en glasskiosk samt duschar, toaletter och omklädningsrum\\." }
+    }],
     "poolTemperatures": { "prefixes": { "Äventyrspool": "Poolen är uppvärmd och brukar ligga" } },
     "name": "Furuviks Äventyrspool",
     "municipalityCode": "2180",
