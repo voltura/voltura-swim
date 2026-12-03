@@ -1557,6 +1557,11 @@
       "url": "https://himlabadet.se/boka/",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "Kom och upplev lugnet på relaxen" }
+    }, {
+      "url": "https://himlabadet.se/om-oss/mat-dryck-2/",
+      "keys": ["cafe"],
+      "selector": ".header-content__content > p",
+      "evidence": { "cafe": "^Vår restaurang och café är öppet samma tider som badet\\b" }
     }],
     "name": "Himlabadet",
     "municipalityCode": "2281",
@@ -1603,6 +1608,11 @@
   },
   {
     "id": "himlabadet-utebad",
+    "amenitiesPage": {
+      "url": "https://himlabadet.se/motionssim/utebad/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Antingen handlar du i Himlabadets restaurang eller i vår kiosk nere vid plaskbassängen" }
+    },
     "poolTemperatures": {"allPoolsPrefix": "Utomhusbadet håller"},
     "facilityId": "himlabadet",
     "name": "Himlabadets utebad",
@@ -4573,6 +4583,11 @@
   },
   {
     "id": "amals-simhall",
+    "amenitiesPage": {
+      "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/mat-och-dryck",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I vår cafeteria kan du köpa korv med bröd\\b" }
+    },
     "name": "Åmåls simhall",
     "municipalityCode": "1492",
     "operator": "Åmåls kommun",
@@ -10917,6 +10932,10 @@
     "amenitiesPages": [{
       "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
       "keys": ["sauna", "hotTub"]
+    }, {
+      "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/oppettider-och-kontakt",
+      "keys": ["cafe"],
+      "unavailableEvidence": { "cafe": "^Vårt café är stängt tills\\s*vidare\\b" }
     }],
     "directory": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus",
     "address": "Västerbrogatan 40",
@@ -12371,6 +12390,11 @@
   },
   {
     "id": "tranemo-simhall",
+    "amenitiesPage": {
+      "url": "https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallen",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^kiosk och café i entréhallen i samband med att simhallen är öppen\\b" }
+    },
     "name": "Tranemo simhall",
     "municipalityCode": "1452",
     "operator": "Tranemo kommun",
@@ -13092,6 +13116,11 @@
   },
   {
     "id": "leksandshallen",
+    "amenitiesPage": {
+      "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Vi säljer också varm och kall dryck samt lite enklare fika\\b" }
+    },
     "name": "Leksandshallen",
     "municipalityCode": "2029",
     "operator": "Leksands kommun",
@@ -17000,8 +17029,8 @@
     "id": "vetlanda-badhus",
     "amenitiesPages": [{
       "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/vetlanda-badhus",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "en hel relaxavdelning för dig" }
+      "keys": ["relaxArea", "cafe"],
+      "evidence": { "relaxArea": "en hel relaxavdelning för dig", "cafe": "ta en enklare fika i caféet i receptionen\\b" }
     }],
     "name": "Vetlanda badhus",
     "operator": "Bad & Gym",
@@ -25424,6 +25453,11 @@
   },
   {
     "id": "vattenpalatset-monsteras",
+    "amenitiesPage": {
+      "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Fyll sedan på energidepåerna i cafeterian\\b" }
+    },
     "poolLaneCounts": {
       "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/",
       "prefixes": { "Motionsbassängen": "Simma snabbt för att träna hjärta och lungor" }
@@ -26686,13 +26720,17 @@
   },
   {
     "id": "ulricehamns-simhall",
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/regler-sakerhet-och-tillganglighet",
       "accessibilityGuide": {
         "heading": "Tillgänglighet och säkerhet",
         "pattern": "^(?:anpassade omklädningsrum med duschar, brits och duschstolar|bassänglift)\\.$"
       }
-    },
+    }, {
+      "url": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/kafe-trampolinen",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^I simhallen hittar du kafé Trampolinen\\b" }
+    }],
     "name": "Ulricehamns simhall",
     "municipalityCode": "1491",
     "operator": "Ulricehamns kommun",
