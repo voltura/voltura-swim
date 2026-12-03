@@ -3,6 +3,7 @@ import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
 import { vattenhusetAccessibility } from "./vattenhuset.mjs";
+import { collectValhallaLanes } from "./valhalla-lanes.mjs";
 import { interbookPoolContact, receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
@@ -16222,6 +16223,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             const html = url === facts ? factsHtml : await trySource(url, () => fetchOfficial(url));
             apply(facility.sections[0], prior, config, html, { url, checkedAt: stamp });
           }
+        }
+        if (venue.format === "valhallaHours" && venue.schedule) {
+          await collectValhallaLanes(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp, today);
         }
         if (gymUrl) {
           const gymSchedule = gym ?? prior;

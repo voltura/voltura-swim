@@ -8332,6 +8332,15 @@
   },
   {
     "id": "karra-simhall",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://goteborg.se/wps/wcm/connect/887b149f-8b76-4ebd-b6af-3810ba33811d/Taxor%2Binklusive%2Bskoltaxa%2B2023.pdf?MOD=AJPERES#page=8",
+          "checkedAt": "2026-12-03T21:40:00.000Z"
+        }
+      }
+    },
     "contactUrl": "https://goteborg.se/wps/portal/enheter/karra-simhall/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131460236",
     "name": "Kärra simhall",
@@ -8676,6 +8685,15 @@
   },
   {
     "id": "lundbybadet",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://goteborg.se/wps/wcm/connect/887b149f-8b76-4ebd-b6af-3810ba33811d/Taxor%2Binklusive%2Bskoltaxa%2B2023.pdf?MOD=AJPERES#page=8",
+          "checkedAt": "2026-12-03T21:40:00.000Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/trana/grupptraning/vara-pass-och-schema",
       "keys": ["classes"],
@@ -8826,6 +8844,15 @@
     "format": "valhallaHours",
     "url": "https://gotevent.se/arenor/valhallabadet/",
     "hoursUrl": "https://gotevent.se/arenor/valhallabadet/oeppettider/",
+    "reviewedLapPoolLaneCounts": {
+      "25 m": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://goteborg.se/wps/PA_Pabolagshandlingar/file?id=48080#page=2",
+          "checkedAt": "2026-12-03T21:36:19.007Z"
+        }
+      }
+    },
     "poolTemperatures": {
       "url": "https://gotevent.se/arenor/valhallabadet/arenafakta/",
       "prefixes": { "25 m": "Temperatur i 25-metersbassängen,", "50 m": "Temperatur i 50-metersbassäng," }

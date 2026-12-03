@@ -2,11 +2,61 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseDivingWeek, parseLapDay } from "../scripts/lanes.mjs";
 import { applyEriksdalLaneInventory } from "../scripts/stockholm.mjs";
+import { collectValhallaLanes, valhallaLaneWeek } from "../scripts/valhalla-lanes.mjs";
 
 const monday = "2026-12-28";
 const dates = ["28-dec", "29-dec", "30-dec", "31-dec", "01-jan", "02-jan", "03-jan"];
 const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
 const clock = minute => `${Math.floor(minute / 60)}:${String(minute % 60).padStart(2, "0")}`;
+
+test("Valhallabadet counts confirmed public lanes and excludes cells subject to rental", () => {
+  const header = "Bana 0 Bana 1 Bana 2 Bana 3 Bana 4 Bana 5 Bana 6 Bana 7 Bana 8 Bana 9";
+  const ordinary = "06:30–08:00 Förening Förening Förening Förening Fartbana Fartbana Motionssim Motionssim Motionssim Motionssim";
+  const sunday = "11:30–15:30 SLS G Motionssim* Motionssim* Motionssim* Fartbana Fartbana Motionssim Motionssim Motionssim Motionssim";
+  const fixture = ["Bassängschema för Valhallabadets 50-metersbassäng",
+    ...["Måndagar", "Tisdagar", "Onsdagar", "Torsdagar", "Fredagar", "Lördagar", "Söndagar"]
+      .flatMap((day, index) => [day + " " + header, index === 6 ? sunday : ordinary]),
+    "* Med reservation för eventuell uthyrning mellan klockan 11-15.",
+  ].join("\n");
+  const week = valhallaLaneWeek(fixture);
+  assert.deepEqual(week[0], [{ start: 390, end: 480, publicLanes: 6, activities: ["Fartbana", "Motionssim"] }]);
+  assert.deepEqual(week[6], [{ start: 690, end: 930, publicLanes: 6, activities: ["Fartbana", "Motionssim"] }]);
+  assert.throws(() => valhallaLaneWeek(fixture.replace(sunday, sunday.replace("SLS G ", ""))), /Incomplete/u);
+  assert.throws(() => valhallaLaneWeek(fixture.replace("Söndagar " + header, "Söndagar " + header.replace("Bana 9", ""))), /Unrecognized/u);
+  assert.throws(() => valhallaLaneWeek(fixture.replace(sunday, sunday + "\n" + sunday)), /overlapping/u);
+});
+
+test("Valhallabadet retains lane evidence on a download failure within current hall and admission limits", async () => {
+  const page = "https://gotevent.se/arenor/valhallabadet/50-metershallen/";
+  const pdf = "https://gotevent.se/media/valhalla/lane-calendar.pdf";
+  const today = "2026-12-10", checkedAt = "2026-12-09T08:00:00Z";
+  const hall = `<main><h1>50-metershallen</h1><p>Öppettider 50-metershallen</p>
+    <p>${days.map(day => day + ": 08:00–15:00").join("<br>")}</p>
+    <a href="${pdf}">Ladda ner bassängschema (pdf)</a></main>`;
+  const section = {
+    schedules: [], holidays: [],
+    hours: [
+      { kind: "swim", week: Array(7).fill([{ start: 390, end: 1140 }]) },
+      { kind: "entry", week: Array(7).fill([{ start: 390, end: 840 }]) },
+    ],
+    exceptions: [{ from: "2026-12-14", to: "2026-12-14", kind: "entry", intervals: [] }],
+    notices: [{ from: "2026-12-11", to: "2026-12-13", text: "Endast motionssimning i 50M-bassängen" }],
+  };
+  const prior = { schedules: [{ title: "Bassängschema · 50-metersbassängen", url: pdf, length: 50, checkedAt,
+    from: "2026-12-09", to: "2026-12-15",
+    windows: ["2026-12-09", today, "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"]
+      .map(date => ({ date, start: 450, end: 1080, publicLanes: 5, activities: ["Motionssim"] })),
+  }] };
+  await collectValhallaLanes(section, prior, { schedule: page }, async request => {
+    if (request === page) return hall;
+    assert.equal(request, pdf);
+    throw Error("offline");
+  }, async (_, run) => {
+    try { return await run(); } catch { return undefined; }
+  }, "2026-12-10T08:00:00Z", today);
+  assert.equal(section.schedules[0].checkedAt, checkedAt);
+  assert.deepEqual(section.schedules[0].windows.map(window => [window.date, window.start, window.end, window.publicLanes]), [[today, 480, 840, 5]]);
+});
 
 function weeklyGrid() {
   const items = days.flatMap((text, index) => [{ text, x: 50 + index * 100, y: 290 },
