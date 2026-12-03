@@ -51,6 +51,22 @@ const namedIndoorPool = /^(?:Tävlingsbassängen 25|Simbassängen 50|Undervisnin
 const indoorPoolDepth = /^(?:(?:Bassängen|Undervisningssimbassängen) har justerbart djup, i regel |Djup |När det är vattengymnastik har bassängen normalt sett ett djup av )\d/iu;
 const cityFacilityInventory = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2026-04-21/agenda/bilaga-4-behov-av-och-planerade-idrottsanlaggningar-2026-2045pdf?downloadMode=open";
 const kampementsbadetInventory = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2026-06-15/agenda/r2r7-utl-renovering-och-utveckling-av-kampementsbadet-norra-djurgarden-11-reviderat-inriktningsbeslutpdf?downloadMode=open#page=7";
+const outdoorAccessReports = new Map([
+  ["kampementsbadet", {
+    url: kampementsbadetInventory,
+    page: 7,
+    title: /Reviderat inriktningsbeslut för projekt Renovering och utveckling av Kampementsbadet/iu,
+    passage: /badet anpassas för att möta dagens tillgänglighets(?:[- ]\s*)?krav\./iu,
+    note: "Tillgänglighet – Stadens rapport från 2026 anger att badet behöver anpassas för att uppfylla dagens tillgänglighetskrav.",
+  }],
+  ["vanadisbadet", {
+    url: "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2025-10-20/agenda/projektdirektiv-vanadisbadet2226501-0pdf?downloadMode=open#page=8",
+    page: 8,
+    title: /Projektdirektiv Vanadisbadet [–-] Utredning, renovering och utveckling/iu,
+    passage: /Tillgänglighet Anläggningen har stora tillgänglighets?brister, bland annat avseende entréangöring och inne i byggnaden\./iu,
+    note: "Tillgänglighet – Stadens utredning från 2025 beskriver stora brister vid angöringen till entrén och inne i byggnaden.",
+  }],
+]);
 // Counts come from the physical size column of the 2026 existing-facility tables.
 const cityLapLanes = {
   "akeshovs-simhall": { page: 23, count: 6, pools: 2 },
@@ -550,6 +566,24 @@ export async function refreshStockholmRenovation(section, previous, fetchOfficia
   section.notices = section.notices.filter(notice => notice.text !== section.closure.text);
   section.closure = project.closure;
   section.sources.details = project.source;
+}
+
+export async function refreshStockholmOutdoorAccess(section, previous, fetchOfficial, trySource) {
+  const report = outdoorAccessReports.get(section.id);
+  if (!report || section.environment !== "outdoor" || section.amenities.accessible?.available != null) return;
+  const { url, page, title, passage, note } = report;
+  const confirmed = await trySource(url, async () => {
+    const bytes = await fetchOfficial(url, "bytes");
+    // The PDF reader can transfer its input, so leave the shared download cache intact.
+    const { text } = await extractText(bytes.slice());
+    return title.test(normal(text[0] ?? "")) && passage.test(normal(text[page - 1] ?? ""));
+  });
+  const priorEvidence = previous?.visit?.links.some(link => link.url === url) && previous.visit.notes.includes(note);
+  if (!confirmed && !(confirmed === undefined && priorEvidence)) return;
+  section.visit.notes.push(note);
+  if (!section.visit.links.some(link => link.url === url)) {
+    section.visit.links.push({ title: "Stadens bedömning av tillgängligheten", url });
+  }
 }
 
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {

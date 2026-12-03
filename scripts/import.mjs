@@ -7,7 +7,8 @@ import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, parseIndoorStatus, indoorNotices, applyIndoorStatus,
   parseSummerWaterConfidence, summerWaterConfidence,
-  applyEriksdalLaneInventory, refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmRenovation } from "./stockholm.mjs";
+  applyEriksdalLaneInventory, refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmOutdoorAccess,
+  refreshStockholmRenovation } from "./stockholm.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
@@ -256,6 +257,7 @@ for (let index = 0; index < inputs.length; index += 5) {
       }
     }
     await refreshStockholmRenovation(updated, prior, fetchOfficial, trySource, stamp);
+    await refreshStockholmOutdoorAccess(updated, prior, fetchOfficial, trySource);
     return { item, section: updated };
   })));
 }
