@@ -2537,6 +2537,13 @@
   },
   {
     "id": "torvalla-simhall",
+    "poolLaneCounts": {
+      "url": "https://www.sodertornsim.se/sida/?ID=380473",
+      "heading": "Torvalla simhall",
+      "prefixes": {
+        "25 m": "25 metersbassängen har"
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/",
       "keys": ["cafe"],
@@ -2589,6 +2596,15 @@
   },
   {
     "id": "ekero-badhus",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassängen": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://www.ekero.se/download/18.d9ec095172e6db9637c9ae5/1600174835773/Ramprogram%20och%20rambeskrivning%20badhus.pdf#page=1",
+          "checkedAt": "2026-12-03T19:28:37.000Z"
+        }
+      }
+    },
     "amenitiesPages": [
       {
         "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus",
@@ -2721,6 +2737,13 @@
   },
   {
     "id": "gustavsbergsbadet",
+    "poolLaneCounts": {
+      "url": "https://docs.google.com/spreadsheets/d/1UFRQQRbcO0rVXEvb93pXrqU3WzUZHy1rKFOvoB_NX3s/gviz/tq?tqx=out:html&headers=0",
+      "selector": "table td",
+      "prefixes": {
+        "25 m": "Simbassängen är 25 meter lång och har"
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.varmdo.se/gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html",
       "keys": ["relaxArea", "sauna", "hotTub", "cafe"],
@@ -2920,6 +2943,15 @@
   },
   {
     "id": "sundbybergs-simhall",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/bassanger#h-Storabassangen",
+          "checkedAt": "2026-12-03T19:28:37.000Z"
+        }
+      }
+    },
     "name": "Sundbybergs simhall",
     "municipalityCode": "0183",
     "operator": "Sundbybergs stad",
@@ -5818,7 +5850,12 @@
       {
         "name": "25 m",
         "length": 25,
-        "kind": "lap"
+        "kind": "lap",
+        "lanes": 5,
+        "lanesSource": {
+          "url": "https://sigtuna.actorsmartbook.se/ResourceBookingRequest.aspx?sid=188,189,190,191,192",
+          "checkedAt": "2026-12-03T19:28:37.000Z"
+        }
       },
       {
         "name": "Barnbassäng",

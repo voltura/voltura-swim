@@ -15655,6 +15655,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return pool.kind === "lap" && pool.length === undefined && length ? { ...pool, length } : pool;
           });
         }
+        if (venue.reviewedLapPoolLaneCounts) {
+          const section = facility.sections[0];
+          section.pools = section.pools.map(pool => {
+            const reading = venue.reviewedLapPoolLaneCounts[pool.name];
+            return pool.kind === "lap" && pool.lanes === undefined && reading ? { ...pool, ...reading } : pool;
+          });
+        }
         for (const [configs, apply] of [
           [venue.poolTemperatures, refreshNamedPoolTemperatures],
           [venue.poolTemperatureMinimums, refreshNamedPoolTemperatureMinimums],
