@@ -21312,6 +21312,11 @@
   },
   {
     "id": "stromsnasbadet",
+    "amenitiesPages": [{
+      "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/stromsnasbadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vid badet finns en kiosk som säljer glass, dryck\\b" }
+    }],
     "name": "Strömsnäsbadet",
     "municipalityCode": "0767",
     "operator": "Markaryds kommun",
@@ -21328,6 +21333,9 @@
       { "name": "Barnpool", "kind": "leisure" }
     ],
     "contact": { "phone": "+4643372099" },
+    "visit": {
+      "notes": ["Kiosken på badområdet är öppen under badsäsongen."]
+    },
     "photoSources": [{
       "images": [{
         "url": "/images/18.45dfa33a19e62f25f464b230/1780476800552/Str%C3%B6msn%C3%A4sbadet2.jpg",
@@ -23511,6 +23519,11 @@
   },
   {
     "id": "malmabadet",
+    "amenitiesPages": [{
+      "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/fika-och-ata.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vi säljer enklare mat, fika\\b" }
+    }],
     "name": "Malmabadet",
     "municipalityCode": "1983",
     "operator": "Köpings kommun",
@@ -23563,6 +23576,10 @@
         {
           "title": "Bassängen",
           "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/bassang-och-omkladning.html"
+        },
+        {
+          "title": "Caféets utbud",
+          "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/fika-och-ata.html"
         }
       ]
     }
@@ -30364,6 +30381,11 @@
   },
   {
     "id": "vallmobadet",
+    "amenitiesPages": [{
+      "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/cafe-och-badbutik",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^För dig som blir fikasugen har vi i caféet ett enklare sortiment av varma och kalla drycker\\b" }
+    }],
     "name": "Vallmobadet",
     "municipalityCode": "1961",
     "directory": "https://www.hallstahammar.se/kultur-och-fritid/bad",
@@ -30399,6 +30421,12 @@
         "name": "Rehabbassäng"
       }
     ],
+    "visit": {
+      "links": [{
+        "title": "Café och badbutik",
+        "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/cafe-och-badbutik"
+      }]
+    },
     "photoSources": [
       {
         "url": "https://www.hallstahammar.se/kultur-och-fritid/bad",
