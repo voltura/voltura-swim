@@ -2,6 +2,19 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
 
+test("an explicit shared water temperature applies to all named basins", () => {
+  const section = { pools: [
+    { name: "Stora bassängen", kind: "lap" },
+    { name: "Barnbassängen", kind: "leisure" },
+  ] };
+  const source = { url: "https://example.com/utebad", checkedAt: "2026-12-03T08:30:00Z" };
+  const config = { allPoolsPrefix: "Vattnet i båda bassängerna håller" };
+  refreshNamedPoolTemperatures(section, undefined, config,
+    "<main><p>Vattnet i båda bassängerna håller mellan 22 och 27 grader.</p><p>Bastun håller 80 grader.</p></main>", source);
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [[22, 27], [22, 27]]);
+  assert.deepEqual(section.pools.map(pool => pool.temperatureSource), [source, source]);
+});
+
 test("municipal readings stay with their basin and the correct part of a shared site", () => {
   const config = { heading: "Inomhusbadet", prefixes: { "Undervisningsbassängen": "Undervisningsbassäng," } };
   const pools = [{ name: "Undervisningsbassängen", kind: "teaching" }, { name: "Knattelandet", kind: "leisure" }];

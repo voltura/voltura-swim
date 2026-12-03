@@ -1523,6 +1523,7 @@
   },
   {
     "id": "himlabadet-utebad",
+    "poolTemperatures": {"allPoolsPrefix": "Utomhusbadet håller"},
     "facilityId": "himlabadet",
     "name": "Himlabadets utebad",
     "municipalityCode": "2281",
@@ -1782,6 +1783,7 @@
   },
   {
     "id": "simstadion-brottet",
+    "poolTemperatures": {"allPoolsPrefix": "Alla bassänger är uppvärmda till"},
     "name": "Simstadion Brottet",
     "municipalityCode": "1380",
     "operator": "Halmstads kommun",
@@ -2735,6 +2737,7 @@
   },
   {
     "id": "kvarnbadet",
+    "poolTemperatures": {"allPoolsPrefix": "Vattnet i bassängerna på Kvarnbadet har en temperatur"},
     "name": "Kvarnbadet",
     "municipalityCode": "0115",
     "operator": "Vallentuna kommun",
@@ -4337,6 +4340,7 @@
   },
   {
     "id": "hallstavik-utomhusbad",
+    "poolTemperatures": {"allPoolsPrefix": "Utomhusbadet i Hallstavik är öppet under sommaren och passar både barn och vuxna"},
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/fakta-om-hallstavik-utomhusbad/",
     "name": "Hallstavik utomhusbad",
     "municipalityCode": "0188",
@@ -4574,6 +4578,7 @@
   },
   {
     "id": "tangabadet",
+    "poolTemperatures": {"allPoolsPrefix": "Tångabadet är vårt utomhusbad som består av en större pool och en mindre barnpool"},
     "name": "Tångabadet",
     "municipalityCode": "1442",
     "operator": "Tånga Hed",
@@ -5244,6 +5249,12 @@
     "municipalityCode": "0126",
     "operator": "Södertörns Simsällskap",
     "id": "skogas-simhall",
+    "poolTemperatures": {
+      "url": "https://www.sodertornsim.se/start/?ID=495740",
+      "prefixes": {
+        "25 m": "Simhallen har en 25-metersbassäng med fyra banor och en vattentemperatur"
+      }
+    },
     "name": "Skogås simhall",
     "format": "clubWeek",
     "url": "https://www.sodertornsim.se/start/?ID=495740",
@@ -5260,6 +5271,7 @@
       {
         "name": "25 m",
         "length": 25,
+        "lanes": 4,
         "kind": "lap"
       }
     ],
@@ -7903,6 +7915,13 @@
   },
   {
     "id": "lundbybadet-mjolby",
+    "poolTemperatures": {
+      "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/utomhusbad",
+      "prefixes": {
+        "Äventyrsbassängen": "Välkommen till vårt utomhusbad som är vackert beläget intill Svartån!",
+        "Barnpoolen": "Välkommen till vårt utomhusbad som är vackert beläget intill Svartån!"
+      }
+    },
     "amenitiesPage": { "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/bad-och-anlaggning", "keys": ["cafe", "relaxArea"] },
     "name": "Lundbybadet",
     "municipalityCode": "0586",
@@ -8851,6 +8870,7 @@
   },
   {
     "id": "arctic-camp-utebad",
+    "poolTemperatures": {"allPoolsPrefix": "Alla pooler är uppvärmda och håller normalt omkring"},
     "name": "Arctic Camp utebad",
     "municipalityCode": "2510",
     "operator": "Jokkmokks kommun",
@@ -9109,6 +9129,7 @@
   },
   {
     "id": "korpilombolo-utebad",
+    "poolTemperatures": {"allPoolsPrefix": "Utebad med 2 uppvärmda pooler, badtemperatur"},
     "name": "Korpilombolo utebad",
     "municipalityCode": "2521",
     "operator": "Korpilombolo utebadsförening",
@@ -10439,6 +10460,14 @@
   },
   {
     "id": "vanningen",
+    "poolTemperatures": {
+      "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
+      "prefixes": {
+        "25-metersbassängen": "I 25-metersbassängen finns totalt sex banor",
+        "Undervisningsbassängen": "Bassängen är öppen för barn under sju år och har särskilda öppettider för allmänheten",
+        "Minivattenlandet": "I vårt minivattenland"
+      }
+    },
     "name": "Vanningen",
     "municipalityCode": "1233",
     "operator": "Vellinge kommun",
@@ -10483,6 +10512,10 @@
           33,
           34
         ]
+      },
+      {
+        "name": "Minivattenlandet",
+        "kind": "leisure"
       }
     ],
     "contact": {
@@ -14431,6 +14464,7 @@
   },
   {
     "id": "djupadalsbadet-utomhus",
+    "poolTemperatures": {"allPoolsPrefix": "Utomhusbassängerna är tempererade och håller"},
     "facilityId": "djupadalsbadet",
     "name": "Utomhusbadet",
     "municipalityCode": "1881",
@@ -16747,6 +16781,7 @@
   },
   {
     "id": "nybrostrandsbadet",
+    "poolTemperatures": {"allPoolsPrefix": "Anläggningen har tempererat vatten"},
     "name": "Nybrostrandsbadet",
     "operator": "Ystads kommun",
     "municipalityCode": "1286",
@@ -16867,6 +16902,7 @@
   },
   {
     "id": "ekuddens-utebassanger",
+    "poolTemperatures": {"allPoolsPrefix": "På Ekuddens utebad finns tre olika bassänger som alla håller"},
     "name": "Ekuddens utebassänger",
     "operator": "Mariestads kommun",
     "municipalityCode": "1493",
@@ -18288,6 +18324,7 @@
   },
   {
     "id": "citadellbadet",
+    "poolTemperatures": {"allPoolsPrefix": "Badet är öppet sommartid. Bassängerna är fyllda med renat havsvatten"},
     "name": "Citadellbadet",
     "municipalityCode": "1282",
     "operator": "Landskrona Simsällskap",
@@ -20396,6 +20433,13 @@
       "classes"
     ],
     "id": "iksu-sport",
+    "poolTemperatures": {
+      "url": "https://www.iksu.se/utbud/simning/",
+      "prefixes": {
+        "Nordsjön": "Bassängen Nordsjön på IKSU sport är",
+        "Bottenviken": "I Bottenviken genomförs våra Aquapass och simskola"
+      }
+    },
     "contactUrl": "https://www.iksu.se/om-iksu/kontakta-iksu/",
     "contactSelector": ".rich-text p:contains(\"IKSU sport:\") + p",
     "name": "IKSU sport",
@@ -20454,6 +20498,12 @@
       "classes"
     ],
     "id": "iksu-spa",
+    "poolTemperatures": {
+      "url": "https://www.iksu.se/utbud/simning/",
+      "prefixes": {
+        "Baltiska havet": "Baltiska havet på IKSU spa är"
+      }
+    },
     "contactUrl": "https://www.iksu.se/om-iksu/kontakta-iksu/",
     "contactSelector": ".rich-text p:contains(\"IKSU spa:\") + p",
     "name": "IKSU spa",
@@ -21329,6 +21379,7 @@
   },
   {
     "id": "brunnsbadet",
+    "poolTemperatures": {"allPoolsPrefix": "Brunnsbadet i Ronneby innehåller en rad häftiga badattraktioner"},
     "name": "Brunnsbadet",
     "municipalityCode": "1081",
     "operator": "Ronneby kommun",
@@ -26100,6 +26151,12 @@
     "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
     "format": "datedLimeparkCalendar",
     "id": "nastegardsbadet",
+    "poolTemperatures": {
+      "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
+      "prefixes": {
+        "Motionsbassäng": "Välkommen till Nästegårdsbadet i Kvänum!"
+      }
+    },
     "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html", "keys": ["accessible"] },
     "name": "Nästegårdsbadet",
     "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
@@ -28097,6 +28154,11 @@
   },
   {
     "id": "ramundbergets-fjallgard-pool",
+    "poolTemperatures": {
+      "prefixes": {
+        "Simbassängen": "Poolen är 15 x 5 meter och 1-1,8 meter djup med temperatur"
+      }
+    },
     "name": "Ramundbergets Fjällgård pool",
     "municipalityCode": "2361",
     "operator": "Ramundberget",
