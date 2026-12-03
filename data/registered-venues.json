@@ -24365,6 +24365,10 @@
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/attarpsbadet-bankeryd",
       "keys": ["sauna"],
       "evidence": { "sauna": "Omklädningsrum, bastu och dusch" }
+    }, {
+      "url": "https://jkpg.com/upplevelser/attarpsbadet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Har man inte med sig egen picknickkorg finns det möjlighet att köpa något gott i anläggningens kiosk\\." }
     }],
     "name": "Attarpsbadet",
     "format": "seasonNotice",
@@ -24410,6 +24414,11 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "brunstorpsbadet",
+    "amenitiesPage": {
+      "url": "https://jkpg.com/upplevelser/brunstorpsbadet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Är man sugen på något gott mellan doppen finns en kiosk inne på anläggningen som bland annat säljer glass, chips och godis\\." }
+    },
     "name": "Brunstorpsbadet",
     "format": "seasonNotice",
     "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/brunstorpsbadet-huskvarna-",
@@ -24454,6 +24463,11 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "kumlabybadet",
+    "amenitiesPage": {
+      "url": "https://jkpg.com/upplevelser/kumlabybadet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "\\bTa med eget fika eller köp dricka, glass, chips och godis i Kumlabybadets kiosk\\." }
+    },
     "name": "Kumlabybadet",
     "format": "seasonNotice",
     "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/kumlabybadet-visingso-",
