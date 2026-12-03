@@ -99,6 +99,10 @@
       "url": "https://karlstad.se/sundstabadet",
       "keys": ["relaxArea", "cafe"],
       "evidence": { "relaxArea": "Sundstabadets relaxavdelning erbjuder", "cafe": "Hos Kafé Källan finns" }
+    }, {
+      "url": "https://karlstad.se/sundstabadet/driftinformation",
+      "keys": ["divingTower"],
+      "unavailableEvidence": { "divingTower": "^Sundstabadets hopptorn med tillhörande sviktar är avstängda för allmänheten tills vidare\\." }
     }],
     "name": "Sundstabadet",
     "municipalityCode": "1780",
@@ -131,6 +135,11 @@
   {
     "id": "sundstabadet-aktivitetsbassangen",
     "facilityId": "sundstabadet",
+    "amenitiesPages": [{
+      "url": "https://karlstad.se/sundstabadet/driftinformation",
+      "keys": ["divingTower"],
+      "unavailableEvidence": { "divingTower": "^Sundstabadets hopptorn med tillhörande sviktar är avstängda för allmänheten tills vidare\\." }
+    }],
     "name": "Aktivitetsbassängen",
     "municipalityCode": "1780",
     "operator": "Karlstads kommun",
@@ -9996,6 +10005,11 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "simhallsbadet-malmo",
+    "amenitiesPages": [{
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
+      "keys": ["divingTower"],
+      "unavailableEvidence": { "divingTower": "^Hoppbassängen avstängd tills vidare$" }
+    }],
     "name": "Simhallsbadet",
     "format": "weekdayAdmission",
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
@@ -12452,6 +12466,11 @@
   },
   {
     "id": "kristiansborgsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.hemso.se/press/nyheter/hemso-raddade-vasterasarnas-favoritbad/",
+      "keys": ["divingTower"],
+      "unavailableEvidence": { "divingTower": "hopptornet är kvar, men utan trappan upp\\." }
+    }],
     "swimSchool": {
       "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/simskola/",
       "heading": "Actic Kristiansborgsbadet"
@@ -15511,6 +15530,10 @@
       "url": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/sporthallen-och-badets-oppettider-och-priser",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "Åldersgräns för relaxen är 16 år" }
+    }, {
+      "url": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/vi-finns-i-sporthallen/simhall-och-familjebad",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Simhallen har en 25-metersbassäng med sex banor, trampolin och hopptorn på \\d+ meter" }
     }],
     "name": "Ludvikabadet",
     "operator": "Ludvika kommun",
@@ -22333,7 +22356,14 @@
   },
   {
     "id": "nybro-simhall",
-    "amenitiesPage": { "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/", "accessibilityGuide": { "pattern": "^Bassänglift finns att tillgå till stora motionsbassängen och undervisningsbassängen\\b" } },
+    "amenitiesPages": [{
+      "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/",
+      "accessibilityGuide": { "pattern": "^Bassänglift finns att tillgå till stora motionsbassängen och undervisningsbassängen\\b" }
+    }, {
+      "url": "https://nybrosimhall.se/infor-besoket/",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Vi har en enmeterssvikt samt en tre meters plattform att hoppa och dyka ifrån" }
+    }],
     "name": "Nybro simhall",
     "municipalityCode": "0881",
     "operator": "Nybro kommun",
