@@ -891,6 +891,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const visitOffers = groupVisitNotes($, main, item.id);
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
+  if (item.environment === "outdoor") {
+    visitNotes.push(...visitorGuidance.filter(line =>
+      /^Ingen badbevakning förekommer,? men livräddningskunnig personal finns på området under (?:ovanstående )?öppettider(?:na)?\.$/iu.test(line)));
+  }
   const variablePoolHours = visitorGuidance.find(line =>
     /^Öppettiderna kan variera på grund av simskola och andra aktiviteter, se separata anslag på anläggningen för mer information\.$/iu.test(line));
   if (variablePoolHours && hours.some(group => group.poolKind === "teaching")) visitNotes.push(variablePoolHours);

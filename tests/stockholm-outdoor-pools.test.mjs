@@ -51,3 +51,18 @@ test("Hägerstensbadet reports its large pool dimensions and diving rule togethe
   assert.equal(parsePoolPage("hagerstensbadet", [poolOnlyRule, "Plaskdamm."]).amenities.divingTower, undefined);
   assert.equal(parsePoolPage("nytorpsbadet", [largePool, "Plaskdamm."]).amenities.divingTower, undefined);
 });
+
+test("Stockholm outdoor visit notes distinguish lifesaving-trained staff from active pool supervision", () => {
+  const rules = {
+    hagerstensbadet: "Ingen badbevakning förekommer, men livräddningskunnig personal finns på området under öppettiderna.",
+    nytorpsbadet: "Ingen badbevakning förekommer men livräddningskunnig personal finns på området under ovanstående öppettider.",
+  };
+  for (const [id, rule] of Object.entries(rules)) {
+    const url = `${city}/hitta-utomhusbassang/utomhusbassang/${id}/`;
+    const section = parseSection(`<main><h1>Utomhusbad</h1><p>Anläggningen är stängd för säsongen.</p>
+      <h2>Bra att veta</h2><ul><li>${rule}</li></ul></main>`, { id, url, name: id, environment: "outdoor" }, checkedAt);
+    assert.ok(section.visit.notes.includes(rule));
+    assert.equal(section.sources.facts.url, url);
+    assert.ok(section.closure);
+  }
+});
