@@ -8837,6 +8837,12 @@
     "visit": {
       "notes": [
         "Kassan stänger 30 minuter före stängning. Simhallen håller stängt under sommarlovet."
+      ],
+      "links": [
+        {
+          "title": "Hyr simhallen",
+          "url": "https://www.bjurholm.se/uppleva-och-gora/simhall/hyr-simhallen"
+        }
       ]
     },
     "photoSources": [
@@ -25478,6 +25484,7 @@
     "visit": {
       "notes": [
         "Dagsentré finns. I Nordsjön finns minst tre banor för motionssim.",
+        "Alla banor i Nordsjön är tillgängliga för motionssim på måndagar klockan 16–20.",
         "Simkunnighet och 15-årsgräns gäller utan målsman."
       ],
       "links": [
@@ -25556,6 +25563,10 @@
         {
           "title": "Bassänger och badregler",
           "url": "https://www.iksu.se/utbud/simning/"
+        },
+        {
+          "title": "Gruppträningsschema för IKSU spa",
+          "url": "https://iksu.goactivebooking.com/class-web-categories/1/classes?facility=4"
         }
       ]
     },
@@ -33271,6 +33282,14 @@
     "contact": {
       "phone": "+4694214067",
       "email": "mbbokning@dorotea.se"
+    },
+    "visit": {
+      "links": [
+        {
+          "title": "Hyr simhallen",
+          "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/hyra-simhallen/"
+        }
+      ]
     },
     "photoSources": [
       {

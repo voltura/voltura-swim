@@ -36,6 +36,51 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("Umeå-area pools retain public schedules and mark restricted sessions", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const parse = (id, html) => parseRegistered(venues.find(venue => venue.id === id), html, html,
+    "2026-12-04", "2026-12-04T10:00:00Z").sections[0];
+  const vindeln = parse("vindelns-simhall", `<main>
+    <h2>Öppettider 1 oktober 2026 - 30 april 2027.</h2>
+    <ul><li>Torsdag kl. 15.00–20.00: Endast motionssim</li><li>Fredag kl. 16.00–19.00: Allmänhetens bad</li>
+    <li>Söndag<br>Kl. 11.00–12.30: Bad för småbarnsfamiljer med barn upp till 5 år<br>Kl. 12.30–15.00: Allmänhetens bad</li></ul>
+    <p>Kassan stänger för insläpp 30 minuter innan badtiden slutar.</p>
+    </main>`);
+  assert.deepEqual(vindeln.hours[0].week[4], [{ start: 960, end: 1140 }]);
+  assert.deepEqual(vindeln.hours[0].week[6], [{ start: 750, end: 900 }]);
+  assert.deepEqual(vindeln.hours[2].week[6], [{ start: 660, end: 750, restricted: true, note: "Barn upp till 5 år" }]);
+
+  const nordmaling = parse("hammarhallens-simhall", `<main><h2>Öppettider 2026</h2><table>
+    <tr><th>Dag</th><th>Tid</th><th>Typ av bad</th></tr>
+    <tr><td>Måndag</td><td>16.00–20.00</td><td>Allmänhetens bad</td></tr>
+    <tr><td>Tisdag</td><td>16.00–18.00</td><td>Allmänhetens bad</td></tr>
+    <tr><td></td><td>18.00–20.00</td><td>Motionssim vuxna (18.15-19:00 endast djupa delen av bassängen)</td></tr>
+    <tr><td>Onsdag</td><td>06.00–08.00</td><td>Morgonsim</td></tr>
+    <tr><td>Torsdag</td><td>13.00–20.00</td><td>Allmänhetens bad</td></tr>
+    <tr><td>Fredag</td><td>14.00–19.00</td><td>Vuxensim</td></tr>
+    <tr><td>Lördag</td><td>09.00–15.00</td><td>Allmänhetens bad</td></tr>
+    </table></main>`);
+  assert.deepEqual(nordmaling.hours.map(group => group.validTo), ["2026-12-31", "2026-12-31"]);
+  assert.deepEqual(nordmaling.hours[0].week[5], [{ start: 540, end: 900 }]);
+  assert.equal(nordmaling.hours[1].week[1][0].restricted, true);
+  assert.equal(nordmaling.hours[1].week[2][0].restricted, undefined);
+  assert.deepEqual(nordmaling.hours[1].week[4], [{ start: 840, end: 1140, note: "Vuxensim", restricted: true }]);
+
+  const vilhelmina = parse("vilhelmina-simhall", `<main>
+    <h2>Motionssim</h2><p>Morgonsim: Tisdagar och torsdagar klockan 6.30-8.00. Motionssim i 25meters-bassängen och virtuell vattenträning med 130cm djup i terapibassängen.</p>
+    <h2>Öppettider simhallen</h2>
+    <p>Måndag: Stängt<br>Tisdag: 06.30–08.00 och 16.00–20.00<br>Onsdag: 16.00–20.00*<br>Torsdag: 06.30–08.00 och 16.00–20.00<br>
+    Fredag: 14.30–18.30<br>Lördag: 11:00–15:00<br>Söndag: Stängt</p>
+    <p>*Onsdagar efter kl. 18.00 inga barn under 16 år.</p><h2>Kontakta anläggningar</h2></main>`);
+  assert.deepEqual(vilhelmina.hours[0].week[1], [{ start: 960, end: 1200 }]);
+  assert.deepEqual(vilhelmina.hours[0].week[2], [
+    { start: 960, end: 1080 }, { start: 1080, end: 1200, note: "Från 16 år", restricted: true },
+  ]);
+  assert.equal(vilhelmina.hours[1].poolLength, 25);
+  assert.deepEqual(vilhelmina.hours[1].week[1], [{ start: 390, end: 480 }]);
+  assert.deepEqual(vilhelmina.hours[1].week[3], [{ start: 390, end: 480 }]);
+});
+
 test("Midgårdsbadet keeps separate weekly and dated teaching and rehab hours", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "midgardsbadet");

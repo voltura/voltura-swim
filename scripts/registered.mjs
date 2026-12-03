@@ -9565,8 +9565,9 @@ function parseVindelnHours($, venue, source, today) {
       if (group < 0) continue;
       const times = clockRanges(row.replace(/(?<=\d):(?=\s|$)/gu, ""));
       if (!times?.length) throw new Error("Unrecognized Vindeln swimming times: " + row);
-      const note = group === 2 ? row.match(/barn upp till \d+ år/iu)?.[0] : undefined;
-      weeks[group][day].push(...times.map(interval => note ? { ...interval, note } : interval));
+      const age = group === 2 ? row.match(/upp till \d+ år/iu)?.[0] : undefined;
+      weeks[group][day].push(...times.map(interval => group === 2
+        ? { ...interval, restricted: true, ...(age && { note: "Barn " + age }) } : interval));
     }
     if (!weeks[0].some(day => day.length) || !weeks[1].some(day => day.length)) throw new Error("Incomplete Vindeln swimming schedule");
     definitions.forEach((group, index) => {
@@ -10159,6 +10160,8 @@ function parseNordmalingHours($, _venue, source) {
     { label: "Motionssim", kind: "swim", poolKind: "lap" },
   ];
   const hours = groups.map(group => makeGroup(group, emptyWeek().map(() => []), source));
+  const year = normal(heading($, "^öppettider 20\\d{2}$").text()).match(/20\d{2}/u)?.[0];
+  if (year) hours.forEach(group => { group.validTo = year + "-12-31"; });
   let day = -1;
   for (const [label, time, activity] of table.slice(1)) {
     if (label) day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
@@ -10167,7 +10170,10 @@ function parseNordmalingHours($, _venue, source) {
     const intervals = clockRanges(time ?? "");
     if (type < 0 || !intervals?.length) throw new Error("Unrecognized Nordmaling swimming row: " + activity);
     const note = activity === groups[type].label ? undefined : activity;
-    hours[type].week[day].push(...intervals.map(interval => note ? { ...interval, note } : interval));
+    const adultsOnly = /^(?:vuxensim|motionssim vuxna)\b/iu.test(activity);
+    hours[type].week[day].push(...intervals.map(interval => ({
+      ...interval, ...(note && { note }), ...(adultsOnly && { restricted: true }),
+    })));
   }
   if (hours[0].week.filter(day => day.length).length < 4) throw new Error("Incomplete Nordmaling swimming timetable");
   return { hours };
@@ -13383,10 +13389,23 @@ function parseVilhelminaHours($, _venue, source) {
     const cutoff = minutes(ageRule[1], ageRule[2]);
     week[2] = week[2].flatMap(interval => [
       ...(interval.start < cutoff ? [{ ...interval, end: Math.min(interval.end, cutoff) }] : []),
-      ...(cutoff < interval.end ? [{ ...interval, start: Math.max(interval.start, cutoff), note: "Från " + ageRule[3] + " år" }] : []),
+      ...(cutoff < interval.end ? [{ ...interval, start: Math.max(interval.start, cutoff),
+        note: "Från " + ageRule[3] + " år", restricted: true }] : []),
     ]);
   }
-  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
+  const lapWeek = emptyWeek().map(() => []);
+  const morning = lines($, $("main p")).find(row => /^morgonsim:/iu.test(row) && /motionssim i 25\s*meters-bassängen/iu.test(row));
+  if (morning) {
+    const windows = clockRanges(morning.split(/(?<=\d)\.(?=\s|$)/u)[0]) ?? [];
+    for (const [day, name] of weekdays.entries()) {
+      if (!morning.toLowerCase().includes(name + "ar")) continue;
+      lapWeek[day] = week[day].filter(interval => windows.some(window => window.start === interval.start && window.end === interval.end));
+      week[day] = week[day].filter(interval => !lapWeek[day].includes(interval));
+    }
+  }
+  const hours = [makeGroup({ label: "Simhall", kind: "swim" }, week, source)];
+  if (lapWeek.some(day => day.length)) hours.push(makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source));
+  return { hours };
 }
 
 function parseBosonPool($, _venue, source, today) {
