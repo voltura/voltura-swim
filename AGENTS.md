@@ -4,6 +4,8 @@
 
 Use English when communicating with the user about this repository, including when their messages are in Swedish.
 
+Ground each proposed product or data change in verified evidence. Point to a specific source, reproducible app behavior, or measurement and explain what it supports before recommending a change. Describe unverified ideas as questions to investigate. For a source failure, give the facility, the exact URL, and the observed result.
+
 ## Motion preferences
 
 Keep requested animations and visual effects enabled when the operating system or browser has Reduce Motion enabled. Honor an explicit request for a motion control in the product.

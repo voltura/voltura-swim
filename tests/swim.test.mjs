@@ -211,11 +211,29 @@ test("public entry stops at admission cutoff, and stale or offline data is uncon
   const now = new Date("2026-12-02T14:30Z");
   const venue = openTestVenue(now);
   assert.equal(availability(venue, now, true).end, 960);
+  assert.equal(availability(venue, now, true).lastEntry, true);
   assert.equal(availability(venue, now, true).start, 360);
   assert.equal(availability(venue, now, false).kind, "unconfirmed");
   assert.equal(availability(venue, new Date("2026-12-02T18:00Z"), true).kind, "unconfirmed");
   assert.equal(availability(venue, now, true, venue.sections, { date: "2026-12-02", minute: 975 }).kind, "opens");
   assert.deepEqual(publicHoursFor(venue.sections[0], venue.sections[0].hours[0], "2026-12-24"), []);
+});
+
+test("only a verified admission cutoff can label the end of the current public window", () => {
+  const now = new Date("2026-12-02T14:30Z");
+  const venue = openTestVenue(now);
+  const [section] = venue.sections;
+  const [swim, entry] = section.hours;
+  const withoutCutoff = { ...section, hours: [swim] };
+  assert.equal(availability(venue, now, true, [withoutCutoff]).end, 1020);
+  assert.equal(availability(venue, now, true, [withoutCutoff]).lastEntry, undefined);
+  assert.equal(availability(venue, now, true, [section, withoutCutoff]).lastEntry, undefined);
+  const sameEnd = { ...section, hours: [{ ...swim, week: entry.week }] };
+  assert.equal(availability(venue, now, true, [section, sameEnd]).lastEntry, undefined);
+  assert.equal(availability(venue, now, true, [sameEnd, section]).lastEntry, undefined);
+  const staleEntry = { ...section, hours: [swim, { ...entry, source: stamp(new Date("2026-12-02T09:00Z")) }] };
+  assert.equal(availability(venue, now, true, [staleEntry]).end, 960);
+  assert.equal(availability(venue, now, true, [staleEntry]).lastEntry, undefined);
 });
 
 test("dated caps and swim-only closures affect their own dates and service", () => {

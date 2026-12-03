@@ -84,7 +84,7 @@ function statusBadge(status: DirectoryResult["status"], ctx: ViewContext,
   const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info" } as const;
   const exact = statusText(status, ctx, { planned, upcoming, reservationOnly });
   const glyph = reservationOnly && kind === "unconfirmed" ? "calendar" : mark[kind];
-  const target = kind === "opens" ? status.start : kind === "open" ? status.end : undefined;
+  const target = kind === "opens" ? status.start : kind === "open" && status.lastEntry ? status.end : undefined;
   const minutes = !planned && !upcoming && target !== undefined
     ? minutesUntilLocalTime(ctx.now, status.date ?? localClock(ctx.now).date, target) : undefined;
   const showCountdown = minutes !== undefined && (kind === "opens" || minutes <= 180);

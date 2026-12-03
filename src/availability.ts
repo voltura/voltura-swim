@@ -123,18 +123,28 @@ export function hoursFor(section: Section, hours: Hours, date: string): Interval
 }
 
 export function publicHoursFor(section: Section, hours: Hours, date: string): Interval[] | null {
+  return publicWindowsFor(section, hours, date);
+}
+
+type PublicWindow = Interval & { lastEntry?: true };
+
+function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Date): PublicWindow[] | null {
   const swimming = hoursFor(section, hours, date);
   if (hours.kind !== "swim" || !swimming?.length) return swimming;
-  const entry = section.hours.filter(group => group.kind === "entry").map(group => hoursFor(section, group, date));
+  const entry = section.hours.filter(group => group.kind === "entry").map(group => ({
+    intervals: hoursFor(section, group, date),
+    checked: now !== undefined && fresh(group.source, now),
+  }));
   if (!entry.length) return swimming;
-  const gates = entry.flatMap(group => group ?? []);
-  if (!gates.length && entry.includes(null)) return null;
-  return swimming.flatMap(interval => gates.flatMap(gate => {
+  const gates = entry.flatMap(({ intervals, checked }) => (intervals ?? []).map(gate => ({ gate, checked })));
+  if (!gates.length && entry.some(group => group.intervals === null)) return null;
+  return swimming.flatMap(interval => gates.flatMap(({ gate, checked }) => {
     const start = Math.max(interval.start, gate.start);
     const end = Math.min(interval.end, gate.end);
     if (start >= end) return [];
     const note = interval.note ?? gate.note;
-    return [{ start, end, ...(interval.restricted || gate.restricted ? { restricted: true } : {}), ...(note ? { note } : {}) }];
+    return [{ start, end, ...(interval.restricted || gate.restricted ? { restricted: true } : {}), ...(note ? { note } : {}),
+      ...(checked && gate.end < interval.end ? { lastEntry: true as const } : {}) }];
   }));
 }
 
@@ -148,17 +158,24 @@ export function fresh(source: Source | undefined, now: Date) {
 type Availability = {
   kind: "open" | "opens" | "closed" | "unconfirmed";
   end?: number;
+  lastEntry?: true;
   start?: number;
   date?: string;
   today: Interval[];
 };
 
-function merge(intervals: Interval[]) {
-  const merged: Interval[] = [];
+function merge(intervals: PublicWindow[]) {
+  const merged: PublicWindow[] = [];
   for (const interval of [...intervals].sort((a, b) => a.start - b.start)) {
     const last = merged.at(-1);
-    if (last && last.end >= interval.start) last.end = Math.max(last.end, interval.end);
-    else merged.push({ start: interval.start, end: interval.end });
+    if (!last || last.end < interval.start) {
+      merged.push({ start: interval.start, end: interval.end, lastEntry: interval.lastEntry });
+    } else if (interval.end > last.end) {
+      last.end = interval.end;
+      last.lastEntry = interval.lastEntry;
+    } else if (interval.end === last.end && !interval.lastEntry) {
+      last.lastEntry = undefined;
+    }
   }
   return merged;
 }
@@ -170,24 +187,26 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     && fresh(section.sources.hours, now)
     && (!(section.statusRequired || section.outdoorStatusRequired) || fresh(section.sources.status, now))
     && (!(section.outdoorStatusRequired && !section.statusRequired) || fresh(section.sources.directory, now)));
-  const at = (day: string, included: Section[]) => merge(included.flatMap(section => section.reservationOnly ? [] : section.hours
+  const at = (day: string, included: Section[], checkedAt?: Date) => merge(included.flatMap(section => section.reservationOnly ? [] : section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group))
-    .flatMap(group => (publicHoursFor(section, group, day) ?? []).filter(interval => !interval.restricted))));
+    .flatMap(group => (publicWindowsFor(section, group, day, checkedAt) ?? []).filter(interval => !interval.restricted))));
+  const intervals = (windows: PublicWindow[]) => windows.map(({ start, end }) => ({ start, end }));
   const today = at(date, sections);
-  if (!online || !eligible.length) return { kind: "unconfirmed", today };
-  const verified = at(date, eligible);
+  if (!online || !eligible.length) return { kind: "unconfirmed", today: intervals(today) };
+  const verified = at(date, eligible, now);
   const current = verified.find(interval => minute >= interval.start && minute < interval.end);
-  if (current) return { kind: "open", start: current.start, end: current.end, today: verified };
+  if (current) return { kind: "open", start: current.start, end: current.end, today: intervals(verified),
+    ...(current.lastEntry && { lastEntry: true }) };
   if (eligible.length < sections.length || eligible.some(section => !(section.closure && noticeApplies(section.closure, date)) && (
     !section.hours.some(group => group.kind === "swim" && includeHours(section, group)) ||
     section.hours.filter(group => group.kind === "swim" && includeHours(section, group)).some(group => publicHoursFor(section, group, date) === null)
-  ))) return { kind: "unconfirmed", today };
+  ))) return { kind: "unconfirmed", today: intervals(today) };
   for (let offset = 0; offset < 7; offset++) {
     const day = addDays(date, offset);
     const next = at(day, eligible).find(interval => offset > 0 || interval.start > minute);
-    if (next) return { kind: "opens", start: next.start, date: day, today };
+    if (next) return { kind: "opens", start: next.start, date: day, today: intervals(today) };
   }
-  return { kind: "closed", today };
+  return { kind: "closed", today: intervals(today) };
 }
 
 export function time(minute: number) {
