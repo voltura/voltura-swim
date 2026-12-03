@@ -7,6 +7,7 @@ export const indoorDirectory = city + "/trana-gymma-simma/simhallarna/";
 export const outdoorDirectory = city + "/hitta-utomhusbassang/";
 export const outdoorStatus = "https://sites.google.com/view/statusutomhusbassanger/startsida";
 export const indoorStatus = "https://sites.google.com/view/statussimhallarna/";
+const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-av-vallingby-sim--och-idrottshall/";
 export const outdoorApi = city + "/api/serviceunitsapi/serviceunits?page%5Blimit%5D=50&page%5Boffset%5D=0&sort=Name&filter%5Bservicetype.id%5D=128";
 const theatre = "eriksdalsbadet";
 const yearRound = "nalstabadet";
@@ -277,6 +278,35 @@ function safeLinks($, scope) {
   });
 }
 
+function pageUpdateDate($) {
+  const date = $("main .last-updated time").attr("datetime");
+  return /^\d{4}-\d{2}-\d{2}$/u.test(date ?? "") ? date : undefined;
+}
+
+export async function refreshVallingbyRenovation(section, previous, fetchOfficial, trySource, checkedAt) {
+  if (!section.closure || !section.visit.links.some(link => link.url === vallingbyProject)) return;
+  const update = await trySource(vallingbyProject, async () => {
+    const $ = load(await fetchOfficial(vallingbyProject));
+    if ($("link[rel=canonical]").attr("href") !== vallingbyProject) throw new Error("Unexpected renovation project");
+    const block = title => $("main h2").filter((_, h) => title.test(normal($(h).text()))).first().next();
+    const closure = normal(block(/^Aktuell information för dig som besökare$/iu).text()).match(/^Anläggningen är stängd under renoveringstiden\./iu)?.[0];
+    const timeline = normal(block(/^Preliminär tidsplan$/iu).filter("p").text());
+    const basin = block(/^Renoveringen och ombyggnaden innebär/iu).children("li").toArray()
+      .map(li => normal($(li).text())).find(line => /^En ny undervisningsbassäng byggs\.$/iu.test(line));
+    if (!closure || !timeline || timeline.length > 500) return null;
+    return { closure: { text: [closure, basin, timeline].filter(Boolean).join(" "), url: vallingbyProject },
+      source: { url: vallingbyProject, checkedAt, referenceDate: pageUpdateDate($) } };
+  });
+  const project = update === undefined && previous?.closure?.url === vallingbyProject
+    ? { closure: previous.closure, source: previous.sources.details } : update;
+  if (!project?.source?.referenceDate || !section.sources.facts.referenceDate
+      || project.source.referenceDate < section.sources.facts.referenceDate) return;
+  // The operator status feed can repeat the older venue announcement verbatim.
+  section.notices = section.notices.filter(notice => notice.text !== section.closure.text);
+  section.closure = project.closure;
+  section.sources.details = project.source;
+}
+
 export function parsePools(entries) {
   const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
   return entries.flatMap((text, index) => {
@@ -428,6 +458,8 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const visitLinks = [...new Map(links.filter(link => /^(?:priser|tillgänglighet|mer om tillgängligheten|inför ditt besök)$/iu.test(link.title))
     .map(link => [link.url, link])).values()].slice(0, 5);
+  const projectLink = item.id === "vallingby-simhall" && closure && links.find(link => link.url === vallingbyProject);
+  if (projectLink) visitLinks.push(projectLink);
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
     contact: parseContact($, item.environment === "outdoor" && item.id !== "nalstabadet" ? $("body") : main, item.url),
     location: item.location ?? coordinates(mapPoints(html).find(feature =>
@@ -435,7 +467,8 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     hours, holidays: holidayGroup ? holidays($, holidayGroup[1]) : [], exceptions,
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos, visit: { notes: [...new Set(visitNotes)].slice(0, 10), links: visitLinks },
-    sources: { hours: source, facts: source, ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
+    sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
+      ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
     outdoorStatusRequired: item.environment === "outdoor",
   };
 }

@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import test from "node:test";
 import { load } from "cheerio";
-import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus } from "../scripts/stockholm.mjs";
+import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus, refreshVallingbyRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
@@ -523,6 +523,38 @@ test("official contact details strip email obfuscation and exclude booking links
   assert.deepEqual(parseContact($, $("main"), "https://motionera.stockholm/"), {
     phone: "08-508 40 250", email: "eriksdalsbadet@stockholm.se", facebook: "https://www.facebook.com/Eriksdalsbadet/", source: "https://motionera.stockholm/",
   });
+});
+
+test("Vällingby's renovation uses the more recent city update and keeps planned pools outside the inventory", async () => {
+  const project = "https://vaxer.stockholm/projekt/vallingby/renovering-av-vallingby-sim--och-idrottshall/";
+  const item = { id: "vallingby-simhall", name: "Vällingby simhall", environment: "indoor", url: "https://motionera.stockholm/trana-gymma-simma/vallingby-simhall/" };
+  const stamp = "2026-12-03T08:30:00Z";
+  const section = date => parseSection('<main><h1>Vällingby simhall (stängd för renovering)</h1><p>Simhallen har stängt. Vi räknar med att öppna igen i augusti 2028.</p>' +
+    '<h3>Nälstabadet tar över verksamheten</h3><ul><li>50-metersbassäng</li></ul><a href="' + project + '">Renovering av Vällingby simhall</a>' +
+    '<p class="last-updated"><time datetime="' + date + '"></time></p></main>', item, stamp);
+  const timeline = '<h2>Preliminär tidsplan</h2><p>Upphandlingen gör att tiden för färdigställande är osäker.</p>';
+  const projectHtml = '<link rel="canonical" href="' + project + '"><main><h2>Renoveringen och ombyggnaden innebär:</h2><ul><li>En ny undervisningsbassäng byggs.</li></ul>' +
+    timeline + '<h2>Aktuell information för dig som besökare</h2><p>Anläggningen är stängd under renoveringstiden.</p>' +
+    '<p class="last-updated"><time datetime="2026-02-26"></time></p></main>';
+  const trySource = async (url, run) => { assert.equal(url, project); return run(); };
+  const old = section("2025-06-09");
+  old.notices.push({ ...old.closure, url: "https://sites.google.com/view/statussimhallarna/" });
+  await refreshVallingbyRenovation(old, undefined, () => projectHtml, trySource, stamp);
+  assert.equal(old.closure.url, project);
+  assert.match(old.closure.text, /undervisningsbassäng byggs/u);
+  assert.match(old.closure.text, /tiden för färdigställande är osäker/u);
+  assert.deepEqual(old.pools, []);
+  assert.deepEqual(old.notices, []);
+  const outage = section("2025-06-09");
+  await refreshVallingbyRenovation(outage, old, undefined, async () => undefined, "2026-12-03T09:00:00Z");
+  assert.deepEqual(outage.closure, old.closure);
+  assert.deepEqual(outage.sources.details, old.sources.details);
+  const newer = section("2026-10-01");
+  await refreshVallingbyRenovation(newer, old, () => projectHtml, trySource, stamp);
+  assert.equal(newer.closure.url, item.url);
+  const withdrawn = section("2025-06-09");
+  await refreshVallingbyRenovation(withdrawn, old, () => projectHtml.replace(timeline, ""), trySource, stamp);
+  assert.equal(withdrawn.closure.url, item.url);
 });
 
 test("Medley refresh reads venue-specific pool details and keeps their source on a temporary outage", async () => {
