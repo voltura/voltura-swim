@@ -37,3 +37,15 @@ test("Medley applies prose to the named basin, including a direct following desc
     + "<p>Just nu är det 30 grader i vattnet.</p>";
   assert.deepEqual(refresh("safiren", safiren), [{ name: "25-metersbassäng", kind: "lap", length: 25, temperature: [27,28], lanes: 4 }]);
 });
+
+test("Medley reads the children's pool component independently from other pool temperatures", () => {
+  const id = "lidingo-simhall";
+  const child = text => "<h3>Barnplask</h3><div><p>" + text + "</p></div>";
+  const existing = [{ name: "Barnbassängen", kind: "leisure" }];
+  assert.deepEqual(refresh(id, child("Vattendjup 0,15–0,6 m. Badbelastning max 20 badande/ timme. Vattentemperatur +30 till +32 gr C"), existing),
+    [{ name: "Barnbassängen", kind: "leisure", temperature: [30, 32] }]);
+  assert.deepEqual(refresh("fjaras-simhall", child("Plaska och lek med de mindre barnen i vårt leklandskap med 33 graders värme.")),
+    [{ name: "Barnplask", kind: "leisure", temperature: [33, 33] }]);
+  assert.deepEqual(refresh(id, child("Plaska och lek") + "<h3>Bastu</h3><div><p>Temperatur 38 grader</p></div>", existing), [{ name: "Barnbassängen", kind: "leisure" }]);
+  assert.deepEqual(refresh("fjaras-simhall", child("Temperaturen just nu är 31 grader.")), []);
+});

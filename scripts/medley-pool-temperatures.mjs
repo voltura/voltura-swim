@@ -25,7 +25,7 @@ function basin(label) {
 
 function temperature(line) {
   if (/just nu|för tillfället|idag|i dag|(?:är|håller) nu|under .*veckor|tidigare|(?:vid|under) babysim|stängd|utomhus|lufttemperatur/iu.test(line)) return;
-  const match = line.match(/\b(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:grader(?:s värme)?\b|[º°]\s*C\b)/iu);
+  const match = line.match(/\b(\d{1,2}(?:[.,]\d+)?)(?:\s*(?:[-–]|till)\s*\+?(\d{1,2}(?:[.,]\d+)?))?\s*(?:grader(?:s värme)?\b|(?:[º°]|gr)\s*C\b)/iu);
   if (!match) return;
   const min = Number(match[1].replace(",", ".")), max = Number((match[2] ?? match[1]).replace(",", "."));
   if (min > 0 && max >= min && max <= 45) return [min, max];
@@ -65,9 +65,23 @@ function proseObservations($, venue) {
   });
 }
 
+function refreshChildrensPool($, pools) {
+  const panel = $("main h3").filter((_, node) => normal($(node).text()) === "Barnplask").first().next();
+  const values = panel.find("p").toArray().map(node => normal($(node).text()))
+    .filter(text => /(?:leklandskap med|[Tt]emperatur(?:en)?|[Vv]attentemperatur)\s+/u.test(text))
+    .map(temperature).filter(Boolean);
+  if (!values.length || values.some(range => range[0] !== values[0][0] || range[1] !== values[0][1])) return;
+  const matches = pools.filter(pool => /^(?:[Bb]arnbassäng(?:en)?|[Bb]arnpool(?:en)?|[Bb]arnplask|[Pp]laskbassäng(?:en)?)$/u.test(pool.name));
+  if (matches.length === 1) matches[0].temperature = values[0];
+  else if (!matches.length) pools.push({ name: "Barnplask", kind: "leisure", temperature: values[0] });
+}
+
 export function refreshMedleyPoolTemperatures(venue, $, details) {
-  if (!hasNamedTemperatureSource(venue.id)) return;
   if ($("link[rel=canonical]").attr("href") !== venue.url + "bad/") return;
+  if (!hasNamedTemperatureSource(venue.id)) {
+    refreshChildrensPool($, details.pools);
+    return;
+  }
   const readings = panelVenues.has(venue.id) ? panelObservations($) : proseObservations($, venue);
   // These pages also print facility-wide ranges. Only the named basin's own description establishes its temperature.
   for (const pool of details.pools) delete pool.temperature;
@@ -77,4 +91,5 @@ export function refreshMedleyPoolTemperatures(venue, $, details) {
     if (current) Object.assign(current, reading);
     else details.pools.push(reading);
   }
+  refreshChildrensPool($, details.pools);
 }
