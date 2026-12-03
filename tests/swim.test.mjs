@@ -978,6 +978,25 @@ test("Stockholm lane inventory supplements the matching published lap pools", ()
   assert.equal(parseSection(page(facts.slice(1)), item, checkedAt).pools[0].lanes, undefined);
 });
 
+test("Stockholm pools use the teaching length and the mixed lap use published by the city", () => {
+  const checkedAt = "2026-12-03T19:21:55Z";
+  const vastertorp = parseSection(`<main><h1>Västertorps simhall</h1><p>Anläggningen är stängd tills vidare.</p>
+    <p>Vi har en 25-metersbassäng för både motionssim och lek, en 12-meters undervisningsbassäng och ett gym.</p>
+    <h2>Fakta om anläggningen</h2><ul><li>25-metersbassäng, 1,2–3,8 meter djup.</li>
+    <li>Undervisningsbassäng, 0,8–0,97 meter djup. Temperatur 28 grader.</li></ul></main>`, {
+    id: "vastertorps-simhall", name: "Västertorps simhall", environment: "indoor",
+    url: "https://motionera.stockholm/trana-gymma-simma/vastertorps-simhall/",
+  }, checkedAt);
+  assert.equal(vastertorp.pools.find(pool => pool.kind === "teaching").length, 12);
+  const eriksdal = parseSection(`<main><h1>Eriksdalsbadets utomhusbassänger</h1><p>Anläggningen är stängd för säsongen.</p>
+    <h2>Fakta om anläggningen</h2><ul><li>50-metersbassäng avsedd för motionssim och lek, djup 190 cm</li>
+    <li>Plaskdamm, djup 25 cm</li></ul></main>`, {
+    id: "eriksdalsbadets-utomhusbassanger", name: "Eriksdalsbadets utomhusbassänger", environment: "outdoor",
+    url: "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/eriksdalsbadets-utomhusbassanger/",
+  }, checkedAt);
+  assert.deepEqual(eriksdal.pools.map(pool => [pool.length, pool.kind]), [[50, "lap"], [undefined, "leisure"]]);
+});
+
 test("Järvabadet supplements the three listed pools with as-built dimensions", () => {
   const inventory = "Badet har tre bassänger, en motionsbassäng, en undervisningsbassäng och en plaskpool";
   const html = `<main><h1>Järvabadet</h1><p>Anläggningen är stängd för säsongen.</p>
@@ -990,14 +1009,19 @@ test("Järvabadet supplements the three listed pools with as-built dimensions", 
   assert.deepEqual(section.pools, [
     { name: "Motionsbassängen", kind: "lap", length: 25 },
     { name: "Undervisningsbassängen", kind: "teaching", length: 12.5 },
-    { name: "Plaskpool", kind: "leisure" },
+    { name: "Plaskpool", kind: "leisure", length: 13 },
   ]);
   assert.equal(section.poolCount, 3);
   assert.match(section.visit.notes[0], /delad med en fast vägg/u);
+  assert.match(section.visit.notes[1], /12 × 13 meter/u);
   assert.match(section.visit.links[0].url, /slutredovisningpdf-85165/u);
   assert.match(section.closure?.text ?? "", /stängd för säsongen/u);
   assert.equal(parseSection(html.replace(inventory, "Badet har två bassänger"), item, checkedAt).pools[0].length, undefined);
   assert.equal(parseSection(html, { ...item, id: "other" }, checkedAt).pools[0].length, undefined);
+  const photo = "/optimized/serviceunitspage/filer/hitta/6187e272-9fc9-48a3-975f-9f5e7a9ef362.jpeg";
+  const withPhoto = parseSection(html.replace("</main>", `<img src="${photo}"></main>`), item, checkedAt).pools[0];
+  assert.equal(withPhoto.lanes, 8);
+  assert.equal(withPhoto.lanesSource.url, new URL(photo, item.url).href);
 });
 
 test("list notice dates preserve separate events and the published maintenance duration", () => {

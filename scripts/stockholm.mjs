@@ -12,7 +12,8 @@ const vallingbyProject = "https://vaxer.stockholm/projekt/vallingby/renovering-a
 const vallingbyDecision = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/kommunfullmaktige/mote-2024-09-23/agenda/r2r5-utl-upprustning-och-ombyggnad-av-vallingby-sim-och-idrottshallpdf?downloadMode=open#page=9";
 const alvsjobadetProject = "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/";
 const alvsjobadetPoolBuilder = "https://www.berndorf-baederbau.com/en/referenzen/2586";
-const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=3";
+const jarvabadetCompletionReport = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2020-10-20/agenda/godkand-r-1-utomhusbad-pa-jarvafaltet-slutredovisningpdf-85165?downloadMode=open#page=4";
+const jarvabadetLapPhoto = "https://motionera.stockholm/optimized/serviceunitspage/filer/hitta/6187e272-9fc9-48a3-975f-9f5e7a9ef362.jpeg";
 const eriksdalVenue = "https://foretagsservice.stockholm/hitta-plats-lokal-och-anlaggning-for-evenemang/evenemangsanlaggning/eriksdalsbadet/";
 const hogdalenPoolBuilder = "https://peab.se/projekt/hogdalens-simhall-stockholm/";
 const hogdalenGymProject = "https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/fastighetsnamnden/mote-2026-10-20/agenda/signerad-verksamhetsanpassning-i-hogdalens-sim-och-idrottshall-del-av-orby-41-inriktningsbeslutpdf-50268?downloadMode=open";
@@ -515,6 +516,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }) : [];
   const poolDetails = poolSections.map(({ title, contents }) => normal(title + ". " + contents.text()));
   const pools = parsePools([...facts, ...poolDetails]);
+  if (item.id === "eriksdalsbadets-utomhusbassanger") {
+    const lap = pools.find(pool => pool.length === 50 && /\bmotionssim\b/iu.test(pool.name));
+    if (lap) lap.kind = "lap";
+  }
+  if (item.id === "vastertorps-simhall") {
+    const length = lead.map(line => line.match(/\b(\d{1,2})-meters undervisningsbassäng\b/iu)).find(Boolean);
+    const teaching = pools.find(pool => /^undervisningsbassäng$/iu.test(pool.name));
+    if (teaching && length) teaching.length ??= Number(length[1]);
+  }
   const laneInventory = cityLapLanes[item.id];
   if (laneInventory) {
     const lapPools = pools.filter(pool => pool.kind === "lap" && pool.length === 25 && pool.quantity === undefined);
@@ -529,9 +539,18 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   if (jarvabadetLayout) {
     const lap = pools.find(pool => /^motionsbassäng(?:en)?$/iu.test(pool.name));
     const teaching = pools.find(pool => /^undervisningsbassäng(?:en)?$/iu.test(pool.name));
-    if (lap) lap.length ??= 25;
+    if (lap) {
+      lap.length ??= 25;
+      if (lap.lanes === undefined && main.find(`img[src='${new URL(jarvabadetLapPhoto).pathname}']`).length) {
+        // The city's photo shows eight lane target markings on the fixed dividing wall.
+        lap.lanes = 8;
+        lap.lanesSource = fieldSource(jarvabadetLapPhoto, "2026-12-03T19:25:32Z");
+      }
+    }
     if (teaching) teaching.length ??= 12.5;
-    if (!pools.some(pool => /^plask/iu.test(pool.name))) pools.push({ name: "Plaskpool", kind: "leisure" });
+    const splash = pools.find(pool => /^plask/iu.test(pool.name));
+    if (splash) splash.length ??= 13;
+    else pools.push({ name: "Plaskpool", kind: "leisure", length: 13 });
   }
   const links = safeLinks($, main);
   if (detail) links.push(...safeLinks(detail, detail("main")));
@@ -577,7 +596,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     const accessNotes = divingPool.contents.find("li").toArray().map(node => normal(detail(node).text()));
     visitNotes.push(...accessNotes.filter(note => note.length < 230 && (publicDivingHours.test(note) || publicDivingRestrictions.test(note))));
   }
-  if (jarvabadetLayout) visitNotes.push("Motionsbassängen är den djupare delen av den stora bassängen, som är delad med en fast vägg.");
+  if (jarvabadetLayout) {
+    visitNotes.push("Motionsbassängen är den djupare delen av den stora bassängen, som är delad med en fast vägg.");
+    visitNotes.push("Plaskpoolen är 12 × 13 meter och upp till 0,4 meter djup enligt stadens slutredovisning.");
+  }
   for (const element of main.find("h2, h3").toArray()) {
     const heading = normal($(element).text());
     if (!/^(?:bra att veta|för dig (?:som har en|med) funktionsnedsättning|tillgänglighet|fakta om anläggningen)/iu.test(heading)) continue;
