@@ -7,7 +7,7 @@ for (const file of ["registered-venues.json", "catalogue-english.json", "babysim
     const text = await readFile(new URL("../data/" + file, import.meta.url), "utf8");
     JSON.parse(text);
     const containers = [];
-    for (const token of text.matchAll(/"(?:\\.|[^"\\])*"\s*(:)?|[{}\[\]]/gu)) {
+    for (const token of text.matchAll(/"(?:\\.|[^"\\])*"\s*(:)?|[{}[\]]/gu)) {
       const first = token[0][0];
       if (first === "{") containers.push(new Set());
       if (first === "[") containers.push(null);
