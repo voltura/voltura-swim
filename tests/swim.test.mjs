@@ -174,7 +174,10 @@ test("Skogåshallen applies posted holiday closures and per-session admission cu
   const row = day => `<tr><td>${day}</td><td>12:00–15:00</td><td>Motionssim</td></tr>`;
   const page = `<table><tr><td rowspan="2">Måndagar</td><td>06:30–08:30</td><td>Motionssim</td></tr>
     <tr><td><p>14:30–16:00</p><p>18:30:21:00</p></td><td><p>Motionssim</p><p>Motionssim</p></td></tr>
-    ${["Tisdagar", "Onsdagar", "Torsdagar", "Fredagar", "Lördagar", "Söndagar"].map(row).join("")}</table>
+    ${row("Tisdagar")}<tr><td rowspan="2">Onsdagar</td><td>14:00–15:45<br>18:30–20:00</td>
+    <td>Kvinnosim (åldersgräns 12 år)<br>Familjebad (2 banor)</td></tr>
+    <tr><td>18:30–21:00</td><td>Motionssim (2 banor)</td></tr>
+    ${["Torsdagar", "Fredagar", "Lördagar", "Söndagar"].map(row).join("")}</table>
     <p>Insläpp stänger 30min före bassängtidens slut.</p>
     <div><h2 class="sa-paragraph__title">Avvikande öppettider</h2><p>Stängt följande helgdagar:</p><ul>
     <li>24 december – Julafton</li><li>25 december – Juldagen</li><li>26 december – Annandag jul</li>
@@ -187,10 +190,46 @@ test("Skogåshallen applies posted holiday closures and per-session admission cu
   assert.deepEqual(hoursFor(section, entry, "2026-12-21"), [
     { start: 390, end: 480 }, { start: 870, end: 930 }, { start: 1110, end: 1230 },
   ]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-23"), [
+    { start: 840, end: 945, restricted: true, note: "Kvinnosim (åldersgräns 12 år)" },
+    { start: 1110, end: 1200 }, { start: 1110, end: 1260 },
+  ]);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-23"), [
+    { start: 840, end: 915, restricted: true, note: "Kvinnosim (åldersgräns 12 år)" },
+    { start: 1110, end: 1230 },
+  ]);
   for (const date of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"]) {
     assert.deepEqual(hoursFor(section, swim, date), []);
     assert.deepEqual(hoursFor(section, entry, date), []);
   }
+});
+
+test("Gustavsbergsbadet dates published holiday hours and preserves the adventure pool's later opening", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "gustavsbergsbadet");
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const group = (title, start, end) => `<h3>${title}</h3><p>${weekdays.map(day => day + ": " + start + "–" + end).join("<br>")}</p>`;
+  const page = '<meta name="rek:moddate" content="2026-11-24T13:17:09.000Z"><main><div>'
+    + group("Kassa, café och shop", "06.15", "20.00") + group("Simbassäng", "06.15", "20.30")
+    + group("Äventyrsbad", "09.00", "19.30")
+    + "<h3>Avvikande öppettider</h3><h4>Vecka 51</h4><p>18/12 - Relaxavdelningen öppen 06:15 - 17:00</p>"
+    + "<h4>Vecka 52</h4><p>23/12 - 06:15 - 16:00<br>24/12 - Stängt</p>"
+    + "<h4>Vecka 53</h4><p>31/12 - 06:15 - 16:00<br>1/1 - Stängt</p>"
+    + "<h4>Vecka 1</h4><p>6/1 - 08:00 - 18:00</p></div>"
+    + "<div><h3>Gustavsbergsbadet är helt stängt:</h3><ul><li>Nyårsdagen</li><li>Midsommarhelgen (fredag - söndag)</li>"
+    + "<li>Julafton</li><li>Juldagen</li></ul></div></main>";
+  const parse = today => parseRegistered(venue, page, undefined, today, today + "T10:00:00Z").sections[0];
+  const section = parse("2026-12-03");
+  const [entry, lap, adventure] = section.hours;
+  assert.deepEqual(hoursFor(section, lap, "2026-12-18"), [{ start: 375, end: 1230 }]);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-23"), [{ start: 375, end: 960 }]);
+  assert.deepEqual(hoursFor(section, adventure, "2026-12-23"), [{ start: 540, end: 960 }]);
+  assert.deepEqual(hoursFor(section, adventure, "2027-01-06"), [{ start: 540, end: 1080 }]);
+  assert.deepEqual(hoursFor(section, lap, "2027-01-01"), []);
+  assert.deepEqual(hoursFor(section, lap, "2027-06-27"), []);
+  const later = parse("2027-12-03");
+  assert.deepEqual(hoursFor(later, later.hours[1], "2027-12-23"), [{ start: 375, end: 1230 }]);
+  assert.deepEqual(hoursFor(later, later.hours[1], "2027-12-25"), []);
 });
 
 test("Valhallabadet shows a dated closure for Relaxbadet while swimming hours remain available", () => {

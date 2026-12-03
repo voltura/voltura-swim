@@ -3224,6 +3224,7 @@ function parseHeadedWeek($, venue, source, today) {
     const week = parseWeek(rows).map((day, index) => day ?? (spec.closedDays?.includes(index) ? [] : null));
     return makeGroup(spec, week, source);
   });
+  if (venue.id === "gustavsbergsbadet") return gustavsbergHolidayHours($, hours, today);
   const holidayRows = lines($, heading($, "^Avvikande öppettider").nextUntil("h2,h3", "p,ul,div"));
   const exceptions = [];
   for (const row of holidayRows) {
@@ -3253,6 +3254,45 @@ function parseHeadedWeek($, venue, source, today) {
     }
   }
   return { hours, exceptions };
+}
+
+function gustavsbergHolidayHours($, hours, today) {
+  const updated = $('meta[name="rek:moddate"]').attr("content")?.match(/^20\d{2}-\d{2}-\d{2}/u)?.[0];
+  const exceptions = [];
+  if (updated && Number.isFinite(Date.parse(updated))) {
+    let statedWeek;
+    const section = heading($, "^Avvikande öppettider$").nextUntil("h1,h2,h3", "h4,p");
+    for (const element of section) {
+      if ($(element).is("h4")) {
+        statedWeek = Number(normal($(element).text()).match(/^Vecka (\d{1,2})$/iu)?.[1]);
+        continue;
+      }
+      for (const row of lines($, element)) {
+        const detail = row.match(/^(\d{1,2}\/\d{1,2})\s*[-–]\s*(Stängt|\d.+)$/iu);
+        const date = detail && dateOf(detail[1], updated);
+        if (!date || date < today || !statedWeek) continue;
+        const year = Number(addDays(date, 3 - weekday(date)).slice(0, 4));
+        const monday = isoWeekStart(year, statedWeek);
+        if (date < monday || date > addDays(monday, 6)) continue;
+        const intervals = clockRanges(detail[2]);
+        if (intervals?.length === 1) {
+          // These are hall-wide hours. Each pool can still have a narrower schedule.
+          const [{ start: floor, end: cap }] = intervals;
+          exceptions.push({ from: date, to: date, floor, cap });
+        } else if (intervals?.length === 0) exceptions.push({ from: date, to: date, intervals });
+      }
+    }
+  }
+  const alwaysClosed = lines($, heading($, "^Gustavsbergsbadet är helt stängt:?$").next("ul")).map(row => row.toLowerCase());
+  const holidays = ["nyårsdagen", "julafton", "juldagen"].filter(name => alwaysClosed.includes(name))
+    .map(name => ({ name, kind: "closed" }));
+  if (alwaysClosed.includes("midsommarhelgen (fredag - söndag)")) {
+    for (const year of [Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1]) {
+      const from = holidayDates(year).midsommarafton;
+      exceptions.push({ from, to: addDays(from, 2), intervals: [] });
+    }
+  }
+  return { hours, exceptions, holidays };
 }
 
 function parseMoreHotell($, _venue, source) {
@@ -8157,18 +8197,23 @@ function parseClub($, venue, source) {
   const week = emptyWeek();
   const table = scope.find("table").first();
   let day = -1;
-  for (const row of tableRows($, table)) {
-    const [label, raw = "", activity = "", comment = ""] = venue.id === "skogas-simhall" && row.length === 2 ? ["", ...row] : row;
+  for (const element of table.find("tr")) {
+    const row = $(element).children("th,td").toArray().map(cell => lines($, cell));
+    const [dayLabel, times = [], activities = [], comments = []] = venue.id === "skogas-simhall" && row.length === 2
+      ? [[], ...row] : row;
+    const label = dayLabel?.join(" ");
     if (label) {
       day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
       if (day >= 0) week[day] = [];
     }
-    if (day < 0 || !raw || !activity) continue;
-    const windows = clockRanges(raw.replace(/(?<=\d:\d{2}):(?=\d{1,2}:\d{2})/gu, "–")) ?? [];
-    const access = activity.split(/(?<=\p{L})\s+(?=(?:motionssim|kvinnosim|familjebad)\b)/giu);
+    if (day < 0 || !times.length || !activities.length) continue;
+    const windows = clockRanges(times.join(" ").replace(/(?<=\d:\d{2}):(?=\d{1,2}:\d{2})/gu, "–")) ?? [];
+    if (activities.length > 1 && activities.length !== windows.length) throw new Error("Unmatched Södertörn swimming activities");
+    const comment = comments.join(" ");
     for (const [index, window] of windows.entries()) {
-      if (/kvinnosim/iu.test(access[index] ?? activity)) {
-        week[day].push({ ...window, restricted: true, note: [access[index] ?? activity, venue.id === "varby-simhall" && comment].filter(Boolean).join(" – ") });
+      const activity = activities.length === 1 ? activities[0] : activities[index];
+      if (/^kvinnosim\b/iu.test(activity)) {
+        week[day].push({ ...window, restricted: true, note: [activity, venue.id === "varby-simhall" && comment].filter(Boolean).join(" – ") });
       } else week[day].push(venue.id === "varby-simhall" && /^Lilla bassängen\b/iu.test(comment) ? { ...window, note: comment } : window);
     }
   }

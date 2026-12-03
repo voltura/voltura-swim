@@ -3111,9 +3111,13 @@
       }
     },
     "visit": {
-      "notes": ["Torr- och våtbastu är tillgängliga efter bad eller gym. Ta med en handduk att sitta på."],
+      "notes": [
+        "På onsdagar måste barn komma in före 17.30. Efter 19.00 är det lugnt motionssim för besökare från 18 år i stora bassängen.",
+        "Barn under 12 år behöver en simkunnig vuxen med sig i vattnet. Högst tre barn under 12 år per vuxen.",
+        "Torr- och våtbastu är tillgängliga efter bad eller gym. Ta med en handduk att sitta på."
+      ],
       "links": [
-        { "title": "Basturegler", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym#h-Sakerhetochtrivsel" },
+        { "title": "Bad- och basturegler", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym#h-Sakerhetochtrivsel" },
         { "title": "Bassänger och aktuella lektider", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/bassanger" },
         { "title": "Grupp- och vattenträning", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/grupp--och-vattentraning" }
       ]
