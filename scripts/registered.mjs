@@ -14729,6 +14729,7 @@ function parsedFacts($, venue, url) {
     const preview = advertisedPreview($, node, new URL(url).origin);
     return [{ url: href.href, ...(preview ? { preview } : {}), source: url, caption: alt, publisher: venue.operator }];
   }).slice(0, 5);
+  if (venue.contactSourceOnly) return { address, location, photos };
   const foundContact = venue.contactHeading ? municipalReception($, venue.contactHeading, url) : parseContact($, region, url);
   const contact = venue.contact ? {
     phone: foundContact?.phone ?? venue.contact.phone,
@@ -14981,7 +14982,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       const venue = venues[index];
       let fallback = old.get(venue.id);
       const previousSection = fallback?.sections[0];
-      if (venue.hoursCalendarUrl && previousSection?.contact?.source === venue.hoursCalendarUrl) {
+      const previousContactSource = previousSection?.contact?.source;
+      if (previousContactSource && (previousContactSource === venue.hoursCalendarUrl
+        || venue.contactSourceOnly && previousContactSource !== venue.contactUrl)) {
         fallback = { ...fallback, sections: [{ ...previousSection, contact: undefined }] };
       }
       const verified = await trySource(venue.name, async () => {

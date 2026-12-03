@@ -1754,6 +1754,9 @@
     "format": "datedLaholmOutdoors",
     "environment": "outdoor",
     "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared",
+    "contactUrl": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#svid12_11ff48418f3782690f5f7cd",
+    "contactSelector": ".sv-text-portlet-content:has(> #h-FlammabadetiKnared) > p.ws-phone:has(> a[href^='tel:']:contains('Telefon 0'))",
+    "contactSourceOnly": true,
     "address": "Flammavägen 20",
     "district": "Knäred",
     "location": [56.51717, 13.332585],
@@ -1763,7 +1766,6 @@
       { "name": "Plaskbassäng", "kind": "leisure" }
     ],
     "amenities": ["classes"],
-    "contact": { "phone": "+4643050427" },
     "visit": {
       "notes": ["Uppstigning ur bassängerna 15 minuter innan anläggningen stänger."],
       "links": [{ "title": "Öppettider och priser", "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared" }]
@@ -1785,6 +1787,9 @@
     "format": "datedLaholmOutdoors",
     "environment": "outdoor",
     "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet",
+    "contactUrl": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#svid12_11ff48418f3782690f66463",
+    "contactSelector": ".sv-text-portlet-content:has(> #h-Veingebadet) > p.ws-phone:has(> a[href^='tel:']:contains('Telefon 0'))",
+    "contactSourceOnly": true,
     "address": "Vibeshögsvägen 3",
     "district": "Veinge",
     "location": [56.555236, 13.074023],
@@ -1794,7 +1799,6 @@
       { "name": "Plaskbassäng", "kind": "leisure" }
     ],
     "amenities": ["classes"],
-    "contact": { "phone": "+4643018491" },
     "visit": {
       "notes": ["Uppstigning ur bassängerna 15 minuter innan anläggningen stänger."],
       "links": [{ "title": "Öppettider och priser", "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet" }]
@@ -2538,6 +2542,9 @@
     "format": "botkyrkaTable",
     "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet",
     "hoursUrl": "storvretsbadet/oppettider-storvretsbadet",
+    "contactUrl": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet#h-Kontakt",
+    "contactSelector": ".bot-main__phone-icon, .bot-main__email-icon",
+    "contactSourceOnly": true,
     "district": "Tumba",
     "amenities": [
       "gym",
@@ -3129,6 +3136,9 @@
     "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
     "hoursUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/oppettider-ojeby-simhall/bad/",
     "exceptionsUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/jullov/",
+    "contactUrl": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/#113530accordion-container-1509008811",
+    "contactSelector": ".panel-body > p:has(> strong:contains('Öjebyn')) + p, .panel-body:has(> p > strong:contains('Öjebyn')) > p:has(> strong:contains('Mejladress')) + p, .miniteaser-margin:has(> a[href='https://www.facebook.com/pitesimhallar/'])",
+    "contactSourceOnly": true,
     "directory": "https://www.pitea.se/bad/",
     "address": "Norra Björklundavägen 4",
     "district": "Öjebyn",
@@ -8641,6 +8651,9 @@
     "format": "datedTarnabadet",
     "url": "https://www.tarnabadet.se/",
     "factsUrl": "https://www.sala.se/contactother/15459/",
+    "contactUrl": "https://www.tarnabadet.se/",
+    "contactSelector": "ws-text:has(> p > a[href^='tel:'])",
+    "contactSourceOnly": true,
     "address": "Hustavägen 4",
     "district": "Kumla kyrkby",
     "location": [59.84896, 16.64614],
@@ -19930,6 +19943,9 @@
     "format": "gustavsvikCalendar",
     "url": "https://gustavsvik.se/",
     "hoursUrl": "https://gustavsvik.se/avvikelser/",
+    "contactUrl": "https://gustavsvik.se/priser-och-oppettider/",
+    "contactSelector": "section.gvik-top-text > span, .img:has(> a[href='https://www.facebook.com/368875911394'])",
+    "contactSourceOnly": true,
     "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
     "address": "Stenbackevägen 4",
     "location": [

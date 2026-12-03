@@ -14,7 +14,7 @@ export function receptionContact(html, selector, source, venueName) {
   for (const node of scope.filter(rows).add(scope.find(rows))) {
     const copy = $(node).clone();
     copy.find("br").replaceWith("\n");
-    for (const value of copy.text().split("\n")) {
+    for (const value of copy.text().split(/\n|\s+\|\s+/u)) {
       const line = normal(value);
       const direct = (venueLabel ? line.replace(venueLabel, "") : line).replace(/[–—]/gu, "-");
       // Some clubs list two visitor contacts together. Keep the first published phone.

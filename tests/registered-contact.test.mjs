@@ -48,6 +48,56 @@ test("reads the operator's pool enquiry phone and the municipality's pool bookin
   assert.equal(receptionContact(bookings.replace("booking@example.org", ""), ekobadet.contactSelector, ekobadet.contactUrl), undefined);
 });
 
+test("reception reads a phone and email printed side by side", () => {
+  const source = "https://example.org/bath";
+  assert.deepEqual(receptionContact("<span>019-196900 | pool@example.org</span>", "span", source), {
+    phone: "019-196900", email: "pool@example.org", source,
+  });
+});
+
+test("Laholm contacts select each pool's phone alongside equipment lending", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const heading = (id, number) => `<div class="sv-text-portlet-content"><h2 id="${id}">Pool</h2>
+    <p class="ws-phone"><a href="tel:0737465120">Telefon Fritidsbanken 0737-465 120</a></p>
+    <p><a href="mailto:lending@example.org">Equipment lending</a></p>
+    <p class="ws-phone"><a href="tel:${number.replaceAll(" ", "")}">Telefon ${number}</a></p></div>`;
+  const page = heading("h-FlammabadetiKnared", "0430-504 27") + heading("h-Veingebadet", "0430-184 91");
+  for (const [id, phone] of [["flammabadet", "0430-504 27"], ["veingebadet", "0430-184 91"]]) {
+    const venue = venues.find(v => v.id === id);
+    const contact = receptionContact(page, venue.contactSelector, venue.contactUrl);
+    assert.equal(contact.phone, phone);
+    assert.equal(contact.email, undefined);
+  }
+});
+
+test("a reviewed visitor contact overrides the city directory and only verified contact survives an outage", async () => {
+  const { importRegistered } = await import("../scripts/registered.mjs");
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "tarnabadet");
+  const stamp = "2026-12-03T08:00:00Z";
+  const opening = "<h2>Sommaren 2026</h2><p>Öppet dagligen 15/6 - 15/8 kl 11.00-18.00</p><p>Entrén stänger kl 17.30.</p>";
+  const visitor = opening + '<ws-text><p><a href="mailto:pool@example.org">Pool</a></p>'
+    + '<p><a href="tel:0764254270">076-4254270</a></p></ws-text><p><a href="mailto:jobs@example.org">Jobs</a></p>';
+  const city = '<main><a href="mailto:city@example.org">City</a></main>';
+  const trySource = async (label, run) => {
+    if (label === venue.name || label === venue.url || label === venue.factsUrl) {
+      try { return await run(); } catch { return undefined; }
+    }
+  };
+  const refresh = async (page, prior) => (await importRegistered(async url => {
+    if (url === venue.url && page) return page;
+    if (url === venue.factsUrl) return city;
+    throw new Error("offline");
+  }, trySource, { facilities: prior ? [prior] : [] }, stamp, "2026-12-03"))[0];
+  const fresh = await refresh(visitor);
+  const section = fresh.sections[0];
+  assert.deepEqual(section.contact, { phone: "076-4254270", email: "pool@example.org", facebook: undefined, source: venue.url });
+  const stale = { ...fresh, sections: [{ ...section, contact: { email: "city@example.org", source: venue.factsUrl } }] };
+  assert.equal((await refresh(opening, stale)).sections[0].contact, undefined);
+  assert.equal((await refresh(undefined, stale)).sections[0].contact, undefined);
+  assert.deepEqual((await refresh(undefined, fresh)).sections[0].contact, section.contact);
+});
+
 test("the school calendar sets swimming dates while reception comes from the pool page", async () => {
   const { importRegistered } = await import("../scripts/registered.mjs");
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
