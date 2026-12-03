@@ -139,9 +139,9 @@ test("Midgårdsbadet reads each indoor basin temperature from its own map headin
   assert.deepEqual(section.pools[1].temperature, [32, 32]);
 });
 
-test("Gustavsbergsbadet distinguishes approximate water temperature and the named hot-tub range", () => {
+test("Gustavsbergsbadet distinguishes approximate water temperature, named ranges, and air temperature", () => {
   const venue = venues.find(item => item.id === "gustavsbergsbadet");
-  const [lapConfig, adventureConfig] = venue.poolTemperatures;
+  const [lapConfig, adventureConfig, teachingConfig] = venue.poolTemperatures;
   const section = { pools: venue.pools };
   const checkedAt = "2026-12-03T20:20:00Z";
   const lapSource = { url: lapConfig.url, checkedAt };
@@ -149,16 +149,20 @@ test("Gustavsbergsbadet distinguishes approximate water temperature and the name
   const lap = `<main><ul><li>Bassängens storlek: 25x12,5 meter</li><li>Vattnets temperatur: ~ 27°C</li>
     <li>Temperatur i luften: ~ 28°C</li></ul></main>`;
   const adventure = `<main><p>Temperaturer i anläggningen<br>Äventyrsbad: 28-30°C<br>Babyplask: 30-32°C<br>
-    Varm bubbelpool: 35-37°C<br>I luften: ~ 30°C</p></main>`;
+    Varm bubbelpool: 35-37°C<br>I luften: ~ 30°C</p>
+    <p>Undervisningsbassängen<br>Det finns även en bassäng med höj- och sänkbar botten. Den är 10x6 meter stor med en vattentemperatur på 31-33°C och ~ 31°C i luften.</p></main>`;
   const apply = (target, prior, lapHtml, adventureHtml, stamp) => {
     refreshNamedPoolTemperatures(target, prior, lapConfig, lapHtml, { ...lapSource, checkedAt: stamp });
     refreshNamedPoolTemperatures(target, prior, adventureConfig, adventureHtml, { ...adventureSource, checkedAt: stamp });
+    refreshNamedPoolTemperatures(target, prior, teachingConfig, adventureHtml, { ...adventureSource, checkedAt: stamp });
   };
   apply(section, undefined, lap, adventure, checkedAt);
   const mainPool = section.pools.find(pool => pool.kind === "lap");
   const hotTub = section.pools.find(pool => pool.name === "Varm bubbelpool");
   assert.deepEqual(mainPool, { ...venue.pools[0], temperatureApproximate: 27, temperatureSource: lapSource });
   assert.deepEqual(hotTub, { name: "Varm bubbelpool", kind: "leisure", temperature: [35, 37], temperatureSource: adventureSource });
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [undefined, [31, 33], [28, 30], [30, 32], [35, 37]]);
+  assert.ok(section.pools.slice(1).every(pool => pool.temperatureSource.url === adventureSource.url));
 
   const prior = { pools: section.pools };
   const later = "2026-12-04T20:20:00Z";
@@ -166,7 +170,9 @@ test("Gustavsbergsbadet distinguishes approximate water temperature and the name
   apply(outage, prior, undefined, undefined, later);
   assert.deepEqual(outage, prior);
 
-  apply(section, prior, lap.replace("~ 27°C", "minst 27°C"), adventure.replace("Varm bubbelpool:", "Ångbastu:"), later);
+  apply(section, prior, lap.replace("~ 27°C", "minst 27°C"),
+    adventure.replace("Varm bubbelpool:", "Ångbastu:").replace("Äventyrsbad: 28-30°C", "Äventyrsbad:").replace("Babyplask: 30-32°C", "Babyplask:")
+      .replace("31-33°C och ~ 31°C i luften", "begäran och ~ 31°C i luften"), later);
   assert.deepEqual(section.pools, venue.pools);
 });
 

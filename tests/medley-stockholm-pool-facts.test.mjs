@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseMedley } from "../scripts/medley.mjs";
-import { collectStockholmMedleyPoolFacts } from "../scripts/medley-stockholm-pool-facts.mjs";
+import { collectStockholmMedleyPoolFacts, retainStockholmMedleyPoolNotes } from "../scripts/medley-stockholm-pool-facts.mjs";
 
 const today = "2026-12-03";
 const checkedAt = today + "T19:00:00Z";
@@ -18,6 +18,12 @@ test("Medley reads basin-specific teaching lengths and keeps Myrsjö's basins pl
     ["lap", 25, [27, 27]], ["teaching", 12, [29, 29]], ["teaching", 10, [33, 33]],
   ]);
   assert.equal(section.pools[0].lanes, 12);
+  assert.deepEqual(section.visit.notes, [
+    "25-metersbassängen är 1,2–1,8 meter djup.",
+    "Undervisningsbassängen är 12 × 7,5 meter och 0,9 meter djup.",
+    "Multibassängen är 10 × 5 meter och har höj- och sänkbar botten. Maxdjupet är 2 meter.",
+  ]);
+  assert.equal(section.visit.links[0].url, solna.url + "bad/");
 
   const myrsjo = venue("myrsjo-badhus");
   const planned = "<p>1 motions- och träningsbassäng om 25 x 20 meter</p>"
@@ -30,6 +36,30 @@ test("Medley reads basin-specific teaching lengths and keeps Myrsjö's basins pl
   assert.deepEqual(facility.sections[0].pools.find(pool => pool.name === "Multibassäng"),
     { name: "Multibassäng", kind: "teaching", length: 12.5 });
   assert.equal(facility.sections[0].pools.some(pool => pool.lanes || pool.temperature), false);
+});
+
+test("Medley records named Söra depths and checks current Täby inventory before using built dimensions", () => {
+  const sora = venue("sora-simhall");
+  const taby = venue("taby-simhall");
+  const parse = (facility, facts, url = facility.url + "bad/") =>
+    parseMedley(facility, home, publicWeek, page(url, facts), today, checkedAt).sections[0].visit;
+  const soraFacts = "<h3>Bassänger</h3><div><p>Vi har en stor bassäng på 25x12,4 meter med ett djup på 1,90 m och en undervisningsbassäng på 9x6 meter med ett djup på 70-80 cm.</p></div>"
+    + "<h3>Barnplask</h3><div><p>Plaskbassängen är cirka 30 cm djup.</p></div>";
+  const soraVisit = parse(sora, soraFacts);
+  assert.deepEqual(soraVisit.notes, [
+    "25-metersbassängen är 25 × 12,4 meter och 1,90 meter djup.",
+    "Undervisningsbassängen är 9 × 6 meter och 70–80 centimeter djup.",
+    "Barnplasket är cirka 30 centimeter djupt.",
+  ]);
+  assert.deepEqual(parse(sora, soraFacts, taby.url + "bad/").notes, []);
+  const restored = { notes: [], links: [] };
+  retainStockholmMedleyPoolNotes(sora, restored, soraVisit);
+  assert.deepEqual(restored, soraVisit);
+  const tabyFacts = "<h3>Bassänger</h3><div><p>Vi har 4 bassänger. Bland annat en 50x25 meter delbar simbassäng med 10 banor och två varma multibassänger med höj- och sänkbar botten</p></div>";
+  const tabyVisit = parse(taby, tabyFacts);
+  assert.equal(tabyVisit.notes.length, 2);
+  assert.match(tabyVisit.links[0].url, /bilaga-1-referensprojektpdf/u);
+  assert.deepEqual(parse(taby, tabyFacts.replace("två varma multibassänger", "en undervisningsbassäng")).notes, []);
 });
 
 test("Medley keeps the operator's weather-dependent readings approximate", async () => {

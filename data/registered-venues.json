@@ -3011,7 +3011,15 @@
       "selector": "main p:contains('Temperaturer i anläggningen')",
       "splitLineBreaks": true,
       "valueOnly": true,
-      "prefixes": { "Varm bubbelpool": "Varm bubbelpool:" }
+      "prefixes": { "Äventyrsbadet": "Äventyrsbad:", "Babyplask": "Babyplask:", "Varm bubbelpool": "Varm bubbelpool:" }
+    }, {
+      "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html",
+      "selector": "main p:contains('Undervisningsbassängen'):contains('vattentemperatur')",
+      "splitLineBreaks": true,
+      "splitSentences": true,
+      "valueOnly": true,
+      "valueBefore": " och ~ ",
+      "prefixes": { "Undervisningsbassängen": "Den är 10x6 meter stor med en vattentemperatur på " }
     }],
     "poolLaneCounts": {
       "url": "https://docs.google.com/spreadsheets/d/1UFRQQRbcO0rVXEvb93pXrqU3WzUZHy1rKFOvoB_NX3s/gviz/tq?tqx=out:html&headers=0",
@@ -3077,27 +3085,15 @@
       {
         "name": "Undervisningsbassängen",
         "kind": "teaching",
-        "length": 10,
-        "temperature": [
-          31,
-          33
-        ]
+        "length": 10
       },
       {
         "name": "Äventyrsbadet",
-        "kind": "leisure",
-        "temperature": [
-          28,
-          30
-        ]
+        "kind": "leisure"
       },
       {
         "name": "Babyplask",
-        "kind": "leisure",
-        "temperature": [
-          30,
-          32
-        ]
+        "kind": "leisure"
       },
       {
         "name": "Varm bubbelpool",
@@ -3110,7 +3106,8 @@
         "Undervisningsbassängen är 10 × 6 meter och har höj- och sänkbar botten.",
         "Undervisningsbassängen är ofta reserverad för simskola, men kan användas av badgäster när den är ledig.",
         "Relaxens bastur kräver relaxentré och har 18-årsgräns. Förboka för garanterad plats på helgen.",
-        "Babyplask ingår i äventyrsbadet. Barn under tre år behöver tätslutande babybadbyxor. För att bada själv behöver barnet ha fyllt 12 år och vara simkunnigt."
+        "Babyplask ingår i äventyrsbadet. Barn under tre år behöver tätslutande babybadbyxor. För att bada själv behöver barnet ha fyllt 12 år och vara simkunnigt.",
+        "Babyplasket är cirka 10–50 centimeter djupt i tre steg."
       ],
       "links": [
         { "title": "Relaxentré och bokning", "url": "https://www.varmdo.se/gustavsbergsbadet/relaxharmoni.4.4e920ca319618e167edfc95.html" },

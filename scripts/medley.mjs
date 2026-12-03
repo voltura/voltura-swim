@@ -4,7 +4,7 @@ import { addDays, weekday } from "../src/availability.ts";
 import { collectSoraPoolTemperatures, hasNamedTemperatureSource, refreshMedleyPoolTemperatures } from "./medley-pool-temperatures.mjs";
 import { collectMedleyLanes, solnaMaintenancePool } from "./medley-lanes.mjs";
 import { collectFamilyPoolTemperatures } from "./medley-family-temperatures.mjs";
-import { applyStockholmMedleyPoolLengths, collectStockholmMedleyPoolFacts } from "./medley-stockholm-pool-facts.mjs";
+import { appendStockholmMedleyPoolNotes, applyStockholmMedleyPoolLengths, collectStockholmMedleyPoolFacts, retainStockholmMedleyPoolNotes } from "./medley-stockholm-pool-facts.mjs";
 import { collectSkarblacka } from "./skarblacka.mjs";
 import { applyAccessibilityGuide } from "./municipal-accessibility.mjs";
 import { addLinkedVisitorAmenities, facilityPageText, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
@@ -861,6 +861,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     links: [...new Map(links.filter(link => /^(?:priser|hitta hit(?:\/kontakt)?|trivselregler|inför ditt besök)$/iu.test(link.title))
       .filter(link => new URL(link.url).pathname.startsWith("/" + venue.id + "/")).map(link => [link.url, link])).values()].slice(0, 5),
   };
+  appendStockholmMedleyPoolNotes(venue, factsPage, visit);
   const id = "medley-" + venue.id;
   const district = normal(jsonLd.address.addressLocality ?? "").replace(/,\s*Sverige$/iu, "");
   const officialContact = contactHtml ? load(contactHtml) : null;
@@ -1117,6 +1118,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
+        if (!facts) retainStockholmMedleyPoolNotes(venue, updated.sections[0].visit, prior?.sections[0].visit);
         if (venue.id === "nackenbadet") await Promise.all([
           collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
           collectNackenbadetDivingTower(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),

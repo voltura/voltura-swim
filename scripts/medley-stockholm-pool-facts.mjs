@@ -25,6 +25,14 @@ const lengthStatements = {
 const schoolUrl = "https://www.nacka.se/uppleva--gora/simhallar/simskola_ansok/";
 const nackaSimhallUrl = "https://www.nacka.se/uppleva--gora/simhallar/nacka-simhall/";
 const nackenbadetUrl = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
+const tabyProjectUrl = "https://meetingsplus.danderyd.se/valkommen-till-danderyds-kommuns-motesportal-sv/namnder-styrelser/kommunstyrelsen/kommunstyrelsen-2023-04-24/agenda/bilaga-1-referensprojektpdf?downloadMode=open#page=1";
+const measurementLink = "Bassängmått hos Medley";
+const tabyProjectLink = "Täby simhalls färdigställda bassänger";
+const measurementNote = {
+  "solna-simhall": /^(?:(?:25-metersbassängen|Undervisningsbassängen) är .* meter djup|Multibassängen är .* Maxdjupet är \d+(?:,\d+)? meter)\.$/u,
+  "sora-simhall": /^(?:(?:25-metersbassängen|Undervisningsbassängen) är .* djup|Barnplasket är cirka \d+ centimeter djupt)\.$/u,
+  "taby-simhall": /^(?:50-metersbassängen är 50 × 25 meter och .* meter djup|Multibassängerna är .* reglerbart djup 0–1,8 meter)\.$/u,
+};
 
 function findPool(pools, kind, pattern) {
   const matches = pools.filter(pool => pool.kind === kind && pattern.test(pool.name));
@@ -53,6 +61,59 @@ export function applyStockholmMedleyPoolLengths(venue, $, { pools }) {
     if (pool) Object.assign(pool, { name, length });
     else if (!pools.some(pool => alias.test(pool.name))) pools.push({ name, kind: "teaching", length });
   }
+}
+
+function teaser($, heading) {
+  const headings = $("main h3").filter((_, node) => normal($(node).text()) === heading);
+  return headings.length === 1 ? normal(headings.next().text()) : "";
+}
+
+export function appendStockholmMedleyPoolNotes(venue, $, visit) {
+  const url = venue.url + "bad/";
+  if (!Object.hasOwn(measurementNote, venue.id) || $("link[rel=canonical]").attr("href") !== url) return;
+  const notes = [];
+  if (venue.id === "solna-simhall") {
+    const overview = $("main article > p").toArray().map(node => normal($(node).text()))
+      .find(line => /^Nya Solna simhall invigdes\b/iu.test(line)) ?? "";
+    const lap = overview.match(/\b25 metersbassängen[^.()]*\(djup (\d+,\d+)\s*[-–]\s*(\d+,\d+) meter\)/iu);
+    if (lap) notes.push(`25-metersbassängen är ${lap[1]}–${lap[2]} meter djup.`);
+    const teaching = overview.match(/\bUndervisningsbassängen som är (\d+)[x×](\d+(?:,\d+)?) meter med (\d+(?:,\d+)?) meters djup/iu);
+    if (teaching) notes.push(`Undervisningsbassängen är ${teaching[1]} × ${teaching[2]} meter och ${teaching[3]} meter djup.`);
+    const multi = overview.match(/\bmultibassäng med höj- och sänkbar botten\. Den är (\d+)[x×](\d+(?:,\d+)?) meter med (\d+(?:,\d+)?) meters djup/iu);
+    if (multi) notes.push(`Multibassängen är ${multi[1]} × ${multi[2]} meter och har höj- och sänkbar botten. Maxdjupet är ${multi[3]} meter.`);
+  }
+  if (venue.id === "sora-simhall") {
+    const overview = teaser($, "Bassänger");
+    const lap = overview.match(/^Vi har en stor bassäng på 25[x×](\d+(?:,\d+)?) meter med ett djup på (\d+(?:,\d+)?) m\b/iu);
+    if (lap) notes.push(`25-metersbassängen är 25 × ${lap[1]} meter och ${lap[2]} meter djup.`);
+    const teaching = overview.match(/\ben undervisningsbassäng på (\d+)[x×](\d+(?:,\d+)?) meter med ett djup på (\d+)\s*[-–]\s*(\d+) cm/iu);
+    if (teaching) notes.push(`Undervisningsbassängen är ${teaching[1]} × ${teaching[2]} meter och ${teaching[3]}–${teaching[4]} centimeter djup.`);
+    const splash = teaser($, "Barnplask").match(/\bPlaskbassängen är cirka (\d+) cm djup\./iu);
+    if (splash) notes.push(`Barnplasket är cirka ${splash[1]} centimeter djupt.`);
+  }
+  // The completed reference project gives the as-built measurements. Require the current
+  // operator's inventory to still describe the same lap and adjustable multi-purpose pools.
+  if (venue.id === "taby-simhall" && /\b50\s*[x×]\s*25 meter delbar simbassäng[^.]*\btvå varma multibassänger med höj- och sänkbar botten\b/iu.test(teaser($, "Bassänger"))) {
+    visit.notes.push("50-metersbassängen är 50 × 25 meter och 1,2–3,8 meter djup.",
+      "Multibassängerna är 12,5 × 6 meter respektive 16,5 × 8 meter och har reglerbart djup 0–1,8 meter.");
+    visit.links.push({ title: tabyProjectLink, url: tabyProjectUrl });
+  }
+  if (notes.length) {
+    visit.notes.push(...notes);
+    visit.links.push({ title: measurementLink, url });
+  }
+}
+
+export function retainStockholmMedleyPoolNotes(venue, visit, prior) {
+  if (!Object.hasOwn(measurementNote, venue.id)) return;
+  const [title, url] = venue.id === "taby-simhall"
+    ? [tabyProjectLink, tabyProjectUrl] : [measurementLink, venue.url + "bad/"];
+  const link = prior?.links.find(link => link.title === title && link.url === url);
+  if (!link) return;
+  const notes = prior.notes.filter(note => measurementNote[venue.id].test(note));
+  if (!notes.length) return;
+  visit.notes.push(...notes);
+  visit.links.push(link);
 }
 
 async function officialLines(url, heading, fetchOfficial, trySource) {

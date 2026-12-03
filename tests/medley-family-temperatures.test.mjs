@@ -35,3 +35,22 @@ test("Medley family-bath prose skips conflicting, generic and activity-specific 
   const split = "<p>Den största simbassängen har olympiska mått, dvs 50x25 meter. Bassängen är delbar på mitten till 25x25 och 23,5x25 meter och håller 28 graders temperatur.</p>";
   assert.deepEqual(familyPoolTemperatures(p(split)), [{name:"Simbassäng",kind:"lap",temperature:[28,28]}]);
 });
+
+test("Täby's family fact box gives three named depths alongside the separate adult hot-tub reading", async () => {
+  const taby = { id: "taby-simhall", url: "https://www.medley.se/taby-simhall/" };
+  const familyUrl = taby.url + "bad/familjebad/";
+  const contents = '<ul class="fact-box"><li>Vattentemperatur 30-34° (vuxenbubbelpool 36)</li><li>Barnplask, djup 0,2 meter</li>'
+    + "<li>Bassäng med strömkanal och vattenfall 1,2 meter djup</li><li>Barnbubbelpool 0,5 meter</li><li>Vuxenbubbelpool 36°</li></ul>";
+  const refresh = async (facts, prior) => {
+    const updated = section();
+    await collectFamilyPoolTemperatures(taby, updated, prior, "<main/>", fetch(facts), trySource, stamp);
+    return updated;
+  };
+  const first = await refresh(page(contents).replace(url, familyUrl));
+  assert.deepEqual(first.visit.notes, ["Barnplasket är 0,2 meter djupt.", "Bassängen med strömkanal och vattenfall är 1,2 meter djup.",
+    "Barnbubbelpoolen är 0,5 meter djup."]);
+  assert.equal(first.visit.links[0].url, familyUrl);
+  assert.deepEqual(first.pools.filter(pool => pool.temperature).map(pool => [pool.name, pool.temperature]), [["Vuxenbubbelpool", [36, 36]]]);
+  assert.deepEqual(await refresh("", first), first);
+  assert.deepEqual(await refresh(page("<p>Vattentemperatur 30–34 °C.</p>").replace(url, familyUrl), first), section());
+});

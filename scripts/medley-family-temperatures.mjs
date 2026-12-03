@@ -57,19 +57,47 @@ export function familyPoolTemperatures($) {
   return [...pools.values()].filter(Boolean);
 }
 
+const familyDepthLink = "Bassängdjup i Täbys familjebad";
+const familyDepthPatterns = [
+  ["Barnplasket", /^Barnplask, djup (\d+,\d+) meter$/iu],
+  ["Bassängen med strömkanal och vattenfall", /^Bassäng med strömkanal och vattenfall (\d+,\d+) meter djup$/iu],
+  ["Barnbubbelpoolen", /^Barnbubbelpool (\d+,\d+) meter$/iu],
+];
+
+function tabyFamilyDepths($) {
+  const lines = $("main article .fact-box li").toArray().map(node => normal($(node).text()));
+  return familyDepthPatterns.flatMap(([label, pattern]) => {
+    const values = new Set(lines.flatMap(line => pattern.exec(line)?.slice(1) ?? []));
+    return values.size === 1 ? [`${label} är ${values.values().next().value} meter ${label === "Barnplasket" ? "djupt" : "djup"}.`] : [];
+  });
+}
+
 export async function collectFamilyPoolTemperatures(venue, section, prior, facts, fetchOfficial, trySource, checkedAt) {
   if (!reviewedFamilyPages.has(venue.id)) return;
   const url = venue.url + (venue.id === "sollentuna-sim-och-sporthall" ? "familjebad/" : "bad/familjebad/");
   if (!facts) {
     if (prior?.sources.details?.url === url) section.sources.details = prior.sources.details;
-    return;
+    if (venue.id !== "taby-simhall") return;
   }
-  const current = await trySource(url, async () => {
+  const current = facts && await trySource(url, async () => {
     const $ = load(await fetchOfficial(url));
     if ($("link[rel=canonical]").attr("href") !== url) throw new Error("Unrecognized Medley family-bath page");
-    return familyPoolTemperatures($).map(pool => ({ ...pool, temperatureSource: { url, checkedAt } }));
+    return {
+      readings: familyPoolTemperatures($).map(pool => ({ ...pool, temperatureSource: { url, checkedAt } })),
+      depths: venue.id === "taby-simhall" ? tabyFamilyDepths($) : [],
+    };
   });
-  const readings = current ?? prior?.pools?.filter(pool => pool.temperatureSource?.url === url) ?? [];
+  if (venue.id === "taby-simhall") {
+    const depths = current?.depths ?? (prior?.visit?.links.some(link => link.url === url && link.title === familyDepthLink)
+      ? prior.visit.notes.filter(note => familyDepthPatterns.some(([label]) => note.startsWith(label + " är ") && / meter djupt?\.$/u.test(note))) : []);
+    if (depths.length) {
+      section.visit ??= { notes: [], links: [] };
+      section.visit.notes.push(...depths);
+      section.visit.links.push({ title: familyDepthLink, url });
+    }
+  }
+  if (!facts) return;
+  const readings = current?.readings ?? prior?.pools?.filter(pool => pool.temperatureSource?.url === url) ?? [];
   if (!readings.length) return;
   for (const reading of readings) {
     const matches = section.pools.filter(pool => basinKey(pool) === basinKey(reading));
