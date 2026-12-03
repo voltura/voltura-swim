@@ -875,7 +875,10 @@
       { "name": "Äventyrsplask", "kind": "leisure" }
     ],
     "visit": {
-      "notes": ["Äventyrsplask är 20–40 cm djupt och har små rutschkanor och sprutande näckrosor."],
+      "notes": [
+        "Motionsbassängen är 25 × 12,5 meter och 0,9–1,8 meter djup.",
+        "Äventyrsplask är 20–40 cm djupt och har små rutschkanor och sprutande näckrosor."
+      ],
       "links": [{ "title": "Om Äventyrsplask", "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet#h-Aventyrsplask" }]
     },
     "amenities": ["sauna", "gym", "classes"],
@@ -906,8 +909,12 @@
     "location": [62.295122, 17.380177],
     "pools": [
       { "name": "Stora bassängen", "length": 25, "kind": "lap" },
-      { "name": "Lilla bassängen", "kind": "teaching" }
+      { "name": "Lilla bassängen", "length": 12, "kind": "teaching" }
     ],
+    "visit": {
+      "notes": ["Lilla bassängen är 12 × 6 meter."],
+      "links": [{ "title": "Bassängmått hos Sundsvalls kommun", "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/boka-lokal/hyror-och-villkor-for-idrottsanlaggningar-och-lokaler" }]
+    },
     "swimHeadings": ["Stora bassängen", "Lilla bassängen"],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "photoSources": [{
@@ -1124,7 +1131,10 @@
     "swimHeadings": ["Bad"],
     "amenities": ["sauna", "gym", "classes"],
     "visit": {
-      "notes": ["På helgerna kan vattentemperaturen i inomhusbassängen nå 32 °C."],
+      "notes": [
+        "Inomhusbassängen är 12,5 × 7,5 meter.",
+        "På helgerna kan vattentemperaturen i inomhusbassängen nå 32 °C."
+      ],
       "links": [{ "title": "Adress hos Destination Sundsvall", "url": "https://destinationsundsvall.se/destination/se-och-gora/se-och-gora/2026-01-21-stodehuset" }]
     },
     "photoSources": [{
@@ -1239,7 +1249,10 @@
       { "name": "Plaskbassäng", "kind": "leisure" }
     ],
     "visit": {
-      "notes": ["Utomhusbassängen är öppen sommartid. Kontakta Stödehuset för aktuella tider."],
+      "notes": [
+        "Utomhusbassängen är öppen sommartid. Kontakta Stödehuset för aktuella tider.",
+        "Utomhusbassängen är 25 × 12,5 meter."
+      ],
       "links": [{ "title": "Adress hos Destination Sundsvall", "url": "https://destinationsundsvall.se/destination/se-och-gora/se-och-gora/2026-01-21-stodehuset" }]
     },
     "photoSources": [{
@@ -1722,7 +1735,7 @@
       { "name": "Äventyrsbadet", "kind": "leisure", "temperatureApproximate": 30 },
       { "name": "Småbarnsområdet", "kind": "leisure", "quantity": 2, "temperature": [32, 32] },
       { "name": "Bubbelpoolerna i äventyrsbadet", "kind": "leisure", "temperature": [34, 34] },
-      { "name": "Multibassängen", "kind": "teaching" }
+      { "name": "Multibassängen", "length": 25, "kind": "teaching" }
     ],
     "groups": [
       { "heading": "^Äventyrsbadet$", "label": "Äventyrsbadet", "kind": "swim", "poolKind": "leisure", "calendarColumn": "Äventyr" },
@@ -1730,11 +1743,19 @@
     ],
     "amenities": ["sauna", "hotTub", "classes"],
     "visit": {
-      "notes": ["Motions- och träningsbassängen är 25 × 25 meter och kan delas in i 12 träningsbanor eller 10 tävlingsbanor."],
+      "notes": [
+        "Motions- och träningsbassängen är 25 × 25 meter och kan delas in i 12 träningsbanor eller 10 tävlingsbanor.",
+        "Motions- och träningsbassängen är 1,2–2 meter djup.",
+        "Multibassängen är 25 × 8 meter och har höj- och sänkbar botten.",
+        "Rundsimningsbassängen i äventyrsbadet är 120 centimeter djup.",
+        "I småbarnsområdet varierar djupet mellan 0 och 60 centimeter."
+      ],
       "links": [
         { "title": "Badentré och biljettpriser", "url": "https://himlabadet.se/priser/" },
         { "title": "Motions- och träningsbassängen", "url": "https://himlabadet.se/motionssim/motions-och-traningsbassangen/" },
-        { "title": "Äventyrsbadets bassänger", "url": "https://himlabadet.se/aventrysbad/" }
+        { "title": "Äventyrsbadets bassänger", "url": "https://himlabadet.se/aventrysbad/" },
+        { "title": "Småbarnsområdet", "url": "https://himlabadet.se/aventrysbad/smabarnsomrade/" },
+        { "title": "Bassängmått hos Sundsvalls kommun", "url": "https://sundsvall.se/download/18.3d5b5cc71a1ce536ff1817b0/1794821469006/M%C3%B6teshandlingar%20kultur-%20och%20fritid%2018%20november%202026.pdf#page=72" }
       ]
     },
     "photoSources": [
@@ -1757,12 +1778,19 @@
   },
   {
     "id": "himlabadet-utebad",
+    "poolDetailsFormat": "himlabadetOutdoor",
     "amenitiesPage": {
       "url": "https://himlabadet.se/motionssim/utebad/",
       "keys": ["cafe"],
       "evidence": { "cafe": "Antingen handlar du i Himlabadets restaurang eller i vår kiosk nere vid plaskbassängen" }
     },
-    "poolTemperatures": {"allPoolsPrefix": "Utomhusbadet håller"},
+    "poolTemperatures": {
+      "heading": "Sommarbad mitt i stan!",
+      "allPoolsPrefix": "Utomhusbadet håller ",
+      "splitSentences": true,
+      "valueOnly": true,
+      "valueBefore": " varmt"
+    },
     "facilityId": "himlabadet",
     "name": "Himlabadets utebad",
     "municipalityCode": "2281",
@@ -1779,7 +1807,7 @@
     "district": "Sundsvall",
     "location": [62.39426, 17.28896],
     "pools": [
-      { "name": "Motionsbassäng", "length": 50, "temperature": [28, 28], "kind": "lap" },
+      { "name": "Motionsbassäng", "length": 50, "kind": "lap" },
       { "name": "Mellanbassäng", "kind": "leisure" },
       { "name": "Plaskbassäng", "kind": "leisure" }
     ],
@@ -19597,7 +19625,10 @@
       { "name": "Barnpool", "kind": "leisure" }
     ],
     "visit": {
-      "notes": ["Badet ingår i parkens entrébiljett. Under badsäsongen följer poolen normalt parkens tider och stänger kl. 19 på konsertkvällar."],
+      "notes": [
+        "Badet ingår i parkens entrébiljett. Under badsäsongen följer poolen normalt parkens tider och stänger kl. 19 på konsertkvällar.",
+        "Äventyrspoolen brukar hålla 20–26 °C. Vattentemperaturen varierar med vädret."
+      ],
       "links": [{ "title": "Parkens öppettider", "url": "https://www.furuvik.se/oppettider" }]
     },
     "photoSources": [{
@@ -19819,8 +19850,14 @@
       }
     }],
     "poolTemperatures": {
+      "selector": "main p:contains('I simhallen finns en 25-metersbassäng'), main p:contains('I familjebadet finns två pooler'), main p:contains('Undervisningsbassängen används ofta')",
+      "splitSentences": true,
+      "approximate": true,
+      "valueOnly": true,
       "prefixes": {
-        "Familjebassäng": "I familjebadet finns två pooler med en temperatur"
+        "25-metersbassäng": "Vattnet håller en temperatur på ",
+        "Familjebassäng": "I familjebadet finns två pooler med en temperatur på ",
+        "Undervisningsbassäng": "Vattnet är extra varmt, "
       }
     },
     "amenitiesPage": { "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/", "keys": ["relaxArea"] },
@@ -19842,9 +19879,9 @@
       { "heading": "^Familjebad Fjärran", "label": "Familjebad", "kind": "swim", "poolKind": "leisure" }
     ],
     "pools": [
-      { "name": "25-metersbassäng", "kind": "lap", "length": 25, "temperature": [26, 26] },
-      { "name": "Familjebassäng", "kind": "leisure" },
-      { "name": "Undervisningsbassäng", "kind": "teaching", "temperature": [34, 34] }
+      { "name": "25-metersbassäng", "kind": "lap", "length": 25 },
+      { "name": "Familjebassäng", "kind": "leisure", "quantity": 2 },
+      { "name": "Undervisningsbassäng", "kind": "teaching" }
     ],
     "photoSources": [{
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
@@ -19883,7 +19920,7 @@
       }
     ],
     "visit": {
-      "notes": [],
+      "notes": ["50-metersbassängen är 130 centimeter djup vid kortsidorna och 165 centimeter djup i mitten."],
       "links": [
         {
           "title": "Bassänger utomhus",
@@ -20496,6 +20533,9 @@
       { "column": "^Reception$", "label": "Reception", "kind": "entry" }
     ],
     "pools": [{ "name": "Inomhusbassäng", "kind": "lap", "length": 16 }],
+    "visit": {
+      "notes": ["Inomhusbassängen har höj- och sänkbar botten. Djupet under allmänhetens öppettider är 135 centimeter, vilket också är maxdjupet."]
+    },
     "photoSources": [{
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/bada/",
       "images": [
@@ -20994,6 +21034,7 @@
     "district": "Valbo",
     "location": [60.6372454, 17.0064405],
     "pools": [{ "name": "50-metersbassäng", "kind": "lap", "length": 50 }],
+    "visit": { "notes": ["50-metersbassängen är 90–450 centimeter djup."] },
     "photoSources": [{
       "images": [{ "url": "/wp-content/uploads/2026/05/Valbobadet_12.jpg", "caption": "Valbobadets utomhusbassäng" }]
     }]

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { load } from "cheerio";
-import { hagabadetPoolDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, svedalaOutdoorPoolDetails } from "../scripts/registered-pool-details.mjs";
+import { hagabadetPoolDetails, himlabadetOutdoorDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, svedalaOutdoorPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
 
@@ -37,6 +37,35 @@ test("Fyrishov keeps the closure indefinite and reports the operator's reopening
   assert.match(closure.text, /kan öppna tidigt 2028.*stängt sommaren 2027/u);
   const expire = await refresh("2028-07-01", undefined, { facilities: first });
   assert.deepEqual(expire[0].sections[0].closure, { text: venue.closureText, url: venue.hoursUrl });
+});
+
+test("Fjärran Höjderbadet keeps the operator's approximate temperatures on the named indoor basins", () => {
+  const venue = venues.find(v => v.id === "fjarran-hojderbadet");
+  const section = { pools: venue.pools };
+  const source = { url: venue.factsUrl, checkedAt: "2026-12-03T22:00:00Z" };
+  const html = `<main><p>I familjebadet finns två pooler med en temperatur på cirka 30 grader.</p>
+    <p>Undervisningsbassängen används ofta av skolor och föreningar. Vattnet är extra varmt, cirka 34 grader.</p>
+    <p>I simhallen finns en 25-metersbassäng med läktare. Vattnet håller en temperatur på cirka 26 grader.</p>
+    <p>Vattnet håller en temperatur på cirka 37 grader i relaxen.</p></main>`;
+  refreshNamedPoolTemperatures(section, undefined, venue.poolTemperatures, html, source);
+  assert.deepEqual(section.pools.map(pool => [pool.temperature, pool.temperatureApproximate]),
+    [[undefined, 26], [undefined, 30], [undefined, 34]]);
+  assert.ok(section.pools.every(pool => pool.temperatureSource === source));
+  assert.equal(section.pools[1].quantity, 2);
+});
+
+test("Himlabadets utebad scopes three depths and the named outdoor temperature", () => {
+  const venue = venues.find(v => v.id === "himlabadet-utebad");
+  const date = "2026-12-03", checkedAt = date + "T22:00:00Z";
+  const html = `<main><h2>Sommarbad mitt i stan!</h2><p>Utomhusbadet håller 28 grader varmt. Här finns tre bassänger.</p>
+    <p>50-metersbassängen 120-180 cm djup.<br>Mellanbassängen 60-90 cm djup.<br>Barnplasken 0-30 cm djup.</p>
+    <h2>Annat bad</h2><p>Utomhusbadet håller 35 grader varmt. 50-metersbassängen 100-160 cm djup.</p></main>`;
+  const section = { pools: venue.pools };
+  refreshNamedPoolTemperatures(section, undefined, venue.poolTemperatures, html, { url: venue.url, checkedAt });
+  assert.deepEqual(section.pools.map(pool => pool.temperature?.[0]), [28, 28, 28]);
+  const details = himlabadetOutdoorDetails(load(html), venue.url, venue);
+  assert.deepEqual(details.notes, ["50-metersbassängen är 120–180 centimeter djup.",
+    "Mellanbassängen är 60–90 centimeter djup.", "Plaskbassängen är 0–30 centimeter djup."]);
 });
 
 test("Halmstad scopes the named outdoor depths and the published basin heating targets", async () => {

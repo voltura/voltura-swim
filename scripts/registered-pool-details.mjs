@@ -4,6 +4,23 @@ import { facilityPageText, visitorInfoLines } from "./visitor-amenities.mjs";
 
 const number = value => Number(value.replace(",", "."));
 
+export function himlabadetOutdoorDetails($, _url, venue) {
+  const rows = facilityPageText($, "Sommarbad mitt i stan!").flatMap(line => line.split(/(?<=\.)\s+/u));
+  const notes = [];
+  for (const [label, sourceName] of [
+    ["50-metersbassängen", "50-metersbassängen"],
+    ["Mellanbassängen", "Mellanbassängen"],
+    ["Plaskbassängen", "Barnplasken"],
+  ]) {
+    const pattern = new RegExp(`^${sourceName} (\\d{1,3})\\s*[-–]\\s*(\\d{1,3}) cm djup\\.$`, "u");
+    const matches = rows.map(row => pattern.exec(row)).filter(Boolean);
+    if (matches.length !== 1) continue;
+    const [, shallow, deep] = matches[0];
+    if (Number(shallow) <= Number(deep)) notes.push(`${label} är ${shallow}–${deep} centimeter djup.`);
+  }
+  return { pools: venue.pools, notes, schedules: [] };
+}
+
 export function svedalaOutdoorPoolDetails($, _url, venue) {
   const rows = facilityPageText($, "Bassänger");
   const notes = [];
