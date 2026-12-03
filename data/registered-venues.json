@@ -24684,6 +24684,7 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "navet-umea",
+    "umeaKompiskortName": "Navet",
     "amenitiesPages": [{
       "url": "https://navet.umea.se/sidor/infordittbesok/tillganglighet.4.cfe8cf1192b3eb72212a4a7.html",
       "accessibilityGuide": {
@@ -24866,6 +24867,7 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "savar-simhall",
+    "umeaKompiskortName": "Sävar simhall",
     "name": "Sävar simhall",
     "format": "sitevisionPoolWeek",
     "url": "https://www.umea.se/savarsimhall",
@@ -24981,6 +24983,7 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "obbolabadet",
+    "umeaKompiskortName": "Obbolabadet",
     "amenitiesPage": {
       "url": "https://www.umea.se/obbolabadet",
       "selector": "main p:contains('Obbolabadet är ett tempererat utebad')",
@@ -25025,6 +25028,7 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "umelagun",
+    "umeaKompiskortName": "Umelagun",
     "amenitiesPages": [{
       "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/bassanger.4.27a2de8b172da059ace1c81.html",
       "keys": ["hotTub"],
@@ -25080,6 +25084,7 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "storsjohallen-aquarena",
+    "umeaKompiskortName": "Storsjöhallen",
     "amenitiesPages": [{
       "url": "https://www.umea.se/web/storsjohallen/oppettiderpriser.4.f60a3e617a56bfaa633180.html",
       "keys": ["cafe"],
@@ -25193,6 +25198,7 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "vallabadet",
+    "umeaKompiskortName": "Vallabadet",
     "name": "Vallabadet",
     "format": "seasonNotice",
     "url": "https://www.umea.se/vallabadet",

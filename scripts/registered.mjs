@@ -24,6 +24,7 @@ import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 const municipalityNames = new Map(geography.municipalities);
 const lundKamratkortUrl = "https://lund.se/omsorg-och-stod/funktionsnedsattning/stod-for-dig-med-funktionsnedsattning/kamratkortet";
 const lundKamratkortNote = "När badet är öppet går en stödperson in gratis med Kamratkortet. Du som har kortet betalar ordinarie inträde.";
+const umeaKompiskortUrl = "https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet.4.1c16b00a1742340e02e2446.html";
 const factPagePools = { parkbadetKronan: parkbadetKronanDetails, koppelhallan: koppelhallanDetails, ronneby: ronnebyPoolDetails, vallentuna: vallentunaPoolDetails, norrahammar: norrahammarPoolDetails, rosenlund: rosenlundPoolDetails, hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, halmstadOutdoor: halmstadOutdoorPoolDetails, malmoOutdoor: malmoOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails, hagabadet: hagabadetPoolDetails, pitea: piteaPoolDetails, sommarland: sommarlandPoolDetails, svedalaOutdoor: svedalaOutdoorPoolDetails, himlabadetOutdoor: himlabadetOutdoorDetails };
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
@@ -16742,6 +16743,18 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         if (venue.visitPages) {
           await refreshRegisteredVisitPages(facility.sections[0], prior, venue.visitPages, fetchOfficial, trySource);
+        }
+        if (venue.umeaKompiskortName) {
+          await refreshRegisteredVisitPages(facility.sections[0], prior, [{
+            url: umeaKompiskortUrl,
+            title: "Kompiskortet på Umeås bad",
+            requiredText: "^Med Kompiskortet kan du gå två personer till priset av en\\b",
+            rules: [{
+              selector: "main li:has(> ul):contains('på de kommunala baden i Umeå gäller Kompiskortet på inträde') > ul > li",
+              pattern: "^" + venue.umeaKompiskortName + "(?: Länk till annan webbplats, öppnas i nytt fönster\\.)?$",
+              text: "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis.",
+            }],
+          }], fetchOfficial, trySource);
         }
         if (venue.pluspolareName) {
           await refreshJonkopingPluspolare(facility.sections[0], prior, venue.pluspolareName, fetchOfficial, trySource);
