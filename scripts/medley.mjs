@@ -46,6 +46,7 @@ const poolFactsPaths = {
   rasslabadet: "tillganglighetsinformation-rasslabadet/",
 };
 const poolFactsUrl = venue => venue.url + (poolFactsPaths[venue.id] ?? (venue.id === "goco" ? "simning/" : "bad/"));
+const nackenbadetMunicipalPage = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
 const outdoorSections = {
   hjortensbergsbadet: {
     facilityName: "Hjortensbergsbadet",
@@ -145,14 +146,15 @@ function isoDate(label, today) {
 
 export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
-  let cafeHours = false;
+  const amenityHours = new Set();
   const groups = $("table tbody tr").toArray().flatMap(row => {
     const cells = $(row).children("td").toArray();
     const label = normal($(cells[0]).text());
     const kind = Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
       ? "swim" : rowKind(label, venue.environment === "outdoor");
-    const cafe = /^(?:café|kafé)$/iu.test(label);
-    if ((!kind && !cafe) || cells.length !== 8) return [];
+    const amenity = /^(?:café|kafé)$/iu.test(label) ? "cafe"
+      : /^hopptorn$/iu.test(label) ? "divingTower" : undefined;
+    if ((!kind && !amenity) || cells.length !== 8) return [];
     const restricted = /kvinnosim|bokad aktivitet|endast motionssim från/iu.test(label) || venue.id === "solskiftesbadet";
     const week = cells.slice(1).map(cell => {
       const el = $(cell);
@@ -160,8 +162,8 @@ export function medleyHours($, venue, today, checkedAt) {
       if (!values.length) return el.find(".closed").length || /stängt/iu.test(el.text()) ? [] : null;
       return timePairs(values)?.map(interval => ({ ...interval, ...(restricted ? { restricted: true } : {}) })) ?? null;
     });
-    if (cafe) {
-      if (week.some(day => day?.length)) cafeHours = true;
+    if (amenity) {
+      if (week.some(day => day?.length)) amenityHours.add(amenity);
       return [];
     }
     const poolLength = label.match(/\b(25|50)[ -]*m(?:eters?)?\b/iu)?.[1];
@@ -213,7 +215,8 @@ export function medleyHours($, venue, today, checkedAt) {
     if (counterpart) exceptions.push(...exceptions.filter(exception => exception.label === group.label && exception.kind === "swim")
       .map(exception => ({ ...exception, kind: "gym" })));
   }
-  return { hours, exceptions, notices, source, cafeHours };
+  return { hours, exceptions, notices, source, cafeHours: amenityHours.has("cafe"),
+    divingTowerHours: amenityHours.has("divingTower") };
 }
 
 export function medleyRoster(html) {
@@ -452,6 +455,12 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
   const page = outdoorHtml ? load(outdoorHtml) : null;
   const photos = page ? photosFor(page, website, "main img") : prior?.photos ?? [];
   const pageSource = { url: website, checkedAt };
+  const lines = page ? visitorInfoLines(page) : [];
+  const amenities = page ? visitorAmenities(lines) : prior?.amenities;
+  if (page?.("link[rel=canonical]").attr("href") === website &&
+      lines.some(line => /^\d{1,2}\s*[-–]\s*\d{1,2} meters hopptorn$/iu.test(line))) {
+    amenities.divingTower = { available: true, source: pageSource };
+  }
   const seasonal = page && config.parseSeason?.(page, today, pageSource);
   const published = seasonal && (seasonal.closure || seasonal.hours.some(usableSwimWeek)) ? seasonal : undefined;
   const regular = opening.hours.filter(group => usableSwimWeek(group) && outdoorHoursPattern.test(group.label));
@@ -471,7 +480,7 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
     holidays: [],
     pools: config.pools,
     poolCount: config.pools.length,
-    amenities: { ...(page ? visitorAmenities(visitorInfoLines(page)) : prior?.amenities),
+    amenities: { ...amenities,
       sauna: { available: null }, hotTub: { available: null }, gym: { available: config.gym ?? null }, classes: { available: null } },
     booking: [], schedules: [],
     photos: [...new Map(photos.map(photo => [photo.url, photo])).values()].slice(0, 10),
@@ -601,7 +610,8 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   };
   if (!upcoming) {
     collectFacilityFeatures(section, $, checkedAt, [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text]);
-    if (hoursPage("p").toArray().some(node => /\(\d+:ans hopptorn öppet\)/iu.test(normal(hoursPage(node).text())))) {
+    if ((openingData.divingTowerHours && hoursPage("link[rel=canonical]").attr("href") === source.url) ||
+        hoursPage("p").toArray().some(node => /\(\d+:ans hopptorn öppet\)/iu.test(normal(hoursPage(node).text())))) {
       section.amenities.divingTower = { available: true, source };
     }
   }
@@ -615,11 +625,28 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
 function retainPoolPageAmenities(section, prior) {
   const merged = { ...section.amenities };
   for (const [key, value] of Object.entries(prior.amenities)) {
-    if (value.source?.url === section.website || value.source?.url === section.sources.hours.url) continue;
+    if ([section.website, section.sources.hours.url, nackenbadetMunicipalPage].includes(value.source?.url)) continue;
     // The failed pool page can still supply an independent count or confirmation from the last successful refresh.
     if (!merged[key]?.available || (value.count !== undefined && merged[key].count === undefined)) merged[key] = value;
   }
   return merged;
+}
+
+async function collectNackenbadetSauna(section, prior, fetchOfficial, trySource, checkedAt) {
+  const url = nackenbadetMunicipalPage;
+  const current = await trySource(url, async () => {
+    const page = load(await fetchOfficial(url));
+    if (page("link[rel=canonical]").attr("href") !== url || normal(page("main h1").text()) !== "Näckenbadet") {
+      throw new Error("Unrecognized Näckenbadet municipal page");
+    }
+    return visitorInfoLines(page).some(line =>
+      /^Bastu finns i både damernas och herrarnas omklädningsrum\.?$/iu.test(line) ||
+      /\bDet finns (?:även )?separat dam- och herrbastu\b/iu.test(line));
+  });
+  if (current) section.amenities.sauna = { available: true, count: 2, source: { url, checkedAt } };
+  else if (current === undefined && prior?.amenities.sauna?.source?.url === url) {
+    section.amenities.sauna = prior.amenities.sauna;
+  }
 }
 
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
@@ -654,6 +681,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
+        if (venue.id === "nackenbadet") await collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "solskiftesbadet") await solskiftePoolDetails(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);

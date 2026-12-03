@@ -50,3 +50,50 @@ test("Medley withdraws removed homepage features even if the secondary facts pag
   assert.equal(retry.venues[0].sections[0].amenities.cafe, undefined);
   assert.equal(retry.venues[0].sections[0].amenities.sauna.available, null);
 });
+
+test("Medley assigns a diving tower to the section its sources describe", () => {
+  const open = '<td><time datetime="14:00">14:00</time>–<time datetime="18:00">18:00</time></td>';
+  const closed = '<td><span class="closed">Stängt</span></td>';
+  const parse = (id, towerCell, outdoor) => {
+    const url = `https://www.medley.se/${id}/`;
+    const opening = `<link rel="canonical" href="${url}oppettider/"><table><tbody><tr><td>Simhall</td>${open.repeat(7)}</tr>
+      <tr><td>Hopptorn</td>${closed.repeat(6)}${towerCell}</tr></tbody></table>`;
+    return parseMedley({ id, url, environment: "indoor" }, site([], url), opening,
+      "<main><h3>Hopptorn &amp; svikter</h3></main>", date, checkedAt, undefined, outdoor).sections;
+  };
+  const [lidingo] = parse("lidingo-simhall", open);
+  assert.deepEqual(lidingo.amenities.divingTower, { available: true,
+    source: { url: "https://www.medley.se/lidingo-simhall/oppettider/", checkedAt } });
+  assert.deepEqual(lidingo.hours.map(group => group.label), ["Simhall"]);
+  assert.equal(parse("lidingo-simhall", closed)[0].amenities.divingTower, undefined);
+  const outdoorUrl = "https://www.medley.se/centralbadet/utomhusbad/";
+  const [inside, outside] = parse("centralbadet", closed,
+    `<link rel="canonical" href="${outdoorUrl}"><main><h4>Fakta</h4><ul><li>3-10 meters hopptorn</li></ul></main>`);
+  assert.equal(inside.amenities.divingTower, undefined);
+  assert.deepEqual(outside.amenities.divingTower, { available: true, source: { url: outdoorUrl, checkedAt } });
+});
+
+test("Medley uses Näckenbadet's municipal sauna evidence and keeps its check time on outage", async () => {
+  const municipal = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
+  const operator = "https://www.medley.se/nackenbadet/";
+  const names = ["nackenbadet", ...Array.from({ length: 11 }, (_, i) => "test-" + i)];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + "</div>";
+  const refresh = (state, previous) => importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return directory;
+    if (url === operator) return site([], operator);
+    if (url === operator + "oppettider/") return week;
+    if (url === operator + "bad/" && state !== "removed") return "<main></main>";
+    if (url === municipal && state !== "outage") {
+      return `<link rel="canonical" href="${municipal}"><main><h1>Näckenbadet</h1><ul>
+        <li>${state === "listed" ? "Bastu finns i både damernas och herrarnas omklädningsrum." : "Plaskdamm och barnpool."}</li></ul></main>`;
+    }
+    throw new Error("Source unavailable");
+  }, async (_url, read) => { try { return await read(); } catch { return undefined; } }, previous,
+  previous ? date + "T13:00Z" : checkedAt, date);
+  const confirmed = await refresh("listed");
+  const previous = { facilities: confirmed.venues };
+  const sauna = ({ venues }) => venues[0].sections[0].amenities.sauna;
+  assert.deepEqual(sauna(confirmed), { available: true, count: 2, source: { url: municipal, checkedAt } });
+  assert.deepEqual(sauna(await refresh("outage", previous)), sauna(confirmed));
+  assert.deepEqual(sauna(await refresh("removed", previous)), { available: null });
+});
