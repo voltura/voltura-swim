@@ -6157,6 +6157,10 @@
       "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/relaxen/",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "^Relaxen i simhallen$" }
+    }, {
+      "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/besoka-motala-simhall/",
+      "keys": ["cafe"],
+      "unavailableEvidence": { "cafe": "^För närvarande har vi ingen försäljning i kaféet\\." }
     }],
     "name": "Motala simhall",
     "municipalityCode": "0583",
@@ -17336,9 +17340,9 @@
         "evidence": { "divingTower": "Trampoliner på \\d+ och \\d+ meters höjd samt ett \\d+ meters hopptorn" }
       },
       {
-        "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/parkbadetsrelaxavdelning.9329.html",
+        "url": "https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/infordittbesokpaparkbadet.21129.html",
         "keys": ["relaxArea"],
-        "unavailableEvidence": { "relaxArea": "^Parkbadets Relaxavdelning\\s*[-–]\\s*fortsatt stängd$" }
+        "unavailableEvidence": { "relaxArea": "den del av byggnaden där äventyrsbadet, relaxen och yogasalen ligger\\. Utredningens slutsats är att dessa delar inte kommer att kunna öppna igen\\." }
       }
     ],
     "name": "Parkbadet",
@@ -19253,6 +19257,11 @@
   },
   {
     "id": "landskrona-tillfalliga-simhall",
+    "amenitiesPage": {
+      "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/",
+      "keys": ["babysim"],
+      "unavailableEvidence": { "babysim": "Det hålls inga kurser i babysim, eftersom babysim kräver en mindre bassäng med högre vattentemperatur än vad som finns här\\." }
+    },
     "name": "Tillfälliga simhallen i Landskrona",
     "municipalityCode": "1282",
     "operator": "Landskrona stad",
@@ -20889,8 +20898,11 @@
     "id": "gustavsvik",
     "amenitiesPages": [{
       "url": "https://gustavsvik.se/avvikelser/",
-      "keys": ["hotTub"],
-      "unavailableEvidence": { "hotTub": "Även om Lost City, motionsbadet och Relaxen håller stängt är du fortfarande varmt välkommen till Gustavsvik" }
+      "keys": ["hotTub", "relaxArea"],
+      "unavailableEvidence": {
+        "hotTub": "Även om Lost City, motionsbadet och Relaxen håller stängt är du fortfarande varmt välkommen till Gustavsvik",
+        "relaxArea": "^Nej, Relaxen kommer att vara stängd under perioden\\."
+      }
     }, {
       "url": "https://gustavsvik.se/gymmet/",
       "keys": ["gym"],
@@ -22602,8 +22614,12 @@
       "evidence": { "cafe": "Du är även välkommen till vårt café", "relaxArea": "Bassängerna och relaxen stänger" }
     }, {
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/relaxen.html",
-      "keys": ["hotTub"],
-      "evidence": { "hotTub": "Vi har en varm och skön utomhusjacuzzi" }
+      "keys": ["hotTub", "relaxArea"],
+      "evidence": { "hotTub": "Vi har en varm och skön utomhusjacuzzi" },
+      "unavailableEvidence": {
+        "hotTub": "^Relaxen är tyvärr avstängd tills vidare\\.",
+        "relaxArea": "^Relaxen är tyvärr avstängd tills vidare\\."
+      }
     }, {
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport.html",
       "keys": ["hotTub"],
