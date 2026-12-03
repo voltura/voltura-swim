@@ -191,6 +191,7 @@
     "environment": "outdoor",
     "requiredText": "Parkbadet Kronan på Kronoparken",
     "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-ParkbadetKronan",
+    "address": "Signalhornsgatan 1",
     "district": "Kronoparken",
     "location": [59.402104, 13.571005],
     "photoSources": [{
@@ -3623,6 +3624,7 @@
     "format": "seasonNotice",
     "closedPattern": "Poolområdet är tyvärr stängt på grund av renoveringsbehov",
     "closureText": "Stängt för renovering. Inget öppningsdatum har meddelats.",
+    "address": "Hällavägen 22",
     "district": "Hammarstrand",
     "location": [
       63.12111,
