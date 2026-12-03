@@ -16319,6 +16319,17 @@
     ],
     "visitPages": [
       {
+        "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/motionssim",
+        "title": "Motionssim i Maserhallen",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "Det finns minst 1 bana i den stora 25-meters bassängen som alltid är reserverad för motionssim\\.",
+            "text": "Minst en bana är avsatt för motionssim i 25-metersbassängen under motionssimstiderna."
+          }
+        ]
+      },
+      {
         "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang",
         "title": "Omklädning vid Maserhallens multibassäng",
         "rules": [
@@ -16354,6 +16365,13 @@
         ]
       }
     ],
+    "poolLaneCounts": {
+      "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/motionssim",
+      "selector": "main p",
+      "prefixes": {
+        "Motionsbassängen": "Maserhallen har en 25-metersbassäng med "
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.maserhallen.se/restaurang",
       "selector": "main h1",
@@ -16385,7 +16403,7 @@
       { "heading": "Reception", "label": "Insläpp", "kind": "entry" }
     ],
     "pools": [
-      { "name": "Motionsbassängen", "length": 25, "lanes": 7, "kind": "lap" },
+      { "name": "Motionsbassängen", "length": 25, "kind": "lap" },
       { "name": "Undervisningsbassängen", "kind": "teaching" },
       { "name": "Aqua Nova", "kind": "leisure" },
       { "name": "Aqua Novas utebassäng", "kind": "leisure" },
@@ -19572,6 +19590,17 @@
     "id": "lugnets-badhus",
     "visitPages": [
       {
+        "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/bassanger/tranings--och-tavlingsbassang.html",
+        "title": "Banindelning i Lugnets badhus",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "^Bassängen erbjuder åtta banor under tävling, men hela tio banor under träning\\.",
+            "text": "Tävlings- och träningsbassängen har åtta banor vid tävling och tio vid träning."
+          }
+        ]
+      },
+      {
         "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/sa-funkar-det.html",
         "title": "Ledsagare och Omklädning Flex på Lugnets badhus",
         "rules": [
@@ -19665,8 +19694,7 @@
       {
         "name": "Tävlings- och träningsbassäng",
         "kind": "lap",
-        "length": 25,
-        "lanes": 8
+        "length": 25
       },
       {
         "name": "Aktivitets- och lekbassäng",
@@ -19755,6 +19783,15 @@
   },
   {
     "id": "lugnets-utebad",
+    "reviewedLapPoolLaneCounts": {
+      "Utomhusbassäng": {
+        "lanes": 10,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=1742676%2C8538595%2C1742986%2C8538905&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:26:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html",
       "selector": "main li:contains('Lugnets restaurang och café')",
@@ -32181,6 +32218,15 @@
         "summary": "Bassänglift finns vid bassängkanten. Det finns rullstolsanpassat omklädningsrum."
       }
     },
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 5,
+        "lanesSource": {
+          "url": "https://hudiksvall.se/rest-api/graph-service/preview?documentId=01BIVRHKBOV4AVK6IS2RDZHSFCWEQ4G32Q&currentPageId=4.321144cf1a12f546305988f&name=SWECO%20Statusbed%C3%B6mning%20Delsbo%20simhall%20sammanst%C3%A4lld%20rapport%202026-04-22.pdf&fileType=pdf#page=3",
+          "checkedAt": "2026-12-03T23:26:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html",
       "keys": ["cafe"],
@@ -32322,6 +32368,15 @@
         "summary": "Bassänglift finns vid bassängkanten. Det finns rullstolsanpassat omklädningsrum."
       }
     },
+    "reviewedLapPoolLaneCounts": {
+      "Simbassängen": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://hudiksvall.se/rest-api/graph-service/preview?documentId=01BIVRHKFPITDL4XT5KBG2MWNDZPKYGVSZ&currentPageId=4.321144cf1a12f546305988f&name=SWECO%20Statusbed%C3%B6mning%20Hudiksvallsbadhus%20sammanst%C3%A4lld%20rapport%202026-04-22.pdf&fileType=pdf#page=3",
+          "checkedAt": "2026-12-03T23:26:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
       "keys": ["cafe"],
@@ -32435,6 +32490,19 @@
     ],
     "visitPages": [
       {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+        "title": "Ordinarie öppettider för Iggesunds badhus",
+        "selector": "main p",
+        "requiredText": "^\\*{3}\\s*Disco arrangeras vecka 41\\s*[-–]\\s*15\\.",
+        "rules": [
+          {
+            "selector": "main table:has(caption:contains('ordinarie öppettider')) tr:has(> td:first-child:contains('Fredag')) + tr + tr",
+            "pattern": "^17\\s*[-–]\\s*19\\s*Disco \\(inga motionsbanor\\)\\*{3}$",
+            "text": "Inga motionsbanor är öppna under fredagsdiscot kl. 17.00–19.00, vecka 41–15."
+          }
+        ]
+      },
+      {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Aktiviteter-pa-badhusen/Babysim-och-minisim.html",
         "title": "Babysim och minisim",
         "rules": [
@@ -32451,6 +32519,15 @@
         "heading": "För dig som är rullstolsburen",
         "pattern": "^För dig som är rullstolsburen På alla badhus finns omklädningsrum anpassade för dig som är rullstolsburen\\. Det finns hiss vid bassängkanten\\.$",
         "summary": "Bassänglift finns vid bassängkanten. Det finns rullstolsanpassat omklädningsrum."
+      }
+    },
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://hudiksvall.se/rest-api/graph-service/preview?documentId=01BIVRHKCLIZMJHRY6FJA2BGKZ5PVXS6MB&currentPageId=4.321144cf1a12f546305988f&name=SWECO%20Statusbed%C3%B6mning%20Iggesundsbadhus%20sammanst%C3%A4lld%20rapport%202026-04-22.pdf&fileType=pdf#page=3",
+          "checkedAt": "2026-12-03T23:26:00Z"
+        }
       }
     },
     "name": "Iggesunds badhus",
@@ -33630,6 +33707,15 @@
         ]
       }
     ],
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 7,
+        "lanesSource": {
+          "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html#h-Storabassangen",
+          "checkedAt": "2026-12-03T23:29:00Z"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
       "keys": ["cafe", "relaxArea", "divingTower"],
@@ -33675,8 +33761,7 @@
         "temperature": [
           26,
           27
-        ],
-        "lanes": 7
+        ]
       },
       {
         "name": "Undervisningsbassängen",
