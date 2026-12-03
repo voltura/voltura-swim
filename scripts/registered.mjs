@@ -8,10 +8,11 @@ import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
-import { skellefteaPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
+import { botkyrkaPoolDetails, ekeroPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
+const factPagePools = { skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails };
 const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
 const publicHolidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
   "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
@@ -14580,16 +14581,29 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   };
   if (venue.poolDetailsFormat) {
     const details = venue.poolDetailsFormat === "vallentuna" ? vallentunaPoolDetails(published, hoursUrl)
-      : parsedFactsPage ? skellefteaPoolDetails(parsedFactsPage, factsUrl) : undefined;
+      : parsedFactsPage ? factPagePools[venue.poolDetailsFormat](parsedFactsPage, factsUrl) : undefined;
     if (details) {
       section.pools = details.pools.length ? details.pools : venue.pools ?? [];
-      section.schedules = details.schedules;
+      if (details.schedules.length || !venue.schedule) section.schedules = details.schedules;
+      if (venue.poolDetailsFormat === "ekero") {
+        const pageDate = parsedFactsPage("time[datetime]").first().attr("datetime")?.slice(0, 10);
+        for (const node of parsedFactsPage("main h2").toArray()) {
+          const text = normal(parsedFactsPage(node).text());
+          if (!/^\d{4}-\d{2}-\d{2}$/u.test(pageDate) || !Number.isFinite(Date.parse(pageDate))
+            || !/^(?:Rekreations|Undervisnings|Multi|Barn)bassängen stängd (?:även )?(?:den )?\d{1,2}\/\d{1,2}\.?$/iu.test(text)) continue;
+          const date = dateOf(text, pageDate);
+          if (date && date >= today && date >= addDays(pageDate, -1) && date <= addDays(pageDate, 31)) {
+            section.notices.push({ text, from: date, to: date, url: factsUrl });
+          }
+        }
+      }
       if (details.notes.length) section.visit = { notes: [...(section.visit?.notes ?? []), ...details.notes], links: section.visit?.links ?? [] };
       if (details.pools.some(pool => /^bubbelpool/iu.test(pool.name))) section.amenities.hotTub = { available: true };
     } else if (previousSection?.sources.facts.url === factsUrl) {
       section.pools = previousSection.pools;
       section.schedules = previousSection.schedules;
       section.visit = previousSection.visit;
+      if (venue.poolDetailsFormat === "ekero") section.notices.push(...previousSection.notices.filter(notice => notice.url === factsUrl && notice.to >= today));
       section.amenities.hotTub = previousSection.amenities.hotTub;
     }
   }
@@ -14742,9 +14756,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const prior = old.get(venue.id)?.sections[0];
         if (!openingHtml && venue.hoursOptional && prior?.hours.length && !venue.referenceHours) return old.get(venue.id);
         const facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior);
-        if (venue.norrtaljePoolsUrl) {
-          const section = facility.sections[0], url = venue.norrtaljePoolsUrl;
-          const details = await trySource(url, async () => norrtaljePoolDetails(section, await fetchOfficial(url), factsHtml));
+        if (venue.supplementalPoolsUrl) {
+          const section = facility.sections[0], url = venue.supplementalPoolsUrl;
+          const parsePools = venue.format === "botkyrkaTable" ? botkyrkaPoolDetails : norrtaljePoolDetails;
+          const details = await trySource(url, async () => parsePools(section, await fetchOfficial(url), factsHtml));
           if (details) {
             section.pools = details.pools;
             section.sources.details = { url, checkedAt: stamp };

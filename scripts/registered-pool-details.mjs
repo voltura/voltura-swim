@@ -1,3 +1,4 @@
+import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
 
 const number = value => Number(value.replace(",", "."));
@@ -9,7 +10,7 @@ function temperatures(text) {
   return min > 0 && min <= max && max <= 45 ? { temperature: [min, max] } : {};
 }
 
-function scheduleLinks($, anchors, source, titleFor) {
+function scheduleLinks($, anchors, source, titleFor, origin = new URL(source).origin) {
   const links = new Map();
   for (const anchor of anchors.toArray()) {
     const title = titleFor(normal($(anchor).text()));
@@ -17,7 +18,7 @@ function scheduleLinks($, anchors, source, titleFor) {
     const href = $(anchor).attr("href")?.trim();
     if (!href || href.startsWith("#")) continue;
     const url = URL.parse(href, source);
-    if (url?.origin !== new URL(source).origin || url.protocol !== "https:" || url.username || url.password) continue;
+    if (url?.origin !== origin || url.protocol !== "https:" || url.username || url.password) continue;
     links.set(url.href, { title, url: url.href });
   }
   return [...links.values()];
@@ -76,4 +77,45 @@ export function vallentunaPoolDetails($, source) {
   }
   return { pools: [...pools.values()], notes: [], schedules: scheduleLinks($, $("a[href]"), source,
     text => /^schema simhall$/iu.test(text) ? "Schema simhall" : undefined) };
+}
+
+export function botkyrkaPoolDetails(section, html) {
+  const $ = load(html);
+  const heading = $("main h2").filter((_, node) => normal($(node).text()) === section.name).first();
+  const text = normal(heading.closest(".sv-text-portlet").next(".sv-text-portlet").find("p").text());
+  const main = text.match(/(\d{1,2})-meters bassäng med (\d{1,2}) banor/iu);
+  if (!main) throw new Error("Missing pool description for " + section.name);
+  const pools = [{ name: "Simbassäng", kind: "lap", length: Number(main[1]), lanes: Number(main[2]) }];
+  if (/grundare bassäng för barn/iu.test(text)) pools.push({ name: "Barnbassäng", kind: "leisure" });
+  return { pools, notes: [], amenities: /en liten cafeteria/iu.test(text) ? ["cafe"] : [] };
+}
+
+export function ekeroPoolDetails($, source) {
+  const pools = [];
+  const kinds = new Map([["Multibassängen", "teaching"], ["Undervisningsbassängen", "teaching"],
+    ["Rekreationsbassängen", "leisure"], ["Barnbassängen", "leisure"]]);
+  for (const node of $("main h4").toArray()) {
+    const heading = $(node), name = normal(heading.text());
+    const length = name.match(/^(\d{1,2})-metersbassängen$/iu);
+    const kind = length ? "lap" : kinds.get(name);
+    if (kind) pools.push({ name, kind, ...(length && { length: Number(length[1]) }), ...temperatures(heading.next("p").text()) });
+  }
+  const schedule = $("main h2,main h3").filter((_, node) => normal($(node).text()) === "Bassängschema").first();
+  const schedules = scheduleLinks($, schedule.parent().find("a[href]"), source,
+    text => /^Bokningar i (?:multi|undervisnings|\d+ meters)bassängen$/iu.test(text) ? text : undefined, "https://ekero.interbook.se");
+  return { pools, schedules, notes: [] };
+}
+
+export function midgardsbadetOutdoorDetails($) {
+  const heading = $("main h2").filter((_, node) => normal($(node).text()) === "Bassänger").first();
+  const block = heading.nextUntil("h2,h3");
+  const note = block.filter("p").toArray().map(node => normal($(node).text())).find(text => /^Temperaturen i utomhusbassängerna/iu.test(text));
+  const sharedTemperature = temperatures(note ?? "");
+  const types = new Map([["hoppbassäng", "diving"], ["simbassängsdel", "lap"], ["baddel", "leisure"], ["liten pool för de minsta barnen", "leisure"]]);
+  const pools = [];
+  for (const node of block.filter("ul").find("li").toArray()) {
+    const name = normal($(node).text()).match(/^en (.+?) om cirka /iu)?.[1];
+    if (types.has(name)) pools.push({ name: name[0].toLocaleUpperCase("sv") + name.slice(1), kind: types.get(name), ...sharedTemperature });
+  }
+  return { pools, schedules: [], notes: note ? [note] : [] };
 }

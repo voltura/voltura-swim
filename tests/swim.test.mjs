@@ -6,7 +6,7 @@ import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus } from "../scripts/stockholm.mjs";
 import { medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
-import { skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
+import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
@@ -33,6 +33,29 @@ const { facilityAmenity, normalizeCatalogueTemperatures } = await import("../src
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
+
+test("municipal pool pages separate basin notices, venues and treatment water", () => {
+  const section = name => ({ name });
+  const listing = (name, lanes) => `<div class="sv-text-portlet"><h2>${name}</h2></div>
+    <div class="sv-text-portlet"><p>En 25-meters bassäng med ${lanes} banor och en grundare bassäng för barn.</p></div>`;
+  const botkyrka = "<main>" + listing("Fittjabadet", 4) + listing("Storvretsbadet", 7) + "</main>";
+  assert.equal(botkyrkaPoolDetails(section("Fittjabadet"), botkyrka).pools[0].lanes, 4);
+  assert.equal(botkyrkaPoolDetails(section("Storvretsbadet"), botkyrka).pools[0].lanes, 7);
+  const outdoor = midgardsbadetOutdoorDetails(load(`<main><h2>Bassänger</h2><ul><li>en hoppbassäng om cirka 650 kvadratmeter</li>
+    <li>en reningsbassäng om cirka 2 000 kvadratmeter</li></ul><p>Temperaturen i utomhusbassängerna är omkring 22-24 grader.</p></main>`));
+  assert.deepEqual(outdoor.pools, [{ name: "Hoppbassäng", kind: "diving", temperature: [22, 24] }]);
+  const source = `<main><h2>Rekreationsbassängen stängd även den 3/12</h2><time datetime="2026-12-02"></time>
+    <h4>25-metersbassängen</h4><p>Temperaturen är cirka 27 grader.</p><div><h3>Bassängschema</h3>
+    <a href="https://ekero.interbook.se/DisplayBookingList?c=new">Bokningar i multibassängen</a></div></main>`;
+  const venue = { id: "ekero-badhus", name: "Ekerö", operator: "Ekerö", municipalityCode: "0125", url: "https://example.com/",
+    format: "factsOnly", poolDetailsFormat: "ekero", requiredText: "Bassängschema" };
+  const parsed = date => parseRegistered(venue, source, source, date, date + "T12:00:00Z").sections[0];
+  const today = parsed("2026-12-03");
+  assert.equal(today.schedules[0].url, "https://ekero.interbook.se/DisplayBookingList?c=new");
+  assert.equal(today.notices[0].to, "2026-12-03");
+  assert.equal(today.closure, undefined);
+  assert.deepEqual(parsed("2026-12-04").notices, []);
+});
 
 test("Norrtälje measurements belong to the named basin and exclude attractions", () => {
   const venue = { id: "norrtalje-badhus", name: "Norrtälje badhus" };
