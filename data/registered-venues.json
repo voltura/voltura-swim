@@ -2480,7 +2480,15 @@
     "hoursUrl": "oppettider/",
     "reviewedLapPoolLengths": { "Motionsbassängen": 25, "Tävlingsbassängen": 25 },
     "visit": {
-      "links": [{ "title": "Bassängernas längd hos Södertälje Simsällskap", "url": "https://www.sss.se/om-oss/om-sydpoolen/" }]
+      "notes": [
+        "Engångsentré finns. Även medföljande som inte badar betalar entré, utom föräldrar som följer med till simskolan.",
+        "Bubbelpoolen är en del av äventyrsbadet. Se äventyrsbadets egna öppettider."
+      ],
+      "links": [
+        { "title": "Badentré", "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/#priser" },
+        { "title": "Äventyrsbadets öppettider", "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/#oppettider" },
+        { "title": "Bassängernas längd hos Södertälje Simsällskap", "url": "https://www.sss.se/om-oss/om-sydpoolen/" }
+      ]
     },
     "amenities": [
       "gym",
@@ -2716,9 +2724,13 @@
     },
     "visit": {
       "notes": [
+        "Engångsbiljetter till badet säljs bara på plats.",
+        "Damernas och herrarnas omklädningsrum har varsin torrbastu.",
         "Barn under 12 år och personer som inte kan simma behöver ha en simkunnig vuxen med sig under hela besöket."
       ],
       "links": [
+        { "title": "Badentré", "url": "https://www.ekero.se/uppleva-gora/badhuset/priser-pa-ekero-badhus#h-Engangsentrebad" },
+        { "title": "Omklädningsrum och bastu", "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus#h-Informationomvaraomkladningsrum" },
         { "title": "Badregler för barn", "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus#h-Reglerforallassakerhetochtrivsel" },
         { "title": "Gruppträning och vattenfys", "url": "https://www.ekero.se/uppleva-gora/badhuset/grupptraning-och-vattenfys" }
       ]
@@ -2726,8 +2738,8 @@
     "amenitiesPages": [
       {
         "url": "https://www.ekero.se/uppleva-gora/badhuset/allmant-om-ekero-badhus",
-        "keys": ["hotTub"],
-        "evidence": { "hotTub": "Den består av flera delar, en bubbelpool" }
+        "keys": ["hotTub", "sauna"],
+        "evidence": { "hotTub": "Den består av flera delar, en bubbelpool", "sauna": "och en torrbastu\\.$" }
       },
       {
         "url": "https://www.ekero.se/uppleva-gora/badhuset/grupptraning-och-vattenfys",
@@ -4556,10 +4568,12 @@
       "notes": [
         "Barnpoolen ingår i familjedelen. Följ familjedelens tider.",
         "Bastu ingår i badentrén.",
+        "I relaxavdelningen finns varmpool med bubblor, ångbastu och torrbastu.",
         "Relaxen har 19-årsgräns på vardagar, även under lov och röda dagar. På helger är alla åldrar välkomna och barn under 12 år behöver en vuxen."
       ],
       "links": [
         { "title": "Bad- och bastuentré", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/" },
+        { "title": "Varmpool och bastur i relaxen", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/" },
         { "title": "Tider för familjedel, hopptorn, vattenrutschbana och relax", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/" },
         { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/" }
       ]
@@ -4576,6 +4590,8 @@
     }],
     "amenitiesPage": {
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Varmpoolen i relaxavdelningen" },
       "accessibilityGuide": {
         "pattern": "Till undervisningsbassängen finns ett lyftbord\\.\\s*Kontakta badhuset för mer information om när bassängen är ledig\\..*En flyttbar handikapplift finns till fyra av våra pooler, bubbelpoolen, rekreationsbassängen, varmpoolen och motionsbassängen\\.",
         "summary": "En mobil lift kan användas i motionsbassängen, rekreationsbassängen, bubbelpoolen och varmpoolen. Undervisningsbassängen har en egen lyftplattform. Kontakta badhuset för att få veta när undervisningsbassängen är ledig."
@@ -5061,8 +5077,11 @@
   {
     "id": "hallstavik-badhus",
     "visit": {
-      "notes": ["Meröppet med tillgång till bastu kräver giltigt badkort och föranmälan."],
+      "notes": [
+        "Under Meröppet kan du bada och basta med giltigt badkort och föranmälan. Kassan är stängd och Meröppet gör uppehåll under skolloven."
+      ],
       "links": [
+        { "title": "Badentré", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/priser-hallstavik-badhus/" },
         { "title": "Villkor för Meröppet", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/oppettider-hallstavik-badhus/" },
         { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/vattenfys-pa-hallstavik-badhus/" }
       ]
