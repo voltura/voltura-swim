@@ -1,5 +1,4 @@
 {
-  "aquarena-soderhamn": { "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html", "evidence": "Söderhamns Babysim" },
   "hogevall": { "url": "https://lund.se/hogevall/sa-funkar-det-pa-hogevall/trana-pa-hogevall", "evidence": "På Högevall finns det flera föreningar som håller i simundervisning, vattengympa, babysim" },
   "karra-simhall": { "url": "https://goteborg.se/karrasimhall", "evidence": "I Kärra simhall finns simskola för barn och vuxna, babysim" },
   "filborna-arena": {
@@ -58,8 +57,8 @@
     "evidence": "Boka plats till simskola och babysim"
   },
   "ljusne-inomhusbad": {
-    "url": "https://www.svenskalag.se/soderhamnsbabysim",
-    "evidence": "kursstarter i Ljusne[\\s\\S]*Anmälan Babysim"
+    "url": "https://www.svenskalag.se/soderhamnsbabysim/sida/72332/kurser",
+    "evidence": "Vi har baby- och minisimskola i Ljusne simhall"
   },
   "aquasund-malmo": { "url": "https://aquasund.se/malmo/", "evidence": "erbjuder allt från babysim" },
   "leksandshallen": {

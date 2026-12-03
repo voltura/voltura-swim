@@ -16296,6 +16296,29 @@
   },
   {
     "id": "maserhallen",
+    "amenitiesPages": [
+      {
+        "url": "https://www.maserhallen.se/aventyrsbad-och-relax/relaxavdelning",
+        "keys": ["relaxArea", "hotTub"],
+        "evidence": { "relaxArea": "bubbelbad under bar himmel, fyra olika bastur, solterapi och relax", "hotTub": "^Bubbelbad under bar himmel$" }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.maserhallen.se/aventyrsbad-och-relax/relaxavdelning",
+        "title": "Relaxavdelning och bokning",
+        "rules": [
+          {
+            "pattern": "^På relaxavdelningen gäller 18-årsgräns om inte annat anges\\.$",
+            "text": "Relaxavdelningen med bubbelbad har normalt 18-årsgräns."
+          },
+          {
+            "pattern": "fritt tillträde till våran 25 meters simbassängen.*och till Aqua Nova under äventyrsbadets öppettider",
+            "text": "Med relaxentré ingår tillträde till 25-metersbassängen och Aqua Nova under deras öppettider."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.maserhallen.se/restaurang",
       "selector": "main h1",
@@ -19512,6 +19535,23 @@
   },
   {
     "id": "lugnets-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.lugnet.se/aktiviteter/relax/priser-.html",
+        "title": "Relaxpriser och familjedag",
+        "rules": [
+          {
+            "pattern": "kombinera ett besök i relaxen med att ta en simtur i badhuset behöver du köpa till bad",
+            "text": "Relaxen och badhuset har separata entrébiljetter."
+          },
+          {
+            "heading": "Relax familjedag söndag",
+            "pattern": "Barn från 8 år och uppåt är välkomna att följa med en vuxen upp till relaxen",
+            "text": "På söndagens familjedag kan barn från 8 år besöka relaxen tillsammans med en vuxen."
+          }
+        ]
+      }
+    ],
     "contactUrl": "https://www.lugnet.se/aktiviteter/bad/badhuset/kontakta-badhuset.html",
     "contactSelector": ".pagecontent .sv-text-portlet-content:has(h2:contains('Kontaktuppgifter till badhuset')), .pagecontent .env-flex:has(a[href^='mailto:']:contains('Mejl till receptionen'))",
     "poolTemperatures": {
@@ -32267,12 +32307,37 @@
   },
   {
     "id": "iggesunds-badhus",
-    "amenitiesPages": [{
-      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
-      "keys": ["cafe", "babysim"],
-      "evidence": { "cafe": "^I vår kiosk kan du köpa lättare fika\\b", "babysim": "^Babysim \\(anmälan krävs\\)\\.?$" },
-      "unavailableEvidence": { "babysim": "^Babysim \\(anmälan krävs\\)\\.\\s*Pausat tills\\s*vidare\\b" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+        "keys": ["cafe", "babysim"],
+        "evidence": { "cafe": "^I vår kiosk kan du köpa lättare fika\\b", "babysim": "^Babysim \\(anmälan krävs\\)\\.?$" },
+        "unavailableEvidence": { "babysim": "^Babysim \\(anmälan krävs\\)\\.\\s*Pausat tills\\s*vidare\\b" }
+      },
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Aktiviteter-pa-badhusen/Babysim-och-minisim.html",
+        "keys": ["babysim"],
+        "unavailableEvidence": { "babysim": "^Lilla bassängen på Iggesunds badhus är för närvarande stängd.*Babysimmet är därför pausat" }
+      },
+      {
+        "url": "https://hudiksvall.se/rest-api/graph-service/download?currentPageId=4.3622320515aa42f89705f32&documentId=01BIVRHKAMV7ENOZE2RJC3WAI27OU6TC56&name=KFN+2025-11-26.pdf#page=6",
+        "pdfPage": 6,
+        "keys": ["gym"],
+        "unavailableEvidence": { "gym": "att stänga gymmet på Iggesunds badhus för allmänheten från och med 1 januari 2026" }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Aktiviteter-pa-badhusen/Babysim-och-minisim.html",
+        "title": "Babysim och minisim",
+        "rules": [
+          {
+            "pattern": "^Lilla bassängen på Iggesunds badhus är för närvarande stängd.*Babysimmet är därför pausat",
+            "text": "Babysimmet är pausat medan lilla bassängen är stängd för reparation."
+          }
+        ]
+      }
+    ],
     "name": "Iggesunds badhus",
     "operator": "Hudiksvalls kommun",
     "municipalityCode": "2184",
@@ -33418,6 +33483,38 @@
   },
   {
     "id": "aquarena-soderhamn",
+    "amenitiesPages": [
+      {
+        "url": "https://caspersfysio.se/",
+        "selector": "article .et_pb_text_inner:contains('Vi finns i anslutning till Aquarena')",
+        "keys": ["gym"],
+        "evidence": { "gym": "^Vi finns i anslutning till Aquarena Hällåsens lokaler\\.$" }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://caspersfysio.se/",
+        "title": "Caspers gym vid Aquarena",
+        "rules": [
+          {
+            "pattern": "^Träningskorten berättigar till utnyttjande av dusch och bastu\\. För bad krävs dock ett speciellt kort",
+            "text": "Caspers träningskort gäller för gym, dusch och bastu. Bad kräver separat biljett."
+          }
+        ]
+      },
+      {
+        "url": "https://www.svenskalag.se/soderhamnsbabysim/sida/72332/kurser",
+        "title": "Söderhamns Babysims kursplatser",
+        "selector": "#contentContainer .template-text p",
+        "requiredText": "^Vi har baby- och minisimskola i Ljusne simhall",
+        "rules": [
+          {
+            "pattern": "^För de barn som vuxit ur baby- och minisimskolan har vi simgrupper på Aquarena Hällåsen",
+            "text": "Söderhamns Babysim håller baby- och minisim i Ljusne. Fortsättningsgruppen Delfinen tränar på Aquarena Hällåsen."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
       "keys": ["cafe", "relaxArea", "divingTower"],
@@ -33514,6 +33611,14 @@
   },
   {
     "id": "ljusne-inomhusbad",
+    "amenitiesPages": [
+      {
+        "url": "https://www.svenskalag.se/soderhamnsbabysim/sida/72332/kurser",
+        "selector": "#contentContainer .section-content h2:contains('Vattengympa')",
+        "keys": ["classes"],
+        "evidence": { "classes": "^Vattengympa för gravida i Ljusne\\.?$" }
+      }
+    ],
     "name": "Ljusne inomhusbad",
     "municipalityCode": "2182",
     "operator": "Söderhamns Babysim",
@@ -33538,9 +33643,6 @@
         "kind": "teaching",
         "length": 12.5
       }
-    ],
-    "amenities": [
-      "classes"
     ],
     "visit": {
       "notes": [
