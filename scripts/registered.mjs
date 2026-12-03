@@ -13628,6 +13628,28 @@ function parseKristinebergSeason($, _venue, source, today) {
   return {};
 }
 
+function parseKalarneTerms($, venue, _source, today, school) {
+  const hall = heading($, "^Kälarne$").next("p");
+  if (!/^Öppet bad på måndagar och torsdagar under terminstid\b/iu.test(normal(hall.text()))) {
+    throw new Error("Missing Kälarne public swim days");
+  }
+  if (!school) return {};
+
+  const schoolYear = heading(school, "^Läsårsdagar \\d{2}/\\d{2}$");
+  const rows = lines(school, schoolYear.next("ul").children("li"));
+  const autumn = rows.find(row => /^Hösttermin:/iu.test(row))?.match(/(20\d{2}-\d{2}-\d{2})\s*$/u)?.[1];
+  const spring = rows.find(row => /^Vårtermin:/iu.test(row))?.match(/:\s*(20\d{2}-\d{2}-\d{2})\b/u)?.[1];
+  if (!autumn || !spring || autumn.slice(5, 7) !== "12" || spring.slice(5, 7) !== "01"
+    || Number(spring.slice(0, 4)) !== Number(autumn.slice(0, 4)) + 1
+    || ![autumn, spring].every(date => Number.isFinite(Date.parse(date)) && addDays(date, 0) === date)) return {};
+
+  const from = addDays(autumn, 1);
+  const to = addDays(spring, -1);
+  return to < today || from > to ? {} : { notices: [
+    { from, to, text: "Ordinarie öppet bad har uppehåll mellan höst- och vårterminen.", url: venue.hoursCalendarUrl },
+  ] };
+}
+
 function parseLuftabadet($, _venue, source, today) {
   const page = normal($("main").text() || $("body").text());
   if (!/poolområdet/iu.test(page)) throw new Error("Missing Luftabadet operator page");
@@ -15453,6 +15475,7 @@ const parsers = {
   datedGustavsvikSummer: parseGustavsvikSummer,
   lyckseleHours: parseLyckseleHours,
   lyckseleKristineberg: parseKristinebergSeason,
+  kalarneTerms: parseKalarneTerms,
   datedAnsia: parseAnsiaSeason,
   datedLuftabadet: parseLuftabadet,
   lapplandPoolHours: parseLapplandPoolHours,
@@ -15555,7 +15578,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     from: today, to: month === 3 && nextWeek.slice(5) > "03-31" ? today.slice(0, 4) + "-03-31" : nextWeek,
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
-  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "ratansSeason"].includes(venue.format);
+  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason"].includes(venue.format);
   const scheduleMayBeUnpublished = ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;

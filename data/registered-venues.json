@@ -1649,7 +1649,10 @@
       { "name": "Barnbassäng", "kind": "leisure" }
     ],
     "visit": {
-      "notes": ["Sommarbad vid hotellbryggan. Dagsbesökare köper badband i konditoriet i den röda sjöboden intill poolen."],
+      "notes": [
+        "Sommarbad vid hotellbryggan. Dagsbesökare köper badband i konditoriet i den röda sjöboden intill poolen.",
+        "Badband ingår för gäster på Ulvö Hotell och hämtas i hotellreceptionen."
+      ],
       "links": [{ "title": "Ulvö Lakeside Resort", "url": "https://ulvolakeside.com/" }]
     },
     "photoSources": [{
@@ -4037,10 +4040,10 @@
     "name": "Kälarne simhall",
     "municipalityCode": "2305",
     "operator": "Bräcke kommun",
-    "format": "factsOnly",
-    "requiredText": "Öppet bad",
+    "format": "kalarneTerms",
     "url": "https://www.bracke.se/kultur-fritid-och-turism/fritid/hyra-sporthall-eller-annan-lokal#h-Kalarne",
     "hoursUrl": "https://www.bracke.se/kultur-fritid-och-turism/fritid/hyra-sporthall-eller-annan-lokal",
+    "hoursCalendarUrl": "https://www.bracke.se/barn-och-utbildning/grundskola-och-fritidshem/lasarstider",
     "factsUrl": "https://www.bracke.se/barn-och-utbildning/grundskola-och-fritidshem/kalarne-skolomrade",
     "directory": "https://www.bracke.se/kultur-fritid-och-turism/fritid/hyra-sporthall-eller-annan-lokal",
     "address": "Södervägen 4",
@@ -4062,7 +4065,8 @@
     ],
     "visit": {
       "notes": [
-        "Kommunen anger öppet bad måndagar och torsdagar under terminstid. Kontrollera aktuella klockslag med badet."
+        "Kommunen anger öppet bad måndagar och torsdagar under terminstid. Kontrollera aktuella klockslag med badet.",
+        "Kontakta skoladministratören för att fråga om att hyra simhallen."
       ],
       "links": [
         {

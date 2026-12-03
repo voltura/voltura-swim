@@ -2110,6 +2110,31 @@ test("dated municipal calendars retain public hours and never repeat them the fo
   assert.throws(() => parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T12:00Z"), /Missing current public calendar/u);
 });
 
+test("Kälarne reports a break in regular public swimming between published school terms", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(item => item.id === "kalarne-simhall");
+  const opening = "<main><h3>Gällö</h3><p>Simhallen används bara av skolan.</p>"
+    + "<h3>Kälarne</h3><p>Öppet bad på måndagar och torsdagar under terminstid, se Kälarne badet på Facebook.</p></main>";
+  const school = "<main><h2>Läsårsdagar 26/27</h2><ul><li>Hösttermin: 2026-08-20 - 2026-12-18</li>"
+    + "<li>Vårtermin: 2027-01-12 - 2027-06-11</li></ul><h2>Lovdagar under läsåret 26/27</h2>"
+    + "<ul><li>Jullov 2026-12-21 - 2027-01-08</li><li>Lov (studiedag) 2027-01-11, 1 dag</li></ul></main>";
+  const parse = (today, calendar) => parseRegistered(venue, opening, undefined, today, today + "T12:00Z",
+    undefined, undefined, calendar).sections[0];
+  const section = parse("2026-12-03", school);
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.closure, undefined);
+  assert.equal(section.reservationOnly, undefined);
+  assert.deepEqual(section.notices, [{
+    from: "2026-12-19", to: "2027-01-11", text: "Ordinarie öppet bad har uppehåll mellan höst- och vårterminen.",
+    url: venue.hoursCalendarUrl,
+  }]);
+  assert.equal(visitDisruption(section, section.notices[0], "2026-12-18"), false);
+  assert.equal(visitDisruption(section, section.notices[0], "2027-01-11"), true);
+  assert.deepEqual(parse("2027-01-12", school).notices, []);
+  assert.deepEqual(parse("2026-12-03").notices, []);
+  assert.deepEqual(parse("2026-12-03", school.replace("2027-01-12", "2028-01-12")).notices, []);
+});
+
 test("Malung-Sälen distinguishes undated summer hours from a dated open season", () => {
   const season = { id: "summer-pool", name: "Sommarbadet", operator: "Fixture", municipalityCode: "2023",
     format: "summer", url: "https://example.com/", summerHoursPattern: "Öppet alla dagar (\\d{1,2}–\\d{1,2})" };
