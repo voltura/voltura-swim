@@ -25047,11 +25047,6 @@
   },
   {
     "id": "vastervik-resort-upplevelsebad",
-    "amenitiesPages": [{
-      "url": "https://vastervikresort.se/en/activities/bathing-relaxation/indoor-water-park/",
-      "keys": ["hotTub"],
-      "evidence": { "hotTub": "Relax in our relaxation area with a Roman spa, Turkish hammam, jacuzzis" }
-    }],
     "name": "Upplevelsebadet på Västervik Resort",
     "operator": "Västervik Resort",
     "municipalityCode": "0883",
