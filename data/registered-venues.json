@@ -7744,11 +7744,18 @@
   },
   {
     "id": "jorns-badhus",
+    "amenitiesPages": [{
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vi säljer .*\\bkaffe\\b.*\\bi kiosken\\.?$" }
+    }],
     "contactUrl": "https://jornsbadochsport.se/",
     "contactSelector": ".elementor-element-9c012f5",
     "visit": {
       "notes": [
-        "Jörns Evenemang & Samhällsservice listar allmänt bad måndag, tisdag och fredag 15.00–19.00. Kontrollera aktuella tider med badet."
+        "Jörns Evenemang & Samhällsservice listar allmänt bad måndag, tisdag och fredag 15.00–19.00. Kontrollera aktuella tider med badet.",
+        "För att bada utan vuxen behöver du vara minst åtta år och kunna simma 25 meter.",
+        "Kommunen anger delvis tillgänglighetsanpassning med stort omklädningsrum och dusch samt trappa längs bassängens långsida."
       ],
       "links": [
         {
@@ -7758,6 +7765,10 @@
         {
           "title": "Allmänt bad enligt Jörns Evenemang & Samhällsservice",
           "url": "https://jorn.se/idrott/"
+        },
+        {
+          "title": "Badhusets besöksregler, kiosk och tillgänglighet",
+          "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus"
         }
       ]
     },
