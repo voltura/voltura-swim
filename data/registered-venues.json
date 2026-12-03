@@ -8762,6 +8762,10 @@
     "municipalityCode": "1480",
     "operator": "Göteborgs Stad",
     "format": "seasonNotice",
+    "contactUrl": "https://goteborg.se/wps/portal/enheter/frolundabadet/kontakt",
+    "contactSelector": "main .c-label-value-list__value:has(> a[href^='tel:'])",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=456",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "district": "Västra Frölunda",
@@ -8779,6 +8783,14 @@
     ],
     "closedPattern": "Frölundabadet är stängt för renovering och utbyggnad",
     "closureText": "Stängt för renovering. Beräknas öppna våren 2028.",
+    "visit": {
+      "links": [
+        {
+          "title": "Följ ombyggnaden av Frölundabadet",
+          "url": "https://goteborg.se/wps/portal/start/goteborg-vaxer/hitta-projekt/stadsomrade-sydvast/frolunda---hogsbo/frolundabadet-ombyggnad"
+        }
+      ]
+    },
     "photoSources": [
       {
         "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=456",
@@ -22097,7 +22109,11 @@
     "poolTemperatures": { "prefixes": { "Bassäng": "Temperatur:" } },
     "name": "Styrsö simhall",
     "format": "factsOnly",
-    "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048",
+    "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=5048",
+    "contactUrl": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=5048",
+    "contactSelector": "main .sg-hittaplatser__contact-unit dd:has(> a[href^='mailto:'])",
+    "contactSourceOnly": true,
+    "reservationOnly": true,
     "district": "Styrsö",
     "address": "Svante Orells Väg 14",
     "location": [
@@ -22115,14 +22131,14 @@
     "visit": {
       "notes": [
         "Simhallen hyrs ut efter förbokning. Den är stängd under juni, juli och augusti."
-      ],
-      "links": [
-        {
-          "title": "Boka Styrsö simhall",
-          "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048"
-        }
       ]
     },
+    "booking": [
+      {
+        "title": "Boka Styrsö simhall",
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=5048"
+      }
+    ],
     "photoSources": [
       {
         "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048",
@@ -22361,6 +22377,9 @@
     "format": "poolHoursByHeading",
     "url": "https://kristinedal.nu/var-traning/simhall",
     "hoursUrl": "https://kristinedal.nu/oppettider",
+    "contactUrl": "https://kristinedal.nu/kontakt",
+    "contactSelector": "p:has(> strong:contains('E-post:')), p:has(> strong:contains('Telefon:')):contains('(reception)')",
+    "contactSourceOnly": true,
     "district": "Gamlestaden",
     "address": "Byfogdegatan 4",
     "location": [
@@ -22424,6 +22443,9 @@
     "format": "datedPublishedWeeks",
     "poolDetailsFormat": "sorredsbadet",
     "url": "https://www.slsgoteborg.se/sorredsbadet/",
+    "contactUrl": "https://www.slsgoteborg.se/kontakt/",
+    "contactSelector": "main p:contains('Frågor rörande simhallen')",
+    "contactSourceOnly": true,
     "district": "Sörred",
     "address": "Sörredsbacken 20",
     "location": [
