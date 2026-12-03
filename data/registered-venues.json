@@ -20646,6 +20646,10 @@
       "url": "https://www.kristianstad.se/kristianstadsbadrike/matochdryck.4876.html",
       "keys": ["cafe"],
       "evidence": { "cafe": "Vi har servering i entrén, vattenlandet och relaxen\\." }
+    }, {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^På vår relax hittar du flera olika välgörande sätt att basta på och flera olika pooler, inne och ute\\." }
     }],
     "name": "Kristianstads badrike",
     "municipalityCode": "1290",
