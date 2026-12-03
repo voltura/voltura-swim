@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { extractText } from "unpdf";
 import { addDays, weekday } from "../src/availability.ts";
 import { collectSoraPoolTemperatures, hasNamedTemperatureSource, refreshMedleyPoolTemperatures } from "./medley-pool-temperatures.mjs";
 import { collectMedleyLanes, solnaMaintenancePool } from "./medley-lanes.mjs";
@@ -61,6 +62,7 @@ const nackenbadetMunicipalPage = "https://www.nacka.se/uppleva--gora/simhallar/n
 const nackenbadetProjectFaq = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/nya-nackenbadet/faq/";
 const myrsjoProjectPage = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/orminge-centrum/myrsjosportcentrum/";
 const soraCoursesPage = medley + "/sora-simhall/simskola-simkurser/";
+const solnaTechnicalReport2020 = "https://www.solna.se/download/18.6743d768179a8f6cc35cee7a/1623307619135/TN%20%C3%85rsredovisning%202020.pdf";
 const poolAccessibility = {
   jarfallabadet: {
     title: "Tillgänglighetsinformation Järfällabadet",
@@ -994,6 +996,28 @@ async function collectSvedenbadetAccessibility(section, prior, fetchOfficial, tr
   applyAccessibilityGuide(section, prior, url, checkedAt, guide);
 }
 
+export function huvudstabadetRampPage(pages) {
+  const page = pages.map(normal).findIndex(text => /Tekniska nämnden - Årsredovisning 2020/iu.test(text) &&
+    /Huvudstabadets renovering avslutades i början av sommaren\. Den stora poolen har fått ny dränering, nytt ytskikt och en handikappramp\./iu.test(text));
+  return page < 0 ? undefined : page + 1;
+}
+
+async function collectHuvudstabadetRamp(section, prior, fetchOfficial, trySource, checkedAt) {
+  if (!section.pools.some(pool => pool.kind === "lap" && pool.length === 50)) return;
+  const page = await trySource(solnaTechnicalReport2020, async () => {
+    const bytes = await fetchOfficial(solnaTechnicalReport2020, "bytes");
+    const { text } = await extractText(bytes.slice());
+    return huvudstabadetRampPage(text) ?? null;
+  });
+  const previous = prior?.sources.accessibility;
+  const source = page ? { url: solnaTechnicalReport2020 + "#page=" + page, checkedAt }
+    : page === undefined && previous?.url.startsWith(solnaTechnicalReport2020 + "#page=") ? previous : undefined;
+  if (!source) return;
+  section.sources.accessibility = source;
+  section.visit.notes.push("Solna stad uppger att 50-metersbassängen fick en tillgänglighetsramp vid renoveringen 2020.");
+  section.visit.links.push({ title: "Solna stads årsredovisning 2020", url: source.url });
+}
+
 async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
   const to = "2027-02-28";
   if (today > to) return;
@@ -1097,6 +1121,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           await collectReviewedAmenities(venue, updated, prior?.sections[0], fetchOfficial, trySource, stamp);
         }
         if (venue.id === "svedenbadet") await collectSvedenbadetAccessibility(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
+        if (venue.id === "huvudstabadet") await collectHuvudstabadetRamp(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         const bookingUrl = openSwimUrl(venue.url);
         if (venue.id === "solskiftesbadet" || updated.sections[0].reservationOnly || openSwimPages.has(bookingUrl)
           || !sitemap && prior?.sections[0].sources.booking?.url === bookingUrl) {

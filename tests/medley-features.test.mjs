@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { importMedley, parseMedley } from "../scripts/medley.mjs";
+import { huvudstabadetRampPage, importMedley, parseMedley } from "../scripts/medley.mjs";
 
 const date = "2026-12-03", checkedAt = date + "T12:00Z";
 const venue = { id: "solna-simhall", name: "Solna simhall", url: "https://www.medley.se/solna-simhall/", environment: "indoor" };
@@ -103,6 +103,14 @@ test("Medley accessibility refresh verifies facility identity, water-entry scope
   }, later);
   assert.deepEqual(flag(wrongVenue, "nackenbadet"), { available: true, source: { url: municipal, checkedAt: later } });
   assert.match(note(wrongVenue, "nackenbadet"), /Nacka kommun uppger att det finns en bassänglift/u);
+});
+
+test("Huvudstabadet's municipal renovation report names the constructed main pool", () => {
+  const title = "10 Tekniska nämnden - Årsredovisning 2020";
+  const description = "Huvudstabadets renovering avslutades i början av sommaren. Den stora poolen har fått ny dränering,\nnytt ytskikt och en handikappramp.";
+  assert.equal(huvudstabadetRampPage(["Mål och uppdrag", title + "\n" + description]), 2);
+  assert.equal(huvudstabadetRampPage([title + " I samband med upprustningen av Huvudstabadet installerades en handikappramp."]), undefined);
+  assert.equal(huvudstabadetRampPage([title + " " + description.replace("Huvudstabadets", "Huvudsta strandbads")]), undefined);
 });
 
 test("Medley reads explicit features at the current venue and requires specific evidence for a diving tower", () => {
