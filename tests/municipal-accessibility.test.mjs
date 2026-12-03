@@ -34,6 +34,27 @@ test("Jönköping Pluspolare applies only to a named venue in the official pool 
   assert.ok(!section(changed).visit?.notes.includes(note));
 });
 
+test("Parkbadet Kronan refreshes its own admission requirement from the shared Karlstad pool guide", async () => {
+  const venue = venues.find(item => item.id === "parkbadet-kronan");
+  const date = "2026-12-03", stamp = date + "T19:00:00Z";
+  const rule = "<p>För att bada på Parkbadet Kronan utan vuxens sällskap ska du vara minst 10 år och simkunnig. Simkunnighet är 200 meter varav 50 meter på rygg.</p>";
+  const note = "För att bada utan vuxen ska du ha fyllt 10 år och kunna simma 200 meter, varav 50 meter på rygg.";
+  const refresh = async (indoor, outdoor, previous) => {
+    const body = "<main><h2>Vålbergs simhall</h2>" + indoor + "<h2>Parkbadet Kronan</h2>" +
+      "<p>Parkbadet Kronan på Kronoparken är öppet under juni-augusti.</p>" + outdoor + "</main>";
+    const facilities = await importRegistered(async () => body, (label, run) => {
+      if ([venue.name, venue.url].includes(label)) return run();
+    }, previous, stamp, date);
+    return { facilities };
+  };
+  const section = ({ facilities }) => facilities.find(facility => facility.id === venue.id).sections[0];
+  const confirmed = await refresh("", rule);
+  assert.ok(section(confirmed).visit.notes.includes(note));
+  assert.equal(section(confirmed).amenities.accessible, undefined);
+  const moved = await refresh(rule, "", confirmed);
+  assert.ok(!section(moved).visit?.notes.includes(note));
+});
+
 test("municipal access pages distinguish actual adaptations, mixed entrance access and a withdrawn lift", () => {
   const source = "https://example.se/pontusbadet";
   const page = body => load("<title>Pontusbadet - Luleå kommun</title><main>" + body + "</main>");

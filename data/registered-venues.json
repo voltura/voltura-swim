@@ -111,6 +111,18 @@
         "pattern": "finns alltid minst en bana öronmärkt för just crawl\\.",
         "text": "Under motionssimstiderna finns minst en bana avsatt för crawl."
       }]
+    }, {
+      "url": "https://karlstad.se/sundstabadet/sa-funkar-det-hos-oss",
+      "title": "Entré och hjälpmedel på Sundstabadet",
+      "rules": [{
+        "heading": "Inför och under ditt besök",
+        "pattern": "^Ledsagare, assistent eller kontaktperson betalar ordinarie entréavgift\\.$",
+        "text": "Ledsagare, assistenter och kontaktpersoner betalar ordinarie entré."
+      }, {
+        "heading": "Inför och under ditt besök",
+        "pattern": "^Nyttjande av medhavd utrustning/hjälpmedel är tillåten i hela anläggningen, under förutsättning att detta kan ske på ett tryggt och säkert sätt .*Bedömningen om det är säkert och tryggt är alltid personalens ansvar\\.$",
+        "text": "Du får använda egna hjälpmedel när personalen bedömer att det kan ske säkert."
+      }]
     }],
     "amenitiesPages": [{
       "url": "https://karlstad.se/sundstabadet",
@@ -193,6 +205,19 @@
         "classes": "^I Vålbergs simhall kan du motionssimma i 25-metersbassängen eller delta i den populära vattengymnastiken\\."
       }
     },
+    "visitPages": [{
+      "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-Valbergssimhall",
+      "title": "Vålbergs simhalls entrévillkor",
+      "rules": [{
+        "heading": "Vålbergs simhall",
+        "pattern": "^Ledsagare och assistenter betalar enligt prislista\\.?$",
+        "text": "Ledsagare och assistenter betalar enligt prislistan."
+      }, {
+        "heading": "Vålbergs simhall",
+        "pattern": "^För att bada utan vuxen ska du vara 12 år fyllda och vara simkunnig\\. Att vara simkunnig innebär att man kan simma 200 meter varav 50 meter på rygg\\.$",
+        "text": "För att bada utan vuxen ska du ha fyllt 12 år och kunna simma 200 meter, varav 50 meter på rygg."
+      }]
+    }],
     "contactHeading": "Vålbergs simhall",
     "name": "Vålbergs simhall",
     "municipalityCode": "1780",
@@ -215,6 +240,15 @@
   },
   {
     "id": "parkbadet-kronan",
+    "visitPages": [{
+      "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-ParkbadetKronan",
+      "title": "Parkbadet Kronans entrévillkor",
+      "rules": [{
+        "heading": "Parkbadet Kronan",
+        "pattern": "^För att bada på Parkbadet Kronan utan vuxens sällskap ska du vara minst 10 år och simkunnig\\. Simkunnighet är 200 meter varav 50 meter på rygg\\.$",
+        "text": "För att bada utan vuxen ska du ha fyllt 10 år och kunna simma 200 meter, varav 50 meter på rygg."
+      }]
+    }],
     "poolDetailsFormat": "parkbadetKronan",
     "contactHeading": "Parkbadet Kronan",
     "name": "Parkbadet Kronan",
@@ -26801,6 +26835,14 @@
   },
   {
     "id": "brunflobadet",
+    "amenitiesPage": {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
+      "accessibilityGuide": {
+        "heading": "Brunflobadet",
+        "pattern": "\\) Handikapphiss Bastu\\b",
+        "summary": "Det finns en anpassad hiss i anläggningen."
+      }
+    },
     "poolLaneCounts": {
       "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
       "heading": "Brunflobadet",
@@ -26920,6 +26962,14 @@
   },
   {
     "id": "ostbergsbadet",
+    "amenitiesPage": {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#ostbergsbadet",
+      "accessibilityGuide": {
+        "heading": "Östbergsbadet",
+        "pattern": "\\bI byggnaden finns en handikapphiss\\.",
+        "summary": "Det finns en anpassad hiss i anläggningen."
+      }
+    },
     "name": "Östbergsbadet",
     "municipalityCode": "2380",
     "operator": "Östersunds kommun",
@@ -27003,6 +27053,25 @@
       "selector": ".elementor-widget-theme-post-content",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "Vi hälsar dig varmt välkommen till vår relaxavdelning!" }
+    }, {
+      "url": "https://www.ostersund.se/download/18.4e7aeb2a17a1142a8181d517/1628141735231/Tillg%C3%A4nglighet%20Storsj%C3%B6badet.pdf#page=4",
+      "accessibilityGuide": {
+        "pdfPage": 4,
+        "pattern": "Bassängområde Svar Kommentar Vilka typer av bassäng finns det\\? - Barnpool Ja - Äventyrsbad Ja - 50 m Nej - 25 m Ja Finns det lift till bassängerna\\? Ja Den är flyttbar till alla bassänger\\.",
+        "summary": "Det finns en flyttbar bassänglift för att komma i och ur inomhusbassängerna."
+      }
+    }],
+    "visitPages": [{
+      "url": "https://www.storsjobadet.se/om-oss/tillganglighet/",
+      "title": "Tillgänglighet på Storsjöbadet",
+      "selector": ".elementor-widget-theme-post-content p",
+      "rules": [{
+        "pattern": "där det är möjligt att byta om tillsammans med sin ledsagare oavsett kön\\. Det omklädningsrummet är även utrustat med duschstolar\\.$",
+        "text": "Det finns ett separat omklädningsrum med duschstolar där du kan byta om med ledsagare oavsett kön."
+      }, {
+        "pattern": "För att komma upp till vår relax som ligger på andra våningen, finns en hiss för de som behöver\\.$",
+        "text": "Det finns hiss till relaxavdelningen på andra våningen."
+      }]
     }],
     "poolTemperatures": {
       "url": "https://www.storsjobadet.se/om-oss/bra-att-veta/",
@@ -29521,6 +29590,15 @@
       "keys": ["divingTower"],
       "evidence": { "divingTower": "(?:^|\\. )Hopptorn och trampolin finns\\." }
     },
+    "visitPages": [{
+      "url": "https://www.karlskrona.se/omsorg-och-stod/funktionsnedsattning/aktiviteter/kompiskortet/",
+      "title": "Kompiskortet i Karlskrona",
+      "selector": "main p:contains('förnya avtalen'):contains('innan du löser inträde') + p",
+      "rules": [{
+        "pattern": "^Karlskrona simhall, varmbadhuset och Rödeby simhall$",
+        "text": "Avtalet för Kompiskortet förnyas. Kontrollera med simhallen före biljettköp om din stödperson kan gå in gratis."
+      }]
+    }],
     "name": "Karlskrona simhall",
     "operator": "Karlskrona kommun",
     "municipalityCode": "1080",
@@ -29682,6 +29760,15 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://www.karlskrona.se/omsorg-och-stod/funktionsnedsattning/aktiviteter/kompiskortet/",
+      "title": "Kompiskortet i Karlskrona",
+      "selector": "main p:contains('förnya avtalen'):contains('innan du löser inträde') + p",
+      "rules": [{
+        "pattern": "^Karlskrona simhall, varmbadhuset och Rödeby simhall$",
+        "text": "Avtalet för Kompiskortet förnyas. Kontrollera med simhallen före biljettköp om din stödperson kan gå in gratis."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.visitkarlskrona.se/sv/rodeby-simhall",
       "selector": "main .cbis-product-page .col-12.mb-4:contains('Övriga faciliteter')",
