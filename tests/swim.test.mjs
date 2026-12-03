@@ -3208,12 +3208,16 @@ test("Ljungsbro lists the named diving pool and the relaxation whirlpool", () =>
   const facts = `<link rel="canonical" href="${venue.url}bad/"><main>
     <h3>Bassänger</h3><div><p>Vi har 3 bassänger. En undervisningsbassäng, en 25-m bassäng och en hoppbassäng.</p></div>
     <h3>Bubbelpool</h3><div><p>I vår Relax har du bland annat tillgång till bubbelpool. Ingen förbokning krävs.</p></div></main>`;
-  const parse = html => parseMedley(venue, home, publicWeek, html, "2026-12-03", "2026-12-03T19:00Z").sections[0].pools;
-  assert.deepEqual(parse(facts).filter(pool => pool.kind === "diving" || pool.name === "Bubbelpool"), [
+  const parse = html => parseMedley(venue, home, publicWeek, html, "2026-12-03", "2026-12-03T19:00Z").sections[0];
+  const section = parse(facts);
+  assert.deepEqual(section.pools.filter(pool => pool.kind === "diving" || pool.name === "Bubbelpool"), [
     { name: "Hoppbassäng", kind: "diving" }, { name: "Bubbelpool", kind: "leisure" },
   ]);
-  assert.equal(parse(facts.replace(/ljungsbro-fritidscenter\/bad\//u, "centralbadet/bad/"))
-    .some(pool => pool.kind === "diving" || pool.name === "Bubbelpool"), false);
+  assert.deepEqual(section.amenities.relaxArea, { available: true, source: section.sources.facts });
+  const offsite = parse(facts.replace(/ljungsbro-fritidscenter\/bad\//u, "centralbadet/bad/"));
+  assert.equal(offsite.pools.some(pool => pool.kind === "diving" || pool.name === "Bubbelpool"), false);
+  assert.equal(offsite.amenities.relaxArea, undefined);
+  assert.equal(parse(facts.replace("</main>", "<p>Relaxavdelningen är tillfälligt stängd.</p></main>")).amenities.relaxArea, undefined);
 });
 
 test("geography uses physical municipalities and a radius matches one qualifying entrance across counties", () => {

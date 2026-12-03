@@ -566,8 +566,8 @@ function localMedleyPools(venue, $, details) {
     if (!details.pools.some(pool => pool.kind === "diving") && inventory.some(line => /\ben hoppbassäng[.!]$/iu.test(line))) {
       details.pools.push({ name: "Hoppbassäng", kind: "diving" });
     }
-    if (!details.pools.some(pool => /^bubbelpool/iu.test(pool.name)) &&
-      whirlpool.some(line => /^I vår Relax har du bland annat tillgång till bubbelpool\./iu.test(line))) {
+    details.relaxHotTub = whirlpool.some(line => /^I vår Relax har du bland annat tillgång till bubbelpool\./iu.test(line));
+    if (details.relaxHotTub && !details.pools.some(pool => /^bubbelpool/iu.test(pool.name))) {
       details.pools.push({ name: "Bubbelpool", kind: "leisure" });
     }
   }
@@ -889,6 +889,10 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   if (!upcoming) {
     const facilityLines = [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text];
     collectFacilityFeatures(section, $, checkedAt, facilityLines);
+    if (details.relaxHotTub && section.amenities.relaxArea?.available !== false &&
+      !facilityLines.some(line => temporarilyUnavailable.exec(line)?.[1]?.toLowerCase() === "relaxavdelningen")) {
+      section.amenities.relaxArea = { available: true, source: section.sources.facts };
+    }
     if (venue.id === "jarfallabadet" && factsPage("link[rel=canonical]").attr("href") === poolFactsUrl(venue)
       && !facilityLines.some(line => temporarilyUnavailable.exec(line)?.[1]?.toLowerCase() === "relaxavdelningen")) {
       const url = venue.url + "relax/boka-aufguss/";

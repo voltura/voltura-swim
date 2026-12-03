@@ -6,10 +6,18 @@
     "url": "https://service.sala.se/oversikt/overview/267",
     "evidence": "(?=.*Lärkans familjebad)Babysim\\s*/\\s*minisim \\(0-3 år\\)\\s*-\\s*Bokning"
   },
+  "medley-ljungsbro-fritidscenter": {
+    "url": "https://www.medley.se/ljungsbro-fritidscenter/babysimskola/",
+    "evidence": "Simskola för baby Ljungsbro Fritidscenter.{0,2200}Boka och läs mer om våra olika babysimskolor"
+  },
   "medley-solskiftesbadet": { "url": "https://www.medley.se/solskiftesbadet/bad/", "evidence": "bedrivs(?: även)? babysimskola(?: och|,) minisimskola" },
   "medley-sollentuna-sim-och-sporthall": {
     "url": "https://www.medley.se/sollentuna-sim-och-sporthall/babysimskola/",
     "evidence": "Simskola för baby Sollentuna Simhall.{0,2200}Boka och läs mer om våra olika babysimskolor"
+  },
+  "medley-tinnerbacksbadet": {
+    "url": "https://www.medley.se/tinnerbacksbadet/babysimskola/",
+    "evidence": "Simskola för baby Tinnerbäcksbadet.{0,2200}Boka och läs mer om våra olika babysimskolor"
   },
   "oxievangsbadet": {
     "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Lar-dig-simma/Bad--och-simkurser-for-0-5-ar/Babybad-pa-Oxievangsbadet.html",

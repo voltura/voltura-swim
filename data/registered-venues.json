@@ -17601,7 +17601,6 @@
     "address": "Krönikegatan 26",
     "district": "Vivalla",
     "location": [59.299720, 15.186099],
-    "amenities": ["classes"],
     "pools": [
       { "name": "25-metersbassäng", "kind": "lap", "length": 25 },
       { "name": "Barnpool", "kind": "leisure" }
@@ -17628,7 +17627,6 @@
     "address": "Varbergagatan 20",
     "district": "Varberga",
     "location": [59.283862, 15.176820],
-    "amenities": ["classes"],
     "pools": [
       { "name": "25-metersbassäng", "kind": "lap", "length": 25 },
       { "name": "Barnpool", "kind": "leisure" }
@@ -22287,10 +22285,20 @@
   },
   {
     "id": "eyrabadet",
+    "amenitiesPages": [{
+      "url": "https://www.actic.se/hitta-gym/gym-i-orebro/orebro-eyrabadet/",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Actic Eyrabadet i Örebro är en central anläggning som erbjuder ett fullutrustat gym" }
+    }],
     "amenitiesPage": {
       "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^I anläggning finns Eyra Café och Bistro\\.$" },
+      "keys": ["cafe", "sauna", "hotTub", "classes"],
+      "evidence": {
+        "cafe": "^I anläggning finns Eyra Café och Bistro\\.$",
+        "sauna": "^Ångbastu\\.$",
+        "hotTub": "^Bubbelpool\\.$",
+        "classes": "I bassängen bedrivs motionssimning och vattengymnastik\\."
+      },
       "accessibilityGuide": {
         "heading": "Tillgänglig anläggning",
         "pattern": "Till bubbelpoolen så är det ramp upp till bassängen\\. Vi erbjuder även en bassänglyft till både stora och lilla bassängen med två olika säten\\b",
@@ -22381,9 +22389,19 @@
     "id": "hagabadet-orebro",
     "amenitiesPage": {
       "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^Hagabadet har ett café som har samma öppettider som badet" }
+      "keys": ["cafe", "sauna", "hotTub", "classes"],
+      "evidence": {
+        "cafe": "^Hagabadet har ett café som har samma öppettider som badet",
+        "sauna": "^I duschrummen finns både torr- och våtbastu\\.$",
+        "hotTub": "^Bubbelpool\\.$",
+        "classes": "^Hagabadet har vattenträning följande dagar och tider:"
+      }
     },
+    "amenitiesPages": [{
+      "url": "https://www.actic.se/hitta-gym/gym-i-orebro/orebro-hagabadet/",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Actic Hagabadet i Örebro är en stor och rymlig anläggning.*Här hittar du ett fullutrustat gym" }
+    }],
     "poolDetailsFormat": "hagabadet",
     "name": "Hagabadet",
     "municipalityCode": "1880",
@@ -22447,6 +22465,15 @@
   },
   {
     "id": "brickebackens-bad",
+    "amenitiesPage": {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
+      "keys": ["sauna", "gym", "classes"],
+      "evidence": {
+        "sauna": "^Efter avslutad aktivitet kan du besöka torrbastun som finns i både herrarnas och damernas omklädningsrum\\.$",
+        "gym": "^På Brickebackens bad finns ett fullt utrustat Actic gym\\.",
+        "classes": "^På Brickebackens bad finns simhall, gym, gruppträningspass och bollhall\\."
+      }
+    },
     "poolTemperatures": {
       "prefixes": {
         "16 m": "Stora bassängen är 16 meter lång",
