@@ -23,7 +23,6 @@ export function norrtaljePoolDetails(section, html, landingHtml) {
       const text = normal($(node).nextUntil("h2").filter("p").text());
       if (!text) continue;
       pools.push({ name, kind, ...measurements(text) });
-      if (name === "Varmpool") notes.push(...(text.match(/(?:Varmpoolen i relaxavdelningen är öppen|Lördagar och söndagar är relaxavdelningen öppen)[^.]*\./giu) ?? []));
       if (name === "Undervisningsbassäng" && /Kontakta badhuset för mer information om när bassängen är ledig/iu.test(text)) {
         notes.push("Kontakta badhuset för besked om när undervisningsbassängen är ledig.");
       }

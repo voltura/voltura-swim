@@ -2722,6 +2722,10 @@
   },
   {
     "id": "storvretsbadet",
+    "visit": {
+      "notes": ["Basta utan badkläder och ta med en handduk att sitta på."],
+      "links": [{ "title": "Basturegler", "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/sakerhet-och-trivsel" }]
+    },
     "amenitiesPages": [{
       "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet",
       "keys": ["sauna"],
@@ -2835,9 +2839,11 @@
     ],
     "visit": {
       "notes": [
-        "Undervisningsbassängen är ofta reserverad för simskola, men kan användas av badgäster när den är ledig."
+        "Undervisningsbassängen är ofta reserverad för simskola, men kan användas av badgäster när den är ledig.",
+        "Relaxens bastur kräver relaxentré och har 18-årsgräns. Förboka för garanterad plats på helgen."
       ],
       "links": [
+        { "title": "Relaxentré och bokning", "url": "https://www.varmdo.se/gustavsbergsbadet/relaxharmoni.4.4e920ca319618e167edfc95.html" },
         {
           "title": "Äventyrsbad och undervisningsbassäng",
           "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html"
@@ -2981,8 +2987,11 @@
       }
     },
     "visit": {
-      "notes": [],
-      "links": [{ "title": "Grupp- och vattenträning", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/grupp--och-vattentraning" }]
+      "notes": ["Torr- och våtbastu är tillgängliga efter bad eller gym. Ta med en handduk att sitta på."],
+      "links": [
+        { "title": "Basturegler", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym#h-Sakerhetochtrivsel" },
+        { "title": "Grupp- och vattenträning", "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/grupp--och-vattentraning" }
+      ]
     },
     "name": "Sundbybergs simhall",
     "municipalityCode": "0183",
@@ -3031,6 +3040,10 @@
   },
   {
     "id": "bro-simhall",
+    "visit": {
+      "notes": ["Ordinarie badentré gäller även vid besök enbart för bastu."],
+      "links": [{ "title": "Bad- och bastuentré", "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/priser.html" }]
+    },
     "poolTemperatures": {
       "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/vara-bassanger.html",
       "headings": { "25 m": "Stora bassängen" },
@@ -4382,8 +4395,15 @@
   {
     "id": "norrtalje-badhus",
     "visit": {
-      "notes": [],
-      "links": [{ "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/" }]
+      "notes": [
+        "Bastu ingår i badentrén.",
+        "Relaxen har 19-årsgräns på vardagar, även under lov och röda dagar. På helger är alla åldrar välkomna och barn under 12 år behöver en vuxen."
+      ],
+      "links": [
+        { "title": "Bad- och bastuentré", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/" },
+        { "title": "Relaxens åldersgränser", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/" },
+        { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/" }
+      ]
     },
     "amenitiesPages": [{
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/",
@@ -4447,8 +4467,12 @@
   {
     "id": "rimbo-badhus",
     "visit": {
-      "notes": [],
-      "links": [{ "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/vattenfys-pa-rimbo-badhus/" }]
+      "notes": ["Bastu ingår i badentrén.", "Meröppet med tillgång till bastu kräver giltigt badkort och föranmälan."],
+      "links": [
+        { "title": "Bad- och bastuentré", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/priser-rimbo-badhus/" },
+        { "title": "Villkor för Meröppet", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/" },
+        { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/vattenfys-pa-rimbo-badhus/" }
+      ]
     },
     "amenitiesPages": [
       {
@@ -4872,8 +4896,11 @@
   {
     "id": "hallstavik-badhus",
     "visit": {
-      "notes": [],
-      "links": [{ "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/vattenfys-pa-hallstavik-badhus/" }]
+      "notes": ["Meröppet med tillgång till bastu kräver giltigt badkort och föranmälan."],
+      "links": [
+        { "title": "Villkor för Meröppet", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/oppettider-hallstavik-badhus/" },
+        { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/vattenfys-pa-hallstavik-badhus/" }
+      ]
     },
     "amenitiesPages": [{
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/vattenfys-pa-hallstavik-badhus/",
@@ -5695,8 +5722,11 @@
   {
     "id": "huddingehallen",
     "visit": {
-      "notes": [],
-      "links": [{ "title": "Gruppträning och bokning", "url": "https://www.huddinge.se/huddingehallen/grupptraning" }]
+      "notes": ["Duscharna öppnar och bastun sätts på kl. 08.30 på fredagar efter städning."],
+      "links": [
+        { "title": "Bastuns öppettider", "url": "https://www.huddinge.se/huddingehallen/oppettider" },
+        { "title": "Gruppträning och bokning", "url": "https://www.huddinge.se/huddingehallen/grupptraning" }
+      ]
     },
     "name": "Huddingehallen",
     "municipalityCode": "0126",
@@ -5813,10 +5843,11 @@
     ],
     "exceptionsUrl": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet/avvikande-oppettider-for-midgardsbadet.html",
     "visit": {
-      "links": [{
-        "title": "Biljetter till gym och bad",
-        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html"
-      }]
+      "notes": ["Relaxens bastur kräver relaxentré. Barn under 18 år behöver en vuxen. Onsdagar och fredagar från 18.30 är relaxen endast för vuxna."],
+      "links": [
+        { "title": "Relaxens åldersgränser", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/relaxavdelning.html" },
+        { "title": "Biljetter till gym och bad", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html" }
+      ]
     },
     "amenities": [
       "sauna",
@@ -5881,6 +5912,11 @@
     "municipalityCode": "0191",
     "operator": "Sigtuna kommun",
     "id": "sigtuna-fritidscenter",
+    "amenitiesPage": {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bra-att-veta-infor-besoket/trivselregler.html",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Bastu, omklädningsrum och dusch är öppna" }
+    },
     "name": "Sigtuna Fritidscenter",
     "format": "weekSpans",
     "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter.html",
@@ -5918,8 +5954,9 @@
       }
     ],
     "visit": {
-      "notes": [],
+      "notes": ["Bastun är öppen i 20 minuter efter simhallens stängning."],
       "links": [
+        { "title": "Basturegler", "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bra-att-veta-infor-besoket/trivselregler.html" },
         {
           "title": "Bassänger",
           "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bassanger.html"
@@ -6069,6 +6106,15 @@
   },
   {
     "id": "sports-club-vallentuna",
+    "amenitiesPage": {
+      "url": "https://sportsclubvallentuna.se/om-oss/",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Vår simhall .* avkoppling i varmvattenbassäng, bubbelpool och bastu\\." }
+    },
+    "visit": {
+      "notes": ["Badkort ger tillgång till bastun utom i juli, då simhallen håller sommarstängt."],
+      "links": [{ "title": "Badkort och bastutillgång", "url": "https://sportsclubvallentuna.se/varavillkor/" }]
+    },
     "poolDetailsFormat": "vallentuna",
     "name": "Sports Club Vallentuna",
     "operator": "Sports Club Vallentuna",

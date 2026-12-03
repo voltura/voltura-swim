@@ -458,7 +458,7 @@ test("Huddingehallen refreshes the basin list separately from opening hours", as
   assert.deepEqual(first.pools, [{ name: "25-metersbassäng", kind: "lap", length: 25, lanes: 8, temperature: [27, 27] },
     { name: "Hoppbassäng", kind: "diving", temperature: [27, 27] }, { name: "Bubbelpool", kind: "leisure", temperature: [37, 37] }]);
   assert.equal(first.amenities.hotTub.available, true);
-  assert.match(first.visit.notes[0], /16 år/u);
+  assert.ok(first.visit.notes.some(note => /16 år/u.test(note)));
   const updated = parse(facts.replace("åtta banor, 27", "6 banor, 28"), "2026-12-03T08:30:00Z", first);
   assert.equal(updated.pools[0].lanes, 6);
   assert.deepEqual(updated.pools[0].temperature, [28, 28]);
@@ -474,12 +474,14 @@ test("Norrtälje measurements belong to the named basin and exclude attractions"
     <h2>Stora bassängen</h2><p>Bassängen är 25 x 20,5 meter och har åtta simbanor.</p>
     <h2>Vattenrutschbanan</h2><p>Banan är 95 meter lång.</p>
     <h2>Torrbastu</h2><p>Bastun håller 80 grader.</p>
+    <h2>Varmpool</h2><p>Varmpoolen i relaxavdelningen är öppen för dig över 19 år, måndag–fredag.</p>
     <h2>Undervisningsbassäng</h2><p>Bassängen är 10 x 6 meter. Kontakta badhuset för mer information om när bassängen är ledig.</p></main>`;
   const details = norrtaljePoolDetails(venue, source);
   assert.deepEqual(details.pools, [{ name: "Stora bassängen", kind: "lap", length: 25, lanes: 8 },
+    { name: "Varmpool", kind: "leisure" },
     { name: "Undervisningsbassäng", kind: "teaching", length: 10 }]);
   assert.deepEqual(details.amenities, ["sauna"]);
-  assert.match(details.notes[0], /undervisningsbassängen/u);
+  assert.deepEqual(details.notes, ["Kontakta badhuset för besked om när undervisningsbassängen är ledig."]);
   const rimbo = { id: "rimbo-badhus", name: "Rimbo badhus" };
   const source2 = `<main><h1>Fakta om Rimbo badhus</h1><h2>Bassänger</h2><p>En stor bassäng med 25–metersbanor.</p>
     <p>En liten undervisningsbassäng med en temperatur runt cirka 32–34 grader.</p></main>`;
@@ -1726,7 +1728,7 @@ test("Sundbyberg keeps seasonal water temperatures and dated activity restrictio
   const stamp = "2026-12-03T08:30:00Z";
   const facilities = await run(facts, undefined, stamp), section = facilities[0].sections[0];
   assert.deepEqual(section.pools, [{ name: "Undervisningsbassäng", kind: "teaching", length: 17, temperature: [28.5, 31] }]);
-  assert.match(section.visit.notes[0], /torsdagar/u);
+  assert.ok(section.visit.notes.some(note => /torsdagar/u.test(note)));
   assert.deepEqual(section.schedules[0], { title: "Lek i multibassängen", url: home + "/bassanger#lek",
     from: "2026-12-03", to: "2026-12-04", checkedAt: stamp, windows: [
       { date: "2026-12-03", start: 570, end: 705, publicLanes: null, activities: ["Ingen lek"] },
