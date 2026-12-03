@@ -30,7 +30,7 @@ export type Pool = {
   lanes?: number;
   kind?: "lap" | "teaching" | "diving" | "leisure";
 };
-export type Amenity = { available: boolean | null; count?: number };
+export type Amenity = { available: boolean | null; count?: number; source?: Source };
 export const visitorAmenityKeys = ["divingTower", "cafe", "accessible", "relaxArea"] as const;
 type VisitorAmenityKey = (typeof visitorAmenityKeys)[number];
 export const amenityKeys = ["sauna", "hotTub", "gym", "classes", "babysim", ...visitorAmenityKeys] as const;

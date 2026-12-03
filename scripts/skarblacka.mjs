@@ -20,9 +20,6 @@ async function municipalPool(fetchOfficial, checkedAt) {
 
 function poolInventory(section, $, measurement) {
   const features = new Set($(".header-v2-facility-hero .feature-list li span[title]").map((_, node) => $(node).attr("title")).get());
-  for (const [label, key] of [["Bastu", "sauna"], ["Café", "cafe"], ["Hopptorn & trampolin", "divingTower"], ["Vattenträning", "classes"]]) {
-    if (features.has(label)) section.amenities[key] = { available: true };
-  }
   const description = $("article.post-footer").filter((_, node) => /^Skärblackabadet driftas av Medley/iu.test($(node).find("h3").text())).find("p").text();
   const count = /Här finns (två|tre|fyra|\d+) bassänger/iu.exec(description)?.[1];
   if (count) section.poolCount = ({ två: 2, tre: 3, fyra: 4 })[count] ?? Number(count);

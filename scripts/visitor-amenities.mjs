@@ -1,7 +1,7 @@
 import { load } from "cheerio";
 
 const patterns = {
-  divingTower: [/\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet|hopptorn om \d+ meter|hoppbassäng.{0,65}\d+-ans hopptorn|barnplask, hopptorn, svikter)\b/iu],
+  divingTower: [/\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet|hopptorn finns på \d+|hoppbassäng med hopptorn på \d+|hopptorn om \d+ meter|hoppbassäng.{0,65}\d+-ans hopptorn|barnplask, hopptorn, svikter)\b/iu],
   cafe: [
     /besök vårt (?:helt )?egna caf[ée](?!\p{L})/iu,
     /^(?:café|kafé|cafeteria|caféet|kaféet|kafeterian)(?:\s*(?:&|och)\s*restaurang)?$/iu,

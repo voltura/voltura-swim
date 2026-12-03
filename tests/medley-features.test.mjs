@@ -1,0 +1,52 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { importMedley, parseMedley } from "../scripts/medley.mjs";
+
+const date = "2026-12-03", checkedAt = date + "T12:00Z";
+const venue = { id: "solna-simhall", name: "Solna simhall", url: "https://www.medley.se/solna-simhall/", environment: "indoor" };
+const week = "<table><tbody><tr><td>Simhall</td>" + '<td class="closed">Stängt</td>'.repeat(7) + "</tr></tbody></table>";
+const site = (labels, url = venue.url, extra = "") => {
+  const page = '<script type="application/ld+json">{"geo":{"latitude":59,"longitude":18},"address":{"streetAddress":"Gatan 1"}}</script>';
+  return page + '<link rel="canonical" href="' + url + '"><header class="header-v2-facility-hero"><ul class="feature-list">'
+    + labels.map(([label, text = label]) => '<li><span title="' + label + '">' + text + '</span></li>').join("") + "</ul></header>" + extra;
+};
+
+test("Medley reads explicit features at the current venue and requires specific evidence for a diving tower", () => {
+  const labels = [["Bastu", "2 Bastur"], ["Bastu"], ["Café"], ["Gym"], ["Bubbelpool", "Bubbelpooler"], ["Relax"],
+    ["Vattenträning"], ["Gruppträning"], ["Tillgänglighet"], ["Hopptorn & trampolin"], ["Trampolin"], ["Simskola & Simkurser"]];
+  const parse = (page, hours = week, facts = "") => parseMedley(venue, page, hours, facts, date, checkedAt).sections[0];
+  const result = parse(site(labels));
+  for (const key of ["sauna", "cafe", "gym", "hotTub", "relaxArea", "classes"]) assert.equal(result.amenities[key].available, true);
+  assert.equal(result.amenities.sauna.count, 2);
+  assert.deepEqual(result.sources.amenities, { url: venue.url, checkedAt });
+  assert.equal(result.amenities.divingTower, undefined);
+  assert.equal(result.amenities.accessible, undefined);
+  assert.equal(result.amenities.babysim, undefined);
+  assert.equal(parse(site(labels, venue.url + "wrong/")).amenities.sauna.available, null);
+  const clipped = site([["Café", "Café tillfälligt stängt"]], venue.url, '<nav><ul class="feature-list"><li><span title="Gym">Gym</span></li></ul></nav>');
+  assert.equal(parse(clipped).amenities.cafe, undefined);
+  assert.equal(parse(site([["Café"]], venue.url, "<main><p>Caféet är tillfälligt stängt.</p></main>")).amenities.cafe, undefined);
+  assert.equal(parse(clipped).amenities.gym.available, null);
+  assert.equal(parse(site(labels), week + "<p>Lördagar, lek (3:ans hopptorn öppet)</p>").amenities.divingTower.available, true);
+  assert.equal(parse(site(labels), week, "<main><p>Hoppbassäng med hopptorn på 1, 3 och 5 meter.</p></main>").amenities.divingTower.available, true);
+  const future = { ...venue, id: "myrsjo-badhus", url: "https://www.medley.se/myrsjo-badhus/" };
+  const upcoming = parseMedley(future, site(labels, future.url, "<main><h1>Snart öppnar Myrsjö badhus!</h1></main>"), "", "", date, checkedAt);
+  assert.equal(upcoming.upcoming, true);
+  assert.equal(upcoming.sections[0].amenities.cafe, undefined);
+});
+
+test("Medley withdraws removed homepage features even if the secondary facts page is unavailable", async () => {
+  const names = [venue.id, ...Array.from({ length: 11 }, (_, i) => "test-" + i)];
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + "</div>";
+  const refresh = (labels, previous) => importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return directory;
+    if (url === venue.url) return site(labels);
+    if (url === venue.url + "oppettider/") return week;
+    throw new Error("Source unavailable");
+  }, async (_, read) => { try { return await read(); } catch { return undefined; } }, previous, checkedAt, date);
+  const { venues } = await refresh([["Café"], ["Bastu"]]);
+  assert.equal(venues[0].sections[0].amenities.cafe.available, true);
+  const retry = await refresh([], { facilities: venues });
+  assert.equal(retry.venues[0].sections[0].amenities.cafe, undefined);
+  assert.equal(retry.venues[0].sections[0].amenities.sauna.available, null);
+});

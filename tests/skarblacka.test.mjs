@@ -41,9 +41,7 @@ test("Skärblacka refresh updates venue features and dates independently of sour
   await collectSkarblacka(fresh, old, home, fetchPage, attempt, stamp, date);
   assert.deepEqual(fresh.pools, [{ name: "25-metersbassäng", kind: "lap", length: 25, lanes: 2 }, { name: "Barnplask", kind: "leisure" }]);
   assert.equal(fresh.poolCount, 2);
-  assert.equal(fresh.amenities.divingTower.available, true);
-  assert.equal(fresh.amenities.cafe.available, true);
-  assert.equal(fresh.amenities.sauna.available, true);
+  assert.equal(fresh.amenities.divingTower, undefined);
   assert.deepEqual(fresh.sources.details, source);
   assert.equal(fresh.schedules[0].windows.length, 3);
   assert.equal(fresh.schedules[0].checkedAt, stamp);

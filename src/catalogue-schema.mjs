@@ -35,7 +35,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const schedule = value => link(value) && validDates(value) && optional(value.checkedAt, stamp => stamp === "" || timestamp(stamp))
     && optional(value.windows, windows => list(windows, window => bounds(window) && date(window.date)
       && (window.publicLanes === null || Number.isInteger(window.publicLanes) && window.publicLanes >= 0) && list(window.activities, text)));
-  const amenity = value => typeof value?.available === "boolean" || value?.available === null;
+  const amenity = value => (typeof value?.available === "boolean" || value?.available === null) && optional(value.source, source);
   const sectionIds = new Set();
 
   function isSection(section) {

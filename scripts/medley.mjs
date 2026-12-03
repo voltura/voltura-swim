@@ -481,6 +481,36 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
   };
 }
 
+const facilityFeatures = new Map([
+  ["Bastu", ["sauna", /^(?:(\d{1,2}) )?bastu(?:r)?$/iu]],
+  ["Bubbelpool", ["hotTub", /^(?:(\d{1,2}) )?bubbelpool(?:er|ar)?$/iu]],
+  ["Café", ["cafe", /^Café$/u]], ["Gym", ["gym", /^Gym$/u]],
+  ["Vattenträning", ["classes", /^Vattenträning$/u]], ["Gruppträning", ["classes", /^Gruppträning$/u]],
+  ["Relax", ["relaxArea", /^Relax$/u]],
+]);
+
+const temporarilyUnavailable = /^(bastun|bastur|bubbelpoolen|caféet|gymmet|relaxavdelningen|gruppträningen|vattenträningen) (?:är )?(?:tillfälligt stäng[td]|stäng[td] tills vidare|ur funktion)(?:[.!]|$)/iu;
+const featureNames = { bastun: "sauna", bastur: "sauna", bubbelpoolen: "hotTub", caféet: "cafe",
+  gymmet: "gym", relaxavdelningen: "relaxArea", gruppträningen: "classes", vattenträningen: "classes" };
+
+function collectFacilityFeatures(section, $, checkedAt, lines) {
+  if ($("link[rel=canonical]").attr("href") !== section.website) return;
+  const source = { url: section.website, checkedAt };
+  const closed = new Set(lines.map(line => temporarilyUnavailable.exec(line)?.[1]?.toLowerCase()).filter(Boolean).map(name => featureNames[name]));
+  for (const node of $(".header-v2-facility-hero .feature-list li span[title]")) {
+    const feature = facilityFeatures.get($(node).attr("title"));
+    if (!feature) continue;
+    const [key, pattern] = feature;
+    const match = pattern.exec(normal($(node).text()));
+    if (!match || closed.has(key) || section.amenities[key]?.available === false) continue;
+    const count = Number(match[1]);
+    const current = section.amenities[key];
+    if (current?.available && (current.count !== undefined || !count)) continue;
+    section.amenities[key] = { available: true, ...(count && { count }), source };
+    section.sources.amenities = source;
+  }
+}
+
 export function parseMedley(venue, home, opening, swimming, today, checkedAt, contactHtml, outdoorHtml, priorOutdoor) {
   const $ = load(home), hoursPage = load(opening);
   const factsPage = load(swimming ?? "");
@@ -523,7 +553,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     sauna: has(/\b(?:ång|familje|herr|dam)?bastu(?:n|r)?\b/iu, saunaCount),
     hotTub: has(/\bbubbelpool(?:ar|en)?\b|\bjacuzzi\b/iu),
     gym: hours.some(group => group.kind === "gym") ? { available: true } : { available: null },
-    classes: has(/\bvattenträning|simskola|gruppträning/iu),
+    classes: has(/\b(?:vattenträning|gruppträning)\b/iu),
   };
   if (!amenities.hotTub.available && factsPage("main h3").toArray().some(node =>
     /^Bubbelpool$/iu.test(normal(factsPage(node).text())) && /bubblor i vår värmebassäng/iu.test(factsPage(node).next().text()))) {
@@ -561,11 +591,27 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     photos: isSimstadion ? [simstadion.photo] : medleyPhotos($, factsPage, venue), booking, schedules, visit,
     sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
   };
+  if (!upcoming) {
+    collectFacilityFeatures(section, $, checkedAt, [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text]);
+    if (hoursPage("p").toArray().some(node => /\(\d+:ans hopptorn öppet\)/iu.test(normal(hoursPage(node).text())))) {
+      section.amenities.divingTower = { available: true, source };
+    }
+  }
   const sections = outdoorConfig ? [section, medleyOutdoorSection(section, outdoorConfig, openingData, outdoorHtml, priorOutdoor, today, checkedAt)]
     : [section];
   return { id, name, sections, directory: medleyDirectory,
     operator: "Medley", municipality: municipalities[venue.id] ?? nationalMunicipalities[venue.id] ?? district,
     ...(upcoming ? { upcoming: true } : {}) };
+}
+
+function retainPoolPageAmenities(section, prior) {
+  const merged = { ...section.amenities };
+  for (const [key, value] of Object.entries(prior.amenities)) {
+    if (value.source?.url === section.website || value.source?.url === section.sources.hours.url) continue;
+    // The failed pool page can still supply an independent count or confirmation from the last successful refresh.
+    if (!merged[key]?.available || (value.count !== undefined && merged[key].count === undefined)) merged[key] = value;
+  }
+  return merged;
 }
 
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
@@ -596,8 +642,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           pools: outdoorSections[venue.id]?.outdoorOnlyLength
             ? prior.sections[0].pools.filter(pool => pool.length !== outdoorSections[venue.id].outdoorOnlyLength) : prior.sections[0].pools,
           poolCount: prior.sections[0].poolCount,
-          amenities: { ...prior.sections[0].amenities,
-            ...(updated.sections[0].amenities.cafe && { cafe: updated.sections[0].amenities.cafe }) },
+          amenities: retainPoolPageAmenities(updated.sections[0], prior.sections[0]),
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
