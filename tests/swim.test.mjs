@@ -1191,6 +1191,22 @@ test("Medley distinguishes an unknown timetable from a published full closure", 
   assert.equal(availability(closed, new Date("2026-12-02T12:00:00Z"), true).kind, "closed");
 });
 
+test("Medley keeps the grouped teaching pools separate from Täby's splash pool", () => {
+  const venue = { id: "taby-simhall", name: "Täby simhall", url: "https://www.medley.se/taby-simhall/", environment: "indoor" };
+  const home = '<script type="application/ld+json">{"geo":{"latitude":59.4,"longitude":18.1},"address":{"streetAddress":"Gatan 1"}}</script>';
+  const publicWeek = '<table><tbody><tr><td>Simhall</td>' + '<td class="closed">Stängt</td>'.repeat(7) + '</tr></tbody></table>';
+  const facts = '<link rel="canonical" href="' + venue.url + 'bad/"><main>'
+    + '<h3>Bassänger</h3><div><p>En 50 x 25 meter simbassäng och två varma multibassänger med höj- och sänkbar botten.</p></div>'
+    + '<h3>Barnplask</h3><div><p>Plaska och lek med de mindre barnen i vår plaskpool med skön värme.</p></div></main>';
+  const parse = html => parseMedley(venue, home, publicWeek, html, "2026-12-03", "2026-12-03T19:00Z").sections[0].pools;
+  assert.deepEqual(parse(facts), [
+    { name: "50 m", length: 50, kind: "lap" },
+    { name: "Barnplask", kind: "leisure" },
+    { name: "Multibassänger", quantity: 2, kind: "teaching" },
+  ]);
+  assert.deepEqual(parse(facts.replace("/taby-simhall/bad/", "/nacka-simhall/bad/")), [{ name: "50 m", length: 50, kind: "lap" }]);
+});
+
 test("dated municipal calendars retain public hours and never repeat them the following week", () => {
   const venue = { id: "fixture-sitevision", name: "Municipal pool", operator: "Skellefteå kommun", municipalityCode: "2482",
     format: "datedSitevision", url: "https://example.com/", groups: [{ calendar: "Public pool", label: "Simhall", kind: "swim" }] };

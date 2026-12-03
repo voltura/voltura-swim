@@ -356,10 +356,18 @@ export function rosenlundPoolDetails($, source) {
       const rows = panel.find("li").toArray().map(node => normal($(node).text()));
       const temperature = rows.find(row => /^Temperatur:\s*\d+(?:[,.]\d+)?(?:\s*[-–]\s*\d+(?:[,.]\d+)?)? grader\.?$/iu.test(row));
       const length = rows.find(row => /^(?:Storlek|Längd):/iu.test(row))?.match(/:\s*(\d+(?:[,.]\d+)?)\s*(?:x|m\b)/iu);
+      const teachingArea = name === "Undervisningsbassäng" && rows.find(row => /^Mått inomhus:/iu.test(row));
+      const teachingLengths = teachingArea
+        ? Array.from(teachingArea.matchAll(/\blängd:\s*(\d+(?:[,.]\d+)?)\s*[x×]\s*\d+(?:[,.]\d+)?\s*m\b/giu), match => number(match[1]))
+        : [];
       const lanes = rows.find(row => /^Banor:/iu.test(row));
       const publicLanes = lanes?.match(/^Banor:\s*(\d+) stycken för träning och motionssim\b/iu);
-      pools.push({ name, kind, ...poolMeasurements(temperature ?? ""), ...(length && { length: number(length[1]) }),
+      const basinLength = length ? number(length[1]) : teachingLengths[0];
+      pools.push({ name, kind, ...poolMeasurements(temperature ?? ""), ...(basinLength && { length: basinLength }),
         ...(publicLanes && { lanes: Number(publicLanes[1]) }) });
+      if (teachingLengths.length === 2 && descriptions.some(row => /\bhopp- och plaskbassäng\b/iu.test(row))) {
+        pools.push({ name: "Plaskbassäng", kind: "leisure", length: teachingLengths[1] });
+      }
       if (publicLanes) notes.push(name + " – " + lanes);
       const massage = name === "Äventyrsbadet" && rows.find(row => /^Massagepool:/iu.test(row));
       if (massage) pools.push({ name: "Massagepool i äventyrsbadet", kind: "leisure", ...poolMeasurements(/^Massagepool:\s*[\d., –-]+ grader\.?$/iu.test(massage) ? massage : "") });

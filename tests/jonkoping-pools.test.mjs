@@ -37,6 +37,19 @@ test("Norrahammar scopes water temperature to the named basin inventory", () => 
   ]);
 });
 
+test("Rosenlund distinguishes the separately measured splash pool from the teaching pool", () => {
+  const teaching = panel("Undervisningsbassäng", [
+    "Mått inomhus: längd: 12 x 8 m, djup: 70-90 cm, längd: 4 x 8 m, djup 20-25 cm",
+    "Temperatur: 30 grader",
+  ]);
+  const description = "<p>Här finns allt från äventyrsbad, motionssim, hopp- och plaskbassäng till en relaxavdelning.</p>";
+  assert.deepEqual(rosenlundPoolDetails(page(description + teaching), source).pools, [
+    { name: "Undervisningsbassäng", kind: "teaching", length: 12, temperature: [30, 30] },
+    { name: "Plaskbassäng", kind: "leisure", length: 4 },
+  ]);
+  assert.equal(rosenlundPoolDetails(page(teaching), source).pools.length, 1);
+});
+
 test("Jönköping confirms venue amenities only from scoped positive descriptions", () => {
   const signs = "<p>I hoppbassängen finns trampoliner samt hopptorn med avsatser upp till 10 meter.</p>"
     + "<p>Café Doppet ligger intill entrékassan och har en kiosklucka från badhuset.</p>"

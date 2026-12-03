@@ -2,6 +2,7 @@ import { normal } from "./stockholm.mjs";
 
 const panelVenues = new Set(["tinnerbacksbadet", "lidingo-simhall"]);
 const proseVenues = new Set(["solna-simhall", "safiren"]);
+const splashPoolVenues = new Set(["taby-simhall", "sora-simhall", "nacka-simhall", "myrsjo-badhus", "kungsbacka-badhus", "tyreso-aquarena"]);
 
 export const hasNamedTemperatureSource = id => panelVenues.has(id) || proseVenues.has(id);
 
@@ -65,21 +66,32 @@ function proseObservations($, venue) {
   });
 }
 
-function refreshChildrensPool($, pools) {
-  const panel = $("main h3").filter((_, node) => normal($(node).text()) === "Barnplask").first().next();
-  const values = panel.find("p").toArray().map(node => normal($(node).text()))
+function refreshChildrensPool($, pools, reviewed) {
+  const heading = $("main h3").filter((_, node) => {
+    const text = normal($(node).text());
+    return text === "Barnplask" || reviewed && text === "Barnbassäng";
+  }).first();
+  const name = normal(heading.text()) || "Barnplask";
+  const descriptions = heading.next().find("p").toArray().map(node => normal($(node).text()));
+  const values = descriptions
     .filter(text => /(?:leklandskap med|[Tt]emperatur(?:en)?|[Vv]attentemperatur)\s+/u.test(text))
     .map(waterTemperature).filter(Boolean);
-  if (!values.length || values.some(range => range[0] !== values[0][0] || range[1] !== values[0][1])) return;
-  const matches = pools.filter(pool => /^(?:[Bb]arnbassäng(?:en)?|[Bb]arnpool(?:en)?|[Bb]arnplask|[Pp]laskbassäng(?:en)?)$/u.test(pool.name));
-  if (matches.length === 1) matches[0].temperature = values[0];
-  else if (!matches.length) pools.push({ name: "Barnplask", kind: "leisure", temperature: values[0] });
+  const consistent = values.every(range => range[0] === values[0][0] && range[1] === values[0][1]);
+  const temperature = consistent && values[0];
+  const childPool = /^(?:barnbassäng(?:en)?|barnpool(?:en)?|barnplask|plaskbassäng(?:en)?|plaskpool(?:en)?)$/iu;
+  const matches = pools.filter(pool => childPool.test(pool.name));
+  if (matches.length === 1 && temperature) matches[0].temperature = temperature;
+  if (matches.length) return;
+  const inventory = $("main h3").filter((_, node) => normal($(node).text()) === "Bassänger").first().next().text();
+  const named = reviewed && heading.length && [...descriptions, inventory].some(text =>
+    /\b(?:barn|plask)(?:bassäng|pool)(?:en)?\b/iu.test(text) && !/\b(?:ingen|inget|saknar)\b/iu.test(text));
+  if (temperature || named) pools.push({ name, kind: "leisure", ...(temperature && { temperature }) });
 }
 
 export function refreshMedleyPoolTemperatures(venue, $, details) {
   if ($("link[rel=canonical]").attr("href") !== venue.url + "bad/") return;
   if (!hasNamedTemperatureSource(venue.id)) {
-    refreshChildrensPool($, details.pools);
+    refreshChildrensPool($, details.pools, splashPoolVenues.has(venue.id));
     return;
   }
   const readings = panelVenues.has(venue.id) ? panelObservations($) : proseObservations($, venue);

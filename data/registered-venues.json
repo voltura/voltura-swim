@@ -649,7 +649,9 @@
       "phone": "0413-621 85"
     },
     "visit": {
-      "notes": [],
+      "notes": [
+        "Varmvattenbassängens öppettider för allmänheten varierar från vecka till vecka. Entrétillägg gäller."
+      ],
       "links": [
         {
           "title": "Badentré och biljettpriser",
@@ -658,6 +660,14 @@
         {
           "title": "Actic gym och medlemskap",
           "url": "https://www.actic.se/hitta-gym/gym-i-eslov/eslov-karlsrobadet/"
+        },
+        {
+          "title": "Äventyrsbadet och Plaskan",
+          "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/aventyrsbadet/"
+        },
+        {
+          "title": "Varmvattenbassängen och bokning",
+          "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/vattengymnastik-och-aktiviteter/"
         }
       ]
     },
@@ -677,6 +687,23 @@
       {
         "name": "Äventyrsbadet",
         "kind": "leisure"
+      },
+      {
+        "name": "Plaskan",
+        "kind": "leisure",
+        "temperature": [
+          32,
+          32
+        ]
+      },
+      {
+        "name": "Varmvattenbassängen",
+        "kind": "teaching",
+        "length": 8,
+        "temperature": [
+          34,
+          34
+        ]
       }
     ],
     "amenities": [
@@ -2310,6 +2337,10 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
       }
     ],
     "photoSources": [
@@ -2703,8 +2734,44 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          31,
+          33
+        ]
+      },
+      {
+        "name": "Äventyrsbadet",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          30
+        ]
+      },
+      {
+        "name": "Babyplask",
+        "kind": "leisure",
+        "temperature": [
+          30,
+          32
+        ]
       }
     ],
+    "visit": {
+      "notes": [
+        "Undervisningsbassängen är ofta reserverad för simskola, men kan användas av badgäster när den är ledig."
+      ],
+      "links": [
+        {
+          "title": "Äventyrsbad och undervisningsbassäng",
+          "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html"
+        }
+      ]
+    },
     "amenities": [
       "gym",
       "classes"
@@ -2887,6 +2954,18 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
+      },
+      {
+        "name": "Barn- och undervisningsbassäng",
+        "kind": "teaching",
+        "temperature": [
+          32,
+          32
+        ]
+      },
+      {
+        "name": "Barnbassäng i upplevelsedelen",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -5660,8 +5739,21 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
       }
     ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Bassänger",
+          "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bassanger.html"
+        }
+      ]
+    },
     "photoSources": [
       {
         "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bassanger.html",
@@ -6011,11 +6103,21 @@
     "environment": "outdoor",
     "pools": [
       { "name": "Vattenland med bassänger och rutschkanor", "kind": "leisure" },
-      { "name": "Lagunen", "kind": "leisure", "length": 25 }
+      { "name": "Lagunen", "kind": "leisure", "length": 25 },
+      { "name": "Babyland", "kind": "leisure" }
     ],
     "visit": {
       "notes": [],
-      "links": [{ "title": "Badentré och biljetter", "url": "https://kneippbyn.se/biljetter/" }]
+      "links": [
+        {
+          "title": "Badentré och biljetter",
+          "url": "https://kneippbyn.se/biljetter/"
+        },
+        {
+          "title": "Babyland",
+          "url": "https://kneippbyn.se/utbud/babyland/"
+        }
+      ]
     },
     "photoSources": [{
       "images": [
@@ -8277,6 +8379,24 @@
       {
         "name": "Äventyrsbad",
         "kind": "leisure"
+      },
+      {
+        "name": "Kombibassäng",
+        "kind": "teaching",
+        "length": 10,
+        "temperature": [
+          32,
+          33
+        ]
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "length": 12.5,
+        "temperature": [
+          33,
+          33
+        ]
       }
     ],
     "amenities": [
@@ -8287,10 +8407,22 @@
       "accessible"
     ],
     "visit": {
-      "notes": [],
+      "notes": [
+        "Familjesim i kombibassängen och undervisningsbassängen har särskilda tider."
+      ],
       "links": [
-        {"title":"Café","url":"https://lund.se/hogevall/cafe-jackys"},
-        {"title":"Tillgänglighet","url":"https://lund.se/hogevall/sa-funkar-det-pa-hogevall/tillganglighet-for-alla"}
+        {
+          "title": "Café",
+          "url": "https://lund.se/hogevall/cafe-jackys"
+        },
+        {
+          "title": "Tillgänglighet",
+          "url": "https://lund.se/hogevall/sa-funkar-det-pa-hogevall/tillganglighet-for-alla"
+        },
+        {
+          "title": "Bassänger",
+          "url": "https://lund.se/hogevall/vara-bassanger"
+        }
       ]
     },
     "photoSources": [
@@ -13544,6 +13676,19 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "length": 12.5
+      },
+      {
+        "name": "Plaskbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hoppbassäng",
+        "kind": "diving"
       }
     ],
     "photoSources": [
@@ -17806,7 +17951,30 @@
     "district": "Villastan",
     "location": [60.6643917, 17.1318411],
     "groups": [{ "heading": "^Motionsbassäng utomhus Fjärran", "label": "Motionsbassäng utomhus", "kind": "swim", "poolKind": "lap" }],
-    "pools": [{ "name": "50-metersbassäng", "kind": "lap", "length": 50 }]
+    "pools": [
+      {
+        "name": "50-metersbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Plasken",
+        "kind": "leisure"
+      }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Bassänger utomhus",
+          "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/"
+        }
+      ]
+    }
   },
   {
     "id": "arena-skovde",
@@ -21457,8 +21625,20 @@
         "length": 16,
         "lanes": 4,
         "kind": "lap"
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
       }
     ],
+    "poolTemperatureMinimums": {
+      "url": "https://www.umea.se/savarsimhall",
+      "prefixes": {
+        "Plaskbassängen": "Bassängen på 16 meter och plaskbassängen håller minst"
+      },
+      "statement": "^Bassängen på 16 meter och plaskbassängen håller",
+      "suffix": "\\s+och\\s"
+    },
     "amenities": [
       "hotTub",
       "gym",
@@ -27959,6 +28139,10 @@
         "length": 25,
         "lanes": 4,
         "kind": "lap"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
       }
     ],
     "visit": {
@@ -27969,6 +28153,10 @@
         {
           "title": "Aktuella besked från Vara badhus",
           "url": "https://www.facebook.com/varabadhus/"
+        },
+        {
+          "title": "Bassänger på utomhusbadet",
+          "url": "https://vara.se/varabadhus/varabadhus/varautomhusbad.1306.html"
         }
       ]
     },
@@ -28709,13 +28897,19 @@
     "groups": [{ "label": "Simhallen", "kind": "swim" }],
     "pools": [
       { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 4 },
-      { "name": "Leklandet", "kind": "leisure" }
+      { "name": "Leklandet", "kind": "leisure" },
+      { "name": "Undervisningsbassäng", "kind": "teaching" }
     ],
     "visit": {
-      "links": [{
-        "url": "https://vingaker.se/kommun--politik/kommuninformation/projekt",
-        "title": "Följ renoveringen"
-      }]
+      "notes": [
+        "Undervisningsbassängen kan användas av badgäster när det inte är ledarledd undervisning."
+      ],
+      "links": [
+        {
+          "url": "https://vingaker.se/kommun--politik/kommuninformation/projekt",
+          "title": "Följ renoveringen"
+        }
+      ]
     },
     "photoSources": [{
       "images": [{

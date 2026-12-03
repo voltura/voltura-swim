@@ -48,4 +48,11 @@ test("Medley reads the children's pool component independently from other pool t
     [{ name: "Barnplask", kind: "leisure", temperature: [33, 33] }]);
   assert.deepEqual(refresh(id, child("Plaska och lek") + "<h3>Bastu</h3><div><p>Temperatur 38 grader</p></div>", existing), [{ name: "Barnbassängen", kind: "leisure" }]);
   assert.deepEqual(refresh("fjaras-simhall", child("Temperaturen just nu är 31 grader.")), []);
+  assert.deepEqual(refresh("sora-simhall", child("Plaska och lek med de mindre barnen i vår barnpool.") +
+    "<h3>Bastu</h3><div><p>Temperatur 38 grader</p></div>"), [{ name: "Barnplask", kind: "leisure" }]);
+  assert.deepEqual(refresh("myrsjo-badhus",
+    "<h3>Barnbassäng</h3><div><p>På Myrsjö finns familjebad med barnbassäng för de minsta.</p></div>"),
+    [{ name: "Barnbassäng", kind: "leisure" }]);
+  assert.deepEqual(refresh("taby-simhall", child("Plaska och lek i vår plaskpool."),
+    [{ name: "Plaskpoolen", kind: "leisure" }]), [{ name: "Plaskpoolen", kind: "leisure" }]);
 });

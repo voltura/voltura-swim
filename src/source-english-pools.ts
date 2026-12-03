@@ -64,6 +64,9 @@ Bebispoolen|Baby pool
 Utebassängen|Outdoor pool
 Tempererad utomhuspool|Heated outdoor pool
 Barnplask|Children’s splash pool
+Babyplask|Baby splash pool
+Barn- och undervisningsbassäng|Children’s teaching pool
+Barnbassäng i upplevelsedelen|Children’s pool in the leisure area
 Dykbassäng|Diving pool
 Äventyrsbad med barnlagun|Leisure pool with a children’s lagoon
 Utebassäng med barndel|Outdoor pool with a children’s area

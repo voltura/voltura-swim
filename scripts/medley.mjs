@@ -46,6 +46,10 @@ const poolFactsPaths = {
   rasslabadet: "tillganglighetsinformation-rasslabadet/",
 };
 const poolFactsUrl = venue => venue.url + (poolFactsPaths[venue.id] ?? (venue.id === "goco" ? "simning/" : "bad/"));
+const groupedTeachingPools = new Map([
+  ["taby-simhall", { name: "Multibassänger", evidence: /\btvå varma multibassänger med höj- och sänkbar botten\b/iu }],
+  ["kungsbacka-badhus", { name: "Undervisningsbassänger", evidence: /\bde två undervisningsbassängerna\b/iu }],
+]);
 const nackenbadetMunicipalPage = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
 const outdoorSections = {
   hjortensbergsbadet: {
@@ -555,6 +559,14 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   const details = medleyPools(factsPage, hours);
   localMedleyPools(venue, factsPage, details);
   refreshMedleyPoolTemperatures(venue, factsPage, details);
+  const groupedTeaching = groupedTeachingPools.get(venue.id);
+  if (groupedTeaching && factsPage("link[rel=canonical]").attr("href") === poolFactsUrl(venue)
+    && details.text.some(line => groupedTeaching.evidence.test(line))) {
+    const group = { name: groupedTeaching.name, kind: "teaching", quantity: 2 };
+    const teaching = details.pools.find(pool => /^(?:undervisnings|multi)bassäng/iu.test(pool.name));
+    if (teaching) Object.assign(teaching, group);
+    else details.pools.push(group);
+  }
   const venueText = normal(details.text.join(" "));
   const sauna = venueText.match(/\b(\d+|två|tre)\s+(?:härliga\s+)?bastur\b/iu);
   const saunaCount = sauna ? ({ två: 2, tre: 3 }[sauna[1].toLowerCase()] ?? Number(sauna[1]))
