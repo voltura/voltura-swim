@@ -22959,6 +22959,18 @@
   },
   {
     "id": "hannabadet",
+    "visitPages": [{
+      "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/hannabadet.html",
+      "title": "Inför ditt besök på Hannabadet",
+      "rules": [{
+        "heading": "Viktig information",
+        "pattern": "^Barn som är simkunniga \\(\\s*200 meter varav 50 meter på rygg\\s*\\) får från och med det år dom fyller 12 år besöka badet utan ansvarig vuxen",
+        "text": "Från året de fyller 12 får barn bada utan vuxen om de kan simma 200 meter, varav 50 meter på rygg."
+      }, {
+        "pattern": "^Hannabadet är kontantfritt\\.$",
+        "text": "Hannabadet är kontantfritt."
+      }]
+    }],
     "name": "Hannabadet",
     "municipalityCode": "0767",
     "operator": "Markaryds kommun",

@@ -10781,7 +10781,7 @@ function parseEdeforsCalendar($, _venue, source, today) {
     if (!(start < end)) throw new Error("Invalid Edefors swimming time");
     const adultsOnly = /över 18 år/iu.test(event.description ?? "");
     const windows = visits.get(date) ?? [];
-    windows.push({ start, end, ...(adultsOnly ? { note: "Motionssim för personer över 18 år" } : {}) });
+    windows.push({ start, end, ...(adultsOnly ? { restricted: true, note: "Motionssim för personer över 18 år" } : {}) });
     visits.set(date, windows);
   }
   const exceptions = [];

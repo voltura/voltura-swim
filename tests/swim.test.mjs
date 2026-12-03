@@ -466,12 +466,17 @@ test("Harads requests its event calendar from the start of the current Stockholm
   const venueUrl = "https://edeforsbygden.se/venue/edefors-bad-och-sporthall/";
   const event = { "@type": "Event", name: "Badhuset har öppet", eventStatus: "https://schema.org/EventScheduled",
     startDate: date + "T17:00:00+01:00", endDate: date + "T20:00:00+01:00", description: "Bassängen stänger 30 min innan stängning." };
+  const monday = "2026-12-07";
+  const adultLap = { ...event, name: "Motionssim", startDate: monday + "T09:00:00+01:00",
+    endDate: monday + "T10:00:00+01:00", description: "Alla över 18 år är välkomna att simma." };
   const [harads] = await importRegistered(async url => {
     assert.equal(url, venueUrl + "?tribe-bar-date=" + date);
-    return `<main class="tribe-events"><script type="application/ld+json">${JSON.stringify([event])}</script></main>`;
+    return `<main class="tribe-events"><script type="application/ld+json">${JSON.stringify([event, adultLap])}</script></main>`;
   }, (name, read) => name === "Harads badhus" ? read() : undefined, undefined, "2026-12-03T19:00:00Z", date);
   const [section] = harads.sections;
   assert.deepEqual(hoursFor(section, section.hours[0], date), [{ start: 1020, end: 1170 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], monday),
+    [{ start: 540, end: 600, restricted: true, note: "Motionssim för personer över 18 år" }]);
 });
 
 test("Stockholm indoor activity can continue after last admission when the operator says so", () => {
