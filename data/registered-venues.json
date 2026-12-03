@@ -5414,6 +5414,12 @@
   },
   {
     "id": "ekobadet-overtornea",
+    "amenitiesPage": {
+      "url": "https://overtornea.se/oppettider/#ekobadet",
+      "selector": "#ekobadet p:contains('Det erbjuds också försäljning')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Det erbjuds också försäljning av glass, läskedrycker samt enklare maträtter\\.$" }
+    },
     "poolTemperatures": {
       "prefixes": { "Utebassäng med barndel": "Ekobadet värms upp av solvärmepaneler och har alltid kring" }
     },
@@ -8523,6 +8529,12 @@
         "summary": "Badrullstol finns att låna. Det finns en tillgänglig toalett på området och tillgängliga platser på gästparkeringen."
       }
     },
+    "amenitiesPages": [{
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/vitbergsbadet",
+      "selector": ".pagecontent li:contains('Restaurang finns på området')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Restaurang finns på området\\.$" }
+    }],
     "name": "Vitbergsbadet",
     "municipalityCode": "2482",
     "operator": "Skellefteå kommun",
@@ -8576,6 +8588,12 @@
   },
   {
     "id": "byske-utebad",
+    "amenitiesPage": {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/byske-utebad",
+      "selector": ".pagecontent li:contains('Matekans kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Inne på området finns Matekans kiosk där du kan (?:att )?handla glass och lättare förtäring\\.$" }
+    },
     "name": "Byske utebad",
     "municipalityCode": "2482",
     "operator": "Skellefteå kommun",
@@ -9077,6 +9095,12 @@
   },
   {
     "id": "lovangers-badhus",
+    "amenitiesPage": {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/lovangers-badhus",
+      "selector": ".pagecontent tr:has(> td:first-child p:contains('Möjlighet att köpa mat')) > td:nth-child(2) p",
+      "keys": ["cafe"],
+      "unavailableEvidence": { "cafe": "^Nej$" }
+    },
     "name": "Lövångers badhus",
     "operator": "Lövångers Folkets Hus",
     "municipalityCode": "2482",
