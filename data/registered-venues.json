@@ -9053,6 +9053,16 @@
       {
         "name": "Familjedelen Bubblan",
         "kind": "leisure"
+      },
+      {
+        "name": "Flötet",
+        "kind": "teaching",
+        "length": 16.7
+      },
+      {
+        "name": "Vågen",
+        "kind": "teaching",
+        "length": 16.7
       }
     ],
     "amenities": [
