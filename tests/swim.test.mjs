@@ -3427,13 +3427,24 @@ test("official pool galleries retain supplied originals and accept verified phot
   assert.equal(photos[1].source, page);
 });
 
-test("Arena Skövde basin temperatures use the degree glyph from the operator's pool map", () => {
+test("Arena Skövde basin temperatures use the degree glyph and distinguish the training pool", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const source = stamp(new Date("2026-12-03T08:30:00Z"));
-  const section = { pools: [{ name: "Drakpool", kind: "leisure" }] };
-  const config = { selector: "main td", prefixes: { Drakpool: "19. Drakpool " } };
-  const map = '<main><p>19. Drakpool 34º</p><table><tr><td>19. Drakpool 30º</td><td>20. Utebassäng 30º</td></tr></table></main>';
-  refreshNamedPoolTemperatures(section, undefined, config, map, source);
-  assert.deepEqual(section.pools[0], { name: "Drakpool", kind: "leisure", temperature: [30, 30], temperatureSource: source });
+  const map = `<main><p>19. Drakpool 34º</p><table>
+    <tr><td>19. Drakpool 30º</td><td>20. Utebassäng 30º</td></tr>
+    <tr><td>2. Motionsbassäng 29 º</td><td>4. Träningsbassäng 28 º</td></tr></table></main>`;
+  const read = id => {
+    const { pools, poolTemperatures } = venues.find(venue => venue.id === id);
+    const section = { pools };
+    refreshNamedPoolTemperatures(section, undefined, poolTemperatures, map, source);
+    return section.pools;
+  };
+  const leisure = read("arena-skovde");
+  assert.deepEqual(leisure.find(pool => pool.name === "Drakpool")?.temperature, [30, 30]);
+  assert.deepEqual(leisure.find(pool => pool.name === "Utepool")?.temperature, [30, 30]);
+  const lap = read("arena-skovde-motionssim");
+  assert.deepEqual(lap.map(pool => pool.temperature), [[29, 29], [28, 28]]);
+  assert.equal(lap.find(pool => pool.name === "Träningsbassäng")?.restricted, true);
 });
 
 test("municipal basin inventories refresh published water temperatures by name", async () => {

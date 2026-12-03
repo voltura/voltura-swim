@@ -20613,7 +20613,7 @@
       }]
     }, {
       "url": "https://www.arenaskovde.se/nyheter1/renovering-pa-arena-skovde/",
-      "title": "Badkort under renoveringen på Arena Skövde",
+      "title": "Renovering av Arena Skövde",
       "rules": [{
         "heading": "Information om årskort, flergångskort och presentkort",
         "pattern": "^För dig som har årskort eller flergångskort kommer giltighetstiden att förlängas motsvarande den tid som anläggningen är stängd\\..*Även presentkort kommer att få sin giltighetstid förlängd motsvarande stängningstiden\\.",
@@ -20622,12 +20622,21 @@
         "heading": "Information om årskort, flergångskort och presentkort",
         "pattern": "^Förlängningen av giltighetstiden kan inte göras automatiskt, därför behöver du själv behöva besöka oss på Arena Skövde för att få ditt kort förlängt\\.",
         "text": "Besök Arena Skövde för att få ditt badkort förlängt."
+      }, {
+        "heading": "Fas 1 – Upplevelsebadet påverkas från 2 november",
+        "pattern": "^Utomhusdelen med utepoolen kommer att vara avstängd\\.",
+        "text": "Utepoolen är avstängd under renoveringen av upplevelsebadet."
       }]
     }],
     "poolTemperatures": {
       "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
       "selector": "main td",
-      "prefixes": { "Vågbassäng": "10. Vågbassäng ", "Drakpool": "19. Drakpool " }
+      "prefixes": {
+        "Vågbassäng": "10. Vågbassäng ",
+        "Drakpool": "19. Drakpool ",
+        "Varmbassäng": "16. Varmpool ",
+        "Utepool": "20. Utebassäng "
+      }
     },
     "amenitiesPages": [{
       "url": "https://www.arenaskovde.se/bad--simning/upplevelsebad/",
@@ -20662,7 +20671,8 @@
     "pools": [
       { "name": "Vågbassäng", "kind": "leisure" },
       { "name": "Drakpool", "kind": "leisure" },
-      { "name": "Varmbassäng", "kind": "leisure", "temperature": [34, 34] }
+      { "name": "Varmbassäng", "kind": "leisure" },
+      { "name": "Utepool", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "classes"],
     "visit": {
@@ -20681,6 +20691,15 @@
   },
   {
     "id": "arena-skovde-motionssim",
+    "visitPages": [{
+      "url": "https://www.arenaskovde.se/bad--simning/motionssim/om-motionssim/",
+      "title": "Motions- och träningsbassänger",
+      "rules": [{
+        "heading": "Om motionssim",
+        "pattern": "För ledarledda grupper erbjuder vi vår Träningsbassäng",
+        "text": "Den separata träningsbassängen används av ledarledda grupper."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.arenaskovde.se/om-arena-skovde/infor-besoket/",
       "selector": "main a[href='/bad--simning/upplevelsebad/ata/']",
@@ -20690,7 +20709,7 @@
     "poolTemperatures": {
       "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
       "selector": "main td",
-      "prefixes": { "Motionsbassäng": "2. Motionsbassäng " }
+      "prefixes": { "Motionsbassäng": "2. Motionsbassäng ", "Träningsbassäng": "4. Träningsbassäng " }
     },
     "contactUrl": "https://www.arenaskovde.se/om-arena-skovde/kontakt/",
     "contactSelector": ".contact-inner:has(> h2:contains(\"Receptionen\"))",
@@ -20708,7 +20727,7 @@
     "pools": [
       { "name": "Motionsbassäng", "kind": "lap", "length": 25, "lanes": 7,
         "lanesSource": { "url": "https://www.arenaskovde.se/bad--simning/motionssim/om-motionssim/", "checkedAt": "2026-12-03T23:19:00Z" } },
-      { "name": "Träningsbassäng (ledarledda grupper)", "kind": "lap", "length": 25, "lanes": 8, "restricted": true,
+      { "name": "Träningsbassäng", "kind": "lap", "length": 25, "lanes": 8, "restricted": true,
         "lanesSource": { "url": "https://www.arenaskovde.se/bad--simning/motionssim/om-motionssim/", "checkedAt": "2026-12-03T23:19:00Z" } }
     ],
     "photoSources": [{
@@ -20717,6 +20736,15 @@
   },
   {
     "id": "arena-skovde-multibassang",
+    "visitPages": [{
+      "url": "https://www.arenaskovde.se/bad--simning/multibassang/om-bultibassangen/",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "selector": "main ul.nobullets",
+        "pattern": "höj- och sänkbar botten kan vi reglera djupet i bassängen från 0 cm till 170 cm\\.",
+        "text": "Multibassängen har höj- och sänkbar botten med ett ställbart djup på 0–170 centimeter."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.arenaskovde.se/bad--simning/multibassang/om-bultibassangen/",
       "selector": "main:has(h1:contains('Om multibassängen')) ul.nobullets:contains('I anslutning till bassängen')",
@@ -20758,6 +20786,15 @@
   },
   {
     "id": "arena-skovde-barnbassang",
+    "visitPages": [{
+      "url": "https://www.arenaskovde.se/bad--simning/barnbassang/om-barnbassangen/",
+      "title": "Bassänger och djup",
+      "rules": [{
+        "heading": "Om Barnbassängen (fd undervisningsbassängen)",
+        "pattern": "^Vår barnbassäng är anpassad för mindre barn med ett vattendjup på 70 cm till 90 cm\\.",
+        "text": "Barnbassängen är 70–90 centimeter djup."
+      }]
+    }],
     "poolTemperatures": {
       "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
       "selector": "main td",
@@ -20851,6 +20888,15 @@
   },
   {
     "id": "tidanbadet",
+    "visitPages": [{
+      "url": "https://www.skovdess.com/nyheter/?ID=74795&NID=1350034",
+      "title": "Bassängmått",
+      "selector": ".sa-paragraph__body p",
+      "rules": [{
+        "pattern": "^Plats: Tidanbadet, Stora bassängen 16\\s*[x×]\\s*8 meter",
+        "text": "Stora bassängen är 16 × 8 meter."
+      }]
+    }],
     "outdoorSummerSelector": "main .skovdeBody",
     "outdoorSummerOnly": "Badet har två bassänger och är öppet varje dag under sommaren.",
     "name": "Tidanbadet",
@@ -20866,7 +20912,10 @@
     "district": "Tidan",
     "location": [58.57367, 14.00148],
     "requiredText": "öppet varje dag under sommaren",
-    "pools": [{ "name": "Utomhusbassänger", "kind": "leisure", "quantity": 2 }],
+    "pools": [
+      { "name": "Stora bassängen", "kind": "lap", "length": 16 },
+      { "name": "Utomhusbassäng", "kind": "leisure" }
+    ],
     "visit": {
       "notes": ["Sommaröppet. Kontakta Skövde Simsällskap för säsongens öppettider och priser."],
       "links": [{ "title": "Skövde Simsällskap", "url": "https://www.skovdess.com/" }]
@@ -20973,7 +21022,7 @@
     "district": "Värsås",
     "location": [58.34951, 14.057786],
     "requiredText": "används för allmänna bad",
-    "pools": [{ "name": "Utomhusbassäng", "kind": "leisure" }],
+    "pools": [{ "name": "Baddamm", "kind": "leisure" }],
     "visit": {
       "notes": ["Sommarbad. Kontakta Nybo samhällsförening för säsongens öppettider och priser."],
       "links": [{ "title": "Information om Nybobadet", "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/nybobadet" }]
@@ -28754,6 +28803,16 @@
         "summary": "Bassängen och bubbelpoolen har liftar. Omklädningsrummen har fasta duschstolar och flyttbara duschrullstolar."
       }
     }],
+    "poolTemperatures": {
+      "url": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/sjuntorp-simhall/",
+      "heading": "Sjuntorps sim- och idrottshall",
+      "splitSentences": true,
+      "valueOnly": true,
+      "prefixes": {
+        "Varmvattenbassäng": "Sjuntorps simhall håller alltid en temperatur på "
+      },
+      "valueBefore": " i vattnet"
+    },
     "name": "Sjuntorps simhall",
     "operator": "Trollhättans Stad",
     "municipalityCode": "1488",
@@ -28808,36 +28867,90 @@
         }
       }
     },
-    "visitPages": [{
-      "url": "https://arenaalvhogsborg.se/bad/",
-      "title": "Badregler och Kids Night på Arena Älvhögsborg",
-      "selector": "main .elementor-widget-text-editor .elementor-widget-container:contains('Aqualand öppnar vi upp hopptornet')",
-      "rules": [{
-        "pattern": "^Varje fredag kl 15\\.00-19\\.30 är det kids night i badet\\.$",
-        "text": "Det inomhusliggande hopptornet öppnar under Kids Night på fredagar kl. 15.00–19.30."
-      }]
-    }, {
-      "url": "https://arenaalvhogsborg.se/priser-bad/",
-      "title": "Entré för ledsagare på Arena Älvhögsborg",
-      "rules": [{
-        "pattern": "^Entréer för ledsagare: Om brukare \\(patient\\) tillhör Trollhättan Stad går ledsagare in kostnadsfritt mot uppvisande av ledsagarintyg\\.$",
-        "text": "Ledsagare går in gratis med ledsagarintyg när brukaren tillhör Trollhättans Stad."
-      }]
-    }, {
-      "url": "https://arenaalvhogsborg.se/bad/",
-      "title": "Åldersgränser på Arena Älvhögsborg",
-      "rules": [{
-        "pattern": "^För att få bada utan vuxens sällskap krävs att man är 12 år \\(året man fyller\\) och att man kan simma 200 meter\\. Undantaget är vårt Aqualand där alla under 16 år behöver ha med sig målsman\\.",
-        "text": "Du får bada utan vuxen från det år du fyller 12 om du kan simma 200 meter. I Aqualand behöver besökare under 16 år ha med sig målsman."
-      }]
-    }, {
-      "url": "https://arenaalvhogsborg.se/relax/",
-      "title": "Åldersgräns i Arena Älvhögsborgs relax",
-      "rules": [{
-        "pattern": "^Åldersgräns är 18 år, ungdom från 15 år är välkommen i målsmans sällskap\\.$",
-        "text": "Relaxen har 18-årsgräns. Besökare som är 15–17 år får komma i målsmans sällskap."
-      }]
-    }],
+    "visitPages": [
+      {
+        "url": "https://arenaalvhogsborg.se/bad/",
+        "title": "Åldersgränser på Arena Älvhögsborg",
+        "rules": [
+          {
+            "pattern": "^För att få bada utan vuxens sällskap krävs att man är 12 år \\(året man fyller\\) och att man kan simma 200 meter\\. Undantaget är vårt Aqualand där alla under 16 år behöver ha med sig målsman\\.",
+            "text": "Du får bada utan vuxen från det år du fyller 12 om du kan simma 200 meter. I Aqualand behöver besökare under 16 år ha med sig målsman."
+          }
+        ]
+      },
+      {
+        "url": "https://arenaalvhogsborg.se/priser-bad/",
+        "title": "Entré för ledsagare på Arena Älvhögsborg",
+        "rules": [
+          {
+            "pattern": "^Entréer för ledsagare: Om brukare \\(patient\\) tillhör Trollhättan Stad går ledsagare in kostnadsfritt mot uppvisande av ledsagarintyg\\.$",
+            "text": "Ledsagare går in gratis med ledsagarintyg när brukaren tillhör Trollhättans Stad."
+          }
+        ]
+      },
+      {
+        "url": "https://arenaalvhogsborg.se/relax/",
+        "title": "Åldersgräns i Arena Älvhögsborgs relax",
+        "rules": [
+          {
+            "pattern": "^Åldersgräns är 18 år, ungdom från 15 år är välkommen i målsmans sällskap\\.$",
+            "text": "Relaxen har 18-årsgräns. Besökare som är 15–17 år får komma i målsmans sällskap."
+          }
+        ]
+      },
+      {
+        "url": "https://arenaalvhogsborg.se/bad/aqualand/",
+        "title": "Bassänger och djup",
+        "rules": [
+          {
+            "heading": "detta ingår i entrén för aqualand",
+            "pattern": "^Barnbassänger .*Du hittar bassänger med djup: 20 cm, 40 cm, 60 cm och 1 meter\\.",
+            "text": "De fyra barnbassängerna är 20, 40, 60 respektive 100 centimeter djupa."
+          },
+          {
+            "heading": "detta ingår i entrén för aqualand",
+            "pattern": "^Multibassäng 0[-–]210 cm djup, cirka 32 grader och 25 meter lång\\.",
+            "text": "Multibassängen är 25 meter lång och djupet kan ställas in från 0 till 210 centimeter."
+          },
+          {
+            "heading": "detta ingår i entrén för aqualand",
+            "pattern": "^Bubbelpool .*100 cm djup\\.",
+            "text": "Bubbelpoolen är 100 centimeter djup."
+          }
+        ]
+      },
+      {
+        "url": "https://arenaalvhogsborg.se/bad/varmbad/",
+        "title": "Varmbadets djup",
+        "rules": [
+          {
+            "heading": "varmbad",
+            "pattern": "^Varmbadet är 1,25\\s*[-–]\\s*1,5 m djup",
+            "text": "Varmbadet är 1,25–1,5 meter djupt."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": [
+      {
+        "url": "https://arenaalvhogsborg.se/bad/aqualand/",
+        "heading": "detta ingår i entrén för aqualand",
+        "approximate": true,
+        "prefixes": {
+          "Barnbassänger": "Barnbassänger ",
+          "Multibassäng": "Multibassäng ",
+          "Bubbelpool": "Bubbelpool "
+        }
+      },
+      {
+        "url": "https://arenaalvhogsborg.se/bad/varmbad/",
+        "heading": "varmbad",
+        "approximate": true,
+        "prefixes": {
+          "Varmbad": "Varmbadet är "
+        }
+      }
+    ],
     "contactUrl": "https://arenaalvhogsborg.se/kontakt/",
     "contactSelector": "p:contains(\"Badet:\"):has(a[href^=\"tel:\"])",
     "amenitiesPage": { "url": "https://arenaalvhogsborg.se/oppettider-bad/", "keys": ["relaxArea"] },
@@ -28916,14 +29029,15 @@
       },
       {
         "name": "Varmbad",
-        "kind": "teaching",
-        "temperature": [
-          34,
-          34
-        ]
+        "kind": "teaching"
       },
       {
-        "name": "Äventyrsbad och vattenrutschkanor",
+        "name": "Barnbassänger",
+        "kind": "leisure",
+        "quantity": 4
+      },
+      {
+        "name": "Bubbelpool",
         "kind": "leisure"
       }
     ],
@@ -28965,6 +29079,26 @@
   },
   {
     "id": "arena-alvhogsborg-utebad",
+    "poolTemperatures": {
+      "url": "https://arenaalvhogsborg.se/bad/utomhusbad/",
+      "heading": "uppvärmda bassänger",
+      "allPoolsPrefix": "Alla bassänger är uppvärmda och håller ",
+      "valueOnly": true,
+      "approximate": true
+    },
+    "visitPages": [
+      {
+        "url": "https://arenaalvhogsborg.se/bad/utomhusbad/",
+        "title": "Bassänger och djup",
+        "rules": [
+          {
+            "heading": "uppvärmda bassänger",
+            "pattern": "^Övningsbassäng 15\\s*[x×]\\s*9\\s*m som är cirka 0,8\\s*m djup\\.",
+            "text": "Övningsbassängen är 15 × 9 meter och cirka 0,8 meter djup."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://arenaalvhogsborg.se/bad/utomhusbad/",
       "keys": ["cafe"],
@@ -28998,36 +29132,20 @@
         "name": "Motionsbassäng",
         "kind": "lap",
         "length": 50,
-        "lanes": 8,
-        "temperature": [
-          25,
-          25
-        ]
+        "lanes": 8
       },
       {
         "name": "Hoppbassäng",
-        "kind": "diving",
-        "temperature": [
-          25,
-          25
-        ]
+        "kind": "diving"
       },
       {
         "name": "Övningsbassäng",
         "kind": "teaching",
-        "length": 15,
-        "temperature": [
-          25,
-          25
-        ]
+        "length": 15
       },
       {
         "name": "Plaskbassäng",
-        "kind": "leisure",
-        "temperature": [
-          25,
-          25
-        ]
+        "kind": "leisure"
       }
     ],
     "visit": {
@@ -29054,56 +29172,110 @@
     "id": "rimnersbadet",
     "poolLaneCounts": {
       "selector": "main p",
-      "prefixes": { "Delfinen": "50-metersbassängen har " }
+      "prefixes": {
+        "Delfinen": "50-metersbassängen har "
+      }
     },
-    "visitPages": [{
-      "url": "https://rimnersbadet.se/aktiviteter.html",
-      "title": "Vattengymnastik på Rimnersbadet",
-      "rules": [{
-        "pattern": "^Drop-in gäller för rehab-bad, Wetwest, vattengymnastik i Delfinen och bastusittningar\\.$",
-        "text": "Vattengymnastiken i Delfinen har drop-in."
-      }, {
-        "pattern": "^Varm vattengymnastik i Sälen digitalt behöver förbokas\\.$",
-        "text": "Digital vattengymnastik i den varma bassängen Sälen behöver förbokas."
-      }]
-    }, {
-      "url": "https://rimnersbadet.se/rimnersbadet/delfinen-50-metersbassang.html",
-      "title": "Banindelning i Delfinen",
-      "selector": "main li",
-      "rules": [{
-        "pattern": "^Delfinen kan konfigureras så att exempelvis 6 banor används som en 25-metersbassäng, medan 4 banor används som en 50-metersbassäng\\.$",
-        "text": "Delfinen kan delas så att sex banor är 25 meter och fyra banor är 50 meter."
-      }]
-    }, {
-      "url": "https://rimnersbadet.se/infor-ditt-besok.html",
-      "title": "Tillgängliga hjälpmedel på Rimnersbadet",
-      "rules": [{
-        "heading": "Tillgänglighetsredogörelse",
-        "pattern": "^Omklädningsrum A har liftutrustning samt helt separata rum att byta om och duscha i, samt duschsängar\\. Omklädningsrummet har inget specifikt kön\\.$",
-        "text": "Omklädningsrum A är könsneutralt och har lyftutrustning, duschsängar och separata rum för ombyte och dusch."
-      }, {
-        "heading": "Tillgänglighetsredogörelse",
-        "pattern": "^Rullatorer, duschstolar och rullstolar finns att låna under din vistelse\\.$",
-        "text": "Rullatorer, duschstolar och rullstolar finns att låna."
-      }, {
-        "heading": "Tillgänglighetsredogörelse",
-        "pattern": "^Mobil lift finns också att tillgå som kan användas i dusch och bassäng\\.$",
-        "text": "En mobil lift kan användas i dusch och bassäng."
-      }]
-    }, {
-      "url": "https://rimnersbadet.se/rimnersbadet/torrbastu-och-omkladning.html",
-      "title": "Alternativt omklädningsrum på Rimnersbadet",
-      "rules": [{
-        "heading": "Behov av alternativt omklädningsrum",
-        "pattern": "^Prata med oss i receptionen så hjälper vi dig\\.$",
-        "text": "Fråga i receptionen om du behöver ett alternativt eller tillgängligt omklädningsrum."
-      }]
-    }],
-    "poolTemperatures": {
+    "visitPages": [
+      {
+        "url": "https://rimnersbadet.se/aktiviteter.html",
+        "title": "Vattengymnastik på Rimnersbadet",
+        "rules": [
+          {
+            "pattern": "^Drop-in gäller för rehab-bad, Wetwest, vattengymnastik i Delfinen och bastusittningar\\.$",
+            "text": "Vattengymnastiken i Delfinen har drop-in."
+          },
+          {
+            "pattern": "^Varm vattengymnastik i Sälen digitalt behöver förbokas\\.$",
+            "text": "Digital vattengymnastik i den varma bassängen Sälen behöver förbokas."
+          }
+        ]
+      },
+      {
+        "url": "https://rimnersbadet.se/rimnersbadet/delfinen-50-metersbassang.html",
+        "title": "Banindelning i Delfinen",
+        "rules": [
+          {
+            "pattern": "^Delfinen kan konfigureras så att exempelvis 6 banor används som en 25-metersbassäng, medan 4 banor används som en 50-metersbassäng\\.$",
+            "text": "Delfinen kan delas så att sex banor är 25 meter och fyra banor är 50 meter.",
+            "selector": "main li"
+          },
+          {
+            "heading": "Höj- och sänkbart bassänggolv",
+            "pattern": "^Bassängen är 3,8 meter djup i den djupaste delen och 2 meter djup i den grundaste delen\\. Golvet är höj- och sänkbart",
+            "text": "Delfinens djupaste del är 3,8 meter och den grundaste delen är 2 meter. Mittpartiet har höj- och sänkbar botten."
+          }
+        ]
+      },
+      {
+        "url": "https://rimnersbadet.se/infor-ditt-besok.html",
+        "title": "Tillgängliga hjälpmedel på Rimnersbadet",
+        "rules": [
+          {
+            "heading": "Tillgänglighetsredogörelse",
+            "pattern": "^Omklädningsrum A har liftutrustning samt helt separata rum att byta om och duscha i, samt duschsängar\\. Omklädningsrummet har inget specifikt kön\\.$",
+            "text": "Omklädningsrum A är könsneutralt och har lyftutrustning, duschsängar och separata rum för ombyte och dusch."
+          },
+          {
+            "heading": "Tillgänglighetsredogörelse",
+            "pattern": "^Rullatorer, duschstolar och rullstolar finns att låna under din vistelse\\.$",
+            "text": "Rullatorer, duschstolar och rullstolar finns att låna."
+          },
+          {
+            "heading": "Tillgänglighetsredogörelse",
+            "pattern": "^Mobil lift finns också att tillgå som kan användas i dusch och bassäng\\.$",
+            "text": "En mobil lift kan användas i dusch och bassäng."
+          }
+        ]
+      },
+      {
+        "url": "https://rimnersbadet.se/rimnersbadet/torrbastu-och-omkladning.html",
+        "title": "Alternativt omklädningsrum på Rimnersbadet",
+        "rules": [
+          {
+            "heading": "Behov av alternativt omklädningsrum",
+            "pattern": "^Prata med oss i receptionen så hjälper vi dig\\.$",
+            "text": "Fråga i receptionen om du behöver ett alternativt eller tillgängligt omklädningsrum."
+          }
+        ]
+      },
+      {
+        "url": "https://rimnersbadet.se/rimnersbadet/salen---vattenvana-bassang.html",
+        "title": "Sälens mått och djup",
+        "rules": [
+          {
+            "heading": "Lär nytt och var i länge",
+            "pattern": "undervisningsbassäng Sälen som är 20 meter lång och 8,5 meter bred\\.",
+            "text": "Sälen är 20 × 8,5 meter."
+          },
+          {
+            "heading": "Höj- och sänkbart bassänggolv",
+            "pattern": "^Bassängens golv är höj- och sänkbart och kan höjas hela vägen upp till vattenytan, och sänkas till 2 meters djup\\.",
+            "text": "Sälens djup kan ställas in från vattenytan till 2 meter."
+          }
+        ]
+      },
+      {
+        "url": "https://rimnersbadet.se/rimnersbadet/krabban---familjebassang.html",
+        "title": "Krabbans djup",
+        "rules": [
+          {
+            "pattern": "^Krabban är byggd i flera sektioner\\. Den ena sidan är 0,0[-–]0,3 meter djup och den andra sidan är 0,3[-–]0,6 meter djup\\.",
+            "text": "Krabbans ena sida är 0–0,3 meter djup och den andra är 0,3–0,6 meter djup."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": [{
       "url": "https://rimnersbadet.se/rimnersbadet/salen---vattenvana-bassang.html",
       "heading": "Sälen - vattenvana bassäng",
       "prefixes": { "Sälen": "Rimnersbadets Sälen är " }
-    },
+    }, {
+      "url": "https://rimnersbadet.se/rimnersbadet/krabban---familjebassang.html",
+      "splitSentences": true,
+      "valueOnly": true,
+      "prefixes": { "Krabban": "Vattentemperaturen ligger på behagliga " }
+    }],
     "amenitiesPages": [{
       "url": "https://rimnersbadet.se/oppet-och-priser.html",
       "keys": ["cafe"],
@@ -29147,11 +29319,7 @@
       {
         "name": "Sälen",
         "kind": "teaching",
-        "length": 20,
-        "temperature": [
-          34,
-          34
-        ]
+        "length": 20
       },
       {
         "name": "Krabban",
@@ -29329,14 +29497,46 @@
   },
   {
     "id": "lidkopings-badhus",
-    "visitPages": [{
-      "url": "https://lidkoping.se/kultur-och-fritid/badhus/trivselregler",
-      "title": "Badregler på Lidköpings badhus",
-      "rules": [{
-        "pattern": "^Barn under 10 år ska av säkerhetsskäl ha sällskap av en badande vuxen\\. Detta gäller alla oavsett ålder som inte kan simma \\(200 meter, varav 50 meter på rygg\\)\\.",
-        "text": "Barn under 10 år och den som inte kan simma 200 meter, varav 50 meter på rygg, behöver sällskap av en vuxen i vattnet."
-      }]
-    }],
+    "visitPages": [
+      {
+        "url": "https://lidkoping.se/kultur-och-fritid/badhus/trivselregler",
+        "title": "Badregler på Lidköpings badhus",
+        "rules": [
+          {
+            "pattern": "^Barn under 10 år ska av säkerhetsskäl ha sällskap av en badande vuxen\\. Detta gäller alla oavsett ålder som inte kan simma \\(200 meter, varav 50 meter på rygg\\)\\.",
+            "text": "Barn under 10 år och den som inte kan simma 200 meter, varav 50 meter på rygg, behöver sällskap av en vuxen i vattnet."
+          }
+        ]
+      },
+      {
+        "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
+        "title": "Varmvattenbassängens mått",
+        "rules": [
+          {
+            "heading": "Varmvattenbassängen",
+            "pattern": "^Varmvattenbassängen är 6\\s*[x×]\\s*14 m",
+            "text": "Varmvattenbassängen är 14 × 6 meter."
+          }
+        ]
+      },
+      {
+        "url": "https://lidkoping.se/lidkoping-vaxer/start/projekt/projekt/nytt-badhus",
+        "title": "Kommunens uppgifter om den befintliga bassängen",
+        "rules": [
+          {
+            "pattern": "nuvarande simbassäng som är 25\\s*[x×]\\s*14 meter",
+            "text": "Den nuvarande motionsbassängen är 25 × 14 meter."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": {
+      "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
+      "heading": "Varmvattenbassängen",
+      "prefixes": {
+        "Varmvattenbassäng": "Varmvattenbassängen är "
+      }
+    },
     "amenitiesPages": [{
       "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
       "keys": ["cafe"],
@@ -29424,17 +29624,42 @@
         }
       }
     },
-    "visitPages": [{
-      "url": "https://lidkoping.se/kultur-och-fritid/fritid-och-aktiviteter/framnas-utomhusbad",
-      "title": "Entré och badregler på Framnäsbadet",
-      "rules": [{
-        "pattern": "^Barn under 10 år ska av säkerhetsskäl ha sällskap av en badande vuxen\\. Detta gäller alla oavsett ålder som inte kan simma \\(200 meter, varav 50 meter på rygg\\)\\.",
-        "text": "Barn under 10 år och den som inte kan simma 200 meter, varav 50 meter på rygg, behöver sällskap av en vuxen i vattnet."
-      }, {
-        "pattern": "^Samtliga besökare erlägger entréavgift i enlighet med gällande prislista\\. Även besökare som inte avser att bada betalar entréavgift\\.$",
-        "text": "Även medföljande som inte badar betalar entré."
-      }]
-    }],
+    "visitPages": [
+      {
+        "url": "https://lidkoping.se/kultur-och-fritid/fritid-och-aktiviteter/framnas-utomhusbad",
+        "title": "Entré och badregler på Framnäsbadet",
+        "rules": [
+          {
+            "pattern": "^Barn under 10 år ska av säkerhetsskäl ha sällskap av en badande vuxen\\. Detta gäller alla oavsett ålder som inte kan simma \\(200 meter, varav 50 meter på rygg\\)\\.",
+            "text": "Barn under 10 år och den som inte kan simma 200 meter, varav 50 meter på rygg, behöver sällskap av en vuxen i vattnet."
+          },
+          {
+            "pattern": "^Samtliga besökare erlägger entréavgift i enlighet med gällande prislista\\. Även besökare som inte avser att bada betalar entréavgift\\.$",
+            "text": "Även medföljande som inte badar betalar entré."
+          }
+        ]
+      },
+      {
+        "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
+        "title": "Bassängmått",
+        "rules": [
+          {
+            "heading": "Framnäs utomhusbad",
+            "pattern": "en mindre bassäng 20\\s*[x×]\\s*6 meter",
+            "text": "Undervisningsbassängen på utebadet är 20 × 6 meter."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": {
+      "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
+      "heading": "Framnäs utomhusbad",
+      "valueOnly": true,
+      "prefixes": {
+        "Motionsbassäng": "Temperaturen i bassängerna ligger dagligen mellan ",
+        "Undervisningsbassäng": "Temperaturen i bassängerna ligger dagligen mellan "
+      }
+    },
     "amenitiesPages": [{
       "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
       "keys": ["divingTower", "sauna"],
