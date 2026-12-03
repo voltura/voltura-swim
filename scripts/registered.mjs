@@ -2009,11 +2009,51 @@ function hudikChristmas(venue, html, today, hours) {
 function parseKarlskronaSwim($, venue, source, today) {
   const offset = Number(normal($("main").text()).match(/stänger (\d+) minuter innan stängning/iu)?.[1]);
   if (!offset) throw new Error("Missing Karlskrona admission cutoff");
-  const tables = $("main table").toArray().map(node => tableRows($, $(node)));
   const header = venue.id === "rodeby-simhall" ? /Gym och bord\s*tennis/iu : /Barnbassäng/iu;
-  const rows = tables.find(table => header.test(table[0]?.join(" ").replaceAll("\u00ad", "") ?? ""));
-  if (!rows) throw new Error("Missing municipal pool timetable");
-  return karlskronaHours(rows.slice(1), venue, source, today, offset);
+  const table = $("main table").filter((_, node) =>
+    header.test(tableRows($, $(node))[0]?.join(" ").replaceAll("\u00ad", "") ?? "")).first();
+  const rows = tableRows($, table).slice(1);
+  if (!rows.length) throw new Error("Missing municipal pool timetable");
+  const timetable = karlskronaHours(rows, venue, source, today, offset);
+  const laneRule = normal(table.prev("p").text());
+  if (venue.id === "karlskrona-simhall" && /^Om inget annat framgår så är alla åtta banorna öppna\.$/iu.test(laneRule)) {
+    const windows = rows.flatMap(([label, cell]) => {
+      const dayName = label?.match(weekdayStart)?.[0].toLowerCase();
+      if (!dayName) return [];
+      const date = dateOf(label, today);
+      if (!date || date < today || weekdays[weekday(date)] !== dayName) return [];
+      const opening = timetable.exceptions.find(exception => exception.from === date && exception.label === "Motionssim");
+      return karlskronaLaneWindows(cell, date, opening?.intervals ?? []);
+    }).sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+    if (windows.length) timetable.schedules = [{ title: "Motionssim och banor", ...source, length: 25,
+      from: windows[0].date, to: windows.at(-1).date, windows }];
+  }
+  return timetable;
+}
+
+function karlskronaLaneWindows(cell, date, openings) {
+  if (!cell || !openings.length) return [];
+  const defaultCount = 8;
+  const timeRange = /\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2}/gu;
+  const note = cell.match(/\((\d+) banor mellan ([^()]+)\)/iu);
+  const ordinaryHours = note ? cell.replace(note[0], "") : cell;
+  if (ordinaryHours.replace(timeRange, "").trim()) return [];
+  const reducedCount = Number(note?.[1]);
+  let limits = [];
+  if (note) {
+    if (reducedCount > defaultCount || note[2].replace(timeRange, "").replace(/\boch\b/giu, "").trim()) return [];
+    try { limits = clockRanges(note[2]); } catch { return []; }
+    if (!limits?.length || limits.some(limit => !openings.some(open => open.start <= limit.start && open.end >= limit.end))) return [];
+  }
+  return openings.flatMap(open => {
+    const inside = limits.filter(limit => open.start <= limit.start && limit.end <= open.end);
+    const boundaries = [...new Set([open.start, open.end, ...inside.flatMap(({ start, end }) => [start, end])])].sort((a, b) => a - b);
+    return boundaries.slice(0, -1).map((start, index) => {
+      const end = boundaries[index + 1];
+      const publicLanes = inside.some(limit => limit.start <= start && end <= limit.end) ? reducedCount : defaultCount;
+      return { date, start, end, publicLanes, activities: [] };
+    });
+  });
 }
 
 function karlskronaHours(rows, venue, source, today, offset) {
