@@ -4447,6 +4447,11 @@
             "heading": "Måste jag som medföljande assistent betala inträde?",
             "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
             "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
+          },
+          {
+            "heading": "Jag vill motionssimma och undrar hur många banor som finns tillgängliga?",
+            "pattern": "Vissa tider är bassängen delad med Pitesimklubb\\.",
+            "text": "Vissa tider delas 25-metersbassängen med Pitesimklubb."
           }
         ]
       },
@@ -4563,10 +4568,24 @@
           }
         ]
       }
-    ]
+    ],
+    "poolLaneCounts": {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/fragor-och-svar/",
+      "headings": {
+        "Stora bassängen": "Jag vill motionssimma och undrar hur många banor som finns tillgängliga?"
+      },
+      "prefixes": {
+        "Stora bassängen": "Det finns "
+      }
+    }
   },
   {
     "id": "munksunds-simhall",
+    "poolLaneCounts": {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/fragor-och-svar/",
+      "headings": { "25-metersbassängen": "Jag vill motionssimma och undrar hur många banor som finns tillgängliga?" },
+      "prefixes": { "25-metersbassängen": "Det finns " }
+    },
     "visitPages": [{
       "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/fragor-och-svar/",
       "title": "Entré för medföljande assistent",
@@ -4574,6 +4593,10 @@
         "heading": "Måste jag som medföljande assistent betala inträde?",
         "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
         "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
+      }, {
+        "heading": "Jag vill motionssimma och undrar hur många banor som finns tillgängliga?",
+        "pattern": "Vissa tider är bassängen delad med Pitesimklubb\\.",
+        "text": "Vissa tider delas 25-metersbassängen med Pitesimklubb."
       }]
     }],
     "poolDetailsFormat": "pitea",
@@ -4673,13 +4696,19 @@
     "amenitiesPage": {
       "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/norrstrands-pool--camping/fragor-och-svar/",
       "selector": "main p:contains('Här kan du köpa glass, godis och frukt')",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^Här kan du köpa glass, godis och frukt och varmkorv\\." }
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "^Här kan du köpa glass, godis och frukt och varmkorv\\."
+      }
     },
     "poolTemperatures": {
       "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/norrstrands-pool--camping/fragor-och-svar/",
       "heading": "Hur varmt är det i poolen?",
-      "prefixes": { "Motionsbassäng": "Temperaturen varierar mellan " }
+      "prefixes": {
+        "Motionsbassäng": "Temperaturen varierar mellan "
+      }
     },
     "name": "Norrstrandspoolen",
     "municipalityCode": "2581",
@@ -4694,19 +4723,49 @@
     "directory": "https://www.pitea.se/bad/",
     "address": "Norrstrandsvägen 5",
     "district": "Norrstrand",
-    "location": [65.325101, 21.491373],
-    "pools": [
-      { "name": "Motionsbassäng", "length": 25, "lanes": 3, "kind": "lap" },
-      { "name": "Barnpool", "kind": "leisure" }
+    "location": [
+      65.325101,
+      21.491373
     ],
-    "amenities": ["sauna"],
+    "pools": [
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
     "visit": {
       "notes": [],
-      "links": [{ "title": "Badpriser", "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/norrstrands-pool--camping/priser/" }]
+      "links": [
+        {
+          "title": "Badpriser",
+          "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/norrstrands-pool--camping/priser/"
+        }
+      ]
     },
-    "photoSources": [{
-      "images": [{ "url": "/link/f482bf23e7854711b12780415de92837.aspx?width=800&height=334", "caption": "Norrstrandspoolen, Piteå kommun" }]
-    }]
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/link/f482bf23e7854711b12780415de92837.aspx?width=800&height=334",
+            "caption": "Norrstrandspoolen, Piteå kommun"
+          }
+        ]
+      }
+    ],
+    "poolLaneCounts": {
+      "selector": "main .panel-body p",
+      "prefixes": {
+        "Motionsbassäng": "Det finns "
+      }
+    }
   },
   {
     "id": "pite-havsbad",
@@ -5154,6 +5213,17 @@
             "text": "Äventyrsbadets stora bubbelpool rymmer 20 personer."
           }
         ]
+      },
+      {
+        "url": "https://nordpoolen.com/kalender",
+        "title": "Bassängschema",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "Bana 5\\s*[-–]\\s*6 är alltid öppen för motionssim\\.",
+            "text": "Bana 5 och 6 är avsatta för motionssim enligt det ordinarie bassängschemat."
+          }
+        ]
       }
     ],
     "amenitiesPage": {
@@ -5302,19 +5372,28 @@
         ]
       }
     ],
-    "amenitiesPages": [{
-      "url": "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade",
-      "selector": "p:contains('Här finns en 50-meters simbassäng')",
-      "keys": ["hotTub"],
-      "evidence": { "hotTub": "barnpool och bubbelpool\\." }
-    }, {
-      "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/11/FC_Boden_Karta_2026-2048x1382.jpg",
-      "keys": ["sauna"],
-      "reviewedMap": {
-        "sha256": "4d34585eb289a8ad6dc1bb8742e90b8b2fa1f3095ea211911166881a3a8a65a2",
-        "accessibility": "Områdeskartan visar en tillgänglighetsanpassad toalett i omklädningsbyggnaden vid poolområdet."
+    "amenitiesPages": [
+      {
+        "url": "https://firstcamp.se/destinationer/bjorknas-boden/poolomrade",
+        "selector": "p:contains('Här finns en 50-meters simbassäng')",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "barnpool och bubbelpool\\."
+        }
+      },
+      {
+        "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/11/FC_Boden_Karta_2026-2048x1382.jpg",
+        "keys": [
+          "sauna"
+        ],
+        "reviewedMap": {
+          "sha256": "4d34585eb289a8ad6dc1bb8742e90b8b2fa1f3095ea211911166881a3a8a65a2",
+          "accessibility": "Områdeskartan visar en tillgänglighetsanpassad toalett i omklädningsbyggnaden vid poolområdet."
+        }
       }
-    }],
+    ],
     "name": "Björknäs utebad",
     "municipalityCode": "2582",
     "operator": "First Camp",
@@ -5343,7 +5422,10 @@
         "name": "Barnbassängen",
         "kind": "leisure"
       },
-      { "name": "Bubbelpool", "kind": "leisure" }
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure"
+      }
     ],
     "visit": {
       "notes": [
@@ -5372,7 +5454,16 @@
           }
         ]
       }
-    ]
+    ],
+    "reviewedLapPoolLaneCounts": {
+      "Motionsbassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=2412632%2C9830085%2C2413032%2C9830485&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:35:00Z"
+        }
+      }
+    }
   },
   {
     "id": "harads-badhus",
@@ -12321,6 +12412,11 @@
             "heading": "Tillgänglighet",
             "pattern": "^Flex-rum finns\\.$",
             "text": "Ett flexomklädningsrum finns."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Motionssim erbjuds alltid \\(1\\s*[-–]\\s*2 banor beroende på tillfälle\\) under de ordinarie öppettiderna\\.",
+            "text": "Under ordinarie motionssimstider finns 1–2 banor i 25-metersbassängen."
           }
         ]
       },
@@ -12452,6 +12548,15 @@
   },
   {
     "id": "pontusbadet",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 5,
+        "lanesSource": {
+          "url": "https://www.lulea.se/images/18.70acc4a71932eb01fe8af4c/1732529563935/Pontusbadet-web--2.jpg",
+          "checkedAt": "2026-12-03T23:34:00Z"
+        }
+      }
+    },
     "visitPages": [{
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
       "title": "Omklädning och bassänghjälp på Pontusbadet",
@@ -12463,6 +12568,10 @@
         "heading": "Tillgänglighet på Pontusbadet",
         "pattern": "^Personal är närvarande vid bassängområdet vid behov av hjälp\\.$",
         "text": "Personal finns vid bassängen om du behöver hjälp."
+      }, {
+        "selector": "main p",
+        "pattern": "^Snabbana är igång måndag och onsdag kl\\.?\\s*15[.:]00\\s*[-–]\\s*16[.:]30\\.",
+        "text": "I ordinarie schema finns en snabbana i stora bassängen på måndagar och onsdagar kl. 15.00–16.30."
       }]
     }, {
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
@@ -12537,6 +12646,15 @@
   },
   {
     "id": "hertso-badhus",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.boverket.se/globalassets/publikationer/dokument/2026/att-planera-och-gestalta-lokaler-och-anlaggningar-for-idrott---exempelsamling/#page=116",
+          "checkedAt": "2026-12-03T23:41:00Z"
+        }
+      }
+    },
     "visitPages": [
       {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
@@ -12546,6 +12664,11 @@
             "heading": "Tillgänglighet",
             "pattern": "^Vi har fem flexomklädningsrum, tillgängliga för vem som helst att använda\\. I ett av dem finns lift och duschbädd\\.$",
             "text": "Ett av fem flexomklädningsrum har lift och duschbädd. Alla besökare får använda flexrummen."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Motionssim erbjuds alltid \\(1\\s*[-–]\\s*2 banor beroende på tillfälle\\) under de ordinarie öppettiderna\\.",
+            "text": "Under ordinarie motionssimstider finns 1–2 banor i 25-metersbassängen."
           }
         ]
       },
@@ -12863,6 +12986,15 @@
   },
   {
     "id": "ranea-badhus",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://www.lulea.se/images/18.70acc4a71932eb01fe8af54/1732529687020/Ra%CC%8Anea%CC%8A-web--12.jpg",
+          "checkedAt": "2026-12-03T23:34:00Z"
+        }
+      }
+    },
     "visitPages": [
       {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",

@@ -8,7 +8,7 @@ import { parseWeek, outdoorLandingClosure, applyOutdoorDirectoryClosure, outdoor
   refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmRenovation, refreshStockholmSupportAdmission } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
 import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
-import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
+import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
@@ -3547,6 +3547,31 @@ test("Actic partner pool statuses preserve the difference between gym and swimmi
   assert.deepEqual(amenities(hall.id, "gym"), { available: true, source: source(hall.amenitiesPage.url) });
   for (const key of ["sauna", "hotTub", "relaxArea"]) {
     assert.deepEqual(amenities(hall.id, key), { available: false, source: source(hall.amenitiesPage.url) });
+  }
+});
+
+test("Piteå lane counts come from the named pool description", async () => {
+  const { default: registry } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const checkedAt = "2026-12-03T23:35:00Z";
+  const question = "<h3>Jag vill motionssimma och undrar hur många banor som finns tillgängliga?</h3>";
+  const cases = [
+    { id: "ojeby-simhall", lanes: 5, evidence: question
+      + "<p>Det finns 5st motionssimbanor i vår 25-metersbassängen. Vissa tider är bassängen delad med Pitesimklubb.</p>" },
+    { id: "munksunds-simhall", lanes: 4, evidence: question
+      + "<p>Det finns 4st motionssimbanor i vår 25-metersbassängen. Vissa tider är bassängen delad med Pitesimklubb.</p>" },
+    { id: "norrstrandspoolen", lanes: 3, evidence:
+      '<div class="panel-body"><p>Det finns 3st motionssimbanor i 25-metersbassängen.</p></div>' },
+  ];
+  const otherPool = "<h3>Annat bad</h3><p>Det finns 9st motionssimbanor.</p>";
+  for (const { id, lanes, evidence } of cases) {
+    const venue = registry.find(item => item.id === id);
+    const source = { url: venue.poolLaneCounts.url ?? venue.url, checkedAt };
+    const section = { pools: venue.pools };
+    refreshNamedPoolLaneCounts(section, undefined, venue.poolLaneCounts, "<main>" + evidence + otherPool + "</main>", source);
+    assert.deepEqual(section.pools.map(pool => [pool.lanes, pool.lanesSource]),
+      [[lanes, source], ...venue.pools.slice(1).map(() => [undefined, undefined])]);
+    refreshNamedPoolLaneCounts(section, undefined, venue.poolLaneCounts, "<main>" + otherPool + "</main>", source);
+    assert.ok(section.pools.every(pool => pool.lanes === undefined));
   }
 });
 

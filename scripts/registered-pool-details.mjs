@@ -220,7 +220,7 @@ const laneNumber = value => swedishCounts.get(value.toLowerCase()) ?? Number(val
 
 export function poolMeasurements(text) {
   const size = text.match(/(\d+(?:[.,]\d+)?)\s*(?:[-– ]meters(?:bassäng|banor)|[x×]\s*\d+(?:[.,]\d+)?\s*meter\b)/iu);
-  const laneCount = text.match(/(?<![\p{L}\d])(\d+|en|två|tre|fyra|fem|sex|sju|åtta|nio|tio)\s+(?:stycken\s+)?(?:sim)?banor\b/iu);
+  const laneCount = text.match(/(?<![\p{L}\d])(\d+|en|två|tre|fyra|fem|sex|sju|åtta|nio|tio)(?:\s*st\b|\s+stycken)?\s+(?:motionssim|sim)?banor\b/iu);
   const degrees = text.match(/(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*grader\b/iu);
   const length = size && number(size[1]);
   const lanes = laneCount && laneNumber(laneCount[1]);
