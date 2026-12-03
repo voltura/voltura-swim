@@ -163,6 +163,43 @@ test("Tärnabadet refreshes operator facts and retains only verified visitor con
   assert.deepEqual((await refresh(undefined, fresh)).sections[0].contact, section.contact);
 });
 
+test("Lärkans refreshes its direct reception contact while hours are unavailable", async () => {
+  const { importRegistered } = await import("../scripts/registered.mjs");
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "larkans-familjebad");
+  const checkedAt = "2026-12-02T08:00:00Z";
+  const hoursSource = { url: venue.url, checkedAt };
+  const factsSource = { url: venue.factsUrl, checkedAt };
+  const schedule = {
+    id: venue.id,
+    hours: [{ label: "Bad", kind: "swim", week: [[{ start: 660, end: 900 }]], source: hoursSource }],
+    exceptions: [{ from: "2026-12-03", to: "2026-12-03", kind: "swim", label: "Bad", intervals: [] }],
+    sources: { hours: hoursSource, facts: factsSource },
+  };
+  const prior = { id: venue.id, sections: [{ ...schedule, contact: { phone: "0224-74 70 00", source: venue.factsUrl } }] };
+  const page = '<main><div id="activities"><div class="contact-info-section"><span>Telefon:</span> 0224-74 78 31</div>'
+    + '<div class="contact-info-section"><span>Fax:</span> 0224-188 50</div>'
+    + '<div class="contact-info-section"><span>E-post:</span> <a href="mailto:simhallen@sala.se">simhallen@sala.se</a></div></div>'
+    + '<a href="tel:0224747000">Municipal switchboard</a></main>';
+  const trySource = async (label, run) => {
+    if ([venue.name, venue.factsUrl, venue.contactUrl].includes(label)) {
+      try { return await run(); } catch { return undefined; }
+    }
+  };
+  const refresh = async (html, previous) => (await importRegistered(async url => {
+    if (url === venue.contactUrl && html) return html;
+    throw new Error("offline");
+  }, trySource, { facilities: [previous] }, "2026-12-03T08:00:00Z", "2026-12-03"))[0];
+  const fresh = await refresh(page, prior);
+  assert.deepEqual(fresh.sections[0], {
+    ...schedule,
+    contact: { phone: "0224-74 78 31", email: "simhallen@sala.se", facebook: undefined, source: venue.contactUrl },
+  });
+  assert.deepEqual((await refresh(undefined, fresh)).sections[0], fresh.sections[0]);
+  assert.deepEqual((await refresh('<a href="tel:0224747000">Municipal switchboard</a>', fresh)).sections[0], schedule);
+  assert.equal(prior.sections[0].contact.phone, "0224-74 70 00");
+});
+
 test("the named pool contacts exclude municipal, hire and shared cashier details", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const cases = [

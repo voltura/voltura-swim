@@ -25,7 +25,7 @@ export function receptionContact(html, selector, source, venueName) {
   const phones = new Set(), emails = new Set();
   const venue = venueName && RegExp.escape(venueName);
   const venueLabel = venue && new RegExp(`^(?:(?:Kontakt|Telefon\\.?nr) till\\s+${venue}\\s*:?|${venue}\\s*(?::|[-–—]\\s*(?=(?:tel|tfn)\\b)))\\s*`, "iu");
-  const rows = "p, a, li, dd, span";
+  const rows = "p, a, li, dd, span, .contact-info-section";
   for (const node of scope.find(".__cf_email__[data-cfemail]")) {
     const email = protectedEmail($(node).attr("data-cfemail"));
     if (email && /^[\w.%+-]+@[\w.-]+\.[a-z]{2,}$/iu.test(email)) emails.add(email);

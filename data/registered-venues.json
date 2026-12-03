@@ -9488,10 +9488,13 @@
     "format": "salaSwim",
     "url": "https://www.sala.se/info/14135",
     "factsUrl": "https://www.sala.se/contact/1866",
+    "contactUrl": "https://destinationsala.se/produkt/larkans-familjebad/",
+    "contactSelector": "#activities .contact-info-section",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "address": "Sportfältsgatan 4",
     "district": "Sala",
     "location": [59.921931, 16.583075],
-    "contact": { "phone": "0224-74 78 31", "email": "simhallen@sala.se" },
     "pools": [
       { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap" },
       { "name": "Undervisningsbassängen", "length": 12.5, "kind": "teaching", "temperature": [33, 33] }

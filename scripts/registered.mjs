@@ -15760,6 +15760,18 @@ async function registeredPhotos(venue, previous, fetchOfficial, trySource) {
   return [...unique.values()].slice(0, 9);
 }
 
+async function refreshRegisteredContact(venue, section, prior, fetchOfficial, trySource) {
+  const url = venue.contactUrl;
+  const contact = await trySource(url, async () => {
+    if (venue.contactObjectName) return { value: interbookPoolContact(await fetchOfficial(url, "json"), venue) };
+    const html = await fetchOfficial(url);
+    return { value: venue.format === "datedServiceGuide" ? goteborgContact(html, venue.name, url) : receptionContact(html, venue.contactSelector, url, venue.name) };
+  });
+  if (contact?.value) section.contact = contact.value;
+  else if (!contact && prior?.contact?.source === url) section.contact = prior.contact;
+  else if (contact && section.contact?.source === url) delete section.contact;
+}
+
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
@@ -15869,15 +15881,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           if (link) facility.sections[0].visit.links.push(link);
         }
         if (venue.contactUrl) {
-          const url = venue.contactUrl;
-          const contact = await trySource(url, async () => {
-            if (venue.contactObjectName) return { value: interbookPoolContact(await fetchOfficial(url, "json"), venue) };
-            const html = await fetchOfficial(url);
-            return { value: serviceGuide ? goteborgContact(html, venue.name, url) : receptionContact(html, venue.contactSelector, url, venue.name) };
-          });
-          if (contact?.value) facility.sections[0].contact = contact.value;
-          else if (!contact && prior?.contact?.source === url) facility.sections[0].contact = prior.contact;
-          else if (contact && facility.sections[0].contact?.source === url) delete facility.sections[0].contact;
+          await refreshRegisteredContact(venue, facility.sections[0], prior, fetchOfficial, trySource);
         }
         const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
         for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide } of amenityPages) {
@@ -16022,6 +16026,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         return facility;
       });
+      if (!verified && fallback && venue.contactUrl && venue.refreshContactWithoutHours) {
+        const section = { ...fallback.sections[0] };
+        await refreshRegisteredContact(venue, section, previousSection, fetchOfficial, trySource);
+        fallback = { ...fallback, sections: [section] };
+      }
       results[index] = verified ?? fallback;
     }
   }));
