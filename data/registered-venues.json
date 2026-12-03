@@ -1893,6 +1893,16 @@
   },
   {
     "id": "folkhalsocentrum-laholm",
+    "amenitiesPage": {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+      "keys": ["sauna", "hotTub", "gym", "classes"],
+      "evidence": {
+        "sauna": "Badhuset har bland annat fyra bassänger, bubbelpool, bastu och café\\.",
+        "hotTub": "Badhuset har bland annat fyra bassänger, bubbelpool, bastu och café\\.",
+        "gym": "Här finns friskvårdsgym, seniorträning och en omtyckt mindre simhall\\.",
+        "classes": "^Gruppförklaring vattengympa$"
+      }
+    },
     "name": "Folkhälsocentrum",
     "municipalityCode": "1381",
     "operator": "Laholms kommun",
@@ -1920,12 +1930,17 @@
   },
   {
     "id": "flammabadet",
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared",
       "keys": ["cafe"],
       "selector": ".sv-text-portlet-content:has(> #h-FlammabadetiKnared) > ul > li:contains('Kiosk')",
       "evidence": { "cafe": "^Kiosk$" }
-    },
+    }, {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-VattengympapaFlammabadet",
+      "selector": "#h-VattengympapaFlammabadet",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattengympa på Flammabadet$" }
+    }],
     "name": "Flammabadet",
     "municipalityCode": "1381",
     "operator": "Laholms kommun",
@@ -1959,12 +1974,17 @@
   },
   {
     "id": "veingebadet",
-    "amenitiesPage": {
+    "amenitiesPages": [{
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet",
       "keys": ["cafe"],
       "selector": ".sv-text-portlet-content:has(> #h-Veingebadet) > ul > li:contains('Kiosk')",
       "evidence": { "cafe": "^Kiosk$" }
-    },
+    }, {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-VattengympapaVeingebadet",
+      "selector": "#h-VattengympapaVeingebadet",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattengympa på Veingebadet$" }
+    }],
     "name": "Veingebadet",
     "municipalityCode": "1381",
     "operator": "Laholms kommun",
@@ -2021,8 +2041,21 @@
     "id": "halmstad-arena-bad",
     "amenitiesPages": [{
       "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "Badet har en hoppbassäng med en enmeterssvikt och ett tremeters hopptorn" }
+      "keys": ["divingTower", "gym", "sauna", "hotTub"],
+      "evidence": {
+        "divingTower": "Badet har en hoppbassäng med en enmeterssvikt och ett tremeters hopptorn",
+        "gym": "Dessutom rymmer badet en friskvårdsavdelning med gym",
+        "sauna": "^ång- och torrbastu$",
+        "hotTub": "I äventyrsbaddelen finns bubbelpoolen vars 37-gradiga vatten ger skön avkoppling\\."
+      }
+    }, {
+      "url": "https://www.halmstadarena.se/bad/regler-och-information.html",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Detta gäller i bastu och relaxrum$" }
+    }, {
+      "url": "https://www.halmstadarena.se/bad/vattentraning.html",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vi erbjuder flera olika vattenträningspass\\. Tillsammans med inspirerande och kunniga ledare" }
     }, {
       "url": "https://www.halmstadarena.se/bad/badcafeet.html",
       "keys": ["cafe"],
@@ -2097,8 +2130,16 @@
     },
     "amenitiesPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^Kiosk som drivs av SK Laxen (?:och deras ordinarie öppettider|med ordinarie öppettider)" }
+      "keys": ["cafe", "sauna"],
+      "evidence": {
+        "cafe": "^Kiosk som drivs av SK Laxen (?:och deras ordinarie öppettider|med ordinarie öppettider)",
+        "sauna": "^Omklädningsrum med dusch och bastu och små värdeskåp"
+      }
+    }, {
+      "url": "https://www.destinationhalmstad.se/uppleva/bad-och-kustliv/simstadion-brottet",
+      "selector": "main p:contains('Några gånger om året arrangeras vattengympa')",
+      "keys": ["classes"],
+      "evidence": { "classes": "Några gånger om året arrangeras vattengympa, passen är kostnadsfria och det är bara att dyka upp\\." }
     }],
     "name": "Simstadion Brottet",
     "municipalityCode": "1380",
@@ -2116,7 +2157,13 @@
       { "name": "Småbarnsbassäng", "kind": "leisure" }
     ],
     "amenities": ["sauna"],
-    "visit": { "notes": ["Fri entré. Omklädningsrum och bastu kan kosta extra."], "links": [] },
+    "visit": {
+      "notes": [
+        "Fri entré. Omklädningsrum och bastu kan kosta extra.",
+        "Vattengympa erbjuds vid enstaka tillfällen. Passen är gratis och kräver ingen bokning."
+      ],
+      "links": [{ "title": "Vattengympa på Simstadion Brottet", "url": "https://www.destinationhalmstad.se/uppleva/bad-och-kustliv/simstadion-brottet" }]
+    },
     "photoSources": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
       "publisher": "Patrik Leonardsson / Halmstads kommun",
@@ -2138,6 +2185,11 @@
         "summary": "Badet har en handdriven bassänglift och en tillgänglig toalett. Personer med assistans får gå före i kön med intyg eller motsvarande. Det gäller besökaren och en assistent, eller två vid större behov."
       }
     },
+    "amenitiesPages": [{
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/getingebadet.n1182.html",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "^Ett hopptorn$" }
+    }],
     "name": "Getingebadet",
     "municipalityCode": "1380",
     "operator": "Halmstads kommun",
@@ -2375,8 +2427,8 @@
     },
     "amenitiesPages": [{
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^Kiosk som drivs av SK Laxen, öppen " }
+      "keys": ["cafe", "sauna"],
+      "evidence": { "cafe": "^Kiosk som drivs av SK Laxen, öppen ", "sauna": "^Bastu, öppen " }
     }],
     "name": "Furulundsbadet",
     "municipalityCode": "1380",
