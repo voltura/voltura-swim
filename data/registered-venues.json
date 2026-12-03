@@ -20567,6 +20567,27 @@
   },
   {
     "id": "arena-skovde",
+    "visitPages": [{
+      "url": "https://www.arenaskovde.se/om-arena-skovde/infor-besoket/",
+      "title": "Boka plats för ledsagare på Arena Skövde",
+      "rules": [{
+        "heading": "Ledsagare & assistenter",
+        "pattern": "Ledsagare eller personliga assistenter följer med brukaren in i badet utan att betala entré men behöver då boka in sig via telefon på 0500-498750 eller via mail på Arenaskovde@skovde\\.se\\. Vi ber er att ta med ett intyg på att man är anställd som ledsagare eller assistent\\.",
+        "text": "Ledsagare och personliga assistenter går in gratis. Boka på 0500-49 87 50 eller arenaskovde@skovde.se och ta med anställningsintyg."
+      }]
+    }, {
+      "url": "https://www.arenaskovde.se/nyheter1/renovering-pa-arena-skovde/",
+      "title": "Badkort under renoveringen på Arena Skövde",
+      "rules": [{
+        "heading": "Information om årskort, flergångskort och presentkort",
+        "pattern": "^För dig som har årskort eller flergångskort kommer giltighetstiden att förlängas motsvarande den tid som anläggningen är stängd\\..*Även presentkort kommer att få sin giltighetstid förlängd motsvarande stängningstiden\\.",
+        "text": "Årskort, flergångskort och presentkort förlängs med tiden badet håller stängt för renovering."
+      }, {
+        "heading": "Information om årskort, flergångskort och presentkort",
+        "pattern": "^Förlängningen av giltighetstiden kan inte göras automatiskt, därför behöver du själv behöva besöka oss på Arena Skövde för att få ditt kort förlängt\\.",
+        "text": "Besök Arena Skövde för att få ditt badkort förlängt."
+      }]
+    }],
     "poolTemperatures": {
       "url": "https://arenaskovde.se/bad--simning/upplevelsebad/om-upplevelsebadet/",
       "selector": "main td",
@@ -20735,6 +20756,26 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
+      "title": "Entré och badregler på Billingebadet",
+      "rules": [{
+        "heading": "Säkerhet",
+        "pattern": "^Personer som inte kan simma och barn under 12 år\\* ska vara i simkunnig badande vuxens sällskap\\.$",
+        "text": "Barn under 12 år och besökare som inte kan simma behöver ha en simkunnig vuxen med sig i vattnet."
+      }, {
+        "pattern": "^Har du ett års- eller flergångerskort på motionssim hos Arena Skövde\\? Då ingår entrén även till Billingebadet\\.",
+        "text": "Entré till Billingebadet ingår i Arena Skövdes års- och flergångskort för motionssim."
+      }]
+    }, {
+      "url": "https://www.arenaskovde.se/nyheter1/renovering-pa-arena-skovde/",
+      "title": "Bada på Billingebadet under Arena Skövdes renovering",
+      "rules": [{
+        "heading": "Information om årskort, flergångskort och presentkort",
+        "pattern": "^Under stängningsperioden kommer du som har årskort eller flergångskort att ha möjlighet att använda ditt band för att simma på Billingebadet\\. Det påverkar inte möjligheten att få giltighetstiden förlängd med motsvarande stängningstid\\.$",
+        "text": "Under Arena Skövdes renoveringsstängning kan du använda ditt badband på Billingebadet och ändå få kortet förlängt."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
       "keys": ["cafe"],
@@ -28670,6 +28711,11 @@
       "evidence": {
         "hotTub": "^Bada bubbelbad$",
         "gym": "^Gymmets öppettider följer simhallens tider\\."
+      },
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet för dig med funktionsnedsättning",
+        "pattern": "Simhallen har liftar till både bassäng och bubbelpool samt trappa ned i bassängen\\..*I omklädningsrummen finns både fasta duschstolar och flyttbara duschrullstolar\\.",
+        "summary": "Bassängen och bubbelpoolen har liftar. Omklädningsrummen har fasta duschstolar och flyttbara duschrullstolar."
       }
     }],
     "name": "Sjuntorps simhall",
@@ -28726,6 +28772,28 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://arenaalvhogsborg.se/priser-bad/",
+      "title": "Entré för ledsagare på Arena Älvhögsborg",
+      "rules": [{
+        "pattern": "^Entréer för ledsagare: Om brukare \\(patient\\) tillhör Trollhättan Stad går ledsagare in kostnadsfritt mot uppvisande av ledsagarintyg\\.$",
+        "text": "Ledsagare går in gratis med ledsagarintyg när brukaren tillhör Trollhättans Stad."
+      }]
+    }, {
+      "url": "https://arenaalvhogsborg.se/bad/",
+      "title": "Åldersgränser på Arena Älvhögsborg",
+      "rules": [{
+        "pattern": "^För att få bada utan vuxens sällskap krävs att man är 12 år \\(året man fyller\\) och att man kan simma 200 meter\\. Undantaget är vårt Aqualand där alla under 16 år behöver ha med sig målsman\\.",
+        "text": "Du får bada utan vuxen från det år du fyller 12 om du kan simma 200 meter. I Aqualand behöver besökare under 16 år ha med sig målsman."
+      }]
+    }, {
+      "url": "https://arenaalvhogsborg.se/relax/",
+      "title": "Åldersgräns i Arena Älvhögsborgs relax",
+      "rules": [{
+        "pattern": "^Åldersgräns är 18 år, ungdom från 15 år är välkommen i målsmans sällskap\\.$",
+        "text": "Relaxen har 18-årsgräns. Besökare som är 15–17 år får komma i målsmans sällskap."
+      }]
+    }],
     "contactUrl": "https://arenaalvhogsborg.se/kontakt/",
     "contactSelector": "p:contains(\"Badet:\"):has(a[href^=\"tel:\"])",
     "amenitiesPage": { "url": "https://arenaalvhogsborg.se/oppettider-bad/", "keys": ["relaxArea"] },
@@ -28953,6 +29021,31 @@
       "selector": "main p",
       "prefixes": { "Delfinen": "50-metersbassängen har " }
     },
+    "visitPages": [{
+      "url": "https://rimnersbadet.se/infor-ditt-besok.html",
+      "title": "Tillgängliga hjälpmedel på Rimnersbadet",
+      "rules": [{
+        "heading": "Tillgänglighetsredogörelse",
+        "pattern": "^Omklädningsrum A har liftutrustning samt helt separata rum att byta om och duscha i, samt duschsängar\\. Omklädningsrummet har inget specifikt kön\\.$",
+        "text": "Omklädningsrum A är könsneutralt och har lyftutrustning, duschsängar och separata rum för ombyte och dusch."
+      }, {
+        "heading": "Tillgänglighetsredogörelse",
+        "pattern": "^Rullatorer, duschstolar och rullstolar finns att låna under din vistelse\\.$",
+        "text": "Rullatorer, duschstolar och rullstolar finns att låna."
+      }, {
+        "heading": "Tillgänglighetsredogörelse",
+        "pattern": "^Mobil lift finns också att tillgå som kan användas i dusch och bassäng\\.$",
+        "text": "En mobil lift kan användas i dusch och bassäng."
+      }]
+    }, {
+      "url": "https://rimnersbadet.se/rimnersbadet/torrbastu-och-omkladning.html",
+      "title": "Alternativt omklädningsrum på Rimnersbadet",
+      "rules": [{
+        "heading": "Behov av alternativt omklädningsrum",
+        "pattern": "^Prata med oss i receptionen så hjälper vi dig\\.$",
+        "text": "Fråga i receptionen om du behöver ett alternativt eller tillgängligt omklädningsrum."
+      }]
+    }],
     "poolTemperatures": {
       "url": "https://rimnersbadet.se/rimnersbadet/salen---vattenvana-bassang.html",
       "heading": "Sälen - vattenvana bassäng",
@@ -29202,6 +29295,14 @@
   },
   {
     "id": "lidkopings-badhus",
+    "visitPages": [{
+      "url": "https://lidkoping.se/kultur-och-fritid/badhus/trivselregler",
+      "title": "Badregler på Lidköpings badhus",
+      "rules": [{
+        "pattern": "^Barn under 10 år ska av säkerhetsskäl ha sällskap av en badande vuxen\\. Detta gäller alla oavsett ålder som inte kan simma \\(200 meter, varav 50 meter på rygg\\)\\.",
+        "text": "Barn under 10 år och den som inte kan simma 200 meter, varav 50 meter på rygg, behöver sällskap av en vuxen i vattnet."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
       "keys": ["cafe"],
@@ -29289,6 +29390,17 @@
         }
       }
     },
+    "visitPages": [{
+      "url": "https://lidkoping.se/kultur-och-fritid/fritid-och-aktiviteter/framnas-utomhusbad",
+      "title": "Entré och badregler på Framnäsbadet",
+      "rules": [{
+        "pattern": "^Barn under 10 år ska av säkerhetsskäl ha sällskap av en badande vuxen\\. Detta gäller alla oavsett ålder som inte kan simma \\(200 meter, varav 50 meter på rygg\\)\\.",
+        "text": "Barn under 10 år och den som inte kan simma 200 meter, varav 50 meter på rygg, behöver sällskap av en vuxen i vattnet."
+      }, {
+        "pattern": "^Samtliga besökare erlägger entréavgift i enlighet med gällande prislista\\. Även besökare som inte avser att bada betalar entréavgift\\.$",
+        "text": "Även medföljande som inte badar betalar entré."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
       "keys": ["divingTower", "sauna"],
