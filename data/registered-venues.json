@@ -16298,12 +16298,47 @@
     "id": "maserhallen",
     "amenitiesPages": [
       {
+        "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang",
+        "selector": "main p:contains('bassänglyft för säng och stol')",
+        "accessibilityGuide": {
+          "pattern": "^Multibassängen är [^.]+ med bassänglyft för säng och stol\\.$",
+          "summary": "Multibassängen har en bassänglift för säng och stol."
+        }
+      },
+      {
         "url": "https://www.maserhallen.se/aventyrsbad-och-relax/relaxavdelning",
-        "keys": ["relaxArea", "hotTub"],
-        "evidence": { "relaxArea": "bubbelbad under bar himmel, fyra olika bastur, solterapi och relax", "hotTub": "^Bubbelbad under bar himmel$" }
+        "keys": [
+          "relaxArea",
+          "hotTub"
+        ],
+        "evidence": {
+          "relaxArea": "bubbelbad under bar himmel, fyra olika bastur, solterapi och relax",
+          "hotTub": "^Bubbelbad under bar himmel$"
+        }
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang",
+        "title": "Omklädning vid Maserhallens multibassäng",
+        "rules": [
+          {
+            "pattern": "De mindre omklädningsrummen har plats för bår/säng och taklyft\\.",
+            "text": "De mindre omklädningsrummen vid multibassängen har taklyft och plats för bår eller säng."
+          }
+        ]
+      },
+      {
+        "url": "https://www.maserhallen.se/infor-besoket/priser",
+        "title": "Entré för ledsagare på Maserhallen",
+        "rules": [
+          {
+            "heading": "Ledsagare",
+            "pattern": "^Enda undantaget från denna regel gäller ledsagare\\. Detta måste dock kunna styrkas genom intyg eller ledsagarkort\\. Brukaren betalar ordinarie entré\\.$",
+            "text": "Ledsagare går in gratis med intyg eller ledsagarkort. Brukaren betalar ordinarie entré."
+          }
+        ]
+      },
       {
         "url": "https://www.maserhallen.se/aventyrsbad-och-relax/relaxavdelning",
         "title": "Relaxavdelning och bokning",
@@ -19537,6 +19572,38 @@
     "id": "lugnets-badhus",
     "visitPages": [
       {
+        "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/sa-funkar-det.html",
+        "title": "Ledsagare och Omklädning Flex på Lugnets badhus",
+        "rules": [
+          {
+            "heading": "Ledsagare",
+            "pattern": "^Två ledsagare får följa med in i anläggningen gratis\\. För att få gå in gratis måste alla ledsagare, inklusive föräldrar, visa upp ett intyg i kassan på att de är ledsagare\\. Åldersgräns för att vara ledsagare är 18 år\\.$",
+            "text": "Upp till två ledsagare från 18 år går in gratis mot intyg i kassan. Föräldrar som är ledsagare behöver också visa intyg."
+          },
+          {
+            "heading": "Omklädning Flex",
+            "pattern": "fyra av dessa har utökade rumsmått vilka kan användas med duschbrits, två av dessa har även taklift\\.",
+            "text": "Omklädning Flex har taklift i två duschrum."
+          },
+          {
+            "heading": "Omklädning Flex",
+            "pattern": "^För att komma in i detta omklädningsrum behöver du tala om i badkassan att du vill använda omklädning Flex\\. Sedan håller du armbandet mot kortläsaren på väggen för att låsa upp dörren\\.$",
+            "text": "Säg till i kassan om du vill använda Omklädning Flex."
+          }
+        ]
+      },
+      {
+        "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html",
+        "title": "Ledsagning på Lugnets badhus",
+        "rules": [
+          {
+            "heading": "Ledsagning",
+            "pattern": "^I nuläget kan inte den tjänsten tillhandahållas\\.$",
+            "text": "Badhuset erbjuder för närvarande ingen egen ledsagning."
+          }
+        ]
+      },
+      {
         "url": "https://www.lugnet.se/aktiviteter/relax/priser-.html",
         "title": "Relaxpriser och familjedag",
         "rules": [
@@ -19552,6 +19619,14 @@
         ]
       }
     ],
+    "amenitiesPage": {
+      "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html",
+      "accessibilityGuide": {
+        "heading": "Bassängerna",
+        "pattern": "^Bassängerna Lyftbord finns både i tävlingsbassängen, rehabbassängen och multibassängen\\..*Vid rehab och tävlingsbassängen finns det även liftar för att ta sig i/ur bassängerna\\.",
+        "summary": "Tävlingsbassängen, rehabbassängen och multibassängen har lyftbord. Tävlings- och rehabbassängerna har även bassänglift."
+      }
+    },
     "contactUrl": "https://www.lugnet.se/aktiviteter/bad/badhuset/kontakta-badhuset.html",
     "contactSelector": ".pagecontent .sv-text-portlet-content:has(h2:contains('Kontaktuppgifter till badhuset')), .pagecontent .env-flex:has(a[href^='mailto:']:contains('Mejl till receptionen'))",
     "poolTemperatures": {
@@ -32098,6 +32173,14 @@
   },
   {
     "id": "delsbo-simhall",
+    "amenitiesPage": {
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html#h-Fordigsomarrullstolsburen",
+      "accessibilityGuide": {
+        "heading": "För dig som är rullstolsburen",
+        "pattern": "^För dig som är rullstolsburen På alla badhus finns omklädningsrum anpassade för dig som är rullstolsburen\\. Det finns hiss vid bassängkanten\\.$",
+        "summary": "Bassänglift finns vid bassängkanten. Det finns rullstolsanpassat omklädningsrum."
+      }
+    },
     "amenitiesPages": [{
       "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html",
       "keys": ["cafe"],
@@ -32231,6 +32314,14 @@
   },
   {
     "id": "hudik-bad-relax",
+    "amenitiesPage": {
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html#h-Fordigsomarrullstolsburen",
+      "accessibilityGuide": {
+        "heading": "För dig som är rullstolsburen",
+        "pattern": "^För dig som är rullstolsburen På alla badhus finns omklädningsrum anpassade för dig som är rullstolsburen\\. Det finns hiss vid bassängkanten\\.$",
+        "summary": "Bassänglift finns vid bassängkanten. Det finns rullstolsanpassat omklädningsrum."
+      }
+    },
     "amenitiesPages": [{
       "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
       "keys": ["cafe"],
@@ -32310,20 +32401,36 @@
     "amenitiesPages": [
       {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
-        "keys": ["cafe", "babysim"],
-        "evidence": { "cafe": "^I vår kiosk kan du köpa lättare fika\\b", "babysim": "^Babysim \\(anmälan krävs\\)\\.?$" },
-        "unavailableEvidence": { "babysim": "^Babysim \\(anmälan krävs\\)\\.\\s*Pausat tills\\s*vidare\\b" }
+        "keys": [
+          "cafe",
+          "babysim"
+        ],
+        "evidence": {
+          "cafe": "^I vår kiosk kan du köpa lättare fika\\b",
+          "babysim": "^Babysim \\(anmälan krävs\\)\\.?$"
+        },
+        "unavailableEvidence": {
+          "babysim": "^Babysim \\(anmälan krävs\\)\\.\\s*Pausat tills\\s*vidare\\b"
+        }
       },
       {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Aktiviteter-pa-badhusen/Babysim-och-minisim.html",
-        "keys": ["babysim"],
-        "unavailableEvidence": { "babysim": "^Lilla bassängen på Iggesunds badhus är för närvarande stängd.*Babysimmet är därför pausat" }
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Lilla bassängen på Iggesunds badhus är för närvarande stängd.*Babysimmet är därför pausat"
+        }
       },
       {
         "url": "https://hudiksvall.se/rest-api/graph-service/download?currentPageId=4.3622320515aa42f89705f32&documentId=01BIVRHKAMV7ENOZE2RJC3WAI27OU6TC56&name=KFN+2025-11-26.pdf#page=6",
         "pdfPage": 6,
-        "keys": ["gym"],
-        "unavailableEvidence": { "gym": "att stänga gymmet på Iggesunds badhus för allmänheten från och med 1 januari 2026" }
+        "keys": [
+          "gym"
+        ],
+        "unavailableEvidence": {
+          "gym": "att stänga gymmet på Iggesunds badhus för allmänheten från och med 1 januari 2026"
+        }
       }
     ],
     "visitPages": [
@@ -32338,6 +32445,14 @@
         ]
       }
     ],
+    "amenitiesPage": {
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html#h-Fordigsomarrullstolsburen",
+      "accessibilityGuide": {
+        "heading": "För dig som är rullstolsburen",
+        "pattern": "^För dig som är rullstolsburen På alla badhus finns omklädningsrum anpassade för dig som är rullstolsburen\\. Det finns hiss vid bassängkanten\\.$",
+        "summary": "Bassänglift finns vid bassängkanten. Det finns rullstolsanpassat omklädningsrum."
+      }
+    },
     "name": "Iggesunds badhus",
     "operator": "Hudiksvalls kommun",
     "municipalityCode": "2184",
@@ -33519,7 +33634,11 @@
       "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
       "keys": ["cafe", "relaxArea", "divingTower"],
       "evidence": { "divingTower": "Bassängens djup är \\d+[.,]\\d+ meter\\.\\s*Hopptorn \\d+ meter" },
-      "accessibilityGuide": { "pattern": "^12[.,]5 meters lång bassäng med en handikappramp\\b" }
+      "accessibilityGuide": {
+        "heading": "Undervisningsbassängen",
+        "pattern": "^Undervisningsbassängen 12[.,]5 meters lång bassäng med en handikappramp\\..*Ett handikapprum finns även i anslutning till bassängen samt en lift\\.",
+        "summary": "Undervisningsbassängen har ramp och lift. Ett tillgänglighetsanpassat rum finns intill bassängen."
+      }
     },
     "name": "Aquarena Hällåsen",
     "municipalityCode": "2182",
