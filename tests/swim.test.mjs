@@ -60,6 +60,21 @@ test("Skogåshallen applies posted holiday closures and per-session admission cu
   }
 });
 
+test("Valhallabadet shows a dated closure for Relaxbadet while swimming hours remain available", () => {
+  const url = "https://gotevent.se/arenor/valhallabadet/oeppettider/";
+  const venue = { id: "valhallabadet", name: "Valhallabadet", municipalityCode: "1480", format: "valhallaHours", url };
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const closure = "Från torsdag 3 december t o m. tisdag 8 december är Relaxbadet stängt.";
+  const page = "<main><p>" + weekdays.map(day => day + ": 10.00–17.00").join("<br>")
+    + "</p><p>" + closure + "</p><h2>Avvikande öppettider 2026</h2></main>";
+  const parsed = (html, date) => parseRegistered(venue, html, html, date, date + "T12:00:00Z").sections[0];
+  const during = parsed(page, "2026-12-03");
+  assert.deepEqual(during.notices, [{ from: "2026-12-03", to: "2026-12-08", text: closure, url }]);
+  assert.deepEqual(hoursFor(during, during.hours[0], "2026-12-03"), [{ start: 600, end: 1020 }]);
+  assert.deepEqual(parsed(page, "2026-12-09").notices, []);
+  assert.deepEqual(parsed(page.replace("torsdag", "fredag"), "2026-12-03").notices, []);
+});
+
 test("Karlsrobadet preserves reception hours and imports pre-purchased pass entry during the holiday", () => {
   const venue = { id: "karlsrobadet", name: "Karlsrobadet", municipalityCode: "1285", format: "karlsrobadet",
     url: "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/" };

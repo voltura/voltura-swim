@@ -3,7 +3,8 @@
     "id": "arvika-simhall",
     "amenitiesPages": [{
       "url": "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html",
-      "keys": ["cafe"],
+      "keys": ["cafe", "relaxArea"],
+      "evidence": { "relaxArea": "^Simhallen har en särskild handikappanpassad avdelning med relaxrum, bastu och en uppvärmd" },
       "unavailableEvidence": { "cafe": "För tillfället håller café(?:t|et) i simhallen stängt" }
     }],
     "name": "Arvika simhall",
@@ -41,7 +42,7 @@
       }
     ],
     "visit": {
-      "notes": ["Morgonsim före receptionens öppning kräver periodkort. Kombibassängen har ett separat veckoschema."],
+      "notes": ["Morgonsim före receptionens öppning kräver periodkort. Relaxrummet ligger vid kombibassängen, som har ett separat veckoschema."],
       "links": [{ "title": "Badentré", "url": "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html" }]
     }
   },
@@ -7857,7 +7858,14 @@
   },
   {
     "id": "valhallabadet",
-    "amenitiesPages": [{ "url": "https://gotevent.se/arenor/valhallabadet/", "keys": ["classes"] }],
+    "amenitiesPages": [
+      { "url": "https://gotevent.se/arenor/valhallabadet/", "keys": ["classes"] },
+      {
+        "url": "https://gotevent.se/arenor/valhallabadet/relaxbadet/",
+        "keys": ["relaxArea"],
+        "evidence": { "relaxArea": "^(?:Det nya )?Relaxbadet är öppet för alla\\b" }
+      }
+    ],
     "contactUrl": "https://gotevent.se/arenor/valhallabadet/kontakt/",
     "contactSelector": ".rich-text > h2:contains(\"Reception\") + p",
     "name": "Valhallabadet",
@@ -7866,6 +7874,13 @@
     "format": "valhallaHours",
     "url": "https://gotevent.se/arenor/valhallabadet/",
     "hoursUrl": "https://gotevent.se/arenor/valhallabadet/oeppettider/",
+    "visit": {
+      "notes": ["Relaxbadet har egen biljett, 18-årsgräns och egna öppettider på vardagar. Besöket får vara högst tre timmar."],
+      "links": [
+        { "title": "Relaxbadets öppettider och besöksregler", "url": "https://gotevent.se/arenor/valhallabadet/relaxbadet/" },
+        { "title": "Bad- och relaxpriser", "url": "https://gotevent.se/arenor/valhallabadet/priser/" }
+      ]
+    },
     "schedule": "https://gotevent.se/arenor/valhallabadet/50-metershallen/",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "district": "Heden",
@@ -16883,11 +16898,18 @@
   },
   {
     "id": "parkbadet-sandviken",
-    "amenitiesPages": [{
-      "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "Trampoliner på \\d+ och \\d+ meters höjd samt ett \\d+ meters hopptorn" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html",
+        "keys": ["divingTower"],
+        "evidence": { "divingTower": "Trampoliner på \\d+ och \\d+ meters höjd samt ett \\d+ meters hopptorn" }
+      },
+      {
+        "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/parkbadetsrelaxavdelning.9329.html",
+        "keys": ["relaxArea"],
+        "unavailableEvidence": { "relaxArea": "^Parkbadets Relaxavdelning\\s*[-–]\\s*fortsatt stängd$" }
+      }
+    ],
     "name": "Parkbadet",
     "municipalityCode": "2181",
     "operator": "Sandvikens kommun",
@@ -19991,6 +20013,11 @@
   },
   {
     "id": "actic-vaxjo-simhall",
+    "amenitiesPage": {
+      "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/bad/",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "Vi erbjuder även vattenklasser och relaxavdelning\\b" }
+    },
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/",
     "contactSelector": ".page-component-center-info-contact",
     "name": "Actic Växjö Simhall",
@@ -27208,6 +27235,11 @@
   },
   {
     "id": "bollnas-simhall",
+    "amenitiesPage": {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^På relaxavdelningen i Bollnäs simhall är åldersgränsen\\b" }
+    },
     "name": "Bollnäs simhall",
     "operator": "Bollnäs kommun",
     "municipalityCode": "2183",
@@ -27251,13 +27283,15 @@
     ],
     "visit": {
       "notes": [
-        "Vissa motionspass har 18-årsgräns. Lilla bassängens tider påverkas av simskola och aktiviteter."
+        "Vissa motionspass har 18-årsgräns. Lilla bassängens tider påverkas av simskola och aktiviteter.",
+        "Relaxavdelningen har 18-årsgräns måndag–fredag."
       ],
       "links": [
         {
           "title": "Öppettider och badentré",
           "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall"
-        }
+        },
+        { "title": "Åldersgränser och trivselregler", "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar" }
       ]
     },
     "photoSources": [
@@ -27977,6 +28011,11 @@
   },
   {
     "id": "flens-simhall",
+    "amenitiesPage": {
+      "url": "https://flen.se/uppleva--gora/simhall",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Lugna avdelningen \\(Engångsbesök\\)$" }
+    },
     "name": "Flens simhall",
     "municipalityCode": "0482",
     "operator": "Flens kommun",
@@ -27996,6 +28035,10 @@
       { "name": "Djungelbadet", "kind": "leisure", "temperature": [31, 31] },
       { "name": "Bubbelpoolen", "kind": "leisure", "temperature": [39, 39] }
     ],
+    "visit": {
+      "notes": ["Den lugna avdelningen har separat entréavgift. Besökare under 18 år behöver målsmans sällskap."],
+      "links": [{ "title": "Lugna avdelningens priser och besöksregler", "url": "https://flen.se/uppleva--gora/simhall" }]
+    },
     "photoSources": [{
       "images": [
         { "url": "/images/18.12e2daa318a9318730f50dc/1702366912065/Simhallen%20Flen.webp", "caption": "25-metersbassängen i Flens simhall" },

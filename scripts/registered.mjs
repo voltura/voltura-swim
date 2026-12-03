@@ -4917,7 +4917,17 @@ function parseValhalla($, _venue, source, today) {
     const date = /^(nyårsdagen|trettondag)/u.test(name) ? upcoming[name] : dates[name];
     if (date && date >= today) addOverride(exceptions, group, date, clockRanges(value));
   }
-  return { hours: [group], exceptions };
+  const notices = visitorInfoLines($).flatMap(text => {
+    const closed = text.match(/^Från (\p{L}+) (\d{1,2} \p{L}+) t o m\. (\p{L}+) (\d{1,2} \p{L}+) är Relaxbadet stängt\.$/iu);
+    if (!closed) return [];
+    const [, firstDay, firstDate, lastDay, lastDate] = closed;
+    const from = dateOf(firstDate, today, year);
+    const to = dateOf(lastDate, today, year);
+    if (!from || !to || to < today || to < from || weekdays[weekday(from)] !== firstDay.toLowerCase()
+      || weekdays[weekday(to)] !== lastDay.toLowerCase()) return [];
+    return [{ from, to, text, url: source.url }];
+  });
+  return { hours: [group], exceptions, notices };
 }
 
 function parseVaggerydWeek($, _venue, source, today) {
