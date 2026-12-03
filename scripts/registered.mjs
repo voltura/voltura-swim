@@ -14551,6 +14551,7 @@ function parseBredangsbadet($, venue, source, today) {
     years.map(year => dateOf(date, today, year)).filter(day => day && from <= day && day <= to)));
   const pool = makeGroup({ label: "Naturistbad", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
+  if (admission[0].end === swimming[0].start) entry.entryBeforeSwim = true;
   const exceptions = [];
   for (let date = from; date <= to; date = addDays(date, 1)) {
     const open = new Date(date).getUTCDay() === 0 && !closed.has(date);

@@ -144,12 +144,14 @@ function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Da
   const entry = section.hours.filter(group => group.kind === "entry").map(group => ({
     intervals: hoursFor(section, group, date),
     checked: now !== undefined && fresh(group.source, now),
+    beforeSwim: group.entryBeforeSwim,
   }));
   if (!entry.length) return swimming;
-  const gates = entry.flatMap(({ intervals, checked }) => (intervals ?? []).map(gate => ({ gate, checked })));
+  const gates = entry.flatMap(({ intervals, ...rules }) => (intervals ?? []).map(gate => ({ gate, ...rules })));
   if (!gates.length && entry.some(group => group.intervals === null)) return null;
-  return swimming.flatMap(interval => gates.flatMap(({ gate, checked }) => {
-    const start = Math.max(interval.start, gate.start);
+  return swimming.flatMap(interval => gates.flatMap(({ gate, checked, beforeSwim }) => {
+    // Some venues admit the public just before a scheduled swimming session.
+    const start = beforeSwim && gate.end === interval.start ? gate.start : Math.max(interval.start, gate.start);
     const end = Math.min(interval.end, gate.end);
     if (start >= end) return [];
     const note = interval.note ?? gate.note;

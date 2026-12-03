@@ -121,17 +121,30 @@ test("Avesta and Vellinge refresh secondary public teaching-pool schedules indep
   }
 });
 
-test("Bredängsbadet refreshes guest admission terms from the current season page", async () => {
+test("Bredängsbadet refreshes pre-swim guest admission and entry prices", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "bredangsbadet");
   const parse = prices => parseRegistered(venue, `<main>
     <p>Vi har badtid i Bredängsbadet klockan 20.00 – 21.00 på söndagar 4 oktober 2026 – 25 april 2027.</p>
     <p>Insläpp kl 19.30-20.00.</p>
-    <p>${prices}</p></main>`, undefined, "2026-12-03", "2026-12-03T20:00:00Z").sections[0].visit.notes;
-  const notes = parse("Priser: Eos-medlemmar 50:-, Medlem i annan naturistförening 60:- och gäster 90:-. Barn/ungdomar under 16 år gratis i målsmans sällskap.");
+    <p>${prices}</p></main>`, undefined, "2026-12-03", "2026-12-03T20:00:00Z");
+  const admission = parse("Priser: Eos-medlemmar 50:-, Medlem i annan naturistförening 60:- och gäster 90:-. Barn/ungdomar under 16 år gratis i målsmans sällskap.");
+  const notes = admission.sections[0].visit.notes;
   assert.ok(notes.includes("Gästbiljett kostar 90 kr."));
   assert.ok(notes.includes("Barn och unga under 16 år badar gratis i målsmans sällskap."));
-  assert.ok(!parse("Se gällande priser på plats.").some(note => /Gästbiljett kostar|badar gratis/iu.test(note)));
+  assert.ok(!parse("Se gällande priser på plats.").sections[0].visit.notes.some(note => /Gästbiljett kostar|badar gratis/iu.test(note)));
+  const [section] = admission.sections;
+  const date = "2026-12-06";
+  assert.deepEqual(hoursFor(section, section.hours[0], date), [{ start: 1200, end: 1260 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], date), [{ start: 1170, end: 1200 }]);
+  const now = new Date("2026-12-03T20:10:00Z");
+  const arrival = availability(admission, now, true, [section], { date, minute: 1185 });
+  assert.equal(arrival.kind, "open");
+  assert.equal(arrival.lastEntry, true);
+  assert.equal(availability(admission, now, true, [section], { date, minute: 1215 }).kind, "closed");
+  const plan = minute => findFacilities([admission], { ...initialFilters(), plan: { date, minute } }, "name", undefined, now, true);
+  assert.equal(plan(1185).length, 1);
+  assert.equal(plan(1215).length, 0);
 });
 
 test("Långbrohallen keeps dated youth open house separate from general public swimming", async () => {

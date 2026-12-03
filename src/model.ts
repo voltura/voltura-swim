@@ -13,6 +13,7 @@ export type Hours = {
   poolKind?: Pool["kind"];
   poolLength?: number;
   poolName?: string;
+  entryBeforeSwim?: true;
   closedOnEvenWeekday?: number;
   week: (Interval[] | null)[];
   validFrom?: string;
