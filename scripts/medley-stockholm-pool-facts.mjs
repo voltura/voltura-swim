@@ -23,6 +23,7 @@ const lengthStatements = {
 };
 
 const schoolUrl = "https://www.nacka.se/uppleva--gora/simhallar/simskola_ansok/";
+const nackaSimhallUrl = "https://www.nacka.se/uppleva--gora/simhallar/nacka-simhall/";
 const nackenbadetUrl = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
 
 function findPool(pools, kind, pattern) {
@@ -62,6 +63,24 @@ async function officialLines(url, heading, fetchOfficial, trySource) {
   });
 }
 
+async function collectNackaPoolDepths(section, prior, fetchOfficial, trySource, checkedAt) {
+  const lines = await officialLines(nackaSimhallUrl, "Fakta", fetchOfficial, trySource);
+  const labels = [
+    ["25-metersbassängen", /^\d+ simbanor, 25 meter, med bassängdjup /iu],
+    ["Undervisningsbassängen", /^Undervisningsbassäng med bassängdjup /iu],
+  ];
+  const priorSource = prior?.sources.poolMeasurements;
+  const depths = lines ? labels.flatMap(([label, row]) => {
+    const depth = lines.find(line => row.test(line))?.match(/bassängdjup (\d+,\d+)\s*[-–]\s*(\d+,\d+) meter\.?$/iu);
+    return depth ? [`${label} är ${depth[1]}–${depth[2]} meter djup.`] : [];
+  }) : priorSource?.url === nackaSimhallUrl ? (prior.visit?.notes ?? []).filter(note => labels.some(([label]) =>
+    note.startsWith(label + " är ") && note.endsWith(" meter djup."))) : [];
+  if (!depths.length) return;
+  section.sources.poolMeasurements = lines ? { url: nackaSimhallUrl, checkedAt } : priorSource;
+  section.visit.notes.push(...depths);
+  section.visit.links.push({ title: "Bassängdjup hos Nacka kommun", url: nackaSimhallUrl });
+}
+
 export async function collectStockholmMedleyPoolFacts(venue, section, prior, fetchOfficial, trySource, checkedAt) {
   if (venue.id === "huvudstabadet") {
     const url = venue.url + "bassangschema/";
@@ -79,6 +98,7 @@ export async function collectStockholmMedleyPoolFacts(venue, section, prior, fet
     }
   }
   if (venue.id === "nacka-simhall") {
+    await collectNackaPoolDepths(section, prior, fetchOfficial, trySource, checkedAt);
     const name = /^undervisningsbassäng(?:en)?$/iu;
     const pool = findPool(section.pools, "teaching", name);
     if (!pool) return;

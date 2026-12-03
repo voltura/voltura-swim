@@ -54,3 +54,24 @@ test("Medley keeps the operator's weather-dependent readings approximate", async
   assert.deepEqual(await refresh(undefined, first, today + "T20:00:00Z"), first);
   assert.deepEqual(await refresh(page(url, "<h4>Fakta</h4><p>Vattentemperatur 25 grader</p>"), first, checkedAt), blank());
 });
+
+test("Nacka simhall refreshes both named pool depths and retains them only during source failures", async () => {
+  const nacka = venue("nacka-simhall");
+  const url = "https://www.nacka.se/uppleva--gora/simhallar/nacka-simhall/";
+  const refresh = async (facts, prior, time) => {
+    const section = { sources: {}, pools: [], visit: { notes: [], links: [] } };
+    await collectStockholmMedleyPoolFacts(nacka, section, prior,
+      async requested => { assert.equal(requested, url); return page(url, `<h2>Fakta</h2>${facts}`); },
+      async (_url, read) => facts === undefined ? undefined : read(), time);
+    return section;
+  };
+  const first = await refresh("<ul><li>6 simbanor, 25 meter, med bassängdjup 1,10 - 1,65 meter</li>"
+    + "<li>Undervisningsbassäng med bassängdjup 0,60 - 1,00 meter</li><li>Vattentemperatur 27 - 29 grader</li></ul>",
+  undefined, checkedAt);
+  assert.deepEqual(first.visit.notes, ["25-metersbassängen är 1,10–1,65 meter djup.", "Undervisningsbassängen är 0,60–1,00 meter djup."]);
+  assert.deepEqual(first.sources.poolMeasurements, { url, checkedAt });
+  assert.deepEqual(await refresh(undefined, first, today + "T20:00:00Z"), first);
+  const changed = await refresh("<p>Vattentemperatur 27 - 29 grader</p>", first, checkedAt);
+  assert.deepEqual(changed.visit.notes, []);
+  assert.equal(changed.sources.poolMeasurements, undefined);
+});
