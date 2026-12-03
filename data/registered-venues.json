@@ -47,6 +47,11 @@
   },
   {
     "id": "klaralvsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet.4.2125f62918bcc1d23309fa6.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Ta en fika i vårt café" }
+    }],
     "name": "Klarälvsbadet",
     "municipalityCode": "1763",
     "operator": "Forshaga kommun",
@@ -827,8 +832,8 @@
     "id": "timra-simhall",
     "amenitiesPages": [{
       "url": "https://www.timra.se/simhall",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "Aufgussbastun är på relaxavdelningen" }
+      "keys": ["relaxArea", "cafe"],
+      "evidence": { "relaxArea": "Aufgussbastun är på relaxavdelningen", "cafe": "Kassan/café öppnar samtidigt som simhall" }
     }],
     "name": "Timrå simhall",
     "municipalityCode": "2262",
@@ -968,6 +973,11 @@
   },
   {
     "id": "stodehuset",
+    "amenitiesPages": [{
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "golf- och skyttesimulator, kafé samt fritidsgård" }
+    }],
     "name": "Stödehuset",
     "municipalityCode": "2281",
     "operator": "Sundsvalls kommun",
@@ -2334,6 +2344,11 @@
   },
   {
     "id": "torvalla-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I vårt kafé kan du fika eller köpa enklare mat" }
+    }],
     "poolTemperatures": {
       "prefixes": {
         "25 m": "I vår 25-meters bassäng",
@@ -3081,6 +3096,12 @@
   },
   {
     "id": "munksunds-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/",
+      "keys": ["cafe"],
+      "selector": ".panel:has(a:contains('Munksund Café och shop')) .panel-body",
+      "evidence": { "cafe": "Munksund café har glass, godis" }
+    }],
     "name": "Munksunds simhall",
     "municipalityCode": "2581",
     "operator": "Piteå kommun",
@@ -3106,6 +3127,12 @@
   },
   {
     "id": "hortlax-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/",
+      "keys": ["cafe"],
+      "selector": ".panel:has(a:contains('Hortlax Café och shop')) .panel-body",
+      "evidence": { "cafe": "Här säljer vi godis och glass" }
+    }],
     "name": "Hortlax simhall",
     "municipalityCode": "2581",
     "operator": "Piteå kommun",
@@ -4765,6 +4792,11 @@
   },
   {
     "id": "nossebrobadet",
+    "amenitiesPages": [{
+      "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Reception/Café" }
+    }],
     "name": "Nossebrobadet",
     "municipalityCode": "1445",
     "operator": "Essunga kommun",
@@ -5061,6 +5093,11 @@
   },
   {
     "id": "oasen-sim-och-ishall",
+    "amenitiesPages": [{
+      "url": "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "lekbassäng, ishall och kafeteria" }
+    }],
     "name": "Oasen sim- och ishall",
     "municipalityCode": "1482",
     "operator": "Kungälvs kommun",
@@ -5387,6 +5424,11 @@
   },
   {
     "id": "nolhaga-parkbad",
+    "amenitiesPages": [{
+      "url": "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/cafe/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Här kan du äta och fika i samband med ditt besök" }
+    }],
     "name": "Nolhaga Parkbad",
     "municipalityCode": "1489",
     "operator": "Alingsås kommun",
@@ -9171,6 +9213,11 @@
   },
   {
     "id": "pajala-badhus",
+    "amenitiesPages": [{
+      "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "caféet öppet 1 h längre" }
+    }],
     "name": "Pajala badhus",
     "municipalityCode": "2521",
     "operator": "Pajala kommun",
@@ -9262,6 +9309,11 @@
   },
   {
     "id": "kangos-utebad",
+    "amenitiesPages": [{
+      "url": "https://kangos.com/uddens-camping.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "bassäng samt café ägs och drivs av Kangos IK" }
+    }],
     "name": "Kangos utebad",
     "municipalityCode": "2521",
     "operator": "Kangos IK",
@@ -9314,6 +9366,11 @@
   },
   {
     "id": "pontusbadet",
+    "amenitiesPages": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Öppettider café och kassa" }
+    }],
     "name": "Pontusbadet",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -9339,6 +9396,11 @@
   },
   {
     "id": "hertso-badhus",
+    "amenitiesPages": [{
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "en multibassäng samt ett café" }
+    }],
     "name": "Hertsö badhus",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -10152,6 +10214,11 @@
   },
   {
     "id": "klitterbadet",
+    "amenitiesPages": [{
+      "url": "https://klitterbadet.se/bada/badfakta",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Du bokar din plats via receptionen eller cafét" }
+    }],
     "poolTemperatures": {
       "prefixes": {
         "Motionsbassäng": "Vår 50-metersbassäng har",
@@ -11058,6 +11125,11 @@
   },
   {
     "id": "korsavads-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/korsavads-simhall",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Går bra att använda mobilen när du swishar caféet" }
+    }],
     "name": "Korsavads simhall",
     "operator": "Simrishamns kommun",
     "municipalityCode": "1291",
@@ -11743,6 +11815,11 @@
   },
   {
     "id": "stenungsund-arena",
+    "amenitiesPages": [{
+      "url": "https://www.stenungsund.se/arenan/stenungsund-arena/om-stenungsund-arena/oppettider-stenungsund-arena",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Café, restaurang och bowling" }
+    }],
     "name": "Stenungsund Arena simhall",
     "municipalityCode": "1415",
     "operator": "Stenungsunds kommun",
@@ -12499,6 +12576,11 @@
   },
   {
     "id": "energikallan",
+    "amenitiesPages": [{
+      "url": "https://www.visitlindesberg.se/badhuset-energikallan/bad",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Fyll på med energi i vårt café" }
+    }],
     "name": "Badhuset Energikällan",
     "municipalityCode": "1885",
     "operator": "Besök Linde AB",
@@ -12667,6 +12749,11 @@
   },
   {
     "id": "skultunabadet",
+    "amenitiesPages": [{
+      "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Caféet drivs av daglig verksamhet" }
+    }],
     "name": "Skultunabadet",
     "municipalityCode": "1980",
     "operator": "Västerås stad",
@@ -13714,6 +13801,11 @@
   },
   {
     "id": "allehallen",
+    "amenitiesPages": [{
+      "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Alléhallens cafeteria och kassa" }
+    }],
     "name": "Alléhallen",
     "municipalityCode": "1861",
     "operator": "Hallsbergs kommun",
@@ -13898,6 +13990,11 @@
   },
   {
     "id": "kungsors-badhus",
+    "amenitiesPages": [{
+      "url": "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/om-badhuset.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "en enklare cafeteria och en bastu" }
+    }],
     "name": "Kungsörs badhus",
     "municipalityCode": "1960",
     "operator": "Kungsörs kommun",
@@ -14287,6 +14384,11 @@
   },
   {
     "id": "torsbybadet",
+    "amenitiesPages": [{
+      "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.5e596bbf19ed4536d5e488a5.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Ja cafeteria finns" }
+    }],
     "name": "TorsbyBadet",
     "municipalityCode": "1737",
     "operator": "Torsby kommun",
@@ -14316,6 +14418,12 @@
   },
   {
     "id": "sysslebacksbadet",
+    "amenitiesPages": [{
+      "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet.4.108f9ad3156b3ea512042593.html",
+      "keys": ["cafe"],
+      "selector": "tr:has(td:contains('Cafeteria/kiosk'))",
+      "evidence": { "cafe": "^Ja, öppet när badet är öppet$" }
+    }],
     "name": "Sysslebäcksbadet",
     "municipalityCode": "1737",
     "operator": "Torsby kommun",
@@ -15562,6 +15670,11 @@
   },
   {
     "id": "malung-salens-simhall",
+    "amenitiesPages": [{
+      "url": "https://malung-salen.se/kultur-och-fritid/simhallen",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Café och reception" }
+    }],
     "name": "Malung-Sälens simhall",
     "operator": "Malung-Sälens kommun",
     "municipalityCode": "2023",
@@ -15574,7 +15687,7 @@
     "contact": { "phone": "0280-181 66", "email": "simhallen@malung-salen.se" },
     "amenities": ["sauna", "classes"],
     "pools": [
-      { "name": "25-metersbassängen", "kind": "lap", "length": 25 },
+      { "name": "25-metersbassängen", "kind": "lap", "length": 25, "lanes": 8 },
       { "name": "Multibassängen", "kind": "teaching", "length": 12 },
       { "name": "Barnlandskapet", "kind": "leisure" }
     ],
@@ -16551,6 +16664,11 @@
   },
   {
     "id": "strandbadet-karlskoga",
+    "amenitiesPages": [{
+      "url": "https://karlskoga.se/uppleva--gora/strandbadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Välkommen till vårt café\\. Här serverar vi" }
+    }],
     "name": "Strandbadet",
     "municipalityCode": "1883",
     "operator": "Karlskoga kommun",
@@ -16666,6 +16784,11 @@
   },
   {
     "id": "fjarran-hojderbadet",
+    "amenitiesPages": [{
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Badkalas anordnas i samarbete med Café Badet" }
+    }],
     "poolTemperatures": {
       "prefixes": {
         "Familjebassäng": "I familjebadet finns två pooler med en temperatur"
@@ -20363,6 +20486,11 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "storsjohallen-aquarena",
+    "amenitiesPages": [{
+      "url": "https://www.umea.se/web/storsjohallen/oppettiderpriser.4.f60a3e617a56bfaa633180.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Restaurang och kafé" }
+    }],
     "contactUrl": "https://www.umea.se/sida/storsjohallen/infordittbesok/",
     "contactSelector": "#svid12_63e7f8f819b43e23b498838 address",
     "name": "Storsjöhallen Aquarena",
@@ -20651,8 +20779,8 @@
     "id": "iksu-spa",
     "amenitiesPages": [{
       "url": "https://www.iksu.se/anlaggningar/iksu-spa",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "vi bjuder dig i relaxavdelningen på våning 2" }
+      "keys": ["relaxArea", "cafe"],
+      "evidence": { "relaxArea": "vi bjuder dig i relaxavdelningen på våning 2", "cafe": "i vårt café i anslutning till poolområdet Baltiska havet" }
     }],
     "poolTemperatures": {
       "url": "https://www.iksu.se/utbud/simning/",
@@ -21050,6 +21178,11 @@
   },
   {
     "id": "kopings-bad-och-sport",
+    "amenitiesPages": [{
+      "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/infor-ditt-besok-hos-oss/oppettider.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Du är även välkommen till vårt café" }
+    }],
     "name": "Köpings Bad & Sport",
     "municipalityCode": "1983",
     "operator": "Köpings kommun",
@@ -23230,6 +23363,11 @@
   },
   {
     "id": "rimnersbadet",
+    "amenitiesPages": [{
+      "url": "https://rimnersbadet.se/oppet-och-priser.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Café: klockan" }
+    }],
     "name": "Rimnersbadet",
     "municipalityCode": "1485",
     "operator": "Uddevalla kommun",
@@ -23426,6 +23564,11 @@
   },
   {
     "id": "lidkopings-badhus",
+    "amenitiesPages": [{
+      "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I badhusets café kan du bland annat köpa" }
+    }],
     "name": "Lidköpings badhus",
     "municipalityCode": "1494",
     "operator": "Lidköpings kommun",
@@ -23738,6 +23881,11 @@
   },
   {
     "id": "kalix-sportcity",
+    "amenitiesPages": [{
+      "url": "https://www.kalix.se/Uppleva/SportCity/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "konferensrum, café och relaxavdelning" }
+    }],
     "name": "Kalix SportCity",
     "municipalityCode": "2514",
     "operator": "Kalix kommun",
@@ -23815,6 +23963,11 @@
   },
   {
     "id": "strandangsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Reception och café, telefon" }
+    }],
     "name": "Strandängsbadet",
     "municipalityCode": "2514",
     "operator": "Hotell Valhall Kalix",
@@ -27553,6 +27706,11 @@
   },
   {
     "id": "hassela-aventyrsland",
+    "amenitiesPages": [{
+      "url": "https://hasselaif.se/aventyrsland.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Borden i serveringen är dock till för caféets gäster" }
+    }],
     "name": "Hassela Äventyrsland",
     "municipalityCode": "2132",
     "operator": "Hassela IF",
@@ -28253,6 +28411,11 @@
   },
   {
     "id": "svegsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "bubbelpool och kafeteria" }
+    }],
     "name": "Svegsbadet",
     "municipalityCode": "2361",
     "operator": "Härjedalens kommun",
