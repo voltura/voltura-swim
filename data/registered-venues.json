@@ -31549,11 +31549,11 @@
       16.381585
     ],
     "format": "bollnasSwim",
+    "contactUrl": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall#contact-card",
+    "contactSelector": "main #contact-card li:has(> p.name:contains('Bollnäs simhall'))",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
-    "contact": {
-      "phone": "0278-250 79",
-      "email": "sporthall.bollnas@bollnas.se"
-    },
     "pools": [
       {
         "name": "Stora bassängen",
@@ -32534,6 +32534,10 @@
     "municipalityCode": "2182",
     "operator": "Söderhamns Babysim",
     "format": "factsOnly",
+    "contactUrl": "https://www.svenskalag.se/soderhamnsbabysim#article=541235",
+    "contactSelector": "div:has(> h1:contains('Ljusne inomhusbad')) .template-text p:contains('Får ni problem med bokningen')",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-inomhusbad.html",
     "hoursUrl": "https://www.svenskalag.se/soderhamnsbabysim",
     "directory": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar.html",
@@ -32544,9 +32548,6 @@
       17.129692
     ],
     "reservationOnly": true,
-    "contact": {
-      "email": "ljusnesimhall@outlook.com"
-    },
     "pools": [
       {
         "name": "Varmvattenbassäng",
@@ -32862,6 +32863,10 @@
     "municipalityCode": "2104",
     "operator": "Hofors kommun",
     "format": "hoforsSwim",
+    "contactUrl": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall/reception-cafe.html#h-KontaktIdrottsanlaggningar",
+    "contactSelector": "main .phone-list li:contains('Hoforshallen Vaktmästare') + li:has(a[href^='tel:'])",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "url": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall.html",
     "directory": "https://hofors.se/kultur--fritid/idrottsanlaggningar.html",
     "address": "Göklundsvägen 8",
@@ -32870,9 +32875,6 @@
       60.54606,
       16.26891
     ],
-    "contact": {
-      "phone": "0290-77 15 61"
-    },
     "groups": [
       {
         "label": "Entré",
@@ -33067,6 +33069,7 @@
     "operator": "Nordanstigs kommun",
     "format": "datedBergsjoSwim",
     "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+    "hoursCalendarUrl": "https://nordanstig.se/startsida/sidor/barn-och-utbildning/information/lasarstider.html",
     "directory": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad.html",
     "address": "Lönnbergsvägen 16",
     "district": "Bergsjö",

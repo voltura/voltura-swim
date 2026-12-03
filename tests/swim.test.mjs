@@ -4680,6 +4680,52 @@ test("Lillhagsbadet marks the published father-and-child swim as restricted", as
   assert.deepEqual(parse(opening + '</main>').hours[0].week[4], [{ start: 960, end: 1140 }]);
 });
 
+test("Edsbyn distinguishes adult morning and evening sessions from open public swimming", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "edsbyns-simhall");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const regular = days.map(day => `<tr><td>${day}</td><td>15.00-20.00${
+    day === "Tisdag" ? "<br>18.00-20.00 vuxensim" : ""}</td></tr>`).join("");
+  const html = `<main><div class="sv-text-portlet-content"><h2>Ordinarie öppettider</h2>
+    <table><tr><th>Dag</th><th>Tid</th></tr>${regular}</table>
+    <h3>Morgonsimning för vuxna med årskort/biljett</h3>
+    <table><caption>Tider för morgonsimning</caption><tr><th>Dag</th><th>Tid</th></tr>
+    <tr><td>Måndag-fredag</td><td>06.00-10.00</td></tr></table>
+    <p>Bassängerna stänger 30 min innan stängning. Kassan stänger 45 min före stängning.</p></div></main>`;
+  const section = parseRegistered(venue, html, undefined, "2026-12-04", "2026-12-04T12:00Z").sections[0];
+  const swim = section.hours.find(group => group.kind === "swim");
+  const tuesday = hoursFor(section, swim, "2026-12-08");
+  assert.deepEqual(tuesday.map(({ start, end, restricted }) => [start, end, Boolean(restricted)]),
+    [[360, 570, true], [900, 1080, false], [1080, 1170, true]]);
+  const saturday = hoursFor(section, swim, "2026-12-05");
+  assert.deepEqual(saturday, [{ start: 900, end: 1170 }]);
+});
+
+test("Bergsjö marks the published school break without assuming spring opening hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "bergsjo-simhall");
+  const pool = `<main><div class="sv-text-portlet-content"><h2>Öppettider simhallen, från 9 september 2026</h2>
+    <p>Onsdagar 18.00–21.00 – Öppet endast för motionssim och aromabastu.</p>
+    <p>Fredagar 17.00–21.00 – Öppet för allmänt bad.</p><p>Lördagar 10.00–14.00 – Öppet för allmänt bad.</p>
+    <p>Lördag 19 december är sista baddagen för säsongen.</p>
+    <p>Påsk-, sommar- och jullov är simhallen stängd.</p></div></main>`;
+  const school = `<main><table><caption>Elevernas läsårstider 2026–2027</caption>
+    <tr><td>Höstterminen 2026</td><td>onsdag 19 augusti – fredag 18 december</td></tr>
+    <tr><td>Vårterminen 2027</td><td>måndag 11 januari – torsdag 10 juni</td></tr></table></main>`;
+  const parse = (date, html = pool, calendar = school) =>
+    parseRegistered(venue, html, undefined, date, date + "T12:00Z", undefined, undefined, calendar).sections[0];
+  const section = parse("2026-12-04");
+  const swim = section.hours.find(group => group.kind === "swim");
+  assert.deepEqual(section.closure, { from: "2026-12-20", to: "2027-01-10", text: "Stängt under jullovet", url: venue.url });
+  assert.deepEqual(hoursFor(section, swim, "2026-12-19"), [{ start: 600, end: 840 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-20"), []);
+  assert.equal(hoursFor(section, swim, "2027-01-11"), null);
+  assert.equal(parse("2026-12-24").closure.to, "2027-01-10");
+  assert.equal(parse("2027-01-11").closure, undefined);
+  assert.equal(parse("2026-12-04", pool.replace("jullov är simhallen stängd", "jullov kan tiderna variera")).closure, undefined);
+  assert.equal(parse("2026-12-04", pool, school.replace("2026–2027", "2025–2026")).closure, undefined);
+});
+
 test("public outdoor seasons use only their own published calendar edition", async () => {
   const venues = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const parse = (id, html, day) => parseRegistered(venues.find(venue => venue.id === id), html, undefined,

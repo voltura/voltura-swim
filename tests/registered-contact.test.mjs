@@ -320,6 +320,41 @@ test("municipal pool contacts use the named reception and entrance", async () =>
   }
 });
 
+test("regional pool contacts exclude club courses, switchboards and hall rental desks", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const fixtures = [
+    {
+      id: "bollnas-simhall", phone: "0278 - 250 79", email: "sporthall.bollnas@bollnas.se",
+      page: `<main><p>Simskola <a href="mailto:info@bollnassim.com">Bollnäs Simsällskap</a></p>
+        <div id="contact-card"><ul><li><p class="name">Bollnäs simhall</p>
+        <a href="mailto:sporthall.bollnas@bollnas.se">sporthall.bollnas@bollnas.se</a>
+        <a href="tel:0278-25079">0278 - 250 79</a></li></ul></div></main>`,
+    },
+    {
+      id: "hoforshallens-simhall", phone: "070-414 13 11",
+      page: `<main><div class="phone-list"><ul><li>Hoforshallen Vaktmästare</li>
+        <li><a href="tel:+46704141311">070-414 13 11</a></li><li>Lokalbokningen</li>
+        <li><a href="tel:0290-771561">0290-77 15 61</a></li></ul></div>
+        <p><a href="mailto:hofors.kommun@hofors.se">Kommun</a></p></main>`,
+    },
+    {
+      id: "ljusne-inomhusbad", email: "ljusnesimhall@outlook.com",
+      page: `<div><h1>Simskolan</h1><div class="template-text"><p><a href="mailto:school@example.org">Simskolan</a></p></div></div>
+        <div><h1>Ljusne inomhusbad</h1><div class="template-text">
+        <p>Förfrågan och tidsbokning sker via Rbok. Får ni problem med bokningen skicka ett mail till ljusnesimhall@outlook.com.&nbsp;</p>
+        </div></div>`,
+    },
+  ];
+  for (const { id, page, phone, email } of fixtures) {
+    const venue = venues.find(item => item.id === id);
+    const result = receptionContact(page, venue.contactSelector, venue.contactUrl, venue.name);
+    assert.equal(result.phone, phone, id);
+    assert.equal(result.email, email, id);
+    assert.equal(result.facebook, undefined, id);
+    assert.equal(result.source, venue.contactUrl, id);
+  }
+});
+
 test("arena contacts exclude adjacent departments and other pool sites", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const fixtures = [

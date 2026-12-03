@@ -15331,6 +15331,7 @@ function parseEdsbynSwim($, venue, source) {
   const admissionLead = Number(text.match(/Kassan stänger (\d+) min/iu)?.[1]);
   if (regular.length !== 8 || !Number.isFinite(swimLead) || !Number.isFinite(admissionLead)) throw new Error("Missing Edsbyn hours or closing cutoffs");
   const morningWindows = morning[1] && clockRanges(morning[1][1]);
+  const adultsOnlyMorning = /morgonsimning för vuxna\b/iu.test(text);
   const hours = venue.groups.map(spec => {
     const week = weekdays.map((day, i) => {
       const row = regular.find(([name]) => name.toLowerCase() === day);
@@ -15341,10 +15342,11 @@ function parseEdsbynSwim($, venue, source) {
       const end = original.end - lead;
       const adultStart = /vuxen(?:sim|bad)/iu.test(row[1]) ? spans[1]?.start : undefined;
       const general = adultStart && adultStart < end
-        ? [{ start: original.start, end: adultStart }, { start: adultStart, end, note: "Vuxensim" }]
+        ? [{ start: original.start, end: adultStart }, { start: adultStart, end, restricted: true, note: "Vuxensim" }]
         : [{ start: original.start, end }];
       const morning = i < 5 ? (morningWindows ?? []).map(({ start, end }) => ({
-        start, end: end - swimLead, note: "Morgonsim för vuxna med årskort, badkupong eller Swish.",
+        start, end: end - swimLead,
+        ...(adultsOnlyMorning && { restricted: true, note: "Morgonsim för vuxna med årskort, badkupong eller Swish." }),
       })) : [];
       return [...morning, ...general];
     });
@@ -15353,13 +15355,26 @@ function parseEdsbynSwim($, venue, source) {
   return { hours };
 }
 
-function parseBergsjoSwim($, venue, source, today) {
+function parseBergsjoSwim($, venue, source, today, schoolPage) {
   const header = heading($, "^Öppettider simhallen");
   const rows = lines($, $(".sv-text-portlet-content h2, .sv-text-portlet-content p"));
   const start = dateOf(normal(header.text()), today);
   const endRow = rows.find(row => /sista baddagen för säsongen/iu.test(row));
   const end = endRow && dateOf(endRow, today, Number(start?.slice(0, 4)));
-  if (!start || !end || end < start || end < today) return { hours: [] };
+  if (!start || !end || end < start) return { hours: [] };
+  let closure;
+  if (schoolPage && end.slice(5, 7) === "12" && rows.some(row => /\bjullov(?:et)? är simhallen stängd\b/iu.test(row))) {
+    const year = Number(start.slice(0, 4));
+    const schoolYear = new RegExp("^Elevernas läsårstider " + year + "[-–]" + (year + 1) + "$", "iu");
+    const table = schoolPage("main table").filter((_, item) => schoolYear.test(normal(schoolPage(item).find("caption").text()))).first();
+    const spring = tableRows(schoolPage, table).find(([term]) => term === "Vårterminen " + (year + 1));
+    const schoolStarts = spring && dateOf(spring[1], today, year + 1);
+    if (schoolStarts && schoolStarts > end && schoolStarts <= addDays(end, 35)) {
+      const to = addDays(schoolStarts, -1);
+      if (today <= to) closure = { from: addDays(end, 1), to, text: "Stängt under jullovet", url: source.url };
+    }
+  }
+  if (end < today) return { hours: [], closure };
   const week = weekdays.map(() => []);
   for (const row of rows) {
     const day = weekdays.findIndex(day => row.toLowerCase().startsWith(day + "ar "));
@@ -15369,7 +15384,7 @@ function parseBergsjoSwim($, venue, source, today) {
     }));
   }
   if (!week.some(spans => spans.length)) throw new Error("Missing Bergsjö public sessions");
-  return { hours: venue.groups.map(spec => ({ ...makeGroup(spec, week, source), validFrom: start, validTo: end })) };
+  return { hours: venue.groups.map(spec => ({ ...makeGroup(spec, week, source), validFrom: start, validTo: end })), closure };
 }
 
 function parseHasselaSwim($, venue, source, today, seasonPage) {

@@ -49,7 +49,8 @@ export function receptionContact(html, selector, source, venueName) {
       const phone = /^(?:(?:telefon(?:nummer(?: entrén)?|,? reception|\.?nr till badet(?: under öppettiderna)? är)?|vårt telefonnummer|(?:tel|tfn)\.?|badet|receptionen|(?:övrig tid )?kansliet|(?:har du andra frågor, )?kontakta vår reception)\s*:?\s*)?((?:0\d{1,3}(?:\s*-\s*| )?|\+46\s*(?:\(0\)\s*)?)\d[\d -]{3,11}\d)(?:\s*\([^()]+\))?\.?$/iu.exec(enquiry?.[1] ?? listed?.[1] ?? direct);
       if (phone) phones.add(phone[1]);
       const email = /^(?:(?:e-?post|mejl)\s*:\s*)?([\w.%+-]+@[\w.-]+\.[a-z]{2,})$/iu.exec(line)
-        ?? /^bokning:\s+skicka din bokningsförfrågan(?: i god tid)? via mejl till\s+([\w.%+-]+@[\w.-]+\.[a-z]{2,})(?=\s|\.?$)/iu.exec(line);
+        ?? /^bokning:\s+skicka din bokningsförfrågan(?: i god tid)? via mejl till\s+([\w.%+-]+@[\w.-]+\.[a-z]{2,})(?=\s|\.?$)/iu.exec(line)
+        ?? /(?:^|\.\s+)får ni problem med bokningen skicka ett mail till\s+([\w.%+-]+@[\w.-]+\.[a-z]{2,})(?=\s|\.?$)/iu.exec(line);
       if (email) emails.add(email[1]);
     }
   }
