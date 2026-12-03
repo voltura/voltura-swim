@@ -164,7 +164,11 @@ export function refreshNamedPoolTemperatures(section, prior, config, html, sourc
 export function refreshNamedPoolLaneCounts(section, prior, config, html, source) {
   refreshPoolReadings(section, prior, config, html, source, "lanes", (line, prefixLength) => {
     const description = line.slice(prefixLength);
-    if (!config.countRemainingLanes) return poolMeasurements(description).lanes;
+    if (!config.countRemainingLanes) {
+      const listed = line.match(/^Simbanor:\s*(.*)$/iu);
+      if (listed) return /^[1-9]\d?\.?$/u.test(listed[1]) ? Number.parseInt(listed[1], 10) : undefined;
+      return poolMeasurements(description).lanes;
+    }
     // Both groups must be explicit, including the lanes described as the remainder.
     const allocation = description.match(/^\s*(\p{L}+|\d{1,2}) banor avsedda för motionssim och de (\p{L}+|\d{1,2}) resterande banorna är för bad och lek\./iu);
     if (!allocation) return;

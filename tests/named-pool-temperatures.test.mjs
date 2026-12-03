@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
+import { importRegistered } from "../scripts/registered.mjs";
+import venues from "../data/registered-venues.json" with { type: "json" };
 
 test("lane refresh reads facility capacity separately from reserved lanes", () => {
   const section = { pools: [
@@ -36,6 +38,47 @@ test("lane refresh totals only an explicit allocation of the whole basin", () =>
   assert.deepEqual(section.pools[0].lanesSource, source);
   refreshNamedPoolLaneCounts(section, undefined, config, page.replace(" och de tre resterande banorna är för bad och lek", ""), source);
   assert.deepEqual(section.pools[0], pool);
+});
+
+test("Uppsala Simarena refreshes each indoor basin's lane count from its own page", async () => {
+  const venue = venues.find(item => item.id === "uppsala-simarena");
+  const url50 = venue.url + "bassang-50-meter/";
+  const url25 = venue.url + "bassang-25-meter/";
+  const table = title => `<table><tr><th>${title}</th><th>Tid</th></tr><tr><td>Måndag</td><td>07.00–20.00</td></tr></table>`;
+  const hours = "<main><h2>Bassäng 50 meter</h2>" + table("Bana 25 meter Dag") + table("Bana 50 meter Dag") +
+    "<h2>Bassäng 25 meter</h2>" + table("Dag") + "<h2>Multibassäng</h2>" + table("Dag") +
+    "<h2>Hoppbassäng</h2>" + table("Dag") + "<h2>Stängda dagar</h2><ul><li>Juldagen</li></ul>" +
+    "<h2>Öppet till 15.00</h2><ul><li>Julafton</li></ul></main>";
+  const sources = new Map([
+    [venue.url, "<main><h2>Multibassäng</h2><p>34 grader.</p></main>"],
+    [venue.hoursUrl, hours],
+    [url50, "<main><h1>Bassäng 50 meter</h1><h3>Bassängen</h3><ul><li>Simbanor: 10</li></ul></main>"],
+    [url25, "<main><h1>Bassäng 25 meter</h1><h3>Bassäng 25 meter</h3><ul><li>simbanor: 4</li></ul></main>"],
+  ]);
+  const refresh = (previous, stamp) => importRegistered(async url => {
+    if (!sources.has(url)) throw new Error("Missing source");
+    return sources.get(url);
+  }, async (label, run) => {
+    if (label === venue.name) return run();
+    if (label.startsWith("https:")) return run().catch(() => undefined);
+  }, previous, stamp, "2026-12-03");
+
+  const checkedAt = "2026-12-03T08:30:00Z";
+  const facilities = await refresh(undefined, checkedAt);
+  const [long, short, multi] = facilities[0].sections[0].pools;
+  assert.equal(long.lanes, 10);
+  assert.deepEqual(long.lanesSource, { url: url50, checkedAt });
+  assert.equal(short.lanes, 4);
+  assert.deepEqual(short.lanesSource, { url: url25, checkedAt });
+  assert.deepEqual(multi.temperature, [34, 34]);
+
+  sources.delete(url50);
+  sources.set(url25, sources.get(url25).replace("simbanor: 4", "Simbanor: 2 banor öppna för motionssim."));
+  const updated = await refresh({ facilities }, "2026-12-03T09:00:00Z");
+  const [retained, unconfirmed] = updated[0].sections[0].pools;
+  assert.deepEqual(retained, long);
+  assert.equal(unconfirmed.lanes, undefined);
+  assert.equal(unconfirmed.lanesSource, undefined);
 });
 
 test("an explicit shared water temperature applies to all named basins", () => {

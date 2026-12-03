@@ -15139,11 +15139,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return pool.kind === "lap" && pool.length === undefined && length ? { ...pool, length } : pool;
           });
         }
-        for (const [config, apply] of [[venue.poolTemperatures, refreshNamedPoolTemperatures], [venue.poolLaneCounts, refreshNamedPoolLaneCounts]]) {
-          if (!config) continue;
-          const url = new URL(config.url ?? facts).href;
-          const html = url === facts ? factsHtml : await trySource(url, () => fetchOfficial(url));
-          apply(facility.sections[0], prior, config, html, { url, checkedAt: stamp });
+        for (const [configs, apply] of [[venue.poolTemperatures, refreshNamedPoolTemperatures], [venue.poolLaneCounts, refreshNamedPoolLaneCounts]]) {
+          if (!configs) continue;
+          for (const config of [configs].flat()) {
+            const url = new URL(config.url ?? facts).href;
+            const html = url === facts ? factsHtml : await trySource(url, () => fetchOfficial(url));
+            apply(facility.sections[0], prior, config, html, { url, checkedAt: stamp });
+          }
         }
         if (gymUrl) {
           const gymSchedule = gym ?? prior;

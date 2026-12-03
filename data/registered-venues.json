@@ -2791,6 +2791,11 @@
     "contactUrl": "https://www.upplands-bro.se/evenemangskalender/arkiverat-2026/2026-06-11-sommarlov-ponnyridning-genom-sjogras.html#svid12_2251e29419eb49aba656e0",
     "contactSelector": "#svid12_2251e29419eb49aba656e0 address",
     "contactSourceOnly": true,
+    "poolLaneCounts": {
+      "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/vara-bassanger.html",
+      "heading": "Stora bassängen",
+      "prefixes": { "25 m": "Den stora bassängen är en 25-metersbassäng med" }
+    },
     "district": "Bro",
     "pools": [
       {
@@ -5373,6 +5378,11 @@
     "format": "weekSpans",
     "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet.html",
     "hoursUrl": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet.html",
+    "poolLaneCounts": {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/inomhusbad.html",
+      "heading": "Bassänger",
+      "prefixes": { "25 m": "En motionsbassäng med" }
+    },
     "address": "Atletvägen 1",
     "district": "Märsta",
     "groups": [
@@ -6049,6 +6059,18 @@
   {
     "id": "uppsala-simarena",
     "poolTemperatures": { "headings": { "Multibassäng": "Multibassäng" } },
+    "poolLaneCounts": [
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/bassang-50-meter/",
+        "heading": "Bassäng 50 meter",
+        "prefixes": { "50 m": "Simbanor:" }
+      },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/bassang-25-meter/",
+        "heading": "Bassäng 25 meter",
+        "prefixes": { "25 m": "Simbanor:" }
+      }
+    ],
     "name": "Uppsala simarena",
     "operator": "Uppsala kommun",
     "municipalityCode": "0380",
@@ -20703,6 +20725,11 @@
     "url": "https://navet.umea.se/",
     "hoursUrl": "https://navet.umea.se/sidor/infordittbesok/oppettider.4.cfe8cf1192b3eb72212a32d.html",
     "factsUrl": "https://anlaggningsregister.umea.se/VisaAnlaggningPublikt.aspx?iAnlaggningsID=1360",
+    "poolLaneCounts": {
+      "url": "https://navet.umea.se/sidor/bada/50metersbassangen.4.cfe8cf1192b3eb72212a4e7.html",
+      "heading": "50-metersbassängen",
+      "prefixes": { "50-metersbassängen": "50x25 meter." }
+    },
     "district": "Umeå",
     "address": "Västra Kyrkogatan 6A",
     "location": [
@@ -23020,6 +23047,11 @@
     "format": "markKaskad",
     "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad",
     "hoursUrl": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/oppettider-badhuset-kaskad",
+    "poolLaneCounts": {
+      "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/bassanger-pa-kaskad",
+      "heading": "25-metersbassängen",
+      "prefixes": { "Motionsbassäng": "I 25-metersbassängen är det ofta fullt av aktiviteter. Bassängen har" }
+    },
     "directory": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
     "address": "Varbergsvägen 4",
     "district": "Skene",
