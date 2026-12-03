@@ -661,5 +661,13 @@
   "tibro-varmbadhus": {
     "url": "https://www.sjojungfrunssimskola.se/bassanger/",
     "evidence": "Tibro – Varmbadhuset.{0,150}Här erbjuds kurser i:\\s*-Babysim nybörjare"
+  },
+  "pontusbadet": {
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
+    "evidence": "Pontusbadet vecka \\d+"
+  },
+  "hertso-badhus": {
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
+    "evidence": "Hertsö badhus vecka \\d+"
   }
 }

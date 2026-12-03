@@ -4669,8 +4669,11 @@
     "amenitiesPage": {
       "url": "https://pitehavsbad.se/aktiviteter/utomhuspool/",
       "selector": ".elementor-widget-container p:contains('I anslutning till utomhuspoolen')",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^I anslutning till utomhuspoolen finns omklädningsrum med duschar, bastu samt kiosk för den som är sugen\\. Här säljs bland annat kaffe, läsk, glass och godis\\." }
+      "keys": ["cafe", "sauna"],
+      "evidence": {
+        "cafe": "^I anslutning till utomhuspoolen finns omklädningsrum med duschar, bastu samt kiosk för den som är sugen\\. Här säljs bland annat kaffe, läsk, glass och godis\\.",
+        "sauna": "^I anslutning till utomhuspoolen finns omklädningsrum med duschar, bastu"
+      }
     },
     "facilityId": "pite-havsbad",
     "name": "Pite Havsbad utomhuspool",
@@ -5018,6 +5021,19 @@
   },
   {
     "id": "nordpoolen",
+    "visitPages": [
+      {
+        "url": "https://nordpoolen.com/gym/",
+        "title": "Planerad gymöppning på Nordpoolen",
+        "requiredText": "Gymleverantören flyttar in i början av januari",
+        "rules": [
+          {
+            "pattern": "Planerad öppning är i slutet av januari",
+            "text": "Gymmet på Nordpoolen är under ombyggnad. Öppning planeras till slutet av januari."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://nordpoolen.com/aventyrsbad",
       "keys": ["cafe"],
@@ -5203,6 +5219,14 @@
   },
   {
     "id": "harads-badhus",
+    "amenitiesPages": [
+      {
+        "url": "https://bodensgymnastikklubb.web.sportadmin.se/nyheter/?ID=197909",
+        "keys": ["classes"],
+        "validTo": "2026-12-31",
+        "evidence": { "classes": "^Äventyrsgympa Harads .*Sporthallen Harads" }
+      }
+    ],
     "name": "Harads badhus",
     "municipalityCode": "2582",
     "operator": "Edefors Utveckling AB",
@@ -5222,8 +5246,7 @@
       }
     ],
     "amenities": [
-      "sauna",
-      "classes"
+      "sauna"
     ],
     "visit": {
       "notes": ["Fråga personalen om bokning och annat under badets öppettider."],
@@ -12103,32 +12126,65 @@
   },
   {
     "id": "gammelstads-badhus",
-    "visitPages": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
-      "title": "Omklädning och lift på Gammelstads badhus",
-      "rules": [{
-        "heading": "Tillgänglighet",
-        "pattern": "^Portabel lift och duschstolar\\.$",
-        "text": "Portabel lift och duschstolar finns."
-      }, {
-        "heading": "Tillgänglighet",
-        "pattern": "^Flex-rum finns\\.$",
-        "text": "Ett flexomklädningsrum finns."
-      }]
-    }, {
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
-      "title": "Entréregler på Luleås badhus",
-      "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
-      "rules": [{
-        "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
-        "text": "Även medföljande som inte badar betalar entré."
-      }]
-    }],
-    "amenitiesPages": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
-      "keys": ["hotTub"],
-      "unavailableEvidence": { "hotTub": "^Bubbelpoolen är stängd tills\\s*vidare\\b" }
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+        "title": "Omklädning och lift på Gammelstads badhus",
+        "rules": [
+          {
+            "heading": "Tillgänglighet",
+            "pattern": "^Portabel lift och duschstolar\\.$",
+            "text": "Portabel lift och duschstolar finns."
+          },
+          {
+            "heading": "Tillgänglighet",
+            "pattern": "^Flex-rum finns\\.$",
+            "text": "Ett flexomklädningsrum finns."
+          }
+        ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
+        "title": "Entréregler på Luleås badhus",
+        "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
+        "rules": [
+          {
+            "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
+            "text": "Även medföljande som inte badar betalar entré."
+          }
+        ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+        "title": "Bubbelpoolens driftinformation",
+        "rules": [
+          {
+            "pattern": "^Bubbelpoolen är stängd tills\\s*vidare\\. En ny bubbelpool ska installeras",
+            "text": "Bubbelpoolen är stängd tills vidare i väntan på en ny bubbelpool."
+          }
+        ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+        "keys": [
+          "hotTub"
+        ],
+        "unavailableEvidence": {
+          "hotTub": "^Bubbelpoolen är stängd tills\\s*vidare\\b"
+        }
+      },
+      {
+        "url": "https://www.korpen.se/korpenlulea/aktiviteter/vattentraning/",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Plats: Gammelstad(?:s)? badhus$"
+        }
+      }
+    ],
     "name": "Gammelstads badhus",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -12136,22 +12192,57 @@
     "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
     "address": "Stadsötorget 2B",
     "district": "Gammelstad",
-    "location": [65.64144, 22.01204],
+    "location": [
+      65.64144,
+      22.01204
+    ],
     "format": "luleaIndoor",
     "groups": [
-      { "heading": "^Motionssim$", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
-      { "heading": "^Lek", "label": "Lek och barnbad", "kind": "swim", "poolKind": "leisure" }
+      {
+        "heading": "^Motionssim$",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "^Lek",
+        "label": "Lek och barnbad",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
     ],
     "pools": [
-      { "name": "Stora bassängen", "length": 25, "kind": "lap" },
-      { "name": "Barnbassängen", "length": 12.5, "kind": "leisure" },
-      { "name": "Plaskbassängen", "length": 8, "kind": "leisure" }
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Barnbassängen",
+        "length": 12.5,
+        "kind": "leisure"
+      },
+      {
+        "name": "Plaskbassängen",
+        "length": 8,
+        "kind": "leisure"
+      }
     ],
-    "amenities": ["sauna", "gym", "classes"],
-    "photoSources": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
-      "images": [{ "url": "/images/18.70acc4a71932eb01fe8af4a/1732529491055/G-stad-web--2.jpg", "caption": "Gammelstads badhus" }]
-    }]
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+        "images": [
+          {
+            "url": "/images/18.70acc4a71932eb01fe8af4a/1732529491055/G-stad-web--2.jpg",
+            "caption": "Gammelstads badhus"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "pontusbadet",
@@ -12175,16 +12266,42 @@
         "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
         "text": "Även medföljande som inte badar betalar entré."
       }]
+    }, {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
+      "title": "Babysim och kursbokning",
+      "requiredText": "^Pontusbadet vecka \\d+",
+      "rules": [
+        {
+          "pattern": "Vi släpper bokningar måndagar 18:00 fyra veckor innan kursstart",
+          "text": "Babysim bokas från måndag kl. 18.00 fyra veckor före respektive kursstart."
+        }
+      ]
     }],
     "poolTemperatures": {
       "heading": "Vattentemperatur",
       "prefixes": { "Lilla bassängen": "Våra bassänger håller en temperatur på omkring" }
     },
-    "amenitiesPages": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
-      "keys": ["cafe", "divingTower"],
-      "evidence": { "cafe": "Öppettider café och kassa", "divingTower": "trampolin \\d+ meter och hopptorn \\d+ meter" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+        "keys": ["cafe", "divingTower"],
+        "evidence": { "cafe": "Öppettider café och kassa", "divingTower": "trampolin \\d+ meter och hopptorn \\d+ meter" }
+      },
+      {
+        "url": "https://www.korpen.se/korpenlulea/aktiviteter/vattentraning/",
+        "keys": ["classes"],
+        "evidence": { "classes": "^Plats: Pontusbadet/Stora bassängen$" }
+      },
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-lulea/lulea-pontusbadet/",
+        "selector": "main .page-component-center-info-holder p",
+        "keys": ["gym", "classes"],
+        "evidence": {
+          "gym": "^Actic Luleå Pontusbadet erbjuder en komplett träningsupplevelse med gym, simhall",
+          "classes": "^Actic Luleå Pontusbadet erbjuder en komplett träningsupplevelse med gym, simhall och gruppträning"
+        }
+      }
+    ],
     "name": "Pontusbadet",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -12206,7 +12323,7 @@
       "notes": ["Lilla bassängen håller omkring 32–33 °C när den är markerad som extra uppvärmd i schemat."],
       "links": [{ "title": "Bassängernas vattentemperaturer", "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html#vattentemperatur" }]
     },
-    "amenities": ["sauna", "gym", "classes"],
+    "amenities": ["sauna"],
     "photoSources": [{
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
       "images": [{ "url": "/images/18.70acc4a71932eb01fe8af4c/1732529563935/Pontusbadet-web--2.jpg", "caption": "Pontusbadet" }]
@@ -12214,28 +12331,70 @@
   },
   {
     "id": "hertso-badhus",
-    "visitPages": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
-      "title": "Omklädning på Hertsö badhus",
-      "rules": [{
-        "heading": "Tillgänglighet",
-        "pattern": "^Vi har fem flexomklädningsrum, tillgängliga för vem som helst att använda\\. I ett av dem finns lift och duschbädd\\.$",
-        "text": "Ett av fem flexomklädningsrum har lift och duschbädd. Alla besökare får använda flexrummen."
-      }]
-    }, {
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
-      "title": "Entréregler på Luleås badhus",
-      "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
-      "rules": [{
-        "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
-        "text": "Även medföljande som inte badar betalar entré."
-      }]
-    }],
-    "amenitiesPages": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "en multibassäng samt ett café" }
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "title": "Omklädning på Hertsö badhus",
+        "rules": [
+          {
+            "heading": "Tillgänglighet",
+            "pattern": "^Vi har fem flexomklädningsrum, tillgängliga för vem som helst att använda\\. I ett av dem finns lift och duschbädd\\.$",
+            "text": "Ett av fem flexomklädningsrum har lift och duschbädd. Alla besökare får använda flexrummen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
+        "title": "Entréregler på Luleås badhus",
+        "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
+        "rules": [
+          {
+            "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
+            "text": "Även medföljande som inte badar betalar entré."
+          }
+        ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
+        "title": "Babysim och kursbokning",
+        "requiredText": "^Hertsö badhus vecka \\d+",
+        "rules": [
+          {
+            "pattern": "Vi släpper bokningar måndagar 18:00 fyra veckor innan kursstart",
+            "text": "Babysim bokas från måndag kl. 18.00 fyra veckor före respektive kursstart."
+          }
+        ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "en multibassäng samt ett café"
+        }
+      },
+      {
+        "url": "https://vartlulea.se/arkiv/aktuellt/biljettslapptillbadinvigningpahertson.5.5a8454dc19464427e9791aa.html",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "^En rejäl bastu hittar man inne i både damernas och herrarnas omklädningsrum"
+        }
+      },
+      {
+        "url": "https://www.korpen.se/korpenlulea/aktiviteter/vattentraning/",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Plats: Hertsö badhus$"
+        }
+      }
+    ],
     "name": "Hertsö badhus",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -12243,23 +12402,71 @@
     "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
     "address": "Hertsötorget 2",
     "district": "Hertsön",
-    "location": [65.59057, 22.2425],
+    "location": [
+      65.59057,
+      22.2425
+    ],
     "format": "luleaIndoor",
     "groups": [
-      { "heading": "^Stora bassängen$", "label": "Stora bassängen", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
-      { "heading": "^Plaskbassäng$", "label": "Plaskbassängen", "kind": "swim", "poolKind": "leisure" },
-      { "heading": "^Multibassäng$", "label": "Multibassängen", "kind": "swim", "poolKind": "teaching" }
+      {
+        "heading": "^Stora bassängen$",
+        "label": "Stora bassängen",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 25
+      },
+      {
+        "heading": "^Plaskbassäng$",
+        "label": "Plaskbassängen",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "heading": "^Multibassäng$",
+        "label": "Multibassängen",
+        "kind": "swim",
+        "poolKind": "teaching"
+      }
     ],
     "pools": [
-      { "name": "Stora bassängen", "length": 25, "kind": "lap", "temperature": [27, 28] },
-      { "name": "Plaskbassängen", "kind": "leisure", "temperature": [33, 33] },
-      { "name": "Multibassängen", "length": 11, "kind": "teaching", "temperature": [30, 30] }
+      {
+        "name": "Stora bassängen",
+        "length": 25,
+        "kind": "lap",
+        "temperature": [
+          27,
+          28
+        ]
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure",
+        "temperature": [
+          33,
+          33
+        ]
+      },
+      {
+        "name": "Multibassängen",
+        "length": 11,
+        "kind": "teaching",
+        "temperature": [
+          30,
+          30
+        ]
+      }
     ],
-    "amenities": ["classes"],
-    "photoSources": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
-      "images": [{ "url": "/images/18.488d6ab7194643310e611e37/1738318249302/20250131_085128.jpg", "caption": "Hertsö badhus" }]
-    }]
+    "photoSources": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "images": [
+          {
+            "url": "/images/18.488d6ab7194643310e611e37/1738318249302/20250131_085128.jpg",
+            "caption": "Hertsö badhus"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lagedammsbadet",
@@ -12410,27 +12617,35 @@
   },
   {
     "id": "ranea-badhus",
-    "visitPages": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
-      "title": "Omklädning och bassänghjälp på Råneå badhus",
-      "rules": [{
-        "heading": "Tillgänglighet",
-        "pattern": "^Finns ett dam samt herr omklädningsrum, handikapptoalett finns utanför dessa och en stol finns som hjälpmedel vid duschning i vardera duschrum\\.$",
-        "text": "Det finns duschstol i båda duschrummen och en tillgänglig toalett utanför omklädningsrummen."
-      }, {
-        "heading": "Tillgänglighet",
-        "pattern": "^Personal närvarande vid bassängområdet vid behov av hjälp\\.$",
-        "text": "Personal finns vid bassängen om du behöver hjälp."
-      }]
-    }, {
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
-      "title": "Entréregler på Luleås badhus",
-      "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
-      "rules": [{
-        "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
-        "text": "Även medföljande som inte badar betalar entré."
-      }]
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+        "title": "Omklädning och bassänghjälp på Råneå badhus",
+        "rules": [
+          {
+            "heading": "Tillgänglighet",
+            "pattern": "^Finns ett dam samt herr omklädningsrum, handikapptoalett finns utanför dessa och en stol finns som hjälpmedel vid duschning i vardera duschrum\\.$",
+            "text": "Det finns duschstol i båda duschrummen och en tillgänglig toalett utanför omklädningsrummen."
+          },
+          {
+            "heading": "Tillgänglighet",
+            "pattern": "^Personal närvarande vid bassängområdet vid behov av hjälp\\.$",
+            "text": "Personal finns vid bassängen om du behöver hjälp."
+          }
+        ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/fragor-och-svar-nya-regler-pa-badhusen.html",
+        "title": "Entréregler på Luleås badhus",
+        "requiredText": "Reglerna gäller på Gammelstads badhus, Pontusbadet, Hertsö badhus och Råneå badhus\\.$",
+        "rules": [
+          {
+            "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
+            "text": "Även medföljande som inte badar betalar entré."
+          }
+        ]
+      }
+    ],
     "name": "Råneå badhus",
     "municipalityCode": "2580",
     "operator": "Luleå kommun",
@@ -12438,21 +12653,60 @@
     "directory": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
     "address": "Klapphällsstigen 9",
     "district": "Råneå",
-    "location": [65.853986, 22.291790],
+    "location": [
+      65.853986,
+      22.29179
+    ],
     "format": "luleaIndoor",
     "groups": [
-      { "heading": "^Motionssim$", "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 16 },
-      { "heading": "^Lek", "label": "Lek i stora bassängen", "kind": "swim", "poolKind": "leisure" }
+      {
+        "heading": "^Motionssim$",
+        "label": "Motionssim",
+        "kind": "swim",
+        "poolKind": "lap",
+        "poolLength": 16
+      },
+      {
+        "heading": "^Lek",
+        "label": "Lek i stora bassängen",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
     ],
     "pools": [
-      { "name": "Stora bassängen", "length": 16, "kind": "lap" },
-      { "name": "Plaskbassängen", "length": 10, "kind": "leisure" }
+      {
+        "name": "Stora bassängen",
+        "length": 16,
+        "kind": "lap"
+      },
+      {
+        "name": "Plaskbassängen",
+        "length": 10,
+        "kind": "leisure"
+      }
     ],
-    "amenities": ["classes"],
-    "photoSources": [{
-      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
-      "images": [{ "url": "/images/18.70acc4a71932eb01fe8af54/1732529687020/Ra%CC%8Anea%CC%8A-web--12.jpg", "caption": "Råneå badhus" }]
-    }]
+    "photoSources": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+        "images": [
+          {
+            "url": "/images/18.70acc4a71932eb01fe8af54/1732529687020/Ra%CC%8Anea%CC%8A-web--12.jpg",
+            "caption": "Råneå badhus"
+          }
+        ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.korpen.se/korpenlulea/aktiviteter/vattentraning/",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Plats: Råneå badhus$"
+        }
+      }
+    ]
   },
   {
     "id": "osby-simhall",
