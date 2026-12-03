@@ -2914,6 +2914,14 @@
     "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym",
     "supplementalPoolsUrl": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/bassanger",
     "hoursUrl": "simhall-och-gym/oppettider",
+    "amenitiesPage": {
+      "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "Följande tillgänglighetsanpassningar finns i Sundbybergs simhall:.*toalett för personer som använder eldriven rullstol entré och entréhall tillgänglig för rullstolsburen tillgänglig hiss ledarhund och assistanshund välkommen flexrum",
+        "summary": "Entrén och entréhallen är tillgängliga med rullstol. Tillgänglig hiss, toalett med plats för elrullstol och flexrum finns. Ledarhundar och assistanshundar är välkomna."
+      }
+    },
     "address": "Bergaliden 1",
     "amenities": [
       "gym",
@@ -2952,6 +2960,14 @@
     "format": "datedTables",
     "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen.html",
     "hoursUrl": "simhallen/oppettider.html",
+    "amenitiesPage": {
+      "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/om-oss.html",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet i simhallen",
+        "pattern": "För dig med fysisk funktionsnedsättning så finns det ett speciellt .flexi.-omklädningsrum\\. Däremot saknas ramper eller lyft för att hjälpa dig som är rullstolsbunden ner i våra bassänger\\.",
+        "summary": "Flexomklädningsrum finns för besökare med rörelsenedsättning. Bassängerna saknar ramp och lift ner i vattnet."
+      }
+    },
     "contactUrl": "https://www.upplands-bro.se/evenemangskalender/arkiverat-2026/2026-06-11-sommarlov-ponnyridning-genom-sjogras.html#svid12_2251e29419eb49aba656e0",
     "contactSelector": "#svid12_2251e29419eb49aba656e0 address",
     "contactSourceOnly": true,
@@ -5578,7 +5594,15 @@
     "hoursUrl": "https://www.huddinge.se/huddingehallen/oppettider",
     "amenitiesPages": [
       { "url": "https://www.huddinge.se/huddingehallen/oppettider", "keys": ["sauna"] },
-      { "url": "https://www.huddinge.se/huddingehallen", "keys": ["classes"] }
+      { "url": "https://www.huddinge.se/huddingehallen", "keys": ["classes"] },
+      {
+        "url": "https://www.huddinge.se/huddingehallen/simhall",
+        "accessibilityGuide": {
+          "heading": "Omklädningsrum",
+          "pattern": "Det finns ett flexomklädningsrum\\. Det är inte ett familjeomklädningsrum\\. Prata med receptionen om du vill använda det\\.",
+          "summary": "Fråga i receptionen om du behöver använda flexomklädningsrummet."
+        }
+      }
     ],
     "address": "Gymnasietorget 2",
     "groups": [
@@ -5629,6 +5653,13 @@
       "evidence": {
         "hotTub": "relaxavdelning med ångbastu, torrbastu, kallpool, bubbelpool",
         "gym": "vi har även en friskvårdsavdelning med gruppträning och gym"
+      }
+    }, {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/inomhusbad.html",
+      "accessibilityGuide": {
+        "heading": "Filmbeskrivning",
+        "pattern": "Tommy rullar upp för rampen till Midgårdsbadets entré och tar sig in hela vägen till omklädningsrummet genom att trycka på dörröppningsknappar och blippa sitt entrékort\\..*framför Midgårdsbadets rehabbassäng där flera hjälpmedel finns tillgängliga\\.",
+        "summary": "Entrén har en ramp. Dörröppnare och entrékort ger tillträde till omklädningsrummet. Det finns hjälpmedel vid rehabbassängen."
       }
     }],
     "name": "Midgårdsbadet",

@@ -3,7 +3,8 @@ import { collectSoraPoolTemperatures, hasNamedTemperatureSource, refreshMedleyPo
 import { collectMedleyLanes } from "./medley-lanes.mjs";
 import { collectFamilyPoolTemperatures } from "./medley-family-temperatures.mjs";
 import { collectSkarblacka } from "./skarblacka.mjs";
-import { addLinkedVisitorAmenities, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
+import { applyAccessibilityGuide } from "./municipal-accessibility.mjs";
+import { addLinkedVisitorAmenities, facilityPageText, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sourceAddress } from "./stockholm.mjs";
 
 const medley = "https://www.medley.se";
@@ -661,6 +662,21 @@ async function collectNackenbadetSauna(section, prior, fetchOfficial, trySource,
   }
 }
 
+async function collectSvedenbadetAccessibility(section, prior, fetchOfficial, trySource, checkedAt) {
+  const url = medley + "/svedenbadet/infor-besoket/";
+  const guide = await trySource(url, async () => {
+    const lines = facilityPageText(load(await fetchOfficial(url)), "Tillgänglighetsinformation");
+    const confirmed = [
+      /^RWC finns för dam o herr\.?$/iu,
+      /^Ramp ner till badanläggningen finns\.?$/iu,
+      /^Trappa ner i stora bassängen\.?$/iu,
+      /^Stenplattor runt bassängområdet vilket medför tillgänglighet för rullstol\.?$/iu,
+    ].every(pattern => lines.some(line => pattern.test(line)));
+    return { description: confirmed ? "En ramp leder ner till anläggningen. Rullstol kan användas på stenplattorna runt bassängerna. Tillgänglig toalett finns på dam- och herrsidan. En trappa leder ner i stora bassängen." : "" };
+  });
+  applyAccessibilityGuide(section, prior, url, checkedAt, guide);
+}
+
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley" && !municipalSwimming.has(facility.id.replace(/^medley-/u, ""))).map(facility => [facility.id, facility]));
   const [roster, sitemap] = await Promise.all([
@@ -694,6 +710,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
         if (venue.id === "nackenbadet") await collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
+        if (venue.id === "svedenbadet") await collectSvedenbadetAccessibility(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "solskiftesbadet") await solskiftePoolDetails(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);

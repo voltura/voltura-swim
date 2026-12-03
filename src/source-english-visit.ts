@@ -15,6 +15,11 @@ Varmbadet är 10 meter brett och 78–110 centimeter djupt.|The warm pool is 10 
 25-metershallen stängd|25-metre hall closed
 Det finns en kiosk på området som drivs i privat regi.|There is an independently operated kiosk on the premises.
 Tillgänglighet – Bryggorna kan nås med rullstol via branta ramper. En av bassängerna har manuell lift.|Accessibility – The jetties can be reached by wheelchair via steep ramps. One pool has a manual lift.
+Tillgänglighet – Entrén och entréhallen är tillgängliga med rullstol. Tillgänglig hiss, toalett med plats för elrullstol och flexrum finns. Ledarhundar och assistanshundar är välkomna.|Accessibility – The entrance and entrance hall are wheelchair accessible. There is an accessible lift, a toilet with space for a powered wheelchair and a flexible changing room. Guide dogs and assistance dogs are welcome.
+Tillgänglighet – Flexomklädningsrum finns för besökare med rörelsenedsättning. Bassängerna saknar ramp och lift ner i vattnet.|Accessibility – A flexible changing room is available for visitors with reduced mobility. There are no ramps or lifts into the pools.
+Tillgänglighet – Fråga i receptionen om du behöver använda flexomklädningsrummet.|Accessibility – Ask at reception if you need to use the flexible changing room.
+Tillgänglighet – Entrén har en ramp. Dörröppnare och entrékort ger tillträde till omklädningsrummet. Det finns hjälpmedel vid rehabbassängen.|Accessibility – There is a ramp at the entrance. Door-opening buttons and an access card provide access to the changing room. Assistive equipment is available at the rehabilitation pool.
+Tillgänglighet – En ramp leder ner till anläggningen. Rullstol kan användas på stenplattorna runt bassängerna. Tillgänglig toalett finns på dam- och herrsidan. En trappa leder ner i stora bassängen.|Accessibility – A ramp leads down to the facility. The paved areas around the pools are wheelchair accessible. An accessible toilet is available on both the women’s and men’s sides. Steps lead into the large pool.
 Anläggningen är kontantfri. Bubbelpoolen finns i relaxavdelningen, som har egen entrébiljett och 18-årsgräns.|The facility is cashless. The hot tub is in the spa area, which has a separate admission ticket and is for ages 18 and over.
 Öppettider och helgdagar|Opening hours and public holidays
 Öppet bad och priser|Public swimming and prices
