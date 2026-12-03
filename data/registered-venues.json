@@ -2559,6 +2559,7 @@
     "operator": "Sundbybergs stad",
     "format": "datedList",
     "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym",
+    "supplementalPoolsUrl": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/bassanger",
     "hoursUrl": "simhall-och-gym/oppettider",
     "address": "Bergaliden 1",
     "amenities": [

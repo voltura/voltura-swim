@@ -7813,6 +7813,50 @@ function grumsHolidayHours(venue, html, today, hours) {
   return { exceptions, notices: [] };
 }
 
+function sundbybergPoolDetails($, source, today, checkedAt) {
+  const pools = [], notes = [], schedules = [];
+  const kinds = new Map([["Stora bassängen", "lap"], ["Multibassäng", "teaching"], ["Undervisningsbassäng", "teaching"],
+    ["Barnbassäng (regnbågsbassängen)", "leisure"], ["Plaskbassängen", "leisure"]]);
+  for (const element of $("main h2")) {
+    const title = normal($(element).text());
+    const kind = kinds.get(title);
+    if (!kind) continue;
+    const rows = lines($, $(element).nextUntil("h2", "p, ul"));
+    const length = rows.join(" ").match(/\b(\d{1,2}) meter lång/iu);
+    const water = rows.join(" ").match(/(?:bassängvattnet är|vattentemperatur på) (\d{1,2}(?:,\d+)?) grader/iu);
+    const seasonal = rows.find(row => /vattnet upp till/iu.test(row));
+    const peak = seasonal?.match(/upp till (\d{1,2}(?:,\d+)?) (?:varmt )?grader/iu);
+    const min = water && Number(water[1].replace(",", "."));
+    const max = peak ? Number(peak[1].replace(",", ".")) : min;
+    pools.push({ name: title, kind, ...(length && { length: Number(length[1]) }),
+      ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) });
+    if (seasonal) notes.push(title + " – " + seasonal);
+  }
+  for (const widget of $("main .sv-se-soleil-openingHours-week")) {
+    const title = normal($(widget).find("h2").first().text());
+    if (!/^(?:Crawl|Motionssimning|Lek) i (?:stora bassängen|multibassängen|undervisningsbassängen)$/iu.test(title)) continue;
+    const windows = [];
+    for (const row of $(widget).find("li.date")) {
+      const date = dateOf(normal($(row).find(".date-text").text()), today);
+      if (!date || date < today || date > addDays(today, 6)) continue;
+      for (const slot of $(row).find(".right .times")) {
+        const times = $(slot).find(".date-time");
+        const note = normal(times.siblings().text());
+        for (const interval of clockRanges(normal(times.text())) ?? []) {
+          windows.push({ date, ...interval, publicLanes: null, activities: [note || title] });
+        }
+      }
+    }
+    const url = new URL(source);
+    if ($(widget).attr("id")) url.hash = $(widget).attr("id");
+    windows.sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+    schedules.push({ title, url: url.href,
+      ...(windows.length && { from: windows[0].date, to: windows.at(-1).date, checkedAt, windows }) });
+  }
+  if (!pools.length) throw new Error("Missing Sundbyberg pool inventory");
+  return { pools, notes, schedules, amenities: [] };
+}
+
 function parseDated($, venue, source, today) {
   const exceptions = [];
   const hours = venue.groups.map(spec => {
@@ -14579,6 +14623,12 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
+  if (venue.id === "sundbybergs-simhall") {
+    if (heading(published, "^Kaféet och receptionens öppettider$").length) section.amenities.cafe = { available: true };
+    if (descriptions.some(line => /det finns både torr-\s*och våtbastu/iu.test(line))) section.amenities.sauna = { available: true };
+    else if (!facts && previousSection?.amenities.sauna) section.amenities.sauna = previousSection.amenities.sauna;
+    if (descriptions.some(line => /entré och entréhall tillgänglig för rullstol/iu.test(line))) section.amenities.accessible = { available: true };
+  }
   if (venue.poolDetailsFormat) {
     const details = venue.poolDetailsFormat === "vallentuna" ? vallentunaPoolDetails(published, hoursUrl)
       : parsedFactsPage ? factPagePools[venue.poolDetailsFormat](parsedFactsPage, factsUrl) : undefined;
@@ -14759,9 +14809,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.supplementalPoolsUrl) {
           const section = facility.sections[0], url = venue.supplementalPoolsUrl;
           const parsePools = venue.format === "botkyrkaTable" ? botkyrkaPoolDetails : norrtaljePoolDetails;
-          const details = await trySource(url, async () => parsePools(section, await fetchOfficial(url), factsHtml));
+          const details = await trySource(url, async () => {
+            const html = await fetchOfficial(url);
+            return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), url, today, stamp) : parsePools(section, html, factsHtml);
+          });
           if (details) {
             section.pools = details.pools;
+            if (details.schedules) section.schedules = details.schedules;
             section.sources.details = { url, checkedAt: stamp };
             if (details.notes.length) section.visit = { notes: [...(section.visit?.notes ?? []), ...details.notes], links: section.visit?.links ?? [] };
             for (const key of details.amenities) section.amenities[key] = { available: true };
@@ -14769,7 +14823,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             section.pools = prior.pools;
             section.sources.details = prior.sources.details;
             section.visit = prior.visit;
-            for (const key of ["cafe", "sauna", "hotTub"]) {
+            if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules;
+            else for (const key of ["cafe", "sauna", "hotTub"]) {
               if (prior.amenities[key]?.available && !section.amenities[key]?.available) section.amenities[key] = prior.amenities[key];
             }
           }

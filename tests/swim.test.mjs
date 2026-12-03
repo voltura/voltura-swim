@@ -5,7 +5,7 @@ import test from "node:test";
 import { load } from "cheerio";
 import { parseWeek, outdoorLandingClosure, parseOutdoorStatus, parseContact, parseSection, indoorNotices, applyIndoorStatus, refreshVallingbyRenovation } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
-import { parseRegistered, registeredImages } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered, registeredImages } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
@@ -797,6 +797,40 @@ test("official pool galleries retain supplied originals and accept verified phot
   assert.equal(photos[1].preview, "https://example.com/pools/pool-small.jpg");
   assert.equal(photos[1].caption, "Fixture pool");
   assert.equal(photos[1].source, page);
+});
+
+test("Sundbyberg keeps seasonal water temperatures and dated activity restrictions attached to their pool", async () => {
+  const home = "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym";
+  const hours = ["Simhallens öppettider", "Gymmets öppettider", "Kaféet och receptionens öppettider"].map(title =>
+    '<div><header><h2>' + title + '</h2></header><li class="date"><span class="date-text">Torsdag 3 december</span><span class="right">06.30–20.30</span></li></div>').join("");
+  const slot = (day, note) => '<li class="date"><span class="date-text">' + day + '</span><div class="right"><div class="times"><span>' + note
+    + '</span><span class="date-time">Klockan 09.30–11.45</span></div></div></li>';
+  const facts = '<main><div><h2>Undervisningsbassäng</h2><p>Bassängen är 1<span>7</span> meter lång.</p>'
+    + '<ul><li>Bassängvattnet är 28,5 grader varmt.</li><li>Från september till maj är vattnet upp till 31 grader på torsdagar.</li></ul></div>'
+    + '<div class="sv-se-soleil-openingHours-week" id="lek"><h2>Lek i multibassängen</h2><ul>'
+    + slot("Torsdag 3 december", "Ingen lek") + slot("Fredag 4 december", "Djup 135-150 centimeter") + slot("Torsdag 10 december", "")
+    + "</ul></div></main>";
+  const run = (details, previous, stamp) => importRegistered(async url => {
+    if (url === home + "/oppettider") return "<main>" + hours + "</main>";
+    if (url === home + "/bassanger") return details;
+    return "<main><p>Det finns både torr-och våtbastu.</p><ul><li>entré och entréhall tillgänglig för rullstolsburen</li></ul></main>";
+  }, async (name, fn) => {
+    if (name === home + "/bassanger" && !details) return undefined;
+    if (name === "Sundbybergs simhall" || name.startsWith(home)) return fn();
+  }, previous, stamp, "2026-12-03");
+  const stamp = "2026-12-03T08:30:00Z";
+  const facilities = await run(facts, undefined, stamp), section = facilities[0].sections[0];
+  assert.deepEqual(section.pools, [{ name: "Undervisningsbassäng", kind: "teaching", length: 17, temperature: [28.5, 31] }]);
+  assert.match(section.visit.notes[0], /torsdagar/u);
+  assert.deepEqual(section.schedules[0], { title: "Lek i multibassängen", url: home + "/bassanger#lek",
+    from: "2026-12-03", to: "2026-12-04", checkedAt: stamp, windows: [
+      { date: "2026-12-03", start: 570, end: 705, publicLanes: null, activities: ["Ingen lek"] },
+      { date: "2026-12-04", start: 570, end: 705, publicLanes: null, activities: ["Djup 135-150 centimeter"] },
+    ] });
+  assert.equal(section.amenities.accessible.available && section.amenities.cafe.available && section.amenities.sauna.available, true);
+  const retry = (await run(undefined, { facilities }, "2026-12-03T09:00:00Z"))[0].sections[0];
+  assert.deepEqual(retry.schedules, section.schedules);
+  assert.deepEqual(retry.sources.details, section.sources.details);
 });
 
 test("registered, dated public hours do not repeat and missing required sources stay unconfirmed", () => {
