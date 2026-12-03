@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { facilityPageText } from "./visitor-amenities.mjs";
 import { normal, parseContact } from "./stockholm.mjs";
 
 function cityPage(html, venueName) {
@@ -54,4 +55,42 @@ export function goteborgPoolDetails(section, html) {
   }
   if (!pools.length) throw new Error("No Göteborg pool descriptions found");
   return { pools, amenities: [...amenities], notes: [] };
+}
+
+
+function accessibilityGuide(html, name) {
+  const $ = cityPage(html, name);
+  const scope = [...facilityPageText($, "Tillgänglighet"), ...facilityPageText($, "Byta om")];
+  const positive = scope.filter(line => {
+    if (/\b(?:inte|ingen|inget|inga|saknar|avstängd|trasig|ur funktion)\b/iu.test(line)) return false;
+    return /^Toaletter anpassade för personer med funktionsnedsättning finns (?:i|vid)\b/iu.test(line) ||
+      /^(?:En lift i simhallen|Det finns en lift på anläggningen).*upp och ner i vattnet/iu.test(line) ||
+      /^Det finns en ramp ned i [\d-]+metersbassängen/iu.test(line) ||
+      /^Det finns taklift på en toalett och i ett duschrum/iu.test(line);
+  });
+  const barrier = scope.find(line => /^Det finns ingen ramp(?: eller lift)? ner i vattnet\./iu.test(line));
+  // Lead with pool entry, including a limitation even when other adaptations qualify.
+  const poolEntry = positive.find(line => /\b(?:lift|ramp|taklift)\b/iu.test(line));
+  return positive.length ? [...new Set([barrier, poolEntry ?? positive[0]].filter(Boolean))].join(" ") : "";
+}
+
+export async function collectGoteborgAccessibility(section, prior, venue, fetchOfficial, trySource, checkedAt) {
+  const url = new URL("infor-ditt-besok/sa-funkar-det-hos-oss", venue.contactUrl).href;
+  const guide = await trySource(url, async () => ({ description: accessibilityGuide(await fetchOfficial(url), venue.name) }));
+  const old = prior?.amenities.accessible;
+  const prefix = "Tillgänglighet – ";
+  const oldNote = prior?.visit?.notes.find(note => note.startsWith(prefix));
+  const evidence = guide?.description ? { available: true, source: { url, checkedAt } } :
+    !guide && old?.source?.url === url ? old : undefined;
+  if (evidence) section.amenities.accessible = evidence;
+  else if (section.amenities.accessible?.source?.url === url) delete section.amenities.accessible;
+
+  const note = guide?.description ? prefix + guide.description : !guide && evidence ? oldNote : undefined;
+  const visit = section.visit ?? { links: [], notes: [] };
+  const notes = visit.notes.filter(line => !line.startsWith(prefix));
+  if (note) notes.push(note);
+  const title = "Tillgänglighet på anläggningen";
+  const links = visit.links.filter(link => !(link.title === title && link.url === url));
+  if (evidence && !links.some(link => link.url === url)) links.push({ title, url });
+  if (section.visit || notes.length || links.length) section.visit = { notes, links };
 }

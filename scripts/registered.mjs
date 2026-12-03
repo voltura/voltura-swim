@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
+import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
@@ -14991,6 +14991,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (!sharedFactsDocuments.has(factsDocument(venue))) {
           await addLinkedVisitorAmenities(facility.sections[0], factsHtml, facts, prior, fetchOfficial, trySource);
         }
+        if (serviceGuide) await collectGoteborgAccessibility(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp);
         if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
         else if (venue.photoSources) {
           const photos = await registeredPhotos(venue, prior, fetchOfficial, trySource);
