@@ -39715,5 +39715,1853 @@
       ]
     },
     "photoSources": []
+  },
+  {
+    "id": "marholmen-spa",
+    "name": "Marholmen Spa",
+    "operator": "Marholmen",
+    "municipalityCode": "0188",
+    "format": "factsOnly",
+    "url": "https://marholmen.se/marholmen-spa/dagspa/",
+    "factsUrl": "https://marholmen.se/marholmen-spa/",
+    "requiredSourceHeading": "Dagspa i Roslagen",
+    "requiredText": "Spaentré i 3 timmar",
+    "environment": "mixed",
+    "district": "Marholmen",
+    "address": "Marholmen 1",
+    "location": [
+      59.6865791,
+      18.7807523
+    ],
+    "contact": {
+      "phone": "+46 771 16 17 00",
+      "email": "reception@marholmen.se"
+    },
+    "pools": [
+      {
+        "name": "Infinitypool utomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool inomhus",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://guests.marholmen.se/package_booking"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapaket utan övernattning inkluderar tre timmars spaentré. Välj bland lediga tider vid bokning.",
+        "Åldersgränsen är 18 år. Dagspapaket erbjuds normalt söndag–fredag i mån av plats."
+      ],
+      "links": [
+        {
+          "title": "Dagspapaket och tider",
+          "url": "https://marholmen.se/marholmen-spa/dagspa/"
+        },
+        {
+          "title": "Pooler, bastu och öppettider",
+          "url": "https://marholmen.se/marholmen-spa/"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://marholmen.se/om-marholmen/hitta-hit/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://marholmen.se/marholmen-spa/",
+        "images": [
+          {
+            "url": "https://marholmen.se/wp-content/uploads/2026/08/Marholmen_Emma_Hero-1800x1013.jpg",
+            "caption": "Infinitypoolen utomhus på Marholmen Spa"
+          },
+          {
+            "url": "https://marholmen.se/wp-content/uploads/2026/09/Marholmen-Spa-bubbelpool-800x800.jpg",
+            "caption": "Bubbelpoolen på Marholmen Spa"
+          },
+          {
+            "url": "https://marholmen.se/wp-content/uploads/2026/08/Marholmen_EmmaJD_2103.jpg",
+            "caption": "Relaxavdelningen på Marholmen Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sankt-jorgen-park-spa",
+    "name": "Sankt Jörgen Park Spa & Pool Club",
+    "operator": "Sankt Jörgen Park",
+    "municipalityCode": "1480",
+    "format": "factsOnly",
+    "url": "https://www.sanktjorgenpark.se/paket/day-bliss",
+    "factsUrl": "https://www.sanktjorgenpark.se/spa/pool-club",
+    "requiredText": "Pool Club med ute- & innepooler och relaxytor",
+    "environment": "mixed",
+    "district": "Hisingen",
+    "address": "Knipplekullen 10",
+    "location": [
+      57.743279,
+      11.944812
+    ],
+    "contact": {
+      "phone": "+46 31 348 40 30",
+      "email": "spa@sjpr.se"
+    },
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varm utomhuskälla",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspool (sommartid)",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.sanktjorgenpark.se/paket/day-bliss"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapaketet Day Bliss inkluderar Pool Club och ritualspa. Besökstiden väljs vid bokning.",
+        "Ordinarie åldersgräns är 18 år, eller 13 år i målsmans sällskap. Andra åldersgränser kan gälla under lov."
+      ],
+      "links": [
+        {
+          "title": "Pooler och åldersgränser",
+          "url": "https://www.sanktjorgenpark.se/spa/pool-club"
+        },
+        {
+          "title": "Spaets öppettider och kontakt",
+          "url": "https://www.sanktjorgenpark.se/om-oss/kontakt"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.sanktjorgenpark.se/spa/pool-club",
+        "images": [
+          {
+            "url": "https://cdn.sanity.io/images/78sy33gn/production/541900f0c1aa0ebee72b27362a2cc9137381b83c-2048x1534.jpg/DJI_0034-2.jpg?w=1400",
+            "preview": "https://cdn.sanity.io/images/78sy33gn/production/541900f0c1aa0ebee72b27362a2cc9137381b83c-2048x1534.jpg/DJI_0034-2.jpg?w=640",
+            "caption": "Pool Clubs utomhuspool på Sankt Jörgen Park"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kosta-boda-art-hotel-spa",
+    "name": "Kosta Boda Art Hotel Spa",
+    "operator": "Kosta Boda Art Hotel",
+    "municipalityCode": "0761",
+    "format": "factsOnly",
+    "url": "https://kostabodaarthotel.se/dagsspa/",
+    "factsUrl": "https://kostabodaarthotel.se/infor-ditt-besok/",
+    "requiredText": "utan att boka en övernattning",
+    "environment": "mixed",
+    "district": "Kosta",
+    "address": "Stora vägen 75",
+    "location": [
+      56.849082,
+      15.394528
+    ],
+    "contact": {
+      "phone": "+46 478 348 30",
+      "email": "spa@kostabodaarthotel.se"
+    },
+    "pools": [
+      {
+        "name": "Stora inomhuspoolen",
+        "kind": "leisure",
+        "temperature": [30, 30]
+      },
+      {
+        "name": "Lilla inomhuspoolen",
+        "kind": "leisure",
+        "temperature": [38, 38]
+      },
+      {
+        "name": "Stora utomhuspoolen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Lilla utomhuspoolen",
+        "kind": "leisure",
+        "temperature": [38, 38]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://online.bookvisit.com/extras?channelId=22893edf-14af-413c-93e4-debe5fa01b80"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning för förmiddag, eftermiddag eller heldag.",
+        "Barn under 13 år är välkomna med målsman kl. 08.00–13.00.",
+        "Den stora utomhuspoolen håller 28–30 °C sommartid och cirka 17 °C vintertid."
+      ],
+      "links": [
+        {
+          "title": "Dagspapaket och tider",
+          "url": "https://kostabodaarthotel.se/dagsspa/"
+        },
+        {
+          "title": "Pooler och besöksregler",
+          "url": "https://kostabodaarthotel.se/infor-ditt-besok/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://kostabodaarthotel.se/dagsspa/",
+        "images": [
+          {
+            "url": "https://kostabodaarthotel.se/wp-content/uploads/2026/03/Spa-01-1024x683.jpg",
+            "preview": "https://kostabodaarthotel.se/wp-content/uploads/2026/03/Spa-01-768x512.jpg",
+            "caption": "Poolområde på Kosta Boda Art Hotel Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fagelbro-sateri",
+    "name": "Fågelbro Säteri",
+    "operator": "Fågelbro Säteri",
+    "municipalityCode": "0120",
+    "format": "factsOnly",
+    "url": "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
+    "factsUrl": "https://www.fagelbrosateri.se/spa/",
+    "contactUrl": "https://www.fagelbrosateri.se/hotellet/om-oss/kontakt-hitta-hit/",
+    "requiredSourceHeading": "Dagspa med fokus på avkoppling & återhämtning",
+    "requiredText": "Du behöver inte vara en övernattande gäst hos oss på Fågelbro Säteri",
+    "environment": "outdoor",
+    "address": "Fågelbrovägen 20",
+    "district": "Fågelbro",
+    "location": [
+      59.2762,
+      18.5421
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 8 571 419 00",
+      "email": "info@fagelbrosateri.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spaentré via receptionen",
+        "url": "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentrén kan bokas utan övernattning och gäller i två timmar. Utomhuspoolen är uppvärmd året om.",
+        "Barn 4–15 år är välkomna med målsman på utvalda tider."
+      ],
+      "links": [
+        {
+          "title": "Pool, bastur och spats öppettider",
+          "url": "https://www.fagelbrosateri.se/spa/"
+        },
+        {
+          "title": "Spa med barn",
+          "url": "https://www.fagelbrosateri.se/spa/besok-oss-med-barn/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.fagelbrosateri.se/spa/",
+        "images": [
+          {
+            "url": "https://www.fagelbrosateri.se/media/1gapfuju/fagelbro-sateri-sommar-pool-relax-johanna-hennerberg-7.jpg?rxy=0.4485796171497472,0.5805845683492334&width=1312&height=610&v=1dd4b89aec60a40&quality=80",
+            "caption": "Fågelbro Säteris utomhuspool och pooldäck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smadalaro-gard-spa",
+    "name": "Smådalarö Gård Spa",
+    "operator": "Smådalarö Gård",
+    "municipalityCode": "0136",
+    "format": "factsOnly",
+    "url": "https://www.smadalarogard.se/spa/dagspa/",
+    "factsUrl": "https://www.smadalarogard.se/spa/",
+    "contactUrl": "https://www.smadalarogard.se/hotellet/kontakt-hitta-hit/",
+    "requiredSourceHeading": "Dagspa i Stockholms skärgård",
+    "requiredText": "Hos oss på Smådalarö Gård Spa behöver du inte vara en övernattande gäst",
+    "environment": "mixed",
+    "address": "Smådalarövägen 100",
+    "district": "Dalarö",
+    "location": [
+      59.165823,
+      18.452778
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Infinitypool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hydromassagepool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 8 501 551 00",
+      "email": "spa@smadalarogard.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://sabis.goactivebooking.com/service-categories/15"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spat har fyra pooler, två inne och två ute. Dagspa kan bokas utan övernattning.",
+        "På lördagar kan daggäster boka spa mellan 08.00 och 11.00. Barn 6–15 år är välkomna med målsman under den tiden alla dagar."
+      ],
+      "links": [
+        {
+          "title": "Pooler, bastur och spats öppettider",
+          "url": "https://www.smadalarogard.se/spa/"
+        },
+        {
+          "title": "Spa med barn",
+          "url": "https://www.smadalarogard.se/spa/dagspa/barn-pa-spa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.smadalarogard.se/spa/",
+        "images": [
+          {
+            "url": "https://www.smadalarogard.se/media/dclekveu/spa-pool-inomhus.jpg?width=1440&height=640&v=1dd6ace95ec9520&format=webp&quality=80",
+            "caption": "Inomhuspool på Smådalarö Gård Spa"
+          },
+          {
+            "url": "https://www.smadalarogard.se/media/wbmjpqbg/spa-pool-utomhus.jpg?rxy=0.5087991718426501,0.5677061346406944&width=1312&height=610&v=1dcbaa606eaf070&quality=80",
+            "caption": "Utomhuspool med utsikt över Hemviken på Smådalarö Gård Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ellery-beach-house",
+    "name": "Ellery Beach House – Coco Beach Club",
+    "operator": "Ellery Beach House",
+    "municipalityCode": "0186",
+    "format": "factsOnly",
+    "url": "https://www.ellerybeachhouse.com/beach-club/day-passes/",
+    "factsUrl": "https://www.ellerybeachhouse.com/beach-club/",
+    "contactUrl": "https://www.ellerybeachhouse.com/contact/",
+    "requiredSourceHeading": "Dagspa i Stockholm på Coco Beach Club",
+    "requiredText": "Coco Beach Club erbjuder dagsentré för besökare som bara kommer för dagen.",
+    "environment": "mixed",
+    "address": "Elfviks Udde",
+    "district": "Elfvik",
+    "location": [
+      59.3640995,
+      18.2540403
+    ],
+    "pools": [
+      {
+        "name": "Indoor Pool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspool vid bastun",
+        "kind": "leisure"
+      },
+      {
+        "name": "Pink Roof Pool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Courtyard Pool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 8 505 637 00",
+      "email": "reception@ellerybeachhouse.com"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagsentré till Coco Beach Club",
+        "url": "https://booking.ellerybeachhouse.com/se/extras?category=DAYPASS"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagsentré kan bokas utan övernattning. Det finns ett begränsat antal platser per dag.",
+        "Coco Beach Club har 16-årsgräns. Minderåriga behöver sällskap av målsman."
+      ],
+      "links": [
+        {
+          "title": "Pooler, bastu och öppettider",
+          "url": "https://www.ellerybeachhouse.com/beach-club/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ellerybeachhouse.com/beach-club/",
+        "images": [
+          {
+            "url": "https://www.ellerybeachhouse.com/wp-content/uploads/2026/05/inomhuspool-spa-stockholm-ellery.webp",
+            "preview": "https://www.ellerybeachhouse.com/wp-content/uploads/2026/05/inomhuspool-spa-stockholm-ellery-400x267.webp",
+            "caption": "Inomhuspoolen på Coco Beach Club"
+          },
+          {
+            "url": "https://www.ellerybeachhouse.com/wp-content/uploads/2026/05/utomhuspool-spa-stockholm-ellery.webp",
+            "preview": "https://www.ellerybeachhouse.com/wp-content/uploads/2026/05/utomhuspool-spa-stockholm-ellery-400x444.webp",
+            "caption": "Utomhuspool och relax på Coco Beach Club"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vana-spa-saltsjoqvarn",
+    "name": "Vana Spa Saltsjöqvarn",
+    "operator": "Vana Spa by Elite Hotels",
+    "municipalityCode": "0182",
+    "format": "factsOnly",
+    "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+    "directory": "https://www.elite.se/vana-spa/",
+    "requiredSourceHeading": "Vana Spa Saltsjöqvarn",
+    "requiredText": "Pool och traditionellt hamam",
+    "environment": "indoor",
+    "district": "Saltsjöqvarn",
+    "address": "Saltsjöqvarns kaj 25",
+    "location": [
+      59.3149116,
+      18.1094033
+    ],
+    "factsSelector": "#spaSectionFour",
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "08-555 70 300",
+      "email": "saltsjoqvarn@vana.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#button-53659-top-cta"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Åldersgränsen är 18 år, eller från 13 år i målsmans sällskap.",
+        "Särskilda barnbad erbjuds endast hotellgäster och medlemmar."
+      ],
+      "links": [
+        {
+          "title": "Spats öppettider och besöksvillkor",
+          "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#spaSectionFour"
+        },
+        {
+          "title": "Hotellets adress och vägbeskrivning",
+          "url": "https://www.elite.se/hotell/stockholm/elite-hotel-marina-tower-stockholm/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+        "publisher": "Elite Hotels",
+        "images": [
+          {
+            "url": "https://www.elite.se/contentassets/6c4a8d6f0a2b4bada83c2af756e59f2d/vana_spa_saltsjoqvarn_lightroom.jpg",
+            "preview": "https://www.elite.se/contentassets/6c4a8d6f0a2b4bada83c2af756e59f2d/vana_spa_saltsjoqvarn_lightroom.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=500",
+            "caption": "Inomhuspoolen på Vana Spa Saltsjöqvarn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vana-spa-vasastan",
+    "name": "Vana Spa Vasastan",
+    "operator": "Vana Spa by Elite Hotels",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/",
+    "directory": "https://www.elite.se/vana-spa/",
+    "requiredSourceHeading": "Vana Spa i Vasastan",
+    "requiredText": "pool, hydromassagebad",
+    "environment": "indoor",
+    "district": "Vasastan",
+    "address": "S:t Eriksgatan 115",
+    "location": [
+      59.34682,
+      18.03954
+    ],
+    "factsSelector": "#spaSectionThree .accordion-block__text:has(a[href=\"mailto:stockholm@vana.se\" i])",
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "hotTub",
+      "gym"
+    ],
+    "contact": {
+      "phone": "010-583 21 65",
+      "email": "stockholm@vana.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/#button-138359-top-cta"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning och omfattar 2,5 timmar.",
+        "Barn från 3 år kan besöka spat med en vuxen under särskilda barntider."
+      ],
+      "links": [
+        {
+          "title": "Spats öppettider och besöksvillkor",
+          "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/#spaSectionThree"
+        },
+        {
+          "title": "Hotellets adress och vägbeskrivning",
+          "url": "https://www.elite.se/hotell/stockholm/elite-palace-hotel-stockholm/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/",
+        "publisher": "Elite Hotels",
+        "images": [
+          {
+            "url": "https://www.elite.se/globalassets/images/vana-spa/stockholm/vana_sthlm_44-1.jpg",
+            "preview": "https://www.elite.se/globalassets/images/vana-spa/stockholm/vana_sthlm_44-1.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=500",
+            "caption": "Poolen på Vana Spa Vasastan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vana-spa-snackviken",
+    "name": "Vana Spa Snäckviken",
+    "operator": "Vana Spa by Elite Hotels",
+    "municipalityCode": "0181",
+    "format": "factsOnly",
+    "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+    "directory": "https://www.elite.se/vana-spa/",
+    "requiredSourceHeading": "Vana Spa i Snäckviken",
+    "requiredText": "tre uppvärmda pooler, varav två utomhus",
+    "environment": "mixed",
+    "district": "Snäckviken",
+    "address": "Västra Mälarehamnen 9",
+    "location": [
+      59.2021478,
+      17.6237283
+    ],
+    "factsSelector": "#spaSectionFour .accordion-block__text:has(a[href=\"mailto:snackviken@vana.se\" i])",
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Uppvärmda utomhuspooler",
+        "quantity": 2,
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "email": "snackviken@vana.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/#button-66354-top-cta"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa på Ad Astra by Elite kan bokas utan övernattning. Ordinarie spaentré gäller i 2 timmar och 45 minuter.",
+        "Åldersgränsen för externa gäster är 16 år. Besökare under 18 år behöver sällskap av målsman."
+      ],
+      "links": [
+        {
+          "title": "Spats öppettider och besöksvillkor",
+          "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/#spaSectionFour"
+        },
+        {
+          "title": "Hotellets adress och vägbeskrivning",
+          "url": "https://www.elite.se/hotell/sodertalje/ad-astra-by-elite/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+        "publisher": "Elite Hotels",
+        "images": [
+          {
+            "url": "https://www.elite.se/globalassets/images/vana-spa/sodertalje/adastrabyelite_vanaspa_daybeds_1.jpg",
+            "preview": "https://www.elite.se/globalassets/images/vana-spa/sodertalje/adastrabyelite_vanaspa_daybeds_1.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=500&rxy=0.51,0.56",
+            "caption": "Inomhuspoolen på Vana Spa Snäckviken vid Ad Astra by Elite"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vana-spa-borlange",
+    "name": "Vana Spa Borlänge",
+    "operator": "Vana Spa by Elite Hotels",
+    "municipalityCode": "2081",
+    "format": "factsOnly",
+    "url": "https://www.elite.se/vana-spa/borlange/vana-spa-borlange/",
+    "directory": "https://www.elite.se/vana-spa/",
+    "requiredSourceHeading": "Vana Spa i Borlänge",
+    "requiredText": "en varm pool och två kallbad",
+    "environment": "indoor",
+    "district": "Borlänge",
+    "address": "Stationsgatan 1",
+    "location": [
+      60.48577,
+      15.4317
+    ],
+    "factsSelector": "#spaSectionFour .accordion-block__text:has(a[href=\"mailto:borlange@vana.se\" i])",
+    "pools": [
+      {
+        "name": "Varm inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "010-64 15 155",
+      "email": "borlange@vana.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.elite.se/vana-spa/borlange/vana-spa-borlange/#button-78268-top-cta"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Barn är välkomna med en vuxen på särskilda slottider. Övriga slottider har 18-årsgräns."
+      ],
+      "links": [
+        {
+          "title": "Spats öppettider och besöksvillkor",
+          "url": "https://www.elite.se/vana-spa/borlange/vana-spa-borlange/#spaSectionFour"
+        },
+        {
+          "title": "Hotellets adress och vägbeskrivning",
+          "url": "https://www.elite.se/hotell/borlange/elite-hotel-brage-borlange/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.elite.se/vana-spa/borlange/vana-spa-borlange/",
+        "publisher": "Elite Hotels",
+        "images": [
+          {
+            "url": "https://www.elite.se/globalassets/images/vana-spa/borlange/elite-vana-spa-1.jpg",
+            "preview": "https://www.elite.se/globalassets/images/vana-spa/borlange/elite-vana-spa-1.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=500",
+            "caption": "Inomhuspoolen på Vana Spa Borlänge"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vana-spa-eskilstuna",
+    "name": "Vana Spa Eskilstuna",
+    "operator": "Vana Spa by Elite Hotels",
+    "municipalityCode": "0484",
+    "format": "factsOnly",
+    "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
+    "directory": "https://www.elite.se/vana-spa/",
+    "requiredSourceHeading": "Vana Spa i Eskilstuna",
+    "requiredText": "Njut av vår uppvärmda pool",
+    "environment": "indoor",
+    "district": "Eskilstuna",
+    "address": "Hamngatan 11",
+    "location": [
+      59.3724845,
+      16.5162961
+    ],
+    "factsSelector": "#spaSectionFour .accordion-block__text:has(a[href=\"mailto:eskilstuna@vana.se\" i])",
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "016-540 23 30",
+      "email": "eskilstuna@vana.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/#button-553958-top-cta"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning och omfattar 2,5 timmar.",
+        "Åldersgränsen är 18 år, eller från 13 år i målsmans sällskap. Under lov finns särskilda tider från 5 år i målsmans sällskap."
+      ],
+      "links": [
+        {
+          "title": "Spats öppettider och besöksvillkor",
+          "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/#spaSectionFour"
+        },
+        {
+          "title": "Hotellets adress och vägbeskrivning",
+          "url": "https://www.elite.se/hotell/eskilstuna/elite-stadshotellet-eskilstuna/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
+        "publisher": "Elite Hotels",
+        "images": [
+          {
+            "url": "https://www.elite.se/globalassets/images/vana-spa/eskilstuna/vana-spa-eskilstuna-11.jpg?mode=crop&scale=both&quality=90&format=webp&width=1200&height=800",
+            "preview": "https://www.elite.se/globalassets/images/vana-spa/eskilstuna/vana-spa-eskilstuna-11.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=250",
+            "caption": "Inomhuspoolen på Vana Spa Eskilstuna"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vana-spa-karlstad",
+    "name": "Vana Spa Karlstad",
+    "operator": "Vana Spa by Elite Hotels",
+    "municipalityCode": "1780",
+    "format": "factsOnly",
+    "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/",
+    "directory": "https://www.elite.se/vana-spa/",
+    "requiredSourceHeading": "Vana Spa i Karlstad",
+    "requiredText": "pool, hamam, ång- och torrbastu",
+    "environment": "indoor",
+    "district": "Karlstad",
+    "address": "Kungsgatan 22",
+    "location": [
+      59.38132,
+      13.500653
+    ],
+    "factsSelector": "#spaSectionFour .accordion-block__text:has(a[href=\"mailto:karlstad@vana.se\" i])",
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "054-29 30 30",
+      "email": "karlstad@vana.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/#button-100971-top-cta"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning och omfattar 2,5 timmar.",
+        "Åldersgränsen är 18 år, eller från 13 år i målsmans sällskap."
+      ],
+      "links": [
+        {
+          "title": "Spats öppettider och besöksvillkor",
+          "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/#spaSectionFour"
+        },
+        {
+          "title": "Hotellets adress och vägbeskrivning",
+          "url": "https://www.elite.se/hotell/karlstad/elite-stadshotellet-karlstad/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/",
+        "publisher": "Elite Hotels",
+        "images": [
+          {
+            "url": "https://www.elite.se/globalassets/images/vana-spa/karlstad/karlstad_9.jpg?mode=crop&scale=both&quality=90&format=webp&width=1200&height=800",
+            "preview": "https://www.elite.se/globalassets/images/vana-spa/karlstad/karlstad_9.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=250",
+            "caption": "Inomhuspoolen på Vana Spa Karlstad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vana-spa-kiruna",
+    "name": "Vana Spa Kiruna",
+    "operator": "Vana Spa by Elite Hotels",
+    "municipalityCode": "2584",
+    "format": "factsOnly",
+    "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/",
+    "directory": "https://www.elite.se/vana-spa/",
+    "requiredSourceHeading": "Vana Spa i Kiruna",
+    "requiredText": "Ladda batterierna i vår uppvärmda pool",
+    "environment": "indoor",
+    "district": "Kiruna",
+    "address": "Torggatan 5",
+    "location": [
+      67.849322,
+      20.306247
+    ],
+    "factsSelector": "#spaSectionFour",
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "0980-479 580",
+      "email": "kiruna@vana.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/#button-81151-top-cta"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning i pass på 2–2,5 timmar.",
+        "Åldersgränsen är 16 år i vuxens sällskap. Barnspa bokas separat."
+      ],
+      "links": [
+        {
+          "title": "Spats öppettider och besöksvillkor",
+          "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/#spaSectionFour"
+        },
+        {
+          "title": "Hotellets adress och vägbeskrivning",
+          "url": "https://www.elite.se/hotell/kiruna/elite-hotel-frost/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/",
+        "publisher": "Elite Hotels",
+        "images": [
+          {
+            "url": "https://www.elite.se/globalassets/images/vana-spa/kiruna/vana-spa_5.jpg",
+            "preview": "https://www.elite.se/globalassets/images/vana-spa/kiruna/vana-spa_5.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=500",
+            "caption": "Inomhuspoolen på Vana Spa Kiruna vid Elite Hotel Frost"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vana-spa-skelleftea",
+    "name": "Vana Spa Skellefteå",
+    "operator": "Vana Spa by Elite Hotels",
+    "municipalityCode": "2482",
+    "format": "factsOnly",
+    "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/",
+    "directory": "https://www.elite.se/vana-spa/",
+    "requiredSourceHeading": "Vana Spa i Skellefteå",
+    "requiredText": "den härliga utomhuspoolen",
+    "environment": "outdoor",
+    "district": "Skellefteå",
+    "address": "Torggatan 3",
+    "location": [
+      64.7521906,
+      20.9540873
+    ],
+    "factsSelector": "#spaSectionFour .accordion-block__text:has(a[href=\"mailto:skelleftea@vana.se\" i])",
+    "pools": [
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "010-64 15 220",
+      "email": "skelleftea@vana.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/#button-123976-top-cta"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Den uppvärmda utomhuspoolen är öppen året runt.",
+        "Spaentrén gäller i 2,5 timmar. Åldersgränsen är 18 år, eller från 13 år i målsmans sällskap."
+      ],
+      "links": [
+        {
+          "title": "Spats öppettider och besöksvillkor",
+          "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/#spaSectionFour"
+        },
+        {
+          "title": "Hotellets adress och vägbeskrivning",
+          "url": "https://www.elite.se/hotell/skelleftea/the-wood-hotel-by-elite-skelleftea/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/",
+        "publisher": "Elite Hotels",
+        "images": [
+          {
+            "url": "https://www.elite.se/globalassets/images/vana-spa/skelleftea/l1660893-3.jpg",
+            "preview": "https://www.elite.se/globalassets/images/vana-spa/skelleftea/l1660893-3.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=500&rxy=0.49,0.70",
+            "caption": "Takpoolen på Vana Spa Skellefteå vid The Wood Hotel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "falkenberg-strandbad",
+    "name": "Falkenberg Strandbad – The Retreat Club",
+    "operator": "Falkenberg Strandbad",
+    "municipalityCode": "1382",
+    "format": "factsOnly",
+    "url": "https://www.strandbaden.se/pool-club-spa/",
+    "hoursUrl": "https://www.strandbaden.se/pool-club-spa/day-retreat/",
+    "requiredText": "Dagspa i Falkenberg",
+    "directory": "https://falkenberg.se/en/se-gora/aktiviteter/the-retreat-club/",
+    "district": "Skrea strand",
+    "address": "Havsbadsallén 2A",
+    "location": [
+      56.8888096,
+      12.4952996
+    ],
+    "environment": "mixed",
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspooler",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 346 71 49 00",
+      "email": "info@strandbaden.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.strandbaden.se/pool-club-spa/day-retreat/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dag- och kvällspass kan bokas utan övernattning. Tider och åldersgränser varierar med passet."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksregler",
+          "url": "https://www.strandbaden.se/pool-club-spa/"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://www.strandbaden.se/kontakt/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strandbaden.se/pool-club-spa/",
+        "images": [
+          {
+            "url": "https://www.strandbaden.se/wp-content/uploads/2025/02/inomhuspool-glastak-lounge-omrade.webp",
+            "caption": "Inomhuspoolen under glastaket på Falkenberg Strandbad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ystad-saltsjobad",
+    "name": "Ystad Saltsjöbad – Lido Club & Spa",
+    "operator": "Ystad Saltsjöbad",
+    "municipalityCode": "1286",
+    "format": "factsOnly",
+    "url": "https://www.ysb.se/spa/",
+    "hoursUrl": "https://www.ysb.se/spa/dagspa/",
+    "requiredText": "Dagspa på Ystad Saltsjöbad",
+    "district": "Ystad",
+    "address": "Saltsjöbadsvägen 15",
+    "location": [
+      55.4253447,
+      13.8489411
+    ],
+    "environment": "mixed",
+    "pools": [
+      {
+        "name": "Inomhuspooler",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspooler",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 411 136 30",
+      "email": "spa@ysb.se"
+    },
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.ysb.se/spa/dagspa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Förboka för garanterad plats. Åldersgränsen för dagspasset är 16 år.",
+        "Poolen på innergården kan vara undantagen från dagspasset under sommaren. Se villkoren vid bokning."
+      ],
+      "links": [
+        {
+          "title": "Villkor för dagspass",
+          "url": "https://booking.ysb.se/sv/extras/f7aa6def-52ca-439b-afc6-dd1287e960b2"
+        },
+        {
+          "title": "Pooler och bastu",
+          "url": "https://www.ysb.se/spa/"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://www.ysb.se/om-oss/kontakt/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.ysb.se/spa/",
+        "images": [
+          {
+            "url": "https://cdn5-8e4c.kxcdn.com/wp-content/uploads/2026/09/Spa-Ystad-Saltsjobad-Ystad.webp",
+            "caption": "Pool på Lido Club & Spa vid Ystad Saltsjöbad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotel-tylosand-spa",
+    "name": "Hotel Tylösand – The Spa",
+    "operator": "Hotel Tylösand",
+    "municipalityCode": "1380",
+    "format": "factsOnly",
+    "url": "https://www.tylosand.se/spa-traning/spa/om-the-spa",
+    "hoursUrl": "https://www.tylosand.se/spa-traning/spa/dagspa",
+    "requiredText": "DAGSPA - JOYRIDE",
+    "directory": "https://www.destinationhalmstad.se/en/experience/spa-and-wellness/the-spa-at-hotel-tylosand",
+    "district": "Tylösand",
+    "address": "Tylöhusvägen 28",
+    "location": [
+      56.6485297,
+      12.7319272
+    ],
+    "environment": "mixed",
+    "pools": [
+      {
+        "name": "Infinitypool med poolbio",
+        "kind": "leisure"
+      },
+      {
+        "name": "Relaxpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpooler",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 35 333 75",
+      "email": "spa@tylosand.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://spa.tylosand.se/shop/packages/category/87/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapassen har egna tider. Ordinarie dagspa går inte att boka under skollov eller sommarsäsong.",
+        "För barn under 15 år gäller endast nedre plan fram till kl. 18. Kontakta spat för bokning med barn."
+      ],
+      "links": [
+        {
+          "title": "Dagspapass och besöksregler",
+          "url": "https://www.tylosand.se/spa-traning/spa/dagspa"
+        },
+        {
+          "title": "Pooler och bastu",
+          "url": "https://www.tylosand.se/spa-traning/spa/om-the-spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.tylosand.se/spa-traning/spa/dagspa",
+        "images": [
+          {
+            "url": "https://www.tylosand.se/media/TheSpa_par_relaxpool_50.jpg?uuid=0191c0d9-f8a2-4f5e-d5c8-20c2f20177ff",
+            "caption": "Relaxpoolen på Hotel Tylösand"
+          },
+          {
+            "url": "https://www.tylosand.se/media/TheSpa_pool_bio_50.jpg?uuid=018e7aa0-266f-8bfb-c523-e1a6cbba672c",
+            "caption": "Infinitypoolen med poolbio på Hotel Tylösand"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "varbergs-kusthotell-spa",
+    "name": "Varbergs Kusthotell Spa",
+    "operator": "Varbergs Kusthotell",
+    "municipalityCode": "1383",
+    "format": "factsOnly",
+    "url": "https://varbergskusthotell.se/spa-varberg/",
+    "hoursUrl": "https://varbergskusthotell.se/spa-varberg/",
+    "requiredText": "Ta minisemester från vardagen och njut av några timmar dagspa.",
+    "district": "Apelviken",
+    "address": "Nils Kreugers väg 5",
+    "location": [
+      57.088536,
+      12.2427309
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "Tre uppvärmda utomhusbad",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 340 50 27 00",
+      "email": "info@varbergskusthotell.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://boka.varbergskusthotell.se/extras/d0a39ee1-19f8-4eff-bf9e-ab58f6784169"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Tre uppvärmda utomhusbad och bastu ingår. Åldersgränsen är 13 år."
+      ],
+      "links": [
+        {
+          "title": "Utomhusbad och spamiljöer",
+          "url": "https://varbergskusthotell.se/spa-varberg/"
+        },
+        {
+          "title": "Praktisk information",
+          "url": "https://varbergskusthotell.se/om-oss-varbergs-kusthotell/praktisk-information/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://varbergskusthotell.se/spa-varberg/",
+        "images": [
+          {
+            "url": "https://varbergskusthotell.se/wp-content/uploads/utepool_spa_varberg.jpg",
+            "caption": "Utomhusbadet på Varbergs Kusthotell"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "centralbadet-stockholm",
+    "name": "Centralbadet",
+    "operator": "Centralbadet",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "url": "https://centralbadet.se/pooler",
+    "hoursUrl": "https://centralbadet.se/renovering-2026",
+    "requiredSourceHeading": "Renovering 2026",
+    "closedPattern": "Pooler, bastur och gym håller stängt",
+    "closureText": "Stängt för renovering",
+    "district": "Norrmalm",
+    "address": "Drottninggatan 88 ög",
+    "location": [
+      59.33666,
+      18.06004
+    ],
+    "pools": [
+      {
+        "name": "Salongsbadet",
+        "kind": "lap",
+        "temperature": [
+          28,
+          30
+        ]
+      },
+      {
+        "name": "Termalpoolen",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ]
+      },
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ]
+      },
+      {
+        "name": "Kallbad",
+        "kind": "leisure",
+        "temperature": [
+          4,
+          4
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 8 21 88 21",
+      "email": "info@centralbadet.se"
+    },
+    "visit": {
+      "notes": [
+        "Badet är stängt för renovering. Centralbadet räknar preliminärt med att öppna igen våren 2027."
+      ],
+      "links": [
+        {
+          "title": "Renovering och återöppning",
+          "url": "https://centralbadet.se/renovering-2026"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://centralbadet.se/salongsbadet",
+        "images": [
+          {
+            "url": "https://static.thatsup.website/393/53221/responsive-images/FUJI6162___media_library_original_1371_914.jpg?v=1740561548",
+            "preview": "https://static.thatsup.website/393/53221/responsive-images/FUJI6162___media_library_original_562_375.jpg?v=1740561548",
+            "caption": "Salongsbadet på Centralbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "welcome-spa-barkarby",
+    "name": "Welcome Spa",
+    "operator": "Welcome Hotel",
+    "municipalityCode": "0123",
+    "format": "factsOnly",
+    "url": "https://www.welcomehotel.se/spa/",
+    "requiredText": "För gäster som inte bor på hotellet erbjuds endast dagspa-paket",
+    "environment": "outdoor",
+    "district": "Barkarby",
+    "address": "Notarievägen 5",
+    "location": [
+      59.405208,
+      17.869718
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 8 621 61 00",
+      "email": "info@welcomehotel.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://boka.welcomehotel.se/se/standalone-extras"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa för gäster utan övernattning förbokas med frukost, lunch eller middag.",
+        "Publicerade spatider för dagspa är 09:00–12:00, 13:00–16:00, 16:30–19:30 eller 20:00–23:00, beroende på paket.",
+        "Åldersgränsen är 16 år i målsmans sällskap. Särskilda regler gäller för barn under morgonpasset, se villkoren vid bokning."
+      ],
+      "links": [
+        {
+          "title": "Dagspa och besöksvillkor",
+          "url": "https://www.welcomehotel.se/spa/"
+        },
+        {
+          "title": "Pool och bastu",
+          "url": "https://www.welcomehotel.se/faciliteter/"
+        },
+        {
+          "title": "Kontakt och vägbeskrivning",
+          "url": "https://www.welcomehotel.se/kontakta-oss/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.welcomehotel.se/spa/",
+        "images": [
+          {
+            "url": "https://www.welcomehotel.se/wp-content/uploads/2026/01/Breakfast-SPA-1-1024x683.png",
+            "preview": "https://www.welcomehotel.se/wp-content/uploads/2026/01/Breakfast-SPA-1-300x200.png",
+            "caption": "Utomhuspoolen på Welcome Spa i Barkarby"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grand-hotel-nordic-spa",
+    "name": "Grand Hôtel Nordic Spa & Fitness",
+    "operator": "Grand Hôtel Stockholm",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "url": "https://grandhotel.se/spa-fitness/dagspa",
+    "requiredSourceHeading": "Dagspa",
+    "requiredText": "SPAENTRÉ: NORDISKA BADET DE LUXE",
+    "factsUrl": "https://grandhotel.se/spa/besok-nordic-spa-fitness",
+    "district": "Blasieholmen",
+    "address": "Södra Blasieholmshamnen 8",
+    "location": [
+      59.329688,
+      18.075492
+    ],
+    "pools": [
+      {
+        "name": "Spaets bassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Hydromassagepool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallvattenpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 8 679 35 75",
+      "email": "spa@grandhotel.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://spa.grandhotel.se/reservations/template/988/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Åldersgränsen är 16 år."
+      ],
+      "links": [
+        {
+          "title": "Dagspa och spaentré",
+          "url": "https://grandhotel.se/spa-fitness/dagspa"
+        },
+        {
+          "title": "Bassänger och spaavdelning",
+          "url": "https://grandhotel.se/spa/besok-nordic-spa-fitness"
+        },
+        {
+          "title": "Kontakt och öppettider",
+          "url": "https://grandhotel.se/spa/kontakt-och-oppettider"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://grandhotel.se/spa/besok-nordic-spa-fitness",
+        "images": [
+          {
+            "url": "https://grandhotel.se/sites/default/files/styles/max_1300x1300/public/images/2022/10/spa-pool.jpeg?itok=q0JD1W5H",
+            "preview": "https://grandhotel.se/sites/default/files/styles/max_900x900/public/images/2022/10/spa-pool.jpeg?itok=zMATd6c4",
+            "caption": "Bassängen på Grand Hôtel Nordic Spa & Fitness"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elements-spa-stockholm",
+    "name": "Elements Spa Stockholm",
+    "operator": "Clarion Hotel Stockholm",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "url": "https://elementsspa.co/stockholm/om-oss/",
+    "requiredSourceHeading": "Öppettider & Kontakt",
+    "requiredText": "PRIS – EXTERN GÄST",
+    "factsSelector": ".wp-block-column:has(> #h-om-ditt-besok)",
+    "environment": "mixed",
+    "district": "Södermalm",
+    "address": "Ringvägen 98",
+    "location": [
+      59.307541,
+      18.07494
+    ],
+    "pools": [
+      {
+        "name": "Relaxpool med inne- och utomhusdel",
+        "length": 10,
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 8 462 10 00",
+      "email": "reservation.elementsspa@strawberry.se"
+    },
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://elementsspastockholm.try.be/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagentré för gäster utan övernattning gäller i 2,5 timmar. Förboka för garanterad plats. Drop-in erbjuds i mån av plats.",
+        "Barn från 4 år och tonåringar har särskilda badtider, se spaets besöksinformation."
+      ],
+      "links": [
+        {
+          "title": "Spaentré, öppettider och badtider för barn",
+          "url": "https://elementsspa.co/stockholm/om-oss/"
+        },
+        {
+          "title": "Boka spaentré",
+          "url": "https://elementsspastockholm.try.be/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/stockholm/elements-spa-sodermalm/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/5Wq3vMVYnDUVTEcl6W40W3/16:9?width=1200&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/5Wq3vMVYnDUVTEcl6W40W3/16:9?width=480&format=jpg&quality=80&locale=sv",
+            "caption": "Relaxpoolen på Elements Spa Stockholm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotell-havsbaden-grisslehamn",
+    "name": "Hotell Havsbaden i Grisslehamn",
+    "operator": "Hotell Havsbaden",
+    "municipalityCode": "0188",
+    "format": "factsOnly",
+    "url": "https://hotellhavsbaden.se/spa",
+    "hoursUrl": "https://secure.techotel.dk/Halls/HallsStart.aspx?bookmode=23&lang=sv&hotelid=98536&trackno=301",
+    "factsUrl": "https://www.visitstockholm.se/o/hotell-havsbaden/",
+    "requiredText": "Boka Dagspa heldag på Hotell Havsbaden",
+    "environment": "mixed",
+    "district": "Grisslehamn",
+    "address": "Skatuddsvägen 18",
+    "location": [
+      60.0996595,
+      18.8143669
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Lågvattenbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 175 309 30",
+      "email": "info@hotellhavsbaden.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://secure.techotel.dk/Halls/HallsStart.aspx?bookmode=23&lang=sv&hotelid=98536&trackno=301"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa utan övernattning måste förbokas. Barn till och med 15 år får vistas i spaområdet kl. 13.00–17.00."
+      ],
+      "links": [
+        {
+          "title": "Dagspa, bad och öppettider",
+          "url": "https://hotellhavsbaden.se/spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://hotellhavsbaden.se/mediabank",
+        "images": [
+          {
+            "url": "https://ppmfzxvvolobufdehxoz.supabase.co/storage/v1/object/public/media-library/spa-pool/kontakt-poolen-natt.jpg",
+            "caption": "Utomhuspoolen på Hotell Havsbaden"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "season-spa-ekero",
+    "name": "Season Spa på Season Hotel",
+    "operator": "Season Hotel",
+    "municipalityCode": "0125",
+    "format": "factsOnly",
+    "url": "https://seasonhotel.se/spa",
+    "requiredSourceHeading": "Season Spa",
+    "requiredText": "Du kan boka dagspa utan övernattning",
+    "environment": "mixed",
+    "district": "Jungfrusund",
+    "address": "Ankarslingan 2",
+    "location": [
+      59.274148,
+      17.848046
+    ],
+    "pools": [
+      {
+        "name": "Varm inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varma utomhuspooler",
+        "kind": "leisure"
+      },
+      {
+        "name": "Infinitypool vid Mälaren",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 8 648 58 50",
+      "email": "spa@seasonhotel.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://booking.seasonhotel.se/extras/27b58a0f-4253-4a58-a932-b80eef76a011?currency=SEK"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa utan övernattning bokas för en vald tid.",
+        "18-årsgräns. Gäster från 14 år är välkomna med målsman. För barn 4–13 år finns särskilda familjetider."
+      ],
+      "links": [
+        {
+          "title": "Pooler, åldersgränser och familjetider",
+          "url": "https://seasonhotel.se/spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://seasonhotel.se/spa",
+        "images": [
+          {
+            "url": "https://cdn.prod.website-files.com/68e76b9d3f4e6bfc5ecd1463/6a82d3b0c7479729d0dea3df_DSC06474%20(1).jpg",
+            "caption": "Infinitypoolen vid Mälaren på Season Hotel"
+          },
+          {
+            "url": "https://cdn.prod.website-files.com/68e76b9d3f4e6bfc5ecd1463/6a82d298c5ebbe94fc4434af_Ska%CC%88rmavbild%202026-08-17%20kl.%2011.21.19.png",
+            "caption": "Poolmiljön på Season Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "selma-spa-sunne",
+    "name": "Selma Spa",
+    "operator": "Selma Spa",
+    "municipalityCode": "1766",
+    "format": "factsOnly",
+    "url": "https://selmaspa.se/dagspa-selma-spa-sunne/",
+    "factsUrl": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
+    "requiredSourceHeading": "Dagspa på Selma Spa",
+    "requiredText": "Dagspa heldag",
+    "environment": "mixed",
+    "district": "Sunne",
+    "address": "Sundsbergsvägen 3",
+    "location": [
+      59.8282719,
+      13.1288046
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Infinitypool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varma källan",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 565 166 10",
+      "email": "reservation@selmaspa.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Se och boka dagspapaket",
+        "url": "https://selmaspa.se/dagspa-selma-spa-sunne/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa bokas utan övernattning. Tillträdet gäller under tiden för valt dagspapaket.",
+        "Spaavdelningen har normalt 13-årsgräns. Särskilda familjeperioder och paket finns."
+      ],
+      "links": [
+        {
+          "title": "Pooler och bastur",
+          "url": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/"
+        },
+        {
+          "title": "Spatider och familjeperioder",
+          "url": "https://selmaspa.se/spa-i-varmland/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
+        "images": [
+          {
+            "url": "https://selmaspa.se/wp-content/uploads/2026/09/SELMASPA_SPA-VAR26-KM-65.webp",
+            "preview": "https://selmaspa.se/wp-content/uploads/2026/09/SELMASPA_SPA-VAR26-KM-65-768x512.webp",
+            "caption": "Inomhuspoolen på Selma Spa"
+          },
+          {
+            "url": "https://selmaspa.se/wp-content/uploads/2026/09/SELMASPA_SPA-VAR26-KM-9.webp",
+            "preview": "https://selmaspa.se/wp-content/uploads/2026/09/SELMASPA_SPA-VAR26-KM-9-768x512.webp",
+            "caption": "Infinitypoolen på Selma Spa med utsikt mot Fryken"
+          }
+        ]
+      }
+    ]
   }
 ]
