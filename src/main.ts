@@ -733,7 +733,10 @@ function renderChips(current = filters) {
     exclude: current.exclude ? t("alternative") : "",
     ...Object.fromEntries([...current.amenities].map(key => [key, t(key)])),
   }).filter(([, label]) => label);
-  chips.innerHTML = items.map(([key, label]) => `<button class="chip" data-remove="${key}" aria-label="${e(t("remove", { filter: label }))}">${key === "operator" ? operatorLogo(label, true) : e(label)}${icon("close", 15)}</button>`).join("")
+  chips.innerHTML = items.map(([key, label]) => {
+    const isOperator = key === "operator";
+    return `<button class="chip" data-remove="${key}" aria-label="${e(t("remove", { filter: label }))}"${isOperator ? ` data-tooltip="${e(label)}"` : ""}>${isOperator ? operatorLogo(label, true) : e(label)}${icon("close", 15)}</button>`;
+  }).join("")
     + (items.length ? `<button class="text-button clear" data-action="clear">${tHtml("clear")}</button>` : "");
   if (focusKey) [...chips.querySelectorAll("button")].find(button =>
     (button.dataset.remove ?? button.dataset.action) === focusKey)?.focus({ preventScroll: true });

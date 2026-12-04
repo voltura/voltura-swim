@@ -311,7 +311,7 @@ const operatorLogos = new Map([
   ["Ursand Resort & Camping", { src: `${base}operators/ursand.png`, kind: "local operator-logo-local-dark", width: 320, height: 138 }],
   ["Falu kommun", { src: `${base}operators/falu-kommun.svg`, kind: "local operator-logo-local-dark", width: 676, height: 222 }],
   ["Hotell Lappland", { src: `${base}operators/hotell-lappland.png`, kind: "local operator-logo-local-dark", width: 170, height: 174 }],
-  ["Gislaveds kommun", { src: `${base}operators/gislaveds-kommun.svg`, kind: "local operator-logo-local-dark", width: 256, height: 71.97 }],
+  ["Gislaveds kommun", { src: `${base}operators/gislaveds-kommun.svg`, kind: "local", width: 256, height: 71.97 }],
   ["Sävsjö kommun", { src: `${base}operators/savsjo-kommun.svg`, kind: "local operator-logo-local-dark", width: 791.87, height: 293.36 }],
   ["Anderstorp Simhall & Gym", { src: `${base}operators/anderstorp-simhall-gym.png`, kind: "local operator-logo-local-dark", width: 400, height: 156 }],
   ["Tjörnbro Arena", { src: `${base}operators/tjornbro-arena.png`, kind: "local operator-logo-local-dark", width: 300, height: 150 }],
