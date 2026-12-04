@@ -165,7 +165,7 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 @supports (appearance: base-select) {
   @media (forced-colors: none) {
     select, select::picker(select) { appearance:base-select; }
-    select { gap:8px; }
+    select { align-items:center; gap:8px; }
     select::picker-icon {
       content:""; flex:none; width:20px; height:20px; align-self:center;
       background:var(--accent-strong);
