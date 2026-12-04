@@ -22999,6 +22999,13 @@
         "pattern": "Hydrohex körs vattengympapass på en stor skärm.+Passen är förinspelade",
         "text": "Kommunens vattengympa på Österlenbadet följer förinspelade videopass."
       }]
+    }, {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/avgifterochbetalning.1159.html",
+      "title": "Entrévillkor för Österlenbadet",
+      "rules": [{
+        "pattern": "^Även besökande som inte planerar att bada betalar entréavgift\\.$",
+        "text": "Även medföljande som inte badar betalar entré."
+      }]
     }],
     "name": "Österlenbadet",
     "operator": "Tomelilla kommun",
@@ -23308,6 +23315,32 @@
   },
   {
     "id": "tosselilla-vattenlandet",
+    "visitPages": [{
+      "requiredText": "^Ledsagare kommer in gratis vid uppvisande av intyg\\.",
+      "url": "https://tosselilla.se/tillganglighet/",
+      "title": "Tillgänglighet och ledsagning på Tosselilla",
+      "rules": [{
+        "heading": "Ledsagning",
+        "pattern": "^Upp till två ledsagare får fri entré och åker med dig i attraktionerna\\. Behöver du fler än två ledsagare betalar extra ledsagare ordinarie pris\\.$",
+        "text": "Upp till två ledsagare går in gratis mot intyg. Ytterligare ledsagare betalar ordinarie entré."
+      }, {
+        "heading": "Intyg för ledsagning och anpassad kö",
+        "pattern": "^Underskrivet intyg uppvisas i informationen innanför entrén\\.",
+        "text": "Visa det underskrivna intyget i informationen innanför entrén."
+      }, {
+        "heading": "Intyg för ledsagning och anpassad kö",
+        "pattern": "^Internationella ledsagarkort och EU:s Disability Card gäller också\\.$",
+        "text": "Internationella ledsagarkort och EU:s Disability Card gäller också."
+      }]
+    }],
+    "amenitiesPages": [{
+      "url": "https://tosselilla.se/tillganglighet/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "Det finns handikappanpassade toaletter och även skötrum vid entrén, vattenland och vid tivoliland\\.",
+        "summary": "Det finns rullstolsanpassade toaletter i Vattenlandet."
+      }
+    }],
     "amenitiesPage": {
       "url": "https://tosselilla.se/vattenland/",
       "selector": ".entry-content p:contains('För att fylla på med energi finns det gott om matställen')",
@@ -28166,6 +28199,16 @@
   },
   {
     "id": "holjebadet",
+    "visitPages": [{
+      "requiredText": "^Kompiskortet innebär att den som har kortet betalar som vanligt, men kompisen som följer med får fri entré och deltar utan kostnad\\.",
+      "url": "https://olofstrom.se/uppleva-och-gora/fritid-for-alla/kompiskortet",
+      "title": "Kompiskortet i Olofström",
+      "rules": [{
+        "heading": "Här kan du använda ditt Kompiskort",
+        "pattern": "^Holjebadet(?: Öppnas i nytt fönster\\.)? [-–] Entré till bad och gym, under kassans öppettider$",
+        "text": "Med Kompiskortet går en stödperson in gratis när du betalar badentré under kassans öppettider."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
       "selector": "main li:contains('Kiosk med glass- och godisförsäljning')",
@@ -28174,6 +28217,11 @@
     },
     "amenitiesPages": [{
       "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
+      "accessibilityGuide": {
+        "heading": "Detta finns i anläggningen",
+        "pattern": "lift \\(medtag egen sele\\) i omklädningsrummet Delfinen samt sittlift ner i stora bassängen\\. Tänk på att för att ta sig till Delfinen behöver man passera de ordinarie omklädningsrummen\\.",
+        "summary": "Sittlift finns i stora bassängen. Ta med egen sele till liften i omklädningsrummet Delfinen, som nås via de ordinarie omklädningsrummen."
+      },
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "Massagepool i en nyrenoverad relaxavdelning" }
     }],
@@ -28380,6 +28428,11 @@
     "id": "victoriabadet",
     "amenitiesPage": {
       "url": "https://valjeviken.se/victoriabadet/",
+      "accessibilityGuide": {
+        "heading": "Våra bassänger",
+        "pattern": "Alla bassänger är tillgänglighetsanpassade\\.",
+        "summary": "Valjeviken uppger att alla bassänger är tillgänglighetsanpassade."
+      },
       "selector": ".et_pb_blurb_description p:contains('Vi har en liten kiosk')",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Vi har en liten kiosk där vi säljer kaffe, läsk, kakor och lite godis\\.$" }
@@ -28461,6 +28514,13 @@
         "pattern": "^Hydrohex är en ny typ av virtuell vattenträning där klasser visas på en skärm från sidan av bassängen\\.",
         "text": "Vattenträningen i Ronneby simhall följer videopass som visas vid bassängen."
       }]
+    }, {
+      "url": "https://www.ronneby.se/omsorg--hjalp/sarskilt-stod/funktionsnedsattning/kompiskortet.html",
+      "title": "Kompiskortet i Ronneby",
+      "rules": [{
+        "pattern": "^Simhallen i Ronneby \\(allmänhetsbadet\\) [-–] Gå två till priset av en\\.$",
+        "text": "Med Kompiskortet går en stödperson in gratis på allmänhetsbadet när du betalar badentré."
+      }]
     }],
     "name": "Ronneby simhall",
     "municipalityCode": "1081",
@@ -28519,6 +28579,30 @@
   },
   {
     "id": "brunnsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
+      "accessibilityGuide": {
+        "heading": "Finns det tillgång till stollift eller rullstol för badet?",
+        "pattern": "Ja, vi erbjuder rullstol för att underlätta badet för våra besökare med särskilda behov\\. Kontakta oss gärna i förväg för att säkerställa att utrustningen är tillgänglig vid ert besök\\.",
+        "summary": "Rullstol finns för badbesök. Kontakta badet i förväg för att kontrollera tillgången."
+      }
+    }],
+    "visitPages": [{
+      "url": "https://www.ronneby.se/omsorg--hjalp/sarskilt-stod/funktionsnedsattning/kompiskortet.html",
+      "title": "Kompiskortet i Ronneby",
+      "rules": [{
+        "pattern": "^Brunnsbadet [-–] Gå två till priset av en\\.$",
+        "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
+      }]
+    }, {
+      "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
+      "title": "Ledsagarintyg på Brunnsbadet",
+      "rules": [{
+        "heading": "Erbjuder ni gratis inträde för ledsagare?",
+        "pattern": "^Vid ledsagning köps ordinarie biljett och en barnbiljett \\(så blir de kostnadsfritt för ledsagaren\\)\\. Vid betalning i entrékassan hjälper personalen till\\. Tag med intyg från sjukvården, skola eller assistentbolag och visa upp detta i entrékassan\\.$",
+        "text": "En ledsagare går in gratis med intyg från sjukvården, skolan eller assistansbolaget. Visa intyget i entrékassan, där personalen hjälper till med biljetten."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.ronneby.se/download/18.52ec987319c88eb5fde40662/1772526813331/Protokoll%20teknik-%2C%20fritid-och%20kulturn%C3%A4mnden%202026-02-23%20%C2%A7%C2%A7%2039-72.pdf#page=21",
       "pdfPage": 21,
@@ -32974,6 +33058,23 @@
   },
   {
     "id": "vaggabadet",
+    "visitPages": [{
+      "linkedFrom": "https://www.karlshamn.se/omsorg-och-hjalp/funktionsnedsattning/stod-i-vardagen/kompiskortet/",
+      "url": "https://www.karlshamn.se/omsorg-och-hjalp/funktionsnedsattning/stod-i-vardagen/kompiskortet/har-galler-kompiskortet-i-karlshamn/",
+      "title": "Kompiskortet i Karlshamn",
+      "rules": [{
+        "pattern": "^Väggabadet Gå två betala för en\\.",
+        "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
+      }]
+    }, {
+      "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/",
+      "selector": ".the_content_div p:contains('Relax')",
+      "title": "Relaxentré på Väggabadet",
+      "rules": [{
+        "pattern": "^Relax \\d+ kr$",
+        "text": "Relaxentré säljs som tillägg till badentrén."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://vaggabadet.karlshamn.se/bra-att-veta/tillganglighet/",
       "accessibilityGuide": {
@@ -32990,15 +33091,6 @@
       "selector": ".the_content_div p:contains('Relax')",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "^Relax \\d+ kr$" }
-    }],
-    "visitPages": [{
-      "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/",
-      "selector": ".the_content_div p:contains('Relax')",
-      "title": "Relaxentré på Väggabadet",
-      "rules": [{
-        "pattern": "^Relax \\d+ kr$",
-        "text": "Relaxentré säljs som tillägg till badentrén."
-      }]
     }],
     "name": "Väggabadet",
     "operator": "Karlshamns kommun",

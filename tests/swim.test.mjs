@@ -1801,6 +1801,48 @@ test("Alvesta companion admission matches only the named row on the currently li
   assert.ok(!section(noLongerLinked).visit.notes.includes(rule.text));
 });
 
+test("Ronneby companion offers stay with the named pool and an FAQ question cannot verify a lift", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const indoor = venues.find(entry => entry.id === "ronneby-simhall");
+  const outdoor = venues.find(entry => entry.id === "brunnsbadet");
+  const kallinge = venues.find(entry => entry.id === "kallinge-simhall");
+  const [indoorCard] = indoor.visitPages;
+  const [outdoorCard, certificate] = outdoor.visitPages;
+  const [{ accessibilityGuide }] = outdoor.amenitiesPages;
+  const date = "2026-12-04";
+  const stamp = date + "T08:30:00Z";
+  const opening = "<main>" + [indoor, kallinge].map(({ name }) => '<div class="sv-text-portlet"><button>' + name +
+    "</button><table><tr><th>Dag</th><th>Aktivitet</th><th>Tid</th></tr>" +
+    "<tr><td>Fredag</td><td>Allmänbad</td><td>09.00–16.00</td></tr></table></div>").join("") + "</main>";
+  const paragraph = "Ja, vi erbjuder rullstol för att underlätta badet för våra besökare med särskilda behov. " +
+    "Kontakta oss gärna i förväg för att säkerställa att utrustningen är tillgänglig vid ert besök.";
+  const run = async (rows, answer, previous) => importRegistered(async requested => {
+    if (requested === indoorCard.url) return "<main>" + rows.map(row => "<p>" + row + "</p>").join("") + "</main>";
+    if (requested === certificate.url) return "<main><h2>" + accessibilityGuide.heading + "</h2><p>" + answer + "</p></main>";
+    if (requested === indoor.hoursUrl) return opening;
+    if (requested === outdoor.hoursUrl) return "<main><p>Brunnsbadet är stängt för säsongen</p></main>";
+    if ([indoor.url, outdoor.url, kallinge.url].includes(requested)) return "<main><h1>Bad</h1></main>";
+    throw new Error("Unrelated fixture URL");
+  }, async (label, read) => {
+    if (![indoor.name, outdoor.name, kallinge.name].includes(label) && !URL.canParse(label)) return;
+    try { return await read(); } catch { return undefined; }
+  }, previous, stamp, date);
+  const scope = (facilities, venue) => facilities.flatMap(entry => entry.sections).find(section => section.id === venue.id);
+  const indoorOffer = "Simhallen i Ronneby (allmänhetsbadet) - Gå två till priset av en.";
+  const outdoorOffer = "Brunnsbadet - Gå två till priset av en.";
+
+  const offered = await run([indoorOffer, outdoorOffer], paragraph);
+  assert.ok(scope(offered, indoor).visit.notes.includes(indoorCard.rules[0].text));
+  assert.ok(scope(offered, outdoor).visit.notes.includes(outdoorCard.rules[0].text));
+  assert.ok(!scope(offered, kallinge).visit.notes.some(note => note.includes("Kompiskortet")));
+  assert.deepEqual(scope(offered, outdoor).amenities.accessible, { available: true, source: { url: certificate.url, checkedAt: stamp } });
+
+  const stillIndoorOnly = await run([indoorOffer], "Kontakta oss gärna i förväg.", { facilities: offered });
+  assert.ok(scope(stillIndoorOnly, indoor).visit.notes.includes(indoorCard.rules[0].text));
+  assert.ok(!scope(stillIndoorOnly, outdoor).visit.notes.includes(outdoorCard.rules[0].text));
+  assert.equal(scope(stillIndoorOnly, outdoor).amenities.accessible?.available ?? null, null);
+});
+
 test("Ekbacksbadet refreshes the indoor hot tub count and preserves its source on a request failure", async () => {
   const home = "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet";
   const details = home + "/om-badet.html";
