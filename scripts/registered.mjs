@@ -17289,7 +17289,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.poolDetailsFormat === "lundOutdoor") {
           await refreshLundKamratkort(facility.sections[0], prior, venue, fetchOfficial, trySource);
         }
-        for (const { url, keys = [], selector, evidence, unavailableEvidence, accessibilityGuide, reviewedMap,
+        for (const { url, keys = [], selector, heading, evidence, unavailableEvidence, accessibilityGuide, reviewedMap,
           pdfPage = accessibilityGuide?.pdfPage, validTo } of amenityPages) {
           if (validTo && validTo < today) continue;
           const section = facility.sections[0];
@@ -17324,9 +17324,16 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
                 scope.find("script, style, template, noscript").remove();
                 scope.find("br").replaceWith("\n");
               }
-              lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
-              const heading = accessibilityGuide?.heading;
-              accessLines = heading ? facilityPageText(page, heading) : lines;
+              if (heading) {
+                lines = facilityPageText(page, heading);
+                if (!lines.some(line => line.toLocaleLowerCase("sv") !== heading.toLocaleLowerCase("sv"))) {
+                  throw new Error("Missing content under reviewed amenity heading: " + heading);
+                }
+              } else {
+                lines = scope ? scope.text().split("\n").map(normal).filter(Boolean) : visitorInfoLines(page);
+              }
+              const guideHeading = accessibilityGuide?.heading;
+              accessLines = guideHeading ? facilityPageText(page, guideHeading) : lines;
             }
             const offers = keys.length ? reviewedAmenityOffers(lines, venue.name, { evidence, unavailableEvidence }) : {};
             if (!accessibilityGuide) return { offers };

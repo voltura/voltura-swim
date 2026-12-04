@@ -517,11 +517,13 @@
   },
   {
     "id": "halledals-sport-och-simhall",
-    "amenitiesPages": [{
-      "url": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall/priser-halledals-sport--och-simhall.html",
-      "keys": ["sauna"],
-      "evidence": { "sauna": "^Priser för bad och bastu$" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall/priser-halledals-sport--och-simhall.html",
+        "keys": ["sauna", "classes"],
+        "evidence": {"sauna": "^Priser för bad och bastu$", "classes": "Priser för gruppträning, gym och bad"}
+      }
+    ],
     "name": "Hälledals sport- och simhall",
     "municipalityCode": "2280",
     "operator": "Härnösands kommun",
@@ -1177,6 +1179,13 @@
   },
   {
     "id": "hoors-bad-och-sportcentrum",
+    "amenitiesPages": [
+      {
+        "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Cafeterian är öppen när badet är öppet för allmänheten\\."}
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/tillganglighetsanpassning/",
       "accessibilityGuide": {
@@ -6833,6 +6842,13 @@
   },
   {
     "id": "badet-vargarda",
+    "amenitiesPages": [
+      {
+        "url": "https://vargarda.se/fritid-natur-och-kultur/simhall---badet/om-badet-simhallen.html",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "en liten kiosk där du kan köpa snacks eller något att dricka"}
+      }
+    ],
     "name": "Badet – Vårgårda simhall",
     "municipalityCode": "1442",
     "operator": "Vårgårda kommun",
@@ -7385,6 +7401,13 @@
   },
   {
     "id": "utebadet-kungalv",
+    "amenitiesPages": [
+      {
+        "url": "https://www.kungalv.se/kultur--fritid/bada/utebadet/",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Kiosk \\(glass, godis, dricka, kaffe, te med mera\\)\\."}
+      }
+    ],
     "name": "Utebadet i Kungälv",
     "municipalityCode": "1482",
     "operator": "Kungälvs Handbollklubb",
@@ -8224,11 +8247,17 @@
   },
   {
     "id": "pepparrotsbadet",
-    "amenitiesPages": [{
-      "url": "https://enkoping.se/underwebbar/pepparrotsbadet.html",
-      "keys": ["relaxArea", "divingTower"],
-      "evidence": { "divingTower": "våga dig på hopptornet" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://enkoping.se/underwebbar/pepparrotsbadet.html",
+        "keys": ["relaxArea", "divingTower"],
+        "evidence": {"divingTower": "våga dig på hopptornet"}
+      },
+      {
+        "url": "https://enkoping.se/underwebbar/pepparrotsbadet/kontakt-och-oppettider.html",
+        "accessibilityGuide": {"pattern": "Handikappanpassade toaletter med larm och kontrastmarkeringar", "summary": "Tillgängliga toaletter med larm och kontrastmarkeringar."}
+      }
+    ],
     "name": "Pepparrotsbadet",
     "municipalityCode": "0381",
     "operator": "Enköpings kommun",
@@ -8776,6 +8805,13 @@
   },
   {
     "id": "aspenbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/aspenbadet.html",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "I simhallen finns en kiosk där du kan köpa glass, godis, fika och dryck\\."}
+      }
+    ],
     "name": "Aspenbadet",
     "operator": "Tierps kommun",
     "municipalityCode": "0360",
@@ -9925,6 +9961,12 @@
   },
   {
     "id": "lovangers-badhus",
+    "amenitiesPages": [
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/lovangers-badhus",
+        "accessibilityGuide": {"pattern": "Hiss finns i anknytning till badet\\.", "summary": "Hiss finns i anslutning till badet. Fråga i kassan om du behöver byta om enskilt."}
+      }
+    ],
     "visitPages": [
       {
         "url": "https://www.folketshuslovanger.se/badhus-lovanger/",
@@ -12085,6 +12127,13 @@
   },
   {
     "id": "plasket-vansbro",
+    "amenitiesPages": [
+      {
+        "url": "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/plasket-utomhusbassang.html",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Kiosk med försäljning"}
+      }
+    ],
     "name": "Plasket",
     "municipalityCode": "2021",
     "operator": "Vansbrosimningen",
@@ -13635,6 +13684,18 @@
   },
   {
     "id": "lagedammsbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/cafebadtillbehor/",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "På Lågedammsbadet kan du både fika och äta lättare mat\\."}
+      },
+      {
+        "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/vara-trivselregler/",
+        "keys": ["divingTower"],
+        "evidence": {"divingTower": "ett 3meters hopptorn"}
+      }
+    ],
     "poolLaneCounts": {
       "selector": "main .c-accordion__item__content p",
       "prefixes": { "25-metersbassängen": "Under inomhussäsongen erbjuder vi motionssimning där bassängen rymmer" }
@@ -13895,6 +13956,13 @@
   },
   {
     "id": "osby-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall.html",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "finns en kiosk där du kan köpa fika\\."}
+      }
+    ],
     "name": "Osby simhall",
     "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall.html",
     "municipalityCode": "1273",
@@ -13951,6 +14019,13 @@
   },
   {
     "id": "lonsboda-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "finns en kiosk där du kan köpa fika\\."}
+      }
+    ],
     "name": "Lönsboda simhall",
     "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html",
     "municipalityCode": "1273",
@@ -14920,6 +14995,12 @@
   },
   {
     "id": "brahogsbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/inomhusbadet/",
+        "accessibilityGuide": {"pattern": "Badet är tillgänglighetsanpassat", "summary": "Kommunen beskriver inomhusbadet som tillgänglighetsanpassat."}
+      }
+    ],
     "name": "Bråhögsbadet",
     "municipalityCode": "1230",
     "operator": "Staffanstorps kommun",
@@ -15898,6 +15979,14 @@
   },
   {
     "id": "tobisviksbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+        "heading": "Tobisviksbadet",
+        "keys": ["divingTower"],
+        "evidence": {"divingTower": "ny tre meter hög hopp-plattform"}
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_46efd5d5196c8e877443a167",
       "selector": "#svid12_46efd5d5196c8e877443a167 li:contains('Kiosk med lättare försäljning')",
@@ -16002,6 +16091,14 @@
   },
   {
     "id": "sankt-olofsbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+        "heading": "Sankt Olofsbadet",
+        "keys": ["divingTower"],
+        "evidence": {"divingTower": "ett tre meter högt hopptorn"}
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd149a0",
       "selector": "#svid12_3712e684197a1f99fdd149a0 li:contains('Kiosk')",
@@ -16056,6 +16153,13 @@
   },
   {
     "id": "gimo-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/gimo-simhall/",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "En kiosk med snacks, dryck och kaffe finns inne på anläggningen\\."}
+      }
+    ],
     "name": "Gimo simhall",
     "operator": "Östhammars kommun",
     "municipalityCode": "0382",
@@ -16176,6 +16280,12 @@
   },
   {
     "id": "alundabadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
+        "accessibilityGuide": {"pattern": "På området finns även RWC och dusch med omklädningsrumsmöjligheter\\.", "summary": "På området finns tillgänglig toalett samt dusch och möjlighet till omklädning."}
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
       "selector": "#middle-main li:contains('På området finns en kiosk')",
@@ -16354,12 +16464,14 @@
   },
   {
     "id": "orebadet",
-    "amenitiesPages": [{
-      "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/orebadet.html",
-      "keys": ["divingTower"],
-      "evidence": { "divingTower": "^Hopptorn \\d+ m och \\d+ m$" },
-      "accessibilityGuide": { "pattern": "^Vi har även handikappshiss till vår stora bassäng\\." }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/orebadet.html",
+        "keys": ["divingTower", "cafe"],
+        "evidence": {"divingTower": "^Hopptorn \\d+ m och \\d+ m$", "cafe": "Kiosk med glass, snacks, varm och kall dryck och lättare mat"},
+        "accessibilityGuide": {"pattern": "^Vi har även handikappshiss till vår stora bassäng\\."}
+      }
+    ],
     "name": "Orebadet",
     "municipalityCode": "1265",
     "operator": "Sjöbo kommun",
@@ -16612,6 +16724,13 @@
   },
   {
     "id": "fagerstahallen",
+    "amenitiesPages": [
+      {
+        "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/sportcafeet",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Sportcaféet finns centralt beläget i Fagerstahallen"}
+      }
+    ],
     "amenitiesPage": {
       "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/tillganglighet",
       "accessibilityGuide": {
@@ -16702,6 +16821,13 @@
   },
   {
     "id": "fagerstahallen-utebad",
+    "amenitiesPages": [
+      {
+        "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/sportcafeet",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Här kan du njuta av såväl mat som dryck från både inom- och utomhusbadet"}
+      }
+    ],
     "amenitiesPage": {
       "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/tillganglighet",
       "accessibilityGuide": {
@@ -18487,6 +18613,12 @@
   },
   {
     "id": "malenbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.bastad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/malenbadet.html",
+        "accessibilityGuide": {"pattern": "Handikapptoalett med dusch\\.", "summary": "Det finns en tillgänglig toalett med dusch."}
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.bastad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/malenbadet.html",
       "keys": ["cafe"],
@@ -19676,11 +19808,14 @@
   },
   {
     "id": "torsbybadet",
-    "amenitiesPages": [{
-      "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.5e596bbf19ed4536d5e488a5.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "Ja cafeteria finns" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.5e596bbf19ed4536d5e488a5.html",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Ja cafeteria finns"},
+        "accessibilityGuide": {"pattern": "ett bås som är tillgänglighetsanpassat med lyft", "summary": "Flexiomklädningsrum med tillgänglighetsanpassat bås och lyft. Boka rummet i receptionen."}
+      }
+    ],
     "name": "TorsbyBadet",
     "municipalityCode": "1737",
     "operator": "Torsby kommun",
@@ -21344,6 +21479,14 @@
   },
   {
     "id": "arabadet-lima",
+    "amenitiesPages": [
+      {
+        "url": "https://malung-salen.se/kultur-och-fritid/badplatser",
+        "heading": "Äråbadet",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Finns också lekplats, volleybollplan och kiosk\\."}
+      }
+    ],
     "name": "Äråbadet",
     "operator": "Lima Besparingsskog",
     "municipalityCode": "2023",
@@ -21920,12 +22063,13 @@
       {
         "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html",
         "keys": ["divingTower"],
-        "evidence": { "divingTower": "Trampoliner på \\d+ och \\d+ meters höjd samt ett \\d+ meters hopptorn" }
+        "evidence": {"divingTower": "Trampoliner på \\d+ och \\d+ meters höjd samt ett \\d+ meters hopptorn"}
       },
       {
         "url": "https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/infordittbesokpaparkbadet.21129.html",
         "keys": ["relaxArea"],
-        "unavailableEvidence": { "relaxArea": "den del av byggnaden där äventyrsbadet, relaxen och yogasalen ligger\\. Utredningens slutsats är att dessa delar inte kommer att kunna öppna igen\\." }
+        "unavailableEvidence": {"relaxArea": "den del av byggnaden där äventyrsbadet, relaxen och yogasalen ligger\\. Utredningens slutsats är att dessa delar inte kommer att kunna öppna igen\\."},
+        "accessibilityGuide": {"pattern": "På entréplan finns en RWC-toalett samt ett omklädningsrum för personer med rörelsenedsättning", "summary": "Tillgänglig toalett och omklädningsrum på entréplan. Omklädningsrummet har taklift med handtag. Lyftduk tillhandahålls inte."}
       }
     ],
     "name": "Parkbadet",
@@ -23229,6 +23373,14 @@
   },
   {
     "id": "nybrostrandsbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/nybrostrandsbadet",
+        "accessibilityGuide": {"pattern": "Mellan omklädningsrummen finns en större handikapptoalett", "summary": "En tillgänglig toalett med skötbord finns mellan omklädningsrummen."},
+        "keys": ["cafe"],
+        "evidence": {"cafe": "I kiosken säljer vi godis, glass, enklare mat samt dryck\\."}
+      }
+    ],
     "poolTemperatures": {"allPoolsPrefix": "Anläggningen har tempererat vatten"},
     "name": "Nybrostrandsbadet",
     "operator": "Ystads kommun",
@@ -23355,6 +23507,13 @@
   },
   {
     "id": "ekuddens-utebassanger",
+    "amenitiesPages": [
+      {
+        "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/om-ekuddens-utebassanger",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Vi har en kiosk som erbjuder godis, dricka, korv och glass"}
+      }
+    ],
     "poolTemperatures": {"allPoolsPrefix": "På Ekuddens utebad finns tre olika bassänger som alla håller"},
     "name": "Ekuddens utebassänger",
     "operator": "Mariestads kommun",
@@ -25704,6 +25863,13 @@
   },
   {
     "id": "vinslovs-friluftsbad",
+    "amenitiesPages": [
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "I kiosken kan du förse dig med glass, godis och kalla drycker\\."}
+      }
+    ],
     "contactUrl": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad",
     "contactSelector": "#svid12_4079dbcb182e790570350c",
     "name": "Vinslövs friluftsbad",
@@ -27135,6 +27301,13 @@
   },
   {
     "id": "flobybadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.falkoping.se/odenbadet/flobybadet",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "kiosk med fika, kaffe, glass och godis"}
+      }
+    ],
     "ignoredAmenityLinks": ["https://www.falkoping.se/odenbadet/relaxavdelningen"],
     "name": "Flobybadet",
     "operator": "Falköpings kommun",
@@ -27177,6 +27350,13 @@
   },
   {
     "id": "stenstorpsbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.falkoping.se/odenbadet/stenstorpsbadet",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "kiosk med fika, kaffe, glass och godis"}
+      }
+    ],
     "ignoredAmenityLinks": ["https://www.falkoping.se/odenbadet/relaxavdelningen"],
     "name": "Stenstorpsbadet",
     "operator": "Falköpings kommun",
@@ -35969,15 +36149,23 @@
     "format": "datedLimeparkCalendar",
     "id": "vara-badhus",
     "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html", "accessibilityGuide": { "pattern": "^Portabel lift finns till flertalet pooler\\. Detta kräver att badgästen har en medföljande ledsagare/assistent\\b" } },
-    "amenitiesPages": [{
-      "url": "https://vara.se/varabadhus/motionssimochvattengymnastik/gym.1316.html",
-      "keys": ["gym"],
-      "evidence": { "gym": "^Actic driver det moderna gymmet i Vara badhus\\." }
-    }, {
-      "url": "https://vara.se/varabadhus/matochdryck.1236.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "Köket stänger 30 minuter innan Vara badhus stänger" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://vara.se/varabadhus/motionssimochvattengymnastik/gym.1316.html",
+        "keys": ["gym"],
+        "evidence": {"gym": "^Actic driver det moderna gymmet i Vara badhus\\."}
+      },
+      {
+        "url": "https://vara.se/varabadhus/matochdryck.1236.html",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Köket stänger 30 minuter innan Vara badhus stänger"}
+      },
+      {
+        "url": "https://www.vara.se/varabadhus/varabadhus/varabadhus/relaxenochoasen.1308.html",
+        "keys": ["relaxArea"],
+        "evidence": {"relaxArea": "Koppla av i vår relaxavdelning med bubbelbad"}
+      }
+    ],
     "name": "Vara badhus",
     "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html",
     "address": "Allégatan 45",
@@ -37937,6 +38125,13 @@
   },
   {
     "id": "stromsunds-camping-friluftsbad",
+    "amenitiesPages": [
+      {
+        "url": "https://www.stromsund.se/1790.html",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "Sommartid är gatuköket vid badet öppet\\."}
+      }
+    ],
     "name": "Strömsunds camping friluftsbad",
     "municipalityCode": "2313",
     "operator": "Strömsunds kommun",

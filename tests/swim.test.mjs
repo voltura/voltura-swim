@@ -1621,6 +1621,29 @@ test("visitor amenities require evidence in the venue content or a related offic
   assert.equal(section.visit.links[0].url, url);
 });
 
+test("registered municipal amenities stay within the named pool on a shared page", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "arabadet-lima");
+  const { url } = venue.amenitiesPages.find(page => page.heading === "Äråbadet");
+  const firstCheck = "2026-12-04T10:00:00Z";
+  const secondCheck = "2026-12-04T10:30:00Z";
+  const render = (heading, term) => `<main><h1>Badplatser</h1><p>Äråbadet i Limedsforsen Öppet: Alla dagar 10:00–16:00</p>
+    <h2>${heading}</h2><p>${term}</p>
+    <h2>Grannbadet</h2><p>Finns också lekplats, volleybollplan och kiosk.</p></main>`;
+  const run = (page, checkedAt, previous) => importRegistered(async () => page, async (label, read) => {
+    if (![venue.name, url].includes(label)) return;
+    try { return await read(); } catch (error) {
+      if (!error.message.startsWith("Missing content under reviewed amenity heading:")) throw error;
+      return undefined;
+    }
+  }, previous, checkedAt, "2026-12-04");
+  const [unrelated] = await run(render("Äråbadet", "Utomhusbassäng."), firstCheck);
+  assert.equal(unrelated.sections[0].amenities.cafe, undefined);
+  const [confirmed] = await run(render("Äråbadet", "Finns också lekplats, volleybollplan och kiosk."), firstCheck);
+  const [retained] = await run(render("Detaljer uppdateras", "Utomhusbassäng."), secondCheck, { facilities: [confirmed] });
+  assert.deepEqual(retained.sections[0].amenities.cafe, { available: true, source: { url, checkedAt: firstCheck } });
+});
+
 test("shared municipal menus do not add another pool's relaxation area", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const malmo = "https://malmo.se/Uppleva-och-gora/Bada-och-simma/";
