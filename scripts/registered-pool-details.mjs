@@ -404,7 +404,12 @@ export function skellefteaPoolDetails($, source) {
     const kind = namedBasins.get(name.toLocaleLowerCase("sv"));
     if (kind) {
       const restricted = /allmänna tiderna är bara för dig med speciella behov/iu.test(text);
-      pools.push({ name: restricted ? name + " (för personer med särskilda behov)" : name, kind, ...temperatures(text) });
+      pools.push({
+        name: restricted ? name + " (för personer med särskilda behov)" : name,
+        kind,
+        ...temperatures(text),
+        ...(restricted && { restricted: true }),
+      });
       if (restricted || /(?:djup|avsats)/iu.test(text)) notes.push(text);
       continue;
     }

@@ -1085,6 +1085,7 @@ test("facility schedules and pool measurements follow the current operator page"
   assert.match(details.pools[3].name, /särskilda behov/u);
   assert.deepEqual(details.pools[3].temperature, [34, 34]);
   assert.equal(details.schedules[0].url, "https://example.com/schema");
+  assert.equal(details.pools[3].restricted, true);
 });
 
 test("Ersbodabadet imports public Valei sessions separately from baby swimming", () => {
@@ -3815,6 +3816,33 @@ test("Actic and partner pool temperatures follow their named basin and published
     refreshNamedPoolTemperatures(retry, section, config, undefined, { ...source, checkedAt: "2026-12-04T08:30:00Z" });
     assert.deepEqual(retry.pools, section.pools);
   }
+});
+
+test("Byske and Kalix attach published temperatures to the named basins", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const checkedAt = "2026-12-04T08:30:00Z";
+  const byske = registry.find(entry => entry.id === "byske-badhus");
+  const byskePlace = skellefteaPoolDetails(load('<div class="sol-collapsible"><h2><button>Våra bassänger</button></h2>' +
+    '<div class="sv-decoration-content"><p><strong>Simbassäng:</strong> Det är 3 meter djupt.</p>' +
+    '<p><strong>Barnbassäng:</strong> Bassängens temperatur är 33 grader.</p></div></div>'), byske.url);
+  const byskeSource = { url: byske.poolTemperatures.url, checkedAt };
+  refreshNamedPoolTemperatures(byskePlace, undefined, byske.poolTemperatures,
+    "<main><p>Simbassäng: Bassängens temperatur är 28 grader. Djupaste delen är 3 m.</p>" +
+    "<p>Barnbassäng: Bassängens temperatur är 33 grader.</p></main>", byskeSource);
+  assert.deepEqual(byskePlace.pools.map(pool => [pool.name, pool.temperature, pool.temperatureSource]), [
+    ["Simbassäng", [28, 28], byskeSource], ["Barnbassäng", [33, 33], undefined],
+  ]);
+
+  const kalix = registry.find(entry => entry.id === "kalix-sportcity");
+  const kalixPlace = { pools: kalix.pools };
+  const kalixSource = { url: kalix.poolTemperatures.url, checkedAt };
+  refreshNamedPoolTemperatures(kalixPlace, undefined, kalix.poolTemperatures,
+    '<main><div class="page-article-introduction"><p>I SportCitys stora bassäng är det alltid 28 grader.</p></div>' +
+    '<div class="editor-content"><p>I badet finns flera bassänger. Vi erbjuder barnbassäng 32 grader, 25 meters bassäng 28 grader. ' +
+    "Vi har också bubbelpool och bastu.</p></div></main>", kalixSource);
+  assert.deepEqual(kalixPlace.pools.map(pool => [pool.name, pool.temperature, pool.temperatureSource]), [
+    ["Stora bassängen", [28, 28], kalixSource], ["Barnbassängen", [32, 32], kalixSource], ["Bubbelpool", undefined, undefined],
+  ]);
 });
 
 test("Aquarena scopes basin temperatures and expires dated renovation details", async () => {

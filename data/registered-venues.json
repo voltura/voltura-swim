@@ -3293,6 +3293,16 @@
         "pattern": "^Kombinationskort \\(Idrottshall \\+ simhall\\)$",
         "text": "Gymmet ligger i Aspens idrottshallar. Ett kombinationskort gäller för både idrottshall och simhall."
       }]
+    }, {
+      "url": "https://www.haparanda.se/nyheter/nyheter/2024-12-12-haparandas-nya-sim--och-sportanlaggning",
+      "title": "Bassängdjup i Haparanda simhall",
+      "selector": "p.env-text-caption-01",
+      "rules": [
+        {
+          "pattern": "^Stora bassängen som är 25 meter lång\\. Djupaste delen är 3,5 meter\\.",
+          "text": "Haparanda simhalls 25-metersbassäng är 3,5 meter djup som mest."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
@@ -8935,6 +8945,16 @@
         "pattern": "^Vitbergsbadet: Medföljande kompis badar gratis\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis."
       }]
+    }, {
+      "url": "https://skellefteacamping.se/skelleftea/aktiviteter/aktivitetstips/aktiviteter/2025-04-28-vitbergsbadet",
+      "title": "Bassänger på Vitbergsbadet",
+      "selector": "main p",
+      "rules": [
+        {
+          "pattern": "(?:^|\\. )Här finns något för alla\\s*[-–]\\s*vågmaskin, vattenrutschbana, barnpool, varmvatten- och bubbelpool\\.$",
+          "text": "Vitbergsbadet har både varmvattenbassäng och bubbelpool utöver vågbassängen och barnpoolen."
+        }
+      ]
     }],
     "amenitiesPage": {
       "url": "https://skellefteacamping.se/skelleftea/besoksinformation/tillganglighet#h-Vitbergsbadetutebad",
@@ -8992,7 +9012,8 @@
       {
         "name": "Varmvattenbassängen",
         "kind": "leisure"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "photoSources": [
       {
@@ -9009,6 +9030,22 @@
   },
   {
     "id": "byske-utebad",
+    "visitPages": [
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/byske-utebad",
+        "title": "Bassängmått på Byske utebad",
+        "rules": [
+          {
+            "pattern": "^Här finns även en stor bassäng 25 x 12,5 meter för både simning och lek\\.$",
+            "text": "Byske utebads stora bassäng är 25 × 12,5 meter och används för simning och lek."
+          },
+          {
+            "pattern": "^Vår attraktion på Byske utebad är den 125 kvadratmeterstora barnbassängen som fått ett havstema med lekattraktioner\\.$",
+            "text": "Byske utebads barnbassäng är 125 m² och har lekattraktioner med havstema."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/byske-utebad",
       "selector": ".pagecontent li:contains('Matekans kiosk')",
@@ -9111,6 +9148,13 @@
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
     }],
+    "poolTemperatures": {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus/anmal-till-simskola",
+      "selector": "main p",
+      "prefixes": {
+        "Simbassäng": "Simbassäng: Bassängens temperatur är "
+      }
+    },
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus",
       "keys": ["cafe"],
@@ -9180,10 +9224,14 @@
       }]
     }, {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
-      "title": "Åldersgräns för relaxen",
+      "title": "Bassänger och relax på Eddahallen",
       "rules": [{
         "pattern": "Åldersgräns 18 år utom lördagar då vi har familjerelax.+i vuxet sällskap mot relaxtillägg.+Barn till och med 2 år går in gratis",
         "text": "Relaxen har 18-årsgräns utom på lördagens familjerelax. Då kan barn besöka relaxen i vuxens sällskap. Barn till och med 2 år går in gratis, övriga barn betalar relaxtillägg."
+      }, {
+        "heading": "Våra bassänger",
+        "pattern": "^Multibassängen, aktivitets- och utbildningsbassäng, ofta bokad för aktiviteter som simskola och vattenträning\\. Men, när den är ledig, perfekt för lek och allmänt bad\\.$",
+        "text": "Eddahallens multibassäng bokas ofta för simskola och vattenträning. När den är ledig kan den användas för lek och allmänt bad."
       }]
     }],
     "amenitiesPages": [{
@@ -9560,6 +9608,18 @@
   },
   {
     "id": "lovangers-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.folketshuslovanger.se/badhus-lovanger/",
+        "title": "Bassänger i Lövångers badhus",
+        "rules": [
+          {
+            "pattern": "^(?:Barnpool\\s*)?Intill simbassängen finns en barnpool\\b",
+            "text": "Lövångers barnpool ligger intill simbassängen."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/lovangers-badhus",
       "selector": ".pagecontent tr:has(> td:first-child p:contains('Möjlighet att köpa mat')) > td:nth-child(2) p",
@@ -11715,6 +11775,19 @@
         "sauna": "^Bastu/Dusch$"
       }
     }],
+    "visitPages": [
+      {
+        "url": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
+        "title": "Bassängdjup i Arvidsjaurs simhall",
+        "rules": [
+          {
+            "selector": "main td:contains('Multibassäng:')",
+            "pattern": "Multibassäng:\\s*(?=[^\\n]*\\(90 cm\\))(?=[^\\n]*\\(145 cm\\))",
+            "text": "Multibassängen i Arvidsjaur har höj- och sänkbar botten. I schemat anges 90 eller 145 cm djup beroende på badpass."
+          }
+        ]
+      }
+    ],
     "name": "Sparbanken Nord sport- och simhall",
     "municipalityCode": "2505",
     "operator": "Arvidsjaurs kommun",
@@ -11732,7 +11805,8 @@
     "pools": [
       { "name": "Simbassäng", "kind": "lap", "length": 25 },
       { "name": "Multibassäng", "kind": "teaching", "length": 10 },
-      { "name": "Barnbassäng", "kind": "leisure" }
+      { "name": "Barnbassäng", "kind": "leisure" },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": ["classes"],
     "photoSources": [
@@ -31241,7 +31315,19 @@
       "rules": [{
         "pattern": "motionssim kan banan breddas varpå stora trampolinen då hålls stängd",
         "text": "Stora trampolinen kan stängas när motionssimningen behöver mer plats."
+      }, {
+        "pattern": "^I bubbelpoolen badar max 8 personer åt gången\\.",
+        "text": "Bubbelpoolen i Älvsbyn rymmer högst åtta personer åt gången."
       }]
+    }, {
+      "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/",
+      "title": "Bassänger på Älvsbyns sportcenter",
+      "rules": [
+        {
+          "pattern": "en varmvattenbassäng med höj och sänkbar botten",
+          "text": "Varmvattenbassängen i Älvsbyn har höj- och sänkbar botten."
+        }
+      ]
     }],
     "name": "Älvsbyns sportcenter",
     "municipalityCode": "2560",
@@ -31265,7 +31351,8 @@
     "pools": [
       { "name": "Simbassängen", "kind": "lap", "length": 25 },
       { "name": "Barnlandet", "kind": "leisure" },
-      { "name": "Varmvattenbassängen", "kind": "teaching" }
+      { "name": "Varmvattenbassängen", "kind": "teaching" },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub"],
     "visit": {
@@ -31287,6 +31374,15 @@
   },
   {
     "id": "kalix-sportcity",
+    "poolTemperatures": {
+      "url": "https://www.kalix.se/Uppleva/SportCity/Bad/",
+      "selector": "main .page-article-introduction p, main .editor-content p",
+      "splitSentences": true,
+      "prefixes": {
+        "Stora bassängen": "I SportCitys stora bassäng är det alltid ",
+        "Barnbassängen": "Vi erbjuder barnbassäng "
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.kalix.se/Uppleva/SportCity/",
       "keys": ["cafe"],
@@ -31324,20 +31420,13 @@
       {
         "name": "Stora bassängen",
         "length": 25,
-        "temperature": [
-          28,
-          28
-        ],
         "kind": "lap"
       },
       {
         "name": "Barnbassängen",
-        "temperature": [
-          32,
-          32
-        ],
         "kind": "teaching"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": [
       "sauna",
@@ -31378,6 +31467,18 @@
   },
   {
     "id": "strandangsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
+        "title": "Bassänger på Strandängsbadet",
+        "rules": [
+          {
+            "pattern": "^På Strandängsbadet finns två tempererade pooler, varav en är grundare och anpassad för mindre barn\\.",
+            "text": "Strandängsbadets två pooler är tempererade. Barnbassängen är den grundare av dem."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
       "accessibilityGuide": {
