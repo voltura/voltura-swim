@@ -15398,6 +15398,22 @@ function parseRonnebyTable($, venue, source) {
   return { hours: [makeGroup({ label: venue.swimLabel ?? "Bad", kind: "swim" }, week, source)] };
 }
 
+function applyRonnebyAdmission(venue, prices, timetable, prior, checkedAt) {
+  const url = venue.hoursCalendarUrl;
+  const previous = !prices && prior?.hours.find(group => group.kind === "entry" && group.source.url === url);
+  const lines = prices ? facilityPageText(prices, "Entrépris") : previous?.notes ?? [];
+  const cutoff = lines.map(line => line.match(/\bKassan stänger ([1-9]\d?) minuter före badets stängningstid\./iu)).find(Boolean);
+  if (!cutoff) return;
+
+  const [note, minutes] = cutoff;
+  const week = timetable.hours[0].week.map(windows => combineSwimWindows(windows)
+    .map(({ start, end, restricted }) => ({ start, end: end - Number(minutes), ...(restricted && { restricted: true }) }))
+    .filter(window => window.start < window.end));
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week, previous?.source ?? { url, checkedAt });
+  entry.notes.push(note);
+  timetable.hours.push(entry);
+}
+
 function parseSoderhamnAquarena($, venue, source, today, schoolPage) {
   const tables = $("table").toArray();
   const byCaption = pattern => tables.find(table => pattern.test(normal($(table).find("caption").text())));
@@ -16309,6 +16325,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage);
   if (venue.format === "kristianstadBadrike" && venue.hoursCalendarUrl) {
     applyBadrikeWarmPoolHours(venue, supportingPage, timetable, previousSection, checkedAt);
+  }
+  if (venue.format === "ronnebyTable" && venue.hoursCalendarUrl) {
+    applyRonnebyAdmission(venue, supportingPage, timetable, previousSection, checkedAt);
   }
   if (venue.format === "lyckseleKristineberg" && !hoursCalendar && !timetable.closure
     && previousSection?.sources.hours.url === venue.hoursCalendarUrl) {
