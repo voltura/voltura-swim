@@ -12,11 +12,12 @@ import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix }
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
 import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
 import type { SwimMap } from "./map";
+import { installMunicipalityHighlight } from "./municipality-map";
 import { operatorLogo } from "./operator-branding";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
 import { stockholmGuideText } from "./stockholm-50m-translations";
-import { longCourseOfficialLinks, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
+import { longCourseOfficialLinks, stockholmCountyCode, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
 import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
@@ -228,13 +229,15 @@ function shell(content: string) {
   const swedish = isSwedishPage();
   const local = routedPath();
   const translatedUrl = pagePath(local, !swedish) + location.search + location.hash;
+  const guideArm = cityForPath(local)?.code ?? (local === stockholmLongCoursePath ? stockholmCountyCode : undefined);
+  const guideArmCredit = guideArm ? `<a href="${base}arms/credits.html#arm-${guideArm}">${locale === "sv" ? "Bildkällor" : "Image credits"}</a>` : "";
   const translatedLink = hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
   return `<header class="topbar"><div class="topbar-inner">
     <a class="brand" href="${pagePath()}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>${translatedLink}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
+  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>${translatedLink}${guideArmCredit}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
     <p id="catalogue-age">${e(catalogueAge())}</p>
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
@@ -1956,6 +1959,7 @@ async function loadCatalogue(showBusy = true) {
 applySettings();
 render();
 installTooltips();
+installMunicipalityHighlight(root);
 void observeLocationPermission();
 void loadCatalogue(false);
 window.setInterval(() => {

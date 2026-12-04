@@ -82,15 +82,15 @@
 :root[data-mode="dark"][data-theme="sand"] { --background:#292021; --surface:#362a28; --accent:#ffbc9b; --accent-strong:#ffd4bd; --tint:#48332e; --edge:#71564c; --line:#533f39; }
 dialog { --scroll-track: var(--surface); }
 @media (forced-colors: none) {
-  :is(:root, dialog, .report-counted-field textarea) { scrollbar-width:thin; scrollbar-color:var(--accent) var(--scroll-track); }
+  * { scrollbar-width:thin; scrollbar-color:var(--accent) var(--scroll-track); }
   @supports selector(::-webkit-scrollbar) {
-    :is(:root, dialog, .report-counted-field textarea) { scrollbar-width:auto; scrollbar-color:auto; }
-    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar { width:12px; height:12px; }
-    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-track,
-    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-corner { background:var(--scroll-track); }
-    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-thumb { background:var(--accent); border:3px solid var(--scroll-track); border-radius:8px; }
-    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-thumb:hover { background:var(--accent-strong); }
-    :is(:root, dialog, .report-counted-field textarea)::-webkit-scrollbar-button { display:none; }
+    * { scrollbar-width:auto; scrollbar-color:auto; }
+    *::-webkit-scrollbar { width:12px; height:12px; }
+    *::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-corner { background:var(--scroll-track); }
+    *::-webkit-scrollbar-thumb { background:var(--accent); border:3px solid var(--scroll-track); border-radius:8px; }
+    *::-webkit-scrollbar-thumb:hover { background:var(--accent-strong); }
+    *::-webkit-scrollbar-button { display:none; }
     .report-counted-field textarea::-webkit-resizer {
       background:linear-gradient(135deg, transparent 53%, var(--subtle) 54%, var(--subtle) 61%, transparent 62% 74%, var(--subtle) 75%, var(--subtle) 82%, transparent 83%) var(--surface);
     }
@@ -176,7 +176,7 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
     select::picker(select) {
       background:var(--surface); color:var(--ink); border:1px solid var(--edge); border-radius:10px;
       padding:4px; box-shadow:var(--shadow); max-height:min(24rem,60dvh); overflow-y:auto; overscroll-behavior:contain;
-      scrollbar-width:thin; scrollbar-color:var(--accent) var(--surface);
+      scrollbar-width:thin; scrollbar-color:var(--accent) var(--scroll-track);
     }
     select option { min-height:44px; padding:9px 10px; border-radius:7px; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
     select option:is(:checked,:focus,:hover) { background:var(--tint); color:var(--ink); }
@@ -204,6 +204,9 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-note a { display:inline-block; padding-block:5px; }
 .coverage-nav { display:flex; flex-wrap:wrap; gap:0 20px; margin-bottom:12px; }
 .coverage-nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+.area-title { display:flex; align-items:center; gap:clamp(10px, 2vw, 18px); }
+.area-title img { width:.85em; height:.95em; flex:none; object-fit:contain; }
+.area-title span { min-width:0; overflow-wrap:anywhere; }
 .county-switch { width:fit-content; margin-bottom:16px; }
 .county-switch a { flex:1; min-width:90px; border:0; border-radius:8px 0 0 8px; }
 .county-switch a:last-child { border-radius:0 8px 8px 0; }
@@ -223,23 +226,34 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
   paint-order:stroke; stroke-linejoin:round; pointer-events:all; }
 .county-link:focus-visible { outline:0; }
 .county-link:is(:hover, :focus-visible) .county-shape { fill:var(--accent); stroke:var(--ink); stroke-width:2.5; }
-.county-link:is(:hover, :focus-visible) text { fill:var(--accent-strong); text-decoration:underline; }
+.county-link:is(:hover, :focus-visible, [data-legend-highlight]) text { fill:var(--accent-strong); text-decoration:underline; }
 .county-link:is(:hover, :focus-visible) .county-leader { stroke:var(--accent-strong); stroke-width:2.5; }
 @media (max-width:540px) {
   .county-link text { font-size:19px; }
 }
 .municipality-map-layout { display:grid; grid-template-columns:minmax(0, 3fr) minmax(190px, 2fr); gap:12px 16px; max-width:860px; align-items:start; }
 .municipality-map { display:block; width:100%; max-height:610px; border:1px solid var(--edge); border-radius:12px; background:var(--surface); }
-.municipality-shape { fill:var(--county-fill); stroke:#45595a; stroke-width:1; stroke-linejoin:round; }
+.municipality-color-0 { --municipality-fill:#79bfc0; }
+.municipality-color-1 { --municipality-fill:#9dbf83; }
+.municipality-color-2 { --municipality-fill:#e5ae77; }
+.municipality-color-3 { --municipality-fill:#b1a0d4; }
+.municipality-color-4 { --municipality-fill:#83aee0; }
+.municipality-color-5 { --municipality-fill:#d98982; }
+.municipality-color-6 { --municipality-fill:#e8cf72; }
+.municipality-color-7 { --municipality-fill:#d49cb9; }
+.municipality-color-8 { --municipality-fill:#85c7a6; }
+.municipality-color-9 { --municipality-fill:#b2bcc9; }
+.municipality-shape { fill:var(--municipality-fill); stroke:#45595a; stroke-width:1; stroke-linejoin:round; }
 .municipality-muted .municipality-shape { fill:var(--tint); stroke:var(--line); }
 .municipality-map .county-link text { font-size:15px; stroke-width:3px; }
-.municipality-map .county-link:is(:hover, :focus-visible) .municipality-shape { fill:var(--accent); stroke:var(--ink); stroke-width:2.5; }
+.municipality-map .county-link:is(:hover, :focus-visible, [data-legend-highlight]) .municipality-shape { fill:var(--accent); stroke:var(--ink); stroke-width:2.5; }
 .municipality-legend { list-style:none; margin:0; padding:3px; max-height:610px; overflow:auto; display:grid; gap:4px; }
 .municipality-legend a { display:flex; align-items:center; gap:9px; min-height:44px; padding:5px 8px; border-radius:8px; background:var(--surface); font-weight:650; }
 .municipality-legend a:hover, .municipality-legend a:focus-visible { background:var(--tint); }
 .municipality-legend small { display:block; color:var(--subtle); font-weight:500; }
-.municipality-key { width:12px; height:12px; flex:none; border:1px solid #45595a; border-radius:3px; background:var(--county-fill); }
-.municipality-map-layout .coverage-credits { grid-column:1 / -1; margin:0; }
+.municipality-key { width:12px; height:12px; flex:none; border:1px solid #45595a; border-radius:3px; background:var(--municipality-fill); }
+.municipality-arm { width:26px; height:30px; object-fit:contain; flex:none; }
+.municipality-legend a > span:last-child { min-width:0; overflow-wrap:anywhere; }
 @media (max-width:620px) {
   .municipality-map-layout { grid-template-columns:minmax(0, 1fr); }
   .municipality-legend { grid-template-columns:repeat(auto-fit, minmax(min(150px, 100%), 1fr)); max-height:none; }

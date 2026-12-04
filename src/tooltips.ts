@@ -2,16 +2,16 @@ const tooltipId = "app-tooltip";
 const anchors = "[data-tooltip], [title]";
 
 function anchorFor(target: EventTarget | null) {
-  return target instanceof Element ? target.closest<HTMLElement>(anchors) : null;
+  return target instanceof Element ? target.closest(anchors) : null;
 }
 
-function tooltipText(element: HTMLElement) {
+function tooltipText(element: Element) {
   const nativeTitle = element.getAttribute("title");
   if (nativeTitle !== null) {
-    element.dataset.tooltip = nativeTitle;
+    element.setAttribute("data-tooltip", nativeTitle);
     element.removeAttribute("title");
   }
-  return element.dataset.tooltip?.trim() ?? "";
+  return element.getAttribute("data-tooltip")?.trim() ?? "";
 }
 
 export function installTooltips() {
@@ -20,11 +20,12 @@ export function installTooltips() {
   box.className = "app-tooltip";
   box.hidden = true;
   box.setAttribute("role", "tooltip");
-  let anchor: HTMLElement | null = null;
+  let anchor: Element | null = null;
+  let pointer: { x: number; y: number } | undefined;
   let showTimer = 0;
   let hideTimer = 0;
 
-  function describedBy(element: HTMLElement, include: boolean) {
+  function describedBy(element: Element, include: boolean) {
     const ids = (element.getAttribute("aria-describedby") ?? "").split(/\s+/u)
       .filter(id => id && id !== tooltipId);
     if (include) ids.push(tooltipId);
@@ -37,6 +38,7 @@ export function installTooltips() {
     clearTimeout(hideTimer);
     if (anchor && !box.hidden) describedBy(anchor, false);
     anchor = null;
+    pointer = undefined;
     box.hidden = true;
     box.remove();
   }
@@ -51,13 +53,16 @@ export function installTooltips() {
       hide();
       return;
     }
-    const left = Math.max(8, Math.min(target.left + (target.width - bubble.width) / 2, width - bubble.width - 8));
-    const top = target.bottom + bubble.height + 14 <= height ? target.bottom + 6 : Math.max(8, target.top - bubble.height - 6);
+    const originX = pointer ? pointer.x + 12 : target.left + (target.width - bubble.width) / 2;
+    const below = pointer ? pointer.y + 14 : target.bottom + 6;
+    const above = (pointer ? pointer.y - 10 : target.top - 6) - bubble.height;
+    const left = Math.max(8, Math.min(originX, width - bubble.width - 8));
+    const top = below + bubble.height + 8 <= height ? below : Math.max(8, above);
     box.style.left = `${left}px`;
     box.style.top = `${top}px`;
   }
 
-  function enter(next: HTMLElement | null, delay: number) {
+  function enter(next: Element | null, delay: number, point?: { x: number; y: number }) {
     if (!next) return;
     const text = tooltipText(next);
     if (next === anchor && (delay || !box.hidden)) {
@@ -67,6 +72,7 @@ export function installTooltips() {
     hide();
     if (!text) return;
     anchor = next;
+    pointer = point;
     const show = () => {
       if (!next.isConnected) { hide(); return; }
       box.textContent = text;
@@ -81,8 +87,10 @@ export function installTooltips() {
 
   document.addEventListener("pointerover", event => {
     if (event.pointerType === "touch") return;
-    if (event.target instanceof Node && box.contains(event.target)) clearTimeout(hideTimer);
-    else enter(anchorFor(event.target), 350);
+    if (event.target instanceof Node && box.contains(event.target)) { clearTimeout(hideTimer); return; }
+    const next = anchorFor(event.target);
+    if (next?.hasAttribute("data-tooltip-immediate")) enter(next, 0, { x: event.clientX, y: event.clientY });
+    else enter(next, 350);
   });
   document.addEventListener("pointerout", event => {
     if (event.pointerType === "touch" || !(event.target instanceof Node) ||
