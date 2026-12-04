@@ -43,6 +43,14 @@ export type Pool = {
   restricted?: true;
 };
 export const swimmingLength = (pool: Pool) => pool.swimLength ?? pool.length;
+
+export function publicLapLengths(facility: Facility) {
+  const lengths = facility.sections.flatMap(section => section.pools
+    .filter(pool => pool.kind === "lap" && !pool.restricted)
+    .map(swimmingLength)
+    .filter((length): length is number => typeof length === "number" && length > 0));
+  return [...new Set(lengths)].sort((a, b) => a - b);
+}
 export type Amenity = { available: boolean | null; count?: number; source?: Source };
 export const visitorAmenityKeys = ["divingTower", "cafe", "accessible", "relaxArea"] as const;
 type VisitorAmenityKey = (typeof visitorAmenityKeys)[number];

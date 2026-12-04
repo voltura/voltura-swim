@@ -9,10 +9,18 @@ export function href(value: string) {
 }
 
 export const base = import.meta.env?.BASE_URL ?? "/";
+export const swedishPagePath = (path = "") => "sv/" + path;
+export const isSwedishPage = (pathname = globalThis.location?.pathname ?? base) => pathname.slice(base.length).startsWith(swedishPagePath());
+export function routedPath(pathname = location.pathname) {
+  const path = pathname.slice(base.length);
+  return isSwedishPage(pathname) ? path.slice(swedishPagePath().length) : path;
+}
+export const pagePath = (path = "", swedish = isSwedishPage()) => base + (swedish ? swedishPagePath(path) : path);
 export const facilityPagePath = (id: string) => "bad/" + encodeURIComponent(id) + "/";
-export const facilityPath = (id: string) => base + facilityPagePath(id);
+export const facilityPath = (id: string) => pagePath(facilityPagePath(id));
 export const poolMapPath = "map/";
 export const countyPagePath = (county = "") => county ? `counties/${county}/` : "counties/";
+export const filteredResultsHash = "#matching-results-heading";
 export function areaPath(id: string, area?: string, when?: { date: string; minute: number }) {
   const params = new URLSearchParams();
   if (area) params.set("area", area);
@@ -30,7 +38,6 @@ export function plannedVisit() {
   return { date: entry[1], minute: Number(entry[2]) * 60 + Number(entry[3]) };
 }
 export function facilityId() {
-  const local = location.pathname.slice(base.length);
-  const match = local.match(/^bad\/([a-z0-9-]+)\/?$/u);
+  const match = routedPath().match(/^bad\/([a-z0-9-]+)\/?$/u);
   return match?.[1];
 }

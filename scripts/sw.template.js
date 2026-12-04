@@ -73,7 +73,7 @@ self.addEventListener("fetch", event => {
       try {
         const response = await fetch(event.request, { signal: AbortSignal.timeout(networkTimeout) });
         if (response.status === 404) {
-          if (/^bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
+          if (/^(?:sv\/)?bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
           return response;
         }
         if (!response.ok) return await fallback() ?? response;

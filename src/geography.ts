@@ -12,3 +12,20 @@ export function municipalityCode(facility: { municipalityCode?: string; municipa
 
 export const municipalityName = (code: string) => municipalityNames.get(code) ?? "";
 export const countyName = (code: string) => countyNames.get(code) ?? "";
+
+export const cities = [
+  { slug: "stockholm", code: "0180" },
+  { slug: "goteborg", code: "1480" },
+  { slug: "malmo", code: "1280" },
+].map(city => ({ ...city, name: municipalityName(city.code) }));
+
+export const cityPagePath = (slug: string) => `cities/${slug}/`;
+export const cityForMunicipality = (code: string) => cities.find(city => city.code === code);
+export function cityForPath(path: string) {
+  return cities.find(city => cityPagePath(city.slug) === path);
+}
+
+export const cityPageTitle = (name: string, swedish: boolean) =>
+  swedish ? `Simhallar i ${name}` : `Swimming pools in ${name}`;
+export const facilityPageTitle = (name: string, area: string, swedish: boolean) =>
+  swedish ? `${name} i ${area}` : `${name} in ${area}`;

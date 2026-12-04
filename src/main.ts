@@ -1,11 +1,11 @@
 import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
-import { coveragePage, coveragePath, coverageView, directoryPath, readDirectoryArea } from "./coverage-view";
+import { coveragePage, coveragePath, coverageView, directoryPath, municipalityPath, readDirectoryArea } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
-import { counties, countyName, municipalities, municipalityCode, municipalityName } from "./geography";
-import { areaPath, base, escape as e, facilityId, href, plannedVisit, poolMapPath } from "./html";
+import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
+import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
 import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
@@ -30,6 +30,9 @@ const fallbackSettings: Settings = { language: "auto", mode: "system", theme: de
 const localKey = "voltura-swim-settings";
 const favoritesKey = "voltura-swim-favorites";
 const root = document.querySelector<HTMLElement>("#app")!;
+const publishedContent = root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
+const publishedPath = location.pathname;
+let jumpToFilteredResults = location.hash === filteredResultsHash;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
 let release = "", retryTimer = 0, retryCount = 0;
@@ -39,7 +42,7 @@ let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea
 const defaultSort: Sort = "availability";
 const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).get("mapPreview") : null;
 const forceWelcome = import.meta.env.DEV && new URLSearchParams(location.search).get("tourPreview") === "replay";
-const isPoolMap = (path: string) => path === base + poolMapPath;
+const isPoolMap = (path: string) => routedPath(path) === poolMapPath;
 let sort: Sort = defaultSort;
 let view: "list" | "map" = isPoolMap(location.pathname) || mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
 let detailTab: DetailTab = "hours";
@@ -47,7 +50,8 @@ let settings = restoreSettings();
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
 let cancelFavoriteReorder: (() => void) | undefined;
-let locale = resolveLanguage(settings.language, navigator.languages);
+const pageLanguage = () => isSwedishPage() ? "sv" : resolveLanguage(settings.language, navigator.languages);
+let locale = pageLanguage();
 let catalogue: Catalog | undefined;
 let fetchingCatalogue = false;
 let ratings: PoolRatings = new Map();
@@ -154,7 +158,7 @@ function restoreSettings(): Settings {
 }
 
 function applySettings() {
-  locale = resolveLanguage(settings.language, navigator.languages);
+  locale = pageLanguage();
   const documentRoot = document.documentElement;
   documentRoot.lang = locale;
   setPointerLightEnabled(settings.pointerLight);
@@ -189,12 +193,17 @@ function saveSettings() {
 }
 
 function shell(content: string) {
+  const swedish = isSwedishPage();
+  const local = routedPath();
+  const translatedUrl = pagePath(local, !swedish) + location.search + location.hash;
+  const translatedPage = selectedFacility || cityForPath(local) || local.startsWith("counties/") || !local || isPoolMap(location.pathname);
+  const translatedLink = translatedPage ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
   return `<header class="topbar"><div class="topbar-inner">
-    <a class="brand" href="${base}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
+    <a class="brand" href="${pagePath()}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
+  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>${translatedLink}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
     <p id="catalogue-age">${e(catalogueAge())}</p>
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
@@ -352,21 +361,29 @@ function render() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const browse = selectedFacility ? undefined : coveragePage();
   let content = browse ? coverageView(browse, catalogue, ctx(), fetchFailed) : catalogueView();
-  if (venue) document.title = `${venue.name} · Voltura Swim`;
-  else if (!selectedFacility && !browse) document.title = view === "map" ? `${t("map")} · Voltura Swim` : "Voltura Swim";
-  if (browse) {
+  if (venue) document.title = `${facilityPageTitle(venue.name, venue.municipality, locale === "sv")} · Voltura Swim`;
+  else if (!selectedFacility && !browse) document.title = directoryTitle();
+  if (browse === "city") {
+    const city = cityForPath(routedPath());
+    if (city) document.title = `${cityPageTitle(city.name, locale === "sv")} · Voltura Swim`;
+  } else if (browse) {
     const region = browse === "counties" ? countyName(readDirectoryArea().county) : "";
-    document.title = `${region || t(browse === "statistics" ? "poolStatistics" : "browseCounties")} · Voltura Swim`;
+    document.title = `${region ? cityPageTitle(region, locale === "sv") : t(browse === "statistics" ? "poolStatistics" : "browseCounties")} · Voltura Swim`;
   }
   if (selectedFacility) {
     content = venue ? detailMarkup(venue)
-      : `<a class="back" data-nav="home" href="${base}">${icon("back", 18)}${tHtml("back")}</a>
+      : `<a class="back" data-nav="home" href="${pagePath()}">${icon("back", 18)}${tHtml("back")}</a>
         <p class="empty" role="status">${tHtml(loading ? "loading" : fetchFailed ? "failed" : "unknownFacility")}</p>
         ${fetchFailed ? `<button class="button" data-action="retry">${tHtml("retry")}</button>` : ""}`;
   }
+  const publishedCounty = routedPath().startsWith("counties/") && new URLSearchParams(location.search).get("view") !== "map";
+  if (!catalogue && !fetchFailed && publishedContent && location.pathname === publishedPath
+    && (selectedFacility || browse === "city" || publishedCounty)) {
+    content = publishedContent;
+  }
   lastDetailMarkup = selectedFacility ? content : "";
   root.innerHTML = shell(content);
-  root.querySelectorAll<HTMLAnchorElement>('[data-nav="home"]').forEach(link => { link.href = base; });
+  root.querySelectorAll<HTMLAnchorElement>('[data-nav="home"]').forEach(link => { link.href = pagePath(); });
   if (!selectedFacility && !browse) {
     syncFilters();
     renderResults();
@@ -383,7 +400,8 @@ function render() {
 }
 
 function maybeOfferWelcome() {
-  if (tourOffered || tourOpen || dialog.open || selectedFacility || coveragePage() || !root.isConnected || !catalogue?.facilities.length) return;
+  if (tourOffered || tourOpen || dialog.open || selectedFacility || coveragePage() || location.hash === filteredResultsHash
+    || !root.isConnected || !catalogue?.facilities.length) return;
   try {
     if (!forceWelcome && localStorage.getItem(welcomeSeenKey)) { tourOffered = true; return; }
   } catch {}
@@ -451,7 +469,7 @@ function detailMarkup(venue: Facility) {
   const municipality = municipalityCode(venue);
   const county = municipality.slice(0, 2);
   const locations = [
-    { name: municipalityName(municipality), path: directoryPath(county, municipality) },
+    { name: municipalityName(municipality), path: municipalityPath(county, municipality) },
     { name: countyName(county), path: directoryPath(county) },
   ].filter(({ name }) => name);
   return detail + `<section class="detail nearby-pools" aria-labelledby="nearby-pools-heading">
@@ -513,7 +531,7 @@ function updateDetail() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const main = root.querySelector<HTMLElement>("#main");
   if (!venue || !main) return;
-  document.title = `${venue.name} · Voltura Swim`;
+  document.title = `${facilityPageTitle(venue.name, venue.municipality, locale === "sv")} · Voltura Swim`;
   if (detailTab === "map" && map) {
     renderDetailMap(venue);
     if (main.querySelector(".map-surface.is-fullscreen[open]")) return;
@@ -644,6 +662,19 @@ function renderRatingsState() {
   notice.textContent = notice.hidden ? "" : t("ratingsUnavailable");
 }
 
+function scrollToFilteredResults() {
+  const heading = root.querySelector<HTMLElement>("#matching-results-heading");
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function directoryTitle() {
+  const heading = locale === "sv"
+    ? view === "map" ? "Karta över simhallar och bassängbad i Sverige" : "Simhallar och bassängbad i Sverige"
+    : view === "map" ? "Swimming pool map of Sweden" : "Swimming pools in Sweden";
+  return `${heading} · Voltura Swim`;
+}
+
 function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
@@ -651,8 +682,8 @@ function renderResults() {
   cancelFavoriteReorder?.();
   cancelFavoriteReorder = undefined;
   const url = new URL(location.href);
-  if (url.pathname === base || isPoolMap(url.pathname)) {
-    url.pathname = view === "map" ? base + poolMapPath : base;
+  if (!routedPath(url.pathname) || isPoolMap(url.pathname)) {
+    url.pathname = pagePath(view === "map" ? poolMapPath : "");
   }
   for (const key of ["county", "municipality"] as const) {
     if (filters[key]) url.searchParams.set(key, filters[key]);
@@ -732,7 +763,8 @@ function renderResults() {
       ? `<div class="${cardClass}" id="filtered-cards">${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
       : results.length || filters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         <button class="button" data-action="clear">${tHtml("clear")}</button></div>`;
-    const resultsSection = pinned.length && (matchingCards || filtering) ? `<section class="matching-results" aria-labelledby="matching-results-heading">
+    const showResultsHeading = pinned.length && (matchingCards || filtering) || filtering && location.hash === filteredResultsHash;
+    const resultsSection = showResultsHeading ? `<section class="matching-results" aria-labelledby="matching-results-heading">
       <h2 id="matching-results-heading" tabindex="-1">${icon(filtering ? "filter" : "list", 19)}${tHtml(filtering ? "filteredResults" : "otherPools")}</h2>
       ${matchingCards || (matchingFavorites?.size ? `<p class="muted">${tHtml("matchesInFavorites")}</p>` : "")}</section>` : matchingCards;
     target.innerHTML = favoriteCards + resultsSection;
@@ -754,6 +786,10 @@ function renderResults() {
     } else if (pagingAction) {
       (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]`) ??
         target.querySelector<HTMLElement>(".more-results button") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+    }
+    if (jumpToFilteredResults) {
+      jumpToFilteredResults = false;
+      requestAnimationFrame(() => { if (location.hash === filteredResultsHash) scrollToFilteredResults(); });
     }
     return;
   }
@@ -1329,8 +1365,13 @@ window.addEventListener("storage", event => {
 });
 
 document.addEventListener("click", event => {
-  const clicked = (event.target as Element).closest<HTMLElement>("button, a[data-nav]");
+  const clicked = (event.target as Element).closest<HTMLElement>("button, a[data-nav], a[data-english-page]");
   if (!clicked) return;
+  if (clicked.hasAttribute("data-english-page") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    settings.language = "en";
+    saveSettings();
+    return;
+  }
   const { rating } = clicked.dataset;
   if (rating && selectedFacility) {
     void updateRating(selectedFacility, rating === "remove" ? null : Number(rating));
@@ -1339,7 +1380,7 @@ document.addEventListener("click", event => {
   const { nav, action, view: nextView, remove, directions: destination, tab, photo, filterOperator } = clicked.dataset;
   if (filterOperator) {
     filters.operator = filterOperator;
-    if (selectedFacility) openPage(base);
+    if (selectedFacility) openPage(pagePath());
     else {
       syncFilters();
       renderResults();
@@ -1353,7 +1394,7 @@ document.addEventListener("click", event => {
   }
   if (nextView === "list" || nextView === "map") {
     view = nextView;
-    document.title = view === "map" ? `${t("map")} · Voltura Swim` : "Voltura Swim";
+    document.title = directoryTitle();
     root.querySelectorAll("[data-view]").forEach(button => button.setAttribute("aria-pressed", String((button as HTMLElement).dataset.view === view)));
     renderResults();
   }
@@ -1443,11 +1484,7 @@ document.addEventListener("click", event => {
       added[0]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
     }
   }
-  if (action === "jump-to-results") {
-    const heading = root.querySelector<HTMLElement>("#matching-results-heading");
-    heading?.focus({ preventScroll: true });
-    heading?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  if (action === "jump-to-results") scrollToFilteredResults();
   if (action === "back-to-top") {
     root.querySelector<HTMLElement>("#directory-heading")?.focus({ preventScroll: true });
     scrollTo({ top: 0, behavior: "smooth" });
@@ -1477,7 +1514,7 @@ document.addEventListener("click", event => {
     filters.query = "";
     filters.exclude = selectedFacility;
     if (!filters.plan) filters.open = true;
-    openPage(base);
+    openPage(pagePath());
   }
   if (activePhotoFacility && (action === "photo-prev" || action === "photo-next")) {
     showPhoto(activePhotoFacility, activePhoto + (action === "photo-prev" ? -1 : 1), action);
@@ -1545,6 +1582,10 @@ document.addEventListener("change", event => {
     if (control.name === "preference-pointer-light" && control instanceof HTMLInputElement) settings.pointerLight = control.checked;
     saveSettings();
     if (control.name === "preference-language") {
+      if (isSwedishPage() && settings.language !== "sv" && settings.language !== "auto") {
+        location.replace(pagePath(routedPath(), false) + location.search + location.hash);
+        return;
+      }
       render();
       restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
       showSettings();
