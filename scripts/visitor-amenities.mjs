@@ -61,7 +61,7 @@ const relatedPageTitles = {
 };
 const unavailable = /\b(?:ingen|inget|inga|saknar|utan|tillfälligt stäng[td]\p{L}*|permanent stäng[td]\p{L}*|stäng[td] tills vidare|finns inte|är inte tillgänglig|får inte)\b/iu;
 const normalize = text => text.replace(/\s+/gu, " ").trim();
-const countWords = { två: 2, tre: 3, fyra: 4 };
+const countWords = { två: 2, tre: 3, fyra: 4, fem: 5 };
 
 export function visitorAmenities(entries) {
   const available = entries.filter(entry => typeof entry === "string" && !unavailable.test(entry)).map(normalize);

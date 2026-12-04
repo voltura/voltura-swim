@@ -5819,3 +5819,55 @@ test("older catalogues keep named holiday closures without breaking availability
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-26"), [{ start: 360, end: 1020 }]);
   assert.equal(upcomingHolidays(section.holidays, "2026-12-24")[0].date, "2026-12-24");
 });
+
+test("Göteborg amenities retain dedicated sources and honor a hot tub closure", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const arena = venues.find(venue => venue.id === "angered-arena");
+  const saunaUrl = arena.amenitiesPages.find(page => page.keys.includes("sauna")).url;
+  const relaxUrl = arena.amenitiesPage.url;
+  const detailsUrl = arena.supplementalPoolsUrl;
+  const today = "2026-12-04";
+  const checkedAt = today + "T06:00:00Z";
+  const entries = Array.from({ length: 7 }, (_, index) => ({
+    date: `2026-12-${String(4 + index).padStart(2, "0")}`,
+    entries: [{ type: "function", visit: { open: true, times: [{ start: "09:00", end: "17:00" }] } }],
+  }));
+  const pages = new Map([
+    [saunaUrl, '<main><p class="c-text--intro">Angered Arena har tio omklädningsrum och fem bastur.</p></main>'],
+    [detailsUrl, "<title>Bassänger - Angered Arena - Göteborgs Stad</title><main>"
+      + "<h2>Hoppbassäng</h2><p>Här finns en hoppbassäng med hopptorn.</p><p>Temperatur: 27 grader</p>"
+      + "<h2>Relaxavdelningen</h2><p>Här finns en bubbelpool som är 38 grader.</p></main>"],
+  ]);
+  const relax = "<main><p>Det är 18-årsgräns för besökare i relaxen. Detta gäller under både tider som relaxen är öppen för allmänheten och om du abonnerat relaxen.</p>"
+    + "<p>I relaxen finns en bubbelpool som håller 38 grader.</p>";
+  const refresh = (at, previous) => importRegistered(async (url, format) => {
+    if (format === "json" && new URL(url).hostname === "microservices.goteborg.se") return { entries };
+    return pages.get(url);
+  }, (label, read) => label === arena.name || pages.has(label) ? read() : undefined, previous, at, today);
+  const state = facilities => facilities.find(facility => facility.id === arena.id).sections[0];
+  const sourced = (available, url, at = checkedAt) => ({ available, source: { url, checkedAt: at } });
+
+  pages.set(relaxUrl, relax + "</main>");
+  const initial = await refresh(checkedAt);
+  assert.deepEqual(state(initial).amenities.sauna, { ...sourced(true, saunaUrl), count: 5 });
+  assert.deepEqual(state(initial).amenities.hotTub, sourced(true, relaxUrl));
+  assert.deepEqual(state(initial).amenities.divingTower, sourced(true, detailsUrl));
+
+  pages.set(relaxUrl, relax + "<p>Bubbelpoolen är avstängd tills vidare.</p></main>");
+  const nextCheck = today + "T06:30:00Z";
+  const closed = await refresh(nextCheck, { facilities: initial });
+  assert.deepEqual(state(closed).amenities.hotTub, sourced(false, relaxUrl, nextCheck));
+  assert.deepEqual(state(closed).amenities.relaxArea, sourced(true, relaxUrl, nextCheck));
+
+  pages.delete(detailsUrl);
+  const lastCheck = today + "T07:00:00Z";
+  const legacy = structuredClone(initial);
+  state(legacy).visit = { notes: [], links: [{ title: "Besöksinformation", url: arena.url }] };
+  const fallback = state(await refresh(lastCheck, { facilities: legacy }));
+  assert.deepEqual(fallback.amenities.hotTub, sourced(false, relaxUrl, lastCheck));
+  assert.deepEqual(fallback.amenities.divingTower, sourced(true, detailsUrl));
+  assert.deepEqual(fallback.visit, {
+    notes: arena.visit.notes,
+    links: [...state(legacy).visit.links, ...arena.visit.links],
+  });
+});

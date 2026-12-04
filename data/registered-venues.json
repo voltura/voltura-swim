@@ -1941,7 +1941,10 @@
     "address": "Ulvö hamngata 104",
     "district": "Ulvöhamn",
     "location": [63.02195, 18.65824],
-    "contact": { "phone": "070-302 00 92" },
+    "contactUrl": "https://www.hogakusten.com/sv/ulvo-konditori-och-bageri",
+    "contactSelector": ".contact-wrapper",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "pools": [
       { "name": "Tempererad simbassäng", "length": 25, "kind": "lap" },
       { "name": "Barnbassäng", "kind": "leisure" }
@@ -1951,7 +1954,10 @@
         "Sommarbad vid hotellbryggan. Dagsbesökare köper badband i konditoriet i den röda sjöboden intill poolen.",
         "Badband ingår för gäster på Ulvö Hotell och hämtas i hotellreceptionen."
       ],
-      "links": [{ "title": "Ulvö Lakeside Resort på Facebook", "url": "https://www.facebook.com/people/Ulv%C3%B6-Lakeside-Resort/100057232010386/" }]
+      "links": [
+        { "title": "Ulvö Lakeside Resort på Facebook", "url": "https://www.facebook.com/people/Ulv%C3%B6-Lakeside-Resort/100057232010386/" },
+        { "title": "Fråga Ulvö Konditori om aktuella badtider", "url": "https://www.ulvon.info/mat-logi/ulvo-konditori/" }
+      ]
     },
     "photoSources": [{
       "url": "https://ulvohotell.se/sv/upptack-ulvon",
@@ -3020,7 +3026,10 @@
         "Dagsentré till träningsanläggningen inkluderar poolen i mån av plats. Kontrollera lediga tider med idrottshallarnas reception.",
         "Minderåriga får bada under uppsikt av målsman eller ledare."
       ],
-      "links": [{ "title": "Dagsentré och poolens aktuella tider", "url": "https://www.boson.se/traning-och-tester/traning/gym/" }]
+      "links": [
+        { "title": "Dagsentré och poolens aktuella tider", "url": "https://www.boson.se/traning-och-tester/traning/gym/" },
+        { "title": "Boka poolen privat när en strötid finns", "url": "https://boson.goactivebooking.com/service-categories/37" }
+      ]
     },
     "photoSources": [{
       "url": "https://www.boson.se/traning-och-tester/idrottsytor/pool/",
@@ -3035,6 +3044,12 @@
   },
   {
     "id": "breviksbadet",
+    "amenitiesPage": {
+      "url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/bad-och-simhallar/lidingo-simhall-och-andra-bassangbad/",
+      "keys": ["cafe"],
+      "selector": "p:contains('På Breviksbadet badar du utomhus i bassäng')",
+      "evidence": { "cafe": "Här finns en 25-metersbassäng, barnpool, minigolf och servering" }
+    },
     "name": "Breviksbadet",
     "operator": "Breviksbadet",
     "municipalityCode": "0186",
@@ -7539,7 +7554,15 @@
     "name": "Skogås simhall",
     "format": "clubWeek",
     "url": "https://www.sodertornsim.se/start/?ID=495740",
-    "amenitiesPages": [{ "url": "https://www.sodertornsim.se/start/?ID=495740", "keys": ["sauna", "classes"] }],
+    "amenitiesPages": [
+      { "url": "https://www.sodertornsim.se/start/?ID=495740", "keys": ["sauna", "classes"] },
+      {
+        "url": "https://www.sodertornsim.se/sida/?ID=380473",
+        "keys": ["cafe"],
+        "selector": "article:has(h2:contains('Skogåshallen')) .sa-paragraph__body",
+        "evidence": { "cafe": "I anläggningen finns även en liten cafeteria" }
+      }
+    ],
     "hoursUrl": "https://www.sodertornsim.se/sida/?ID=504515",
     "address": "Laduvägen 2",
     "district": "Skogås",
@@ -8316,6 +8339,12 @@
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/",
         "heading": "Hoppbassäng",
         "prefixes": { "Hoppbassäng": "Vattentemperatur:" },
+        "valueOnly": true
+      },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/multibassang/",
+        "heading": "Multibassängen",
+        "prefixes": { "Multibassäng": "Vattentemperatur:" },
         "valueOnly": true
       }
     ],
@@ -9767,6 +9796,17 @@
   },
   {
     "id": "angered-arena",
+    "visit": {
+      "notes": [
+        "Relaxavdelningen med bubbelpool har 18-årsgräns och separat entrépris."
+      ],
+      "links": [
+        {
+          "title": "Relaxentré och priser",
+          "url": "https://goteborg.se/wps/portal/enheter/angered-arena/priser/entrepriser"
+        }
+      ]
+    },
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/enheter/angered-arena/trana/grupptraning/vara-pass-och-schema",
       "keys": ["classes"],
@@ -9775,10 +9815,27 @@
       "url": "https://goteborg.se/wps/portal/enheter/angered-arena/infor-ditt-besok/sa-funkar-det-hos-oss",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Det finns ett kafé på entréplan som säljer fika och mat\\." }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/infor-ditt-besok/omkladning-och-bastu",
+      "keys": ["sauna"],
+      "selector": "main .c-text--intro",
+      "evidence": { "sauna": "^Angered Arena har .+ omklädningsrum och (?<count>två|tre|fyra|fem|\\d+) bastur\\." }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/trana/gym",
+      "keys": ["gym"],
+      "selector": "main .c-page-heading__content-inner p",
+      "evidence": { "gym": "^Välkommen till Angered Arenas gym!" }
     }],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/angered-arena/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511716613317",
-    "amenitiesPage": { "url": "https://goteborg.se/wps/portal?uri=gbglnk%3a20156301631430", "keys": ["relaxArea", "hotTub"] },
+    "amenitiesPage": {
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/bada/relax",
+      "keys": ["relaxArea", "hotTub"],
+      "evidence": {
+        "relaxArea": "^Det är 18-årsgräns för besökare i relaxen\\. Detta gäller under både tider som relaxen är öppen för allmänheten\\b",
+        "hotTub": "^I relaxen finns en bubbelpool\\b"
+      }
+    },
     "name": "Angered Arena",
     "municipalityCode": "1480",
     "operator": "Göteborgs Stad",
@@ -9798,11 +9855,6 @@
         "length": 25,
         "kind": "lap"
       }
-    ],
-    "amenities": [
-      "gym",
-      "sauna",
-      "hotTub"
     ],
     "groups": [
       {
@@ -9847,6 +9899,11 @@
       "keys": ["sauna"],
       "selector": ".c-text--intro",
       "evidence": { "sauna": "^I Askims simhall finns [\\p{L}\\d]+ omklädningsrum och (?<count>två|tre|fyra|\\d+) bastur\\.$" }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/trana/gym",
+      "keys": ["gym"],
+      "selector": "main .c-page-heading__content-inner p",
+      "evidence": { "gym": "^Välkommen till Askims simhalls gym!" }
     }],
     "poolLaneCounts": {
       "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A20156301710382",
@@ -9873,10 +9930,6 @@
         "length": 25,
         "kind": "lap"
       }
-    ],
-    "amenities": [
-      "gym",
-      "sauna"
     ],
     "groups": [
       {
@@ -9913,6 +9966,31 @@
   },
   {
     "id": "karra-simhall",
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Simskola hos externa arrangörer",
+          "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/bada/simskola-och-simundervisning"
+        }
+      ]
+    },
+    "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/bada/simskola-och-simundervisning",
+      "keys": ["classes"],
+      "selector": "main .c-text--intro",
+      "evidence": { "classes": "\\bHär i simhallen finns simskola för barn och vuxna\\b" }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/infor-ditt-besok/omkladning-och-bastu",
+      "keys": ["sauna"],
+      "selector": "main .c-text--intro",
+      "evidence": { "sauna": "^Kärra simhall har .+ Det finns också (?<count>två|tre|fyra|\\d+) torrbastur\\.$" }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/trana/gym",
+      "keys": ["gym"],
+      "selector": "main .c-page-heading__content-inner p",
+      "evidence": { "gym": "^I gymmet på Kärra simhall finns fria vikter och maskiner\\b" }
+    }],
     "reviewedLapPoolLaneCounts": {
       "25-metersbassäng": {
         "lanes": 6,
@@ -9943,10 +10021,6 @@
         "length": 25,
         "kind": "lap"
       }
-    ],
-    "amenities": [
-      "gym",
-      "sauna"
     ],
     "groups": [
       {
@@ -10164,8 +10238,10 @@
     "url": "https://www.sommarland.se/attraktioner/vagpoolen",
     "factsUrl": "https://www.sommarland.se/attraktioner",
     "poolDetailsFormat": "sommarland",
-    "contactUrl": "https://faq.sommarland.se/article/2460-far-barn-vara-i-parken-utan-vardnadshavare",
-    "contactSelector": "#fullArticle",
+    "contactUrl": "https://www.vastsverige.com/skara/produkter/skara-sommarland/",
+    "contactSelector": ".contact-info p:has(> a[href^='mailto:'])",
+    "contactSourceOnly": true,
+    "refreshContactWithoutHours": true,
     "directory": "https://www.sommarland.se",
     "hoursUrl": "https://www.sommarland.se/oppettider",
     "closedSelector": "[data-contentful-label-id='parkClosedHeading']",
@@ -10289,7 +10365,10 @@
         "heading": "Omklädning och bastu",
         "pattern": "ett könsneutralt omklädningsrum eller ett omklädningsrum med utrymme för rullstol och duschbrits finns kombiomklädningsrummet\\.",
         "summary": "Det könsneutrala kombiomklädningsrummet har plats för rullstol och en duschbrits."
-      }
+      },
+      "keys": ["sauna"],
+      "selector": "main .c-text--intro",
+      "evidence": { "sauna": "^Lundbybadet\\b.*\\bomklädningsrum och bastur\\." }
     },
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/trana/grupptraning/vara-pass-och-schema",
@@ -10299,6 +10378,11 @@
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/infor-ditt-besok/sa-funkar-det-hos-oss",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Café Lundbybadet säljer mat och fika\\." }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/trana/gym",
+      "keys": ["gym"],
+      "selector": "main .c-page-heading__content-inner p",
+      "evidence": { "gym": "^Välkommen till Lundbybadets gym!" }
     }],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/lundbybadet/kontakt",
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/inomhusbassanger",
@@ -10330,10 +10414,6 @@
         "length": 25,
         "kind": "lap"
       }
-    ],
-    "amenities": [
-      "gym",
-      "sauna"
     ],
     "groups": [
       {
@@ -26297,6 +26377,21 @@
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/infor-ditt-besok/sa-funkar-det-hos-oss",
       "keys": ["cafe"]
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/simskola-och-simundervisning",
+      "keys": ["classes"],
+      "selector": "main .c-text--intro",
+      "evidence": { "classes": "\\bHär i simhallen finns möjlighet att gå på simskola för barn och vuxna\\b" }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/infor-ditt-besok/omkladning-och-bastu",
+      "keys": ["sauna"],
+      "selector": "main .c-text--intro",
+      "evidence": { "sauna": "^På Hammarbadet finns det .+ omklädningsrum och (?<count>två|tre|fyra|\\d+) bastur\\." }
+    }, {
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/trana/gym",
+      "keys": ["gym"],
+      "selector": "main .c-page-heading__content-inner p",
+      "evidence": { "gym": "^Välkommen till Hammarbadets gym!" }
     }],
     "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131690244",
     "name": "Hammarbadet",
@@ -26316,10 +26411,6 @@
         "length": 17,
         "kind": "teaching"
       }
-    ],
-    "amenities": [
-      "sauna",
-      "gym"
     ],
     "groups": [
       {
@@ -26346,7 +26437,8 @@
         {
           "title": "Besöksinformation",
           "url": "https://goteborg.se/hammarbadet"
-        }
+        },
+        { "title": "Simskola hos externa arrangörer", "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/simskola-och-simundervisning" }
       ]
     },
     "photoSources": [
@@ -27085,7 +27177,8 @@
           "title": "Öppettider och avvikelser",
           "url": "https://navet.umea.se/sidor/infordittbesok/oppettider.4.cfe8cf1192b3eb72212a32d.html"
         },
-        { "title": "Bassängmått", "url": "https://www.umea.se/upplevaochgora/evenemang/arrangeraevenemang/lokalerinomhus/navetbadhus.4.39959517ddadc65082873.html" }
+        { "title": "Bassängmått", "url": "https://www.umea.se/upplevaochgora/evenemang/arrangeraevenemang/lokalerinomhus/navetbadhus.4.39959517ddadc65082873.html" },
+        { "title": "Mat och dryck", "url": "https://navet.umea.se/sidor/infordittbesok/restaurang.4.cfe8cf1192b3eb72212a124.html" }
       ]
     },
     "photoSources": [

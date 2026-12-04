@@ -481,17 +481,19 @@ test("lane refresh totals only an explicit allocation of the whole basin", () =>
   assert.deepEqual(section.pools[0], pool);
 });
 
-test("Uppsala Simarena refreshes each indoor basin's lane count from its own page", async () => {
+test("Uppsala Simarena prefers basin-specific lane and temperature sources", async () => {
   const venue = venues.find(item => item.id === "uppsala-simarena");
   const url50 = venue.url + "bassang-50-meter/";
   const url25 = venue.url + "bassang-25-meter/";
+  const urlMulti = venue.url + "multibassang/";
   const table = title => `<table><tr><th>${title}</th><th>Tid</th></tr><tr><td>Måndag</td><td>07.00–20.00</td></tr></table>`;
   const hours = "<main><h2>Bassäng 50 meter</h2>" + table("Bana 25 meter Dag") + table("Bana 50 meter Dag") +
     "<h2>Bassäng 25 meter</h2>" + table("Dag") + "<h2>Multibassäng</h2>" + table("Dag") +
     "<h2>Hoppbassäng</h2>" + table("Dag") + "<h2>Stängda dagar</h2><ul><li>Juldagen</li></ul>" +
     "<h2>Öppet till 15.00</h2><ul><li>Julafton</li></ul></main>";
   const sources = new Map([
-    [venue.url, "<main><h2>Multibassäng</h2><p>34 grader.</p></main>"],
+    [venue.url, "<main><h2>Multibassäng</h2><p>33 grader.</p></main>"],
+    [urlMulti, "<main><h1>Multibassäng</h1><h3>Multibassängen</h3><ul><li>Vattentemperatur: 34 grader</li></ul></main>"],
     [venue.hoursUrl, hours],
     [url50, "<main><h1>Bassäng 50 meter</h1><h3>Bassängen</h3><ul><li>Simbanor: 10</li></ul></main>"],
     [url25, "<main><h1>Bassäng 25 meter</h1><h3>Bassäng 25 meter</h3><ul><li>simbanor: 4</li></ul></main>"],
@@ -512,14 +514,19 @@ test("Uppsala Simarena refreshes each indoor basin's lane count from its own pag
   assert.equal(short.lanes, 4);
   assert.deepEqual(short.lanesSource, { url: url25, checkedAt });
   assert.deepEqual(multi.temperature, [34, 34]);
+  assert.deepEqual(multi.temperatureSource, { url: urlMulti, checkedAt });
 
+  sources.delete(urlMulti);
   sources.delete(url50);
   sources.set(url25, sources.get(url25).replace("simbanor: 4", "Simbanor: 2 banor öppna för motionssim."));
-  const updated = await refresh({ facilities }, "2026-12-03T09:00:00Z");
-  const [retained, unconfirmed] = updated[0].sections[0].pools;
+  const nextCheck = "2026-12-03T09:00:00Z";
+  const updated = await refresh({ facilities }, nextCheck);
+  const [retained, unconfirmed, fallback] = updated[0].sections[0].pools;
   assert.deepEqual(retained, long);
   assert.equal(unconfirmed.lanes, undefined);
   assert.equal(unconfirmed.lanesSource, undefined);
+  assert.deepEqual(fallback.temperature, [33, 33]);
+  assert.deepEqual(fallback.temperatureSource, { url: venue.url, checkedAt: nextCheck });
 });
 
 test("Högevall scopes adventure temperatures and competition lanes to the named basins", () => {

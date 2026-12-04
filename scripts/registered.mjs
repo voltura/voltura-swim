@@ -16936,12 +16936,23 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             if (details.schedules) section.schedules = details.schedules;
             section.sources.details = { url, checkedAt: stamp };
             if (details.notes.length) section.visit = { notes: [...(section.visit?.notes ?? []), ...details.notes], links: section.visit?.links ?? [] };
-            for (const key of details.amenities) section.amenities[key] = { available: true };
+            for (const key of details.amenities) {
+              if (serviceGuide && section.amenities[key]?.source) continue;
+              section.amenities[key] = serviceGuide ? { available: true, source: section.sources.details } : { available: true };
+            }
           } else if (prior?.sources.details?.url === url) {
             section.pools = prior.pools;
             section.sources.details = prior.sources.details;
             if (venue.id === "hylliebadet") {
               if (prior.visit?.notes.includes(simmetDivision)) section.visit.notes.push(simmetDivision);
+            } else if (serviceGuide) {
+              const visit = section.visit ?? { notes: [], links: [] };
+              const links = new Map((prior.visit?.links ?? []).map(link => [link.url, link]));
+              for (const link of visit.links) links.set(link.url, link);
+              section.visit = {
+                notes: [...new Set([...visit.notes, ...(prior.visit?.notes ?? [])])],
+                links: [...links.values()],
+              };
             } else if (venue.format !== "harjedalenMunicipalSwim" && venue.id !== "oxievangsbadet") section.visit = prior.visit;
             if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules;
             else if (venue.id === "oxievangsbadet") {
@@ -16952,7 +16963,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             } else if (venue.format === "harjedalenMunicipalSwim") {
               if (prior.amenities.sauna?.available) section.amenities.sauna = prior.amenities.sauna;
             } else for (const key of serviceGuide ? ["divingTower", "relaxArea", "hotTub"] : venue.id === "varby-simhall" ? ["sauna", "classes"] : ["cafe", "sauna", "hotTub"]) {
-              if (prior.amenities[key]?.available && !section.amenities[key]?.available) section.amenities[key] = prior.amenities[key];
+              const previous = prior.amenities[key];
+              const current = section.amenities[key];
+              if (serviceGuide && (current?.available === false || (previous?.source && previous.source.url !== url))) continue;
+              if (previous?.available && !current?.available) section.amenities[key] = previous;
             }
           }
         }

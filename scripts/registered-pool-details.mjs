@@ -309,6 +309,7 @@ function refreshPoolReadings(section, prior, config, html, source, field, read, 
     const suffix = suffixes[pool.name]?.toLocaleLowerCase("sv");
     if (!prefix && !suffix && !poolHeading) return pool;
     if (!$) {
+      if (pool[sourceField]?.checkedAt === source.checkedAt) return pool;
       const last = prior?.pools?.find(item => item.name === pool.name && item.kind === pool.kind
         && item[sourceField]?.url === source.url);
       return last?.[field] ? { ...pool, [field]: last[field], [sourceField]: last[sourceField] } : pool;
