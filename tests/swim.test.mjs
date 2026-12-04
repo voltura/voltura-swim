@@ -6175,15 +6175,20 @@ test("installation help follows the browser and device and preferences cover all
   assert.equal(installGuidance({ userAgent: iosSafari.replace("Version/", "CriOS/"), platform: "iPhone", maxTouchPoints: 5 }, false), "installIOSChrome");
   assert.equal(installGuidance({ userAgent: ipadSafari, platform: "MacIntel", maxTouchPoints: 5 }, false), "ios");
   assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, false), "installDesktop");
+  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, false, true), "installDesktopPrompt");
   assert.equal(installGuidance({ userAgent: chrome + " Edg/145.0", platform: "Win32", maxTouchPoints: 0 }, false), "installEdge");
   assert.equal(installGuidance({ userAgent: chrome.replace("Windows NT 10.0; Win64; x64", "Linux; Android 15"), platform: "Linux", maxTouchPoints: 5 }, false), "android");
-  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, true), "installInstalled");
+  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, true, true), "installInstalled");
   assert.equal(formatLengths([25, 50], "en", "metric"), "25/50 m");
   assert.equal(formatLengths([25, 50], "en", "imperial"), "82/164 ft");
   const flagPaths = Object.keys(languages).map(language => new URL(`../public/flags/${languageFlags[language]}.svg`, import.meta.url));
   for (const flag of await Promise.all(flagPaths.map(path => readFile(path, "utf8")))) assert.match(flag, /<svg[\s>]/u);
+  for (const language of Object.keys(languages)) {
+    const install = translate(language, "install");
+    assert.ok(translate(language, "installDesktopPrompt", { install }).includes(install), language);
+  }
   for (const language of Object.keys(languages).filter(language => language !== "en")) {
-    for (const key of ["availability", "installDesktop", "installIOSOther", "installAndroidOther", "installInstalled", "distanceUnits"]) {
+    for (const key of ["availability", "installDesktop", "installDesktopPrompt", "installIOSOther", "installAndroidOther", "installInstalled", "distanceUnits"]) {
       assert.notEqual(translate(language, key), english[key], `${language}: ${key}`);
     }
   }

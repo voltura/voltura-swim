@@ -1040,8 +1040,10 @@ function showSettings(showInstall = false) {
   const flagStart = (language: keyof typeof languages) => `<img class="language-flag" src="${base}flags/${languageFlags[language]}.svg" width="24" height="18" alt="">`;
   const flags = `<option value="auto"${settings.language === "auto" ? " selected" : ""}>${icon("globe", 18)}<span>${tHtml("automatic")}</span></option>`
     + Object.entries(languages).map(([key, name]) => `<option lang="${e(key)}" value="${e(key)}"${key === settings.language ? " selected" : ""}>${flagStart(key as keyof typeof languages)}<span>${e(name)}</span></option>`).join("");
-  const installation = `<details${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml(installGuidance(navigator, isInstalled()))}</p>
-    ${installEvent && !isInstalled() ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
+  const installed = isInstalled();
+  const canPrompt = Boolean(installEvent) && !installed;
+  const installation = `<details${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml(installGuidance(navigator, installed, canPrompt), { install: t("install") })}</p>
+    ${canPrompt ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
   modalContent("settings", t("settings"), `<div class="settings-fields">
     <div class="preference-group">
       <label><span>${tHtml("appearance")}</span><select name="preference-mode">${ordinalOptions(modes, settings.mode)}</select></label>

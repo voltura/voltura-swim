@@ -29,7 +29,7 @@ export function formatDistance(kilometres: number, locale: Language, units: Dist
   return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value) + " " + unit;
 }
 
-export function installGuidance(nav: Pick<Navigator, "userAgent" | "platform" | "maxTouchPoints">, installed: boolean): Message {
+export function installGuidance(nav: Pick<Navigator, "userAgent" | "platform" | "maxTouchPoints">, installed: boolean, canPrompt = false): Message {
   if (installed) return "installInstalled";
   const agent = nav.userAgent;
   const embedded = /GSA\/|FBAN|FBAV|Instagram|Line\/|; wv\)|\bVersion\/.*Chrome\//iu.test(agent);
@@ -40,7 +40,7 @@ export function installGuidance(nav: Pick<Navigator, "userAgent" | "platform" | 
   }
   if (/Android/iu.test(agent)) return chrome ? "android" : "installAndroidOther";
   if (/Edg\//iu.test(agent)) return "installEdge";
-  if (chrome) return "installDesktop";
+  if (chrome) return canPrompt ? "installDesktopPrompt" : "installDesktop";
   if (/Macintosh/iu.test(agent) && safari) return "installMac";
   return "installOther";
 }
