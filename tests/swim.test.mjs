@@ -2267,6 +2267,26 @@ test("reservation-only hours never qualify as public drop-in and an active verif
   assert.equal(translate("sv", "bookingRequired"), "Bokning krävs");
 });
 
+test("booking filters use the swimming section's requirement, including at mixed facilities", () => {
+  const now = new Date("2026-12-04T12:00Z");
+  const venue = openTestVenue(now);
+  const [section] = venue.sections;
+  const dropIn = { ...section, id: "drop-in", environment: "indoor",
+    booking: [{ title: "Book a class", url: "https://example.com/classes" }] };
+  const bookingOnly = { ...section, id: "booking-only", environment: "outdoor", reservationOnly: true };
+  const unknown = { ...section, id: "unknown", hours: [], booking: [] };
+  venue.sections = [dropIn, bookingOnly, unknown];
+  const find = filters => findFacilities([venue], { ...initialFilters(), ...filters }, "name", undefined, now, true)
+    .flatMap(result => result.sections.map(match => match.id));
+
+  assert.deepEqual(find({}), ["drop-in", "booking-only", "unknown"]);
+  assert.deepEqual(find({ booking: "hideBookingOnly" }), ["drop-in", "unknown"]);
+  assert.deepEqual(find({ booking: "bookingRequired" }), ["booking-only"]);
+  assert.deepEqual(find({ booking: "hideBookingOnly", environment: "outdoor" }), []);
+  assert.deepEqual(find({ booking: "bookingRequired", environment: "indoor" }), []);
+  assert.deepEqual(find({ booking: "bookingRequired", open: true }), []);
+});
+
 test("future plans combine the exact pool and entry time with facility-wide amenities", () => {
   const date = new Date("2026-12-02T12:00Z");
   const venue = openTestVenue(date);

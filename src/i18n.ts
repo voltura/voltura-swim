@@ -28,6 +28,7 @@ export const english = {
   lastEntryIn: "Last entry in {duration}", moreAmenities: "+{count} more",
   closed: "Closed", unconfirmed: "Hours unconfirmed", bookingRequired: "Booking required", today: "Today", directions: "Directions",
   swimAccess: "Swimming access", withoutMembership: "No membership needed", memberSwimming: "Member swimming",
+  swimBooking: "Booking", hideBookingOnly: "Hide booking-only",
   travelMode: "Travel mode", routeDefault: "Maps default", driving: "Driving", walking: "Walking", transit: "Public transport", cycling: "Cycling",
   settings: "Settings", clear: "Clear filters", close: "Close", remove: "Remove {filter}",
   indoor: "Indoor", outdoor: "Outdoor", mixed: "Indoor and outdoor", environment: "Pool setting", any: "Any",

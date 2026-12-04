@@ -7,11 +7,12 @@ export type Point = [number, number];
 export type Filters = {
   query: string; open: boolean; environment: "" | Exclude<Section["environment"], "mixed">;
   access: "" | "withoutMembership" | "memberSwimming";
+  booking: "" | "hideBookingOnly" | "bookingRequired";
   length: number; temperature: number; amenities: Set<AmenityKey>; operator: string; plan?: { date: string; minute: number };
   county: string; municipality: string; radius: number;
   exclude?: string;
 };
-export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", access: "", length: 0, temperature: 0, amenities: new Set(), operator: "", county: "", municipality: "", radius: 0 });
+export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", access: "", booking: "", length: 0, temperature: 0, amenities: new Set(), operator: "", county: "", municipality: "", radius: 0 });
 export type Sort = "availability" | "name" | "nearest" | "popular";
 
 const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -48,6 +49,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       if (filters.radius && location && (!section.location || distance(location, section.location) > filters.radius)) return false;
       if (filters.environment && section.environment !== filters.environment && section.environment !== "mixed") return false;
       if (filters.access && Boolean(section.memberSwimming) !== (filters.access === "memberSwimming")) return false;
+      if (filters.booking && Boolean(section.reservationOnly) !== (filters.booking === "bookingRequired")) return false;
       if (filters.length || filters.temperature) {
         const pools = matchingPools(section);
         const blocked = currentWindows(section).filter(item => item.length && item.window.publicLanes === 0)
