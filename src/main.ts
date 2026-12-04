@@ -5,7 +5,7 @@ import { coveragePage, coveragePath, coverageView, directoryPath, readDirectoryA
 import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { counties, countyName, municipalities, municipalityCode, municipalityName } from "./geography";
-import { areaPath, base, escape as e, facilityId, href, plannedVisit } from "./html";
+import { areaPath, base, escape as e, facilityId, href, plannedVisit, poolMapPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
 import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
@@ -38,7 +38,9 @@ let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea
 const defaultSort: Sort = "availability";
 const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).get("mapPreview") : null;
 const forceWelcome = import.meta.env.DEV && new URLSearchParams(location.search).get("tourPreview") === "replay";
-let sort: Sort = defaultSort, view: "list" | "map" = mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
+const isPoolMap = (path: string) => path === base + poolMapPath;
+let sort: Sort = defaultSort;
+let view: "list" | "map" = isPoolMap(location.pathname) || mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
 let detailTab: DetailTab = "hours";
 let settings = restoreSettings();
 const setPointerLightEnabled = installPointerLight();
@@ -349,7 +351,8 @@ function render() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const browse = selectedFacility ? undefined : coveragePage();
   let content = browse ? coverageView(browse, catalogue, ctx(), fetchFailed) : catalogueView();
-  document.title = venue ? `${venue.name} · Voltura Swim` : "Voltura Swim";
+  if (venue) document.title = `${venue.name} · Voltura Swim`;
+  else if (!selectedFacility && !browse) document.title = view === "map" ? `${t("map")} · Voltura Swim` : "Voltura Swim";
   if (browse) {
     const region = browse === "counties" ? countyName(readDirectoryArea().county) : "";
     document.title = `${region || t(browse === "statistics" ? "poolStatistics" : "browseCounties")} · Voltura Swim`;
@@ -647,6 +650,9 @@ function renderResults() {
   cancelFavoriteReorder?.();
   cancelFavoriteReorder = undefined;
   const url = new URL(location.href);
+  if (url.pathname === base || isPoolMap(url.pathname)) {
+    url.pathname = view === "map" ? base + poolMapPath : base;
+  }
   for (const key of ["county", "municipality"] as const) {
     if (filters[key]) url.searchParams.set(key, filters[key]);
     else url.searchParams.delete(key);
@@ -1322,6 +1328,7 @@ document.addEventListener("click", event => {
   }
   if (nextView === "list" || nextView === "map") {
     view = nextView;
+    document.title = view === "map" ? `${t("map")} · Voltura Swim` : "Voltura Swim";
     root.querySelectorAll("[data-view]").forEach(button => button.setAttribute("aria-pressed", String((button as HTMLElement).dataset.view === view)));
     renderResults();
   }
@@ -1605,6 +1612,7 @@ window.addEventListener("popstate", () => {
   const previous = selectedFacility;
   selectedFacility = facilityId();
   if (!selectedFacility && !coveragePage()) {
+    view = isPoolMap(location.pathname) ? "map" : "list";
     const area = readDirectoryArea();
     Object.assign(filters, area);
     if (area.county) filters.radius = 0;

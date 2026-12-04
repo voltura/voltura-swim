@@ -1,23 +1,28 @@
 import { counties, municipalityCode, municipalities } from "./geography";
 import { countyMap } from "./county-map";
 import { icon } from "./icons";
-import { base, escape as e } from "./html";
+import { base, countyPagePath, escape as e } from "./html";
 import type { Catalog } from "./model";
 import type { ViewContext } from "./views";
 
+const countyRoute = /^counties(?:\/(\d{2}))?\/?$/u;
+
 export function coveragePage(params = new URLSearchParams(location.search)) {
+  if (countyRoute.test(location.pathname.slice(base.length))) return "counties";
   const page = params.get("browse");
   return page === "counties" || page === "statistics" ? page : undefined;
 }
 
 export function readDirectoryArea(params = new URLSearchParams(location.search)) {
+  const route = location.pathname.slice(base.length).match(countyRoute);
+  if (route) return { county: counties.find(({ code }) => code === route[1])?.code ?? "", municipality: "" };
   const municipality = municipalities.find(item => item.code === params.get("municipality"))?.code ?? "";
   const county = counties.find(item => item.code === params.get("county"))?.code ?? "";
   return { county: municipality ? municipality.slice(0, 2) : county, municipality };
 }
 
 export function coveragePath(page: "counties" | "statistics", county = "") {
-  return base + "?" + new URLSearchParams({ browse: page, ...(county && { county }) });
+  return base + (page === "counties" ? countyPagePath(county) : "?browse=statistics");
 }
 
 export function directoryPath(county: string, municipality?: string) {
@@ -39,7 +44,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     const listUrl = coveragePath("counties");
     header += `<nav class="tabs county-switch" aria-label="${e(title)}">
       <a class="button" href="${e(listUrl)}"${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(t("list"))}</a>
-      <a class="button" href="${e(listUrl)}&amp;view=map"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
+      <a class="button" href="${e(listUrl)}?view=map"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
     </nav>`;
     if (map) return header + countyMap(title, countyPath);
   }

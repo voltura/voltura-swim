@@ -9,7 +9,10 @@ export function href(value: string) {
 }
 
 export const base = import.meta.env?.BASE_URL ?? "/";
-export const facilityPath = (id: string) => base + "bad/" + encodeURIComponent(id) + "/";
+export const facilityPagePath = (id: string) => "bad/" + encodeURIComponent(id) + "/";
+export const facilityPath = (id: string) => base + facilityPagePath(id);
+export const poolMapPath = "map/";
+export const countyPagePath = (county = "") => county ? `counties/${county}/` : "counties/";
 export function areaPath(id: string, area?: string, when?: { date: string; minute: number }) {
   const params = new URLSearchParams();
   if (area) params.set("area", area);
