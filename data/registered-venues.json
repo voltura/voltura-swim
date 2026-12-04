@@ -15347,6 +15347,12 @@
   },
   {
     "id": "tobisviksbadet",
+    "amenitiesPage": {
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_46efd5d5196c8e877443a167",
+      "selector": "#svid12_46efd5d5196c8e877443a167 li:contains('Kiosk med lättare försäljning')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk med lättare försäljning av mat och godsaker\\.$" }
+    },
     "name": "Tobisviksbadet",
     "operator": "Simrishamns kommun",
     "municipalityCode": "1291",
@@ -15398,6 +15404,12 @@
   },
   {
     "id": "hammenhogsbadet",
+    "amenitiesPage": {
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd14859",
+      "selector": "#svid12_3712e684197a1f99fdd14859 li:contains('Kiosk med lättare försäljning')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk med lättare försäljning av mat och godsaker\\.$" }
+    },
     "name": "Hammenhögsbadet",
     "operator": "Simrishamns kommun",
     "municipalityCode": "1291",
@@ -15439,6 +15451,12 @@
   },
   {
     "id": "sankt-olofsbadet",
+    "amenitiesPage": {
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd149a0",
+      "selector": "#svid12_3712e684197a1f99fdd149a0 li:contains('Kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk$" }
+    },
     "name": "Sankt Olofsbadet",
     "operator": "Sankt Olofs IF",
     "municipalityCode": "1291",
@@ -22850,6 +22868,12 @@
   },
   {
     "id": "eljarodsbadet",
+    "amenitiesPage": {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Eljarodsbadet",
+      "selector": ".pagecontent p:contains('I lummig grönska ligger ett vackert bad')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Fina grönytor för lek och bollspel finns i anslutning till badet samt omklädningsrum, dusch och kiosk\\." }
+    },
     "contactHeading": "Eljarödsbadet",
     "name": "Eljarödsbadet",
     "operator": "Tomelilla kommun",
@@ -22900,6 +22924,12 @@
   },
   {
     "id": "smedstorpsbadet",
+    "amenitiesPage": {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Smedstorpsbadet",
+      "selector": ".pagecontent p:contains('Kiosk och 12-hålig minigolfbana')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Kiosk och 12-hålig minigolfbana finns\\." }
+    },
     "contactHeading": "Smedstorpsbadet",
     "name": "Smedstorpsbadet",
     "operator": "Tomelilla kommun",
@@ -22949,6 +22979,12 @@
   },
   {
     "id": "spjutstorpsbadet",
+    "amenitiesPage": {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Spjutstorpsbadet",
+      "selector": ".pagecontent p:contains('Spjutstorpsbadet är ett av Sveriges första friluftsbad')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Dessutom finns en kiosk och camping\\." }
+    },
     "contactHeading": "Spjutstorpsbadet",
     "name": "Spjutstorpsbadet",
     "operator": "Spjutstorps Idrottsförening",
@@ -22996,6 +23032,12 @@
   },
   {
     "id": "valabadet",
+    "amenitiesPage": {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Valabadet",
+      "selector": ".pagecontent p:contains('Välabadet är ett vackert friluftsbad')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "I kiosken hittar du bland annat lättare lunch, kaffe, godis och glass\\." }
+    },
     "contactHeading": "Välabadet",
     "name": "Välabadet",
     "operator": "Tomelilla kommun",
@@ -23045,6 +23087,12 @@
   },
   {
     "id": "tosselilla-vattenlandet",
+    "amenitiesPage": {
+      "url": "https://tosselilla.se/vattenland/",
+      "selector": ".entry-content p:contains('För att fylla på med energi finns det gott om matställen')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^För att fylla på med energi finns det gott om matställen att välja mellan.*churros, glass och traditionell fika\\." }
+    },
     "contactUrl": "https://tosselilla.se/biljetter-priser/",
     "contactSelector": "p:has(a[href^='mailto:'])",
     "name": "Tosselilla Vattenlandet",
@@ -27864,6 +27912,12 @@
   },
   {
     "id": "holjebadet",
+    "amenitiesPage": {
+      "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
+      "selector": "main li:contains('Kiosk med glass- och godisförsäljning')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk med glass- och godisförsäljning samt enklare fika\\.?$" }
+    },
     "amenitiesPages": [{
       "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
       "keys": ["relaxArea"],
@@ -28070,6 +28124,12 @@
   },
   {
     "id": "victoriabadet",
+    "amenitiesPage": {
+      "url": "https://valjeviken.se/victoriabadet/",
+      "selector": ".et_pb_blurb_description p:contains('Vi har en liten kiosk')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Vi har en liten kiosk där vi säljer kaffe, läsk, kakor och lite godis\\.$" }
+    },
     "name": "Victoriabadet",
     "municipalityCode": "1083",
     "operator": "Stiftelsen Valjeviken",
@@ -28101,6 +28161,12 @@
   },
   {
     "id": "halleviksbadet",
+    "amenitiesPage": {
+      "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/utomhusbassanger.html",
+      "selector": ".pagecontent p:contains('Här finns också stora ytor att leka på')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Här finns också stora ytor att leka på.*kiosk och restaurang med underhållning\\." }
+    },
     "name": "Hälleviksbadet",
     "municipalityCode": "1083",
     "operator": "Hälleviksbadet AB",
@@ -28191,6 +28257,13 @@
   },
   {
     "id": "brunnsbadet",
+    "amenitiesPage": {
+      "url": "https://www.ronneby.se/download/18.52ec987319c88eb5fde40662/1772526813331/Protokoll%20teknik-%2C%20fritid-och%20kulturn%C3%A4mnden%202026-02-23%20%C2%A7%C2%A7%2039-72.pdf#page=21",
+      "pdfPage": 21,
+      "validTo": "2026-12-31",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Inne på anläggningens område finns två byggnader som är avsedda för försäljning av diverse förtäring samt uthyrning för bangolfspel\\.$" }
+    },
     "poolTemperatures": {"allPoolsPrefix": "Brunnsbadet i Ronneby innehåller en rad häftiga badattraktioner"},
     "name": "Brunnsbadet",
     "municipalityCode": "1081",
