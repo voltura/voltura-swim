@@ -16538,11 +16538,14 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
         visible = selector ? selectedLines(selector) : visitorInfoLines(page);
       }
       if (requiredText && !visible.some(line => new RegExp(requiredText, "iu").test(line))) return [];
-      return rules.filter(({ pattern, nextLinePattern, heading, selector: ruleSelector }) => {
+      return rules.filter(({ pattern, nextLinePattern, lineCount = 1, heading, selector: ruleSelector }) => {
         const match = new RegExp(pattern, "iu");
         const nextLine = nextLinePattern && new RegExp(nextLinePattern, "iu");
         const lines = page && ruleSelector ? selectedLines(ruleSelector) : page && heading ? facilityPageText(page, heading) : visible;
-        return lines.some((line, index) => match.test(line) && (!nextLine || nextLine.test(lines[index + 1] ?? "")));
+        return lines.some((line, index) => {
+          const text = lineCount === 1 ? line : lines.slice(index, index + lineCount).join(" ");
+          return match.test(text) && (!nextLine || nextLine.test(lines[index + lineCount] ?? ""));
+        });
       }).map(rule => rule.text);
     });
     const previousNotes = prior?.visit?.links.some(link => link.url === url) ? prior.visit.notes : [];

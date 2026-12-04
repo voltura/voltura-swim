@@ -1650,6 +1650,46 @@ test("Skellefteå companion swimming requires the adjacent single-ticket conditi
   assert.ok(!visit(missingCondition).links.some(link => link.url === page.url));
 });
 
+test("Alvesta companion admission matches only the named row on the currently linked pool PDF", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "vislandabadet");
+  const page = venue.visitPages.find(entry => entry.pdfPage);
+  const [rule] = page.rules;
+  const date = "2026-12-04";
+  const opening = "<main><h2>Vislandabadet har stängt för säsongen</h2></main>";
+  const currentLink = '<main><a href="' + new URL(page.url).pathname + '">Här gäller kortet</a></main>';
+  const listed = [
+    "Vislandabadet",
+    "Ängsvägen 1, Vislanda",
+    "www.alvesta.se/se--",
+    "gora/Fritid/vislandabadet",
+    "/",
+    "Timothy Hansén 0472-151 05 timothy.hansen@alvesta.se Stödperson med gratis vid",
+    "entré för bad.",
+  ];
+  const run = async (rows, index = currentLink, previous) => importRegistered(async (url, format) => {
+    if (url === venue.url) return opening;
+    if (url === page.linkedFrom) return index;
+    if (url === page.url && format === "bytes") return municipalDocument(rows, page.pdfPage);
+    throw new Error("Unrelated fixture URL");
+  }, async (label, read) => {
+    if (label !== venue.name && !URL.canParse(label)) return;
+    try { return await read(); } catch { return undefined; }
+  }, previous, date + "T08:30:00Z", date);
+  const section = facilities => facilities.find(entry => entry.id === venue.id).sections[0];
+
+  const confirmed = await run(listed);
+  assert.equal(section(confirmed).closure.text, "Stängt för säsongen");
+  assert.ok(section(confirmed).visit.notes.includes(rule.text));
+  assert.ok(section(confirmed).visit.links.some(link => link.url === page.url));
+
+  const otherPool = await run(["Virda Bad- och Sportcenter", ...listed.slice(1)], currentLink, { facilities: confirmed });
+  assert.ok(!section(otherPool).visit.notes.includes(rule.text));
+
+  const noLongerLinked = await run(listed, '<main><a href="/aktuell.pdf">Här gäller kortet</a></main>', { facilities: confirmed });
+  assert.ok(!section(noLongerLinked).visit.notes.includes(rule.text));
+});
+
 test("Ekbacksbadet refreshes the indoor hot tub count and preserves its source on a request failure", async () => {
   const home = "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet";
   const details = home + "/om-badet.html";

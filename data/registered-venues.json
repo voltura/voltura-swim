@@ -4140,6 +4140,15 @@
   },
   {
     "id": "mullsjo-simhall",
+    "visitPages": [{
+      "requiredText": "^Med Pluspolarkortet .*Pluspolaren följer med utan att betala entréavgift .* medan du själv betalar ordinarie pris\\.$",
+      "url": "https://www.mullsjo.se/uppleva-och-gora/pluspolare/pluspolarkortet",
+      "title": "Pluspolarkortet i Mullsjö",
+      "rules": [{
+        "pattern": "^Mullsjö Simhall [-–] Samtliga aktiviteter$",
+        "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
+      }]
+    }],
     "municipalityCode": "0642",
     "name": "Mullsjö simhall",
     "operator": "Mullsjö kommun",
@@ -4232,6 +4241,16 @@
   },
   {
     "id": "tranas-simhall",
+    "visitPages": [{
+      "requiredText": "^Med Pluspolarkortet .* utan att betala entréavgift\\. Du själv betalar ordinarie pris\\.$",
+      "url": "https://tranas.se/uppleva-och-gora/foreningar-och-studieforbund/pluspolare/",
+      "title": "Pluspolarkortet i Tranås",
+      "rules": [{
+        "selector": "main li",
+        "pattern": "^Tranås simhall$",
+        "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://tranas.se/uppleva-och-gora/simhallen/trivselregler-i-simhallen/",
       "keys": ["cafe"],
@@ -18558,6 +18577,16 @@
   },
   {
     "id": "tollstorpshallen",
+    "visitPages": [{
+      "linkedFrom": "https://www.gnosjo.se/uppleva-och-gora/pluspolare/ansok-om-pluspolarekort",
+      "url": "https://www.gnosjo.se/uppleva-och-gora/pluspolare/anslutna-verksamheter",
+      "title": "Pluspolarkortet i Gnosjö",
+      "rules": [{
+        "selector": "main tr > td:first-child",
+        "pattern": "^Simhallen$",
+        "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
+      }]
+    }],
     "amenitiesPage": {"url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen", "keys": ["cafe", "relaxArea"]},
     "name": "Töllstorpshallens simhall",
     "operator": "Gnosjö kommun",
@@ -19905,6 +19934,16 @@
   },
   {
     "id": "eksjo-simhall",
+    "visitPages": [{
+      "requiredText": "^Med pluspolarkortet .*Pluspolaren kan följa med utan att betala entréavgift .* Du själv betalar ordinarie pris\\.$",
+      "url": "https://eksjo.se/kultur-och-fritid/evenemang/pluspolare",
+      "title": "Pluspolarkortet i Eksjö",
+      "rules": [{
+        "selector": "main li",
+        "pattern": "^Simhallen, Prästängshallen$",
+        "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
+      }]
+    }],
     "poolLaneCounts": {
       "url": "https://visiteksjo.se/upplev/artikelarkiv/upplev/2025-06-11-prastangshallens-simhall",
       "prefixes": { "Stora bassängen": "Prästängens simhall i Eksjö har en 25-metersbassäng" }
@@ -21313,6 +21352,25 @@
   },
   {
     "id": "varnamo-simhall",
+    "visitPages": [{
+      "linkedFrom": "https://kommun.varnamo.se/omsorg-stod-och-hjalp/funktionsnedsattning/pluspolare.html",
+      "url": "https://kommun.varnamo.se/omsorg-stod-och-hjalp/funktionsnedsattning/pluspolare/har-galler-pluspolarekortet.html",
+      "title": "Pluspolarkortet i Värnamo",
+      "rules": [{
+        "pattern": "^Värnamo Simhall$",
+        "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
+      }]
+    }, {
+      "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/priser.html",
+      "title": "Fri badentré vid LSS-insats",
+      "rules": [{
+        "pattern": "^Du som omfattas av LSS \\(Lagen om stöd och service till vissa funktionshindrade\\) har fri entré till simhallen och bastun\\.$",
+        "text": "Du som omfattas av LSS har fri entré till simhallen och bastun."
+      }, {
+        "pattern": "^Besök receptionen för ett gratis engångsinträde .* Du behöver visa upp ditt LSS beslut i receptionen vid besöket\\.$",
+        "text": "Visa ditt LSS-beslut i receptionen för fri engångsentré eller ett årskort med 100 kr i deposition för passagebandet."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/tillganglighet-i-simhallen.html",
       "accessibilityGuide": {
@@ -21746,6 +21804,16 @@
   },
   {
     "id": "vetlanda-badhus",
+    "visitPages": [{
+      "requiredText": "^Med pluspolarkortet .*Pluspolaren följer med utan att betala entréavgift .* medan du själv betalar ordinarie pris\\.",
+      "url": "https://vetlanda.se/kultur-och-fritid/evenemang/pluspolare",
+      "title": "Pluspolarkortet i Vetlanda",
+      "rules": [{
+        "selector": "main h3",
+        "pattern": "^Vetlanda badhus$",
+        "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/vetlanda-badhus",
       "keys": ["relaxArea", "cafe"],
@@ -21787,6 +21855,16 @@
   },
   {
     "id": "myresjo-simhall",
+    "visitPages": [{
+      "requiredText": "^Med pluspolarkortet .*Pluspolaren följer med utan att betala entréavgift .* medan du själv betalar ordinarie pris\\.",
+      "url": "https://vetlanda.se/kultur-och-fritid/evenemang/pluspolare",
+      "title": "Pluspolarkortet i Vetlanda",
+      "rules": [{
+        "selector": "main h3",
+        "pattern": "^Myresjö simhall$",
+        "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
+      }]
+    }],
     "name": "Myresjö simhall",
     "operator": "Bad & Gym",
     "municipalityCode": "0685",
@@ -25035,6 +25113,18 @@
   },
   {
     "id": "haganasbadet",
+    "visitPages": [{
+      "linkedFrom": "https://www.almhult.se/omsorgstod/funktionsnedsattning/kompiskortet.1827.html",
+      "pdfPage": 1,
+      "requiredText": "^Här gäller Kompiskortet i Älmhults kommun!$",
+      "url": "https://www.almhult.se/download/18.1979912919ed42b934864bf6/1782735696613/H%C3%A4r%20g%C3%A4ller%20kompiskortet%20%C3%84lmhult.pdf#page=1",
+      "title": "Kompiskortet i Älmhult",
+      "rules": [{
+        "lineCount": 3,
+        "pattern": "^Haganäsbadet .{1,100} haganasbadet@almhult\\.se www\\.almhult\\.se Entré till simhallen$",
+        "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
+      }]
+    }],
     "name": "Haganäsbadet",
     "municipalityCode": "0765",
     "operator": "Älmhults kommun",
@@ -25077,6 +25167,17 @@
   },
   {
     "id": "virda-bad-och-sportcenter",
+    "visitPages": [{
+      "linkedFrom": "https://www.alvesta.se/omsorg-och-stod/funktionsnedsattning/stod-och-insatser-lss/kompiskortet/",
+      "pdfPage": 4,
+      "url": "https://www.alvesta.se/wp-content/uploads/2026/09/Kompiskortet-Anslutna-verksamheter-2026.pdf#page=4",
+      "title": "Kompiskortet för bad i Alvesta kommun",
+      "rules": [{
+        "lineCount": 7,
+        "pattern": "^Virda Bad- och Sportcenter Grönkullavägen 10, Alvesta .{1,210} Stödperson med gratis vid entré för bad och gym\\.$",
+        "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/virda-bad-och-sportcenter/",
       "accessibilityGuide": {
@@ -25103,7 +25204,7 @@
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "contact": { "phone": "+4647215243" },
     "visit": {
-      "notes": ["Anläggningen är kontantfri. Alla besökare betalar entréavgift."],
+      "notes": ["Anläggningen är kontantfri."],
       "links": [{ "title": "Badentré och biljettpriser", "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/virda-bad-och-sportcenter-2/#priser-bad-3d4a222d-e236-4f37-b11f-b69fbdacae23" }]
     },
     "photoSources": [{
@@ -25118,6 +25219,16 @@
   {
     "id": "vislandabadet",
     "visitPages": [{
+      "linkedFrom": "https://www.alvesta.se/omsorg-och-stod/funktionsnedsattning/stod-och-insatser-lss/kompiskortet/",
+      "pdfPage": 4,
+      "url": "https://www.alvesta.se/wp-content/uploads/2026/09/Kompiskortet-Anslutna-verksamheter-2026.pdf#page=4",
+      "title": "Kompiskortet för bad i Alvesta kommun",
+      "rules": [{
+        "lineCount": 7,
+        "pattern": "^Vislandabadet Ängsvägen 1, Vislanda .{1,210} Stödperson med gratis vid entré för bad\\.$",
+        "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
+      }]
+    }, {
       "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/vislandabadet/",
       "title": "Badregler på Vislandabadet",
       "rules": [{
@@ -30214,6 +30325,18 @@
       "valueOnly": true
     },
     "visitPages": [{
+      "url": "https://www.vattnetshuskalmar.se/om-oss/regler-s-kerhet",
+      "title": "Tillgänglighet och entré på Vattnets Hus Kalmar",
+      "rules": [{
+        "heading": "Flexomklädningsrum",
+        "pattern": "^Meddela alltid receptionen innan ni använder flexomklädningsrummet\\.$",
+        "text": "Meddela receptionen innan du använder flexomklädningsrummet."
+      }, {
+        "heading": "Omklädningsrum",
+        "pattern": "^Det finns bokningsbara flexomklädningsrum [-–] kontakta receptionen för mer information\\.$",
+        "text": "Kontakta receptionen för att boka ett flexomklädningsrum."
+      }]
+    }, {
       "url": "https://vattnetshuskalmar.se/simhall/",
       "title": "Bassänger och djup",
       "rules": [{
@@ -31401,6 +31524,13 @@
         "hotTub": "^I vår relaxdel, som är en öppen del av simhallen, finns en bubbelpool"
       }
     }],
+    "amenitiesPage": {
+      "url": "https://savsjo.se/kultur-och-fritid/familjebadet/om-familjebadet/tillganglighet.html",
+      "accessibilityGuide": {
+        "pattern": "Mobil lift finns till samtliga bassänger samt bubbelpoolen\\. Personalen hjälper till med förflyttningen av liften\\.",
+        "summary": "Personalen hjälper till att flytta den mobila liften, som kan användas i alla bassänger och bubbelpoolen."
+      }
+    },
     "visitPages": [{
       "url": "https://savsjo.se/kultur-och-fritid/familjebadet/relaxbad.html",
       "title": "Fredagens relaxbad på Familjebadet",
@@ -31408,6 +31538,14 @@
         "heading": "Relaxbad på fredagar",
         "pattern": "^Observera att du behöver boka din plats via bokningssystemet\\..+Åldersgräns 18 år\\.$",
         "text": "Fredagens särskilda relaxbad har 18-årsgräns och behöver bokas i förväg."
+      }]
+    }, {
+      "requiredText": "^Tanken med Pluspolarekortet .* utan extra kostnad ta med sig en stödperson eller en vän .*Personen med funktionsnedsättning betalar givetvis som alla andra\\.$",
+      "url": "https://www.savsjo.se/kultur-och-fritid/friluftsliv-och-motion/pluspolarekort.html",
+      "title": "Pluspolarkortet på Familjebadet",
+      "rules": [{
+        "pattern": "^Familjebadet, entr[eé]avgifter under ordinarie öppettider på Familjebadet\\.$",
+        "text": "Med Pluspolarkortet går en stödperson in gratis under ordinarie öppettider. Kortinnehavaren betalar ordinarie entré."
       }]
     }],
     "name": "Familjebadet Sävsjö",
@@ -32158,6 +32296,15 @@
   },
   {
     "id": "ormobadet",
+    "visitPages": [{
+      "url": "https://tingsryd.se/omsorg-och-stod/funktionsnedsattning/kompiskortet/",
+      "title": "Kompiskortet i Tingsryd",
+      "rules": [{
+        "selector": "main tr:has(> th:contains(\"Örmobadet\")) > td:last-child",
+        "pattern": "^Gratis entré$",
+        "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://tingsryd.se/badplatser/ormobadet/",
       "selector": "article p:contains('Kiosk finns med försäljning')",
@@ -32291,6 +32438,15 @@
   },
   {
     "id": "vasterviks-simhall",
+    "visitPages": [{
+      "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/trivselregler/",
+      "title": "Entréregler för Västerviks simhall",
+      "rules": [{
+        "heading": "Trivsel",
+        "pattern": "^Alla som besöker simhallen ska betala entréavgift oavsett om du ska bada eller inte\\.$",
+        "text": "Även medföljande som inte badar betalar entré."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/bassanger-och-vattenrutschbana/",
       "keys": ["relaxArea"],
