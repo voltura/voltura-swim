@@ -98,6 +98,30 @@ export function medleyClassesLink(venue) {
   return venue.sections.flatMap(section => section.booking).find(item => /^https:\/\/www\.medley\.se\/[a-z0-9-]+\/boka-pass\/?$/u.test(item.url));
 }
 
+async function readMedleyClassPage(browser, official, unit, today) {
+  const page = await browser.newPage({ locale: "sv-SE", timezoneId: zone });
+  try {
+    // Read the same timetable response that the public booking page displays to anonymous visitors.
+    const [response, landing] = await Promise.all([
+      page.waitForResponse(item => {
+        const request = new URL(item.url());
+        return request.origin + request.pathname === medleyClassesApi
+          && request.searchParams.get("businessUnitIds") === unit
+          && request.searchParams.get("periodStart")?.startsWith(today + "T");
+      }, { timeout: 15_000 }),
+      page.goto(official.href, { waitUntil: "domcontentloaded", timeout: 15_000 }),
+    ]);
+    if (!landing?.ok() || new URL(landing.url()).origin !== official.origin
+      || new URL(landing.url()).pathname.replace(/\/$/u, "") !== official.pathname.replace(/\/$/u, "")) {
+      throw new Error("Medley’s public timetable redirected to a different page");
+    }
+    if (!response.ok()) throw new Error(`Medley timetable HTTP ${response.status()}`);
+    return medleyClassSessions(await response.json(), unit, today);
+  } finally {
+    await page.close();
+  }
+}
+
 export async function importMedleyClasses(fetchOfficial, trySource, facilities, today, checkedAt) {
   const records = facilities.flatMap(venue => {
     const link = medleyClassesLink(venue);
@@ -117,27 +141,13 @@ export async function importMedleyClasses(fetchOfficial, trySource, facilities, 
         const official = new URL(url);
         const unit = units.get(official.pathname.split("/")[1]);
         if (!unit) throw new Error("Medley’s booking page is missing a published location ID");
-        const page = await browser.newPage({ locale: "sv-SE", timezoneId: zone });
-        try {
-          // Read the same timetable response that the public booking page displays to anonymous visitors.
-          const [response, landing] = await Promise.all([
-            page.waitForResponse(item => {
-              const request = new URL(item.url());
-              return request.origin + request.pathname === medleyClassesApi
-                && request.searchParams.get("businessUnitIds") === unit
-                && request.searchParams.get("periodStart")?.startsWith(today + "T");
-            }, { timeout: 15_000 }),
-            page.goto(url, { waitUntil: "domcontentloaded", timeout: 15_000 }),
-          ]);
-          if (!landing?.ok() || new URL(landing.url()).origin !== official.origin
-            || new URL(landing.url()).pathname.replace(/\/$/u, "") !== official.pathname.replace(/\/$/u, "")) {
-            throw new Error("Medley’s public timetable redirected to a different page");
-          }
-          if (!response.ok()) throw new Error(`Medley timetable HTTP ${response.status()}`);
-          results.set(id, snapshot(url, checkedAt, today, medleyClassSessions(await response.json(), unit, today)));
-        } finally {
-          await page.close();
-        }
+        const read = () => readMedleyClassPage(browser, official, unit, today);
+        const sessions = await read().catch(error => {
+          if (error.name !== "TimeoutError") throw error;
+          console.warn("Retrying the public Medley timetable after a timeout:", url);
+          return read();
+        });
+        results.set(id, snapshot(url, checkedAt, today, sessions));
       })));
     }
   } finally {

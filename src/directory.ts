@@ -29,7 +29,8 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   ratings?: PoolRatings) {
   const terms = fold(filters.query).split(/\s+/u).filter(Boolean);
   const amenities = [...filters.amenities];
-  const at = filters.plan ?? (filters.open ? localClock(now) : undefined);
+  const visitTime = filters.plan ?? localClock(now);
+  const at = filters.open || filters.plan ? visitTime : undefined;
   if (filters.radius && !location) return [];
   const result = facilities.flatMap(facility => {
     if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
@@ -76,9 +77,9 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
         pools.some(pool => hours.poolName === pool.name ||
           hours.poolLength === swimmingLength(pool) && Boolean(hours.poolLength) || hours.poolKind === pool.kind && Boolean(pool.kind)));
     };
-    const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], filters.plan, includeHours)]));
+    const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], visitTime, includeHours)]));
     const status = sections.length === 1 ? sectionStatuses.get(sections[0].id)!
-      : availability(facility, now, online, sections, filters.plan, includeHours);
+      : availability(facility, now, online, sections, visitTime, includeHours);
     const availableSections = (filters.open || filters.plan)
       ? sections.filter(section => sectionStatuses.get(section.id)?.kind === "open")
       : sections;

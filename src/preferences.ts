@@ -21,7 +21,7 @@ export function formatDistance(kilometres: number, locale: Language, units: Dist
   if (units === "imperial") {
     if (miles >= 0.25) [value, unit] = [miles, "mi"];
     else [value, unit] = [metres / 0.9144, "yd"];
-  } else if (metres >= 10_000) [value, unit] = [metres / 10_000, "mil"];
+  } else if (metres >= 10_000 && (locale === "sv" || locale === "nb")) [value, unit] = [metres / 10_000, "mil"];
   else if (metres >= 1_000) [value, unit] = [kilometres, "km"];
   else [value, unit] = [metres, "m"];
 

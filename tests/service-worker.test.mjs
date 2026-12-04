@@ -14,7 +14,7 @@ const script = (await readFile(new URL("../scripts/sw.template.js", import.meta.
   .replace("__ASSETS__", JSON.stringify(["/", entry]))
   .replace("__OPTIONAL_ASSETS__", JSON.stringify([icon, logo]));
 
-function worker(network, stored = new Map(), failure, timeout = AbortSignal.timeout) {
+function worker(network, stored = new Map(), failure, timeout = AbortSignal.timeout, any = AbortSignal.any) {
   const handlers = new Map();
   class WorkerRequest extends Request {
     constructor(url, options) { super(new URL(url, origin), options); }
@@ -33,11 +33,11 @@ function worker(network, stored = new Map(), failure, timeout = AbortSignal.time
       stored.set(key(request), response);
     },
     async addAll(requests) {
-      for (const request of requests) await cache.put(request, await network(key(request)));
+      for (const request of requests) await cache.put(request, await network(key(request), { signal: request.signal }));
     },
   };
   runInNewContext(script, {
-    Request: WorkerRequest, Response, URL, AbortSignal: { any: AbortSignal.any, timeout },
+    Request: WorkerRequest, Response, URL, AbortSignal: { any, timeout },
     self: { location: { origin }, addEventListener: (event, listener) => handlers.set(event, listener) },
     caches: { async open() { if (failure === "open") throw new Error("Cache unavailable"); return cache; } },
     fetch: (request, options) => network(key(request), options),
@@ -88,6 +88,28 @@ test("upgrading preserves the former Pages catalogue before evicting its shell",
   assert.equal((await contents.get("voltura-swim-live-v1:/").get("/data/catalog.v1.json").json()).generatedAt, "previous");
 });
 
+test("an update takes control and retains the old catalogue if offline migration has no space", async () => {
+  const events = new Map();
+  const previous = "voltura-swim:/:old";
+  let deleted = false, claimed = false;
+  const caches = {
+    keys: async () => [previous],
+    delete: async () => { deleted = true; },
+    async open(name) {
+      if (name === previous) return { match: async () => Response.json({ generatedAt: "previous" }) };
+      return { match: async () => undefined, put: async () => { throw new DOMException("Cache is full", "QuotaExceededError"); } };
+    },
+  };
+  runInNewContext(script, { caches, self: {
+    addEventListener: (key, fn) => events.set(key, fn), clients: { claim() { claimed = true; } },
+  } });
+  let pending;
+  events.get("activate")({ waitUntil(task) { pending = task; } });
+  await pending;
+  assert.equal(claimed, true);
+  assert.equal(deleted, false);
+});
+
 test("operator logos are cached on demand and a missing logo cannot prevent installation", async () => {
   const stored = new Map();
   let logoAvailable = false;
@@ -115,6 +137,23 @@ test("an uncached operator logo has a network deadline before the update prompt 
     return AbortSignal.abort(reason);
   });
   await assert.rejects(app.fetch(logo), { name: reason.name, message: reason.message });
+});
+
+test("optional assets load on browsers without AbortSignal.any", async () => {
+  const app = worker((_path, options) => {
+    assert.ok(options.signal instanceof AbortSignal);
+    return new Response("<svg/>");
+  }, new Map(), undefined, AbortSignal.timeout, null);
+  assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
+});
+
+test("a stalled shell download has a deadline during installation", async () => {
+  const reason = new DOMException("Shell download timed out", "TimeoutError");
+  const app = worker((_path, options) => options.signal.throwIfAborted(), new Map(), undefined, milliseconds => {
+    assert.ok(milliseconds <= 30_000);
+    return AbortSignal.abort(reason);
+  });
+  await assert.rejects(app.install(), { name: reason.name, message: reason.message });
 });
 
 test("detail navigations use the verified shell if the network is offline or serves a different revision", async () => {

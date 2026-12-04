@@ -85,9 +85,7 @@ let listResultKey = "";
 let listResults: ReturnType<typeof findFacilities> = [];
 const featureWidths = new WeakMap<HTMLElement, number>();
 const featureResize = new ResizeObserver(entries => {
-  requestAnimationFrame(() => {
-    for (const { target } of entries) if (target.isConnected) fitFeatures(target as HTMLElement);
-  });
+  requestAnimationFrame(() => fitFeatures(entries.map(({ target }) => target as HTMLElement).filter(row => row.isConnected)));
 });
 const thumbnailPreload = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
@@ -307,6 +305,9 @@ function catalogueView(activeView = view, sampleCard?: string) {
 }
 
 function render() {
+  const search = root.querySelector<HTMLInputElement>("#query");
+  const selection = search && document.activeElement === search
+    ? { start: search.selectionStart, end: search.selectionEnd, direction: search.selectionDirection } : undefined;
   cancelFavoriteReorder?.();
   cancelFavoriteReorder = undefined;
   const { hash } = location;
@@ -332,7 +333,15 @@ function render() {
   lastDetailMarkup = selectedFacility ? content : "";
   root.innerHTML = shell(content);
   root.querySelectorAll<HTMLAnchorElement>('[data-nav="home"]').forEach(link => { link.href = base; });
-  if (!selectedFacility && !browse) { syncFilters(); renderResults(); }
+  if (!selectedFacility && !browse) {
+    syncFilters();
+    renderResults();
+    if (selection) {
+      const input = root.querySelector<HTMLInputElement>("#query")!;
+      input.focus({ preventScroll: true });
+      input.setSelectionRange(selection.start, selection.end, selection.direction ?? undefined);
+    }
+  }
   if (venue && detailTab === "map") renderDetailMap(venue);
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
   if (venue || !browse && sort === "popular") void loadRatings();
@@ -470,6 +479,7 @@ function updateDetail() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const main = root.querySelector<HTMLElement>("#main");
   if (!venue || !main) return;
+  document.title = `${venue.name} · Voltura Swim`;
   if (detailTab === "map" && map) {
     renderDetailMap(venue);
     if (main.querySelector(".map-surface.is-fullscreen[open]")) return;
@@ -500,7 +510,12 @@ function updateDetail() {
       item.dispatchEvent(new Event("change", { bubbles: true }));
     }
   });
-  if (focus >= 0) [...main.querySelectorAll<HTMLElement>("a, button, summary, select")][focus]?.focus({ preventScroll: true });
+  if (focus >= 0) {
+    const control = main.querySelectorAll<HTMLElement>("a, button, summary, select")[focus];
+    const next = control?.matches('[data-rating="remove"][hidden]')
+      ? main.querySelector<HTMLElement>(".rating-star") : control;
+    next?.focus({ preventScroll: true });
+  }
   scrollTo(0, before);
 }
 
@@ -580,10 +595,9 @@ function resultCards(results: ReturnType<typeof findFacilities>, start: number, 
 }
 
 function initializeCards(parent: ParentNode) {
-  for (const row of parent.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")) {
-    fitFeatures(row);
-    featureResize.observe(row);
-  }
+  const rows = [...parent.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")];
+  fitFeatures(rows);
+  for (const row of rows) featureResize.observe(row);
   for (const thumb of parent.querySelectorAll<HTMLImageElement>('.lane-art img[loading="lazy"]')) {
     if (!thumb.complete) thumbnailPreload?.observe(thumb);
   }
@@ -652,7 +666,7 @@ function renderResults() {
     target.innerHTML = `<div class="empty"><p class="empty-message" role="status">${icon(loading ? "swim" : "info", 22)}${e(t(loading ? "loading" : "failed"))}</p>${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
     return;
   }
-  if (view === "list" || !results.length && !point) {
+  if (view === "list" || !results.length) {
     listResults = pinned.length ? results.filter(result => !favorites.has(result.facility.id)) : results;
     ++mapSequence;
     map?.destroy();
@@ -711,6 +725,13 @@ function renderResults() {
     target.innerHTML = `<div class="empty">${tHtml("mapUnavailable")}</div>`;
     return;
   }
+  if (!results.some(result => result.sections.some(section => section.location))) {
+    ++mapSequence;
+    map?.destroy();
+    map = undefined;
+    target.innerHTML = `<p class="empty" role="status">${tHtml("mapNoPins")}</p>`;
+    return;
+  }
   if (map) {
     updateMap(map, results);
     return;
@@ -767,29 +788,41 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
   }).catch(() => { if (sequence === mapSequence && container.isConnected) onError(true); });
 }
 
-function fitFeatures(row: HTMLElement) {
-  const available = row.clientWidth;
-  if (row.hasAttribute("data-expanded") || !available || featureWidths.get(row) === available) return;
-  featureWidths.set(row, available);
-  const pills = [...row.querySelectorAll<HTMLElement>("[data-pill]")];
-  const more = row.querySelector<HTMLButtonElement>(".more-features")!;
-  for (const pill of pills) pill.hidden = false;
-  more.hidden = true;
-  const gap = Number.parseFloat(getComputedStyle(row).columnGap) || 0;
-  const widths = pills.map(pill => pill.getBoundingClientRect().width);
-  let visible = widths.length;
-  let used = widths.reduce((total, width) => total + width, 0) + gap * Math.max(0, visible - 1);
-  if (used <= available) return;
-  more.hidden = false;
-  const buttonWidth = more.getBoundingClientRect().width;
-  while (visible && used + gap + buttonWidth > available) {
-    used -= widths[visible - 1] + (visible > 1 ? gap : 0);
-    visible--;
+function fitFeatures(rows: HTMLElement[]) {
+  const measuredRows = rows.flatMap(row => {
+    const available = row.clientWidth;
+    if (row.hasAttribute("data-expanded") || !available || featureWidths.get(row) === available) return [];
+    featureWidths.set(row, available);
+    return [{ row, available, pills: [...row.querySelectorAll<HTMLElement>("[data-pill]")],
+      more: row.querySelector<HTMLButtonElement>(".more-features")! }];
+  });
+  // Reveal and measure across the whole batch before writing the final layout.
+  for (const { pills, more } of measuredRows) {
+    for (const pill of pills) pill.hidden = false;
+    more.hidden = false;
   }
-  pills.slice(visible).forEach(pill => { pill.hidden = true; });
-  const count = pills.length - visible;
-  more.textContent = `+${count}`;
-  more.setAttribute("aria-label", t("moreAmenities", { count }));
+  const visibleCounts = measuredRows.map(({ row, available, pills, more }) => {
+    const gap = Number.parseFloat(getComputedStyle(row).columnGap) || 0;
+    const widths = pills.map(pill => pill.getBoundingClientRect().width);
+    let visible = widths.length;
+    let used = widths.reduce((total, width) => total + width, 0) + gap * Math.max(0, visible - 1);
+    if (used <= available) return visible;
+    const buttonWidth = more.getBoundingClientRect().width;
+    while (visible && used + gap + buttonWidth > available) {
+      used -= widths[visible - 1] + (visible > 1 ? gap : 0);
+      visible--;
+    }
+    return visible;
+  });
+  for (const [index, { pills, more }] of measuredRows.entries()) {
+    const hidden = pills.slice(visibleCounts[index]);
+    more.hidden = hidden.length === 0;
+    for (const pill of hidden) pill.hidden = true;
+    if (hidden.length) {
+      more.textContent = `+${hidden.length}`;
+      more.setAttribute("aria-label", t("moreAmenities", { count: hidden.length }));
+    }
+  }
 }
 
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) {
@@ -827,8 +860,8 @@ function showReportForm(correction?: Facility) {
   const suggested = correction ? municipalityCode(correction) : filters.municipality
     || municipalityCode(catalogue?.facilities.find(facility => facility.id === selectedFacility) ?? { municipality: "" });
   const areas = municipalities.map(({ name }): [string, string] => [name, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"));
-  const details = correction ? `<label>${tHtml("reportCorrectionDetails")}
-    <span class="report-counted-field"><textarea name="details" maxlength="${correctionMaxLength}" rows="4" required aria-describedby="correction-count"></textarea>
+  const details = correction ? `<label><span id="correction-label">${tHtml("reportCorrectionDetails")}</span>
+    <span class="report-counted-field"><textarea name="details" maxlength="${correctionMaxLength}" rows="4" required aria-labelledby="correction-label" aria-describedby="correction-count"></textarea>
     <span class="report-character-count" id="correction-count">${tHtml("reportCharactersLeft", { remaining: String(correctionMaxLength), limit: String(correctionMaxLength) })}</span></span></label>`
     : `<label>${tHtml("reportDetails")}<textarea name="details" maxlength="1200" rows="3"></textarea></label>`;
   modalContent("report", t(correction ? "reportCorrection" : "reportMissing"), `<form id="pool-report" class="report-form"${correction ? " data-correction" : ""}>
@@ -1272,7 +1305,8 @@ document.addEventListener("click", event => {
     else filters.amenities.delete(remove as AmenityKey);
     syncFilters();
     renderResults();
-    root.querySelector<HTMLElement>("#chips button, [data-action='filters']")?.focus();
+    const next = root.querySelector<HTMLElement>("#chips button") ?? root.querySelector<HTMLElement>("[data-action='filters']");
+    next?.focus();
   }
   const venue = catalogue?.facilities.find(item => item.id === (destination || selectedFacility));
   if (destination && venue) showDirections(venue, clicked.dataset.area);
@@ -1341,7 +1375,7 @@ document.addEventListener("click", event => {
       cards.insertAdjacentHTML("beforeend", resultCards(listResults, firstAdded, nextVisibleCards));
       visibleCards = nextVisibleCards;
       const added = [...cards.children].slice(firstAdded);
-      for (const card of added) initializeCards(card);
+      initializeCards(cards);
       if (visibleCards === listResults.length) clicked.remove();
       added[0]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
     }
@@ -1539,6 +1573,11 @@ dialog.addEventListener("keydown", event => {
 window.addEventListener("popstate", () => {
   const previous = selectedFacility;
   selectedFacility = facilityId();
+  if (!selectedFacility && !coveragePage()) {
+    const area = readDirectoryArea();
+    Object.assign(filters, area);
+    if (area.county) filters.radius = 0;
+  }
   if (!previous && selectedFacility) {
     returnScroll = scrollY;
     returnId = selectedFacility;
@@ -1567,7 +1606,10 @@ async function loadSourceCopy() {
     }
   });
   await refreshSourceText(activeLocale, release, () => void loadCatalogue(false));
-  if (locale === activeLocale && release === activeRelease && selectedFacility) updateDetail();
+  if (locale === activeLocale && release === activeRelease && selectedFacility) {
+    updateDetail();
+    updatePhotoCaption();
+  }
 }
 
 async function loadCatalogue(showBusy = true) {
@@ -1579,7 +1621,11 @@ async function loadCatalogue(showBusy = true) {
     if (root.querySelector(".county-map")) root.querySelector("#catalogue-age")!.textContent = catalogueAge();
     else render();
   };
-  if (showBusy) { loading = true; if (!catalogue) renderCatalogueState(); }
+  if (showBusy && !catalogue) {
+    loading = true;
+    fetchFailed = false;
+    renderCatalogueState();
+  }
   try {
     if (!catalogue && !import.meta.env.DEV) {
       const saved = await offlineCatalogue().catch(() => undefined);
@@ -1626,16 +1672,16 @@ async function loadCatalogue(showBusy = true) {
       } else renderResults();
     }
   } catch {
+    const firstFailure = !fetchFailed || loading;
     fetchFailed = true;
     if (!catalogue) {
-      loading = true;
-      renderCatalogueState();
+      loading = false;
+      if (firstFailure) renderCatalogueState();
       if (document.visibilityState === "visible") retryTimer = window.setTimeout(() => {
         if (document.visibilityState === "visible") void loadCatalogue(false);
       }, [1000, 3000, 8000][retryCount++] ?? 30000);
     }
   } finally {
-    loading = !catalogue;
     fetchingCatalogue = false;
   }
 }

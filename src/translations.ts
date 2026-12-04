@@ -446,10 +446,17 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     "pt-BR": "Abre amanhã às {time}", "pt-PT": "Abre amanhã às {time}", "zh-TW": "明天 {time} 開放",
   } as Record<string, string>)[locale];
   const openWindow = ({
-    sv: "Öppet · {hours}", da: "Åbent · {hours}", de: "Geöffnet · {hours}", es: "Abierto · {hours}",
-    fr: "Ouvert · {hours}", is: "Opið · {hours}", it: "Aperto · {hours}", ja: "開館中 · {hours}",
-    nl: "Open · {hours}", nb: "Åpent · {hours}", pl: "Otwarte · {hours}", fi: "Auki · {hours}",
-    "pt-BR": "Aberto · {hours}", "pt-PT": "Aberto · {hours}", "zh-TW": "開放中 · {hours}",
+    sv: "Inpassering · {hours}", da: "Adgang · {hours}", de: "Einlass · {hours}", es: "Entrada · {hours}",
+    fr: "Entrée · {hours}", is: "Aðgangur · {hours}", it: "Ingresso · {hours}", ja: "入場 · {hours}",
+    nl: "Toegang · {hours}", nb: "Innslipp · {hours}", pl: "Wejście · {hours}", fi: "Sisäänpääsy · {hours}",
+    "pt-BR": "Entrada · {hours}", "pt-PT": "Entrada · {hours}", "zh-TW": "入場 · {hours}",
+  } as Record<string, string>)[locale];
+  const lastEntryAt = ({
+    sv: "Sista inpassering kl. {time}", da: "Sidste adgang kl. {time}", de: "Letzter Einlass um {time}",
+    es: "Última entrada a las {time}", fr: "Dernière entrée à {time}", is: "Síðasti aðgangur kl. {time}",
+    it: "Ultimo ingresso alle {time}", ja: "最終入場 {time}", nl: "Laatste toegang om {time}",
+    nb: "Siste innslipp kl. {time}", pl: "Ostatnie wejście o {time}", fi: "Viimeinen sisäänpääsy klo {time}",
+    "pt-BR": "Última entrada às {time}", "pt-PT": "Última entrada às {time}", "zh-TW": "最晚入場 {time}",
   } as Record<string, string>)[locale];
   const laterToday = ({
     sv: "Senare i dag", da: "Senere i dag", de: "Später heute", es: "Más tarde hoy", fr: "Plus tard aujourd’hui",
@@ -588,12 +595,29 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     "pt-PT": "Mostrar a minha localização|A localização não está disponível. Verifique as permissões de localização do navegador.",
     "zh-TW": "顯示我的位置|無法取得位置。請檢查瀏覽器的位置權限。",
   } as Record<string, string>)[locale].split("|");
+  const mapNoPins = ({
+    sv: "Inga av träffarna kan visas på kartan. Se listan för mer information.",
+    da: "Ingen af resultaterne kan vises på kortet. Se listen for flere oplysninger.",
+    de: "Keines der Ergebnisse kann auf der Karte angezeigt werden. Details stehen in der Liste.",
+    es: "Ningún resultado se puede mostrar en el mapa. Consulta la lista para ver los detalles.",
+    fr: "Aucun de ces résultats ne peut être affiché sur la carte. Consultez la liste pour les détails.",
+    is: "Enga af niðurstöðunum er hægt að sýna á kortinu. Sjá nánar á listanum.",
+    it: "Nessun risultato può essere mostrato sulla mappa. Consulta l’elenco per i dettagli.",
+    ja: "検索結果を地図に表示できません。詳細は一覧をご覧ください。",
+    nl: "Geen van de resultaten kan op de kaart worden getoond. Bekijk de lijst voor details.",
+    nb: "Ingen av resultatene kan vises på kartet. Se listen for mer informasjon.",
+    pl: "Żadnego wyniku nie można wyświetlić na mapie. Szczegóły znajdziesz na liście.",
+    fi: "Yhtään tulosta ei voi näyttää kartalla. Katso tiedot luettelosta.",
+    "pt-BR": "Nenhum resultado pode ser exibido no mapa. Consulte a lista para ver os detalhes.",
+    "pt-PT": "Nenhum resultado pode ser apresentado no mapa. Consulte a lista para ver os detalhes.",
+    "zh-TW": "這些搜尋結果無法在地圖上顯示。請查看清單以了解詳情。",
+  } as Record<string, string>)[locale];
   return [locale, { ...Object.fromEntries(plannerKeys.map((key, index) => [key, values[index]])), nearbyPools, currentHours,
-    mapLocate, mapLocationUnavailable,
+    mapLocate, mapLocationUnavailable, mapNoPins,
     filteredResults, otherPools, jumpToResults, matchesInFavorites, matchesFilters,
     divingTower, cafe, accessible, relaxArea,
     website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, opensTomorrow, openWindow, laterToday, compactList,
-    lastEntryIn, moreAmenities, travelMode, routeDefault, driving, walking, transit, cycling,
+    lastEntryIn, lastEntryAt, moreAmenities, travelMode, routeDefault, driving, walking, transit, cycling,
     todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed,
     updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed, updateInstalling, updateApplyFailed }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

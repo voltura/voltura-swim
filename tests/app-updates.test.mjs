@@ -9,14 +9,15 @@ const source = (await readFile(new URL("../src/updates.ts", import.meta.url), "u
 const { code } = await transformWithOxc(source.replace("export function", "function"), "updates.ts");
 const script = code + "\nwatchForAppUpdates;";
 
-function updatesInTab(controller = null) {
+function updatesInTab(controller = null, readyState = "complete") {
   const registration = new EventTarget();
-  const workers = Object.assign(new EventTarget(), { controller, async register() { return registration; } });
+  let registrations = 0;
+  const workers = Object.assign(new EventTarget(), { controller, async register() { registrations++; return registration; } });
   let blocked = false;
   let reloads = 0;
   const watch = runInNewContext(script, {
     navigator: { serviceWorker: workers, onLine: false },
-    document: Object.assign(new EventTarget(), { readyState: "complete", visibilityState: "visible" }),
+    document: Object.assign(new EventTarget(), { readyState, visibilityState: "visible" }),
     window: Object.assign(new EventTarget(), { setInterval() {} }),
     location: { reload() { reloads++; } },
   });
@@ -29,6 +30,7 @@ function updatesInTab(controller = null) {
     setReportOpen(open) { blocked = open; },
     resumeReload: updates.resumeReload,
     reloads: () => reloads,
+    registrations: () => registrations,
   };
 }
 
@@ -44,6 +46,11 @@ test("a worker activation preserves an open report in another tab until the repo
   assert.equal(tab.resumeReload(), true);
   assert.equal(tab.resumeReload(), false);
   assert.equal(tab.reloads(), 1);
+});
+
+test("registers the service worker before unrelated page assets finish", () => {
+  const tab = updatesInTab(null, "interactive");
+  assert.equal(tab.registrations(), 1);
 });
 
 test("a normal worker upgrade reloads immediately, and first installation does not reload", () => {

@@ -15055,7 +15055,7 @@
     "municipalityCode": "0380",
     "operator": "Uppsala kommun arenor och fastigheter AB",
     "format": "seasonNotice",
-    "url": "https://fyrishov.se/bada/",
+    "url": "https://fyrishov.se/bad/",
     "hoursUrl": "https://fyrishov.se/infor-besoket/oppettider/",
     "contactUrl": "https://fyrishov.se/om-oss/kontakt/",
     "contactSelector": "main tr:has(td:contains('Receptionen'))",
@@ -15085,19 +15085,7 @@
         { "title": "Relaxbadets stängning", "url": "https://fyrishov.se/bad/relaxavdelning/" },
         { "title": "Renovering av Fyrishovs bad", "url": "https://fyrishov.se/om-oss/renovering-av-fyrishovs-bad/" }
       ]
-    },
-    "photoSources": [
-      {
-        "url": "https://fyrishov.se/bada/",
-        "publisher": "Fyrishov",
-        "images": [
-          {
-            "url": "/content/uploads/2015/05/700x384_%C3%84ventyrsbad_Vattenrutsch.jpg",
-            "caption": "Fyrishovs äventyrsbad"
-          }
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "bassangen-pa-hedens-by",
@@ -46010,7 +45998,9 @@
       }
     ],
     "amenities": [
-      "relaxArea"
+      "relaxArea",
+      "sauna",
+      "hotTub"
     ],
     "reservationOnly": true,
     "booking": [
@@ -46046,11 +46036,15 @@
     "id": "sodra-berget-vida-spa",
     "spaAmenityPages": [
       {
-        "url": "https://www.sodraberget.se/spa/",
+        "url": "https://www.sodraberget.se/",
         "keys": [
           "sauna",
           "hotTub"
-        ]
+        ],
+        "evidence": {
+          "sauna": "^Ångbastu, torrbastu\\b",
+          "hotTub": "^Kall-?, varm-?, bubbel(?:pool)?\\b.*terrasspool\\b"
+        }
       }
     ],
     "name": "VIDA Spa Wellness – Hotell Södra Berget",
@@ -46078,7 +46072,9 @@
       }
     ],
     "amenities": [
-      "relaxArea"
+      "relaxArea",
+      "sauna",
+      "hotTub"
     ],
     "reservationOnly": true,
     "booking": [

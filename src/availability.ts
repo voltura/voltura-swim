@@ -200,6 +200,12 @@ function mayHavePublicHours(group: Hours) {
 export function availability(facility: Facility, now: Date, online: boolean, sections = facility.sections,
   atTime?: { date: string; minute: number }, includeHours: (section: Section, group: Hours) => boolean = () => true): Availability {
   const { date, minute } = atTime ?? localClock(now);
+  const closureVerified = (section: Section) => {
+    const closure = section.closure;
+    if (!closure || !noticeApplies(closure, date)) return false;
+    const { hours, status, directory, details } = section.sources;
+    return [hours, status, directory, details].some(source => source?.url === closure.url && fresh(source, now));
+  };
   const eligible = sections.filter(section => (!section.reservationOnly || section.closure && noticeApplies(section.closure, date))
     && fresh(section.sources.hours, now)
     && (!(section.statusRequired || section.outdoorStatusRequired) || fresh(section.sources.status, now))
@@ -209,17 +215,18 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     .flatMap(group => (publicWindowsFor(section, group, day, checkedAt) ?? []).filter(interval => !interval.restricted))));
   const intervals = (windows: PublicWindow[]) => windows.map(({ start, end }) => ({ start, end }));
   const today = at(date, sections);
-  if (!online || !eligible.length) return { kind: "unconfirmed", today: intervals(today) };
+  if (!online || !sections.length) return { kind: "unconfirmed", today: intervals(today) };
   const verified = at(date, eligible, now);
   const current = verified.find(interval => minute >= interval.start && minute < interval.end);
   if (current) return { kind: "open", start: current.start, end: current.end, today: intervals(verified),
     ...(current.lastEntry && { lastEntry: true }) };
-  if (eligible.length < sections.length || eligible.some(section => !(section.closure && noticeApplies(section.closure, date)) && (
+  if (eligible.length < sections.length && sections.some(section => !eligible.includes(section) && !closureVerified(section)) ||
+    eligible.some(section => !(section.closure && noticeApplies(section.closure, date)) && (
     !section.hours.some(group => group.kind === "swim" && includeHours(section, group)) ||
     section.hours.filter(group => group.kind === "swim" && includeHours(section, group))
       .some(group => publicHoursFor(section, group, date) === null && mayHavePublicHours(group))
   ))) return { kind: "unconfirmed", today: intervals(today) };
-  for (let offset = 0; offset < 7; offset++) {
+  for (let offset = 0; offset <= 7; offset++) {
     const day = addDays(date, offset);
     const next = at(day, eligible).find(interval => offset > 0 || interval.start > minute);
     if (next) return { kind: "opens", start: next.start, date: day, today: intervals(today) };

@@ -1,5 +1,6 @@
 const base = __BASE__;
 const networkTimeout = 8500;
+const installTimeout = 30000;
 const prefix = `voltura-swim:${base}:`;
 const cacheName = prefix + "__REVISION__";
 const assets = __ASSETS__;
@@ -24,7 +25,8 @@ async function cacheResponse(cache, key, response) {
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll(assets.map(asset => new Request(asset, { cache: "reload" })));
+    const signal = AbortSignal.timeout(installTimeout);
+    await cache.addAll(assets.map(asset => new Request(asset, { cache: "reload", signal })));
     const root = await cache.match(base, { ignoreVary: true });
     if (!root || !matchesShell(await root.text())) throw new Error("App shell and update files do not match");
   })());
@@ -36,18 +38,22 @@ self.addEventListener("message", event => {
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    const names = await caches.keys();
+    const names = await caches.keys().catch(() => []);
     const old = names.filter(name => name !== cacheName &&
       (name.startsWith(prefix) || base === "/" && /^voltura-swim-[\da-f]{12}$/u.test(name)));
     const legacy = base + "data/catalog.v1.json";
     for (const name of old.reverse()) {
-      const previous = await caches.open(name);
-      const saved = await previous.match(legacy, { ignoreVary: true });
-      if (saved) {
-        const live = await caches.open("voltura-swim-live-v1:" + base);
-        if (!await live.match(legacy)) await live.put(legacy, saved);
+      try {
+        const previous = await caches.open(name);
+        const saved = await previous.match(legacy, { ignoreVary: true });
+        if (saved) {
+          const live = await caches.open("voltura-swim-live-v1:" + base);
+          if (!await live.match(legacy)) await live.put(legacy, saved);
+        }
+        await caches.delete(name);
+      } catch {
+        // Keep a cache that could not be migrated and still take control of the app.
       }
-      await caches.delete(name);
     }
     await self.clients.claim();
   })());
@@ -88,7 +94,8 @@ self.addEventListener("fetch", event => {
       const cached = await cachedResponse(cache, url.pathname);
       if (cached) return cached;
       // A pending fetch can hold up activation of a waiting service worker.
-      const signal = AbortSignal.any([event.request.signal, AbortSignal.timeout(networkTimeout)]);
+      const deadline = AbortSignal.timeout(networkTimeout);
+      const signal = AbortSignal.any?.([event.request.signal, deadline]) ?? deadline;
       const response = await fetch(event.request, { signal });
       if (response.ok && optionalAssets.has(url.pathname)) await cacheResponse(cache, url.pathname, response);
       return response;

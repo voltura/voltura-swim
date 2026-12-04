@@ -30,7 +30,7 @@ const target = process.env.SWIM_DATA_DIR
   ? new URL("catalog.v1.json", pathToFileURL(process.env.SWIM_DATA_DIR + "/"))
   : checkedIn;
 const stamp = new Date().toISOString();
-const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" }).format(new Date());
+const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" }).format(new Date(stamp));
 const eriksPools = city + "/trana-gymma-simma/eriksdalsbadet/bassanger/";
 // Cross-region runners can take longer to connect. Try IPv4 first and keep IPv6 available.
 setDefaultResultOrder("ipv4first");
@@ -54,14 +54,16 @@ const hostDownloads = new Map();
 const pendingDownloads = [];
 let activeDownloads = 0;
 const sourceFailures = new Map();
-const local = await priorLocal();
+const localInput = await priorLocal();
+const local = isCatalogSnapshot(localInput) ? localInput : undefined;
+if (localInput !== undefined && !local) console.warn("Ignoring an invalid previous local catalogue");
 const baseline = process.env.SWIM_BASELINE_CATALOG
   ? JSON.parse(await readFile(process.env.SWIM_BASELINE_CATALOG, "utf8")) : undefined;
 if (baseline && !isCatalogSnapshot(baseline)) throw new Error("Invalid opening-hours baseline");
 const preferPublished = process.env.SWIM_PREFER_PUBLISHED === "1";
-const previous = preferPublished
+const previous = (preferPublished
   ? await priorPublished() ?? local
-  : local ?? await priorPublished();
+  : local ?? await priorPublished()) ?? baseline;
 const previousSections = new Map(previous?.facilities.flatMap(facility =>
   facility.sections.map(section => [section.id, section])) ?? []);
 const medleyImport = trySource("Medley catalogue", () => importMedley(fetchOfficial, trySource, previous, stamp, today))
@@ -292,7 +294,7 @@ for (const { item, section } of sections) {
     // Both listings describe the same pool. The simhall page has the year-round operating hours.
     const primary = facility.sections.find(entry => entry.id === "nalstabadet");
     primary.location = section.location ?? primary.location;
-    primary.sources.status ??= section.sources.status;
+    if (section.sources.status) primary.sources.status ??= section.sources.status;
     primary.notices = [...new Map([...primary.notices, ...section.notices].map(notice => [notice.text, notice])).values()];
     primary.photos = [...(primary.photos ?? []), ...(section.photos ?? [])];
     primary.sources.directory = { url: item.url, checkedAt: section.sources.facts.checkedAt };

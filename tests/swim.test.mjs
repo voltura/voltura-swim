@@ -11,9 +11,9 @@ import { importRegistered, parseRegistered, registeredImages, stromsundPoolBooki
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
-import { applyClassTimetables, importCityClasses, medleyClassSessions } from "../scripts/classes.mjs";
+import { applyClassTimetables, importCityClasses, importMedleyClasses, medleyClassSessions } from "../scripts/classes.mjs";
 import { fetchSourceResponse } from "../scripts/source-response.mjs";
-import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
+import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, refreshSpaAmenities, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -93,6 +93,23 @@ test("registered spa amenities use official spa content independently of admissi
   const current = await collect(new Map([[overview, removed], [sauna, removed]]), refreshed, secondCheck);
   assert.equal(current.sections[0].amenities.hotTub.available, null);
   assert.equal(current.sections[0].amenities.sauna.available, null);
+});
+
+test("VIDA's compound pool list confirms the hot tub and a client-only response retains reviewed evidence", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "sodra-berget-vida-spa");
+  const [section] = facility(venue.id).sections;
+  const checkedAt = "2026-12-04T15:00:00Z";
+  const html = "<main><p>Ångbastu, torrbastu &amp; japansk tvagning</p><p>Kall-, varm-, bubbel, ute-- &amp; terrasspool</p></main>";
+  const read = async (_label, run) => {
+    try { return await run(); } catch { return undefined; }
+  };
+  const refreshed = await refreshSpaAmenities(section, section, venue, async () => html, read, checkedAt);
+  const retained = await refreshSpaAmenities(section, section, venue, async () => '<div id="root"></div>', read, checkedAt);
+  for (const key of ["sauna", "hotTub"]) {
+    assert.deepEqual(refreshed[key], { available: true, source: { url: venue.spaAmenityPages[0].url, checkedAt } });
+    assert.deepEqual(retained[key], section.amenities[key]);
+  }
 });
 
 test("Furuboda lists public swimming separately from the sauna and rehabilitation", async () => {
@@ -537,7 +554,9 @@ test("Bredängsbadet refreshes pre-swim guest admission and entry prices", async
   const arrival = availability(admission, now, true, [section], { date, minute: 1185 });
   assert.equal(arrival.kind, "open");
   assert.equal(arrival.lastEntry, true);
-  assert.equal(availability(admission, now, true, [section], { date, minute: 1215 }).kind, "closed");
+  const afterAdmission = availability(admission, now, true, [section], { date, minute: 1215 });
+  assert.equal(afterAdmission.kind, "opens");
+  assert.equal(afterAdmission.date, "2026-12-13");
   const plan = minute => findFacilities([admission], { ...initialFilters(), plan: { date, minute } }, "name", undefined, now, true);
   assert.equal(plan(1185).length, 1);
   assert.equal(plan(1215).length, 0);
@@ -1752,6 +1771,75 @@ test("Tollarpsbadet drops its season-specific kiosk evidence on a later outage",
   assert.deepEqual(previous.facilities[0].sections[0].amenities.cafe, cafe);
 });
 
+test("Harads retains the required amenity field when preseason classes evidence expires during an outage", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "harads-badhus");
+  const { url } = venue.amenitiesPages.find(page => page.keys?.includes("classes"));
+  const previous = structuredClone(facility(venue.id));
+  const [section] = previous.sections;
+  const classes = { available: true, source: { url, checkedAt: "2026-12-04T08:30:00Z" } };
+  section.amenities.classes = classes;
+  section.sources.amenities = classes.source;
+  const [retained] = await importRegistered(undefined, async () => undefined, { facilities: [previous] },
+    "2027-01-01T10:00:00Z", "2027-01-01");
+
+  assert.deepEqual(retained.sections[0].amenities.classes, { available: null });
+  assert.equal(retained.sections[0].sources.amenities, undefined);
+  assert.deepEqual(retained.sections[0].sources.hours, section.sources.hours);
+  assert.equal(isCatalogue({ ...fixture, facilities: [retained] }), true);
+  assert.deepEqual(section.amenities.classes, classes);
+});
+
+test("Horndal reads the regular table after Christmas hours and keeps uncertain holiday admission separate", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "horndals-badhus");
+  const html = `<div class="page-content-main"><h4>Öppettider jul och nyår.</h4><table>
+    <tr><td>Onsdag 23/12</td><td>12.00-17.00</td></tr>
+    <tr><td>Fredag 8/1</td><td>13.00-15.00 Pensionärsbad<br>16.00-20.00 (19.00-20.00 motionssim)</td></tr>
+    <tr><td>Onsdag 12/1</td><td>13.00-20.00</td></tr>
+    <tr><td>Fredag 15/1</td><td>16.00-20.00</td></tr>
+    </table><table><tr><th>Dag</th><th>Bassäng</th><th>Kassa</th></tr>
+    <tr><td>Måndag</td><td>Stängt</td><td>Stängt</td></tr>
+    <tr><td>Tisdag</td><td>Stängt</td><td>Stängt</td></tr>
+    <tr><td>Onsdag</td><td>16:00-20:00. 19:00-20:00 endast motionssim.</td><td>16:00-19:30</td></tr>
+    <tr><td>Torsdag</td><td>Stängt</td><td>Stängt</td></tr>
+    <tr><td>Fredag</td><td>13:00-15:00 Pensionärsbad</td><td>13:00-15:00</td></tr>
+    <tr><td>Fredag</td><td>16:00-20:00</td><td>16:00-19:30</td></tr></table></div>`;
+  const { sections: [section] } = parseRegistered(venue, html, html, "2026-12-04", "2026-12-04T14:00:00Z");
+  const [swim] = section.hours;
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-18").filter(interval => !interval.restricted), [{ start: 960, end: 1170 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-23"), [{ start: 720, end: 1020 }]);
+  assert.equal(publicHoursFor(section, swim, "2026-12-23"), null);
+  assert.deepEqual(hoursFor(section, swim, "2027-01-08"), [
+    { start: 780, end: 900, restricted: true, note: "Pensionärsbad" }, { start: 960, end: 1200 },
+  ]);
+  assert.equal(hoursFor(section, swim, "2027-01-12"), null);
+});
+
+test("Rimnersbadet applies Sälen's week 50 hours to that edition without changing the regular week", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "rimnersbadet");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const teaching = [
+    "Stängt på grund av simskoleverksamhet (vecka 50 klockan 17:00-21:00).",
+    "klockan 9.00 - 12.50.(vecka 50 klockan 09:00-12:50 samt 17:00-21:00)",
+    "klockan 9.00 - 12.00.</p><p>(vecka 50 klockan 09:00-12:00 samt 16:00-19:45).",
+  ];
+  const html = `<main><h2>Ordinarie öppettider</h2>${days.map((day, index) => `<div><h3>${day}</h3>
+    <p>50-metersbassäng (Delfinen): klockan 8.00 - 21.00</p>
+    <p>Vattenvanebassäng (Sälen): ${teaching[index] ?? "klockan 9.00 - 11.00."}</p>
+    <p>Familjebassäng (Krabban): klockan 8.00 - 19.30</p><p>Sista insläpp: 30 minuter innan 50-metersbassängen stänger.</p>
+    </div>`).join("")}<div class="sv-text-portlet"><h2>Avvikande öppettider</h2></div>
+    <div class="sv-collapsible-content"><p>Vi håller stängt hela anläggningen följande dagar 2026:</p><ul><li>Julafton</li></ul></div></main>`;
+  const { sections: [section] } = parseRegistered(venue, html, html, "2026-12-04", "2026-12-04T14:00:00Z");
+  const swim = section.hours.find(group => group.label === "Sälen");
+  assert.deepEqual(hoursFor(section, swim, "2026-12-14"), []);
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-07"), [{ start: 1020, end: 1230 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-08"), [{ start: 540, end: 770 }, { start: 1020, end: 1260 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-09"), [{ start: 540, end: 720 }, { start: 960, end: 1185 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-24"), []);
+});
+
 test("non-municipal Malmö amenities require evidence from the named pool or operator", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const kockum = venues.find(venue => venue.id === "kockum-fritid-simhall");
@@ -2267,6 +2355,21 @@ test("reservation-only hours never qualify as public drop-in and an active verif
   assert.equal(translate("sv", "bookingRequired"), "Bokning krävs");
 });
 
+test("an independently checked closure remains verified when the ordinary timetable is stale", () => {
+  const now = new Date("2026-12-03T12:00Z");
+  const venue = openTestVenue(new Date("2026-12-02T12:00Z"));
+  const [section] = venue.sections;
+  const url = "https://example.com/pool-status";
+  section.closure = { text: "Closed for repairs", url, from: "2026-12-03", to: "2026-12-03" };
+  section.sources.status = { url, checkedAt: now.toISOString() };
+  assert.equal(availability(venue, now, true).kind, "closed");
+  assert.equal(availability(venue, now, false).kind, "unconfirmed");
+  assert.equal(availability(venue, now, true, [section], { date: "2026-12-04", minute: 750 }).kind, "unconfirmed");
+  section.sources.facts = section.sources.status;
+  delete section.sources.status;
+  assert.equal(availability(venue, now, true).kind, "unconfirmed");
+});
+
 test("booking filters use the swimming section's requirement, including at mixed facilities", () => {
   const now = new Date("2026-12-04T12:00Z");
   const venue = openTestVenue(now);
@@ -2360,6 +2463,17 @@ test("availability puts public admission first and future openings in time order
   const venues = [opensAt("A later", 1080), opensAt("B soon", 840), opensAt("D open", 360), opensAt("C open", 600), closed, unavailable];
   assert.deepEqual(findFacilities(venues, initialFilters(), "availability", undefined, now, true).map(result => result.facility.name),
     ["C open", "D open", "B soon", "A later", "A closed", "A unconfirmed"]);
+});
+
+test("availability finds the next weekly session after today's final opening", () => {
+  const now = new Date("2026-12-04T17:00Z");
+  const venue = openTestVenue(now);
+  for (const group of venue.sections[0].hours) {
+    group.week = Array.from({ length: 7 }, (_, day) => day === 4 ? [{ start: 600, end: 660 }] : []);
+  }
+  assert.deepEqual(availability(venue, now, true), {
+    kind: "opens", start: 600, date: "2026-12-11", today: [{ start: 600, end: 660 }],
+  });
 });
 
 test("distance follows a matching entrance across sorts and public entry filtering", () => {
@@ -5919,6 +6033,7 @@ test("distance uses compact local units and pool lengths keep their own scale", 
   assert.equal(formatDistance(0.35, "en", "metric"), "350 m");
   assert.equal(formatDistance(2.13, "en", "metric"), "2.13 km");
   assert.equal(formatDistance(14.376, "sv", "metric"), "1,44 mil");
+  assert.equal(formatDistance(14.376, "en", "metric"), "14.38 km");
   assert.equal(formatDistance(0.01, "en", "imperial"), "11 yd");
   assert.equal(formatDistance(2.13, "en", "imperial"), "1.32 mi");
   assert.equal(formatLengths([25, 50], "en", "metric"), "25/50 m");
@@ -5991,6 +6106,39 @@ test("the city's group-training location confirms the indoor offer without remai
     { available: true, source: { url: "https://etjanster.stockholm.se/Aktivitetsbokningen/exercise", checkedAt } },
     { available: null }, { available: null },
   ]);
+});
+
+test("Medley classes retry an intermittent timetable timeout on a fresh page", async t => {
+  const { chromium } = await import("playwright");
+  const url = "https://www.medley.se/rasslabadet/boka-pass/";
+  const date = "2026-12-04";
+  const checkedAt = "2026-12-04T14:00:00Z";
+  const venue = { id: "medley-rasslabadet", sections: [{ booking: [{ url }] }] };
+  let pages = 0, closed = 0;
+  t.mock.method(chromium, "launch", async () => ({
+    close: async () => {},
+    async newPage() {
+      const attempt = ++pages;
+      return {
+        goto: async address => ({ ok: () => true, url: () => address }),
+        async waitForResponse(predicate) {
+          if (attempt === 1) throw Object.assign(new Error("Timetable response timed out"), { name: "TimeoutError" });
+          const response = {
+            url: () => `https://api-brp.medley.se/Products/ExtendedGroupActivities?businessUnitIds=91&periodStart=${date}T00%3A00`,
+            ok: () => true, json: async () => [],
+          };
+          assert.equal(predicate(response), true);
+          return response;
+        },
+        close: async () => { closed++; },
+      };
+    },
+  }));
+  const result = await importMedleyClasses(async () => [{ slug: "rasslabadet", brp_key: 91 }],
+    async (_url, read) => read(), [venue], date, checkedAt);
+  assert.equal(pages, 2);
+  assert.equal(closed, 2);
+  assert.deepEqual(result.get(venue.id), { source: { url, checkedAt }, date, sessions: [] });
 });
 
 test("Medley classes use Stockholm time across the clock change and reject wrong facility data", () => {

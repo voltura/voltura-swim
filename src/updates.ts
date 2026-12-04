@@ -78,11 +78,8 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     return { check, apply };
   }
 
-  const ready = new Promise<Awaited<ReturnType<typeof register>>>((resolve, reject) => {
-    const start = () => { void register().then(resolve, reject); };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-  });
+  // The app module already has its DOM. A slow external photo should not delay registration.
+  const ready = register();
   void ready.catch(() => {});
   return {
     check: async (): Promise<UpdateState> => navigator.onLine ? (await ready).check(true) : "offline",

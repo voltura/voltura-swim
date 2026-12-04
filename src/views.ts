@@ -67,14 +67,14 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
   if (reservationOnly && status.kind === "unconfirmed") return t("bookingRequired");
   if (status.kind === "open") {
     if (planned) return t("plannedEntry");
-    return status.end === undefined ? t("openNow") : t("openUntil", { time: time(status.end) });
+    return status.end === undefined ? t("openNow") : t(status.lastEntry ? "lastEntryAt" : "openUntil", { time: time(status.end) });
   }
   if (status.kind === "opens" && status.date && status.start !== undefined) {
     const today = localClock(now).date;
     const openingTime = time(status.start);
     if (status.date === today) return t("opensToday", { time: openingTime });
     if (status.date === addDays(today, 1)) return t("opensTomorrow", { time: openingTime });
-    return t("opensAt", { day: formattedDate(status.date, locale, { weekday: "long" }), time: openingTime });
+    return t("opensAt", { day: formattedDate(status.date, locale, { weekday: "long", day: "numeric", month: "short" }), time: openingTime });
   }
   return t(status.kind === "unconfirmed" ? "unconfirmed" : "closed");
 }
@@ -322,6 +322,12 @@ export function laneRows(date: string, windows: NonNullable<Section["schedules"]
     ${window.activities.length ? `<small>${window.activities.map(activity => sourceSpan(activity, locale, true)).join(" · ")}</small>` : ""}</dd></div>`).join("");
 }
 
+function sectionHeading(section: Section, facility: Facility, { t, locale }: ViewContext) {
+  const name = facility.sections.some(other => other !== section && other.environment === section.environment)
+    ? sourceSpan(section.name, locale) : e(t(section.environment));
+  return `<h2>${icon(section.environment)}${name}</h2>`;
+}
+
 function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
   const { t, locale, now, online } = ctx;
   const status = availability(facility, now, online, [section]);
@@ -336,7 +342,7 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
   const entryHours = section.hours.filter(group => group.kind === "entry" && (!closedThisWeek || !swimHours.length || group.notes.length));
   const showToday = !closedThisWeek || status.kind !== "closed";
   const overrides = [...new Set(section.exceptions.filter(item => item.to >= date).flatMap(item => [item.from, item.to]))].sort().slice(0, 7);
-  return `<section class="panel"><div class="panel-title"><h2>${icon(section.environment)}${e(t(section.environment))}</h2>
+  return `<section class="panel"><div class="panel-title">${sectionHeading(section, facility, ctx)}
     <div class="status-stack">${statusBadge(status, ctx, { reservationOnly }).markup}
       ${section.memberSwimming ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : ""}</div></div>
     ${section.address ? `<p class="muted">${e(section.address)}</p>` : ""}
@@ -363,7 +369,7 @@ function poolDetails(section: Section, facility: Facility, ctx: ViewContext) {
   const badge = status.kind === "unconfirmed" ? "" : `<div class="status-stack">${statusBadge(status, ctx).markup}</div>`;
   const count = section.poolCount === undefined ? "" : `<span class="feature length">${e(t("poolCount", { count: section.poolCount }))}</span>`;
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  return `<section class="panel"><div class="panel-title"><h2>${icon(section.environment)}${e(t(section.environment))}</h2>
+  return `<section class="panel"><div class="panel-title">${sectionHeading(section, facility, ctx)}
     ${badge || count ? `<div class="tags">${count}${badge}</div>` : ""}</div>
     ${section.pools.length ? `<ul class="pool-list">${section.pools.map(pool => `<li><strong>${sourceSpan(pool.name, locale, accessWording(pool.name))}</strong>
       <div class="tags">${pool.length ? `<span class="feature length">${icon("length", 16)}${e(formatLengths([pool.length], locale, units))}</span>` : ""}

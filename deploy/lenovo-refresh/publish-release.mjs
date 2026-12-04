@@ -11,6 +11,7 @@ import { isCatalogSnapshot } from "../../scripts/catalog-snapshot.mjs";
 const releasePattern = /^\d{8}T\d{9}Z$/u;
 const dictionary = /^source-text\/(?:en|da|de|es|fi|fr|is|it|ja|nb|nl|pl|pt-BR|pt-PT|zh-TW)\.v1\.json$/u;
 const required = ["catalog.v1.json", "facility-ids.v1.json"];
+const transientVerificationErrors = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
 const compact = date => date.toISOString().replace(/[-:.]/gu, "");
 export function nextRelease(now, previous = "") {
   const iso = previous.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)(\d{3})Z$/u, "$1-$2-$3T$4:$5:$6.$7Z");
@@ -38,32 +39,49 @@ async function save(path, value) {
 }
 
 export async function verifyHttps(url, name, bytes, request = fetch, wait = sleep) {
-  await wait(1000);
-  for (let attempt = 1; ; attempt++) {
-    const response = await request(url + name, { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(30000),
+  const address = url + name;
+  const read = async () => {
+    const response = await request(address, { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(30000),
       headers: { Origin: "https://swim.voltura.se" } });
-    if (!response.ok) {
-      await response.body?.cancel();
-      const retryAfter = response.headers.get("retry-after");
-      const reason = `HTTP ${response.status} for ${url + name}` + (retryAfter ? ` (Retry-After: ${retryAfter})` : "");
-      const seconds = retryAfter && !/^\d+$/u.test(retryAfter) ? (Date.parse(retryAfter) - Date.now()) / 1000 : Number(retryAfter);
-      const newFileMissing = name.startsWith("releases/") && response.status === 404;
-      if ((!newFileMissing && ![429, 502, 503, 504].includes(response.status)) || attempt >= 3 || seconds > 60) throw new Error(reason);
-      const delay = Math.max(2 ** attempt, Number.isFinite(seconds) ? seconds : 0);
-      console.warn(reason + `; retrying HTTPS read in ${delay}s`);
-      await wait(delay * 1000);
-      continue;
-    }
+    if (!response.ok) return { response };
     const origin = response.headers.get("access-control-allow-origin");
     const cache = response.headers.get("cache-control") ?? "";
     if (origin !== "https://swim.voltura.se" || !(name === "current.v1.json" ? /\bno-cache\b/iu : /\bimmutable\b/iu).test(cache)) {
       await response.body?.cancel();
-      throw new Error(`HTTPS headers for ${url + name}: HTTP ${response.status}, allow-origin=${origin}, cache-control=${cache}`);
+      throw new Error(`HTTPS headers for ${address}: HTTP ${response.status}, allow-origin=${origin}, cache-control=${cache}`);
     }
-    const actual = Buffer.from(await response.arrayBuffer());
+    return { response, actual: Buffer.from(await response.arrayBuffer()) };
+  };
+  const retry = async (reason, delay) => {
+    console.warn(reason + `; retrying HTTPS read in ${delay}s`);
+    await wait(delay * 1000);
+  };
+  await wait(1000);
+  for (let attempt = 1; ; attempt++) {
+    let response, actual;
+    try { ({ response, actual } = await read()); }
+    catch (error) {
+      const code = error.cause?.code ?? error.name;
+      if (code !== "TimeoutError" && !transientVerificationErrors.has(code)) throw error;
+      const reason = `HTTPS read failed for ${address} (${code})`;
+      if (attempt >= 3) throw new Error(reason, { cause: error });
+      await retry(reason, 2 ** attempt);
+      continue;
+    }
+    if (!response.ok) {
+      await response.body?.cancel();
+      const retryAfter = response.headers.get("retry-after");
+      const reason = `HTTP ${response.status} for ${address}` + (retryAfter ? ` (Retry-After: ${retryAfter})` : "");
+      const seconds = retryAfter && !/^\d+$/u.test(retryAfter) ? (Date.parse(retryAfter) - Date.now()) / 1000 : Number(retryAfter);
+      const newFileMissing = (name === "current.v1.json" || name.startsWith("releases/")) && response.status === 404;
+      if ((!newFileMissing && ![429, 502, 503, 504].includes(response.status)) || attempt >= 3 || seconds > 60) throw new Error(reason);
+      const delay = Math.max(2 ** attempt, Number.isFinite(seconds) ? seconds : 0);
+      await retry(reason, delay);
+      continue;
+    }
     if (!actual.equals(bytes)) {
       const describe = b => b.length + " bytes, SHA-256 " + createHash("sha256").update(b).digest("hex");
-      throw new Error(`HTTPS content mismatch for ${url + name}: expected ${describe(bytes)}, received ${describe(actual)}`);
+      throw new Error(`HTTPS content mismatch for ${address}: expected ${describe(bytes)}, received ${describe(actual)}`);
     }
     return;
   }

@@ -30,8 +30,11 @@ async function parseCatalogue(response: Response, p?: Pointer) {
 }
 export async function offlineCatalogue() {
   const storage = await cache();
-  const saved = storage && await cachedRelease(storage, root);
-  if (saved) return { ...await parseCatalogue(saved.response), release: saved.id };
+  const saved = storage && await cachedRelease(storage, root).catch(() => undefined);
+  if (saved) {
+    try { return { ...await parseCatalogue(saved.response), release: saved.id }; }
+    catch { /* An older installation can still have a usable Pages catalogue. */ }
+  }
   const legacy = await caches.match(base + "data/catalog.v1.json");
   if (legacy) return { ...await parseCatalogue(legacy), release: "" };
 }

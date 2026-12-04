@@ -27,6 +27,20 @@ test("release IDs advance and retention is strictly more than ten minutes", () =
   assert.equal(expired(active, active), false);
 });
 
+test("confirmation of an activated pointer retries a transport failure and a delayed 404", async () => {
+  const headers = { "access-control-allow-origin": "https://swim.voltura.se", "cache-control": "no-cache" };
+  const waits = [];
+  let attempts = 0;
+  await verifyHttps("https://example.test/", "current.v1.json", Buffer.from("pointer"), async () => {
+    switch (++attempts) {
+      case 1: throw new TypeError("fetch failed", { cause: { code: "ECONNRESET" } });
+      case 2: return new Response("", { status: 404 });
+      default: return new Response("pointer", { headers });
+    }
+  }, async ms => { waits.push(ms); });
+  assert.deepEqual(waits, [1000, 2000, 4000]);
+});
+
 test("a failed upload is reclaimed on both sides, a cleanup outage resumes, and uncertain activation preserves both sides", async t => {
   const state = await mkdtemp(join(tmpdir(), "swim-publication-"));
   t.after(() => rm(state, { recursive: true, force: true }));
