@@ -4140,6 +4140,15 @@
   },
   {
     "id": "mullsjo-simhall",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.mullsjo.se/images/18.3bb8ac111a0676b68172524f/1788524114668/simhallen8.jpg",
+          "checkedAt": "2026-12-04"
+        }
+      }
+    },
     "visitPages": [{
       "requiredText": "^Med Pluspolarkortet .*Pluspolaren följer med utan att betala entréavgift .* medan du själv betalar ordinarie pris\\.$",
       "url": "https://www.mullsjo.se/uppleva-och-gora/pluspolare/pluspolarkortet",
@@ -8424,6 +8433,15 @@
   },
   {
     "id": "nassjo-simhall",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://nassjo.se/download/18.12791d718cf92657092ef4/1780495558148/Avgifter%20Simhallen.pdf#page=2",
+          "checkedAt": "2026-12-04"
+        }
+      }
+    },
     "amenitiesPage": {
       "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall/friskvardsaktiviteter.html",
       "keys": ["relaxArea"],
@@ -11923,6 +11941,14 @@
       }
     },
     "visitPages": [{
+      "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/motionssim/",
+      "title": "Motionssim på Arena Oskarshamn",
+      "rules": [{
+        "heading": "Skolundervisning",
+        "pattern": "^Vardagar mellan 08\\.00 och 16\\.00 kan 4 av 8 banor användas för skolundervisning\\. Resterande banor är tillgängliga för motionssim\\.",
+        "text": "På vardagar 08.00–16.00 kan fyra av åtta banor användas för skolundervisning. Övriga banor är tillgängliga för motionssim under simhallens öppettider."
+      }]
+    }, {
       "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/trivselregler/",
       "title": "Badregler på Arena Oskarshamn",
       "rules": [{
@@ -22001,6 +22027,15 @@
   },
   {
     "id": "myresjo-simhall",
+    "reviewedLapPoolLaneCounts": {
+      "Simbassängen": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://xn--ssf-rna.se/download/18.725ad3f0194d84a2dcd1776d/1738858214885/Jubil%C3%A9umsskrift%20Smalands%20Sf%20.pdf#page=12",
+          "checkedAt": "2026-12-04"
+        }
+      }
+    },
     "visitPages": [{
       "requiredText": "^Med pluspolarkortet .*Pluspolaren följer med utan att betala entréavgift .* medan du själv betalar ordinarie pris\\.",
       "url": "https://vetlanda.se/kultur-och-fritid/evenemang/pluspolare",
@@ -22964,6 +22999,15 @@
   },
   {
     "id": "gislebadet",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://h24-files.s3.amazonaws.com/156276/477967-acFI7.pdf#page=24",
+          "checkedAt": "2026-12-04"
+        }
+      }
+    },
     "name": "Gislebadet",
     "operator": "Gislaveds kommun",
     "municipalityCode": "0662",
@@ -25375,6 +25419,15 @@
   },
   {
     "id": "haganasbadet",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.almhult.se/images/200.20eeca1b182e8f92f149ac5/1662019252669/hagan%C3%A4sbadet-vatten.jpg",
+          "checkedAt": "2026-12-04"
+        }
+      }
+    },
     "visitPages": [{
       "linkedFrom": "https://www.almhult.se/omsorgstod/funktionsnedsattning/kompiskortet.1827.html",
       "pdfPage": 1,
@@ -25446,6 +25499,15 @@
   },
   {
     "id": "virda-bad-och-sportcenter",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.mynewsdesk.com/se/alvesta/pressreleases/invigning-virda-bad-och-sportcenter-loerdag-25-oktober-1070424",
+          "checkedAt": "2026-12-04"
+        }
+      }
+    },
     "visitPages": [{
       "linkedFrom": "https://www.alvesta.se/omsorg-och-stod/funktionsnedsattning/stod-och-insatser-lss/kompiskortet/",
       "pdfPage": 4,
@@ -27793,6 +27855,15 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "norrahammar-sportcenter",
+    "reviewedLapPoolLaneCounts": {
+      "Simbassäng": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://www.jonkoping.se/images/18.4da3cff01874b5a045d3de4e/1681722588291/badet%20Norrahamma%20%20960x480.jpg",
+          "checkedAt": "2026-12-04"
+        }
+      }
+    },
     "pluspolareName": "Norrahammars Sportcenter",
     "visitPages": [{
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt",
@@ -31911,6 +31982,14 @@
       }
     },
     "visitPages": [{
+      "url": "https://savsjo.se/kultur-och-fritid/familjebadet/motionssim.html",
+      "title": "Motionssim på Familjebadet",
+      "rules": [{
+        "selector": "main p",
+        "pattern": "^I vår motionsbassäng är alltid minst två banor tillgängliga för dig som enbart vill simma\\.",
+        "text": "Minst två banor är tillgängliga under motionssimstiderna."
+      }]
+    }, {
       "url": "https://savsjo.se/kultur-och-fritid/familjebadet/relaxbad.html",
       "title": "Fredagens relaxbad på Familjebadet",
       "rules": [{

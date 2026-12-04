@@ -4253,6 +4253,76 @@ test("registered, dated public hours do not repeat and missing required sources 
   assert.equal(availability(incomplete, at, true).kind, "unconfirmed");
 });
 
+test("Haganäsbadet publishes one public lane only on the calendar's open lunch-swim dates", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(item => item.id === "haganasbadet");
+  const today = "2026-12-04";
+  const opening = venue.groups.map(({ label, calendar, calendarId }) => {
+    const item = (isOpen, isToday = false) => ({ name: calendar, isToday,
+      currentRule: { isOpen, opens: ["12.00"], closes: ["13.00"] } });
+    const daysMap = {
+      "2026-12-03": { items: [item(true)] },
+      [today]: { items: [item(label !== "Lunchsim", true)] },
+      "2026-12-07": { items: [item(true)] },
+      "2026-12-08": { items: [item(false)] },
+    };
+    return `<script>AppRegistry.registerInitialState('${calendarId}', ${JSON.stringify({ daysMap })});</script>`;
+  }).join("");
+  const checkedAt = "2026-12-04T08:00:00Z";
+  const [section] = parseRegistered(venue, [opening], undefined, today, checkedAt).sections;
+  const lunch = section.hours.find(group => group.label === "Lunchsim");
+  assert.deepEqual(hoursFor(section, lunch, today), []);
+  assert.deepEqual(hoursFor(section, lunch, "2026-12-07"), [{ start: 720, end: 780, note: "Endast en bana" }]);
+  assert.deepEqual(hoursFor(section, lunch, "2026-12-08"), []);
+  assert.equal(publicHoursFor(section, lunch, "2026-12-14"), null);
+  const dated = section.schedules.filter(schedule => schedule.windows?.length);
+  assert.deepEqual(dated, [{
+    title: "Motionssim och banor", url: venue.hoursUrl, checkedAt, length: 25,
+    from: "2026-12-07", to: "2026-12-07",
+    windows: [{ date: "2026-12-07", start: 720, end: 780, publicLanes: 1, activities: ["Lunchsim"] }],
+  }]);
+});
+
+test("Gislebadet preserves exact weekday lap limits and applies municipal holiday overrides", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(item => item.id === "gislebadet");
+  const table = (heading, rows) => `<div><h2>${heading}</h2></div><div class="sv-text-portlet">
+    <table><tr><th>Dag</th><th>Tid</th></tr>
+      ${rows.map(([day, time]) => `<tr><th>${day}</th><td>${time}</td></tr>`).join("")}</table></div>`;
+  const opening = `<main><ul><li>Insläppet stänger 30 minuter före stängning.</li></ul>
+    ${table("Öppettider Gislebadet - stora bassängen", [
+      ["Måndag", "14.00-20.30 (kl 17.15-19.15 endast 2 banor)"],
+      ["Tisdag", "06.00-07.30, 14.00-20.30 (17.15-19.15, 2 banor och 2*25 m på djupa delen)"],
+      ["Onsdag", "14.00-20.30"],
+      ["Torsdag", "14.00-20.30"],
+      ["Fredag", "14.00-18.30 (15.00-17.00 begränsat antal banor)"],
+      ["Lördag", "10.00-15.30"],
+      ["Söndag", "10.00-15.30"],
+    ])}
+    ${table("Öppettider Gislebadet - lilla bassängen", [
+      ["Måndag", "14.00-20.30 (kl 17.15-19.15 endast småbarnsbad)"],
+      ...["Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"].map(day => [day, "Stängt"]),
+    ])}
+    ${table("Öppettider storhelger Gislebadet och Hörsjöbadet", [["Juldagen", "Stängt"]])}</main>`;
+  const [section] = parseRegistered(venue, opening, undefined, "2026-12-04", "2026-12-04T08:00:00Z").sections;
+  const [lap, teaching, entry] = section.hours;
+  const before = { start: 840, end: 1035 };
+  const after = { start: 1155, end: 1230 };
+  assert.deepEqual(hoursFor(section, lap, "2026-12-07"), [
+    before, { start: 1035, end: 1155, note: "Endast två motionsbanor" }, after,
+  ]);
+  assert.deepEqual(hoursFor(section, lap, "2026-12-08"), [
+    { start: 360, end: 450 }, before,
+    { start: 1035, end: 1155, note: "Två banor samt två 25-metersbanor i den djupa delen" }, after,
+  ]);
+  assert.deepEqual(hoursFor(section, lap, "2026-12-11")[1],
+    { start: 900, end: 1020, note: "Begränsat antal motionsbanor" });
+  assert.deepEqual(hoursFor(section, teaching, "2026-12-07")[1],
+    { start: 1035, end: 1155, note: "Endast småbarnsbad", restricted: true });
+  assert.deepEqual(hoursFor(section, lap, "2026-12-25"), []);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-25"), []);
+});
+
 test("Norrtälje municipal holiday hours preserve pool closing and last admission separately", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const weekday = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];

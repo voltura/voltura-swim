@@ -9409,6 +9409,7 @@ function parseLimeparkCalendar(pages, venue, source, today) {
   const hours = specs.map(spec => makeGroup(spec, emptyWeek(), source));
   const exceptions = [];
   const currentGroups = new Set();
+  const laneWindows = new Map();
   for (const html of pages) {
     const $ = load(html);
     const scripts = $("script").toArray().map(node => $(node).text());
@@ -9439,11 +9440,25 @@ function parseLimeparkCalendar(pages, venue, source, today) {
           ...(spec.restricted ? { restricted: true } : {}),
         })) : intervals);
         if (date === today && item.isToday) currentGroups.add(group);
+        const laneCount = spec.poolKind === "lap" && !spec.restricted && spec.poolLength
+          ? item.name.match(/\(Lunchsim endast ([1-9]\d?) ban(?:a|or)\)$/iu)?.[1] : undefined;
+        if (laneCount && date >= today && regular.length) {
+          const windows = laneWindows.get(spec) ?? [];
+          windows.push(...regular.map(interval => ({
+            date, ...interval, publicLanes: Number(laneCount), activities: [group.label],
+          })));
+          laneWindows.set(spec, windows);
+        }
       }
     }
   }
   if (currentGroups.size !== hours.length) throw new Error("Missing current public calendar for " + venue.name);
-  return { hours, exceptions };
+  const schedules = [...laneWindows].map(([spec, windows]) => {
+    windows.sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+    return { title: "Motionssim och banor", ...source, length: spec.poolLength,
+      from: windows[0].date, to: windows.at(-1).date, windows };
+  });
+  return { hours, exceptions, schedules };
 }
 
 async function fetchLimeparkCalendar(venue, url, today, fetchOfficial) {
@@ -12849,10 +12864,16 @@ function parseGisleHours($, venue, source, today) {
         const start = Math.max(window.start, limit.start), end = Math.min(window.end, limit.end);
         if (start >= end) return [window];
         const isToddlerSession = /endast småbarnsbad/iu.test(note);
+        let activity = isToddlerSession ? "Endast småbarnsbad" : "Begränsat antal motionsbanor";
+        if (spec.poolKind === "lap") {
+          if (/\bendast 2 banor$/iu.test(note)) activity = "Endast två motionsbanor";
+          if (/\b2 banor och 2\s*\*\s*25 m på djupa delen$/iu.test(note)) {
+            activity = "Två banor samt två 25-metersbanor i den djupa delen";
+          }
+        }
         return [
           { start: window.start, end: start },
-          { start, end, note: isToddlerSession ? "Endast småbarnsbad" : "Begränsat antal motionsbanor",
-            ...(isToddlerSession && { restricted: true }) },
+          { start, end, note: activity, ...(isToddlerSession && { restricted: true }) },
           { start: end, end: window.end },
         ].filter(span => span.start < span.end);
       }) : intervals;
