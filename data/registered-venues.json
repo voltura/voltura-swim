@@ -45623,5 +45623,1297 @@
         ]
       }
     ]
+  },
+  {
+    "id": "maryhill-estate-pool-club",
+    "name": "Maryhill Estate – Pool Club & Spa",
+    "operator": "Maryhill Estate",
+    "municipalityCode": "1282",
+    "format": "factsOnly",
+    "url": "https://maryhillestate.com/pool-club-spa/",
+    "requiredText": "besök endast över dagen",
+    "environment": "mixed",
+    "district": "Glumslöv",
+    "address": "Ålabodsvägen 193",
+    "location": [
+      55.9402858,
+      12.7809314
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ]
+      },
+      {
+        "name": "Resort Pool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://maryhillestate.com/pool-club-spa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspass bokas separat utan övernattning. Den stora utomhuspoolen är säsongsöppen maj–september."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://maryhillestate.com/press/",
+        "images": [
+          {
+            "url": "https://maryhillestate.com/wp-content/uploads/2025/07/Maryhill-pool-club.webp",
+            "caption": "Inomhuspoolen på Sugar Club"
+          },
+          {
+            "url": "https://maryhillestate.com/wp-content/uploads/2025/07/Maryhill-Poolomrade.webp",
+            "caption": "Utomhuspoolen på Maryhill Estate"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hogby-spa",
+    "name": "Högby Spa & Konferens",
+    "operator": "Högby Spa & Konferens",
+    "municipalityCode": "0583",
+    "format": "factsOnly",
+    "url": "https://spa.hogbygard.se/spa/dagspa/",
+    "requiredText": "Simbassäng 8x5 meter",
+    "environment": "mixed",
+    "district": "Borensberg",
+    "address": "Högby gård 312",
+    "location": [
+      58.582183,
+      15.20375
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "leisure",
+        "length": 8,
+        "temperature": [
+          30,
+          32
+        ]
+      },
+      {
+        "name": "Varm inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varm utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://spa.hogbygard.se/spa/dagspa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Förbokad dagentré omfattar simbassängen på 8 × 5 meter och de övriga spapoolerna."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://spa.hogbygard.se/spa/",
+        "images": [
+          {
+            "url": "https://spa.hogbygard.se//wp-content/uploads/2020/11/hogby_spa_utepool_kvallstid-scaled.jpg",
+            "caption": "Uppvärmd utomhuspool på Högby"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bastad-hotel-skansen-spa",
+    "name": "Hotel Skansen Spa, Båstad",
+    "operator": "Hotel Skansen",
+    "municipalityCode": "1278",
+    "format": "factsOnly",
+    "url": "https://hotelskansen.se/en/day-spa/",
+    "factsUrl": "https://hotelskansen.se/spa/rooftop/",
+    "requiredText": "day spa package",
+    "environment": "mixed",
+    "district": "Båstad",
+    "address": "Kyrkogatan 2",
+    "location": [
+      56.4350649,
+      12.838423
+    ],
+    "pools": [
+      {
+        "name": "Klöverformad inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Horisontpoolen",
+        "kind": "leisure",
+        "length": 14,
+        "temperature": [
+          38,
+          38
+        ]
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://hotelskansen.se/en/day-spa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapaket ger tillgång till spa och Rooftop. Kontrollera åldersgränserna och eventuella bokade träningspass för den pool du vill använda."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://hotelskansen.se/spa/rooftop/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://hotelskansen.se/spa/rooftop/",
+        "images": [
+          {
+            "url": "https://hotelskansen.se/app/uploads/sites/6/SkansenRooftopSpa_AK_944A2235-1-785x523.jpg",
+            "caption": "Horisontpoolen på Hotel Skansen i Båstad"
+          }
+        ]
+      },
+      {
+        "url": "https://hotelskansen.se/en/day-spa/",
+        "images": [
+          {
+            "url": "https://hotelskansen.se/en/app/uploads/sites/12/HS-pool_1200x1200-785x785.jpg",
+            "caption": "Inomhuspoolen på Hotel Skansen i Båstad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-lodge-honulele-spa",
+    "name": "Honulele Spa – The Lodge",
+    "operator": "The Lodge",
+    "municipalityCode": "1281",
+    "format": "factsOnly",
+    "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
+    "factsUrl": "https://www.thelodge.se/svenska/honulelespa/",
+    "requiredText": "38 grader varma infinitypool",
+    "environment": "outdoor",
+    "district": "Genarp",
+    "address": "Södra Ugglarp 621",
+    "location": [
+      55.6355,
+      13.4347
+    ],
+    "pools": [
+      {
+        "name": "Infinitypool utomhus",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ]
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Ett förköpt dagspapass ger fyra timmar i Honulele Spa och tillgång till infinitypoolen."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.thelodge.se/svenska/honulelespa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
+        "images": [
+          {
+            "url": "https://www.thelodge.se/wp-content/bildbank/The-Lodge-Honulele-Spa-i-Skane-DJI_0079-2-e1750760239984.jpg",
+            "caption": "Infinitypoolen på Honulele Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skytteholm-nordic-spa",
+    "name": "Nordic Spa – Skytteholm",
+    "operator": "Skytteholm Hotell & Konferens",
+    "municipalityCode": "0125",
+    "format": "factsOnly",
+    "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-lunch/",
+    "factsUrl": "https://www.skytteholm.se/nordic-spa-skytteholm/pool/",
+    "requiredText": "Värmen i poolen",
+    "environment": "outdoor",
+    "district": "Ekerö",
+    "address": "Skytteholm",
+    "location": [
+      59.3196315,
+      17.6684
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-lunch/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas separat. Den uppvärmda utomhuspoolen är tillgänglig året om enligt operatören."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.skytteholm.se/nordic-spa-skytteholm/pool/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.skytteholm.se/nordic-spa-skytteholm/pool/",
+        "images": [
+          {
+            "url": "https://v.imgi.no/skytteholm-17862-81cf5ea9f2d8b6151e1692db8691c089-4863x6484__w=1920_cropmode=FITWIDTH/dscf1553.webp",
+            "caption": "Bad i Skytteholms utomhuspool"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "granso-slott-spa",
+    "name": "Gränsö Slott Spa",
+    "operator": "Gränsö Slott",
+    "municipalityCode": "0883",
+    "format": "factsOnly",
+    "url": "https://www.granso.se/spa/",
+    "requiredText": "Se våra olika Dagspapaket",
+    "environment": "mixed",
+    "district": "Västervik",
+    "address": "Gränsövägen 78",
+    "location": [
+      57.760616,
+      16.682995
+    ],
+    "pools": [
+      {
+        "name": "Tempererad inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.granso.se/spa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Boka ett dagspapaket för tillgång till spaloungen och de pooler som ingår i passet."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://www.granso.se/spa/",
+        "images": [
+          {
+            "url": "https://www.granso.se/wp-content/uploads/2022/09/gransoslott-spa-16.jpg",
+            "caption": "Vid poolen på Gränsö Slott"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "starby-spa",
+    "name": "Starby Spa",
+    "operator": "Starby Spa, Hotell & Konferens",
+    "municipalityCode": "0584",
+    "format": "factsOnly",
+    "url": "https://starbyhotell.se/dagspa/",
+    "factsUrl": "https://starbyhotell.se/spa/",
+    "requiredText": "Vad är ett dagspa",
+    "environment": "indoor",
+    "district": "Vadstena",
+    "address": "Ödeshögsvägen 2",
+    "location": [
+      58.4414623,
+      14.8790264
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool med champagnebubblor",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://starbyhotell.se/dagspa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Kontrollera tiderna för familjespa hos operatören."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://starbyhotell.se/spa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://starbyhotell.se/dagspa/",
+        "images": [
+          {
+            "url": "https://starbyhotell.se/wp-content/uploads/2026/06/avkoppling-inomhuspool-starby-spa-hotell-ostergotlandjpg-768x768.jpg",
+            "caption": "Inomhuspoolen på Starby Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "johannesbergs-slott-spa",
+    "name": "Johannesbergs Slott Spa",
+    "operator": "Johannesbergs Slott",
+    "municipalityCode": "0188",
+    "format": "factsOnly",
+    "url": "https://www.johannesbergsslott.se/dagspa.html",
+    "factsUrl": "https://www.johannesbergsslott.se/spa.html",
+    "requiredText": "uppvärmda pooler inne och ute",
+    "environment": "mixed",
+    "district": "Gottröra",
+    "address": "Johannesbergs Slott",
+    "location": [
+      59.7361297,
+      18.1902543
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.johannesbergsslott.se/dagspa.html"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa bokas separat och omfattar de uppvärmda poolerna inne och ute. Åldersreglerna beror på valt pass."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.johannesbergsslott.se/spa.html"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.johannesbergsslott.se/dagspa.html",
+        "images": [
+          {
+            "url": "https://www.johannesbergsslott.se/uploads/1/3/2/7/132774402/20210617-p1022170-enhanced_orig.jpg",
+            "caption": "Inomhuspoolen på Johannesbergs Slott"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "astad-vingard-sinnenas-spa",
+    "name": "Sinnenas Spa – Ästad Vingård",
+    "operator": "Ästad Vingård",
+    "municipalityCode": "1383",
+    "format": "factsOnly",
+    "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
+    "factsUrl": "https://astadvingard.se/sinnenas-spa/",
+    "requiredText": "DAGSPA, FÖRMIDDAG",
+    "environment": "mixed",
+    "district": "Tvååker",
+    "address": "Ästad Vingård",
+    "location": [
+      57.0645029,
+      12.5578096
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure",
+        "temperature": [
+          39,
+          39
+        ]
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://astadvingard.se/sinnenas-spa/dagspa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Förboka dagspa på Sinnenas Spa. Spaet har byggda pooler både inom- och utomhus."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://astadvingard.se/sinnenas-spa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://astadvingard.se/sinnenas-spa/",
+        "images": [
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2020/09/sinnenas-spa-pool-ute-768x512.jpg",
+            "caption": "Utomhuspoolen på Sinnenas Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://astadvingard.se/om-oss/tillganglighet/",
+        "images": [
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2020/09/sinnenas-spa-pool-inne-768x512.jpg",
+            "caption": "Poolmiljö inomhus på Sinnenas Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elisefarm-spa",
+    "name": "Elisefarm Spa",
+    "operator": "Elisefarm",
+    "municipalityCode": "1267",
+    "format": "factsOnly",
+    "url": "https://elisefarm.se/dagspa/",
+    "factsUrl": "https://elisefarm.se/spa/",
+    "requiredText": "Dagspa bokas enklast",
+    "environment": "outdoor",
+    "district": "Fogdarp",
+    "address": "Elisefarm",
+    "location": [
+      55.8283293,
+      13.5512768
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://boka.elisefarm.se/se/extras"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas separat. Den uppvärmda utomhuspoolen är öppen maj–september."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://elisefarm.se/spa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://boka.elisefarm.se/en/extras/e3a18a29-c3dd-469d-9dbf-a85d2ed728f8?currency=SEK",
+        "images": [
+          {
+            "url": "https://images.bookvisit.com/img/a0450b18-4a14-4842-8d11-95b137591401.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Elisefarms spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vimmerby-stadshotell-spa",
+    "name": "Vimmerby Stadshotell Spa",
+    "operator": "Vimmerby Stadshotell",
+    "municipalityCode": "0884",
+    "format": "factsOnly",
+    "url": "https://www.vimmerbystadshotell.se/dagspaspaket",
+    "factsUrl": "https://www.vimmerbystadshotell.se/spa",
+    "requiredText": "DAGSPA I SMÅLAND",
+    "environment": "indoor",
+    "district": "Vimmerby",
+    "address": "Stora Torget 9",
+    "location": [
+      57.6663114,
+      15.8549809
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.vimmerbystadshotell.se/dagspaspaket"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Välj ett dagspapass hos hotellet. Spaet har inomhuspool och separata bokningsbara behandlingar."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.vimmerbystadshotell.se/spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.vimmerbystadshotell.se/spa",
+        "images": [
+          {
+            "url": "https://www.vimmerbystadshotell.se/files/images/jpg/original-70D162E5-EC42-4877-A627-DD95C93CF3E1.jpg",
+            "caption": "Poolrummet på Vimmerby Stadshotell Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "badhotellet-tranas-spa",
+    "name": "Badhotellet Spa",
+    "operator": "Badhotellet",
+    "municipalityCode": "0687",
+    "format": "factsOnly",
+    "url": "https://badhotellet.com/dagspapaket/",
+    "factsUrl": "https://badhotellet.com/mer-om-vart-spa/",
+    "requiredText": "Tillgång till SPA med relax, pooler och bastus",
+    "environment": "indoor",
+    "district": "Tranås",
+    "address": "Ågatan 16",
+    "location": [
+      58.032295,
+      14.9752892
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure",
+        "temperature": [
+          37,
+          37
+        ]
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://badhotellet.com/dagspapaket/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapaket kan bokas separat. Kontrollera vilka pooler och eventuella sparitualer som ingår i passet."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://badhotellet.com/mer-om-vart-spa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://badhotellet.com/mer-om-vart-spa/",
+        "images": [
+          {
+            "url": "https://badhotellet.com/app/uploads/2023/08/2015-04-01_0082-web2048-1024x683.jpg",
+            "caption": "Inomhuspoolen på Badhotellet i Tranås"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lognas-gard-spa",
+    "name": "Lögnäs Gård Spa",
+    "operator": "Lögnäs Gård",
+    "municipalityCode": "1381",
+    "format": "factsOnly",
+    "url": "https://lognasgard.se/spa/dagspa",
+    "factsUrl": "https://www.lognasgard.se/spa/spa-oversikt",
+    "requiredText": "DagSpa med frukost",
+    "environment": "mixed",
+    "district": "Laholm",
+    "address": "Lögnäsvägen 62",
+    "location": [
+      56.4741776,
+      12.9928845
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://lognasgard.se/spa/dagspa"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa och kvällsspa bokas separat. Kontrollera åldersgränsen för det pass du väljer."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.lognasgard.se/spa/spa-oversikt"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.lognasgard.se/spa/spa-oversikt",
+        "images": [
+          {
+            "url": "https://impro.usercontent.one/appid/oneComWsb/domain/lognasgard.se/media/lognasgard.se/onewebmedia/SPA/49840ec7-056c-46d8-a709-0ea33f800411.png?etag=W%2F%2225f484-1a0d33866a0%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=736%2B552&extract=245%2B0%2B459%2B552",
+            "caption": "En pool på Lögnäs Gårds spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nynas-havsbad-spa",
+    "name": "Nynäs Havsbad",
+    "operator": "Nynäs Havsbad",
+    "municipalityCode": "0192",
+    "format": "factsOnly",
+    "url": "https://nynashavsbad.se/sv/spa-bad",
+    "factsUrl": "https://nynashavsbad.se/sv/om-badet",
+    "requiredText": "Boka dagspa",
+    "environment": "indoor",
+    "district": "Nynäshamn",
+    "address": "Oskarsgatan 9",
+    "location": [
+      58.897167,
+      17.941451
+    ],
+    "pools": [
+      {
+        "name": "Varm inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://snh-bookyourstay.bookyourstay.eu/booking/11639/seating"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa bokas för en vald tid. Operatören har särskilda besöksregler för barn."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://nynashavsbad.se/sv/om-badet"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://nynashavsbad.se/sv/node/442",
+        "images": [
+          {
+            "url": "https://nynashavsbad.se/sites/cb_nynas/files/styles/w480/public/havsbaden_perspektiv_fyrant.jpg.webp?itok=3wJyvHNZ",
+            "caption": "Nynäs Havsbad vid havet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dufweholms-herrgard-rosenbadet",
+    "name": "Rosenbadet – Dufweholms Herrgård",
+    "operator": "Dufweholms Herrgård",
+    "municipalityCode": "0483",
+    "format": "factsOnly",
+    "url": "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/",
+    "factsUrl": "https://www.dufweholm.se/se-och-gora/rosenbadet/",
+    "requiredText": "Entré till Rosenbadets spa under 2 timmar",
+    "environment": "mixed",
+    "district": "Katrineholm",
+    "address": "Herrgårdsvägen 16",
+    "location": [
+      58.9708867,
+      16.1934609
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapaketet omfattar två timmars entré. Operatören beskriver pooler både ute och inne."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.dufweholm.se/se-och-gora/rosenbadet/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.dufweholm.se/spa/",
+        "images": [
+          {
+            "url": "https://www.dufweholm.se/wp-content/uploads/sites/4/2026/04/Sommar-bad-5-1024x683.jpg",
+            "caption": "Utomhuspoolen vid Rosenbadet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotel-strana-ocean-spa",
+    "name": "Strana Ocean Spa",
+    "operator": "Hotel Strana",
+    "municipalityCode": "1421",
+    "format": "factsOnly",
+    "url": "https://www.hotelstrana.com/dagspa",
+    "factsUrl": "https://www.hotelstrana.com/faq",
+    "requiredText": "Ocean Spa Day Entrance",
+    "environment": "outdoor",
+    "district": "Hälleviksstrand",
+    "address": "Sollidshamn 100",
+    "location": [
+      58.1179661,
+      11.4573099
+    ],
+    "pools": [
+      {
+        "name": "Varm utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.hotelstrana.com/dagspa"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Boka Ocean Spa Day Entrance för ett besök utan övernattning. Spaet har 18-årsgräns."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.hotelstrana.com/faq"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hotelstrana.com/pressmaterial",
+        "images": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/6792511942974c7f3b6c6137/f3bc738b-f503-4ec2-98e3-959f20cc8523/strana-ocan-spa-202501-123.jpg",
+            "caption": "Utomhusbadet på Strana Ocean Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "varbergs-stadshotell-asia-spa",
+    "name": "Asia Spa – Varbergs Stadshotell",
+    "operator": "Varbergs Stadshotell & Asia Spa",
+    "municipalityCode": "1383",
+    "format": "factsOnly",
+    "url": "https://varbergsstadshotell.com/erbjudanden/dagspa/",
+    "factsUrl": "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/",
+    "requiredText": "Dagspa i Varberg",
+    "environment": "outdoor",
+    "district": "Varberg",
+    "address": "Kungsgatan 24",
+    "location": [
+      57.1057,
+      12.2502
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd takpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://varbergsstadshotell.com/erbjudanden/dagspa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapass bokas separat. Takpoolen är uppvärmd året om. Inomhuspoolen Vitalitypool är avsedd för vattenmassage."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/",
+        "images": [
+          {
+            "url": "https://varbergsstadshotell.com/wp-content/uploads/sites/3/2025/07/takpool-asia-spa-varberg-stadshotell-7395.jpg",
+            "caption": "Takpoolen på Asia Spa i Varberg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotel-1622-spa",
+    "name": "Hotel 1622 Spa",
+    "operator": "Hotel 1622",
+    "municipalityCode": "1283",
+    "format": "factsOnly",
+    "url": "https://www.hotel1622.se/",
+    "requiredText": "lyxigt SPA med pool",
+    "environment": "indoor",
+    "district": "Rydebäck",
+    "address": "Ytterövägen 162",
+    "location": [
+      55.9681979,
+      12.7601804
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://book.hotel1622.se/en/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dag- och kvällspass bokas separat. Spaet har 16-årsgräns i målsmans sällskap."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.hotel1622.se/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hotel1622.se/",
+        "images": [
+          {
+            "url": "https://www.hotel1622.se/files/images/jpg/SPA-1622.jpg",
+            "caption": "Inomhuspoolen på Hotel 1622"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akersberg-andrum-spa",
+    "name": "Andrum Spa – Stiftsgården Åkersberg",
+    "operator": "Stiftsgården Åkersberg",
+    "municipalityCode": "1267",
+    "format": "factsOnly",
+    "url": "https://akersberg.se/andrum/",
+    "factsUrl": "https://akersberg.se/spa-skane/",
+    "requiredText": "Inomhuspool 35°",
+    "environment": "mixed",
+    "district": "Höör",
+    "address": "Åkersbergsgatan 3",
+    "location": [
+      55.938944,
+      13.5382137
+    ],
+    "pools": [
+      {
+        "name": "Varm inomhuspool",
+        "kind": "leisure",
+        "temperature": [
+          35,
+          35
+        ]
+      },
+      {
+        "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://akersberg.se/andrum/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Förboka ett dagspapass hos Andrum. Kontrollera den aktuella åldersgränsen för valt pass."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://akersberg.se/spa-skane/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://akersberg.se/spa-skane/",
+        "images": [
+          {
+            "url": "https://akersberg.se/wp-content/uploads/elementor/thumbs/Andrum-spa-filter-p5m9hectx56ngowper0x77201djrqduyqr859ebkog.jpg",
+            "caption": "Inomhuspoolen på Andrum Spa"
+          },
+          {
+            "url": "https://akersberg.se/wp-content/uploads/elementor/thumbs/andrum-spa-bassang-qcokfa2hla507wp1bcy1rm9q7mne4lamx5k4o0iyk0.jpg",
+            "caption": "Utomhuspoolen på Andrum Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vallentuna-spirit-spa",
+    "name": "Spirit Spa",
+    "operator": "Spirit Spa",
+    "municipalityCode": "0115",
+    "format": "factsOnly",
+    "url": "https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/",
+    "requiredText": "under sommaren även utomhuspoolen",
+    "environment": "outdoor",
+    "district": "Vallentuna",
+    "address": "Uthamravägen 91",
+    "location": [
+      59.5088032,
+      18.0486251
+    ],
+    "pools": [
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan förbokas utan övernattning. Utomhuspoolen ingår under sommaren enligt operatören."
+      ],
+      "links": []
+    },
+    "photoSources": [
+      {
+        "url": "https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/",
+        "images": [
+          {
+            "url": "https://spiritspa.se/wp-content/uploads/2024/01/Dagspa-For-tva-1.jpg",
+            "caption": "Utomhuspoolen på Spirit Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trosa-stadshotell-spa",
+    "name": "Trosa Stadshotell & Spa",
+    "operator": "Trosa Stadshotell & Spa",
+    "municipalityCode": "0488",
+    "format": "factsOnly",
+    "url": "https://www.trosastadshotell.se/spa/dagspapaket/",
+    "factsUrl": "https://www.trosastadshotell.se/spa/",
+    "requiredText": "Stadshotellet erbjuder entré till spa",
+    "environment": "indoor",
+    "district": "Trosa",
+    "address": "Västra Långgatan 19",
+    "location": [
+      58.895828,
+      17.54702
+    ],
+    "pools": [
+      {
+        "name": "Varm källa inomhus",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ]
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://www.trosastadshotell.se/spa/dagspapaket/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapaket kan bokas separat. Den byggda varma bassängen är avsedd för relax."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://www.trosastadshotell.se/spa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.trosastadshotell.se/spa/dagspapaket/",
+        "images": [
+          {
+            "url": "https://www.trosastadshotell.se/wp-content/uploads/2022/12/SpaLyx_paket-1024x336.jpg",
+            "caption": "Den varma bassängen på Trosa Stadshotell"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tanumstrand-spa-horisont",
+    "facilityId": "stora-bla-tanumstrand",
+    "name": "Spa Horisont",
+    "operator": "TanumStrand SPA & Resort",
+    "municipalityCode": "1435",
+    "format": "factsOnly",
+    "url": "https://tanumstrand.se/dagspa/",
+    "factsUrl": "https://tanumstrand.se/spa-horisont/",
+    "requiredText": "Ingår alltid i alla dagSPA paket",
+    "environment": "mixed",
+    "district": "Grebbestad",
+    "address": "TanumStrand hotellet",
+    "location": [
+      58.673003,
+      11.263228
+    ],
+    "pools": [
+      {
+        "name": "Infinitypool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Lagunen",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://tanumstrand.se/dagspa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spa Horisont har separat inträde från Stora Blå. Förboka dagspa eller fråga om drop-in i mån av plats."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksinformation",
+          "url": "https://tanumstrand.se/spa-horisont/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://tanumstrand.se/spa-horisont/",
+        "images": [
+          {
+            "url": "https://tanumstrand.se/wp-content/uploads/2024/09/TSsommarLR-269-e1726664686164.jpg",
+            "caption": "Infinitypoolen på Spa Horisont"
+          }
+        ]
+      }
+    ]
   }
 ]

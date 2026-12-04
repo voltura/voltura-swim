@@ -12,7 +12,8 @@
     "sources": [
       "https://www.vallentuna.se/",
       "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/utebad-kvarnbadet",
-      "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/simhall-sports-club"
+      "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/simhall-sports-club",
+      "https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/"
     ]
   },
   {
@@ -48,7 +49,9 @@
     "sources": [
       "http://www.ekero.se/",
       "https://www.ekero.se/uppleva-gora/badhuset/oppettider-i-ekero-badhuset",
-      "https://seasonhotel.se/spa"
+      "https://seasonhotel.se/spa",
+      "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-lunch/",
+      "https://www.skytteholm.se/nordic-spa-skytteholm/pool/"
     ]
   },
   {
@@ -238,7 +241,9 @@
       "https://marholmen.se/marholmen-spa/",
       "https://hotellhavsbaden.se/spa",
       "https://secure.techotel.dk/Halls/HallsStart.aspx?bookmode=23&lang=sv&hotelid=98536&trackno=301",
-      "https://www.visitstockholm.se/o/hotell-havsbaden/"
+      "https://www.visitstockholm.se/o/hotell-havsbaden/",
+      "https://www.johannesbergsslott.se/dagspa.html",
+      "https://www.johannesbergsslott.se/spa.html"
     ]
   },
   {
@@ -255,7 +260,9 @@
     "status": "in review",
     "sources": [
       "http://www.nynashamn.se/",
-      "https://nynashamn.se/uppleva/se--gora/osmo-simhall"
+      "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+      "https://nynashavsbad.se/sv/spa-bad",
+      "https://nynashavsbad.se/sv/om-badet"
     ]
   },
   {
@@ -346,7 +353,9 @@
     "sources": [
       "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sportcentrum-anlaggningar-och-hallar/simhallen.html",
       "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sportcentrum-anlaggningar-och-hallar.html",
-      "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/motionsspar-idrottsplatser-och-lekparker.html"
+      "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/motionsspar-idrottsplatser-och-lekparker.html",
+      "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/",
+      "https://www.dufweholm.se/se-och-gora/rosenbadet/"
     ]
   },
   {
@@ -395,7 +404,9 @@
     "municipalityCode": "0488",
     "status": "in review",
     "sources": [
-      "https://www.medley.se/vara-anlaggningar/"
+      "https://www.medley.se/vara-anlaggningar/",
+      "https://www.trosastadshotell.se/spa/dagspapaket/",
+      "https://www.trosastadshotell.se/spa/"
     ]
   },
   {
@@ -443,7 +454,8 @@
       "https://www.motala.se/uppleva-och-gora/motala-simhall/oppettider-i-motala-simhall/",
       "https://www.motala.se/uppleva-och-gora/motala-simhall/besoka-motala-simhall/",
       "https://www.motala.se/stadsplanering-och-trafik/motala-vaxer/ombyggnation-av-simhallen/",
-      "https://www.motala.se/media/uploads/Antagande_01_SB-2022-3_Folkets-park-3_Planbeskrivning_2024-04-02.pdf#page=18"
+      "https://www.motala.se/media/uploads/Antagande_01_SB-2022-3_Folkets-park-3_Planbeskrivning_2024-04-02.pdf#page=18",
+      "https://spa.hogbygard.se/spa/dagspa/"
     ]
   },
   {
@@ -620,7 +632,8 @@
       "https://tranas.se/uppleva-och-gora/simhallen/oppettider-i-simhallen/",
       "https://tranas.se/uppleva-och-gora/fritid-och-friluftsliv/badplatser/",
       "https://entretranas.se/upplev-tranas/se-och-gora/bad-och-spa",
-      "https://badhotellet.com/dagspapaket/"
+      "https://badhotellet.com/dagspapaket/",
+      "https://badhotellet.com/mer-om-vart-spa/"
     ]
   },
   {
@@ -649,7 +662,9 @@
     "sources": [
       "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
       "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall",
-      "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/"
+      "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
+      "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
+      "https://www.thelodge.se/svenska/honulelespa/"
     ]
   },
   {
@@ -682,7 +697,8 @@
       "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/oppettider-i-tillfalliga-simhallen/",
       "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/",
       "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/harslovsbadet/",
-      "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/"
+      "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
+      "https://maryhillestate.com/pool-club-spa/"
     ]
   },
   {
@@ -695,7 +711,9 @@
       "https://filbornaarena.se/oppettider",
       "https://filbornaarena.se/avvikande-oppettider",
       "https://firstcamp.se/destinationer/raa-vallar-helsingborg/aktiviteter",
-      "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/"
+      "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/",
+      "https://www.hotel1622.se/",
+      "https://book.hotel1622.se/en/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0"
     ]
   },
   {
@@ -715,7 +733,9 @@
     "sources": [
       "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
       "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad",
-      "https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/sodra-skummeslov.html"
+      "https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/sodra-skummeslov.html",
+      "https://lognasgard.se/spa/dagspa",
+      "https://www.lognasgard.se/spa/spa-oversikt"
     ]
   },
   {
@@ -755,7 +775,11 @@
       "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/bad/",
       "https://varberg.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/fritid-och-lekplatser/veddige-simhall-och-vidhogehallen",
       "https://varbergskusthotell.se/spa-varberg/",
-      "https://boka.varbergskusthotell.se/extras/d0a39ee1-19f8-4eff-bf9e-ab58f6784169"
+      "https://boka.varbergskusthotell.se/extras/d0a39ee1-19f8-4eff-bf9e-ab58f6784169",
+      "https://astadvingard.se/sinnenas-spa/dagspa/",
+      "https://astadvingard.se/sinnenas-spa/",
+      "https://varbergsstadshotell.com/erbjudanden/dagspa/",
+      "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/"
     ]
   },
   {
@@ -768,7 +792,9 @@
       "https://www.timecenter.se/hotellvarvet/",
       "https://www.destinationkaringon.online/bastu",
       "https://www.hotelstrana.com/strana-ocean-spa",
-      "https://www.nosundhavshotell.se/sv/"
+      "https://www.nosundhavshotell.se/sv/",
+      "https://www.hotelstrana.com/dagspa",
+      "https://www.hotelstrana.com/faq"
     ]
   },
   {
@@ -1778,7 +1804,9 @@
       "https://www.tanum.se/upplevagora/idrottmotionochfriluftsliv/idrottsanlaggningarochhallar/badhussimhall.4.7664b4813898b7df9845281.html",
       "https://tanumstrand.se/storabla/",
       "https://www.vastsverige.com/tanum/evenemang/jullov-pa-tanumstrand/",
-      "https://firstcamp.se/destinationer/edsvik-grebbestad"
+      "https://firstcamp.se/destinationer/edsvik-grebbestad",
+      "https://tanumstrand.se/dagspa/",
+      "https://tanumstrand.se/spa-horisont/"
     ]
   },
   {
@@ -2226,7 +2254,8 @@
       "https://vastervikresort.se/upplev/bada/upplevelsebadet/",
       "https://www.campa.se/kustcamp-gamleby/solviken/",
       "https://www.campa.se/kustcamp-gamleby/om-oss/oppettider-gamleby/",
-      "https://slottsholmen.com/spa/"
+      "https://slottsholmen.com/spa/",
+      "https://www.granso.se/spa/"
     ]
   },
   {
@@ -2292,7 +2321,9 @@
       "https://www.vimmerby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhall",
       "https://gullringenssimhall.eu/om",
       "https://gullringenssimhall.eu/priser",
-      "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby"
+      "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
+      "https://www.vimmerbystadshotell.se/dagspaspaket",
+      "https://www.vimmerbystadshotell.se/spa"
     ]
   },
   {
@@ -2800,7 +2831,9 @@
     "sources": [
       "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/",
       "https://www.vadstena.se/kultur-fritid/sportanlaggningar/",
-      "https://www.klosterhotel.se/klosterhotellets-spa/"
+      "https://www.klosterhotel.se/klosterhotellets-spa/",
+      "https://starbyhotell.se/dagspa/",
+      "https://starbyhotell.se/spa/"
     ]
   },
   {
@@ -2915,6 +2948,24 @@
     "status": "in review",
     "sources": [
       "https://www.gastis.se/spa"
+    ]
+  },
+  {
+    "municipalityCode": "1278",
+    "status": "in review",
+    "sources": [
+      "https://hotelskansen.se/en/day-spa/",
+      "https://hotelskansen.se/spa/rooftop/"
+    ]
+  },
+  {
+    "municipalityCode": "1267",
+    "status": "in review",
+    "sources": [
+      "https://elisefarm.se/dagspa/",
+      "https://elisefarm.se/spa/",
+      "https://akersberg.se/andrum/",
+      "https://akersberg.se/spa-skane/"
     ]
   }
 ]
