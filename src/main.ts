@@ -925,7 +925,7 @@ async function applyUpdate() {
   const status = dialog.querySelector<HTMLElement>(".update-status");
   if (!button || !status || button.disabled || !waitingUpdate || !appUpdates) return;
   button.disabled = true;
-  status.textContent = t("updateInstalling");
+  status.innerHTML = `${e(t("updateInstalling").replace(/…$/u, ""))}<span class="update-dots" aria-hidden="true">...</span>`;
   try {
     await appUpdates.apply(waitingUpdate);
   } catch {

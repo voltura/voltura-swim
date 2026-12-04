@@ -542,6 +542,12 @@ dialog::backdrop { background:#0a1e2bb0; }
 .dialog-head h2 { font-size:1.3rem; letter-spacing:-.025em; }
 .update-hint { color:var(--subtle); line-height:1.45; }
 .update-status:not(:empty) { margin-top:8px; }
+.update-dots { display:inline-block; animation:update-dots 1.2s step-end infinite; }
+@keyframes update-dots {
+  0%, 100% { clip-path:inset(0 66.667% 0 0); }
+  33.333% { clip-path:inset(0 33.333% 0 0); }
+  66.667% { clip-path:inset(0); }
+}
 .update-actions { display:grid; gap:8px; margin-top:14px; }
 .button.update-primary { background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); }
 .report-form { display:grid; gap:12px; }

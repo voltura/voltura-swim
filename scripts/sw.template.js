@@ -1,4 +1,5 @@
 const base = __BASE__;
+const networkTimeout = 8500;
 const prefix = `voltura-swim:${base}:`;
 const cacheName = prefix + "__REVISION__";
 const assets = __ASSETS__;
@@ -64,7 +65,7 @@ self.addEventListener("fetch", event => {
       const fallback = async () => await cachedResponse(cache, cacheKey) ??
         await cachedResponse(cache, base);
       try {
-        const response = await fetch(event.request, { signal: AbortSignal.timeout(8500) });
+        const response = await fetch(event.request, { signal: AbortSignal.timeout(networkTimeout) });
         if (response.status === 404) {
           if (/^bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
           return response;
@@ -86,7 +87,9 @@ self.addEventListener("fetch", event => {
       const cache = await openRuntimeCache(cacheName);
       const cached = await cachedResponse(cache, url.pathname);
       if (cached) return cached;
-      const response = await fetch(event.request);
+      // A pending fetch can hold up activation of a waiting service worker.
+      const signal = AbortSignal.any([event.request.signal, AbortSignal.timeout(networkTimeout)]);
+      const response = await fetch(event.request, { signal });
       if (response.ok && optionalAssets.has(url.pathname)) await cacheResponse(cache, url.pathname, response);
       return response;
     })());

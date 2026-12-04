@@ -14,7 +14,7 @@ const script = (await readFile(new URL("../scripts/sw.template.js", import.meta.
   .replace("__ASSETS__", JSON.stringify(["/", entry]))
   .replace("__OPTIONAL_ASSETS__", JSON.stringify([icon, logo]));
 
-function worker(network, stored = new Map(), failure) {
+function worker(network, stored = new Map(), failure, timeout = AbortSignal.timeout) {
   const handlers = new Map();
   class WorkerRequest extends Request {
     constructor(url, options) { super(new URL(url, origin), options); }
@@ -37,16 +37,16 @@ function worker(network, stored = new Map(), failure) {
     },
   };
   runInNewContext(script, {
-    Request: WorkerRequest, Response, URL, AbortSignal,
+    Request: WorkerRequest, Response, URL, AbortSignal: { any: AbortSignal.any, timeout },
     self: { location: { origin }, addEventListener: (event, listener) => handlers.set(event, listener) },
     caches: { async open() { if (failure === "open") throw new Error("Cache unavailable"); return cache; } },
-    fetch: request => network(key(request)),
+    fetch: (request, options) => network(key(request), options),
   });
   return {
     fetch(path, mode = "same-origin") {
       let response;
       handlers.get("fetch")({
-        request: { url: origin + path, method: "GET", mode },
+        request: { url: origin + path, method: "GET", mode, signal: new AbortController().signal },
         respondWith: pending => { response = pending; },
       });
       return response;
@@ -106,6 +106,15 @@ test("operator logos are cached on demand and a missing logo cannot prevent inst
   assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
   logoAvailable = false;
   assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
+});
+
+test("an uncached operator logo has a network deadline before the update prompt times out", async () => {
+  const reason = new DOMException("Logo download timed out", "TimeoutError");
+  const app = worker((_path, options) => options.signal.throwIfAborted(), new Map(), undefined, milliseconds => {
+    assert.ok(milliseconds > 0 && milliseconds < 12_000);
+    return AbortSignal.abort(reason);
+  });
+  await assert.rejects(app.fetch(logo), { name: reason.name, message: reason.message });
 });
 
 test("detail navigations use the verified shell if the network is offline or serves a different revision", async () => {
