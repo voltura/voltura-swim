@@ -29,7 +29,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const { county: selectedCounty } = readDirectoryArea();
   const region = page === "counties" ? counties.find(({ code }) => code === selectedCounty) : undefined;
   const title = region?.name ?? t(page === "statistics" ? "poolStatistics" : "browseCounties");
-  const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a href="${base}">${e(t("back"))}</a>
+  const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${base}">${icon("back", 18)}${e(t("back"))}</a>
     ${page === "statistics" || region ? `<a href="${coveragePath("counties")}">${e(t("browseCounties"))}</a>` : ""}
     ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
   let header = `${links}<div class="title"><h1>${e(title)}</h1></div>`;
