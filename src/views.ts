@@ -12,6 +12,11 @@ import { sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;
+export function backToTopButton(label: string, placement: "floating" | "inline" | "conditional") {
+  const attributes = placement === "floating" ? ' id="floating-back-to-top"' : placement === "conditional" ? " data-when-scrolled" : "";
+  return `<button type="button" class="button"${attributes} data-action="back-to-top">${icon("up", 16)}${e(label)}</button>`;
+}
+
 export type ViewContext = { t: Translate; locale: Language; now: Date; online: boolean; units: DistanceUnits };
 export type DetailTab = "hours" | "pools" | "photos" | "classes" | "map";
 export type Photo = NonNullable<Section["photos"]>[number];

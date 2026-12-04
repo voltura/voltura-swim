@@ -3,6 +3,10 @@ export function escape(value: unknown) {
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
 }
 
+export function ordinalOptions(items: [string | number, string][], active: string | number) {
+  return items.map(([value, name]) => `<option value="${escape(value)}"${value === active ? " selected" : ""}>${escape(name)}</option>`).join("");
+}
+
 export function href(value: string) {
   try { return new URL(value).protocol === "https:" ? escape(value) : "#"; }
   catch { return "#"; }

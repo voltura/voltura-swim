@@ -1,11 +1,11 @@
 import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
-import { coveragePage, coveragePath, coverageView, directoryPath, guideDirectoryScope, municipalityPath, readDirectoryArea } from "./coverage-view";
+import { coveragePage, coveragePath, coverageView, directoryPath, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
-import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
+import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
 import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
@@ -24,7 +24,7 @@ import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
-import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
+import { backToTopButton, facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -244,10 +244,6 @@ function catalogueAge() {
   return catalogue ? t("updated", { date: formattedDate(catalogue.generatedAt, locale, { dateStyle: "medium", timeStyle: "short" }) }) : "";
 }
 
-function ordinalOptions(items: [string | number, string][], active: string | number) {
-  return items.map(([value, name]) => `<option value="${e(value)}"${value === active ? " selected" : ""}>${e(name)}</option>`).join("");
-}
-
 function lengthOptions() {
   return ordinalOptions([[0, t("any")], ...[25, 50].map(length =>
     [length, formatLengths([length], locale, settings.units)] as [number, string])], filters.length);
@@ -329,10 +325,6 @@ function planner() {
     <p class="muted">${tHtml("planNote")}</p></div>`;
 }
 
-function backToTopButton(floating = false) {
-  return `<button type="button" class="button"${floating ? ' id="floating-back-to-top"' : ""} data-action="back-to-top">${icon("up", 16)}${tHtml("backToTop")}</button>`;
-}
-
 function scheduleFloatingBackToTop() {
   if (backToTopFrame) return;
   backToTopFrame = requestAnimationFrame(() => {
@@ -340,9 +332,12 @@ function scheduleFloatingBackToTop() {
     const floating = root.querySelector("#floating-back-to-top");
     if (!floating) return;
     const inline = root.querySelector('.more-results [data-action="back-to-top"]');
-    const list = inline && root.querySelector("#results")?.getBoundingClientRect();
-    const visible = inline && list && list.top <= 0 &&
-      inline.getBoundingClientRect().top >= document.documentElement.clientHeight &&
+    const list = inline && (root.querySelector("[data-back-to-top-list]") ?? root.querySelector("#results"))?.getBoundingClientRect();
+    const inlineTop = inline?.getBoundingClientRect().top ?? Infinity;
+    const viewportHeight = document.documentElement.clientHeight;
+    const listTopIsAbove = Boolean(list && list.top <= 0);
+    inline?.toggleAttribute("data-visible", listTopIsAbove && inlineTop < viewportHeight);
+    const visible = list && listTopIsAbove && inlineTop >= viewportHeight &&
       floating.getBoundingClientRect().left >= list.right + 12;
     floating.toggleAttribute("data-visible", Boolean(visible));
   });
@@ -361,7 +356,7 @@ function guideResultsView() {
       <button class="button" type="button" data-action="guide-location" hidden>${icon("nearby", 17)}${tHtml("mapLocate")}</button>
     </div>${directoryViewControls()}</div>
     <p id="location-state" class="muted" role="status" hidden></p>
-    <div id="chips" class="chips"></div><div id="results"></div>
+    <div id="chips" class="chips"></div>${backToTopButton(t("backToTop"), "floating")}<div id="results"></div>
   </div>`;
 }
 
@@ -386,9 +381,39 @@ function catalogueView(activeView = view, sampleCard?: string) {
     ${example ? "" : `<div id="result-filter-note" hidden>${filterDisclosure()}</div>`}
     <p id="location-state" class="muted" role="status" hidden></p>
     <p id="ratings-state" class="muted" role="status" hidden></p>
-    ${example ? "" : backToTopButton(true)}
+    ${example ? "" : backToTopButton(t("backToTop"), "floating")}
     <div id="results">${example ? `<div class="cards${settings.compact ? " compact-list" : ""}">${sampleCard}</div>` : ""}</div>
   </div>`;
+}
+
+type BrowsePage = NonNullable<ReturnType<typeof coveragePage>>;
+
+function coverageMarkup(page: BrowsePage) {
+  return coverageView(page, catalogue, ctx(), fetchFailed, {
+    values: ratings,
+    status: ratingsChecked ? "ready" : !navigator.onLine || ratingsFailed ? "unavailable" : "loading",
+  });
+}
+
+function updateCoverage(page: BrowsePage) {
+  const main = root.querySelector<HTMLElement>("#main");
+  if (!main || main.querySelector(".county-map")) return;
+  const focused = main.contains(document.activeElement) ? document.activeElement : null;
+  main.innerHTML = coverageMarkup(page);
+  scheduleFloatingBackToTop();
+  if (!focused) return;
+  if (focused.matches('[data-action="back-to-top"]')) {
+    requestAnimationFrame(() => main.querySelector<HTMLElement>('[data-action="back-to-top"][data-visible]')?.focus({ preventScroll: true }));
+    return;
+  }
+  const control = focused.matches('select[name="coverage-sort"]') ? main.querySelector<HTMLSelectElement>('select[name="coverage-sort"]')
+    : focused instanceof HTMLAnchorElement ? [...main.querySelectorAll("a")].find(link => link.href === focused.href) : undefined;
+  control?.focus({ preventScroll: true });
+}
+
+function popularCoverage() {
+  const select = root.querySelector<HTMLSelectElement>('select[name="coverage-sort"]');
+  return select?.value === "popular";
 }
 
 function render() {
@@ -406,7 +431,7 @@ function render() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const browse = selectedFacility ? undefined : coveragePage();
   const guide = browse && guideDirectoryScope();
-  let content = browse ? coverageView(browse, catalogue, ctx(), fetchFailed) : catalogueView();
+  let content = browse ? coverageMarkup(browse) : catalogueView();
   if (guide) content += guideResultsView();
   if (venue) document.title = `${facilityPageTitle(venue.name, venue.municipality, locale === "sv")} · Voltura Swim`;
   else if (!selectedFacility && !browse) document.title = directoryTitle();
@@ -432,6 +457,7 @@ function render() {
   }
   lastDetailMarkup = selectedFacility ? content : "";
   root.innerHTML = shell(content);
+  scheduleFloatingBackToTop();
   if (!selectedFacility && (!browse || guide)) {
     if (!guide) syncFilters();
     renderResults();
@@ -443,7 +469,7 @@ function render() {
   }
   if (venue && detailTab === "map") renderDetailMap(venue);
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
-  if (venue || !browse && sort === "popular") void loadRatings();
+  if (venue || !browse && sort === "popular" || popularCoverage()) void loadRatings();
   maybeOfferWelcome();
 }
 
@@ -551,6 +577,7 @@ async function loadRatings() {
     ratingsLoading = false;
   }
   if (selectedFacility) updateDetail();
+  else if (popularCoverage()) updateCoverage("counties");
   else if (sort === "popular" && view === "list") renderResults();
   else renderRatingsState();
 }
@@ -573,8 +600,9 @@ async function updateRating(id: string, stars: number | null) {
   }
   updateDetail();
   if (selectedFacility === id) toast(feedback);
+  else if (popularCoverage()) updateCoverage("counties");
   else if (!selectedFacility && sort === "popular" && view === "list") renderResults();
-  if (selectedFacility || sort === "popular") void loadRatings();
+  if (selectedFacility || sort === "popular" || popularCoverage()) void loadRatings();
 }
 
 function updateDetail() {
@@ -830,11 +858,11 @@ function renderResults() {
       <div class="pinned-heading"><h2 id="favorites-title">${icon("heart", 19)}${tHtml("favorites")}</h2>
         ${filtering ? `<button type="button" class="text-button jump-to-results" data-action="jump-to-results">${tHtml("jumpToResults")}${icon("down", 16)}</button>` : ""}</div>
       <div class="${cardClass} favorite-cards">${resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites)}</div></section>` : "";
-    const listActions = view === "list" && listResults.length >= listPageSize ? `<div class="more-results">
+    const listActions = view === "list" && listResults.length >= (guide ? 1 : listPageSize) ? `<div class="more-results">
       ${listResults.length > visibleCards ? `<button type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>` : ""}
-      ${backToTopButton()}</div>` : "";
+      ${backToTopButton(t("backToTop"), guide ? "conditional" : "inline")}</div>` : "";
     const matchingCards = listResults.length
-      ? `<div class="${cardClass}" id="filtered-cards">${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
+      ? `<div class="${cardClass}" id="filtered-cards"${guide ? " data-back-to-top-list" : ""}>${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
       : results.length || activeFilters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         ${!guide || guideOperator ? `<button class="button" data-action="clear">${tHtml("clear")}</button>` : ""}</div>`;
     const showResultsHeading = pinned.length && (matchingCards || filtering) || filtering && location.hash === filteredResultsHash;
@@ -858,8 +886,10 @@ function renderResults() {
       const selector = resultNavigation.id ? "#matching-results-heading" : '[data-action="jump-to-results"]';
       target.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
     } else if (pagingAction) {
-      (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]`) ??
+      const restorePagingFocus = () => (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]`) ??
         target.querySelector<HTMLElement>(".more-results button") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+      if (guide && pagingAction === "back-to-top") requestAnimationFrame(restorePagingFocus);
+      else restorePagingFocus();
     }
     if (jumpToFilteredResults) {
       jumpToFilteredResults = false;
@@ -1644,6 +1674,14 @@ document.addEventListener("change", event => {
   if (control.form?.id === "pool-report") return;
   if (control.id === "sort") {
     selectSort(control.value as Sort);
+  } else if (control.name === "coverage-sort") {
+    const url = new URL(location.href);
+    url.searchParams.set("sort", control.value);
+    const sort = readCoverageSort(url.searchParams);
+    if (sort === "name") url.searchParams.delete("sort");
+    history.replaceState(history.state, "", url);
+    updateCoverage("counties");
+    if (sort === "popular") void loadRatings();
   } else if (control.name === "travel-mode" && modal === "directions") {
     for (const link of dialog.querySelectorAll<HTMLAnchorElement>("[data-provider]")) {
       const url = new URL(link.href);
@@ -1870,13 +1908,8 @@ async function loadCatalogue(showBusy = true) {
         else render();
       }
       else if (browse && !guideDirectoryScope()) {
-        const main = root.querySelector<HTMLElement>("#main");
-        const focusedLink = document.activeElement instanceof HTMLAnchorElement && main?.contains(document.activeElement)
-          ? document.activeElement.href : "";
-        if (main && !main.querySelector(".county-map")) {
-          main.innerHTML = coverageView(browse, data, ctx(), false);
-          if (focusedLink) [...main.querySelectorAll("a")].find(link => link.href === focusedLink)?.focus({ preventScroll: true });
-        }
+        updateCoverage(browse);
+        if (popularCoverage()) void loadRatings();
       } else renderResults();
     }
   } catch {
@@ -1907,7 +1940,7 @@ window.setInterval(() => {
       renderLocationResults();
     } else updateDetail();
   } else if (root.querySelector("#results") && !refreshGrantedLocation()) renderResults();
-  if (selectedFacility || sort === "popular") void loadRatings();
+  if (selectedFacility || sort === "popular" || popularCoverage()) void loadRatings();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
 window.addEventListener("pagehide", () => stopLocationRefinement?.());

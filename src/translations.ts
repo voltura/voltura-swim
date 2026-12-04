@@ -127,6 +127,23 @@ const operatorFilterCopy: Record<Exclude<Language, "en">, string> = {
   "pt-PT": "Mostrar piscinas geridas por {operator}",
   "zh-TW": "顯示由 {operator} 經營的游泳池",
 };
+const coverageSortCopy: Record<Exclude<Language, "en">, readonly [count: string, loading: string]> = {
+  sv: ["Antal (flest–minst)", "Hämtar betyg…"],
+  da: ["Antal (flest først)", "Indlæser bedømmelser…"],
+  de: ["Anzahl (absteigend)", "Bewertungen werden geladen…"],
+  es: ["Cantidad (de mayor a menor)", "Cargando valoraciones…"],
+  fr: ["Nombre (ordre décroissant)", "Chargement des notes…"],
+  is: ["Fjöldi (flest fyrst)", "Sæki einkunnir…"],
+  it: ["Numero (ordine decrescente)", "Caricamento delle valutazioni…"],
+  ja: ["件数（多い順）", "評価を読み込み中…"],
+  nl: ["Aantal (meeste eerst)", "Beoordelingen laden…"],
+  nb: ["Antall (flest først)", "Laster vurderinger…"],
+  pl: ["Liczba (od największej)", "Wczytywanie ocen…"],
+  fi: ["Määrä (suurin ensin)", "Ladataan arvioita…"],
+  "pt-BR": ["Quantidade (da maior para a menor)", "Carregando avaliações…"],
+  "pt-PT": ["Quantidade (ordem decrescente)", "A carregar avaliações…"],
+  "zh-TW": ["數量（由多到少）", "正在載入評分…"],
+};
 export const geographyTranslations = Object.fromEntries(Object.entries({
   "sv": "Plats|Län|Alla län|Kommun|Alla kommuner|Nära mig|Sökradie|Visa fler|Gå till toppen|Din plats|Inomhus och utomhus|Bläddra per län|Statistik|Listade bad|1 listat bad|{count} listade bad|Kommuner med listade bad|Län med listade bad|Kommuner med flest listade bad|Inga bad är listade i länet ännu.|Visa alla bad i {county}|Babysim|Visa kartan i helskärm|Stäng helskärmskartan",
   "da": "Område|Län|Alle län|Kommune|Alle kommuner|I nærheden|Søgeradius|Vis flere|Gå til toppen|Din placering|Indendørs og udendørs|Gennemse efter län|Statistik|Registrerede svømmebade|1 registreret svømmebad|{count} registrerede svømmebade|Kommuner med registrerede svømmebade|Län med registrerede svømmebade|Kommuner med flest registrerede svømmebade|Der er endnu ingen svømmebade registreret i dette län.|Se alle svømmebade i {county}|Babysvømning|Vis kort i fuld skærm|Luk kort i fuld skærm",
@@ -145,6 +162,8 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
   "zh-TW": "地區|省|所有省|市鎮|所有市鎮|我附近|搜尋半徑|顯示更多|回到頂端|你的位置|室內與室外|依省份瀏覽|游泳池統計|已收錄的游泳池|已收錄 1 座游泳池|已收錄 {count} 座游泳池|已有游泳池收錄的市鎮|已有游泳池收錄的省份|收錄游泳池最多的市鎮|此省份尚未收錄游泳池。|查看 {county} 的所有游泳池|嬰兒游泳|全螢幕顯示地圖|離開地圖全螢幕",
 }).map(([locale, copy]) => [locale, {
   ...Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label])),
+  sortCount: coverageSortCopy[locale as Exclude<Language, "en">][0],
+  ratingsLoading: coverageSortCopy[locale as Exclude<Language, "en">][1],
   filterByOperator: operatorFilterCopy[locale as Exclude<Language, "en">],
   bookingRequired: bookingRequiredCopy[locale as Exclude<Language, "en">],
   swimBooking: swimBookingCopy[locale as Exclude<Language, "en">][0],
