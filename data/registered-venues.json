@@ -471,10 +471,11 @@
     ],
     "amenities": ["sauna", "gym", "classes"],
     "visit": {
-      "notes": ["Morgon- och kvällssim kan ha andra tider under lov och sommaren.", "På söndagar 12.00–14.30 är hopptornet öppet och motionssimmet pausat."],
+      "notes": ["Morgon- och kvällssim kan ha andra tider under lov och sommaren.", "På söndagar 12.00–14.30 är hopptornet öppet och motionssimmet pausat.", "Stillery Relax & Poolclub är simhallens relaxavdelning med varm- och kallbassäng. Enkelbiljett kan bokas via simhallen. Ordinarie åldersgräns är 18 år, med särskilda familjetider."],
       "links": [
         { "title": "Öppettider och priser", "url": "https://harnosandssimhall.se/oppettider-priser/" },
-        { "title": "Bassänger och motionssim", "url": "https://harnosandssimhall.se/bassanger/" }
+        { "title": "Bassänger och motionssim", "url": "https://harnosandssimhall.se/bassanger/" },
+        {"title":"Stillery Relax & Poolclub – biljetter och familjetider","url":"https://harnosandssimhall.se/stillery-spa/"}
       ]
     },
     "photoSources": [
@@ -490,6 +491,17 @@
         "publisher": "Härnösands kommun",
         "images": [
           { "url": "/images/18.27f7b30516eac6356c91d40/1574854789755/Simhallen-sommarbild.jpg", "preview": "https://harnosand.se/images/18.27f7b30516eac6356c91d40/1574854789755/x480p/Simhallen-sommarbild.jpg", "caption": "Simhallen vid Kanaludden" }
+        ]
+      },
+      {
+        "url": "https://harnosandssimhall.se/stillery-spa/",
+        "publisher": "Härnösands Simhall",
+        "images": [
+          {
+            "url": "https://harnosandssimhall.se/wp-content/uploads/2025/12/pool.jpg",
+            "preview": "https://harnosandssimhall.se/wp-content/uploads/2025/12/pool-480x480.jpg",
+            "caption": "Poolen på Stillery Relax & Poolclub i Härnösands Simhall"
+          }
         ]
       }
     ]
@@ -41836,6 +41848,1653 @@
             "url": "https://selmaspa.se/wp-content/uploads/2026/09/SELMASPA_SPA-VAR26-KM-9.webp",
             "preview": "https://selmaspa.se/wp-content/uploads/2026/09/SELMASPA_SPA-VAR26-KM-9-768x512.webp",
             "caption": "Infinitypoolen på Selma Spa med utsikt mot Fryken"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "allegria-spa-retreat",
+    "name": "Allegria Spa & Retreat",
+    "operator": "Hotel Fratelli",
+    "municipalityCode": "1780",
+    "format": "factsOnly",
+    "url": "https://hotelfratelli.se/spa/",
+    "requiredText": "Oavsett om du är hotellgäst eller inte så har du möjlighet att boka spa.",
+    "address": "Drottninggatan 17",
+    "district": "Karlstad",
+    "location": [
+      59.37913,
+      13.50115
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure",
+        "temperature": [
+          37,
+          37
+        ]
+      }
+    ],
+    "amenities": [
+      "relaxArea",
+      "sauna"
+    ],
+    "contact": {
+      "phone": "+46 54 88 55 06",
+      "email": "allegria@hotelfratelli.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://hotelfratelli.try.be/items/66713a01b31c758bb1098cd3/entre-allegria"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning och gäller i två timmar.",
+        "Barn från 7 år är välkomna kl. 08.30–10.30. Övrig tid gäller 18-årsgräns, eller 16 år med målsman."
+      ],
+      "links": [
+        {
+          "title": "Bad, åldersgränser och bokningsbara tider",
+          "url": "https://hotelfratelli.se/spa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/karlstad/allegria-spa-retreat/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/40NnladZTY0f5lQU72OKXt/16:9?width=1400&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/40NnladZTY0f5lQU72OKXt/16:9?width=640&format=jpg&quality=80&locale=sv",
+            "caption": "Inomhuspoolen på Allegria Spa & Retreat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paloma-pool-club-spa",
+    "name": "Paloma Pool Club & Spa",
+    "operator": "The Dock Hotel",
+    "municipalityCode": "0181",
+    "format": "factsOnly",
+    "url": "https://www.thedockhotel.se/spa",
+    "requiredText": "spaet är öppet både för hotellgäster och externa gäster",
+    "environment": "mixed",
+    "address": "Ekdalsgatan 8",
+    "district": "Södertälje",
+    "location": [
+      59.1953,
+      17.6297
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Champagnepool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Uppvärmd takpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea",
+      "sauna",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 8 507 484 00",
+      "email": "info@thedockhotel.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://book.thedockhotel.se/?wid=f6aee12c-7782-4441-afab-4a21d947a71f"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa utan övernattning. Spaentré förköps eller bokas i receptionen.",
+        "Ordinarie åldersgräns är 18 år. Utomhusdelen har begränsad plats och kan vara stängd vid privata evenemang."
+      ],
+      "links": [
+        {
+          "title": "Dagspapaket",
+          "url": "https://www.thedockhotel.se/paket/day-spa"
+        },
+        {
+          "title": "Pooler, öppettider och besöksregler",
+          "url": "https://www.thedockhotel.se/spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/sodertalje/paloma-pool-club-spa/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/5RUdUGXM8cA61y7ZNQ88kS/16:9?width=1400&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/5RUdUGXM8cA61y7ZNQ88kS/16:9?width=640&format=jpg&quality=80&locale=sv",
+            "caption": "Inomhuspoolen på Paloma Pool Club & Spa"
+          },
+          {
+            "url": "https://assets.strawberry.no/1Wc8FhTkV2vwsSLfCkijJZ/16:9?width=1400&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/1Wc8FhTkV2vwsSLfCkijJZ/16:9?width=640&format=jpg&quality=80&locale=sv",
+            "caption": "Pool med utsikt över kanalen på Paloma Pool Club & Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-wellbox-linkoping",
+    "name": "The Wellbox",
+    "operator": "Quality Hotel The Box",
+    "municipalityCode": "0580",
+    "format": "factsOnly",
+    "url": "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/",
+    "requiredSourceHeading": "The Wellbox – ett av Linköpings härligaste span",
+    "requiredText": "Boka då in dig på en dag på spa",
+    "environment": "mixed",
+    "address": "Aspögatan 7",
+    "district": "Linköping",
+    "location": [
+      58.41869,
+      15.6585
+    ],
+    "pools": [
+      {
+        "name": "Champagnepool inomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea",
+      "sauna",
+      "hotTub"
+    ],
+    "contact": {
+      "phone": "+46 13 390 02 00",
+      "email": "spa.q.thebox@strawberry.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://qualityhotelthebox.try.be/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning och gäller i två timmar.",
+        "Besökare under 18 år behöver sällskap av målsman. För barn 2–15 år finns särskilda tider och egen entrébiljett."
+      ],
+      "links": [
+        {
+          "title": "Pooler och öppettider",
+          "url": "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/"
+        },
+        {
+          "title": "Barntider och entré",
+          "url": "https://qualityhotelthebox.try.be/items/6527c133c570fba6410fd652/spaentre-barn"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/LSv3jfpRQVhxTU9dOyJU1/16:9?width=1400&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/LSv3jfpRQVhxTU9dOyJU1/16:9?width=640&format=jpg&quality=80&locale=sv",
+            "caption": "Inomhuspoolen på The Wellbox"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clarion-arlanda-takpool",
+    "name": "Clarion Hotel Arlanda Airport – Takpool och relax",
+    "operator": "Clarion Hotel Arlanda Airport Terminal",
+    "municipalityCode": "0191",
+    "format": "factsOnly",
+    "url": "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/",
+    "requiredSourceHeading": "Takpool och relax – Clarion Hotel® Arlanda Airport Terminal",
+    "requiredText": "träningskort för en dag",
+    "environment": "outdoor",
+    "district": "Stockholm-Arlanda",
+    "address": "Tornvägen 2",
+    "location": [
+      59.6489812,
+      17.9288543
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd takpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea",
+      "sauna",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 8 444 18 00",
+      "email": "cl.arlanda@strawberry.se"
+    },
+    "visit": {
+      "notes": [
+        "Dagskort kan köpas utan övernattning. Kontakta hotellet för aktuella tider och priser."
+      ],
+      "links": [
+        {
+          "title": "Dagskort, pool och öppettider",
+          "url": "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/"
+        },
+        {
+          "title": "Hotellets kontakt och vägbeskrivning",
+          "url": "https://www.strawberry.se/hotell/sverige/stockholm-arlanda-airport/clarion-hotel-arlanda-airport/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/5I815PjipMAI9qGjryUTeS/16:9?width=1400&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/5I815PjipMAI9qGjryUTeS/16:9?width=640&format=jpg&quality=80&locale=sv",
+            "caption": "Takpoolen vid Clarion Hotel Arlanda Airport Terminal"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "selma-city-spa-stockholm",
+    "name": "Selma City Spa Stockholm",
+    "operator": "Clarion Hotel Sign",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "url": "https://stockholm.selmacityspa.se/dagspa",
+    "requiredSourceHeading": "Dagspa",
+    "requiredText": "Extern gäst",
+    "factsUrl": "https://stockholm.selmacityspa.se/faq",
+    "environment": "outdoor",
+    "district": "Norrmalm",
+    "address": "Östra Järnvägsgatan 35",
+    "location": [
+      59.334977,
+      18.053047
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd takpool",
+        "length": 11,
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 8 676 98 00",
+      "email": "selmaspa.sign@strawberry.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://selmacityspastockholm.try.be/offerings/categories/68edf69a62529063ba0070cc/day-spa#results"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa förbokas och kan besökas utan övernattning. Takpoolen är uppvärmd och öppen året runt.",
+        "Ordinarie barnpass för 3–15 år är 09:00–11:30. Spat har 16-årsgräns efter barnpasset och kan ha fler barnpass under lov."
+      ],
+      "links": [
+        {
+          "title": "Dagspa, entré och öppettider",
+          "url": "https://stockholm.selmacityspa.se/dagspa"
+        },
+        {
+          "title": "Takpool och vanliga frågor",
+          "url": "https://stockholm.selmacityspa.se/faq"
+        },
+        {
+          "title": "Badtider för barn",
+          "url": "https://stockholm.selmacityspa.se/barn-pa-spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://stockholm.selmacityspa.se/dagspa",
+        "publisher": "Selma City Spa Stockholm",
+        "images": [
+          {
+            "url": "https://static.thatsup.website/409/45263/responsive-images/FUJI9722___media_library_original_1371_914.jpg?v=1730971589",
+            "preview": "https://static.thatsup.website/409/45263/responsive-images/FUJI9722___media_library_original_562_375.jpg?v=1730971589",
+            "caption": "Takpoolen på Selma City Spa Stockholm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-nest-downtown-camper",
+    "name": "The Nest – Downtown Camper",
+    "operator": "Scandic Hotels",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness",
+    "requiredSourceHeading": "The Nest at Downtown Camper",
+    "requiredText": "External Guest",
+    "environment": "outdoor",
+    "district": "Norrmalm",
+    "address": "Brunkebergstorg 9",
+    "location": [
+      59.331258,
+      18.06556
+    ],
+    "pools": [
+      {
+        "name": "Takpool",
+        "length": 12.4,
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "gym",
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 8 517 263 00",
+      "email": "thenest.downtowncamper@scandichotels.com"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://boka.se/thenestwellness"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré kan förbokas utan övernattning. Varje pass är 2 timmar och 15 minuter. Åldersgränsen är 16 år."
+      ],
+      "links": [
+        {
+          "title": "Spaentré och bokningsbara tider",
+          "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness"
+        },
+        {
+          "title": "Takpoolens mått och hotellets adress",
+          "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness",
+        "images": [
+          {
+            "url": "https://imagevault.scandichotels.com/publishedmedia/oqzjh8tilw6tgp9r1435/Downtown_Camper_-_The_Nest_-_Pool.jpg",
+            "preview": "https://img.scandichotels.com/.netlify/images?url=https://imagevault.scandichotels.com/publishedmedia/oqzjh8tilw6tgp9r1435/Downtown_Camper_-_The_Nest_-_Pool.jpg&w=540&q=50",
+            "caption": "Takpoolen vid The Nest på Downtown Camper"
+          }
+        ]
+      }
+    ],
+    "hoursUrl": "https://boka.se/thenestwellness",
+    "factsUrl": "https://boka.se/thenestwellness"
+  },
+  {
+    "id": "skepparholmen-nacka-spa",
+    "name": "Skepparholmen Nacka Spa",
+    "operator": "Skepparholmen Nacka",
+    "municipalityCode": "0182",
+    "format": "factsOnly",
+    "url": "https://www.skepparholmen.se/offers/spa-pass/",
+    "factsUrl": "https://www.skepparholmen.se/vart-spa/",
+    "contactUrl": "https://www.skepparholmen.se/kontakt/",
+    "requiredText": "Tillgång till hela spaområdet",
+    "environment": "mixed",
+    "address": "Franckes väg",
+    "district": "Saltsjö-Boo",
+    "location": [
+      59.3465145,
+      18.2520448
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure",
+        "temperature": [
+          37,
+          37
+        ]
+      },
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure",
+        "temperature": [
+          37,
+          37
+        ]
+      },
+      {
+        "name": "Andra utomhuspoolen",
+        "kind": "leisure",
+        "temperature": [
+          37,
+          37
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 8 747 65 00",
+      "email": "reservations@skepparholmen.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka Spa Pass",
+        "url": "https://boka.skepparholmen.se/extras/ac33bae3-d359-491b-853f-3a7bb1b5b9e5"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spa Pass kan bokas utan övernattning. Välj mellan bokningsbara tider för dag- och kvällsspa.",
+        "Åldersgränsen är 15 år i målsmans sällskap och 10 år under lov. Efter kl. 20 gäller 18-årsgräns."
+      ],
+      "links": [
+        {
+          "title": "Pooler och bastur",
+          "url": "https://www.skepparholmen.se/vart-spa/"
+        },
+        {
+          "title": "Inför spabesöket",
+          "url": "https://www.skepparholmen.se/spa/infor/"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://www.skepparholmen.se/kontakt/hitta-hit/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.skepparholmen.se/vart-spa/",
+        "images": [
+          {
+            "url": "https://www.skepparholmen.se/wp-content/uploads/2025/06/Invigning_NyaPoolen5juni-775147697.webp",
+            "caption": "Utomhuspool vid terrassen på Skepparholmen Nacka"
+          },
+          {
+            "url": "https://www.skepparholmen.se/wp-content/uploads/2025/05/Skepparholmen_2023_Henriettesophia_A69097BA-E396-4A00-91A1-955908A4BF6F-scaled.webp",
+            "caption": "Inomhuspool på Skepparholmen Nacka"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hogberga-gard-havsspa",
+    "name": "Högberga Gård Havs-SPA",
+    "operator": "Högberga Gård",
+    "municipalityCode": "0186",
+    "format": "factsOnly",
+    "url": "https://hogberga.se/weekend-stockholm/havsspa/",
+    "contactUrl": "https://hogberga.se/kontakt/",
+    "requiredSourceHeading": "Havs-SPA & livsnjutning 15 minuter från Stockholm.",
+    "requiredText": "har vi härliga dag-spa-paket.",
+    "environment": "mixed",
+    "address": "Grindstigen 5–6",
+    "district": "Högberga",
+    "location": [
+      59.3394705,
+      18.2037302
+    ],
+    "pools": [
+      {
+        "name": "Varma utomhuskällan",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ]
+      },
+      {
+        "name": "Jacuzzi inomhus",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 8 546 46 100",
+      "email": "info@hogberga.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa med helgfrukost",
+        "url": "https://boka.hogberga.se/extras/66dad3b1-4678-454c-a9f3-ab1afd474cb3?channelid=a9fab1a0-7065-4b22-b722-fa42a73a1217"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Paketet med helgfrukost inkluderar två timmar i spat.",
+        "Den varma utomhuskällan håller 38 °C året runt."
+      ],
+      "links": [
+        {
+          "title": "Alla bokningsbara dagspapaket",
+          "url": "https://boka.hogberga.se/extras?channelid=a9fab1a0-7065-4b22-b722-fa42a73a1217"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://hogberga.se/",
+        "images": [
+          {
+            "url": "https://hogberga.se/wp-content/uploads/2026/06/pool-hav-1024x683.jpg",
+            "caption": "Högberga Gårds varma utomhuskälla med utsikt över Stockholms inlopp"
+          }
+        ]
+      },
+      {
+        "url": "https://hogberga.se/weekend-stockholm/havsspa/",
+        "images": [
+          {
+            "url": "https://hogberga.se/wp-content/uploads/2022/12/SPA-jacuzzi.jpg",
+            "caption": "Jacuzzin i Högberga Havs-SPA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "farna-herrgard-spa",
+    "name": "Färna Herrgård & Spa",
+    "operator": "Färna Herrgård & Spa",
+    "municipalityCode": "1904",
+    "format": "factsOnly",
+    "url": "https://farnaherrgard.se/spa/dagspa/",
+    "factsUrl": "https://farnaherrgard.se/spa/",
+    "requiredSourceHeading": "Våra Dagspa",
+    "requiredText": "Spaentré behöver alltid förbokas.",
+    "environment": "mixed",
+    "district": "Färna",
+    "address": "Färna Herrgård 1",
+    "location": [
+      59.779162,
+      15.864262
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varm utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 222 281 90",
+      "email": "bokning@farnaherrgard.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Skicka bokningsförfrågan",
+        "url": "https://farnaherrgard.se/spa/dagspa/#wpcf7-f432-p841-o1"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré för en halvdag och dagspapaket kan förbokas utan övernattning.",
+        "Barn under 13 år har särskilda tider. Kontrollera aktuella tider före bokning."
+      ],
+      "links": [
+        {
+          "title": "Spaentré, familjetider och bokning",
+          "url": "https://farnaherrgard.se/spa/dagspa/"
+        },
+        {
+          "title": "Pooler och tillgänglighet",
+          "url": "https://farnaherrgard.se/spa/"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://farnaherrgard.se/om-farna/hitta-till-oss/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://farnaherrgard.se/spa/dagspa/",
+        "images": [
+          {
+            "url": "https://farnaherrgard.se/wp-content/uploads/2023/01/spa-header-1.webp",
+            "preview": "https://farnaherrgard.se/wp-content/uploads/2023/01/spa-header-1-768x512.webp",
+            "caption": "Den varma utomhuspoolen på Färna Herrgård & Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sense-spa-lulea",
+    "name": "Sense Spa Luleå",
+    "operator": "Clarion Hotel Sense",
+    "municipalityCode": "2580",
+    "format": "factsOnly",
+    "url": "https://www.strawberry.se/spa/sverige/lulea/sense-spa/",
+    "requiredSourceHeading": "Välkommen in i värmen på Clarion Hotel® Sense Spa",
+    "requiredText": "Sense Spa erbjuder spadagspaket för externa gäster",
+    "environment": "indoor",
+    "district": "Luleå",
+    "address": "Skeppsbrogatan 34",
+    "location": [
+      65.5850219726563,
+      22.1509895324707
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd relaxpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 920 45 04 50",
+      "email": "spa.cl.sense@strawberry.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka via spareceptionen",
+        "url": "https://www.strawberry.se/spa/sverige/lulea/sense-spa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa för externa gäster förbokas per telefon. Entrén gäller två timmar.",
+        "Åldersgräns 12 år. Under vissa lov finns särskilda tider från 6 år."
+      ],
+      "links": [
+        {
+          "title": "Dagspa och besöksinformation",
+          "url": "https://www.strawberry.se/spa/sverige/lulea/sense-spa/"
+        },
+        {
+          "title": "Entrépriser och bokning",
+          "url": "https://sensespa.se/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/lulea/sense-spa/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/32vJpRdRryndSaa2mCJE0t/16:9?width=1200&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/32vJpRdRryndSaa2mCJE0t/16:9?width=480&format=jpg&quality=80&locale=sv",
+            "caption": "Inomhuspoolen på Sense Spa i Luleå"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "froso-park-spa",
+    "name": "Frösö Park Spa",
+    "operator": "Frösö Park Hotel",
+    "municipalityCode": "2380",
+    "format": "factsOnly",
+    "url": "https://www.frosoparkhotel.se/spa/",
+    "factsUrl": "https://www.frosoparkhotel.se/spa/fornimmelser/",
+    "requiredText": "alltid förboka dagspa",
+    "environment": "mixed",
+    "district": "Frösön",
+    "address": "Cronstads väg 2",
+    "location": [
+      63.192552,
+      14.486901
+    ],
+    "pools": [
+      {
+        "name": "Tjärnen (inomhuspool)",
+        "kind": "leisure",
+        "temperature": [
+          37,
+          37
+        ]
+      },
+      {
+        "name": "Sjön (utomhuspool)",
+        "kind": "leisure",
+        "temperature": [
+          37,
+          37
+        ]
+      },
+      {
+        "name": "Vaken (kallbad)",
+        "kind": "leisure",
+        "temperature": [
+          12,
+          12
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 63 16 50 00",
+      "email": "hello@frosoparkhotel.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://frosoparkhotel.try.be/offerings/categories/68edf4c90f5127f1e205fd96/spaentr%C3%A9"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan förbokas utan hotellövernattning. Ordinarie entré gäller i fyra timmar.",
+        "Barn 6–12 år välkomnas på särskilda barntider. Kontrollera aktuella tider före besöket."
+      ],
+      "links": [
+        {
+          "title": "Dagspa, öppettider och familjetider",
+          "url": "https://www.frosoparkhotel.se/spa/"
+        },
+        {
+          "title": "Pooler och temperaturer",
+          "url": "https://www.frosoparkhotel.se/spa/fornimmelser/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/ostersund/froso-park-spa/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/2xjwAtb2mu4ksmOLTuVGWX/16:9?width=1200&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/2xjwAtb2mu4ksmOLTuVGWX/16:9?width=480&format=jpg&quality=80&locale=sv",
+            "caption": "Utomhuspoolen på Frösö Park Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "copperhill-level-spa",
+    "name": "Copperhill Level Spa",
+    "operator": "Copperhill Mountain Lodge",
+    "municipalityCode": "2321",
+    "format": "factsOnly",
+    "url": "https://www.copperhill.se/spa/",
+    "requiredText": "hotellgäst eller extern besökare",
+    "environment": "mixed",
+    "district": "Åre Björnen",
+    "address": "Åre Björnen 62",
+    "location": [
+      63.3832939,
+      13.1773111
+    ],
+    "pools": [
+      {
+        "name": "Stora inomhuspoolen",
+        "kind": "leisure",
+        "temperature": [
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Varm källa inomhus",
+        "kind": "leisure",
+        "temperature": [
+          36,
+          36
+        ]
+      },
+      {
+        "name": "Varm källa utomhus",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 647 143 00",
+      "email": "info@copperhill.se"
+    },
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://copperhill.try.be/offerings/categories/68edf6f40912bba08b034b28/spa-entrance"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Externa besökare kan boka spaentré. Förboka för garanterad plats.",
+        "Barn 3–14 år är välkomna under Kids Pool Club i målsmans sällskap. Se bokningssidan för aktuella pass."
+      ],
+      "links": [
+        {
+          "title": "Dagspa och bokningsbara tider",
+          "url": "https://www.copperhill.se/spa/dagspa-spapaket/"
+        },
+        {
+          "title": "Pooler, temperaturer och familjetider",
+          "url": "https://www.copperhill.se/spa/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.copperhill.se/spa/",
+        "publisher": "Copperhill Mountain Lodge",
+        "images": [
+          {
+            "url": "https://www.copperhill.se/wp-content/uploads/2025/03/Spa-view-pool-copperhill-.jpg",
+            "caption": "Inomhuspoolen på Copperhill Level Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://www.copperhill.se/spa/dagspa-spapaket/",
+        "publisher": "Copperhill Mountain Lodge",
+        "images": [
+          {
+            "url": "https://www.copperhill.se/wp-content/uploads/2026/05/spa-utsikt-infinitypool-1024x819.jpg",
+            "preview": "https://www.copperhill.se/wp-content/uploads/2026/05/spa-utsikt-infinitypool-300x240.jpg",
+            "caption": "Spa med fjällutsikt på Copperhill"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elements-spa-umea",
+    "name": "Elements Spa Umeå",
+    "operator": "Clarion Hotel Umeå",
+    "municipalityCode": "2480",
+    "format": "factsOnly",
+    "url": "https://elementsspa.co/umea/om-oss/",
+    "requiredSourceHeading": "INFÖR DITT BESÖK",
+    "requiredText": "Vi tar drop in i mån av plats.",
+    "environment": "indoor",
+    "district": "Umeå",
+    "address": "Storgatan 36",
+    "location": [
+      63.82591268,
+      20.25627293
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "contact": {
+      "email": "cl.umea@strawberry.se"
+    },
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://clarionhotelumea.try.be/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentrén gäller två timmar. Förboka för garanterad plats. Drop-in erbjuds i mån av plats.",
+        "Barn 4–12 år är välkomna under särskilda barntider fredag–söndag. Tiderna kan ändras under lov."
+      ],
+      "links": [
+        {
+          "title": "Entré, öppettider och barntider",
+          "url": "https://elementsspa.co/umea/om-oss/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/umea/elements-spa-umea/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/2kZIZtL52gLaeyUuf8yG0K/16:9?width=1200&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/2kZIZtL52gLaeyUuf8yG0K/16:9?width=480&format=jpg&quality=80&locale=sv",
+            "caption": "Inomhuspoolen på Elements Spa Umeå"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elements-spa-sundsvall",
+    "name": "Elements Spa Sundsvall",
+    "operator": "Clarion Hotel Sundsvall",
+    "municipalityCode": "2281",
+    "format": "factsOnly",
+    "url": "https://elementsspa.co/sundsvall/om-oss/",
+    "requiredSourceHeading": "Om oss",
+    "requiredText": "Spaentré –allmänheten",
+    "environment": "outdoor",
+    "district": "Norrmalm",
+    "address": "Skepparegatan 9",
+    "location": [
+      62.39299,
+      17.3050041
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd takpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 60 606 27 10",
+      "email": "sundsvall@elementsspa.co"
+    },
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://clarionelementspasundsvall.try.be/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré för allmänheten gäller cirka två till tre timmar. Förboka för garanterad plats. Drop-in erbjuds i mån av plats.",
+        "Barn under 16 år välkomnas med betalande vuxen fredag–söndag fram till kl. 15.00, med avvikande tider under lov och helger."
+      ],
+      "links": [
+        {
+          "title": "Entré, öppettider och kontakt",
+          "url": "https://elementsspa.co/sundsvall/om-oss/"
+        },
+        {
+          "title": "Familjetider och drop-in",
+          "url": "https://elementsspa.co/sundsvall/faq/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/sundsvall/elements-spa-sundsvall/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/3IKt91idG2b55i18vKE1nU/16:9?width=1200&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/3IKt91idG2b55i18vKE1nU/16:9?width=480&format=jpg&quality=80&locale=sv",
+            "caption": "Takpoolen på Elements Spa Sundsvall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clarion-grand-ostersund-relax",
+    "name": "Clarion Hotel Grand Östersund Relax",
+    "operator": "Clarion Hotel Grand Östersund",
+    "municipalityCode": "2380",
+    "format": "factsOnly",
+    "url": "https://www.strawberry.se/spa/sverige/ostersund/relax-clarion-hotel-grand-ostersund/",
+    "hoursUrl": "https://www.tickster.com/se/sv/events/eyanjnfpzczzmjj/2026-02-13/breakfast-and-relax",
+    "requiredText": "Tillgång till relaxavdelningen – pool, gym, bastu",
+    "environment": "indoor",
+    "district": "Östersund",
+    "address": "Prästgatan 16",
+    "location": [
+      63.1802291870117,
+      14.6362895965576
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 63 55 60 00",
+      "email": "cl.ostersund@strawberry.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Se bokningsbara Breakfast & Relax-tillfällen",
+        "url": "https://www.tickster.com/se/sv/events/at/zrrx48at59bec5m/clarion-hotel-grand-ostersund"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Poolbesök utan hotellövernattning erbjuds med det förbokade paketet Breakfast & Relax. Den publicerade bokningsperioden löper till den 27 december 2026."
+      ],
+      "links": [
+        {
+          "title": "Pool, bastu och kontakt",
+          "url": "https://www.strawberry.se/spa/sverige/ostersund/relax-clarion-hotel-grand-ostersund/"
+        },
+        {
+          "title": "Villkor för Breakfast & Relax",
+          "url": "https://www.tickster.com/se/sv/events/eyanjnfpzczzmjj/2026-02-13/breakfast-and-relax"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/ostersund/relax-clarion-hotel-grand-ostersund/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/51f4HlLxM0JqH8XQb5PJt9/16:9?width=1200&format=jpg&quality=80&locale=sv",
+            "preview": "https://assets.strawberry.no/51f4HlLxM0JqH8XQb5PJt9/16:9?width=480&format=jpg&quality=80&locale=sv",
+            "caption": "Inomhuspoolen på Clarion Hotel Grand Östersund"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elements-spa-karlatornet",
+    "name": "Elements Spa Göteborg",
+    "operator": "Clarion Hotel Karlatornet",
+    "municipalityCode": "1480",
+    "format": "factsOnly",
+    "url": "https://elementsspa.co/goteborg/",
+    "hoursUrl": "https://elementsspa.co/goteborg/besok/",
+    "requiredText": "När du inte bor på hotellet eller i Karlatornet",
+    "district": "Lindholmen",
+    "address": "Cassiopejagatan 14",
+    "location": [
+      57.7099285,
+      11.93931661
+    ],
+    "environment": "indoor",
+    "pools": [
+      {
+        "name": "Loungepool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "email": "goteborg@elementsspa.co"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://clarionhotelkarlatornet.try.be/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré kan bokas utan övernattning och gäller i två timmar. Entré via Clarion Hotel Karlatornet.",
+        "Åldersgränsen är 18 år, eller 16 år i målsmans sällskap. Under lov kan andra åldersgränser gälla."
+      ],
+      "links": [
+        {
+          "title": "Inför ditt besök",
+          "url": "https://elementsspa.co/goteborg/besok/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://elementsspa.co/goteborg/",
+        "publisher": "Elements Spa Göteborg",
+        "images": [
+          {
+            "url": "https://elementsspa.co/goteborg/wp-content/uploads/sites/11/2024/09/elements-spa-pool-view-clarion-hotel-karlatornet-scaled.jpg",
+            "preview": "https://elementsspa.co/goteborg/wp-content/uploads/sites/11/2024/09/elements-spa-pool-view-clarion-hotel-karlatornet-768x510.jpg",
+            "caption": "Loungepoolen på Elements Spa i Karlatornet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obie-spa-goteborg",
+    "name": "Obie Spa",
+    "operator": "Clarion Hotel Draken",
+    "municipalityCode": "1480",
+    "format": "factsOnly",
+    "url": "https://obiespa.se/om-oss",
+    "hoursUrl": "https://obiespa.se/faq",
+    "requiredText": "Vårt spa är öppet för alla",
+    "district": "Järntorget",
+    "address": "Olof Palmes plats 2",
+    "location": [
+      57.700794,
+      11.953098
+    ],
+    "environment": "indoor",
+    "pools": [
+      {
+        "name": "Tre varma källor",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "email": "info@obiespa.se"
+    },
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://obiespa.try.be/items/6759824029b911b7a50b52a5/obie-spa-experience-day-spa"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Förbokning rekommenderas eftersom antalet platser är begränsat."
+      ],
+      "links": [
+        {
+          "title": "Boka dagspa",
+          "url": "https://obiespa.try.be/items/6759824029b911b7a50b52a5/obie-spa-experience-day-spa"
+        },
+        {
+          "title": "Inför besöket",
+          "url": "https://obiespa.se/faq"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://obiespa.se/om-oss",
+        "publisher": "Obie Spa",
+        "images": [
+          {
+            "url": "https://static.thatsup.website/354/31267/_DSF2444.jpg?v=1709133705",
+            "preview": "https://static.thatsup.website/354/31267/responsive-images/_DSF2444___media_library_original_822_548.jpg?v=1709133705",
+            "caption": "De varma källorna på Obie Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skonhetsfabriken-the-treat",
+    "name": "Skönhetsfabriken – The Treat Spa",
+    "operator": "Clarion Hotel Post",
+    "municipalityCode": "1480",
+    "format": "factsOnly",
+    "url": "https://skonhetsfabriken.se/spa",
+    "hoursUrl": "https://skonhetsfabriken.se/behandlingar-2/relax",
+    "requiredText": "Icke boende gäster",
+    "district": "Göteborg centrum",
+    "address": "Stampgatan 4",
+    "location": [
+      57.7077,
+      11.9751
+    ],
+    "environment": "indoor",
+    "pools": [
+      {
+        "name": "Varm källa",
+        "kind": "leisure",
+        "temperature": [
+          35,
+          35
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 31 61 90 90",
+      "email": "skonhetsfabriken@strawberry.se"
+    },
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://clarionhotelpost.try.be/items/651e8c85ba71cf927c0cea22/the-treat"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré kan bokas utan övernattning. Förbokning rekommenderas och drop-in erbjuds i mån av plats."
+      ],
+      "links": [
+        {
+          "title": "Boka spaentré",
+          "url": "https://clarionhotelpost.try.be/items/651e8c85ba71cf927c0cea22/the-treat"
+        },
+        {
+          "title": "Spa och besöksregler",
+          "url": "https://skonhetsfabriken.se/spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/goteborg/skonhetsfabriken/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/2EOFl5ZuWU29JC3pFC50J6/16:9?width=1280&format=jpg&quality=80&locale=sv",
+            "caption": "Den varma källan på The Treat Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "carlia-spa-club-lagoon",
+    "name": "Spa Club Lagoon",
+    "operator": "Quality Hotel Carlia",
+    "municipalityCode": "1485",
+    "format": "factsOnly",
+    "url": "https://www.carlia.com/sv/lagoon",
+    "requiredText": "Spa Club Lagoon Entré",
+    "district": "Uddevalla",
+    "address": "Norra Drottninggatan 26",
+    "location": [
+      58.35162556476,
+      11.93474482625
+    ],
+    "environment": "indoor",
+    "pools": [
+      {
+        "name": "Varm källa",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 522 141 40",
+      "email": "info@carlia.com"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspass",
+        "url": "https://booking.carlia.com/extras?channelid=d4ef2834-3082-4790-a6ba-9b3a8c903e30&langid=1"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspass kan bokas utan övernattning. Åldersgränsen är 16 år i målsmans sällskap."
+      ],
+      "links": [
+        {
+          "title": "Villkor för helgpass",
+          "url": "https://booking.carlia.com/extras/2cab25c4-7f83-4bea-a1e9-88517ce76903"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.carlia.com/sv/lagoon",
+        "publisher": "Carlia Hotel & Resort",
+        "images": [
+          {
+            "url": "https://www.carlia.com/sites/cb_carlia/files/styles/w767/public/Lagoon-varmka%CC%88lla.jpg.webp?itok=RrXFfJbu",
+            "caption": "Den varma källan på Spa Club Lagoon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quality-hotel-oresund-rooftop-spa",
+    "name": "Quality Hotel Öresund – Rooftop Spa",
+    "operator": "Quality Hotel Öresund",
+    "municipalityCode": "1282",
+    "format": "factsOnly",
+    "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
+    "requiredText": "Oavsett om du bokar dagsspa",
+    "district": "Landskrona",
+    "address": "Sofia Albertinas Plats 5",
+    "location": [
+      55.868468,
+      12.825579
+    ],
+    "environment": "mixed",
+    "pools": [
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 418 47 40 00",
+      "email": "qh.oresund@strawberry.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Kontakta hotellet om dagspa",
+        "url": "https://www.strawberry.se/hotell/sverige/landskrona/quality-hotel-oresund/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa erbjuds. Kontakta hotellet för tider och bokning."
+      ],
+      "links": [
+        {
+          "title": "Pool och spa",
+          "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/"
+        },
+        {
+          "title": "Hotellkontakt och adress",
+          "url": "https://www.strawberry.se/hotell/sverige/landskrona/quality-hotel-oresund/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/20W4DI8rgzYWrCSKfCqxr0/16:9?width=1280&format=jpg&quality=80&locale=sv",
+            "caption": "Utomhuspoolen på taket vid Quality Hotel Öresund"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stenungsbaden-bluewater-spa",
+    "name": "Stenungsbaden – Bluewater Spa",
+    "operator": "Stenungsbaden Yacht Club",
+    "municipalityCode": "1415",
+    "format": "factsOnly",
+    "url": "https://stenungsbaden.se/spa-vastkusten",
+    "hoursUrl": "https://stenungsbaden.se/spa-vastkusten/dagpaket",
+    "requiredText": "Upplev ett dagspa nära Göteborg",
+    "district": "Stenungsön",
+    "address": "Södra Stenungsön",
+    "location": [
+      58.06438,
+      11.80774
+    ],
+    "environment": "mixed",
+    "pools": [
+      {
+        "name": "Wellnesspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Två varma källor",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 303 72 68 55",
+      "email": "bluewater@stenungsbaden.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://stenungsbaden.try.be/items/662a5235fbba40f4c604ff99/spa-dag-kvall"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré kan bokas utan övernattning. Ordinarie dagspass gäller i fyra timmar och har 13-årsgräns. Se särskilda familjepass för barn."
+      ],
+      "links": [
+        {
+          "title": "Dagspapaket",
+          "url": "https://stenungsbaden.se/spa-vastkusten/dagpaket"
+        },
+        {
+          "title": "Boka familjepass",
+          "url": "https://stenungsbaden.try.be/items/671246d731902247d00c6377/barntider-pa-spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://stenungsbaden.try.be/items/662a5235fbba40f4c604ff99/spa-dag-kvall",
+        "publisher": "Stenungsbaden Yacht Club",
+        "images": [
+          {
+            "url": "https://cdn.try.be/39319/c9faf76b-8168-4504-9a7e-afc405632377.jpeg",
+            "caption": "Inomhuspoolen på Bluewater Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clarion-sea-u-takpool",
+    "name": "Clarion Hotel Sea U – Takpool",
+    "operator": "Clarion Hotel Sea U",
+    "municipalityCode": "1283",
+    "format": "factsOnly",
+    "url": "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/",
+    "requiredText": "för gäster utanför hotellet",
+    "district": "Helsingborg",
+    "address": "Kungsgatan 1",
+    "location": [
+      56.0459671,
+      12.6898479
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "Uppvärmd takpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 42 40 52 600",
+      "email": "cl.seau@strawberry.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Så bokar du poolen",
+        "url": "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Gäster utan övernattning kan boka en timmes poolentré vid ankomst i mån av plats."
+      ],
+      "links": [
+        {
+          "title": "Poolentré och villkor",
+          "url": "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/6GXy2BPbwg3TUnLEpuauYj/16:9?width=1280&format=jpg&quality=80&locale=sv",
+            "caption": "Takpoolen vid Clarion Hotel Sea U i Helsingborg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stromstad-flow-spa",
+    "name": "Strömstad Spa & Resort – FLOW Spa",
+    "operator": "Strömstad Spa & Resort",
+    "municipalityCode": "1486",
+    "format": "factsOnly",
+    "url": "https://stromstadspa.se/sveriges-basta-spa",
+    "hoursUrl": "https://stromstadspa.se/paket/dagspa",
+    "requiredText": "Entré till Flow Spa",
+    "district": "Strömstad",
+    "address": "Kebalvägen 229",
+    "location": [
+      58.944565,
+      11.158869
+    ],
+    "environment": "mixed",
+    "pools": [
+      {
+        "name": "Stora poolen",
+        "kind": "leisure",
+        "temperature": [
+          32,
+          32
+        ]
+      },
+      {
+        "name": "Bubbelpooler utomhus",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea",
+      "gym"
+    ],
+    "contact": {
+      "phone": "+46 526 303 00",
+      "email": "info@stromstadspa.se"
+    },
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://stromstadspa.se/paket/dagspa"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Barn under 14 år får bada kl. 09–11 i vuxens sällskap."
+      ],
+      "links": [
+        {
+          "title": "Pooler och besöksregler",
+          "url": "https://stromstadspa.se/sveriges-basta-spa"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://stromstadspa.se/paket/dagspa",
+        "publisher": "Strömstad Spa & Resort",
+        "images": [
+          {
+            "url": "https://static.thatsup.website/565/67439/_DSF7133.jpg?v=1759323413",
+            "preview": "https://static.thatsup.website/565/67439/responsive-images/_DSF7133___media_library_original_822_548.jpg?v=1759323413",
+            "caption": "Inomhuspoolen med utsikt över hamnen på FLOW Spa"
           }
         ]
       }

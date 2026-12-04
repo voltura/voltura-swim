@@ -156,7 +156,11 @@
       "https://centralbadet.se/renovering-2026",
       "https://grandhotel.se/spa-fitness/dagspa",
       "https://grandhotel.se/spa/besok-nordic-spa-fitness",
-      "https://elementsspa.co/stockholm/om-oss/"
+      "https://elementsspa.co/stockholm/om-oss/",
+      "https://stockholm.selmacityspa.se/dagspa",
+      "https://stockholm.selmacityspa.se/faq",
+      "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness",
+      "https://boka.se/thenestwellness"
     ]
   },
   {
@@ -165,7 +169,8 @@
     "sources": [
       "http://www.sodertalje.se/",
       "https://www.sodertalje.se/kultur-och-fritid/boka-idrottsanlaggning/anlaggningsregister/actic-sydpoolen/",
-      "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/"
+      "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+      "https://www.thedockhotel.se/spa"
     ]
   },
   {
@@ -175,7 +180,9 @@
       "http://www.nacka.se/",
       "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket",
       "https://yasuragi.se/japanska-badet/vara-bad-och-kallor",
-      "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/"
+      "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+      "https://www.skepparholmen.se/offers/spa-pass/",
+      "https://www.skepparholmen.se/vart-spa/"
     ]
   },
   {
@@ -201,7 +208,9 @@
     "sources": [
       "http://www.lidingo.se/",
       "https://www.ellerybeachhouse.com/beach-club/day-passes/",
-      "https://www.ellerybeachhouse.com/beach-club/"
+      "https://www.ellerybeachhouse.com/beach-club/",
+      "https://hogberga.se/weekend-stockholm/havsspa/",
+      "https://boka.hogberga.se/extras/66dad3b1-4678-454c-a9f3-ab1afd474cb3?channelid=a9fab1a0-7065-4b22-b722-fa42a73a1217"
     ]
   },
   {
@@ -232,7 +241,8 @@
     "status": "in review",
     "sources": [
       "http://www.sigtuna.se/",
-      "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar.html"
+      "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar.html",
+      "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/"
     ]
   },
   {
@@ -391,7 +401,8 @@
       "https://himnabadet.se/oppettider/",
       "https://valkebobadet.se/Information/%C3%96ppettider",
       "https://digitaltmuseum.se/0210116903185/barnbassang-cirkular-bassang-for-barn-utomhusbadet-glyttingebadet-i-linkoping",
-      "https://sammantraden.linkoping.se/welcome-sv/namnder-styrelser/arbetsmarknadsnamnden/2023-04-19-arbetsmarknadsnamnden/agenda/bilaga-5-nulagesbild-ryd-211217pdf?downloadMode=download"
+      "https://sammantraden.linkoping.se/welcome-sv/namnder-styrelser/arbetsmarknadsnamnden/2023-04-19-arbetsmarknadsnamnden/agenda/bilaga-5-nulagesbild-ryd-211217pdf?downloadMode=download",
+      "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/"
     ]
   },
   {
@@ -654,7 +665,8 @@
       "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/",
       "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/oppettider-i-tillfalliga-simhallen/",
       "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/",
-      "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/harslovsbadet/"
+      "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/harslovsbadet/",
+      "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/"
     ]
   },
   {
@@ -666,7 +678,8 @@
       "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/bad/",
       "https://filbornaarena.se/oppettider",
       "https://filbornaarena.se/avvikande-oppettider",
-      "https://firstcamp.se/destinationer/raa-vallar-helsingborg/aktiviteter"
+      "https://firstcamp.se/destinationer/raa-vallar-helsingborg/aktiviteter",
+      "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/"
     ]
   },
   {
@@ -809,7 +822,13 @@
       "https://kristinedal.nu/var-traning/simhall",
       "https://www.hagabadet.se/utbud/spa/spa-haga/",
       "https://www.sanktjorgenpark.se/paket/day-bliss",
-      "https://www.sanktjorgenpark.se/spa/pool-club"
+      "https://www.sanktjorgenpark.se/spa/pool-club",
+      "https://elementsspa.co/goteborg/",
+      "https://elementsspa.co/goteborg/besok/",
+      "https://obiespa.se/om-oss",
+      "https://obiespa.se/faq",
+      "https://skonhetsfabriken.se/spa",
+      "https://skonhetsfabriken.se/behandlingar-2/relax"
     ]
   },
   {
@@ -833,7 +852,8 @@
       "https://www.uddevallasim.se/sida/?ID=498060",
       "https://hafsten.se/faciliteter/poolomrade",
       "https://hafsten.se/oppettider",
-      "https://www.uddevalla.se/download/18.32fc221a18fa41916bef93/1716549014697/Del%C3%A5rsrapport%20april%202024%20Kultur-%20och%20fritidsn%C3%A4mnden.pdf"
+      "https://www.uddevalla.se/download/18.32fc221a18fa41916bef93/1716549014697/Del%C3%A5rsrapport%20april%202024%20Kultur-%20och%20fritidsn%C3%A4mnden.pdf",
+      "https://www.carlia.com/sv/lagoon"
     ]
   },
   {
@@ -864,7 +884,8 @@
       "https://www.stenungsund.se/arenan/stenungsund-arena/om-stenungsund-arena/oppettider-stenungsund-arena",
       "https://www.stenungsund.se/arenan/stenungsund-arena/driftinformation",
       "https://www.stenungsund.se/uppleva-och-gora/bad-och-batliv/badplatser",
-      "https://stenungsbaden.se/spa-vastkusten"
+      "https://stenungsbaden.se/spa-vastkusten",
+      "https://stenungsbaden.se/spa-vastkusten/dagpaket"
     ]
   },
   {
@@ -952,7 +973,8 @@
       "https://karlstad.se/sundstabadet/oppettider",
       "https://karlstad.se/sundstabadet/oppettider/aktivitetsbassangen",
       "https://karlstad.se/uppleva-och-gora/friluftsliv-och-motion/badplatser/skutbergets-badplats",
-      "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/"
+      "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/",
+      "https://hotelfratelli.se/spa/"
     ]
   },
   {
@@ -1106,7 +1128,7 @@
   },
   {
     "municipalityCode": "1904",
-    "status": "reviewed with no eligible pool",
+    "status": "in review",
     "sources": [
       "https://www.skinnskatteberg.se/gora-och-uppleva/idrott-och-friluftsliv/",
       "https://www.skinnskatteberg.se/app/uploads/2025/01/bilaga-utredning-av-tillsynsbehovet-for-ar-2025-2027.pdf#page=13",
@@ -1114,8 +1136,7 @@
       "https://farnaherrgard.se/spa/",
       "https://farnaherrgard.se/spa/dagspa/",
       "https://farnaherrgard.se/aktiviteter/traningskort/"
-    ],
-    "reviewedAt": "2026-12-02"
+    ]
   },
   {
     "municipalityCode": "1980",
@@ -1228,7 +1249,8 @@
       "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar",
       "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler",
       "https://himlabadet.se/oppettider/",
-      "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/matforshallen"
+      "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/matforshallen",
+      "https://elementsspa.co/sundsvall/om-oss/"
     ]
   },
   {
@@ -1315,7 +1337,11 @@
       "https://www.storsjobadet.se/upplev/sommarbadet/",
       "https://www.skagir.se/sida/?ID=274322",
       "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/boka-idrottsanlaggningar-och-hallar.html",
-      "https://ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/parker-och-gronomraden.html"
+      "https://ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/parker-och-gronomraden.html",
+      "https://www.frosoparkhotel.se/spa/",
+      "https://www.frosoparkhotel.se/spa/fornimmelser/",
+      "https://www.strawberry.se/spa/sverige/ostersund/relax-clarion-hotel-grand-ostersund/",
+      "https://www.tickster.com/se/sv/events/eyanjnfpzczzmjj/2026-02-13/breakfast-and-relax"
     ],
     "note": "Östbergsbadet kan hyras av privatpersoner. Badhusparkens scen är en evenemangsplats och Surfbukten är ett naturbad i Storsjön."
   },
@@ -1363,7 +1389,8 @@
       "https://www.umea.se/vallabadet",
       "https://umesim.web.sportadmin.se/sida/?ID=594388",
       "https://www.iksu.se/anlaggningar/iksu-sport/",
-      "https://www.iksu.se/anlaggningar/iksu-spa"
+      "https://www.iksu.se/anlaggningar/iksu-spa",
+      "https://elementsspa.co/umea/om-oss/"
     ]
   },
   {
@@ -1528,7 +1555,8 @@
       "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
       "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad.html",
       "https://firstcamp.se/destinationer/arcus-lulea/arcusbadet",
-      "https://visitlulea.se/sv/destinationer/arcusbadet/"
+      "https://visitlulea.se/sv/destinationer/arcusbadet/",
+      "https://www.strawberry.se/spa/sverige/lulea/sense-spa/"
     ]
   },
   {
@@ -1938,7 +1966,8 @@
     "sources": [
       "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser.html",
       "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall.html",
-      "https://harnosandssimhall.se/oppettider-priser/"
+      "https://harnosandssimhall.se/oppettider-priser/",
+      "https://harnosandssimhall.se/stillery-spa/"
     ]
   },
   {
@@ -2084,7 +2113,8 @@
       "https://www.stromstad-bad.se/rehabbassang/",
       "https://www.stromstad.se/download/18.4ccc669119c47c5351b57c4c/1771939574072/Protokoll%20KPF%202026-02-13.pdf#page=10",
       "https://www.dafto.se/gora/poolomrade",
-      "https://stromstadspa.se/paket/dagspa"
+      "https://stromstadspa.se/paket/dagspa",
+      "https://stromstadspa.se/sveriges-basta-spa"
     ]
   },
   {
@@ -2674,7 +2704,8 @@
       "https://www.rojsmohallen.se/badhuset/",
       "https://kallsbadhus.se/",
       "https://www.holidayclub.se/bad",
-      "https://www.holidayclub.se/footer/one/oppettider/"
+      "https://www.holidayclub.se/footer/one/oppettider/",
+      "https://www.copperhill.se/spa/"
     ]
   },
   {
