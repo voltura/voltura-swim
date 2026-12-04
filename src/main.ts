@@ -63,7 +63,7 @@ let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
-let modal: "settings" | "photo" | "directions" | "update" | "report" | "" = "";
+let modal: "settings" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
@@ -202,11 +202,17 @@ function radiusLabel(km: number) {
   return new Intl.NumberFormat(locale).format(value) + (settings.units === "imperial" ? " mi" : " km");
 }
 
+function filterDisclosure() {
+  return `<button type="button" class="text-button filter-disclosure" data-action="filter-help" aria-haspopup="dialog">
+    ${icon("info", 18)}<span>${tHtml("filterNote")}</span></button>`;
+}
+
 function filtersForm() {
   const operators = [...new Set(catalogue?.facilities.map(facility => facility.operator).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv"));
   const operatorOptions = ordinalOptions([["", t("allOperators")]], filters.operator) + operators.map(name =>
     `<option value="${e(name)}" aria-label="${e(name)}"${name === filters.operator ? " selected" : ""}>${operatorLogo(name, true, true)}<span>${e(name)}</span></option>`).join("");
   return `<div class="extra-filters" id="extra-filters"${extraOpen ? "" : " hidden"}>
+    ${filterDisclosure()}
     <div class="field-selects">
       <label>${tHtml("environment")}<select name="environment">
       ${ordinalOptions([["", t("any")], ["indoor", t("indoor")], ["outdoor", t("outdoor")]], filters.environment)}
@@ -282,6 +288,7 @@ function catalogueView(activeView = view, sampleCard?: string) {
       <button class="button nearest-sort" data-action="nearest-sort" aria-pressed="${sort === "nearest"}">${icon("nearby", 17)}${tHtml("nearest")}</button>
     </div><label>${tHtml("sort")} <select id="sort">
     ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")], ["popular", t("popular")]], sort)}</select></label></div>
+    ${example ? "" : `<div id="result-filter-note" hidden>${filterDisclosure()}</div>`}
     <p id="location-state" class="muted" role="status" hidden></p>
     <p id="ratings-state" class="muted" role="status" hidden></p>
     <div id="results">${example ? `<div class="cards${settings.compact ? " compact-list" : ""}">${sampleCard}</div>` : ""}</div>
@@ -477,6 +484,11 @@ function updateDetail() {
   scrollTo(0, before);
 }
 
+function syncResultFilterNote() {
+  const note = root.querySelector<HTMLElement>("#result-filter-note");
+  if (note) note.hidden = extraOpen || !catalogue || !(filters.amenities.size || filters.length || filters.temperature || filters.open || filters.plan);
+}
+
 function syncFilters() {
   const input = root.querySelector<HTMLInputElement>("#query");
   if (!input) return;
@@ -484,6 +496,7 @@ function syncFilters() {
   root.querySelector('[data-action="filters"]')?.setAttribute("aria-expanded", String(extraOpen));
   const extraPanel = root.querySelector<HTMLElement>("#extra-filters");
   if (extraPanel) extraPanel.hidden = !extraOpen;
+  syncResultFilterNote();
   root.querySelector('[data-action="open-filter"]')?.setAttribute("aria-pressed", String(filters.open));
   root.querySelector('[data-action="plan"]')?.setAttribute("aria-expanded", String(plannerOpen));
   const planPanel = root.querySelector<HTMLElement>("#planner");
@@ -574,6 +587,7 @@ function renderResults() {
   thumbnailPreload?.disconnect();
   const { now, online } = ctx();
   if (filters.plan) refreshPlanDates(localClock(now).date);
+  syncResultFilterNote();
   const filterKey = JSON.stringify({ ...filters, amenities: [...filters.amenities].sort() });
   if (filterKey !== featuresFilterKey) {
     expandedFeatures.clear();
@@ -1231,6 +1245,11 @@ document.addEventListener("click", event => {
     root.querySelector<HTMLElement>(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
   }
   if (photo !== undefined && venue) showPhoto(venue, Number(photo));
+  if (action === "filter-help") {
+    const body = tHtml("filterHelpBody").replace(/\*\*(.+?)\*\*/u, "<strong>$1</strong>");
+    modalContent("filter-help", t("filterHelpTitle"), `<p id="filter-help-body">${body}</p>`);
+    dialog.setAttribute("aria-describedby", "filter-help-body");
+  }
   if (action === "filters") {
     extraOpen = !extraOpen;
     syncFilters();
@@ -1440,6 +1459,7 @@ document.addEventListener("error", event => {
 }, true);
 
 dialog.addEventListener("close", () => {
+  dialog.removeAttribute("aria-describedby");
   if (modal === "update") deferredUpdate = waitingUpdate;
   modal = "";
   activePhotoFacility = undefined;

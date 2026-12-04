@@ -5,6 +5,8 @@ import { favoriteTranslations, geographyTranslations, placesThemeTranslations, p
 export const english = {
   heading: "Find a place to swim", intro: "Swimming pools in Sweden",
   search: "Search by name, address or district", openNow: "Open now", filters: "Filters",
+  filterNote: "Some pools may be missing from filtered results.", filterHelpTitle: "How filters work",
+  filterHelpBody: "A pool may have, **for example, a sauna** even if we haven’t confirmed it. Try removing a filter to see more pools.",
   list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
   compactList: "Compact list", fullscreenMap: "Open fullscreen map", exitFullscreenMap: "Exit fullscreen map",
   filteredResults: "Filtered results", otherPools: "Other pools", jumpToResults: "Jump to results",

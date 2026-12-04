@@ -150,6 +150,8 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
   }
 }
 .extra-filters { background:var(--surface); padding:15px; border:1px solid var(--edge); border-radius:12px; margin-top:12px; }
+.filter-disclosure { display:inline-flex; align-items:center; gap:8px; max-width:100%; margin-bottom:8px; text-align:start; font-size:.94rem; }
+.filter-disclosure span { text-decoration:underline; text-underline-offset:.18em; }
 .field-selects { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 .planner .field-selects { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:475px; }
 .planner select { min-width:0; max-width:100%; min-height:44px; }
