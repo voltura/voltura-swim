@@ -39397,6 +39397,34 @@
     "photoSources": []
   },
   {
+    "id": "hagastrand-spa",
+    "name": "Hagastrand Spa",
+    "operator": "Hagastrand",
+    "municipalityCode": "0184",
+    "format": "factsOnly",
+    "url": "https://www.hagastrand.se/spa/dagspa",
+    "requiredSourceHeading": "Dagspa i Stockholm vid Brunnsviken",
+    "requiredText": "Dagspat är öppet för alla, utan hotellbokning.",
+    "district": "Frösundavik",
+    "address": "Frösundaviks allé 15",
+    "location": [59.369307, 18.030262],
+    "pools": [{ "name": "Simbassäng", "length": 18, "kind": "leisure" }],
+    "amenities": ["sauna", "relaxArea"],
+    "contact": { "phone": "+46 8 503 577 30", "email": "spa@hagastrand.se" },
+    "reservationOnly": true,
+    "booking": [{ "title": "Boka dagspa", "url": "https://spa.hagastrand.se/courses/category/" }],
+    "visit": {
+      "notes": [
+        "Dagspa kan bokas utan övernattning. Varje spaentré gäller i tre timmar och åldersgränsen är 16 år."
+      ],
+      "links": [
+        { "title": "Spaentré och öppettider", "url": "https://www.hagastrand.se/spa/dagspa" },
+        { "title": "Bassäng och bastu", "url": "https://www.hagastrand.se/spa/social-wellness" }
+      ]
+    },
+    "photoSources": []
+  },
+  {
     "id": "ribersborgs-kallbadhus",
     "name": "Ribersborgs kallbadhus",
     "operator": "Ribersborgs Kallbadhus",

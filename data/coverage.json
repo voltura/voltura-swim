@@ -176,7 +176,9 @@
     "municipalityCode": "0184",
     "status": "in review",
     "sources": [
-      "http://www.solna.se/"
+      "http://www.solna.se/",
+      "https://www.hagastrand.se/spa/dagspa",
+      "https://www.hagastrand.se/spa/social-wellness"
     ]
   },
   {
