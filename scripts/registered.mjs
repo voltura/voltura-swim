@@ -16788,8 +16788,9 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
   }
 }
 
-export async function importRegistered(fetchOfficial, trySource, previous, stamp, today) {
-  const old = new Map((previous?.facilities ?? []).flatMap(facility => facility.sections.map(section =>
+export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed) {
+  // Prefer last-published evidence. The verified seed covers venues awaiting their first successful refresh.
+  const old = new Map([...seed?.facilities ?? [], ...previous?.facilities ?? []].flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
   const results = [];
   let next = 0;

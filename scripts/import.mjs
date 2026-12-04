@@ -55,6 +55,9 @@ const pendingDownloads = [];
 let activeDownloads = 0;
 const sourceFailures = new Map();
 const local = await priorLocal();
+const baseline = process.env.SWIM_BASELINE_CATALOG
+  ? JSON.parse(await readFile(process.env.SWIM_BASELINE_CATALOG, "utf8")) : undefined;
+if (baseline && !isCatalogSnapshot(baseline)) throw new Error("Invalid opening-hours baseline");
 const preferPublished = process.env.SWIM_PREFER_PUBLISHED === "1";
 const previous = preferPublished
   ? await priorPublished() ?? local
@@ -71,7 +74,7 @@ const medleyImport = trySource("Medley catalogue", () => importMedley(fetchOffic
 const registeredPrevious = preferPublished && previous !== local
   ? { facilities: [...local?.facilities ?? [], ...previous?.facilities ?? []] }
   : previous;
-const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today);
+const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today, baseline);
 const previousBabysim = new Map(previous?.facilities.map(facility => [facility.id, facility.babysim]));
 const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source]) => {
   if (source.validTo && source.validTo < today) return [id, null];
@@ -342,9 +345,6 @@ const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [in
 if (medley.source) directories.push(medley.source);
 const freshHours = openingHoursChecked(facilities, stamp);
 if (usedLenovoSources.size) console.log("Used", usedLenovoSources.size, "Lenovo fallback pages after GitHub source failures");
-const baseline = process.env.SWIM_BASELINE_CATALOG
-  ? JSON.parse(await readFile(process.env.SWIM_BASELINE_CATALOG, "utf8")) : undefined;
-if (baseline && !isCatalogSnapshot(baseline)) throw new Error("Invalid opening-hours baseline");
 assertOpeningHoursCoverage(freshHours, sourceFailures.size, baseline, local, previous);
 await mkdir(new URL(".", target), { recursive: true });
 const temp = new URL("catalog.v1.tmp", target);

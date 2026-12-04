@@ -60,6 +60,22 @@ test("Furuboda lists public swimming separately from the sauna and rehabilitatio
   assert.throws(() => parse(page.replace("14.00–17.45", "se separat anslag")), /Invalid Furuboda public swim hours/u);
 });
 
+test("a first refresh timeout retains the verified seed and an existing release takes precedence", async () => {
+  const seed = structuredClone(facility("hagabadet-haga"));
+  const existing = structuredClone(seed);
+  existing.sections[0].sources.facts.checkedAt = "2026-12-04T10:00:00Z";
+  const checkedAt = "2026-12-04T12:00:00Z";
+  const fetchUnavailable = async () => { throw new Error("Source timed out"); };
+  const trySource = async (label, run) => {
+    if (label !== seed.name) return;
+    try { return await run(); } catch { return undefined; }
+  };
+  const collect = facilities => importRegistered(fetchUnavailable, trySource, { facilities }, checkedAt, "2026-12-04",
+    { facilities: [seed] });
+  assert.deepEqual(await collect([]), [seed]);
+  assert.deepEqual(await collect([existing]), [existing]);
+});
+
 test("Sturebadet reads the selected operator page from its published website data", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "sturebadet");
