@@ -87,6 +87,11 @@ const featureWidths = new WeakMap<HTMLElement, number>();
 const featureResize = new ResizeObserver(entries => {
   requestAnimationFrame(() => fitFeatures(entries.map(({ target }) => target as HTMLElement).filter(row => row.isConnected)));
 });
+document.fonts.addEventListener("loadingdone", () => {
+  const rows = [...root.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")];
+  for (const row of rows) featureWidths.delete(row);
+  fitFeatures(rows);
+});
 const thumbnailPreload = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (isIntersecting && target instanceof HTMLImageElement) {
