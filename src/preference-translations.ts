@@ -64,6 +64,14 @@ const minuteLabels: Record<Exclude<Language, "en">, [string, string]> = {
   "pt-BR": ["Quartos de hora", "Outros minutos"], "pt-PT": ["Quartos de hora", "Outros minutos"], "zh-TW": ["每 15 分鐘", "其他分鐘"],
 };
 
+const pointerLightLabels: Record<Exclude<Language, "en">, string> = {
+  sv: "Ficklampa vid muspekaren", da: "Lommelygte ved musemarkøren", de: "Taschenlampe am Mauszeiger",
+  es: "Linterna del puntero", fr: "Effet lampe torche du curseur", is: "Vasaljós við músarbendil",
+  it: "Effetto torcia del puntatore", ja: "マウスポインターのライト", nl: "Zaklamp bij de muisaanwijzer",
+  nb: "Lommelykt ved musepekeren", pl: "Latarka przy kursorze", fi: "Hiiren osoittimen taskulamppu",
+  "pt-BR": "Lanterna do cursor", "pt-PT": "Lanterna do cursor", "zh-TW": "滑鼠游標手電筒",
+};
+
 export const preferenceTranslations = Object.fromEntries(Object.entries(copy).map(([key, instructions]) => {
   const locale = key as Exclude<Language, "en">;
   const values = instructions.split("|");
@@ -72,5 +80,6 @@ export const preferenceTranslations = Object.fromEntries(Object.entries(copy).ma
   const [hour, minute] = clockLabels[locale];
   const [quarterHours, otherMinutes] = minuteLabels[locale];
   return [locale, { ...Object.fromEntries(keys.map((key, index) => [key, values[index]])),
-    sourceOriginal, sourceTranslation, otherNotices: otherNotices[locale], hour, minute, quarterHours, otherMinutes }];
+    sourceOriginal, sourceTranslation, otherNotices: otherNotices[locale], hour, minute, quarterHours, otherMinutes,
+    pointerLight: pointerLightLabels[locale] }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

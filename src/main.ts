@@ -23,9 +23,9 @@ import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
 import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
-type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits };
+type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
-const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric" };
+const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true };
 const localKey = "voltura-swim-settings";
 const favoritesKey = "voltura-swim-favorites";
 const root = document.querySelector<HTMLElement>("#app")!;
@@ -41,6 +41,7 @@ const forceWelcome = import.meta.env.DEV && new URLSearchParams(location.search)
 let sort: Sort = defaultSort, view: "list" | "map" = mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
 let detailTab: DetailTab = "hours";
 let settings = restoreSettings();
+const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
 let cancelFavoriteReorder: (() => void) | undefined;
 let locale = resolveLanguage(settings.language, navigator.languages);
@@ -136,6 +137,7 @@ function restoreSettings(): Settings {
       theme: isTheme(stored.theme) ? stored.theme : fallbackSettings.theme,
       compact: stored.compact === true,
       units: stored.units === "imperial" ? "imperial" : "metric",
+      pointerLight: typeof stored.pointerLight === "boolean" ? stored.pointerLight : fallbackSettings.pointerLight,
     };
   } catch { return { ...fallbackSettings }; }
 }
@@ -144,6 +146,7 @@ function applySettings() {
   locale = resolveLanguage(settings.language, navigator.languages);
   const documentRoot = document.documentElement;
   documentRoot.lang = locale;
+  setPointerLightEnabled(settings.pointerLight);
   const colorScheme = settings.mode === "system" ? (dark.matches ? "dark" : "light") : settings.mode;
   applyPalette(documentRoot, settings.theme, colorScheme);
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", colorScheme);
@@ -963,6 +966,7 @@ function showSettings(showInstall = false) {
       <label><span>${tHtml("theme")}</span><select name="preference-theme">${ordinalOptions(themes, settings.theme)}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${flags}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
+      <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
     ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${e(replayTourLabel[locale])}</button>` : ""}
     ${appUpdates ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}</div>`);
@@ -1433,6 +1437,7 @@ document.addEventListener("change", event => {
     if (control.name === "preference-mode") settings.mode = control.value as Settings["mode"];
     if (control.name === "preference-theme" && isTheme(control.value)) settings.theme = control.value;
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
+    if (control.name === "preference-pointer-light" && control instanceof HTMLInputElement) settings.pointerLight = control.checked;
     saveSettings();
     if (control.name === "preference-language") {
       render();
@@ -1630,7 +1635,6 @@ async function loadCatalogue(showBusy = true) {
 
 applySettings();
 render();
-installPointerLight();
 installTooltips();
 void observeLocationPermission();
 void loadCatalogue(false);

@@ -7,6 +7,7 @@ export function installPointerLight() {
   let lastFrame = 0;
   let lastMove = 0;
   let active = false;
+  let enabled = false;
 
   const paint = () => {
     root.style.setProperty("--page-light-x", `${beam.x}px`);
@@ -44,7 +45,7 @@ export function installPointerLight() {
   }
 
   window.addEventListener("pointermove", event => {
-    if (forcedColors.matches) return;
+    if (!enabled || forcedColors.matches) return;
     if (event.pointerType !== "mouse") {
       clear();
       return;
@@ -68,4 +69,9 @@ export function installPointerLight() {
   window.addEventListener("pointercancel", clear);
   window.addEventListener("blur", clear);
   forcedColors.addEventListener("change", clear);
+
+  return (value: boolean) => {
+    enabled = value;
+    if (!enabled && active) clear();
+  };
 }

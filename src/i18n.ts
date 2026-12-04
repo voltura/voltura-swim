@@ -71,6 +71,7 @@ export const english = {
   updateInstalling: "Applying the update…", updateApplyFailed: "Could not apply the update. Try again or reload the page.",
   android: "In Chrome on Android, tap More (⋮) beside the address bar → Install and create shortcut → Install. Follow the on-screen instructions.",
   distanceUnits: "Distance units", metric: "Metric", imperial: "Imperial",
+  pointerLight: "Mouse flashlight",
   mapUnavailable: "Map tiles are unavailable. You can still browse the list or open directions.",
   section: "Pool area", all: "All", mapLabel: "Map of swimming pools", sourceNotice: "Source from {operator}",
   restrictions: "Access details", poolCount: "{count} pools", unknownFacility: "Swimming pool not found.",
