@@ -39763,10 +39763,10 @@
     "name": "Garden Spa Ronneby Brunn",
     "operator": "Ronneby Brunn",
     "municipalityCode": "1081",
-    "format": "factsOnly",
+    "format": "ronnebyGardenSpa",
     "url": "https://ronnebybrunn.se/garden-spa/spa-2/",
     "hoursUrl": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/",
-    "requiredText": "För ej boende gäster",
+    "groups": [{ "label": "Garden Spa", "kind": "swim" }],
     "address": "Reddvägen 2",
     "district": "Ronneby",
     "pools": [
@@ -40200,9 +40200,14 @@
     "name": "Ribersborgs kallbadhus",
     "operator": "Ribersborgs Kallbadhus",
     "municipalityCode": "1280",
-    "format": "factsOnly",
+    "format": "ribersborgBath",
     "url": "https://www.ribersborgskallbadhus.se/bad",
-    "requiredText": "två stora utomhusbassänger (havsbassänger)",
+    "exceptionsUrl": "https://www.ribersborgskallbadhus.se/evenemang",
+    "winterTrialThrough": "2026-12-31",
+    "groups": [
+      { "label": "Bad", "kind": "swim" },
+      { "label": "Insläpp", "kind": "entry" }
+    ],
     "district": "Ribersborg",
     "address": "Limhamnsvägen, brygga 1",
     "location": [55.604893, 12.9657333],
@@ -40215,7 +40220,8 @@
         "Betald entré omfattar två byggda havsbassänger. Huvudregeln är separata dam- och herravdelningar. Badkläder är valfria i bassängerna."
       ],
       "links": [
-        { "title": "Badentré och biljettpriser", "url": "https://www.ribersborgskallbadhus.se/bad" }
+        { "title": "Badentré och biljettpriser", "url": "https://www.ribersborgskallbadhus.se/bad" },
+        { "title": "Avvikande öppettider", "url": "https://www.ribersborgskallbadhus.se/evenemang" }
       ]
     },
     "photoSources": [
@@ -42063,10 +42069,10 @@
     "name": "Elements Spa Stockholm",
     "operator": "Clarion Hotel Stockholm",
     "municipalityCode": "0180",
-    "format": "factsOnly",
+    "format": "elementsStockholm",
     "url": "https://elementsspa.co/stockholm/om-oss/",
     "requiredSourceHeading": "Öppettider & Kontakt",
-    "requiredText": "PRIS – EXTERN GÄST",
+    "groups": [{ "label": "Spaentré", "kind": "swim" }],
     "factsSelector": ".wp-block-column:has(> #h-om-ditt-besok)",
     "environment": "mixed",
     "district": "Södermalm",
@@ -42635,10 +42641,10 @@
     "name": "Clarion Hotel Arlanda Airport – Takpool och relax",
     "operator": "Clarion Hotel Arlanda Airport Terminal",
     "municipalityCode": "0191",
-    "format": "factsOnly",
+    "format": "arlandaPool",
     "url": "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/",
     "requiredSourceHeading": "Takpool och relax – Clarion Hotel® Arlanda Airport Terminal",
-    "requiredText": "träningskort för en dag",
+    "groups": [{ "label": "Takpool", "kind": "swim" }],
     "environment": "outdoor",
     "district": "Stockholm-Arlanda",
     "address": "Tornvägen 2",
@@ -43434,10 +43440,10 @@
     "name": "Elements Spa Umeå",
     "operator": "Clarion Hotel Umeå",
     "municipalityCode": "2480",
-    "format": "factsOnly",
+    "format": "elementsUmea",
     "url": "https://elementsspa.co/umea/om-oss/",
     "requiredSourceHeading": "INFÖR DITT BESÖK",
-    "requiredText": "Vi tar drop in i mån av plats.",
+    "groups": [{ "label": "Spaentré", "kind": "swim" }],
     "environment": "indoor",
     "district": "Umeå",
     "address": "Storgatan 36",
@@ -43505,10 +43511,12 @@
     "name": "Elements Spa Sundsvall",
     "operator": "Clarion Hotel Sundsvall",
     "municipalityCode": "2281",
-    "format": "factsOnly",
+    "format": "elementsSundsvall",
     "url": "https://elementsspa.co/sundsvall/om-oss/",
-    "requiredSourceHeading": "Om oss",
-    "requiredText": "Spaentré –allmänheten",
+    "hoursUrl": "https://www.strawberry.se/spa/sverige/sundsvall/elements-spa-sundsvall/",
+    "hoursCalendarUrl": "https://elementsspa.co/sundsvall/faq/",
+    "requiredSourceHeading": "Elements Spa i Sundsvall – takpool med utsikt",
+    "groups": [{ "label": "Spaentré", "kind": "swim" }],
     "environment": "outdoor",
     "district": "Norrmalm",
     "address": "Skepparegatan 9",
@@ -43544,7 +43552,11 @@
       ],
       "links": [
         {
-          "title": "Entré, öppettider och kontakt",
+          "title": "Öppettider",
+          "url": "https://www.strawberry.se/spa/sverige/sundsvall/elements-spa-sundsvall/"
+        },
+        {
+          "title": "Entré och kontakt",
           "url": "https://elementsspa.co/sundsvall/om-oss/"
         },
         {
@@ -44441,10 +44453,15 @@
     "name": "Sätra Brunn",
     "operator": "Sätra Brunn",
     "municipalityCode": "1981",
-    "format": "factsOnly",
+    "format": "satraBrunnSwim",
     "url": "https://satrabrunn.se/spa/oppettider-i-badhuset/",
     "factsUrl": "https://satrabrunn.se/spa/",
-    "requiredText": "Allmänbad i Pool & Bubbelpool",
+    "groups": [
+      {
+        "label": "Allmänbad",
+        "kind": "swim"
+      }
+    ],
     "environment": "indoor",
     "district": "Sätra Brunn",
     "address": "Sätra Brunn",
@@ -44467,7 +44484,7 @@
     ],
     "visit": {
       "notes": [
-        "Allmänbad onsdag–fredag kl. 09.00–12.00 från 13 år. Förbokat dagspa säljs separat."
+        "Allmänbad från 13 år. Förbokat dagspa säljs separat."
       ],
       "links": [
         {
@@ -45862,9 +45879,9 @@
     "name": "Mora Hotell & Spa",
     "operator": "Mora Hotell & Spa",
     "municipalityCode": "2062",
-    "format": "factsOnly",
+    "format": "moraHotelSpa",
     "url": "https://morahotell.se/produkt-kategori/spa/",
-    "requiredText": "Vanliga frågor om spa",
+    "groups": [{ "label": "Spaentré", "kind": "swim" }],
     "environment": "indoor",
     "district": "Mora",
     "address": "Strandgatan 12",
@@ -45918,10 +45935,10 @@
     "name": "Hallstaberget Spa & Relax",
     "operator": "Hotell Hallstaberget",
     "municipalityCode": "2283",
-    "format": "factsOnly",
+    "format": "hallstabergetSpa",
     "url": "https://hallstaberget.se/faq/",
     "factsUrl": "https://hallstaberget.se/spa/",
-    "requiredText": "Spa & Relax",
+    "groups": [{ "label": "Spaentré", "kind": "swim" }],
     "environment": "mixed",
     "district": "Sollefteå",
     "address": "Hallsta",
@@ -46927,10 +46944,15 @@
     "name": "Hotel Skansen Spa, Båstad",
     "operator": "Hotel Skansen",
     "municipalityCode": "1278",
-    "format": "factsOnly",
+    "format": "hotelSkansenSpa",
     "url": "https://hotelskansen.se/en/day-spa/",
+    "hoursUrl": "https://hotelskansen.se/kontakta-oss/oppettider/",
     "factsUrl": "https://hotelskansen.se/spa/rooftop/",
-    "requiredText": "day spa package",
+    "requiredSourceHeading": "Öppettider",
+    "groups": [
+      { "label": "Nedre spa", "kind": "swim", "poolName": "Klöverformad inomhuspool" },
+      { "label": "Rooftop", "kind": "swim", "poolName": "Horisontpoolen" }
+    ],
     "environment": "mixed",
     "district": "Båstad",
     "address": "Kyrkogatan 2",
@@ -46964,9 +46986,14 @@
     ],
     "visit": {
       "notes": [
-        "Dagspapaket ger tillgång till spa och Rooftop. Kontrollera åldersgränserna och eventuella bokade träningspass för den pool du vill använda."
+        "Dagspapaket ger tillgång till spa och Rooftop. Kontrollera åldersgränserna och eventuella bokade träningspass för den pool du vill använda.",
+        "Drop-in till spa och Rooftop säljs på plats i mån av plats."
       ],
       "links": [
+        {
+          "title": "Öppettider för externa gäster",
+          "url": "https://hotelskansen.se/kontakta-oss/oppettider/"
+        },
         {
           "title": "Pooler och besöksinformation",
           "url": "https://hotelskansen.se/spa/rooftop/"
