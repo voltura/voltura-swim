@@ -357,7 +357,10 @@ function directoryViewControls(activeView = view) {
 
 function guideResultsView() {
   return `<div class="guide-directory directory">
-    <div class="controls"><div class="result-summary"><p id="result-count" role="status"></p></div>${directoryViewControls()}</div>
+    <div class="controls"><div class="result-summary"><p id="result-count" role="status"></p>
+      <button class="button" type="button" data-action="guide-location" hidden>${icon("nearby", 17)}${tHtml("mapLocate")}</button>
+    </div>${directoryViewControls()}</div>
+    <p id="location-state" class="muted" role="status" hidden></p>
     <div id="chips" class="chips"></div><div id="results"></div>
   </div>`;
 }
@@ -792,9 +795,12 @@ function renderResults() {
     density.hidden = view === "map";
     density.setAttribute("aria-pressed", String(settings.compact));
   }
+  syncGuideLocationButton();
   if (locationState) {
-    locationState.hidden = !(locationError || (sort === "nearest" || filters.radius) && locationPending);
-    if (!locationState.hidden) locationState.textContent = t(locationPending ? "locating" : "locationFailed");
+    const show = guide ? view === "list" && (locationError || locationPending)
+      : locationError || (sort === "nearest" || filters.radius) && locationPending;
+    locationState.hidden = !show;
+    if (show) locationState.textContent = t(locationPending ? "locating" : guide ? "mapLocationUnavailable" : "locationFailed");
   }
   renderRatingsState();
   count.textContent = !catalogue ? "" : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
@@ -1309,8 +1315,18 @@ function renderLocationResults() {
   else renderResults();
 }
 
-function finishLocationFailure() {
+function syncGuideLocationButton() {
+  const button = root.querySelector<HTMLButtonElement>('[data-action="guide-location"]');
+  if (!button) return;
+  const focused = document.activeElement === button;
+  button.hidden = view === "map" || locationPermission?.state === "granted" || Boolean(locationFix);
+  button.setAttribute("aria-disabled", String(locationPending));
+  if (focused && button.hidden) root.querySelector<HTMLElement>('[data-view="list"]')?.focus({ preventScroll: true });
+}
+
+function finishLocationFailure(showFeedback = false) {
   locationPending = false;
+  if (showFeedback) locationError = true;
   if (!locationFix && (sort === "nearest" || filters.radius)) {
     locationError = true;
     filters.radius = 0;
@@ -1322,7 +1338,7 @@ function finishLocationFailure() {
   renderLocationResults();
 }
 
-function useLocation(complete?: (found: boolean) => void) {
+function useLocation(complete?: (found: boolean) => void, showGuideFeedback = false) {
   if (locationPending) return;
   const geo = navigator.geolocation;
   const request = ++locationRequest;
@@ -1334,7 +1350,7 @@ function useLocation(complete?: (found: boolean) => void) {
   const rememberFailure = (error?: GeolocationPositionError) => {
     if (request === locationRequest) {
       if (error?.code === 1) locationFix = undefined;
-      finishLocationFailure();
+      finishLocationFailure(showGuideFeedback && Boolean(guideDirectoryScope()));
     }
     complete?.(false);
   };
@@ -1356,7 +1372,7 @@ function useLocation(complete?: (found: boolean) => void) {
     }
   };
   locationPending = true;
-  if (complete) renderLocationResults();
+  if (complete || showGuideFeedback) renderLocationResults();
   geo.getCurrentPosition(receive, error => {
     if (error.code === 1 || !allowed()) rememberFailure(error);
     else geo.getCurrentPosition(receive, rememberFailure, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });
@@ -1378,15 +1394,17 @@ async function observeLocationPermission() {
   try {
     locationPermission = await navigator.permissions?.query({ name: "geolocation" });
     locationPermission?.addEventListener("change", () => {
+      syncGuideLocationButton();
       if (locationPermission?.state === "granted") refreshGrantedLocation();
       else if (locationFix || locationPending) {
         ++locationRequest;
         stopLocationRefinement?.();
         stopLocationRefinement = undefined;
         locationFix = undefined;
-        finishLocationFailure();
+        finishLocationFailure(locationPending && Boolean(guideDirectoryScope()));
       }
     });
+    syncGuideLocationButton();
     refreshGrantedLocation();
   } catch {
     // Location remains available through Nearest when the browser cannot report permission status.
@@ -1566,6 +1584,7 @@ document.addEventListener("click", event => {
     root.querySelector<HTMLElement>("#directory-heading")?.focus({ preventScroll: true });
     scrollTo({ top: 0, behavior: "smooth" });
   }
+  if (action === "guide-location") useLocation(undefined, true);
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") {
     if (guideDirectoryScope()) {
