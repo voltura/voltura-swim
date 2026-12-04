@@ -49,7 +49,7 @@ const facilityOffers = {
   ],
   gym: [/\b(?:vi har ett (?:välutrustat )?gym|tillgång till (?:vårt |ett )(?:välutrustade? )?gym|gymmet på [^.!?]{1,60} är ett [^.!?]{0,30}gym utrustat med)\b/iu],
   classes: [
-    /\b(?:har vattengympa i varmbassängen|priserna för gruppträningspass och vattengympa|vi erbjuder (?:även )?(?:vattengympa|vattengymnastik|gruppträning))\b/iu,
+    /\b(?:har vattengympa i varmbassängen|priserna för gruppträningspass och vattengympa|vi erbjuder (?:även )?(?:vattengympa|vattengymnastik|gruppträning))\b(?![^.!?]*\bgenom den digitala träningslösningen\b)/iu,
     /\bhär kan du simma\b[^.!?]{1,140}, delta i vattengympa och gruppträning\b/iu,
     /\b(?:erbjuder vi även kvinnosim, vattengymnastik|har vi vattengympa i barnbassängen)\b/iu,
   ],

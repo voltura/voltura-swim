@@ -15274,6 +15274,25 @@
       "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/korsavads-simhall",
       "keys": ["cafe"],
       "evidence": { "cafe": "Går bra att använda mobilen när du swishar caféet" }
+    }, {
+      "url": "https://www.korpen.se/korpensimrishamn/aktiviteter/vattengympa/",
+      "keys": ["classes"],
+      "evidence": { "classes": "kör vi igång med vattengympa på Korsavad" }
+    }],
+    "visitPages": [{
+      "url": "https://www.korpen.se/korpensimrishamn/aktiviteter/vattengympa/",
+      "title": "Korpen Simrishamns vattengympa",
+      "rules": [{
+        "pattern": "kör vi igång med vattengympa på Korsavad",
+        "text": "Korpen Simrishamn håller ledarledd vattengympa på Korsavads simhall."
+      }]
+    }, {
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/korsavads-simhall",
+      "title": "Kommunens Hydrohex-pass på Korsavad",
+      "rules": [{
+        "pattern": "Träningspassen leds av en instruktör på en filmad skärm",
+        "text": "Kommunens vattengympa på Korsavad följer förinspelade videopass."
+      }]
     }],
     "name": "Korsavads simhall",
     "operator": "Simrishamns kommun",
@@ -15296,8 +15315,7 @@
       }
     ],
     "amenities": [
-      "sauna",
-      "classes"
+      "sauna"
     ],
     "visit": {
       "notes": [
@@ -22953,6 +22971,35 @@
   },
   {
     "id": "osterlenbadet",
+    "amenitiesPages": [{
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/utbud/bassangerochanlaggningar.1165.html",
+      "keys": ["divingTower", "relaxArea"],
+      "evidence": {
+        "divingTower": "eller ett hopptorn \\(3 meter högt\\)",
+        "relaxArea": "^Bubbelpoolen är en del av vår spa-avdelning\\."
+      }
+    }, {
+      "url": "https://tomelillagk.web.sportadmin.se/start/?ID=609459",
+      "selector": ".sa-news-feed__text p:contains('Combibassängen i simhallen')",
+      "keys": ["classes"],
+      "evidence": { "classes": "^LEDARE: \\p{L}" }
+    }],
+    "visitPages": [{
+      "url": "https://tomelillagk.web.sportadmin.se/start/?ID=609459",
+      "selector": ".sa-news-feed__text p:contains('Combibassängen i simhallen')",
+      "title": "Tomelilla Gymnastikklubbs vattengympa",
+      "rules": [{
+        "pattern": "^LEDARE: \\p{L}",
+        "text": "Tomelilla Gymnastikklubb håller ledarledd vattengympa i Österlenbadets kombibassäng."
+      }]
+    }, {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/simskolaochvattengympa.1155.html",
+      "title": "Kommunens Hydrohex-pass på Österlenbadet",
+      "rules": [{
+        "pattern": "Hydrohex körs vattengympapass på en stor skärm.+Passen är förinspelade",
+        "text": "Kommunens vattengympa på Österlenbadet följer förinspelade videopass."
+      }]
+    }],
     "name": "Österlenbadet",
     "operator": "Tomelilla kommun",
     "municipalityCode": "1270",
@@ -22994,8 +23041,7 @@
     ],
     "amenities": [
       "sauna",
-      "hotTub",
-      "classes"
+      "hotTub"
     ],
     "visit": {
       "notes": [
@@ -23023,6 +23069,14 @@
   },
   {
     "id": "eljarodsbadet",
+    "visitPages": [{
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/sommarsimskola67ar.1157.html",
+      "title": "Tomelilla kommuns sommarsimskola",
+      "rules": [{
+        "pattern": "^Det finns simskola på alla kommunens fyra friluftsbad:.*Eljarödsbadet",
+        "text": "Friluftsbadet har sommarsimskola för barn."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Eljarodsbadet",
       "selector": ".pagecontent p:contains('I lummig grönska ligger ett vackert bad')",
@@ -23054,9 +23108,6 @@
         "kind": "leisure"
       }
     ],
-    "amenities": [
-      "classes"
-    ],
     "visit": {
       "notes": [
         "För att bada utan en vuxen krävs att du har fyllt 12 år och kan simma 200 meter.",
@@ -23079,6 +23130,14 @@
   },
   {
     "id": "smedstorpsbadet",
+    "visitPages": [{
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/sommarsimskola67ar.1157.html",
+      "title": "Tomelilla kommuns sommarsimskola",
+      "rules": [{
+        "pattern": "^Det finns simskola på alla kommunens fyra friluftsbad:.*Smedstorpsbadet",
+        "text": "Friluftsbadet har sommarsimskola för barn."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Smedstorpsbadet",
       "selector": ".pagecontent p:contains('Kiosk och 12-hålig minigolfbana')",
@@ -23110,9 +23169,6 @@
         "kind": "leisure"
       }
     ],
-    "amenities": [
-      "classes"
-    ],
     "visit": {
       "notes": [
         "För att bada utan en vuxen krävs att du har fyllt 12 år och kan simma 200 meter.",
@@ -23134,6 +23190,14 @@
   },
   {
     "id": "spjutstorpsbadet",
+    "visitPages": [{
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/sommarsimskola67ar.1157.html",
+      "title": "Tomelilla kommuns sommarsimskola",
+      "rules": [{
+        "pattern": "^Det finns simskola på alla kommunens fyra friluftsbad:.*Spjutstorpsbadet",
+        "text": "Friluftsbadet har sommarsimskola för barn."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Spjutstorpsbadet",
       "selector": ".pagecontent p:contains('Spjutstorpsbadet är ett av Sveriges första friluftsbad')",
@@ -23165,9 +23229,6 @@
         "kind": "leisure"
       }
     ],
-    "amenities": [
-      "classes"
-    ],
     "visit": {
       "notes": [
         "För att bada utan en vuxen krävs att du har fyllt 12 år och kan simma 200 meter."
@@ -23187,6 +23248,14 @@
   },
   {
     "id": "valabadet",
+    "visitPages": [{
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/sommarsimskola67ar.1157.html",
+      "title": "Tomelilla kommuns sommarsimskola",
+      "rules": [{
+        "pattern": "^Det finns simskola på alla kommunens fyra friluftsbad:.*Välabadet",
+        "text": "Friluftsbadet har sommarsimskola för barn."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Valabadet",
       "selector": ".pagecontent p:contains('Välabadet är ett vackert friluftsbad')",
@@ -23217,9 +23286,6 @@
         "name": "Plaskbassäng",
         "kind": "leisure"
       }
-    ],
-    "amenities": [
-      "classes"
     ],
     "visit": {
       "notes": [
@@ -28388,6 +28454,14 @@
   },
   {
     "id": "ronneby-simhall",
+    "visitPages": [{
+      "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/hydrohex-vattentraning.html",
+      "title": "Hydrohex i Ronneby simhall",
+      "rules": [{
+        "pattern": "^Hydrohex är en ny typ av virtuell vattenträning där klasser visas på en skärm från sidan av bassängen\\.",
+        "text": "Vattenträningen i Ronneby simhall följer videopass som visas vid bassängen."
+      }]
+    }],
     "name": "Ronneby simhall",
     "municipalityCode": "1081",
     "operator": "Ronneby kommun",
@@ -32911,6 +32985,20 @@
       "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Reception och café$" }
+    }, {
+      "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/",
+      "selector": ".the_content_div p:contains('Relax')",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Relax \\d+ kr$" }
+    }],
+    "visitPages": [{
+      "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/",
+      "selector": ".the_content_div p:contains('Relax')",
+      "title": "Relaxentré på Väggabadet",
+      "rules": [{
+        "pattern": "^Relax \\d+ kr$",
+        "text": "Relaxentré säljs som tillägg till badentrén."
+      }]
     }],
     "name": "Väggabadet",
     "operator": "Karlshamns kommun",

@@ -82,7 +82,6 @@ export function ronnebyPoolDetails($, _url, venue) {
   const pools = basin ? [{ name: "Simbassäng", kind: "lap", length: Number(basin[1]) }] : [];
   const amenities = [];
   if (basin?.[2]) amenities.push("sauna");
-  if (/erbjuds virtuell vattenträning/iu.test(text)) amenities.push("classes");
   const lift = lines.find(line => /finns en stollift som hjälpmedel för att underlätta badet/iu.test(line));
   if (lift) amenities.push("accessible");
   const depth = text.match(/Bassängen har en grund del med ett djup från [\d,]+ meter till [\d,]+ meter samt en djupare del med ett djup på [\d,]+ meter\./iu)?.[0];
