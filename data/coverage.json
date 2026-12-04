@@ -85,6 +85,8 @@
     "sources": [
       "http://www.haninge.se/",
       "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/oppettider/",
+      "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/badplatser/",
+      "https://www.victoriahem.se/om-oss/aktuellt/valkommen-till-badet-i-brandbergen-i-sommar/",
       "https://www.smadalarogard.se/spa/dagspa/",
       "https://www.smadalarogard.se/spa/"
     ]
@@ -443,6 +445,7 @@
       "https://www.medley.se/vara-anlaggningar/",
       "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger",
       "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",
+      "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/inre-hamnens-badplatsomrade",
       "https://www.thelamphotel.se/spa/daylight",
       "https://www.thelamphotel.se/inforvistelsen"
     ]
@@ -866,6 +869,8 @@
       "https://goteborg.se/wps/portal?uri=gbglnk%3A202631171313178",
       "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048",
       "https://www.slsgoteborg.se/sorredsbadet/",
+      "https://goteborg.se/wps/portal/enheter/jubileumsparken/aktiviteter-i-parken/bada",
+      "https://aquabarn.se/oppetbad/",
       "https://kristinedal.nu/var-traning/simhall",
       "https://www.hagabadet.se/utbud/spa/spa-haga/",
       "https://www.sanktjorgenpark.se/paket/day-bliss",
@@ -952,7 +957,8 @@
       "https://www.kungalv.se/kultur--fritid/bada/utebadet/",
       "https://www.kungalv.se/Bygga--bo--miljo/samhallsplanering/byggprojekt/arena-kungalv/fragor-och-svar-om-arenaomradet/",
       "https://booking.marstrands.se/se/extras",
-      "https://marstrands.se/kontrasternas-spa"
+      "https://marstrands.se/kontrasternas-spa",
+      "https://www.marstrandskurhotell.com/gymkort/"
     ]
   },
   {
@@ -1680,7 +1686,8 @@
       "https://norsjo.se/kultur-fritid/norsjoarena/simhall/simhallens-oppettider/",
       "https://norsjo.se/kultur-fritid/norsjoarena/",
       "https://norsjo.se/kultur-fritid/idrott-motion-och-friluftsliv/badplatser/",
-      "https://norsjo.se/ny-sim-och-sporthall/"
+      "https://norsjo.se/ny-sim-och-sporthall/",
+      "https://www.kallan-hotell.se/spa-relax/"
     ]
   },
   {
@@ -1704,6 +1711,16 @@
       "https://www.enabadet.se/",
       "https://www.enabadet.se/oppettider/",
       "https://firstcamp.se/destinationer/enabadet-rattvik"
+    ]
+  },
+  {
+    "municipalityCode": "2039",
+    "status": "in review",
+    "sources": [
+      "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",
+      "https://www.elfdalsasen.com/asenbadet/",
+      "https://www.uvboet.se/",
+      "https://www.alvdalenssportcenter.com/badplatser-1"
     ]
   },
   {
@@ -1753,6 +1770,8 @@
       "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
       "https://kneippbyn.se/oppettider-priser-2027/",
       "https://www.aminnefritid.se/aktiviteter.html",
+      "https://www.sudersand.se/sv/aktiviteter/barn-och-familjeaktiviteter/pool-med-vattenrutschbana",
+      "https://www.sudersand.se/sv/oppettider",
       "https://www.wisbysim.se/sida/?ID=517699",
       "https://gotlandshem.se/kontakt/sa-funkar-det/for-dig-som-ar-hyresgast/vara-badpooler/"
     ]
@@ -1943,6 +1962,8 @@
     "status": "in review",
     "sources": [
       "https://www.borgholm.se/badhus",
+      "https://www.borgholm.se/kallbadhuset/",
+      "https://www.borgholm.se/boka-sport-fritid/",
       "https://borgholmsbadhus.se/oppettider/",
       "https://borgholmsbadhus.se/driftstatus/",
       "https://www.borgholm.se/akerbobadet/",

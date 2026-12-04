@@ -37,6 +37,29 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("Inre hamnen publishes daily summer hours and gives the municipal closure priority", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "inre-hamnens-bassangbad");
+  const schedule = "<p>I badplatsområdet finns två bassänger.</p>" +
+    "<li>Badet är öppet från 31 maj till 31 augusti, varje dag klockan 7.00-19.00.</li>";
+  const parse = (date, closure = "") => {
+    const page = `<main class="pagecontent">${schedule}${closure}</main>`;
+    return parseRegistered(venue, page, page, date, date + "T08:00:00Z").sections[0];
+  };
+  const summer = parse("2027-07-12");
+  const [hours] = summer.hours;
+  assert.equal(hours.validFrom, "2027-05-31");
+  assert.equal(hours.validTo, "2027-08-31");
+  assert.equal(summer.sources.hours.checkedAt, "2027-07-12T08:00:00Z");
+  assert.deepEqual(hoursFor(summer, hours, "2027-07-12"), [{ start: 420, end: 1140 }]);
+  assert.equal(hoursFor(summer, hours, "2027-09-01"), null);
+  assert.equal(parse("2027-09-01").closure.text, "Stängt för säsongen");
+  const closed = parse("2027-07-12",
+    '<div class="factbox">Bassängerna i Inre hamnen är tillfälligt avstängda på grund av algblomning.</div>');
+  assert.equal(closed.closure.text, "Tillfälligt stängt på grund av algblomning");
+  assert.deepEqual(closed.hours, []);
+});
+
 test("facility links retain the pool area and planned time without URLSearchParams.size", () => {
   const size = Object.getOwnPropertyDescriptor(URLSearchParams.prototype, "size");
   Reflect.deleteProperty(URLSearchParams.prototype, "size");
@@ -5073,6 +5096,31 @@ test("Gothenburg calendars preserve dates, admission and age-restricted sessions
   assert.deepEqual(publicHoursFor(section, teaching, today), [{ start: 540, end: 600, note: "Hopp och lek för barn 0–8 år" }]);
   assert.deepEqual(publicHoursFor(section, teaching, "2026-12-03"), []);
   feeds.pool.entries[2].date = "2026-12-06";
+  assert.throws(() => parseRegistered(venue, feeds, "", today, checkedAt), /Unrecognized calendar entry/u);
+});
+
+test("Hamnbadet uses dated Gothenburg place hours for public swimming", () => {
+  const today = "2026-12-04";
+  const checkedAt = "2026-12-04T18:00:00Z";
+  const venue = { id: "hamnbadet-jubileumsparken", name: "Hamnbadet i Jubileumsparken", municipalityCode: "1480",
+    operator: "Göteborgs stad", url: "https://example.com/", format: "datedServiceGuide", groups: [
+      { calendar: "5770", calendarType: "place", label: "Allmänhetens bad", kind: "swim" },
+    ] };
+  const dailyTimes = [
+    ["08:00", "08:30"], ["11:00", "16:00"], ["11:00", "16:00"], null, ["17:00", "20:00"], null, ["17:00", "20:00"],
+  ];
+  const feeds = { "5770": { entries: dailyTimes.map((time, index) => ({
+    date: `2026-12-${String(4 + index).padStart(2, "0")}`,
+    entries: [{
+      type: "place", name: venue.name,
+      visit: { open: Boolean(time), times: time ? [{ start: time[0], end: time[1], comment: "" }] : [] },
+    }],
+  })) } };
+  const [section] = parseRegistered(venue, feeds, "", today, checkedAt).sections;
+  assert.deepEqual(publicHoursFor(section, section.hours[0], today), [{ start: 480, end: 510 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-07"), []);
+  assert.equal(publicHoursFor(section, section.hours[0], "2026-12-11"), null);
+  feeds["5770"].entries[0].entries[0].name = "Another place";
   assert.throws(() => parseRegistered(venue, feeds, "", today, checkedAt), /Unrecognized calendar entry/u);
 });
 

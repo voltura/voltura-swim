@@ -9679,6 +9679,7 @@ function parseServiceGuide(calendars, venue, source, today) {
   const exceptions = [];
   const hours = venue.groups.map(spec => {
     const rows = calendars[spec.calendar]?.entries;
+    const entryType = spec.calendarType ?? "function";
     if (!Array.isArray(rows) || rows.length < 7 || rows[0].date !== today) {
       throw new Error("Missing current Gothenburg calendar for " + spec.label);
     }
@@ -9686,7 +9687,8 @@ function parseServiceGuide(calendars, venue, source, today) {
     for (const [index, row] of rows.entries()) {
       const [entry] = row.entries ?? [];
       const visit = entry?.visit;
-      if (row.date !== addDays(today, index) || row.entries?.length !== 1 || entry.type !== "function" ||
+      if (row.date !== addDays(today, index) || row.entries?.length !== 1 || entry.type !== entryType ||
+        (entryType === "place" && entry.name !== venue.name) ||
         typeof visit?.open !== "boolean" || !Array.isArray(visit.times) || (visit.open && !visit.times.length)) {
         throw new Error("Unrecognized calendar entry for " + spec.label + " on " + row.date);
       }
@@ -11570,8 +11572,9 @@ function parseSanktOlofSummer($, _venue, source, today) {
 }
 
 async function fetchServiceGuide(venue, today, fetchOfficial) {
-  const calendars = await Promise.all(venue.groups.map(async ({ calendar }) => {
-    const params = new URLSearchParams({ functionId: calendar, daysForward: String(serviceGuideDays), date: today });
+  const calendars = await Promise.all(venue.groups.map(async ({ calendar, calendarType }) => {
+    const identifier = calendarType === "place" ? "siteId" : "functionId";
+    const params = new URLSearchParams({ [identifier]: calendar, daysForward: String(serviceGuideDays), date: today });
     return [calendar, await fetchOfficial(`https://microservices.goteborg.se/ua/sdw-service/calendar?${params}`, "json")];
   }));
   return Object.fromEntries(calendars);
@@ -13480,12 +13483,18 @@ function parseSeason($, venue, source, today) {
     const season = text.match(new RegExp(venue.seasonPattern, "iu"));
     if (!season) throw new Error("No published outdoor season found");
     const currentYear = Number(today.slice(0, 4));
-    const year = Number(season[3] ?? currentYear);
+    const year = Number((season.groups ? season.groups.year : season[3]) ?? currentYear);
     const opens = dateOf(season[1], today, year);
     const closes = dateOf(season[2], today, year);
     if (!opens || !closes || opens > closes) throw new Error("Invalid outdoor season dates");
     if (today < opens) return { closure: { from: year > currentYear ? today : `${year}-01-01`, to: addDays(opens, -1), text: "Stängt för säsongen", url: source.url } };
     if (today > closes && currentYear === year) return { closure: { from: addDays(closes, 1), to: `${year}-12-31`, text: "Stängt för säsongen", url: source.url } };
+    if (season.groups?.dailyHours && today <= closes) {
+      const intervals = clockRanges(season.groups.dailyHours);
+      if (!intervals?.length) throw new Error("Missing published daily swimming hours");
+      const week = Array.from({ length: 7 }, () => intervals);
+      return { hours: venue.groups.map(group => ({ ...makeGroup(group, week, source), validFrom: opens, validTo: closes })) };
+    }
   }
   const reservation = venue.reservationEvidence;
   if (reservation) {
@@ -16801,7 +16810,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   } : undefined);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass"].includes(venue.format);
   const scheduleMayBeUnpublished = ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedVisbySummerPools"].includes(venue.format);
-  if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
+  if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
     !datedOnly && hours.some(group => group.week.some(value => value === null)))) {
