@@ -17372,8 +17372,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
               const value = prior.amenities[key];
               const source = value?.source ?? prior.sources.amenities;
               const current = section.amenities[key];
-              const canRetain = value?.count === undefined ? !current?.available
-                : current?.available !== false && current?.count === undefined;
+              const retainClosure = value?.available === false && unavailableEvidence?.[key] && !current?.source;
+              const canRetain = retainClosure || (value?.count === undefined ? !current?.available
+                : current?.available !== false && current?.count === undefined);
               if (value && value.available !== null && source?.url === url && canRetain) {
                 section.amenities[key] = { ...value, source };
                 section.sources.amenities ??= source;

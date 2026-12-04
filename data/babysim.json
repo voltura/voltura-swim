@@ -9,10 +9,6 @@
   "vilanbadet": {"url":"https://www.skara.se/vilansfritidsomrade/nyheter/nyhetsarkiv/anmalantillvarterminenssimskolor.4569.html","validTo":"2027-06-30","evidence":"Babysim kommer från våren 2027 att genomföras på torsdagar"},
   "bassangen-pa-hedens-by": {"url":"https://boka.aquabarn.se/bokning/kurstyper/1","validTo":"2027-03-07","evidence":"Babysim Familj - Steg 1.{0,400}Hönö Hedens by HÖNÖ - Varmbassäng.{0,250}24 januari[–-]7 mars 2027"},
   "osmo-simhall": {"url":"https://www.osmosim.se/vara-aktiviteter/babysim/babysim-1/220-babysim/","validTo":"2026-12-19","evidence":"Babysim, lördag 09:00 - 09:30 Ösmo Simhall"},
-  "moga-fritid-simhall": {
-    "url": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/simhall-badhus",
-    "evidence": "Vattenbubblan.{0,190}håller simskolor av olika slag för barn mellan 3 månader upp till 10 år\\..{0,80}De erbjuder 4 kursstarter/år i babysim"
-  },
   "arbra-simhall": {
     "url": "https://bollnas.se/arkiv/nyheter/idrott-motion-och-frilufsliv/idrott-motion-och-frilufsliv/2026-11-24-anmalan-till-varens-aktiviteter-i-arbra-simhall",
     "evidence": "Anmälan till vårens aktiviteter i Arbrå simhall.{0,400}Babysim 3 mån\\s*[-–]\\s*23 mån.{0,1600}Start:\\s*Vecka 6\\. Totalt 10 tillfällen\\.?\\s*Plats:\\s*Arbrå simhall",

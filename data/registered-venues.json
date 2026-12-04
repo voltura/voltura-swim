@@ -20067,10 +20067,23 @@
         "evidence": {"cafe": "Plan 2: Bassänger, omklädningsrum, café, entré, kontor"}
       },
       {
-        "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/bokning/simlager/om-simhallen.html",
-        "accessibilityGuide": {"pattern": "Flex 3, tillgänglihetsanpassat omklädningsrum med låsbara duschrum samt gemensam skåpavdelning\\.", "summary": "Tillgänglighetsanpassat omklädningsrum med låsbara duschrum."}
+        "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/om-anlaggningen/tillganglighet.html",
+        "selector": "p:contains('Det finns stationära bassänghissar')",
+        "accessibilityGuide": {
+          "pattern": "stationära bassänghissar vid multibassängen och vid 50-metersbassängen, vi har även en portabel lyft",
+          "summary": "Fasta bassängliftar vid multibassängen och 50-metersbassängen. Portabel lift finns också."
+        }
       }
     ],
+    "visitPages": [{
+      "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/om-anlaggningen/tillganglighet.html",
+      "title": "Tillgänglighet på anläggningen",
+      "rules": [{
+        "selector": "p:contains('med medhavt lyftskynke')",
+        "pattern": "med medhavt lyftskynke",
+        "text": "Flex 3 har taklift. Ta med eget lyftskynke och fråga i receptionen om tillgång till omklädningsrummet."
+      }]
+    }],
     "contactUrl": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/kontakta-oss.html",
     "contactSelector": "#svid12_558ba1cc19540c67c68dee7b p:contains(\"Kassa och badvakt\")",
     "amenitiesPage": { "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall.html", "keys": ["relaxArea"] },
@@ -33397,6 +33410,15 @@
         "gym": "Fräscht och modernt gym i Älvsbyn",
         "classes": "ledarledda gruppträningspass"
       }
+    }, {
+      "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/oppettider-simhall/",
+      "heading": "Öppettider simhall",
+      "keys": ["hotTub"],
+      "unavailableEvidence": { "hotTub": "^Bubbelpoolen är (?:(?:fortfarande|tyvärr|tillfälligt|för närvarande) )?ur funktion\\b" }
+    }, {
+      "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "ett café där besökarna kan köpa enklare tilltugg" }
     }],
     "visitPages": [{
       "url": "https://www.medley.se/alvsbyns-sportcenter",
@@ -34908,6 +34930,24 @@
   {
     "id": "moga-fritid-simhall",
     "name": "Moga Fritid simhall",
+    "amenitiesPages": [{
+      "url": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/simhall-badhus",
+      "heading": "Simhall, badhus",
+      "keys": ["sauna", "hotTub", "babysim"],
+      "unavailableEvidence": {
+        "sauna": "Simhallen Moga Fritid har stängt på grund av omfattande renovering",
+        "hotTub": "Simhallen Moga Fritid har stängt på grund av omfattande renovering",
+        "babysim": "Simhallen Moga Fritid har stängt på grund av omfattande renovering"
+      }
+    }],
+    "visitPages": [{
+      "url": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/simhall-badhus",
+      "title": "Vattengympa under renoveringen",
+      "rules": [{
+        "pattern": "Under tiden som simhallen är stäng[dt] är du välkommen till våra vattengympapass i Tranemo simhall",
+        "text": "Vattengympan hålls i Tranemo simhall medan Moga Fritids simhall renoveras."
+      }]
+    }],
     "municipalityCode": "1465",
     "operator": "Svenljunga kommun",
     "format": "factsOnly",
@@ -34958,8 +34998,7 @@
     "amenities": [
       "sauna",
       "hotTub",
-      "gym",
-      "classes"
+      "gym"
     ],
     "visit": {
       "links": [
