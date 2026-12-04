@@ -15,6 +15,7 @@ import type { SwimMap } from "./map";
 import { operatorLogo } from "./operator-branding";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
+import { stockholmLongCourseCopy, stockholmLongCoursePath } from "./stockholm-long-course";
 import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
@@ -53,7 +54,8 @@ let cancelFavoriteReorder: (() => void) | undefined;
 const preferredLanguage = () => resolveLanguage(settings.language, navigator.languages);
 function pageLanguage(): Language {
   if (isSwedishPage()) return "sv";
-  if (cityForPath(routedPath())) return "en";
+  const path = routedPath();
+  if (path === stockholmLongCoursePath || cityForPath(path)) return "en";
   return preferredLanguage();
 }
 let locale = pageLanguage();
@@ -388,7 +390,9 @@ function render() {
   let content = browse ? coverageView(browse, catalogue, ctx(), fetchFailed) : catalogueView();
   if (venue) document.title = `${facilityPageTitle(venue.name, venue.municipality, locale === "sv")} · Voltura Swim`;
   else if (!selectedFacility && !browse) document.title = directoryTitle();
-  if (browse === "city") {
+  if (browse === "stockholm-50m") {
+    document.title = `${stockholmLongCourseCopy[locale === "sv" ? "sv" : "en"].title} · Voltura Swim`;
+  } else if (browse === "city") {
     const city = cityForPath(routedPath());
     if (city) document.title = `${cityPageTitle(city.name, locale === "sv")} · Voltura Swim`;
   } else if (browse) {

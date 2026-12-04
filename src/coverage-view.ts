@@ -4,12 +4,14 @@ import { icon } from "./icons";
 import { countyPagePath, escape as e, facilityPath, filteredResultsHash, pagePath, routedPath } from "./html";
 import { publicLapLengths, type Catalog } from "./model";
 import { formatLengths } from "./preferences";
+import { stockholmCountyCode, stockholmLongCourseBody, stockholmLongCourseCopy, stockholmLongCoursePath } from "./stockholm-long-course";
 import type { ViewContext } from "./views";
 
 const countyRoute = /^counties(?:\/(\d{2}))?\/?$/u;
 
 export function coveragePage(params = new URLSearchParams(location.search)) {
   const path = routedPath();
+  if (path === stockholmLongCoursePath) return "stockholm-50m";
   if (cityForPath(path)) return "city";
   if (countyRoute.test(path)) return "counties";
   const page = params.get("browse");
@@ -37,13 +39,19 @@ export function municipalityPath(county: string, code: string) {
   return city ? pagePath(cityPagePath(city.slug)) : directoryPath(county, code);
 }
 
+function longCourseLink(swedish: boolean) {
+  const words = stockholmLongCourseCopy[swedish ? "sv" : "en"];
+  return `<p class="coverage-explainer"><a href="${pagePath(stockholmLongCoursePath)}">${words.title}</a></p>`;
+}
+
 function cityDirectory(city: NonNullable<ReturnType<typeof cityForPath>>, catalog: Catalog | undefined,
   { t, locale, units }: ViewContext, failed: boolean) {
   const county = city.code.slice(0, 2);
   const swedish = locale === "sv";
   const header = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${coveragePath("counties", county)}">${icon("back", 18)}${e(countyName(county))}</a></nav>
     <div class="title"><h1>${e(cityPageTitle(city.name, swedish))}</h1></div>
-    <p class="coverage-explainer"><a href="${e(directoryPath(county, city.code) + filteredResultsHash)}">${e(t("allPoolsInCounty", { county: city.name }))}</a></p>`;
+    <p class="coverage-explainer"><a href="${e(directoryPath(county, city.code) + filteredResultsHash)}">${e(t("allPoolsInCounty", { county: city.name }))}</a></p>
+    ${county === stockholmCountyCode ? longCourseLink(swedish) : ""}`;
   if (!catalog) return `${header}<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
     ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}`;
   const facilities = catalog.facilities.filter(facility => municipalityCode(facility) === city.code)
@@ -58,6 +66,14 @@ function cityDirectory(city: NonNullable<ReturnType<typeof cityForPath>>, catalo
 export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>, catalog: Catalog | undefined,
   context: ViewContext, failed: boolean) {
   const { t, locale } = context;
+  if (page === "stockholm-50m") {
+    const language = locale === "sv" ? "sv" : "en";
+    const header = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${coveragePath("counties", stockholmCountyCode)}">${icon("back", 18)}${e(countyName(stockholmCountyCode))}</a></nav>
+      <div class="title"><h1>${stockholmLongCourseCopy[language].title}</h1></div>`;
+    return header + (catalog ? stockholmLongCourseBody(catalog, language, pagePath)
+      : `<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
+        ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}`);
+  }
   const city = page === "city" ? cityForPath(routedPath()) : undefined;
   if (city) return cityDirectory(city, catalog, context, failed);
   const { county: selectedCounty } = readDirectoryArea();
@@ -116,6 +132,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const inCounty = municipalities.filter(({ code }) => code.startsWith(region.code) && municipalityCounts.has(code)).sort(byName);
   const cityGuide = cities.find(item => item.code.startsWith(region.code) && municipalityCounts.has(item.code));
   return `${header}<p class="coverage-explainer"><a href="${e(directoryPath(region.code))}">${e(t("allPoolsInCounty", { county: region.name }))}</a></p>
+    ${region.code === stockholmCountyCode ? longCourseLink(locale === "sv") : ""}
     ${cityGuide ? `<p class="coverage-explainer"><a href="${pagePath(cityPagePath(cityGuide.slug))}">${e(cityPageTitle(cityGuide.name, locale === "sv"))}</a></p>` : ""}
     ${rows(inCounty, municipalityCounts, code => directoryPath(region.code, code) + filteredResultsHash)}`;
 }

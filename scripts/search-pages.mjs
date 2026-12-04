@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { cities, cityForMunicipality, cityPagePath, cityPageTitle, counties, countyName, facilityPageTitle, municipalityCode } from "../src/geography.ts";
 import { countyPagePath, escape as html, facilityPagePath, filteredResultsHash, href, poolMapPath, swedishPagePath } from "../src/html.ts";
 import { publicLapLengths, swimmingLength } from "../src/model.ts";
+import { stockholmCountyCode, stockholmLongCourseBody, stockholmLongCourseCopy, stockholmLongCoursePath } from "../src/stockholm-long-course.ts";
 
 const byName = (a, b) => a.name.localeCompare(b.name, "sv");
 const list = items => `<ul>${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
@@ -71,6 +72,8 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     const pathFor = path => base + relativePath(path, language);
     const link = (path, label) => `<a href="${html(pathFor(path))}">${html(label)}</a>`;
     const cityLink = city => link(cityPagePath(city.slug), cityPageTitle(city.name, swedish));
+    const longCourse = stockholmLongCourseCopy[language];
+    const longCourseLink = `<p>${link(stockholmLongCoursePath, longCourse.title)}</p>`;
     const countyDirectory = link(countyPagePath(), words.counties);
     const poolMap = link(poolMapPath, words.map);
     const countyLinks = list(sortedCounties.map(({ code, name }) => link(countyPagePath(code), name)));
@@ -111,7 +114,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       const venues = byCounty.get(code) ?? [];
       const cityLinks = cities.filter(city => city.code.startsWith(code) && byMunicipality.has(city.code)).map(cityLink);
       await publish(countyPagePath(code), words.county(name), words.countySummary(name),
-        `<p>${countyDirectory}</p>${cityLinks.length ? list(cityLinks) : ""}
+        `<p>${countyDirectory}</p>${code === stockholmCountyCode ? longCourseLink : ""}${cityLinks.length ? list(cityLinks) : ""}
         ${venues.length ? list(venues.map(venue =>
           `${link(facilityPagePath(venue.id), venue.name)} · ${html(venue.municipality)}`)) : `<p>${words.emptyCounty}</p>`}`);
     }
@@ -126,8 +129,13 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       });
       const summary = words.citySummary(city.name);
       await publish(cityPagePath(city.slug), cityPageTitle(city.name, swedish), summary,
-        `<p>${html(summary)}</p><p><a href="${html(filtered)}">${html(words.allCityPools(city.name))}</a></p>${list(venues)}<p>${countyLink}</p>`);
+        `<p>${html(summary)}</p><p><a href="${html(filtered)}">${html(words.allCityPools(city.name))}</a></p>
+        ${county === stockholmCountyCode ? longCourseLink : ""}${list(venues)}<p>${countyLink}</p>`);
     }
+
+    await publish(stockholmLongCoursePath, longCourse.title, longCourse.description,
+      `<p class="coverage-explainer">${link(countyPagePath(stockholmCountyCode), countyName(stockholmCountyCode))}</p>
+      ${stockholmLongCourseBody(catalogue, language, pathFor)}`);
 
     for (const facility of facilities) {
       const code = municipalityCode(facility);
