@@ -38,7 +38,9 @@ const countyFacilities = Map.groupBy(facilities, facility => municipalityCode(fa
 const countyLinks = list([...counties].sort(byName).map(({ code, name }) => link(countyPagePath(code), name)));
 const countyDirectory = link(countyPagePath(), "Browse swimming pools by county");
 const poolMap = link(poolMapPath, "Swimming pool map");
-const root = withContent(template, "Swimming pools in Sweden",
+const home = site === canonical ? template.replace("</head>",
+  '<meta name="google-site-verification" content="IgaWcUJSeCeBDPc2B6g16qNweuWu149sjShGiNw_Cks">\n  </head>') : template;
+const root = withContent(home, "Swimming pools in Sweden",
   `<p>Find swimming pools in Sweden, with opening hours, facilities and directions.</p>${list([countyDirectory, poolMap])}`);
 
 await publishPage(poolMapPath, "Swimming pool map of Sweden",
