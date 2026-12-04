@@ -28763,14 +28763,7 @@
         "pattern": "^Simhallen i Ronneby \\(allmänhetsbadet\\) [-–] Gå två till priset av en\\.$",
         "text": "Med Kompiskortet går en stödperson in gratis på allmänhetsbadet när du betalar badentré."
       }]
-    }],
-    "name": "Ronneby simhall",
-    "municipalityCode": "1081",
-    "operator": "Ronneby kommun",
-    "format": "ronnebyTable",
-    "poolDetailsFormat": "ronneby",
-    "contactHeading": "Ronneby simhall",
-    "visitPages": [{
+    }, {
       "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html",
       "title": "Priser",
       "selector": "main p",
@@ -28779,6 +28772,12 @@
         "text": "Kassan stänger 45 minuter före badets stängningstid."
       }]
     }],
+    "name": "Ronneby simhall",
+    "municipalityCode": "1081",
+    "operator": "Ronneby kommun",
+    "format": "ronnebyTable",
+    "poolDetailsFormat": "ronneby",
+    "contactHeading": "Ronneby simhall",
     "amenitiesPage": {
       "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Tillganglighet",
       "accessibilityGuide": {

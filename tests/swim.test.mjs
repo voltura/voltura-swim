@@ -1806,7 +1806,7 @@ test("Ronneby companion offers stay with the named pool and an FAQ question cann
   const indoor = venues.find(entry => entry.id === "ronneby-simhall");
   const outdoor = venues.find(entry => entry.id === "brunnsbadet");
   const kallinge = venues.find(entry => entry.id === "kallinge-simhall");
-  const [indoorCard] = indoor.visitPages;
+  const indoorCard = indoor.visitPages.find(page => page.title === "Kompiskortet i Ronneby");
   const [outdoorCard, certificate] = outdoor.visitPages;
   const [{ accessibilityGuide }] = outdoor.amenitiesPages;
   const date = "2026-12-04";
