@@ -400,6 +400,7 @@ button:is(.map-fullscreen-toggle, .map-location-toggle):hover { background:var(-
 .detail { max-width:800px; margin:0 auto; }
 .nearby-pools { margin-block-start:24px; }
 .nearby-pools > h2 { font-size:1.15rem; margin-block-end:9px; }
+.nearby-locations { margin-block-end:10px; color:var(--subtle); }
 .nearby-pools > .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:8px; }
 .detail-tools, .detail-action, .panel-title { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; }
 .detail-tools { margin-bottom:15px; }

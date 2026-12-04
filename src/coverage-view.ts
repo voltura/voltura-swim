@@ -20,7 +20,7 @@ export function coveragePath(page: "counties" | "statistics", county = "") {
   return base + "?" + new URLSearchParams({ browse: page, ...(county && { county }) });
 }
 
-function directoryPath(county: string, municipality?: string) {
+export function directoryPath(county: string, municipality?: string) {
   return base + "?" + new URLSearchParams({ county, ...(municipality && { municipality }) });
 }
 

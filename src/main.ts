@@ -1,7 +1,7 @@
 import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, isTheme, themeIds, type Theme } from "./appearance";
-import { coveragePage, coveragePath, coverageView, readDirectoryArea } from "./coverage-view";
+import { coveragePage, coveragePath, coverageView, directoryPath, readDirectoryArea } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { counties, countyName, municipalities, municipalityCode, municipalityName } from "./geography";
@@ -397,8 +397,17 @@ function detailMarkup(venue: Facility) {
   const nearbyFilters = { ...initialFilters(), exclude: venue.id, radius: 50 };
   const nearby = findFacilities(facilities, nearbyFilters, "nearest", point, context.now, context.online).slice(0, 4);
   if (!nearby.length) return detail;
+  const municipality = municipalityCode(venue);
+  const county = municipality.slice(0, 2);
+  const locations = [
+    { name: municipalityName(municipality), path: directoryPath(county, municipality) },
+    { name: countyName(county), path: directoryPath(county) },
+  ].filter(({ name }) => name);
   return detail + `<section class="detail nearby-pools" aria-labelledby="nearby-pools-heading">
     <h2 id="nearby-pools-heading">${tHtml("nearbyPools")}</h2>
+    ${locations.length ? `<nav class="nearby-locations" aria-label="${tHtml("location")}">
+      ${locations.map(({ name, path }) => `<a href="${e(path)}">${e(name)}</a>`).join(' <span aria-hidden="true">·</span> ')}
+    </nav>` : ""}
     <div class="cards compact-list">${nearby.map((result, index) =>
       facilityCard(result, context, thumbnails, nearbyFilters.amenities, {
         compact: true, expanded: false, favorite: favorites.has(result.facility.id), reorderable: false, index, previewsToSkip,
