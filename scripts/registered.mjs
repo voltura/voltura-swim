@@ -6454,7 +6454,7 @@ function kopingAdjustedHours(intervals, lead) {
     .filter(interval => interval.end > interval.start);
 }
 
-function parseKopingIndoor($, venue, source, today) {
+function parseKopingIndoor($, venue, source) {
   const malma = venue.format === "kopingMalma";
   const table = $("table").toArray().map(node => tableRows($, node))
     .find(([header]) => header.some(cell => (malma ? /^Morgon\/kvällssim/iu : /^Innebadet$/iu).test(cell)));
@@ -6488,22 +6488,27 @@ function parseKopingIndoor($, venue, source, today) {
     entry[day] = admission.filter(window => window.end > window.start);
   }
   if (regular.some(value => value === null)) throw new Error("Incomplete Köping swimming week");
+  // Malmabadet's public and lap-swimming sessions use the same basin.
+  const publicPool = malma && venue.pools?.length === 1 ? venue.pools[0].name : undefined;
   const hours = [
-    makeGroup({ label: "Allmänt bad", kind: "swim" }, regular, source),
+    makeGroup({ label: "Allmänt bad", kind: "swim", poolName: publicPool }, regular, source),
     makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
     makeGroup({ label: "Insläpp", kind: "entry" }, entry, source),
   ];
   const holidays = malma && text.some(row => /stängt röda dagar/iu.test(row))
     ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
   const exceptions = [];
-  const year = Number($("time[datetime]").first().attr("datetime")?.slice(0, 4));
+  const pageDate = $("time[datetime]").first().attr("datetime")?.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(pageDate ?? "") || !Number.isFinite(Date.parse(pageDate))) {
+    return { hours, exceptions, holidays };
+  }
   const updates = lines($, heading($, "^Avvikande öppettider$").parent());
   for (const row of updates) {
-    const dates = [...row.matchAll(/\b(\d{1,2}\s+(?:jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)\p{L}*)\b/giu)];
-    if (!year || !dates.length || dates.length > 2 || !/^(?:Badet stängt|(?:\p{L}{2,3}\s+)?\d)/iu.test(row)) continue;
-    const from = dateOf(dates[0][1], today, year);
-    let to = dateOf(dates.at(-1)[1], today, year);
-    if (from && to && to < from) to = dateOf(dates.at(-1)[1], today, year + 1);
+    const dates = [...row.matchAll(/\b(\d{1,2}\s+(?:jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)\p{L}*(?:\s+20\d{2})?)\b/giu)];
+    if (!dates.length || dates.length > 2 || !/^(?:Badet stängt|(?:\p{L}{2,4}\s+)?\d)/iu.test(row)) continue;
+    // Keep an unchanged holiday notice tied to its publication, even after the next refresh or year.
+    const from = dateOf(dates[0][1], pageDate);
+    const to = from && dateOf(dates.at(-1)[1], from);
 
     if (!from || !to || to < from || to > addDays(from, 30)) continue;
     if (/stäng[dt]/iu.test(row)) {
@@ -6512,7 +6517,10 @@ function parseKopingIndoor($, venue, source, today) {
     }
     const published = clockRanges(row);
     if (!published?.length || from !== to) continue;
-    const morning = /morgonsim/iu.test(row) ? published.filter(interval => interval.end <= 600) : [];
+    const explicitlyMorning = /morgonsim/iu.test(row);
+    const regularLap = lap[(new Date(from).getUTCDay() + 6) % 7];
+    const morning = published.filter(interval => interval.end <= 600 && (explicitlyMorning || malma &&
+      regularLap.some(({ start, end }) => start === interval.start && end === interval.end)));
     const publicSwim = published.filter(interval => !morning.includes(interval));
     addOverride(exceptions, hours[0], from, kopingAdjustedHours(publicSwim, 30));
     addOverride(exceptions, hours[1], from, morning.map(interval => ({ ...interval, note: "Endast motionssim" })));

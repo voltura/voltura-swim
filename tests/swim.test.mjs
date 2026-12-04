@@ -25,6 +25,7 @@ registerHooks({
 const { availability, fresh, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, upcomingHolidays, visitDisruption } = await import("../src/availability.ts");
 const { counties, municipalities } = await import("../src/geography.ts");
 const { findFacilities, initialFilters, directions, directionDestinations } = await import("../src/directory.ts");
+const { areaPath } = await import("../src/html.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
 const { tourCopy } = await import("../src/tour-copy.ts");
 const { englishForSource } = await import("../src/source-english.ts");
@@ -35,6 +36,82 @@ const { amenityKeys, confirmedAmenitySetting, facilityAmenity, normalizeCatalogu
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
+
+test("facility links retain the pool area and planned time without URLSearchParams.size", () => {
+  const size = Object.getOwnPropertyDescriptor(URLSearchParams.prototype, "size");
+  Reflect.deleteProperty(URLSearchParams.prototype, "size");
+  try {
+    const visit = { date: "2026-12-05", minute: 660 };
+    assert.equal(areaPath("malmabadet", "indoor", visit), "/bad/malmabadet/?area=indoor&when=2026-12-05T11%3A00");
+    assert.equal(areaPath("malmabadet", "indoor"), "/bad/malmabadet/?area=indoor");
+    assert.equal(areaPath("malmabadet", undefined, visit), "/bad/malmabadet/?when=2026-12-05T11%3A00");
+    assert.equal(areaPath("malmabadet"), "/bad/malmabadet/");
+  } finally {
+    if (size) Object.defineProperty(URLSearchParams.prototype, "size", size);
+  }
+});
+
+const malmabadetOpening = `<main>
+  <div class="sv-text-portlet"><h2>Avvikande öppettider</h2>
+    <p>Ons 30 Dec 06.45-08.00 Morgonsim, 10.00-20.00</p>
+    <p>Tor 31 Dec-Fre 1 Jan Stängt</p>
+    <p>Lör 2 Jan 10.00-14.00</p><p>Mån 4 Jan 10.00-20.00</p>
+    <p>Ons 6 Jan 10.00-14.00 (Trettondag jul)</p>
+    <p>Tors 7 Jan 10.00-19.30</p><p>Fre 8 Jan 06.45-08.00, 10.00-20.00</p>
+  </div>
+  <div class="sv-text-portlet">
+    <table><tr><th>Dag</th><th>Öppettider</th><th>Morgon/kvällssim – endast motionssim</th></tr>
+      <tr><td>Måndag</td><td>15.00-20.00</td><td>17.30-20.00</td></tr>
+      <tr><td>Tisdag</td><td>15.00-19.30</td><td></td></tr>
+      <tr><td>Onsdag</td><td>15.00-20.00</td><td>06.45-08.00</td></tr>
+      <tr><td>Torsdag</td><td>15.00-19.30</td><td></td></tr>
+      <tr><td>Fredag</td><td>15.00-20.00</td><td>06.45-08.00</td></tr>
+      <tr><td>Lördag</td><td>10.00-14.00</td><td></td></tr>
+      <tr><td>Söndag</td><td>Stängt</td><td></td></tr>
+    </table>
+    <p>Kassan stänger en timme före stängningstid och bassängen stänger 30 minuter innan stängning. Stängt röda dagar.</p>
+  </div>
+  <time datetime="2026-12-02T11:12:44+01:00">02 december 2026</time>
+</main>`;
+
+async function malmabadetFromSource(today = "2026-12-04") {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "malmabadet");
+  const checkedAt = today + "T15:00:00Z";
+  return parseRegistered(venue, malmabadetOpening, undefined, today, checkedAt);
+}
+
+test("Malmabadet's December timetable applies standalone January dates to the new year", async () => {
+  const venue = await malmabadetFromSource();
+  const [section] = venue.sections;
+  const [swim, lap] = section.hours;
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-31"), []);
+  assert.deepEqual(publicHoursFor(section, swim, "2027-01-01"), []);
+  assert.deepEqual(publicHoursFor(section, swim, "2027-01-04"), [{ start: 600, end: 1140 }]);
+  assert.deepEqual(publicHoursFor(section, swim, "2027-01-06"), [{ start: 600, end: 780 }]);
+  assert.deepEqual(publicHoursFor(section, swim, "2027-01-07"), [{ start: 600, end: 1110 }]);
+  assert.deepEqual(publicHoursFor(section, lap, "2027-01-08"), [{ start: 405, end: 480, note: "Endast motionssim" }]);
+  assert.equal(section.exceptions.some(override => override.from.startsWith("2026-01-")), false);
+
+  const plan = { date: "2027-01-04", minute: 660 };
+  const filters = { ...initialFilters(), query: "Malmabadet", plan };
+  assert.equal(findFacilities([venue], filters, "name", undefined, new Date("2026-12-04T15:00:00Z"), true).length, 1);
+  const refreshed = await malmabadetFromSource("2027-01-03");
+  assert.deepEqual(refreshed.sections[0].exceptions, section.exceptions);
+});
+
+test("Malmabadet's public Saturday admission matches a 25 m swim plan", async () => {
+  const venue = await malmabadetFromSource();
+  const plan = { date: "2026-12-05", minute: 660 };
+  const now = new Date("2026-12-04T15:00:00Z");
+  const find = (length, minute = plan.minute) => findFacilities([venue],
+    { ...initialFilters(), query: "Malmabadet", length, plan: { ...plan, minute } }, "name", undefined, now, true);
+
+  assert.equal(find(0).length, 1);
+  assert.equal(find(25).length, 1);
+  assert.equal(find(50).length, 0);
+  assert.equal(find(25, 780).length, 0);
+});
 
 test("spa search matches a verified hotel name and the existing operator", () => {
   const now = new Date("2026-12-04T09:00:00Z");

@@ -8,13 +8,14 @@ export function href(value: string) {
   catch { return "#"; }
 }
 
-export const base = import.meta.env.BASE_URL;
+export const base = import.meta.env?.BASE_URL ?? "/";
 export const facilityPath = (id: string) => base + "bad/" + encodeURIComponent(id) + "/";
 export function areaPath(id: string, area?: string, when?: { date: string; minute: number }) {
   const params = new URLSearchParams();
   if (area) params.set("area", area);
   if (when) params.set("when", `${when.date}T${String(Math.floor(when.minute / 60)).padStart(2, "0")}:${String(when.minute % 60).padStart(2, "0")}`);
-  return facilityPath(id) + (params.size ? "?" + params.toString() : "");
+  const query = params.toString();
+  return facilityPath(id) + (query ? "?" + query : "");
 }
 
 export function plannedVisit() {
