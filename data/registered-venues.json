@@ -958,7 +958,18 @@
         "kind": "leisure"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://historia.eslov.se/runt-eslov/marieholm/i-marieholm/platser-i-marieholm/marieholmsbadet/",
+        "publisher": "Eslövs kommun",
+        "images": [
+          {
+            "url": "https://historia.eslov.se/wp-content/uploads/sites/12/2025/10/badet_efterombyggnad.jpg",
+            "caption": "Marieholmsbadet efter ombyggnaden (arkivfoto)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "alnobadet",
@@ -1393,7 +1404,19 @@
     "visit": {
       "notes": ["Säsongsöppet under sommarlovet. Föreningen publicerar aktuella tider."],
       "links": [{ "title": "Kubenbadets intresseförening", "url": "https://www.facebook.com/kubenbadet/" }]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://newsroom.notified.com/sundsvall-energi/posts/pressreleases/sundsvall-energi-stodjer-kubenbadet-i-sommar",
+        "publisher": "Sundsvall Energi",
+        "images": [
+          {
+            "url": "https://cdn.filestackcontent.com/auto_image/yeii0KlYTWefn5gLaL4h",
+            "caption": "Kubenbadet (2025)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "stodehuset-utebad",
@@ -1554,7 +1577,18 @@
     "location": [63.539887, 16.467002],
     "groups": [{ "label": "Simhall", "kind": "swim" }],
     "pools": [{ "name": "Simbassängen", "length": 16.67, "kind": "lap" }],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.tidningenangermanland.se/solleftea/ramsele-badhus-har-stangt/",
+        "publisher": "Tidningen Ångermanland",
+        "images": [
+          {
+            "url": "https://static.bonniernews.se/ba/da623446-4c9d-4987-a77e-94708ca423f5.jpeg?width=600&format=pjpg",
+            "caption": "Ramsele badhus och en detalj från bassängen (2026)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "junsele-utomhusbad",
@@ -1583,7 +1617,19 @@
     "amenities": ["sauna"],
     "visit": { "notes": ["Kontakta Junsele IF för sommarens öppettider."], "links": [
       { "title": "Sommaraktiviteter i Junsele", "url": "https://www.junsele.nu/empty_113.html" }
-    ] }
+    ] },
+    "photoSources": [
+      {
+        "url": "https://simma.nu/swe-plus/jakten-p%C3%A5-50-meters-bass%C3%A4ngerna-2023",
+        "publisher": "SIMMA AB",
+        "images": [
+          {
+            "url": "https://files.builder.misssite.com/2c/01/2c019f65-5aa2-4971-a504-e24865b3d20f.jpg",
+            "caption": "50-metersbassängen vid Junsele utomhusbad (2023)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "ramsele-tempererade-bad",
@@ -1658,6 +1704,18 @@
     "location": [
       63.444216,
       18.11558
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.allehanda.se/ornskoldsvik/simhallen-i-bredbyn-stanger-pa-grund-av-byggnation/",
+        "publisher": "Markus Sandin / Allehanda",
+        "images": [
+          {
+            "url": "https://static.bonniernews.se/ba/c7c9c32306ae5b3b18294641f5f2541428043de7.jpg?width=980",
+            "caption": "Entrén till Bredbyns simhall"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1683,6 +1741,18 @@
         "length": 20,
         "kind": "lap"
       }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.allehanda.se/naringsliv/efter-uppehallet-da-oppnar-simhallen-i-husum/",
+        "publisher": "Johanna Dyrén / Allehanda",
+        "images": [
+          {
+            "url": "https://static.bonniernews.se/ba/580b59a7-3dc1-4c0e-b7ea-eea8871a3343.jpeg?crop=1120%2C630%2Cx0%2Cy0&width=980&format=pjpg",
+            "caption": "Bassänghallen i Husums simhall"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1698,6 +1768,18 @@
     "location": [
       63.172173,
       18.564051
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.bygdsamnatradalen.se/2017/10/25/simhallen-i-kopmanholmen/",
+        "publisher": "Bygdsam Nätradalen",
+        "images": [
+          {
+            "url": "https://www.bygdsamnatradalen.se/wp-content/uploads/2017/10/IMG_0218.jpg",
+            "caption": "Inomhusbassängen i Köpmanholmens simhall (2017)"
+          }
+        ]
+      }
     ]
   },
   {
@@ -2405,7 +2487,19 @@
     "visit": {
       "notes": ["Uppstigning ur bassängerna 15 minuter innan anläggningen stänger."],
       "links": [{ "title": "Öppettider och priser", "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet" }]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://www.laholmshem.se/Content/Document/3dc2e68b-f386-4f18-9e13-ab6cf0cca9d5#page=10",
+        "publisher": "Laholmshem",
+        "images": [
+          {
+            "url": "https://www.laholmshem.se/Content/Image/8adf30f0-8eff-4513-8b19-2f9d9592a442/0/0/False",
+            "caption": "Utomhusbassängen och startpallarna vid Veingebadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "skummeslovsbadet",
@@ -2434,7 +2528,19 @@
     "visit": {
       "notes": ["Säsongsöppet på sommaren."],
       "links": [{ "title": "Vägbeskrivning och parkering vid Skummeslövsbadet", "url": "https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/sodra-skummeslov.html#h-Hittahit" }]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://www.bastadcamping.se/event/badets-dag/",
+        "publisher": "Båstad Camping",
+        "images": [
+          {
+            "url": "https://www.bastadcamping.se/wp-content/uploads/2023/05/bassang.jpg",
+            "caption": "Utomhusbassängen vid Skummeslövsbadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "halmstad-arena-bad",
@@ -3408,7 +3514,18 @@
         "kind": "leisure"
       }
     ],
-    "photoSources": [],
+    "photoSources": [
+      {
+        "url": "https://www.borlangetidning.se/dalarna/en-fantastisk-tillgang/",
+        "publisher": "Kent Olsson / Borlänge Tidning",
+        "images": [
+          {
+            "url": "https://static.bonniernews.se/ba/b5UuOibdwIVZEUbf3prsR9pHRI8.jpeg?width=980&format=pjpg",
+            "caption": "Barnbassängen vid Björbobadet (2009)"
+          }
+        ]
+      }
+    ],
     "visit": {
       "notes": [
         "Utomhusbassängen ligger vid Björbo skola och är öppen under sommaren."
@@ -5772,7 +5889,19 @@
     ],
     "contact": {
       "email": "halltider@overtornea.se"
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://www.nsd.se/nyheter/overtornea/artikel/overtornea-simhall-oppen-igen/r2z3k63r",
+        "publisher": "Fredrik Samuelson / NSD",
+        "images": [
+          {
+            "url": "https://ips.ntm.se/jppg45kj?crop=2:1&width=1200&variant=1742412390000&format=jpeg",
+            "caption": "Inomhusbassängen vid återöppningen i Övertorneå (2010)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hedenaset-simhall",
@@ -5810,7 +5939,19 @@
       "notes": [
         "Simhallen hyrs ut för privata bokningar september–maj."
       ]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://www.kuriren.nu/nyheter/hedenaset/artikel/starka-protester-mot-stangning-av-simhall/jn080q8r",
+        "publisher": "Göran Lahti / Norrbottens-Kuriren",
+        "images": [
+          {
+            "url": "https://ips.ntm.se/r99k75or?crop=2:1&width=1200&variant=1742859337000&format=jpeg",
+            "caption": "Inomhusbassängen i Hedenäset simhall (2008)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "ekobadet-overtornea",
@@ -9238,7 +9379,19 @@
       "notes": [
         "Föreningsdrivet tempererat sommarbad. Föreningen publicerar information om säsong och öppettider på sin webbplats."
       ]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://www.norran.se/nyheter/kage/artikel/kagebadet-oppnar-efter-omfattande-reparationer/rky0v8ej",
+        "publisher": "Alex Olofsson / Norran",
+        "images": [
+          {
+            "url": "https://ips.ntm.se/11209df6-f603-429e-85f3-e5acee699987?crop=16:9&width=576&variant=1784038782000&redirect=true&dpr=1",
+            "caption": "Entrén till Kågebadet efter reparationerna (2026)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "byske-badhus",
@@ -12269,7 +12422,19 @@
     "address": "980 41 Hakkas",
     "district": "Hakkas",
     "location": [66.915256, 21.574199],
-    "contact": { "phone": "0970-818 477" }
+    "contact": { "phone": "0970-818 477" },
+    "photoSources": [
+      {
+        "url": "https://gallivare.se/arkiv/evenemang/2023/2023-10-30-gratis-bad",
+        "publisher": "Gällivare kommun",
+        "images": [
+          {
+            "url": "https://gallivare.se/images/18.25e9ca7e18afe907c2d2f229/1696933595479/Hakkas.jpg",
+            "caption": "Bassänghallen och vattenrutschbanan i Hakkas simhall"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "midnattssolsbadet",
@@ -16738,7 +16903,18 @@
       "classes",
       "sauna"
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://vadsboarkiv.imcode.com/items/show/18050",
+        "publisher": "Töreboda bildarkiv / Vadsbo arkiv",
+        "images": [
+          {
+            "url": "https://vadsboarkiv.imcode.com/files/original/441fb04be9481dfaa833f6156dfade38.jpg",
+            "caption": "Centralskolan med sport- och simhall under byggnationen (1973)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "toreboda-camping-bad",
@@ -20152,7 +20328,18 @@
       { "name": "25-metersbassäng", "kind": "lap", "length": 25 },
       { "name": "Barnpool", "kind": "leisure" }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://digitaltmuseum.se/0210113521796/bad-i-vivallabadet-1990-tal",
+        "publisher": "Okänd fotograf / Örebro Stadsarkiv (CC BY 4.0)",
+        "images": [
+          {
+            "url": "https://ems.dimu.org/image/019EE5E73iUXP?dimension=1200x1200",
+            "caption": "Utomhusbassängen vid Vivallabadet före renoveringen (1990-talet)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "voxbadet",
@@ -21474,13 +21661,18 @@
         { "title": "Simskola, babysim och vattengympa", "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd/simskola-babysim-vattengympa.html" }
       ]
     },
-    "photoSources": [{
-      "images": [{
-        "url": "https://www.vaggeryd.se/images/200.4d28c54619a0f43f56942/1762978674480/pojke%20simmar%20820x320.jpg",
-        "preview": "https://www.vaggeryd.se/images/200.4d28c54619a0f43f56942/1762978674480/x320p/pojke%20simmar%20820x320.jpg",
-        "caption": "Illustrationsbild: Simning"
-      }]
-    }]
+    "photoSources": [
+      {
+        "url": "https://skillingaryd.nu/vaggeryd/nyheter/gratisbad-gav-stokig-simhall-namnd-andrar-beslut/",
+        "publisher": "Martina Ojala / Skillingaryd.nu",
+        "images": [
+          {
+            "url": "https://skillingaryd.nu/wp-content/uploads/2026/04/231114-simhall-mo.jpg.webp",
+            "caption": "Simbassängen i Vaggeryds simhall"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "skillingaryds-simhall",
@@ -21501,13 +21693,18 @@
         { "title": "Simskola, babysim och vattengympa", "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd/simskola-babysim-vattengympa.html" }
       ]
     },
-    "photoSources": [{
-      "images": [{
-        "url": "https://www.vaggeryd.se/images/200.4d28c54619a0f43f56928/1762978560480/kvinna%20simmar%20820x320.jpg",
-        "preview": "https://www.vaggeryd.se/images/200.4d28c54619a0f43f56928/1762978560480/x320p/kvinna%20simmar%20820x320.jpg",
-        "caption": "Illustrationsbild: Simning"
-      }]
-    }]
+    "photoSources": [
+      {
+        "url": "https://skillingaryd.nu/vaggeryd/nyheter/klart-med-9-miljoner-renovering-av-simhall/",
+        "publisher": "Sara Mejving / Skillingaryd.nu",
+        "images": [
+          {
+            "url": "https://skillingaryd.nu/wp-content/uploads/2024/10/simhall-skillingaryd-241029-SM-1.jpg",
+            "caption": "Entrén till Skillingaryds simhall (2024)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "bjursasbadet",
@@ -25096,7 +25293,19 @@
       { "name": "Plaskbassäng", "kind": "leisure" }
     ],
     "closedPattern": "Stängt för säsongen",
-    "visit": { "notes": ["Insläpp senast en timme före stängning. Vattnet stänger 30 minuter före anläggningen."] }
+    "visit": { "notes": ["Insläpp senast en timme före stängning. Vattnet stänger 30 minuter före anläggningen."] },
+    "photoSources": [
+      {
+        "url": "https://www.magasina.se/projekt/harslovsbadet/",
+        "publisher": "Magasin A",
+        "images": [
+          {
+            "url": "https://www.magasina.se/wp-content/uploads/2016/08/IMG_9121a-1800x1400.jpg",
+            "caption": "Utomhusbassängen efter ombyggnaden av Härslövsbadet (2016)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "raa-vallar",
@@ -28929,7 +29138,19 @@
     "visit": {
       "notes": ["Kommunen publicerar endast badtider för pensionärer här. Betalning med kort eller Swish."],
       "links": [{ "title": "Priser", "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html" }]
-    }
+    },
+    "photoSources": [
+      {
+        "url": "https://www.blt.se/ronneby/taket-lacker-in-pa-simhall-maste-renoveras/",
+        "publisher": "Samuel Abrahamsson / BLT",
+        "images": [
+          {
+            "url": "https://static.bonniernews.se/ba/192c7c5b-b5a5-50be-8e43-b6481437ec8d.jpeg?width=980",
+            "caption": "Entrén till Kallinge sim- och sporthall"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "brunnsbadet",
@@ -29603,7 +29824,18 @@
         "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/"
       }]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://kalmar.rbu.se/kalender/bad-nybro/",
+        "publisher": "RBU Kalmar",
+        "images": [
+          {
+            "url": "https://kalmar.rbu.se/wp-content/uploads/sites/2/2023/04/Familjebad_Nybro-600x400.jpg",
+            "caption": "Strandvägens varmvattenbassäng i RBU Kalmars familjebadsannons"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "stadsparksbadet",
@@ -33318,6 +33550,18 @@
     ],
     "amenities": [
       "classes"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.vt.se/nyheter/blackstad/artikel/hann-vara-oppen-i-fyra-dagar-sedan-var-vandalerna-framme/ly4n7yzl",
+        "publisher": "Victoria Essenholm / Västerviks-Tidningen",
+        "images": [
+          {
+            "url": "https://ips.ntm.se/r0zn1p0j?crop=16:9&width=576&variant=1743267565000&format=jpeg",
+            "caption": "Utomhusbassängen vid Blackstad skola (2024)"
+          }
+        ]
+      }
     ]
   },
   {
@@ -34598,7 +34842,28 @@
         "url": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/rehab-och-allmanhetens-bad"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://mass.se/om-foreningen/anlaggningar/",
+        "publisher": "Mölndals Allmänna Simsällskap",
+        "images": [
+          {
+            "url": "https://mass.se/wp-content/uploads/2026/09/Stretered_1920x1000.avif",
+            "caption": "Inomhusbassängen i Streteredsbadet"
+          }
+        ]
+      },
+      {
+        "url": "https://digitaltmuseum.se/011014711384/bad-och-sportanlaggningen-vid-stretereds-skolhem-1980-talet",
+        "publisher": "Jan Larsson / Mölndals stadsmuseum (CC BY-SA 4.0)",
+        "images": [
+          {
+            "url": "https://ems.dimu.org/image/032uK2kreCp7?dimension=1200x1200",
+            "caption": "Bad- och sportanläggningen vid Stretereds skolhem (1980-talet)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "delsbo-simhall",
@@ -35404,6 +35669,18 @@
     "amenities": [
       "sauna",
       "gym"
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.ljusnan.se/bollnas/politikernas-nej-till-simhallen-i-kilafors-star-fast/",
+        "publisher": "Christian Massana / Ljusnan",
+        "images": [
+          {
+            "url": "https://static.bonniernews.se/ba/cadd84ea-703a-4a80-9c7a-b666bf14a612.jpeg?crop=2835%2C1595%2Cx0%2Cy295&width=980&format=pjpg",
+            "caption": "Simbassängen i Kilafors simhall"
+          }
+        ]
+      }
     ]
   },
   {
