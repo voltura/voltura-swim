@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { Resvg } from "@resvg/resvg-js";
-import { colorModes, placesPalettes, placesThemes } from "../src/appearance.ts";
+import { colorModes, defaultTheme, themePalettes } from "../src/appearance.ts";
 
 const svg = content => `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${content}</svg>`;
 const png = (markup, size) => new Resvg(markup, {
@@ -15,8 +15,8 @@ async function createAssets() {
   const paths = [...logo.matchAll(/<path[^>]+\/>/gu)].map(match => match[0]);
   if (paths.length !== 2) throw new Error("Expected two paths in the Swim mark");
   const files = new Map();
-  for (const theme of placesThemes) for (const mode of colorModes) {
-    const palette = placesPalettes[theme][mode];
+  for (const [theme, palettes] of Object.entries(themePalettes)) for (const mode of colorModes) {
+    const palette = palettes[mode];
     const variant = `${theme}-${mode}`;
     const prefix = `icons/${variant}/`;
     const mark = paths[0].replace(/fill="[^"]+"/u, `fill="${palette["--on-accent"]}"`)
@@ -41,6 +41,15 @@ export function themeAssets() {
   const load = () => generated ??= createAssets();
   return {
     name: "voltura-swim-theme-assets",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html) {
+        const { light, dark } = themePalettes[defaultTheme];
+        return html.replaceAll("%SWIM_DEFAULT_THEME%", defaultTheme)
+          .replaceAll("%SWIM_LIGHT_BACKGROUND%", light["--background"])
+          .replaceAll("%SWIM_DARK_BACKGROUND%", dark["--background"]);
+      },
+    },
     async configureServer(server) {
       const files = await load();
       const base = server.config.base;

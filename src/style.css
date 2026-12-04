@@ -33,6 +33,11 @@
 }
 :root[data-theme="slate"] { --background:#f1f4f9; --accent:#3f4e88; --accent-strong:#2d3b70; --tint:#e7ebf7; --edge:#b9c3d8; --line:#dce1ec; }
 :root[data-theme="sand"] { --background:#faf4eb; --accent:#8a4228; --accent-strong:#713324; --tint:#f5e5d7; --edge:#d0b8a8; --line:#e6d7cd; }
+:root[data-theme="modern-blue"][data-mode="light"] {
+  --page-glow:color-mix(in srgb, var(--background) 78%, var(--accent));
+  --page-glow-edge:color-mix(in srgb, var(--background) 92%, var(--accent));
+  --page-glow-tail:color-mix(in srgb, var(--background) 90%, var(--accent));
+}
 :root[data-mode="dark"] {
   color-scheme: dark;
   --background:#13282e; --surface:#1d353d; --ink:#f2f8f8; --subtle:#bad0d4; --accent:#77dce2; --accent-strong:#a0f4f2;

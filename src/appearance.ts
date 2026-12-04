@@ -13,8 +13,9 @@ export const placesThemeNames = {
 
 export type PlacesTheme = keyof typeof placesThemeNames;
 export const placesThemes = Object.keys(placesThemeNames) as PlacesTheme[];
-export const themeIds = ["baltic", "slate", "sand", ...placesThemes] as const;
+export const themeIds = ["baltic", "slate", "modern-blue", "sand", ...placesThemes] as const;
 export type Theme = typeof themeIds[number];
+export const defaultTheme = "modern-blue" satisfies Theme;
 export const colorModes = ["light", "dark"] as const;
 export type ColorMode = typeof colorModes[number];
 
@@ -31,8 +32,12 @@ function colors(background: string, surface: string, ink: string, subtle: string
   };
 }
 
-// Match the base colors of Voltura Places. Swim supplies its own status colors and surface treatments.
-export const placesPalettes: Record<PlacesTheme, Record<ColorMode, ReturnType<typeof colors>>> = {
+export const themePalettes: Record<PlacesTheme | "modern-blue", Record<ColorMode, ReturnType<typeof colors>>> = {
+  "modern-blue": {
+    light: colors("#f1f5f9", "#ffffff", "#152c40", "#354d63", "#657d92", "#255d8a", "#123c60", "#e4edf5", "#ffffff"),
+    dark: colors("#17212c", "#253445", "#eff6fd", "#c0d0e0", "#708ca7", "#83b9e8", "#b5dbfb", "#2a4056", "#142638"),
+  },
+  // The remaining palettes use the base colors of Voltura Places.
   forest: {
     light: colors("#f5f7f4", "#ffffff", "#172c25", "#596c62", "#dce4dc", "#126a50", "#0c543f", "#e4f0e8", "#ffffff"),
     dark: colors("#111b17", "#192720", "#eef5ed", "#b0c4b6", "#344b3d", "#8dd7ad", "#b3e9c8", "#213e2d", "#10291c"),
@@ -75,13 +80,13 @@ export const placesPalettes: Record<PlacesTheme, Record<ColorMode, ReturnType<ty
   },
 };
 
-const paletteProperties = Object.keys(placesPalettes.forest.light) as (keyof ReturnType<typeof colors>)[];
+const paletteProperties = Object.keys(themePalettes.forest.light) as (keyof ReturnType<typeof colors>)[];
 
 export function applyPalette(root: HTMLElement, theme: Theme, mode: ColorMode) {
   root.dataset.theme = theme;
   root.dataset.mode = mode;
-  const palette = Object.hasOwn(placesPalettes, theme) ? placesPalettes[theme as PlacesTheme][mode] : undefined;
-  root.toggleAttribute("data-places-theme", Boolean(palette));
+  const palette = Object.hasOwn(themePalettes, theme) ? themePalettes[theme as keyof typeof themePalettes][mode] : undefined;
+  root.toggleAttribute("data-places-theme", Object.hasOwn(placesThemeNames, theme));
   for (const property of paletteProperties) {
     if (palette) root.style.setProperty(property, palette[property]);
     else root.style.removeProperty(property);

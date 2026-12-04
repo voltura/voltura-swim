@@ -53,6 +53,7 @@ export const english = {
   noClassesToday: "No more classes are listed for today.", classesUnconfirmed: "Today’s class schedule is unavailable.",
   language: "Language", automatic: "Automatic", appearance: "Color mode", theme: "Theme",
   system: "System", light: "Light", dark: "Dark", baltic: "Baltic", slate: "Slate", sand: "Sand",
+  "modern-blue": "Modern Blue",
   ...placesThemeNames,
   install: "Install app",
   ios: "In Safari, tap Share. If Share is hidden, open the menu beside the address bar first. Choose Add to Home Screen, keep Open as Web App enabled if shown, then tap Add.",

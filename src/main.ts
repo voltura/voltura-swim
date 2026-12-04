@@ -1,6 +1,6 @@
 import "./style.css";
 import { addDays, localClock, time } from "./availability";
-import { applyPalette, isTheme, themeIds, type Theme } from "./appearance";
+import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
 import { coveragePage, coveragePath, coverageView, directoryPath, readDirectoryArea } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
@@ -25,7 +25,7 @@ import { facilityCard, facilityDetail, facilityThumbnails, formattedDate, galler
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits };
 type InstallEvent = Event & { prompt(): Promise<void> };
-const fallbackSettings: Settings = { language: "auto", mode: "system", theme: "baltic", compact: false, units: "metric" };
+const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric" };
 const localKey = "voltura-swim-settings";
 const favoritesKey = "voltura-swim-favorites";
 const root = document.querySelector<HTMLElement>("#app")!;
@@ -132,7 +132,7 @@ function restoreSettings(): Settings {
     const stored = JSON.parse(localStorage.getItem(localKey) || "{}") as Partial<Settings>;
     return {
       language: stored.language && (stored.language === "auto" || Object.hasOwn(languages, stored.language)) ? stored.language : "auto",
-      mode: stored.mode === "dark" || stored.mode === "light" ? stored.mode : "system",
+      mode: stored.mode === "dark" || stored.mode === "light" ? stored.mode : fallbackSettings.mode,
       theme: isTheme(stored.theme) ? stored.theme : fallbackSettings.theme,
       compact: stored.compact === true,
       units: stored.units === "imperial" ? "imperial" : "metric",
@@ -144,7 +144,9 @@ function applySettings() {
   locale = resolveLanguage(settings.language, navigator.languages);
   const documentRoot = document.documentElement;
   documentRoot.lang = locale;
-  applyPalette(documentRoot, settings.theme, settings.mode === "system" ? dark.matches ? "dark" : "light" : settings.mode);
+  const colorScheme = settings.mode === "system" ? (dark.matches ? "dark" : "light") : settings.mode;
+  applyPalette(documentRoot, settings.theme, colorScheme);
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", colorScheme);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(documentRoot).getPropertyValue("--background").trim());
   const { dir, manifest } = appearanceAssets();
   const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
