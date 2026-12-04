@@ -83,6 +83,10 @@ const listPageSize = 100;
 let visibleCards = listPageSize;
 let listResultKey = "";
 let listResults: ReturnType<typeof findFacilities> = [];
+let backToTopFrame = 0;
+new ResizeObserver(scheduleFloatingBackToTop).observe(root);
+window.addEventListener("scroll", scheduleFloatingBackToTop, { passive: true });
+window.addEventListener("resize", scheduleFloatingBackToTop);
 const featureWidths = new WeakMap<HTMLElement, number>();
 const featureResize = new ResizeObserver(entries => {
   requestAnimationFrame(() => fitFeatures(entries.map(({ target }) => target as HTMLElement).filter(row => row.isConnected)));
@@ -91,6 +95,7 @@ document.fonts.addEventListener("loadingdone", () => {
   const rows = [...root.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")];
   for (const row of rows) featureWidths.delete(row);
   fitFeatures(rows);
+  scheduleFloatingBackToTop();
 });
 const thumbnailPreload = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
@@ -281,6 +286,25 @@ function planner() {
     <p class="muted">${tHtml("planNote")}</p></div>`;
 }
 
+function backToTopButton(floating = false) {
+  return `<button type="button" class="button"${floating ? ' id="floating-back-to-top"' : ""} data-action="back-to-top">${icon("up", 16)}${tHtml("backToTop")}</button>`;
+}
+
+function scheduleFloatingBackToTop() {
+  if (backToTopFrame) return;
+  backToTopFrame = requestAnimationFrame(() => {
+    backToTopFrame = 0;
+    const floating = root.querySelector("#floating-back-to-top");
+    if (!floating) return;
+    const inline = root.querySelector('.more-results [data-action="back-to-top"]');
+    const list = inline && root.querySelector("#results")?.getBoundingClientRect();
+    const visible = inline && list && list.top <= 0 &&
+      inline.getBoundingClientRect().top >= document.documentElement.clientHeight &&
+      floating.getBoundingClientRect().left >= list.right + 12;
+    floating.toggleAttribute("data-visible", Boolean(visible));
+  });
+}
+
 function catalogueView(activeView = view, sampleCard?: string) {
   const example = sampleCard !== undefined;
   return `<div class="directory">
@@ -305,6 +329,7 @@ function catalogueView(activeView = view, sampleCard?: string) {
     ${example ? "" : `<div id="result-filter-note" hidden>${filterDisclosure()}</div>`}
     <p id="location-state" class="muted" role="status" hidden></p>
     <p id="ratings-state" class="muted" role="status" hidden></p>
+    ${example ? "" : backToTopButton(true)}
     <div id="results">${example ? `<div class="cards${settings.compact ? " compact-list" : ""}">${sampleCard}</div>` : ""}</div>
   </div>`;
 }
@@ -618,6 +643,7 @@ function renderRatingsState() {
 function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
+  scheduleFloatingBackToTop();
   cancelFavoriteReorder?.();
   cancelFavoriteReorder = undefined;
   const url = new URL(location.href);
@@ -694,7 +720,7 @@ function renderResults() {
       <div class="${cardClass} favorite-cards">${resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites)}</div></section>` : "";
     const listActions = view === "list" && listResults.length >= listPageSize ? `<div class="more-results">
       ${listResults.length > visibleCards ? `<button type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>` : ""}
-      <button type="button" class="button" data-action="back-to-top">${icon("up", 16)}${tHtml("backToTop")}</button></div>` : "";
+      ${backToTopButton()}</div>` : "";
     const matchingCards = listResults.length
       ? `<div class="${cardClass}" id="filtered-cards">${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
       : results.length || filters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>

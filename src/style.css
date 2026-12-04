@@ -239,6 +239,11 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-summary dt { color:var(--subtle); }
 .coverage-summary dd { margin:4px 0 0; font-size:1.55rem; font-weight:750; font-variant-numeric:tabular-nums; }
 .more-results { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding-top:16px; }
+#floating-back-to-top {
+  position:fixed; right:max(16px, env(safe-area-inset-right)); bottom:max(20px, env(safe-area-inset-bottom));
+  z-index:4; width:max-content; box-shadow:var(--shadow); visibility:hidden;
+}
+#floating-back-to-top[data-visible] { visibility:visible; }
 @media (max-width:310px) { .operator-field { grid-column:1 / -1; } }
 fieldset { margin:13px 0 0; padding:0; border:none; min-width:0; }
 legend { padding:0; font-weight:680; }
