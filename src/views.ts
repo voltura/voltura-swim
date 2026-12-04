@@ -487,9 +487,9 @@ function contactInformation(sections: Section[], t: Translate) {
     if (address) add(`address:${address.normalize("NFC").replace(/\s+/gu, " ").toLocaleLowerCase("sv")}`,
       `<li>${icon("map", 17)}<span>${e(address)}</span></li>`);
     if (phone) add(`phone:${phone}`,
-      `<li>${icon("phone", 17)}<span>${e(t("phone"))} <a href="tel:${e(phone)}">${e(contact.phone)}</a></span></li>`);
+      `<li>${icon("phone", 17)}<span><a href="tel:${e(phone)}" data-tooltip="${e(t("phone"))}">${e(contact.phone)}</a></span></li>`);
     if (email) add(`email:${email}`,
-      `<li>${icon("envelope", 17)}<span>${e(t("email"))} <a href="mailto:${e(email)}">${e(email)}</a></span></li>`);
+      `<li>${icon("envelope", 17)}<span><a href="mailto:${e(email)}" data-tooltip="${e(t("email"))}">${e(email)}</a></span></li>`);
     if (facebook) add(`facebook:${facebook}`,
       `<li>${icon("external", 17)}<a href="${href(facebook)}" target="_blank" rel="noopener">Facebook</a></li>`);
   }
