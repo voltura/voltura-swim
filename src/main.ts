@@ -50,7 +50,12 @@ let settings = restoreSettings();
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
 let cancelFavoriteReorder: (() => void) | undefined;
-const pageLanguage = () => isSwedishPage() ? "sv" : resolveLanguage(settings.language, navigator.languages);
+const preferredLanguage = () => resolveLanguage(settings.language, navigator.languages);
+function pageLanguage(): Language {
+  if (isSwedishPage()) return "sv";
+  if (cityForPath(routedPath())) return "en";
+  return preferredLanguage();
+}
 let locale = pageLanguage();
 let catalogue: Catalog | undefined;
 let fetchingCatalogue = false;
@@ -161,7 +166,7 @@ function hasLanguageVersion(path: string) {
   return !path || path === poolMapPath || Boolean(selectedFacility) || path.startsWith("counties/") || Boolean(cityForPath(path));
 }
 
-function applySettings(language = pageLanguage()) {
+function applySettings(language = locale) {
   locale = language;
   const path = routedPath();
   if (hasLanguageVersion(path)) {
@@ -1094,8 +1099,9 @@ function showSettings(showInstall = false) {
   const themes = themeIds.map(key => [key, t(key)] as [string, string]);
   const units: [DistanceUnits, string][] = [["metric", t("metric")], ["imperial", t("imperial")]];
   const flagStart = (language: keyof typeof languages) => `<img class="language-flag" src="${base}flags/${languageFlags[language]}.svg" width="24" height="18" alt="">`;
-  const flags = `<option value="auto"${settings.language === "auto" ? " selected" : ""}>${icon("globe", 18)}<span>${tHtml("automatic")}</span></option>`
-    + Object.entries(languages).map(([key, name]) => `<option lang="${e(key)}" value="${e(key)}"${key === settings.language ? " selected" : ""}>${flagStart(key as keyof typeof languages)}<span>${e(name)}</span></option>`).join("");
+  const displayedLanguage = preferredLanguage() === locale ? settings.language : locale;
+  const flags = `<option value="auto"${displayedLanguage === "auto" ? " selected" : ""}>${icon("globe", 18)}<span>${tHtml("automatic")}</span></option>`
+    + Object.entries(languages).map(([key, name]) => `<option lang="${e(key)}" value="${e(key)}"${key === displayedLanguage ? " selected" : ""}>${flagStart(key as keyof typeof languages)}<span>${e(name)}</span></option>`).join("");
   const installed = isInstalled();
   const canPrompt = Boolean(installEvent) && !installed;
   const installation = `<details${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml(installGuidance(navigator, installed, canPrompt), { install: t("install") })}</p>
@@ -1601,7 +1607,7 @@ document.addEventListener("change", event => {
     if (control.name === "preference-theme" && isTheme(control.value)) settings.theme = control.value;
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
     if (control.name === "preference-pointer-light" && control instanceof HTMLInputElement) settings.pointerLight = control.checked;
-    saveSettings(changedLanguage ? resolveLanguage(settings.language, navigator.languages) : undefined);
+    saveSettings(changedLanguage ? preferredLanguage() : undefined);
     if (changedLanguage) {
       render();
       restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
@@ -1695,7 +1701,7 @@ dialog.addEventListener("keydown", event => {
 window.addEventListener("popstate", () => {
   const previous = selectedFacility;
   selectedFacility = facilityId();
-  applySettings();
+  applySettings(pageLanguage());
   if (!selectedFacility && !coveragePage()) {
     view = isPoolMap(location.pathname) ? "map" : "list";
     const area = readDirectoryArea();
