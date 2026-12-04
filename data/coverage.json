@@ -85,6 +85,8 @@
     "sources": [
       "http://www.haninge.se/",
       "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/oppettider/",
+      "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/badplatser/",
+      "https://www.victoriahem.se/om-oss/aktuellt/valkommen-till-badet-i-brandbergen-i-sommar/",
       "https://www.smadalarogard.se/spa/dagspa/",
       "https://www.smadalarogard.se/spa/"
     ]
@@ -443,6 +445,7 @@
       "https://www.medley.se/vara-anlaggningar/",
       "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger",
       "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",
+      "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/inre-hamnens-badplatsomrade",
       "https://www.thelamphotel.se/spa/daylight",
       "https://www.thelamphotel.se/inforvistelsen"
     ]
@@ -1767,6 +1770,8 @@
       "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
       "https://kneippbyn.se/oppettider-priser-2027/",
       "https://www.aminnefritid.se/aktiviteter.html",
+      "https://www.sudersand.se/sv/aktiviteter/barn-och-familjeaktiviteter/pool-med-vattenrutschbana",
+      "https://www.sudersand.se/sv/oppettider",
       "https://www.wisbysim.se/sida/?ID=517699",
       "https://gotlandshem.se/kontakt/sa-funkar-det/for-dig-som-ar-hyresgast/vara-badpooler/"
     ]
@@ -1957,6 +1962,8 @@
     "status": "in review",
     "sources": [
       "https://www.borgholm.se/badhus",
+      "https://www.borgholm.se/kallbadhuset/",
+      "https://www.borgholm.se/boka-sport-fritid/",
       "https://borgholmsbadhus.se/oppettider/",
       "https://borgholmsbadhus.se/driftstatus/",
       "https://www.borgholm.se/akerbobadet/",

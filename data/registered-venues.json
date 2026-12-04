@@ -3530,8 +3530,8 @@
     "address": "Rimgattu 6 G",
     "district": "Björbo",
     "location": [
-      60.4572,
-      14.7345
+      60.4596048,
+      14.71155155
     ],
     "requiredText": "I Björbo finns en utebassäng som har öppet under sommaren",
     "contact": {
@@ -5893,7 +5893,7 @@
     "directory": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/friluftsliv-aret-runt/bad/?TLp=342004&lang=sv",
     "address": "Kockvägen 9",
     "district": "Sikfors",
-    "location": [65.53096, 21.20516],
+    "location": [65.5284052, 21.1986152],
     "pools": [{ "name": "Tempererad utomhuspool", "kind": "leisure" }],
     "visit": {
       "notes": ["Utomhuspoolen är gratis för alla. Se arrangörens aktuella sommartider; vädret kan påverka öppethållandet."],
@@ -14378,8 +14378,8 @@
     "district": "Veberöd",
     "address": "Näckrosvägen",
     "location": [
-      55.634165,
-      13.501442
+      55.6329955,
+      13.5038259
     ],
     "format": "seasonNotice",
     "environment": "outdoor",
@@ -48928,6 +48928,128 @@
         ]
       }
     ]
+  },
+  {
+    "id": "brandbergsbadet",
+    "name": "Brandbergsbadet",
+    "operator": "FC Brandbergen",
+    "municipalityCode": "0136",
+    "district": "Brandbergen",
+    "address": "Norra Kronans gata 420",
+    "location": [59.1702794, 18.17393035],
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/badplatser/",
+    "requiredText": "Brandbergsbadet",
+    "closedSelector": ".faq-block:has(h2:contains('Brandbergsbadet')) .faq-block__body",
+    "closedPattern": "Brandbergsbadet är stängt för säsongen",
+    "contactSourceOnly": true,
+    "pools": [
+      { "name": "Utomhusbassäng", "length": 25, "kind": "lap" },
+      { "name": "Barnbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["cafe"],
+    "visit": {
+      "notes": ["Fri entré under sommarsäsongen."],
+      "links": [
+        { "title": "Fastighetsägarens information om Brandbergsbadet", "url": "https://www.victoriahem.se/om-oss/aktuellt/valkommen-till-badet-i-brandbergen-i-sommar/" }
+      ]
+    },
+    "photoSources": [{
+      "publisher": "Haninge kommun / Tilda Frödén",
+      "images": [
+        { "url": "/siteassets/uppleva-och-gora/bad/brandbergsbadet-800x450.jpg", "caption": "Utomhusbassängen i Brandbergen" }
+      ]
+    }]
+  },
+  {
+    "id": "sudersands-utomhusbad",
+    "name": "Sudersands utomhusbad",
+    "operator": "Sudersand Resort",
+    "municipalityCode": "0980",
+    "district": "Fårö",
+    "address": "Fårö Sudersand 5650",
+    "location": [57.9550809, 19.25125535],
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://www.sudersand.se/sv/aktiviteter/barn-och-familjeaktiviteter/pool-med-vattenrutschbana",
+    "hoursUrl": "https://www.sudersand.se/sv/oppettider",
+    "requiredText": "Poolen",
+    "outdoorSummerOnly": "Stänger vid regn",
+    "outdoorSummerSelector": "article:has(h3[aria-label='Öppettider för Poolen'])",
+    "contact": { "phone": "0498-223536", "email": "info@sudersand.se" },
+    "pools": [
+      { "name": "Utomhuspool med vattenrutschbana", "kind": "leisure" },
+      { "name": "Barnpool", "kind": "leisure" }
+    ],
+    "visit": {
+      "notes": ["Sommartid säljs entrébiljetter i kiosken. Poolområdet stänger vid regn."]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "https://cdn.sanity.io/images/w1eymb15/production/d03aefeda431b558d551289e9707ddb3a114941f-1280x624.jpg", "preview": "https://cdn.sanity.io/images/w1eymb15/production/d03aefeda431b558d551289e9707ddb3a114941f-1280x624.jpg?w=680", "caption": "Sudersands utomhuspooler" }
+      ]
+    }]
+  },
+  {
+    "id": "inre-hamnens-bassangbad",
+    "name": "Inre hamnens bassängbad",
+    "operator": "Norrköpings kommun",
+    "municipalityCode": "0581",
+    "district": "Inre hamnen",
+    "address": "Kanontorget",
+    "location": [58.5947336, 16.20059],
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/inre-hamnens-badplatsomrade",
+    "requiredText": "I badplatsområdet finns två bassänger",
+    "closedSelector": ".pagecontent .factbox",
+    "closedPattern": "Bassängerna i Inre hamnen är tillfälligt avstängda på grund av algblomning",
+    "closureText": "Tillfälligt stängt på grund av algblomning",
+    "contact": { "phone": "011-15 00 00", "email": "kontakt@norrkoping.se" },
+    "pools": [
+      { "name": "Badbassäng med ramp", "kind": "leisure" },
+      { "name": "Badbassäng", "kind": "leisure" }
+    ],
+    "amenities": ["accessible"],
+    "visit": {
+      "notes": ["Fri entré. Ordinarie sommarsäsong är 31 maj–31 augusti, klockan 07.00–19.00. Kontrollera kommunens driftinformation före besöket."]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/images/18.4db05994188ba05ea2053c3/1688022811955/Ny_Inre-hamnen-2023-Norrkopings-kommun-2.jpg", "caption": "Badbassängerna i Inre hamnen" }
+      ]
+    }]
+  },
+  {
+    "id": "borgholms-kallbadhus",
+    "name": "Borgholms kallbadhus",
+    "operator": "Borgholms kommun",
+    "municipalityCode": "0885",
+    "district": "Borgholms hamn",
+    "location": [56.87925, 16.64505],
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://www.borgholm.se/kallbadhuset/",
+    "hoursUrl": "https://www.borgholm.se/boka-sport-fritid/",
+    "requiredText": "årskort eller familjekort",
+    "reservationOnly": true,
+    "pools": [
+      { "name": "Havsvattenbassäng på damavdelningen", "kind": "leisure" },
+      { "name": "Havsvattenbassäng på herravdelningen", "kind": "leisure" }
+    ],
+    "amenities": ["sauna"],
+    "booking": [
+      { "title": "Boka dagskort till kallbadhuset", "url": "https://bokning.borgholm.se/" }
+    ],
+    "visit": {
+      "notes": ["Boka dagskort i kommunens bokningstjänst för att få en passerkod. Bastun bokas separat."]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "/wp-content/uploads/2021/06/kallbadhuset-solnedgang-980x400.jpg", "caption": "Borgholms kallbadhus i hamnen" }
+      ]
+    }]
   },
   {
     "id": "kallan-hotell-spa",
