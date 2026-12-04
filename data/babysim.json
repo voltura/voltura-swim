@@ -669,5 +669,9 @@
   "hertso-badhus": {
     "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
     "evidence": "Hertsö badhus vecka \\d+"
+  },
+  "linneabassangen-uppsala": {
+    "url": "https://linneassimskola.se/FAQ",
+    "evidence": "bassänger som används för babysim bör således ha höga hygienkrav för alla som simmar där\\. I Linnéabassängen"
   }
 }

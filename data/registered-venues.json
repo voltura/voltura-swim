@@ -46915,5 +46915,164 @@
         ]
       }
     ]
+  },
+  {
+    "id": "linneabassangen-uppsala",
+    "name": "Linnéabassängen",
+    "operator": "Linnéas simskola",
+    "municipalityCode": "0380",
+    "district": "Boländerna",
+    "address": "Märstagatan 4",
+    "location": [
+      59.854651,
+      17.660507
+    ],
+    "format": "factsOnly",
+    "url": "https://linneassimskola.se/linneabassangen",
+    "requiredText": "Bassängen kan hyras både utan och med instruktör.",
+    "reservationOnly": true,
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "teaching",
+        "length": 12,
+        "temperature": [
+          34,
+          35
+        ]
+      }
+    ],
+    "amenities": [
+      "accessible",
+      "classes"
+    ],
+    "contact": {
+      "phone": "070-738 82 00",
+      "email": "info@linneassimskola.se"
+    },
+    "contactUrl": "https://linneabassangen.se/kontakt/",
+    "booking": [
+      {
+        "title": "Boka bassängen per timme",
+        "url": "https://linneabassangen.se/kontakt/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen kan hyras per timme med eller utan instruktör. Simskola och vattenträning förbokas.",
+        "Bassängen är 12 × 6 m och 1,3 m djup. Sittlyft finns."
+      ],
+      "links": [
+        {
+          "title": "Bassäng och hyresvillkor",
+          "url": "https://linneassimskola.se/linneabassangen"
+        },
+        {
+          "title": "Vattenträning på Linnéabassängen",
+          "url": "https://www.hydrohex.se/anlaggningen"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hagabadet-alvstranden",
+    "name": "Hagabadet Älvstranden",
+    "operator": "Hagabadet",
+    "municipalityCode": "1480",
+    "district": "Älvstranden",
+    "address": "Ceresplatsen 1",
+    "location": [
+      57.709154,
+      11.927058
+    ],
+    "format": "factsOnly",
+    "url": "https://www.hagabadet.se/utbud/spa/spa-alvstranden/",
+    "requiredText": "Ta några simtag i den större poolen",
+    "reservationOnly": true,
+    "pools": [
+      {
+        "name": "Stora poolen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Relaxpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea",
+      "hotTub"
+    ],
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://www.hagabadet.se/tjanster/purespa-entre/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Välj Hagabadet Älvstranden när du bokar. Spaentrén har 16-årsgräns."
+      ],
+      "links": [
+        {
+          "title": "Villkor för spaentré",
+          "url": "https://www.hagabadet.se/tjanster/purespa-entre/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hagabadet-drottningtorget",
+    "name": "Hagabadet Drottningtorget",
+    "operator": "Hagabadet",
+    "municipalityCode": "1480",
+    "district": "Drottningtorget",
+    "address": "Östra Larmgatan 4",
+    "location": [
+      57.70694,
+      11.97202
+    ],
+    "format": "factsOnly",
+    "url": "https://www.hagabadet.se/utbud/spa/spa-drottningtorget/",
+    "requiredText": "större pool med massagestrålar",
+    "reservationOnly": true,
+    "pools": [
+      {
+        "name": "Pool med massagestrålar",
+        "kind": "leisure"
+      },
+      {
+        "name": "Grund relaxpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://www.hagabadet.se/tjanster/purespa-entre/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Välj Hagabadet Drottningtorget när du bokar. Spaentrén har 16-årsgräns.",
+        "Hotellgäster från 12 år på Radisson Blu Scandinavia Hotel får besöka spaet med målsman under särskilda morgontider."
+      ],
+      "links": [
+        {
+          "title": "Villkor för spaentré",
+          "url": "https://www.hagabadet.se/tjanster/purespa-entre/"
+        }
+      ]
+    },
+    "hotel": "Radisson Blu Scandinavia Hotel"
   }
 ]
