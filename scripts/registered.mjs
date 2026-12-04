@@ -8274,7 +8274,7 @@ function parseAlvsbynWeeks($, venue, source, today) {
   const schedule = [];
   let period;
   let days = [];
-  const dayPattern = new RegExp("^(" + weekdays.join("|") + ")(?:\\s*(?:&|och|[-–])\\s*(" + weekdays.join("|") + "))?(?:\\s+\\d.*)?$", "iu");
+  const dayPattern = new RegExp("^(" + weekdays.join("|") + ")(?:\\s*(?:&|och|[-–])\\s*(" + weekdays.join("|") + "))?(?:\\s+(\\d.*))?$", "iu");
   for (const row of lines($, scope.find("h3,h4,p"))) {
     const numbered = row.match(/^vecka\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*$/iu);
     if (numbered) {
@@ -8285,7 +8285,7 @@ function parseAlvsbynWeeks($, venue, source, today) {
         .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(updated)) - Math.abs(Date.parse(b) - Date.parse(updated)))[0];
       const firstYear = new Date(addDays(first, 3)).getUTCFullYear();
       const last = isoWeekStart(firstYear + Number(endWeek < startWeek), endWeek);
-      period = { first, last, days: new Map() };
+      period = { first, last, days: new Map(), dates: new Map() };
       schedule.push(period);
       days = [];
       continue;
@@ -8294,8 +8294,16 @@ function parseAlvsbynWeeks($, venue, source, today) {
     const heading = row.match(dayPattern);
     if (heading) {
       // The municipal week headings and weekdays disambiguate mistyped dates in the schedule.
-      days = heading.slice(1).filter(Boolean).map(day => weekdays.indexOf(day.toLowerCase()));
-      for (const day of days) period.days.set(day, hours.map(() => []));
+      days = heading.slice(1, 3).filter(Boolean).map(day => weekdays.indexOf(day.toLowerCase()));
+      const dates = heading[3]?.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\/(\d{1,2})$/u);
+      for (const [index, day] of days.entries()) {
+        period.days.set(day, hours.map(() => []));
+        if (dates && Boolean(dates[2]) === (days.length === 2)) {
+          period.dates.set(day, [Number(dates[3]), Number(dates[index + 1])]);
+        } else {
+          period.dates.delete(day);
+        }
+      }
       continue;
     }
     if (!days.length) continue;
@@ -8313,18 +8321,31 @@ function parseAlvsbynWeeks($, venue, source, today) {
     for (const day of days) period.days.get(day)[groupIndex].push(...windows);
   }
   const exceptions = [];
-  for (const { first, last, days } of schedule) {
+  const publishedLanes = new Map();
+  const lapIndex = hours.findIndex(group => group.label === "Motionssim");
+  for (const { first, last, days, dates } of schedule) {
     for (let monday = first; monday <= last; monday = addDays(monday, 7)) {
       for (const [day, groups] of days) {
         const date = addDays(monday, day);
         for (const [index, group] of hours.entries()) addOverride(exceptions, group, date, groups[index]);
+        const [month, dayOfMonth] = dates.get(day) ?? [];
+        // Only offer exact lane counts on dates independently confirmed by the day and week headings.
+        const intervals = date >= today && Number(date.slice(5, 7)) === month && Number(date.slice(8, 10)) === dayOfMonth
+          ? groups[lapIndex] : [];
+        publishedLanes.set(date, (intervals ?? []).flatMap(({ start, end, note }) => {
+          const count = note?.match(/^([1-9]\d?)\s+ban(?:a|or)$/iu)?.[1];
+          return count ? [{ date, start, end, publicLanes: Number(count), activities: [] }] : [];
+        }));
       }
     }
   }
   if (!exceptions.some(entry => entry.to >= today)) throw new Error("No current Älvsbyn swimming schedule");
   const warning = lines($, scope.find("p")).find(row => /^Bubbelpoolen.*(?:ur funktion|avstängd|stängd)/iu.test(row));
   const notices = warning ? [{ text: warning, url: source.url, ongoing: true }] : [];
-  return { hours, exceptions, notices };
+  const windows = [...publishedLanes.values()].flat().sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+  const schedules = windows.length ? [{ title: "Motionssim och banor", ...source, length: hours[lapIndex].poolLength,
+    from: windows[0].date, to: windows.at(-1).date, windows }] : [];
+  return { hours, exceptions, notices, schedules };
 }
 
 function weekSpanTable($, { table = 0, tableCaption }) {

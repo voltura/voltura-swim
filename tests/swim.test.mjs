@@ -3989,10 +3989,10 @@ test("Bredbyn withholds conflicting lengths and retains corroborated lanes and s
   assert.equal((await run(20)).sections[0].pools[0].length, 20);
 });
 
-test("Eddahallen fills the reviewed lap length on fresh and retained pool inventories", async () => {
+test("Eddahallen fills the reviewed lap length and lane count on fresh and retained pool inventories", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(entry => entry.id === "eddahallen");
-  const openingHours = ["torsdag 3", "fredag 4", "lördag 5", "söndag 6", "måndag 7", "tisdag 8", "onsdag 9"].map((day, index) =>
+  const openingHours = ["fredag 4", "lördag 5", "söndag 6", "måndag 7", "tisdag 8", "onsdag 9", "torsdag 10"].map((day, index) =>
     ({ date: day + " december", time: "07:00–09:00", isToday: index === 0 }));
   const opening = '<main><script type="application/json" data-id="app_data_test">' +
     JSON.stringify({ items: [{ name: "Eddahallen", openingHours }] }) + "</script></main>";
@@ -4001,16 +4001,18 @@ test("Eddahallen fills the reviewed lap length on fresh and retained pool invent
     <p><strong>Multibassängen</strong>, aktivitets- och utbildningsbassäng.</p></div></div>`;
   const run = async (factsReadable, prior) => (await importRegistered(async url => url === venue.hoursUrl ? opening : facts,
     (key, fn) => key === venue.name || key === venue.url && factsReadable ? fn() : undefined,
-    prior, "2026-12-03T08:30:00Z", "2026-12-03"))[0];
+    prior, "2026-12-04T05:30:00Z", "2026-12-04"))[0];
   const refreshed = await run(true);
+  const { lanesSource } = venue.reviewedLapPoolLaneCounts["Motions-/simbassängen"];
   assert.deepEqual(refreshed.sections[0].pools, [
-    { name: "Motions-/simbassängen", kind: "lap", length: 25 }, { name: "Multibassängen", kind: "teaching" },
+    { name: "Motions-/simbassängen", kind: "lap", length: 25, lanes: 8, lanesSource },
+    { name: "Multibassängen", kind: "teaching" },
   ]);
   const prior = structuredClone(refreshed);
-  delete prior.sections[0].pools[0].length;
+  prior.sections[0].pools[0] = { name: "Motions-/simbassängen", kind: "lap" };
   const retained = await run(false, { facilities: [prior] });
   assert.deepEqual(retained.sections[0].pools, refreshed.sections[0].pools);
-  assert.equal(prior.sections[0].pools[0].length, undefined);
+  assert.deepEqual(prior.sections[0].pools[0], { name: "Motions-/simbassängen", kind: "lap" });
 });
 
 test("registered, dated public hours do not repeat and missing required sources stay unconfirmed", () => {
@@ -5111,6 +5113,30 @@ test("Bergsjö marks the published school break without assuming spring opening 
   assert.equal(parse("2027-01-11").closure, undefined);
   assert.equal(parse("2026-12-04", pool.replace("jullov är simhallen stängd", "jullov kan tiderna variera")).closure, undefined);
   assert.equal(parse("2026-12-04", pool, school.replace("2026–2027", "2025–2026")).closure, undefined);
+});
+
+test("Älvsbyn publishes lane counts only for explicit dates that agree with the timetable", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "alvsbyns-sportcenter");
+  const html = `<main><div class="content-block__container">
+    <h2>Öppettider Älvsbyns Sportcenter Simhall</h2>
+    <p>Vecka 49-51</p>
+    <p>Tisdag 1/1</p><p>Motionssim: 16:00-20:00 (1 bana)</p>
+    <p>Torsdag 3/12</p><p>Motionssim: 10:00-12:00 (hel bassäng) &amp; 16:00-20:00 (3 banor)</p>
+    <p>Fredag 4/12</p><p>Motionssim: 05:30-08:00 &amp; 10:00-12:00 (hel bassäng) &amp; 16:00-20:00 (1 bana)</p>
+    <p>Lördag &amp; Söndag 5-6/12</p><p>Motionssim: 09:00-10:00 (hel bassäng) &amp; 10:00-16:00 (1 bana)</p>
+    <p>Allmänbad: 10:00-16:00 (3 banor)</p>
+    </div><p>Senast uppdaterad: 2026-12-01</p></main>`;
+  const parse = today => parseRegistered(venue, html, undefined, today, today + "T12:00:00Z").sections[0];
+  const section = parse("2026-12-03");
+  assert.deepEqual(section.schedules[0].windows.map(({ date, start, end, publicLanes }) => [date, start, end, publicLanes]), [
+    ["2026-12-03", 960, 1200, 3], ["2026-12-04", 960, 1200, 1],
+    ["2026-12-05", 600, 960, 1], ["2026-12-06", 600, 960, 1],
+  ]);
+  assert.equal(section.schedules[0].length, 25);
+  assert.equal(section.schedules[0].url, venue.hoursUrl);
+  assert.equal(section.schedules[0].to, "2026-12-06");
+  assert.deepEqual(parse("2026-12-07").schedules, []);
 });
 
 test("public outdoor seasons use only their own published calendar edition", async () => {

@@ -3266,6 +3266,15 @@
   },
   {
     "id": "haparanda-simhall",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.haparanda.se/images/18.43efe22319ed46a4b3e25e0f/1784556872231/simhallen.jpg",
+          "checkedAt": "2026-12-03T23:44:00Z"
+        }
+      }
+    },
     "visitPages": [{
       "url": "https://www.haparanda.se/fritid-och-kultur/kultur-och-nojen/ga-gratis-med-kaikukortet",
       "requiredText": "^Aspenhallen \\(sim- och sporthall\\)$",
@@ -8872,6 +8881,15 @@
   },
   {
     "id": "burtrask-badhus",
+    "reviewedLapPoolLaneCounts": {
+      "Simbassäng": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://skelleftea.se/images/200.679bb0de199a31e39e81337/1759495551562/thumbnail_IMG_4722.webp",
+          "checkedAt": "2026-12-03T23:44:00Z"
+        }
+      }
+    },
     "visitPages": [{
       "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
       "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
@@ -8882,6 +8900,14 @@
         "pattern": "^Burträsk badhus: Medföljande kompis badar eller går på gym gratis\\.$",
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
+      }]
+    }, {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
+      "title": "Motionssim på Burträsk badhus",
+      "selector": "main p",
+      "rules": [{
+        "pattern": "^Vid allmänt bad erbjuder vi alltid 1(?:\\s*[-–]\\s*| eller )2 banor för motionssim\\.$",
+        "text": "Vid allmänt bad finns en eller två banor för motionssim."
       }]
     }],
     "amenitiesPages": [{
@@ -9030,6 +9056,15 @@
   },
   {
     "id": "byske-utebad",
+    "reviewedLapPoolLaneCounts": {
+      "25-metersbassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://karta.sundsvall.se/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Lantmateriet%3AOrtofoto50_25cm&STYLES=&SRS=EPSG%3A3857&BBOX=2363821%2C9594426%2C2364221%2C9594826&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng",
+          "checkedAt": "2026-12-03T23:44:00Z"
+        }
+      }
+    },
     "visitPages": [
       {
         "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/byske-utebad",
@@ -9136,6 +9171,11 @@
   },
   {
     "id": "byske-badhus",
+    "poolLaneCounts": {
+      "url": "https://byskehavsbad.se/byske/aktiviteter/aktivitetstips",
+      "headings": { "Simbassäng": "Byske badhus" },
+      "prefixes": { "Simbassäng": "Byske badhus ligger i centrala Byske." }
+    },
     "visitPages": [{
       "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
       "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
@@ -9211,6 +9251,15 @@
   },
   {
     "id": "eddahallen",
+    "reviewedLapPoolLaneCounts": {
+      "Motions-/simbassängen": {
+        "lanes": 8,
+        "lanesSource": {
+          "url": "https://cdn.sportadmin.se/1366/a4caee04373178890412921ea5fd34c693eca5c7d845cd07da95e03ba2cef6e3.docx",
+          "checkedAt": "2026-12-03T23:45:00Z"
+        }
+      }
+    },
     "visitPages": [{
       "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
       "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
@@ -11809,6 +11858,15 @@
   },
   {
     "id": "sparbanken-nord-sport-och-simhall",
+    "reviewedLapPoolLaneCounts": {
+      "Simbassäng": {
+        "lanes": 4,
+        "lanesSource": {
+          "url": "https://res.cloudinary.com/adaptiveimages-ncc/image/upload/f_auto,q_auto,w_1200/optimizely/000160ce-b892-431a-bedf-7226e2ceddcb/90318-en-arvidsjaurs-badhus-2-december-2025-20-90306.jpg",
+          "checkedAt": "2026-12-03T23:45:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
       "keys": ["hotTub", "sauna"],
@@ -31428,6 +31486,15 @@
   },
   {
     "id": "alvsbyns-sportcenter",
+    "reviewedLapPoolLaneCounts": {
+      "Simbassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://svensksimidrott.se/download/18.19d1f48718ecb77c888a63ca/1713440076776/Simsport_1988__2.pdf#page=46",
+          "checkedAt": "2026-12-04T05:06:00Z"
+        }
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.medley.se/alvsbyns-sportcenter",
       "selector": "article.post-footer",
@@ -31510,6 +31577,15 @@
   },
   {
     "id": "kalix-sportcity",
+    "reviewedLapPoolLaneCounts": {
+      "Stora bassängen": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.kalix.se/contentassets/a6d83b18a355443187ad118a1411820e/bad-foto-petra-nilsson.jpg",
+          "checkedAt": "2026-12-04T05:06:00Z"
+        }
+      }
+    },
     "poolTemperatures": {
       "url": "https://www.kalix.se/Uppleva/SportCity/Bad/",
       "selector": "main .page-article-introduction p, main .editor-content p",
@@ -31530,10 +31606,14 @@
     }],
     "visitPages": [{
       "url": "https://www.kalix.se/Uppleva/SportCity/",
-      "title": "Babybad på Kalix SportCity",
+      "title": "Bad på Kalix SportCity",
       "rules": [{
         "pattern": "Babybad 0.?3 år fredagar.+drop in! Ej ledarledd",
         "text": "Babybad på fredagar är drop-in utan ledare."
+      }, {
+        "selector": "main p",
+        "pattern": "^Motionssimbana finns oftast ute från kl\\.?\\s*14[.:]00 måndag\\s*[-–]\\s*fredag\\.?$",
+        "text": "På vardagar finns det oftast en motionssimbana från kl. 14.00."
       }]
     }],
     "name": "Kalix SportCity",
