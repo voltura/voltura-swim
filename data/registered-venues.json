@@ -11332,6 +11332,38 @@
   },
   {
     "id": "emmaboda-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.emmaboda.se/uppleva--gora/nyheter-for-uppleva-och-gora/nyheter-for-uppleva-och-gora/2026-10-20-gym-och-grupptraning-oppnar-igen-pa-bad--och-traningscenter.html",
+      "keys": ["gym", "classes", "sauna"],
+      "evidence": {
+        "gym": "Från och med öppningen finns gym, gruppträning, omklädningsrum, duschar och bastu tillgängliga som vanligt",
+        "classes": "Från och med öppningen finns gym, gruppträning, omklädningsrum, duschar och bastu tillgängliga som vanligt",
+        "sauna": "Från och med öppningen finns gym, gruppträning, omklädningsrum, duschar och bastu tillgängliga som vanligt"
+      }
+    }, {
+      "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/bad.html",
+      "keys": ["hotTub"],
+      "evidence": { "hotTub": "koppla av i vår bubbelpool" }
+    }, {
+      "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/oppettider.html",
+      "keys": ["hotTub"],
+      "unavailableEvidence": { "hotTub": "^Badet tillfälligt stängt\\.$" }
+    }],
+    "visitPages": [{
+      "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/oppettider.html",
+      "title": "Badstängningen i Emmaboda",
+      "rules": [{
+        "pattern": "^Badet tillfälligt stängt\\.$",
+        "text": "Bubbelpoolen är stängd så länge baddelen håller stängt."
+      }]
+    }, {
+      "url": "https://www.emmaboda.se/uppleva--gora/nyheter-for-uppleva-och-gora/nyheter-for-uppleva-och-gora/2026-10-20-gym-och-grupptraning-oppnar-igen-pa-bad--och-traningscenter.html",
+      "title": "Träningen på Emmaboda bad- och träningscenter",
+      "rules": [{
+        "pattern": "Från och med öppningen finns gym, gruppträning, omklädningsrum, duschar och bastu tillgängliga som vanligt",
+        "text": "Kommunen meddelade att gymmet, gruppträningen på land och bastun öppnade igen den 20 oktober 2026."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/om-oss.html",
       "keys": ["cafe"],
@@ -11353,7 +11385,6 @@
       { "name": "Barnbassängen", "kind": "teaching", "temperature": [28, 28] },
       { "name": "Hoppbassängen", "kind": "leisure", "temperature": [28, 28] }
     ],
-    "amenities": ["sauna", "hotTub", "gym", "classes"],
     "visit": {
       "links": [
         { "title": "Badpriser", "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/priser.html" },
@@ -11693,8 +11724,19 @@
     "id": "more-bad-och-simhall",
     "amenitiesPages": [{
       "url": "https://morehotell.com/simhall-relax",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "I relaxen har vi två bubbelpooler samt en loungegrupp" }
+      "keys": ["relaxArea", "hotTub"],
+      "evidence": {
+        "relaxArea": "I relaxen har vi två bubbelpooler samt en loungegrupp",
+        "hotTub": "I relaxen har vi (?<count>två) bubbelpooler"
+      }
+    }],
+    "visitPages": [{
+      "url": "https://morehotell.com/simhall-relax",
+      "title": "Relaxbokning på Möre bad & simhall",
+      "rules": [{
+        "pattern": "^Relaxen rymmer upp till 6 personer per bokning\\.$",
+        "text": "Relaxen bokas separat och tar upp till sex personer per bokning."
+      }]
     }],
     "name": "Möre bad & simhall",
     "municipalityCode": "0834",
@@ -28497,6 +28539,12 @@
   },
   {
     "id": "akerbobadet",
+    "amenitiesPages": [{
+      "url": "https://www.borgholm.se/akerbobadet/",
+      "selector": ".page-content li:contains('Vattengympa onsdag')",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattengympa onsdag, klockan" }
+    }],
     "amenitiesPage": {
       "url": "https://www.borgholm.se/akerbobadet/",
       "selector": ".page-content p:contains('Poolen och kiosken stänger')",
@@ -28515,7 +28563,7 @@
     "location": [57.166479, 17.004777],
     "contact": { "phone": "0485-881 49", "email": "akerbobadet@borgholm.se" },
     "pools": [{ "name": "Inomhusbassängen", "kind": "leisure", "length": 12.5, "temperature": [33, 33] }],
-    "amenities": ["sauna", "classes"],
+    "amenities": ["sauna"],
     "visit": {
       "links": [
         { "title": "Badets öppettider och priser", "url": "https://www.borgholm.se/akerbobadet/" },
@@ -28551,7 +28599,6 @@
       { "name": "Utomhusbassängen", "kind": "lap", "length": 25 },
       { "name": "Plaskpoolen", "kind": "leisure" }
     ],
-    "amenities": ["classes"],
     "photoSources": []
   },
   {
@@ -31215,6 +31262,23 @@
   },
   {
     "id": "familjebadet-savsjo",
+    "amenitiesPages": [{
+      "url": "https://savsjo.se/kultur-och-fritid/familjebadet/relaxbad.html",
+      "keys": ["relaxArea", "hotTub"],
+      "evidence": {
+        "relaxArea": "^I vår relaxdel, som är en öppen del av simhallen, finns en bubbelpool",
+        "hotTub": "^I vår relaxdel, som är en öppen del av simhallen, finns en bubbelpool"
+      }
+    }],
+    "visitPages": [{
+      "url": "https://savsjo.se/kultur-och-fritid/familjebadet/relaxbad.html",
+      "title": "Fredagens relaxbad på Familjebadet",
+      "rules": [{
+        "heading": "Relaxbad på fredagar",
+        "pattern": "^Observera att du behöver boka din plats via bokningssystemet\\..+Åldersgräns 18 år\\.$",
+        "text": "Fredagens särskilda relaxbad har 18-årsgräns och behöver bokas i förväg."
+      }]
+    }],
     "name": "Familjebadet Sävsjö",
     "operator": "Sävsjö kommun",
     "municipalityCode": "0684",
@@ -31260,7 +31324,6 @@
     ],
     "amenities": [
       "sauna",
-      "hotTub",
       "classes"
     ],
     "photoSources": [
@@ -31562,6 +31625,17 @@
   },
   {
     "id": "ljungby-simhall",
+    "visitPages": [{
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad",
+      "title": "Hoppbassäng och relaxsim i Ljungby",
+      "rules": [{
+        "pattern": "hoppbassäng med en-meterssvikt och tre-meters trampolin",
+        "text": "Äventyrsbadets hoppbassäng har en enmeterssvikt och en tremeterstrampolin."
+      }, {
+        "pattern": "^Relaxsim innebär att vi sänker belysningen, tänder levande ljus och spelar lugn musik.+från 8 år tillsammans med vuxen\\.$",
+        "text": "Relaxsim är ett simpass med dämpad belysning och lugn musik. Barn från 8 år kan delta i vuxens sällskap."
+      }]
+    }],
     "amenitiesPage": { "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad", "accessibilityGuide": { "pattern": "^Både simhallen och äventyrsdelens pooler är tillgängliga för personer med funktionsnedsättning och duschvagn finns\\. Rutschbana och spacebowl nås enbart med trappa\\." } },
     "name": "Ljungby simhall och äventyrsbad",
     "municipalityCode": "0781",
