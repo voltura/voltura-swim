@@ -8235,8 +8235,8 @@
     },
     "photoSources": [{
       "images": [{
-        "url": "https://h24-original.s3.amazonaws.com/174583/15004341-fMj7Q.jpg",
-        "preview": "https://dst15js82dk7j.cloudfront.net/174583/40259972-c7skZ.jpg",
+        "url": "https://dst15js82dk7j.cloudfront.net/174583/91491525-ioKJn.jpg",
+        "preview": "https://dst15js82dk7j.cloudfront.net/174583/91491524-Ra742.jpg",
         "caption": "Bassängen i Kustparksbadet"
       }]
     }]
@@ -12750,7 +12750,13 @@
         { "title": "Besöksinformation", "url": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus/innan-du-besoker-sjoparksbadet" }
       ]
     },
-    "photoSources": [{ "selector": "img[src*='Kontaktkort_simhall']" }]
+    "photoSources": [{
+      "url": "https://gallivare.se/turismen/languages/visit-gallivare-english/companies---list/2025-06-17-sjoparksbadet",
+      "images": [{
+        "url": "/images/18.b41c67318c43029cc41295/1701952024156/G%C3%A4llivare%20badhus.png",
+        "preview": "/images/18.b41c67318c43029cc41295/1701952024156/x480p/G%C3%A4llivare%20badhus.png"
+      }]
+    }]
   },
   {
     "id": "hakkas-simhall",
@@ -12926,11 +12932,12 @@
     },
     "photoSources": [
       {
-        "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/svappavaara-simhall.html",
+        "url": "https://kiruna.se/utbildning--barnomsorg/grundskola/grundskolor/svappavaara-skola.html",
         "images": [
           {
-            "url": "https://kiruna.imagevault.app/publishedmedia/9eky6hiv4k10jwi1zva2/IMG_3422.jpg",
-            "caption": "Svappavaara simhall"
+            "url": "/images/18.2e59645a1a04204a2ad1b51e/1788264501654/Svappavaara_skola-1-2%20(1).webp",
+            "preview": "/images/18.2e59645a1a04204a2ad1b51e/1788264501654/x480p/Svappavaara_skola-1-2%20(1).webp",
+            "caption": "Svappavaara skola"
           }
         ]
       }
@@ -38747,6 +38754,23 @@
   },
   {
     "id": "boxholms-simhall",
+    "photoSources": [
+      {
+        "publisher": "Boxholmshus",
+        "images": [
+          {
+            "url": "/images/18.2dca28161830bbb176e57ff1/1662554131554/(3)%20IMG_0849.jpg",
+            "preview": "/images/18.2dca28161830bbb176e57ff1/1662554131554/x480p/(3)%20IMG_0849.jpg",
+            "caption": "Stora bassängen i Boxholms simhall"
+          },
+          {
+            "url": "/images/18.37331ab51839b542bd75bd77/1664970918647/(2)%20IMG_0858.jpg",
+            "preview": "/images/18.37331ab51839b542bd75bd77/1664970918647/x480p/(2)%20IMG_0858.jpg",
+            "caption": "Snabbana i Boxholms simhall"
+          }
+        ]
+      }
+    ],
     "name": "Boxholms simhall",
     "municipalityCode": "0560",
     "operator": "Boxholms simhall",
