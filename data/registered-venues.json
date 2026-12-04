@@ -43584,7 +43584,7 @@
     "municipalityCode": "2380",
     "format": "factsOnly",
     "url": "https://www.strawberry.se/spa/sverige/ostersund/relax-clarion-hotel-grand-ostersund/",
-    "hoursUrl": "https://www.tickster.com/se/sv/events/eyanjnfpzczzmjj/2026-02-13/breakfast-and-relax",
+    "hoursUrl": "https://www.strawberry.se/event/breakfast-relax-tickster-c45u9klj0t055ur-eyanjnfpzczzmjj/",
     "requiredText": "Tillgång till relaxavdelningen – pool, gym, bastu",
     "environment": "indoor",
     "district": "Östersund",
@@ -43626,7 +43626,7 @@
         },
         {
           "title": "Villkor för Breakfast & Relax",
-          "url": "https://www.tickster.com/se/sv/events/eyanjnfpzczzmjj/2026-02-13/breakfast-and-relax"
+          "url": "https://www.strawberry.se/event/breakfast-relax-tickster-c45u9klj0t055ur-eyanjnfpzczzmjj/"
         }
       ]
     },
