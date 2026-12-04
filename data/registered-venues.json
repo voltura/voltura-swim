@@ -38641,5 +38641,830 @@
         ]
       }
     ]
+  },
+  {
+    "id": "furuboda-simhall",
+    "name": "Furuboda simhall",
+    "operator": "Föreningen Furuboda",
+    "municipalityCode": "1290",
+    "format": "furubodaPublicSwim",
+    "url": "https://furuboda.se/mat-och-moten/uthyrning-och-aktiviteter/simhall/",
+    "address": "Furubodavägen 247",
+    "district": "Yngsjö",
+    "location": [
+      55.84383,
+      14.213439
+    ],
+    "pools": [
+      {
+        "name": "Stora bassängen",
+        "temperatureApproximate": 28
+      },
+      {
+        "name": "Lilla bassängen",
+        "temperatureApproximate": 33
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "accessible"
+    ],
+    "contact": {
+      "phone": "044-781 46 45"
+    },
+    "visit": {
+      "notes": [
+        "Rehab-badet på måndagar och onsdagar har separata tider.",
+        "Bastu på torsdagar kl. 14:00–17:00 mot extra avgift."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://furuboda.se/mat-och-moten/uthyrning-och-aktiviteter/simhall/"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "djuronaset",
+    "name": "Djurönäset",
+    "operator": "Djurönäset",
+    "municipalityCode": "0120",
+    "url": "https://www.djuronaset.com/spa/dagspa/",
+    "requiredText": "25-meters inomhuspool",
+    "environment": "mixed",
+    "address": "Seregårdsvägen 1",
+    "district": "Djurhamn",
+    "location": [
+      59.2993018,
+      18.6742472
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Infinitypool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa bokas separat utan övernattning.",
+        "Normalt 16-årsgräns. Barn är välkomna på utvalda tider under lov. Infinitypoolen har 4-årsgräns."
+      ],
+      "links": [
+        {
+          "title": "Spa med barn",
+          "url": "https://www.djuronaset.com/spa/spa-med-barn/"
+        }
+      ]
+    },
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://bokning.djuronaset.com/se/standalone-extras"
+      }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "loka-brunn-vattensalongen",
+    "name": "Loka Brunn – Vattensalongen",
+    "operator": "Loka Brunn",
+    "municipalityCode": "1863",
+    "url": "https://lokabrunn.se/vart-spa/",
+    "hoursUrl": "https://boka.lokabrunn.se/sv/extras",
+    "requiredText": "Ingen måltid ingår",
+    "environment": "mixed",
+    "address": "Loka Brunn",
+    "district": "Grythyttan",
+    "location": [
+      59.6049126,
+      14.4796504
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng med motström",
+        "length": 12,
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré kan bokas utan övernattning eller måltid.",
+        "16-årsgräns utanför särskilda barntider. Utomhusbassängerna är stängda vid −15 °C eller kallare."
+      ],
+      "links": [
+        {
+          "title": "Dagspa och familjedagspa",
+          "url": "https://lokabrunn.se/dagpaket/"
+        }
+      ]
+    },
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://boka.lokabrunn.se/sv/extras"
+      }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "hagabadet-haga",
+    "name": "Hagabadet Haga",
+    "operator": "Hagabadet",
+    "municipalityCode": "1480",
+    "url": "https://www.hagabadet.se/utbud/spa/spa-haga/",
+    "requiredText": "Spadag på Hagabadet i Haga",
+    "address": "Haga Östergata 6",
+    "district": "Haga",
+    "location": [
+      57.6992964,
+      11.9563595
+    ],
+    "pools": [
+      {
+        "name": "Ägget",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "visit": {
+      "notes": [
+        "Välj Hagabadet Haga när du bokar. Spaentrén har 16-årsgräns."
+      ],
+      "links": [
+        {
+          "title": "Villkor för spaentré",
+          "url": "https://www.hagabadet.se/en/tjanster/purespa-entrance/?switch_language=1"
+        }
+      ]
+    },
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://www.hagabadet.se/utbud/spa/spa-haga/"
+      }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "sturebadet",
+    "name": "Sturebadet",
+    "operator": "Sturebadet",
+    "municipalityCode": "0180",
+    "url": "https://sturebadet.se/produkter/sturebadsdag",
+    "address": "Sturegallerian 36",
+    "district": "Östermalm",
+    "location": [
+      59.3361035,
+      18.0741012
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "length": 14,
+        "temperature": [
+          29,
+          29
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "relaxArea"
+    ],
+    "visit": {
+      "notes": [
+        "Bassängbad ingår i den bokningsbara Sturebadsdagen."
+      ],
+      "links": [
+        {
+          "title": "Inför ditt besök",
+          "url": "https://sturebadet.se/produkter/sturebadsdag/infor-besok"
+        }
+      ]
+    },
+    "format": "sturebadetDayPass",
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://sturebadet.se/produkter/sturebadsdag"
+      }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "warmbadhuset-vastervik",
+    "name": "Warmbadhuset",
+    "operator": "Slottsholmen",
+    "municipalityCode": "0883",
+    "url": "https://slottsholmen.com/spa/",
+    "requiredText": "Spaentré kan bokas tisdag",
+    "factsSelector": "div:has(> a[href*=\"maps/place/Warmbadhuset\"])",
+    "address": "Slottsholmsvägen 10",
+    "district": "Västervik",
+    "location": [
+      57.7606715,
+      16.641167
+    ],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "temperature": [
+          27,
+          28
+        ],
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "contact": {
+      "email": "warmbadhuset@slottsholmen.com",
+      "phone": "0490-795 800"
+    },
+    "visit": {
+      "notes": [
+        "Spaentré bokas tisdag–söndag i mån av plats.",
+        "Åldersgräns 16 år i målsmans sällskap. Söndag kl. 09:00–12:30 är barn från 5 år välkomna i målsmans sällskap."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://slottsholmen.com/spa/"
+        }
+      ]
+    },
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://slottsholmen.com/spa/"
+      }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "frost-spa-hundfjallet",
+    "name": "Frost Spa Hundfjället",
+    "operator": "SkiStar",
+    "municipalityCode": "2023",
+    "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+    "hoursUrl": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/frost-spa-access/",
+    "requiredText": "inne och utomhuspool",
+    "environment": "mixed",
+    "address": "Hundfjällsvägen 10",
+    "district": "Hundfjället",
+    "location": [
+      61.17788,
+      12.96493
+    ],
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "visit": {
+      "notes": [
+        "Spaentrén gäller i två timmar. Kontrollera lediga tider för aktuell säsong hos SkiStar."
+      ],
+      "links": [
+        {
+          "title": "Spaentré och åldersgränser",
+          "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/frost-spa-access/"
+        }
+      ]
+    },
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/"
+      }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "oasen-bad-motion-kungsholmen",
+    "name": "Oasen Bad & Motion",
+    "operator": "Oasen Bad & Motion",
+    "municipalityCode": "0180",
+    "format": "oasenKungsholmen",
+    "memberSwimming": true,
+    "url": "https://www.oasenbadmotion.com/utbud/pool",
+    "hoursUrl": "https://www.oasenbadmotion.com/medlemskap",
+    "hoursCalendarUrl": "https://www.oasenbadmotion.com/bokaschema",
+    "address": "Gjörwellsgatan 34",
+    "district": "Kungsholmen",
+    "location": [
+      59.3269649,
+      18.0143878
+    ],
+    "contact": {
+      "phone": "08-545 609 80",
+      "email": "info@oasenbadmotion.com"
+    },
+    "amenities": [
+      "sauna",
+      "gym",
+      "classes"
+    ],
+    "visit": {
+      "notes": [
+        "Motionssim ingår i medlemskap och följer bassängschemat. Kontakta Oasen om du vill veta vad som gäller för ett enstaka motionssim.",
+        "Familjesim kräver årsmedlemskap. En medlem får ta med två barn."
+      ],
+      "links": [
+        {
+          "title": "Medlemskap och priser",
+          "url": "https://www.oasenbadmotion.com/medlemskap"
+        },
+        {
+          "title": "Ordinarie öppettider och helgdagar",
+          "url": "https://www.oasenbadmotion.com/kontakt--oeppettider"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "melonenbadet",
+    "name": "Melonenbadet",
+    "operator": "Wisby Simsällskap",
+    "municipalityCode": "0980",
+    "format": "datedVisbySummerPools",
+    "url": "https://www.wisbysim.se/sida/?ID=517699",
+    "environment": "outdoor",
+    "district": "Visby",
+    "address": "Irisdalsgatan 29B",
+    "pools": [
+      {
+        "name": "Uppvärmd utomhusbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "cafe"
+    ],
+    "visit": {
+      "notes": [
+        "Dagsbiljett säljs under sommarsäsongen. Gotlandshems hyresgäster badar gratis."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.wisbysim.se/sida/?ID=517699"
+        },
+        {
+          "title": "Adresser och hyresgästvillkor",
+          "url": "https://gotlandshem.se/kontakt/sa-funkar-det/for-dig-som-ar-hyresgast/vara-badpooler/"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "terra-novabadet",
+    "name": "Terra Novabadet",
+    "operator": "Wisby Simsällskap",
+    "municipalityCode": "0980",
+    "format": "datedVisbySummerPools",
+    "url": "https://www.wisbysim.se/sida/?ID=517699",
+    "environment": "outdoor",
+    "district": "Visby",
+    "address": "Bryggargatan 22",
+    "pools": [
+      {
+        "name": "Uppvärmd utomhusbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "cafe"
+    ],
+    "visit": {
+      "notes": [
+        "Dagsbiljett säljs under sommarsäsongen. Gotlandshems hyresgäster badar gratis."
+      ],
+      "links": [
+        {
+          "title": "Badentré och biljettpriser",
+          "url": "https://www.wisbysim.se/sida/?ID=517699"
+        },
+        {
+          "title": "Adresser och hyresgästvillkor",
+          "url": "https://gotlandshem.se/kontakt/sa-funkar-det/for-dig-som-ar-hyresgast/vara-badpooler/"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "garden-spa-ronneby-brunn",
+    "name": "Garden Spa Ronneby Brunn",
+    "operator": "Ronneby Brunn",
+    "municipalityCode": "1081",
+    "format": "factsOnly",
+    "url": "https://ronnebybrunn.se/garden-spa/spa-2/",
+    "hoursUrl": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/",
+    "requiredText": "För ej boende gäster",
+    "address": "Reddvägen 2",
+    "district": "Ronneby",
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré säljs även till besökare som inte bor på hotellet. Barn har särskilda badtider."
+      ],
+      "links": [
+        {
+          "title": "Spaentré och öppettider",
+          "url": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/"
+        },
+        {
+          "title": "Boka dagspa",
+          "url": "https://boka.ronnebybrunn.se/extras"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "soderkopings-brunn-spa",
+    "name": "Söderköpings Brunn Spa",
+    "operator": "Söderköpings Brunn",
+    "municipalityCode": "0582",
+    "format": "factsOnly",
+    "url": "https://sbrunn.se/spa/",
+    "requiredText": "Ej boende",
+    "environment": "mixed",
+    "address": "Skönbergagatan 35",
+    "district": "Söderköping",
+    "location": [
+      58.479171,
+      16.330662
+    ],
+    "contact": {
+      "phone": "0121-109 00",
+      "email": "info@sbrunn.se"
+    },
+    "pools": [
+      {
+        "name": "Stor utomhuspool",
+        "kind": "leisure",
+        "temperature": [
+          28,
+          28
+        ]
+      },
+      {
+        "name": "Sittpool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spabesök",
+        "url": "https://sbrunn.se/spa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Spaentré säljs separat även för besökare som inte bor på hotellet."
+      ],
+      "links": [
+        {
+          "title": "Spaentré och öppettider",
+          "url": "https://sbrunn.se/spa/"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "storkyrkobadet",
+    "name": "Storkyrkobadet",
+    "operator": "Stockholms stad",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "memberSwimming": true,
+    "reservationOnly": true,
+    "url": "https://foreningsservice.stockholm/hitta-idrottsanlaggningar-som-bokas/idrottsanlaggning/storkyrkobadet",
+    "requiredSourceHeading": "Storkyrkobadet",
+    "requiredText": "kan annars bokas av framför allt föreningar",
+    "closedSelector": "main p:contains('Bassängen är stängd på grund av underhållsarbeten')",
+    "closedPattern": "Bassängen är stängd på grund av underhållsarbeten",
+    "closureText": "Bassängen är stängd för underhåll. Datum för återöppning saknas.",
+    "district": "Gamla stan",
+    "address": "Tyska stallplan 2–4",
+    "location": [59.32353079, 18.07267912],
+    "pools": [{ "name": "Bassäng" }],
+    "visit": {
+      "notes": ["Simklubben Neptun listar badet som en simlokal. När bassängen åter öppnar, kontrollera vilka medlemsaktiviteter som kan bokas där."],
+      "links": [
+        { "title": "Simklubben Neptuns simlokaler", "url": "https://www.skneptun.se/kontakt" },
+        { "title": "Medlemskap och bokning", "url": "https://medlem.skneptun.se/" }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "yasuragi",
+    "name": "Yasuragi",
+    "operator": "Yasuragi",
+    "municipalityCode": "0182",
+    "format": "factsOnly",
+    "url": "https://yasuragi.se/japanska-badet/vara-bad-och-kallor",
+    "hoursUrl": "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket",
+    "requiredText": "japanska badet",
+    "environment": "mixed",
+    "district": "Saltsjö-Boo",
+    "address": "Hamndalsvägen 8",
+    "location": [
+      59.3458001,
+      18.2404829
+    ],
+    "pools": [
+      {
+        "name": "Stora badet",
+        "kind": "leisure",
+        "temperature": [
+          35,
+          35
+        ]
+      },
+      {
+        "name": "Varma utomhuskällor",
+        "kind": "leisure",
+        "temperatureApproximate": 39
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa",
+        "url": "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dag- och kvällspaket inkluderar det japanska badet."
+      ],
+      "links": [
+        {
+          "title": "Inför ditt besök",
+          "url": "https://yasuragi.se/infor-ditt-besok"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "almunge-simhall",
+    "name": "Almunge simhall",
+    "operator": "Uppsala kommun",
+    "municipalityCode": "0380",
+    "district": "Almunge",
+    "address": "Almungeberg 10",
+    "location": [
+      59.866509476148224,
+      18.072642487736246
+    ],
+    "format": "factsOnly",
+    "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/almunge-simhall/",
+    "requiredText": "privatpersoner kan boka simhallen per timme",
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka bassängen per timme",
+        "url": "https://uppsala.ibgo.se/#/Booking/Search"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Bassäng",
+        "kind": "teaching",
+        "length": 12,
+        "temperature": [
+          28,
+          32
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna"
+    ],
+    "contact": {
+      "phone": "018-727 13 90",
+      "email": "bokning@uppsala.se"
+    },
+    "visit": {
+      "notes": [
+        "Privatpersoner kan hyra bassängen per timme. Skolor har företräde dagtid.",
+        "Vattnet är 32 °C tisdag–torsdag och 28 °C övriga dagar.",
+        "Arrangören Nakenkultur har särskilda klädfria badtillfällen som är öppna för alla."
+      ],
+      "links": [
+        {
+          "title": "Priser för kommunens bokningsbara lokaler",
+          "url": "https://www.uppsala.se/kultur-idrott-fritid/boka/prislista/"
+        },
+        {
+          "title": "Klädfria badtillfällen",
+          "url": "https://www.naturism.se/serie/almunge-simhall/"
+        },
+        {
+          "title": "Karta till sim- och sporthallen",
+          "url": "https://arenorochfastigheter.uppsala.se/idrotts--och-fritidsanlaggningar/bad/almunge-sim-sporthall/"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "spangabadet",
+    "name": "Spångabadet",
+    "operator": "Stockholms stad",
+    "municipalityCode": "0180",
+    "district": "Spånga",
+    "address": "Solhemsvägen 46",
+    "location": [
+      59.37862395,
+      17.89381285
+    ],
+    "format": "factsOnly",
+    "url": "https://foreningsservice.stockholm/hitta-idrottsanlaggningar-som-bokas/idrottsanlaggning/spangahallen",
+    "requiredSourceHeading": "Spångahallen",
+    "requiredText": "Badet kallas ibland för Spångabadet",
+    "reservationOnly": true,
+    "memberSwimming": true,
+    "booking": [
+      {
+        "title": "Boka simskola i Spånga",
+        "url": "https://mona.on-courze.app/sv/schedule?facilities=14"
+      },
+      {
+        "title": "Simträning och kursanmälan",
+        "url": "https://www.sparvagensim.se/sida/?ID=601903"
+      }
+    ],
+    "pools": [
+      {
+        "name": "25-metersbassängen",
+        "length": 25,
+        "lanes": 4,
+        "kind": "lap"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bassängen används för skolbad, simkurser och föreningsträning. Kontrollera tillgängliga grupper hos arrangören."
+      ],
+      "links": [
+        {
+          "title": "Simkurser och entré",
+          "url": "https://monasimskola.com/platser/simskola-stockholm/spanga-simhall/"
+        },
+        {
+          "title": "Föreningens simlokaler",
+          "url": "https://www.kappis.se/om-foreningen/simhallar/"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "ribersborgs-kallbadhus",
+    "name": "Ribersborgs kallbadhus",
+    "operator": "Ribersborgs Kallbadhus",
+    "municipalityCode": "1280",
+    "format": "factsOnly",
+    "url": "https://www.ribersborgskallbadhus.se/bad",
+    "requiredText": "två stora utomhusbassänger (havsbassänger)",
+    "district": "Ribersborg",
+    "address": "Limhamnsvägen, brygga 1",
+    "location": [55.604893, 12.9657333],
+    "environment": "outdoor",
+    "pools": [{ "name": "Havsbassäng", "quantity": 2, "kind": "leisure" }],
+    "amenities": ["sauna", "cafe"],
+    "contact": { "phone": "040-26 03 66", "email": "info@ribersborgskallbadhus.se" },
+    "visit": {
+      "notes": [
+        "Betald entré omfattar två byggda havsbassänger. Huvudregeln är separata dam- och herravdelningar. Badkläder är valfria i bassängerna."
+      ],
+      "links": [
+        { "title": "Badentré och biljettpriser", "url": "https://www.ribersborgskallbadhus.se/bad" }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "sundinska-vreten",
+    "name": "Sundinska Vreten",
+    "operator": "Region Västmanland",
+    "municipalityCode": "1980",
+    "district": "Västerås",
+    "address": "Sundinska Vreten, Västmanlands sjukhus",
+    "format": "factsOnly",
+    "url": "https://vastmanland.rbu.se/bad/",
+    "requiredText": "två varmbassänger",
+    "memberSwimming": true,
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Anmäl dig till RBU:s bad",
+        "url": "https://vastmanland.rbu.se/bad/"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "quantity": 2,
+        "kind": "teaching"
+      }
+    ],
+    "amenities": [
+      "accessible"
+    ],
+    "visit": {
+      "notes": [
+        "RBU Västerås ordnar bad med föranmälan. Två prova-på-tillfällen är kostnadsfria, sedan krävs medlemskap.",
+        "Det finns taklyftar, duschstolar och duschsängar."
+      ],
+      "links": [
+        {
+          "title": "Badanmälan och medlemsvillkor",
+          "url": "https://vastmanland.rbu.se/bad/"
+        },
+        {
+          "title": "Regionens bassängkontakt",
+          "url": "https://regionvastmanland.se/halsa-och-vard/hitta-vard/hjalpmedel-och-habilitering-i-vastmanland/"
+        }
+      ]
+    },
+    "photoSources": []
   }
 ]

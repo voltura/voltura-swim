@@ -76,6 +76,23 @@ const bookingRequiredCopy: Record<Exclude<Language, "en">, string> = {
   "pt-PT": "Reserva obrigatória",
   "zh-TW": "須預約",
 };
+const swimAccessCopy: Record<Exclude<Language, "en">, [string, string, string]> = {
+  sv: ["Badtillträde", "Utan medlemskap", "Bad för medlemmar"],
+  da: ["Adgang til svømning", "Uden medlemskab", "Svømning for medlemmer"],
+  de: ["Zugang zum Schwimmen", "Ohne Mitgliedschaft", "Schwimmen für Mitglieder"],
+  es: ["Acceso a la piscina", "Sin afiliación", "Natación para socios"],
+  fr: ["Accès à la piscine", "Sans adhésion", "Natation pour les membres"],
+  is: ["Aðgangur að sundi", "Án aðildar", "Sund fyrir félagsmenn"],
+  it: ["Accesso alla piscina", "Senza iscrizione", "Nuoto per soci"],
+  ja: ["プールの利用条件", "会員登録不要", "会員向け遊泳"],
+  nl: ["Toegang tot het zwembad", "Zonder lidmaatschap", "Zwemmen voor leden"],
+  nb: ["Adgang til svømming", "Uten medlemskap", "Svømming for medlemmer"],
+  pl: ["Dostęp do pływalni", "Bez członkostwa", "Pływanie dla członków"],
+  fi: ["Pääsy uimaan", "Ilman jäsenyyttä", "Uintia jäsenille"],
+  "pt-BR": ["Acesso à piscina", "Sem associação", "Natação para associados"],
+  "pt-PT": ["Acesso à piscina", "Sem adesão", "Natação para sócios"],
+  "zh-TW": ["泳池入場方式", "無需會籍", "會員游泳"],
+};
 const operatorFilterCopy: Record<Exclude<Language, "en">, string> = {
   sv: "Visa bad som drivs av {operator}",
   da: "Vis svømmebade drevet af {operator}",
@@ -113,6 +130,9 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
   ...Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label])),
   filterByOperator: operatorFilterCopy[locale as Exclude<Language, "en">],
   bookingRequired: bookingRequiredCopy[locale as Exclude<Language, "en">],
+  swimAccess: swimAccessCopy[locale as Exclude<Language, "en">][0],
+  withoutMembership: swimAccessCopy[locale as Exclude<Language, "en">][1],
+  memberSwimming: swimAccessCopy[locale as Exclude<Language, "en">][2],
   facilityAmenities: facilityAmenitiesCopy[locale as Exclude<Language, "en">],
 }])) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
 

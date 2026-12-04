@@ -167,6 +167,8 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     aria-label="${operatorFilterLabel}" title="${operatorFilterLabel}">${facilityOperatorLogo(facility, true)}</button>` : "";
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming,
     reservationOnly: sections.every(section => section.reservationOnly), summarizeWindow: !compact });
+  const memberAccess = sections.some(section => section.memberSwimming)
+    ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : "";
   const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
   const matchBadge = matchesFilters ? `<span class="feature filter-match">${icon("check", 14)}${e(t("matchesFilters"))}</span>` : "";
   const availableAmenities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
@@ -185,7 +187,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${grab}${favoriteButton}
       ${distancePill}
     </div>
-    <div class="compact-facts">${cardStatus.badge}${matchBadge}
+    <div class="compact-facts">${cardStatus.badge}${memberAccess}${matchBadge}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
       ${operatorFilter}${rated}
@@ -217,7 +219,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       <button class="more-features" data-action="more-features" hidden></button>
     </div></div>
     </div>
-    <div class="card-status">${cardStatus.markup}
+    <div class="card-status">${cardStatus.markup}${memberAccess}
       ${remainingHours.length ? `<div class="today-line"><span>${e(cardStatus.summarized ? t("laterToday") : hoursLabel)}</span>${intervals(remainingHours, t)}</div>` : ""}
       ${laneInfo.length ? `<div class="today-line">${laneInfo.map(item => `<span>${item.length ? e(formatLengths([item.length], locale, units)) + " · " : ""}${e(t("publicLanes", { count: item.count }))}</span>`).join("")}</div>` : ""}
       ${disruption ? `<a class="notice-link" href="${link}#notices" data-nav="detail">${icon("warning", 16)}${e(t("notices"))}</a>` : ""}
@@ -316,7 +318,8 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
   const date = localClock(now).date;
   const overrides = [...new Set(section.exceptions.filter(item => item.to >= date).flatMap(item => [item.from, item.to]))].sort().slice(0, 7);
   return `<section class="panel"><div class="panel-title"><h2>${icon(section.environment)}${e(t(section.environment))}</h2>
-    <div class="status-stack">${statusBadge(status, ctx, { reservationOnly }).markup}</div></div>
+    <div class="status-stack">${statusBadge(status, ctx, { reservationOnly }).markup}
+      ${section.memberSwimming ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : ""}</div></div>
     ${section.address ? `<p class="muted">${e(section.address)}</p>` : ""}
     ${section.sources.hours.referenceDate ? `<p class="muted">${e(t("checked", { date: formattedDate(section.sources.hours.referenceDate, locale) }))} ·
       <a href="${href(section.sources.hours.url)}" target="_blank" rel="noopener">${e(t("currentHours"))}</a></p>` : ""}

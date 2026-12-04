@@ -36,6 +36,98 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("Furuboda lists public swimming separately from the sauna and rehabilitation", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "furuboda-simhall");
+  const page = `<main>
+    <h4>Öppettider – allmänbad</h4>
+    <p>Bastun är endast öppen torsdagar 14.00-17.00 mot extra avgift.</p>
+    <p><strong>Torsdagar:</strong> 14.00–17.45<br><strong>Fredagar:</strong> 14.00–18.45</p>
+    <p>Vi har stängt på röda dagar.</p>
+    <h4>Rehab-bad</h4>
+    <p>Måndagar: 11.30–13.30<br>Onsdagar: 17.30–20.00</p>
+  </main>`;
+  const checkedAt = "2026-12-04T13:00:00Z";
+  const parse = html => parseRegistered(venue, html, html, "2026-12-04", checkedAt);
+  const facility = parse(page);
+  const section = facility.sections[0];
+  assert.deepEqual(section.hours.map(group => [group.label, group.week]), [
+    ["Allmänbad", [[], [], [], [{ start: 840, end: 1065 }], [{ start: 840, end: 1125 }], [], []]],
+  ]);
+  assert.deepEqual(section.sources.hours, { url: venue.url, checkedAt });
+  assert(section.holidays.some(rule => rule.name === "juldagen" && rule.kind === "closed"));
+  assert.throws(() => parse(page.replace("Öppettider – allmänbad", "Bastutider")), /Missing Furuboda public swim hours/u);
+  assert.throws(() => parse(page.replace("14.00–17.45", "se separat anslag")), /Invalid Furuboda public swim hours/u);
+});
+
+test("Sturebadet reads the selected operator page from its published website data", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "sturebadet");
+  const dayPass = { props: { name: "Sturebadsdag", path: "/produkter/sturebadsdag", config: { props: { rows: [
+    { props: { html: "<h2>En dag av harmoni</h2><p>När du ankommer till din bokade tid.</p>" } },
+    { props: { html: "<h2>Bassängbad</h2><p>Vår 14 meter långa bassäng håller en temperatur på 29 grader.</p>" } },
+  ] } } } };
+  const rivalPage = { props: { name: "Annat erbjudande", path: "/produkter/annat", config: { props: {
+    html: "<h2>Bassängbad</h2><p>Vår 25 meter långa bassäng håller en temperatur på 31 grader.</p>",
+  } } } };
+  const html = routes => `<html><head><script>window.HOMEPAGE_CONFIG = ${JSON.stringify({ config: { routes } })};</script></head></html>`;
+  const parse = routes => parseRegistered(venue, html(routes), html(routes), "2026-12-04", "2026-12-04T12:00:00Z");
+  const section = parse([rivalPage, dayPass]).sections[0];
+  assert.equal(section.reservationOnly, true);
+  assert.equal(section.pools[0].length, 14);
+  assert.deepEqual(section.pools[0].temperature, [29, 29]);
+  assert.equal(section.pools[0].temperatureSource.url, venue.url);
+  assert.equal(section.sources.facts.url, venue.url);
+  assert.equal(section.sources.hours.checkedAt, "");
+  assert.throws(() => parse([rivalPage]), /Missing Sturebadet day pass/u);
+});
+
+test("Oasen refreshes the member timetable link without supplying public swim hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "oasen-bad-motion-kungsholmen");
+  const terms = "<main><p>Motionssimning ingår enligt bassängschema.</p><p>Gjörwellsgatan 34</p></main>";
+  const facts = "<main><p>Storlek: 16.5m x 11m</p><p>Temperatur: 27-29 grader</p><p>Gjörwellsgatan 34</p></main>";
+  const date = "2026-12-04";
+  const checkedAt = date + "T12:00:00Z";
+  const parse = links => parseRegistered(venue, terms, facts, date, checkedAt, undefined, undefined, links);
+  const index = '<a href="/uploads/public/POOL.pdf">Bassängschema</a><a href="/uploads/other/JUL.pdf">Julschema</a>';
+  const oasen = parse(index);
+  const section = oasen.sections[0];
+  assert.equal(section.memberSwimming, true);
+  assert.deepEqual(section.schedules, [{ title: "Bassängschema (PDF)", url: new URL("/uploads/public/POOL.pdf", venue.url).href }]);
+  assert.deepEqual(parse('<a href="https://example.com/uploads/fake/POOL.pdf">Bassängschema</a>').sections[0].schedules,
+    [{ title: "Bassängschema", url: venue.hoursCalendarUrl }]);
+  assert.equal(section.pools[0].length, 16.5);
+  assert.deepEqual(section.pools[0].temperature, [27, 29]);
+  assert.equal(section.sources.hours.checkedAt, "");
+  const find = filters => findFacilities([oasen, facility("furuboda-simhall")], { ...initialFilters(), ...filters },
+    "name", undefined, new Date(checkedAt), true).map(result => result.facility.id);
+  assert.equal(find({}).length, 2);
+  assert.deepEqual(find({ access: "memberSwimming" }), [venue.id]);
+  assert.deepEqual(find({ access: "withoutMembership" }), ["furuboda-simhall"]);
+  assert.deepEqual(find({ access: "memberSwimming", open: true }), []);
+});
+
+test("the Visby pool schedule is limited to the operator's published season and holidays", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const page = `<main><p>Poolerna på Terra Nova (Terra Nova torg) och Melonen (Irisdalsgatan)</p>
+    <h2>Öppettider 2026</h2><p>Öppet varje dag mellan 15 juni och 17 augusti kl. 11-18 (Midsommarafton stängt).</p>
+    <h2>Priser</h2><p>Endagsbiljett</p></main>`;
+  for (const id of ["melonenbadet", "terra-novabadet"]) {
+    const venue = venues.find(entry => entry.id === id);
+    const parse = date => parseRegistered(venue, page, page, date, date + "T12:00:00Z").sections[0];
+    const section = parse("2026-06-18");
+    const [swim] = section.hours;
+    assert.equal(section.sources.hours.checkedAt, "2026-06-18T12:00:00Z");
+    assert.deepEqual(publicHoursFor(section, swim, "2026-06-18"), [{ start: 660, end: 1080 }]);
+    assert.deepEqual(publicHoursFor(section, swim, "2026-06-19"), []);
+    assert.equal(publicHoursFor(section, swim, "2026-08-18"), null);
+    assert.equal(parse("2026-12-04").closure.text, "Stängt för säsongen");
+    assert.equal(parse("2027-06-18").hours.length, 0);
+    assert.equal(parse("2027-06-18").sources.hours.checkedAt, "");
+  }
+});
+
 test("Sävsjö baby swim stays restricted and its holiday uncertainty leaves public hours intact", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "familjebadet-savsjo");

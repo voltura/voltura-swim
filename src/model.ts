@@ -94,6 +94,7 @@ export type Section = {
   outdoorStatusRequired?: boolean;
   statusRequired?: boolean;
   reservationOnly?: boolean;
+  memberSwimming?: true;
 };
 export type Facility = {
   id: string;

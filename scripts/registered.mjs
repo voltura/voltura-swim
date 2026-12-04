@@ -13420,6 +13420,102 @@ function parseSeason($, venue, source, today) {
   return {};
 }
 
+function parseSturebadetDayPass($, venue, source) {
+  const marker = "window.HOMEPAGE_CONFIG = ";
+  const script = $("script").toArray().map(node => $(node).html()?.trim()).find(value => value?.startsWith(marker));
+  if (!script) throw new Error("Missing published Sturebadet page data");
+  const config = JSON.parse(script.slice(marker.length).replace(/;$/u, ""));
+  const page = config.config?.routes?.find(route => route.props?.path === new URL(source.url).pathname)?.props;
+  if (page?.name !== "Sturebadsdag" || !page.config) throw new Error("Missing Sturebadet day pass");
+  const components = [page.config];
+  const content = [];
+  while (components.length) {
+    const component = components.pop();
+    for (const [key, value] of Object.entries(component)) {
+      if (value && typeof value === "object") components.push(value);
+      if (key === "html" && typeof value === "string") content.push(normal(load(value)("body").text()));
+    }
+  }
+  const pool = content.find(text => text.startsWith("Bassängbad"));
+  const measurements = pool?.match(/(\d+(?:[.,]\d+)?) meter långa bassäng.{0,100}temperatur på (\d{2}) grader/iu);
+  if (!measurements || !content.some(text => text.includes("din bokade tid"))) {
+    throw new Error("Missing Sturebadet day-pass pool evidence");
+  }
+  const temperature = Number(measurements[2]);
+  return { reservationOnly: true, booking: venue.booking,
+    pools: [{ name: "Simbassäng", kind: "leisure", length: Number(measurements[1].replace(",", ".")),
+      temperature: [temperature, temperature], temperatureSource: { ...source } }] };
+}
+
+function parseOasenKungsholmen($, venue, source, _today, schedulePage) {
+  const membership = normal($("body").text());
+  if (!membership.includes("Gjörwellsgatan 34") || !/Motionssimning ingår enligt bassängschema/iu.test(membership)) {
+    throw new Error("Missing Oasen Kungsholmen membership terms at " + source.url);
+  }
+  const index = venue.hoursCalendarUrl;
+  const origin = new URL(index).origin;
+  const schedules = new Set((schedulePage?.("a[href]").toArray() ?? []).flatMap(node => {
+    if (!/^Bassängschema(?:\s|$)/iu.test(normal(schedulePage(node).text()))) return [];
+    const url = URL.parse(schedulePage(node).attr("href"), index);
+    return url?.origin === origin && /^\/uploads\/[^/]+\/[^/]+\.pdf$/iu.test(url.pathname) ? [url.href] : [];
+  }));
+  const [pdf] = schedules;
+  return { schedules: [schedules.size === 1
+    ? { title: "Bassängschema (PDF)", url: pdf }
+    : { title: "Bassängschema", url: index }] };
+}
+
+function oasenKungsholmenPools($, source) {
+  const text = normal($("body").text());
+  const size = text.match(/Storlek:\s*(\d+(?:[.,]\d+)?)\s*m\s*[x×]\s*\d+(?:[.,]\d+)?\s*m/iu);
+  const temperature = text.match(/Temperatur:\s*(\d{2})\s*[-–]\s*(\d{2})\s*grader/iu);
+  if (!text.includes("Gjörwellsgatan 34") || !size || !temperature || Number(temperature[1]) > Number(temperature[2])) {
+    throw new Error("Missing Oasen Kungsholmen pool measurements at " + source.url);
+  }
+  return [{ name: "Motionsbassäng", kind: "lap", length: Number(size[1].replace(",", ".")),
+    temperature: [Number(temperature[1]), Number(temperature[2])], temperatureSource: source }];
+}
+
+function parseVisbySummerPools($, _venue, source, today) {
+  const edition = heading($, "^Öppettider 20\\d{2}$");
+  const year = normal(edition.text()).match(/20\d{2}$/u)?.[0];
+  const text = normal($("body").text());
+  const [, first, last, start, end] = text.match(/Öppet varje dag mellan (\d{1,2} \p{L}+) och (\d{1,2} \p{L}+) kl\.\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\s*\(Midsommarafton stängt\)/iu) ?? [];
+  const from = year && first && dateOf(first, today, year);
+  const to = year && last && dateOf(last, today, year);
+  const intervals = start && clockRanges(`${start}:00–${end}:00`);
+  if (!from || !to || from > to || !intervals?.length ||
+      !/Terra Nova \(Terra Nova torg\) och Melonen \(Irisdalsgatan\)/iu.test(text) || !/Endagsbiljett/iu.test(text)) {
+    throw new Error("Missing verified Visby outdoor pool season at " + source.url);
+  }
+  if (today > year + "-12-31") return {};
+  const swim = { ...makeGroup({ label: "Bassäng", kind: "swim" }, Array.from({ length: 7 }, () => intervals), source),
+    validFrom: from, validTo: to };
+  return { hours: [swim], holidays: [{ name: "Midsommarafton", kind: "closed" }],
+    ...(today < from || today > to ? { closure: { from: today < from ? today : addDays(to, 1),
+      to: today < from ? addDays(from, -1) : year + "-12-31", text: "Stängt för säsongen", url: source.url } } : {}) };
+}
+
+function parseFurubodaPublicSwim($, _venue, source) {
+  const publicSwim = heading($, "^Öppettider\\s*[-–—]\\s*allmänbad$");
+  const rows = lines($, publicSwim.nextUntil("h1,h2,h3,h4"));
+  const week = weekdays.map(() => []);
+  const publishedDays = new Set();
+  for (const row of rows) {
+    const day = row.match(weekdayStart)?.[0].toLowerCase();
+    if (!day) continue;
+    const times = row.slice(day.length).match(/^(?:ar)?\s*:\s*(.+)$/u)?.[1];
+    const intervals = times && clockRanges(times);
+    if (!intervals || publishedDays.has(day)) throw new Error("Invalid Furuboda public swim hours: " + row);
+    publishedDays.add(day);
+    week[weekdays.indexOf(day)] = intervals;
+  }
+  if (!week.some(intervals => intervals.length)) throw new Error("Missing Furuboda public swim hours");
+  const holidays = rows.some(row => /stängt på röda dagar/iu.test(row))
+    ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
+  return { hours: [makeGroup({ label: "Allmänbad", kind: "swim" }, week, source)], holidays };
+}
+
 function parseTjarnhedPool($, _venue, source, today) {
   const rows = lines($, $(".template-text p"));
   const swim = makeGroup({ label: "Utomhusbassäng", kind: "swim" }, emptyWeek(), source);
@@ -16235,6 +16331,10 @@ const parsers = {
   datedOrmobadet: parseOrmobadet,
   osterasbadet: parseOsterasbadet,
   ersbodabadet: parseErsbodabadet,
+  furubodaPublicSwim: parseFurubodaPublicSwim,
+  oasenKungsholmen: parseOasenKungsholmen,
+  sturebadetDayPass: parseSturebadetDayPass,
+  datedVisbySummerPools: parseVisbySummerPools,
   factsOnly: parseSeason,
 };
 
@@ -16347,8 +16447,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     from: today, to: month === 3 && nextWeek.slice(5) > "03-31" ? today.slice(0, 4) + "-03-31" : nextWeek,
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
-  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason"].includes(venue.format);
-  const scheduleMayBeUnpublished = ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet"].includes(venue.format);
+  const seasonal = ["summer", "seasonNotice", "factsOnly", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass"].includes(venue.format);
+  const scheduleMayBeUnpublished = ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedVisbySummerPools"].includes(venue.format);
   if ((seasonal || scheduleMayBeUnpublished && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
@@ -16377,7 +16477,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const section = {
     id: venue.id, name: venue.name, environment: venue.environment ?? "indoor", website: venue.url,
     district: venue.district, ...factsData, hours: [...hours, ...(irregular.hours ?? [])], exceptions: [...exceptions, ...irregular.exceptions], closure, holidays,
-    notices: [...notices, ...irregular.notices], pools: venue.pools ?? [],
+    notices: [...notices, ...irregular.notices], pools: timetable.pools ?? venue.pools ?? [],
     amenities: {
       ...supplementalAmenities, ...reviewedAmenities,
       ...Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key =>
@@ -16386,12 +16486,18 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     },
     statusRequired: Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
+    ...(venue.memberSwimming && { memberSwimming: true }),
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
     booking: timetable.booking ?? venue.booking ?? [], sources: { hours: timetable.hoursSource ?? source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(timetable.bookingSource && { booking: timetable.bookingSource }),
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
+  if (venue.format === "oasenKungsholmen") {
+    section.pools = parsedFactsPage
+      ? oasenKungsholmenPools(parsedFactsPage, { url: factsUrl, checkedAt })
+      : previousSection?.pools ?? section.pools;
+  }
   if (venue.format === "datedOrnskoldsvik") {
     const booking = published("main a[href]").filter((_, node) => normal(published(node).text()) === "Boka lokal").first().attr("href");
     if (booking) {

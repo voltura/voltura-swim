@@ -27,7 +27,9 @@
     "status": "in review",
     "sources": [
       "http://www.varmdo.se/",
-      "https://www.varmdo.se/gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html"
+      "https://www.varmdo.se/gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html",
+      "https://www.djuronaset.com/spa/dagspa/",
+      "https://bokning.djuronaset.com/se/standalone-extras"
     ]
   },
   {
@@ -133,7 +135,16 @@
       "http://www.stockholm.se/",
       "https://motionera.stockholm/trana-gymma-simma/simhallarna/",
       "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/",
-      "https://motionera.stockholm/hitta-utomhusbassang/"
+      "https://motionera.stockholm/hitta-utomhusbassang/",
+      "https://sturebadet.se/produkter/sturebadsdag",
+      "https://www.oasenbadmotion.com/medlemskap",
+      "https://www.oasenbadmotion.com/utbud/pool",
+      "https://www.oasenbadmotion.com/bokaschema",
+      "https://foreningsservice.stockholm/hitta-idrottsanlaggningar-som-bokas/idrottsanlaggning/storkyrkobadet",
+      "https://www.skneptun.se/kontakt",
+      "https://foreningsservice.stockholm/hitta-idrottsanlaggningar-som-bokas/idrottsanlaggning/spangahallen",
+      "https://monasimskola.com/platser/simskola-stockholm/spanga-simhall/",
+      "https://www.kappis.se/om-foreningen/simhallar/"
     ]
   },
   {
@@ -148,7 +159,9 @@
     "municipalityCode": "0182",
     "status": "in review",
     "sources": [
-      "http://www.nacka.se/"
+      "http://www.nacka.se/",
+      "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket",
+      "https://yasuragi.se/japanska-badet/vara-bad-och-kallor"
     ]
   },
   {
@@ -252,7 +265,9 @@
       "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/",
       "https://fyrishov.se/infor-besoket/oppettider/",
       "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/",
-      "https://www.simkraften.se/balingebadet"
+      "https://www.simkraften.se/balingebadet",
+      "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/almunge-simhall/",
+      "https://arenorochfastigheter.uppsala.se/idrotts--och-fritidsanlaggningar/bad/almunge-sim-sporthall/"
     ]
   },
   {
@@ -575,7 +590,8 @@
       "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
       "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet.html",
       "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Segevangsbadet.html",
-      "https://www.skran.se/sida/?ID=281670"
+      "https://www.skran.se/sida/?ID=281670",
+      "https://www.ribersborgskallbadhus.se/bad"
     ]
   },
   {
@@ -760,7 +776,8 @@
       "https://goteborg.se/wps/portal?uri=gbglnk%3A202631171313178",
       "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048",
       "https://www.slsgoteborg.se/sorredsbadet/",
-      "https://kristinedal.nu/var-traning/simhall"
+      "https://kristinedal.nu/var-traning/simhall",
+      "https://www.hagabadet.se/utbud/spa/spa-haga/"
     ]
   },
   {
@@ -923,7 +940,9 @@
       "https://www.hellefors.se/open_badhus.html",
       "https://www.hellefors.se/om_badhus.html",
       "https://www.hellefors.se/19487.html",
-      "https://www.hellefors.se/bada.html"
+      "https://www.hellefors.se/bada.html",
+      "https://lokabrunn.se/vart-spa/",
+      "https://boka.lokabrunn.se/sv/extras"
     ]
   },
   {
@@ -1073,7 +1092,9 @@
       "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
       "https://kokpunkten.se/infor-besoket/oppettider/",
       "https://tillberga.se/verksamhet/tillbergabadet/",
-      "https://www.vasterassim.nu/fredriksbergsbadet/"
+      "https://www.vasterassim.nu/fredriksbergsbadet/",
+      "https://vastmanland.rbu.se/bad/",
+      "https://regionvastmanland.se/halsa-och-vard/hitta-vard/hjalpmedel-och-habilitering-i-vastmanland/"
     ]
   },
   {
@@ -1593,7 +1614,9 @@
       "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar",
       "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
       "https://kneippbyn.se/oppettider-priser-2027/",
-      "https://www.aminnefritid.se/aktiviteter.html"
+      "https://www.aminnefritid.se/aktiviteter.html",
+      "https://www.wisbysim.se/sida/?ID=517699",
+      "https://gotlandshem.se/kontakt/sa-funkar-det/for-dig-som-ar-hyresgast/vara-badpooler/"
     ]
   },
   {
@@ -1635,7 +1658,8 @@
     "sources": [
       "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html",
       "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
-      "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/oppettider.html"
+      "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/oppettider.html",
+      "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/"
     ]
   },
   {
@@ -2080,7 +2104,8 @@
       "https://www.blackstads-if.com/blackstadsif-poolen",
       "https://vastervikresort.se/upplev/bada/upplevelsebadet/",
       "https://www.campa.se/kustcamp-gamleby/solviken/",
-      "https://www.campa.se/kustcamp-gamleby/om-oss/oppettider-gamleby/"
+      "https://www.campa.se/kustcamp-gamleby/om-oss/oppettider-gamleby/",
+      "https://slottsholmen.com/spa/"
     ]
   },
   {
@@ -2390,7 +2415,9 @@
       "https://malung-salen.se/kultur-och-fritid/badplatser",
       "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
       "https://www.stoten.se/att-gora/bad-bastu/",
-      "https://www.stoten.se/oppettider/"
+      "https://www.stoten.se/oppettider/",
+      "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+      "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/frost-spa-access/"
     ]
   },
   {
@@ -2666,7 +2693,8 @@
     "sources": [
       "https://www.soderkoping.se/friluftsbadet",
       "https://www.soderkoping.se/turism/barnens-soderkoping/badplatser/?view=search",
-      "https://sbrunn.se/om/"
+      "https://sbrunn.se/om/",
+      "https://sbrunn.se/spa/"
     ],
     "note": "Friluftsbadet är en offentlig bassänganläggning. Söderköpings Brunn erbjuder spa."
   },
@@ -2717,6 +2745,13 @@
       "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/simskola-babysim-och-minisim.html",
       "https://www.essunga.se/download/18.74ff4ef318f999f9b84d1c5/1717489776520/Justerat%20protokoll%20kommustyrelsen%202024-05-29.pdf#page=21",
       "https://www.vastsverige.com/essunga-nossebro/essunga/jonslundsbadet/"
+    ]
+  },
+  {
+    "municipalityCode": "1290",
+    "status": "in review",
+    "sources": [
+      "https://furuboda.se/mat-och-moten/uthyrning-och-aktiviteter/simhall/"
     ]
   }
 ]

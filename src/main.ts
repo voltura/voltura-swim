@@ -219,6 +219,9 @@ function filtersForm() {
       </select></label>
       <label>${tHtml("length")}<select name="length">${lengthOptions()}</select></label>
       <label>${tHtml("temperature")}<select name="temperature">${ordinalOptions([[0, t("any")], ...[27, 28, 29, 30, 32].map(value => [value, `≥ ${value} °C`] as [number, string])], filters.temperature)}</select></label>
+      <label>${tHtml("swimAccess")}<select name="access">
+      ${ordinalOptions([["", t("any")], ["withoutMembership", t("withoutMembership")], ["memberSwimming", t("memberSwimming")]], filters.access)}
+      </select></label>
       <label class="operator-field">${tHtml("operator")}<select class="operator-select" name="operator"><button><selectedcontent></selectedcontent></button>${operatorOptions}</select></label>
     </div>
     <fieldset class="geography-fields"><legend>${tHtml("location")}</legend><div class="field-selects">
@@ -507,7 +510,7 @@ function syncFilters() {
         .map(({ code, name }): [string, string] => [code, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"));
       select.innerHTML = ordinalOptions([["", t("allMunicipalities")], ...area], filters.municipality);
     } else if (select.name === "radius") select.value = String(filters.radius || 50);
-    else select.value = String(filters[select.name as "environment" | "length" | "temperature" | "operator" | "county"]);
+    else select.value = String(filters[select.name as "environment" | "access" | "length" | "temperature" | "operator" | "county"]);
   }
   root.querySelector('[data-action="near-me"]')?.setAttribute("aria-pressed", String(Boolean(filters.radius)));
   const radiusField = root.querySelector<HTMLElement>("#radius-field");
@@ -522,12 +525,13 @@ function renderChips() {
   const focused = document.activeElement as HTMLElement | null;
   const focusKey = chips.contains(focused) ? focused?.dataset.remove ?? focused?.dataset.action : undefined;
   const badge = root.querySelector<HTMLElement>(".filter-count")!;
-  const filterCount = [filters.environment, filters.length, filters.temperature, filters.operator, filters.county || filters.municipality || filters.radius].filter(Boolean).length + filters.amenities.size;
+  const filterCount = [filters.environment, filters.access, filters.length, filters.temperature, filters.operator, filters.county || filters.municipality || filters.radius].filter(Boolean).length + filters.amenities.size;
   badge.hidden = !filterCount;
   badge.textContent = filterCount ? new Intl.NumberFormat(locale).format(filterCount) : "";
   const items = Object.entries({
     query: filters.query.trim(), open: filters.open ? t("openNow") : "",
     environment: filters.environment ? t(filters.environment) : "",
+    access: filters.access ? t(filters.access) : "",
     length: filters.length ? formatLengths([filters.length], locale, settings.units) : "",
     temperature: filters.temperature ? `≥ ${filters.temperature} °C` : "",
     operator: filters.operator,
@@ -1242,7 +1246,7 @@ document.addEventListener("click", event => {
     else if (remove === "area") { filters.county = ""; filters.municipality = ""; }
     else if (remove === "radius") filters.radius = 0;
     else if (remove === "exclude") filters.exclude = undefined;
-    else if (remove === "query" || remove === "environment" || remove === "operator") filters[remove] = "";
+    else if (remove === "query" || remove === "environment" || remove === "access" || remove === "operator") filters[remove] = "";
     else if (remove === "length" || remove === "temperature") filters[remove] = 0;
     else filters.amenities.delete(remove as AmenityKey);
     syncFilters();
@@ -1407,6 +1411,7 @@ document.addEventListener("change", event => {
     renderResults();
   } else if (control.name === "operator") { filters.operator = control.value; renderResults(); }
   else if (control.name === "environment") { filters.environment = control.value as typeof filters.environment; renderResults(); }
+  else if (control.name === "access") { filters.access = control.value as typeof filters.access; renderResults(); }
   else if (control.name === "length" || control.name === "temperature") { filters[control.name] = Number(control.value); renderResults(); }
   else if (control.name === "amenities" && control instanceof HTMLInputElement) {
     if (control.checked) filters.amenities.add(control.value as AmenityKey);
