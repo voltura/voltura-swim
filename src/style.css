@@ -248,8 +248,12 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .municipality-map .county-link text { font-size:15px; stroke-width:3px; }
 .municipality-map .county-link:is(:hover, :focus-visible, [data-legend-highlight]) .municipality-shape { fill:var(--accent); stroke:var(--ink); stroke-width:2.5; }
 .municipality-legend { list-style:none; margin:0; padding:3px; max-height:610px; overflow:auto; display:grid; gap:4px; }
-.municipality-legend a { display:flex; align-items:center; gap:9px; min-height:44px; padding:5px 8px; border-radius:8px; background:var(--surface); font-weight:650; }
+.municipality-legend a { position:relative; display:flex; align-items:center; gap:9px; min-height:44px; padding:5px 8px; border-radius:8px;
+  background:var(--surface); font-weight:650; transition:transform 150ms ease, box-shadow 150ms ease; }
 .municipality-legend a:hover, .municipality-legend a:focus-visible { background:var(--tint); }
+@media (hover:hover) {
+  .municipality-legend a:hover { z-index:1; transform:translateY(-1px); box-shadow:var(--panel-shadow); }
+}
 .municipality-legend small { display:block; color:var(--subtle); font-weight:500; }
 .municipality-key { width:12px; height:12px; flex:none; border:1px solid #45595a; border-radius:3px; background:var(--municipality-fill); }
 .municipality-arm { width:26px; height:30px; object-fit:contain; flex:none; }
