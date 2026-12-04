@@ -4,6 +4,23 @@ import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "../sc
 import { salaBrowserSource } from "../scripts/sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "../scripts/karlskrona-browser-source.mjs";
 import { aminneBrowserSource } from "../scripts/aminne-browser-source.mjs";
+import { hotelSpaBrowserSource } from "../scripts/hotel-spa-browser-source.mjs";
+
+test("hotel spa browser fallback is limited to the two reviewed empty application shells", async () => {
+  const cloud = "https://www.hotellostersund.se/spa";
+  const vida = "https://www.sodraberget.se/";
+  const shell = '<head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body>';
+  const reads = [];
+  const read = async (url, { title }) => { reads.push([url, title]); return "<main>Rendered spa</main>"; };
+  assert.equal(await hotelSpaBrowserSource(cloud, shell, read), "<main>Rendered spa</main>");
+  assert.equal(await hotelSpaBrowserSource(vida, shell, read), "<main>Rendered spa</main>");
+  assert.equal(hotelSpaBrowserSource(cloud + "?view=spa", shell, read), undefined);
+  assert.equal(hotelSpaBrowserSource(vida + "spa/", shell, read), undefined);
+  assert.equal(hotelSpaBrowserSource(cloud, shell.replace("</div>", "<p>Official amenities</p></div>"), read), undefined);
+  assert.equal(hotelSpaBrowserSource(vida, shell.replace("</body>", "<p>Maintenance</p></body>"), read), undefined);
+  assert.equal(hotelSpaBrowserSource(cloud, '<div id="root"></div>', read), undefined);
+  assert.deepEqual(reads, [[cloud, "Cloud Spa"], [vida, "VIDA Spa"]]);
+});
 
 test("Åminne uses its pinned Chromium reader only for the public activities page after certificate expiry", async () => {
   const url = "https://www.aminnefritid.se/aktiviteter.html";

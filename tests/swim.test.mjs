@@ -95,12 +95,14 @@ test("registered spa amenities use official spa content independently of admissi
   assert.equal(current.sections[0].amenities.sauna.available, null);
 });
 
-test("VIDA's compound pool list confirms the hot tub and a client-only response retains reviewed evidence", async () => {
+test("VIDA's spa card confirms the hot tub and an unreadable response retains reviewed evidence", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "sodra-berget-vida-spa");
   const [section] = facility(venue.id).sections;
   const checkedAt = "2026-12-04T15:00:00Z";
-  const html = "<main><p>Ångbastu, torrbastu &amp; japansk tvagning</p><p>Kall-, varm-, bubbel, ute-- &amp; terrasspool</p></main>";
+  const html = `<main><section><a href="/spa"><h3>VIDA Spa</h3>
+    <p>Ångbastu, torrbastu &amp; japansk tvagning</p><p>Kall-, varm-, bubbel, ute-- &amp; terrasspool</p>
+    </a></section></main>`;
   const read = async (_label, run) => {
     try { return await run(); } catch { return undefined; }
   };

@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { hotelSpaBrowserSource } from "./hotel-spa-browser-source.mjs";
 
 const patterns = {
   divingTower: [/\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet|hopptorn finns på \d+|hoppbassäng med hopptorn på \d+|hopptorn om \d+ meter|hoppbassäng.{0,65}\d+-ans hopptorn|barnplask, hopptorn, svikter)\b/iu],
@@ -129,8 +130,11 @@ function spaAmenityOffers(html, name, { keys, evidence, unavailableEvidence, sel
 export async function refreshSpaAmenities(section, prior, venue, fetchOfficial, trySource, checkedAt) {
   const reports = await Promise.all(venue.spaAmenityPages.map(async page => ({
     ...page,
-    offers: await trySource(venue.name + " amenities " + page.url, async () =>
-      spaAmenityOffers(await fetchOfficial(page.url), venue.name, page)),
+    offers: await trySource(venue.name + " amenities " + page.url, async () => {
+      const html = await fetchOfficial(page.url);
+      const rendered = hotelSpaBrowserSource(page.url, html);
+      return spaAmenityOffers(rendered ? await rendered : html, venue.name, page);
+    }),
   })));
   const amenities = { ...section.amenities };
   for (const key of new Set(reports.flatMap(report => report.keys))) {
