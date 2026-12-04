@@ -511,6 +511,12 @@ button:is(.map-fullscreen-toggle, .map-location-toggle):hover { background:var(-
 .sources button[aria-pressed="true"] { border-color:var(--accent); background:var(--tint); }
 .sources p { margin-block:5px 9px; }
 details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
+.detail-section-toggle {
+  margin-inline:-7px; padding-inline:7px; border-radius:7px;
+  transition:background-color 150ms ease;
+}
+.detail-section-toggle:focus-visible { background:var(--tint); }
+@media (hover:hover) { .detail-section-toggle:hover { background:var(--tint); } }
 .notices-active { background:var(--warn-bg); color:var(--warn-ink); border-color:color-mix(in srgb,var(--warn-ink) 35%,transparent); }
 .notices-active a { color:inherit; }
 .notice-group h3 { font-size:.94rem; margin-block:8px 0; }

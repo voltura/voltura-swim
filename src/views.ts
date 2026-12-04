@@ -448,7 +448,7 @@ function sources(facility: Facility, ctx: ViewContext) {
   ]) {
     if (source && (!found.has(source.url) || (found.get(source.url)?.checkedAt ?? "") < source.checkedAt)) found.set(source.url, source);
   }
-  return `<details class="panel sources"><summary>${e(t("sources"))}</summary>
+  return `<details class="panel sources"><summary class="detail-section-toggle">${e(t("sources"))}</summary>
     ${locale === "sv" ? "" : `<p class="muted">${e(t("sourceTranslation"))}</p>
       <button class="button subtle" data-action="source-original" aria-pressed="${sourceTextIsOriginal()}">${e(t("sourceOriginal"))}</button>`}
     <ul class="links">
@@ -461,7 +461,7 @@ function visitInformation(sections: Section[], { t, locale }: ViewContext) {
   const notes = [...new Set(sections.flatMap(section => section.visit?.notes ?? []))];
   const links = [...new Map(sections.flatMap(section => section.visit?.links ?? []).map(link => [link.url, link])).values()];
   if (!notes.length && !links.length) return "";
-  return `<details class="panel"><summary>${e(t("beforeYouGo"))}</summary>
+  return `<details class="panel"><summary class="detail-section-toggle">${e(t("beforeYouGo"))}</summary>
     ${notes.length ? `<ul class="plain-notes">${notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
     ${links.length ? `<ul class="links">${links.map(link => {
       const title = link.title ?? ("label" in link && typeof link.label === "string" ? link.label : link.url);
@@ -503,7 +503,7 @@ function contactInformation(sections: Section[], t: Translate) {
   }
   const label = (area: Section) => entries.filter(({ section }) => section.environment === area.environment).length > 1
     ? area.name : t(area.environment);
-  return `<details class="panel"><summary>${e(t("contact"))}</summary>
+  return `<details class="panel"><summary class="detail-section-toggle">${e(t("contact"))}</summary>
     ${[...groups.values()].sort((a, b) => b.areas.length - a.areas.length).map(({ areas, rows }) =>
       `<div class="contact-section">
         ${areas.length < entries.length ? `<h3>${e(areas.map(label).join(" · "))}</h3>` : ""}
