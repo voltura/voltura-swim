@@ -41,6 +41,28 @@ test("confirmation of an activated pointer retries a transport failure and a del
   assert.deepEqual(waits, [1000, 2000, 4000]);
 });
 
+test("HTTPS pointer confirmation retries a valid older pointer and rejects an unexpected newer pointer", async () => {
+  const headers = { "access-control-allow-origin": "https://swim.voltura.se", "cache-control": "no-cache" };
+  const pointer = time => JSON.stringify({
+    version: 1, release: nextRelease(Date.parse(time)), publishedAt: time, generatedAt: time,
+  });
+  const prior = pointer("2026-12-03T08:00:00Z");
+  const expected = pointer("2026-12-03T08:30:00Z");
+  const newer = pointer("2026-12-03T09:00:00Z");
+  const waits = [];
+  let attempts = 0;
+  const verify = request => verifyHttps("https://example.test/", "current.v1.json", Buffer.from(expected),
+    request, async ms => { waits.push(ms); });
+  await verify(async () => new Response(++attempts === 1 ? prior : expected, { headers }));
+  assert.deepEqual(waits, [1000, 2000]);
+  waits.length = 0;
+  await assert.rejects(verify(async () => new Response(newer, { headers })), /HTTPS content mismatch/u);
+  assert.deepEqual(waits, [1000]);
+  waits.length = 0;
+  await assert.rejects(verify(async () => new Response(prior, { headers })), /HTTPS content mismatch/u);
+  assert.deepEqual(waits, [1000, 2000, 4000]);
+});
+
 test("a failed upload is reclaimed on both sides, a cleanup outage resumes, and uncertain activation preserves both sides", async t => {
   const state = await mkdtemp(join(tmpdir(), "swim-publication-"));
   t.after(() => rm(state, { recursive: true, force: true }));

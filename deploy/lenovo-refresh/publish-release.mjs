@@ -38,8 +38,20 @@ async function save(path, value) {
   }
 }
 
+function pointerRelease(bytes) {
+  if (bytes.length > 1024) return;
+  try {
+    const pointer = JSON.parse(bytes.toString());
+    if (pointer?.version === 1 && typeof pointer.release === "string" && releasePattern.test(pointer.release)
+      && Number.isFinite(Date.parse(pointer.generatedAt)) && Number.isFinite(Date.parse(pointer.publishedAt))) {
+      return pointer.release;
+    }
+  } catch { /* Only a recognisable previous pointer can indicate publication lag. */ }
+}
+
 export async function verifyHttps(url, name, bytes, request = fetch, wait = sleep) {
   const address = url + name;
+  const expectedRelease = name === "current.v1.json" ? pointerRelease(bytes) : undefined;
   const read = async () => {
     const response = await request(address, { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(30000),
       headers: { Origin: "https://swim.voltura.se" } });
@@ -80,6 +92,11 @@ export async function verifyHttps(url, name, bytes, request = fetch, wait = slee
       continue;
     }
     if (!actual.equals(bytes)) {
+      const servedRelease = expectedRelease && pointerRelease(actual);
+      if (servedRelease && servedRelease < expectedRelease && attempt < 3) {
+        await retry("HTTPS still serves the earlier release " + servedRelease + " for " + address, 2 ** attempt);
+        continue;
+      }
       const describe = b => b.length + " bytes, SHA-256 " + createHash("sha256").update(b).digest("hex");
       throw new Error(`HTTPS content mismatch for ${address}: expected ${describe(bytes)}, received ${describe(actual)}`);
     }

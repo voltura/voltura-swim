@@ -20,8 +20,24 @@ test("a slow tab saving the previous release cannot discard the newer offline ca
   await saveRelease(cache, root, latest, new Response("newer"));
   resume.resolve();
   await first;
-  const saved = await cachedRelease(cache, root);
+  const saved = await cachedRelease(cache, root, response => response.text());
   assert.equal(saved.id, latest);
-  assert.equal(await saved.response.text(), "newer");
+  assert.equal(saved.data, "newer");
   assert.equal(items.size, 1);
+});
+
+test("offline lookup skips a damaged newer catalogue and reads a usable older release", async () => {
+  const root = "https://example.test/data/";
+  const old = "20261203T080000000Z", latest = "20261203T083000000Z";
+  const entries = new Map([
+    [root + "releases/" + old + "/catalog.v1.json", Response.json({ catalogue: "older" })],
+    [root + "releases/" + latest + "/catalog.v1.json", new Response("<html>Unavailable</html>")],
+  ]);
+  const cache = {
+    keys: async () => [...entries.keys()].map(url => new Request(url)),
+    match: async url => entries.get(url)?.clone(),
+  };
+  assert.deepEqual(await cachedRelease(cache, root, response => response.json()), {
+    id: old, data: { catalogue: "older" },
+  });
 });
