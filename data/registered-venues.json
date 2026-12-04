@@ -11436,7 +11436,30 @@
         "pattern": "Från och med öppningen finns gym, gruppträning, omklädningsrum, duschar och bastu tillgängliga som vanligt",
         "text": "Kommunen meddelade att gymmet, gruppträningen på land och bastun öppnade igen den 20 oktober 2026."
       }]
+    }, {
+      "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/bad.html",
+      "title": "Bassängdjup på Emmaboda bad- och träningscenter",
+      "rules": [
+        {
+          "pattern": "Det finns en barnbassäng där djupet är mellan 0[.,]70[-–]0[.,]90 meter\\.",
+          "text": "Emmabodas barnbassäng är 0,7–0,9 meter djup."
+        },
+        {
+          "pattern": "Vi har en hoppbassäng med 3[.,]80 meters djup",
+          "text": "Emmabodas hoppbassäng är 3,8 meter djup."
+        }
+      ]
     }],
+    "poolTemperatures": {
+      "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/bad.html",
+      "splitSentences": true,
+      "prefixes": {
+        "Motionsbassängen": "Alla tre bassängerna håller en temperatur på ",
+        "Barnbassängen": "Alla tre bassängerna håller en temperatur på ",
+        "Hoppbassängen": "Alla tre bassängerna håller en temperatur på ",
+        "Bubbelpool": "I vår bubbelpool är det "
+      }
+    },
     "amenitiesPage": {
       "url": "https://www.emmaboda.se/uppleva--gora/gora/idrott-och-motion/bad--och-traningscenter/om-oss.html",
       "keys": ["cafe"],
@@ -11454,9 +11477,10 @@
     "location": [56.6285154, 15.5561149],
     "contact": { "phone": "010-353 11 60", "email": "badochtraningscenter@emmaboda.se" },
     "pools": [
-      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [28, 28] },
-      { "name": "Barnbassängen", "kind": "teaching", "temperature": [28, 28] },
-      { "name": "Hoppbassängen", "kind": "leisure", "temperature": [28, 28] }
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 6 },
+      { "name": "Barnbassängen", "kind": "teaching" },
+      { "name": "Hoppbassängen", "kind": "leisure" },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "visit": {
       "links": [
@@ -11544,6 +11568,38 @@
   },
   {
     "id": "hagadal-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+        "title": "Vattentemperatur på Hagadal",
+        "rules": [
+          {
+            "pattern": "^Mellanbassängen och Trollgölen är uppvärmd till ca 32[-–]33 grader varje dag\\.",
+            "text": "Mellanbassängen och Trollgölen på Hagadal håller cirka 32–33 °C."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": [
+      {
+        "url": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+        "selector": "article p",
+        "splitSentences": true,
+        "approximate": true,
+        "prefixes": {
+          "Stora bassängen": "Stora bassängen ligger på ca "
+        }
+      },
+      {
+        "url": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+        "selector": "article p",
+        "splitSentences": true,
+        "prefixes": {
+          "Mellanbassängen": "Mellanbassängen och Trollgölen är uppvärmd till ca ",
+          "Trollgölen": "Mellanbassängen och Trollgölen är uppvärmd till ca "
+        }
+      }
+    ],
     "name": "Hagadal sim- och sporthall",
     "operator": "Hultsfreds kommun",
     "municipalityCode": "0860",
@@ -11556,9 +11612,9 @@
     "location": [57.4867, 15.83397],
     "contact": { "phone": "0495-24 05 30", "email": "hagadal@hultsfred.se" },
     "pools": [
-      { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap", "temperature": [28, 28] },
-      { "name": "Mellanbassängen", "length": 10, "kind": "teaching", "temperature": [32, 33] },
-      { "name": "Trollgölen", "kind": "leisure", "temperature": [32, 33] }
+      { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap" },
+      { "name": "Mellanbassängen", "length": 10, "kind": "teaching" },
+      { "name": "Trollgölen", "kind": "leisure" }
     ],
     "amenities": ["sauna", "gym", "classes"],
     "visit": {
@@ -11579,6 +11635,26 @@
   },
   {
     "id": "virserums-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.hultsfred.se/artikel/virserums-badhus/",
+        "title": "Bassängmått på Virserums badhus",
+        "rules": [
+          {
+            "pattern": "storleken 12,5 x 6 meter\\. Bassängen har ett djup från 0,9 till 1,5 meter\\.",
+            "text": "Varmbassängen i Virserum är 12,5 × 6 meter och 0,9–1,5 meter djup."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": {
+      "url": "https://www.hultsfred.se/artikel/virserums-badhus/",
+      "selector": "article p",
+      "splitSentences": true,
+      "prefixes": {
+        "Varmbassängen": "Bassängen håller en temperatur på "
+      }
+    },
     "name": "Virserums badhus",
     "operator": "Hultsfreds kommun",
     "municipalityCode": "0860",
@@ -11590,7 +11666,7 @@
     "district": "Virserum",
     "location": [57.31525, 15.58213],
     "contact": { "phone": "010-354 24 52", "email": "virserumsbadhus@hultsfred.se" },
-    "pools": [{ "name": "Varmbassängen", "length": 12.5, "kind": "leisure", "temperature": [30, 30] }],
+    "pools": [{ "name": "Varmbassängen", "length": 12.5, "kind": "leisure" }],
     "amenities": ["sauna"],
     "photoSources": [{
       "selector": "article.single img[src*='/bassang-605x353.jpg']"
@@ -11838,6 +11914,14 @@
   },
   {
     "id": "arena-oskarshamn-simhall",
+    "poolTemperatures": {
+      "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
+      "heading": "Träningsbassängen",
+      "approximate": true,
+      "prefixes": {
+        "Träningsbassängen": "Träningsbassängen håller en behaglig temperatur på cirka "
+      }
+    },
     "visitPages": [{
       "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/trivselregler/",
       "title": "Badregler på Arena Oskarshamn",
@@ -11848,6 +11932,31 @@
         "pattern": "^Besökare under 18 år som inte är simkunniga ska också ha en simkunnig vuxen med sig\\.$",
         "text": "Besökare under 18 år som inte kan simma behöver sällskap av en simkunnig vuxen."
       }]
+    }, {
+      "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
+      "title": "Bassängdjup på Arena Oskarshamn",
+      "rules": [
+        {
+          "heading": "25-metersbassängen",
+          "pattern": "^Djup:\\s*140[-–]180 cm\\.?$",
+          "text": "Arena Oskarshamns 25-metersbassäng är 1,4–1,8 meter djup."
+        },
+        {
+          "heading": "Strandbassängen",
+          "pattern": "^Djup:\\s*0[-–]140 cm\\.?$",
+          "text": "Strandbassängen på Arena Oskarshamn har sluttande botten och är 0–1,4 meter djup."
+        },
+        {
+          "heading": "Spacebowlbassäng",
+          "pattern": "^Djup:\\s*215 cm\\.?$",
+          "text": "Spacebowlbassängen på Arena Oskarshamn är 2,15 meter djup."
+        },
+        {
+          "heading": "Träningsbassängen",
+          "pattern": "^Djup:\\s*reglerbart mellan 0 och 180 cm\\.?$",
+          "text": "Träningsbassängen på Arena Oskarshamn har reglerbart djup från 0 till 1,8 meter."
+        }
+      ]
     }],
     "contactUrl": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/",
     "contactSelector": ".main-contact-body p:has(a[href*=\"simhallen@\"])",
@@ -11865,7 +11974,7 @@
       { "name": "Barnlagunen", "kind": "leisure" },
       { "name": "Strandbassängen", "kind": "leisure" },
       { "name": "Spacebowlbassängen", "kind": "leisure" },
-      { "name": "Träningsbassängen", "kind": "teaching", "temperature": [33, 33] }
+      { "name": "Träningsbassängen", "kind": "teaching" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "schedule": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
@@ -21901,6 +22010,28 @@
         "pattern": "^Myresjö simhall$",
         "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
       }]
+    }, {
+      "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/myresjo-simhall",
+      "title": "Bassänger på Myresjö simhall",
+      "rules": [
+        {
+          "pattern": "^Myresjö simhall har en 25-metersbassäng, en undervisningsbassäng som är 0,7 till 0,9 meter djup",
+          "text": "Undervisningsbassängen i Myresjö är 0,7–0,9 meter djup."
+        },
+        {
+          "pattern": "På söndagar värms 25-metersbassängen upp lite extra\\.",
+          "text": "Myresjös 25-metersbassäng värms extra på söndagar."
+        }
+      ]
+    }, {
+      "url": "https://vetlanda.se/kampanjsida/bad--gym/bada/babysim/babybad",
+      "title": "Vattentemperatur vid babybad i Myresjö",
+      "rules": [
+        {
+          "pattern": "^Välkommen till babybad på söndagar i Myresjö simhall! Här får du och din lilla bebis njuta av bad i 32-gradigt vatten\\b",
+          "text": "Under babybadet på söndagar i Myresjö håller vattnet 32 °C."
+        }
+      ]
     }],
     "name": "Myresjö simhall",
     "operator": "Bad & Gym",
@@ -22779,6 +22910,18 @@
   },
   {
     "id": "halsans-hus-aseda",
+    "visitPages": [
+      {
+        "url": "https://halsans-hus.com/vattengympa",
+        "title": "Vattenträning i Hälsans Hus rehabbassäng",
+        "rules": [
+          {
+            "pattern": "^Vi på Hälsans Hus har olika typer av vattenträning .*Vattengympa Rehabbassäng",
+            "text": "Rehabbassängen i Hälsans Hus används bland annat för vattengympa."
+          }
+        ]
+      }
+    ],
     "name": "Hälsans Hus",
     "municipalityCode": "0760",
     "operator": "Hälsans Hus",
@@ -22793,7 +22936,8 @@
     "pools": [
       { "name": "Motionsbassäng", "length": 25, "lanes": 5, "kind": "lap" },
       { "name": "Barnbassäng", "kind": "leisure" },
-      { "name": "Rehabbassäng", "kind": "teaching" }
+      { "name": "Rehabbassäng", "kind": "teaching" },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "contact": { "phone": "+4647471140", "email": "info@halsans-hus.com" },
@@ -25242,7 +25386,24 @@
         "pattern": "^Haganäsbadet .{1,100} haganasbadet@almhult\\.se www\\.almhult\\.se Entré till simhallen$",
         "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
       }]
+    }, {
+      "url": "https://www.almhult.se/haganasbadet/oppettiderochvarabassanger.2985.html",
+      "title": "Bassängmått på Haganäsbadet",
+      "rules": [
+        {
+          "heading": "Multibassängen",
+          "pattern": "^Multibassängen är vår varmvattenbassäng som är 8\\s*x\\s*12,5 meter stor, temperaturen är \\d{2}[-–]\\d{2} grader\\. Djupet i bassängen varierar",
+          "text": "Haganäsbadets multibassäng är 12,5 × 8 meter och har inställbart djup."
+        }
+      ]
     }],
+    "poolTemperatures": {
+      "url": "https://www.almhult.se/haganasbadet/oppettiderochvarabassanger.2985.html",
+      "heading": "Multibassängen",
+      "prefixes": {
+        "Multibassängen": "Multibassängen är vår varmvattenbassäng "
+      }
+    },
     "name": "Haganäsbadet",
     "municipalityCode": "0765",
     "operator": "Älmhults kommun",
@@ -25263,7 +25424,7 @@
     ],
     "pools": [
       { "name": "Stora bassängen", "length": 25, "kind": "lap" },
-      { "name": "Multibassängen", "length": 12.5, "kind": "teaching", "temperature": [33, 34] },
+      { "name": "Multibassängen", "length": 12.5, "kind": "teaching" },
       { "name": "Leklandet", "kind": "leisure" },
       { "name": "Bubbelpoolen", "kind": "leisure" }
     ],
@@ -25295,6 +25456,15 @@
         "pattern": "^Virda Bad- och Sportcenter Grönkullavägen 10, Alvesta .{1,210} Stödperson med gratis vid entré för bad och gym\\.$",
         "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
       }]
+    }, {
+      "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/virda-bad-och-sportcenter-2/",
+      "title": "Varmbassängen på Virda bad- och sportcenter",
+      "rules": [
+        {
+          "pattern": "Golvet i varmbassängen är höj- och sänkbart, vilket gör att djupet kan variera\\.",
+          "text": "Varmbassängen i Alvesta har höj- och sänkbar botten."
+        }
+      ]
     }],
     "amenitiesPage": {
       "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/virda-bad-och-sportcenter/",
@@ -25509,7 +25679,8 @@
     "location": [56.455549, 13.588476],
     "pools": [
       { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
-      { "name": "Rehabbassäng", "kind": "teaching" }
+      { "name": "Rehabbassäng", "kind": "teaching" },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "classes"],
     "contact": { "phone": "+4643372099" },
@@ -29138,6 +29309,16 @@
   },
   {
     "id": "nybro-simhall",
+    "poolTemperatures": {
+      "url": "https://nybrosimhall.se/infor-besoket/",
+      "selector": "main p",
+      "splitSentences": true,
+      "splitOn": " och ",
+      "prefixes": {
+        "Motionsbassängen": "Temperaturen i stora bassängen är ",
+        "Bubbelpool": "vår bubbelpool håller "
+      }
+    },
     "visitPages": [{
       "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/",
       "title": "Duschstol och bassänglift på Nybro simhall",
@@ -29145,6 +29326,24 @@
         "pattern": "^Kontakta alltid bad- eller receptionspersonalen om du vill använda duschstol eller lift till våra bassänger\\.$",
         "text": "Kontakta bad- eller receptionspersonalen om du behöver duschstol eller bassänglift."
       }]
+    }, {
+      "url": "https://nybrosimhall.se/",
+      "title": "Vattentemperaturer på Nybro simhalls startsida",
+      "rules": [
+        {
+          "pattern": "Vår stora bassäng håller 28 grader, medan undervisningsbassängen och leklandet är 30 grader varma\\.",
+          "text": "Nybro simhalls startsida anger 30 °C för undervisningsbassängen och Stjärnlagunen."
+        }
+      ]
+    }, {
+      "url": "https://nybrosimhall.se/infor-besoket/",
+      "title": "Vattentemperaturer inför besöket på Nybro simhall",
+      "rules": [
+        {
+          "pattern": "(?:^|\\. )Vår undervisningsbassäng och lekland har 33 grader\\b",
+          "text": "I Nybro simhalls besöksinformation anges 33 °C för undervisningsbassängen och leklandet."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/",
@@ -29172,9 +29371,10 @@
     "location": [56.742344, 15.91593],
     "contact": { "phone": "0481-450 77", "email": "simhall@nybro.se" },
     "pools": [
-      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "temperature": [28, 28] },
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25 },
       { "name": "Undervisningsbassängen", "kind": "teaching" },
-      { "name": "Stjärnlagunen", "kind": "leisure" }
+      { "name": "Stjärnlagunen", "kind": "leisure" },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "visit": {
@@ -31726,7 +31926,55 @@
         "pattern": "^Familjebadet, entr[eé]avgifter under ordinarie öppettider på Familjebadet\\.$",
         "text": "Med Pluspolarkortet går en stödperson in gratis under ordinarie öppettider. Kortinnehavaren betalar ordinarie entré."
       }]
+    }, {
+      "url": "https://savsjo.se/kultur-och-fritid/familjebadet/aventyrsbadet.html",
+      "title": "Bassängdjup på Familjebadet Sävsjö",
+      "rules": [
+        {
+          "heading": "Äventyrsbassängen",
+          "pattern": "Det finns en grund ände som är 70 centimeter djup\\..*Den djupare delen av bassängen är en meter djup\\.",
+          "text": "Äventyrsbassängen i Sävsjö är 0,7–1 meter djup."
+        },
+        {
+          "heading": "Bebispoolen",
+          "pattern": "^Den lilla barnpoolen har ett maxdjup på endast tio centimeter",
+          "text": "Bebispoolen i Sävsjö är högst 10 cm djup."
+        },
+        {
+          "pattern": "Rutschbanan har en separat landningsbassäng som är en meter djup",
+          "text": "Rutschbanan i Sävsjö har en separat landningsbassäng som är 1 meter djup."
+        }
+      ]
     }],
+    "poolTemperatures": [
+      {
+        "url": "https://savsjo.se/kultur-och-fritid/familjebadet/motionssim.html",
+        "splitSentences": true,
+        "selector": "main p",
+        "prefixes": {
+          "Motionsbassängen": "Vår stora bassäng är "
+        }
+      },
+      {
+        "url": "https://savsjo.se/kultur-och-fritid/familjebadet/aventyrsbadet.html",
+        "splitSentences": true,
+        "selector": "main p",
+        "prefixes": {
+          "Äventyrsbassängen": "I äventyrsbassängen är vattnet lite varmare, ",
+          "Bebispoolen": "Den lilla barnpoolen har ett maxdjup ",
+          "Rutschbanans landningsbassäng": "Rutschbanan har en separat landningsbassäng "
+        }
+      },
+      {
+        "url": "https://savsjo.se/kultur-och-fritid/familjebadet/om-familjebadet/vanliga-fragor.html",
+        "selector": "main p",
+        "splitLineBreaks": true,
+        "approximate": true,
+        "prefixes": {
+          "Bubbelpool": "Bubbelpool: cirka "
+        }
+      }
+    ],
     "name": "Familjebadet Sävsjö",
     "operator": "Sävsjö kommun",
     "municipalityCode": "0684",
@@ -31748,28 +31996,18 @@
       {
         "name": "Motionsbassängen",
         "length": 25,
-        "temperature": [
-          28,
-          29
-        ],
         "kind": "lap"
       },
       {
         "name": "Äventyrsbassängen",
-        "temperature": [
-          32,
-          33
-        ],
         "kind": "leisure"
       },
       {
         "name": "Bebispoolen",
-        "temperature": [
-          32,
-          33
-        ],
         "kind": "leisure"
-      }
+      },
+      { "name": "Rutschbanans landningsbassäng", "kind": "leisure" },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": [
       "sauna",
@@ -32624,7 +32862,39 @@
         "pattern": "^Alla som besöker simhallen ska betala entréavgift oavsett om du ska bada eller inte\\.$",
         "text": "Även medföljande som inte badar betalar entré."
       }]
+    }, {
+      "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/bassanger-och-vattenrutschbana/",
+      "title": "Bassänger och temperaturer på Västerviks simhall",
+      "rules": [
+        {
+          "heading": "Undervisningsbassäng",
+          "pattern": "Bassängen går från 60[-–]90 centimeters djup\\.",
+          "text": "Undervisningsbassängen i Västervik är 0,6–0,9 meter djup."
+        },
+        {
+          "heading": "Undervisningsbassäng",
+          "pattern": "Fredagar och lördagar höjer vi temperaturen till 33 grader\\.",
+          "text": "Västerviks undervisningsbassäng värms till 33 °C på fredagar och lördagar."
+        },
+        {
+          "heading": "Lilla Viken",
+          "pattern": "^Lilla Viken passar de allra yngsta barnen upp till sex år som vill leka, plaska och bada\\.",
+          "text": "Lilla Viken är ett lekbad för barn upp till sex år."
+        }
+      ]
     }],
+    "poolTemperatures": {
+      "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/bassanger-och-vattenrutschbana/",
+      "headings": {
+        "Motionsbassängen": "Motionsbassäng",
+        "Undervisningsbassängen": "Undervisningsbassäng"
+      },
+      "splitSentences": true,
+      "prefixes": {
+        "Motionsbassängen": "Bassängen är uppvärmd till ",
+        "Undervisningsbassängen": "Här är badtemperaturen "
+      }
+    },
     "amenitiesPages": [{
       "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/bassanger-och-vattenrutschbana/",
       "keys": ["relaxArea"],
@@ -32653,11 +32923,7 @@
         "name": "Motionsbassängen",
         "length": 25,
         "lanes": 8,
-        "kind": "lap",
-        "temperature": [
-          28,
-          28
-        ]
+        "kind": "lap"
       },
       {
         "name": "Bassäng med hopptorn",
@@ -32667,17 +32933,13 @@
       {
         "name": "Undervisningsbassängen",
         "kind": "teaching",
-        "temperature": [
-          30,
-          33
-        ],
         "depth": [
           0.6,
           0.9
         ]
       },
       {
-        "name": "Leklandet",
+        "name": "Lilla Viken",
         "kind": "leisure"
       }
     ],

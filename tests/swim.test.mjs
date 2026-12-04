@@ -4182,6 +4182,33 @@ test("Bredbyn withholds conflicting lengths and retains corroborated lanes and s
   assert.equal((await run(20)).sections[0].pools[0].length, 20);
 });
 
+test("Sävsjö scopes written temperature ranges to each basin", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "familjebadet-savsjo");
+  const section = { pools: venue.pools };
+  const [lap, adventure, whirlpool] = venue.poolTemperatures;
+  const checkedAt = "2026-12-04T08:30:00Z";
+  const source = config => ({ url: config.url, checkedAt });
+
+  refreshNamedPoolTemperatures(section, undefined, lap,
+    "<main><p>Vår stora bassäng är 25 meter lång och har en vattentemperatur på 28 till 29 grader.</p></main>", source(lap));
+  refreshNamedPoolTemperatures(section, undefined, adventure,
+    "<main><p>I äventyrsbassängen är vattnet lite varmare, 32 till 33 grader.</p>" +
+    "<p>Den lilla barnpoolen har ett maxdjup på endast tio centimeter och vattnet är 32 till 33 grader varmt.</p>" +
+    "<p>Rutschbanan har en separat landningsbassäng som är en meter djup och har en vattentemperatur på 32 till 33 grader.</p></main>",
+    source(adventure));
+  refreshNamedPoolTemperatures(section, undefined, whirlpool,
+    "<main><p>Motionsbassäng: cirka 29 grader<br>Bubbelpool: cirka 37 grader<br>Övriga bassänger: cirka 32–33 grader</p></main>",
+    source(whirlpool));
+  assert.deepEqual(section.pools.map(pool => [pool.temperature, pool.temperatureApproximate, pool.temperatureSource]), [
+    [[28, 29], undefined, source(lap)],
+    [[32, 33], undefined, source(adventure)],
+    [[32, 33], undefined, source(adventure)],
+    [[32, 33], undefined, source(adventure)],
+    [undefined, 37, source(whirlpool)],
+  ]);
+});
+
 test("Eddahallen fills the reviewed lap length and lane count on fresh and retained pool inventories", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(entry => entry.id === "eddahallen");
