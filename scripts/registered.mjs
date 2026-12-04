@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
+import { tdAccessibilitySource } from "./td-accessibility-source.mjs";
 import { vattenhusetAccessibility } from "./vattenhuset.mjs";
 import { collectValhallaLanes } from "./valhalla-lanes.mjs";
 import { interbookPoolContact, pdfReceptionContact, receptionContact } from "./registered-contact.mjs";
@@ -17303,6 +17304,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
                 offers: unchanged ? Object.fromEntries(keys.map(key => [key, { available: true }])) : {},
                 guide: { description: unchanged ? reviewedMap.accessibility : "" },
               };
+            }
+            if (accessibilityGuide?.format === "tdInventory") {
+              return { offers: {}, guide: await tdAccessibilitySource(url, await fetchOfficial(url)) };
             }
             let lines;
             let accessLines;

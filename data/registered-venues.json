@@ -6772,6 +6772,10 @@
   },
   {
     "id": "skepplanda-simhall",
+    "amenitiesPage": {
+      "url": "https://www.t-d.se/sv/TD4/Avtal/Ale-kommun/Skepplanda-Simhall/",
+      "accessibilityGuide": { "format": "tdInventory" }
+    },
     "poolTemperatures": {
       "selector": "main p:contains('Normaltemperaturen på vattnet är')",
       "prefixes": { "Simbassäng": "Bassängen är 25 m lång och 10 m bred. Djupet är" }
@@ -10698,6 +10702,12 @@
   {
     "id": "valhallabadet",
     "amenitiesPages": [
+      {
+        "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/",
+        "accessibilityGuide": {
+          "format": "tdInventory"
+        }
+      },
       { "url": "https://gotevent.se/arenor/valhallabadet/", "keys": ["classes"] },
       {
         "url": "https://gotevent.se/arenor/valhallabadet/25-metershallen/hopptornet/",
@@ -10798,6 +10808,14 @@
   },
   {
     "id": "valhallabadet-varmbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/Valhallabadet-Varmbadet/",
+        "accessibilityGuide": {
+          "format": "tdInventory"
+        }
+      }
+    ],
     "facilityId": "valhallabadet",
     "name": "Varmbadet",
     "municipalityCode": "1480",
@@ -17362,7 +17380,15 @@
   },
   {
     "id": "energikallan",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.visitlindesberg.se/badhuset-energikallan/sakerhet--trivsel/tillganglighet",
+        "accessibilityGuide": {
+          "heading": "Tillgänglighet",
+          "pattern": "Det finns en RWC med dusch bredvid receptionen\\..{0,1100}en mobil lift som kan användas till alla bassänger, förutom bubbelpoolen i äventyrsbassängen",
+          "summary": "Det finns anpassade toaletter och en mobil lift som kan användas till alla bassänger utom bubbelpoolen i äventyrsbadet."
+        }
+      },{
       "url": "https://www.visitlindesberg.se/badhuset-energikallan/bad",
       "keys": ["cafe"],
       "evidence": { "cafe": "Fyll på med energi i vårt café" }
@@ -17860,6 +17886,17 @@
   },
   {
     "id": "siljansnas-hotell-pool",
+    "amenitiesPages": [
+      {
+        "url": "https://siljansnashotell.se/om-oss/",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Dagspass pool\\s*/\\s*gym\\s+\\d+:"
+        }
+      }
+    ],
     "name": "Siljansnäs Hotells pool",
     "municipalityCode": "2029",
     "operator": "Siljansnäs Hotell",
@@ -22497,7 +22534,15 @@
   },
   {
     "id": "strandbadet-karlskoga",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://karlskoga.se/uppleva--gora/strandbadet/strandbadets-utbud.html",
+        "accessibilityGuide": {
+          "heading": "Tillgängliga bassänger för alla",
+          "pattern": "Strandbadet är en tillgänglig anläggning för alla\\. Vi har hiss som passar alla bassänger",
+          "summary": "Karlskoga kommun uppger att bassänghissen passar alla bassänger."
+        }
+      },{
       "url": "https://karlskoga.se/uppleva--gora/strandbadet.html",
       "keys": ["cafe"],
       "evidence": { "cafe": "Välkommen till vårt café\\. Här serverar vi" }
@@ -23129,6 +23174,13 @@
       "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/om-ystad-arena-bad",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "I den djupa delen finns också \\d-meterstrampolin och \\d-metershopptorn\\." }
+    }, {
+      "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/bra-att-veta-infor-ditt-besok/tillganglighet-pa-ystad-arena-bad",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet på Ystad Arena bad",
+        "pattern": "Lyftplan i motions- och multibassängen kan sänka ner och hissa upp rullstolsburna besökare\\..{0,30}En portabel lift med fast stol.{0,150}Specialanpassade omklädningsrum med skötbädd i duschen",
+        "summary": "Det finns lyftplan i motionsbassängen och multibassängen. En portabel lift med fast stol hjälper besökare i och ur bassängerna. Det finns avskilda, anpassade omklädningsrum."
+      }
     }],
     "name": "Ystad Arena Bad",
     "operator": "Ystads kommun",
@@ -30081,7 +30133,13 @@
         "kind": "teaching"
       }
     ],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.t-d.se/sv/TD3/Avtal/Boras-Stad/Stadsparksbadet-Boras-Stad/",
+        "accessibilityGuide": {
+          "format": "tdInventory"
+        }
+      },{
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/oppettiderstadsparksbadet.4.3a190f22158fdcf7b0c8edbd.html",
       "keys": ["sauna"],
       "evidence": { "sauna": "\\bBassängerna, bastun och gym stänger \\d+ minuter innan badhuset stänger\\." }
@@ -30213,7 +30271,13 @@
         "length": 16.5
       }
     ],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.t-d.se/sv/TD3/Avtal/Boras-Stad/Boras-Simarena/",
+        "accessibilityGuide": {
+          "format": "tdInventory"
+        }
+      },{
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/senior.4.2d58374716d61f9a5cf91c20.html",
       "keys": ["sauna"],
       "evidence": { "sauna": "^I duschrummen finns förutom duschar även klassisk bastu och ångbastu\\." }
@@ -40651,6 +40715,15 @@
     "id": "smadalaro-gard-spa",
     "spaAmenityPages": [
       {
+        "url": "https://www.smadalarogard.se/spa/dagspa/",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "4 pooler, 2 inne & 2 ute[ |]*[-–]?[ |]*Bland annat en hydromassagepool"
+        }
+      },
+      {
         "url": "https://www.smadalarogard.se/spa/",
         "keys": [
           "sauna",
@@ -45481,6 +45554,15 @@
       {
         "url": "https://sarohus.se/egenbehandling/",
         "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "I diamantpoolen kopplar du av i en av de 6 relaxstolarna som bjuder på en kittlande kombination av vattenstrålar och champagnebubblor"
+        }
+      },
+      {
+        "url": "https://sarohus.se/egenbehandling/",
+        "keys": [
           "sauna",
           "relaxArea"
         ]
@@ -46328,6 +46410,15 @@
   {
     "id": "hooks-herrgard-spa",
     "spaAmenityPages": [
+      {
+        "url": "https://www.hooksherrgard.se/spa/vart-spa/",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "^Varm hydromassagepool, utomhus under tak$"
+        }
+      },
       {
         "url": "https://www.hooksherrgard.se/spa/dagspa/",
         "keys": [

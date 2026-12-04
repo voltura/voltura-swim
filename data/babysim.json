@@ -1,4 +1,13 @@
 {
+  "moga-fritid-simhall": {
+    "url": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/simhall-badhus",
+    "evidence": "Vattenbubblan.{0,190}håller simskolor av olika slag för barn mellan 3 månader upp till 10 år\\..{0,80}De erbjuder 4 kursstarter/år i babysim"
+  },
+  "arbra-simhall": {
+    "url": "https://bollnas.se/arkiv/nyheter/idrott-motion-och-frilufsliv/idrott-motion-och-frilufsliv/2026-11-24-anmalan-till-varens-aktiviteter-i-arbra-simhall",
+    "evidence": "Anmälan till vårens aktiviteter i Arbrå simhall.{0,400}Babysim 3 mån\\s*[-–]\\s*23 mån.{0,1600}Start:\\s*Vecka 6\\. Totalt 10 tillfällen\\.?\\s*Plats:\\s*Arbrå simhall",
+    "validTo": "2027-05-02"
+  },
   "hogevall": { "url": "https://lund.se/hogevall/sa-funkar-det-pa-hogevall/trana-pa-hogevall", "evidence": "På Högevall finns det flera föreningar som håller i simundervisning, vattengympa, babysim" },
   "karra-simhall": { "url": "https://goteborg.se/karrasimhall", "evidence": "I Kärra simhall finns simskola för barn och vuxna, babysim" },
   "filborna-arena": {

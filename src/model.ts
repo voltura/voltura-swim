@@ -133,7 +133,7 @@ export function normalizeCatalogueTemperatures(catalogue: Catalog) {
   }
 }
 
-function sectionAmenity(section: Section, key: AmenityKey): Amenity {
+export function sectionAmenity(section: Section, key: AmenityKey): Amenity {
   return section.amenities[key] ?? {
     available: key === "divingTower" && section.pools.some(pool => /\bhopptorn(?:et|s\p{L}+)?\b/iu.test(pool.name)) ? true : null,
   };

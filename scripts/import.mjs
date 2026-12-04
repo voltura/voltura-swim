@@ -3,7 +3,6 @@ import { setDefaultResultOrder } from "node:dns";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
-import { load } from "cheerio";
 import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, outdoorApi,
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, applyOutdoorDirectoryClosure,
   parseIndoorStatus, indoorNotices, applyIndoorStatus,
@@ -22,6 +21,7 @@ import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
+import { refreshBabysim } from "./babysim.mjs";
 import { normalizeHolidayRules } from "../src/availability.ts";
 import { importCityClasses, importMedleyClasses, applyClassTimetables } from "./classes.mjs";
 
@@ -78,20 +78,9 @@ const registeredPrevious = preferPublished && previous !== local
   : previous;
 const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today, baseline);
 const previousBabysim = new Map(previous?.facilities.map(facility => [facility.id, facility.babysim]));
-const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source]) => {
-  if (source.validTo && source.validTo < today) return [id, null];
-  const verified = await trySource("Babysim at " + id, async () => {
-    const { url, evidence } = source;
-    if (typeof evidence !== "string" || !evidence.trim()) throw new Error("Missing babysim source evidence");
-    const $ = load(await fetchOfficial(url));
-    $("script,style,noscript").remove();
-    const text = ($("main").text() || $("body").text()).replace(/\s+/gu, " ");
-    return new RegExp(evidence, "iu").test(text) ? { url, checkedAt: stamp } : null;
-  });
-  const prior = previousBabysim.get(id);
-  return [id, verified === undefined && prior?.url === source?.url ? prior : verified];
-}));
-
+const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source]) => [
+  id, await refreshBabysim(id, source, previousBabysim.get(id), fetchOfficial, trySource, stamp, today),
+]));
 function startPendingDownloads() {
   while (activeDownloads < 32) {
     const index = pendingDownloads.findIndex(({ host }) => (hostDownloads.get(host) ?? 0) < 5);
