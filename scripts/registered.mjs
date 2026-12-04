@@ -17146,14 +17146,6 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.pluspolareName) {
           await refreshJonkopingPluspolare(facility.sections[0], prior, venue.pluspolareName, fetchOfficial, trySource);
         }
-        if (venue.photoSources?.length === 0) facility.sections[0].photos = [];
-        else if (venue.photoSources) {
-          const photos = await registeredPhotos(venue, prior, fetchOfficial, trySource);
-          if (photos.length) {
-            photos[0] = { ...photos[0], cover: true };
-            facility.sections[0].photos = photos;
-          }
-        }
         return facility;
       });
       if (!verified && fallback && venue.contactUrl && venue.refreshContactWithoutHours) {
@@ -17161,7 +17153,15 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         await refreshRegisteredContact(venue, section, previousSection, fetchOfficial, trySource);
         fallback = { ...fallback, sections: [section] };
       }
-      results[index] = verified ?? fallback;
+      const facility = verified ?? fallback;
+      results[index] = facility;
+      if (facility && venue.photoSources) {
+        const photos = await registeredPhotos(venue, previousSection, fetchOfficial, trySource);
+        if (photos.length) photos[0] = { ...photos[0], cover: true };
+        if (photos.length || !venue.photoSources.length) {
+          results[index] = { ...facility, sections: [{ ...facility.sections[0], photos }] };
+        }
+      }
     }
   }));
   const facilities = new Map();

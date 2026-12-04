@@ -60,20 +60,25 @@ test("Furuboda lists public swimming separately from the sauna and rehabilitatio
   assert.throws(() => parse(page.replace("14.00–17.45", "se separat anslag")), /Invalid Furuboda public swim hours/u);
 });
 
-test("a first refresh timeout retains the verified seed and an existing release takes precedence", async () => {
+test("a source timeout retains verified facts and publishes independently reviewed photos", async () => {
   const seed = structuredClone(facility("hagabadet-haga"));
   const existing = structuredClone(seed);
+  const photos = existing.sections[0].photos;
+  assert(photos.length);
+  delete existing.sections[0].photos;
   existing.sections[0].sources.facts.checkedAt = "2026-12-04T10:00:00Z";
   const checkedAt = "2026-12-04T12:00:00Z";
   const fetchUnavailable = async () => { throw new Error("Source timed out"); };
   const trySource = async (label, run) => {
-    if (label !== seed.name) return;
+    if (label !== seed.name && label !== "Photos for " + seed.name) return;
     try { return await run(); } catch { return undefined; }
   };
   const collect = facilities => importRegistered(fetchUnavailable, trySource, { facilities }, checkedAt, "2026-12-04",
     { facilities: [seed] });
   assert.deepEqual(await collect([]), [seed]);
-  assert.deepEqual(await collect([existing]), [existing]);
+  const [retained] = await collect([existing]);
+  assert.deepEqual(retained, { ...existing, sections: [{ ...existing.sections[0], photos }] });
+  assert.equal(existing.sections[0].photos, undefined);
 });
 
 test("Sturebadet reads the selected operator page from its published website data", async () => {

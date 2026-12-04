@@ -38684,7 +38684,17 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://furuboda.se/mat-och-moten/uthyrning-och-aktiviteter/simhall/",
+        "images": [
+          {
+            "url": "https://furuboda.se/app/uploads/2026/06/Polo-1-e1788513858468.jpg",
+            "caption": "Vattenpolo i Furuboda simhall"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "djuronaset",
@@ -38735,7 +38745,21 @@
         "url": "https://bokning.djuronaset.com/se/standalone-extras"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.djuronaset.com/spa/dagspa/",
+        "images": [
+          {
+            "url": "https://www.djuronaset.com/wp-content/uploads/2024/08/pool-1140x787.jpg",
+            "caption": "Inomhuspoolen på Djurönäset"
+          },
+          {
+            "url": "https://www.djuronaset.com/wp-content/uploads/2025/01/djuronasetinfinitypoollow-9.jpg",
+            "caption": "Djurönäsets utomhuspool med utsikt över skärgården"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "loka-brunn-vattensalongen",
@@ -38784,7 +38808,18 @@
         "url": "https://boka.lokabrunn.se/sv/extras"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://lokabrunn.se/vart-spa/",
+        "images": [
+          {
+            "url": "https://lokabrunn.se/wp-content/uploads/2025/01/15-pool_kristallkronor-full.webp",
+            "caption": "Simbassängen i Vattensalongen på Loka Brunn",
+            "preview": "https://lokabrunn.se/wp-content/uploads/2025/01/15-pool_kristallkronor-400x400.webp"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hagabadet-haga",
@@ -38828,7 +38863,22 @@
         "url": "https://www.hagabadet.se/utbud/spa/spa-haga/"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.hagabadet.se/utbud/spa/spa-haga/",
+        "images": [
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2023/06/spa-goteborg-Hagabadet-haga-agget-1024x585.jpg",
+            "caption": "Den äggformade poolen på Hagabadet Haga",
+            "preview": "https://www.hagabadet.se/wp-content/uploads/2023/06/spa-goteborg-Hagabadet-haga-agget-300x171.jpg.webp"
+          },
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2023/08/Romerska-kolumn-1488x9922-1-1024x683.jpg",
+            "caption": "Romerska salongen på Hagabadet Haga"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "sturebadet",
@@ -38877,7 +38927,18 @@
         "url": "https://sturebadet.se/produkter/sturebadsdag"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://sturebadet.se/produkter/sturebadsdag",
+        "images": [
+          {
+            "url": "https://sturebadet.se/api/utils/file/download?key=42b97505-a4be-45b3-9c5f-543157c17a9d&size=1200",
+            "caption": "Bassänghallen på Sturebadet",
+            "preview": "https://sturebadet.se/api/utils/file/download?key=42b97505-a4be-45b3-9c5f-543157c17a9d&size=384"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "warmbadhuset-vastervik",
@@ -38931,7 +38992,21 @@
         "url": "https://slottsholmen.com/spa/"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://slottsholmen.com/spa/",
+        "images": [
+          {
+            "url": "https://slottsholmen.com/wp-content/uploads/2026/01/dagspa-7-600x465.webp",
+            "caption": "Inomhusbassängen i Warmbadhuset"
+          },
+          {
+            "url": "https://slottsholmen.com/wp-content/uploads/2025/06/half-img-slottsholmen-45-448x388.webp",
+            "caption": "Bad i Warmbadhuset"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "frost-spa-hundfjallet",
@@ -38982,7 +39057,18 @@
         "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/"
       }
     ],
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+        "images": [
+          {
+            "url": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/boende/skistar-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/skistar-lodge-hundfjallet-bad-spa.jpg?maxwidth=1280&quality=80",
+            "caption": "Poolen på Frost Spa",
+            "preview": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/boende/skistar-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/skistar-lodge-hundfjallet-bad-spa.jpg?maxwidth=640&quality=80"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "oasen-bad-motion-kungsholmen",
@@ -39025,7 +39111,18 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://monasimskola.com/platser/simskola-stockholm/oasen/",
+        "publisher": "Monas simskola",
+        "images": [
+          {
+            "url": "https://monasimskola.com/wp-content/uploads/2024/06/oasen-2020.jpg",
+            "caption": "Motionsbassängen på Oasen Bad & Motion"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "melonenbadet",
@@ -39061,7 +39158,19 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://visbybon.com/2015/07/25/5-platser-med-utomhuspooler-i-visby-med-omnejd/",
+        "publisher": "Linda Dahlström",
+        "images": [
+          {
+            "url": "https://visbybon.com/wp-content/uploads/2015/07/melonen.jpg",
+            "caption": "Melonenbadets utomhusbassäng, 2015",
+            "preview": "https://visbybon.com/wp-content/uploads/2015/07/melonen.jpg?w=300&h=189"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "terra-novabadet",
@@ -39097,7 +39206,18 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.wisbysim.se/sida/?ID=517699",
+        "publisher": "Wisby Simsällskap",
+        "images": [
+          {
+            "url": "https://cdn.sportadmin.se/1962/6ecb2fcf49a3ca4ee85504bab66f4e671957f329b1d0f559506d57f259fd62fe_L.webp",
+            "caption": "Utomhusbassängen vid Terra Nova torg"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "garden-spa-ronneby-brunn",
@@ -39140,7 +39260,17 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://ronnebybrunn.se/garden-spa/spa-2/",
+        "images": [
+          {
+            "url": "https://ronnebybrunn.se/wp-content/uploads/elementor/thumbs/Ronnebybrunn-spa-attgorapagardenspa-jacuzzi-qlhru54h5fu1ux26e1ww8ut0xhrz3emnpe035bqb74.jpg",
+            "caption": "Bubbelbad i Garden Spa på Ronneby Brunn"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "soderkopings-brunn-spa",
@@ -39198,7 +39328,21 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://sbrunn.se/spa/",
+        "images": [
+          {
+            "url": "https://sbrunn.se/wp-content/uploads/2022/09/utomhuspool.jpg",
+            "caption": "Utomhuspoolen på Söderköpings Brunn"
+          },
+          {
+            "url": "https://sbrunn.se/wp-content/uploads/2015/04/1200-spa-portrait.jpg",
+            "caption": "Inomhusbadet på Söderköpings Brunn"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "storkyrkobadet",
@@ -39225,7 +39369,17 @@
         { "title": "Medlemskap och bokning", "url": "https://medlem.skneptun.se/" }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://foreningsservice.stockholm/hitta-idrottsanlaggningar-som-bokas/idrottsanlaggning/storkyrkobadet",
+        "images": [
+          {
+            "url": "https://foreningsservice.stockholm/optimized/serviceunitspage/filer/hitta/5f988631-f25b-40ef-b02d-075cb90d8ad0.jpeg",
+            "caption": "Bassängen i Storkyrkobadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "yasuragi",
@@ -39280,7 +39434,18 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://yasuragi.se/japanska-badet/vara-bad-och-kallor",
+        "images": [
+          {
+            "url": "https://static.thatsup.website/461/57190/responsive-images/_G9A9974___media_library_original_1229_1229.jpg?v=1793964802",
+            "caption": "Simbassängen på Yasuragi",
+            "preview": "https://static.thatsup.website/461/57190/responsive-images/_G9A9974___media_library_original_602_602.jpg?v=1793964802"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "almunge-simhall",
@@ -39342,7 +39507,18 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/almunge-simhall/",
+        "images": [
+          {
+            "url": "https://www.uppsala.se/contentassets/358760ecedad4429a082da80c20b5e40/almunge-simhall1200x675.jpg?width=900&quality=80",
+            "caption": "Bassängen i Almunge simhall",
+            "preview": "https://www.uppsala.se/contentassets/358760ecedad4429a082da80c20b5e40/almunge-simhall1200x675.jpg?width=360&quality=80"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "spangabadet",
@@ -39394,7 +39570,18 @@
         }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.stockholmkonst.se/konst/spangahallen-spanga",
+        "publisher": "Stockholm konst",
+        "images": [
+          {
+            "url": "https://wp.stockholmkonst.se/wp-content/uploads/2023/12/FOLKFORM_ERL3552-1024x683.jpg",
+            "caption": "Simbassängen och väggcollaget i Spångabadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hagastrand-spa",
@@ -39422,7 +39609,27 @@
         { "title": "Bassäng och bastu", "url": "https://www.hagastrand.se/spa/social-wellness" }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.hagastrand.se/spa/social-wellness",
+        "images": [
+          {
+            "url": "https://nobis-2.imgix.net/Hagastrand/Spa/Spa-bilder/drz_hagastrand_5826.jpg?auto=format%2Ccompress&crop=focalpoint&cs=srgb&fit=crop&fp-x=0.5&fp-y=0.5962&h=361&q=60&w=960",
+            "caption": "Poolen i Social Wellness på Hagastrand Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://press.nobis.se/hagastrand-press-kit-k7sy4a",
+        "publisher": "Christos Drazos / Nobis Hospitality Group",
+        "images": [
+          {
+            "url": "https://cdn.assets.prezly.com/42020ccd-ea65-4665-b36f-1ad73aebe67e/-/preview/1000x1000/-/preview/-/format/auto/Hagastrand_Lifestyle_SPA_Pool_Christos%20Drazos_6.jpg",
+            "caption": "Hagastrand Spas simbassäng"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "ribersborgs-kallbadhus",
@@ -39447,7 +39654,21 @@
         { "title": "Badentré och biljettpriser", "url": "https://www.ribersborgskallbadhus.se/bad" }
       ]
     },
-    "photoSources": []
+    "photoSources": [
+      {
+        "url": "https://www.ribersborgskallbadhus.se/bad",
+        "images": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/61fce49867f86e24f19c8f01/2ff2493a-6340-4b2e-a0ff-e545e0e14df0/mix+kallis+bild+fasad.jpg",
+            "caption": "Ribersborgs kallbadhus från badbryggan"
+          },
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/61fce49867f86e24f19c8f01/9ecce0e3-9813-4040-8c1a-65e64f7a509e/kallis-web-6.jpg",
+            "caption": "Ribersborgs kallbadhus vid havet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "sundinska-vreten",
