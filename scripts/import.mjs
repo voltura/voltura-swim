@@ -15,6 +15,7 @@ import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } fr
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
 import { salaBrowserSource } from "./sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "./karlskrona-browser-source.mjs";
+import { aminneBrowserSource } from "./aminne-browser-source.mjs";
 import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -159,7 +160,8 @@ async function downloadOfficial(url, format, init) {
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;
     const browserSource = salaBrowserSource(url, format, options.method, error)
-      ?? karlskronaBrowserSource(url, format, options.method, error.status);
+      ?? karlskronaBrowserSource(url, format, options.method, error.status)
+      ?? aminneBrowserSource(url, format, options.method, error);
     if (browserSource) return await browserSource;
     const reason = error.message.includes(url) ? error.message : error.message + " for " + url;
     throw new Error(reason, { cause: error.cause });

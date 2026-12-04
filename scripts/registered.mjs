@@ -13289,14 +13289,17 @@ function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
   if (venue.summerHoursPattern) {
-    const hoursText = text.match(new RegExp(venue.summerHoursPattern, "iu"))?.[1];
+    const [, hoursText, lastDay] = text.match(new RegExp(venue.summerHoursPattern, "iu")) ?? [];
     const interval = hoursText && clockRanges(eslovClock(hoursText.replace(/([.:]\d{2}\s*[-–]\s*\d{1,2})-(\d{2})$/u, "$1:$2")))?.[0];
     if (!interval) throw new Error("Missing published summer hours");
     const timeLabel = number => String(Math.floor(number / 60)).padStart(2, "0") + ":" + String(number % 60).padStart(2, "0");
+    const publishedHours = `${timeLabel(interval.start)}–${timeLabel(interval.end)}`;
     const visit = { ...venue.visit, notes: [
-      `Sommarens ordinarie öppettider är ${timeLabel(interval.start)}–${timeLabel(interval.end)}. Kontrollera säsongsdatumen före besöket.`,
+      lastDay ? `Publicerade sommartider: ${publishedHours} till och med ${lastDay}. Kontrollera säsongsdatumen före besöket.`
+        : `Sommarens ordinarie öppettider är ${publishedHours}. Kontrollera säsongsdatumen före besöket.`,
       ...(venue.visit?.notes ?? []),
     ] };
+    if (venue.outdoorSummerOnly) return { visit };
     const year = Number(today.slice(0, 4));
     if (today < year + "-05-01") return { visit, closure: { from: year + "-01-01", to: year + "-04-30", text: "Stängt för säsongen", url: source.url } };
     if (today > year + "-09-30") return { visit, closure: { from: year + "-10-01", to: year + 1 + "-04-30", text: "Stängt för säsongen", url: source.url } };

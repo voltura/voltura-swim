@@ -3,6 +3,20 @@ import { test } from "node:test";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "../scripts/source-response.mjs";
 import { salaBrowserSource } from "../scripts/sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "../scripts/karlskrona-browser-source.mjs";
+import { aminneBrowserSource } from "../scripts/aminne-browser-source.mjs";
+
+test("Åminne uses its pinned Chromium reader only for the public activities page after certificate expiry", async () => {
+  const url = "https://www.aminnefritid.se/aktiviteter.html";
+  const expired = new Error("fetch failed", { cause: { code: "CERT_HAS_EXPIRED" } });
+  const wrongName = new Error("fetch failed", { cause: { code: "ERR_TLS_CERT_ALTNAME_INVALID" } });
+  const read = async url => url;
+  assert.equal(await aminneBrowserSource(url, "text", undefined, expired, read), url);
+  assert.equal(aminneBrowserSource(url, "text", "POST", expired, read), undefined);
+  assert.equal(aminneBrowserSource(url, "bytes", "GET", expired, read), undefined);
+  assert.equal(aminneBrowserSource(url + "?pool=1", "text", "GET", expired, read), undefined);
+  assert.equal(aminneBrowserSource(url, "text", "GET", wrongName, read), undefined);
+  assert.equal(aminneBrowserSource(new URL("/kontakt.html", url).href, "text", "GET", expired, read), undefined);
+});
 
 test("Sala browser fallback only reads reviewed HTML pages after an issuer failure", async () => {
   const url = "https://www.sala.se/info/14135";
