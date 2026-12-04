@@ -46,6 +46,55 @@ test("spa search matches a verified hotel name and the existing operator", () =>
   assert.deepEqual(search("SkiStar Lodge Hundfjallet"), ["frost-spa-hundfjallet"]);
 });
 
+test("registered spa amenities use official spa content independently of admission", async () => {
+  const id = "villa-foresta-acqua-di-foresta";
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === id);
+  const overview = venue.factsUrl;
+  const sauna = "https://villaforesta.se/spa/bastu";
+  const firstCheck = "2026-12-04T10:00:00Z";
+  const secondCheck = "2026-12-04T10:30:00Z";
+  const collect = async (pages, prior, checkedAt) => {
+    const fetch = async url => {
+      if (pages.has(url)) return pages.get(url);
+      throw new Error("HTTP 503 for " + url);
+    };
+    const facilities = await importRegistered(fetch, async (label, run) => {
+      if (label !== venue.name && !label.startsWith(venue.name + " amenities ") && !pages.has(label)) return;
+      try { return await run(); } catch { return undefined; }
+    }, { facilities: [prior] }, checkedAt, "2026-12-04");
+    return facilities.find(entry => entry.id === id);
+  };
+  const spa = '<main><nav><p>Gym och träningspass</p></nav><h1>Acqua di Foresta</h1>' +
+    '<p>I entrén ingår våra pooler, bastur och relaxområden.</p>' +
+    '<p>Kallduschen är uppfriskande med eller utan bastubad.</p>' +
+    '<p>Poolen vid terrassen är tillgänglighetsanpassad, medan bubbelpoolerna nås med ledsagning.</p></main>';
+  const initial = await collect(new Map([[overview, spa], [sauna, "<main><h1>Våra bastur</h1></main>"]]), facility(id), firstCheck);
+  const first = initial.sections[0];
+  for (const key of ["sauna", "hotTub", "relaxArea", "accessible"]) {
+    assert.deepEqual(first.amenities[key], { available: true, source: { url: overview, checkedAt: firstCheck } });
+  }
+  assert.equal(first.amenities.gym.available, null);
+  assert.deepEqual(first.sources.hours, facility(id).sections[0].sources.hours);
+
+  const outage = await collect(new Map([[sauna, "<main><h1>Våra bastur</h1></main>"]]), initial, secondCheck);
+  assert.deepEqual(outage.sections[0].amenities.hotTub, first.amenities.hotTub);
+  assert.deepEqual(outage.sections[0].amenities.sauna, { available: true, source: { url: sauna, checkedAt: secondCheck } });
+
+  const closed = '<main><h1>Acqua di Foresta</h1><p>Bubbelpoolen är tillfälligt stängd.</p>' +
+    '<p>Ångbastun är tillfälligt ur funktion.</p><p>Torrbastun är öppen.</p></main>';
+  const refreshed = await collect(new Map([[overview, closed], [venue.url, "<main><p>Boka dagspa</p></main>"]]), outage, secondCheck);
+  assert.deepEqual(refreshed.sections[0].amenities.hotTub, { available: false, source: { url: overview, checkedAt: secondCheck } });
+  assert.equal(refreshed.sections[0].amenities.accessible, undefined);
+  assert.equal(refreshed.sections[0].amenities.sauna.available, true);
+
+  const removed = '<main><h1>Acqua di Foresta</h1><nav><p>Bastu</p></nav>' +
+    '<p>Vår spasvit har en jacuzzi.</p><p>Finns det bubbelpool?</p></main>';
+  const current = await collect(new Map([[overview, removed], [sauna, removed]]), refreshed, secondCheck);
+  assert.equal(current.sections[0].amenities.hotTub.available, null);
+  assert.equal(current.sections[0].amenities.sauna.available, null);
+});
+
 test("Furuboda lists public swimming separately from the sauna and rehabilitation", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "furuboda-simhall");

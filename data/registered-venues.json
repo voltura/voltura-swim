@@ -443,6 +443,15 @@
   },
   {
     "id": "harnosands-simhall",
+    "spaAmenityPages": [
+      {
+        "url": "https://harnosandssimhall.se/stillery-spa/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://harnosandssimhall.se/simskola-och-babysim/",
       "keys": ["relaxArea"],
@@ -5220,6 +5229,16 @@
   },
   {
     "id": "storhogna-pool",
+    "spaAmenityPages": [
+      {
+        "url": "https://storhogna.se/att-gora/spa-och-pool/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "name": "Storhogna Bad & Bastu",
     "municipalityCode": "2326",
     "operator": "Storhogna Högfjällshotell & Spa",
@@ -6461,6 +6480,15 @@
   },
   {
     "id": "hotell-lappland-pool-relax",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hotelllappland.se/spa/pool-relax",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.hotelllappland.se/spa/pool-relax",
       "keys": ["relaxArea"],
@@ -12134,6 +12162,14 @@
   },
   {
     "id": "more-bad-och-simhall",
+    "spaAmenityPages": [
+      {
+        "url": "https://morehotell.com/simhall-relax",
+        "keys": [
+          "hotTub"
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://morehotell.com/simhall-relax",
       "keys": ["relaxArea", "hotTub"],
@@ -14739,6 +14775,14 @@
   },
   {
     "id": "varvets-bad-ellos",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hotellvarvet.se/bad",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Varvets Bad & Lounge",
     "municipalityCode": "1421",
     "operator": "Hotell Varvet",
@@ -17189,6 +17233,21 @@
   },
   {
     "id": "smogens-hafvsbad",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      },
+      {
+        "url": "https://www.smogenshafvsbad.se/faq/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "poolTemperatures": [
       {
         "url": "https://www.smogenshafvsbad.se/spa/",
@@ -17751,6 +17810,15 @@
   },
   {
     "id": "gyllene-hornet-pool",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.gyllenehornet.se/sv/spa",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.gyllenehornet.se/sv/spa",
       "keys": ["relaxArea"],
@@ -18280,6 +18348,21 @@
   },
   {
     "id": "holiday-club-are",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.holidayclub.se/bad",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      },
+      {
+        "url": "https://www.holidayclub.se/gym/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.holidayclub.se/bad",
@@ -20034,6 +20117,14 @@
   },
   {
     "id": "tjornbro-arena-pool",
+    "spaAmenityPages": [
+      {
+        "url": "https://tjornbroarena.se/aktiviteter/pool-och-bastu/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Tjörnbro Arena utepool",
     "municipalityCode": "1419",
     "operator": "Tjörnbro Arena",
@@ -20504,6 +20595,15 @@
   },
   {
     "id": "stora-bla-tanumstrand",
+    "spaAmenityPages": [
+      {
+        "url": "https://tanumstrand.se/storabla/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "contactUrl": "https://tanumstrand.se/storabla/",
     "contactSelector": "footer p:has(a[href^=\"tel:\"]):has(a[href^=\"mailto:\"])",
     "name": "Stora Blå",
@@ -21047,6 +21147,21 @@
   },
   {
     "id": "vattufjall-stoten",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.stoten.se/att-gora/bad-bastu/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      },
+      {
+        "url": "https://www.stoten.se/att-gora/gym-salen/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Vattufjäll Stöten",
     "operator": "Stöten i Sälen",
     "municipalityCode": "2023",
@@ -21103,6 +21218,14 @@
   },
   {
     "id": "experium-aventyrsbad",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/",
+        "keys": [
+          "hotTub"
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
       "keys": ["cafe"],
@@ -22430,6 +22553,16 @@
   },
   {
     "id": "hindasgarden-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://hindasgarden.se/spa/",
+        "keys": [
+          "sauna",
+          "gym",
+          "relaxArea"
+        ]
+      }
+    ],
     "hotel": "Hindåsgården Konferens & Spa",
     "amenitiesPages": [{
       "url": "https://hindasgarden.se/spa/",
@@ -22462,6 +22595,14 @@
   },
   {
     "id": "hjortviken-pool-club",
+    "spaAmenityPages": [
+      {
+        "url": "https://hjortviken.se/pool-club/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Hjortviken Pool Club",
     "municipalityCode": "1401",
     "operator": "Hjortviken Country Club",
@@ -25071,6 +25212,15 @@
   },
   {
     "id": "kosta-lodge-poolomrade",
+    "spaAmenityPages": [
+      {
+        "url": "https://kostalodge.eu/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://destinationkosta.se/sv/KostaLodge",
       "selector": ".cms-text-content p:contains('På sommaren erbjuder vi sommarbuffé vid poolen')",
@@ -27979,6 +28129,15 @@
       "classes"
     ],
     "id": "iksu-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.iksu.se/anlaggningar/iksu-spa",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.iksu.se/anlaggningar/iksu-spa",
       "keys": ["relaxArea", "cafe"],
@@ -32675,6 +32834,18 @@
   },
   {
     "id": "strandangsbadet",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
+        "keys": [
+          "sauna",
+          "accessible"
+        ],
+        "evidence": {
+          "accessible": "Strandängsbadet är tillgänglighetsanpassat"
+        }
+      }
+    ],
     "visitPages": [
       {
         "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
@@ -33579,6 +33750,14 @@
   },
   {
     "id": "hargebadets-utomhuspool",
+    "spaAmenityPages": [
+      {
+        "url": "https://hargeresort.se/poolomrade/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://hargeresort.se/poolomrade/",
       "keys": ["cafe"],
@@ -37252,6 +37431,14 @@
   },
   {
     "id": "hassela-badpalatset",
+    "spaAmenityPages": [
+      {
+        "url": "https://hasselaski.se/badpalatset/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://hasselaski.se/badpalatset/",
       "selector": "main p:has(a[href$='/poolbaren/'])",
@@ -38179,6 +38366,15 @@
   },
   {
     "id": "ramundbergets-fjallgard-pool",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.ramundberget.se/sv/boende/ramundbergets-fjallgard/pool-gym-och-bastu",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "poolTemperatures": {
       "prefixes": {
         "Simbassängen": "Poolen är 15 x 5 meter och 1-1,8 meter djup med temperatur"
@@ -38988,6 +39184,14 @@
   },
   {
     "id": "djuronaset",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.djuronaset.com/spa/dagspa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Djurönäset",
     "operator": "Djurönäset",
     "municipalityCode": "0120",
@@ -39053,6 +39257,20 @@
   },
   {
     "id": "loka-brunn-vattensalongen",
+    "spaAmenityPages": [
+      {
+        "url": "https://lokabrunn.se/vart-spa/",
+        "keys": [
+          "sauna"
+        ]
+      },
+      {
+        "url": "https://lokabrunn.se/dagpaket/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Loka Brunn – Vattensalongen",
     "operator": "Loka Brunn",
     "municipalityCode": "1863",
@@ -39113,6 +39331,22 @@
   },
   {
     "id": "hagabadet-haga",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hagabadet.se/utbud/spa/spa-haga/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      },
+      {
+        "url": "https://www.hagabadet.se/en/tjanster/purespa-entrance/?switch_language=1",
+        "keys": [
+          "gym",
+          "classes"
+        ]
+      }
+    ],
     "name": "Hagabadet Haga",
     "operator": "Hagabadet",
     "municipalityCode": "1480",
@@ -39232,6 +39466,14 @@
   },
   {
     "id": "warmbadhuset-vastervik",
+    "spaAmenityPages": [
+      {
+        "url": "https://slottsholmen.com/spa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Warmbadhuset",
     "operator": "Slottsholmen",
     "municipalityCode": "0883",
@@ -39300,6 +39542,15 @@
   },
   {
     "id": "frost-spa-hundfjallet",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "hotel": "SkiStar Lodge Hundfjället",
     "name": "Frost Spa Hundfjället",
     "operator": "SkiStar",
@@ -39512,6 +39763,15 @@
   },
   {
     "id": "garden-spa-ronneby-brunn",
+    "spaAmenityPages": [
+      {
+        "url": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Garden Spa Ronneby Brunn",
     "operator": "Ronneby Brunn",
     "municipalityCode": "1081",
@@ -39565,6 +39825,15 @@
   },
   {
     "id": "soderkopings-brunn-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://sbrunn.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Söderköpings Brunn Spa",
     "operator": "Söderköpings Brunn",
     "municipalityCode": "0582",
@@ -39674,6 +39943,14 @@
   },
   {
     "id": "yasuragi",
+    "spaAmenityPages": [
+      {
+        "url": "https://yasuragi.se/japanska-badet/vara-bad-och-kallor",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Yasuragi",
     "operator": "Yasuragi",
     "municipalityCode": "0182",
@@ -39876,6 +40153,14 @@
   },
   {
     "id": "hagastrand-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hagastrand.se/spa/dagspa",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Hagastrand Spa",
     "operator": "Hagastrand",
     "municipalityCode": "0184",
@@ -40009,6 +40294,15 @@
   },
   {
     "id": "marholmen-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://marholmen.se/marholmen-spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Marholmen Spa",
     "operator": "Marholmen",
     "municipalityCode": "0188",
@@ -40092,6 +40386,17 @@
   },
   {
     "id": "sankt-jorgen-park-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.sanktjorgenpark.se/paket/day-bliss",
+        "keys": [
+          "sauna",
+          "gym",
+          "relaxArea",
+          "classes"
+        ]
+      }
+    ],
     "name": "Sankt Jörgen Park Spa & Pool Club",
     "operator": "Sankt Jörgen Park",
     "municipalityCode": "1480",
@@ -40166,6 +40471,24 @@
   },
   {
     "id": "kosta-boda-art-hotel-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://kostabodaarthotel.se/dagsspa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      },
+      {
+        "url": "https://kostabodaarthotel.se/infor-ditt-besok/",
+        "keys": [
+          "hotTub"
+        ],
+        "unavailableEvidence": {
+          "hotTub": "har vi inga bubbelpooler"
+        }
+      }
+    ],
     "name": "Kosta Boda Art Hotel Spa",
     "operator": "Kosta Boda Art Hotel",
     "municipalityCode": "0761",
@@ -40249,6 +40572,21 @@
   },
   {
     "id": "fagelbro-sateri",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.fagelbrosateri.se/spa/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      },
+      {
+        "url": "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Fågelbro Säteri",
     "operator": "Fågelbro Säteri",
     "municipalityCode": "0120",
@@ -40317,6 +40655,15 @@
   },
   {
     "id": "smadalaro-gard-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.smadalarogard.se/spa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Smådalarö Gård Spa",
     "operator": "Smådalarö Gård",
     "municipalityCode": "0136",
@@ -40397,6 +40744,16 @@
   },
   {
     "id": "ellery-beach-house",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.ellerybeachhouse.com/beach-club/",
+        "keys": [
+          "sauna",
+          "gym",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Ellery Beach House – Coco Beach Club",
     "operator": "Ellery Beach House",
     "municipalityCode": "0186",
@@ -40479,6 +40836,15 @@
   },
   {
     "id": "vana-spa-saltsjoqvarn",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "hotel": "Elite Hotel Marina Tower",
     "name": "Vana Spa Saltsjöqvarn",
     "operator": "Vana Spa by Elite Hotels",
@@ -40550,6 +40916,16 @@
   },
   {
     "id": "vana-spa-vasastan",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "hotel": "Elite Palace Hotel",
     "name": "Vana Spa Vasastan",
     "operator": "Vana Spa by Elite Hotels",
@@ -40622,6 +40998,14 @@
   },
   {
     "id": "vana-spa-snackviken",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "hotel": "Ad Astra by Elite",
     "name": "Vana Spa Snäckviken",
     "operator": "Vana Spa by Elite Hotels",
@@ -40696,6 +41080,15 @@
   },
   {
     "id": "vana-spa-borlange",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/borlange/vana-spa-borlange/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "hotel": "Elite Hotel Brage",
     "name": "Vana Spa Borlänge",
     "operator": "Vana Spa by Elite Hotels",
@@ -40766,6 +41159,14 @@
   },
   {
     "id": "vana-spa-eskilstuna",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "hotel": "Elite Stadshotellet Eskilstuna",
     "name": "Vana Spa Eskilstuna",
     "operator": "Vana Spa by Elite Hotels",
@@ -40836,6 +41237,14 @@
   },
   {
     "id": "vana-spa-karlstad",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "hotel": "Elite Stadshotellet Karlstad",
     "name": "Vana Spa Karlstad",
     "operator": "Vana Spa by Elite Hotels",
@@ -40906,6 +41315,15 @@
   },
   {
     "id": "vana-spa-kiruna",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "hotel": "Elite Hotel Frost",
     "name": "Vana Spa Kiruna",
     "operator": "Vana Spa by Elite Hotels",
@@ -40976,6 +41394,15 @@
   },
   {
     "id": "vana-spa-skelleftea",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "hotel": "The Wood Hotel by Elite",
     "name": "Vana Spa Skellefteå",
     "operator": "Vana Spa by Elite Hotels",
@@ -41047,6 +41474,14 @@
   },
   {
     "id": "falkenberg-strandbad",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.strandbaden.se/pool-club-spa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Falkenberg Strandbad – The Retreat Club",
     "operator": "Falkenberg Strandbad",
     "municipalityCode": "1382",
@@ -41116,6 +41551,16 @@
   },
   {
     "id": "ystad-saltsjobad",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.ysb.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "name": "Ystad Saltsjöbad – Lido Club & Spa",
     "operator": "Ystad Saltsjöbad",
     "municipalityCode": "1286",
@@ -41193,6 +41638,22 @@
   },
   {
     "id": "hotel-tylosand-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.tylosand.se/spa-traning/spa/om-the-spa",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      },
+      {
+        "url": "https://www.tylosand.se/spa-traning/spa/dagspa",
+        "keys": [
+          "classes"
+        ]
+      }
+    ],
     "name": "Hotel Tylösand – The Spa",
     "operator": "Hotel Tylösand",
     "municipalityCode": "1380",
@@ -41277,6 +41738,14 @@
   },
   {
     "id": "varbergs-kusthotell-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://varbergskusthotell.se/spa-varberg/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Varbergs Kusthotell Spa",
     "operator": "Varbergs Kusthotell",
     "municipalityCode": "1383",
@@ -41425,6 +41894,16 @@
   },
   {
     "id": "welcome-spa-barkarby",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.welcomehotel.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Welcome Spa",
     "operator": "Welcome Hotel",
     "municipalityCode": "0123",
@@ -41496,6 +41975,16 @@
   },
   {
     "id": "grand-hotel-nordic-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://grandhotel.se/spa/besok-nordic-spa-fitness",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "name": "Grand Hôtel Nordic Spa & Fitness",
     "operator": "Grand Hôtel Stockholm",
     "municipalityCode": "0180",
@@ -41573,6 +42062,16 @@
   },
   {
     "id": "elements-spa-stockholm",
+    "spaAmenityPages": [
+      {
+        "url": "https://elementsspa.co/stockholm/om-oss/",
+        "keys": [
+          "sauna",
+          "gym",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Elements Spa Stockholm",
     "operator": "Clarion Hotel Stockholm",
     "municipalityCode": "0180",
@@ -41711,6 +42210,14 @@
   },
   {
     "id": "season-spa-ekero",
+    "spaAmenityPages": [
+      {
+        "url": "https://seasonhotel.se/spa",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Season Spa på Season Hotel",
     "operator": "Season Hotel",
     "municipalityCode": "0125",
@@ -41784,6 +42291,21 @@
   },
   {
     "id": "selma-spa-sunne",
+    "spaAmenityPages": [
+      {
+        "url": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      },
+      {
+        "url": "https://selmaspa.se/spa-i-varmland/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Selma Spa",
     "operator": "Selma Spa",
     "municipalityCode": "1766",
@@ -41865,6 +42387,14 @@
   },
   {
     "id": "allegria-spa-retreat",
+    "spaAmenityPages": [
+      {
+        "url": "https://hotelfratelli.se/spa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Allegria Spa & Retreat",
     "operator": "Hotel Fratelli",
     "municipalityCode": "1780",
@@ -41930,6 +42460,20 @@
   },
   {
     "id": "paloma-pool-club-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.thedockhotel.se/spa",
+        "keys": [
+          "sauna"
+        ]
+      },
+      {
+        "url": "https://www.thedockhotel.se/paket/day-spa",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Paloma Pool Club & Spa",
     "operator": "The Dock Hotel",
     "municipalityCode": "0181",
@@ -42010,6 +42554,15 @@
   },
   {
     "id": "the-wellbox-linkoping",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "The Wellbox",
     "operator": "Quality Hotel The Box",
     "municipalityCode": "0580",
@@ -42082,6 +42635,15 @@
   },
   {
     "id": "clarion-arlanda-takpool",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Clarion Hotel Arlanda Airport – Takpool och relax",
     "operator": "Clarion Hotel Arlanda Airport Terminal",
     "municipalityCode": "0191",
@@ -42142,6 +42704,20 @@
   },
   {
     "id": "selma-city-spa-stockholm",
+    "spaAmenityPages": [
+      {
+        "url": "https://stockholm.selmacityspa.se/faq",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym",
+          "relaxArea"
+        ],
+        "unavailableEvidence": {
+          "hotTub": "vi har ingen bubbelpool"
+        }
+      }
+    ],
     "name": "Selma City Spa Stockholm",
     "operator": "Clarion Hotel Sign",
     "municipalityCode": "0180",
@@ -42286,6 +42862,21 @@
   },
   {
     "id": "skepparholmen-nacka-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.skepparholmen.se/vart-spa/",
+        "keys": [
+          "sauna"
+        ]
+      },
+      {
+        "url": "https://www.skepparholmen.se/offers/spa-pass/",
+        "keys": [
+          "gym",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Skepparholmen Nacka Spa",
     "operator": "Skepparholmen Nacka",
     "municipalityCode": "0182",
@@ -42381,6 +42972,20 @@
   },
   {
     "id": "hogberga-gard-havsspa",
+    "spaAmenityPages": [
+      {
+        "url": "https://hogberga.se/weekend-stockholm/havsspa/",
+        "keys": [
+          "sauna"
+        ]
+      },
+      {
+        "url": "https://boka.hogberga.se/extras?channelid=a9fab1a0-7065-4b22-b722-fa42a73a1217",
+        "keys": [
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Högberga Gård Havs-SPA",
     "operator": "Högberga Gård",
     "municipalityCode": "0186",
@@ -42461,6 +43066,15 @@
   },
   {
     "id": "farna-herrgard-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://farnaherrgard.se/spa/dagspa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Färna Herrgård & Spa",
     "operator": "Färna Herrgård & Spa",
     "municipalityCode": "1904",
@@ -42537,6 +43151,15 @@
   },
   {
     "id": "sense-spa-lulea",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/lulea/sense-spa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Sense Spa Luleå",
     "operator": "Clarion Hotel Sense",
     "municipalityCode": "2580",
@@ -42604,6 +43227,20 @@
   },
   {
     "id": "froso-park-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.frosoparkhotel.se/spa/fornimmelser/",
+        "keys": [
+          "sauna"
+        ]
+      },
+      {
+        "url": "https://www.frosoparkhotel.se/spa/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Frösö Park Spa",
     "operator": "Frösö Park Hotel",
     "municipalityCode": "2380",
@@ -42692,6 +43329,15 @@
   },
   {
     "id": "copperhill-level-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.copperhill.se/spa/dagspa-spapaket/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Copperhill Level Spa",
     "operator": "Copperhill Mountain Lodge",
     "municipalityCode": "2321",
@@ -42788,6 +43434,15 @@
   },
   {
     "id": "elements-spa-umea",
+    "spaAmenityPages": [
+      {
+        "url": "https://elementsspa.co/umea/om-oss/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Elements Spa Umeå",
     "operator": "Clarion Hotel Umeå",
     "municipalityCode": "2480",
@@ -42850,6 +43505,15 @@
   },
   {
     "id": "elements-spa-sundsvall",
+    "spaAmenityPages": [
+      {
+        "url": "https://elementsspa.co/sundsvall/om-oss/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Elements Spa Sundsvall",
     "operator": "Clarion Hotel Sundsvall",
     "municipalityCode": "2281",
@@ -42917,6 +43581,16 @@
   },
   {
     "id": "clarion-grand-ostersund-relax",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/ostersund/relax-clarion-hotel-grand-ostersund/",
+        "keys": [
+          "sauna",
+          "gym",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Clarion Hotel Grand Östersund Relax",
     "operator": "Clarion Hotel Grand Östersund",
     "municipalityCode": "2380",
@@ -42984,6 +43658,14 @@
   },
   {
     "id": "elements-spa-karlatornet",
+    "spaAmenityPages": [
+      {
+        "url": "https://elementsspa.co/goteborg/faq/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Elements Spa Göteborg",
     "operator": "Clarion Hotel Karlatornet",
     "municipalityCode": "1480",
@@ -43046,6 +43728,15 @@
   },
   {
     "id": "obie-spa-goteborg",
+    "spaAmenityPages": [
+      {
+        "url": "https://obiespa.se/om-oss",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Obie Spa",
     "operator": "Clarion Hotel Draken",
     "municipalityCode": "1480",
@@ -43110,6 +43801,14 @@
   },
   {
     "id": "skonhetsfabriken-the-treat",
+    "spaAmenityPages": [
+      {
+        "url": "https://skonhetsfabriken.se/spa",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Skönhetsfabriken – The Treat Spa",
     "operator": "Clarion Hotel Post",
     "municipalityCode": "1480",
@@ -43178,6 +43877,14 @@
   },
   {
     "id": "carlia-spa-club-lagoon",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.carlia.com/sv/lagoon",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Spa Club Lagoon",
     "operator": "Quality Hotel Carlia",
     "municipalityCode": "1485",
@@ -43238,6 +43945,15 @@
   },
   {
     "id": "quality-hotel-oresund-rooftop-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Quality Hotel Öresund – Rooftop Spa",
     "operator": "Quality Hotel Öresund",
     "municipalityCode": "1282",
@@ -43307,6 +44023,22 @@
   },
   {
     "id": "stenungsbaden-bluewater-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://stenungsbaden.se/spa-vastkusten",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      },
+      {
+        "url": "https://stenungsbaden.se/paket/spa-frukost",
+        "keys": [
+          "classes"
+        ]
+      }
+    ],
     "name": "Stenungsbaden – Bluewater Spa",
     "operator": "Stenungsbaden Yacht Club",
     "municipalityCode": "1415",
@@ -43382,6 +44114,14 @@
   },
   {
     "id": "clarion-sea-u-takpool",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Clarion Hotel Sea U – Takpool",
     "operator": "Clarion Hotel Sea U",
     "municipalityCode": "1283",
@@ -43441,6 +44181,22 @@
   },
   {
     "id": "stromstad-flow-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://stromstadspa.se/sveriges-basta-spa",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      },
+      {
+        "url": "https://stromstadspa.se/paket/dagspa",
+        "keys": [
+          "gym",
+          "classes"
+        ]
+      }
+    ],
     "name": "Strömstad Spa & Resort – FLOW Spa",
     "operator": "Strömstad Spa & Resort",
     "municipalityCode": "1486",
@@ -43513,6 +44269,15 @@
   },
   {
     "id": "steam-hotel-voltage-lounge",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.steamhotel.se/voltage-lounge-spa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "The Steam Hotel – Voltage Lounge Pool Club",
     "operator": "The Steam Hotel",
     "municipalityCode": "1980",
@@ -43609,6 +44374,16 @@
   },
   {
     "id": "himmelsby-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://boka.himmelsbyspa.se/sv/extras",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "name": "Himmelsby SPA & Konferens",
     "operator": "Himmelsby SPA & Konferens",
     "municipalityCode": "0586",
@@ -43664,6 +44439,17 @@
   },
   {
     "id": "satra-brunn-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://satrabrunn.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Sätra Brunn",
     "operator": "Sätra Brunn",
     "municipalityCode": "1981",
@@ -43720,6 +44506,15 @@
   },
   {
     "id": "vadstena-klosterspa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.klosterhotel.se/klosterhotellets-spa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Vadstena KlosterSPA",
     "operator": "Vadstena Klosterhotel",
     "municipalityCode": "0584",
@@ -43774,6 +44569,21 @@
   },
   {
     "id": "the-lamp-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.thelamphotel.se/spa",
+        "keys": [
+          "sauna"
+        ]
+      },
+      {
+        "url": "https://www.thelamphotel.se/spa/daylight",
+        "keys": [
+          "gym",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "The Lamp Spa",
     "operator": "The Lamp Hotel",
     "municipalityCode": "0581",
@@ -43833,6 +44643,21 @@
   },
   {
     "id": "blommenhof-skogens-ro",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.blommenhof.se/infordinviselse.html",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      },
+      {
+        "url": "https://www.blommenhof.se/med-en-kansla-av-spa-430414-972518.html",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Skogens Ro – Blommenhof Hotell",
     "operator": "Blommenhof Hotell",
     "municipalityCode": "0480",
@@ -43892,6 +44717,15 @@
   },
   {
     "id": "nova-park-water-lounge",
+    "spaAmenityPages": [
+      {
+        "url": "https://novapark.se/water-lounge/",
+        "keys": [
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "name": "Water Lounge – Nova Park",
     "operator": "Nova Park",
     "municipalityCode": "0330",
@@ -43941,6 +44775,15 @@
   },
   {
     "id": "villa-lovik-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.lovik.se/om-oss/vanliga-fragor/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Villa Lovik Spa",
     "operator": "Villa Lovik",
     "municipalityCode": "0186",
@@ -43990,6 +44833,15 @@
   },
   {
     "id": "lejondals-slott-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://lejondalsslott.se/spa-pool",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Lejondals Slott Spa",
     "operator": "Lejondals Slott",
     "municipalityCode": "0139",
@@ -44045,6 +44897,26 @@
   },
   {
     "id": "villa-foresta-acqua-di-foresta",
+    "spaAmenityPages": [
+      {
+        "url": "https://villaforesta.se/spa",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "relaxArea",
+          "accessible"
+        ],
+        "evidence": {
+          "accessible": "poolen vid terrassen är tillgänglighetsanpassad"
+        }
+      },
+      {
+        "url": "https://villaforesta.se/spa/bastu",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Acqua di Foresta – Villa Foresta",
     "operator": "Villa Foresta",
     "municipalityCode": "0186",
@@ -44105,6 +44977,14 @@
   },
   {
     "id": "upper-house-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://upperhouse.se/spa/spaentre/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Upper House Spa",
     "operator": "Upper House",
     "municipalityCode": "1480",
@@ -44164,6 +45044,23 @@
   },
   {
     "id": "vann-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.vann.se/spa/bastu/",
+        "keys": [
+          "sauna"
+        ]
+      },
+      {
+        "url": "https://www.vann.se/faq/",
+        "keys": [
+          "hotTub"
+        ],
+        "unavailableEvidence": {
+          "hotTub": "vi saknar en bubbelpool"
+        }
+      }
+    ],
     "name": "VANN Spa",
     "operator": "VANN Spa Hotell & Konferens",
     "municipalityCode": "1484",
@@ -44223,6 +45120,23 @@
   },
   {
     "id": "billingehus-elevation-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://billingehus.com/spa-halsa/elevation-spa/",
+        "keys": [
+          "sauna"
+        ]
+      },
+      {
+        "url": "https://billingehus.com/om-oss/faq/",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "besöker vårt spa har du tillgång till vårt fina gym"
+        }
+      }
+    ],
     "name": "Elevation Spa – Billingehus",
     "operator": "Billingehus",
     "municipalityCode": "1496",
@@ -44283,6 +45197,21 @@
   },
   {
     "id": "mossebergs-kurort-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://mossebergskurort.se/spa/oppettider",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      },
+      {
+        "url": "https://mossebergskurort.se/spa/dagspa",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "name": "Mössebergs Kurort",
     "operator": "Mössebergs Kurort",
     "municipalityCode": "1499",
@@ -44342,6 +45271,19 @@
   },
   {
     "id": "marstrands-havshotell-kontrasternas-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://marstrands.se/kontrasternas-spa",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ],
+        "evidence": {
+          "sauna": "^Bastuflotten$",
+          "hotTub": "^Utomhustunnor$"
+        }
+      }
+    ],
     "name": "Kontrasternas Spa – Marstrands Havshotell",
     "operator": "Marstrands Havshotell",
     "municipalityCode": "1482",
@@ -44397,6 +45339,15 @@
   },
   {
     "id": "jacyz-pachanga-pool-club",
+    "spaAmenityPages": [
+      {
+        "url": "https://jacyzhotel.com/pachanga/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Pachanga Pool Club – Jacy’z",
     "operator": "Jacy’z Hotel & Resort",
     "municipalityCode": "1480",
@@ -44458,6 +45409,14 @@
   },
   {
     "id": "riverton-serenity-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.riverton.se/spa-gym-i-goteborg/serenity-spa",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Serenity Spa – Hotel Riverton",
     "operator": "Hotel Riverton",
     "municipalityCode": "1480",
@@ -44513,6 +45472,15 @@
   },
   {
     "id": "sarohus-saro-kalla-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://sarohus.se/egenbehandling/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Särö Källa Spa – Säröhus",
     "operator": "Säröhus",
     "municipalityCode": "1384",
@@ -44573,6 +45541,14 @@
   },
   {
     "id": "kusthotellet-styrso-havskuren",
+    "spaAmenityPages": [
+      {
+        "url": "https://kusthotelletstyrso.se/havskuren-spa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Havskuren – Kusthotellet Styrsö",
     "operator": "Kusthotellet Styrsö",
     "municipalityCode": "1480",
@@ -44629,6 +45605,15 @@
   },
   {
     "id": "arken-art-garden-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://arkenhotel.com/en/special-offers/njuta-half-day-spa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Arken Art Garden Spa",
     "operator": "Arken Hotel",
     "municipalityCode": "1480",
@@ -44678,6 +45663,16 @@
   },
   {
     "id": "dalecarlia-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.dalecarlia.se/dagspa-behandlingar/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "name": "Dalecarlia Hotel & Spa",
     "operator": "Dalecarlia Hotel & Spa",
     "municipalityCode": "2029",
@@ -44733,6 +45728,16 @@
   },
   {
     "id": "akerblads-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "name": "Åkerblads Spa",
     "operator": "Åkerblads Hotell",
     "municipalityCode": "2029",
@@ -44792,6 +45797,14 @@
   },
   {
     "id": "orbaden-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://orbaden.se/spa/spapaket/dagspa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Orbaden Spa & Resort",
     "operator": "Orbaden Spa & Resort",
     "municipalityCode": "2183",
@@ -44849,6 +45862,15 @@
   },
   {
     "id": "mora-hotell-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://morahotell.se/produkt-kategori/spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Mora Hotell & Spa",
     "operator": "Mora Hotell & Spa",
     "municipalityCode": "2062",
@@ -44896,6 +45918,15 @@
   },
   {
     "id": "hallstaberget-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://hallstaberget.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Hallstaberget Spa & Relax",
     "operator": "Hotell Hallstaberget",
     "municipalityCode": "2283",
@@ -44948,6 +45979,15 @@
   },
   {
     "id": "hotell-ostersund-cloud-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hotellostersund.se/spa",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Cloud Spa – Hotell Östersund",
     "operator": "Hotell Östersund",
     "municipalityCode": "2380",
@@ -45004,6 +46044,15 @@
   },
   {
     "id": "sodra-berget-vida-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.sodraberget.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "VIDA Spa Wellness – Hotell Södra Berget",
     "operator": "Hotell Södra Berget",
     "municipalityCode": "2281",
@@ -45064,6 +46113,16 @@
   },
   {
     "id": "riksgransen-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://riksgransen.se/utbud-upplevelser/aktiviteter-aventyr/spa-wellness/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Riksgränsen Spa & Sauna",
     "operator": "Lapland Resorts",
     "hotel": "Hotell Riksgränsen",
@@ -45123,6 +46182,15 @@
   },
   {
     "id": "willow-noory-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.willowhotel.se/spa-pages/spa",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Noory Spa & Pool Club – Willow Hotel",
     "operator": "Willow Hotel",
     "municipalityCode": "1287",
@@ -45182,6 +46250,15 @@
   },
   {
     "id": "mossbylund-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://mossbylund.se/spa/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Hotell Mossbylund Spa",
     "operator": "Hotell Mossbylund",
     "municipalityCode": "1264",
@@ -45236,6 +46313,24 @@
   },
   {
     "id": "hooks-herrgard-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hooksherrgard.se/spa/dagspa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      },
+      {
+        "url": "https://www.hooksherrgard.se/hotellet/faq/",
+        "keys": [
+          "accessible"
+        ],
+        "evidence": {
+          "accessible": "vårt spa är tillgänglighetsanpassat med bland annat lift"
+        }
+      }
+    ],
     "name": "Hooks Herrgård Spa",
     "operator": "Hooks Herrgård",
     "municipalityCode": "0665",
@@ -45292,6 +46387,15 @@
   },
   {
     "id": "hestraviken-riverside-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hestraviken.se/spa-isaberg-smaland/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Hestraviken Riverside Spa",
     "operator": "Hestraviken",
     "municipalityCode": "0662",
@@ -45351,6 +46455,15 @@
   },
   {
     "id": "farjestaden-hotel-skansen-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hotelskansen.com/spa/dagspa/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Hotel Skansen Spa",
     "operator": "Hotel Skansen",
     "municipalityCode": "0840",
@@ -45410,6 +46523,16 @@
   },
   {
     "id": "brosarps-gastgifveri-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.gastis.se/spa",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Brösarps Gästgifveri & SPA",
     "operator": "Brösarps Gästgifveri",
     "municipalityCode": "1270",
@@ -45459,6 +46582,14 @@
   },
   {
     "id": "strand-oland-the-treat-club",
+    "spaAmenityPages": [
+      {
+        "url": "https://strandoland.se/spa-wellness/the-treat-club/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "The Treat Club & Garden – Strand Öland",
     "operator": "Strand Öland",
     "municipalityCode": "0885",
@@ -45518,6 +46649,15 @@
   },
   {
     "id": "naya-retreat-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.nayaretreat.se/spa-pa-oland/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Naya Retreat & Hotell",
     "operator": "Naya Retreat & Hotell",
     "municipalityCode": "0840",
@@ -45571,6 +46711,14 @@
   },
   {
     "id": "stufvenas-gastgifveri-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.stufvenas.se/spa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Stufvenäs Gästgifveri Spa",
     "operator": "Stufvenäs Gästgifveri",
     "municipalityCode": "0880",
@@ -45626,6 +46774,14 @@
   },
   {
     "id": "maryhill-estate-pool-club",
+    "spaAmenityPages": [
+      {
+        "url": "https://maryhillestate.com/pool-club-spa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Maryhill Estate – Pool Club & Spa",
     "operator": "Maryhill Estate",
     "municipalityCode": "1282",
@@ -45691,6 +46847,14 @@
   },
   {
     "id": "hogby-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://spa.hogbygard.se/spa/dagspa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Högby Spa & Konferens",
     "operator": "Högby Spa & Konferens",
     "municipalityCode": "0583",
@@ -45753,6 +46917,16 @@
   },
   {
     "id": "bastad-hotel-skansen-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://hotelskansen.se/en/spa/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ]
+      }
+    ],
     "name": "Hotel Skansen Spa, Båstad",
     "operator": "Hotel Skansen",
     "municipalityCode": "1278",
@@ -45825,6 +46999,15 @@
   },
   {
     "id": "the-lodge-honulele-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Honulele Spa – The Lodge",
     "operator": "The Lodge",
     "municipalityCode": "1281",
@@ -45884,6 +47067,15 @@
   },
   {
     "id": "skytteholm-nordic-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.skytteholm.se/nordic-spa-skytteholm/bastupaviljongen/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Nordic Spa – Skytteholm",
     "operator": "Skytteholm Hotell & Konferens",
     "municipalityCode": "0125",
@@ -45939,6 +47131,16 @@
   },
   {
     "id": "granso-slott-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.granso.se/spa/infor-din-spaupplevelse/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Gränsö Slott Spa",
     "operator": "Gränsö Slott",
     "municipalityCode": "0883",
@@ -45992,6 +47194,15 @@
   },
   {
     "id": "starby-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://starbyhotell.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Starby Spa",
     "operator": "Starby Spa, Hotell & Konferens",
     "municipalityCode": "0584",
@@ -46047,6 +47258,14 @@
   },
   {
     "id": "johannesbergs-slott-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.johannesbergsslott.se/spa.html",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Johannesbergs Slott Spa",
     "operator": "Johannesbergs Slott",
     "municipalityCode": "0188",
@@ -46106,6 +47325,15 @@
   },
   {
     "id": "astad-vingard-sinnenas-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Sinnenas Spa – Ästad Vingård",
     "operator": "Ästad Vingård",
     "municipalityCode": "1383",
@@ -46178,6 +47406,15 @@
   },
   {
     "id": "elisefarm-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://elisefarm.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Elisefarm Spa",
     "operator": "Elisefarm",
     "municipalityCode": "1267",
@@ -46233,6 +47470,15 @@
   },
   {
     "id": "vimmerby-stadshotell-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.vimmerbystadshotell.se/spa/faq",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Vimmerby Stadshotell Spa",
     "operator": "Vimmerby Stadshotell",
     "municipalityCode": "0884",
@@ -46288,6 +47534,24 @@
   },
   {
     "id": "badhotellet-tranas-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://badhotellet.com/mer-om-vart-spa/",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "vedeldade bad-\\s*och bastutunnor"
+        }
+      },
+      {
+        "url": "https://badhotellet.com/dagspapaket/",
+        "keys": [
+          "sauna",
+          "gym"
+        ]
+      }
+    ],
     "name": "Badhotellet Spa",
     "operator": "Badhotellet",
     "municipalityCode": "0687",
@@ -46347,6 +47611,15 @@
   },
   {
     "id": "lognas-gard-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.lognasgard.se/spa/spa-oversikt",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Lögnäs Gård Spa",
     "operator": "Lögnäs Gård",
     "municipalityCode": "1381",
@@ -46402,6 +47675,15 @@
   },
   {
     "id": "nynas-havsbad-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://nynashavsbad.se/sv/om-badet",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      }
+    ],
     "name": "Nynäs Havsbad",
     "operator": "Nynäs Havsbad",
     "municipalityCode": "0192",
@@ -46457,6 +47739,14 @@
   },
   {
     "id": "dufweholms-herrgard-rosenbadet",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Rosenbadet – Dufweholms Herrgård",
     "operator": "Dufweholms Herrgård",
     "municipalityCode": "0483",
@@ -46516,6 +47806,14 @@
   },
   {
     "id": "hotel-strana-ocean-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hotelstrana.com/strana-ocean-spa",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Strana Ocean Spa",
     "operator": "Hotel Strana",
     "municipalityCode": "1421",
@@ -46571,6 +47869,14 @@
   },
   {
     "id": "varbergs-stadshotell-asia-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Asia Spa – Varbergs Stadshotell",
     "operator": "Varbergs Stadshotell & Asia Spa",
     "municipalityCode": "1383",
@@ -46626,6 +47932,22 @@
   },
   {
     "id": "hotel-1622-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hotel1622.se/sv/spa",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      },
+      {
+        "url": "https://www.hotel1622.se/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Hotel 1622 Spa",
     "operator": "Hotel 1622",
     "municipalityCode": "1283",
@@ -46680,6 +48002,14 @@
   },
   {
     "id": "akersberg-andrum-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://akersberg.se/spa-skane/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Andrum Spa – Stiftsgården Åkersberg",
     "operator": "Stiftsgården Åkersberg",
     "municipalityCode": "1267",
@@ -46747,6 +48077,15 @@
   },
   {
     "id": "vallentuna-spirit-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/",
+        "keys": [
+          "sauna",
+          "hotTub"
+        ]
+      }
+    ],
     "name": "Spirit Spa",
     "operator": "Spirit Spa",
     "municipalityCode": "0115",
@@ -46796,6 +48135,14 @@
   },
   {
     "id": "trosa-stadshotell-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.trosastadshotell.se/spa/",
+        "keys": [
+          "sauna"
+        ]
+      }
+    ],
     "name": "Trosa Stadshotell & Spa",
     "operator": "Trosa Stadshotell & Spa",
     "municipalityCode": "0488",
@@ -46855,6 +48202,21 @@
   },
   {
     "id": "tanumstrand-spa-horisont",
+    "spaAmenityPages": [
+      {
+        "url": "https://tanumstrand.se/spa-horisont/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      },
+      {
+        "url": "https://tanumstrand.se/dagspa/",
+        "keys": [
+          "gym"
+        ]
+      }
+    ],
     "facilityId": "stora-bla-tanumstrand",
     "name": "Spa Horisont",
     "operator": "TanumStrand SPA & Resort",
@@ -46976,6 +48338,23 @@
   },
   {
     "id": "hagabadet-alvstranden",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hagabadet.se/utbud/spa/spa-alvstranden/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "relaxArea"
+        ]
+      },
+      {
+        "url": "https://www.hagabadet.se/tjanster/purespa-entre/",
+        "keys": [
+          "gym",
+          "classes"
+        ]
+      }
+    ],
     "name": "Hagabadet Älvstranden",
     "operator": "Hagabadet",
     "municipalityCode": "1480",
@@ -47028,6 +48407,22 @@
   },
   {
     "id": "hagabadet-drottningtorget",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hagabadet.se/utbud/spa/spa-drottningtorget/",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ]
+      },
+      {
+        "url": "https://www.hagabadet.se/tjanster/purespa-entre/",
+        "keys": [
+          "gym",
+          "classes"
+        ]
+      }
+    ],
     "name": "Hagabadet Drottningtorget",
     "operator": "Hagabadet",
     "municipalityCode": "1480",

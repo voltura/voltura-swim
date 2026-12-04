@@ -62,6 +62,99 @@ const relatedPageTitles = {
 const unavailable = /\b(?:ingen|inget|inga|saknar|utan|tillfälligt stäng[td]\p{L}*|permanent stäng[td]\p{L}*|stäng[td] tills vidare|finns inte|är inte tillgänglig|får inte)\b/iu;
 const normalize = text => text.replace(/\s+/gu, " ").trim();
 const countWords = { två: 2, tre: 3, fyra: 4, fem: 5 };
+const spaTerms = {
+  sauna: /(?<!\p{L})(?:(?:ång|torr|ört|salt|aroma(?:terapi)?|rök|infra|ved|el|mosaik|undervattens|utomhus|panorama|is|hav|IR-?)?bastu(?:n|r|rna|ar|arna|bad(?:et)?|landskap(?:et)?|värld(?:en)?|avdelning(?:en)?|hus(?:et)?)?|saunas?)(?!\p{L})/iu,
+  hotTub: /(?<!\p{L})(?:bubbel(?:pool(?:er(?:na)?|en)?|bad(?:et)?)|(?:(?:inom|utom)hus)?jacuzzi(?:n|s|er(?:na)?|bad(?:et)?)?|hot[ -]?tubs?|whirlpools?|(?:hydro)?massage[ -]?(?:pool(?:er|en)?|bad(?:et)?)|badtunn(?:a|an|or|orna))(?!\p{L})/iu,
+  gym: /(?<!\p{L})(?:gym(?:met)?|fitness(?:center|rum| centre))(?!\p{L})/iu,
+  relaxArea: /(?<!\p{L})(?:relax[ -]?(?:avdelning(?:en|ar)?|område(?:t|n|na)?|rum(?:mets?|men)?|lounge(?:n)?|yt(?:a|an|or|orna)|del(?:en)?)|eldrelax(?:en)?|vil(?:o?rum(?:met)?|olounge(?:n)?)|relaxation areas?)(?!\p{L})/iu,
+  classes: /(?<!\p{L})(?:gruppträning(?:en|spass)?|träningspass|vattengympa|vattengymnastik|group training)(?!\p{L})/iu,
+};
+const spaUnavailable = /^(?:(?:är|har|håller|finns|is|remains?)\s+)?(?:för närvarande |tillfälligt |permanent |för tillfället |temporarily |currently )?(?:avstäng[td]\p{L}*|stäng[td]\p{L}*|ur funktion|closed|unavailable|inte (?:öppen|tillgänglig|i drift)|not (?:open|available))(?!\p{L})/iu;
+const spaPrivate = /(?<!\p{L})(?:endast|bara|enbart) (?:för )?(?:boende(?: gäster)?|hotellgäster)|(?:hotel guests|overnight guests) only|only (?:for |available to )?(?:hotel guests|overnight guests)|(?<!\p{L})(?:vår|våra|din|ditt|ert|eget|privata) (?:spa)?svit(?:er)?|(?:på|i) (?:ditt|eget|hotell)rummet|\b(?:in-room|your suite|our suite)\b/iu;
+const spaContent = "h1,h2,h3,h4,h5,h6,p,li,dd,td";
+
+function spaAmenityOffers(html, name, { keys, evidence, unavailableEvidence, selector }) {
+  const $ = load(html);
+  $("script, style, template, noscript").remove();
+  const main = $("main, [role='main']");
+  const article = $("article:has(h1)").first();
+  const region = selector ? $(selector).first() : main.length ? main : article.length ? article : $("body");
+  const lines = [...new Set(region.find(spaContent + ",div").toArray()
+    .filter(node => !$(node).closest("header, footer, nav, aside, [role='navigation'], .or-sibling-pages").length)
+    .filter(node => $(node).is(spaContent) || !$(node).closest("a").length &&
+      !$(node).parents(spaContent).length && !$(node).find(spaContent + ",div").length)
+    .map(node => {
+      const element = $(node).clone();
+      element.find("br").replaceWith(" | ");
+      element.find("p, li, dd, td, div").before(" | ");
+      return normalize(element.text());
+    }).filter(Boolean))];
+  if (!lines.length || /^(?:access denied|request blocked|just a moment|verify you are human)(?!\p{L})/iu.test(normalize($("title").text()))) {
+    throw new Error("Missing readable spa amenity content");
+  }
+  const published = reviewedAmenityOffers(lines, name, { evidence, unavailableEvidence });
+  const offers = {};
+  for (const key of keys) {
+    if (published[key]?.available === false) {
+      offers[key] = published[key];
+      continue;
+    }
+    const term = spaTerms[key];
+    if (!term || evidence?.[key]) {
+      if (published[key]) offers[key] = published[key];
+      continue;
+    }
+    let confirmed = false;
+    for (const line of lines) {
+      for (const sentence of line.split(/(?<=[.!?])\s+|\s+\|\s+/u)) {
+        const match = term.exec(sentence);
+        if (!match || sentence.endsWith("?")) continue;
+        const before = sentence.slice(0, match.index);
+        const after = sentence.slice(match.index + match[0].length).trimStart();
+        if (spaPrivate.test(sentence)) continue;
+        if (spaUnavailable.test(after)) {
+          if (key !== "sauna" || /^(?:bastu(?:n|r|rna)?|saunas?)$/iu.test(match[0])) offers[key] = { available: false };
+        } else if (/(?<!\p{L})(?:saknar|ingen|inget|inga|no)\s+(?:(?:egen|eget|någon|[a-zåäö]+ och)\s+)?$/iu.test(before)) {
+          offers[key] = { available: false };
+        } else if (!unavailable.test(sentence) && !/\b(?:öppnar snart|kommer att öppna|coming soon|under uppbyggnad)\b/iu.test(sentence)) {
+          confirmed = true;
+        }
+      }
+    }
+    if (!offers[key] && confirmed) offers[key] = { available: true };
+  }
+  return offers;
+}
+
+export async function refreshSpaAmenities(section, prior, venue, fetchOfficial, trySource, checkedAt) {
+  const reports = await Promise.all(venue.spaAmenityPages.map(async page => ({
+    ...page,
+    offers: await trySource(venue.name + " amenities " + page.url, async () =>
+      spaAmenityOffers(await fetchOfficial(page.url), venue.name, page)),
+  })));
+  const amenities = { ...section.amenities };
+  for (const key of new Set(reports.flatMap(report => report.keys))) {
+    const sources = reports.filter(report => report.keys.includes(key));
+    const current = amenities[key];
+    const old = prior?.amenities[key];
+    const oldSource = old?.source && sources.find(report => report.url === old.source.url);
+    const confirmed = sources.find(report => report.offers?.[key]?.available === false)
+      ?? sources.find(report => report.offers?.[key]?.available === true);
+    if (confirmed) {
+      const offer = confirmed.offers[key];
+      if (current?.count && !oldSource && offer.available && offer.count === undefined) continue;
+      amenities[key] = { ...offer, source: { url: confirmed.url, checkedAt } };
+    } else if (oldSource && oldSource.offers === undefined) {
+      amenities[key] = old;
+    } else if (oldSource && (current?.source?.url === oldSource.url ||
+      !current?.source && section.sources.facts.checkedAt !== checkedAt && !venue.amenities?.includes(key))) {
+      if (venue.amenities?.includes(key)) amenities[key] = { available: true };
+      else if (key in facilityOffers) amenities[key] = { available: null };
+      else delete amenities[key];
+    }
+  }
+  return amenities;
+}
 
 export function visitorAmenities(entries) {
   const available = entries.filter(entry => typeof entry === "string" && !unavailable.test(entry)).map(normalize);

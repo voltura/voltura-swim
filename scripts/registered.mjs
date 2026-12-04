@@ -11,7 +11,7 @@ import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates, hoursFor, localClock, weekday } from "../src/availability.ts";
 import { visitorAmenityKeys } from "../src/model.ts";
-import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
+import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, refreshSpaAmenities, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hagabadetPoolDetails, hakkasPoolDetails, halmstadOutdoorPoolDetails, harjedalenPoolDetails, himlabadetOutdoorDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, malmoOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sommarlandPoolDetails, sorredsbadetPoolDetails, svedalaOutdoorPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
@@ -17153,7 +17153,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         await refreshRegisteredContact(venue, section, previousSection, fetchOfficial, trySource);
         fallback = { ...fallback, sections: [section] };
       }
-      const facility = verified ?? fallback;
+      let facility = verified ?? fallback;
+      if (facility && venue.spaAmenityPages?.length) {
+        const section = facility.sections[0];
+        const amenities = await refreshSpaAmenities(section, previousSection, venue, fetchOfficial, trySource, stamp);
+        facility = { ...facility, sections: [{ ...section, amenities }] };
+      }
       results[index] = facility;
       if (facility && venue.photoSources) {
         const photos = await registeredPhotos(venue, previousSection, fetchOfficial, trySource);
