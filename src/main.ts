@@ -16,7 +16,7 @@ import { operatorLogo } from "./operator-branding";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
-import { localizedSource } from "./catalogue-localization";
+import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
 import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
@@ -1365,7 +1365,7 @@ document.addEventListener("input", event => {
   if (input.id === "query") { filters.query = input.value; renderResults(); }
 });
 
-document.addEventListener("change", event => {
+document.addEventListener("change", async event => {
   const control = event.target as HTMLInputElement | HTMLSelectElement;
   if (control.form?.id === "pool-report") return;
   if (control.id === "sort") {
@@ -1407,10 +1407,15 @@ document.addEventListener("change", event => {
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
     saveSettings();
     if (control.name === "preference-language") {
+      const requestedLocale = locale;
+      await loadCataloguePhrases(requestedLocale);
+      if (locale !== requestedLocale) return;
       render();
-      restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
-      showSettings();
-      dialog.querySelector<HTMLElement>(`[name="${control.name}"]`)?.focus();
+      if (dialog.open && modal === "settings") {
+        restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
+        showSettings();
+        dialog.querySelector<HTMLElement>(`[name="${control.name}"]`)?.focus();
+      }
       void loadSourceCopy();
     } else if (control.name === "preference-units") {
       if (selectedFacility) updateDetail();
@@ -1531,6 +1536,7 @@ async function loadCatalogue(showBusy = true) {
   };
   if (showBusy) { loading = true; if (!catalogue) renderCatalogueState(); }
   try {
+    await loadCataloguePhrases(locale);
     if (!catalogue && !import.meta.env.DEV) {
       const saved = await offlineCatalogue().catch(() => undefined);
       if (saved) {
