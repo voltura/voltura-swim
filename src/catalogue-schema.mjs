@@ -31,7 +31,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const temperature = value => Number.isFinite(value) || Array.isArray(value) && value.length === 2 && value.every(Number.isFinite) && value[0] <= value[1];
   const minute = value => Number.isInteger(value) && value >= 0 && value <= 1440;
   const holiday = value => text(value) || text(value?.name) &&
-    (["closed", "regular"].includes(value.kind) || value.kind === "cap" && minute(value.end));
+    (["closed", "regular"].includes(value.kind) || value.kind === "cap" && minute(value.end)
+      && optional(value.start, start => minute(start) && start < value.end));
   const schedule = value => link(value) && validDates(value) && optional(value.checkedAt, stamp => stamp === "" || timestamp(stamp))
     && optional(value.windows, windows => list(windows, window => bounds(window) && date(window.date)
       && (window.publicLanes === null || Number.isInteger(window.publicLanes) && window.publicLanes >= 0) && list(window.activities, text)));

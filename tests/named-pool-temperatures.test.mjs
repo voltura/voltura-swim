@@ -489,8 +489,9 @@ test("Uppsala Simarena prefers basin-specific lane and temperature sources", asy
   const table = title => `<table><tr><th>${title}</th><th>Tid</th></tr><tr><td>Måndag</td><td>07.00–20.00</td></tr></table>`;
   const hours = "<main><h2>Bassäng 50 meter</h2>" + table("Bana 25 meter Dag") + table("Bana 50 meter Dag") +
     "<h2>Bassäng 25 meter</h2>" + table("Dag") + "<h2>Multibassäng</h2>" + table("Dag") +
-    "<h2>Hoppbassäng</h2>" + table("Dag") + "<h2>Stängda dagar</h2><ul><li>Juldagen</li></ul>" +
-    "<h2>Öppet till 15.00</h2><ul><li>Julafton</li></ul></main>";
+    "<h2>Hoppbassäng</h2>" + table("Dag") +
+    "<h2>Avvikande öppettider under helger och röda dagar</h2><h3>Stängda dagar</h3><ul><li>Julafton</li></ul>" +
+    "<h3>Öppet till 15.00</h3><ul><li>Juldagen</li></ul></main>";
   const sources = new Map([
     [venue.url, "<main><h2>Multibassäng</h2><p>33 grader.</p></main>"],
     [urlMulti, "<main><h1>Multibassäng</h1><h3>Multibassängen</h3><ul><li>Vattentemperatur: 34 grader</li></ul></main>"],

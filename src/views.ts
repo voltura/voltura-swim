@@ -265,8 +265,13 @@ function holidayRows(section: Section, ctx: ViewContext) {
   const next = upcomingHolidays(section.holidays, date).slice(0, 7);
   if (!next.length) return "";
   return `<details class="holiday"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">
-      ${next.map(day => `<div><dt>${e(formattedDate(day.date, locale))} <small>${sourceSpan(day.name, locale)}</small></dt>
-        <dd>${e(day.kind === "cap" ? t("cap", { time: time(day.end ?? 0) }) : t(day.kind === "closed" ? "closed" : "regular"))}</dd></div>`).join("")}
+      ${next.map(day => {
+    const hours = day.kind === "cap"
+      ? day.start === undefined ? t("cap", { time: time(day.end ?? 0) }) : `${time(day.start)}–${time(day.end ?? 0)}`
+      : t(day.kind === "closed" ? "closed" : "regular");
+    return `<div><dt>${e(formattedDate(day.date, locale))} <small>${sourceSpan(day.name, locale)}</small></dt>
+        <dd>${e(hours)}</dd></div>`;
+  }).join("")}
     </dl></details>`;
 }
 

@@ -21,7 +21,7 @@ export type Hours = {
   notes: string[];
   source: Source;
 };
-export type HolidayRule = { name: string; kind: "regular" | "closed" | "cap"; end?: number };
+export type HolidayRule = { name: string; kind: "regular" | "closed" | "cap"; start?: number; end?: number };
 export type DateOverride = {
   from: string; to: string; label?: string; kind?: Hours["kind"]; intervals?: Interval[]; floor?: number; cap?: number; unconfirmed?: true;
 };

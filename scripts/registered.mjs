@@ -12700,15 +12700,36 @@ function parsePublicPoolTables($, venue, source, today) {
     const date = dateOf(change[1], referenceDate);
     if (date && date >= today) notices.push({ from: date, to: date, text, url: source.url });
   }
-  const holidays = [["^Stängda dagar$", "closed"], ["^Öppet till \\d{1,2}[.:]\\d{2}$", "cap"]].flatMap(([title, kind]) => {
-    const header = heading($, title);
-    if (!header.length) throw new Error("Public pool holiday timetable missing");
-    const end = normal(header.text()).match(/(\d{1,2})[.:](\d{2})$/u);
-    return header.next("ul").children("li").toArray().map(node => ({
-      name: normal($(node).text()).replace(/\.$/u, ""), kind, ...(end ? { end: minutes(end[1], end[2]) } : {}),
-    }));
-  });
-  return { hours, holidays, exceptions, notices };
+  return { hours, holidays: publicPoolHolidays($, today), exceptions, notices };
+}
+
+function publicPoolHolidays($, today) {
+  const section = heading($, "^Avvikande öppettider under helger och röda dagar$").nextUntil("h2");
+  const titles = section.filter("h3,h4").add(section.find("h3,h4"));
+  const closed = titles.filter((_, node) => /^Stängda dagar$/iu.test(normal($(node).text()))).first();
+  const open = titles.filter((_, node) => /^Öppet\s+(?:till\s+)?\d/iu.test(normal($(node).text()))).first();
+  if (!closed.length || !open.length) throw new Error("Public pool holiday timetable missing");
+
+  const text = normal(open.text());
+  const closingTime = text.match(/^Öppet till (\d{1,2})[.:](\d{2})$/iu);
+  const window = text.match(/^Öppet (\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2})$/iu);
+  const range = window && clockRanges(window[1])?.[0];
+  const end = closingTime ? minutes(closingTime[1], closingTime[2]) : range?.end;
+  if (!(end > 0 && end <= 1440)) throw new Error("Invalid public pool holiday hours: " + text);
+
+  const calendar = holidayDates(Number(today.slice(0, 4)));
+  const names = header => {
+    const days = header.next("ul").children("li").toArray().map(node =>
+      normal($(node).text()).toLowerCase().replace(/\.$/u, "").replace(/^kristi himmelsfärdsdag$/u, "kristi himmelsfärd"));
+    if (!days.length || days.some(name => !Object.hasOwn(calendar, name))) {
+      throw new Error("Missing or unrecognized public pool holiday dates");
+    }
+    return days;
+  };
+  return [
+    ...names(closed).map(name => ({ name, kind: "closed" })),
+    ...names(open).map(name => ({ name, kind: "cap", end, ...(range && { start: range.start }) })),
+  ];
 }
 
 function parseTranasHours($, venue, source, today) {

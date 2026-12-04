@@ -5120,23 +5120,40 @@ test("Navet limits maintenance to lap swimming and keeps swimming open during th
   assert.deepEqual(parse("2027-12-03").notices, []);
 });
 
-test("Uppsala simarena reports the two basin closures with the corresponding pool hours", async () => {
+test("Uppsala simarena reads arena holiday windows and preserves the published basin exceptions", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(entry => entry.id === "uppsala-simarena");
-  const table = (heading, day, time, note = "") => `<table><tr><th>${heading}</th><th>Tid</th><th>Avvikelse</th></tr>
-    <tr><td>${day}</td><td>${time}</td><td>${note}</td></tr></table>`;
+  const table = (heading, ...rows) => `<table><tr><th>${heading}</th><th>Tid</th><th>Avvikelse</th></tr>
+    ${rows.map(([day, time, note = ""]) => `<tr><td>${day}</td><td>${time}</td><td>${note}</td></tr>`).join("")}</table>`;
   const html = `<main><h3>Bassäng 50 meter – tider för allmänheten</h3>
-    ${table("Bana 25 meter Dag", "Söndag", "8.00–18.30", "6 december är tiderna 8.00–16.00")}
-    ${table("Bana 50 meter Dag", "Söndag", "", "endast 25-metersbanor")}
+    ${table("Bana 25 meter Dag", ["Torsdag", "6.00–21.30"], ["Fredag", "6.00–14.00 och 14.45–19.00"],
+      ["Söndag", "8.00–18.30", "6 december är tiderna 8.00–16.00"])}
+    ${table("Bana 50 meter Dag", ["Söndag", "", "endast 25-metersbanor"])}
     <p class="warning">Observera att 50-metersbassängen är stängd från 16.00 den 6 december för luciatåg och klubbmästerskap.</p>
     <h3>Bassäng 25 meter – tider för allmänheten</h3>
-    ${table("Dag", "Onsdag", "13.00–16.00", "Halva bassängen är öppen. 28-30 december är bassängen stängd för service av ventilationen.")}
-    <h3>Multibassäng – tider för allmänheten</h3>${table("Dag", "Onsdag", "13.00–18.00")}
-    <h3>Hoppbassäng – tider för allmänheten</h3>${table("Dag", "Onsdag", "13.00–18.00")}
-    <h3>Stängda dagar</h3><ul><li>Julafton</li></ul><h3>Öppet till 18.00</h3><ul><li>Juldagen</li></ul>
+    ${table("Dag", ["Onsdag", "13.00–16.00", "Halva bassängen är öppen. 28-30 december är bassängen stängd för service av ventilationen."])}
+    <h3>Multibassäng – tider för allmänheten</h3>${table("Dag", ["Onsdag", "13.00–18.00"])}
+    <h3>Hoppbassäng – tider för allmänheten</h3>${table("Dag", ["Onsdag", "13.00–18.00"])}
+    <h2>Avvikande öppettider under helger och röda dagar</h2>
+    <details><summary>Se avvikande öppettider för simarenan</summary><div>
+    <h3>Stängda dagar</h3><ul><li>Julafton</li><li>Nyårsafton</li></ul>
+    <h3>Öppet 8.00-18.00</h3><ul><li>Juldagen</li><li>Kristi Himmelsfärdsdag.</li></ul>
+    </div></details><h2>Mer om Uppsala simarena</h2>
     </main><div id="content-footer"><p class="last-updated"><time datetime="2026-10-19">19 oktober 2026</time></p></div>`;
-  const parse = day => parseRegistered(venue, html, undefined, day, day + "T10:00Z").sections[0];
+  const parse = (day, page = html) => parseRegistered(venue, page, undefined, day, day + "T10:00Z").sections[0];
   const section = parse("2026-12-03");
+  assert.deepEqual(section.holidays, [
+    { name: "julafton", kind: "closed" }, { name: "nyårsafton", kind: "closed" },
+    { name: "juldagen", kind: "cap", start: 480, end: 1080 }, { name: "kristi himmelsfärd", kind: "cap", start: 480, end: 1080 },
+  ]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-25"), [{ start: 480, end: 840 }, { start: 885, end: 1080 }]);
+  assert.deepEqual(hoursFor(section, section.hours[1], "2026-12-25"), []);
+  const ascension = holidayDates(2027)["kristi himmelsfärd"];
+  assert.deepEqual(hoursFor(section, section.hours[0], ascension), [{ start: 480, end: 1080 }]);
+  const closingOnly = parse("2026-12-03", html.replace("Öppet 8.00-18.00", "Öppet till 18.00"));
+  assert.deepEqual(hoursFor(closingOnly, closingOnly.hours[0], "2026-12-25"), [{ start: 360, end: 840 }, { start: 885, end: 1080 }]);
+  assert.throws(() => parse("2026-12-03", html.replace("Öppet 8.00-18.00", "Öppet 18.00-8.00")), /Invalid published hours/u);
   assert.equal(section.closure, undefined);
   assert.deepEqual(section.notices.map(({ from, to }) => [from, to]), [
     ["2026-12-28", "2026-12-30"], ["2026-12-06", "2026-12-06"],
