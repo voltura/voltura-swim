@@ -7,7 +7,7 @@ import { bindFavoriteReorder } from "./favorite-order";
 import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
 import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
-import { languages, resolveLanguage, translate, type LanguagePreference, type Message } from "./i18n";
+import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
 import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
 import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
@@ -157,8 +157,29 @@ function restoreSettings(): Settings {
   } catch { return { ...fallbackSettings }; }
 }
 
-function applySettings() {
-  locale = pageLanguage();
+function hasLanguageVersion(path: string) {
+  return !path || path === poolMapPath || Boolean(selectedFacility) || path.startsWith("counties/") || Boolean(cityForPath(path));
+}
+
+function applySettings(language = pageLanguage()) {
+  locale = language;
+  const path = routedPath();
+  if (hasLanguageVersion(path)) {
+    const pathname = pagePath(path, language === "sv");
+    if (location.pathname !== pathname) {
+      history.replaceState(history.state, "", pathname + location.search + location.hash);
+      const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (canonical) {
+        canonical.href = new URL(pathname, canonical.href).href;
+        document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical.href);
+        for (const alternate of document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')) {
+          if (alternate.hreflang === "sv" || alternate.hreflang === "en") {
+            alternate.href = new URL(pagePath(path, alternate.hreflang === "sv"), canonical.href).href;
+          }
+        }
+      }
+    }
+  }
   const documentRoot = document.documentElement;
   documentRoot.lang = locale;
   setPointerLightEnabled(settings.pointerLight);
@@ -187,17 +208,16 @@ function appearanceAssets() {
     : { dir: `${base}icons/${variant}/`, manifest: `${base}manifest-${variant}.webmanifest` };
 }
 
-function saveSettings() {
+function saveSettings(language?: Language) {
   try { localStorage.setItem(localKey, JSON.stringify(settings)); } catch {}
-  applySettings();
+  applySettings(language);
 }
 
 function shell(content: string) {
   const swedish = isSwedishPage();
   const local = routedPath();
   const translatedUrl = pagePath(local, !swedish) + location.search + location.hash;
-  const translatedPage = selectedFacility || cityForPath(local) || local.startsWith("counties/") || !local || isPoolMap(location.pathname);
-  const translatedLink = translatedPage ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
+  const translatedLink = hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
   return `<header class="topbar"><div class="topbar-inner">
     <a class="brand" href="${pagePath()}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
@@ -1575,17 +1595,14 @@ document.addEventListener("change", event => {
     else filters.amenities.delete(control.value as AmenityKey);
     renderResults();
   } else if (control.name.startsWith("preference-")) {
-    if (control.name === "preference-language") settings.language = control.value as LanguagePreference;
+    const changedLanguage = control.name === "preference-language";
+    if (changedLanguage) settings.language = control.value as LanguagePreference;
     if (control.name === "preference-mode") settings.mode = control.value as Settings["mode"];
     if (control.name === "preference-theme" && isTheme(control.value)) settings.theme = control.value;
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
     if (control.name === "preference-pointer-light" && control instanceof HTMLInputElement) settings.pointerLight = control.checked;
-    saveSettings();
-    if (control.name === "preference-language") {
-      if (isSwedishPage() && settings.language !== "sv" && settings.language !== "auto") {
-        location.replace(pagePath(routedPath(), false) + location.search + location.hash);
-        return;
-      }
+    saveSettings(changedLanguage ? resolveLanguage(settings.language, navigator.languages) : undefined);
+    if (changedLanguage) {
       render();
       restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
       showSettings();
@@ -1678,6 +1695,7 @@ dialog.addEventListener("keydown", event => {
 window.addEventListener("popstate", () => {
   const previous = selectedFacility;
   selectedFacility = facilityId();
+  applySettings();
   if (!selectedFacility && !coveragePage()) {
     view = isPoolMap(location.pathname) ? "map" : "list";
     const area = readDirectoryArea();
@@ -1700,7 +1718,7 @@ window.addEventListener("online", () => { render(); void loadCatalogue(false); }
 window.addEventListener("offline", () => render());
 window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installEvent = event as InstallEvent; });
 window.addEventListener("appinstalled", () => { installedHere = true; installEvent = undefined; root.querySelector('[data-action="install"]')?.remove(); });
-dark.addEventListener("change", applySettings);
+dark.addEventListener("change", () => applySettings());
 
 async function loadSourceCopy() {
   const activeLocale = locale;
