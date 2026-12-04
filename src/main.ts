@@ -15,6 +15,7 @@ import type { SwimMap } from "./map";
 import { operatorLogo } from "./operator-branding";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
+import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
 import { refreshSourceText, toggleSourceOriginal } from "./source-text";
@@ -66,7 +67,7 @@ let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
-let modal: "settings" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
+let modal: "settings" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
@@ -193,7 +194,7 @@ function shell(content: string) {
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button></div>
+  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a><a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
     <p id="catalogue-age">${e(catalogueAge())}</p>
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
@@ -916,6 +917,11 @@ function showReportForm(correction?: Facility) {
 }
 
 function requestDialogClose() {
+  if (modal === "settings-privacy") {
+    showSettings();
+    dialog.querySelector<HTMLButtonElement>('[data-action="privacy"]')?.focus();
+    return;
+  }
   const form = dialog.querySelector<HTMLFormElement>("#pool-report");
   const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (form && submit && !submit.hidden) {
@@ -1045,7 +1051,24 @@ function showSettings(showInstall = false) {
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
     ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${e(replayTourLabel[locale])}</button>` : ""}
-    ${appUpdates ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}</div>`);
+    ${appUpdates ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}
+    ${privacyLink()}</div>`);
+}
+
+function privacyLink() {
+  return `<button type="button" class="text-button privacy-link" data-action="privacy" aria-haspopup="dialog">${e(privacyNotice[locale].title)}</button>`;
+}
+
+function showPrivacy() {
+  const { title, sections, contact } = privacyNotice[locale];
+  modalContent(modal === "settings" ? "settings-privacy" : "privacy", title, `<div class="privacy-copy">
+    ${sections.map(([heading, body]) => `<section><h3>${e(heading)}</h3><p>${e(body)}</p></section>`).join("")}
+    <p>${e(contact)} <a href="mailto:swim@voltura.se">swim@voltura.se</a></p>
+  </div>`);
+  const heading = dialog.querySelector<HTMLElement>("#dialog-title")!;
+  heading.tabIndex = -1;
+  dialog.scrollTop = 0;
+  heading.focus({ preventScroll: true });
 }
 
 function showDirections(venue: Facility, area?: string) {
@@ -1432,6 +1455,7 @@ document.addEventListener("click", event => {
   if (action === "report") showReportForm();
   if (action === "suggest-correction" && venue) showReportForm(venue);
   if (action === "settings" || action === "install") showSettings(action === "install");
+  if (action === "privacy") showPrivacy();
   if (action === "replay-tour") void openWelcomeTour(true);
   if (action === "close") requestDialogClose();
   if (action === "check-update") void checkUpdates();

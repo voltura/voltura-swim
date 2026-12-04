@@ -628,6 +628,9 @@ dialog::backdrop { background:#0a1e2bb0; }
 .language-flag { flex:none; width:24px; height:18px; object-fit:cover; border-radius:3px; }
 .settings-fields details { border-top:1px solid var(--line); }
 .settings-fields p, .directions-options p { margin:6px 0; line-height:1.4; }
+.privacy-link { justify-self:start; text-decoration:underline; text-underline-offset:.18em; }
+.privacy-copy { display:grid; gap:14px; line-height:1.5; }
+.privacy-copy h3 { margin-bottom:3px; font-size:1rem; }
 .directions-options h3 { margin:5px 0; }
 .directions-options a { margin:4px 4px 4px 0; }
 .directions-options section + section { border-top:1px solid var(--line); padding-top:11px; }
