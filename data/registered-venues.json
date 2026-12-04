@@ -22637,6 +22637,12 @@
   },
   {
     "id": "storviksbadet",
+    "amenitiesPages": [{
+      "url": "https://visitsandviken.se/se--gora/natur--aktiviteter/bada-i-sandviken",
+      "heading": "Simma, hoppa och lek på Storviksbadet",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "utrymme för motionssim, hopptorn samt lek och bus" }
+    }],
     "name": "Storviksbadet",
     "municipalityCode": "2181",
     "operator": "Sandvikens kommun",
@@ -42147,12 +42153,22 @@
   },
   {
     "id": "vana-spa-karlstad",
+    "visitPages": [{
+      "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/medlemskap/",
+      "title": "Medlemskap på Vana Spa Karlstad",
+      "rules": [{ "pattern": "fri tillgång till spa och gym", "text": "Medlemskap på Vana Spa ger tillgång till gymmet." }]
+    }],
     "amenitiesPages": [
       {
         "url": "https://www.elite.se/contentassets/87219ac639b243bf918bc4ce10985026/fardig-meny-2026.pdf#page=2",
         "pdfPage": 2,
         "keys": ["cafe"],
         "evidence": {"cafe": "Räkor på rostat bröd med dillmajonnäs"}
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/medlemskap/",
+        "keys": ["gym"],
+        "evidence": { "gym": "fri tillgång till spa och gym" }
       }
     ],
     "spaAmenityPages": [
