@@ -12463,6 +12463,11 @@
   },
   {
     "id": "ugglebadet",
+    "amenitiesPage": {
+      "url": "https://www.perstorp.se/upplevagora/idrottsfritidsanlaggningar.4.61780eb015c1403d634ca6.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Inomhus:\\s*25 m bassäng, rekreationsbassäng, barnbassäng, relaxpool, vattenrutschkana, lekgrotta, bastu, solarium, hälsotek, cafeteria\\b" }
+    },
     "name": "Ugglebadet",
     "operator": "Perstorps kommun",
     "municipalityCode": "1275",
@@ -12531,6 +12536,10 @@
       "url": "https://www.ugglebadet.se/utomhusbad/",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^Vårt utomhusbad har en 50-meters bassäng, lek- och plaskbassänger samt hopptorn\\b" }
+    }, {
+      "url": "https://www.perstorp.se/upplevagora/idrottsfritidsanlaggningar.4.61780eb015c1403d634ca6.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Utomhus:\\s*50 m bassäng, hopptorn/hoppbassäng, dubbla vattenrutschkanor, lekbassänger, cafeteria\\b" }
     }],
     "outdoorSummerOnly": "Under sommaren öppnar vi utomhusbadet",
     "facilityId": "ugglebadet",
@@ -19794,6 +19803,11 @@
   },
   {
     "id": "kvidinge-friluftsbad",
+    "amenitiesPage": {
+      "url": "https://astorp.se/uppleva-och-gora/idrott-motion-och-friluftsliv/kvidinge-friluftsbad.html",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^På badet finns även en kiosk med enklare försäljning\\." }
+    },
     "name": "Kvidinge friluftsbad",
     "operator": "Åstorps kommun",
     "municipalityCode": "1277",
@@ -33518,6 +33532,11 @@
   },
   {
     "id": "klippans-badhus",
+    "amenitiesPage": {
+      "url": "https://www.klippan.se/uppleva--gora/klippans-badhus/simhall",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Inne på badet har vi en kiosk där vi säljer snacks, dricka och glass\\." }
+    },
     "name": "Klippans badhus",
     "operator": "Klippans kommun",
     "municipalityCode": "1276",
@@ -33587,6 +33606,12 @@
   },
   {
     "id": "toftabadet",
+    "amenitiesPage": {
+      "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid12_319a24a118cefac2cd54ca2",
+      "keys": ["cafe"],
+      "selector": "#svid12_319a24a118cefac2cd54ca2",
+      "evidence": { "cafe": "I vår kiosk kan du köpa bland annat kaffe, glass och godis\\." }
+    },
     "name": "Toftabadet",
     "operator": "Ängelholms kommun",
     "municipalityCode": "1292",
@@ -33616,6 +33641,12 @@
   },
   {
     "id": "vejbybadet",
+    "amenitiesPage": {
+      "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid12_571b207719175234cb25129",
+      "keys": ["cafe"],
+      "selector": "#svid12_571b207719175234cb25129",
+      "evidence": { "cafe": "Vejbybadet har öppet under sommarmånaderna juni, juli och augusti\\. Här finns flera bassänger, kiosk och sommarsimskola\\." }
+    },
     "name": "Vejbybadet",
     "operator": "Ängelholms kommun",
     "municipalityCode": "1292",
@@ -33656,6 +33687,10 @@
       "url": "https://vattnetshusangelholm.se/spa/event",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "^I dagsentrén ingår gym, gruppträning och simning\\." }
+    }, {
+      "url": "https://vattnetshusangelholm.se/om-oss/s-kerhet",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Det råder mobilförbud i hela simhallen samt omklädningsrummen utom vid beställning i matbaren$" }
     }],
     "name": "Vattnets Hus Ängelholm",
     "operator": "Kunskapsporten AB",
@@ -33696,6 +33731,11 @@
   },
   {
     "id": "ljungbyheds-friluftsbad",
+    "amenitiesPage": {
+      "url": "https://www.klippan.se/uppleva--gora/idrott--fritid/friluftsbad",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosken stänger \\d+ minuter innan badet stänger\\." }
+    },
     "name": "Ljungbyheds friluftsbad",
     "operator": "Klippans kommun",
     "municipalityCode": "1276",
