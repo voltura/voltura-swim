@@ -66,7 +66,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "sv");
   const number = new Intl.NumberFormat(locale);
   const rows = (items: { code: string; name: string }[], counts: Map<string, number>, url: (code: string) => string) =>
-    `<ul class="coverage-list${page === "counties" ? " county-directory-list" : ""}" role="list">${items.map(({ code, name }) => `<li><a href="${e(url(code))}"><span>${e(name)}</span>
+    `<ul class="coverage-list" role="list">${items.map(({ code, name }) => `<li><a href="${e(url(code))}"><span>${e(name)}</span>
       <span class="coverage-count">${e(t(counts.get(code) === 1 ? "oneListedPool" : "listedPoolsCount", { count: counts.get(code) ?? 0 }))}</span></a></li>`).join("")}</ul>`;
 
   if (page === "statistics") {

@@ -230,7 +230,6 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 }
 .coverage-list { list-style:none; padding:0; margin:0; max-width:760px; display:grid; gap:7px; }
 .coverage-list a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; min-height:48px; padding:8px 14px; border:1px solid var(--line); border-radius:9px; background:var(--surface); font-weight:650; }
-.coverage-list a:hover { border-color:currentColor; }
 .coverage-count { color:var(--subtle); text-align:end; font-size:.875rem; font-weight:500; max-inline-size:clamp(7rem,40vw,14rem); }
 .coverage-explainer { color:var(--subtle); margin:0 0 16px; max-width:66ch; }
 .coverage-heading { margin:24px 0 12px; }
@@ -291,13 +290,13 @@ legend { padding:0; font-weight:680; }
 .card.compact-card { position:relative; isolation:isolate; grid-template-columns:minmax(0,1fr); gap:1px; padding:3px 11px 8px; }
 @media (hover:hover) {
   .cards > .card:where(:not(.favorite-reorder-slot, .favorite-drag-ghost)),
-  .county-directory-list a {
+  .coverage-list a {
     position:relative;
     top:0;
     transition:top 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
   }
   .cards > .card:where(:not(.favorite-reorder-slot, .favorite-drag-ghost)):hover,
-  .county-directory-list a:hover {
+  .coverage-list a:hover {
     top:-2px;
     z-index:1;
     border-color:var(--accent);
@@ -305,7 +304,7 @@ legend { padding:0; font-weight:680; }
   }
   /* Keep the original bottom edge hoverable while the card rises. */
   .cards > .card:where(:not(.favorite-reorder-slot, .favorite-drag-ghost)):hover::after,
-  .county-directory-list a:hover::after {
+  .coverage-list a:hover::after {
     content:"";
     position:absolute;
     inset:auto 0 -3px;
