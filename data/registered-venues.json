@@ -2384,6 +2384,15 @@
   },
   {
     "id": "actic-halmstad-simhallsbadet",
+    "visitPages": [{
+      "url": "https://www.actic.se/renovering-actic-halmstad-simhallsbadet/",
+      "title": "Renovering och återöppning",
+      "validTo": "2026-12-18",
+      "rules": [{
+        "pattern": "^Vi erbjuder ett något begränsat utbud av aquapass under hela renoveringsperioden",
+        "text": "Actic erbjuder ett begränsat utbud av vattenpass under renoveringen. Se bokningen för tider."
+      }]
+    }],
     "poolLaneCounts": {
       "url": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/bad/",
       "selector": "main .page-component-center-benefits > div",
@@ -2401,7 +2410,7 @@
     "hoursUrl": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/",
     "factsUrl": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/",
     "reopeningNotice": "från den (\\d{1,2} \\p{L}+(?: 20\\d{2})?) håller anläggningen stängt fram till nyöppningen den (\\d{1,2} \\p{L}+(?: 20\\d{2})?)",
-    "closureUnavailableAmenities": ["sauna", "gym", "classes"],
+    "closureUnavailableAmenities": ["sauna", "gym"],
     "factsSelector": "main .page-component-center-info-contact",
     "address": "Karlsbergsvägen 2A",
     "district": "Halmstad",
@@ -12762,6 +12771,7 @@
   },
   {
     "id": "hakkas-simhall",
+    "closureUnavailableAmenities": ["sauna", "gym"],
     "name": "Hakkas simhall",
     "municipalityCode": "2523",
     "operator": "Gällivare kommun",
