@@ -976,17 +976,29 @@ function showPhoto(venue: Facility, index: number, focus?: string) {
   activePhoto = (index + items.length) % items.length;
   const item = items[activePhoto];
   if (!item) return;
-  const copy = localizedSource(item.caption || venue.name, locale);
   modalContent("photo", t("photos"), `<div class="lightbox">
-    <img src="${href(item.url)}" alt="${e(copy.text)}" lang="${copy.lang}" referrerpolicy="no-referrer">
+    <img src="${href(item.url)}" alt="" referrerpolicy="no-referrer">
     <span class="photo-error" hidden>${icon("photo")}${tHtml("photoError")}</span>
-    ${item.caption ? `<p lang="${copy.lang}">${e(copy.text)}</p>` : ""}
+    ${item.caption ? "<p></p>" : ""}
     <div class="photo-links"><a href="${href(item.source)}" target="_blank" rel="noopener">${tHtml("photoBy")} · ${e(item.publisher ?? venue.operator)}</a>
     <a href="${href(item.url)}" target="_blank" rel="noopener">${tHtml("original")}</a></div>
     ${items.length > 1 ? `<div class="photo-nav"><button class="button" data-action="photo-prev">${tHtml("previous")}</button>
        <span role="status">${activePhoto + 1} / ${items.length}</span><button class="button" data-action="photo-next">${tHtml("next")}</button></div>` : ""}
   </div>`);
+  updatePhotoCaption();
   if (focus) dialog.querySelector<HTMLElement>(`[data-action="${focus}"]`)?.focus();
+}
+
+function updatePhotoCaption() {
+  if (modal !== "photo" || !activePhotoFacility) return;
+  const item = gallery(activePhotoFacility)[activePhoto];
+  const image = dialog.querySelector<HTMLImageElement>(".lightbox img");
+  if (!item || !image) return;
+  const copy = localizedSource(item.caption || activePhotoFacility.name, locale);
+  image.alt = copy.text;
+  image.lang = copy.lang;
+  const caption = dialog.querySelector<HTMLElement>(".lightbox p");
+  if (caption) { caption.textContent = copy.text; caption.lang = copy.lang; }
 }
 
 function focusDirectoryReturn() {
@@ -1365,7 +1377,7 @@ document.addEventListener("input", event => {
   if (input.id === "query") { filters.query = input.value; renderResults(); }
 });
 
-document.addEventListener("change", async event => {
+document.addEventListener("change", event => {
   const control = event.target as HTMLInputElement | HTMLSelectElement;
   if (control.form?.id === "pool-report") return;
   if (control.id === "sort") {
@@ -1407,15 +1419,10 @@ document.addEventListener("change", async event => {
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
     saveSettings();
     if (control.name === "preference-language") {
-      const requestedLocale = locale;
-      await loadCataloguePhrases(requestedLocale);
-      if (locale !== requestedLocale) return;
       render();
-      if (dialog.open && modal === "settings") {
-        restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
-        showSettings();
-        dialog.querySelector<HTMLElement>(`[name="${control.name}"]`)?.focus();
-      }
+      restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
+      showSettings();
+      dialog.querySelector<HTMLElement>(`[name="${control.name}"]`)?.focus();
       void loadSourceCopy();
     } else if (control.name === "preference-units") {
       if (selectedFacility) updateDetail();
@@ -1464,6 +1471,10 @@ document.addEventListener("error", event => {
 }, true);
 
 dialog.addEventListener("close", () => {
+  if (modal === "filter-help" && !restoreFocus?.isConnected) {
+    restoreFocus = root.querySelector<HTMLElement>('[data-action="filter-help"]:not([hidden] *)')
+      ?? root.querySelector<HTMLElement>('[data-action="filters"]');
+  }
   dialog.removeAttribute("aria-describedby");
   if (modal === "update") deferredUpdate = waitingUpdate;
   modal = "";
@@ -1521,6 +1532,12 @@ dark.addEventListener("change", applySettings);
 async function loadSourceCopy() {
   const activeLocale = locale;
   const activeRelease = release;
+  void loadCataloguePhrases(activeLocale, () => {
+    if (locale !== "sv" && selectedFacility) {
+      updateDetail();
+      updatePhotoCaption();
+    }
+  });
   await refreshSourceText(activeLocale, release, () => void loadCatalogue(false));
   if (locale === activeLocale && release === activeRelease && selectedFacility) updateDetail();
 }
@@ -1536,7 +1553,6 @@ async function loadCatalogue(showBusy = true) {
   };
   if (showBusy) { loading = true; if (!catalogue) renderCatalogueState(); }
   try {
-    await loadCataloguePhrases(locale);
     if (!catalogue && !import.meta.env.DEV) {
       const saved = await offlineCatalogue().catch(() => undefined);
       if (saved) {
