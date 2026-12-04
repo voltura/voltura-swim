@@ -43510,5 +43510,101 @@
         ]
       }
     ]
+  },
+  {
+    "id": "steam-hotel-voltage-lounge",
+    "name": "The Steam Hotel – Voltage Lounge Pool Club",
+    "operator": "The Steam Hotel",
+    "municipalityCode": "1980",
+    "format": "factsOnly",
+    "url": "https://www.steamhotel.se/voltage-lounge-spa/day-pass/",
+    "factsUrl": "https://www.steamhotel.se/voltage-lounge-spa/",
+    "requiredSourceHeading": "DAGSPA I Västerås",
+    "requiredText": "varma pooler inne och ute",
+    "environment": "mixed",
+    "district": "Västerås",
+    "address": "Ångkraftsvägen 14",
+    "location": [
+      59.6069691,
+      16.5675759
+    ],
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "quantity": 2,
+        "kind": "leisure"
+      },
+      {
+        "name": "Uppvärmd takpool",
+        "length": 17,
+        "kind": "leisure",
+        "temperature": [
+          34,
+          34
+        ]
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym",
+      "relaxArea"
+    ],
+    "contact": {
+      "phone": "+46 21 475 99 00",
+      "email": "bokning@steamhotel.se"
+    },
+    "booking": [
+      {
+        "title": "Boka dagsentré till poolklubben",
+        "url": "https://booking.steamhotel.se/sv/extras/750687c8-cc30-47e5-9e6e-e366fb96cacd"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Via Steam Hotel förbokas dagsentré för en vald tid. Övernattning krävs inte.",
+        "Fram till kl. 13.30 är gäster från 16 år välkomna med målsman. Övriga tider gäller 18-årsgräns.",
+        "Kokpunkten säljer kombibiljetter med actionbadet och har ett fåtal drop-in-platser till poolklubben i sin reception."
+      ],
+      "links": [
+        {
+          "title": "Boka dagsentré till poolklubben",
+          "url": "https://booking.steamhotel.se/sv/extras/750687c8-cc30-47e5-9e6e-e366fb96cacd"
+        },
+        {
+          "title": "Poolklubbens öppettider och åldersgräns",
+          "url": "https://www.steamhotel.se/voltage-lounge-spa/"
+        },
+        {
+          "title": "Takpoolen vid Mälaren",
+          "url": "https://www.steamhotel.se/spa-vid-vattnet/"
+        },
+        {
+          "title": "Poolklubben via Kokpunkten",
+          "url": "https://kokpunkten.se/voltagelounge/"
+        },
+        {
+          "title": "Kombibiljett med actionbadet",
+          "url": "https://kokpunkten.se/biljetter-erbjudanden/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.steamhotel.se/om-steam-hotel/press/pressbilder/",
+        "publisher": "The Steam Hotel / ESS Group",
+        "images": [
+          {
+            "url": "https://www.steamhotel.se/wp-content/uploads/2024/06/Pool-steam-.jpg",
+            "preview": "https://www.steamhotel.se/wp-content/uploads/2024/06/Pool-steam--800x533.jpg",
+            "caption": "Takpoolen med utsikt över Mälaren på The Steam Hotel"
+          },
+          {
+            "url": "https://www.steamhotel.se/wp-content/uploads/2024/06/Pool-press-r.jpg",
+            "preview": "https://www.steamhotel.se/wp-content/uploads/2024/06/Pool-press-r-800x533.jpg",
+            "caption": "En av inomhuspoolerna i Voltage Lounge"
+          }
+        ]
+      }
+    ]
   }
 ]
