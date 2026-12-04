@@ -2014,20 +2014,46 @@ function hudikChristmas(venue, html, today, hours) {
 }
 
 function parseKarlskronaSwim($, venue, source, today) {
-  const offset = Number(normal($("main").text()).match(/stänger (\d+) minuter innan stängning/iu)?.[1]);
+  const text = normal($("main").text());
+  const offset = Number(text.match(/stänger (\d+) minuter innan stängning/iu)?.[1]);
+  const publication = text.match(/\bUppdaterad (\d{1,2} \p{L}+ 20\d{2})\b/iu)?.[1];
+  const referenceDate = publication && dateOf(publication, today) || today;
   if (!offset) throw new Error("Missing Karlskrona admission cutoff");
-  const header = venue.id === "rodeby-simhall" ? /Gym och bord\s*tennis/iu : /Barnbassäng/iu;
-  const table = $("main table").filter((_, node) =>
-    header.test(tableRows($, $(node))[0]?.join(" ").replaceAll("\u00ad", "") ?? "")).first();
-  const rows = tableRows($, table).slice(1);
+  const rodeby = venue.id === "rodeby-simhall";
+  const header = rodeby ? /^Gym (?:och|&) bord\s*tennis$/iu : /^Barnbassäng(?:en)?$/iu;
+  const tables = $("main table");
+  tables.find(".tablesaw-cell-label").remove();
+  const matching = tables.filter((_, node) => header.test(tableRows($, node)[0]?.[3]?.replaceAll("\u00ad", "") ?? ""));
+  const table = matching.first();
+  const rows = matching.toArray().flatMap(node => tableRows($, node).slice(1));
   if (!rows.length) throw new Error("Missing municipal pool timetable");
-  const timetable = karlskronaHours(rows, venue, source, today, offset);
+  const timetable = karlskronaHours(rows, venue, source, referenceDate, offset);
+  if (rodeby) {
+    const [lap, family, gym, admission] = timetable.hours;
+    const changes = lines($, table.parent().children("p"));
+    const section = changes.findIndex(line => /^Avvikande tider:$/iu.test(line));
+    for (const line of section >= 0 ? changes.slice(section + 1) : []) {
+      const event = line.match(/^(\d{1,2}\/\d{1,2}(?:\/20\d{2})?)\s+(?:Extra öppet )?Familjebad\s+(?:kl\.?\s*)?(.+)$/iu);
+      if (!event) continue;
+      const date = dateOf(event[1], referenceDate);
+      const intervals = clockRanges(event[2]);
+      if (!date || date < today || !intervals?.length ||
+        timetable.exceptions.some(item => item.from === date && item.label === family.label)) continue;
+      addOverride(timetable.exceptions, family, date, intervals);
+      addOverride(timetable.exceptions, admission, date, listedAdmission(intervals, offset));
+      for (const group of [lap, gym]) {
+        if (group.week[weekday(date)]?.length) {
+          timetable.exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+        }
+      }
+    }
+  }
   const laneRule = normal(table.prev("p").text());
   if (venue.id === "karlskrona-simhall" && /^Om inget annat framgår så är alla åtta banorna öppna\.$/iu.test(laneRule)) {
-    const windows = rows.flatMap(([label, cell]) => {
+    const windows = tableRows($, table).slice(1).flatMap(([label, cell]) => {
       const dayName = label?.match(weekdayStart)?.[0].toLowerCase();
       if (!dayName) return [];
-      const date = dateOf(label, today);
+      const date = dateOf(label, referenceDate);
       if (!date || date < today || weekdays[weekday(date)] !== dayName) return [];
       const opening = timetable.exceptions.find(exception => exception.from === date && exception.label === "Motionssim");
       return karlskronaLaneWindows(cell, date, opening?.intervals ?? []);
@@ -2092,9 +2118,10 @@ function karlskronaHours(rows, venue, source, today, offset) {
       .filter(interval => interval.start < interval.end));
     const dateText = label.match(/\d{1,2} \p{L}+(?: 20\d{2})?/u)?.[0];
     const date = dateText && dateOf(dateText, today);
+    if (date && weekday(date) !== day) continue;
     hours.forEach((group, index) => {
       if (date) addOverride(exceptions, group, date, windows[index]);
-      else if (rodeby) group.week[day] = windows[index];
+      else if (rodeby && !dateText) group.week[day] = windows[index];
     });
   }
   if (!rodeby && !exceptions.length || rodeby && hours.some(group => group.week.includes(null))) {
@@ -11290,7 +11317,8 @@ function parseBromollaHours($, _venue, source) {
     }
   };
 
-  const bulletin = normal(heading($, "^Information om driftunderhåll i simhallen$").next().find("p").first().text());
+  const maintenance = heading($, "^Information om driftunderhåll i simhallen$").next();
+  const bulletin = normal(maintenance.find("p").first().text());
   const lapClosed = /besked om när stora bassängen kan öppnas|stora bassängen är stängd/iu.test(bulletin);
   toWeek(lines($, title.next()), (day, intervals, label) => {
     const adult = label.match(/vuxensim.*?från (\d+) år/iu);
@@ -11300,13 +11328,19 @@ function parseBromollaHours($, _venue, source) {
   const gym = heading($, "^Öppettider styrketräningen$");
   if (gym.length) toWeek(lines($, gym.next("p")), (day, intervals) => { gymWeek[day] = intervals; });
   if (week.some(value => value === null)) throw new Error("Incomplete Bromölla swimming hours");
+  const notices = lapClosed ? [{ text: "Stora bassängen är tillfälligt stängd. Övriga delar håller öppet.", url: source.url, ongoing: true }] : [];
+  if (lapClosed && lines($, maintenance.find("p")).some(line =>
+    /lilla bassängen kan bli full och vi begränsar eventuellt insläppet/iu.test(line) &&
+    /det finns ingen möjlighet att boka plats i bassängen/iu.test(line))) {
+    notices.push({ text: "Insläppet till lilla bassängen kan begränsas om den blir full. Det går inte att boka plats.", url: source.url, ongoing: true });
+  }
   return {
     hours: [
       makeGroup({ label: "Allmänbad", kind: "swim", poolKind: "leisure" }, week, source),
       makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source),
       ...(gymWeek.every(value => value !== null) ? [makeGroup({ label: "Styrketräning", kind: "gym" }, gymWeek, source)] : []),
     ],
-    notices: lapClosed ? [{ text: "Stora bassängen är tillfälligt stängd. Övriga delar håller öppet.", url: source.url, ongoing: true }] : [],
+    notices,
   };
 }
 

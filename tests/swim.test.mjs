@@ -2780,6 +2780,10 @@ test("official contact details strip email obfuscation and exclude booking links
   const phone = load('<main><a href="tel:4626122244026122244467035277590703527759"></a>'
     + '<a href="tel:+4626122244">026-12 22 44</a><a href="tel:+46703527759">070-352 77 59</a></main>');
   assert.equal(parseContact(phone, phone("main"), "https://www.gavle.se/").phone, "026-12 22 44");
+  const split = load('<main><p><a href="tel:0411-577337">0411-57 73 3</a>7 <br><a href="mailto:ystadarena.bad@ystad.se">Mejla</a></p></main>');
+  assert.equal(parseContact(split, split("main"), "https://ystad.se/").phone, "0411-57 73 37");
+  split("a[href^='tel:']").attr("href", "tel:0411-577338");
+  assert.equal(parseContact(split, split("main"), "https://ystad.se/").phone, "0411-57 73 3");
 });
 
 test("Stockholm's seasonal directory covers an expired facility closure across New Year", () => {

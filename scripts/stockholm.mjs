@@ -133,8 +133,14 @@ export function parseContact($, scope, source, social = []) {
     [normal($(node).text()).toLowerCase(), $(node).next("dd")]));
   const phoneRow = rows.get("telefon");
   const mailRow = rows.get("e-post");
-  const phoneCandidates = [phoneRow?.text(), ...scope.find("a[href^='tel:']").toArray().flatMap(node =>
-    [$(node).text(), $(node).attr("href")])];
+  const phoneCandidates = [phoneRow?.text(), ...scope.find("a[href^='tel:']").toArray().flatMap(node => {
+    const link = $(node).attr("href");
+    const label = $(node).text();
+    const trailing = node.next?.type === "text" && node.next.data.match(/^\d+\b/u)?.[0];
+    // A CMS can leave the final digits outside the link. Include them only when the dial target agrees.
+    const complete = trailing && (label + trailing).replace(/\D/gu, "") === link.replace(/\D/gu, "");
+    return [complete ? label + trailing : label, link];
+  })];
   const phone = phoneCandidates.map(value => normal(value ?? "").replace(/^telefon\s*|^tel:/iu, "")).find(value =>
     /^\+?\d[\d ()-]{5,24}$/u.test(value));
   const rawEmail = mailRow?.find("a[href^='mailto:']").first().attr("href") ?? mailRow?.text()

@@ -28770,6 +28770,15 @@
     "format": "ronnebyTable",
     "poolDetailsFormat": "ronneby",
     "contactHeading": "Ronneby simhall",
+    "visitPages": [{
+      "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html",
+      "title": "Priser",
+      "selector": "main p",
+      "rules": [{
+        "pattern": "\\bKassan stänger 45 minuter före badets stängningstid\\.",
+        "text": "Kassan stänger 45 minuter före badets stängningstid."
+      }]
+    }],
     "amenitiesPage": {
       "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Tillganglighet",
       "accessibilityGuide": {
@@ -28807,6 +28816,15 @@
     "format": "ronnebyTable",
     "poolDetailsFormat": "ronneby",
     "contactHeading": "Kallinge simhall",
+    "visitPages": [{
+      "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html",
+      "title": "Priser",
+      "selector": "main p",
+      "rules": [{
+        "pattern": "\\bKassan stänger 45 minuter före badets stängningstid\\.",
+        "text": "Kassan stänger 45 minuter före badets stängningstid."
+      }]
+    }],
     "swimLabel": "Pensionärsbad",
     "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Kallingesimhall",
     "hoursUrl": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/oppettider-simhallar.html",
@@ -33907,6 +33925,8 @@
     },
     "name": "Rödeby simhall",
     "operator": "Karlskrona kommun",
+    "contactUrl": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/oppettider/",
+    "contactSelector": "main .contact-info-block > .content:has(> .physical-address > p.name:contains('Rödeby simhall'))",
     "municipalityCode": "1080",
     "facilityId": "rodeby-simhall",
     "address": "Rödebyvägen 42 D",

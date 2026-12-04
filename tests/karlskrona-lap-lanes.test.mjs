@@ -18,7 +18,8 @@ const weekdayTable = `<table>
 </table>`;
 const holidayTable = `<table>
   <tr><th></th><th>Motionsim</th><th>Familjebad</th><th>Barnbassängen</th></tr>
-  <tr><td>Måndag 28 december</td><td>06.00-11.30</td><td>12.30-17.00</td><td>08.00-17.00</td></tr>
+  <tr><td>Måndag 28 december</td><td><b class="tablesaw-cell-label">Motionsim</b>06.00-11.30</td><td>12.30-17.00</td><td>08.00-17.00</td></tr>
+  <tr><td>Fredag 1 januari</td><td>Stängt</td><td>Stängt</td><td>Stängt</td></tr>
 </table>`;
 const ordinaryRule = "<p>Om inget annat framgår så är alla åtta banorna öppna.</p>";
 const document = rule => `<main><p>Entrén stänger 30 minuter innan stängning.</p>
@@ -52,6 +53,45 @@ test("Karlskrona dated lap lanes require adjacent live evidence and future dates
   assert.deepEqual(parse(document("")).schedules, []);
   assert.deepEqual(parse(document(ordinaryRule), "2026-12-28").schedules, []);
   assert.deepEqual(parse("").schedules, []);
+});
+
+test("Karlskrona and Rödeby read their own holiday tables and scope extra family-swim sessions", async () => {
+  const rodeby = registry.find(entry => entry.id === "rodeby-simhall");
+  const days = ["Måndagar", "Tisdagar", "Onsdagar", "Torsdagar", "Fredagar", "Lördagar", "Söndagar"];
+  const cells = (day, swims) => `<tr><td>${day}</td>${swims.map(swim => `<td>${swim}</td>`).join("")}</tr>`;
+  const table = (gym, rows) => `<table><tr><th></th><th>Motionssim</th><th>Familjebad</th><th>${gym}</th></tr>${rows}</table>`;
+  const regular = table("Gym och bord\u00adtennis", days.map(day => cells(day, day === "Onsdagar"
+    ? ["20.00-21.30", "18.30-20.00", "16.00-21.30"] : ["Stängt", "Stängt", "Stängt"])).join(""));
+  const holiday = table("Gym &amp; bordtennis", cells("Tisdag 29 december", ["Stängt", "10.00-16.00", "10.00-16.00"]) +
+    cells("Fredag 1 januari", ["Stängt", "Stängt", "Stängt"]));
+  const opening = document(ordinaryRule).replace("</main>", `<p>Uppdaterad 14 oktober 2026 14:15</p>
+    <details><summary>Rödeby simhall</summary><div>
+    <p>Avvikande tider:</p><p>19/12 Extra öppet familjebad kl 09.30-16.30</p><p>23/12 Familjebad 09.30-15.00</p>
+    <h3>Ordinarie öppettider</h3>${regular}</div></details>
+    <details><summary>Rödeby simhall på jullovet</summary>${holiday}</details>
+    <div class="contact-info-block"><div class="content">
+    <div class="physical-address"><p class="name">Rödeby simhall</p></div>
+    <a href="tel:+46455303401">0455-30 34 01</a><a href="mailto:simhall@karlskrona.se">Mejla</a>
+    </div></div></main>`);
+  const mainPool = parse(opening);
+  assert.deepEqual(mainPool.exceptions.find(item => item.from === "2026-12-28" && item.label === "Motionssim").intervals,
+    [{ start: 360, end: 690 }]);
+  assert.equal(mainPool.exceptions.some(item => item.from === "2026-12-29"), false);
+  const [result] = await importRegistered(async url => url === rodeby.hoursUrl ? opening : "<main></main>",
+    (label, read) => [rodeby.name, rodeby.hoursUrl, rodeby.factsUrl].includes(label) ? read() : undefined,
+    undefined, "2026-12-04T10:00:00Z", "2026-12-04");
+  const section = result.sections[0];
+  const find = (date, label) => section.exceptions.find(item => item.from === date && item.label === label);
+  assert.equal(section.contact.email, "simhall@karlskrona.se");
+  assert.equal(section.contact.source, rodeby.hoursUrl);
+  assert.deepEqual(find("2026-12-19", "Familjebad").intervals, [{ start: 570, end: 990 }]);
+  assert.deepEqual(find("2026-12-19", "Insläpp").intervals, [{ start: 570, end: 960 }]);
+  assert.equal(find("2026-12-23", "Motionssim").unconfirmed, true);
+  assert.equal(find("2026-12-28", "Familjebad"), undefined);
+  assert.deepEqual(find("2026-12-29", "Familjebad").intervals, [{ start: 600, end: 960 }]);
+  assert.deepEqual(find("2027-01-01", "Insläpp").intervals, []);
+  const later = parseRegistered(rodeby, opening, "", "2027-12-04", "2027-12-04T10:00:00Z").sections[0];
+  assert.equal(later.exceptions.some(item => item.from >= "2027-12-04"), false);
 });
 
 test("Karlskrona refreshes the dated reference and retains verified hours after an outage", async () => {
