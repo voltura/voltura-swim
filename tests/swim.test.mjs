@@ -36,6 +36,116 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("Sävsjö baby swim stays restricted and its holiday uncertainty leaves public hours intact", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "familjebadet-savsjo");
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const row = (date, hours) => `<tr><td>${date}</td><td>${hours}</td></tr>`;
+  const block = (title, rows) => `<h2>${title}</h2><div class="sv-text-portlet"><table>${rows}</table></div>`;
+  const opening = "<main>" +
+    block("Ordinarie öppettider", weekdays.map(day => row(day, "10.00–16.00")).join("")) +
+    block("Öppettider jullovet 2026/2027", row("Lördag 26 december", "10.00–15.30") +
+      row("Lördag 2 januari", "Stängt") + row("Lördag 9 januari", "10.00–15.30")) + "</main>";
+  const babyPage = `<main><h1>Babybad</h1>
+    <p>Babybad på lördagar är en drop-in-grupp. Din baby ska vara minst cirka 12 veckor gammal, frisk och väga över fyra kilo.
+    Naveln ska vara läkt. Ni är välkomna till att barnet har blivit 18 månader.</p>
+    <table><tr><th>Tid</th><td>Lördagar klockan 8.45 till 9.45.</td></tr></table>
+    <p>Insläpp till babybadet är från klockan 8.45 - 9.15 och ni ska vara ombytta och klara klockan 10.00.</p>
+    </main>`;
+  const date = "2026-12-04";
+  const checkedAt = date + "T10:00:00Z";
+  const parse = calendar => parseRegistered(venue, opening, undefined, date, checkedAt, undefined, undefined, calendar);
+  const facility = parse(babyPage);
+  const section = facility.sections[0];
+  const baby = section.hours.find(group => group.label === "Babybad");
+  assert.deepEqual(baby.source, { url: venue.hoursCalendarUrl, checkedAt });
+  assert.match(baby.notes[0], /cirka 12 veckor upp till 18 månader/u);
+  assert.deepEqual(hoursFor(section, baby, "2026-12-05"),
+    [{ start: 525, end: 585, restricted: true, note: "Drop-in för bebisar. Insläpp 08.45–09.15." }]);
+  assert.equal(hoursFor(section, baby, "2026-12-26"), null);
+  assert.deepEqual(hoursFor(section, baby, "2027-01-02"), []);
+  assert.equal(hoursFor(section, baby, "2027-01-09"), null);
+  for (const saturday of ["2026-12-05", "2026-12-26"]) {
+    const status = availability(facility, new Date(checkedAt), true, undefined, { date: saturday, minute: 540 });
+    assert.equal(status.kind, "opens");
+    assert.equal(status.start, 600);
+  }
+  assert.equal(parse(undefined).sections[0].hours.some(group => group.label === "Babybad"), false);
+  assert.equal(parse(babyPage.replace("8.45 till 9.45", "8.45 till 29.45")).sections[0].hours.length, 3);
+});
+
+test("Rosenlundsbadet dates public diving closures without changing other pool hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(entry => entry.id === "rosenlundsbadet");
+  const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const row = (day, time, basin) => `<tr><td>${day}</td><td>${time}</td><td>${basin}</td><td>Julklappshoppet</td></tr>`;
+  const calendar = (year, context, rows) => `<div><div><div class="sol-js-collapsible-header">
+    <h2>Avvikande öppettider i bassäng ${year}</h2></div></div>
+    <p>${context}</p><table><tr><th>Datum</th><th>Tid</th><th>Bassäng</th><th>Aktivitet</th></tr>${rows}</table></div>`;
+  const scope = "Under nedanstående datum, tider och bassänger är det stängt för allmänheten";
+  const page = `<main><h3>Receptionens öppettider</h3>${weekdays.map(day => `<p>${day}: 10.00–18.00</p>`).join("")}
+    <table><tr><th>Dag</th><th>Öppettider</th></tr>
+    ${weekdays.map(day => `<tr><td>${day}</td><td>Motionssim: 10.00–18.30. Äventyrsbad: 10.00–18.30.</td></tr>`).join("")}</table>
+    ${calendar(2026, scope, row("Fre 4/12", "13.00-20.30", "Hoppbassängen") +
+      row("Lör 5/12", "10.00-17.30", "Hoppbassängen") + row("Lör 6/12", "10.00-14.00", "Hoppbassängen"))}
+    ${calendar(2027, scope + "</p><p>*Hopptornen på avsatserna 5–10 meter är avstängda.",
+      row("Lör 11/12", "10.00-17.30", "Hoppbassängen") + row("Sön 12/12", "10.00-17.30", "Simbassängen *"))}
+    ${calendar(2028, "Hopptornen på avsatserna 5–10 meter är avstängda.", row("Mån 11/12", "10.00-17.30", "Hoppbassängen"))}
+    </main>`;
+  const parse = today => parseRegistered(venue, page, undefined, today, today + "T10:00:00Z").sections[0];
+  const section = parse("2026-12-04");
+  assert.deepEqual(section.notices.map(({ from, to, text, url }) => [from, to, text, url]), [
+    ["2026-12-04", "2026-12-04", "Hoppbassängen är stängd för allmänheten kl. 13.00–20.30.", venue.hoursUrl],
+    ["2026-12-05", "2026-12-05", "Hoppbassängen är stängd för allmänheten kl. 10.00–17.30.", venue.hoursUrl],
+    ["2027-12-11", "2027-12-11", "Hoppbassängen är stängd för allmänheten kl. 10.00–17.30.", venue.hoursUrl],
+  ]);
+  assert.equal(section.closure, undefined);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-04"), [{ start: 600, end: 1110 }]);
+  assert.deepEqual(parse("2026-12-06").notices.map(notice => notice.from), ["2027-12-11"]);
+  assert.deepEqual(parse("2027-12-12").notices, []);
+});
+
+test("Småland venue sources scope Strandvägen contact and verify Kaskad's reopening plan independently of closure", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const nybro = venues.find(entry => entry.id === "strandvagens-varmvattenbassang");
+  const kaskad = venues.find(entry => entry.id === "vattenpalatset-kaskad");
+  const followup = kaskad.visitPages[0].url;
+  const booking = `<main><p>${nybro.requiredText}</p><div id="contact"><div class="contactContent"><h3>Sport och fritid</h3>
+    <p>Telefon: 0481-453 21<br>E-post: <a href="mailto:fritid@nybro.se">fritid@nybro.se</a></p></div></div></main>
+    <footer><a href="tel:048145000">0481-45 000</a></footer>`;
+  const renovation = "<main><h1>Vattenpalatset Kaskad har stängt för renovering</h1></main>";
+  const project = opening => `<main><div class="c-article"><p>Planering inför ${opening}.</p></div></main>`;
+  const collect = (opening, prior) => importRegistered(async url => {
+    if (url === nybro.contactUrl && prior) throw new Error("Contact request failed");
+    if (url === nybro.url || url === nybro.contactUrl) return booking;
+    if (url === kaskad.url) return renovation;
+    if (url === followup) return project(opening);
+    throw new Error("Unexpected source " + url);
+  }, async (label, run) => {
+    if (![nybro.name, kaskad.name, nybro.contactUrl, followup].includes(label)) return;
+    try { return await run(); }
+    catch (error) {
+      if (label !== nybro.contactUrl || !prior) throw error;
+    }
+  }, prior, "2026-12-04T10:00:00Z", "2026-12-04");
+  const sections = facilities => Object.fromEntries(facilities.flatMap(facility => facility.sections.map(section => [section.id, section])));
+  const original = await collect("det planerade öppnandet i början av år 2028");
+  const first = sections(original);
+  assert.equal(first[nybro.id].contact.phone, "0481-453 21");
+  assert.equal(first[nybro.id].contact.email, "fritid@nybro.se");
+  assert.equal(first[nybro.id].contact.source, nybro.contactUrl);
+  assert.equal(first[nybro.id].reservationOnly, true);
+  assert.deepEqual(first[kaskad.id].visit.notes, ["Kommunen planerar att öppna igen i början av 2028."]);
+  const legacy = original.find(facility => facility.id === nybro.id);
+  const previous = { facilities: [{ ...legacy, sections: [{
+    ...legacy.sections[0], contact: { phone: "0481-45 000", source: nybro.url },
+  }] }] };
+  const changed = sections(await collect("ett nytt beslut", previous));
+  assert.equal(changed[nybro.id].contact, undefined);
+  assert.equal(changed[kaskad.id].visit?.notes.length ?? 0, 0);
+  assert.deepEqual(changed[kaskad.id].closure, { text: "Stängt för renovering", url: kaskad.url });
+});
+
 test("Umeå-area pools retain public schedules and mark restricted sessions", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const parse = (id, html) => parseRegistered(venues.find(venue => venue.id === id), html, html,

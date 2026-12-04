@@ -192,6 +192,11 @@ function merge(intervals: PublicWindow[]) {
   return merged;
 }
 
+function mayHavePublicHours(group: Hours) {
+  const intervals = group.week.flatMap(day => day ?? []);
+  return group.week.includes(null) || !intervals.length || intervals.some(interval => !interval.restricted);
+}
+
 export function availability(facility: Facility, now: Date, online: boolean, sections = facility.sections,
   atTime?: { date: string; minute: number }, includeHours: (section: Section, group: Hours) => boolean = () => true): Availability {
   const { date, minute } = atTime ?? localClock(now);
@@ -211,7 +216,8 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     ...(current.lastEntry && { lastEntry: true }) };
   if (eligible.length < sections.length || eligible.some(section => !(section.closure && noticeApplies(section.closure, date)) && (
     !section.hours.some(group => group.kind === "swim" && includeHours(section, group)) ||
-    section.hours.filter(group => group.kind === "swim" && includeHours(section, group)).some(group => publicHoursFor(section, group, date) === null)
+    section.hours.filter(group => group.kind === "swim" && includeHours(section, group))
+      .some(group => publicHoursFor(section, group, date) === null && mayHavePublicHours(group))
   ))) return { kind: "unconfirmed", today: intervals(today) };
   for (let offset = 0; offset < 7; offset++) {
     const day = addDays(date, offset);

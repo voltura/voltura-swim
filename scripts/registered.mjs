@@ -6727,7 +6727,27 @@ function parseJönköpingHours($, venue, source, today) {
     }
   }
   const holidays = ["julafton", "juldagen", "nyårsdagen"].map(name => ({ name, kind: "closed" }));
-  return { hours: [...groups, gate], exceptions, holidays };
+  const notices = [];
+  for (const title of main.find("h2").toArray()) {
+    const year = normal($(title).text()).match(/^Avvikande öppettider i bassäng (20\d{2})$/iu)?.[1];
+    if (!year) continue;
+    const block = $(title).closest(".sol-js-collapsible-header").parent().parent();
+    for (const table of block.find("table").toArray()) {
+      const preamble = lines($, $(table).prevUntil("table", "p"));
+      if (!preamble.some(line => /^Under nedanstående datum, tider och bassänger är det stängt för allmänheten\.?$/iu.test(line))) continue;
+      const [columns, ...rows] = tableRows($, table);
+      if (columns?.join("|") !== "Datum|Tid|Bassäng|Aktivitet") continue;
+      for (const [label, time, pool] of rows) {
+        if (pool !== "Hoppbassängen") continue;
+        const date = dateOf(label, today, year);
+        if (!date || date < today || dayIndex(label) !== (new Date(date).getUTCDay() + 6) % 7 ||
+          !time || !clockRanges(time)?.length) continue;
+        const span = time.replace(/\s*[-–]\s*/gu, "–");
+        notices.push({ from: date, to: date, text: `Hoppbassängen är stängd för allmänheten kl. ${span}.`, url: source.url });
+      }
+    }
+  }
+  return { hours: [...groups, gate], exceptions, holidays, notices };
 }
 
 function parseLammhultSummer($, venue, source, today) {
@@ -12451,7 +12471,7 @@ function parseKristianstadOutdoor($, venue, source, today) {
   return result;
 }
 
-function parseSavsjoHours($, _venue, source, today) {
+function parseSavsjoHours($, venue, source, today, babyPage) {
   const tables = $("main table");
   const titleOf = table => normal($(table).closest(".sv-text-portlet").prev().text());
   const timetable = tables.filter((_, table) => /^Ordinarie öppettider$/iu.test(titleOf(table))).first();
@@ -12485,6 +12505,26 @@ function parseSavsjoHours($, _venue, source, today) {
     { label: "Relax", kind: "swim", area: "relax" },
   ];
   const hours = groups.map(spec => makeGroup(spec, week.map(sessions => ranges(sessions, spec.area)), source));
+  const babyText = babyPage ? lines(babyPage, babyPage("main p")) : [];
+  const babyTime = babyPage && heading(babyPage, "^Babybad$").length && tableRows(babyPage, babyPage("main table"))
+    .find(([label]) => label === "Tid")?.[1]?.match(/^Lördagar klockan (\d{1,2}[.:]\d{2}) till (\d{1,2}[.:]\d{2})\.$/iu);
+  const babyEntry = babyText.map(line => line.match(/^Insläpp till babybadet är från klockan (\d{1,2}[.:]\d{2})\s*[-–]\s*(\d{1,2}[.:]\d{2})\b/iu)).find(Boolean);
+  const dropIn = babyText.some(line => /^Babybad på lördagar är en drop-in-grupp\./iu.test(line));
+  let baby;
+  if (babyTime && babyEntry && dropIn) {
+    const [start, end] = babyTime.slice(1).map(time => minutes(...time.split(/[.:]/u)));
+    const [entryStart, entryEnd] = babyEntry.slice(1).map(time => minutes(...time.split(/[.:]/u)));
+    if (start <= entryStart && entryStart < entryEnd && entryEnd <= end && end <= 1440) {
+      const babyWeek = week.map(() => []);
+      const entryTime = babyEntry.slice(1).map(time => time.padStart(5, "0").replace(":", ".")).join("–");
+      babyWeek[5] = [{ start, end, restricted: true, note: `Drop-in för bebisar. Insläpp ${entryTime}.` }];
+      baby = makeGroup({ label: "Babybad", kind: "swim" }, babyWeek,
+        { url: venue.hoursCalendarUrl, checkedAt: source.checkedAt });
+      if (/Din baby ska vara minst cirka 12 veckor gammal, frisk och väga över fyra kilo\. Naveln ska vara läkt\. Ni är välkomna till att barnet har blivit 18 månader\./iu.test(babyText.join(" "))) {
+        baby.notes.push("Babybad för barn från cirka 12 veckor upp till 18 månader. Barnet ska vara friskt, väga över fyra kilo och ha läkt navel.");
+      }
+    }
+  }
   const exceptions = [];
   for (const table of tables.not(timetable).toArray()) {
     const title = titleOf(table);
@@ -12498,9 +12538,13 @@ function parseSavsjoHours($, _venue, source, today) {
       if (!date) continue;
       if (!sessions) throw new Error("Unrecognized Sävsjö opening hours on " + date);
       for (const [index, group] of hours.entries()) addOverride(exceptions, group, date, ranges(sessions, groups[index].area));
+      if (baby && day === "lördag") {
+        if (!sessions.length) addOverride(exceptions, baby, date, []);
+        else exceptions.push({ from: date, to: date, label: baby.label, kind: baby.kind, unconfirmed: true });
+      }
     }
   }
-  return { hours, exceptions };
+  return { hours: baby ? [...hours, baby] : hours, exceptions };
 }
 
 function parsePublicPoolTables($, venue, source, today) {

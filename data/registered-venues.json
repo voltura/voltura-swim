@@ -29024,12 +29024,14 @@
     "format": "factsOnly",
     "reservationOnly": true,
     "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/",
+    "contactUrl": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/#contact",
+    "contactSelector": "main #contact .contactContent:has(h3:contains('Sport och fritid')) p:has(a[href^='mailto:'])",
+    "contactSourceOnly": true,
     "directory": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/",
     "requiredText": "Du behöver inte vara medlem i någon förening och bassängen kan hyras vid enstaka tillfällen.",
     "address": "Strandvägen 25",
     "district": "Nybro",
     "location": [56.738829, 15.921301],
-    "contact": { "phone": "0481-453 21", "email": "fritid@nybro.se" },
     "pools": [{ "name": "Varmvattenbassängen", "kind": "teaching", "length": 10, "temperature": [34, 34] }],
     "visit": {
       "notes": [
@@ -31554,6 +31556,7 @@
     "format": "savsjoHours",
     "url": "https://savsjo.se/kultur-och-fritid/familjebadet.html",
     "hoursUrl": "https://savsjo.se/kultur-och-fritid/familjebadet/oppettider.html",
+    "hoursCalendarUrl": "https://savsjo.se/kultur-och-fritid/familjebadet/simkurser/babybad.html",
     "address": "Hägnevägen",
     "district": "Sävsjö",
     "location": [
@@ -32404,17 +32407,15 @@
       "gym",
       "classes"
     ],
-    "visit": {
-      "notes": [
-        "Kommunen planerar att öppna igen i början av 2028."
-      ],
-      "links": [
-        {
-          "title": "Kommunens information om planerad återöppning",
-          "url": "https://tingsryd.se/nyheter/hur-vill-du-bada-och-trana-i-framtiden-besvara-var-enkat-om-vattenpalatset-kaskad/"
-        }
-      ]
-    },
+    "visitPages": [{
+      "url": "https://tingsryd.se/nyheter/hur-vill-du-bada-och-trana-i-framtiden-besvara-var-enkat-om-vattenpalatset-kaskad/",
+      "title": "Kommunens information om planerad återöppning",
+      "selector": "main .c-article p",
+      "rules": [{
+        "pattern": "\\bdet planerade öppnandet i början av år 2028\\.",
+        "text": "Kommunen planerar att öppna igen i början av 2028."
+      }]
+    }],
     "photoSources": [
       {
         "url": "https://tingsryd.se/badplatser/medley-vattenpalatset-kaskad/",
