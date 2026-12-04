@@ -51,6 +51,7 @@ test("Sävsjö baby swim stays restricted and its holiday uncertainty leaves pub
     Naveln ska vara läkt. Ni är välkomna till att barnet har blivit 18 månader.</p>
     <table><tr><th>Tid</th><td>Lördagar klockan 8.45 till 9.45.</td></tr></table>
     <p>Insläpp till babybadet är från klockan 8.45 - 9.15 och ni ska vara ombytta och klara klockan 10.00.</p>
+    <p>Från och maj till sommaruppehållet finns ingen babysimsinstruktör på plats.</p>
     </main>`;
   const date = "2026-12-04";
   const checkedAt = date + "T10:00:00Z";
@@ -60,6 +61,7 @@ test("Sävsjö baby swim stays restricted and its holiday uncertainty leaves pub
   const baby = section.hours.find(group => group.label === "Babybad");
   assert.deepEqual(baby.source, { url: venue.hoursCalendarUrl, checkedAt });
   assert.match(baby.notes[0], /cirka 12 veckor upp till 18 månader/u);
+  assert.match(baby.notes[1], /ingen instruktör på plats/u);
   assert.deepEqual(hoursFor(section, baby, "2026-12-05"),
     [{ start: 525, end: 585, restricted: true, note: "Drop-in för bebisar. Insläpp 08.45–09.15." }]);
   assert.equal(hoursFor(section, baby, "2026-12-26"), null);

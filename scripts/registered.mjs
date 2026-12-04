@@ -12572,6 +12572,9 @@ function parseSavsjoHours($, venue, source, today, babyPage) {
       if (/Din baby ska vara minst cirka 12 veckor gammal, frisk och väga över fyra kilo\. Naveln ska vara läkt\. Ni är välkomna till att barnet har blivit 18 månader\./iu.test(babyText.join(" "))) {
         baby.notes.push("Babybad för barn från cirka 12 veckor upp till 18 månader. Barnet ska vara friskt, väga över fyra kilo och ha läkt navel.");
       }
+      if (babyText.some(line => /maj till sommaruppehållet finns ingen babysimsinstruktör på plats/iu.test(line))) {
+        baby.notes.push("Från maj fram till sommaruppehållet finns ingen instruktör på plats. Datum för sommaruppehållet anges inte här.");
+      }
     }
   }
   const exceptions = [];
