@@ -542,14 +542,22 @@ test("Harads requests its event calendar from the start of the current Stockholm
   const monday = "2026-12-07";
   const adultLap = { ...event, name: "Motionssim", startDate: monday + "T09:00:00+01:00",
     endDate: monday + "T10:00:00+01:00", description: "Alla över 18 år är välkomna att simma." };
-  const [harads] = await importRegistered(async url => {
+  const article = (title, day) => `<article><h3 class="tribe-events-calendar-list__event-title">${title}</h3>
+    <time class="tribe-events-calendar-list__event-datetime" datetime="${day}"></time></article>`;
+  const read = async extra => (await importRegistered(async url => {
     assert.equal(url, venueUrl + "?tribe-bar-date=" + date);
-    return `<main class="tribe-events"><script type="application/ld+json">${JSON.stringify([event, adultLap])}</script></main>`;
-  }, (name, read) => name === "Harads badhus" ? read() : undefined, undefined, "2026-12-03T19:00:00Z", date);
-  const [section] = harads.sections;
+    return `<main class="tribe-events"><input id="tribe-events-top-bar-date" value="${date}">
+      ${article(event.name, date)}${article(adultLap.name, monday)}${extra}
+      <script type="application/ld+json">${JSON.stringify([event, adultLap])}</script></main>`;
+  }, (name, read) => name === "Harads badhus" ? read() : undefined, undefined, "2026-12-03T19:00:00Z", date))[0].sections[0];
+  const section = await read("");
   assert.deepEqual(hoursFor(section, section.hours[0], date), [{ start: 1020, end: 1170 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-04"), []);
   assert.deepEqual(hoursFor(section, section.hours[0], monday),
     [{ start: 540, end: 600, restricted: true, note: "Motionssim för personer över 18 år" }]);
+  assert.equal(hoursFor(section, section.hours[0], "2026-12-08"), null);
+  const incomplete = await read(article("Badhuset har öppet", "2026-12-04"));
+  assert.equal(hoursFor(incomplete, incomplete.hours[0], "2026-12-04"), null);
 });
 
 test("Stockholm indoor activity can continue after last admission when the operator says so", () => {

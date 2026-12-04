@@ -10896,6 +10896,7 @@ function parseFirstCampDailyPool($, _venue, source, today) {
 
 function parseEdeforsCalendar($, _venue, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
+  const swimTitle = /^(?:Badhuset har öppet|Motionssim)$/iu;
   const events = $("script[type='application/ld+json']").toArray().flatMap(node => {
     try {
       const data = JSON.parse($(node).text());
@@ -10906,7 +10907,7 @@ function parseEdeforsCalendar($, _venue, source, today) {
   const visits = new Map();
   for (const event of events) {
     const publicSwim = /^Badhuset har öppet$/iu.test(event.name);
-    if ((!publicSwim && !/^Motionssim$/iu.test(event.name)) || !event.eventStatus?.endsWith("/EventScheduled")) continue;
+    if (!swimTitle.test(event.name) || !event.eventStatus?.endsWith("/EventScheduled")) continue;
     const starts = event.startDate?.match(/^(20\d{2}-\d{2}-\d{2})T(\d{2}):(\d{2}):/u);
     const ends = event.endDate?.match(/^(20\d{2}-\d{2}-\d{2})T(\d{2}):(\d{2}):/u);
     if (!starts || !ends || starts[1] !== ends[1]) throw new Error("Unrecognized Edefors opening time");
@@ -10923,6 +10924,20 @@ function parseEdeforsCalendar($, _venue, source, today) {
     visits.set(date, windows);
   }
   const exceptions = [];
+  const displayedStart = $("#tribe-events-top-bar-date").val();
+  const displayedSwimDates = $(".tribe-events-calendar-list__event-title").toArray()
+    .filter(node => swimTitle.test(normal($(node).text())))
+    .map(node => $(node).closest("article").find(".tribe-events-calendar-list__event-datetime").attr("datetime"));
+  const displayedVisits = Map.groupBy(displayedSwimDates, date => date);
+  const lastSwim = [...visits.keys()].sort().at(-1);
+  // The date-filtered list covers the days up to its last listed swim. Leave later days unknown.
+  if (displayedStart === today && lastSwim && displayedVisits.size === visits.size
+    && [...visits].every(([date, windows]) => displayedVisits.get(date)?.length === windows.length)) {
+    const coverageEnd = addDays(today, 30);
+    for (let date = today; date < lastSwim && date <= coverageEnd; date = addDays(date, 1)) {
+      if (!visits.has(date)) addOverride(exceptions, group, date, []);
+    }
+  }
   for (const [date, windows] of visits) addOverride(exceptions, group, date, windows.sort((a, b) => a.start - b.start));
   return { hours: [group], exceptions };
 }
