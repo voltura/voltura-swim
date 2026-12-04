@@ -161,6 +161,23 @@ const municipalityCountCopy: Record<Exclude<Language, "en">, readonly [one: stri
   "pt-PT": ["1 município", "{count} municípios"],
   "zh-TW": ["1 個市鎮", "{count} 個市鎮"],
 };
+const mapTooltipCopy: Record<Exclude<Language, "en">, readonly [zoomIn: string, zoomOut: string, leafletAbout: string, popular: string]> = {
+  sv: ["Zooma in", "Zooma ut", "Om Leaflet", "Popularitet"],
+  da: ["Zoom ind", "Zoom ud", "Om Leaflet", "Popularitet"],
+  de: ["Vergrößern", "Verkleinern", "Über Leaflet", "Beliebtheit"],
+  es: ["Acercar", "Alejar", "Acerca de Leaflet", "Popularidad"],
+  fr: ["Zoom avant", "Zoom arrière", "À propos de Leaflet", "Popularité"],
+  is: ["Stækka", "Minnka", "Um Leaflet", "Vinsældir"],
+  it: ["Ingrandisci", "Riduci", "Informazioni su Leaflet", "Popolarità"],
+  ja: ["拡大", "縮小", "Leaflet について", "人気順"],
+  nl: ["Inzoomen", "Uitzoomen", "Over Leaflet", "Populariteit"],
+  nb: ["Zoom inn", "Zoom ut", "Om Leaflet", "Popularitet"],
+  pl: ["Powiększ", "Pomniejsz", "O Leaflet", "Popularność"],
+  fi: ["Lähennä", "Loitonna", "Tietoja Leafletista", "Suosio"],
+  "pt-BR": ["Ampliar", "Reduzir", "Sobre o Leaflet", "Popularidade"],
+  "pt-PT": ["Ampliar", "Reduzir", "Sobre o Leaflet", "Popularidade"],
+  "zh-TW": ["放大", "縮小", "關於 Leaflet", "熱門程度"],
+};
 export const geographyTranslations = Object.fromEntries(Object.entries({
   "sv": "Plats|Län|Alla län|Kommun|Alla kommuner|Nära mig|Sökradie|Visa fler|Gå till toppen|Din plats|Inomhus och utomhus|Bläddra per län|Statistik|Listade bad|1 listat bad|{count} listade bad|Kommuner med listade bad|Län med listade bad|Kommuner med flest listade bad|Inga bad är listade i länet ännu.|Visa alla bad i {county}|Babysim|Visa kartan i helskärm|Stäng helskärmskartan",
   "da": "Område|Län|Alle län|Kommune|Alle kommuner|I nærheden|Søgeradius|Vis flere|Gå til toppen|Din placering|Indendørs og udendørs|Gennemse efter län|Statistik|Registrerede svømmebade|1 registreret svømmebad|{count} registrerede svømmebade|Kommuner med registrerede svømmebade|Län med registrerede svømmebade|Kommuner med flest registrerede svømmebade|Der er endnu ingen svømmebade registreret i dette län.|Se alle svømmebade i {county}|Babysvømning|Vis kort i fuld skærm|Luk kort i fuld skærm",
@@ -180,6 +197,10 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
 }).map(([locale, copy]) => [locale, {
   ...Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label])),
   sortCount: coverageSortCopy[locale as Exclude<Language, "en">][0],
+  zoomIn: mapTooltipCopy[locale as Exclude<Language, "en">][0],
+  zoomOut: mapTooltipCopy[locale as Exclude<Language, "en">][1],
+  leafletAbout: mapTooltipCopy[locale as Exclude<Language, "en">][2],
+  popular: mapTooltipCopy[locale as Exclude<Language, "en">][3],
   oneMunicipality: municipalityCountCopy[locale as Exclude<Language, "en">][0],
   municipalityCount: municipalityCountCopy[locale as Exclude<Language, "en">][1],
   ratingsLoading: coverageSortCopy[locale as Exclude<Language, "en">][1],

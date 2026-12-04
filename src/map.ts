@@ -252,9 +252,21 @@ function addFullscreenToggle(map: L.Map, surface: HTMLDialogElement, labels: { o
 
 export function createMap(container: HTMLElement, surface: HTMLDialogElement, onError: (failed: boolean) => void,
   controls: { fullscreen: { open: string; close: string }; locateLabel: string; locateError: string;
+    zoom: { in: string; out: string }; leafletAbout: string; closePopup: string;
     requestLocation: (complete: (found: boolean) => void) => void; fitPoolAndLocation: boolean;
     clusterLabel?: (count: number) => string }) {
-  const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false }).setView([59.33, 18.02], 11);
+  const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false, zoomControl: false }).setView([59.33, 18.02], 11);
+  L.control.zoom({ zoomInTitle: controls.zoom.in, zoomOutTitle: controls.zoom.out }).addTo(map);
+  const attributionPrefix = map.attributionControl.options.prefix;
+  if (typeof attributionPrefix === "string") {
+    const leafletAttribution = document.createElement("template");
+    leafletAttribution.innerHTML = attributionPrefix;
+    leafletAttribution.content.querySelector("a")?.setAttribute("title", controls.leafletAbout);
+    map.attributionControl.setPrefix(leafletAttribution.innerHTML);
+  }
+  map.on("popupopen", ({ popup }) => {
+    popup.getElement()?.querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", controls.closePopup);
+  });
   addFullscreenToggle(map, surface, controls.fullscreen);
   const attribution = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const base = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

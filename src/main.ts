@@ -231,14 +231,15 @@ function shell(content: string) {
   const local = routedPath();
   const translatedUrl = pagePath(local, !swedish) + location.search + location.hash;
   const guideArm = cityForPath(local)?.code ?? (local === stockholmLongCoursePath ? stockholmCountyCode : undefined);
-  const guideArmCredit = guideArm ? `<a href="${base}arms/credits.html#arm-${guideArm}">${locale === "sv" ? "Bildkällor" : "Image credits"}</a>` : "";
+  const armCredit = guideArm || selectedFacility
+    ? `<a href="${base}arms/credits.html${guideArm ? "#arm-" + guideArm : ""}">${locale === "sv" ? "Bildkällor" : "Image credits"}</a>` : "";
   const translatedLink = hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
   return `<header class="topbar"><div class="topbar-inner">
     <a class="brand" href="${pagePath()}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
     <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>${translatedLink}${guideArmCredit}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
+  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>${translatedLink}${armCredit}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
     <p id="catalogue-age">${e(catalogueAge())}</p>
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
@@ -569,13 +570,13 @@ function detailMarkup(venue: Facility) {
   const municipality = municipalityCode(venue);
   const county = municipality.slice(0, 2);
   const locations = [
-    { name: municipalityName(municipality), path: municipalityPath(county, municipality) },
-    { name: countyName(county), path: directoryPath(county) },
+    { code: municipality, name: municipalityName(municipality), path: municipalityPath(county, municipality) },
+    { code: county, name: countyName(county), path: directoryPath(county) },
   ].filter(({ name }) => name);
   return detail + `<section class="detail nearby-pools" aria-labelledby="nearby-pools-heading">
     <h2 id="nearby-pools-heading">${tHtml("nearbyPools")}</h2>
     ${locations.length ? `<nav class="nearby-locations" aria-label="${tHtml("location")}">
-      ${locations.map(({ name, path }) => `<a href="${e(path)}">${e(name)}</a>`).join(' <span aria-hidden="true">·</span> ')}
+      ${locations.map(({ code, name, path }) => `<a href="${e(path)}"><img src="${base}arms/${code}.png" width="18" height="22" alt="" loading="lazy" decoding="async"><span>${e(name)}</span></a>`).join(' <span aria-hidden="true">·</span> ')}
     </nav>` : ""}
     <div class="cards compact-list">${nearby.map((result, index) =>
       facilityCard(result, context, thumbnails, nearbyFilters.amenities, {
@@ -983,6 +984,7 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
     map = createMap(container, surface, onError, {
       fullscreen: { open: t("fullscreenMap"), close: t("exitFullscreenMap") },
       locateLabel: t("mapLocate"), locateError: t("mapLocationUnavailable"),
+      zoom: { in: t("zoomIn"), out: t("zoomOut") }, leafletAbout: t("leafletAbout"), closePopup: t("close"),
       requestLocation: useLocation, fitPoolAndLocation: target.id === "detail-map",
       ...(target.id !== "detail-map" && mapPreview !== "pins"
         ? { clusterLabel: (count: number) => t("results", { count }) } : {}),
