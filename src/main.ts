@@ -24,7 +24,7 @@ import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
-import { backToTopButton, facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
+import { backToTopButton, coverageLocationButton, facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -353,8 +353,11 @@ function directoryViewControls(activeView = view) {
 function guideResultsView() {
   return `<div class="guide-directory directory">
     <div class="controls"><div class="result-summary"><p id="result-count" role="status"></p>
-      <button class="button" type="button" data-action="guide-location" hidden>${icon("nearby", 17)}${tHtml("mapLocate")}</button>
+      ${coverageLocationButton(t("mapLocate"), true)}
     </div>${directoryViewControls()}</div>
+    <div class="guide-sort result-bar"${view === "map" ? " hidden" : ""}><label>${tHtml("sort")}
+      <select name="guide-sort">${ordinalOptions([["name", t("name")], ["nearest", t("nearest")]], readCoverageSort())}</select>
+    </label></div>
     <p id="location-state" class="muted" role="status" hidden></p>
     <div id="chips" class="chips"></div>${backToTopButton(t("backToTop"), "floating")}<div id="results"></div>
   </div>`;
@@ -390,8 +393,12 @@ type BrowsePage = NonNullable<ReturnType<typeof coveragePage>>;
 
 function coverageMarkup(page: BrowsePage) {
   return coverageView(page, catalogue, ctx(), fetchFailed, {
-    values: ratings,
-    status: ratingsChecked ? "ready" : !navigator.onLine || ratingsFailed ? "unavailable" : "loading",
+    ratings,
+    ratingStatus: ratingsChecked ? "ready" : !navigator.onLine || ratingsFailed ? "unavailable" : "loading",
+    point: locationFix?.point,
+    locationAllowed: hasLocationAccess(),
+    locating: locationPending,
+    locationError,
   });
 }
 
@@ -406,14 +413,22 @@ function updateCoverage(page: BrowsePage) {
     requestAnimationFrame(() => main.querySelector<HTMLElement>('[data-action="back-to-top"][data-visible]')?.focus({ preventScroll: true }));
     return;
   }
-  const control = focused.matches('select[name="coverage-sort"]') ? main.querySelector<HTMLSelectElement>('select[name="coverage-sort"]')
-    : focused instanceof HTMLAnchorElement ? [...main.querySelectorAll("a")].find(link => link.href === focused.href) : undefined;
+  const sortControl = main.querySelector<HTMLSelectElement>('select[name="coverage-sort"]');
+  const control = focused.matches('[data-action="coverage-location"]')
+    ? main.querySelector<HTMLElement>('[data-action="coverage-location"]:not([hidden])') ?? sortControl
+    : focused.matches('select[name="coverage-sort"]') ? sortControl
+    : focused.matches("a[href]") ? [...main.querySelectorAll<HTMLElement | SVGElement>("a[href]")].find(link => link.getAttribute("href") === focused.getAttribute("href")) : undefined;
   control?.focus({ preventScroll: true });
 }
 
 function popularCoverage() {
   const select = root.querySelector<HTMLSelectElement>('select[name="coverage-sort"]');
   return select?.value === "popular";
+}
+
+function nearestCoverageArea() {
+  const select = root.querySelector<HTMLSelectElement>('select[name="coverage-sort"]');
+  return select?.value === "nearest";
 }
 
 function render() {
@@ -475,7 +490,7 @@ function render() {
 
 function maybeOfferWelcome() {
   if (tourOffered || tourOpen || dialog.open || selectedFacility || coveragePage() || location.hash === filteredResultsHash
-    || !root.isConnected || !catalogue?.facilities.length) return;
+    || filters.county || filters.municipality || !root.isConnected || !catalogue?.facilities.length) return;
   try {
     if (!forceWelcome && localStorage.getItem(welcomeSeenKey)) { tourOffered = true; return; }
   } catch {}
@@ -801,7 +816,8 @@ function renderResults() {
   }
   const facilities = catalogue?.facilities ?? [];
   const point = locationFix?.point;
-  const results = findFacilities(facilities, activeFilters, guide ? "name" : sort, point, now, online, ratings, includeSection);
+  const resultSort = guide ? readCoverageSort() === "nearest" ? "nearest" : "name" : sort;
+  const results = findFacilities(facilities, activeFilters, resultSort, point, now, online, ratings, includeSection);
   const favoriteResults = !guide && view === "list" && favorites.size
     ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), "name", point, now, online)
     : [];
@@ -810,7 +826,7 @@ function renderResults() {
     if (pinnedById.has(result.facility.id)) pinnedById.set(result.facility.id, result);
   }
   const pinned = [...favorites].flatMap(id => pinnedById.get(id) ?? []);
-  const nextListKey = JSON.stringify([filterKey, sort]);
+  const nextListKey = JSON.stringify([filterKey, resultSort]);
   if (nextListKey !== listResultKey) {
     visibleCards = listPageSize;
     listResultKey = nextListKey;
@@ -823,6 +839,8 @@ function renderResults() {
     density.hidden = view === "map";
     density.setAttribute("aria-pressed", String(settings.compact));
   }
+  const guideSort = root.querySelector<HTMLElement>(".guide-sort");
+  if (guideSort) guideSort.hidden = view === "map";
   syncGuideLocationButton();
   if (locationState) {
     const show = guide ? view === "list" && (locationError || locationPending)
@@ -1342,14 +1360,19 @@ function togglePlanner() {
 function renderLocationResults() {
   const venue = detailTab === "map" && catalogue?.facilities.find(facility => facility.id === selectedFacility);
   if (venue) renderDetailMap(venue);
+  else if (nearestCoverageArea()) updateCoverage("counties");
   else renderResults();
 }
 
+function hasLocationAccess() {
+  return locationPermission?.state === "granted" || Boolean(locationFix);
+}
+
 function syncGuideLocationButton() {
-  const button = root.querySelector<HTMLButtonElement>('[data-action="guide-location"]');
+  const button = root.querySelector<HTMLButtonElement>('[data-action="coverage-location"]');
   if (!button) return;
   const focused = document.activeElement === button;
-  button.hidden = view === "map" || locationPermission?.state === "granted" || Boolean(locationFix);
+  button.hidden = view === "map" || hasLocationAccess();
   button.setAttribute("aria-disabled", String(locationPending));
   if (focused && button.hidden) root.querySelector<HTMLElement>('[data-view="list"]')?.focus({ preventScroll: true });
 }
@@ -1368,7 +1391,7 @@ function finishLocationFailure(showFeedback = false) {
   renderLocationResults();
 }
 
-function useLocation(complete?: (found: boolean) => void, showGuideFeedback = false) {
+function useLocation(complete?: (found: boolean) => void, showCoverageFeedback = false) {
   if (locationPending) return;
   const geo = navigator.geolocation;
   const request = ++locationRequest;
@@ -1380,7 +1403,7 @@ function useLocation(complete?: (found: boolean) => void, showGuideFeedback = fa
   const rememberFailure = (error?: GeolocationPositionError) => {
     if (request === locationRequest) {
       if (error?.code === 1) locationFix = undefined;
-      finishLocationFailure(showGuideFeedback && Boolean(guideDirectoryScope()));
+      finishLocationFailure(showCoverageFeedback && (Boolean(guideDirectoryScope()) || nearestCoverageArea()));
     }
     complete?.(false);
   };
@@ -1402,7 +1425,7 @@ function useLocation(complete?: (found: boolean) => void, showGuideFeedback = fa
     }
   };
   locationPending = true;
-  if (complete || showGuideFeedback) renderLocationResults();
+  if (complete || showCoverageFeedback || nearestCoverageArea()) renderLocationResults();
   geo.getCurrentPosition(receive, error => {
     if (error.code === 1 || !allowed()) rememberFailure(error);
     else geo.getCurrentPosition(receive, rememberFailure, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });
@@ -1431,7 +1454,7 @@ async function observeLocationPermission() {
         stopLocationRefinement?.();
         stopLocationRefinement = undefined;
         locationFix = undefined;
-        finishLocationFailure(locationPending && Boolean(guideDirectoryScope()));
+        finishLocationFailure(locationPending && (Boolean(guideDirectoryScope()) || nearestCoverageArea()));
       }
     });
     syncGuideLocationButton();
@@ -1614,7 +1637,7 @@ document.addEventListener("click", event => {
     root.querySelector<HTMLElement>("#directory-heading")?.focus({ preventScroll: true });
     scrollTo({ top: 0, behavior: "smooth" });
   }
-  if (action === "guide-location") useLocation(undefined, true);
+  if (action === "coverage-location") useLocation(undefined, true);
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear") {
     if (guideDirectoryScope()) {
@@ -1674,13 +1697,16 @@ document.addEventListener("change", event => {
   if (control.form?.id === "pool-report") return;
   if (control.id === "sort") {
     selectSort(control.value as Sort);
-  } else if (control.name === "coverage-sort") {
+  } else if (control.name === "coverage-sort" || control.name === "guide-sort") {
     const url = new URL(location.href);
     url.searchParams.set("sort", control.value);
     const sort = readCoverageSort(url.searchParams);
     if (sort === "name") url.searchParams.delete("sort");
     history.replaceState(history.state, "", url);
-    updateCoverage("counties");
+    locationError = false;
+    if (control.name === "guide-sort") renderResults();
+    else updateCoverage("counties");
+    if (sort === "nearest" && locationNeedsRefresh()) useLocation(undefined, true);
     if (sort === "popular") void loadRatings();
   } else if (control.name === "travel-mode" && modal === "directions") {
     for (const link of dialog.querySelectorAll<HTMLAnchorElement>("[data-provider]")) {
@@ -1733,7 +1759,7 @@ document.addEventListener("change", event => {
       else {
         const lengths = root.querySelector<HTMLSelectElement>('select[name="length"]');
         if (lengths) lengths.innerHTML = lengthOptions();
-        renderResults();
+        renderLocationResults();
       }
     }
   } else if (control.dataset.schedule) {
@@ -1939,7 +1965,8 @@ window.setInterval(() => {
       refreshGrantedLocation();
       renderLocationResults();
     } else updateDetail();
-  } else if (root.querySelector("#results") && !refreshGrantedLocation()) renderResults();
+  } else if (nearestCoverageArea()) refreshGrantedLocation();
+  else if (root.querySelector("#results") && !refreshGrantedLocation()) renderResults();
   if (selectedFacility || sort === "popular" || popularCoverage()) void loadRatings();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);

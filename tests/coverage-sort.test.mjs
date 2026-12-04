@@ -37,3 +37,20 @@ test("coverage breaks equal ratings and facility counts in Swedish alphabetical 
   }
   assert.equal(places[0].code, "18");
 });
+
+test("nearest coverage uses the closest facility location and leaves areas without coordinates last", () => {
+  const overview = [{ code: "01", name: "Stockholms län" }, { code: "12", name: "Skåne län" }, { code: "24", name: "Västerbottens län" }];
+  const towns = [{ code: "1280", name: "Malmö" }, { code: "1281", name: "Lund" }];
+  const catalogue = [
+    { id: "stockholm", municipalityCode: "0180", sections: [{ location: [59.33, 18.06] }] },
+    { id: "malmo", municipalityCode: "1280", sections: [{}, { location: [55.59, 13.00] }] },
+    { id: "lund", municipalityCode: "1281", sections: [{ location: [55.70, 13.19] }] },
+    { id: "unlocated", municipalityCode: "2480", sections: [{}] },
+  ];
+  const { totals } = summarizeCoverage(catalogue, new Map(), [55.59, 13.00]);
+  assert.equal(totals.get("12").nearest, 0);
+  assert.deepEqual(sortCoverageAreas(overview, totals, "nearest").map(row => row.code), ["12", "01", "24"]);
+  assert.deepEqual(sortCoverageAreas(towns, totals, "nearest").map(row => row.code), ["1280", "1281"]);
+  const withoutPosition = summarizeCoverage(catalogue, new Map()).totals;
+  assert.deepEqual(sortCoverageAreas(towns, withoutPosition, "nearest").map(row => row.code), ["1281", "1280"]);
+});

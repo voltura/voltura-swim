@@ -228,10 +228,27 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 @media (max-width:540px) {
   .county-link text { font-size:19px; }
 }
+.municipality-map-layout { display:grid; grid-template-columns:minmax(0, 3fr) minmax(190px, 2fr); gap:12px 16px; max-width:860px; align-items:start; }
+.municipality-map { display:block; width:100%; max-height:610px; border:1px solid var(--edge); border-radius:12px; background:var(--surface); }
+.municipality-shape { fill:var(--county-fill); stroke:#45595a; stroke-width:1; stroke-linejoin:round; }
+.municipality-muted .municipality-shape { fill:var(--tint); stroke:var(--line); }
+.municipality-map .county-link text { font-size:15px; stroke-width:3px; }
+.municipality-map .county-link:is(:hover, :focus-visible) .municipality-shape { fill:var(--accent); stroke:var(--ink); stroke-width:2.5; }
+.municipality-legend { list-style:none; margin:0; padding:3px; max-height:610px; overflow:auto; display:grid; gap:4px; }
+.municipality-legend a { display:flex; align-items:center; gap:9px; min-height:44px; padding:5px 8px; border-radius:8px; background:var(--surface); font-weight:650; }
+.municipality-legend a:hover, .municipality-legend a:focus-visible { background:var(--tint); }
+.municipality-legend small { display:block; color:var(--subtle); font-weight:500; }
+.municipality-key { width:12px; height:12px; flex:none; border:1px solid #45595a; border-radius:3px; background:var(--county-fill); }
+.municipality-map-layout .coverage-credits { grid-column:1 / -1; margin:0; }
+@media (max-width:620px) {
+  .municipality-map-layout { grid-template-columns:minmax(0, 1fr); }
+  .municipality-legend { grid-template-columns:repeat(auto-fit, minmax(min(150px, 100%), 1fr)); max-height:none; }
+}
 .coverage-controls { max-width:760px; margin:0 0 12px; }
 .coverage-controls .county-switch { margin:0; }
 .coverage-actions { max-width:760px; }
 .coverage-controls label { margin-inline-start:auto; }
+.guide-sort { margin:0 0 12px; justify-content:flex-end; }
 .coverage-meta { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
 .coverage-rating { display:inline-flex; align-items:center; gap:4px; color:var(--accent-strong); font-size:.875rem; white-space:nowrap; }
 .coverage-list { list-style:none; padding:0; margin:0; max-width:760px; display:grid; gap:7px; }
@@ -292,7 +309,7 @@ legend { padding:0; font-weight:680; }
 .cards.compact-list { gap:6px; }
 .guide-directory .controls { margin-bottom:12px; }
 .guide-directory .result-summary { margin:0; }
-.guide-directory [data-action="guide-location"][aria-disabled="true"] { cursor:progress; opacity:.65; }
+[data-action="coverage-location"][aria-disabled="true"] { cursor:progress; opacity:.65; }
 .card-source-links { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:.875rem; }
 .card-source-links a { position:relative; z-index:2; display:inline-flex; align-items:center; min-height:28px; }
 .favorites { margin-bottom:22px; }

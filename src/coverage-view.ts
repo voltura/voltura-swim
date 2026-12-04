@@ -3,13 +3,16 @@ import { cities, cityForMunicipality, cityForPath, cityPagePath, cityPageTitle, 
 import { countyMap } from "./county-map";
 import { areaAverage, sortCoverageAreas, summarizeCoverage, type CoverageSort } from "./coverage-sort";
 import { icon } from "./icons";
-import { base, countyPagePath, escape as e, filteredResultsHash, ordinalOptions, pagePath, routedPath } from "./html";
+import { base, countyPagePath, escape as e, filteredResultsHash, ordinalOptions, pagePath, poolMapPath, routedPath } from "./html";
 import type { Language } from "./i18n";
+import { formatDistance } from "./preferences";
+import type { Point } from "./location";
 import type { PoolRatings } from "./ratings";
 import type { Catalog, Section } from "./model";
+import { municipalityMap } from "./municipality-map";
 import { stockholmGuideText } from "./stockholm-50m-translations";
 import { isLongCourse, stockholmCountyCode, stockholmLongCourseDisclosure, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
-import { backToTopButton, type ViewContext } from "./views";
+import { backToTopButton, coverageLocationButton, type ViewContext } from "./views";
 
 const countyRoute = /^counties(?:\/(\d{2}))?\/?$/u;
 
@@ -39,15 +42,15 @@ export function readDirectoryArea(params = new URLSearchParams(location.search))
 
 export function readCoverageSort(params = new URLSearchParams(location.search)): CoverageSort {
   const sort = params.get("sort");
-  return sort === "count" || sort === "popular" ? sort : "name";
+  return sort === "count" || sort === "popular" || sort === "nearest" ? sort : "name";
 }
 
 export function coveragePath(page: "counties" | "statistics", county = "") {
   return page === "counties" ? pagePath(countyPagePath(county)) : pagePath() + "?browse=statistics";
 }
 
-export function directoryPath(county: string, municipality?: string) {
-  return pagePath() + "?" + new URLSearchParams({ county, ...(municipality && { municipality }) });
+export function directoryPath(county: string, municipality?: string, map = false) {
+  return pagePath(map ? poolMapPath : "") + "?" + new URLSearchParams({ county, ...(municipality && { municipality }) });
 }
 
 export function municipalityPath(county: string, code: string) {
@@ -69,8 +72,11 @@ function cityDirectory(city: NonNullable<ReturnType<typeof cityForPath>>, { t, l
 }
 
 export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>, catalog: Catalog | undefined,
-  context: ViewContext, failed: boolean, ratingData: { values: PoolRatings; status: "loading" | "ready" | "unavailable" }) {
-  const { t, locale, now } = context;
+  context: ViewContext, failed: boolean, state: {
+    ratings: PoolRatings; ratingStatus: "loading" | "ready" | "unavailable";
+    point?: Point; locationAllowed: boolean; locating: boolean; locationError: boolean;
+  }) {
+  const { t, locale, now, units } = context;
   if (page === "stockholm-50m") {
     const words = stockholmGuideText(locale);
     const note = stockholmLongCourseNote(catalog, words, localClock(now).date);
@@ -84,28 +90,30 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const { county: selectedCounty } = readDirectoryArea();
   const region = page === "counties" ? counties.find(({ code }) => code === selectedCounty) : undefined;
   const title = region?.name ?? t(page === "statistics" ? "poolStatistics" : "browseCounties");
+  const map = page === "counties" && new URLSearchParams(location.search).get("view") === "map";
   const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${pagePath()}">${icon("back", 18)}${e(t("back"))}</a>
-    ${page === "statistics" || region ? `<a href="${coveragePath("counties")}">${e(t("browseCounties"))}</a>` : ""}
+    ${page === "statistics" || region ? `<a href="${coveragePath("counties")}${map ? "?view=map" : ""}">${e(t("browseCounties"))}</a>` : ""}
     ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
   const header = `${links}<div class="title"><h1 id="directory-heading" tabindex="-1">${e(title)}</h1></div>`;
   const countyPath = (code: string) => coveragePath("counties", code);
   const sort = readCoverageSort();
   let viewSwitch = "";
-  if (page === "counties" && !region) {
-    const map = new URLSearchParams(location.search).get("view") === "map";
-    const listUrl = coveragePath("counties");
+  if (page === "counties") {
+    const listUrl = coveragePath("counties", region?.code);
     const listQuery = sort === "name" ? "" : `?sort=${sort}`;
     const mapQuery = sort === "name" ? "?view=map" : `?view=map&sort=${sort}`;
     viewSwitch = `<nav class="tabs county-switch" aria-label="${e(title)}">
       <a class="button" href="${e(listUrl + listQuery)}"${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(t("list"))}</a>
       <a class="button" href="${e(listUrl + mapQuery)}"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
     </nav>`;
-    if (map) return header + viewSwitch + countyMap(title, countyPath);
+    if (map && !region) return header + viewSwitch + countyMap(title, code => countyPath(code) + "?view=map");
   }
   if (!catalog) return `${header}${viewSwitch}<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
     ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}`;
 
-  const { totals, listedCount } = summarizeCoverage(catalog.facilities, ratingData.values);
+  const point = page === "counties" && sort === "nearest" ? state.point : undefined;
+  const { totals, listedCount } = summarizeCoverage(catalog.facilities, state.ratings, point);
+  const countLabel = (count: number) => t(count === 1 ? "oneListedPool" : "listedPoolsCount", { count });
   const number = new Intl.NumberFormat(locale);
   const ratingNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const rows = (items: { code: string; name: string }[], url: (code: string) => string, showRatings = false, scrollButtons = false) =>
@@ -113,10 +121,13 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
       const area = totals.get(code);
       const count = area?.count ?? 0;
       const average = showRatings ? areaAverage(area) : undefined;
+      const km = area?.nearest ?? Infinity;
+      const distance = point && Number.isFinite(km) ? formatDistance(km, locale, units) : "";
       return `<li><a href="${e(url(code))}">
         <span class="coverage-place"><img src="${base}arms/${code}.png" width="30" height="32" loading="lazy" decoding="async" alt=""><span>${e(name)}</span></span>
-        <span class="coverage-meta"><span class="coverage-count">${e(t(count === 1 ? "oneListedPool" : "listedPoolsCount", { count }))}</span>
-        ${average === undefined ? "" : `<span class="coverage-rating" title="${e(t("popular"))}">${icon("star", 15)}${ratingNumber.format(average)}/5</span>`}</span>
+        <span class="coverage-meta"><span class="coverage-count">${e(countLabel(count))}</span>
+        ${average === undefined ? "" : `<span class="coverage-rating" title="${e(t("popular"))}">${icon("star", 15)}${ratingNumber.format(average)}/5</span>`}
+        ${distance ? `<span class="distance" title="${e(t("nearest"))}">${e(distance)}</span>` : ""}</span>
       </a></li>`;
     }).join("")}</ul>
     ${scrollButtons ? `${backToTopButton(t("backToTop"), "floating")}
@@ -126,10 +137,14 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const sortableRows = (items: { code: string; name: string }[], url: (code: string) => string) => {
     if (items.length < 2) return viewSwitch + rows(items, url);
     const popular = sort === "popular";
-    const message = !popular ? undefined : ratingData.status === "loading" ? "ratingsLoading" : ratingData.status === "unavailable" ? "ratingsUnavailable"
+    const nearest = sort === "nearest";
+    const ratingMessage = !popular ? undefined : state.ratingStatus === "loading" ? "ratingsLoading" : state.ratingStatus === "unavailable" ? "ratingsUnavailable"
       : items.some(({ code }) => areaAverage(totals.get(code)) !== undefined) ? undefined : "ratingNone";
-    const options = ordinalOptions([["name", t("name")], ["count", t("sortCount")], ["popular", t("popular")]], sort);
+    const locationMessage = nearest && (state.locating ? "locating" : state.locationError ? "mapLocationUnavailable" : undefined);
+    const message = ratingMessage || locationMessage;
+    const options = ordinalOptions([["name", t("name")], ["count", t("sortCount")], ["popular", t("popular")], ["nearest", t("nearest")]], sort);
     return `<div class="coverage-controls result-bar">${viewSwitch}
+      ${nearest ? coverageLocationButton(t("mapLocate"), state.locationAllowed, state.locating) : ""}
       <label>${e(t("sort"))}<select name="coverage-sort">${options}</select></label>
     </div>${message ? `<p class="coverage-explainer" role="status">${e(t(message))}</p>` : ""}
     ${rows(sortCoverageAreas(items, totals, sort), url, popular, true)}`;
@@ -149,11 +164,16 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     ${rows(sortCoverageAreas(withListings, totals, "count"), code => municipalityPath(code.slice(0, 2), code))}`;
   }
   if (!region) return `${header}${sortableRows(counties, countyPath)}`;
-  if (!totals.has(region.code)) return `${header}<p class="coverage-explainer">${e(t("noPoolsListed"))}</p>`;
+  if (!totals.has(region.code)) return `${header}${viewSwitch}<p class="coverage-explainer">${e(t("noPoolsListed"))}</p>`;
   const inCounty = municipalities.filter(({ code }) => code.startsWith(region.code) && totals.has(code));
   const cityGuide = cities.find(item => item.code.startsWith(region.code) && totals.has(item.code));
-  return `${header}<p class="coverage-explainer"><a href="${e(directoryPath(region.code))}">${e(t("allPoolsInCounty", { county: region.name }))}</a></p>
+  const introduction = `${header}<p class="coverage-explainer"><a href="${e(directoryPath(region.code, undefined, map))}">${e(t("allPoolsInCounty", { county: region.name }))}</a></p>
     ${region.code === stockholmCountyCode ? longCourseLink(locale) : ""}
-    ${cityGuide ? `<p class="coverage-explainer"><a href="${pagePath(cityPagePath(cityGuide.slug))}">${e(cityPageTitle(cityGuide.name, locale === "sv"))}</a></p>` : ""}
-    ${sortableRows(inCounty, code => directoryPath(region.code, code) + filteredResultsHash)}`;
+    ${cityGuide ? `<p class="coverage-explainer"><a href="${pagePath(cityPagePath(cityGuide.slug))}">${e(cityPageTitle(cityGuide.name, locale === "sv"))}</a></p>` : ""}`;
+  if (map) {
+    const entries = sortCoverageAreas(inCounty, totals, "name").map(item => ({ ...item, countLabel: countLabel(totals.get(item.code)!.count) }));
+    return introduction + viewSwitch + municipalityMap(region.code, title, entries, code => directoryPath(region.code, code, true),
+      t("municipalitiesListed"), locale === "sv" ? "Källa · SCB" : "Source · Statistics Sweden");
+  }
+  return introduction + sortableRows(inCounty, code => directoryPath(region.code, code) + filteredResultsHash);
 }

@@ -1,9 +1,10 @@
 import { availability, fresh, localClock } from "./availability";
 import { countyName, municipalityCode } from "./geography";
 import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Section } from "./model";
+import { distance, type Point } from "./location";
 import type { PoolRatings } from "./ratings";
 
-export type Point = [number, number];
+export { distance, type Point } from "./location";
 export type Filters = {
   query: string; open: boolean; environment: "" | Exclude<Section["environment"], "mixed">;
   access: "" | "withoutMembership" | "memberSwimming";
@@ -17,14 +18,6 @@ export type Sort = "availability" | "name" | "nearest" | "popular";
 
 const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const compareName = new Intl.Collator("sv").compare;
-const radians = (value: number) => value * Math.PI / 180;
-export function distance(a: Point, b: Point) {
-  const dLat = radians(b[0] - a[0]);
-  const dLon = radians(b[1] - a[1]);
-  const half = Math.sin(dLat / 2) ** 2 + Math.cos(radians(a[0])) * Math.cos(radians(b[0])) * Math.sin(dLon / 2) ** 2;
-  return 12_742 * Math.asin(Math.min(1, Math.sqrt(half)));
-}
-
 export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
   ratings?: PoolRatings, includeSection?: (section: Section) => boolean) {
   const terms = fold(filters.query).split(/\s+/u).filter(Boolean);

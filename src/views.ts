@@ -17,6 +17,10 @@ export function backToTopButton(label: string, placement: "floating" | "inline" 
   return `<button type="button" class="button"${attributes} data-action="back-to-top">${icon("up", 16)}${e(label)}</button>`;
 }
 
+export function coverageLocationButton(label: string, hidden: boolean, pending = false) {
+  return `<button class="button" type="button" data-action="coverage-location" aria-disabled="${pending}"${hidden ? " hidden" : ""}>${icon("nearby", 17)}${e(label)}</button>`;
+}
+
 export type ViewContext = { t: Translate; locale: Language; now: Date; online: boolean; units: DistanceUnits };
 export type DetailTab = "hours" | "pools" | "photos" | "classes" | "map";
 export type Photo = NonNullable<Section["photos"]>[number];
