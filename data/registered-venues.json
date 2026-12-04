@@ -48793,6 +48793,7 @@
     "url": "https://www.marstrandskurhotell.com/gymkort/",
     "requiredText": "nyttja vår utomhuspool för simträning",
     "outdoorSummerOnly": "Under sommarhalvåret ges möjlighet",
+    "summerHoursPattern": "utomhuspool för simträning\\s*\\((\\d{1,2}:\\d{2}\\s*[-–]\\s*\\d{1,2}:\\d{2})\\)",
     "contact": { "phone": "0303-60010", "email": "info@kungsplan.se" },
     "memberSwimming": true,
     "pools": [{ "name": "Utomhuspool", "kind": "leisure" }],
@@ -48868,14 +48869,18 @@
       { "name": "Sötvattenbassängen", "length": 18, "kind": "leisure" },
       { "name": "Hoppbassängen", "kind": "diving" }
     ],
-    "amenities": ["divingTower"],
+    "amenities": ["divingTower", "sauna", "accessible"],
     "visit": {
       "notes": [
         "Fri entré. Simbassängen med saltvatten är öppen året runt enligt badets öppettider. Sötvattenbassängen och hoppbassängen är sommaröppna.",
-        "Barn och unga som inte kan simma 200 meter ska ha en vuxen med sig i vattnet. Simkunniga barn får bada själva från det år de fyller 12."
+        "Barn och unga som inte kan simma 200 meter ska ha en vuxen med sig i vattnet. Simkunniga barn får bada själva från det år de fyller 12.",
+        "Bastun intill badet är gratis. Boka bastupass utanför sommarsäsongen. Rullstolsanpassade toaletter och duschar finns i omklädningsbyggnaderna.",
+        "Hoppbassängen är 14 meter i diameter. Kommunen publicerar aktuella vattentemperaturer för alla tre bassänger."
       ],
       "links": [
-        { "title": "Badets trivselregler", "url": "https://goteborg.se/wps/portal/enheter/jubileumsparken/planera-ditt-besok/trivselregler" }
+        { "title": "Badets trivselregler", "url": "https://goteborg.se/wps/portal/enheter/jubileumsparken/planera-ditt-besok/trivselregler" },
+        { "title": "Bastuns öppettider och bokning", "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A2025102010480348" },
+        { "title": "Toaletter och omklädningsrum", "url": "https://goteborg.se/wps/portal?uri=gbglnk%3A2025102094254893" }
       ]
     },
     "photoSources": [{
@@ -48898,6 +48903,11 @@
     "contactSelector": ".et_pb_text_inner:has(a[href^='tel:'])",
     "contactSourceOnly": true,
     "reservationOnly": true,
+    "amenitiesPage": {
+      "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/",
+      "keys": ["babysim"],
+      "evidence": { "babysim": "^Babysim och simskola Vattenkompaniet Aquabassängen" }
+    },
     "pools": [
       { "name": "Aquabassängen", "length": 12, "kind": "leisure", "temperature": [32, 32] },
       { "name": "Kupolbassängen", "length": 9, "kind": "leisure", "temperature": [32, 32] }
@@ -48907,11 +48917,12 @@
     ],
     "visit": {
       "notes": [
-        "Öppet Bad är en timmes förbokad badtid för barn med vuxen. Minst en vuxen per barn ska vara med i vattnet. Den ansvariga vuxna ska kunna simma 200 meter."
+        "Öppet Bad är 30–60 minuters förbokad badtid för barn med vuxen. Minst en vuxen per barn ska vara med i vattnet. Den ansvariga vuxna ska kunna simma 200 meter."
       ],
       "links": [
         { "title": "Aquabassängen", "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/" },
-        { "title": "Kupolbassängen", "url": "https://aquabarn.se/project/vattenkompaniet-kupolbassangen/" }
+        { "title": "Kupolbassängen", "url": "https://aquabarn.se/project/vattenkompaniet-kupolbassangen/" },
+        { "title": "Bokningsbar vattenträning med instruktör på skärm", "url": "https://aquabarn.se/hydrohex/" }
       ]
     },
     "photoSources": [
@@ -48944,6 +48955,7 @@
     "closedSelector": ".faq-block:has(h2:contains('Brandbergsbadet')) .faq-block__body",
     "closedPattern": "Brandbergsbadet är stängt för säsongen",
     "contactSourceOnly": true,
+    "accessibilityGuideOnly": true,
     "pools": [
       { "name": "Utomhusbassäng", "length": 25, "kind": "lap" },
       { "name": "Barnbassäng", "kind": "leisure" }
@@ -48982,8 +48994,19 @@
       { "name": "Utomhuspool med vattenrutschbana", "kind": "leisure" },
       { "name": "Barnpool", "kind": "leisure" }
     ],
+    "amenities": ["cafe", "sauna", "hotTub", "relaxArea", "gym", "classes"],
     "visit": {
-      "notes": ["Sommartid säljs entrébiljetter i kiosken. Poolområdet stänger vid regn."]
+      "notes": [
+        "Sommartid säljs entrébiljetter i kiosken. Poolområdet stänger vid regn.",
+        "Bastu, relax och badtunnor bokas separat. Sommarens gruppträning hålls på fotbollsplanen."
+      ],
+      "links": [
+        { "title": "Poolens sommartider", "url": "https://www.sudersand.se/sv/oppettider" },
+        { "title": "Mat och dryck vid poolen", "url": "https://www.sudersand.se/sv/mat-dryck/ata/poolbaren" },
+        { "title": "Bastu, relax och badtunnor", "url": "https://www.sudersand.se/sv/aktiviteter/avkoppling" },
+        { "title": "Gruppträning på Sudersand", "url": "https://www.sudersand.se/en/activities/sports-and-exercise/group-training" },
+        { "title": "Gym och dagskort på Sudersand", "url": "https://www.sudersand.se/en/activities/sports-and-exercise/gym-en" }
+      ]
     },
     "photoSources": [{
       "images": [
@@ -49006,14 +49029,23 @@
     "closedSelector": ".pagecontent .factbox",
     "closedPattern": "Bassängerna i Inre hamnen är tillfälligt avstängda på grund av algblomning",
     "closureText": "Tillfälligt stängt på grund av algblomning",
+    "seasonPattern": "Badet är öppet från (\\d{1,2} \\p{L}+) till (\\d{1,2} \\p{L}+)\\s*, varje dag klockan (?<dailyHours>\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})",
+    "groups": [{ "label": "Allmänhetens bad", "kind": "swim" }],
     "contact": { "phone": "011-15 00 00", "email": "kontakt@norrkoping.se" },
     "pools": [
-      { "name": "Badbassäng med ramp", "kind": "leisure" },
-      { "name": "Badbassäng", "kind": "leisure" }
+      { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
+      { "name": "Badbassäng för hopp", "kind": "diving" }
     ],
-    "amenities": ["accessible"],
+    "amenities": ["accessible", "sauna", "cafe"],
     "visit": {
-      "notes": ["Fri entré. Ordinarie sommarsäsong är 31 maj–31 augusti, klockan 07.00–19.00. Kontrollera kommunens driftinformation före besöket."]
+      "notes": [
+        "Fri entré. Ordinarie sommarsäsong är 31 maj–31 augusti, klockan 07.00–19.00. Kontrollera kommunens driftinformation före besöket.",
+        "En av bassängerna har en tillgänglighetsanpassad ramp. Bastun intill badet bokas separat."
+      ],
+      "links": [
+        { "title": "Kommunens beskrivning av bassängerna", "url": "https://inrehamnen.norrkoping.se/artiklar/portratt-norrkopings-kommun" },
+        { "title": "Bastubokning och glassbar", "url": "https://klatterhallen.com/bastu/" }
+      ]
     },
     "photoSources": [{
       "images": [
@@ -49038,12 +49070,12 @@
       { "name": "Havsvattenbassäng på damavdelningen", "kind": "leisure" },
       { "name": "Havsvattenbassäng på herravdelningen", "kind": "leisure" }
     ],
-    "amenities": ["sauna"],
+    "amenities": ["sauna", "relaxArea"],
     "booking": [
       { "title": "Boka dagskort till kallbadhuset", "url": "https://bokning.borgholm.se/" }
     ],
     "visit": {
-      "notes": ["Boka dagskort i kommunens bokningstjänst för att få en passerkod. Bastun bokas separat."]
+      "notes": ["Boka dagskort i kommunens bokningstjänst för att få en passerkod. Bokningsbara tider för dagskort är 05:00–23:00. Bastu och relax bokas separat."]
     },
     "photoSources": [{
       "images": [
@@ -49066,15 +49098,17 @@
     "contactSelector": "#kontakta-oss",
     "contactSourceOnly": true,
     "reservationOnly": true,
-    "pools": [{ "name": "Uppvärmd inomhuspool", "kind": "leisure" }],
-    "amenities": ["sauna", "relaxArea"],
+    "pools": [{ "name": "Uppvärmd inomhuspool", "kind": "leisure", "temperature": [37, 37] }],
+    "amenities": ["sauna", "relaxArea", "hotTub"],
     "booking": [
       { "title": "Fråga hotellet om bokning av dagbesök", "url": "https://kallan-hotell.se/kontakta-oss/" }
     ],
     "visit": {
-      "notes": ["Daggäster kan förboka relaxavdelningen med uppvärmd inomhuspool och bastu. Kontrollera tillgängligheten med hotellet."],
+      "notes": ["Daggäster förbokar relaxavdelningen. Hotellet anger 13:00–18:00 för dagbesök. Utomhusjacuzzin kan bokas via receptionen."],
       "links": [
-        { "title": "Relaxavdelning och villkor för daggäster", "url": "https://www.kallan-hotell.se/spa-relax/" }
+        { "title": "Relaxavdelning och villkor för daggäster", "url": "https://www.kallan-hotell.se/spa-relax/" },
+        { "title": "Relaxavdelningens vattentemperatur", "url": "https://kallanhotel.com/relax" },
+        { "title": "Utomhusjacuzzi och bokning", "url": "https://kallan.kub.se/serviceutbud/" }
       ]
     },
     "photoSources": [{
