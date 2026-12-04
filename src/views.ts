@@ -115,6 +115,14 @@ function photoIdentity(photo: Photo) {
   return url.origin + path;
 }
 
+const unavailablePhotoOrigin = "https://www.aminnefritid.se/";
+
+function displayablePhotos(section: Section) {
+  // Åminne's image host presents an expired certificate. Older catalogues can still reference it.
+  return (section.photos ?? []).filter(photo => !photo.url.startsWith(unavailablePhotoOrigin)
+    && !photo.preview?.startsWith(unavailablePhotoOrigin));
+}
+
 export function facilityThumbnails(facilities: Facility[]) {
   const owners = new Map<string, Set<string>>();
   for (const facility of facilities) for (const photo of gallery(facility)) {
@@ -125,7 +133,7 @@ export function facilityThumbnails(facilities: Facility[]) {
   }
   const bySection = new Map<string, Photo>();
   for (const facility of facilities) for (const section of facility.sections) {
-    const photos = (section.photos ?? []).filter(photo => !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
+    const photos = displayablePhotos(section).filter(photo => !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
     const candidates = photos.filter(photo => owners.get(photoIdentity(photo))?.size === 1);
     const photo = candidates.find(photo => photo.cover) ?? candidates.find(photo => /simbassäng|simhall|inomhuspool|utomhusbad|utomhuspool|fasad|entré|anläggning|byggnad/iu.test(photo.caption))
       ?? candidates.find(photo => !photo.caption || facility.operator === stockholmOperator)
@@ -402,7 +410,7 @@ function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>
 }
 
 export function gallery(facility: Facility) {
-  return [...new Map(facility.sections.flatMap(section => section.photos ?? []).map(photo => [photo.url, photo])).values()];
+  return [...new Map(facility.sections.flatMap(displayablePhotos).map(photo => [photo.url, photo])).values()];
 }
 
 function photosView(facility: Facility, ctx: ViewContext) {
