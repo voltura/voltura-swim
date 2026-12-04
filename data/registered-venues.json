@@ -48779,5 +48779,187 @@
       ]
     },
     "hotel": "Radisson Blu Scandinavia Hotel"
+  },
+  {
+    "id": "marstrands-kurhotell-utomhuspool",
+    "name": "Marstrands Kurhotells utomhuspool",
+    "operator": "Marstrands Kurhotell",
+    "municipalityCode": "1482",
+    "district": "Marstrand",
+    "address": "Kungsplanen",
+    "location": [57.8883252, 11.5792887],
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://www.marstrandskurhotell.com/gymkort/",
+    "requiredText": "nyttja vår utomhuspool för simträning",
+    "outdoorSummerOnly": "Under sommarhalvåret ges möjlighet",
+    "contact": { "phone": "0303-60010", "email": "info@kungsplan.se" },
+    "memberSwimming": true,
+    "pools": [{ "name": "Utomhuspool", "kind": "leisure" }],
+    "amenities": ["gym", "sauna"],
+    "visit": {
+      "notes": [
+        "Sommarens simträning i utomhuspoolen ingår i gymmets årskort. Årskortet köps i receptionen eller via e-post."
+      ],
+      "links": [
+        { "title": "Årskort och villkor för simträning", "url": "https://www.marstrandskurhotell.com/gymkort/" },
+        { "title": "Regler för gym och relax", "url": "https://www.marstrandskurhotell.com/regler-gym-relax/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.marstrandskurhotell.com/utomhuspool/",
+      "images": [
+        { "url": "/wp-content/uploads/2023/10/DJI_0040.jpg", "preview": "/wp-content/uploads/2023/10/DJI_0040-300x200.jpg", "caption": "Utomhuspoolen vid Marstrands Kurhotell" }
+      ]
+    }]
+  },
+  {
+    "id": "asenbadet-alvdalen",
+    "name": "Åsenbadet",
+    "operator": "Uvboet och Åsens SK",
+    "municipalityCode": "2039",
+    "district": "Åsen",
+    "address": "Brunnmyrvägen 2",
+    "location": [61.2751082, 13.8205211],
+    "environment": "outdoor",
+    "format": "factsOnly",
+    "url": "https://www.elfdalsasen.com/asenbadet/",
+    "requiredText": "Dagkort:",
+    "outdoorSummerOnly": "Åsenbadet är öppet sommaren",
+    "factsUrl": "https://www.uvboet.se/",
+    "contactUrl": "https://www.uvboet.se/kontakta-oss/",
+    "contactSelector": ".footer-widget-area a[href^='mailto:']",
+    "contactSourceOnly": true,
+    "pools": [{ "name": "Uppvärmd utomhusbassäng", "length": 25, "kind": "lap" }],
+    "amenities": ["sauna", "cafe"],
+    "visit": {
+      "notes": ["Tempererat utomhusbad vid Uvboet. Dagkort har sålts under sommaren. Fråga Uvboet om den kommande säsongens öppettider."],
+      "links": [
+        { "title": "Kontakta Uvboet om sommarbadet", "url": "https://www.uvboet.se/kontakta-oss/" },
+        { "title": "Information om utomhusbassängen", "url": "https://www.alvdalenssportcenter.com/badplatser-1" }
+      ]
+    },
+    "photoSources": [{
+      "publisher": "Åsens hemsida",
+      "images": [
+        { "url": "/wp-content/uploads/2017/04/Badet-2.jpg", "caption": "Åsenbadets tempererade utomhusbassäng" }
+      ]
+    }]
+  },
+  {
+    "id": "hamnbadet-jubileumsparken",
+    "name": "Hamnbadet i Jubileumsparken",
+    "operator": "Göteborgs stad",
+    "municipalityCode": "1480",
+    "district": "Frihamnen",
+    "address": "Jubileumsparken 1",
+    "location": [57.7178282, 11.9567138],
+    "environment": "outdoor",
+    "format": "datedServiceGuide",
+    "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/badplatser/hitta-badplatser-utomhusbad?id=5770",
+    "hoursUrl": "https://goteborg.se/wps/portal/enheter/jubileumsparken/aktiviteter-i-parken/bada",
+    "contactUrl": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/badplatser/hitta-badplatser-utomhusbad?id=5770",
+    "contactSourceOnly": true,
+    "groups": [
+      { "label": "Allmänhetens bad", "kind": "swim", "calendar": "5770", "calendarType": "place" }
+    ],
+    "pools": [
+      { "name": "Saltvattenbassängen", "length": 25, "kind": "lap" },
+      { "name": "Sötvattenbassängen", "length": 18, "kind": "leisure" },
+      { "name": "Hoppbassängen", "kind": "diving" }
+    ],
+    "amenities": ["divingTower"],
+    "visit": {
+      "notes": [
+        "Fri entré. Simbassängen med saltvatten är öppen året runt enligt badets öppettider. Sötvattenbassängen och hoppbassängen är sommaröppna.",
+        "Barn och unga som inte kan simma 200 meter ska ha en vuxen med sig i vattnet. Simkunniga barn får bada själva från det år de fyller 12."
+      ],
+      "links": [
+        { "title": "Badets trivselregler", "url": "https://goteborg.se/wps/portal/enheter/jubileumsparken/planera-ditt-besok/trivselregler" }
+      ]
+    },
+    "photoSources": [{
+      "images": [
+        { "url": "https://s3.eu-north-1.amazonaws.com/gbg.serviceguiden/61e0a239cfc4d247cca957bf_643ffe4f7c1ef26f1e8ba5bd_large.jpg", "caption": "Hamnbadets utomhusbassänger" }
+      ]
+    }]
+  },
+  {
+    "id": "vattenkompaniet-goteborg",
+    "name": "Vattenkompaniet",
+    "operator": "Aqua Barn",
+    "municipalityCode": "1480",
+    "address": "Banehagsgatan 10",
+    "location": [57.6884334, 11.9036134],
+    "format": "factsOnly",
+    "url": "https://aquabarn.se/oppetbad/",
+    "requiredText": "bad på Vattenkompaniet",
+    "contactUrl": "https://aquabarn.se/kontakt/",
+    "contactSelector": ".et_pb_text_inner:has(a[href^='tel:'])",
+    "contactSourceOnly": true,
+    "reservationOnly": true,
+    "pools": [
+      { "name": "Aquabassängen", "length": 12, "kind": "leisure", "temperature": [32, 32] },
+      { "name": "Kupolbassängen", "length": 9, "kind": "leisure", "temperature": [32, 32] }
+    ],
+    "booking": [
+      { "title": "Boka Öppet Bad och se lediga tider", "url": "https://boka.aquabarn.se/bokning/aktivitetstyper/1" }
+    ],
+    "visit": {
+      "notes": [
+        "Öppet Bad är en timmes förbokad badtid för barn med vuxen. Minst en vuxen per barn ska vara med i vattnet. Den ansvariga vuxna ska kunna simma 200 meter."
+      ],
+      "links": [
+        { "title": "Aquabassängen", "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/" },
+        { "title": "Kupolbassängen", "url": "https://aquabarn.se/project/vattenkompaniet-kupolbassangen/" }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/",
+        "images": [
+          { "url": "/wp-content/uploads/2019/05/Aquabassangen.jpg", "caption": "Aquabassängen" }
+        ]
+      },
+      {
+        "url": "https://aquabarn.se/project/vattenkompaniet-kupolbassangen/",
+        "images": [
+          { "url": "/wp-content/uploads/2025/05/IMG_7193-003.jpg", "caption": "Kupolbassängen" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kallan-hotell-spa",
+    "name": "Källan Hotell Spa",
+    "operator": "Källan Hotel Spa & Konferens",
+    "municipalityCode": "2417",
+    "district": "Åmliden",
+    "address": "Åmliden 70",
+    "location": [65.0273426, 19.0249268],
+    "format": "factsOnly",
+    "url": "https://www.kallan-hotell.se/spa-relax/",
+    "requiredText": "Daggäster välkomnas vid förbokning",
+    "contactUrl": "https://kallan-hotell.se/kontakta-oss/",
+    "contactSelector": "#kontakta-oss",
+    "contactSourceOnly": true,
+    "reservationOnly": true,
+    "pools": [{ "name": "Uppvärmd inomhuspool", "kind": "leisure" }],
+    "amenities": ["sauna", "relaxArea"],
+    "booking": [
+      { "title": "Fråga hotellet om bokning av dagbesök", "url": "https://kallan-hotell.se/kontakta-oss/" }
+    ],
+    "visit": {
+      "notes": ["Daggäster kan förboka relaxavdelningen med uppvärmd inomhuspool och bastu. Kontrollera tillgängligheten med hotellet."],
+      "links": [
+        { "title": "Relaxavdelning och villkor för daggäster", "url": "https://www.kallan-hotell.se/spa-relax/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.kallan-hotell.se/spa-relax/",
+      "images": [
+        { "url": "/wp-content/uploads/2025/01/Skarmavbild-2025-01-01-kl.-18.03.10.png", "caption": "Inomhuspoolen i relaxavdelningen" }
+      ]
+    }]
   }
 ]

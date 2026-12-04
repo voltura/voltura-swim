@@ -866,6 +866,8 @@
       "https://goteborg.se/wps/portal?uri=gbglnk%3A202631171313178",
       "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21?id=5048",
       "https://www.slsgoteborg.se/sorredsbadet/",
+      "https://goteborg.se/wps/portal/enheter/jubileumsparken/aktiviteter-i-parken/bada",
+      "https://aquabarn.se/oppetbad/",
       "https://kristinedal.nu/var-traning/simhall",
       "https://www.hagabadet.se/utbud/spa/spa-haga/",
       "https://www.sanktjorgenpark.se/paket/day-bliss",
@@ -952,7 +954,8 @@
       "https://www.kungalv.se/kultur--fritid/bada/utebadet/",
       "https://www.kungalv.se/Bygga--bo--miljo/samhallsplanering/byggprojekt/arena-kungalv/fragor-och-svar-om-arenaomradet/",
       "https://booking.marstrands.se/se/extras",
-      "https://marstrands.se/kontrasternas-spa"
+      "https://marstrands.se/kontrasternas-spa",
+      "https://www.marstrandskurhotell.com/gymkort/"
     ]
   },
   {
@@ -1680,7 +1683,8 @@
       "https://norsjo.se/kultur-fritid/norsjoarena/simhall/simhallens-oppettider/",
       "https://norsjo.se/kultur-fritid/norsjoarena/",
       "https://norsjo.se/kultur-fritid/idrott-motion-och-friluftsliv/badplatser/",
-      "https://norsjo.se/ny-sim-och-sporthall/"
+      "https://norsjo.se/ny-sim-och-sporthall/",
+      "https://www.kallan-hotell.se/spa-relax/"
     ]
   },
   {
@@ -1704,6 +1708,16 @@
       "https://www.enabadet.se/",
       "https://www.enabadet.se/oppettider/",
       "https://firstcamp.se/destinationer/enabadet-rattvik"
+    ]
+  },
+  {
+    "municipalityCode": "2039",
+    "status": "in review",
+    "sources": [
+      "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",
+      "https://www.elfdalsasen.com/asenbadet/",
+      "https://www.uvboet.se/",
+      "https://www.alvdalenssportcenter.com/badplatser-1"
     ]
   },
   {

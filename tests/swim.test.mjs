@@ -5076,6 +5076,31 @@ test("Gothenburg calendars preserve dates, admission and age-restricted sessions
   assert.throws(() => parseRegistered(venue, feeds, "", today, checkedAt), /Unrecognized calendar entry/u);
 });
 
+test("Hamnbadet uses dated Gothenburg place hours for public swimming", () => {
+  const today = "2026-12-04";
+  const checkedAt = "2026-12-04T18:00:00Z";
+  const venue = { id: "hamnbadet-jubileumsparken", name: "Hamnbadet i Jubileumsparken", municipalityCode: "1480",
+    operator: "Göteborgs stad", url: "https://example.com/", format: "datedServiceGuide", groups: [
+      { calendar: "5770", calendarType: "place", label: "Allmänhetens bad", kind: "swim" },
+    ] };
+  const dailyTimes = [
+    ["08:00", "08:30"], ["11:00", "16:00"], ["11:00", "16:00"], null, ["17:00", "20:00"], null, ["17:00", "20:00"],
+  ];
+  const feeds = { "5770": { entries: dailyTimes.map((time, index) => ({
+    date: `2026-12-${String(4 + index).padStart(2, "0")}`,
+    entries: [{
+      type: "place", name: venue.name,
+      visit: { open: Boolean(time), times: time ? [{ start: time[0], end: time[1], comment: "" }] : [] },
+    }],
+  })) } };
+  const [section] = parseRegistered(venue, feeds, "", today, checkedAt).sections;
+  assert.deepEqual(publicHoursFor(section, section.hours[0], today), [{ start: 480, end: 510 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-07"), []);
+  assert.equal(publicHoursFor(section, section.hours[0], "2026-12-11"), null);
+  feeds["5770"].entries[0].entries[0].name = "Another place";
+  assert.throws(() => parseRegistered(venue, feeds, "", today, checkedAt), /Unrecognized calendar entry/u);
+});
+
 test("Sörredsbadet reads basin length from its own introduction on each timetable refresh", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(entry => entry.id === "sorredsbadet");

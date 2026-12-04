@@ -9678,6 +9678,7 @@ function parseServiceGuide(calendars, venue, source, today) {
   const exceptions = [];
   const hours = venue.groups.map(spec => {
     const rows = calendars[spec.calendar]?.entries;
+    const entryType = spec.calendarType ?? "function";
     if (!Array.isArray(rows) || rows.length < 7 || rows[0].date !== today) {
       throw new Error("Missing current Gothenburg calendar for " + spec.label);
     }
@@ -9685,7 +9686,8 @@ function parseServiceGuide(calendars, venue, source, today) {
     for (const [index, row] of rows.entries()) {
       const [entry] = row.entries ?? [];
       const visit = entry?.visit;
-      if (row.date !== addDays(today, index) || row.entries?.length !== 1 || entry.type !== "function" ||
+      if (row.date !== addDays(today, index) || row.entries?.length !== 1 || entry.type !== entryType ||
+        (entryType === "place" && entry.name !== venue.name) ||
         typeof visit?.open !== "boolean" || !Array.isArray(visit.times) || (visit.open && !visit.times.length)) {
         throw new Error("Unrecognized calendar entry for " + spec.label + " on " + row.date);
       }
@@ -11569,8 +11571,9 @@ function parseSanktOlofSummer($, _venue, source, today) {
 }
 
 async function fetchServiceGuide(venue, today, fetchOfficial) {
-  const calendars = await Promise.all(venue.groups.map(async ({ calendar }) => {
-    const params = new URLSearchParams({ functionId: calendar, daysForward: String(serviceGuideDays), date: today });
+  const calendars = await Promise.all(venue.groups.map(async ({ calendar, calendarType }) => {
+    const identifier = calendarType === "place" ? "siteId" : "functionId";
+    const params = new URLSearchParams({ [identifier]: calendar, daysForward: String(serviceGuideDays), date: today });
     return [calendar, await fetchOfficial(`https://microservices.goteborg.se/ua/sdw-service/calendar?${params}`, "json")];
   }));
   return Object.fromEntries(calendars);
