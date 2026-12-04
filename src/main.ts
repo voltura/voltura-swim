@@ -1,6 +1,7 @@
 import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
+import { updateCountyMapTooltips } from "./county-map";
 import { coveragePage, coveragePath, coverageView, directoryPath, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
@@ -407,7 +408,12 @@ function coverageMarkup(page: BrowsePage) {
 
 function updateCoverage(page: BrowsePage) {
   const main = root.querySelector<HTMLElement>("#main");
-  if (!main || main.querySelector(".county-map")) return;
+  if (!main) return;
+  const countyMap = main.querySelector(".county-map");
+  if (countyMap) {
+    updateCountyMapTooltips(countyMap, t, catalogue);
+    return;
+  }
   const focused = main.contains(document.activeElement) ? document.activeElement : null;
   main.innerHTML = coverageMarkup(page);
   scheduleFloatingBackToTop();
@@ -1893,8 +1899,10 @@ async function loadCatalogue(showBusy = true) {
   clearTimeout(retryTimer);
   // The county map can be used while the catalogue loads. Keep its active link focused.
   const renderCatalogueState = () => {
-    if (root.querySelector(".county-map")) root.querySelector("#catalogue-age")!.textContent = catalogueAge();
-    else render();
+    if (root.querySelector(".county-map")) {
+      root.querySelector("#catalogue-age")!.textContent = catalogueAge();
+      updateCoverage("counties");
+    } else render();
   };
   if (showBusy && !catalogue) {
     loading = true;

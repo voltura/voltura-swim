@@ -128,5 +128,5 @@ export function installTooltips() {
         position();
       }
     }
-  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["title"] });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["title", "data-tooltip"] });
 }

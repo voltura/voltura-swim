@@ -1,6 +1,9 @@
 import boundaries from "./assets/county-boundaries.svg?url";
-import { counties } from "./geography";
+import { summarizeCoverage } from "./coverage-sort";
+import { counties, municipalities } from "./geography";
 import { escape as e } from "./html";
+import type { Catalog } from "./model";
+import type { ViewContext } from "./views";
 
 type Label = {
   color: number;
@@ -36,7 +39,35 @@ const labels: Record<string, Label> = {
   "25": { color: 1, x: 364, y: 144 },
 };
 
-export function countyMap(title: string, countyPath: (code: string) => string) {
+const municipalityCounts = new Map<string, number>();
+for (const { code } of municipalities) {
+  const county = code.slice(0, 2);
+  municipalityCounts.set(county, (municipalityCounts.get(county) ?? 0) + 1);
+}
+
+function countyTooltips(t: ViewContext["t"], catalog?: Catalog) {
+  const totals = catalog && summarizeCoverage(catalog.facilities, new Map()).totals;
+  return new Map(counties.map(({ code, name }) => {
+    const municipalities = municipalityCounts.get(code) ?? 0;
+    const details = [name, t(municipalities === 1 ? "oneMunicipality" : "municipalityCount", { count: municipalities })];
+    if (totals) {
+      const count = totals.get(code)?.count ?? 0;
+      details.push(t(count === 1 ? "oneListedPool" : "listedPoolsCount", { count }));
+    }
+    return [code, details.join(" · ")];
+  }));
+}
+
+export function updateCountyMapTooltips(map: Element, t: ViewContext["t"], catalog?: Catalog) {
+  const tooltips = countyTooltips(t, catalog);
+  for (const link of map.querySelectorAll("[data-county-code]")) {
+    const label = tooltips.get(link.getAttribute("data-county-code") ?? "");
+    if (label && label !== link.getAttribute("data-tooltip")) link.setAttribute("data-tooltip", label);
+  }
+}
+
+export function countyMap(title: string, countyPath: (code: string) => string, t: ViewContext["t"], catalog?: Catalog) {
+  const tooltips = countyTooltips(t, catalog);
   const shape = (code: string) => `href="${e(boundaries)}#county-${code}"`;
   const land = counties.map(({ code }) =>
     `<use class="county-color-${labels[code].color}" ${shape(code)}/>`).join("");
@@ -46,7 +77,8 @@ export function countyMap(title: string, countyPath: (code: string) => string) {
     const label = wrap ? `<tspan x="${x}" dy="-.5em">${e(first)}</tspan> <tspan x="${x}" dy="1.1em">${e(rest.join(" "))}</tspan>` : e(name);
     const caption = (leader ? `<polyline class="county-leader" points="${leader}"/>` : "") +
       `<text x="${x}" y="${y}" text-anchor="${align}" dy=".35em">${label}</text>`;
-    return `<a href="${e(countyPath(code))}" aria-label="${e(name)}" class="county-link">
+    return `<a href="${e(countyPath(code))}" aria-label="${e(name)}" class="county-link" data-county-code="${code}"
+      data-tooltip="${e(tooltips.get(code))}" data-tooltip-immediate>
       <use class="county-shape" ${shape(code)}/>${caption}</a>`;
   });
   return `<svg class="county-map" viewBox="-22 0 542 904" role="group" aria-label="${e(title)}">

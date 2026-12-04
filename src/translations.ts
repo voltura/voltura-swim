@@ -144,6 +144,23 @@ const coverageSortCopy: Record<Exclude<Language, "en">, readonly [count: string,
   "pt-PT": ["Quantidade (ordem decrescente)", "A carregar avaliações…"],
   "zh-TW": ["數量（由多到少）", "正在載入評分…"],
 };
+const municipalityCountCopy: Record<Exclude<Language, "en">, readonly [one: string, many: string]> = {
+  sv: ["1 kommun", "{count} kommuner"],
+  da: ["1 kommune", "{count} kommuner"],
+  de: ["1 Gemeinde", "{count} Gemeinden"],
+  es: ["1 municipio", "{count} municipios"],
+  fr: ["1 commune", "{count} communes"],
+  is: ["1 sveitarfélag", "{count} sveitarfélög"],
+  it: ["1 comune", "{count} comuni"],
+  ja: ["1 自治体", "{count} 自治体"],
+  nl: ["1 gemeente", "{count} gemeenten"],
+  nb: ["1 kommune", "{count} kommuner"],
+  pl: ["1 gmina", "Liczba gmin {count}"],
+  fi: ["1 kunta", "{count} kuntaa"],
+  "pt-BR": ["1 município", "{count} municípios"],
+  "pt-PT": ["1 município", "{count} municípios"],
+  "zh-TW": ["1 個市鎮", "{count} 個市鎮"],
+};
 export const geographyTranslations = Object.fromEntries(Object.entries({
   "sv": "Plats|Län|Alla län|Kommun|Alla kommuner|Nära mig|Sökradie|Visa fler|Gå till toppen|Din plats|Inomhus och utomhus|Bläddra per län|Statistik|Listade bad|1 listat bad|{count} listade bad|Kommuner med listade bad|Län med listade bad|Kommuner med flest listade bad|Inga bad är listade i länet ännu.|Visa alla bad i {county}|Babysim|Visa kartan i helskärm|Stäng helskärmskartan",
   "da": "Område|Län|Alle län|Kommune|Alle kommuner|I nærheden|Søgeradius|Vis flere|Gå til toppen|Din placering|Indendørs og udendørs|Gennemse efter län|Statistik|Registrerede svømmebade|1 registreret svømmebad|{count} registrerede svømmebade|Kommuner med registrerede svømmebade|Län med registrerede svømmebade|Kommuner med flest registrerede svømmebade|Der er endnu ingen svømmebade registreret i dette län.|Se alle svømmebade i {county}|Babysvømning|Vis kort i fuld skærm|Luk kort i fuld skærm",
@@ -163,6 +180,8 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
 }).map(([locale, copy]) => [locale, {
   ...Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label])),
   sortCount: coverageSortCopy[locale as Exclude<Language, "en">][0],
+  oneMunicipality: municipalityCountCopy[locale as Exclude<Language, "en">][0],
+  municipalityCount: municipalityCountCopy[locale as Exclude<Language, "en">][1],
   ratingsLoading: coverageSortCopy[locale as Exclude<Language, "en">][1],
   filterByOperator: operatorFilterCopy[locale as Exclude<Language, "en">],
   bookingRequired: bookingRequiredCopy[locale as Exclude<Language, "en">],

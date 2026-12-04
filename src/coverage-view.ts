@@ -112,7 +112,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
       <a class="button" href="${e(listUrl + listQuery)}"${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(t("list"))}</a>
       <a class="button" href="${e(listUrl + mapQuery)}"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
     </nav>`;
-    if (map && !region) return header + viewSwitch + countyMap(title, code => countyPath(code) + "?view=map");
+    if (map && !region) return header + viewSwitch + countyMap(title, code => countyPath(code) + "?view=map", t, catalog);
   }
   if (!catalog) return `${header}${viewSwitch}<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
     ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}${region ? armsCredits : ""}`;

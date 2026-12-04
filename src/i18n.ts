@@ -88,6 +88,7 @@ export const english = {
   location: "Location", county: "County", allCounties: "All counties", municipality: "Municipality", allMunicipalities: "All municipalities",
   nearMe: "Near me", radius: "Search radius",
   browseCounties: "Browse by county", poolStatistics: "Pool statistics", listedPools: "Listed pools",
+  oneMunicipality: "1 municipality", municipalityCount: "{count} municipalities",
   oneListedPool: "1 listed pool", listedPoolsCount: "{count} listed pools", municipalitiesListed: "Municipalities with listings",
   countiesListed: "Counties with listings", mostListedPools: "Municipalities with the most listed pools",
   noPoolsListed: "No pools are listed for this county yet.", allPoolsInCounty: "View all pools in {county}",
