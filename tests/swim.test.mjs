@@ -54,6 +54,17 @@ test("Inre hamnen publishes daily summer hours and gives the municipal closure p
   assert.deepEqual(hoursFor(summer, hours, "2027-07-12"), [{ start: 420, end: 1140 }]);
   assert.equal(hoursFor(summer, hours, "2027-09-01"), null);
   assert.equal(parse("2027-09-01").closure.text, "Stängt för säsongen");
+  const preSeason = parse("2027-05-25");
+  assert.equal(preSeason.closure.to, "2027-05-30");
+  const candidate = { ...facility(venue.id), sections: [preSeason] };
+  const now = new Date("2027-05-25T09:00:00Z");
+  const today = availability(candidate, now, true);
+  assert.equal(today.kind, "opens");
+  assert.equal(today.date, "2027-05-31");
+  assert.deepEqual(today.today, []);
+  const plan = { date: "2027-06-02", minute: 600 };
+  assert.equal(availability(candidate, now, true, candidate.sections, plan).kind, "open");
+  assert.equal(findFacilities([candidate], { ...initialFilters(), plan }, "availability", undefined, now, true).length, 1);
   const closed = parse("2027-07-12",
     '<div class="factbox">Bassängerna i Inre hamnen är tillfälligt avstängda på grund av algblomning.</div>');
   assert.equal(closed.closure.text, "Tillfälligt stängt på grund av algblomning");

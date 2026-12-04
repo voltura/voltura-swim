@@ -13487,14 +13487,18 @@ function parseSeason($, venue, source, today) {
     const opens = dateOf(season[1], today, year);
     const closes = dateOf(season[2], today, year);
     if (!opens || !closes || opens > closes) throw new Error("Invalid outdoor season dates");
-    if (today < opens) return { closure: { from: year > currentYear ? today : `${year}-01-01`, to: addDays(opens, -1), text: "Stängt för säsongen", url: source.url } };
+    const closure = today < opens
+      ? { from: year > currentYear ? today : `${year}-01-01`, to: addDays(opens, -1), text: "Stängt för säsongen", url: source.url }
+      : undefined;
     if (today > closes && currentYear === year) return { closure: { from: addDays(closes, 1), to: `${year}-12-31`, text: "Stängt för säsongen", url: source.url } };
     if (season.groups?.dailyHours && today <= closes) {
       const intervals = clockRanges(season.groups.dailyHours);
       if (!intervals?.length) throw new Error("Missing published daily swimming hours");
       const week = Array.from({ length: 7 }, () => intervals);
-      return { hours: venue.groups.map(group => ({ ...makeGroup(group, week, source), validFrom: opens, validTo: closes })) };
+      const hours = venue.groups.map(group => ({ ...makeGroup(group, week, source), validFrom: opens, validTo: closes }));
+      return closure ? { closure, hours } : { hours };
     }
+    if (closure) return { closure };
   }
   const reservation = venue.reservationEvidence;
   if (reservation) {

@@ -41,7 +41,7 @@ export function plannedVisit() {
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry[1]) return undefined;
   return { date: entry[1], minute: Number(entry[2]) * 60 + Number(entry[3]) };
 }
-export function facilityId() {
-  const match = routedPath().match(/^bad\/([a-z0-9-]+)\/?$/u);
+export function facilityId(pathname = location.pathname) {
+  const match = routedPath(pathname).match(/^bad\/([a-z0-9-]+)\/?$/u);
   return match?.[1];
 }

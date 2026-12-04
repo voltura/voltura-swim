@@ -547,9 +547,19 @@ button:is(.map-fullscreen-toggle, .map-location-toggle):hover { background:var(-
 .contact-list li { display:flex; align-items:flex-start; gap:7px; }
 .contact-list svg { flex:none; margin-top:.15em; color:var(--accent-strong); }
 .contact-list span { min-width:0; }
-.pool-rating { margin-block:18px 14px; padding:12px 14px; border:1px solid var(--edge); border-radius:12px; }
-.pool-rating h2 { margin:0 0 2px; font-size:1rem; }
-.rating-controls { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; }
+.rating-trigger { display:inline-flex; align-items:center; gap:6px; max-width:100%; margin-inline-start:-7px;
+  text-align:start; font-size:.875rem; font-weight:650; cursor:pointer; anchor-name:--pool-rating; }
+.rating-disclosure summary::-webkit-details-marker { display:none; }
+.rating-trigger.rated svg:first-child { fill:currentColor; }
+.rating-popover { width:min(17rem,calc(100vw - 32px)); padding:6px 12px 12px; border:1px solid var(--edge);
+  border-radius:12px; background:var(--surface); color:var(--ink); box-shadow:var(--shadow); }
+@supports (position-area: block-end span-inline-end) {
+  .rating-popover { position-anchor:--pool-rating; position-area:block-end span-inline-end; justify-self:start;
+    margin:4px 0 0; position-try-fallbacks:flip-block; }
+}
+.rating-heading { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.rating-heading h2 { font-size:1rem; }
+.rating-heading button { display:grid; place-items:center; flex:none; width:44px; margin-inline-end:-6px; }
 .rating-stars { display:flex; }
 .rating-star { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:8px; background:transparent; color:var(--accent-strong); }
 .rating-star.filled svg, .card-rating svg { fill:currentColor; }
@@ -559,8 +569,8 @@ button:is(.map-fullscreen-toggle, .map-location-toggle):hover { background:var(-
   .rating-star:not([aria-disabled="true"]):hover ~ .rating-star svg { fill:none; }
 }
 [data-rating][aria-disabled="true"] { cursor:default; opacity:.65; }
-.rating-summary { color:var(--muted); font-size:.875rem; }
-.rating-remove:not([hidden]) { min-height:44px; }
+.rating-summary { display:block; color:var(--subtle); font-size:.875rem; }
+.rating-remove { margin-inline-start:-7px; font-size:.875rem; }
 .panel { margin:12px 0; background:var(--surface); padding:15px; border:1px solid var(--edge); border-radius:12px; }
 @media (forced-colors: none) {
   body::before {

@@ -79,7 +79,7 @@ function cityDirectory(city: NonNullable<ReturnType<typeof cityForPath>>, { t, l
 export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>, catalog: Catalog | undefined,
   context: ViewContext, failed: boolean, state: {
     ratings: PoolRatings; ratingStatus: "loading" | "ready" | "unavailable";
-    point?: Point; locationAllowed: boolean; locating: boolean; locationError: boolean;
+    point?: Point; showLocationRequest: boolean; locating: boolean; locationError: boolean;
   }) {
   const { t, locale, now, units } = context;
   if (page === "stockholm-50m") {
@@ -150,7 +150,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     const message = ratingMessage || locationMessage;
     const options = ordinalOptions([["name", t("name")], ["count", t("sortCount")], ["popular", t("popular")], ["nearest", t("nearest")]], sort);
     return `<div class="coverage-controls result-bar">${viewSwitch}
-      ${nearest ? coverageLocationButton(t("mapLocate"), state.locationAllowed, state.locating) : ""}
+      ${nearest ? coverageLocationButton(t("mapLocate"), !state.showLocationRequest, state.locating) : ""}
       <label>${e(t("sort"))}<select name="coverage-sort">${options}</select></label>
     </div>${message ? `<p class="coverage-explainer" role="status">${e(t(message))}</p>` : ""}
     ${rows(sortCoverageAreas(items, totals, sort), url, popular, true)}`;

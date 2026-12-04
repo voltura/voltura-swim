@@ -30,6 +30,8 @@ import { backToTopButton, coverageLocationButton, facilityCard, facilityDetail, 
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
+type DetailHistory = { returnGuide?: string; detailLanguage?: Language };
+const detailHistory = (): DetailHistory | null => history.state;
 const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true };
 const localKey = "voltura-swim-settings";
 const favoritesKey = "voltura-swim-favorites";
@@ -61,6 +63,8 @@ function pageLanguage(): Language {
   if (isSwedishPage()) return "sv";
   const path = routedPath();
   if (path === stockholmLongCoursePath || cityForPath(path)) return "en";
+  const detailLanguage = facilityId() && detailHistory()?.detailLanguage;
+  if (detailLanguage) return detailLanguage;
   return preferredLanguage();
 }
 let locale = pageLanguage();
@@ -82,7 +86,6 @@ let installedHere = false;
 let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
-let returnGuide: string | undefined;
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
 let modal: "settings" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
@@ -174,24 +177,28 @@ function hasLanguageVersion(path: string) {
   return !path || path === poolMapPath || Boolean(selectedFacility) || path.startsWith("counties/") || Boolean(cityForPath(path));
 }
 
+function syncPageLinks() {
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canonical) return;
+  canonical.href = new URL(location.pathname, canonical.href).href;
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical.href);
+  for (const alternate of document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')) {
+    if (alternate.hreflang === "sv" || alternate.hreflang === "en") {
+      alternate.href = new URL(pagePath(routedPath(), alternate.hreflang === "sv"), canonical.href).href;
+    }
+  }
+}
+
 function applySettings(language = locale) {
   locale = language;
   const path = routedPath();
   if (hasLanguageVersion(path)) {
     const pathname = pagePath(path, language === "sv");
-    if (location.pathname !== pathname) {
-      history.replaceState(history.state, "", pathname + location.search + location.hash);
-      const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-      if (canonical) {
-        canonical.href = new URL(pathname, canonical.href).href;
-        document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical.href);
-        for (const alternate of document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')) {
-          if (alternate.hreflang === "sv" || alternate.hreflang === "en") {
-            alternate.href = new URL(pagePath(path, alternate.hreflang === "sv"), canonical.href).href;
-          }
-        }
-      }
+    const state = detailHistory();
+    if (location.pathname !== pathname || selectedFacility && state?.detailLanguage !== language) {
+      history.replaceState(selectedFacility ? { ...state, detailLanguage: language } : state, "", pathname + location.search + location.hash);
     }
+    syncPageLinks();
   }
   const documentRoot = document.documentElement;
   documentRoot.lang = locale;
@@ -401,7 +408,7 @@ function coverageMarkup(page: BrowsePage) {
     ratings,
     ratingStatus: ratingsChecked ? "ready" : !navigator.onLine || ratingsFailed ? "unavailable" : "loading",
     point: locationFix?.point,
-    locationAllowed: hasLocationAccess(),
+    showLocationRequest: needsLocationRequest(),
     locating: locationPending,
     locationError,
   });
@@ -557,6 +564,7 @@ function detailMarkup(venue: Facility) {
   const context = ctx();
   const area = selectedArea();
   const facilities = catalogue!.facilities;
+  const returnGuide = detailHistory()?.returnGuide;
   const returnUrl = returnGuide && new URL(returnGuide);
   const back = returnUrl ? pagePath(routedPath(returnUrl.pathname)) + returnUrl.search : pagePath();
   const detail = facilityDetail(venue, facilities, detailTab, context, area, location.hash === "#notices", plannedVisit(), {
@@ -646,6 +654,7 @@ function updateDetail() {
   const selection = new Map([...main.querySelectorAll<HTMLSelectElement>("[data-schedule]")].map(item => [item.dataset.schedule!, item.value]));
   const controls = [...main.querySelectorAll<HTMLElement>("a, button, summary, select")];
   const focus = controls.indexOf(document.activeElement as HTMLElement);
+  const ratingOpen = main.querySelector("#pool-rating")?.matches(":popover-open");
   const before = scrollY;
   const viewport = detailTab === "map" ? map?.viewport() : undefined;
   if (detailTab === "map") {
@@ -654,6 +663,11 @@ function updateDetail() {
     map = undefined;
   }
   main.innerHTML = markup;
+  if (ratingOpen) {
+    const trigger = main.querySelector<HTMLButtonElement>(".rating-trigger");
+    trigger?.focus({ preventScroll: true });
+    main.querySelector<HTMLElement>("#pool-rating")?.showPopover({ source: trigger ?? undefined });
+  }
   if (detailTab === "map") renderDetailMap(venue, viewport);
   main.querySelectorAll("details").forEach((item, index) => {
     if (index < oldDetails.length) item.open = oldDetails[index];
@@ -811,7 +825,11 @@ function renderResults() {
       else url.searchParams.delete(key);
     }
   }
-  if (url.href !== location.href) history.replaceState(history.state, "", url);
+  if (url.href !== location.href) {
+    const pageChanged = url.pathname !== location.pathname;
+    history.replaceState(history.state, "", url);
+    if (pageChanged) syncPageLinks();
+  }
   featureResize.disconnect();
   thumbnailPreload?.disconnect();
   const { now, online } = ctx();
@@ -1302,19 +1320,20 @@ function focusDirectoryReturn() {
 
 function openPage(url: string, mapSection?: string) {
   const wasHome = !selectedFacility;
-  const fromGuide = wasHome && guideDirectoryScope() ? location.href : undefined;
+  const returnGuide = wasHome ? guideDirectoryScope() && location.href : detailHistory()?.returnGuide;
   if (wasHome) returnScroll = scrollY;
   const next = new URL(url, location.href);
-  if (next.href !== location.href) history.pushState({}, "", next);
-  selectedFacility = facilityId();
+  selectedFacility = facilityId(next.pathname);
+  if (next.href !== location.href) {
+    history.pushState(selectedFacility ? { returnGuide, detailLanguage: locale } : {}, "", next);
+    syncPageLinks();
+  }
   if (wasHome && selectedFacility) {
-    returnGuide = fromGuide;
     returnId = selectedFacility;
     returnMap = map && { viewport: map.viewport(), filterKey: featuresFilterKey, section: mapSection };
   }
-  if (!selectedFacility && (guideDirectoryScope() || fromGuide || returnGuide)) {
+  if (!selectedFacility && (guideDirectoryScope() || returnGuide)) {
     view = isPoolMap(location.pathname) || isGuideMap() ? "map" : "list";
-    if (!guideDirectoryScope()) returnGuide = undefined;
   }
   detailTab = "hours";
   render();
@@ -1378,15 +1397,21 @@ function renderLocationResults() {
   else renderResults();
 }
 
-function hasLocationAccess() {
-  return locationPermission?.state === "granted" || Boolean(locationFix);
+function needsLocationRequest() {
+  return !locationFix && (locationPermission?.state !== "granted" || locationError);
+}
+
+function scopedNearestSort() {
+  const params = new URLSearchParams(location.search);
+  return readCoverageSort(params) === "nearest" && params.get("view") !== "map" &&
+    (coveragePage(params) === "counties" || Boolean(guideDirectoryScope()));
 }
 
 function syncGuideLocationButton() {
   const button = root.querySelector<HTMLButtonElement>('[data-action="coverage-location"]');
   if (!button) return;
   const focused = document.activeElement === button;
-  button.hidden = view === "map" || hasLocationAccess();
+  button.hidden = view === "map" || !needsLocationRequest();
   button.setAttribute("aria-disabled", String(locationPending));
   if (focused && button.hidden) root.querySelector<HTMLElement>('[data-view="list"]')?.focus({ preventScroll: true });
 }
@@ -1412,12 +1437,13 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
   const grantedAtStart = locationPermission?.state === "granted";
   const allowed = () => request === locationRequest && locationPermission?.state !== "denied"
     && (!grantedAtStart || locationPermission?.state === "granted");
+  const showFeedback = () => scopedNearestSort() || showCoverageFeedback && Boolean(guideDirectoryScope());
   stopLocationRefinement?.();
   locationError = false;
   const rememberFailure = (error?: GeolocationPositionError) => {
     if (request === locationRequest) {
       if (error?.code === 1) locationFix = undefined;
-      finishLocationFailure(showCoverageFeedback && (Boolean(guideDirectoryScope()) || nearestCoverageArea()));
+      finishLocationFailure(showFeedback());
     }
     complete?.(false);
   };
@@ -1439,7 +1465,7 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
     }
   };
   locationPending = true;
-  if (complete || showCoverageFeedback || nearestCoverageArea()) renderLocationResults();
+  if (complete || showFeedback()) renderLocationResults();
   geo.getCurrentPosition(receive, error => {
     if (error.code === 1 || !allowed()) rememberFailure(error);
     else geo.getCurrentPosition(receive, rememberFailure, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });
@@ -1468,7 +1494,7 @@ async function observeLocationPermission() {
         stopLocationRefinement?.();
         stopLocationRefinement = undefined;
         locationFix = undefined;
-        finishLocationFailure(locationPending && (Boolean(guideDirectoryScope()) || nearestCoverageArea()));
+        finishLocationFailure(scopedNearestSort() || locationPending && Boolean(guideDirectoryScope()));
       }
     });
     syncGuideLocationButton();

@@ -34,21 +34,29 @@ function ratingLabel(rating: PoolRating, { t, locale }: ViewContext) {
 function poolRating(state: RatingState, ctx: ViewContext) {
   const { t, online } = ctx;
   const disabled = !online || state.pending ? ' aria-disabled="true"' : "";
+  const label = t("ratePool");
+  const rated = state.summary?.count ? ratingLabel(state.summary, ctx) : "";
+  const canPopover = typeof globalThis.HTMLElement?.prototype.showPopover === "function";
   const stars = Array.from({ length: 5 }, (_, i) => {
     const value = i + 1;
     return `<button type="button" class="rating-star${value <= (state.vote ?? 0) ? " filled" : ""}" data-rating="${value}"
-      aria-pressed="${value === state.vote}" aria-label="${e(t("rateStars", { stars: value }))}"${disabled}>${icon("star", 23)}</button>`;
+      aria-pressed="${value === state.vote}" aria-label="${e(t("rateStars", { stars: value }))}"${disabled}${canPopover && value === (state.vote ?? 1) ? " autofocus" : ""}>${icon("star", 23)}</button>`;
   }).join("");
-  return `<section class="pool-rating" aria-labelledby="pool-rating-title">
-    <h2 id="pool-rating-title">${e(t("ratePool"))}</h2>
-    <div class="rating-controls">
-      <div class="rating-stars" role="group" aria-labelledby="pool-rating-title">${stars}</div>
-      <span class="rating-summary" role="status">${e(state.summary?.count ? ratingLabel(state.summary, ctx) :
-        state.summary ? t("ratingNone") : state.unavailable || !online ? t("ratingsUnavailable") : "")}</span>
+  const triggerClass = `text-button rating-trigger${rated ? " rated" : ""}`;
+  const triggerLabel = rated ? ` aria-label="${e(`${label} · ${rated}`)}"` : "";
+  const triggerContent = `${icon("star", 17)}<span>${e(rated || label)}</span>${icon("down", 14)}`;
+  const controls = `<div class="rating-stars" role="group" aria-label="${e(label)}">${stars}</div>
+      <span class="rating-summary" role="status">${e(rated || (state.summary ? t("ratingNone") : state.unavailable || !online ? t("ratingsUnavailable") : ""))}</span>
       <button class="text-button rating-remove" type="button" data-rating="remove"${disabled}${state.vote === null ? " hidden" : ""}>
-        ${e(t("ratingRemove"))}</button>
-    </div>
-  </section>`;
+        ${e(t("ratingRemove"))}</button>`;
+  if (!canPopover) return `<details class="rating-disclosure">
+    <summary class="${triggerClass}"${triggerLabel}>${triggerContent}</summary>${controls}</details>`;
+  return `<button type="button" class="${triggerClass}" popovertarget="pool-rating" aria-haspopup="dialog"${triggerLabel}>${triggerContent}</button>
+    <div id="pool-rating" class="rating-popover" popover role="dialog" aria-labelledby="pool-rating-title">
+      <div class="rating-heading"><h2 id="pool-rating-title">${e(label)}</h2>
+        <button type="button" class="icon-button" popovertarget="pool-rating" popovertargetaction="hide" aria-label="${e(t("close"))}">${icon("close", 18)}</button></div>
+      ${controls}
+    </div>`;
 }
 
 export function formattedDate(date: string, locale: Language, options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
@@ -546,12 +554,14 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
   const alternate = catalog.find(entry => entry.id === facility.alternative);
   const status = availability(facility, now, online, area ? [area] : facility.sections);
   const reservationOnly = area ? area.reservationOnly : facility.sections.every(section => section.reservationOnly);
-  const future = planned && planned.date >= localClock(now).date && planned.date <= new Date(now.getTime() + 32 * 86_400_000).toISOString().slice(0, 10)
+  const today = localClock(now).date;
+  const future = planned && planned.date >= today && planned.date <= new Date(now.getTime() + 32 * 86_400_000).toISOString().slice(0, 10)
     ? availability(facility, now, online, area ? [area] : facility.sections, planned) : undefined;
   const tabs: DetailTab[] = gallery(facility).length ? ["hours", "pools", "photos"] : ["hours", "pools"];
   const booking = classLinks(facility);
-  if (facility.babysim) booking.unshift({ title: t("babysim"), url: facility.babysim.url });
-  if (booking.length || facility.classes || facilityAmenity(facility, "classes", localClock(ctx.now).date).available === true) tabs.splice(2, 0, "classes");
+  const babysim = facilityAmenity(facility, "babysim", today);
+  if (babysim.available && babysim.source) booking.unshift({ title: t("babysim"), url: babysim.source.url });
+  if (booking.length || facility.classes || facilityAmenity(facility, "classes", today).available === true) tabs.splice(2, 0, "classes");
   if (facility.sections.some(section => section.location)) tabs.push("map");
   const notices = facilityNotices(facility, ctx, noticeOpen);
   return `<div class="detail">
@@ -560,6 +570,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
     <div class="detail-identity"><h1>${e(facility.name)}</h1>
       ${main.address ? `<p>${icon("map", 17)} ${e(main.address)}</p>` : ""}
       <p class="detail-operator">${icon("district", 17)} <span>${e([...new Set([main.district, facility.municipality].filter(Boolean))].join(" · "))}</span>${facilityOperatorLogo(facility)}</p>
+      ${rating ? poolRating(rating, ctx) : ""}
     </div>
     <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, { upcoming: facility.upcoming, reservationOnly }).markup}</div>
       <div class="detail-links"><a class="button subtle" href="${href(main.website ?? main.sources.hours.url)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
@@ -569,7 +580,6 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
     ${future && planned ? `<div class="section-today planned-summary"><strong>${e(t("plan"))} · ${e(formattedDate(planned.date, ctx.locale))} · ${time(planned.minute)}</strong>
       <span>${e(t(future.kind === "open" ? "plannedEntry" : future.kind === "unconfirmed" ? reservationOnly ? "bookingRequired" : "unconfirmed" : "closed"))}</span>
       <small>${e(t("planNote"))}</small></div>` : ""}
-    ${rating ? poolRating(rating, ctx) : ""}
     <nav class="tabs detail-tabs${tabs.length >= 4 ? " multi-row" : ""}" aria-label="${e(t("section"))}">${tabs.map(value =>
       `<button data-tab="${value}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : value === "map" ? icon("map", 17) : ""}${e(t(value))}</button>`).join("")}</nav>
     ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx)).join("")}${notices.other}

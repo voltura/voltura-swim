@@ -11,7 +11,7 @@ const steps = [
   { id: "filters", target: '[data-action="filters"]' },
   { id: "map", target: '[data-view="map"]' },
   { id: "details", target: ".detail-tabs" },
-  { id: "rating", target: ".rating-stars" },
+  { id: "rating", target: ".rating-trigger" },
   { id: "favorite", target: '#results [data-facility] [data-action="favorite"]' },
   { id: "reorder", target: "" },
 ] as const;
