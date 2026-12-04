@@ -31,7 +31,7 @@ const { englishForSource } = await import("../src/source-english.ts");
 const { formatDistance, formatLengths, installGuidance, languageFlags } = await import("../src/preferences.ts");
 const { reviewedSource } = await import("../src/source-reviewed.ts");
 const { readLocationFix, refineLocation } = await import("../src/location.ts");
-const { facilityAmenity, normalizeCatalogueTemperatures } = await import("../src/model.ts");
+const { amenityKeys, confirmedAmenitySetting, facilityAmenity, normalizeCatalogueTemperatures } = await import("../src/model.ts");
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
@@ -3673,6 +3673,46 @@ test("a section with indoor and outdoor pools matches either setting", () => {
   assert.equal(translate("sv", "mixed"), "Inomhus och utomhus");
 });
 
+test("facility amenities match across pool settings while open status and locations belong to the selected pool", () => {
+  const now = new Date("2026-07-12T10:00:00Z");
+  const venue = openTestVenue(now);
+  const indoor = venue.sections[0];
+  indoor.location = [59.32, 18.06];
+  indoor.amenities = Object.fromEntries(amenityKeys.filter(key => !["babysim", "divingTower"].includes(key))
+    .map(key => [key, { available: true }]));
+  indoor.pools.push({ name: "Hoppbassäng med hopptorn", kind: "diving" });
+  venue.babysim = stamp(now);
+  const outdoor = { ...structuredClone(indoor), id: "fixture-outdoor", name: "Åby utebad", environment: "outdoor",
+    location: [59.33, 18.07], amenities: { cafe: { available: true } }, pools: [{ name: "Utomhusbassäng", length: 25 }],
+    hours: [{ ...indoor.hours[0], week: Array.from({ length: 7 }, () => [{ start: 780, end: 1020 }]) }] };
+  venue.sections.push(outdoor);
+  const search = (amenities, options = {}) => findFacilities([venue],
+    { ...initialFilters(), environment: "outdoor", amenities: new Set(amenities), ...options }, "name", indoor.location, now, true);
+
+  for (const key of amenityKeys) assert.equal(search([key]).length, 1, key);
+  const [result] = search(["classes", "divingTower", "babysim"]);
+  assert.equal(result.poolSetting, "outdoor");
+  assert.deepEqual(result.sections.map(section => section.id), [outdoor.id]);
+  assert.deepEqual(result.nearestSection.location, outdoor.location);
+  assert.deepEqual(result.status.today, [{ start: 780, end: 1020 }]);
+  assert.equal(confirmedAmenitySetting(venue, "classes"), "indoor");
+  assert.equal(confirmedAmenitySetting(venue, "divingTower"), "indoor");
+  assert.equal(confirmedAmenitySetting(venue, "babysim"), undefined);
+  assert.equal(confirmedAmenitySetting(venue, "cafe"), undefined);
+  assert.equal(search(["classes"], { open: true }).length, 0);
+  assert.equal(search(["classes"], { open: true, environment: "indoor" }).length, 1);
+  outdoor.hours[0].week = indoor.hours[0].week;
+  assert.equal(search(["classes"], { open: true }).length, 1);
+
+  indoor.amenities.classes = { available: null };
+  venue.classes = { source: stamp(now), date: "2026-07-12", sessions: [{ name: "Vattengympa", start: 600, end: 660 }] };
+  assert.equal(search(["classes"]).length, 1);
+  assert.equal(confirmedAmenitySetting(venue, "classes"), undefined);
+  indoor.amenities.classes = { available: true };
+  indoor.environment = "mixed";
+  assert.equal(confirmedAmenitySetting(venue, "classes"), undefined);
+});
+
 test("Ljungsbro lists the named diving pool and the relaxation whirlpool", () => {
   const venue = { id: "ljungsbro-fritidscenter", name: "Ljungsbro Fritidscenter",
     url: "https://www.medley.se/ljungsbro-fritidscenter/", environment: "indoor" };
@@ -5592,6 +5632,10 @@ test("all 16 locales cover every UI key and preserve replacement fields", () => 
   assert.equal(Object.keys(languages).length, 16);
   assert.equal(resolveLanguage("auto", ["pt-PT"]), "pt-PT");
   assert.equal(resolveLanguage("auto", ["zh-Hans-HK", "sv-SE"]), "sv");
+  assert.equal(translate("sv", "facilityAmenities"), "Anläggningens utbud");
+  for (const locale of Object.keys(languages).filter(locale => locale !== "en")) {
+    assert.notEqual(translate(locale, "facilityAmenities"), english.facilityAmenities, locale);
+  }
   for (const locale of Object.keys(languages)) for (const [key, value] of Object.entries(english)) {
     const translated = translate(locale, key);
     assert.ok(translated, `${locale}: ${key}`);

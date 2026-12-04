@@ -85,7 +85,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       section, km: section.location ? distance(location, section.location) : Infinity,
     })).sort((a, b) => a.km - b.km) : [];
     const closest = entrances[0];
-    return [{ facility, sections: availableSections, sectionStatuses, status, km: closest?.km ?? Infinity,
+    return [{ facility, sections: availableSections, sectionStatuses, status, poolSetting: filters.environment, km: closest?.km ?? Infinity,
       nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: filters.plan, laneInfo }];
   });
   const rank = { open: 0, opens: 1, closed: 2, unconfirmed: 3 };

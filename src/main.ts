@@ -221,7 +221,7 @@ function filtersForm() {
       <button class="button" type="button" data-action="near-me" aria-pressed="${Boolean(filters.radius)}">${icon("nearby", 17)}${tHtml("nearMe")}</button>
       <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${ordinalOptions([10, 25, 50, 100].map(km => [km, radiusLabel(km)]), filters.radius || 50)}</select></label>
     </div></fieldset>
-    <fieldset><legend>${tHtml("amenity")}</legend><div class="amenity-choices">
+    <fieldset><legend>${tHtml("facilityAmenities")}</legend><div class="amenity-choices">
     ${amenityKeys.map(key => `<label class="choice"><input name="amenities" type="checkbox" value="${key}" ${filters.amenities.has(key) ? "checked" : ""}>${icon(key, 17)}${tHtml(key)}</label>`).join("")}</div></fieldset>
   </div>`;
 }
@@ -586,6 +586,9 @@ function renderResults() {
     ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), "name", point, now, online)
     : [];
   const pinnedById = new Map(favoriteResults.map(result => [result.facility.id, result]));
+  if (filters.environment) for (const result of results) {
+    if (pinnedById.has(result.facility.id)) pinnedById.set(result.facility.id, result);
+  }
   const pinned = [...favorites].flatMap(id => pinnedById.get(id) ?? []);
   const nextListKey = JSON.stringify([filterKey, sort]);
   if (nextListKey !== listResultKey) {

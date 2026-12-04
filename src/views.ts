@@ -3,7 +3,7 @@ import type { DirectoryResult } from "./directory";
 import { areaPath, base, escape as e, facilityPath, href } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
-import { amenityKeys, visitorAmenityKeys, facilityAmenity, stockholmOperator, swimmingLength, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
+import { amenityKeys, visitorAmenityKeys, confirmedAmenitySetting, facilityAmenity, stockholmOperator, swimmingLength, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
 import { facilityOperatorLogo } from "./operator-branding";
 import { formatDistance, formatLengths, type DistanceUnits } from "./preferences";
 import type { PoolRating } from "./ratings";
@@ -138,7 +138,7 @@ export function facilityThumbnails(facilities: Facility[]) {
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
   { compact, expanded, favorite, reorderable, index, previewsToSkip, rating, matchesFilters }: { compact: boolean; expanded: boolean; favorite: boolean;
     reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string>; rating?: PoolRating; matchesFilters?: boolean }) {
-  const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo } = result;
+  const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo, poolSetting } = result;
   const { t, locale, now, units } = ctx;
   const today = localClock(now).date;
   const found = nearest ?? sections.find(section => section.address) ?? sections[0];
@@ -169,6 +169,16 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     reservationOnly: sections.every(section => section.reservationOnly), summarizeWindow: !compact });
   const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
   const matchBadge = matchesFilters ? `<span class="feature filter-match">${icon("check", 14)}${e(t("matchesFilters"))}</span>` : "";
+  const availableAmenities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
+  const compactAmenities = availableAmenities.filter(key =>
+    visitorAmenityKeys.some(visitorKey => visitorKey === key) || poolSetting && selectedAmenities.has(key));
+  const orderedAmenities = (keys: AmenityKey[]) =>
+    [...keys.filter(key => selectedAmenities.has(key)), ...keys.filter(key => !selectedAmenities.has(key))];
+  const amenityLabel = (key: AmenityKey) => {
+    if (!poolSetting || !selectedAmenities.has(key)) return t(key);
+    const setting = confirmedAmenitySetting(facility, key);
+    return setting && setting !== poolSetting ? `${t(key)} · ${t(setting)}` : t(key);
+  };
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
     <div class="compact-title identity">${title}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
@@ -179,14 +189,12 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
       ${operatorFilter}${rated}
-      ${visitorAmenityKeys.filter(key => facilityAmenity(facility, key).available === true).map(key =>
-        `<span class="feature">${icon(key, 14)}${e(t(key))}</span>`).join("")}
+      ${(poolSetting ? orderedAmenities(compactAmenities) : compactAmenities)
+        .map(key => `<span class="feature">${icon(key, 14)}${e(amenityLabel(key))}</span>`).join("")}
     </div>
   </article>`;
-  const facilities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
-  const orderedAmenities = [...facilities.filter(key => selectedAmenities.has(key)), ...facilities.filter(key => !selectedAmenities.has(key))];
   const place = found.district || facility.municipality;
-  const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(t(key))}</span>`;
+  const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(amenityLabel(key))}</span>`;
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
   const preview = photo?.preview && photo.preview !== photo.url && !previewsToSkip.has(photo.preview) ? photo.preview : undefined;
@@ -205,7 +213,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="tags card-features"${expanded ? " data-expanded" : ""}>
       ${lengths.map(length => `<span class="feature length" data-pill>${icon("length", 17)}${e(formatLengths([length], locale, units))}</span>`).join("")}
       ${settings.map(kind => `<span class="feature kind" data-pill>${icon(kind, 16)}${e(t(kind))}</span>`).join("")}
-      ${orderedAmenities.map(featureTag).join("")}
+      ${orderedAmenities(availableAmenities).map(featureTag).join("")}
       <button class="more-features" data-action="more-features" hidden></button>
     </div></div>
     </div>

@@ -32,7 +32,7 @@ export const english = {
   sauna: "Sauna", hotTub: "Hot tub", gym: "Gym", classes: "Classes", babysim: "Baby swimming", present: "Available",
   divingTower: "Diving tower", cafe: "Café", accessible: "Accessibility adaptations", relaxArea: "Relaxation area",
   absent: "Unavailable", unpublished: "Unpublished", countUnpublished: "Count unpublished",
-  amenity: "Amenities", noResults: "No swimming pools match these filters.",
+  amenity: "Amenities", facilityAmenities: "Facility amenities", noResults: "No swimming pools match these filters.",
   offline: "Offline. Live availability is unconfirmed.", updated: "Catalogue checked {date}",
   failed: "The catalogue could not be loaded.", retry: "Try again", loading: "Loading swimming pools…",
   locationFailed: "Location is unavailable. You can still search by district.", locating: "Finding your location…",

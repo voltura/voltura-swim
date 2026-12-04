@@ -131,11 +131,23 @@ export function normalizeCatalogueTemperatures(catalogue: Catalog) {
   }
 }
 
+function sectionAmenity(section: Section, key: AmenityKey): Amenity {
+  return section.amenities[key] ?? {
+    available: key === "divingTower" && section.pools.some(pool => /\bhopptorn(?:et|s\p{L}+)?\b/iu.test(pool.name)) ? true : null,
+  };
+}
+
+export function confirmedAmenitySetting(facility: Facility, key: AmenityKey) {
+  const settings = new Set(facility.sections.filter(section => sectionAmenity(section, key).available === true)
+    .map(section => section.environment));
+  const [setting] = settings;
+  return settings.size === 1 && setting !== "mixed" ? setting : undefined;
+}
+
 export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
   if (key === "babysim" && facility.babysim) return { available: true, source: facility.babysim };
   if (key === "classes" && facility.classes?.sessions.length) return { available: true };
-  const reports = facility.sections.map(section => section.amenities[key] ??
-    { available: key === "divingTower" && section.pools.some(pool => /\bhopptorn(?:et|s\p{L}+)?\b/iu.test(pool.name)) ? true : null });
+  const reports = facility.sections.map(section => sectionAmenity(section, key));
   const confirmed = reports.filter(item => item.available === true);
   if (!confirmed.length) {
     return { available: reports.length && reports.every(item => item.available === false) ? false : null };
