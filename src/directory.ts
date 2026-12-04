@@ -59,7 +59,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     });
     if (!sections.length) return [];
     if (terms.length) {
-      const searchable = fold([facility.name, facility.municipality, countyName(code.slice(0, 2)), facility.operator,
+      const searchable = fold([facility.name, facility.municipality, countyName(code.slice(0, 2)), facility.operator, facility.hotel,
         ...sections.flatMap(section => [section.name, section.address, section.district])].join(" "));
       if (!terms.every(term => searchable.includes(term))) return [];
     }

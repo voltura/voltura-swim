@@ -22430,6 +22430,7 @@
   },
   {
     "id": "hindasgarden-spa",
+    "hotel": "Hindåsgården Konferens & Spa",
     "amenitiesPages": [{
       "url": "https://hindasgarden.se/spa/",
       "keys": ["relaxArea"],
@@ -39299,6 +39300,7 @@
   },
   {
     "id": "frost-spa-hundfjallet",
+    "hotel": "SkiStar Lodge Hundfjället",
     "name": "Frost Spa Hundfjället",
     "operator": "SkiStar",
     "municipalityCode": "2023",
@@ -40477,6 +40479,7 @@
   },
   {
     "id": "vana-spa-saltsjoqvarn",
+    "hotel": "Elite Hotel Marina Tower",
     "name": "Vana Spa Saltsjöqvarn",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "0182",
@@ -40547,6 +40550,7 @@
   },
   {
     "id": "vana-spa-vasastan",
+    "hotel": "Elite Palace Hotel",
     "name": "Vana Spa Vasastan",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "0180",
@@ -40618,6 +40622,7 @@
   },
   {
     "id": "vana-spa-snackviken",
+    "hotel": "Ad Astra by Elite",
     "name": "Vana Spa Snäckviken",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "0181",
@@ -40691,6 +40696,7 @@
   },
   {
     "id": "vana-spa-borlange",
+    "hotel": "Elite Hotel Brage",
     "name": "Vana Spa Borlänge",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "2081",
@@ -40760,6 +40766,7 @@
   },
   {
     "id": "vana-spa-eskilstuna",
+    "hotel": "Elite Stadshotellet Eskilstuna",
     "name": "Vana Spa Eskilstuna",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "0484",
@@ -40829,6 +40836,7 @@
   },
   {
     "id": "vana-spa-karlstad",
+    "hotel": "Elite Stadshotellet Karlstad",
     "name": "Vana Spa Karlstad",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "1780",
@@ -40898,6 +40906,7 @@
   },
   {
     "id": "vana-spa-kiruna",
+    "hotel": "Elite Hotel Frost",
     "name": "Vana Spa Kiruna",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "2584",
@@ -40967,6 +40976,7 @@
   },
   {
     "id": "vana-spa-skelleftea",
+    "hotel": "The Wood Hotel by Elite",
     "name": "Vana Spa Skellefteå",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "2482",
@@ -42206,6 +42216,7 @@
   },
   {
     "id": "the-nest-downtown-camper",
+    "hotel": "Downtown Camper by Scandic",
     "name": "The Nest – Downtown Camper",
     "operator": "Scandic Hotels",
     "municipalityCode": "0180",

@@ -102,6 +102,7 @@ export type Facility = {
   municipality: string;
   municipalityCode?: string;
   operator: string;
+  hotel?: string;
   directory: string;
   sections: Section[];
   alternative?: string;

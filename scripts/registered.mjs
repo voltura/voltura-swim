@@ -17170,7 +17170,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
     const venue = venues[index];
     const id = venue.facilityId ?? venue.id;
     if (facilities.has(id)) facilities.get(id).sections.push(...facility.sections);
-    else facilities.set(id, { ...facility, id });
+    else {
+      const grouped = { ...facility, id };
+      if (venue.hotel) grouped.hotel = venue.hotel;
+      else delete grouped.hotel;
+      facilities.set(id, grouped);
+    }
   }
   return [...facilities.values()];
 }

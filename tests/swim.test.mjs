@@ -36,6 +36,16 @@ const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.jso
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
 
+test("spa search matches a verified hotel name and the existing operator", () => {
+  const now = new Date("2026-12-04T09:00:00Z");
+  const search = (query, operator = "") => findFacilities(fixture.facilities,
+    { ...initialFilters(), query, operator }, "name", undefined, now, true).map(result => result.facility.id);
+
+  assert.deepEqual(search("The Dock Hotel"), ["paloma-pool-club-spa"]);
+  assert.deepEqual(search("Elite Hotel Marina Tower", "Vana Spa by Elite Hotels"), ["vana-spa-saltsjoqvarn"]);
+  assert.deepEqual(search("SkiStar Lodge Hundfjallet"), ["frost-spa-hundfjallet"]);
+});
+
 test("Furuboda lists public swimming separately from the sauna and rehabilitation", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "furuboda-simhall");
