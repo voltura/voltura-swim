@@ -35,12 +35,13 @@ const branding = ["icon.svg", "manifest.webmanifest", ...installIcons,
 const optionalIcons = variants.flatMap(variant => installIcons.map(file => `icons/${variant}/${file}`));
 const flags = (await readdir(new URL("flags/", dist))).filter(path => path.endsWith(".svg")).sort().map(path => `flags/${path}`);
 const operatorAssets = (await readdir(new URL("operators/", dist))).sort().map(path => "operators/" + path);
+const coatsOfArms = (await readdir(new URL("arms/", dist))).filter(path => path.endsWith(".png")).sort().map(path => "arms/" + path);
 const source = createHash("sha256").update(assets.join("\n") + worker + base + root);
-for (const path of [...branding, ...optionalIcons, ...flags, ...operatorAssets]) source.update(await readFile(new URL(path, dist)));
+for (const path of [...branding, ...optionalIcons, ...flags, ...operatorAssets, ...coatsOfArms]) source.update(await readFile(new URL(path, dist)));
 const revision = source.digest("hex").slice(0, 12);
 const initialAssets = ["", ...branding, ...flags, ...assets].map(path => base + path);
 await writeFile(new URL("sw.js", dist), worker
   .replace("__REVISION__", revision)
   .replace("__ASSETS__", JSON.stringify(initialAssets))
-  .replace("__OPTIONAL_ASSETS__", JSON.stringify([...optionalIcons, ...operatorAssets].map(path => base + path)))
+  .replace("__OPTIONAL_ASSETS__", JSON.stringify([...optionalIcons, ...operatorAssets, ...coatsOfArms].map(path => base + path)))
   .replace("__BASE__", JSON.stringify(base)));

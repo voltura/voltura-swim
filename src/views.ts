@@ -1,6 +1,6 @@
 import { addDays, availability, fresh, hoursFor, localClock, minutesUntilLocalTime, noticeApplies, publicHoursFor, time, upcomingHolidays, visitDisruption, weekday, zone } from "./availability";
 import type { DirectoryResult } from "./directory";
-import { areaPath, base, escape as e, facilityPath, href } from "./html";
+import { areaPath, escape as e, facilityPath, href, pagePath } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
 import { amenityKeys, visitorAmenityKeys, confirmedAmenitySetting, facilityAmenity, stockholmOperator, swimmingLength, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
@@ -150,8 +150,9 @@ export function facilityThumbnails(facilities: Facility[]) {
 }
 
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
-  { compact, expanded, favorite, reorderable, index, previewsToSkip, rating, matchesFilters }: { compact: boolean; expanded: boolean; favorite: boolean;
-    reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string>; rating?: PoolRating; matchesFilters?: boolean }) {
+  { compact, expanded, favorite, reorderable, index, previewsToSkip, rating, matchesFilters, sources }: { compact: boolean; expanded: boolean; favorite: boolean;
+    reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string>; rating?: PoolRating; matchesFilters?: boolean;
+    sources?: { url: string; label: string }[] }) {
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo, poolSetting } = result;
   const { t, locale, now, units } = ctx;
   const today = localClock(now).date;
@@ -196,6 +197,8 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     const setting = confirmedAmenitySetting(facility, key, amenityDate);
     return setting && setting !== poolSetting ? `${t(key)} · ${t(setting)}` : t(key);
   };
+  const sourceLinks = sources?.length ? `<div class="card-source-links">${sources.map(({ url, label }) =>
+    `<a href="${href(url)}">${e(label)}</a>`).join("")}</div>` : "";
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
     <div class="compact-title identity">${title}
       ${disruption ? `<a class="compact-warning" href="${link}#notices" data-nav="detail" aria-label="${e(t("notices"))}" title="${e(t("notices"))}">${icon("warning", 19)}</a>` : ""}
@@ -208,7 +211,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${operatorFilter}${rated}
       ${(poolSetting ? orderedAmenities(compactAmenities) : compactAmenities)
         .map(key => `<span class="feature">${icon(key, 14)}${e(amenityLabel(key))}</span>`).join("")}
-    </div>
+    </div>${sourceLinks}
   </article>`;
   const place = found.district || facility.municipality;
   const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(amenityLabel(key))}</span>`;
@@ -239,6 +242,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${laneInfo.length ? `<div class="today-line">${laneInfo.map(item => `<span>${item.length ? e(formatLengths([item.length], locale, units)) + " · " : ""}${e(t("publicLanes", { count: item.count }))}</span>`).join("")}</div>` : ""}
       ${disruption ? `<a class="notice-link" href="${link}#notices" data-nav="detail">${icon("warning", 16)}${e(t("notices"))}</a>` : ""}
       ${directionsButton(facility, t, area ?? nearest?.id)}
+      ${sourceLinks}
     </div>
   </article>`;
 }
@@ -525,7 +529,7 @@ function contactInformation(sections: Section[], t: Translate) {
 }
 
 export function facilityDetail(facility: Facility, catalog: Facility[], tab: DetailTab, ctx: ViewContext, areaId?: string,
-  noticeOpen = false, planned?: { date: string; minute: number }, rating?: RatingState) {
+  noticeOpen = false, planned?: { date: string; minute: number }, rating?: RatingState, back = pagePath()) {
   const { t, now, online } = ctx;
   const area = facility.sections.find(section => section.id === areaId);
   const main = area ?? facility.sections[0];
@@ -542,7 +546,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
   if (facility.sections.some(section => section.location)) tabs.push("map");
   const notices = facilityNotices(facility, ctx, noticeOpen);
   return `<div class="detail">
-    <div class="detail-tools"><a href="${base}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
+    <div class="detail-tools"><a href="${e(back)}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
     <div class="detail-identity"><h1>${e(facility.name)}</h1>
       ${main.address ? `<p>${icon("map", 17)} ${e(main.address)}</p>` : ""}

@@ -42,7 +42,7 @@ export const stockholmLongCourseCopy = {
   },
 } as const;
 
-function isLongCourse(section: Section) {
+export function isLongCourse(section: Section) {
   return section.pools.some(pool => !pool.restricted && swimmingLength(pool) === 50
     && (pool.kind === "lap" || pool.name.toLowerCase().includes("avsedd för motionssim")));
 }
@@ -51,6 +51,25 @@ function poolGroup(section: Section) {
   // The city's published pool name identifies Nälstabadet's temporary year-round operation.
   return section.id === "nalstabadet" && section.pools.some(pool => /året[-\s]+runt/iu.test(pool.name))
     ? "covered" : section.environment;
+}
+
+export function longCourseOfficialLinks(section: Section, words: { hours: string; schedule: string; hoursWithSchedule: string }) {
+  const officialHours = href(section.sources.hours.url);
+  // Medley's timetable pages stay at the same address as the displayed week changes.
+  const schedule = section.schedules.find(item => (item.length === 50 || item.length === undefined)
+    && /\/bassangschema\/?$/u.test(item.url));
+  const timetable = schedule ? href(schedule.url) : "#";
+  const hasTimetable = timetable !== "#" || section.schedules.some(item => item.length === 50);
+  const hoursLabel = hasTimetable && (timetable === "#" || timetable === officialHours) ? words.hoursWithSchedule : words.hours;
+  return [
+    ...(officialHours !== "#" ? [{ url: section.sources.hours.url, label: hoursLabel }] : []),
+    ...(schedule && timetable !== "#" && timetable !== officialHours ? [{ url: schedule.url, label: words.schedule }] : []),
+  ];
+}
+
+export function hasCoveredLongCourse(facilities: Catalog["facilities"]) {
+  return facilities.some(facility => facility.id === "nalstabadet"
+    && facility.sections.some(section => isLongCourse(section) && poolGroup(section) === "covered"));
 }
 
 export function stockholmLongCourseBody(catalog: Catalog, language: keyof typeof stockholmLongCourseCopy, pageUrl: (path: string) => string) {
@@ -69,15 +88,7 @@ export function stockholmLongCourseBody(catalog: Catalog, language: keyof typeof
       ${note ? `<p class="coverage-explainer">${note}</p>` : ""}
       <ul class="long-course-pools" role="list">${entries.map(({ facility, section }) => {
         const facilityUrl = e(pageUrl(facilityPagePath(facility.id)) + "?" + new URLSearchParams({ area: section.id }));
-        const officialHours = href(section.sources.hours.url);
-        // Medley's timetable pages stay at the same address as the displayed week changes.
-        const schedule = section.schedules.find(item => (item.length === 50 || item.length === undefined)
-          && /\/bassangschema\/?$/u.test(item.url));
-        const timetable = schedule ? href(schedule.url) : "#";
-        const hasTimetable = timetable !== "#" || section.schedules.some(item => item.length === 50);
-        const hoursLabel = hasTimetable && (timetable === "#" || timetable === officialHours) ? words.hoursWithSchedule : words.hours;
-        const links = [officialHours !== "#" ? `<a href="${officialHours}">${hoursLabel}</a>` : "",
-          timetable !== "#" && timetable !== officialHours ? `<a href="${timetable}">${words.schedule}</a>` : ""].filter(Boolean);
+        const links = longCourseOfficialLinks(section, words).map(({ url, label }) => `<a href="${href(url)}">${label}</a>`);
         const visit = [facility.municipality, section.reservationOnly && words.booking, section.memberSwimming && words.membership]
           .filter(Boolean).join(" · ");
         return `<li><h3><a href="${facilityUrl}">${e(facility.name)}</a></h3>

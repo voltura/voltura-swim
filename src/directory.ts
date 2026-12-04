@@ -26,7 +26,7 @@ export function distance(a: Point, b: Point) {
 }
 
 export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
-  ratings?: PoolRatings) {
+  ratings?: PoolRatings, includeSection?: (section: Section) => boolean) {
   const terms = fold(filters.query).split(/\s+/u).filter(Boolean);
   const amenities = [...filters.amenities];
   const visitTime = filters.plan ?? localClock(now);
@@ -47,6 +47,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       return window ? [{ length: schedule.length, window }] : [];
     });
     const sections = facility.sections.filter(section => {
+      if (includeSection && !includeSection(section)) return false;
       if (filters.radius && location && (!section.location || distance(location, section.location) > filters.radius)) return false;
       if (filters.environment && section.environment !== filters.environment && section.environment !== "mixed") return false;
       if (filters.access && Boolean(section.memberSwimming) !== (filters.access === "memberSwimming")) return false;
