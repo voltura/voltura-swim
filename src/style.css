@@ -453,8 +453,12 @@ button:is(.map-fullscreen-toggle, .map-location-toggle):hover { background:var(-
 .rating-controls { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; }
 .rating-stars { display:flex; }
 .rating-star { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:8px; background:transparent; color:var(--accent-strong); }
-@media (hover:hover) { .rating-star:hover { background:var(--tint); } }
 .rating-star.filled svg, .card-rating svg { fill:currentColor; }
+@media (hover:hover) {
+  .rating-star:not([aria-disabled="true"]):hover { background:var(--tint); }
+  .rating-stars:hover > .rating-star:not([aria-disabled="true"]) svg { fill:currentColor; }
+  .rating-star:not([aria-disabled="true"]):hover ~ .rating-star svg { fill:none; }
+}
 [data-rating][aria-disabled="true"] { cursor:default; opacity:.65; }
 .rating-summary { color:var(--muted); font-size:.875rem; }
 .rating-remove:not([hidden]) { min-height:44px; }
