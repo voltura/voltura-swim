@@ -36,7 +36,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
     const code = municipalityCode(facility);
     if (filters.county && !code.startsWith(filters.county) || filters.municipality && code !== filters.municipality) return [];
-    if (amenities.some(key => facilityAmenity(facility, key).available !== true)) return [];
+    if (amenities.some(key => facilityAmenity(facility, key, visitTime.date).available !== true)) return [];
     const matchingPools = (section: Section) => section.pools.filter(pool => !pool.restricted && (!filters.length || swimmingLength(pool) === filters.length)
       && (!filters.temperature || (pool.temperature?.[0] ?? pool.temperatureMinimum ?? -Infinity) >= filters.temperature));
     const currentWindows = (section: Section) => !at ? [] : section.schedules.flatMap(schedule => {

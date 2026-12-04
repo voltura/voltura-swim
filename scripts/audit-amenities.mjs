@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import { load } from "cheerio";
 import { extractText } from "unpdf";
 import { amenityKeys, facilityAmenity, sectionAmenity } from "../src/model.ts";
+import { noticeApplies, visitDisruption } from "../src/availability.ts";
 import registry from "../data/registered-venues.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
 import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
@@ -182,18 +183,18 @@ function parseBatch(batch, catalogue) {
   });
 }
 
-export function amenityBaseline(catalogue) {
+export function amenityBaseline(catalogue, date) {
   return Object.fromEntries(amenityKeys.map(key => {
     const counts = { yes: 0, no: 0, unknown: 0 };
     for (const facility of catalogue.facilities) {
-      const value = facilityAmenity(facility, key).available;
+      const value = facilityAmenity(facility, key, date).available;
       counts[value === null ? "unknown" : value ? "yes" : "no"]++;
     }
     return [key, counts];
   }));
 }
 
-export function amenityChanges(before, after) {
+export function amenityChanges(before, after, date) {
   const latest = new Map(after.facilities.map(facility => [facility.id, facility]));
   const old = new Set(before.facilities.map(facility => facility.id));
   const facilityChanges = [];
@@ -203,14 +204,14 @@ export function amenityChanges(before, after) {
     if (!current) continue;
     const sections = new Map([...prior.sections, ...current.sections].map(section => [section.id, section.name]));
     for (const key of amenityKeys) {
-      const previous = facilityAmenity(prior, key).available;
-      const next = facilityAmenity(current, key).available;
+      const previous = facilityAmenity(prior, key, date).available;
+      const next = facilityAmenity(current, key, date).available;
       if (previous !== next) facilityChanges.push({ id: current.id, name: current.name, amenity: key, previous, next });
       for (const [sectionId, sectionName] of sections) {
         const oldSection = prior.sections.find(section => section.id === sectionId);
         const newSection = current.sections.find(section => section.id === sectionId);
-        const oldValue = oldSection ? sectionAmenity(oldSection, key) : { available: null };
-        const newValue = newSection ? sectionAmenity(newSection, key) : { available: null };
+        const oldValue = oldSection ? sectionAmenity(oldSection, key, date) : { available: null };
+        const newValue = newSection ? sectionAmenity(newSection, key, date) : { available: null };
         if (oldValue.available === newValue.available && oldValue.count === newValue.count &&
             oldValue.source?.url === newValue.source?.url) continue;
         sectionChanges.push({ id: current.id, sectionId, sectionName, amenity: key, previous: oldValue, next: newValue });
@@ -218,11 +219,48 @@ export function amenityChanges(before, after) {
     }
   }
   return {
-    generatedAt: after.generatedAt, baseline: amenityBaseline(after),
+    generatedAt: after.generatedAt, baseline: amenityBaseline(after, date),
     addedFacilities: after.facilities.filter(facility => !old.has(facility.id)).map(facility => facility.id),
     removedFacilities: before.facilities.filter(facility => !latest.has(facility.id)).map(facility => facility.id),
     facilityChanges, sectionChanges,
   };
+}
+
+export function amenityConflicts(catalogue, date) {
+  const rows = [];
+  for (const facility of catalogue.facilities) {
+    const { id, name, babysim: offer, classes, sections } = facility;
+    for (const [amenity, end, source] of [
+      ["babysim", offer?.validTo, offer], ["classes", classes?.date, classes?.source],
+    ]) {
+      if (end && end < date && facilityAmenity(facility, amenity).available === true &&
+        facilityAmenity(facility, amenity, date).available !== true) {
+        rows.push({ id, name, amenity, outcome: "excluded", reason: "expired-offer", url: source.url, to: end });
+      }
+    }
+    for (const section of sections) {
+      for (const notice of [section.closure, ...section.notices]) {
+        if (!notice || !noticeApplies(notice, date)) continue;
+        const isClosure = notice === section.closure;
+        const renovation = isClosure && section.environment !== "outdoor" &&
+          /renover|tills\s*vidare|tillfälligt stängt|planerat underhåll|stängt för allmänheten/iu.test(notice.text);
+        const namesDisruption = !isClosure && visitDisruption(section, notice, date) &&
+          /stäng|ur funktion|avstäng|inställ|flytt|uppehåll/iu.test(notice.text);
+        const keys = notice.unavailableAmenities ?? amenityKeys.filter(key =>
+          renovation || namesDisruption && terms[key].test(notice.text));
+        for (const amenity of keys) {
+          const listed = sectionAmenity(section, amenity).available === true ||
+            sections.length === 1 && facilityAmenity(facility, amenity).available === true;
+          if (!listed) continue;
+          const outcome = !notice.unavailableAmenities ? "review"
+            : facilityAmenity(facility, amenity, date).available === true ? "section-excluded" : "excluded";
+          rows.push({ id, name, sectionId: section.id, amenity, outcome, reason: "status-notice",
+            url: notice.url, excerpt: notice.text, from: notice.from, to: notice.to });
+        }
+      }
+    }
+  }
+  return rows;
 }
 
 export async function auditAmenities(catalogue, batch, { fetchPage = download, checkedAt = new Date().toISOString(), onlyUnknown = false } = {}) {
@@ -235,7 +273,7 @@ export async function auditAmenities(catalogue, batch, { fetchPage = download, c
   async function reviewFacility(entry) {
     const rows = [];
     const { facility } = entry;
-    const amenities = onlyUnknown ? entry.amenities.filter(key => facilityAmenity(facility, key).available === null) : entry.amenities;
+    const amenities = onlyUnknown ? entry.amenities.filter(key => facilityAmenity(facility, key, today).available === null) : entry.amenities;
     if (!amenities.length) return rows;
     for (const section of facility.sections) {
       const sources = new Map();
@@ -257,11 +295,11 @@ export async function auditAmenities(catalogue, batch, { fetchPage = download, c
       for (const key of amenities) {
         const observations = pages.map(([source, page]) => evidence(page, source, facility, section, key));
         const values = [...new Set(observations.map(item => item.candidateValue).filter(value => typeof value === "boolean"))];
-        const filter = facilityAmenity(facility, key);
+        const filter = facilityAmenity(facility, key, today);
         rows.push({
           id: facility.id, facility: facility.name, operator: facility.operator,
           sectionId: section.id, section: section.name, environment: section.environment,
-          amenity: key, filterValue: filter.available, filterSource: filter.source, current: sectionAmenity(section, key),
+          amenity: key, filterValue: filter.available, filterSource: filter.source, current: sectionAmenity(section, key, today),
           candidateValue: values.length === 1 ? values[0] : null, checkedAt,
           outcome: values.length > 1 ? "conflicting-leads"
             : observations.some(item => item.outcome === "review") ? "review"
@@ -295,14 +333,15 @@ async function remoteJson(url) {
 async function main() {
   const { values } = parseArgs({ options: {
     release: { type: "string" }, catalog: { type: "string" }, batch: { type: "string" },
-    compare: { type: "string" }, "only-unknown": { type: "boolean" }, help: { type: "boolean" },
+    compare: { type: "string" }, conflicts: { type: "boolean" }, "only-unknown": { type: "boolean" }, help: { type: "boolean" },
   } });
   if (values.help) {
-    console.log("Usage: node scripts/audit-amenities.mjs [--release current|RELEASE | --catalog PATH] [--batch PATH] [--only-unknown] [--compare PATH]");
+    console.log("Usage: node scripts/audit-amenities.mjs [--release current|RELEASE | --catalog PATH] [--batch PATH] [--only-unknown] [--conflicts] [--compare PATH]");
     return;
   }
   if (values.release && values.catalog) throw new Error("Select --release or --catalog");
   const checkedAt = new Date().toISOString();
+  const today = stockholm.format(new Date(checkedAt));
   let release;
   let catalogue;
   if (values.catalog) {
@@ -313,12 +352,13 @@ async function main() {
     catalogue = await remoteJson(dataUrl + "releases/" + release + "/catalog.v1.json");
   }
   if (!isCatalogSnapshot(catalogue)) throw new Error("Invalid catalogue snapshot");
-  const report = { checkedAt, release, generatedAt: catalogue.generatedAt, facilities: catalogue.facilities.length, baseline: amenityBaseline(catalogue) };
+  const report = { checkedAt, release, generatedAt: catalogue.generatedAt, facilities: catalogue.facilities.length, baseline: amenityBaseline(catalogue, today) };
+  if (values.conflicts) report.conflicts = amenityConflicts(catalogue, today);
   if (values.batch) report.review = await auditAmenities(catalogue, await readJson(values.batch), { checkedAt, onlyUnknown: values["only-unknown"] });
   if (values.compare) {
     const candidate = await readJson(values.compare);
     if (!isCatalogSnapshot(candidate)) throw new Error("Invalid comparison catalogue");
-    report.comparison = amenityChanges(catalogue, candidate);
+    report.comparison = amenityChanges(catalogue, candidate, today);
   }
   console.log(JSON.stringify(report, null, 2));
 }

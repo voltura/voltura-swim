@@ -5314,7 +5314,7 @@ function parseValhalla($, venue, source, today) {
     const to = dateOf(lastDate, today, year);
     if (!from || !to || to < today || to < from || weekdays[weekday(from)] !== firstDay.toLowerCase()
       || weekdays[weekday(to)] !== lastDay.toLowerCase()) continue;
-    notices.push({ from, to, text, url: source.url });
+    notices.push({ from, to, text, url: source.url, unavailableAmenities: [relaxClosed ? "relaxArea" : "divingTower"] });
     if (!shortHallClosed || to > addDays(from, 30)) continue;
     const windows = [];
     for (let date = from; date <= to; date = addDays(date, 1)) {
@@ -16838,7 +16838,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   ]);
   const section = {
     id: venue.id, name: venue.name, environment: venue.environment ?? "indoor", website: venue.url,
-    district: venue.district, ...factsData, hours: [...hours, ...(irregular.hours ?? [])], exceptions: [...exceptions, ...irregular.exceptions], closure, holidays,
+    district: venue.district, ...factsData, hours: [...hours, ...(irregular.hours ?? [])], exceptions: [...exceptions, ...irregular.exceptions],
+    closure: closure && venue.closureUnavailableAmenities ? { ...closure, unavailableAmenities: venue.closureUnavailableAmenities } : closure,
+    holidays,
     notices: [...notices, ...irregular.notices], pools: timetable.pools ?? venue.pools ?? [],
     amenities: {
       ...supplementalAmenities, ...reviewedAmenities,

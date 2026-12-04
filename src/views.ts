@@ -185,14 +185,15 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : "";
   const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
   const matchBadge = matchesFilters ? `<span class="feature filter-match">${icon("check", 14)}${e(t("matchesFilters"))}</span>` : "";
-  const availableAmenities = amenityKeys.filter(key => facilityAmenity(facility, key).available === true);
+  const amenityDate = planned?.date ?? today;
+  const availableAmenities = amenityKeys.filter(key => facilityAmenity(facility, key, amenityDate).available === true);
   const compactAmenities = availableAmenities.filter(key =>
     visitorAmenityKeys.some(visitorKey => visitorKey === key) || poolSetting && selectedAmenities.has(key));
   const orderedAmenities = (keys: AmenityKey[]) =>
     [...keys.filter(key => selectedAmenities.has(key)), ...keys.filter(key => !selectedAmenities.has(key))];
   const amenityLabel = (key: AmenityKey) => {
     if (!poolSetting || !selectedAmenities.has(key)) return t(key);
-    const setting = confirmedAmenitySetting(facility, key);
+    const setting = confirmedAmenitySetting(facility, key, amenityDate);
     return setting && setting !== poolSetting ? `${t(key)} · ${t(setting)}` : t(key);
   };
   if (compact) return `<article class="card compact-card" data-facility="${e(facility.id)}">
@@ -387,13 +388,14 @@ function poolDetails(section: Section, facility: Facility, ctx: ViewContext) {
 
 function amenitiesDetails(facility: Facility, ctx: ViewContext) {
   const { t, locale } = ctx;
+  const { date } = localClock(ctx.now);
   const format = new Intl.NumberFormat(locale);
   return `<section class="panel"><h2>${e(t("amenity"))}</h2>
-    <dl class="hours-grid amenities">${amenityKeys.filter(key =>
-      key === "babysim" || visitorAmenityKeys.some(item => item === key) ? facilityAmenity(facility, key).available !== null : true).map(key => {
-      const amenity = facilityAmenity(facility, key);
-      return `<div><dt>${icon(key, 18)} ${e(t(key))}</dt><dd>${key === "babysim" && facility.babysim ?
-        `<a href="${href(facility.babysim.url)}" target="_blank" rel="noopener">${e(t("babysim"))} ${icon("external", 13)}</a>` :
+    <dl class="hours-grid amenities">${amenityKeys.map(key => [key, facilityAmenity(facility, key, date)] as const)
+      .filter(([key, amenity]) => key !== "babysim" && !visitorAmenityKeys.some(item => item === key) || amenity.available !== null)
+      .map(([key, amenity]) => {
+      return `<div><dt>${icon(key, 18)} ${e(t(key))}</dt><dd>${key === "babysim" && amenity.source && amenity.available ?
+        `<a href="${href(amenity.source.url)}" target="_blank" rel="noopener">${e(t("babysim"))} ${icon("external", 13)}</a>` :
         e(t(amenity.available === null ? "unpublished" : amenity.available ? "present" : "absent"))}
         ${amenity.count !== undefined ? ` · ${format.format(amenity.count)}` : amenity.available && (key === "sauna" || key === "hotTub") ? `<small>${e(t("countUnpublished"))}</small>` : ""}</dd></div>`;
     }).join("")}</dl>
@@ -536,7 +538,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
   const tabs: DetailTab[] = gallery(facility).length ? ["hours", "pools", "photos"] : ["hours", "pools"];
   const booking = classLinks(facility);
   if (facility.babysim) booking.unshift({ title: t("babysim"), url: facility.babysim.url });
-  if (booking.length || facility.classes || facilityAmenity(facility, "classes").available === true) tabs.splice(2, 0, "classes");
+  if (booking.length || facility.classes || facilityAmenity(facility, "classes", localClock(ctx.now).date).available === true) tabs.splice(2, 0, "classes");
   if (facility.sections.some(section => section.location)) tabs.push("map");
   const notices = facilityNotices(facility, ctx, noticeOpen);
   return `<div class="detail">

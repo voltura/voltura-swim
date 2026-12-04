@@ -24,7 +24,9 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const interval = value => bounds(value) && optional(value.note, text) && optional(value.restricted, flag => typeof flag === "boolean");
   const link = value => url(value?.url) && text(value.title ?? value.label);
   const validDates = value => optional(value.from, date) && optional(value.to, date) && (!value.from || !value.to || value.from <= value.to);
-  const notice = value => url(value?.url) && text(value.text) && validDates(value);
+  const amenityKeys = ["sauna", "hotTub", "gym", "classes", "babysim", "divingTower", "cafe", "accessible", "relaxArea"];
+  const notice = value => url(value?.url) && text(value.text) && validDates(value)
+    && optional(value.unavailableAmenities, keys => list(keys, key => amenityKeys.includes(key)) && keys.length > 0);
   const kind = value => ["swim", "gym", "entry"].includes(value);
   const point = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
     && Math.abs(value[0]) <= 90 && Math.abs(value[1]) <= 180;

@@ -1,3 +1,5 @@
+import { noticeApplies } from "./availability.ts";
+
 export const stockholmOperator = "Stockholms stad";
 
 export type Source = { url: string; checkedAt: string; referenceDate?: string };
@@ -52,6 +54,7 @@ export type Notice = {
   from?: string;
   to?: string;
   ongoing?: true;
+  unavailableAmenities?: AmenityKey[];
 };
 export type LaneWindow = {
   date: string;
@@ -133,23 +136,39 @@ export function normalizeCatalogueTemperatures(catalogue: Catalog) {
   }
 }
 
-export function sectionAmenity(section: Section, key: AmenityKey): Amenity {
+function activeAmenityOutage(section: Section, key: AmenityKey, date: string) {
+  return [section.closure, ...section.notices].find(notice =>
+    notice?.unavailableAmenities?.includes(key) && noticeApplies(notice, date));
+}
+
+export function sectionAmenity(section: Section, key: AmenityKey, date?: string): Amenity {
+  if (date && activeAmenityOutage(section, key, date)) return { available: false };
   return section.amenities[key] ?? {
     available: key === "divingTower" && section.pools.some(pool => /\bhopptorn(?:et|s\p{L}+)?\b/iu.test(pool.name)) ? true : null,
   };
 }
 
-export function confirmedAmenitySetting(facility: Facility, key: AmenityKey) {
-  const settings = new Set(facility.sections.filter(section => sectionAmenity(section, key).available === true)
+export function confirmedAmenitySetting(facility: Facility, key: AmenityKey, date?: string) {
+  const settings = new Set(facility.sections.filter(section => sectionAmenity(section, key, date).available === true)
     .map(section => section.environment));
   const [setting] = settings;
   return settings.size === 1 && setting !== "mixed" ? setting : undefined;
 }
 
-export function facilityAmenity(facility: Facility, key: AmenityKey): Amenity {
-  if (key === "babysim" && facility.babysim) return { available: true, source: facility.babysim };
-  if (key === "classes" && facility.classes?.sessions.length) return { available: true };
-  const reports = facility.sections.map(section => sectionAmenity(section, key));
+export function facilityAmenity(facility: Facility, key: AmenityKey, date?: string): Amenity {
+  const allSectionsAffected = date && facility.sections.length > 0 &&
+    (key === "babysim" || key === "classes") &&
+    facility.sections.every(section => activeAmenityOutage(section, key, date));
+  if (!allSectionsAffected) {
+    if (key === "babysim" && facility.babysim &&
+        (!date || !facility.babysim.validTo || date <= facility.babysim.validTo)) {
+      return { available: true, source: facility.babysim };
+    }
+    if (key === "classes" && facility.classes?.sessions.length && (!date || facility.classes.date === date)) {
+      return { available: true };
+    }
+  }
+  const reports = facility.sections.map(section => sectionAmenity(section, key, date));
   const confirmed = reports.filter(item => item.available === true);
   if (!confirmed.length) {
     return { available: reports.length && reports.every(item => item.available === false) ? false : null };

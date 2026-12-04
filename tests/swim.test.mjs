@@ -436,7 +436,9 @@ test("Småland venue sources scope Strandvägen contact and verify Kaskad's reop
   const changed = sections(await collect("ett nytt beslut", previous));
   assert.equal(changed[nybro.id].contact, undefined);
   assert.equal(changed[kaskad.id].visit?.notes.length ?? 0, 0);
-  assert.deepEqual(changed[kaskad.id].closure, { text: "Stängt för renovering", url: kaskad.url });
+  assert.deepEqual(changed[kaskad.id].closure, {
+    text: "Stängt för renovering", url: kaskad.url, unavailableAmenities: ["hotTub", "gym", "classes"],
+  });
 });
 
 test("Umeå-area pools retain public schedules and mark restricted sessions", async () => {
@@ -802,6 +804,7 @@ test("Alfta public-swim closure expires after the published months", async () =>
   for (const date of ["2026-12-03", "2026-12-31"]) {
     assert.deepEqual(parse(date).closure, {
       from: "2026-09-01", to: "2026-12-31", text: "Stängt för allmänheten.", url: venue.url,
+      unavailableAmenities: ["sauna", "accessible"],
     });
   }
   const january = parse("2027-01-01");
@@ -819,7 +822,7 @@ test("Valhallabadet shows a dated closure for Relaxbadet while swimming hours re
     + "</p><p>" + closure + "</p><h2>Avvikande öppettider 2026</h2></main>";
   const parsed = (html, date) => parseRegistered(venue, html, html, date, date + "T12:00:00Z").sections[0];
   const during = parsed(page, "2026-12-03");
-  assert.deepEqual(during.notices, [{ from: "2026-12-03", to: "2026-12-08", text: closure, url }]);
+  assert.deepEqual(during.notices, [{ from: "2026-12-03", to: "2026-12-08", text: closure, url, unavailableAmenities: ["relaxArea"] }]);
   assert.deepEqual(hoursFor(during, during.hours[0], "2026-12-03"), [{ start: 600, end: 1020 }]);
   assert.deepEqual(parsed(page, "2026-12-09").notices, []);
   assert.deepEqual(parsed(page.replace("torsdag", "fredag"), "2026-12-03").notices, []);
@@ -920,7 +923,9 @@ test("Valhallabadet hides only the closed 25 m hall from competition-weekend swi
     <h2>Avvikande öppettider 2026</h2><p>Annandag Jul: 11:00–15:00</p></main>`;
   const parse = (date, html = page) => parseRegistered(venue, html, undefined, date, date + "T11:00:00Z");
   const during = parse("2026-12-12");
-  assert.deepEqual(during.sections[0].notices, [{ from: "2026-12-11", to: "2026-12-13", text: closure, url }]);
+  assert.deepEqual(during.sections[0].notices, [{
+    from: "2026-12-11", to: "2026-12-13", text: closure, url, unavailableAmenities: ["divingTower"],
+  }]);
   assert.equal(during.sections[0].schedules[0].url, schedule);
   const section = during.sections[0];
   const [swim, entry] = section.hours;
@@ -4142,6 +4147,30 @@ test("facility amenities match across pool settings while open status and locati
   indoor.amenities.classes = { available: true };
   indoor.environment = "mixed";
   assert.equal(confirmedAmenitySetting(venue, "classes"), undefined);
+});
+
+test("amenity filters use the visit date and keep providers open in another section", () => {
+  const now = new Date("2026-12-04T10:00:00Z");
+  const venue = openTestVenue(now);
+  const indoor = venue.sections[0];
+  const url = indoor.sources.hours.url;
+  indoor.amenities.relaxArea = { available: true };
+  indoor.amenities.gym = { available: true };
+  indoor.notices = [{ text: "Relaxbadet är stängt.", url, from: "2026-12-03", to: "2026-12-08",
+    unavailableAmenities: ["relaxArea"] }];
+  venue.babysim = { ...stamp(now), validTo: "2026-12-06" };
+  const matches = (key, date) => findFacilities([venue], { ...initialFilters(),
+    amenities: new Set([key]), ...(date && { plan: { date, minute: 11 * 60 } }),
+  }, "name", undefined, now, true).length;
+  assert.equal(matches("relaxArea"), 0);
+  assert.equal(matches("relaxArea", "2026-12-08"), 0);
+  assert.equal(matches("relaxArea", "2026-12-09"), 1);
+  assert.equal(matches("gym"), 1);
+  assert.equal(matches("babysim", "2026-12-06"), 1);
+  assert.equal(matches("babysim", "2026-12-07"), 0);
+
+  venue.sections.push({ ...structuredClone(indoor), id: "another-pool", notices: [] });
+  assert.equal(matches("relaxArea"), 1);
 });
 
 test("Ljungsbro lists the named diving pool and the relaxation whirlpool", () => {

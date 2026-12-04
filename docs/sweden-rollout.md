@@ -19,10 +19,13 @@ Run the audit from the collector checkout on Lenovo with the project's Node vers
 ```sh
 node scripts/audit-amenities.mjs --release current --batch batch.json --only-unknown > amenity-review.json
 node scripts/audit-amenities.mjs --catalog baseline.json --compare candidate.json > amenity-diff.json
+node scripts/audit-amenities.mjs --catalog baseline.json --conflicts > amenity-conflicts.json
 ```
 
 A batch is a JSON array of facility IDs or objects with an `id`, optional `amenities` and optional `sources`. Amenity names are the keys in `src/model.ts`. Each source has a public HTTPS `url` and can include a verified document `heading` and a `sectionId`. For a multi-section venue, specify the section ID when supplying a heading. Use PDF page fragments such as `#page=3` for curated documents. Provide candidate URLs found through public search after looking at the registered and linked facility pages. The audit checks up to six source URLs per section, shares downloads and limits concurrent requests to each host. Reuse a saved batch with --only-unknown to skip already resolved filter values. The report includes the result under the actual facility filter plus the section evidence and any fetch error.
 
 Review the original page for the facility, section, public access conditions and season or term. A keyword or candidate match is evidence to review. Record the decision and date in the saved batch report. Use the existing importer and its expiry when promoting a reviewed fact. For unresolved questions, compare the source fingerprints when a page changes, revisit at term or season announcements, or retry after 90 days. Limit public search to two targeted queries per question.
+
+The conflict audit uses the catalogue’s notices and offer dates. It lists amenity matches already excluded by dated evidence and flags unscoped notices for review. Attach `unavailableAmenities` to a parsed notice when the operator confirms which amenities it affects. For reviewed registered-venue closures, `closureUnavailableAmenities` applies only while the normal parser confirms the closure. Check each venue’s independent services before adding an amenity to that list.
 
 Before collector activation, check every changed result in the candidate diff, including lost matches, against the saved catalogue and source. Run the usual tests and build, then follow the [Lenovo collector release guide](../deploy/collector-release/README.md).

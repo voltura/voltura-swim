@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { auditAmenities, amenityBaseline, amenityChanges } from "../scripts/audit-amenities.mjs";
+import { auditAmenities, amenityBaseline, amenityChanges, amenityConflicts } from "../scripts/audit-amenities.mjs";
 import { refreshBabysim } from "../scripts/babysim.mjs";
 import { tdAccessibilitySource, tdAccessibilitySummary } from "../scripts/td-accessibility-source.mjs";
 import { sitevisionAccessibility } from "../scripts/municipal-accessibility.mjs";
@@ -22,12 +22,14 @@ test("Arbrå babysim uses the dated programme and keeps the original check time 
   const course = "<h2>Babysim 3 mån-23 mån</h2><p>Start: Vecka 6. Totalt 10 tillfällen.</p><p>Plats: ";
   const refresh = (body, date = today, prior) => refreshBabysim("arbra-simhall", rule, prior,
     async () => html(body), trySource, checkedAt, date);
-  assert.deepEqual(await refresh(header + course + "Arbrå simhall</p>"), { url: rule.url, checkedAt });
+  assert.deepEqual(await refresh(header + course + "Arbrå simhall</p>"), { url: rule.url, checkedAt, validTo: rule.validTo });
   assert.equal(await refresh(header + course + "Bollnäs simhall</p>"), null);
   const old = { url: rule.url, checkedAt: oldAt };
   const failed = async () => { throw new Error("HTTP 503"); };
-  assert.deepEqual(await refreshBabysim("arbra-simhall", rule, old, failed, trySource, checkedAt, today), old);
+  assert.deepEqual(await refreshBabysim("arbra-simhall", rule, old, failed, trySource, checkedAt, today), { ...old, validTo: rule.validTo });
   assert.equal(await refresh(header + course + "Arbrå simhall</p>", "2027-05-03", old), null);
+  assert.equal(await refreshBabysim("arbra-simhall", rule, { ...old, validTo: "2026-12-03" }, failed,
+    trySource, checkedAt, today), null);
 });
 
 test("Medley babysim follows the dated event at the assigned business unit", async () => {
@@ -53,7 +55,7 @@ test("Medley babysim follows the dated event at the assigned business unit", asy
 });
 
 function section(id, name, environment, amenities = {}) {
-  return { id, name, environment, pools: [], amenities, website: url, sources: { facts: { url, checkedAt: oldAt } } };
+  return { id, name, environment, pools: [], notices: [], amenities, website: url, sources: { facts: { url, checkedAt: oldAt } } };
 }
 
 test("amenity audit scopes shared pages, deduplicates downloads and logs the failed URL", async () => {
@@ -100,6 +102,25 @@ test("catalogue delta reports facility-level positives and section scope indepen
   const result = amenityChanges(before, after);
   assert.deepEqual(result.facilityChanges.map(row => [row.amenity, row.previous, row.next]), [["babysim", true, null]]);
   assert.deepEqual(result.sectionChanges.map(row => row.sectionId), ["one-i", "one-o"]);
+});
+
+test("conflict audit reports expired offers and distinguishes scoped closures from review leads", () => {
+  const indoor = section("one-i", "Innebadet", "indoor", {
+    relaxArea: { available: true }, hotTub: { available: true }, gym: { available: true },
+  });
+  indoor.notices = [
+    { text: "Relaxbadet är stängt.", url, from: today, to: "2026-12-08", unavailableAmenities: ["relaxArea"] },
+    { text: "Bubbelpoolen är stängd tills vidare.", url, ongoing: true },
+    { text: "Gymmet stänger för underhåll.", url, from: "2026-12-09", to: "2026-12-12" },
+  ];
+  const facility = { id: "one", name: "One Bad", sections: [indoor],
+    babysim: { url, checkedAt, validTo: "2026-12-03" } };
+  const results = amenityConflicts({ facilities: [facility] }, today);
+  assert.deepEqual(results.map(({ amenity, outcome, reason }) => [amenity, outcome, reason]), [
+    ["babysim", "excluded", "expired-offer"],
+    ["relaxArea", "excluded", "status-notice"],
+    ["hotTub", "review", "status-notice"],
+  ]);
 });
 
 test("an accessibility guide can confirm accessible facilities without step-free water entry", () => {

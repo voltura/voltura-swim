@@ -2401,6 +2401,7 @@
     "hoursUrl": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/",
     "factsUrl": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/",
     "reopeningNotice": "från den (\\d{1,2} \\p{L}+(?: 20\\d{2})?) håller anläggningen stängt fram till nyöppningen den (\\d{1,2} \\p{L}+(?: 20\\d{2})?)",
+    "closureUnavailableAmenities": ["sauna", "gym", "classes"],
     "factsSelector": "main .page-component-center-info-contact",
     "address": "Karlsbergsvägen 2A",
     "district": "Halmstad",
@@ -6427,6 +6428,7 @@
   },
   {
     "id": "robertsfors-badhus",
+    "closureUnavailableAmenities": ["classes", "cafe", "accessible"],
     "amenitiesPages": [
       {
         "url": "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/idrottsanlaggningar/badhus.868.html",
@@ -19662,10 +19664,14 @@
   },
   {
     "id": "kungsors-badhus",
+    "closureUnavailableAmenities": ["sauna", "classes", "cafe", "accessible"],
     "amenitiesPages": [{
       "url": "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/om-badhuset.html",
       "keys": ["cafe"],
-      "evidence": { "cafe": "en enklare cafeteria och en bastu" }
+      "evidence": { "cafe": "en enklare cafeteria och en bastu" },
+      "accessibilityGuide": {
+        "pattern": "Badhuset är anpassat för funktionsvariation, till exempel finns en lift i bassängen\\."
+      }
     }],
     "name": "Kungsörs badhus",
     "municipalityCode": "1960",
@@ -20583,6 +20589,7 @@
   },
   {
     "id": "vattenpalatset-lerum",
+    "closureUnavailableAmenities": ["sauna", "hotTub", "cafe"],
     "amenitiesPage": {
       "url": "https://lerum.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/pagaende-projekt/renovering-av-badet-i-vattenpalatset",
       "selector": ".pagecontent li:contains('Badet, Bio vågen och caféet Port Lemur')",
@@ -28633,6 +28640,7 @@
     ],
     "closedPattern": "Vallabadet är stängt för renovering",
     "closureText": "Stängt för renovering. Preliminär öppning i mars eller april 2027.",
+    "closureUnavailableAmenities": ["sauna", "hotTub", "gym", "classes", "cafe"],
     "visit": {
       "notes": [
         "Anläggningen har också en 25-metersbassäng utomhus under sommarsäsongen."
@@ -34171,6 +34179,7 @@
   },
   {
     "id": "vattenpalatset-kaskad",
+    "closureUnavailableAmenities": ["hotTub", "gym", "classes"],
     "name": "Vattenpalatset Kaskad",
     "municipalityCode": "0763",
     "operator": "Tingsryds kommun",
@@ -36996,6 +37005,7 @@
   },
   {
     "id": "asele-simhall",
+    "closureUnavailableAmenities": ["sauna"],
     "name": "Åsele simhall",
     "operator": "Åsele kommun",
     "municipalityCode": "2463",
@@ -37879,6 +37889,7 @@
   },
   {
     "id": "vingakersbadet",
+    "closureUnavailableAmenities": ["hotTub"],
     "amenitiesPages": [{
       "url": "https://vingaker.se/kultur--fritid/vingakersbadet",
       "keys": ["hotTub"],
@@ -38136,6 +38147,7 @@
   },
   {
     "id": "alfta-sim-och-sporthall",
+    "closureUnavailableAmenities": ["sauna", "accessible"],
     "name": "Alfta sim- och sporthall",
     "municipalityCode": "2121",
     "operator": "Ovanåkers kommun",
@@ -42799,6 +42811,7 @@
     "requiredSourceHeading": "Renovering 2026",
     "closedPattern": "Pooler, bastur och gym håller stängt",
     "closureText": "Stängt för renovering",
+    "closureUnavailableAmenities": ["sauna", "hotTub", "relaxArea"],
     "district": "Norrmalm",
     "address": "Drottninggatan 88 ög",
     "location": [
@@ -49626,11 +49639,18 @@
     "contactSelector": ".et_pb_text_inner:has(a[href^='tel:'])",
     "contactSourceOnly": true,
     "reservationOnly": true,
-    "amenitiesPage": {
-      "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/",
-      "keys": ["babysim"],
-      "evidence": { "babysim": "^Babysim och simskola Vattenkompaniet Aquabassängen" }
-    },
+    "amenitiesPages": [
+      {
+        "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/",
+        "keys": ["babysim"],
+        "evidence": { "babysim": "^Babysim och simskola Vattenkompaniet Aquabassängen" }
+      },
+      {
+        "url": "https://aquabarn.se/hydrohex/",
+        "keys": ["classes"],
+        "evidence": { "classes": "Bassängen är belägen hos oss på Vattenkompaniet, Banehagsgatan 10\\." }
+      }
+    ],
     "pools": [
       { "name": "Aquabassängen", "length": 12, "kind": "leisure", "temperature": [32, 32] },
       { "name": "Kupolbassängen", "length": 9, "kind": "leisure", "temperature": [32, 32] }
