@@ -236,6 +236,13 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-count { color:var(--subtle); text-align:end; font-size:.875rem; font-weight:500; max-inline-size:clamp(7rem,40vw,14rem); }
 .coverage-explainer { color:var(--subtle); margin:0 0 16px; max-width:66ch; }
 .coverage-heading { margin:24px 0 12px; }
+.long-course-note { margin:-8px 0 16px; }
+.long-course-note > summary { display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:4px 0; list-style:none; color:var(--accent-strong); }
+.long-course-note > summary:hover { text-decoration:underline; }
+.long-course-note > summary::-webkit-details-marker { display:none; }
+.long-course-note > summary svg { transition:transform 150ms ease; }
+.long-course-note[open] > summary svg { transform:rotate(180deg); }
+.long-course-note > p { margin:2px 0 0; }
 .long-course-pools { list-style:none; padding:0; margin:0; max-width:760px; display:grid; gap:7px; }
 .long-course-pools > li { padding:12px 14px; border:1px solid var(--line); border-radius:9px; background:var(--surface); }
 .long-course-pools h3 { font-size:1.04rem; }

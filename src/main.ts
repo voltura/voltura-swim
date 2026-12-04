@@ -16,7 +16,7 @@ import { operatorLogo } from "./operator-branding";
 import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
 import { stockholmGuideText } from "./stockholm-50m-translations";
-import { longCourseOfficialLinks, stockholmLongCoursePath } from "./stockholm-long-course";
+import { longCourseOfficialLinks, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
 import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
@@ -756,6 +756,11 @@ function renderResults() {
   featureResize.disconnect();
   thumbnailPreload?.disconnect();
   const { now, online } = ctx();
+  const note = root.querySelector("#long-course-note-text");
+  if (note && catalogue) {
+    const text = stockholmLongCourseNote(catalogue, stockholmGuideText(locale), localClock(now).date);
+    if (text !== note.textContent) note.textContent = text;
+  }
   if (!guide && filters.plan) refreshPlanDates(localClock(now).date);
   syncResultFilterNote();
   const filterKey = JSON.stringify([guide ? routedPath() : "", { ...activeFilters, amenities: [...activeFilters.amenities].sort() }]);

@@ -1,3 +1,4 @@
+import { localClock } from "./availability";
 import { cities, cityForMunicipality, cityForPath, cityPagePath, cityPageTitle, counties, countyName, municipalityCode, municipalities } from "./geography";
 import { countyMap } from "./county-map";
 import { icon } from "./icons";
@@ -5,7 +6,7 @@ import { base, countyPagePath, escape as e, filteredResultsHash, pagePath, route
 import type { Language } from "./i18n";
 import type { Catalog, Section } from "./model";
 import { stockholmGuideText } from "./stockholm-50m-translations";
-import { hasCoveredLongCourse, isLongCourse, stockholmCountyCode, stockholmLongCoursePath } from "./stockholm-long-course";
+import { isLongCourse, stockholmCountyCode, stockholmLongCourseDisclosure, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
 import type { ViewContext } from "./views";
 
 const countyRoute = /^counties(?:\/(\d{2}))?\/?$/u;
@@ -62,14 +63,14 @@ function cityDirectory(city: NonNullable<ReturnType<typeof cityForPath>>, { t, l
 
 export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>, catalog: Catalog | undefined,
   context: ViewContext, failed: boolean) {
-  const { t, locale } = context;
+  const { t, locale, now } = context;
   if (page === "stockholm-50m") {
     const words = stockholmGuideText(locale);
-    const covered = catalog && hasCoveredLongCourse(catalog.facilities);
+    const note = stockholmLongCourseNote(catalog, words, localClock(now).date);
     return `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${coveragePath("counties", stockholmCountyCode)}">${icon("back", 18)}${e(countyName(stockholmCountyCode))}</a></nav>
       <div class="title"><h1>${e(words.title)}</h1></div>
       <p class="coverage-explainer">${e(words.intro)}</p>
-      <p class="coverage-explainer">${e(covered ? `${words.coveredNote} ${words.outdoorNote}` : words.outdoorNote)}</p>`;
+      ${stockholmLongCourseDisclosure("more" in words ? words.more : t("showMore"), note)}`;
   }
   const city = page === "city" ? cityForPath(routedPath()) : undefined;
   if (city) return cityDirectory(city, context);
