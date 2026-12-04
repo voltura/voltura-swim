@@ -1,4 +1,4 @@
-import { addDays, availability, fresh, hoursFor, localClock, minutesUntilLocalTime, publicHoursFor, time, upcomingHolidays, visitDisruption, weekday, zone } from "./availability";
+import { addDays, availability, fresh, hoursFor, localClock, minutesUntilLocalTime, noticeApplies, publicHoursFor, time, upcomingHolidays, visitDisruption, weekday, zone } from "./availability";
 import type { DirectoryResult } from "./directory";
 import { areaPath, base, escape as e, facilityPath, href } from "./html";
 import { icon } from "./icons";
@@ -248,7 +248,7 @@ function weekly(section: Section, hours: Hours, ctx: ViewContext, heading: "h3" 
   const todayIndex = weekday(date);
   const days = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" });
   return `<div class="hours-group">
-    ${heading ? `<${heading}>${hours.label ? sourceSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t("publicHours"))}</${heading}>` : ""}
+    ${heading ? `<${heading}>${hours.label ? sourceSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t(hours.kind === "swim" ? "hours" : "publicHours"))}</${heading}>` : ""}
     <dl class="hours-grid">${hours.week.map((_, index) => {
       const day = addDays(date, index - todayIndex);
       const dayLabel = days.format(new Date(day));
@@ -330,6 +330,11 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
     ? section.booking.filter(link => link.url === section.sources.booking?.url) : section.booking;
   const publicToday = status.kind === "unconfirmed" && !status.today.length ? null : status.today;
   const date = localClock(now).date;
+  const weekStart = addDays(date, -weekday(date));
+  const closedThisWeek = section.closure && noticeApplies(section.closure, weekStart) && noticeApplies(section.closure, addDays(weekStart, 6));
+  const swimHours = section.hours.filter(group => group.kind === "swim");
+  const entryHours = section.hours.filter(group => group.kind === "entry" && (!closedThisWeek || !swimHours.length || group.notes.length));
+  const showToday = !closedThisWeek || status.kind !== "closed";
   const overrides = [...new Set(section.exceptions.filter(item => item.to >= date).flatMap(item => [item.from, item.to]))].sort().slice(0, 7);
   return `<section class="panel"><div class="panel-title"><h2>${icon(section.environment)}${e(t(section.environment))}</h2>
     <div class="status-stack">${statusBadge(status, ctx, { reservationOnly }).markup}
@@ -339,11 +344,11 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
       <a href="${href(section.sources.hours.url)}" target="_blank" rel="noopener">${e(t("currentHours"))}</a></p>` : ""}
     ${reservationOnly ? (booking?.length ? `<ul class="links">${booking.map(link =>
       `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : "")
-      : `<div class="section-today"><strong>${e(t("todayHours"))}</strong>${intervals(publicToday, t)}</div>`}
-    ${section.hours.some(group => group.kind === "entry") ? `<details class="entry"><summary>${e(t("publicHours"))}</summary>${section.hours.filter(group => group.kind === "entry").map(group => weekly(section, group, ctx)).join("")}</details>` : ""}
-    ${section.hours.filter(group => group.kind === "swim").map(group => weekly(section, group, ctx)).join("")}
+      : showToday ? `<div class="section-today"><strong>${e(t("todayHours"))}</strong>${intervals(publicToday, t)}</div>` : ""}
+    ${entryHours.length ? `<details class="entry"><summary>${e(t("publicHours"))}</summary>${entryHours.map(group => weekly(section, group, ctx)).join("")}</details>` : ""}
+    ${swimHours.map(group => weekly(section, group, ctx)).join("")}
     ${holidayRows(section, ctx)}${overrides.length ? `<details class="holiday"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">${overrides.map(day => {
-      const windows = section.hours.filter(group => group.kind === "swim").map(group => publicHoursFor(section, group, day));
+      const windows = swimHours.map(group => publicHoursFor(section, group, day));
       const entries = windows.flatMap(window => window ?? []).filter(interval => !interval.restricted);
       const unique = [...new Map(entries.map(entry => [`${entry.start}:${entry.end}`, entry])).values()];
       const published = unique.length || windows.every(window => window !== null) ? unique : null;
@@ -352,11 +357,14 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext) {
   </section>`;
 }
 
-function poolDetails(section: Section, ctx: ViewContext) {
-  const { t, locale, units } = ctx;
+function poolDetails(section: Section, facility: Facility, ctx: ViewContext) {
+  const { t, locale, now, online, units } = ctx;
+  const status = availability(facility, now, online, [section]);
+  const badge = status.kind === "unconfirmed" ? "" : `<div class="status-stack">${statusBadge(status, ctx).markup}</div>`;
+  const count = section.poolCount === undefined ? "" : `<span class="feature length">${e(t("poolCount", { count: section.poolCount }))}</span>`;
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   return `<section class="panel"><div class="panel-title"><h2>${icon(section.environment)}${e(t(section.environment))}</h2>
-    ${section.poolCount === undefined ? "" : `<span class="feature length">${e(t("poolCount", { count: section.poolCount }))}</span>`}</div>
+    ${badge || count ? `<div class="tags">${count}${badge}</div>` : ""}</div>
     ${section.pools.length ? `<ul class="pool-list">${section.pools.map(pool => `<li><strong>${sourceSpan(pool.name, locale, accessWording(pool.name))}</strong>
       <div class="tags">${pool.length ? `<span class="feature length">${icon("length", 16)}${e(formatLengths([pool.length], locale, units))}</span>` : ""}
       ${pool.temperature ? `<span class="feature">${e(pool.temperature.filter((value, i, range) => i === 0 || value !== range[0]).map(value => format.format(value)).join("–"))} °C</span>`
@@ -463,22 +471,44 @@ function visitInformation(sections: Section[], { t, locale }: ViewContext) {
 }
 
 function contactInformation(sections: Section[], t: Translate) {
-  const entries = [...new Map(sections.filter(section => section.contact).map(section =>
-    [JSON.stringify(section.contact), section])).values()];
-  if (!entries.length) return "";
-  return `<details class="panel"><summary>${e(t("contact"))}</summary>${entries.map(section => {
-    const contact = section.contact!;
-    const digits = contact.phone?.replace(/^(\+46|0046)\s*\(0\)/u, "$1").replace(/[^+\d]/gu, "");
-    const phone = digits?.startsWith("0") && !digits.startsWith("00") ? "+46" + digits.slice(1) : digits;
-    const email = contact.email;
-    return `<div class="contact-section">${entries.length > 1 ? `<h3>${e(t(section.environment))}</h3>` : ""}
-      <ul class="contact-list">
-        ${section.address ? `<li>${icon("map", 17)}<span>${e(section.address)}</span></li>` : ""}
-        ${phone ? `<li>${icon("phone", 17)}<span>${e(t("phone"))} <a href="tel:${e(phone)}">${e(contact.phone)}</a></span></li>` : ""}
-        ${email ? `<li>${icon("envelope", 17)}<span>${e(t("email"))} <a href="mailto:${e(email)}">${e(email)}</a></span></li>` : ""}
-        ${contact.facebook ? `<li>${icon("external", 17)}<a href="${href(contact.facebook)}" target="_blank" rel="noopener">Facebook</a></li>` : ""}
-      </ul></div>`;
-  }).join("")}</details>`;
+  const entries = sections.flatMap(section => section.contact ? [{ section, contact: section.contact }] : []);
+  const details = new Map<string, { areas: Section[]; row: string }>();
+  for (const { section, contact } of entries) {
+    const add = (key: string, row: string) => {
+      const existing = details.get(key);
+      if (existing) existing.areas.push(section);
+      else details.set(key, { areas: [section], row });
+    };
+    const address = section.address?.trim();
+    const digits = contact.phone?.replace(/^(\+46|0046)\s*\(0\)/u, "$1").replace(/[^+\d]/gu, "").replace(/^00/u, "+");
+    const phone = digits?.startsWith("0") ? "+46" + digits.slice(1) : digits;
+    const email = contact.email?.trim();
+    const facebook = contact.facebook?.trim();
+    if (address) add(`address:${address.normalize("NFC").replace(/\s+/gu, " ").toLocaleLowerCase("sv")}`,
+      `<li>${icon("map", 17)}<span>${e(address)}</span></li>`);
+    if (phone) add(`phone:${phone}`,
+      `<li>${icon("phone", 17)}<span>${e(t("phone"))} <a href="tel:${e(phone)}">${e(contact.phone)}</a></span></li>`);
+    if (email) add(`email:${email}`,
+      `<li>${icon("envelope", 17)}<span>${e(t("email"))} <a href="mailto:${e(email)}">${e(email)}</a></span></li>`);
+    if (facebook) add(`facebook:${facebook}`,
+      `<li>${icon("external", 17)}<a href="${href(facebook)}" target="_blank" rel="noopener">Facebook</a></li>`);
+  }
+  if (!details.size) return "";
+  const groups = new Map<string, { areas: Section[]; rows: string[] }>();
+  for (const { areas, row } of details.values()) {
+    const key = areas.map(area => area.id).join(",");
+    const group = groups.get(key);
+    if (group) group.rows.push(row);
+    else groups.set(key, { areas, rows: [row] });
+  }
+  const label = (area: Section) => entries.filter(({ section }) => section.environment === area.environment).length > 1
+    ? area.name : t(area.environment);
+  return `<details class="panel"><summary>${e(t("contact"))}</summary>
+    ${[...groups.values()].sort((a, b) => b.areas.length - a.areas.length).map(({ areas, rows }) =>
+      `<div class="contact-section">
+        ${areas.length < entries.length ? `<h3>${e(areas.map(label).join(" · "))}</h3>` : ""}
+        <ul class="contact-list">${rows.join("")}</ul>
+      </div>`).join("")}</details>`;
 }
 
 export function facilityDetail(facility: Facility, catalog: Facility[], tab: DetailTab, ctx: ViewContext, areaId?: string,
@@ -520,7 +550,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
       ${facility.operator === stockholmOperator && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
         ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText", { operator: stockholmOperator }))}</p>
         <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice", { operator: stockholmOperator }))}</a></aside>` : ""}`
-      : tab === "pools" ? shown.map(section => poolDetails(section, ctx)).join("") + amenitiesDetails(facility, ctx) + gymDetails(facility, ctx)
+      : tab === "pools" ? shown.map(section => poolDetails(section, facility, ctx)).join("") + amenitiesDetails(facility, ctx) + gymDetails(facility, ctx)
       : tab === "classes" ? classesDetails(facility, booking, ctx)
       : tab === "map" ? '<div id="detail-map"></div>' : photosView(facility, ctx)}
     ${visitInformation(shown, ctx)}${contactInformation(shown, t)}${sources(facility, ctx)}

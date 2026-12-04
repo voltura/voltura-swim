@@ -461,6 +461,7 @@ button:is(.map-fullscreen-toggle, .map-location-toggle):hover { background:var(-
 .panel h3 { margin-top:15px; margin-bottom:8px; font-size:1.06rem; }
 .panel p { line-height:1.48; margin:6px 0; }
 .panel-title { margin-bottom:6px; }
+.panel-title > .tags { margin-inline-start:auto; justify-content:flex-end; }
 .section-today { display:flex; flex-wrap:wrap; gap:5px 12px; background:var(--tint); padding:7px 9px; border-radius:8px; margin:9px 0; }
 .planned-summary small { flex: 0 0 100%; color: var(--subtle); }
 .notices summary { padding:2px 0; }
