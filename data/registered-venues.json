@@ -8170,7 +8170,13 @@
       "notes": ["Dagsgäster betalar vid kiosken. Kontrollera säsongens öppettider hos operatören."],
       "links": [{ "title": "Bad och aktiviteter", "url": "https://www.aminnefritid.se/aktiviteter.html" }]
     },
-    "photoSources": []
+    "photoSources": [{
+      "images": [{
+        "url": "https://swim.voltura.se/photos/aminne-bassang.jpg",
+        "preview": "https://swim.voltura.se/photos/aminne-bassang-thumb.jpg",
+        "caption": "Utomhusbassängen i Åminne"
+      }]
+    }]
   },
   {
     "id": "pepparrotsbadet",

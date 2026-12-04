@@ -115,12 +115,18 @@ function photoIdentity(photo: Photo) {
   return url.origin + path;
 }
 
-const unavailablePhotoOrigin = "https://www.aminnefritid.se/";
+const aminnePhotoOrigin = "https://www.aminnefritid.se/";
+const aminneHostedPhoto = "https://swim.voltura.se/photos/aminne-bassang";
 
 function displayablePhotos(section: Section) {
-  // Åminne's image host presents an expired certificate. Older catalogues can still reference it.
-  return (section.photos ?? []).filter(photo => !photo.url.startsWith(unavailablePhotoOrigin)
-    && !photo.preview?.startsWith(unavailablePhotoOrigin));
+  return (section.photos ?? []).flatMap(photo => {
+    // Older catalogues can still point at the operator's image host.
+    if (photo.url === aminnePhotoOrigin + "images/gallery/pool3.jpg") {
+      return [{ ...photo, url: aminneHostedPhoto + ".jpg", preview: aminneHostedPhoto + "-thumb.jpg" }];
+    }
+    if (photo.url.startsWith(aminnePhotoOrigin) || photo.preview?.startsWith(aminnePhotoOrigin)) return [];
+    return [photo];
+  });
 }
 
 export function facilityThumbnails(facilities: Facility[]) {
