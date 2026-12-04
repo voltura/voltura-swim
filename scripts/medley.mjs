@@ -87,6 +87,12 @@ const poolAccessibility = {
     },
     outdoorSummary: "Det finns ramp till utebadet.",
   },
+  hjortensbergsbadet: {
+    url: medley + "/hjortensbergsbadet/tillgaenglighetsinformation/",
+    title: "Tillgänglighetsinformation Hjortensbergsbadet",
+    pattern: /kombi-omklädningsrummet utrustat med dusch, skåp, duschstol, toalett/iu,
+    summary: "Kombi-omklädningsrummet har dusch, duschstol och toalett för besökare som behöver assistans eller avskild dusch.",
+  },
   jarfallabadet: {
     title: "Tillgänglighetsinformation Järfällabadet",
     heading: "Till bassängrummet",
@@ -155,6 +161,12 @@ const poolAccessibility = {
     heading: "Entré, omklädningsrum, sittplatser, toaletter",
     pattern: /Dörröppnare finns till höger om entrén\..*?RWC finns i entrén\./iu,
     summary: "Dörröppnaren sitter till höger om entrén. Det finns en rullstolsanpassad toalett i entrén.",
+  },
+  simstadion: {
+    url: medley + "/simstadion/bad/",
+    title: "Bad & upplevelser i Varberg",
+    pattern: /Omklädningsrum med dusch\/toaletter\/HWC och bastu\./iu,
+    summary: "Tillgänglig toalett finns i omklädningsutrymmena.",
   },
   "sollentuna-sim-och-sporthall": {
     title: "Tillgänglighetsinformation Sollentuna sim- och sporthall",

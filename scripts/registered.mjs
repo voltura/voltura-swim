@@ -32,6 +32,7 @@ const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag",
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
 const sharedFactsDocuments = new Set([...Map.groupBy(venues, factsDocument)]
   .filter(([, entries]) => new Set(entries.map(entry => entry.facilityId ?? entry.id)).size > 1).map(([url]) => url));
+const amenityFactsHeading = venue => venue.amenityFactsHeading ?? (sharedFactsDocuments.has(factsDocument(venue)) ? venue.name : undefined);
 const fyrishovRenovationUrl = "https://fyrishov.se/om-oss/renovering-av-fyrishovs-bad/";
 const publicHolidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
   "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
@@ -16814,8 +16815,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     address: previousSection?.address ?? venue.address, location: previousSection?.location ?? venue.location,
     contact: previousSection?.contact, photos: previousSection?.photos,
   };
-  const descriptions = !parsedFactsPage ? [] : sharedFactsDocuments.has(factsDocument(venue))
-    ? facilityPageText(parsedFactsPage, venue.name) : visitorInfoLines(parsedFactsPage);
+  const amenityHeading = amenityFactsHeading(venue);
+  const descriptions = !parsedFactsPage ? [] : amenityHeading
+    ? facilityPageText(parsedFactsPage, amenityHeading) : visitorInfoLines(parsedFactsPage);
   const offers = facts ? publishedFacilityOffers(descriptions) : previousSection?.amenities ?? {};
   const supplementalAmenities = facts ? visitorAmenities(descriptions) : Object.fromEntries(
     visitorAmenityKeys.filter(key => previousSection?.amenities[key]).map(key => [key, previousSection.amenities[key]]));
@@ -17487,7 +17489,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           section.hours.push(...gymSchedule?.hours.filter(group => group.kind === "gym") ?? []);
           section.exceptions.push(...gymSchedule?.exceptions.filter(override => override.kind === "gym") ?? []);
         }
-        if (!sharedFactsDocuments.has(factsDocument(venue))) {
+        if (!amenityFactsHeading(venue)) {
           await addLinkedVisitorAmenities(facility.sections[0], factsHtml, facts, prior, fetchOfficial, trySource, {
             ignoredLinks: venue.ignoredAmenityLinks,
             skipAccessible: venue.accessibilityGuideOnly,

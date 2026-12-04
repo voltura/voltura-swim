@@ -5,9 +5,12 @@ const inventoryOrigin = "https://td.azure-api.net";
 const facilities = new Map([
   ["/sv/TD4/Avtal/Ale-kommun/Skepplanda-Simhall/", { record: "2041/3724", name: "Skepplanda Simhall", address: "Albotorget 9", issuer: "Ale kommun", detailed: true }],
   ["/sv/TD3/Avtal/Boras-Stad/Boras-Simarena/", { record: "1014/8057", name: "Borås Simarena", address: "Alidelundsgatan 12", issuer: "Borås Stad" }],
+  ["/sv/TD3/Avtal/Boras-Stad/Sandaredsbadet-Boras-Stad/", { record: "1014/14091", name: "Sandaredsbadet Borås Stad", address: "Alingsåsvägen 9", issuer: "Borås Stad" }],
   ["/sv/TD3/Avtal/Boras-Stad/Stadsparksbadet-Boras-Stad/", { record: "1014/7868", name: "Stadsparksbadet Borås Stad", address: "Sven Eriksonsgatan 29", issuer: "Borås Stad" }],
   ["/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/", { record: "1003/10276", name: "Valhallabadet", address: "Valhallagatan 3", issuer: "Göteborgs stad" }],
   ["/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/Valhallabadet-Varmbadet/", { record: "1003/10280", name: "Valhallabadet, Varmbadet", address: "Valhallagatan 3", issuer: "Göteborgs stad" }],
+  ["/sv/TD4/Avtal/Tidaholms-kommun/Badhuset-Forshallen/", { record: "2058/5064", name: "Badhuset Forshallen", address: "Forsgatan 7", issuer: "Tidaholms kommun", detailed: true }],
+  ["/sv/TD4/Avtal/Klippans-kommun/Klippans-badhus/", { record: "2056/4620", name: "Klippans badhus", address: "Södra Skolgatan 2", issuer: "Klippans kommun", toiletOnly: true }],
 ]);
 let browserSession;
 let activeInventories = 0;
@@ -70,9 +73,9 @@ async function renderInventory(url, facility) {
         !await page.getByText(issuer).first().isVisible()) {
       throw new Error("Unexpected facility or authority in the inventory");
     }
-    if (facility.detailed) {
+    if (facility.detailed || facility.toiletOnly) {
       const toilet = await inventoryPanel(page, "Rullstolstoalett (RWC)");
-      const pool = await inventoryPanel(page, "Bassängrum");
+      const pool = facility.toiletOnly ? "" : await inventoryPanel(page, "Bassängrum");
       return tdAccessibilitySummary(toilet, pool);
     }
     const general = await inventoryPanel(page, "Allmän information");

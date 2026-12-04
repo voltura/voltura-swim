@@ -107,7 +107,7 @@ export type Facility = {
   sections: Section[];
   alternative?: string;
   upcoming?: boolean;
-  babysim?: Source;
+  babysim?: Source & { validTo?: string };
   classes?: { source: Source; date: string; sessions: { name: string; start: number; end: number }[] };
 };
 export type Coverage = { municipalityCode: string; status: "in review" | "coverage verified" | "reviewed with no eligible pool"; sources: string[]; reviewedAt?: string };

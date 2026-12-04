@@ -60,7 +60,7 @@ const relatedPageTitles = {
   cafe: /^(?:(?:café|kafé)(?:et)?|cafeterian?|mat (?:&|och) dryck)(?!\p{L})/iu,
   relaxArea: /^(?:boka )?relax(?:avdelning(?:en)?|område(?:t)?)?(?:$|\s+p[åa]|\s+(?:&|och)\s+spa)/iu,
 };
-const unavailable = /\b(?:ingen|inget|inga|saknar|utan|tillfälligt stäng[td]\p{L}*|permanent stäng[td]\p{L}*|stäng[td] tills vidare|finns inte|är inte tillgänglig|får inte)\b/iu;
+const unavailable = /\b(?:ingen|inget|inga|saknar|utan(?! (?:alkohol|avgift|kostnad|extra (?:avgift|kostnad)|förbokning|bokning|också|även|dessutom)\b)|tillfälligt stäng[td]\p{L}*|permanent stäng[td]\p{L}*|stäng[td] tills vidare|finns inte|är inte tillgänglig|får inte)\b/iu;
 const normalize = text => text.replace(/\s+/gu, " ").trim();
 const countWords = { två: 2, tre: 3, fyra: 4, fem: 5 };
 const spaTerms = {

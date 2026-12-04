@@ -30,6 +30,28 @@ test("Arbrå babysim uses the dated programme and keeps the original check time 
   assert.equal(await refresh(header + course + "Arbrå simhall</p>", "2027-05-03", old), null);
 });
 
+test("Medley babysim follows the dated event at the assigned business unit", async () => {
+  const rule = { url: "https://www.medley.se/ramdalens-sportcenter/simskola-simkurser/", medleyBusinessUnitId: 8341 };
+  const event = (id, end, extra = {}) => ({
+    name: "Babysimskola steg 1", businessUnit: { id }, duration: { start: "2027-01-12T00:00:00", end }, ...extra,
+  });
+  const data = [[{ events: [
+    event(8341, "2027-03-09T00:00:00"), event(8342, "2027-05-08T00:00:00"),
+    event(8341, "2027-05-07T00:00:00", { cancelled: true }),
+  ] }]];
+  const fetchJson = async (target, format) => {
+    assert.equal(new URL(target).searchParams.get("businessUnitIds"), "8341");
+    assert.equal(format, "json");
+    return data;
+  };
+  const refresh = (day, fetch, prior) => refreshBabysim("medley-ramdalens-sportcenter", rule, prior, fetch, trySource, checkedAt, day);
+  const confirmed = await refresh(today, fetchJson);
+  assert.deepEqual(confirmed, { url: rule.url, checkedAt, validTo: "2027-03-09" });
+  assert.deepEqual(await refresh("2027-03-09", async () => ({}), confirmed), confirmed);
+  assert.equal(await refresh("2027-03-10", async () => ({}), confirmed), null);
+  assert.equal(await refresh("2027-03-10", fetchJson, confirmed), null);
+});
+
 function section(id, name, environment, amenities = {}) {
   return { id, name, environment, pools: [], amenities, website: url, sources: { facts: { url, checkedAt: oldAt } } };
 }
