@@ -2453,7 +2453,10 @@ dialog.addEventListener("input", event => {
   const count = field.form.querySelector<HTMLElement>("#correction-count");
   if (count) count.textContent = t("reportCharactersLeft", { remaining: String(remaining), limit: String(field.maxLength) });
 });
-dialog.addEventListener("click", event => { if (event.target === dialog) requestDialogClose(); });
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) requestDialogClose();
+  else if (modal === "directions" && !event.defaultPrevented && (event.target as Element).closest("a[data-provider]")) dialog.close();
+});
 dialog.addEventListener("mousedown", event => {
   if ((event.target as Element).closest('[data-action="clear-picker-search"]') && document.activeElement?.id === "directory-picker-query") event.preventDefault();
 });
