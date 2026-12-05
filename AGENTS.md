@@ -31,6 +31,7 @@ Before asking the user to run a command on Lenovo, read `reports/lenovo-ssh-loca
 - Create temporary worktrees as subfolders of `C:\Users\joaki\source\repos\voltura-swim-worktrees`. Remove them with `git worktree remove` once the work is integrated and the checkout is clean. Preserve worktrees with local changes or unfinished work.
 - Keep agent worktree outputs and any deliberately retained artifacts under that same repos directory. Do not store them in AppData folders.
 - Record where each worktree was integrated. Use `git cherry-pick -x` for direct integrations and record the original commit IDs in the commit message when combining changes. Check current code before reapplying earlier work.
+- Keep `main` as the only local branch when work is complete. After verifying the intended changes are on `origin/main`, remove temporary worktrees and delete their branches, including branches integrated by cherry-pick or squash. Check `git branch --list` before reporting completion. If a branch still contains unintegrated work, preserve it and report what is pending.
 - Name subagents after their assignment. Reuse a subagent only for follow-up work on the same assignment.
 
 ## Security reviews
