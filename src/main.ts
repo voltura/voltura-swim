@@ -964,7 +964,11 @@ function renderResults() {
       <div id="favorite-cards" ${showFavoriteCards ? `class="${cardClass} favorite-cards"` : "hidden"}>
         ${showFavoriteCards ? resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites) : ""}</div></section>` : "";
     const listActions = view === "list" && listResults.length >= (guide ? 1 : listPageSize) ? `<div class="more-results">
-      ${listResults.length > visibleCards ? `<button type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>` : ""}
+      ${listResults.length > visibleCards ? `<button id="more-results-button" type="button" class="button" data-action="more-results"
+        aria-haspopup="menu" aria-controls="more-results-menu" aria-expanded="false">${tHtml("showMore")}</button>
+        <div id="more-results-menu" class="results-context-menu" popover="manual" role="menu" aria-labelledby="more-results-button">
+          <button type="button" role="menuitem" tabindex="-1" data-action="all-results">${icon("list", 17)}${tHtml("showAll")}</button>
+        </div>` : ""}
       ${backToTopButton(t("backToTop"), guide ? "conditional" : "inline")}</div>` : "";
     const matchingCards = listResults.length
       ? `<div class="${cardClass}" id="filtered-cards"${guide ? " data-back-to-top-list" : ""}>${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
@@ -1614,6 +1618,60 @@ root.addEventListener("mousedown", event => {
   if (target.closest('[data-action="clear-search"]') && document.activeElement?.id === "query") event.preventDefault();
 });
 
+function showResultsMenu(trigger: HTMLElement, point?: { x: number; y: number }) {
+  const menu = root.querySelector<HTMLElement>("#more-results-menu");
+  if (!menu || typeof menu.showPopover !== "function") return false;
+  const anchor = trigger.getBoundingClientRect();
+  const { x, y } = point ?? { x: anchor.left, y: anchor.bottom + 4 };
+  if (!menu.matches(":popover-open")) {
+    trigger.focus({ preventScroll: true });
+    menu.showPopover();
+  }
+  const { clientWidth, clientHeight } = document.documentElement;
+  const { width, height } = menu.getBoundingClientRect();
+  menu.style.left = `${Math.max(8, Math.min(x, clientWidth - width - 8))}px`;
+  menu.style.top = `${Math.max(8, y + height > clientHeight - 8 ? (point ? y : anchor.top - 4) - height : y)}px`;
+  menu.querySelector("button")?.focus({ preventScroll: true });
+  return true;
+}
+
+root.addEventListener("contextmenu", event => {
+  const trigger = (event.target as Element).closest<HTMLElement>("#more-results-button");
+  const point = event.clientX || event.clientY ? { x: event.clientX, y: event.clientY } : undefined;
+  if (trigger && showResultsMenu(trigger, point)) event.preventDefault();
+});
+
+root.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    const menu = root.querySelector<HTMLElement>("#more-results-menu:popover-open");
+    if (menu) {
+      event.preventDefault();
+      menu.hidePopover();
+      root.querySelector<HTMLElement>("#more-results-button")?.focus({ preventScroll: true });
+    }
+    return;
+  }
+  if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return;
+  const trigger = (event.target as Element).closest<HTMLElement>("#more-results-button");
+  if (trigger && showResultsMenu(trigger)) event.preventDefault();
+});
+
+root.addEventListener("beforetoggle", event => {
+  if ((event.target as Element).id === "more-results-menu") {
+    root.querySelector("#more-results-button")?.setAttribute("aria-expanded", String((event as ToggleEvent).newState === "open"));
+  }
+}, true);
+
+root.addEventListener("focusout", event => {
+  const menu = (event.target as Element).closest<HTMLElement>("#more-results-menu");
+  if (menu?.matches(":popover-open") && !menu.contains(event.relatedTarget as Node | null)) menu.hidePopover();
+});
+
+document.addEventListener("pointerdown", event => {
+  const menu = root.querySelector<HTMLElement>("#more-results-menu:popover-open");
+  if (menu && !menu.contains(event.target as Node)) menu.hidePopover();
+}, true);
+
 document.addEventListener("click", event => {
   const clicked = (event.target as Element).closest<HTMLElement>("button, a[data-nav], a[data-english-page]");
   if (!clicked) return;
@@ -1730,17 +1788,19 @@ document.addEventListener("click", event => {
     syncFilters();
     renderResults();
   }
-  if (action === "more-results") {
+  if (action === "more-results" || action === "all-results") {
     const cards = root.querySelector<HTMLElement>("#filtered-cards");
     if (cards) {
       const firstAdded = visibleCards;
-      const nextVisibleCards = Math.min(visibleCards + listPageSize, listResults.length);
+      const nextVisibleCards = action === "all-results" ? listResults.length : Math.min(visibleCards + listPageSize, listResults.length);
       cards.insertAdjacentHTML("beforeend", resultCards(listResults, firstAdded, nextVisibleCards));
       visibleCards = nextVisibleCards;
-      const added = [...cards.children].slice(firstAdded);
       initializeCards(cards);
-      if (visibleCards === listResults.length) clicked.remove();
-      added[0]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
+      if (visibleCards === listResults.length) {
+        root.querySelector("#more-results-menu")?.remove();
+        root.querySelector("#more-results-button")?.remove();
+      }
+      cards.children[firstAdded]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
     }
   }
   if (action === "jump-to-results") scrollToFilteredResults();

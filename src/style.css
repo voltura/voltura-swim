@@ -298,6 +298,11 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-summary dt { color:var(--subtle); }
 .coverage-summary dd { margin:4px 0 0; font-size:1.55rem; font-weight:750; font-variant-numeric:tabular-nums; }
 .more-results { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding-top:16px; }
+.results-context-menu { inset:auto; margin:0; max-width:calc(100vw - 16px); min-width:min(10rem, calc(100vw - 16px)); padding:4px;
+  border:1px solid var(--edge); border-radius:10px; background:var(--surface); color:var(--ink); box-shadow:var(--shadow); }
+.results-context-menu button { display:flex; align-items:center; gap:8px; width:100%; min-height:44px;
+  border:0; border-radius:6px; padding:6px 12px; background:transparent; color:inherit; text-align:start; }
+.results-context-menu button:is(:hover, :focus-visible) { background:var(--tint); }
 #floating-back-to-top {
   position:fixed; right:max(16px, env(safe-area-inset-right)); bottom:max(20px, env(safe-area-inset-bottom));
   z-index:4; width:max-content; box-shadow:var(--shadow); visibility:hidden;

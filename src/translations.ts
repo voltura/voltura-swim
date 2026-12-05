@@ -42,6 +42,11 @@ const keys = [
 const geographyKeys = ["location", "county", "allCounties", "municipality", "allMunicipalities", "nearMe", "radius", "showMore", "backToTop", "yourLocation", "mixed",
   "browseCounties", "poolStatistics", "listedPools", "oneListedPool", "listedPoolsCount", "municipalitiesListed", "countiesListed", "mostListedPools",
   "noPoolsListed", "allPoolsInCounty", "babysim", "fullscreenMap", "exitFullscreenMap"] as const satisfies readonly Message[];
+const showAllCopy: Record<Exclude<Language, "en">, string> = {
+  sv: "Visa alla", da: "Vis alle", de: "Alle anzeigen", es: "Mostrar todo", fr: "Tout afficher", is: "Sýna allar",
+  it: "Mostra tutte", ja: "すべて表示", nl: "Toon alle", nb: "Vis alle", pl: "Pokaż wszystkie", fi: "Näytä kaikki",
+  "pt-BR": "Mostrar todas", "pt-PT": "Mostrar todas", "zh-TW": "顯示全部",
+};
 const facilityAmenitiesCopy: Record<Exclude<Language, "en">, string> = {
   sv: "Anläggningens utbud",
   da: "Anlæggets faciliteter",
@@ -196,6 +201,7 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
   "zh-TW": "地區|省|所有省|市鎮|所有市鎮|我附近|搜尋半徑|顯示更多|回到頂端|你的位置|室內與室外|依省份瀏覽|游泳池統計|已收錄的游泳池|已收錄 1 座游泳池|已收錄 {count} 座游泳池|已有游泳池收錄的市鎮|已有游泳池收錄的省份|收錄游泳池最多的市鎮|此省份尚未收錄游泳池。|查看 {county} 的所有游泳池|嬰兒游泳|全螢幕顯示地圖|離開地圖全螢幕",
 }).map(([locale, copy]) => [locale, {
   ...Object.fromEntries(copy.split("|").map((label, index) => [geographyKeys[index], label])),
+  showAll: showAllCopy[locale as Exclude<Language, "en">],
   sortCount: coverageSortCopy[locale as Exclude<Language, "en">][0],
   zoomIn: mapTooltipCopy[locale as Exclude<Language, "en">][0],
   zoomOut: mapTooltipCopy[locale as Exclude<Language, "en">][1],
