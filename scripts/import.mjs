@@ -27,6 +27,8 @@ import { importCityClasses, importMedleyClasses, applyClassTimetables } from "./
 import { applyReviewedContacts } from "./reviewed-contacts.mjs";
 import admissionSources from "../data/admission-sources.json" with { type: "json" };
 import { refreshAdmission } from "./admission.mjs";
+import accessibilitySources from "../data/accessibility-sources.json" with { type: "json" };
+import { refreshReviewedAccessibility } from "./reviewed-accessibility.mjs";
 
 const checkedIn = new URL("../public/data/catalog.v1.json", import.meta.url);
 const target = process.env.SWIM_DATA_DIR
@@ -334,6 +336,7 @@ const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
   trySource("Medley group training", () => importMedleyClasses(fetchOfficial, trySource, facilities, today, stamp)),
   refreshAdmission(facilities, admissionSources, previousSections, fetchOfficial, trySource, stamp, today),
+  refreshReviewedAccessibility(facilities, accessibilitySources, previousSections, fetchOfficial, trySource, stamp),
 ]);
 applyClassTimetables(facilities, previous?.facilities ?? [], today, cityClasses, medleyClasses);
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>

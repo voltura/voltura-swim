@@ -4,7 +4,7 @@ export function applyAccessibilityGuide(section, prior, url, checkedAt, guide) {
   const old = prior?.amenities.accessible;
   const prefix = "Tillgänglighet – ";
   const oldNote = prior?.visit?.notes.find(note => note.startsWith(prefix));
-  const evidence = guide?.description ? { available: true, source: { url, checkedAt } } :
+  const evidence = guide?.description ? { available: guide.available ?? true, source: { url, checkedAt } } :
     !guide && old?.source?.url === url ? old : undefined;
   if (evidence) section.amenities.accessible = evidence;
   else if (section.amenities.accessible?.source?.url === url) delete section.amenities.accessible;
