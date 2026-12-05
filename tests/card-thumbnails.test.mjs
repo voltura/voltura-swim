@@ -13,7 +13,10 @@ test("one run processes the entire backlog and keeps identical thumbnails at the
   const catalogue = { facilities: urls.map((url, i) => ({
     id: String(i), name: "Pool " + i, sections: [{ id: "section-" + i, photos: [{ url, caption: "Pool", cover: true }] }],
   })) };
+  const preview = "https://pool.example/preview.jpg";
+  catalogue.facilities[5].sections[0].photos[0].preview = preview;
   const photos = new Map(urls.map(url => [url, Buffer.from(url)]));
+  photos.set(preview, photos.get(urls[5]));
   photos.set(urls[3], photos.get(urls[2]));
   const legacyHash = "9".repeat(64);
   const legacy = "thumbs/" + legacyHash + "-400.webp";
@@ -40,23 +43,26 @@ test("one run processes the entire backlog and keeps identical thumbnails at the
   const generated = [];
   const generate = async (_, url) => {
     generated.push(url);
-    if (simulateFailures && url === urls[4]) {
+    if (url === urls[5] || simulateFailures && url === urls[4]) {
       throw Object.assign(new Error("Encoder exited"), { stderr: Buffer.from("HTTP 404 for " + url) });
     }
     return photos.get(url);
   };
   const refs = await publishCardThumbnails(remote, state, catalogue, { now: 1, generate });
-  assert.equal(generated.length, 800);
+  assert.equal(generated.length, 801);
+  assert.ok(generated.includes(preview));
   assert.equal(Object.keys(refs).length, 798);
   assert.equal(refs[urls[1]], undefined);
   assert.equal(refs[urls[4]], undefined);
+  assert.ok(refs[urls[5]]);
+  assert.equal(refs[preview], undefined);
   assert.equal(refs[urls[0]], remote.url + "thumbs/" + legacyHash);
   assert.equal(refs[urls[2]], refs[urls[3]]);
   assert.ok([...assets.keys()].filter(name => name.endsWith(".webp")).every(name => name.endsWith("-400.webp")));
 
   simulateFailures = false;
   const recovered = await publishCardThumbnails(remote, state, catalogue, { now: 2, generate });
-  assert.equal(generated.length, 802);
+  assert.equal(generated.length, 803);
   assert.equal(Object.keys(recovered).length, 800);
   const uploads = attempted.length;
   const unchanged = await publishCardThumbnails(remote, state, catalogue, { now: 16 * 86400000, generate });

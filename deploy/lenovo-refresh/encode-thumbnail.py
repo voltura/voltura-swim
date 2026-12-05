@@ -10,7 +10,8 @@ from urllib.parse import urljoin, urlsplit
 from PIL import Image, ImageOps
 
 MAX_BYTES = 12 * 1024 * 1024
-Image.MAX_IMAGE_PIXELS = 24_000_000
+MAX_DECODED_PIXELS = 24_000_000
+Image.MAX_IMAGE_PIXELS = 40_000_000
 
 
 class PublicHTTPSConnection(http.client.HTTPSConnection):
@@ -63,7 +64,10 @@ def download(url):
 
 def encode(raw):
     with Image.open(io.BytesIO(raw), formats=("JPEG", "PNG", "WEBP", "AVIF", "GIF")) as source:
-        if source.width * source.height > Image.MAX_IMAGE_PIXELS:
+        pixels = source.width * source.height
+        if source.format == "JPEG" and MAX_DECODED_PIXELS < pixels <= Image.MAX_IMAGE_PIXELS:
+            source.draft(source.mode, (800, 800))
+        if source.width * source.height > MAX_DECODED_PIXELS:
             raise ValueError("Photo exceeds the pixel limit")
         oriented = ImageOps.exif_transpose(source)
         mode = "RGBA" if "A" in oriented.getbands() or "transparency" in oriented.info else "RGB"

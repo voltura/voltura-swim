@@ -47,12 +47,12 @@ export async function publishCardThumbnails(remote, state, catalogue, {
   const bySection = facilityThumbnails(catalogue.facilities);
   for (const facility of catalogue.facilities) for (const section of facility.sections) {
     const photo = bySection.get(section.id);
-    if (photo) coverPhotos.set(photo.url, facility.name);
+    if (photo) coverPhotos.set(photo.url, { facility: facility.name, preview: photo.preview });
   }
 
   const records = new Map();
   const due = [];
-  for (const [url, facility] of coverPhotos) {
+  for (const [url, { facility, preview }] of coverPhotos) {
     const stored = previous?.[url];
     const priorStem = catalogue.cardThumbnails?.[url];
     const previousHash = priorStem?.startsWith(prefix) ? priorStem.slice(prefix.length) : undefined;
@@ -60,7 +60,7 @@ export async function publishCardThumbnails(remote, state, catalogue, {
     const record = { hash, digest: hash && hashPattern.test(stored?.digest) ? stored.digest : undefined,
       retryAt: Number.isFinite(stored?.retryAt) ? stored.retryAt : 0 };
     records.set(url, record);
-    if (!hash || record.retryAt <= now) due.push({ url, facility, record });
+    if (!hash || record.retryAt <= now) due.push({ url, facility, preview, record });
   }
   // Fill missing entries before refreshing an existing thumbnail.
   due.sort((a, b) => Number(Boolean(a.record.hash)) - Number(Boolean(b.record.hash)) || a.record.retryAt - b.record.retryAt);
@@ -77,10 +77,13 @@ export async function publishCardThumbnails(remote, state, catalogue, {
       const queue = due.values();
       const uploads = new Map();
       await Promise.all(Array.from({ length: 5 }, async () => {
-        for (const { url, facility, record } of queue) {
+        for (const { url, facility, preview, record } of queue) {
           if (signal.aborted) return;
           try {
-            const bytes = await generate(python, url, signal);
+            const bytes = await generate(python, url, signal).catch(error => {
+              if (!preview || preview === url || signal.aborted) throw error;
+              return generate(python, preview, signal);
+            });
             const digest = createHash("sha256").update(bytes).digest("hex");
             // Compare bytes once for older thumbnails whose filename used a hash of both sizes.
             const legacy = record.hash && !record.digest && await remote.get(thumbnailFile(record.hash));
