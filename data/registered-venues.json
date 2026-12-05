@@ -49592,7 +49592,31 @@
         }
       ]
     },
-    "hotel": "Radisson Blu Scandinavia Hotel"
+    "hotel": "Radisson Blu Scandinavia Hotel",
+    "photoSources": [
+      {
+        "url": "https://www.hagabadet.se/hagabadets-oaser/hagabadet-drottningtorget/",
+        "images": [
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2026/01/1488x992-Mija-omslagsbild-1536x1024.jpg.webp",
+            "preview": "https://www.hagabadet.se/wp-content/uploads/2026/01/1488x992-Mija-omslagsbild-768x512.jpg.webp",
+            "caption": "Poolen med massagestrålar på Hagabadet Drottningtorget"
+          },
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2023/05/hagabadet_221121_0030-Edit-Edit-1536x1025.jpg.webp",
+            "caption": "Relaxytan vid poolen på Hagabadet Drottningtorget"
+          },
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2023/06/Drottningtorget-Massage-High-Res-27-1536x1024.jpg.webp",
+            "caption": "Koppningsmassage på Hagabadet Drottningtorget"
+          },
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2024/11/header-rodljus-2560x1440-1-1536x864.jpg.webp",
+            "caption": "Rödljusterapi på Hagabadet Drottningtorget"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "marstrands-kurhotell-utomhuspool",
