@@ -4,7 +4,7 @@ import { favoriteTranslations, geographyTranslations, placesThemeTranslations, p
 
 export const english = {
   heading: "Find a place to swim", intro: "Swimming pools in Sweden",
-  search: "Search by name, address or district", openNow: "Open now", filters: "Filters",
+  search: "Search by name, address or district", clearSearch: "Clear search", openNow: "Open now", filters: "Filters",
   filterNote: "Some pools may be missing from filtered results.", filterHelpTitle: "How filters work",
   filterHelpBody: "A pool may have, **for example, a sauna** even if we haven’t confirmed it. Try removing a filter to see more pools.",
   list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
@@ -143,7 +143,15 @@ const swedishRatings: Partial<Record<Message, string>> = {
   ratingsUnavailable: "Betygen är tillfälligt otillgängliga.",
 };
 
+const clearSearchLabels: Record<Language, string> = {
+  da: "Ryd søgning", de: "Suche leeren", en: english.clearSearch, es: "Borrar búsqueda", fr: "Effacer la recherche",
+  is: "Hreinsa leit", it: "Cancella ricerca", ja: "検索をクリア", nl: "Zoekopdracht wissen", nb: "Tøm søk",
+  pl: "Wyczyść wyszukiwanie", fi: "Tyhjennä haku", "pt-BR": "Limpar busca", "pt-PT": "Limpar pesquisa",
+  sv: "Rensa sökning", "zh-TW": "清除搜尋",
+};
+
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}) {
+  if (message === "clearSearch") return clearSearchLabels[locale];
   const text = locale === "en" ? english[message] : (locale === "sv" ? swedishRatings[message] : undefined) ??
     reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ?? geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
   return text.replace(/\{(\w+)\}/gu, (token, key: string) => {

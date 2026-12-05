@@ -50565,5 +50565,100 @@
         ]
       }
     ]
+  },
+  {
+    "id": "haga-slott-spa",
+    "name": "Haga Slott Spa",
+    "operator": "Haga Slott",
+    "municipalityCode": "0381",
+    "format": "factsOnly",
+    "url": "https://hagaslott.se/dagspa/",
+    "factsUrl": "https://hagaslott.se/spa/",
+    "requiredText": "Dagspa och lunch",
+    "environment": "indoor",
+    "district": "Enköping",
+    "address": "Haga slottsallé 1",
+    "location": [
+      59.60422,
+      17.0497
+    ],
+    "contact": {
+      "phone": "0171-41 47 00",
+      "email": "info@hagaslott.se"
+    },
+    "reservationOnly": true,
+    "pools": [
+      {
+        "name": "Uppvärmd pool med sittplatser",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallvattenbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "booking": [
+      {
+        "title": "Dagspapriser och bokning via telefon eller e-post",
+        "url": "https://hagaslott.se/dagspa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspa med lunch kostar 650 kr måndag–torsdag. Paket med trerättersmiddag kostar 1 090 kr på vardagar.",
+        "På utvalda lördagar erbjuds dagspa med fyrarättersmiddag för 1 200 kr eller två timmars spa med fikabuffé för 625 kr. Platser till fikapaketet släpps en vecka före besöket.",
+        "Förbokning krävs. Kontakta slottet för datum och tider. Åldersgränsen är 18 år. Handduk och tofflor ingår och badrock kan hyras."
+      ],
+      "links": [
+        {
+          "title": "Pooler, bastur och spalounge",
+          "url": "https://hagaslott.se/spa/"
+        },
+        {
+          "title": "Lördagsspa och fikabuffé",
+          "url": "https://hagaslott.se/slottets-fikabuffe/"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://hagaslott.se/kontakt/"
+        }
+      ]
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://hagaslott.se/spa/",
+        "keys": [
+          "sauna",
+          "relaxArea",
+          "cafe"
+        ],
+        "evidence": {
+          "sauna": "torr- och ångbastu",
+          "relaxArea": "loungemiljöer med kamin",
+          "cafe": "erbjuder vi även tilltugg och drycker"
+        }
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://hagaslott.se/dagspa/",
+        "images": [
+          {
+            "url": "https://hagaslott.se/wp-content/uploads/Haga-slott-Spa-1-1-1024x683.jpg",
+            "preview": "https://hagaslott.se/wp-content/uploads/Haga-slott-Spa-1-1-768x512.jpg",
+            "caption": "Den uppvärmda poolen på Haga Slott"
+          }
+        ]
+      },
+      {
+        "url": "https://hagaslott.se/spa/",
+        "images": [
+          {
+            "url": "https://hagaslott.se/wp-content/uploads/2024/02/HejFoto_HejHagaSpa-7916-min-1024x681.jpg",
+            "caption": "Upplevelseduschar på Haga Slott"
+          }
+        ]
+      }
+    ]
   }
 ]

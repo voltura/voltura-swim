@@ -425,7 +425,9 @@ function catalogueView(activeView = view, sampleCard?: string) {
     <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
     <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a></p></div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
-    <label class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${example ? "" : e(filters.query)}"></label>
+    <div class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${example ? "" : e(filters.query)}">
+      <button type="button" class="icon-button search-clear" data-action="clear-search" aria-label="${tHtml("clearSearch")}"${example || !filters.query ? " hidden" : ""}>${icon("close", 19)}</button>
+    </div>
     <div class="controls"><div class="quick-filters">
        <button class="button open-filter" data-action="open-filter" aria-pressed="${filters.open}">${icon("clock", 20)}${tHtml("openNow")}</button>
        <button class="button" data-action="filters" aria-expanded="${extraOpen}" aria-controls="extra-filters">${icon("sliders", 19)}${tHtml("filters")}<span class="filter-count" hidden></span>${icon("down", 14)}</button>
@@ -850,6 +852,8 @@ function directoryTitle() {
 function renderResults() {
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
+  const clearSearch = root.querySelector<HTMLButtonElement>('[data-action="clear-search"]');
+  if (clearSearch) clearSearch.hidden = !filters.query;
   const guide = guideDirectoryScope();
   const { includeSection, ...scope } = guide ?? {};
   const activeFilters = guide ? { ...initialFilters(), ...scope, operator: guideOperator } : filters;
@@ -1605,6 +1609,11 @@ window.addEventListener("storage", event => {
   renderResults();
 });
 
+root.addEventListener("mousedown", event => {
+  const target = event.target as Element;
+  if (target.closest('[data-action="clear-search"]') && document.activeElement?.id === "query") event.preventDefault();
+});
+
 document.addEventListener("click", event => {
   const clicked = (event.target as Element).closest<HTMLElement>("button, a[data-nav], a[data-english-page]");
   if (!clicked) return;
@@ -1741,6 +1750,13 @@ document.addEventListener("click", event => {
   }
   if (action === "coverage-location") useLocation(undefined, true);
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
+  if (action === "clear-search") {
+    const input = root.querySelector<HTMLInputElement>("#query");
+    if (!input) return;
+    filters.query = input.value = "";
+    input.focus({ preventScroll: true });
+    renderResults();
+  }
   if (action === "clear") {
     if (guideDirectoryScope()) {
       guideOperator = "";
