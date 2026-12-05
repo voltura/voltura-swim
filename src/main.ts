@@ -2,7 +2,7 @@ import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
 import { updateCountyMapTooltips } from "./county-map";
-import { coveragePage, coveragePath, coverageView, directoryPath, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea } from "./coverage-view";
+import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
@@ -579,7 +579,7 @@ function detailMarkup(venue: Facility) {
   const county = municipality.slice(0, 2);
   const locations = [
     { code: municipality, name: municipalityName(municipality), path: municipalityPath(county, municipality) },
-    { code: county, name: countyName(county), path: directoryPath(county) },
+    { code: county, name: countyName(county), path: coveragePath("counties", county) },
   ].filter(({ name }) => name);
   return detail + `<section class="detail nearby-pools" aria-labelledby="nearby-pools-heading">
     <h2 id="nearby-pools-heading">${tHtml("nearbyPools")}</h2>
