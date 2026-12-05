@@ -49477,6 +49477,18 @@
   },
   {
     "id": "linneabassangen-uppsala",
+    "photoSources": [
+      {
+        "url": "https://linneassimskola.se/linneabassangen",
+        "publisher": "Linnéas Simskola",
+        "images": [
+          {
+            "url": "https://linneassimskola.se/sites/default/files/styles/full_tablet/public/2025-01/bassangen.png?itok=5UspcodK",
+            "caption": "Linnéabassängen med stjärnhimmel i taket."
+          }
+        ]
+      }
+    ],
     "name": "Linnéabassängen",
     "operator": "Linnéas simskola",
     "municipalityCode": "0380",
