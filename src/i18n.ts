@@ -92,7 +92,7 @@ export const english = {
   oneListedPool: "1 listed pool", listedPoolsCount: "{count} listed pools", municipalitiesListed: "Municipalities with listings",
   countiesListed: "Counties with listings", mostListedPools: "Municipalities with the most listed pools",
   noPoolsListed: "No pools are listed for this county yet.", allPoolsInCounty: "View all pools in {county}",
-  showMore: "Show more", showAll: "Show all", backToTop: "Back to top", yourLocation: "Your location",
+  showMore: "Show more", moreResultOptions: "More result options", showAll: "Show all", backToTop: "Back to top", yourLocation: "Your location",
   zoomIn: "Zoom in", zoomOut: "Zoom out", leafletAbout: "About Leaflet",
   mapLocate: "Show my location", mapLocationUnavailable: "Location is unavailable. Check your browser’s location permissions.",
   mapNoPins: "No mapped locations for these results. See the list for details.",

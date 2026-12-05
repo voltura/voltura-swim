@@ -1080,11 +1080,13 @@ function renderResults() {
       <div id="favorite-cards" ${showFavoriteCards ? `class="${cardClass} favorite-cards"` : "hidden"}>
         ${showFavoriteCards ? resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites) : ""}</div></section>` : "";
     const listActions = view === "list" && listResults.length >= (guide ? 1 : listPageSize) ? `<div class="more-results">
-      ${!showAllPending && listResults.length > visibleCards ? `<button id="more-results-button" type="button" class="button" data-action="more-results"
-        aria-haspopup="menu" aria-controls="more-results-menu" aria-expanded="false">${tHtml("showMore")}</button>
-        <div id="more-results-menu" class="results-context-menu" popover="manual" role="menu" aria-labelledby="more-results-button">
+      ${!showAllPending && listResults.length > visibleCards ? `<div class="results-paging">
+        <button id="more-results-button" type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>
+        <button id="more-results-toggle" type="button" class="button" data-action="more-results-menu"
+          aria-label="${tHtml("moreResultOptions")}" aria-haspopup="menu" aria-controls="more-results-menu" aria-expanded="false">${icon("chevron", 18)}</button>
+        <div id="more-results-menu" class="results-context-menu" role="menu" hidden aria-labelledby="more-results-toggle">
           <button type="button" role="menuitem" tabindex="-1" data-action="all-results">${icon("list", 17)}${tHtml("showAll")}</button>
-        </div>` : ""}
+        </div></div>` : ""}
       ${backToTopButton(t("backToTop"), guide ? "conditional" : "inline")}</div>` : "";
     const matchingCards = listResults.length
       ? `<div class="${cardClass}" id="filtered-cards"${guide ? " data-back-to-top-list" : ""}>${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
@@ -1815,17 +1817,27 @@ root.addEventListener("mousedown", event => {
   if (target.closest('[data-action="clear-search"]') && document.activeElement?.id === "query") event.preventDefault();
 });
 
+function openResultsMenu() {
+  return root.querySelector<HTMLElement>("#more-results-menu:not([hidden])");
+}
+
+function closeResultsMenu(menu: HTMLElement) {
+  menu.hidden = true;
+  root.querySelector("#more-results-toggle")?.setAttribute("aria-expanded", "false");
+}
+
 function showResultsMenu(trigger: HTMLElement, point?: { x: number; y: number }) {
-  const menu = root.querySelector<HTMLElement>("#more-results-menu");
-  if (!menu || typeof menu.showPopover !== "function") return false;
-  const anchor = trigger.getBoundingClientRect();
-  const { x, y } = point ?? { x: anchor.left, y: anchor.bottom + 4 };
-  if (!menu.matches(":popover-open")) {
-    trigger.focus({ preventScroll: true });
-    menu.showPopover();
-  }
+  const group = trigger.closest(".results-paging");
+  const menu = group?.querySelector<HTMLElement>("#more-results-menu");
+  if (!group || !menu) return false;
+  const anchor = group.getBoundingClientRect();
+  menu.dataset.trigger = trigger.id;
+  menu.hidden = false;
+  root.querySelector("#more-results-toggle")?.setAttribute("aria-expanded", "true");
   const { clientWidth, clientHeight } = document.documentElement;
   const { width, height } = menu.getBoundingClientRect();
+  const x = point?.x ?? anchor.right - width;
+  const y = point?.y ?? anchor.bottom + 4;
   menu.style.left = `${Math.max(8, Math.min(x, clientWidth - width - 8))}px`;
   menu.style.top = `${Math.max(8, y + height > clientHeight - 8 ? (point ? y : anchor.top - 4) - height : y)}px`;
   menu.querySelector("button")?.focus({ preventScroll: true });
@@ -1833,40 +1845,29 @@ function showResultsMenu(trigger: HTMLElement, point?: { x: number; y: number })
 }
 
 root.addEventListener("contextmenu", event => {
-  const trigger = (event.target as Element).closest<HTMLElement>("#more-results-button");
+  const trigger = (event.target as Element).closest<HTMLElement>("#more-results-button, #more-results-toggle");
   const point = event.clientX || event.clientY ? { x: event.clientX, y: event.clientY } : undefined;
   if (trigger && showResultsMenu(trigger, point)) event.preventDefault();
 });
 
 root.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    const menu = root.querySelector<HTMLElement>("#more-results-menu:popover-open");
+  if (event.key === "Escape" || event.key === "Tab") {
+    const menu = openResultsMenu();
     if (menu) {
-      event.preventDefault();
-      menu.hidePopover();
-      root.querySelector<HTMLElement>("#more-results-button")?.focus({ preventScroll: true });
+      if (event.key === "Escape") event.preventDefault();
+      closeResultsMenu(menu);
+      document.getElementById(menu.dataset.trigger ?? "")?.focus({ preventScroll: true });
     }
     return;
   }
   if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return;
-  const trigger = (event.target as Element).closest<HTMLElement>("#more-results-button");
+  const trigger = (event.target as Element).closest<HTMLElement>("#more-results-button, #more-results-toggle");
   if (trigger && showResultsMenu(trigger)) event.preventDefault();
 });
 
-root.addEventListener("beforetoggle", event => {
-  if ((event.target as Element).id === "more-results-menu") {
-    root.querySelector("#more-results-button")?.setAttribute("aria-expanded", String((event as ToggleEvent).newState === "open"));
-  }
-}, true);
-
-root.addEventListener("focusout", event => {
-  const menu = (event.target as Element).closest<HTMLElement>("#more-results-menu");
-  if (menu?.matches(":popover-open") && !menu.contains(event.relatedTarget as Node | null)) menu.hidePopover();
-});
-
 document.addEventListener("pointerdown", event => {
-  const menu = root.querySelector<HTMLElement>("#more-results-menu:popover-open");
-  if (menu && !menu.contains(event.target as Node)) menu.hidePopover();
+  const menu = openResultsMenu();
+  if (menu && !(event.target as Element).closest("#more-results-menu, #more-results-toggle")) closeResultsMenu(menu);
 }, true);
 
 document.addEventListener("click", event => {
@@ -1987,6 +1988,13 @@ document.addEventListener("click", event => {
     syncFilters();
     renderResults();
   }
+  if (action === "more-results-menu") {
+    const menu = openResultsMenu();
+    if (menu) {
+      closeResultsMenu(menu);
+      clicked.focus({ preventScroll: true });
+    } else showResultsMenu(clicked);
+  }
   if (action === "more-results" || action === "all-results") {
     const cards = root.querySelector<HTMLElement>("#filtered-cards");
     if (cards && !showAllPending) {
@@ -1994,8 +2002,7 @@ document.addEventListener("click", event => {
       showAllPending = action === "all-results";
       appendCards(cards, Math.min(visibleCards + (showAllPending ? appendBatchSize : listPageSize), listResults.length));
       if (showAllPending || visibleCards === listResults.length) {
-        root.querySelector("#more-results-menu")?.remove();
-        root.querySelector("#more-results-button")?.remove();
+        root.querySelector(".results-paging")?.remove();
       }
       cards.children[firstAdded]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
       if (showAllPending) continueShowingAll(cards);
