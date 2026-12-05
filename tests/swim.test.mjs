@@ -6182,14 +6182,13 @@ test("installation help follows the browser and device and preferences cover all
   const iosSafari = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148 Safari/604.1";
   const chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/145.0.0.0 Safari/537.36";
   const ipadSafari = iosSafari.replace(/iPhone[^)]*/, "Macintosh; Intel Mac OS X 10_15_7");
-  assert.equal(installGuidance({ userAgent: iosSafari, platform: "iPhone", maxTouchPoints: 5 }, false), "ios");
-  assert.equal(installGuidance({ userAgent: iosSafari.replace("Version/", "CriOS/"), platform: "iPhone", maxTouchPoints: 5 }, false), "installIOSChrome");
-  assert.equal(installGuidance({ userAgent: ipadSafari, platform: "MacIntel", maxTouchPoints: 5 }, false), "ios");
-  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, false), "installDesktop");
-  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, false, true), "installDesktopPrompt");
-  assert.equal(installGuidance({ userAgent: chrome + " Edg/145.0", platform: "Win32", maxTouchPoints: 0 }, false), "installEdge");
-  assert.equal(installGuidance({ userAgent: chrome.replace("Windows NT 10.0; Win64; x64", "Linux; Android 15"), platform: "Linux", maxTouchPoints: 5 }, false), "android");
-  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, true, true), "installInstalled");
+  assert.equal(installGuidance({ userAgent: iosSafari, platform: "iPhone", maxTouchPoints: 5 }), "ios");
+  assert.equal(installGuidance({ userAgent: iosSafari.replace("Version/", "CriOS/"), platform: "iPhone", maxTouchPoints: 5 }), "installIOSChrome");
+  assert.equal(installGuidance({ userAgent: ipadSafari, platform: "MacIntel", maxTouchPoints: 5 }), "ios");
+  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }), "installDesktop");
+  assert.equal(installGuidance({ userAgent: chrome, platform: "Win32", maxTouchPoints: 0 }, true), "installDesktopPrompt");
+  assert.equal(installGuidance({ userAgent: chrome + " Edg/145.0", platform: "Win32", maxTouchPoints: 0 }), "installEdge");
+  assert.equal(installGuidance({ userAgent: chrome.replace("Windows NT 10.0; Win64; x64", "Linux; Android 15"), platform: "Linux", maxTouchPoints: 5 }), "android");
   assert.equal(formatLengths([25, 50], "en", "metric"), "25/50 m");
   assert.equal(formatLengths([25, 50], "en", "imperial"), "82/164 ft");
   const flagPaths = Object.keys(languages).map(language => new URL(`../public/flags/${languageFlags[language]}.svg`, import.meta.url));
@@ -6199,7 +6198,7 @@ test("installation help follows the browser and device and preferences cover all
     assert.ok(translate(language, "installDesktopPrompt", { install }).includes(install), language);
   }
   for (const language of Object.keys(languages).filter(language => language !== "en")) {
-    for (const key of ["availability", "installDesktop", "installDesktopPrompt", "installIOSOther", "installAndroidOther", "installInstalled", "distanceUnits"]) {
+    for (const key of ["availability", "installDesktop", "installDesktopPrompt", "installIOSOther", "installAndroidOther", "installFailed", "distanceUnits"]) {
       assert.notEqual(translate(language, key), english[key], `${language}: ${key}`);
     }
   }

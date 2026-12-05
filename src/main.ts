@@ -1292,8 +1292,8 @@ function showSettings(showInstall = false) {
   const flags = `<option value="auto"${displayedLanguage === "auto" ? " selected" : ""}>${icon("globe", 18)}<span>${tHtml("automatic")}</span></option>`
     + Object.entries(languages).map(([key, name]) => `<option lang="${e(key)}" value="${e(key)}"${key === displayedLanguage ? " selected" : ""}>${flagStart(key as keyof typeof languages)}<span>${e(name)}</span></option>`).join("");
   const installed = isInstalled();
-  const canPrompt = Boolean(installEvent) && !installed;
-  const installation = `<details${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml(installGuidance(navigator, installed, canPrompt), { install: t("install") })}</p>
+  const canPrompt = Boolean(installEvent);
+  const installation = installed ? "" : `<details data-install-settings${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml(installGuidance(navigator, canPrompt), { install: t("install") })}</p>
     ${canPrompt ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
   modalContent("settings", t("settings"), `<div class="settings-fields">
     <div class="preference-group">
@@ -2043,7 +2043,14 @@ window.addEventListener("popstate", () => {
 window.addEventListener("online", () => { render(); void loadCatalogue(false); });
 window.addEventListener("offline", () => render());
 window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installEvent = event as InstallEvent; });
-window.addEventListener("appinstalled", () => { installedHere = true; installEvent = undefined; root.querySelector('[data-action="install"]')?.remove(); });
+window.addEventListener("appinstalled", () => {
+  installedHere = true;
+  installEvent = undefined;
+  root.querySelector('[data-action="install"]')?.remove();
+  const installation = dialog.querySelector("[data-install-settings]");
+  if (installation?.contains(document.activeElement)) dialog.querySelector<HTMLElement>('[data-action="close"]')?.focus();
+  installation?.remove();
+});
 dark.addEventListener("change", () => applySettings());
 
 async function loadSourceCopy() {

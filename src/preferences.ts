@@ -29,8 +29,7 @@ export function formatDistance(kilometres: number, locale: Language, units: Dist
   return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value) + " " + unit;
 }
 
-export function installGuidance(nav: Pick<Navigator, "userAgent" | "platform" | "maxTouchPoints">, installed: boolean, canPrompt = false): Message {
-  if (installed) return "installInstalled";
+export function installGuidance(nav: Pick<Navigator, "userAgent" | "platform" | "maxTouchPoints">, canPrompt = false): Message {
   const agent = nav.userAgent;
   const embedded = /GSA\/|FBAN|FBAV|Instagram|Line\/|; wv\)|\bVersion\/.*Chrome\//iu.test(agent);
   const safari = !embedded && /Safari\//iu.test(agent) && /Version\//iu.test(agent) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/iu.test(agent);

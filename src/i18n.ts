@@ -66,7 +66,6 @@ export const english = {
   installMac: "In Safari on macOS Sonoma 14 or later, choose File → Add to Dock, then click Add.",
   installAndroidOther: "Open this page in Chrome on Android. Tap More (⋮) → Install and create shortcut → Install and follow the on-screen instructions.",
   installOther: "Open this page in desktop Chrome. Choose More (⋮) → Cast, save, and share → Install page as app…, then confirm installation.",
-  installInstalled: "You’re already using the installed app.",
   installFailed: "The install prompt could not open. Try your browser’s installation menu.",
   updateReady: "An update is ready", updateNow: "Update now", updateLater: "Later", updateHint: "Your preferences will stay saved.",
   checkUpdates: "Check for updates", updateChecking: "Checking for updates…", updateCurrent: "You’re up to date", updateOffline: "Connect to check for updates.", updateFailed: "Could not check for updates. Try again.",
