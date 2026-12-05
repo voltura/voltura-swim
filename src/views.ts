@@ -125,6 +125,11 @@ function directionsButton(facility: Facility, t: Translate, area?: string) {
   return `<button class="button directions" ${offered ? `data-directions="${e(facility.id)}"${area ? ` data-area="${e(area)}"` : ""}` : "disabled"}>${icon("directions", 17)}${e(t(offered ? "directions" : "noLocation"))}</button>`;
 }
 
+export function facilityCardRoute({ facility, sections, planned }: DirectoryResult) {
+  const area = sections.length === 1 && facility.sections.length > 1 ? sections[0].id : undefined;
+  return { area, link: areaPath(facility.id, area, planned) };
+}
+
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
   { compact, expanded, favorite, reorderable, index, cardThumbnails, failedThumbnails, rating, matchesFilters, sources }: { compact: boolean; expanded: boolean; favorite: boolean;
     reorderable: boolean; index: number; cardThumbnails?: Readonly<Record<string, string>>; failedThumbnails: ReadonlySet<string>; rating?: PoolRating; matchesFilters?: boolean;
@@ -146,8 +151,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     .some(notice => notice && visitDisruption(section, notice, today)));
   const distance = nearest ? formatDistance(km, locale, units) : "";
   const distancePill = distance ? `<span class="distance">${e(distance)}</span>` : "";
-  const area = sections.length === 1 && facility.sections.length > 1 ? sections[0].id : undefined;
-  const link = areaPath(facility.id, area, planned);
+  const { area, link } = facilityCardRoute(result);
   const title = `<h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>`;
   const favoriteButton = `<button type="button" class="favorite-button" data-action="favorite" aria-pressed="${favorite}"
     aria-label="${e(t("favoritePool", { name: facility.name }))}" title="${e(t(favorite ? "favoriteRemove" : "favoriteAdd"))}">${icon("heart", 20)}</button>`;

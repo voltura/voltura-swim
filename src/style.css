@@ -357,6 +357,9 @@ legend { padding:0; font-weight:680; }
   }
   #filtered-cards > .compact-card:nth-child(n+5) { contain-intrinsic-block-size:auto 65px; }
 }
+#filtered-cards[data-card-window] { overflow-anchor:none; }
+#filtered-cards > .card[data-window-placeholder] { display:flex; align-items:center; }
+#filtered-cards > .card[data-window-placeholder] h2 { margin:0; font-size:1.04rem; overflow-wrap:anywhere; }
 #filtered-cards .card-features:not([data-expanded]) { flex-wrap:nowrap; min-height:32px; overflow:clip; }
 #filtered-cards .card-features:not([data-expanded]):focus-within { overflow:visible; }
 .guide-directory .controls { margin-bottom:12px; }

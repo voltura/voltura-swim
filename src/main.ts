@@ -1,6 +1,7 @@
 import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
+import { firstVisibleCard, observeCardWindow } from "./card-window";
 import { updateCountyMapTooltips } from "./county-map";
 import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, type Filters, type Sort } from "./directory";
@@ -26,7 +27,7 @@ import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
-import { backToTopButton, coverageLocationButton, facilityCard, facilityDetail, formattedDate, laneRows, statusText, type DetailTab, type ViewContext } from "./views";
+import { backToTopButton, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, statusText, type DetailTab, type ViewContext } from "./views";
 import { facilityThumbnails, gallery, type Photo } from "./photos";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
@@ -133,6 +134,11 @@ let listPositionTimer = 0;
 let lastScrollAt = -Infinity;
 let backgroundResultsTimer = 0;
 let listAppendFrame = 0;
+const touchList = matchMedia("(pointer:coarse)");
+let directoryWindow: ReturnType<typeof observeCardWindow> | undefined;
+const listCardHeights = new Map<string, number>();
+let listCardLayout = "";
+let listCardEstimate: number | undefined;
 const appendBatchSize = 24;
 let listResultKey = "";
 let listResults: ReturnType<typeof findFacilities> = [];
@@ -163,7 +169,7 @@ document.fonts.addEventListener("loadingdone", () => {
 const nearbyCards = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
   const rows: HTMLElement[] = [];
   for (const { target, isIntersecting } of entries) {
-    if (!target.isConnected) continue;
+    if (!target.isConnected || target.hasAttribute("data-window-placeholder")) continue;
     const row = target.querySelector<HTMLElement>(".card-features:not([data-expanded])");
     if (isIntersecting) {
       loadCardThumbnail(target);
@@ -209,7 +215,9 @@ function listUrl() {
   return location.pathname + location.search;
 }
 
-function restoreExpandedList(): { url: string; top: number } | undefined {
+type ExpandedListState = { url: string; top: number; facility?: string; offset?: number };
+
+function restoreExpandedList(): ExpandedListState | undefined {
   try {
     const saved = JSON.parse(sessionStorage.getItem(expandedListKey) || "null");
     if (typeof saved?.url === "string" && Number.isFinite(saved.top) && saved.top >= 0) return saved;
@@ -217,8 +225,11 @@ function restoreExpandedList(): { url: string; top: number } | undefined {
 }
 
 function saveExpandedListPosition() {
-  if (!showAll || listPositionToRestore || !root.querySelector("#filtered-cards")) return;
-  try { sessionStorage.setItem(expandedListKey, JSON.stringify({ url: listUrl(), top: Math.max(0, scrollY) })); }
+  const list = root.querySelector<HTMLElement>("#filtered-cards");
+  if (!showAll || listPositionToRestore || !list) return;
+  const card = directoryWindow ? firstVisibleCard(list) : undefined;
+  const state = { url: listUrl(), top: Math.max(0, scrollY), facility: card?.dataset.facility, offset: card?.getBoundingClientRect().top };
+  try { sessionStorage.setItem(expandedListKey, JSON.stringify(state)); }
   catch {}
 }
 
@@ -912,6 +923,41 @@ function resultCards(results: ReturnType<typeof findFacilities>, start: number, 
   }).join("");
 }
 
+function usesCardWindow() {
+  return touchList.matches && nearbyCards && listResults.length > listPageSize;
+}
+
+function trackCardLayout(width: number) {
+  const layout = JSON.stringify([width, settings.compact, locale, settings.units]);
+  if (layout !== listCardLayout) {
+    listCardLayout = layout;
+    listCardEstimate = undefined;
+    listCardHeights.clear();
+  }
+}
+
+function windowCardSummaries() {
+  const fallback = settings.compact ? 82 : 220;
+  listCardEstimate ??= listCardHeights.size
+    ? Math.round([...listCardHeights.values()].reduce((sum, height) => sum + height, 0) / listCardHeights.size) : fallback;
+  const cardClass = settings.compact ? "card compact-card" : "card";
+  return listResults.map((result, index) => {
+    const { id, name } = result.facility;
+    const { link } = facilityCardRoute(result);
+    return `<article class="${cardClass}" data-facility="${e(id)}" data-window-index="${index}" data-window-placeholder
+      style="min-height:${listCardHeights.get(id) ?? listCardEstimate}px"><h2><a href="${link}" data-nav="detail">${e(name)}</a></h2></article>`;
+  }).join("");
+}
+
+function untrackCard(card: HTMLElement) {
+  nearbyCards?.unobserve(card);
+  const row = card.querySelector<HTMLElement>(".card-features");
+  if (row) {
+    featureResize.unobserve(row);
+    nearbyFeatureRows.delete(row);
+  }
+}
+
 function watchFeatureRow(row: HTMLElement) {
   nearbyFeatureRows.add(row);
   featureResize.observe(row);
@@ -943,6 +989,8 @@ function trackCards(cards: Iterable<Element>) {
 }
 
 function resetCardObservers() {
+  directoryWindow?.disconnect();
+  directoryWindow = undefined;
   cancelAnimationFrame(listAppendFrame);
   listAppendFrame = 0;
   nearbyCards?.disconnect();
@@ -977,7 +1025,10 @@ function continueShowingAll(cards: HTMLElement) {
     const restore = listPositionToRestore;
     listPositionToRestore = undefined;
     if (restore?.url === listUrl()) {
-      scrollTo({ top: restore.top, behavior: "instant" });
+      const restoredCard = restore.facility && typeof restore.offset === "number"
+        ? cards.querySelector(`[data-facility="${CSS.escape(restore.facility)}"]`) : null;
+      const top = restoredCard && restore.offset !== undefined ? scrollY + restoredCard.getBoundingClientRect().top - restore.offset : restore.top;
+      scrollTo({ top, behavior: "instant" });
       saveExpandedListPosition();
     }
     return;
@@ -1136,6 +1187,11 @@ function renderResults(listTop = showAll && view === "list" && root.querySelecto
         ${filtering && showFavoriteCards ? `<button type="button" class="text-button jump-to-results" data-action="jump-to-results">${tHtml("jumpToResults")}${icon("down", 16)}</button>` : ""}</div>
       <div id="favorite-cards" ${showFavoriteCards ? `class="${cardClass} favorite-cards"` : "hidden"}>
         ${showFavoriteCards ? resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites) : ""}</div></section>` : "";
+    const windowed = showAll && usesCardWindow();
+    if (windowed) {
+      trackCardLayout(target.clientWidth);
+      visibleCards = listResults.length;
+    }
     const remaining = listResults.length - visibleCards;
     const listActions = view === "list" && listResults.length >= (guide ? 1 : listPageSize) ? `<div class="more-results">
       ${!showAll && remaining > 0 ? `<div class="results-paging">
@@ -1147,7 +1203,7 @@ function renderResults(listTop = showAll && view === "list" && root.querySelecto
         </div></div>` : ""}
       ${backToTopButton(t("backToTop"), guide ? "conditional" : "inline")}</div>` : "";
     const matchingCards = listResults.length
-      ? `<div class="${cardClass}" id="filtered-cards"${guide ? " data-back-to-top-list" : ""}>${resultCards(listResults, 0, visibleCards)}</div>${listActions}`
+      ? `<div class="${cardClass}" id="filtered-cards"${guide ? " data-back-to-top-list" : ""}${windowed ? " data-card-window" : ""}>${windowed ? windowCardSummaries() : resultCards(listResults, 0, visibleCards)}</div>${listActions}`
       : results.length || activeFilters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         ${!guide || guideOperator ? `<button class="button" data-action="clear">${tHtml("clear")}</button>` : ""}</div>`;
     const showResultsHeading = pinned.length && (matchingCards || filtering) || filtering && location.hash === filteredResultsHash;
@@ -1155,12 +1211,17 @@ function renderResults(listTop = showAll && view === "list" && root.querySelecto
       <h2 id="matching-results-heading" tabindex="-1">${icon(filtering ? "filter" : "list", 19)}${tHtml(filtering ? "filteredResults" : "otherPools")}</h2>
       ${matchingCards || (matchingFavorites?.size ? `<p class="muted">${tHtml("matchesInFavorites")}</p>` : "")}</section>` : matchingCards;
     target.innerHTML = favoriteCards + resultsSection;
-    trackCards(target.querySelectorAll(".cards > .card"));
+    trackCards(target.querySelectorAll(".cards > .card:not([data-window-placeholder])"));
     const matchingList = target.querySelector<HTMLElement>("#filtered-cards");
+    if (windowed && matchingList) {
+      directoryWindow = observeCardWindow(matchingList, listCardHeights,
+        index => resultCards(listResults, index, index + 1), card => trackCards([card]), untrackCard);
+    }
     const favoriteList = target.querySelector<HTMLElement>(".favorite-cards");
     if (favoriteList && pinned.length > 1) cancelFavoriteReorder = bindFavoriteReorder(favoriteList, reorderFavorites);
     if (focusFacility) {
       const card = target.querySelector<HTMLElement>(`[data-facility="${focusFacility}"]`);
+      if (card) directoryWindow?.reveal(card);
       const next = focusGrip ? card?.querySelector<HTMLElement>(".favorite-grip")
         : focusFavorite ? card?.querySelector<HTMLElement>(".favorite-button")
         : focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
@@ -2061,14 +2122,26 @@ document.addEventListener("click", event => {
     if (cards && !showAll) {
       const firstAdded = visibleCards;
       showAll = action === "all-results";
-      appendCards(cards, Math.min(visibleCards + (showAll ? appendBatchSize : listPageSize), listResults.length));
-      const menu = openResultsMenu();
-      if (menu) closeResultsMenu(menu);
-      syncResultPaging();
-      cards.children[firstAdded]?.querySelector<HTMLAnchorElement>("h2 a")?.focus({ preventScroll: showAll });
-      if (showAll) {
+      if (showAll && usesCardWindow()) {
+        const results = root.querySelector<HTMLElement>("#results")!;
+        trackCardLayout(results.clientWidth);
+        for (const card of cards.querySelectorAll<HTMLElement>(":scope > [data-facility]")) {
+          if (card.dataset.facility) listCardHeights.set(card.dataset.facility, card.getBoundingClientRect().height);
+        }
+        renderResults();
+        root.querySelector<HTMLElement>(`#filtered-cards > .card:nth-child(${firstAdded + 1}) h2 a`)
+          ?.focus({ preventScroll: true });
         saveExpandedListPosition();
-        continueShowingAll(cards);
+      } else {
+        appendCards(cards, Math.min(visibleCards + (showAll ? appendBatchSize : listPageSize), listResults.length));
+        const menu = openResultsMenu();
+        if (menu) closeResultsMenu(menu);
+        syncResultPaging();
+        cards.children[firstAdded]?.querySelector<HTMLAnchorElement>("h2 a")?.focus({ preventScroll: showAll });
+        if (showAll) {
+          saveExpandedListPosition();
+          continueShowingAll(cards);
+        }
       }
     }
   }
