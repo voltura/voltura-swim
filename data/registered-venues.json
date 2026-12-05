@@ -50665,5 +50665,115 @@
         ]
       }
     ]
+  },
+  {
+    "id": "naas-fabriker-badhuset",
+    "name": "Badhuset – Nääs Fabriker",
+    "operator": "Nääs Fabriker",
+    "hotel": "Nääs Fabriker Hotell & Restaurang",
+    "municipalityCode": "1441",
+    "format": "spaDayHours",
+    "url": "https://www.naasfabriker.se/hotell/badhuset/",
+    "environment": "outdoor",
+    "district": "Tollered",
+    "address": "Spinnerivägen 1",
+    "location": [
+      57.81994,
+      12.41681
+    ],
+    "contact": {
+      "phone": "031-799 63 00",
+      "email": "hotell@naasfabriker.se"
+    },
+    "groups": [
+      {
+        "label": "Badhuset",
+        "kind": "swim"
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".inner-text p",
+      "week": [
+        {
+          "from": 0,
+          "to": 6,
+          "pattern": "^Öppettider:\\s*alla dagar kl\\.\\s*(\\d{2}\\.\\d{2}[–-]\\d{2}\\.\\d{2})\\.?$"
+        }
+      ]
+    },
+    "pools": [
+      {
+        "name": "Uppvärmda bubbelpooler utomhus",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          38
+        ],
+        "quantity": 2
+      }
+    ],
+    "booking": [
+      {
+        "title": "Boka dagpaket",
+        "url": "https://boka.naasfabriker.se/se/standalone-extras"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Drop-in i mån av plats kostar 345 kr för vuxna och 95 kr för barn. Kontakta hotellreceptionen för tillgänglighet. Badrock och handduk ingår.",
+        "Barn 4–12 år får bada med vuxen kl. 07.00–16.00, eller till 17.30 under lov. Övriga tider är åldersgränsen 13 år.",
+        "Dagpaket med frukost kostar 550 kr för vuxna och inkluderar bad kl. 08.30–10.00. Se alternativen för lunch, middag eller brunch vid bokning."
+      ],
+      "links": [
+        {
+          "title": "Boka dagpaket",
+          "url": "https://boka.naasfabriker.se/se/standalone-extras"
+        },
+        {
+          "title": "Öppettider, drop-in-priser och familjetider",
+          "url": "https://www.naasfabriker.se/hotell/badhuset/"
+        },
+        {
+          "title": "Frukostpaket med bad",
+          "url": "https://boka.naasfabriker.se/sv/extras/32ac523a-ee95-4657-ab43-7654528ce2bc"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://www.naasfabriker.se/om-naas-fabriker/kontakt/"
+        }
+      ]
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://www.naasfabriker.se/hotell/badhuset/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "relaxArea",
+          "cafe"
+        ],
+        "evidence": {
+          "sauna": "finns torrbastu och arombastu",
+          "hotTub": "två varma bubbelpooler utomhus",
+          "relaxArea": "I loungen finns alltid",
+          "cafe": "baren bemannad och serverar dryck, tilltugg"
+        }
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.naasfabriker.se/hotell/badhuset/",
+        "images": [
+          {
+            "url": "https://www.naasfabriker.se/app/uploads/badhuset-01.jpg",
+            "caption": "En av Badhusets uppvärmda utomhuspooler"
+          },
+          {
+            "url": "https://www.naasfabriker.se/app/uploads/WEB_badhuset_02-3.jpg",
+            "caption": "Bastu i Badhuset på Nääs Fabriker"
+          }
+        ]
+      }
+    ]
   }
 ]
