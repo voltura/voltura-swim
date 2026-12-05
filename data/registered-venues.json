@@ -51049,5 +51049,67 @@
         ]
       }
     ]
+  },
+  {
+    "id": "tofta-beach-club",
+    "name": "Tofta Beach Club – Tofta Camping",
+    "operator": "Tofta Camping",
+    "municipalityCode": "0980",
+    "format": "factsOnly",
+    "url": "https://www.toftacamping.se/pool/",
+    "requiredText": "Drop-in gäller.",
+    "environment": "outdoor",
+    "district": "Gotlands Tofta",
+    "address": "Toftavägen 362",
+    "location": [57.486268, 18.131756],
+    "contactUrl": "https://www.toftacamping.se/q-a/",
+    "contact": { "phone": "0498-29 71 02", "email": "bokning@toftacamping.se" },
+    "pools": [{ "name": "Utomhusbassäng", "kind": "leisure" }, { "name": "Barnbassäng", "kind": "leisure" }],
+    "amenities": ["cafe"],
+    "visit": {
+      "notes": ["Utomhusbad under högsäsong. Kontrollera årets badtider med Tofta Camping före besöket."],
+      "links": [
+        { "title": "Priser och badentré", "url": "https://www.toftacamping.se/pool/" },
+        { "title": "Badets öppettider och kontakt", "url": "https://www.toftacamping.se/q-a/" }
+      ]
+    },
+    "photoSources": [
+      { "url": "https://www.toftacamping.se/pool/", "publisher": "Tofta Camping", "images": [
+        { "url": "https://www.toftacamping.se/wp-content/uploads/2020/02/tofta_63_bild_1100px-1-1030x655-min.jpg", "caption": "Utomhusbassängen vid Tofta strand" },
+        { "url": "https://www.toftacamping.se/wp-content/uploads/2020/12/Poolen-2.png", "preview": "https://www.toftacamping.se/wp-content/uploads/2020/12/Poolen-2-1030x630.png", "caption": "Solterrassen vid Tofta Beach Club" },
+        { "url": "https://www.toftacamping.se/wp-content/uploads/2020/02/slider-pool-1-1500x430-min.jpg", "caption": "Sommarbad på Tofta Camping" }
+      ] }
+    ]
+  },
+  {
+    "id": "toftagarden-pool",
+    "name": "Hotell Toftagårdens pool",
+    "operator": "Hotell Toftagården",
+    "hotel": "Hotell Toftagården",
+    "municipalityCode": "0980",
+    "format": "factsOnly",
+    "url": "https://www.toftagarden.se/pub-pool",
+    "requiredText": "Entréavgiften för andra gäster",
+    "environment": "outdoor",
+    "district": "Gotlands Tofta",
+    "address": "Spireavägen 14",
+    "location": [57.48603, 18.13994],
+    "contactUrl": "https://www.toftagarden.se/",
+    "contact": { "phone": "0498-29 70 00", "email": "info@toftagarden.se" },
+    "pools": [{ "name": "Uppvärmd utomhusbassäng", "kind": "leisure" }],
+    "amenities": ["cafe"],
+    "visit": {
+      "notes": ["Sommarpool. Fråga receptionen om aktuella öppettider och entréavgift."],
+      "links": [
+        { "title": "Badentré och poolregler", "url": "https://www.toftagarden.se/pub-pool" },
+        { "title": "Adress, parkering och betalning", "url": "https://www.toftagarden.se/vanliga-fr%C3%A5gor" }
+      ]
+    },
+    "photoSources": [
+      { "url": "https://www.toftagarden.se/pub-pool", "publisher": "Hotell Toftagården", "images": [
+        { "url": "https://assets.v3.snowfirehub.com/images/120736/233_o_poolen-4.png", "preview": "https://images.v3.snowfirehub.com/R779k5A9eCLMq6d0gAByXpkReSM=/370x370/smart/https%3A%2F%2Fassets.v3.snowfirehub.com%2Fimages%2F120736%2F233_o_poolen-4.png", "caption": "Hotell Toftagårdens uppvärmda utomhuspool" },
+        { "url": "https://assets.v3.snowfirehub.com/images/120736/602_o_toftagarden-pool-2-of-6.JPG", "preview": "https://images.v3.snowfirehub.com/0E2gOp3LZfRzl7HWs1f8GO15A4Q=/1052x0:5093x4041/370x370/smart/https%3A%2F%2Fassets.v3.snowfirehub.com%2Fimages%2F120736%2F602_o_toftagarden-pool-2-of-6.JPG", "caption": "Solstolar vid Toftagårdens pool" }
+      ] }
+    ]
   }
 ]

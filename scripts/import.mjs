@@ -25,6 +25,8 @@ import { refreshBabysim } from "./babysim.mjs";
 import { normalizeHolidayRules } from "../src/availability.ts";
 import { importCityClasses, importMedleyClasses, applyClassTimetables } from "./classes.mjs";
 import { applyReviewedContacts } from "./reviewed-contacts.mjs";
+import admissionSources from "../data/admission-sources.json" with { type: "json" };
+import { refreshAdmission } from "./admission.mjs";
 
 const checkedIn = new URL("../public/data/catalog.v1.json", import.meta.url);
 const target = process.env.SWIM_DATA_DIR
@@ -331,6 +333,7 @@ applyReviewedContacts(facilities);
 const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
   trySource("Medley group training", () => importMedleyClasses(fetchOfficial, trySource, facilities, today, stamp)),
+  refreshAdmission(facilities, admissionSources, previousSections, fetchOfficial, trySource, stamp, today),
 ]);
 applyClassTimetables(facilities, previous?.facilities ?? [], today, cityClasses, medleyClasses);
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>

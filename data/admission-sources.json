@@ -1,0 +1,22 @@
+{
+  "tofta-beach-club": [
+    {
+      "url": "https://www.toftacamping.se/pool/",
+      "title": "Priser och badentré",
+      "selector": "#main",
+      "match": "Drop-in gäller.",
+      "prices": true,
+      "terms": "Drop-in gäller"
+    }
+  ],
+  "toftagarden-pool": [
+    {
+      "url": "https://www.toftagarden.se/pub-pool",
+      "title": "Badentré och poolregler",
+      "selector": ".image-text-full-1-content",
+      "heading": "Poolområdet",
+      "match": "Entréavgiften för andra gäster",
+      "terms": "Entréavgiften för andra gäster|Barn under 15"
+    }
+  ]
+}
