@@ -4,6 +4,16 @@
     "evidence": ["hiss ner till behandlings- och relaxytorna", "både lift och duschstol att låna", "anpassad dusch och anpassad toalett", "höra av dig i förväg"],
     "summary": "Hiss leder till spaets behandlings- och relaxytor. Anpassad dusch och toalett finns, och en lift och duschstol kan lånas. Kontakta spaet gärna i förväg."
   },
+  "alidebergsbadet": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Boras-Stad/Boras-Simarena/Alidebergsbadet-Boras-Stad/",
+    "inventory": [
+      { "path": ["Stor toalett - Utomhus", "Dörr"], "evidence": ["Fri bredd: 82 cm", "Dörröppnare utanför dörr"] },
+      { "path": ["Stor toalett - Utomhus", "Toalettstol"], "evidence": ["Armstöd vänster sida Typ: uppfällbart", "Armstöd höger sida Typ: uppfällbart"] },
+      { "path": ["Bassängrum - Utomhus", "Bassängtrappa"], "evidence": ["Antal trappsteg till vilplan: 5 st", "En ledstång vänster sida", "En ledstång höger sida"] },
+      { "path": ["Bassängrum - Utomhus", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] }
+    ],
+    "summary": "Utetoaletten har 82 cm fri dörrbredd, dörröppnare och uppfällbara armstöd. Den inventerade bassängen har fem trappsteg till vilplanet, med ledstänger på båda sidor. Där saknas personlift."
+  },
   "alvdalens-simhall": {
     "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",
     "heading": "I simhallen finns",
@@ -20,6 +30,18 @@
     "heading": "Totalrenovering",
     "evidence": ["Även RWC-toaletten har gjorts större då den var en aning för liten tidigare\\. Här finns nu även en dusch\\."],
     "summary": "Omklädningsbyggnaden har en rullstolsanpassad toalett med dusch."
+  },
+  "billingebadet": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Skovde-kommun/Billingens-fritidsomrade-Billingebadet/",
+    "inventory": [
+      { "path": ["Omklädningsrum", "Stor toalett", "Dörr"], "evidence": ["Fri bredd: 86 cm", "Tröskel: nej"] },
+      { "path": ["Omklädningsrum", "Stor toalett", "Toalettstol"], "evidence": ["Armstöd vänster sida Typ: uppfällbart", "Armstöd höger sida Typ: uppfällbart"] },
+      { "path": ["Utomhusbassäng - 50 meters", "Bassängtrappa"], "evidence": ["Antal trappsteg till vilplan: 6 st", "En ledstång vänster sida", "En ledstång höger sida"] },
+      { "path": ["Utomhusbassäng - 50 meters", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] },
+      { "path": ["Utomhusbassäng - Barnbassäng", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] },
+      { "path": ["Utomhusbassäng - Plaskbassäng", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] }
+    ],
+    "summary": "Den tillgängliga toaletten har 86 cm fri dörrbredd, ingen tröskel och uppfällbara armstöd. 50-metersbassängen har sex trappsteg till vilplanet, med ledstänger på båda sidor. De tre bassängerna saknar personlift enligt inventeringen."
   },
   "flammabadet": {
     "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad",
@@ -107,6 +129,16 @@
     "url": "https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/infordittbesokpaparkbadet.21129.html",
     "evidence": ["portabel lift med höftbälte som kan köras fram till hoppbassäng, simbassäng, övningsbassäng och till en av våra bubbelpooler\\.", "I vår övningsbassäng finns ett lyftplan ner i bassäng för de som sitter i duschstol\\.", "På entréplan finns en RWC-toalett samt ett omklädningsrum", "I omklädningsrummet finns en taklift med handtag att hålla i, men ingen lyftduk\\.", "Från omklädningsrummet finns ingen direktpassage till badavdelningarna\\."],
     "summary": "Portabel lift med höftbälte finns för sim-, hopp- och övningsbassängen samt en bubbelpool. Övningsbassängen har även lyftplan för duschstol. På entréplan finns tillgänglig toalett och omklädningsrum med taklift och handtag. Ta med egen lyftduk. Vägen till bassängerna går via ett ordinarie omklädningsrum."
+  },
+  "radahallen": {
+    "url": "https://www.t-d.se/sv/TD4/Avtal/Melleruds-kommun/Radahallen-Simhall/",
+    "inventory": [
+      { "path": ["Omklädningsrum - Tillgänglighetsanpassat"], "evidence": ["Fri dörrbredd: 90 cm", "Tröskelhöjd: 30 mm", "Typ av rum: könsneutralt/flex", "Armstöd på båda sidor: finns"] },
+      { "path": ["Rullstolstoalett (RWC) - A damer simhall"], "evidence": ["Armstöd: vänster- och höger sida"] },
+      { "path": ["Rullstolstoalett (RWC) - D herrar simhall"], "evidence": ["Armstöd: vänster- och höger sida"] },
+      { "path": ["Bassängrum"], "evidence": ["Rehabbassäng.*Trappa för att komma i och ur bassäng: ja Personlyft: saknas"] }
+    ],
+    "summary": "Det anpassade flexomklädningsrummet har 90 cm fri dörrbredd, 30 mm tröskel och sittplats med armstöd. Rullstolstoaletter med armstöd finns på dam- och herrsidan. Rehabbassängen har trappa och saknar personlift."
   },
   "rimnersbadet": {
     "url": "https://rimnersbadet.se/infor-ditt-besok.html",
@@ -196,5 +228,331 @@
     "url": "https://www.vimmerbystadshotell.se/utmarkelser",
     "evidence": ["Denna entré kan användas för att nå såväl hotell, spa och restaurang", "Dörren in till hotellet öppnas manuellt", "Tryck på porttelefonen om ni önskar hjälp med att öppna dörren"],
     "summary": "En hiss vid receptionsentrén ger tillgång till spaet. Ytterdörren öppnas manuellt. Använd porttelefonen om du behöver hjälp att öppna den."
+  },
+  "alvsbyns-sportcenter": {
+    "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/",
+    "heading": "Simhall",
+    "evidence": ["en varmvattenbassäng med höj och sänkbar botten"],
+    "summary": "Varmvattenbassängen har höj- och sänkbar botten."
+  },
+  "aquasund-malmo": {
+    "url": "https://aquasund.se/malmo/",
+    "evidence": ["Lokalen ligger en trappa ner på källarplan","en rymlig, tillgänglighetsanpassad handikapptoalett"],
+    "summary": "Det finns en rymlig, tillgänglig toalett. Bassängen ligger en trappa ner på källarplan."
+  },
+  "aspenbadet": {
+    "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/tillganglighetsanpassade-bad.html",
+    "heading": "Aspenbadet",
+    "evidence": ["Lift finns vid både stora 25-meters bassängen och lilla bassängen","två rullatorer att låna in i simhallen","möjlighet till enskilt omklädningsrum, duschstolar och duschrullstolar finns att låna"],
+    "summary": "Det finns lift vid både 25-metersbassängen och den lilla bassängen. Enskilt omklädningsrum finns. Du kan låna rollator, duschstol eller duschrullstol."
+  },
+  "astad-vingard-sinnenas-spa": {
+    "url": "https://astadvingard.se/om-oss/tillganglighet/",
+    "selector": ".two-magic-cols-packages__text__inner:has(h2:contains(SINNENAS SPA))",
+    "evidence": ["WC för rörelsehindrade\\.","Handräcken vid stegar/trappor ned i inomhuspool samt utomhuspool\\.","Undervattensbastun, Kvarnbastun, Sjöbastun och Ångbastun saknar anpassning för rullstolsburna\\.","Hiss ned i damm eller pooler finns ej\\."],
+    "summary": "Spaet har tillgänglig toalett och räcken vid stegar och trappor till inne- och utepoolen. Lyft ner i dammen eller poolerna saknas. Undervattensbastun, Kvarnbastun, Sjöbastun och ångbastun saknar rullstolsanpassning."
+  },
+  "bergsjo-simhall": {
+    "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+    "heading": "Tillgänglighetsanpassning",
+    "evidence": ["En lift för att ta sig i och ur bassängen finns för dig som använder rullstol.","I duschen finns en duschstol för att underlätta duschning."],
+    "summary": "Det finns en lift för att ta sig i och ur bassängen samt en duschstol i duschen."
+  },
+  "eyrabadet": {
+    "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+    "heading": "Tillgänglig anläggning",
+    "evidence": ["separat duschrum för brukare och ledsagare med duschvagn och duschstol","Till bubbelpoolen så är det ramp upp till bassängen","bassänglyft till både stora och lilla bassängen med två olika säten"],
+    "summary": "En bassänglyft med två säten kan användas vid både stora och lilla bassängen. En ramp leder upp till bubbelpoolen. Det finns ett separat duschrum med duschvagn och duschstol för besökare och ledsagare."
+  },
+  "farna-herrgard-spa": {
+    "url": "https://farnaherrgard.se/om-farna/vanliga-fragor/",
+    "available": null,
+    "evidence": ["^Det finns ledstång på ena sidan av trappan ner till poolområdet\\.$","^Både den inomhus- och utomhuspoolen är utrustade med räcken för att underlätta i- och urstigning\\.$","vägen via yogarummet vara utmanande\\. Underlaget består av löst grus"],
+    "summary": "Inne- och utepoolen har räcken vid i- och urstigning. Trappan till poolområdet har en ledstång. Löst grus på vägen via yogarummet kan göra det svårt att ta sig fram med rullstol eller permobil."
+  },
+  "filborna-arena": {
+    "url": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/filborna-arena/",
+    "evidence": ["Du kan låna en besöksduschrullstol","Du kan duscha avskilt på vår anpassade toalett eller i badets multiomklädningsrum","Lyftanordning finns i anslutning till vår multibassäng men får enligt lag inte hanteras av vår badpersonal"],
+    "summary": "Multibassängen har en lift som badpersonalen inte får hantera. En duschrullstol kan lånas. Avskild dusch finns i badets multiomklädningsrum och på den anpassade toaletten."
+  },
+  "fjarran-hojderbadet": {
+    "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/infor-ditt-besok/",
+    "heading": "Tillgänglighetsanpassning i badhuset",
+    "evidence": ["Simbassäng inomhus \\(25 meter\\) – manuell lift\\.","Bubbelpool – elektronisk lift\\.","Utbildningsbassängen – elektronisk lift\\.","Separat omklädningsrum finns med duschstol och duschsäng\\. Du hämtar nyckel i receptionen\\.","Omklädningsrum – manuell lift med sele\\."],
+    "summary": "25-metersbassängen inomhus har manuell lift. Undervisningsbassängen och bubbelpoolen har elektriska liftar. Det separata omklädningsrummet har duschstol, duschsäng och manuell lift med sele. Hämta nyckel i receptionen."
+  },
+  "gustavsvik": {
+    "url": "https://gustavsvik.se/faq/",
+    "available": null,
+    "evidence": ["kan få tillgång till vårt privata omklädningsrum","Rummet är inte handikappanpassat","Som ledsagare till en person som ska besöka badet, går du in fritt om du kan visa upp giltigt ledsagarintyg"],
+    "summary": "Det privata omklädningsrummet på Lost City saknar tillgänglighetsanpassning. Ledsagare går in gratis med giltigt ledsagarintyg och legitimation."
+  },
+  "haggardsbadet": {
+    "url": "https://fisab.se/lediga-lokaler/hagg%C3%A5rdsbadet-42066979",
+    "selector": ".js-text-content.content-block",
+    "evidence": ["träningsredskap, stolhiss, omklädningsrum","Badanläggningen kan även bokas av privatpersoner"],
+    "summary": "Varmbassängen har en stolhiss för att ta sig ner i och upp ur vattnet. Fråga gärna om användningen när du bokar."
+  },
+  "hallstaberget-spa": {
+    "url": "https://hallstaberget.se/faq/",
+    "heading": "Frågor om hotellet",
+    "available": null,
+    "evidence": ["I relaxavdelningen finns ingen lift till poolen\\. det finns ingen lift till någon av poolerna\\."],
+    "summary": "Hotellet uppger att poolerna i relaxavdelningen saknar bassänglift."
+  },
+  "hallstavik-badhus": {
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/",
+    "heading": "Tillgänglighetsanpassning",
+    "evidence": ["lokalernas storlek och utformning", "tillgång till bland annat duschrullstol och lift","Vid behov av duschbrits rekommenderar vi ett besök hos våra kollegor på\\s*Rimbo badhus\\.?"],
+    "summary": "Lokalerna har begränsat utrymme. Inomhusbadet har duschrullstol och lift. Behöver du duschbrits hänvisar kommunen till Rimbo badhus."
+  },
+  "halsohuset-knivsta": {
+    "url": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/simhall",
+    "evidence": ["Simhallen är anpassad för personer med funktionsnedsättning med räcken och lift\\."],
+    "summary": "Simhallen har räcken och en lift för personer med funktionsnedsättning."
+  },
+  "hoforshallens-simhall": {
+    "url": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall/rehabbassang.html",
+    "heading": "Varmvattenbassäng",
+    "evidence": ["Rehabbassängen bokas via lokalbokningen","I rehabbassängen är det 34 grader & vi har olika alternativ för människor med funktionshinder att ta sig ner & upp ur bassängen."],
+    "summary": "Den bokningsbara rehabbassängen har anpassade sätt att ta sig i och ur vattnet. Kontakta lokalbokningen för uppgifter om hjälpmedlen."
+  },
+  "hooks-herrgard-spa": {
+    "url": "https://www.hooksherrgard.se/hotellet/faq/",
+    "evidence": ["lift finns för att underlätta bad i våra pooler\\.","Informera oss vid bokning om du kommer behöva liften vid ankomst"],
+    "summary": "Spaet har en bassänglift. Meddela vid bokningen om du behöver liften."
+  },
+  "jacyz-pachanga-pool-club": {
+    "url": "https://jacyzhotel.com/pachanga/",
+    "evidence": ["När du är redo för nästa steg tar du hissen upp till våning 28\\.","ta hissen vidare till\\s+PAM’S Pool Deck & Lounge\\s*\\(våning 3\\)"],
+    "summary": "Det finns hiss mellan spaets våningar 27 och 28 och vidare till PAM’s utomhuspool på våning 3. Tillgänglig nedgång i bassängerna är obekräftad."
+  },
+  "klaralvsbadet": {
+    "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/motioneralekochrelaxapaklaralvsbadet.4.1a345d4018bcc05b9a9213c4.html",
+    "evidence": ["I det sistnämnda omklädningsrummet finns brits, lyft och stol","I alla omklädningsrum finns toaletter anpassade för rullstol","Vid bassängens badtrapp finns även en hiss som hjälpmedel för att ta sig ner i vattnet","Vid bassängens badtrapp finns en hiss som hjälpmedel för att ta sig ner i vattnet"],
+    "summary": "Den stora bassängen och multibassängen har hissar ner i vattnet. Alla omklädningsrum har rullstolsanpassad toalett. Rummet där besökare kan byta om med assistent har brits, lyft och stol."
+  },
+  "kokpunkten": {
+    "url": "https://kokpunkten.se/infor-besoket/tillganglighet/",
+    "evidence": ["Huvudpool – plan 3","Bubbelpool – plan 4","senast 48 timmar före ert besök","Inför ett besök lördag eller söndag – meddela senast torsdag","eget/privat omklädningsrum som är handikappanpassat","Behöver ej förbokas utan går bra att be om i entrén"],
+    "summary": "Lift finns till huvudpoolen på plan 3 och bubbelpoolen på plan 4. Anmäl behovet minst 48 timmar i förväg och senast torsdag för helgbesök. Be i entrén om det enskilda anpassade omklädningsrummet."
+  },
+  "kvarnbadet": {
+    "url": "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/utebad-kvarnbadet",
+    "heading": "Tillgänglighet",
+    "evidence": ["På Kvarnbadet finns det tillgång till en stor WC \\(RWC\\) anpassad för rullstolar och barnvagnar\\.","Det finns även en bassänglift som kan användas för att enkelt förflytta en person direkt från rullstolen ner i vattnet\\."],
+    "summary": "En bassänglift kan förflytta dig direkt från rullstol ner i vattnet. Det finns en rullstolsanpassad toalett. Fråga personalen vilken bassäng liften kan användas i."
+  },
+  "leksand-sommarland": {
+    "url": "https://leksandsommarland.se/parkering-och-tillganglighet/",
+    "evidence": ["strandpool anpassad för att kunna användas med rullstol","Duscharna i omklädningsrummet är utan trösklar","ledsagare eller assistent till gäst med fysisk eller dold funktionsvariation har fri entré","Ledsagaren måste vara minst 16 år fyllda och kunna uppvisa legitimation","assistansintyg/intyg om beviljad ledsagning.*kommunen eller Försäkringskassan"],
+    "summary": "Strandpoolen är anpassad för rullstol och duscharna i omklädningsrummet är tröskelfria. Ledsagare eller assistent från 16 år går in gratis med legitimation och assistans- eller ledsagarintyg från kommunen eller Försäkringskassan."
+  },
+  "linneabassangen-uppsala": {
+    "url": "https://linneabassangen.se/om-bassangen/",
+    "evidence": ["duschstolar att sitta på för både vuxna och barn","Lokalerna är tillgänglighetsanpassade och vi har duschstolar och en sittlift till bassängen\\."],
+    "summary": "Bassängen har en sittlift. Duschstolar finns för både barn och vuxna."
+  },
+  "lugnets-badhus": {
+    "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html",
+    "evidence": ["Lyftbord finns både i tävlingsbassängen, rehabbassängen och multibassängen","Vid rehab och tävlingsbassängen finns det även liftar för att ta sig i/ur bassängerna","Det flexibla omklädningsrummet.*utrustat med taklyft men har också RWC, extra duschutrymme, omklädningsbrits, duschbrits"],
+    "summary": "Tävlings-, rehab- och multibassängerna har lyftbord. Tävlings- och rehabbassängerna har även bassängliftar. Flexomklädningsrummet har taklift, rullstolsanpassad toalett samt britsar för ombyte och dusch."
+  },
+  "lycksele-simhall": {
+    "url": "https://www.lyckselesimhall.se/tillgaumlnglighet.html",
+    "selector": ".wsite-section-elements .paragraph",
+    "evidence": ["I simhallen finns ett enskilt omklädningsrum anpassat för rullstolsburna.","Här finns både dusch och toalett med stora golvytor.","Till stora bassängen, mellanbassängen och bubbelpoolen finns en bassänglyft","Vi har en rullstol som är helt anpassad för badhusmiljö som finns att låna.","Vill du ta med din rullstol in i simhallen måste hjulskydd sättas på."],
+    "summary": "Stora bassängen, mellanbassängen och bubbelpoolen har tillgång till bassänglift. Det finns ett separat rullstolsanpassat omklädningsrum med dusch och toalett. Rullstol för badhusmiljö finns att låna. Egen rullstol behöver hjulskydd."
+  },
+  "marholmen-spa": {
+    "url": "https://marholmen.se/om-marholmen/faq/",
+    "available": null,
+    "evidence": ["Vill du besöka vårt spa och är rullstolsburen, vänligen boka direkt med oss i receptionen"],
+    "summary": "Om du använder rullstol ber Marholmen dig boka spaet direkt via receptionen för att få veta vilka delar du kan använda."
+  },
+  "marstrands-havshotell-kontrasternas-spa": {
+    "url": "https://marstrands.se/vanliga-fragor",
+    "available": null,
+    "evidence": ["^Till vårt spa finns tillgänglighet, men dessvärre har vi ingen access till våra pooler eller utomhusområde för dig som är i behov av ramp\\.$"],
+    "summary": "Enligt hotellet går det att komma in i spaet, men poolerna och utomhusområdet kan inte nås av besökare som behöver ramp."
+  },
+  "maserhallen": {
+    "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang",
+    "evidence": ["med bassänglyft för säng och stol","två mindre omklädningsrum med dusch och toalett","De mindre omklädningsrummen har plats för bår/säng och taklyft"],
+    "summary": "Multibassängen har en bassänglift för säng och stol. Två mindre anpassade omklädningsrum har dusch, toalett, taklyft och plats för bår eller säng."
+  },
+  "medley-fjaras-simhall": {
+    "url": "https://www.medley.se/fjaras-simhall/tillganglighetsinformation/",
+    "evidence": ["toalett med dusch inne i simhallen","Be om information i receptionen","Det finns duschstolar i samtliga duschrum"],
+    "summary": "Duschstolar finns i alla duschrum. Toalett med dusch finns inne i simhallen. Fråga i receptionen om du vill använda den."
+  },
+  "medley-harjagersbadet": {
+    "url": "https://www.medley.se/harjagersbadet/tillganglighetsinformation/",
+    "evidence": ["Multibassäng 1 som är utrustad med lyftplan","Du behöver säga till om assistans från personalen för att nyttja dessa lyftplan","Även 25 m bassängen och Multibassäng 2 har lyftplan","utrustade med hytter där en har lyftanordning. Duschbrits finns i FLEX"],
+    "summary": "Lyftplan finns i 25-metersbassängen och båda multibassängerna. Be badpersonalen om hjälp. Flexomklädningen har en hytt med lift och duschbrits."
+  },
+  "medley-kungsbacka-badhus": {
+    "url": "https://www.medley.se/kungsbacka-badhus/tillganglighetsinformation/",
+    "evidence": ["Vid både 50-metersbassängen, familjebadet och multibassängerna finns det möjlighet att använda portabel lift","Ett av dessa omklädningsrum är även utrustat med brits och taklift","möjlighet att låna badrullstolar"],
+    "summary": "En portabel lift kan användas vid 50-metersbassängen, familjebadet och multibassängerna. Ett anpassat omklädningsrum har brits och taklift. Badrullstol kan lånas."
+  },
+  "medley-pingvinen": {
+    "url": "https://www.medley.se/pingvinen/tillganglighetsinformation/",
+    "evidence": ["Vid både 50-metersbassängen och multibassängerna finns det lyftbord","en mobil lift som kan användas vid varmpoolen och aktivitetsbadet","separat omklädningsrum med brits och taklift"],
+    "summary": "50-metersbassängen och multibassängerna har lyftbord. En mobil lift kan användas vid varmpoolen och aktivitetsbadet. Ett separat omklädningsrum har brits och taklift."
+  },
+  "medley-ramdalens-sportcenter": {
+    "url": "https://www.medley.se/ramdalens-sportcenter/tillgaenglighetsinformation/",
+    "heading": "Tillgänglighetsinformation",
+    "evidence": ["större hytter på både dam och herr med brits","separata dusch bås på både dam och herr","duschstolar i samtliga duschrum","stollift så vi i personalen kan hjälpa den som är i behov av det ner i bassängerna"],
+    "summary": "Personalen kan hjälpa dig ner i vattnet med en stollift. Både damernas och herrarnas omklädningsrum har större hytter med brits och enskilda duschbås. Duschstolar finns i alla duschrum."
+  },
+  "medley-safiren": {
+    "url": "https://www.medley.se/safiren/tillganglighetsinformation/",
+    "evidence": ["kombi-omklädningsrummet utrustat med\\s*dusch, skåp, duschstol, toalett","höj/sänkbara stol för dig som behöver assistans ner i bassäng\\. Be personalen om hjälp"],
+    "summary": "Be personalen om hjälp att använda lyftstolen ner i vattnet. Kombiomklädningsrummet har dusch, duschstol och toalett. Fråga personalen vilken bassäng lyftstolen kan användas i."
+  },
+  "motala-simhall": {
+    "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/besoka-motala-simhall/",
+    "heading": "Tillgänglighet i Motala simhall",
+    "evidence": ["Dörrar har breddats och försetts med dörröppnare, hissar har installerats","Vid bassängen finns en lift för att rörelsehindrade ska kunna ta sig i och ur vattnet\\."],
+    "summary": "Det finns en lift för att komma i och ur vattnet. Simhallen har också breddade dörrar med dörröppnare och hissar mellan planen. Fråga personalen vilken bassäng liften kan användas i."
+  },
+  "osterasbadet": {
+    "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/ditt-besok",
+    "evidence": ["Alla omklädningsrum är tillgänglighetsanpassade och utrustade med tillgänglighetsanpassade toaletter","Hiss går mellan samtliga våningsplan"],
+    "summary": "Alla omklädningsrum är anpassade och har tillgängliga toaletter. Hiss går mellan samtliga våningsplan."
+  },
+  "paradiset-ornskoldsvik": {
+    "url": "https://paradisetornskoldsvik.se/spa",
+    "selector": ".sv-text-portlet-content:has(p:contains(Tillgänglighet i spaavdelningen))",
+    "evidence": ["Spaavdelningen har omklädningsrum på entréplan.*?Det finns anpassade omklädningsrum på entréplan med:Eget duschutrymmeHandikappanpassad toalettLyft i omklädningsrummet","Tillgänglighet i spaavdelningen:Hiss finns mellan våningsplanenDet går att ta sig fram med rullstol i spaavdelningen, med undantag till infinitypoolen & KeloPoolerna nås via trappor ner i vattnet","Tillgänglighet i äventyrsbadet:Det går att ta sig fram med rullstol runt poolerna och i hela områdetPoolerna nås via trappor ner i vattnet","Tillgänglighet i simhallen:Hiss finns mellan våningsplanenLyft ner i bassängen \\(max 125 kg\\)","Aktivitetsbassäng bokas separat.*?Tillgänglighet i aktivitetsbassängen:Entréplan.*?Ramp ner i bassängenLyft ner i bassängen finns"],
+    "summary": "Simhallen har bassänglift för högst 125 kg. Den separat bokningsbara aktivitetsbassängen har ramp och lift. Äventyrsbadets och spaets pooler nås via trappor. På entréplan finns anpassade omklädningsrum med dusch, toalett och lyft. Rullstol fungerar i spaet utom till infinitypoolen och Kelo."
+  },
+  "rimbo-badhus": {
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/",
+    "heading": "Tillgänglighetsanpassning",
+    "evidence": ["Vid behov av duschbrits rekommenderar vi ett besök hos våra kollegor på\\s*Rimbo badhus\\.?"],
+    "summary": "Norrtälje kommun hänvisar gäster som behöver duschbrits till Rimbo badhus."
+  },
+  "saffle-simhall": {
+    "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/om-anlaggningen/tillganglighet.html",
+    "selector": "#svid94_558ba1cc19540c67c68b54e0",
+    "evidence": ["stationära bassänghissar vid multibassängen och vid 50-metersbassängen","en portabel lyft som extra stöd","rullstolar avsedda för bassängbad","taklyft där ni som gäster kan nyttja den med medhavt lyftskynke","duschbrits som står tillgänglig i omklädningsrummet","tillgång till flex 3 frågar man personalen i receptionen"],
+    "summary": "50-metersbassängen och multibassängen har fasta liftar. Portabel lift och badrullstolar finns också. Fråga receptionen om omklädningsrum Flex 3. Där finns duschbrits och taklift som du använder med egen lyftsele."
+  },
+  "spangbergshallen-bad": {
+    "url": "https://www.filipstad.se/simhall",
+    "heading": "Tillgänglighet",
+    "evidence": ["extra stora duschrum, varav det ena är utrustat med taklyft och duschbrits","olika sorters hygienrullstolar att använda","lyftplan för att hjälpa personer ner i och upp ur vattnet i både 25-meters och multibassängen"],
+    "summary": "25-metersbassängen och multibassängen har lyftplan. Duschstolar med hjul finns. Ett duschrum i omklädningsrum Flex har taklyft och duschbrits."
+  },
+  "starby-spa": {
+    "url": "https://starbyhotell.se/spainformation/",
+    "heading": "Är Starby Spa tillgängligt för gäster med nedsatt rörelseförmåga?",
+    "evidence": ["Spaavdelningen och entrén ligger på markplan\\.","Det finns en trapphiss till eldrummet\\.","Poolerna nås via trappsteg och den större poolen har ledstång\\.","Det finns ingen poolhiss eller poollift\\."],
+    "summary": "Spaet och entrén ligger i markplan. En trapphiss går till eldrummet. Poolerna nås via trappsteg utan bassänglift. Den större poolen har ledstång."
+  },
+  "storsjohallen-aquarena": {
+    "url": "https://www.umea.se/sida/storsjohallen/infordittbesok/tillganglighet.4.f60a3e617a56bfaa633332.html",
+    "heading": "Tillgänglighet",
+    "evidence": ["Det finns ramp ner till själva etagen där bassängen är, men ingen ramp ner i badet.","På entréplan finns RWC vid receptionen, i damernas samt i herrarnas omklädningsrum.","Duschstolar och barnstolar finns i omklädningsrummen."],
+    "summary": "En ramp leder till bassängplanet. Det finns ingen ramp ner i vattnet. Omklädningsrummen har duschstolar och rullstolsanpassade toaletter."
+  },
+  "sundinska-vreten": {
+    "url": "https://www.vasteras.se/download/18.608bf98219618e06a2e3cc/1744181458010/Fritidsbroschyr_LSS_2025_ver2.pdf#page=18",
+    "pdfPage": 18,
+    "evidence": ["Sundinska Vreten har två varmbassänger och det finns hjälpmedel för att komma upp och ner i bassängen","Duschstolar i olika format, duschsängar och taklyftar finns att tillgå"],
+    "summary": "Vid RBU:s familjebad finns hjälpmedel för i- och urstigning i bassängen, duschstolar, duschsängar och taklyftar."
+  },
+  "stenstorpsbadet": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Falkopings-kommun/Falkoping-stenstorpbadet/",
+    "inventory": [
+      { "path": ["Stor toalett", "Dörr"], "evidence": ["Fri bredd: 90 cm", "Tröskel: nej", "Dörren öppnas Endast av personal: ja"] },
+      { "path": ["Stor toalett", "Utrymme"], "evidence": ["Fri vändyta: 150 cm"] },
+      { "path": ["Stor toalett", "Toalettstol"], "evidence": ["Armstöd vänster sida Typ: väggmonterat, uppfällbart", "Armstöd höger sida Typ: väggmonterat, uppfällbart"] }
+    ],
+    "summary": "Toaletten har 90 cm fri dörrbredd, ingen tröskel, 150 cm fri vändyta och uppfällbara armstöd på båda sidor. Be personalen öppna dörren."
+  },
+  "styrso-simhall": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Styrso-simhall/",
+    "inventory": [
+      { "path": ["Bassängrum", "Ramp"], "evidence": ["Bredd: 61 cm", "Lutning längsled: 15 %", "En ledstång vänster sida", "En ledstång höger sida"] },
+      { "path": ["Bassängrum", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] },
+      { "path": ["Omklädningsrum - Endast dusch och bastu", "Duschrum", "Dusch"], "evidence": ["Duschstol Typ: flyttbar"] }
+    ],
+    "summary": "Bassängrummet har en 61 cm bred ramp med 15 procents lutning och ledstänger på båda sidor. Bassänglift saknas. En flyttbar duschstol finns i dusch- och bastuutrymmet."
+  },
+  "sandaredsbadet": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Boras-Stad/Sandaredsbadet-Boras-Stad/",
+    "inventory": [
+      { "path": ["Bassängrum", "Personlyft"], "evidence": ["Typ av personlyft: flyttbar"] },
+      { "path": ["Omklädningsrum - Flex", "Duschrum", "Dusch"], "evidence": ["Duschstol Typ: flyttbar"] },
+      { "path": ["Omklädningsrum - Flex", "Stor toalett", "Toalettstol"], "evidence": ["Armstöd vänster sida Typ: väggmonterat, uppfällbart", "Armstöd höger sida Typ: väggmonterat, uppfällbart"] }
+    ],
+    "summary": "Bassängen har en flyttbar lift. Flexomklädningsrummet har en flyttbar duschstol och toalett med uppfällbara armstöd på båda sidor."
+  },
+  "valhallabadet-varmbadet": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/Valhallabadet-Varmbadet/",
+    "inventory": [
+      { "path": ["Bassängrum", "Personlyft"], "evidence": ["Typ av personlyft: fastmonterad"] },
+      { "path": ["Bassängrum", "Bassängtrappa"], "evidence": ["Antal trappsteg till vilplan: 7 st", "En ledstång vänster sida", "En ledstång höger sida"] },
+      { "path": ["Allmän information"], "evidence": ["Stor toalett: finns", "Tillgång till enskild omklädning: ja"] }
+    ],
+    "summary": "Varmbassängen har en fast bassänglift och en trappa med sju steg till vilplanet, med ledstänger på båda sidor. Stor toalett och enskild omklädning finns."
+  },
+  "stadsparksbadet": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Boras-Stad/Stadsparksbadet-Boras-Stad/",
+    "inventory": [
+      { "path": ["Bassängrum - Lagunen", "Personlyft"], "evidence": ["Typ av personlyft: flyttbar"] },
+      { "path": ["Bassängrum - Våg bassäng", "Personlyft"], "evidence": ["Typ av personlyft: flyttbar"] },
+      { "path": ["Bassängrum - Motions bassäng", "Personlyft"], "evidence": ["Typ av personlyft: flyttbar"] },
+      { "path": ["Bassängrum - Hoppbassäng", "Personlyft"], "evidence": ["Typ av personlyft: flyttbar"] },
+      { "path": ["Bassängrum - Undervisningsbassäng", "Personlyft"], "evidence": ["Typ av personlyft: flyttbar"] },
+      { "path": ["Bassängrum - Kallbad med ångbastu", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] },
+      { "path": ["Bassängrum - Nya Jacuzzin", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] },
+      { "path": ["Bassängrum - Gamla Jacuzzin", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] },
+      { "path": ["Stor toalett - dusch delad mellan flexrum A och B", "Dusch"], "evidence": ["Duschstol Typ: flyttbar"] }
+    ],
+    "summary": "En flyttbar bassänglift kan användas vid motions-, våg-, hopp- och undervisningsbassängerna samt i Lagunen. De två jacuzzierna och kallbadet saknar lift. Flexrum A och B delar en stor toalett med dusch och duschstol."
+  },
+  "boras-simarena": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Boras-Stad/Boras-Simarena/",
+    "inventory": [
+      { "path": ["Bassängrum", "Bassäng"], "evidence": ["Bassäng - Träningsbassäng"] },
+      { "path": ["Bassängrum", "Personlyft"], "evidence": ["Typ av personlyft: fastmonterad"] },
+      { "path": ["Bassängrum"], "evidence": ["Bassäng - Träningsbassäng.*?Personlyft Personlyft Typ av personlyft: fastmonterad Bassängtrappa"] },
+      { "path": ["Omklädningsrum - Flexrum", "Stor toalett", "Dusch"], "evidence": ["Duschstol Typ: flyttbar"] },
+      { "path": ["Allmän information"], "evidence": ["Stor toalett: finns", "Tillgång till enskild omklädning: ja"] }
+    ],
+    "summary": "Träningsbassängen har en fast bassänglift. Flexrummet har en flyttbar duschstol. Stor toalett och enskild omklädning finns."
+  },
+  "trampoolin-parkmollan": {
+    "url": "https://trampoolin.com/malmo-friskis-svettis/",
+    "evidence": ["Barkgatan 24, Malmö, en våning ner med hiss."],
+    "summary": "Bassängen nås med hiss en våning ner från Barkgatan 24."
+  },
+  "utebadet-kungalv": {
+    "url": "https://www.kungalv.se/siteassets/dokument/kommun-och-politik/kvalitet-och-uppfoljning/social-hallbarhet---uppfoljning-2024/uppfoljning-2024-plan-for-okad-delaktighet.pdf#page=9",
+    "pdfPage": 9,
+    "evidence": ["Mobil bassänglift till utebadet är inköpt\\."],
+    "summary": "Kungälvs kommun uppger att en mobil bassänglift har köpts in till utebadet. Kontakta utebadet för besked om vilken bassäng liften kan användas vid."
+  },
+  "vendelbadet": {
+    "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/tillganglighetsanpassade-bad.html",
+    "heading": "Vendelbadet",
+    "evidence": ["På Vendelbadet finns en fast lift, duschstolar och duschrullstolar att tillgå\\.","Det finns inte möjlighet till enskilt omklädningsrum\\."],
+    "summary": "Inomhusbadet har en fast lift. Duschstolar och duschrullstolar finns att låna. Ombyte sker i de gemensamma omklädningsrummen."
+  },
+  "villa-foresta-acqua-di-foresta": {
+    "url": "https://villaforesta.se/spa",
+    "evidence": ["Receptionsvåningen är fullt tillgänglig och har tillgänglighetsanpassat badrum med dusch och omklädningsrum\\.","Hiss finns till plan -1, där ytterligare ett tillgänglighetsanpassat badrum finns\\.","Den första poolen vid terrassen är tillgänglighetsanpassad, medan den stora inomhuspoolen, bubbelpoolerna och saltgrottan nås med ledsagning\\."],
+    "summary": "På receptionsplanet finns tillgänglig dusch och omklädningsrum. Hiss går till plan −1 där det också finns ett anpassat badrum. Den första terrasspoolen är anpassad. Stora inomhuspoolen, bubbelpoolerna och saltgrottan nås med ledsagning."
+  },
+  "vejbybadet": {
+    "url": "https://www.engelholm.se/kommun-och-politik/resultat-och-kvalitet/budget-redovisningar-och-rapporter/arsredovisning-2024/forvaltningsberattelse/handelser-av-vasentlig-betydelse.html",
+    "heading": "Återinvigning av populärt friluftsbad",
+    "evidence": ["Vejbybadet återinvigdes i juni efter en omfattande renovering","mellanbassängen tillgänglighetsanpassad genom en ramp som underlättar för rullstolsburna att komma ner i vattnet","Tre nya tillgänglighetsanpassade toaletter"],
+    "summary": "En ramp leder ner i mellanbassängen. Det finns tre tillgängliga toaletter."
   }
 }

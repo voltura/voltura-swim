@@ -8438,6 +8438,24 @@
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "schedule": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/tider-for-traning-och-motion.html",
+    "visitPages": [{
+      "url": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/bassanger/rehabbassangen.html",
+      "title": "Rehabbassängens tider",
+      "rules": [
+        {
+          "pattern": "För att ta sig i bassängen finns det lift och trappa.*På anläggningen finns två rullstolar för ändamålet\\.",
+          "text": "Rehabbassängen har lift och trappa ner i vattnet. Två badrullstolar finns att låna."
+        },
+        {
+          "pattern": "avskilda omklädningsrum med hjälpmedel som lift, duschsäng och rullstol",
+          "text": "Avskilda omklädningsrum med lift, duschsäng och rullstol finns vid särskilda behov."
+        },
+        {
+          "pattern": "Rehabbassängen är främst avsedd för bokade grupper och föreningar men vissa tider är den ledig för allmänheten\\.",
+          "text": "Rehabbassängen är öppen för allmänheten vissa tider."
+        }
+      ]
+    }],
     "visit": {
       "notes": [],
       "links": [
@@ -19616,6 +19634,13 @@
         "selector": "main tr > td:first-child",
         "pattern": "^Simhallen$",
         "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
+      }]
+    }, {
+      "url": "https://esbe.eu/sv/nyheter/esbe-linjara-stalldon-och-reglerventiler-i-topprenoverad-simhall",
+      "title": "Lyftplan i rehabbassängen",
+      "rules": [{
+        "pattern": "Malmsten Entreprenad har installerat en mellanbotten Advanced samt ett lyftplan i en rostfri bassäng",
+        "text": "Vid renoveringen av rehabbassängen installerades ett lyftplan."
       }]
     }],
     "amenitiesPage": {"url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen", "keys": ["cafe", "relaxArea"]},
@@ -37435,6 +37460,21 @@
       }
     ],
     "amenitiesPage": { "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/oppettider-i-larslunda-simhall", "keys": ["cafe"] },
+    "visitPages": [{
+      "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/bassanger-i-larslunda-simhall",
+      "title": "Bassänger i Larslunda simhall",
+      "rules": [
+        {
+          "heading": "Undervisningsbassängen",
+          "pattern": "^En fast hiss för personer med funktionshinder\\.?$",
+          "text": "Undervisningsbassängen har en fast bassänglift."
+        },
+        {
+          "pattern": "I rehabbassängen finns en fast hiss för personer med funktionshinder\\.",
+          "text": "Varmvattenbassängen för rehab har en fast bassänglift."
+        }
+      ]
+    }],
     "name": "Larslunda simhall",
     "municipalityCode": "0486",
     "operator": "Strängnäs kommun",

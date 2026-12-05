@@ -11,6 +11,11 @@ const facilities = new Map([
   ["/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/Valhallabadet-Varmbadet/", { record: "1003/10280", name: "Valhallabadet, Varmbadet", address: "Valhallagatan 3", issuer: "Göteborgs stad" }],
   ["/sv/TD4/Avtal/Tidaholms-kommun/Badhuset-Forshallen/", { record: "2058/5064", name: "Badhuset Forshallen", address: "Forsgatan 7", issuer: "Tidaholms kommun", detailed: true }],
   ["/sv/TD4/Avtal/Klippans-kommun/Klippans-badhus/", { record: "2056/4620", name: "Klippans badhus", address: "Södra Skolgatan 2", issuer: "Klippans kommun", toiletOnly: true }],
+  ["/sv/TD3/Avtal/Skovde-kommun/Billingens-fritidsomrade-Billingebadet/", { record: "1058/15155", name: "Billingens fritidsområde Billingebadet", address: "Arne Sandbergs väg", issuer: "Skövde kommun" }],
+  ["/sv/TD3/Avtal/Boras-Stad/Boras-Simarena/Alidebergsbadet-Boras-Stad/", { record: "1014/14440", name: "Alidebergsbadet Borås Stad", address: "Alidelundsgatan 12", issuer: "Borås Stad" }],
+  ["/sv/TD4/Avtal/Melleruds-kommun/Radahallen-Simhall/", { record: "2012/1628", name: "Rådahallen Simhall", address: "Bergsgatan 28", issuer: "Melleruds kommun" }],
+  ["/sv/TD3/Avtal/Goteborgs-stad/Styrso-simhall/", { record: "1003/721", name: "Styrsö simhall", address: "Svante Orells väg 14", issuer: "Göteborgs stad" }],
+  ["/sv/TD3/Avtal/Falkopings-kommun/Falkoping-stenstorpbadet/", { record: "1029/4483", name: "Falköping-stenstorpbadet", address: "Falköping-Stenstorp -Badet", issuer: "Falköpings kommun" }],
 ]);
 let browserSession;
 let activeInventories = 0;
@@ -27,16 +32,34 @@ export function tdAccessibilitySummary(toilet, pool) {
   return { description: "Rullstolstoaletten har " + width + " cm fri dörrbredd och armstöd." + limitation };
 }
 
-async function inventoryPanel(page, name) {
-  const button = page.getByRole("button", { name, exact: true }).first();
+async function inventoryPanel(scope, name) {
+  const button = scope.getByRole("button", { name, exact: true }).first();
   await button.waitFor({ timeout: 4_000 });
   if (await button.getAttribute("aria-expanded") !== "true") await button.click({ timeout: 4_000 });
   const panel = await button.getAttribute("aria-controls");
   if (!panel) throw new Error("Missing inventory panel for " + name);
-  return page.locator("#" + panel).innerText({ timeout: 4_000 });
+  return scope.locator("#" + panel);
 }
 
-async function renderInventory(url, facility) {
+async function inventoryText(page, path) {
+  let scope = page;
+  for (const name of path) scope = await inventoryPanel(scope, name);
+  return scope.innerText({ timeout: 4_000 });
+}
+
+async function defaultInventoryGuide(page, facility) {
+  if (facility.detailed || facility.toiletOnly) {
+    const toilet = await inventoryText(page, ["Rullstolstoalett (RWC)"]);
+    const pool = facility.toiletOnly ? "" : await inventoryText(page, ["Bassängrum"]);
+    return tdAccessibilitySummary(toilet, pool);
+  }
+  const general = await inventoryText(page, ["Allmän information"]);
+  const confirmed = /Stor toalett:\s*finns/iu.test(general) && /Tillgång till enskild omklädning:\s*ja/iu.test(general);
+  return { description: confirmed
+    ? "Kommunens tillgänglighetsinventering anger att det finns en stor toalett och möjlighet till enskild omklädning." : "" };
+}
+
+async function renderInventory(url, facility, read = defaultInventoryGuide) {
   const browser = browserSession ??= import("playwright")
     .then(({ chromium }) => chromium.launch({ timeout: 15_000 }));
   activeInventories++;
@@ -73,15 +96,7 @@ async function renderInventory(url, facility) {
         !await page.getByText(issuer).first().isVisible()) {
       throw new Error("Unexpected facility or authority in the inventory");
     }
-    if (facility.detailed || facility.toiletOnly) {
-      const toilet = await inventoryPanel(page, "Rullstolstoalett (RWC)");
-      const pool = facility.toiletOnly ? "" : await inventoryPanel(page, "Bassängrum");
-      return tdAccessibilitySummary(toilet, pool);
-    }
-    const general = await inventoryPanel(page, "Allmän information");
-    const confirmed = /Stor toalett:\s*finns/iu.test(general) && /Tillgång till enskild omklädning:\s*ja/iu.test(general);
-    return { description: confirmed
-      ? "Kommunens tillgänglighetsinventering anger att det finns en stor toalett och möjlighet till enskild omklädning." : "" };
+    return await read(page, facility);
   } finally {
     try { await page?.close(); } finally {
       activeInventories--;
@@ -103,4 +118,12 @@ export function tdAccessibilitySource(url, html, render = renderInventory) {
     throw new Error("Unexpected accessibility inventory HTML");
   }
   return render(url, facility);
+}
+
+export function readTdAccessibilityPanels(url, html, paths) {
+  return tdAccessibilitySource(url, html, (target, facility) => renderInventory(target, facility, async page => {
+    const texts = [];
+    for (const path of paths) texts.push(await inventoryText(page, path));
+    return texts;
+  }));
 }

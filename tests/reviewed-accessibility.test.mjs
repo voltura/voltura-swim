@@ -48,4 +48,11 @@ test("reviewed adaptations stay scoped to the named pool and retain their origin
   assert.deepEqual(restricted.amenities.accessible, { available: false, source: { url, checkedAt: firstCheck } });
   assert.ok(restricted.visit.notes.includes("Tillgänglighet – " + restriction));
   assert.deepEqual(await refresh(null, secondCheck, restricted, empty, restrictedRules), restricted);
+
+  const detailsOnly = { indoor: { ...fixtures.indoor, available: null } };
+  const detailed = await refresh(page(lift + changing), firstCheck, undefined, empty, detailsOnly);
+  assert.deepEqual(detailed.amenities.accessible, { available: null, source: { url, checkedAt: firstCheck } });
+  assert.deepEqual(detailed.visit, verified.visit);
+  assert.deepEqual(await refresh(null, secondCheck, detailed, empty, detailsOnly), detailed);
+  assert.deepEqual(await refresh(page(lift + changing), secondCheck, verified, verified, detailsOnly), verified);
 });
