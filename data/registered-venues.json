@@ -49501,6 +49501,31 @@
   },
   {
     "id": "hagabadet-alvstranden",
+    "photoSources": [
+      {
+        "url": "https://www.hagabadet.se/utbud/spa/spa-alvstranden/",
+        "publisher": "Hagabadet",
+        "images": [
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2023/05/hagabadet_alvstranden_020321_0072-1536x1025.jpg.webp",
+            "preview": "https://www.hagabadet.se/wp-content/uploads/2023/05/hagabadet_alvstranden_020321_0072-768x512.jpg.webp",
+            "caption": "Spapoolen på Hagabadet Älvstranden."
+          },
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2023/06/hagabadet_alvstranden_020321_0160-1025x1536.jpg.webp",
+            "caption": "Bubbelpoolen på Hagabadet Älvstranden."
+          },
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2023/06/hagabadet_alvstranden_020321_0103-1536x1025.jpg.webp",
+            "caption": "Relaxavdelningen på Hagabadet Älvstranden."
+          },
+          {
+            "url": "https://www.hagabadet.se/wp-content/uploads/2023/06/AS-bastu-1024x1018.jpg.webp",
+            "caption": "Bastun på Hagabadet Älvstranden."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.hagabadet.se/utbud/spa/spa-alvstranden/",
