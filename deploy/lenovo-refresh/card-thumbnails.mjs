@@ -105,7 +105,8 @@ export async function publishCardThumbnails(remote, state, catalogue, {
           } catch (error) {
             if (signal.aborted) return;
             record.retryAt = now + day;
-            console.warn("Thumbnail unavailable for", facility, url, (error.stderr || error.message).trim());
+            const message = error?.stderr?.toString().trim() || error?.message || String(error);
+            console.warn("Thumbnail unavailable for", facility, url, message);
           }
         }
       }));
