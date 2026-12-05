@@ -35,3 +35,21 @@ test("Voco separates spa hours from the restaurant and reflects shorter hours on
   assert.throws(() => parseRegistered(venue, "<p>Other hotel hours</p>", undefined, "2026-12-05", stamp),
     /Missing published spa opening hours/u);
 });
+
+test("Vadstena selects the published season and checks current walk-up terms independently of opening hours", () => {
+  const venue = byId("vadstena-klosterspa");
+  const opening = `<section class="module-371501"><h2>Öppettider</h2><p>6 oktober till 31 maj</p>
+    <ul><li>Måndag 14.00 till 19.00</li><li>Tisdag till torsdag 11.00 till 19.00</li><li>Fredag 11.00 till 22.30</li>
+    <li>Lördag 09.00 till 22.30</li><li>Söndag 10.00 till 18.00</li></ul>
+    <p>Söndagarna 13 och 20 december har vi öppet 10.00 till 14.00</p><p>1 juni till 5 oktober</p>
+    <ul><li>Alla dagar 14.00 till 19.00</li></ul><p>Vi erbjuder drop-in samma dag, i mån av plats.</p></section>`;
+  const read = (date, html = opening) => parseRegistered(venue, html, undefined, date, stamp).sections[0];
+  const winter = read("2026-12-05");
+  assert.equal(winter.reservationOnly, undefined);
+  assert.deepEqual(winter.hours[0].week[4], [{ start: 660, end: 1350 }]);
+  assert.equal(winter.exceptions[0].from, "2026-12-13");
+  const summer = read("2027-07-14");
+  assert.deepEqual(summer.hours[0].week[4], [{ start: 840, end: 1140 }]);
+  assert.deepEqual(summer.exceptions, []);
+  assert.equal(read("2026-12-05", opening.replace("drop-in samma dag, i mån av plats", "förbokade besök")).reservationOnly, true);
+});

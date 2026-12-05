@@ -13535,14 +13535,21 @@ function completeSpaWeek(venue, source, rows, spec = venue.groups[0]) {
   return makeGroup(spec, week, source);
 }
 
-function parseSpaDayHours($, venue, source, today) {
-  const { selector, week: rules, dated = [] } = venue.spaDayHours;
+function parseSpaDayHours($, venue, source, today, accessPage) {
+  const { selector, week: regularWeek, dated = [], seasons, match, walkInPattern, holidayCap } = venue.spaDayHours;
   const text = lines($, $(selector)).join("\n");
+  const monthDay = today.slice(5);
+  const season = seasons?.find(({ from, to }) => from <= to ? monthDay >= from && monthDay <= to : monthDay >= from || monthDay <= to);
+  if (match && !text.includes(match) || seasons && (!season || !text.includes(season.heading))) {
+    throw new Error("Unrecognized published spa timetable for " + venue.name);
+  }
+  const readRanges = range => clockRanges(fullClock(range.replace(/\s+till\s+/giu, "–")));
+  const rules = season?.week ?? regularWeek;
   const week = emptyWeek();
-  for (const { from, to, pattern } of rules) {
+  for (const { from, to, pattern } of rules ?? []) {
     const match = text.match(new RegExp(pattern, "imu"));
     if (!match) throw new Error("Missing published spa opening hours for " + venue.name);
-    const windows = match.slice(1).flatMap(range => clockRanges(fullClock(range)) ?? []);
+    const windows = match.slice(1).flatMap(range => readRanges(range) ?? []);
     if (!windows.length && !/^stängt$/iu.test(match[1])) {
       throw new Error("Invalid published spa hours for " + venue.name);
     }
@@ -13553,10 +13560,15 @@ function parseSpaDayHours($, venue, source, today) {
   for (const { from, to, pattern } of dated) {
     if (to < today) continue;
     const match = text.match(new RegExp(pattern, "imu"));
-    const intervals = match && clockRanges(fullClock(match[1]));
+    const intervals = match && readRanges(match[1]);
     if (intervals) exceptions.push({ from, to, label: hours.label, kind: hours.kind, intervals });
   }
-  return { hours: [hours], exceptions };
+  const policy = accessPage ?? $;
+  const reservationOnly = walkInPattern ? !new RegExp(walkInPattern, "iu").test(normal(policy("body").text())) : undefined;
+  const holidayClosing = holidayCap && lines($, $(holidayCap.selector)).join(" ").match(new RegExp(holidayCap.pattern, "iu"))?.[1];
+  const cap = holidayClosing && readRanges("00:00–" + holidayClosing)?.[0]?.end;
+  const holidays = cap ? holidayCap.names.map(name => ({ name, kind: "cap", end: cap })) : [];
+  return { hours: [hours], exceptions, holidays, reservationOnly };
 }
 
 function parseMoraHotelSpa($, venue, source) {
@@ -13581,7 +13593,11 @@ function parseHallstabergetSpa($, venue, source) {
 
 function parseStrawberrySpaHours($, venue, source) {
   const items = heading($, "^Öppettider$").parent().next("ul.facility-list").children("li");
-  const rows = items.toArray().map(item => lines($, $(item).children("p")).join(" "));
+  const rows = items.toArray().map(item => {
+    const fields = $(item).children("p").clone();
+    fields.find('[aria-hidden="true"]').remove();
+    return lines($, fields).join(" ");
+  });
   return { hours: [completeSpaWeek(venue, source, rows)] };
 }
 
@@ -16720,6 +16736,7 @@ const parsers = {
   ronnebyGardenSpa: parseRonnebyGardenSpa,
   datedVisbySummerPools: parseVisbySummerPools,
   spaDayHours: parseSpaDayHours,
+  strawberrySpaHours: parseStrawberrySpaHours,
   factsOnly: parseSeason,
 };
 

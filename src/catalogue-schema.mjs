@@ -68,7 +68,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && optional(section.memberSwimming, flag => flag === true)
       && optional(section.visit, visit => object(visit) && list(visit.notes ?? [], text) && list(visit.links ?? [], link))
       && optional(section.admission, entries => list(entries, entry => source(entry) && timestamp(entry.checkedAt)
-        && text(entry.title) && list(entry.prices, text) && list(entry.terms, text)))
+        && text(entry.title) && optional(entry.scope, text) && list(entry.prices, text) && list(entry.terms, text)))
       && optional(section.photos, photos => list(photos, photo => url(photo?.url) && url(photo.source) && text(photo.caption) && optional(photo.preview, url)))
       && optional(section.contact, contact => object(contact) && optional(contact.phone, text)
         && optional(contact.email, text) && optional(contact.phoneSource, url) && optional(contact.emailSource, url))

@@ -101,7 +101,7 @@ export type Section = {
   booking: { title: string; url: string }[];
   photos?: { url: string; preview?: string; source: string; caption: string; publisher?: string; cover?: boolean }[];
   visit?: { notes: string[]; links: { title: string; url: string }[] };
-  admission?: (Source & { title: string; prices: string[]; terms: string[] })[];
+  admission?: (Source & { title: string; scope?: string; prices: string[]; terms: string[] })[];
   sources: { hours: Source; facts: Source; status?: Source; details?: Source; directory?: Source; amenities?: Source; booking?: Source; poolMeasurements?: Source; accessibility?: Source };
   outdoorStatusRequired?: boolean;
   statusRequired?: boolean;

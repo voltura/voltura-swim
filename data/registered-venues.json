@@ -40579,7 +40579,7 @@
     "booking": [
       {
         "title": "Boka spabesök",
-        "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/"
+        "url": "https://www.skistar.com/sv/boka-online/Events?r=1"
       }
     ],
     "photoSources": [
@@ -43630,7 +43630,7 @@
     "name": "The Wellbox",
     "operator": "Quality Hotel The Box",
     "municipalityCode": "0580",
-    "format": "factsOnly",
+    "format": "strawberrySpaHours",
     "url": "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/",
     "requiredSourceHeading": "The Wellbox – ett av Linköpings härligaste span",
     "requiredText": "Boka då in dig på en dag på spa",
@@ -43694,6 +43694,12 @@
             "caption": "Inomhuspoolen på The Wellbox"
           }
         ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Spa"
       }
     ]
   },
@@ -44226,7 +44232,7 @@
     "name": "Sense Spa Luleå",
     "operator": "Clarion Hotel Sense",
     "municipalityCode": "2580",
-    "format": "factsOnly",
+    "format": "strawberrySpaHours",
     "url": "https://www.strawberry.se/spa/sverige/lulea/sense-spa/",
     "requiredSourceHeading": "Välkommen in i värmen på Clarion Hotel® Sense Spa",
     "requiredText": "Sense Spa erbjuder spadagspaket för externa gäster",
@@ -44285,6 +44291,12 @@
             "caption": "Inomhuspoolen på Sense Spa i Luleå"
           }
         ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Spa"
       }
     ]
   },
@@ -44804,9 +44816,9 @@
     "name": "Obie Spa",
     "operator": "Clarion Hotel Draken",
     "municipalityCode": "1480",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://obiespa.se/om-oss",
-    "hoursUrl": "https://obiespa.se/faq",
+    "hoursUrl": "https://obiespa.se/om-oss",
     "requiredText": "Vårt spa är öppet för alla",
     "district": "Järntorget",
     "address": "Olof Palmes plats 2",
@@ -44860,6 +44872,32 @@
             "caption": "De varma källorna på Obie Spa"
           }
         ]
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".block-block__inner .information-table__list li",
+      "week": [
+        {
+          "from": 0,
+          "to": 2,
+          "pattern": "mån\\s*-\\s*ons\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "pattern": "tors\\s*-\\s*lör\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^sön\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Spa"
       }
     ]
   },
@@ -45345,10 +45383,10 @@
     "name": "The Steam Hotel – Voltage Lounge Pool Club",
     "operator": "The Steam Hotel",
     "municipalityCode": "1980",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://www.steamhotel.se/voltage-lounge-spa/day-pass/",
     "factsUrl": "https://www.steamhotel.se/voltage-lounge-spa/",
-    "requiredSourceHeading": "DAGSPA I Västerås",
+    "requiredSourceHeading": "Voltage Lounge Pool Club",
     "requiredText": "varma pooler inne och ute",
     "environment": "mixed",
     "district": "Västerås",
@@ -45433,6 +45471,29 @@
             "caption": "En av inomhuspoolerna i Voltage Lounge"
           }
         ]
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".fusion-text:has(p:contains(Voltage Lounge Pool Club))",
+      "week": [
+        {
+          "from": 0,
+          "to": 4,
+          "pattern": "^Måndag[–-]fredag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "pattern": "^Lördag[–-]söndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        }
+      ],
+      "match": "Voltage Lounge Pool Club"
+    },
+    "hoursUrl": "https://www.steamhotel.se/voltage-lounge-spa/",
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Pool"
       }
     ]
   },
@@ -45578,14 +45639,20 @@
     "spaAmenityPages": [
       {
         "url": "https://www.klosterhotel.se/klosterhotellets-spa/",
-        "keys": ["sauna", "gym", "classes"],
-        "evidence": {"classes": "Behandlingar och yoga med instruktör bokar du till\\."}
+        "keys": [
+          "sauna",
+          "gym",
+          "classes"
+        ],
+        "evidence": {
+          "classes": "Behandlingar och yoga med instruktör bokar du till\\."
+        }
       }
     ],
     "name": "Vadstena KlosterSPA",
     "operator": "Vadstena Klosterhotel",
     "municipalityCode": "0584",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://www.klosterhotel.se/klosterhotellets-spa/",
     "requiredText": "Dagspa",
     "environment": "indoor",
@@ -45631,6 +45698,74 @@
             "caption": "Klosterbadet på Vadstena Klosterhotel"
           }
         ]
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".module-371501",
+      "walkInPattern": "drop-in samma dag, i mån av plats",
+      "seasons": [
+        {
+          "from": "10-06",
+          "to": "05-31",
+          "heading": "6 oktober till 31 maj",
+          "week": [
+            {
+              "from": 0,
+              "to": 0,
+              "pattern": "^Måndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+            },
+            {
+              "from": 1,
+              "to": 3,
+              "pattern": "^Tisdag till torsdag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "pattern": "^Fredag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "pattern": "^Lördag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "pattern": "^Söndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+            }
+          ]
+        },
+        {
+          "from": "06-01",
+          "to": "10-05",
+          "heading": "1 juni till 5 oktober",
+          "week": [
+            {
+              "from": 0,
+              "to": 6,
+              "pattern": "^Alla dagar\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+            }
+          ]
+        }
+      ],
+      "dated": [
+        {
+          "from": "2026-12-13",
+          "to": "2026-12-13",
+          "pattern": "Söndagarna 13 och 20 december har vi öppet (\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": "2026-12-20",
+          "to": "2026-12-20",
+          "pattern": "Söndagarna 13 och 20 december har vi öppet (\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Spa"
       }
     ]
   },
@@ -46752,14 +46887,23 @@
     "spaAmenityPages": [
       {
         "url": "https://www.dalecarlia.se/dagspa-behandlingar/",
-        "keys": ["sauna", "hotTub", "gym", "classes", "cafe"],
-        "evidence": {"classes": "Du kan även träna i vårt moderna gym eller delta i gruppträningar\\.", "cafe": "I spabaren serveras lättare förtäring samt dryck med och utan alkohol\\."}
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym",
+          "classes",
+          "cafe"
+        ],
+        "evidence": {
+          "classes": "Du kan även träna i vårt moderna gym eller delta i gruppträningar\\.",
+          "cafe": "I spabaren serveras lättare förtäring samt dryck med och utan alkohol\\."
+        }
       }
     ],
     "name": "Dalecarlia Hotel & Spa",
     "operator": "Dalecarlia Hotel & Spa",
     "municipalityCode": "2029",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://www.dalecarlia.se/dagspa-behandlingar/",
     "factsUrl": "https://www.dalecarlia.se/besoksinformation/",
     "requiredText": "Dagspa på Dalecarlia Hotel & Spa",
@@ -46788,6 +46932,7 @@
     ],
     "visit": {
       "notes": [
+        "Spabesök kan förbokas. Drop-in för två timmar i mån av plats.",
         "Förbokningsbart dagspa. Inomhuspoolen är avsedd för bland annat lugn simning."
       ],
       "links": [
@@ -46806,6 +46951,44 @@
             "caption": "Simbassängen på Dalecarlia"
           }
         ]
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".elementor-element-bb1cdcc",
+      "week": [
+        {
+          "from": 0,
+          "to": 3,
+          "pattern": "^Måndag[-–]Torsdag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "pattern": "^Fredag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "pattern": "^Lördag\\s*&\\s*Söndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        }
+      ],
+      "walkInPattern": "Drop in i mån av plats",
+      "holidayCap": {
+        "selector": "[data-id=\"0a89458\"]",
+        "pattern": "Julafton, nyårsafton & midsommarafton: Spa stänger (\\d{1,2}[.:]\\d{2})",
+        "names": [
+          "Julafton",
+          "Nyårsafton",
+          "Midsommarafton"
+        ]
+      }
+    },
+    "hoursUrl": "https://www.dalecarlia.se/spa-oppettider/",
+    "hoursCalendarUrl": "https://www.dalecarlia.se/dagspa-behandlingar/",
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Spa"
       }
     ]
   },
@@ -46883,23 +47066,33 @@
     "spaAmenityPages": [
       {
         "url": "https://orbaden.se/spa/spapaket/dagspa/",
-        "keys": ["sauna"]
+        "keys": [
+          "sauna"
+        ]
       },
       {
         "url": "https://orbaden.se/spa/traning/",
-        "keys": ["classes"],
-        "evidence": {"classes": "Vi har dagliga ledarledda träningspass för hotellets gäster och ortsbor"}
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "Vi har dagliga ledarledda träningspass för hotellets gäster och ortsbor"
+        }
       },
       {
         "url": "https://orbaden.se/spa/",
-        "keys": ["hotTub"],
-        "evidence": {"hotTub": "bad i vår utomhusjacuzzi"}
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "bad i vår utomhusjacuzzi"
+        }
       }
     ],
     "name": "Orbaden Spa & Resort",
     "operator": "Orbaden Spa & Resort",
     "municipalityCode": "2183",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://orbaden.se/spa/spapaket/dagspa/",
     "requiredText": "ENKEL SPAENTRÉ",
     "environment": "mixed",
@@ -46948,6 +47141,43 @@
             "caption": "Utomhuspoolen på Orbaden, foto Katarina Hansson"
           }
         ]
+      }
+    ],
+    "spaDayHours": {
+      "selector": "[data-id=\"2b1ed72c\"]",
+      "week": [
+        {
+          "from": 0,
+          "to": 0,
+          "pattern": "^Måndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "pattern": "^Tisdag[-–]Torsdag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "pattern": "^Fredag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "^Lördag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})\\s*&\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Söndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        }
+      ],
+      "match": "Öppettider:"
+    },
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Spa"
       }
     ]
   },
@@ -48433,18 +48663,24 @@
     "spaAmenityPages": [
       {
         "url": "https://www.johannesbergsslott.se/spa.html",
-        "keys": ["sauna"]
+        "keys": [
+          "sauna"
+        ]
       },
       {
         "url": "https://www.johannesbergsslott.se/dagspa.html",
-        "keys": ["gym"],
-        "evidence": {"gym": "Här kan du njuta av våra uppvärmda pooler inne och ute, relaxavdelning och gym\\."}
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "Här kan du njuta av våra uppvärmda pooler inne och ute, relaxavdelning och gym\\."
+        }
       }
     ],
     "name": "Johannesbergs Slott Spa",
     "operator": "Johannesbergs Slott",
     "municipalityCode": "0188",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://www.johannesbergsslott.se/dagspa.html",
     "factsUrl": "https://www.johannesbergsslott.se/spa.html",
     "requiredText": "uppvärmda pooler inne och ute",
@@ -48495,6 +48731,33 @@
             "caption": "Inomhuspoolen på Johannesbergs Slott"
           }
         ]
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".paragraph:contains(\"Förbokning för dagsentré\")",
+      "week": [
+        {
+          "from": 0,
+          "to": 4,
+          "pattern": "Måndag\\s*[-–]\\s*Fredag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "Lördag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "Söndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        }
+      ],
+      "match": "Öppettider:"
+    },
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Spa"
       }
     ]
   },
@@ -50486,7 +50749,7 @@
     "name": "The Winery Hotel Rooftop Pool",
     "operator": "The Winery Hotel",
     "municipalityCode": "0184",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://www.thewineryhotel.se/erbjudanden/winery-daycation",
     "factsUrl": "https://www.thewineryhotel.se/besok/pool",
     "requiredText": "Tillgång till takterrass, rooftop pool och gym",
@@ -50566,6 +50829,54 @@
             "caption": "The Winery Hotels uppvärmda takpool på vintern"
           }
         ]
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".block-openinghours .wrapper-6 > :last-child",
+      "week": [
+        {
+          "from": 0,
+          "to": 0,
+          "pattern": "Måndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "pattern": "Tisdag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "pattern": "Onsdag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "pattern": "Torsdag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "pattern": "Fredag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "Lördag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "Söndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
+        }
+      ],
+      "match": "Ordinarie öppettider"
+    },
+    "hoursUrl": "https://www.thewineryhotel.se/besok/pool",
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Pool"
       }
     ]
   },

@@ -1,4 +1,2253 @@
 {
+  "abborrtrask-utebad": [
+    {
+      "url": "https://www.visitarvidsjaur.se/se-g%C3%B6ra",
+      "title": "Fri entré och besöksinformation"
+    }
+  ],
+  "abybadet-molndal": [
+    {
+      "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/50-metersbassangen/flikar/pris",
+      "title": "Priser för motionssim och 50-metersbassängen",
+      "heading": "Engångsbiljett",
+      "prices": true
+    },
+    {
+      "url": "https://www.molndal.se/abybadet/priser",
+      "title": "Alla priser på Åbybadet"
+    }
+  ],
+  "actic-friskvagen-varberg": [
+    {
+      "url": "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/bad/",
+      "title": "Entré och badregler"
+    }
+  ],
+  "actic-halmstad-simhallsbadet": [
+    {
+      "url": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/bad/",
+      "title": "Entré och badmedlemskap"
+    }
+  ],
+  "adalshallen-simhall": [
+    {
+      "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "akersbadet": [
+    {
+      "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet#h-EntreavgifttillAkersbadet",
+      "title": "Priser och badentré"
+    }
+  ],
+  "akersberg-andrum-spa": [
+    {
+      "url": "https://online.bookvisit.com/extras?channelid=dbde46fd-837d-49a2-b199-4a4816ccdd4e&category=82ac4649-1c8b-49e6-bd0d-a72978d5345c",
+      "title": "Priser och bokning för dagspa"
+    }
+  ],
+  "alidebergsbadet": [
+    {
+      "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/taxorochavgifter2026badhussimhallar/taxorochavgifter2026stadsparksbadet.4.15e7a81f18af3fa5d90d8.html",
+      "title": "Badkort som även gäller på Alidebergsbadet"
+    }
+  ],
+  "allehallen": [
+    {
+      "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/oppettider-och-priser.html#svid10_4c13c32f16cb95447744a0c6",
+      "title": "Priser och badentré"
+    }
+  ],
+  "allehallen-utomhuspool": [
+    {
+      "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/oppettider-och-priser.html#svid10_4c13c32f16cb95447744a0c6",
+      "title": "Priser och badentré"
+    }
+  ],
+  "alsens-badhus": [
+    {
+      "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "alundabadet": [
+    {
+      "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "alvsbyns-sportcenter": [
+    {
+      "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/priser-simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "alvsjobadet": [
+    {
+      "url": "https://vaxer.stockholm/projekt/bandhagen/alvsjobadet-renoveras/",
+      "title": "Entréavgift vid återöppning"
+    }
+  ],
+  "anderslovs-friluftsbad": [
+    {
+      "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/anderslovs-friluftsbad/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "anderstorps-simhall": [
+    {
+      "url": "https://anderstorpsimhall.se/simhallen/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ange-badhus": [
+    {
+      "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ansia-badpark": [
+    {
+      "url": "https://www.ansiabadpark.se/priser.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "aquarena-soderhamn": [
+    {
+      "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "arctic-camp-utebad": [
+    {
+      "url": "https://arcticcampjokkmokk.se/bad/",
+      "title": "Fri entré till utebadet"
+    }
+  ],
+  "arcusbadet": [
+    {
+      "url": "https://firstcamp.se/destinationer/arcus-lulea/arcusbadet",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ardalabadet": [
+    {
+      "url": "https://www.skara.se/upplevaochgora/idrottmotionochfriluftsliv/simbassangervilanbadetochardalabadet.3276.html#h-Ardalabadet",
+      "title": "Tillträde och badregler"
+    }
+  ],
+  "arena-moliden-simhall": [
+    {
+      "url": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/simhallspriser/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "arjeplogs-simhall": [
+    {
+      "url": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
+      "title": "Kommunens badtaxa och entrépriser"
+    },
+    {
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/08/taxor-och-avgifter-2026-ver-3.pdf#page=6",
+      "title": "Aktuell taxebilaga för simhallen",
+      "format": "pdf"
+    }
+  ],
+  "arkelstorpsbadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/arkelstorpsbadet.4925.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "aronsbadet": [
+    {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/aronsbadet.html",
+      "title": "Badentré och öppettider"
+    }
+  ],
+  "asele-simhall": [
+    {
+      "url": "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "asenbadet-alvdalen": [
+    {
+      "url": "https://www.elfdalsasen.com/asenbadet/",
+      "title": "Dagkort och badentré"
+    }
+  ],
+  "askims-simhall": [
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/priser/entrepriser",
+      "title": "Priser och badentré",
+      "selector": ".id-Z7_IA2C14412PV0106B5DV7KU34O4",
+      "priceColumn": "Pris",
+      "rows": "tr",
+      "prices": true
+    }
+  ],
+  "aspenbadet": [
+    {
+      "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html#svid12_452a0c1f18b8cf0db50cc799",
+      "title": "Priser och badentré"
+    }
+  ],
+  "astad-vingard-sinnenas-spa": [
+    {
+      "url": "https://boka.astadvingard.se/extras/2fb2af42-3352-4513-91df-6b1f0edff9a2?langid=1",
+      "title": "Boka dagspa och se pris"
+    },
+    {
+      "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
+      "title": "Dagspa och villkor"
+    }
+  ],
+  "attarpsbadet": [
+    {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/hyra-anlaggningar-arrangera-evenemang/boka-anlaggningar-och-lokaler/prislista-for-hyra-av-planer-hallar-lokaler-och-material#h-HelaAttarpsbadet",
+      "title": "Taxa för privat hyra av badet"
+    }
+  ],
+  "backagardsbadet": [
+    {
+      "url": "https://www.mark.se/download/18.cf923d919b86322bd5f38aa/1767777278137/Taxor%20och%20avgifter%20inom%20kultur-%20och%20fritidsomr%C3%A5det%202026.pdf#page=13",
+      "title": "Fri badentré enligt kommunens taxa",
+      "format": "pdf"
+    },
+    {
+      "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/taxor-och-avgifter-for-idrottsanlaggningar",
+      "title": "Kommunens aktuella taxor"
+    }
+  ],
+  "backefors-varmvattenbassang": [
+    {
+      "url": "https://www.bengtsfors.se/uppleva-och-gora/varmvattenbassang",
+      "title": "Priser och badentré"
+    }
+  ],
+  "badhotellet-tranas-spa": [
+    {
+      "url": "https://badhotellet.com/dagspapaket/",
+      "title": "Priser och bokning för dagspa"
+    }
+  ],
+  "badhuset-overkalix": [
+    {
+      "url": "https://www.overkalix.se/kultur-och-fritid/fritidsanlaggningar/badhuset/",
+      "title": "Fri badentré"
+    }
+  ],
+  "bastad-hotel-skansen-spa": [
+    {
+      "url": "https://hotelskansen.se/en/day-spa/",
+      "title": "Dagspa, priser och bokning"
+    }
+  ],
+  "bergsjo-simhall": [
+    {
+      "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html#h-Betalningsalternativ",
+      "title": "Priser och betalning för badentré"
+    }
+  ],
+  "billesholms-simhall": [
+    {
+      "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/entreavgifter-och-kort.html#h-SimhalleniBillesholm",
+      "title": "Priser och badentré",
+      "selector": "#svid12_72fb9ff01729beee42415a30",
+      "prices": true
+    }
+  ],
+  "bjorkangsbadet": [
+    {
+      "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html#svid12_452a0c1f18b8cf0db50cc799",
+      "title": "Priser och badentré"
+    }
+  ],
+  "bjorna-simhall": [
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "title": "Priser och badentré"
+    }
+  ],
+  "bjorndammens-simhall": [
+    {
+      "url": "https://www.partille.se/uppleva--gora/idrott-och-friluftsliv/bjorndammens-simhall/",
+      "title": "Priser och badentré",
+      "heading": "Entréavgifter",
+      "prices": true
+    }
+  ],
+  "bjurholms-simhall": [
+    {
+      "url": "https://www.bjurholm.se/uppleva-och-gora/simhall/priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "bjuvs-friluftsbad": [
+    {
+      "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/entreavgifter-och-kort.html",
+      "title": "Årskort och badvillkor"
+    }
+  ],
+  "bolidens-badhus": [
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Priser och badentré"
+    }
+  ],
+  "bollstahallen-simhall": [
+    {
+      "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/bollstahallen.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "borgholms-kallbadhus": [
+    {
+      "url": "https://www.borgholm.se/kallbadhuset/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "boxholms-simhall": [
+    {
+      "url": "https://www.boxholmshus.se/boxholm-simhall/oppettider-priser/priser",
+      "title": "Priser och badentré",
+      "validTo": "2026-12-31",
+      "heading": "Bad",
+      "priceColumn": "Vid ett tillfälle",
+      "prices": true
+    }
+  ],
+  "brandbergsbadet": [
+    {
+      "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/badplatser/",
+      "title": "Fri entré och badinformation"
+    }
+  ],
+  "bredbyns-simhall": [
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "title": "Priser och badentré"
+    }
+  ],
+  "brickebackens-bad": [
+    {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "broby-simhall": [
+    {
+      "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+      "title": "Priser och badentré"
+    }
+  ],
+  "bromolla-simhall": [
+    {
+      "url": "https://www.bromolla.se/simhallen/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "brunflobadet": [
+    {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Biljettpriser",
+      "title": "Priser och badentré",
+      "heading": "Biljettpriser",
+      "prices": true
+    }
+  ],
+  "brunstorpsbadet": [
+    {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/hyra-anlaggningar-arrangera-evenemang/boka-anlaggningar-och-lokaler/prislista-for-hyra-av-planer-hallar-lokaler-och-material#h-HelaBrunstorpsbadet",
+      "title": "Taxa för privat hyra av badet"
+    }
+  ],
+  "bullsjons-bassang": [
+    {
+      "url": "https://www.malungscamping.se/att-gora/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "burea-badhus": [
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Priser och badentré"
+    }
+  ],
+  "burtrask-badhus": [
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Priser och badentré"
+    }
+  ],
+  "byske-badhus": [
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Priser och badentré"
+    }
+  ],
+  "byske-utebad": [
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/byske-utebad",
+      "title": "Priser och badentré"
+    }
+  ],
+  "cape-east-utomhuspool": [
+    {
+      "url": "https://capeeast.se/sv/activities/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "carlia-spa-club-lagoon": [
+    {
+      "url": "https://booking.carlia.com/extras?channelid=d4ef2834-3082-4790-a6ba-9b3a8c903e30&langid=1",
+      "title": "Boka spaentré och se priser"
+    }
+  ],
+  "centralbadet-stockholm": [
+    {
+      "url": "https://centralbadet.zoezi.se/spaentre",
+      "title": "Boka spaentré och se priser"
+    }
+  ],
+  "citadellbadet": [
+    {
+      "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/",
+      "title": "Biljettpriser och entrévillkor"
+    }
+  ],
+  "clarion-arlanda-takpool": [
+    {
+      "url": "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/",
+      "title": "Dagskort och aktuellt pris hos hotellet"
+    }
+  ],
+  "clarion-grand-ostersund-relax": [
+    {
+      "url": "https://www.strawberry.se/event/breakfast-relax-tickster-c45u9klj0t055ur-eyanjnfpzczzmjj/",
+      "title": "Boka Breakfast & Relax"
+    },
+    {
+      "url": "https://www.tickster.com/se/sv/events/at/zrrx48at59bec5m/clarion-hotel-grand-ostersund",
+      "title": "Se entrébiljetter och pris"
+    }
+  ],
+  "dafto-resort-poolomrade": [
+    {
+      "url": "https://www.dafto.se/gora/poolomrade",
+      "title": "Priser och badentré"
+    }
+  ],
+  "dalbybadet": [
+    {
+      "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
+      "title": "Entré och säsongskort för friluftsbad",
+      "heading": "Entré friluftsbaden",
+      "prices": true
+    }
+  ],
+  "delphinenbadet": [
+    {
+      "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
+      "title": "Engångsentré och badregler"
+    }
+  ],
+  "delsbo-simhall": [
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "delsbo-utebad": [
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+      "title": "Priser och sommarkort för utebadet"
+    }
+  ],
+  "djuronaset": [
+    {
+      "url": "https://bokning.djuronaset.com/se/standalone-extras",
+      "title": "Priser och bokning för dagspa"
+    }
+  ],
+  "dorotea-simhall": [
+    {
+      "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "drottninghogsbadet": [
+    {
+      "url": "https://helsingborgshem.se/artikel/drottninghogsbadet",
+      "title": "Priser och badentré"
+    }
+  ],
+  "dufweholms-herrgard-rosenbadet": [
+    {
+      "url": "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/",
+      "title": "Priser och boka dagspa"
+    }
+  ],
+  "duveholmshallens-simhall": [
+    {
+      "url": "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sportcentrum-anlaggningar-och-hallar/simhallen.html#h-Ordinarieprislistasimhallen",
+      "title": "Priser och badentré"
+    }
+  ],
+  "eddahallen": [
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen/bad-och-relaxpriser",
+      "title": "Priser och badentré",
+      "heading": "Engångsbad och relax",
+      "priceColumn": "Pris",
+      "rows": "tr",
+      "prices": true
+    },
+    {
+      "url": "https://skelleftea.entryevent.se/ticketshop/eddahallen",
+      "title": "Köp badbiljett"
+    }
+  ],
+  "edsbyns-simhall": [
+    {
+      "url": "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall/prislista.336.html",
+      "title": "Priser och badentré",
+      "heading": "Priser, ett badtillfälle",
+      "prices": true
+    }
+  ],
+  "ekangsbadet": [
+    {
+      "url": "https://surahammar.se/kultur-fritid-och-turism/ekangsbadet/prislista.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ekobadet-overtornea": [
+    {
+      "url": "https://overtornea.se/oppettider/#ae88e3baac4d40c5f",
+      "title": "Priser och badentré"
+    }
+  ],
+  "eksjo-simhall": [
+    {
+      "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
+      "title": "Priser och badentré"
+    }
+  ],
+  "elisefarm-spa": [
+    {
+      "url": "https://online.bookvisit.com/extras?channelid=30b403c3-5d42-4aaf-b2c3-954556396857",
+      "title": "Priser och bokning för dagspa",
+      "advertisedAt": "https://elisefarm.se/spa/"
+    }
+  ],
+  "eljarodsbadet": [
+    {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "enabadet-rattvik": [
+    {
+      "url": "https://www.enabadet.se/priser/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "energikallan": [
+    {
+      "url": "https://www.visitlindesberg.se/badhuset-energikallan/priser-badhuset-energikallan",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ersbodabadet": [
+    {
+      "url": "https://umesim.web.sportadmin.se/sida/?ID=594388",
+      "title": "Boka badentré"
+    }
+  ],
+  "eyrabadet": [
+    {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "falkenberg-strandbad": [
+    {
+      "url": "https://www.strandbaden.se/pool-club-spa/",
+      "title": "Dagspa, entré och bokning"
+    },
+    {
+      "url": "https://booking.strandbaden.se/se/standalone-extras",
+      "title": "Boka dagspa"
+    }
+  ],
+  "familjebadet-savsjo": [
+    {
+      "url": "https://savsjo.se/kultur-och-fritid/familjebadet/priser.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "fellingsbrobadet": [
+    {
+      "url": "https://www.visitlindesberg.se/se--gora/natur-och-friluftsliv/badplatser/fellingsbrobadet",
+      "title": "Priser och badentré"
+    }
+  ],
+  "filborna-arena": [
+    {
+      "url": "https://filbornaarena.se/vatten",
+      "title": "Priser och badentré"
+    }
+  ],
+  "first-camp-molle-utebad": [
+    {
+      "url": "https://firstcamp.se/destinationer/molle-hoganas/aktiviteter",
+      "title": "Poolens besöksvillkor"
+    }
+  ],
+  "fittjabadet": [
+    {
+      "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "fjarran-hojderbadet": [
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "fjarran-hojderbadet-utomhus": [
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Badets publicerade priser"
+    }
+  ],
+  "follinge-badhus": [
+    {
+      "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "forsakarsbadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/forsakarsbadet.4926.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "forshallen": [
+    {
+      "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
+      "title": "Priser och badentré",
+      "heading": "Badavgift",
+      "prices": true
+    }
+  ],
+  "forshedabadet": [
+    {
+      "url": "https://forshedabadet.se/badet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "forsnasbadet": [
+    {
+      "url": "https://www.munkfors.se/uppleva-och-gora/forsnasbadet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "fredriksbergsbadet": [
+    {
+      "url": "https://www.vasterassim.nu/fredriksbergsbadet/",
+      "title": "Badentré och medlemsvillkor"
+    }
+  ],
+  "freja-bad-gym": [
+    {
+      "url": "https://www.gnesta.se/kulturfritid/frejabadgym/priser.4.2c0542c318baba4ffdd1887e.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "frenningebadet": [
+    {
+      "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/priser-och-avgifter-pa-friluftsbaden.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "furuviks-aventyrspool": [
+    {
+      "url": "https://www.furuvik.se/handla/entrebiljett",
+      "title": "Köp parkbiljett till badet"
+    },
+    {
+      "url": "https://faq.furuvik.se/article/2263-vad-ingar-i-entrebiljetten",
+      "title": "Det här ingår i parkentrén"
+    }
+  ],
+  "gaddede-simhall": [
+    {
+      "url": "https://www.stromsund.se/bad",
+      "title": "Fri badentré"
+    }
+  ],
+  "gamlegardsbadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/gamlegardsbadet.4927.html",
+      "title": "Fri badentré"
+    }
+  ],
+  "gasthamnspoolen-ulvohamn": [
+    {
+      "url": "https://ulvohotell.se/sv/upptack-ulvon",
+      "title": "Så köper du badband"
+    }
+  ],
+  "genarpsbadet": [
+    {
+      "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
+      "title": "Entré och säsongskort för friluftsbad",
+      "heading": "Entré friluftsbaden",
+      "prices": true
+    }
+  ],
+  "gimo-simhall": [
+    {
+      "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/gimo-simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "gislebadet": [
+    {
+      "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/oppettider-och-priser-gislebadet-och-horsjobadet#svid12_6c7bb61c1851412f92b30a7a",
+      "title": "Priser och badentré",
+      "selector": "#svid12_6c7bb61c1851412f92b30a7a",
+      "priceColumn": "Pris",
+      "rows": "tr",
+      "prices": true
+    }
+  ],
+  "glommerstrask-utebad": [
+    {
+      "url": "https://glommersbygden.se/glif/",
+      "title": "Fri badentré",
+      "heading": "Utebad",
+      "terms": "inte någon avgift för badningen|frivillig",
+      "prices": true
+    }
+  ],
+  "gottsundabadet": [
+    {
+      "url": "https://gottsundabadet.se/bad/priser/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "granso-slott-spa": [
+    {
+      "url": "https://www.granso.se/spa/",
+      "title": "Priser och bokning för dagspa",
+      "heading": "Priser Dagspa",
+      "prices": true
+    },
+    {
+      "url": "https://boka.granso.se/extras/b090659e-699a-43be-8bda-65ce2e7774b3?channelid=95e93543-e8e7-4d5a-a1d6-c5acb9017dee&currency=SEK&langid=1",
+      "title": "Boka dagspa"
+    }
+  ],
+  "grimsas-utomhusbassang": [
+    {
+      "url": "https://www.grimsas.com/bassangforeningen/",
+      "title": "Badentré och medlemskap"
+    }
+  ],
+  "guldkroksbadet": [
+    {
+      "url": "https://hjo.se/Kultur_turism_fritid/friluftsliv-och-motion/guldkroksbadet2/",
+      "title": "Badentré och frivillig avgift"
+    }
+  ],
+  "gustavsvik": [
+    {
+      "url": "https://gustavsvik.se/priser-och-oppettider/#priserbad",
+      "title": "Priser och badentré"
+    }
+  ],
+  "gustavsvik-sommarbadet": [
+    {
+      "url": "https://gustavsvik.se/camping/utebad/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "gusums-simhall": [
+    {
+      "url": "https://www.valdemarsvik.se/kommun/kultur-fritid/sport-idrottsanlaggningar/simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hagabadet-orebro": [
+    {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hagabadet-yttermalung": [
+    {
+      "url": "https://www.svenskalag.se/yttermalungsik-hagabadet",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hagerstensbadet": [
+    {
+      "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/hagerstensbadet/",
+      "title": "Badentré"
+    }
+  ],
+  "haggardsbadet": [
+    {
+      "url": "https://fisab.se/kontakt-41026233",
+      "title": "Kontakta operatören om pris och bokning"
+    }
+  ],
+  "halledals-sport-och-simhall": [
+    {
+      "url": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall/priser-halledals-sport--och-simhall.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hallefors-badhus": [
+    {
+      "url": "https://www.hellefors.se/pris_badhus.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hallens-badhus": [
+    {
+      "url": "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/hallens-badhus#svid10_3cf55a8e1a0420e74b7ab51",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hallstavik-utomhusbad": [
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/priser-pa-hallstavik-utomhusbad/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "halsohuset-knivsta": [
+    {
+      "url": "https://halsohuset.knivsta.se/halsohuset/startsida-halsohuset/om-halsohuset/prislista-halsohuset",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hammarbadet": [
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/entrepriser",
+      "title": "Priser och badentré",
+      "heading": "Bad",
+      "prices": true
+    }
+  ],
+  "hammarhallens-simhall": [
+    {
+      "url": "https://www.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall/hammarhallens-simhall",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hammenhogsbadet": [
+    {
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd14859",
+      "title": "Badentré och säsongsstatus"
+    }
+  ],
+  "hammerdals-simhall": [
+    {
+      "url": "https://www.stromsund.se/bad",
+      "title": "Fri badentré"
+    }
+  ],
+  "hamnbadet-jubileumsparken": [
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/jubileumsparken/aktiviteter-i-parken/bada",
+      "title": "Badentré i Jubileumsparken"
+    }
+  ],
+  "hanaskogsbadet": [
+    {
+      "url": "https://ostragoinge.se/download/18.2341b7fc19bdfb93f8d80ad/1768999606242/KFS%2060%20-%20Taxa%20f%C3%B6r%20lokalhyra%20entr%C3%A9%20och%20aktivitet%20i%20kommunens%20idrotts-%20och%20fritidsanl%C3%A4ggningar%20-%20r%C3%A4tt%20version.pdf#page=2",
+      "title": "Priser och badentré",
+      "format": "pdf"
+    }
+  ],
+  "hannabadet": [
+    {
+      "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/hannabadet.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "haparanda-simhall": [
+    {
+      "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
+      "title": "Priser och badentré"
+    }
+  ],
+  "harads-badhus": [
+    {
+      "url": "https://edeforsbygden.se/motesplats/",
+      "title": "Bokning och badkalender"
+    },
+    {
+      "url": "https://edeforsbygden.se/venue/edefors-bad-och-sporthall/",
+      "title": "Tider för allmänbad och motionssim"
+    }
+  ],
+  "hargebadets-utomhuspool": [
+    {
+      "url": "https://hargeresort.se/poolomrade/",
+      "title": "Priser och badentré",
+      "heading": "Öppettider och entré till poolområdet",
+      "prices": true
+    }
+  ],
+  "harslovsbadet": [
+    {
+      "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/harslovsbadet/",
+      "title": "Biljettpriser och entrévillkor"
+    }
+  ],
+  "hassela-aventyrsland": [
+    {
+      "url": "https://hasselaif.se/aventyrsland.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "heby-arena": [
+    {
+      "url": "https://www.heby.se/hebyarena",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hede-camping-utomhusbad": [
+    {
+      "url": "https://www.hedecamping.com/priser_",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hede-simhall": [
+    {
+      "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-hede.html",
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "prices": true
+    }
+  ],
+  "hedenaset-simhall": [
+    {
+      "url": "https://overtornea.se/oppettider/#67f7edb8d0ae17b4f",
+      "title": "Privat bokning av Hedenäsets simhall"
+    }
+  ],
+  "himmelstalundsbadet": [
+    {
+      "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",
+      "title": "Fri entré och badinformation"
+    }
+  ],
+  "himnabadet": [
+    {
+      "url": "https://himnabadet.se/om-himnabadet/priser/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hindasgarden-spa": [
+    {
+      "url": "https://hindasgarden.se/spa/spameny/",
+      "title": "Dagbesök, priser och spameny"
+    },
+    {
+      "url": "https://hindasgarden.se/wp-content/uploads/2026/04/nya-2026spa-meny.pdf#page=2",
+      "title": "Aktuell prislista för gym och bad",
+      "format": "pdf"
+    }
+  ],
+  "hjortviken-pool-club": [
+    {
+      "url": "https://booking.hjortviken.se/extras?category=POOL+CLUB+SESSION",
+      "title": "Boka pool club"
+    }
+  ],
+  "hjortviken-pool-club-utomhus": [
+    {
+      "url": "https://booking.hjortviken.se/extras?category=POOL+CLUB+SESSION",
+      "title": "Boka pool club"
+    }
+  ],
+  "hoforshallens-simhall": [
+    {
+      "url": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hoganas-sportcenter": [
+    {
+      "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/priser-for-bad-och-gym.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hogby-spa": [
+    {
+      "url": "https://spa.hogbygard.se/paket/badpaket/",
+      "title": "Priser och bokning för badpaket"
+    }
+  ],
+  "hogevall": [
+    {
+      "url": "https://lund.se/hogevall/oppettider-priser-och-kontakt/priser-pa-hogevall",
+      "title": "Priser för äventyrsbad och motionssim"
+    }
+  ],
+  "hoglundabadet": [
+    {
+      "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/hoglundabadet/",
+      "title": "Fri entré och badinformation"
+    }
+  ],
+  "holiday-club-are": [
+    {
+      "url": "https://www.holidayclub.se/bad",
+      "title": "Priser och badentré"
+    }
+  ],
+  "horndals-badhus": [
+    {
+      "url": "https://www.avesta.se/gora-och-uppleva/horndals-badhus2/",
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "priceColumn": "Per gång",
+      "labelColumn": "Kundgrupp",
+      "priceRows": "^(?:Från 18 år|Pensionär|0-6|7-17)",
+      "prices": true
+    }
+  ],
+  "horsjobadet": [
+    {
+      "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/oppettider-och-priser-gislebadet-och-horsjobadet#svid12_6c7bb61c1851412f92b30a7a",
+      "title": "Priser och badentré",
+      "selector": "#svid12_6c7bb61c1851412f92b30a7a",
+      "priceColumn": "Pris",
+      "rows": "tr",
+      "prices": true
+    }
+  ],
+  "hotel-1622-spa": [
+    {
+      "url": "https://book.hotel1622.se/en/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0",
+      "title": "Boka dagspa och se priser"
+    }
+  ],
+  "hotel-strana-ocean-spa": [
+    {
+      "url": "https://www.hotelstrana.com/dagspa",
+      "title": "Boka dagspa och se paket"
+    }
+  ],
+  "hotel-tylosand-spa": [
+    {
+      "url": "https://www.tylosand.se/spa-traning/spa/dagspa",
+      "title": "Dagspa och priser"
+    },
+    {
+      "url": "https://spa.tylosand.se/packages/category/87/",
+      "title": "Boka dagspa"
+    }
+  ],
+  "hotell-havsbaden-grisslehamn": [
+    {
+      "url": "https://secure.techotel.dk/Halls/HallsStart.aspx?bookmode=23&lang=sv&hotelid=98536&trackno=301",
+      "title": "Boka dagspa och se pris"
+    }
+  ],
+  "hotell-lappland-pool-relax": [
+    {
+      "url": "https://www.hotelllappland.se/spa/pool-relax#priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hotings-simhall": [
+    {
+      "url": "https://www.stromsund.se/bad",
+      "title": "Fri badentré"
+    }
+  ],
+  "huarodsbadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "huddingehallen": [
+    {
+      "url": "https://www.huddinge.se/huddingehallen/priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hudik-bad-relax": [
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "husums-simhall": [
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "title": "Priser och badentré"
+    }
+  ],
+  "hylliebadet": [
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Oppettider--priser/Pris-engangsbesok.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "iggesunds-badhus": [
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "iksu-spa": [
+    {
+      "url": "https://www.iksu.se/anlaggningar/iksu-spa",
+      "title": "Priser för spaentré",
+      "heading": "Priser",
+      "prices": true
+    }
+  ],
+  "iksu-sport": [
+    {
+      "url": "https://www.iksu.se/anlaggningar/iksu-sport/",
+      "title": "Priser för dagsbesök",
+      "heading": "Priser",
+      "prices": true
+    }
+  ],
+  "inre-hamnens-bassangbad": [
+    {
+      "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/inre-hamnens-badplatsomrade",
+      "title": "Fri entré och badinformation"
+    }
+  ],
+  "jarpens-badhus": [
+    {
+      "url": "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/jarpens-badhus",
+      "title": "Priser och badentré"
+    }
+  ],
+  "jarvabadet": [
+    {
+      "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/jarvabadet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "johannesbergs-slott-spa": [
+    {
+      "url": "https://www.johannesbergsslott.se/dagspa.html",
+      "title": "Pris och förbokning av dagspa"
+    }
+  ],
+  "kaitumbadet": [
+    {
+      "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+      "title": "Boka varmvattenbassängen och se hyrespriser"
+    }
+  ],
+  "kalarne-simhall": [
+    {
+      "url": "https://www.bracke.se/kultur-fritid-och-turism/fritid/hyra-sporthall-eller-annan-lokal#h-Kalarne",
+      "title": "Villkor för terminsbad"
+    }
+  ],
+  "kallan-hotell-spa": [
+    {
+      "url": "https://www.kallan-hotell.se/spa-relax/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "kallbybadet": [
+    {
+      "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
+      "title": "Entré och säsongskort för friluftsbad",
+      "heading": "Entré friluftsbaden",
+      "prices": true
+    }
+  ],
+  "kampementsbadet": [
+    {
+      "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/kampementsbadet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "kangos-utebad": [
+    {
+      "url": "https://kangos.com/uddens-camping.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "kantarellbadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/kantarellbadet.4929.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "karlskrona-varmbadhus": [
+    {
+      "url": "https://www.visitkarlskrona.se/sv/karlskrona-varmbadhus",
+      "title": "Status för varmbadhuset"
+    }
+  ],
+  "karra-simhall": [
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/entrepriser",
+      "title": "Priser och badentré",
+      "heading": "Bad",
+      "prices": true
+    }
+  ],
+  "kilafors-simhall": [
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall#svid10_116571421870d29a14f28d",
+      "title": "Priser och badentré"
+    }
+  ],
+  "klitterbadet": [
+    {
+      "url": "https://klitterbadet.se/bokning-och-priser/priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "kokpunkten": [
+    {
+      "url": "https://kokpunkten.se/kop-entrebiljett/",
+      "title": "Köp entrébiljett till actionbadet"
+    }
+  ],
+  "kopmanholmens-simhall": [
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "title": "Priser och badentré"
+    }
+  ],
+  "korsavads-simhall": [
+    {
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/korsavads-simhall#container-010d7541-9937-442a-b83e-93364a982b3d",
+      "title": "Priser och badentré"
+    }
+  ],
+  "kosta-lodge-poolomrade": [
+    {
+      "url": "https://destinationkosta.se/sv/KostaLodge",
+      "title": "Priser och badentré"
+    }
+  ],
+  "krajabadet": [
+    {
+      "url": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
+      "title": "Taxa för beställningsbad"
+    },
+    {
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/08/taxor-och-avgifter-2026-ver-3.pdf#page=7",
+      "title": "Taxebilaga för beställningsbad",
+      "format": "pdf"
+    }
+  ],
+  "kristiansborgsbadet": [
+    {
+      "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/",
+      "title": "Badmedlemskap hos Actic"
+    }
+  ],
+  "kristinebergs-simhall": [
+    {
+      "url": "https://simhallenkriberg.bokamera.se/",
+      "title": "Bokning och badinformation"
+    }
+  ],
+  "kristinedals-simhall": [
+    {
+      "url": "https://kristinedal.nu/var-traning/simhall",
+      "title": "Priser för träningskort och entré till simhallen"
+    }
+  ],
+  "kristinehamn-arena": [
+    {
+      "url": "https://kristinehamnarena.se/Prislista#EB99622A-CA6F-47E1-88FA-64FC06DB4A59",
+      "title": "Priser och badentré"
+    }
+  ],
+  "krokoms-badhus": [
+    {
+      "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "kronoskogsbadet": [
+    {
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-KronoskogsbadetLjungby",
+      "title": "Badentré och öppettider"
+    }
+  ],
+  "kumlabybadet": [
+    {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/hyra-anlaggningar-arrangera-evenemang/boka-anlaggningar-och-lokaler/prislista-for-hyra-av-planer-hallar-lokaler-och-material#h-HelaKumlabybadet",
+      "title": "Taxa för privat hyra av badet"
+    }
+  ],
+  "kungabergsbadet": [
+    {
+      "url": "https://www.mark.se/download/18.cf923d919b86322bd5f38aa/1767777278137/Taxor%20och%20avgifter%20inom%20kultur-%20och%20fritidsomr%C3%A5det%202026.pdf#page=13",
+      "title": "Fri badentré enligt kommunens taxa",
+      "format": "pdf"
+    },
+    {
+      "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/taxor-och-avgifter-for-idrottsanlaggningar",
+      "title": "Kommunens aktuella taxor"
+    }
+  ],
+  "kungsors-badhus": [
+    {
+      "url": "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/oppettider-och-priser.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "kvarnbadet": [
+    {
+      "url": "https://www.vallentuna.se/download/18.63572f8619eeecafce08355/1782478376599/4.4.8%20Avgifter%20Kvarnbadet.pdf",
+      "title": "Dagsbiljetter och avgifter för Kvarnbadet",
+      "format": "pdf"
+    },
+    {
+      "url": "https://www.vallentuna.se/kommun-och-politik/styrning-mal-och-kvalitet/styrdokument?svmapp=19.63572f8619eeecafce082db",
+      "title": "Kommunens gällande taxor"
+    }
+  ],
+  "kvarnparksbadet": [
+    {
+      "url": "https://www.kvarnparksbadet.org/?page_id=25",
+      "title": "Medlemskap och badentré"
+    }
+  ],
+  "kvidinge-friluftsbad": [
+    {
+      "url": "https://astorp.se/uppleva-och-gora/idrott-motion-och-friluftsliv/kvidinge-friluftsbad.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "landskrona-tillfalliga-simhall": [
+    {
+      "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/priser-for-tillfalliga-simhallen/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "langbrohallen": [
+    {
+      "url": "https://www.langbrohallen.se/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "larslunda-simhall": [
+    {
+      "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/priser-larslunda-simhall",
+      "title": "Priser och badentré"
+    }
+  ],
+  "leksand-sommarland": [
+    {
+      "url": "https://leksandsommarland.se/biljetter/",
+      "title": "Biljetter, priser och entré till vattenlandet"
+    }
+  ],
+  "lilla-amundons-bad": [
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/lilla-amundons-bad/priser",
+      "title": "Säsongskort och avgifter",
+      "heading": "Priser",
+      "priceColumn": "Pris",
+      "rows": "tr",
+      "prices": true
+    }
+  ],
+  "lillhagsbadet": [
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/lillhagsbadet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "lillhardals-simhall": [
+    {
+      "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhall-lillhardal.html",
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "prices": true
+    }
+  ],
+  "lindangsbadet": [
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Priser.html",
+      "title": "Priser för utebadet",
+      "heading": "Pris för engångsentré",
+      "prices": true
+    }
+  ],
+  "linneabassangen-uppsala": [
+    {
+      "url": "https://linneassimskola.se/linneabassangen",
+      "title": "Priser och bokning för bassänghyra"
+    }
+  ],
+  "litsbadet": [
+    {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Litsbadet",
+      "title": "Fri badentré",
+      "heading": "Litsbadet",
+      "prices": true
+    }
+  ],
+  "ljungandalens-bad-och-sport": [
+    {
+      "url": "https://invanare.ange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/ljungandalens-bad--sport.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ljungbyheds-friluftsbad": [
+    {
+      "url": "https://www.klippan.se/uppleva--gora/idrott--fritid/friluftsbad",
+      "title": "Priser och badentré"
+    }
+  ],
+  "loka-brunn-vattensalongen": [
+    {
+      "url": "https://lokabrunn.se/dagpaket/",
+      "title": "Priser och badentré"
+    },
+    {
+      "url": "https://boka.lokabrunn.se/sv/extras",
+      "title": "Boka spaentré"
+    }
+  ],
+  "lonsboda-simhall": [
+    {
+      "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html#svid4_7e3d365215ec82458643fa06",
+      "title": "Priser och badentré"
+    }
+  ],
+  "lovangers-badhus": [
+    {
+      "url": "https://www.folketshuslovanger.se/badhus-lovanger/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "luftabadet": [
+    {
+      "url": "https://www.luftacamping.se/-/poolomradet/",
+      "title": "Information om stängt poolområde"
+    }
+  ],
+  "lundbybadet": [
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/entrepriser",
+      "title": "Priser och badentré",
+      "heading": "Bad",
+      "prices": true
+    }
+  ],
+  "lunnevibadet": [
+    {
+      "url": "https://www.grastorp.se/uppleva-och-gora/lunnevibadet.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "lycksele-simhall": [
+    {
+      "url": "https://www.lyckselesimhall.se/priser.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "mala-simhall": [
+    {
+      "url": "https://www.mala.se/kultur-och-fritid/friluftsliv-idrott-och-motion/simhall/",
+      "title": "Priser och bokning för bad"
+    },
+    {
+      "url": "https://mala.e-serve.se/facilities/malasimhall",
+      "title": "Boka motionssim"
+    }
+  ],
+  "marieholmsbadet": [
+    {
+      "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/marieholmsbadet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "marieviksbadet": [
+    {
+      "url": "https://parker.stockholm/hitta-badplats/badplats/marieviksbadet/",
+      "title": "Badentré och villkor"
+    }
+  ],
+  "marstrands-kurhotell-utomhuspool": [
+    {
+      "url": "https://www.marstrandskurhotell.com/gymkort/",
+      "title": "Medlemspriser och poolentré",
+      "heading": "Priser & information",
+      "prices": true
+    }
+  ],
+  "maryhill-estate-pool-club": [
+    {
+      "url": "https://booking.maryhillestate.com/se/extras/0c8b4412-406c-4435-b395-e1e835188c41?currency=SEK",
+      "title": "Boka Pool Club-dagspass"
+    }
+  ],
+  "medley-balsta-simhall": [
+    {
+      "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/oppettider-och-priser/priser.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "mellanselsbadet": [
+    {
+      "url": "https://mellansel.se/badet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "metropoolen": [
+    {
+      "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/",
+      "title": "Priser och badentré",
+      "selector": "table:has(td:contains(\"0-2 år\"))",
+      "priceColumn": "Per gång",
+      "labelColumn": "Kundgrupp",
+      "rows": "tr",
+      "prices": true
+    }
+  ],
+  "moga-fritid-simhall": [
+    {
+      "url": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/simhall-badhus",
+      "title": "Information om renovering och entré"
+    }
+  ],
+  "mora-simhall": [
+    {
+      "url": "https://morakommun.se/uppleva-och-gora/idrott-motion-och-aktiviteter/hallar-och-idrottsanlaggningar/mora-simhall/oppettider-och-priser-pa-mora-simhall.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "morsils-badhus": [
+    {
+      "url": "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/morsils-badhus#svid10_362fe86d1931c41d7369107",
+      "title": "Priser och badentré"
+    }
+  ],
+  "mullsjo-simhall": [
+    {
+      "url": "https://www.mullsjo.se/uppleva-och-gora/simhallen/oppettider-och-priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "myresjo-simhall": [
+    {
+      "url": "https://vetlanda.se/kampanjsida/bad--gym/oppettider-och-priser#svid10_6c3f8ef7197d32c7b9e6ea",
+      "title": "Priser och badentré"
+    }
+  ],
+  "myrvikens-simhall": [
+    {
+      "url": "https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar",
+      "title": "Priser och badentré"
+    }
+  ],
+  "nasakers-badhus": [
+    {
+      "url": "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Nasakersbadhus",
+      "title": "Engångsentré och badkort"
+    }
+  ],
+  "nassjo-simhall": [
+    {
+      "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall/simhallens-priser.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "nastegardsbadet": [
+    {
+      "url": "https://vara.se/varabadhus/oppettiderochpriser/prisernastegardsbadet.1318.html",
+      "title": "Priser och badentré",
+      "heading": "Priser Nästegårdsbadet i Kvänum",
+      "priceColumn": "Ett besök",
+      "rows": "tr",
+      "prices": true
+    }
+  ],
+  "navet-umea": [
+    {
+      "url": "https://navet.umea.se/sidor/infordittbesok/priser.4.cfe8cf1192b3eb72212a116.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "nolhaga-parkbad": [
+    {
+      "url": "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/oppettiderpriser/",
+      "title": "Priser och badentré"
+    },
+    {
+      "url": "https://alingsas.actorsmartbook.se/?cg=12",
+      "title": "Boka upplevelsebad eller relax"
+    }
+  ],
+  "nora-simhall": [
+    {
+      "url": "https://www.nora.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/",
+      "title": "Avgifter för badentré"
+    }
+  ],
+  "nordpoolen": [
+    {
+      "url": "https://nordpoolen.com/sasongskort",
+      "title": "Priser för kort och morgonbad"
+    }
+  ],
+  "norrahammar-sportcenter": [
+    {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/priser-entreavgift",
+      "title": "Priser och entréavgift"
+    }
+  ],
+  "norsjo-simhall": [
+    {
+      "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "nybrostrandsbadet": [
+    {
+      "url": "https://ystad.se/uppleva-och-gora/foreningsliv/boka-lokal/vara-taxor-for-hyra-av-lokaler-2026",
+      "title": "Priser och badentré"
+    }
+  ],
+  "nynas-havsbad-spa": [
+    {
+      "url": "https://snh-bookyourstay.bookyourstay.eu/booking/11639/seating",
+      "title": "Boka dagspa och se priser"
+    }
+  ],
+  "nytorpsbadet": [
+    {
+      "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/nytorpsbadet/",
+      "title": "Badentré"
+    }
+  ],
+  "obbolabadet": [
+    {
+      "url": "https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet.4.1c16b00a1742340e02e2446.html",
+      "title": "Villkor för badentré med Kompiskortet"
+    }
+  ],
+  "obie-spa-goteborg": [
+    {
+      "url": "https://obiespa.try.be/items/6759824029b911b7a50b52a5/obie-spa-experience-day-spa",
+      "title": "Boka spaentré"
+    },
+    {
+      "url": "https://obiespa.se/faq",
+      "title": "Villkor för dagspa"
+    }
+  ],
+  "ockelbo-simhall": [
+    {
+      "url": "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
+      "title": "Priser och badentré"
+    }
+  ],
+  "orjanshallen": [
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen",
+      "title": "Priser och badentré",
+      "heading": "Badpris",
+      "prices": true
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen/priser-orjanshallen",
+      "title": "Fullständig badprislista"
+    }
+  ],
+  "osby-simhall": [
+    {
+      "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall.html#svid4_7e3d365215ec82458643fcee",
+      "title": "Priser och badentré"
+    }
+  ],
+  "osmo-simhall": [
+    {
+      "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall#svid10_b86c4c173e68e512a1bf90",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ostbergsbadet": [
+    {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-sv-default-anchor-0",
+      "title": "Hyra och priser för Östbergsbadet"
+    }
+  ],
+  "osterbybruks-simhall": [
+    {
+      "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/osterbybruks-simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ostra-farsbadet": [
+    {
+      "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/priser-och-avgifter-pa-friluftsbaden.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ostra-simhall-jokkmokk": [
+    {
+      "url": "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+      "title": "Entrépriser för allmänt bad"
+    }
+  ],
+  "overtornea-sim-och-sporthall": [
+    {
+      "url": "https://overtornea.se/oppettider/#46dba6e32dcc0b36a",
+      "title": "Priser och badentré"
+    }
+  ],
+  "oxievangsbadet": [
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser/Pris-engangsbesok.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "pajala-badhus": [
+    {
+      "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "parkbadet-sandviken": [
+    {
+      "url": "https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/prislistaforparkbadet.448.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "pilangsbadet": [
+    {
+      "url": "https://pilangen.se/priser#F739A549-C5BF-4032-A044-DEC4E60892AE",
+      "title": "Priser och badentré",
+      "heading": "Entré Bad",
+      "prices": true
+    }
+  ],
+  "plasket-vansbro": [
+    {
+      "url": "https://vansbrosimningen.se/om-oss/plasket/",
+      "title": "Fri badentré"
+    }
+  ],
+  "quality-hotel-oresund-rooftop-spa": [
+    {
+      "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
+      "title": "Kontakta hotellet om spaentré och pris"
+    }
+  ],
+  "raa-vallar": [
+    {
+      "url": "https://firstcamp.se/destinationer/raa-vallar-helsingborg/aktiviteter",
+      "title": "Priser och badentré"
+    }
+  ],
+  "radahallen": [
+    {
+      "url": "https://www.radahallen.se/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ramsele-badhus": [
+    {
+      "url": "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Ramselebadhus",
+      "title": "Information om stängt badhus"
+    }
+  ],
+  "ramundbergets-fjallgard-pool": [
+    {
+      "url": "https://www.ramundberget.se/sv/boende/ramundbergets-fjallgard/pool-gym-och-bastu",
+      "title": "Priser och badentré"
+    }
+  ],
+  "ranepoolen": [
+    {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/ranepoolen.html",
+      "title": "Badentré och öppettider"
+    }
+  ],
+  "ringbadet-lagan": [
+    {
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-RingbadetiLagan",
+      "title": "Badentré och öppettider"
+    }
+  ],
+  "risobadet": [
+    {
+      "url": "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Entreavgifter",
+      "title": "Entréavgifter för Risöbadet"
+    }
+  ],
+  "robertsfors-badhus": [
+    {
+      "url": "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/idrottsanlaggningar/badhus.868.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "rockhammarsbadet": [
+    {
+      "url": "https://www.rockhammar.nu/index.php?option=com_content&view=article&id=13:badet-oeppettider-och-priser&catid=22&Itemid=123",
+      "title": "Priser och badentré"
+    }
+  ],
+  "rorholmsbadet": [
+    {
+      "url": "https://www.rorholmsbadet.se/services/pool/",
+      "title": "Dagspass och badentré"
+    }
+  ],
+  "rosengardsbadet": [
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Priser.html",
+      "title": "Priser för utebadet",
+      "heading": "Pris för engångsentré",
+      "prices": true
+    }
+  ],
+  "rosenlundsbadet": [
+    {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/priser-och-entreavgifter",
+      "title": "Priser för äventyrsbad, motionssim och relax"
+    }
+  ],
+  "saffle-simhall": [
+    {
+      "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/oppettider-och-entrepriser.html#Enkelbesok",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sandbybadet": [
+    {
+      "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
+      "title": "Entré och säsongskort för friluftsbad",
+      "heading": "Entré friluftsbaden",
+      "prices": true
+    }
+  ],
+  "sankt-jorgen-park-spa": [
+    {
+      "url": "https://www.sanktjorgenpark.se/paket/day-bliss",
+      "title": "Boka dagspa"
+    }
+  ],
+  "sankt-olofsbadet": [
+    {
+      "url": "https://www.svenskalag.se/sanktolofsif/sida/15119/sankt-olofsbadet",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sannabadet": [
+    {
+      "url": "https://sannabadet.se/priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "savar-simhall": [
+    {
+      "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/savarsimhall/priser.4.7d7d901172bb372c5d3918.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "season-spa-ekero": [
+    {
+      "url": "https://booking.seasonhotel.se/extras/27b58a0f-4253-4a58-a932-b80eef76a011?currency=SEK",
+      "title": "Aktuellt dagspapris och bokning"
+    }
+  ],
+  "segevangsbadet": [
+    {
+      "url": "https://www.skran.se/sida/?ID=281670",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sigtuna-fritidscenter": [
+    {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/priser.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sikfors-utomhuspool": [
+    {
+      "url": "https://www.destinationsikfors.se/aktiviteter-i-pitea-sikfors-norrbotten/pool/",
+      "title": "Badentré och besöksregler"
+    }
+  ],
+  "siljansnas-hotell-pool": [
+    {
+      "url": "https://siljansnashotell.se/om-oss/",
+      "title": "Dagspass för pool och gym"
+    }
+  ],
+  "simhallsbadet-malmo": [
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
+      "title": "Motionssim och pris för månadskort",
+      "heading": "Pris för månadskort",
+      "prices": true
+    }
+  ],
+  "sjovikens-badanlaggning-atran": [
+    {
+      "url": "https://atransturist.se/gora/bad/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "skantzobadet": [
+    {
+      "url": "https://skantzocamping.se/skantzobadet#svid10_1526584f195b2462c7415f3d",
+      "title": "Priser och badentré"
+    }
+  ],
+  "skepparholmen-nacka-spa": [
+    {
+      "url": "https://boka.skepparholmen.se/extras/ac33bae3-d359-491b-853f-3a7bb1b5b9e5",
+      "title": "Boka spaentré och se priser"
+    }
+  ],
+  "skepplanda-simhall": [
+    {
+      "url": "https://ale.se/uppleva-och-gora/idrott-motion-och-fritid/simhall.html#h-Priser",
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "priceColumn": "Kostnad (kr)",
+      "priceRows": "^Entré \\(",
+      "rows": "tr",
+      "prices": true
+    }
+  ],
+  "skillingaryds-simhall": [
+    {
+      "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-skillingaryd.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "skogas-simhall": [
+    {
+      "url": "https://www.sodertornsim.se/sida/?ID=504516",
+      "title": "Priser och badentré"
+    }
+  ],
+  "skonviks-varmbad": [
+    {
+      "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
+      "title": "Priser och bokning för varmbadet",
+      "heading": "Priser",
+      "prices": true
+    }
+  ],
+  "skonvikshallen": [
+    {
+      "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/",
+      "title": "Priser för simhall och bastu"
+    }
+  ],
+  "skrea-camping-pool": [
+    {
+      "url": "https://www.skreacamping.se/Erbjudande/poolen",
+      "title": "Priser och badentré"
+    }
+  ],
+  "skultunabadet": [
+    {
+      "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "skytteholm-nordic-spa": [
+    {
+      "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-lunch/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "smadalaro-gard-spa": [
+    {
+      "url": "https://www.smadalarogard.se/spa/dagspa/",
+      "title": "Priser och dagspaentré"
+    },
+    {
+      "url": "https://sabis.goactivebooking.com/service-categories/15",
+      "title": "Boka spaentré och se priser"
+    },
+    {
+      "url": "https://www.smadalarogard.se/spa/dagspa/barn-pa-spa/",
+      "title": "Barntider och priser på spa"
+    }
+  ],
+  "smedstorpsbadet": [
+    {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "soderkopings-friluftsbad": [
+    {
+      "url": "https://www.soderkoping.se/globalassets/documents/06-kommun-och-politik/06-styrande-dokument/taxor-och-avgifter/ks-2026-exkl-va-och-renh-beslutade-taxor.pdf#page=4",
+      "title": "Priser och badentré",
+      "format": "pdf"
+    }
+  ],
+  "sorredsbadet": [
+    {
+      "url": "https://www.slsgoteborg.se/sorredsbadet/#priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sorsele-simhall": [
+    {
+      "url": "https://www.sorsele.se/kultur-och-fritid/simhall/prislista/",
+      "title": "Prislista och entréavgifter"
+    }
+  ],
+  "spangbergshallen-bad": [
+    {
+      "url": "https://www.filipstad.se/simhall#svid10_7246f1fd18e749a2d47417c9",
+      "title": "Priser och badentré",
+      "heading": "Entréavgifter",
+      "priceColumn": "Engångsavgift",
+      "rows": "tr",
+      "prices": true
+    }
+  ],
+  "sparbanken-nord-sport-och-simhall": [
+    {
+      "url": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "spjutstorpsbadet": [
+    {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sports-club-vallentuna": [
+    {
+      "url": "https://sportsclubvallentuna.se/vart-utbud/simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "stadsgardsbadet": [
+    {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/priser-entreavgifter",
+      "title": "Priser och entréavgift"
+    }
+  ],
+  "starby-spa": [
+    {
+      "url": "https://starbyhotell.se/dagspa/",
+      "title": "Dagspa, entré och bokning"
+    },
+    {
+      "url": "https://boka.starbyhotell.se/se/extras?category=6f034d12-bb50-450e-9c0b-c628736bab24",
+      "title": "Boka dagspa"
+    }
+  ],
+  "stora-skondals-bassangbad": [
+    {
+      "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/stora-skondals-bassangbad/",
+      "title": "Villkor för badentré"
+    }
+  ],
+  "storfors-simbassang": [
+    {
+      "url": "https://www.storfors.se/upplevaochgora/idrottsanlaggningar.4.55cd3a5d147583335eb1835.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "storumans-simhall": [
+    {
+      "url": "https://www.storuman.se/kommun/kultur-fritid/Idrott-friluftsliv-och-motion/Simhallen-i-Storuman/Priser/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "storviksbadet": [
+    {
+      "url": "https://sandviken.se/storviksbadet",
+      "title": "Priser och badentré"
+    }
+  ],
+  "storvretsbadet": [
+    {
+      "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "strandangsbadet": [
+    {
+      "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
+      "title": "Badkort och villkor för tillträde"
+    }
+  ],
+  "strandvagens-varmvattenbassang": [
+    {
+      "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/",
+      "title": "Bokning och taxor för varmvattenbassängen"
+    }
+  ],
+  "streteredsbadet": [
+    {
+      "url": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/oppettider-och-priser",
+      "title": "Priser och badentré"
+    }
+  ],
+  "stromsnasbadet": [
+    {
+      "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/stromsnasbadet.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "stromstad-flow-spa": [
+    {
+      "url": "https://stromstadspa.se/paket/dagspa",
+      "title": "Dagspa och badentré"
+    }
+  ],
+  "stromstads-rehabbassang": [
+    {
+      "url": "https://www.stromstad-bad.se/rehabbassang/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "stromsunds-camping-friluftsbad": [
+    {
+      "url": "https://www.stromsund.se/1790.html",
+      "title": "Fri entré till friluftsbadet"
+    }
+  ],
+  "stromsunds-simhall": [
+    {
+      "url": "https://www.stromsund.se/bad",
+      "title": "Fri badentré"
+    }
+  ],
+  "stuguns-inomhusbad": [
+    {
+      "url": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+      "title": "Priser och badentré",
+      "heading": "Pris",
+      "prices": true
+    }
+  ],
+  "sturebadet": [
+    {
+      "url": "https://sturebadet.se/produkter/sturebadsdag",
+      "title": "Priser och bokning för Sturebadsdag"
+    }
+  ],
+  "styrso-simhall": [
+    {
+      "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=5048",
+      "title": "Hyr simhallen och se priser"
+    }
+  ],
+  "sudersands-utomhusbad": [
+    {
+      "url": "https://www.sudersand.se/sv/aktiviteter/barn-och-familjeaktiviteter/pool-med-vattenrutschbana",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sundbybergs-simhall": [
+    {
+      "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/priser#svid12_25cdd0fd18e65a1a5d067549",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sundinska-vreten": [
+    {
+      "url": "https://vastmanland.rbu.se/bad/",
+      "title": "Provbad och medlemsvillkor"
+    }
+  ],
+  "sunne-sommarland": [
+    {
+      "url": "https://www.sunnesommarland.se/oppettider-och-priser/",
+      "title": "Biljetter och priser"
+    }
+  ],
+  "svegsbadet": [
+    {
+      "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "svenstaviks-simhall": [
+    {
+      "url": "https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar",
+      "title": "Priser och badentré"
+    }
+  ],
+  "sysslebacksbadet": [
+    {
+      "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet.4.108f9ad3156b3ea512042593.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "tangabadet": [
+    {
+      "url": "https://www.tangahed.se/aktiviteter/pool/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "tarnabadet": [
+    {
+      "url": "https://www.tarnabadet.se/",
+      "title": "Priser och badentré",
+      "heading": "Entré",
+      "prices": true
+    }
+  ],
+  "the-lodge-honulele-spa": [
+    {
+      "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
+      "title": "Boka dagspa och se paket"
+    }
+  ],
+  "tibro-badhus": [
+    {
+      "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+      "title": "Boka badhuset och se timpriser"
+    }
+  ],
+  "tibro-varmbadhus": [
+    {
+      "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
+      "title": "Boka varmbadhuset och se timpris"
+    }
+  ],
+  "tillbergabadet": [
+    {
+      "url": "https://tillberga.se/verksamhet/tillbergabadet/",
+      "title": "Priser för bad och medlemsrabatt"
+    }
+  ],
+  "tobisviksbadet": [
+    {
+      "url": "https://www.simrishamn.se/om-kommunen/ekonomi/taxor#h-Friluftsbadutomhussasong",
+      "title": "Kommunal taxa för friluftsbad"
+    }
+  ],
   "tofta-beach-club": [
     {
       "url": "https://www.toftacamping.se/pool/",
@@ -9,6 +2258,12 @@
       "terms": "Drop-in gäller"
     }
   ],
+  "toftabadet": [
+    {
+      "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171daf",
+      "title": "Priser och badentré"
+    }
+  ],
   "toftagarden-pool": [
     {
       "url": "https://www.toftagarden.se/pub-pool",
@@ -17,6 +2272,455 @@
       "heading": "Poolområdet",
       "match": "Entréavgiften för andra gäster",
       "terms": "Entréavgiften för andra gäster|Barn under 15"
+    }
+  ],
+  "tollarpsbadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/tollarpsbadet.4931.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "tollstorpshallen": [
+    {
+      "url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall#svid12_4a3ef41319c1bf17e8c6542",
+      "title": "Priser och badentré"
+    }
+  ],
+  "toreboda-camping-bad": [
+    {
+      "url": "https://www.torebodacamping.se/bad/",
+      "title": "Badentré och säsongskort",
+      "heading": "Pris för tillträde till poolområdet:",
+      "prices": true
+    }
+  ],
+  "toreboda-simhall": [
+    {
+      "url": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun/simhallen/oppettider-och-priser-simhallen",
+      "title": "Öppettider och priser för bad"
+    }
+  ],
+  "torsbybadet": [
+    {
+      "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.5e596bbf19ed4536d5e488a5.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "trampoolin-kungsholmstorg": [
+    {
+      "url": "https://trampoolin.on-courze.app/sv/schedule?facilities=120",
+      "title": "Boka och se pris för familjesim"
+    }
+  ],
+  "trampoolin-parkmollan": [
+    {
+      "url": "https://trampoolin.com/malmo-friskis-svettis/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "trampoolin-rosenlundsbadet": [
+    {
+      "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/",
+      "title": "Boka bassängen och fråga om pris"
+    }
+  ],
+  "tranas-simhall": [
+    {
+      "url": "https://tranas.se/uppleva-och-gora/simhallen/oppettider-i-simhallen/",
+      "title": "Priser och badentré",
+      "heading": "Engångsentré",
+      "prices": true
+    }
+  ],
+  "trollabadet": [
+    {
+      "url": "https://ostragoinge.se/download/18.2341b7fc19bdfb93f8d80ad/1768999606242/KFS%2060%20-%20Taxa%20f%C3%B6r%20lokalhyra%20entr%C3%A9%20och%20aktivitet%20i%20kommunens%20idrotts-%20och%20fritidsanl%C3%A4ggningar%20-%20r%C3%A4tt%20version.pdf#page=2",
+      "title": "Priser och badentré",
+      "format": "pdf"
+    }
+  ],
+  "trosa-stadshotell-spa": [
+    {
+      "url": "https://www.trosastadshotell.se/spa/dagspapaket/",
+      "title": "Priser för spaentré och dagspapaket"
+    }
+  ],
+  "umelagun": [
+    {
+      "url": "https://www.umea.se/umelagun",
+      "title": "Priser och badentré",
+      "heading": "Enkel entré",
+      "prices": true
+    }
+  ],
+  "uppsala-simarena": [
+    {
+      "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/badbiljetter-och-priser/",
+      "title": "Badbiljetter och priser",
+      "heading": "Enkelbiljett",
+      "prices": true
+    }
+  ],
+  "ursands-poolomrade": [
+    {
+      "url": "https://www.ursand.se/pooler#anchor1",
+      "title": "Priser och badentré"
+    }
+  ],
+  "utebadet-kungalv": [
+    {
+      "url": "https://www.kungalv.se/kultur--fritid/bada/utebadet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vabadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/vabadet.4932.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vadstena-simhall": [
+    {
+      "url": "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vaggeryds-simhall": [
+    {
+      "url": "https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen-vaggeryd.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "valabadet": [
+    {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "valbobadet": [
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valbobadet-oppettider/",
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "prices": true
+    }
+  ],
+  "valbobadet-utomhus": [
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
+      "title": "Sommarbadkort och utomhusentré"
+    }
+  ],
+  "valkebobadet": [
+    {
+      "url": "https://www.valkebobadet.se/Priser",
+      "title": "Priser för badentré och medlemskap"
+    }
+  ],
+  "vallabadet": [
+    {
+      "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/vallabadethornefors/priser.4.27a2de8b172da059ace1b52.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vallentuna-spirit-spa": [
+    {
+      "url": "https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/",
+      "title": "Pris och bokning för privat dagspa"
+    }
+  ],
+  "vallmobadet": [
+    {
+      "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/priser---entre-och-aktiviteter",
+      "title": "Priser och badentré",
+      "heading": "Dagsentré",
+      "prices": true
+    }
+  ],
+  "vana-spa-borlange": [
+    {
+      "url": "https://www.elite.se/vana-spa/borlange/vana-spa-borlange/#button-78268-top-cta",
+      "title": "Priser och bokning för dagspa",
+      "heading": "Entré",
+      "prices": true
+    }
+  ],
+  "vana-spa-eskilstuna": [
+    {
+      "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/#button-553958-top-cta",
+      "title": "Priser och bokning för dagspa",
+      "heading": "Entré",
+      "prices": true
+    }
+  ],
+  "vana-spa-karlstad": [
+    {
+      "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/#button-100971-top-cta",
+      "title": "Priser och bokning för dagspa"
+    }
+  ],
+  "vana-spa-kiruna": [
+    {
+      "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/#button-81151-top-cta",
+      "title": "Priser och bokning för dagspa",
+      "heading": "Pris spaentré",
+      "prices": true
+    }
+  ],
+  "vana-spa-saltsjoqvarn": [
+    {
+      "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#button-53659-top-cta",
+      "title": "Priser och bokning för dagspa"
+    }
+  ],
+  "vana-spa-skelleftea": [
+    {
+      "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/#button-123976-top-cta",
+      "title": "Priser och bokning för dagspa"
+    }
+  ],
+  "vana-spa-snackviken": [
+    {
+      "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/#spaSectionThree",
+      "title": "Priser och bokning för dagspa"
+    }
+  ],
+  "vana-spa-vasastan": [
+    {
+      "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/#button-138359-top-cta",
+      "title": "Priser och bokning för dagspa"
+    }
+  ],
+  "vanadisbadet": [
+    {
+      "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/vanadisbadet/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vannasbadet": [
+    {
+      "url": "https://www.visitvannas.se/sv/oppettider-priser-vannasbadet",
+      "title": "Priser och förköp av badentré"
+    }
+  ],
+  "vara-utomhusbad": [
+    {
+      "url": "https://vara.se/varabadhus/oppettiderochpriser/priservarautomhusbad.1319.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "varbergs-kusthotell-spa": [
+    {
+      "url": "https://varbergskusthotell.se/spa-varberg/",
+      "title": "Dagspa och bokning"
+    },
+    {
+      "url": "https://boka.varbergskusthotell.se/extras/d0a39ee1-19f8-4eff-bf9e-ab58f6784169",
+      "title": "Boka spaentré och se pris"
+    }
+  ],
+  "varbergs-stadshotell-asia-spa": [
+    {
+      "url": "https://varbergsstadshotell.com/erbjudanden/dagspa/",
+      "title": "Dagspa och bokning"
+    },
+    {
+      "url": "https://boka.varbergsstadshotell.com/extras?category=cbe91da0-7267-4cac-92d1-aa58eed65b43",
+      "title": "Boka spaentré och se pris"
+    }
+  ],
+  "varnamobadet": [
+    {
+      "url": "https://varnamobadet.se/priser/",
+      "title": "Entrépriser för utebadet"
+    }
+  ],
+  "vattenhuset-alvsjo": [
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Priser och villkor för bassänghyra"
+    },
+    {
+      "url": "https://vattenhuset.com/andra-aktiviteter",
+      "title": "Boka privat bassängbad"
+    }
+  ],
+  "vattenhuset-hammarby-sjostad": [
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Priser och villkor för bassänghyra"
+    },
+    {
+      "url": "https://vattenhuset.com/andra-aktiviteter",
+      "title": "Boka privat bassängbad"
+    }
+  ],
+  "vattenhuset-vasastan": [
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Priser och villkor för badaktiviteter"
+    },
+    {
+      "url": "https://vattenhuset.com/andra-aktiviteter",
+      "title": "Boka privat bassängbad"
+    }
+  ],
+  "vattenkompaniet-goteborg": [
+    {
+      "url": "https://aquabarn.se/oppetbad/",
+      "title": "Priser för Öppet bad",
+      "heading": "Pris",
+      "prices": true
+    }
+  ],
+  "vattufjall-stoten": [
+    {
+      "url": "https://www.stoten.se/att-gora/bad-bastu/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "veberodsbadet": [
+    {
+      "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
+      "title": "Entré och säsongskort för friluftsbad",
+      "heading": "Entré friluftsbaden",
+      "prices": true
+    }
+  ],
+  "veddige-simhall": [
+    {
+      "url": "https://varberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+      "title": "Information om stängning och renovering"
+    }
+  ],
+  "vejbybadet": [
+    {
+      "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171ee1",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vendelbadet": [
+    {
+      "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html#svid12_452a0c1f18b8cf0db50cc799",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vendelbadet-utomhus": [
+    {
+      "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html#svid12_452a0c1f18b8cf0db50cc799",
+      "title": "Priser och badentré"
+    }
+  ],
+  "venjans-simhall": [
+    {
+      "url": "https://www.svenskalag.se/venjansaik/sida/103374/simhallen",
+      "title": "Engångsentré och årskort"
+    }
+  ],
+  "vessigebrobadet": [
+    {
+      "url": "https://klitterbadet.se/om-vara-bad/vessigebrobadet",
+      "title": "Priser och badentré"
+    },
+    {
+      "url": "https://klitterbadet.se/bokning-och-priser/priser",
+      "title": "Priser för Vessigebrobadet"
+    }
+  ],
+  "vilanbadet": [
+    {
+      "url": "https://www.skara.se/vilansfritidsomrade/badhus/priser.1401.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vilanbadet-utomhusbad": [
+    {
+      "url": "https://www.skara.se/vilansfritidsomrade/badhus/priser.1401.html",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vilhelmina-simhall": [
+    {
+      "url": "https://www.vilhelmina.se/uppleva-och-gora/simhallen/",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vimmerby-stadshotell-spa": [
+    {
+      "url": "https://www.vimmerbystadshotell.se/dagspaspaket",
+      "title": "Priser och bokning för dagspa"
+    },
+    {
+      "url": "https://booking.caspeco.net/se_vimvim/14",
+      "title": "Boka dagspa"
+    }
+  ],
+  "vindelns-simhall": [
+    {
+      "url": "https://www.vindeln.se/uppleva-och-gora/idrottsanlaggningar/simhall",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vingakersbadet": [
+    {
+      "url": "https://vingaker.se/kultur--fritid/vingakersbadet",
+      "title": "Priser och badentré"
+    }
+  ],
+  "vitbergsbadet": [
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/vitbergsbadet",
+      "title": "Priser och badentré"
+    },
+    {
+      "url": "https://skelleftea.entryevent.se/ticketshop/vitbergsbadet",
+      "title": "Köp badbiljett till Vitbergsbadet"
+    }
+  ],
+  "vivallabadet": [
+    {
+      "url": "https://www.ledateamet.se/17/3/vivallabadet/",
+      "title": "Inträdesavgifter",
+      "heading": "Entreavgift",
+      "prices": true
+    }
+  ],
+  "voxbadet": [
+    {
+      "url": "https://www.ledateamet.se/17/4/voxbadet/",
+      "title": "Inträdesavgifter",
+      "heading": "Entreavgift",
+      "prices": true
+    }
+  ],
+  "welcome-spa-barkarby": [
+    {
+      "url": "https://www.welcomehotel.se/spa/",
+      "title": "Priser och bokning för dagspa"
+    },
+    {
+      "url": "https://boka.welcomehotel.se/se/standalone-extras",
+      "title": "Boka dagspa"
+    }
+  ],
+  "yasuragi": [
+    {
+      "url": "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket",
+      "title": "Dagspa, frånpris och bokning"
+    }
+  ],
+  "ystad-saltsjobad": [
+    {
+      "url": "https://booking.ysb.se/sv/extras/f7aa6def-52ca-439b-afc6-dd1287e960b2",
+      "title": "Boka dagspass till Lido Club"
+    }
+  ],
+  "ytterhogdals-simhall": [
+    {
+      "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-ytterhogdal.html",
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "prices": true
     }
   ]
 }

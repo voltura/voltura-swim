@@ -498,7 +498,7 @@ function visitInformation(sections: Section[], { t, locale, now }: ViewContext) 
     .filter(link => !admissionUrls.has(link.url)).map(link => [link.url, link])).values()];
   const admission = [...new Map(sections.flatMap(section => (section.admission ?? []).map(source => {
     const values = now.getTime() - Date.parse(source.checkedAt) <= 24 * 60 * 60_000 ? [...source.prices, ...source.terms] : [];
-    const key = JSON.stringify([source.url, values]);
+    const key = JSON.stringify([source.url, source.scope, values]);
     return [key, { source, section, values }] as const;
   }))).values()];
   if (!notes.length && !links.length && !admission.length) return "";
@@ -508,7 +508,8 @@ function visitInformation(sections: Section[], { t, locale, now }: ViewContext) 
       <a href="${href(source.url)}" target="_blank" rel="noopener">${sourceSpan(source.title, locale)}</a>
       ${sections.length > 1 ? `<small> · ${e(section.name)}</small>` : ""}
       <small>${e(t("checked", { date: formattedDate(source.checkedAt, locale, { dateStyle: "medium", timeStyle: "short" }) }))}</small>
-      ${values.length ? `<ul class="plain-notes">${values.map(value => `<li>${sourceSpan(value, locale, true)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>` : ""}
+      ${values.length ? `${source.scope ? `<div class="muted">${sourceSpan(source.scope, locale)}</div>` : ""}
+        <ul class="plain-notes">${values.map(value => `<li>${sourceSpan(value, locale, true)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>` : ""}
     ${links.length ? `<ul class="links">${links.map(link => {
       const title = link.title ?? ("label" in link && typeof link.label === "string" ? link.label : link.url);
       return `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(title, locale)}</a></li>`;
