@@ -50093,7 +50093,8 @@
             "preview": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468cec83e6798fd025ae9c_Poolomradet-scaled-p-500.avif"
           },
           {
-            "url": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468bf21062c2bf7acd87c7_Nova-Spa-Torrbastu-02-lr.avif",
+            "url": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468bf21062c2bf7acd87c7_Nova-Spa-Torrbastu-02-lr-p-800.avif",
+            "preview": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468bf21062c2bf7acd87c7_Nova-Spa-Torrbastu-02-lr-p-500.avif",
             "caption": "En av bastur på Nova Spa i Lundsbrunn"
           }
         ]
@@ -50525,6 +50526,10 @@
         "Åldersgränsen är 15 år. Barn 5–14 år är välkomna med vuxen under familjetider, normalt tisdag kl. 10.00–19.00 och söndag kl. 14.00–19.00."
       ],
       "links": [
+        {
+          "title": "Boka dagspa eller kvällsspa",
+          "url": "https://book.hotellkust.se/extras"
+        },
         {
           "title": "Öppettider, priser och familjetider",
           "url": "https://www.hotellkust.se/spa/oppettider/"
