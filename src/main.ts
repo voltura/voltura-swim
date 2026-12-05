@@ -34,6 +34,7 @@ type DetailHistory = { returnGuide?: string; detailLanguage?: Language };
 const detailHistory = (): DetailHistory | null => history.state;
 const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true };
 const localKey = "voltura-swim-settings";
+const languageChoices: LanguagePreference[] = ["auto", ...Object.keys(languages) as Language[]];
 const favoritesKey = "voltura-swim-favorites";
 const favoritesCollapsedKey = "voltura-swim-favorites-collapsed";
 const directoryFiltersKey = "voltura-swim-directory-filters";
@@ -92,7 +93,7 @@ let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
-let modal: "settings" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
+let modal: "settings" | "language" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
@@ -287,7 +288,10 @@ function shell(content: string) {
   const translatedLink = hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
   return `<header class="topbar"><div class="topbar-inner">
     <a class="brand" href="${pagePath()}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
-    <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
+    <div class="topbar-actions">
+      <button type="button" class="icon-button" data-action="language" aria-haspopup="dialog" aria-label="${tHtml("language")}" title="${tHtml("language")}">${icon("globe", 22)}</button>
+      <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
+    </div>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
   <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>${translatedLink}${armCredit}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
@@ -1283,14 +1287,45 @@ async function checkUpdates() {
   finally { checkingForAppUpdate = false; }
 }
 
+function languageChoiceLabel(language: LanguagePreference) {
+  if (language === "auto") return `${icon("globe", 18)}<span><span lang="en">Auto</span> · ${tHtml("automatic")}</span>`;
+  return `<img class="language-flag" src="${base}flags/${languageFlags[language]}.svg" width="24" height="18" alt=""><span lang="${e(language)}">${e(languages[language])}</span>`;
+}
+
+function displayedLanguage() {
+  return preferredLanguage() === locale ? settings.language : locale;
+}
+
+function showLanguagePicker(trigger: HTMLElement) {
+  const selected = displayedLanguage();
+  const choices = languageChoices.map(language => `<li><button type="button" data-action="choose-language" data-language="${e(language)}"${language === selected ? ' aria-current="true"' : ""}>${languageChoiceLabel(language)}${language === selected ? icon("check", 18) : ""}</button></li>`).join("");
+  modalContent("language", t("language"), `<ul class="language-choices" role="list">${choices}</ul>`);
+  restoreFocus = trigger;
+}
+
+function changeLanguage(language: LanguagePreference) {
+  settings.language = language;
+  saveSettings(preferredLanguage());
+  render();
+  if (modal === "language") {
+    dialog.close();
+  } else {
+    restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
+    showSettings();
+    dialog.querySelector<HTMLElement>('[name="preference-language"]')?.focus();
+  }
+  void loadSourceCopy();
+}
+
 function showSettings(showInstall = false) {
   const modes = (["system", "light", "dark"] as const).map(key => [key, t(key)] as [string, string]);
   const themes = themeIds.map(key => [key, t(key)] as [string, string]);
   const units: [DistanceUnits, string][] = [["metric", t("metric")], ["imperial", t("imperial")]];
-  const flagStart = (language: keyof typeof languages) => `<img class="language-flag" src="${base}flags/${languageFlags[language]}.svg" width="24" height="18" alt="">`;
-  const displayedLanguage = preferredLanguage() === locale ? settings.language : locale;
-  const flags = `<option value="auto"${displayedLanguage === "auto" ? " selected" : ""}>${icon("globe", 18)}<span>${tHtml("automatic")}</span></option>`
-    + Object.entries(languages).map(([key, name]) => `<option lang="${e(key)}" value="${e(key)}"${key === displayedLanguage ? " selected" : ""}>${flagStart(key as keyof typeof languages)}<span>${e(name)}</span></option>`).join("");
+  const selected = displayedLanguage();
+  const languageOptions = languageChoices.map(language => {
+    const lang = language === "auto" ? "" : ` lang="${e(language)}"`;
+    return `<option${lang} value="${e(language)}"${language === selected ? " selected" : ""}>${languageChoiceLabel(language)}</option>`;
+  }).join("");
   const installed = isInstalled();
   const canPrompt = Boolean(installEvent);
   const installation = installed ? "" : `<details data-install-settings${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml(installGuidance(navigator, canPrompt), { install: t("install") })}</p>
@@ -1299,7 +1334,7 @@ function showSettings(showInstall = false) {
     <div class="preference-group">
       <label><span>${tHtml("appearance")}</span><select name="preference-mode">${ordinalOptions(modes, settings.mode)}</select></label>
       <label><span>${tHtml("theme")}</span><select name="preference-theme">${ordinalOptions(themes, settings.theme)}</select></label>
-      <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${flags}</select></label>
+      <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
@@ -1827,6 +1862,12 @@ document.addEventListener("click", event => {
   if (action === "report") showReportForm();
   if (action === "suggest-correction" && venue) showReportForm(venue);
   if (action === "settings" || action === "install") showSettings(action === "install");
+  if (action === "language") showLanguagePicker(clicked);
+  if (action === "choose-language" && modal === "language") {
+    const language = languageChoices.find(key => key === clicked.dataset.language);
+    if (language === settings.language && preferredLanguage() === locale) dialog.close();
+    else if (language) changeLanguage(language);
+  }
   if (action === "privacy") showPrivacy();
   if (action === "replay-tour") void openWelcomeTour(true);
   if (action === "close") requestDialogClose();
@@ -1918,21 +1959,15 @@ document.addEventListener("change", event => {
     if (control.checked) filters.amenities.add(control.value as AmenityKey);
     else filters.amenities.delete(control.value as AmenityKey);
     renderResults();
+  } else if (control.name === "preference-language") {
+    changeLanguage(control.value as LanguagePreference);
   } else if (control.name.startsWith("preference-")) {
-    const changedLanguage = control.name === "preference-language";
-    if (changedLanguage) settings.language = control.value as LanguagePreference;
     if (control.name === "preference-mode") settings.mode = control.value as Settings["mode"];
     if (control.name === "preference-theme" && isTheme(control.value)) settings.theme = control.value;
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
     if (control.name === "preference-pointer-light" && control instanceof HTMLInputElement) settings.pointerLight = control.checked;
-    saveSettings(changedLanguage ? preferredLanguage() : undefined);
-    if (changedLanguage) {
-      render();
-      restoreFocus = root.querySelector<HTMLElement>('[data-action="settings"]');
-      showSettings();
-      dialog.querySelector<HTMLElement>(`[name="${control.name}"]`)?.focus();
-      void loadSourceCopy();
-    } else if (control.name === "preference-units") {
+    saveSettings();
+    if (control.name === "preference-units") {
       if (selectedFacility) updateDetail();
       else {
         const lengths = root.querySelector<HTMLSelectElement>('select[name="length"]');
@@ -1979,6 +2014,9 @@ document.addEventListener("error", event => {
 }, true);
 
 dialog.addEventListener("close", () => {
+  if (modal === "language" && !restoreFocus?.isConnected) {
+    restoreFocus = root.querySelector<HTMLElement>('[data-action="language"]');
+  }
   if (modal === "filter-help" && !restoreFocus?.isConnected) {
     restoreFocus = root.querySelector<HTMLElement>('[data-action="filter-help"]:not([hidden] *)')
       ?? root.querySelector<HTMLElement>('[data-action="filters"]');

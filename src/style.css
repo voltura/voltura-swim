@@ -112,6 +112,8 @@ img { display: block; max-width: 100%; }
 h1,h2,h3,h4,p { margin: 0; }
 .topbar { background: var(--surface); border-bottom: 1px solid var(--edge); min-height: 66px; position: relative; overflow: hidden; }
 .topbar-inner { max-width: 1120px; position:relative; margin: auto; padding: 11px 26px; display:flex; align-items:center; justify-content:space-between; }
+.topbar-actions { display:flex; align-items:center; gap:4px; }
+.topbar-actions .icon-button { min-width:44px; }
 .brand { color: var(--ink); text-decoration:none; display:inline-flex; align-items:center; gap:9px; font-size:1.2rem; font-weight:600; letter-spacing:-.025em; min-height:44px; }
 .settings, .text-button, .icon-button { border:0; background:transparent; color:var(--accent-strong); padding:7px; border-radius:8px; min-height:44px; }
 .settings { display:flex; align-items:center; gap:8px; font-weight:650; border:1px solid var(--edge); padding-inline:12px; }
@@ -715,6 +717,11 @@ dialog::backdrop { background:#0a1e2bb0; }
 .language-select selectedcontent { display:flex; min-width:0; text-align:start; }
 .language-select selectedcontent span { min-width:0; white-space:normal; overflow-wrap:anywhere; }
 .language-flag { flex:none; width:24px; height:18px; object-fit:cover; border-radius:3px; }
+.language-choices { list-style:none; margin:0; padding:6px; max-height:min(65dvh, 30rem); overflow-y:auto; }
+.language-choices button { display:flex; align-items:center; gap:9px; width:100%; min-height:44px; padding:7px 10px; text-align:start; border:0; border-radius:8px; background:transparent; color:var(--ink); }
+.language-choices button:hover, .language-choices [aria-current] { background:var(--tint); }
+.language-choices [aria-current] { font-weight:650; }
+.language-choices button > svg:last-child { margin-inline-start:auto; color:var(--accent-strong); }
 .settings-fields details { border-top:1px solid var(--line); }
 .settings-fields p, .directions-options p { margin:6px 0; line-height:1.4; }
 .privacy-link { justify-self:start; text-decoration:underline; text-underline-offset:.18em; }

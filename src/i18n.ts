@@ -111,7 +111,7 @@ export const english = {
 export type Message = keyof typeof english;
 
 export const languages = {
-  da: "Dansk", de: "Deutsch", en: "English", es: "Español", fr: "Français", is: "Íslenska", it: "Italiano",
+  en: "English", da: "Dansk", de: "Deutsch", es: "Español", fr: "Français", is: "Íslenska", it: "Italiano",
   ja: "日本語", nl: "Nederlands", nb: "Norsk bokmål", pl: "Polski", fi: "Suomi", "pt-BR": "Português do Brasil",
   "pt-PT": "Português de Portugal", sv: "Svenska", "zh-TW": "繁體中文",
 } as const;
