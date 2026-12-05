@@ -39,8 +39,30 @@ test("reviewed adaptations stay scoped to the named pool and retain their origin
   assert.deepEqual(verified.visit.notes, ["Receptionen finns vid entrén.", "Tillgänglighet – " + summary]);
   assert.equal(verified.visit.links[0].url, url);
   assert.deepEqual(await refresh(null, secondCheck, verified), verified);
+  assert.deepEqual(await refresh(null, secondCheck, undefined, verified), verified);
+  const generic = structuredClone(empty);
+  generic.amenities.accessible = { available: true, source: { url: "https://example.se/", checkedAt: secondCheck } };
+  generic.visit.notes.push("Tillgänglighet – Anpassad toalett.");
+  assert.deepEqual(await refresh(null, secondCheck, verified, generic), verified);
+  assert.deepEqual(await refresh(null, secondCheck, generic), empty);
+  const withdrawn = structuredClone(generic);
+  withdrawn.amenities.accessible.available = false;
+  assert.deepEqual(await refresh(null, secondCheck, verified, withdrawn), withdrawn);
+  assert.deepEqual(await refresh("<title>One moment, please...</title><main><p>Verifying request</p></main>",
+    secondCheck, verified), verified);
   assert.deepEqual(await refresh(page(lift, changing), secondCheck, verified, verified), empty);
+  assert.deepEqual(await refresh("<main><h2>Besöksinformation</h2><p>Välkommen till badet.</p></main>",
+    secondCheck, verified, verified), empty);
+  assert.deepEqual(await refresh(page(lift, changing), secondCheck, verified, generic), generic);
   assert.deepEqual(await refresh(page('<p hidden>Multibassängen har en lyft.</p>' + changing), secondCheck), empty);
+  const partialVisit = { ...empty, visit: { links: [] } };
+  assert.deepEqual((await refresh(page(lift + changing), firstCheck, undefined, partialVisit)).amenities, verified.amenities);
+  const noEvidence = { indoor: { ...fixtures.indoor, evidence: [] } };
+  assert.deepEqual(await refresh(page(lift + changing), firstCheck, undefined, empty, noEvidence), empty);
+  const selectedRules = { indoor: { ...fixtures.indoor, heading: undefined, selector: ".accessibility" } };
+  const selectedHtml = '<main><div class="accessibility">Multibassängen har en lyft.</div>'
+    + '<div class="accessibility">Boka det anpassade omklädningsrummet i receptionen.</div></main>';
+  assert.deepEqual(await refresh(selectedHtml, firstCheck, undefined, empty, selectedRules), verified);
 
   const restriction = "Spaavdelningen är inte anpassad för rullstol.";
   const restrictedRules = { indoor: { url, evidence: ["^" + restriction], summary: restriction, available: false } };

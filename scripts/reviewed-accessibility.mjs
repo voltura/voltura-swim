@@ -6,7 +6,7 @@ import { readTdAccessibilityPanels } from "./td-accessibility-source.mjs";
 import { facilityPageText, visitorInfoLines } from "./visitor-amenities.mjs";
 
 function evidenceMatches(lines, patterns) {
-  return patterns.every(pattern => {
+  return Boolean(patterns?.length) && patterns.every(pattern => {
     const match = new RegExp(pattern, "iu");
     return lines.some(line => match.test(line));
   });
@@ -15,7 +15,7 @@ function evidenceMatches(lines, patterns) {
 async function reviewedGuide({ url, heading, selector, pdfPage, inventory, evidence, summary, available = true }, fetchOfficial) {
   if (inventory) {
     const texts = await readTdAccessibilityPanels(url, await fetchOfficial(url), inventory.map(check => check.path));
-    const confirmed = inventory.every((check, index) => evidenceMatches([normal(texts[index])], check.evidence));
+    const confirmed = inventory.length > 0 && inventory.every((check, index) => evidenceMatches([normal(texts[index])], check.evidence));
     return { description: confirmed ? summary : "", available };
   }
   let lines;
@@ -29,12 +29,13 @@ async function reviewedGuide({ url, heading, selector, pdfPage, inventory, evide
     const $ = load(await fetchOfficial(url));
     $("script,style,template,noscript,[hidden]").remove();
     const title = normal($("title").first().text());
-    if (/\b404\b|sidan (?:kunde inte|kan inte) hittas|page not found|just a moment|access denied/iu.test(title)) {
+    if (/\b404\b|sidan (?:kunde inte|kan inte) hittas|page not found|(?:just a|one) moment|access denied/iu.test(title)) {
       throw new Error("Official accessibility page is unavailable");
     }
+    const visitorLines = visitorInfoLines($);
     lines = selector ? $(selector).toArray().map(node => normal($(node).text()))
-      : heading ? facilityPageText($, heading) : visitorInfoLines($);
-    if (!lines.some(Boolean)) throw new Error("Missing reviewed accessibility content");
+      : heading ? facilityPageText($, heading) : visitorLines;
+    if (!lines.some(Boolean) && !visitorLines.some(Boolean)) throw new Error("Missing official visitor information");
   }
   const confirmed = evidenceMatches(lines, evidence);
   return { description: confirmed ? summary : "", available };
@@ -43,16 +44,20 @@ async function reviewedGuide({ url, heading, selector, pdfPage, inventory, evide
 export async function refreshReviewedAccessibility(facilities, rules, previousSections, fetchOfficial, trySource, stamp) {
   await Promise.all(facilities.flatMap(facility => facility.sections.map(async section => {
     const rule = rules[section.id];
-    if (!rule || rule.available === null && section.amenities.accessible?.available != null) return;
-    const { url, summary } = rule;
+    if (!rule) return;
+    const currentAvailability = section.amenities.accessible?.available;
+    const { url, summary, available = true } = rule;
+    if (available === null && currentAvailability != null) return;
     const guide = await trySource(facility.name + " accessibility · " + url, () => reviewedGuide(rule, fetchOfficial));
     const previous = previousSections.get(section.id);
-    if (guide?.description
-      || section.visit?.notes.includes("Tillgänglighet – " + summary)
-      || (!guide && section.amenities.accessible?.available !== false
-        && !section.visit?.notes.some(note => note.startsWith("Tillgänglighet – "))
-        && previous?.visit?.notes.includes("Tillgänglighet – " + summary))) {
-      applyAccessibilityGuide(section, previous, url, stamp, guide);
+    const matchesRule = entry => entry?.amenities.accessible?.source?.url === url
+      && entry.amenities.accessible.available === available
+      && entry.visit?.notes?.includes("Tillgänglighet – " + summary);
+    const hasCurrentGuide = matchesRule(section);
+    const fallback = matchesRule(previous) ? previous : hasCurrentGuide ? section : undefined;
+    const retain = !guide && fallback && (currentAvailability == null || currentAvailability === available);
+    if (guide?.description || hasCurrentGuide || retain) {
+      applyAccessibilityGuide(section, fallback, url, stamp, guide);
     }
   })));
 }

@@ -199,8 +199,9 @@
   },
   "ugglebadet-utomhus": {
     "url": "https://www.perstorp.se/upplevagora/nyheter/nybassangliftettlyftforugglebadet.5.348da407163a571b3943d13.html",
+    "available": null,
     "evidence": ["Den nya är mobil, lättmanövrerad för personalen och kan användas såväl inomhus som utomhus"],
-    "summary": "Kommunen uppgav 2019 att en mobil bassänglift kan användas både inomhus och utomhus."
+    "summary": "Kommunen uppgav 2019 att en mobil bassänglift kunde användas vid utebadet. Fråga personalen om liften finns tillgänglig inför besöket."
   },
   "valbobadet": {
     "url": "https://meetingsplus.gavle.se/committees/gavle-kommuns-funktionsrattsrad/mote-2026-04-16",
@@ -430,10 +431,9 @@
     "summary": "Simhallen har bassänglift för högst 125 kg. Den separat bokningsbara aktivitetsbassängen har ramp och lift. Äventyrsbadets och spaets pooler nås via trappor. På entréplan finns anpassade omklädningsrum med dusch, toalett och lyft. Rullstol fungerar i spaet utom till infinitypoolen och Kelo."
   },
   "rimbo-badhus": {
-    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/",
-    "heading": "Tillgänglighetsanpassning",
-    "evidence": ["Vid behov av duschbrits rekommenderar vi ett besök hos våra kollegor på\\s*Rimbo badhus\\.?"],
-    "summary": "Norrtälje kommun hänvisar gäster som behöver duschbrits till Rimbo badhus."
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/trivsel--och-sakerhetsregler-for-rimbo-badhus/",
+    "evidence": ["Vi kan erbjuda flexomklädningsrum till dig som önskar\\.", "Flexen kan du boka via telefon eller e-post tidigast en vecka innan besök\\."],
+    "summary": "Flexomklädningsrum kan bokas via telefon eller e-post tidigast en vecka före besöket."
   },
   "saffle-simhall": {
     "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/om-anlaggningen/tillganglighet.html",
@@ -535,8 +535,9 @@
   "utebadet-kungalv": {
     "url": "https://www.kungalv.se/siteassets/dokument/kommun-och-politik/kvalitet-och-uppfoljning/social-hallbarhet---uppfoljning-2024/uppfoljning-2024-plan-for-okad-delaktighet.pdf#page=9",
     "pdfPage": 9,
+    "available": null,
     "evidence": ["Mobil bassänglift till utebadet är inköpt\\."],
-    "summary": "Kungälvs kommun uppger att en mobil bassänglift har köpts in till utebadet. Kontakta utebadet för besked om vilken bassäng liften kan användas vid."
+    "summary": "I uppföljningen för 2024 uppger kommunen att en mobil bassänglift köpts in till utebadet. Fråga personalen om liften finns tillgänglig inför besöket."
   },
   "vendelbadet": {
     "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/tillganglighetsanpassade-bad.html",
