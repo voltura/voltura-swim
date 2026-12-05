@@ -15406,6 +15406,32 @@
   },
   {
     "id": "fyrishov",
+    "photoSources": [
+      {
+        "url": "https://fyrishov.se/bad/",
+        "publisher": "Fyrishov",
+        "images": [
+          {
+            "url": "https://fyrishov.se/content/uploads/2025/03/700x384_Renovering_aventyr_2045.jpg",
+            "caption": "Fyrishovs äventyrsbad före renoveringen."
+          },
+          {
+            "url": "https://fyrishov.se/content/uploads/2015/04/2000x232.jpg",
+            "caption": "Vattenrutschkanorna i Fyrishovs äventyrsbad före renoveringen."
+          }
+        ]
+      },
+      {
+        "url": "https://fyrishov.se/aktivitet/jons-svanberg-50m/",
+        "publisher": "Fyrishov",
+        "images": [
+          {
+            "url": "https://fyrishov.se/content/uploads/2015/05/700x384_Simhallen_ryggsim.jpg",
+            "caption": "Ryggsim i Fyrishovs 50-metersbassäng före renoveringen."
+          }
+        ]
+      }
+    ],
     "reviewedLapPoolLaneCounts": {
       "50 m": {
         "lanes": 10,
@@ -22426,6 +22452,19 @@
   },
   {
     "id": "bjursasbadet",
+    "photoSources": [
+      {
+        "url": "https://www.falukuriren.se/naringsliv/i-dag-oppnar-bjursasbadet-igen-men-nu-utan-vattenrutschkana/",
+        "publisher": "Lars Dafgård / Falu-Kuriren",
+        "images": [
+          {
+            "url": "https://static.bonniernews.se/ba/98649e04-20de-4830-a234-96b7020e960a.jpeg?crop=6720%2C3780%2Cx0%2Cy350&width=1400&format=pjpg&auto=avif",
+            "preview": "https://static.bonniernews.se/ba/98649e04-20de-4830-a234-96b7020e960a.jpeg?crop=6720%2C3780%2Cx0%2Cy350&width=640&format=pjpg&auto=avif",
+            "caption": "Inomhusbassängen på Bjursåsbadet (2022)."
+          }
+        ]
+      }
+    ],
     "visitPages": [{
       "url": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
       "title": "Bassängmått på Bjursåsbadet",

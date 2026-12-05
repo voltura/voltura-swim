@@ -68,7 +68,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && optional(section.memberSwimming, flag => flag === true)
       && optional(section.visit, visit => object(visit) && list(visit.notes ?? [], text) && list(visit.links ?? [], link))
       && optional(section.photos, photos => list(photos, photo => url(photo?.url) && url(photo.source) && text(photo.caption) && optional(photo.preview, url)))
-      && optional(section.contact, contact => object(contact) && optional(contact.phone, text) && optional(contact.email, text))
+      && optional(section.contact, contact => object(contact) && optional(contact.phone, text)
+        && optional(contact.email, text) && optional(contact.phoneSource, url))
       && object(section.amenities) && ["sauna", "hotTub", "gym", "classes"].every(key => amenity(section.amenities[key]))
       && Object.values(section.amenities).every(amenity);
   }

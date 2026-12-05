@@ -24,6 +24,7 @@ import { importRegistered } from "./registered.mjs";
 import { refreshBabysim } from "./babysim.mjs";
 import { normalizeHolidayRules } from "../src/availability.ts";
 import { importCityClasses, importMedleyClasses, applyClassTimetables } from "./classes.mjs";
+import { applyReviewedPhones } from "./reviewed-phones.mjs";
 
 const checkedIn = new URL("../public/data/catalog.v1.json", import.meta.url);
 const target = process.env.SWIM_DATA_DIR
@@ -326,6 +327,7 @@ for (const facility of facilities) {
 }
 if (duplicates.size) throw new Error("Duplicate facility IDs: " + [...duplicates].join(", "));
 if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");
+applyReviewedPhones(facilities);
 const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
   trySource("Medley group training", () => importMedleyClasses(fetchOfficial, trySource, facilities, today, stamp)),
