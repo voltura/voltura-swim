@@ -928,10 +928,25 @@ function appendCards(cards: HTMLElement, end: number) {
   trackCards(added);
 }
 
+function syncResultPaging() {
+  const paging = root.querySelector(".results-paging");
+  if (!paging) return;
+  const remaining = listResults.length - visibleCards;
+  if (remaining <= 0) {
+    paging.remove();
+    return;
+  }
+  const more = paging.querySelector<HTMLButtonElement>("#more-results-button");
+  const menuToggle = paging.querySelector<HTMLButtonElement>("#more-results-toggle");
+  if (more) more.disabled = showAllPending;
+  if (menuToggle) menuToggle.disabled = showAllPending || remaining <= listPageSize;
+}
+
 function continueShowingAll(cards: HTMLElement) {
   if (visibleCards >= listResults.length) {
     showAllPending = false;
     cards.removeAttribute("aria-busy");
+    syncResultPaging();
     return;
   }
   cards.setAttribute("aria-busy", "true");
@@ -1079,10 +1094,11 @@ function renderResults() {
         ${filtering && showFavoriteCards ? `<button type="button" class="text-button jump-to-results" data-action="jump-to-results">${tHtml("jumpToResults")}${icon("down", 16)}</button>` : ""}</div>
       <div id="favorite-cards" ${showFavoriteCards ? `class="${cardClass} favorite-cards"` : "hidden"}>
         ${showFavoriteCards ? resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites) : ""}</div></section>` : "";
+    const remaining = listResults.length - visibleCards;
     const listActions = view === "list" && listResults.length >= (guide ? 1 : listPageSize) ? `<div class="more-results">
-      ${!showAllPending && listResults.length > visibleCards ? `<div class="results-paging">
-        <button id="more-results-button" type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>
-        <button id="more-results-toggle" type="button" class="button" data-action="more-results-menu"
+      ${remaining > 0 ? `<div class="results-paging">
+        <button id="more-results-button" type="button" class="button" data-action="more-results"${showAllPending ? " disabled" : ""}>${tHtml("showMore")}</button>
+        <button id="more-results-toggle" type="button" class="button" data-action="more-results-menu"${showAllPending || remaining <= listPageSize ? " disabled" : ""}
           aria-label="${tHtml("moreResultOptions")}" aria-haspopup="menu" aria-controls="more-results-menu" aria-expanded="false">${icon("chevron", 18)}</button>
         <div id="more-results-menu" class="results-context-menu" role="menu" hidden aria-labelledby="more-results-toggle">
           <button type="button" role="menuitem" tabindex="-1" data-action="all-results">${icon("list", 17)}${tHtml("showAll")}</button>
@@ -1115,8 +1131,8 @@ function renderResults() {
       const selector = resultNavigation.id ? "#matching-results-heading" : `[data-action="${resultNavigation.dataset.action}"]`;
       target.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
     } else if (pagingAction) {
-      const restorePagingFocus = () => (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]`) ??
-        target.querySelector<HTMLElement>(".more-results button") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+      const restorePagingFocus = () => (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]:enabled`) ??
+        target.querySelector<HTMLElement>(".more-results button:enabled") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
       if (guide && pagingAction === "back-to-top") requestAnimationFrame(restorePagingFocus);
       else restorePagingFocus();
     }
@@ -1829,7 +1845,7 @@ function closeResultsMenu(menu: HTMLElement) {
 function showResultsMenu(trigger: HTMLElement, point?: { x: number; y: number }) {
   const group = trigger.closest(".results-paging");
   const menu = group?.querySelector<HTMLElement>("#more-results-menu");
-  if (!group || !menu) return false;
+  if (!group?.querySelector("#more-results-toggle:enabled") || !menu) return false;
   const anchor = group.getBoundingClientRect();
   menu.dataset.trigger = trigger.id;
   menu.hidden = false;
@@ -2001,9 +2017,9 @@ document.addEventListener("click", event => {
       const firstAdded = visibleCards;
       showAllPending = action === "all-results";
       appendCards(cards, Math.min(visibleCards + (showAllPending ? appendBatchSize : listPageSize), listResults.length));
-      if (showAllPending || visibleCards === listResults.length) {
-        root.querySelector(".results-paging")?.remove();
-      }
+      const menu = openResultsMenu();
+      if (menu) closeResultsMenu(menu);
+      syncResultPaging();
       cards.children[firstAdded]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
       if (showAllPending) continueShowingAll(cards);
     }
