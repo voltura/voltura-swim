@@ -9,7 +9,7 @@ import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, mu
 import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
-import { locationRefreshAge, readLocationFix, refineLocation, type LocationFix } from "./location";
+import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix } from "./location";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
 import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
 import type { SwimMap } from "./map";
@@ -46,13 +46,14 @@ const dark = matchMedia("(prefers-color-scheme: dark)");
 let release = "", retryTimer = 0, retryCount = 0;
 const reportUrl = "https://voltura.se/swim/swim-report.php";
 const correctionMaxLength = 1000;
-let filters = restoreDirectoryFilters();
 const defaultSort: Sort = "availability";
+const savedDirectory = restoreDirectoryState();
+let filters = savedDirectory.filters;
 const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).get("mapPreview") : null;
 const forceWelcome = import.meta.env.DEV && new URLSearchParams(location.search).get("tourPreview") === "replay";
 const isPoolMap = (path: string) => routedPath(path) === poolMapPath;
 const isGuideMap = () => guideDirectoryScope() && new URLSearchParams(location.search).get("view") === "map";
-let sort: Sort = defaultSort;
+let sort = savedDirectory.sort;
 let view: "list" | "map" = isPoolMap(location.pathname) || isGuideMap() || mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
 let guideOperator = "";
 let detailTab: DetailTab = "hours";
@@ -81,6 +82,7 @@ let thumbnails = new Map<string, Photo>();
 let loading = true, locationPending = false, locationError = false, fetchFailed = false;
 let locationFix: LocationFix | undefined;
 let locationRequest = 0;
+let stopLocationAcquisition: (() => void) | undefined;
 let stopLocationRefinement: (() => void) | undefined;
 let locationPermission: PermissionStatus | undefined;
 let map: SwimMap | undefined, mapSequence = 0;
@@ -158,15 +160,16 @@ function restoreFavoritesCollapsed() {
   catch { return false; }
 }
 
-function restoreDirectoryFilters(): Filters {
+function restoreDirectoryState(): { filters: Filters; sort: Sort } {
   const defaults = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
+  const fallback = { filters: defaults, sort: defaultSort };
   try {
     const saved = JSON.parse(sessionStorage.getItem(directoryFiltersKey) || "null") as
-      Partial<Omit<Filters, "amenities">> & { amenities?: AmenityKey[] } | null;
-    if (!saved) return defaults;
+      Partial<Omit<Filters, "amenities">> & { amenities?: AmenityKey[]; sort?: Sort } | null;
+    if (!saved) return fallback;
     const today = localClock(new Date()).date;
     const plan = saved.plan;
-    return {
+    const restoredFilters = {
       ...defaults,
       query: typeof saved.query === "string" ? saved.query : defaults.query,
       open: saved.open === true,
@@ -181,12 +184,14 @@ function restoreDirectoryFilters(): Filters {
       exclude: typeof saved.exclude === "string" ? saved.exclude : undefined,
       plan: !saved.open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, 31)
         && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440 ? plan : undefined,
-    };
-  } catch { return defaults; }
+    } satisfies Filters;
+    const restoredSort = saved.sort === "nearest" || saved.sort === "name" || saved.sort === "popular" ? saved.sort : defaultSort;
+    return { filters: restoredFilters, sort: restoredSort };
+  } catch { return fallback; }
 }
 
-function saveDirectoryFilters() {
-  try { sessionStorage.setItem(directoryFiltersKey, JSON.stringify({ ...filters, amenities: [...filters.amenities] })); } catch {}
+function saveDirectoryState() {
+  try { sessionStorage.setItem(directoryFiltersKey, JSON.stringify({ ...filters, amenities: [...filters.amenities], sort })); } catch {}
 }
 
 function reorderFavorites(ids: string[]) {
@@ -879,7 +884,7 @@ function renderResults() {
   }
   if (!guide) {
     if (filters.plan) refreshPlanDates(localClock(now).date);
-    saveDirectoryFilters();
+    saveDirectoryState();
   }
   syncResultFilterNote();
   const filterKey = JSON.stringify([guide ? routedPath() : "", { ...activeFilters, amenities: [...activeFilters.amenities].sort() }]);
@@ -1481,23 +1486,21 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
   if (locationPending) return;
   const geo = navigator.geolocation;
   const request = ++locationRequest;
-  const grantedAtStart = locationPermission?.state === "granted";
-  const allowed = () => request === locationRequest && locationPermission?.state !== "denied"
-    && (!grantedAtStart || locationPermission?.state === "granted");
+  const isCurrent = () => request === locationRequest;
   const showFeedback = () => scopedNearestSort() || showCoverageFeedback && Boolean(guideDirectoryScope());
   stopLocationRefinement?.();
   locationError = false;
   const rememberFailure = (error?: GeolocationPositionError) => {
-    if (request === locationRequest) {
-      if (error?.code === 1) locationFix = undefined;
-      finishLocationFailure(showFeedback());
-    }
+    if (!isCurrent()) return;
+    stopLocationAcquisition = undefined;
+    if (error?.code === 1) locationFix = undefined;
+    finishLocationFailure(showFeedback());
     complete?.(false);
   };
   if (!geo) { rememberFailure(); return; }
-  const receive = (position: GeolocationPosition) => {
-    const fix = readLocationFix(position);
-    if (!fix || !allowed()) { rememberFailure(); return; }
+  const receive = (fix: LocationFix) => {
+    if (!isCurrent()) return;
+    stopLocationAcquisition = undefined;
     locationFix = fix;
     if (filters.radius) { filters.county = ""; filters.municipality = ""; syncFilters(); }
     locationPending = false;
@@ -1505,7 +1508,7 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
     complete?.(true);
     if (document.visibilityState === "visible") {
       stopLocationRefinement = refineLocation(geo, fix, improved => {
-        if (!allowed()) return;
+        if (!isCurrent()) return;
         locationFix = improved;
         renderLocationResults();
       });
@@ -1513,10 +1516,7 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
   };
   locationPending = true;
   if (complete || showFeedback()) renderLocationResults();
-  geo.getCurrentPosition(receive, error => {
-    if (error.code === 1 || !allowed()) rememberFailure(error);
-    else geo.getCurrentPosition(receive, rememberFailure, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });
-  }, { timeout: 8000, maximumAge: locationRefreshAge });
+  stopLocationAcquisition = acquireLocation(geo, receive, rememberFailure);
 }
 
 function locationNeedsRefresh() {
@@ -1532,12 +1532,19 @@ function refreshGrantedLocation() {
 
 async function observeLocationPermission() {
   try {
-    locationPermission = await navigator.permissions?.query({ name: "geolocation" });
-    locationPermission?.addEventListener("change", () => {
+    const permission = await navigator.permissions?.query({ name: "geolocation" });
+    locationPermission = permission;
+    let previousState = permission?.state;
+    permission?.addEventListener("change", () => {
+      const state = permission.state;
+      const revoked = previousState === "granted" && state === "denied";
+      previousState = state;
       syncGuideLocationButton();
-      if (locationPermission?.state === "granted") refreshGrantedLocation();
-      else if (locationFix || locationPending) {
+      if (state === "granted") refreshGrantedLocation();
+      else if (locationFix || revoked && locationPending) {
         ++locationRequest;
+        stopLocationAcquisition?.();
+        stopLocationAcquisition = undefined;
         stopLocationRefinement?.();
         stopLocationRefinement = undefined;
         locationFix = undefined;
@@ -1545,13 +1552,10 @@ async function observeLocationPermission() {
       }
     });
     syncGuideLocationButton();
-    if (!refreshGrantedLocation() && filters.radius && !selectedFacility && !coveragePage()) {
-      if (locationPermission?.state === "denied") finishLocationFailure();
-      else useLocation();
-    }
   } catch {
     // Location remains available through Nearest when the browser cannot report permission status.
   }
+  if (!refreshGrantedLocation() && (sort === "nearest" || filters.radius) && !selectedFacility && !coveragePage()) useLocation();
 }
 
 function selectSort(next: Sort) {

@@ -21,6 +21,43 @@ export function readLocationFix(position: GeolocationPosition, now = Date.now())
   return { point: [latitude, longitude], accuracy, timestamp };
 }
 
+export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, received: (fix: LocationFix) => void,
+  failed: (error?: GeolocationPositionError) => void) {
+  let active = true;
+  let retry: ReturnType<typeof setTimeout> | undefined;
+
+  function stop() {
+    active = false;
+    clearTimeout(retry);
+  }
+
+  function acquire(fresh: boolean) {
+    try {
+      geo.getCurrentPosition(position => {
+        if (!active) return;
+        const fix = readLocationFix(position);
+        if (!fix && !fresh) { acquire(true); return; }
+        stop();
+        if (fix) received(fix);
+        else failed();
+      }, error => {
+        if (!active) return;
+        if (fresh) { stop(); failed(error); return; }
+        // A native refusal can arrive before a first grant reaches the browser.
+        if (error.code === 1) retry = setTimeout(() => acquire(true), 1000);
+        else acquire(true);
+      }, fresh
+        ? { enableHighAccuracy: true, maximumAge: 0, timeout: 12_000 }
+        : { maximumAge: locationRefreshAge, timeout: 8_000 });
+    } catch {
+      if (active) { stop(); failed(); }
+    }
+  }
+
+  acquire(false);
+  return stop;
+}
+
 export function refineLocation(geo: Pick<Geolocation, "watchPosition" | "clearWatch">, initial: LocationFix,
   improved: (fix: LocationFix) => void) {
   if (initial.accuracy <= targetAccuracy || typeof geo.watchPosition !== "function") return;
