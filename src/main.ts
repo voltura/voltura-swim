@@ -2,7 +2,7 @@ import "./style.css";
 import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
 import { updateCountyMapTooltips } from "./county-map";
-import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea } from "./coverage-view";
+import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, initialFilters, type Filters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
@@ -1921,6 +1921,7 @@ document.addEventListener("change", event => {
     const url = new URL(location.href);
     url.searchParams.set("sort", control.value);
     const sort = readCoverageSort(url.searchParams);
+    if (control.name === "coverage-sort") saveCoverageSort(sort);
     if (sort === "name") url.searchParams.delete("sort");
     history.replaceState(history.state, "", url);
     locationError = false;

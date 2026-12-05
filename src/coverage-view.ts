@@ -15,6 +15,7 @@ import { isLongCourse, stockholmCountyCode, stockholmLongCourseDisclosure, stock
 import { backToTopButton, coverageLocationButton, type ViewContext } from "./views";
 
 const countyRoute = /^counties(?:\/(\d{2}))?\/?$/u;
+const coverageSortKey = "voltura-swim-coverage-sort";
 
 export function guideDirectoryScope(): { county?: string; municipality?: string; length?: number; includeSection?: (section: Section) => boolean } | undefined {
   const path = routedPath();
@@ -41,8 +42,15 @@ export function readDirectoryArea(params = new URLSearchParams(location.search))
 }
 
 export function readCoverageSort(params = new URLSearchParams(location.search)): CoverageSort {
-  const sort = params.get("sort");
+  let sort = params.get("sort");
+  if (sort === null && coveragePage(params) === "counties") {
+    try { sort = localStorage.getItem(coverageSortKey); } catch {}
+  }
   return sort === "count" || sort === "popular" || sort === "nearest" ? sort : "name";
+}
+
+export function saveCoverageSort(sort: CoverageSort) {
+  try { localStorage.setItem(coverageSortKey, sort); } catch {}
 }
 
 export function coveragePath(page: "counties" | "statistics", county = "") {
@@ -95,24 +103,28 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const { county: selectedCounty } = readDirectoryArea();
   const region = page === "counties" ? counties.find(({ code }) => code === selectedCounty) : undefined;
   const title = region?.name ?? t(page === "statistics" ? "poolStatistics" : "browseCounties");
-  const map = page === "counties" && new URLSearchParams(location.search).get("view") === "map";
+  const params = new URLSearchParams(location.search);
+  const map = page === "counties" && params.get("view") === "map";
+  const sort = readCoverageSort(params);
+  const countyPath = (code = "", asMap = false) => {
+    const query = new URLSearchParams();
+    if (asMap) query.set("view", "map");
+    if (sort !== "name" || params.has("sort")) query.set("sort", sort);
+    const search = query.toString();
+    return coveragePath("counties", code) + (search ? `?${search}` : "");
+  };
   const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${pagePath()}">${icon("back", 18)}${e(t("back"))}</a>
-    ${page === "statistics" || region ? `<a href="${coveragePath("counties")}${map ? "?view=map" : ""}">${e(t("browseCounties"))}</a>` : ""}
+    ${page === "statistics" || region ? `<a href="${e(countyPath("", map))}">${e(t("browseCounties"))}</a>` : ""}
     ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
   const header = links + coverageHeading(title, region?.code);
   const armsCredits = `<p class="coverage-credits"><a href="${base}arms/credits.html">${locale === "sv" ? "Bildkällor" : "Image credits"} · Wikimedia Commons</a></p>`;
-  const countyPath = (code: string) => coveragePath("counties", code);
-  const sort = readCoverageSort();
   let viewSwitch = "";
   if (page === "counties") {
-    const listUrl = coveragePath("counties", region?.code);
-    const listQuery = sort === "name" ? "" : `?sort=${sort}`;
-    const mapQuery = sort === "name" ? "?view=map" : `?view=map&sort=${sort}`;
     viewSwitch = `<nav class="tabs county-switch" aria-label="${e(title)}">
-      <a class="button" href="${e(listUrl + listQuery)}"${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(t("list"))}</a>
-      <a class="button" href="${e(listUrl + mapQuery)}"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
+      <a class="button" href="${e(countyPath(region?.code))}"${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(t("list"))}</a>
+      <a class="button" href="${e(countyPath(region?.code, true))}"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
     </nav>`;
-    if (map && !region) return header + viewSwitch + countyMap(title, code => countyPath(code) + "?view=map", t, catalog);
+    if (map && !region) return header + viewSwitch + countyMap(title, code => countyPath(code, true), t, catalog);
   }
   if (!catalog) return `${header}${viewSwitch}<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
     ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}${region ? armsCredits : ""}`;
