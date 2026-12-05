@@ -198,12 +198,15 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .clock-selects select { font-variant-numeric:tabular-nums; padding-inline-start:6px; }
 .plan-intro { margin-bottom:12px; font-weight:650; }
 .planner .muted { margin-top:9px; font-size:.88rem; }
-.field-selects label, .settings-fields label { display:grid; gap:5px; font-weight:630; }
+.field-selects label, .directory-picker-field, .settings-fields label { display:grid; gap:5px; font-weight:630; }
 @supports (grid-template-rows: subgrid) {
   .field-selects label:has(> select:is([name="access"], [name="booking"])) { grid-row:span 2; grid-template-rows:subgrid; }
 }
-.field-selects label, .field-selects select { min-width:0; }
+.field-selects label, .field-selects select, .directory-picker-field { min-width:0; }
 .field-selects select { width:100%; }
+.button.directory-picker-trigger { justify-content:space-between; min-width:0; padding:8px 10px; min-height:42px; font-weight:630; text-align:start; }
+.directory-picker-trigger > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.directory-picker-trigger > svg { flex:none; color:var(--accent-strong); }
 .geography-fields .button { align-self:end; justify-self:start; }
 .title p.coverage-note { font-size:0.875rem; margin-top:5px; }
 .coverage-note a { display:inline-block; padding-block:5px; }
@@ -311,7 +314,7 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 }
 #floating-back-to-top[data-visible] { visibility:visible; }
 [data-when-scrolled]:not([data-visible]) { visibility:hidden; }
-@media (max-width:310px) { .operator-field { grid-column:1 / -1; } }
+@media (max-width:310px) { .directory-picker-field[data-field="operator"] { grid-column:1 / -1; } }
 fieldset { margin:13px 0 0; padding:0; border:none; min-width:0; }
 legend { padding:0; font-weight:680; }
 .amenity-choices, .chips, .tags { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
@@ -439,24 +442,15 @@ legend { padding:0; font-weight:680; }
 .operator-logo-gustavsberg { background:#007484; border-color:#007484; }
 .operator-logo-uppsala-arenor { background:#202e45; border-color:#202e45; }
 .operator-logo-medley { background:#0872bb; color:#fff; }
-.card .operator-logo, .operator-select .operator-logo, .chip .operator-logo { padding:2px 5px; }
+.card .operator-logo, .directory-picker-choices .operator-logo, .chip .operator-logo { padding:2px 5px; }
 .card .operator-logo img { width:74px; }
 .compact-card .operator-logo img { width:64px; }
-.operator-select .operator-logo img, .chip .operator-logo img { width:70px; }
-.operator-select .operator-logo { display:none; }
+.directory-picker-choices .operator-logo img, .chip .operator-logo img { width:70px; }
 .operator-logo-local img { flex:none; width:auto; max-width:108px; height:29px; object-fit:contain; }
-:is(.card, .operator-select, .chip) .operator-logo-local img { width:auto; max-width:74px; height:19px; }
+:is(.card, .directory-picker-choices, .chip) .operator-logo-local img { width:auto; max-width:74px; height:19px; }
 .operator-logo-local.operator-logo-ramsele img { height:38px; }
-:is(.card, .operator-select, .chip) .operator-logo-ramsele img { height:28px; }
+:is(.card, .directory-picker-choices, .chip) .operator-logo-ramsele img { height:28px; }
 .operator-logo-kvarnparksbadet img { aspect-ratio:41 / 25; object-fit:cover; object-position:left; }
-@supports (appearance: base-select) {
-  @media (forced-colors: none) {
-    .operator-select selectedcontent { min-width:0; white-space:normal; overflow-wrap:anywhere; }
-    .operator-select option { gap:8px; }
-    .operator-select option > span:not(.operator-logo) { min-width:0; overflow-wrap:anywhere; }
-    .operator-select option .operator-logo { display:inline-flex; max-width:100%; min-width:0; }
-  }
-}
 .address-line { flex-wrap:wrap; }
 .distance { padding:1px 5px; border-radius:5px; font-weight:750; color:var(--accent-strong); background:var(--tint); white-space:nowrap; }
 .card-status { min-width:0; display:flex; flex-direction:column; justify-content:center; gap:6px; border-inline-start:1px solid var(--line); padding-inline-start:14px; }
@@ -719,11 +713,21 @@ dialog::backdrop { background:#0a1e2bb0; }
 .language-select selectedcontent { display:flex; min-width:0; text-align:start; }
 .language-select selectedcontent span { min-width:0; white-space:normal; overflow-wrap:anywhere; }
 .language-flag { flex:none; width:24px; height:18px; object-fit:cover; border-radius:3px; }
-.language-choices { list-style:none; margin:0; padding:6px; max-height:min(65dvh, 30rem); overflow-y:auto; }
-.language-choices button { display:flex; align-items:center; gap:9px; width:100%; min-height:44px; padding:7px 10px; text-align:start; border:0; border-radius:8px; background:transparent; color:var(--ink); }
-.language-choices button:hover, .language-choices [aria-current] { background:var(--tint); }
-.language-choices [aria-current] { font-weight:650; }
-.language-choices button > svg:last-child { margin-inline-start:auto; color:var(--accent-strong); }
+:is(.language-choices, .directory-picker-choices) { list-style:none; margin:0; padding:6px; max-height:min(65dvh, 30rem); overflow-y:auto; }
+:is(.language-choices, .directory-picker-choices) button { display:flex; align-items:center; gap:9px; width:100%; min-height:44px; padding:7px 10px; text-align:start; border:0; border-radius:8px; background:transparent; color:var(--ink); }
+:is(.language-choices, .directory-picker-choices) :is(button:hover, [aria-current]) { background:var(--tint); }
+:is(.language-choices, .directory-picker-choices) [aria-current] { font-weight:650; }
+:is(.language-choices, .directory-picker-choices) button > svg:last-child { flex:none; margin-inline-start:auto; color:var(--accent-strong); }
+.directory-picker-choices { margin-top:8px; max-height:min(52dvh, 24rem); overscroll-behavior:contain; }
+.directory-picker-choices:empty, .directory-picker-choices:not(:has(li:not([hidden]))) { padding:0; }
+.directory-picker-choices button > span:not(.operator-logo) { min-width:0; overflow-wrap:anywhere; }
+.directory-picker-choices .operator-logo, .picker-arm { flex:none; }
+.picker-arm { object-fit:contain; }
+#directory-picker-empty { padding:11px 6px 6px; }
+@media (max-width:600px) {
+  dialog:has(.directory-picker-search) { margin:max(12px, 5dvh) auto auto; }
+  .directory-picker-choices { max-height:min(37dvh, 24rem); }
+}
 .settings-fields details { border-top:1px solid var(--line); }
 .settings-fields p, .directions-options p { margin:6px 0; line-height:1.4; }
 .privacy-link { justify-self:start; text-decoration:underline; text-underline-offset:.18em; }

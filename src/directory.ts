@@ -16,11 +16,11 @@ export type Filters = {
 export const initialFilters = (): Filters => ({ query: "", open: false, environment: "", access: "", booking: "", length: 0, temperature: 0, amenities: new Set(), operator: "", county: "", municipality: "", radius: 0 });
 export type Sort = "availability" | "name" | "nearest" | "popular";
 
-const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+export const foldSearchText = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const compareName = new Intl.Collator("sv").compare;
 export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
   ratings?: PoolRatings, includeSection?: (section: Section) => boolean) {
-  const terms = fold(filters.query).split(/\s+/u).filter(Boolean);
+  const terms = foldSearchText(filters.query).split(/\s+/u).filter(Boolean);
   const amenities = [...filters.amenities];
   const visitTime = filters.plan ?? localClock(now);
   const at = filters.open || filters.plan ? visitTime : undefined;
@@ -56,7 +56,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     });
     if (!sections.length) return [];
     if (terms.length) {
-      const searchable = fold([facility.name, facility.municipality, countyName(code.slice(0, 2)), facility.operator, facility.hotel,
+      const searchable = foldSearchText([facility.name, facility.municipality, countyName(code.slice(0, 2)), facility.operator, facility.hotel,
         ...sections.flatMap(section => [section.name, section.address, section.district])].join(" "));
       if (!terms.every(term => searchable.includes(term))) return [];
     }

@@ -3,7 +3,7 @@ import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
 import { updateCountyMapTooltips } from "./county-map";
 import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
-import { directionDestinations, directions, findFacilities, initialFilters, type Filters, type Sort } from "./directory";
+import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, type Filters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
 import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
@@ -31,6 +31,12 @@ import { backToTopButton, coverageLocationButton, facilityCard, facilityDetail, 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
 type DetailHistory = { returnGuide?: string; detailLanguage?: Language };
+type DirectoryPicker = "operator" | "county" | "municipality";
+const directoryPickerWords = {
+  operator: { all: "allOperators", search: "searchOperators" },
+  county: { all: "allCounties", search: "searchCounties" },
+  municipality: { all: "allMunicipalities", search: "searchMunicipalities" },
+} satisfies Record<DirectoryPicker, { all: Message; search: Message }>;
 const detailHistory = (): DetailHistory | null => history.state;
 const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true };
 const localKey = "voltura-swim-settings";
@@ -54,7 +60,8 @@ const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).ge
 const forceWelcome = import.meta.env.DEV && new URLSearchParams(location.search).get("tourPreview") === "replay";
 const isPoolMap = (path: string) => routedPath(path) === poolMapPath;
 const isGuideMap = () => guideDirectoryScope() && new URLSearchParams(location.search).get("view") === "map";
-let sort = savedDirectory.sort;
+let sortPreference = savedDirectory.sortPreference;
+let sort: Sort = sortPreference === "nearest" ? defaultSort : sortPreference ?? defaultSort;
 let view: "list" | "map" = isPoolMap(location.pathname) || isGuideMap() || mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
 let guideOperator = "";
 let detailTab: DetailTab = "hours";
@@ -93,7 +100,7 @@ let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
-let modal: "settings" | "language" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
+let modal: "settings" | "language" | "directory-picker" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
@@ -161,12 +168,12 @@ function restoreFavoritesCollapsed() {
   catch { return false; }
 }
 
-function restoreDirectoryState(): { filters: Filters; sort: Sort } {
+function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
   const defaults = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
-  const fallback = { filters: defaults, sort: defaultSort };
+  const fallback = { filters: defaults };
   try {
     const saved = JSON.parse(sessionStorage.getItem(directoryFiltersKey) || "null") as
-      Partial<Omit<Filters, "amenities">> & { amenities?: AmenityKey[]; sort?: Sort } | null;
+      Partial<Omit<Filters, "amenities">> & { amenities?: AmenityKey[]; sort?: Sort; sortExplicit?: boolean } | null;
     if (!saved) return fallback;
     const today = localClock(new Date()).date;
     const plan = saved.plan;
@@ -186,13 +193,19 @@ function restoreDirectoryState(): { filters: Filters; sort: Sort } {
       plan: !saved.open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, 31)
         && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440 ? plan : undefined,
     } satisfies Filters;
-    const restoredSort = saved.sort === "nearest" || saved.sort === "name" || saved.sort === "popular" ? saved.sort : defaultSort;
-    return { filters: restoredFilters, sort: restoredSort };
+    // Older versions saved Open first even when the user had made no choice.
+    const restoredSort = saved.sort === "nearest" || saved.sort === "name" || saved.sort === "popular"
+      || saved.sort === defaultSort && saved.sortExplicit === true ? saved.sort : undefined;
+    return { filters: restoredFilters, sortPreference: restoredSort };
   } catch { return fallback; }
 }
 
 function saveDirectoryState() {
-  try { sessionStorage.setItem(directoryFiltersKey, JSON.stringify({ ...filters, amenities: [...filters.amenities], sort })); } catch {}
+  try {
+    sessionStorage.setItem(directoryFiltersKey, JSON.stringify({
+      ...filters, amenities: [...filters.amenities], sort: sortPreference, sortExplicit: sortPreference !== undefined,
+    }));
+  } catch {}
 }
 
 function reorderFavorites(ids: string[]) {
@@ -283,7 +296,7 @@ function shell(content: string) {
   const local = routedPath();
   const translatedUrl = pagePath(local, !swedish) + location.search + location.hash;
   const guideArm = cityForPath(local)?.code ?? (local === stockholmLongCoursePath ? stockholmCountyCode : undefined);
-  const armCredit = guideArm || selectedFacility
+  const armCredit = guideArm || selectedFacility || !local || local === poolMapPath
     ? `<a href="${base}arms/credits.html${guideArm ? "#arm-" + guideArm : ""}">${locale === "sv" ? "Bildkällor" : "Image credits"}</a>` : "";
   const translatedLink = hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
   const languageTooltip = `${translate("en", "language")} · ${t("language")}`;
@@ -320,10 +333,21 @@ function filterDisclosure() {
     ${icon("info", 18)}<span>${tHtml("filterNote")}</span></button>`;
 }
 
+function directoryPickerLabel(key: DirectoryPicker) {
+  const label = key === "operator" ? filters.operator : key === "county" ? countyName(filters.county) : municipalityName(filters.municipality);
+  return label || t(directoryPickerWords[key].all);
+}
+
+function directoryPickerField(key: DirectoryPicker) {
+  return `<div class="directory-picker-field" data-field="${key}"><span id="${key}-label">${tHtml(key)}</span>
+    <button type="button" class="button directory-picker-trigger" data-action="directory-picker" data-picker="${key}"
+      aria-haspopup="dialog" aria-labelledby="${key}-label ${key}-value"${key === "operator" && !catalogue ? " disabled" : ""}>
+      <span id="${key}-value">${e(directoryPickerLabel(key))}</span>${icon("down", 20)}
+    </button>
+  </div>`;
+}
+
 function filtersForm() {
-  const operators = [...new Set(catalogue?.facilities.map(facility => facility.operator).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv"));
-  const operatorOptions = ordinalOptions([["", t("allOperators")]], filters.operator) + operators.map(name =>
-    `<option value="${e(name)}" aria-label="${e(name)}"${name === filters.operator ? " selected" : ""}>${operatorLogo(name, true, true)}<span>${e(name)}</span></option>`).join("");
   return `<div class="extra-filters" id="extra-filters"${extraOpen ? "" : " hidden"}>
     ${filterDisclosure()}
     <div class="field-selects">
@@ -332,7 +356,7 @@ function filtersForm() {
       </select></label>
       <label>${tHtml("length")}<select name="length">${lengthOptions()}</select></label>
       <label>${tHtml("temperature")}<select name="temperature">${ordinalOptions([[0, t("any")], ...[27, 28, 29, 30, 32].map(value => [value, `≥ ${value} °C`] as [number, string])], filters.temperature)}</select></label>
-      <label class="operator-field">${tHtml("operator")}<select class="operator-select" name="operator"><button><selectedcontent></selectedcontent></button>${operatorOptions}</select></label>
+      ${directoryPickerField("operator")}
       <label>${tHtml("swimAccess")}<select name="access">
       ${ordinalOptions([["", t("any")], ["withoutMembership", t("withoutMembership")], ["memberSwimming", t("memberSwimming")]], filters.access)}
       </select></label>
@@ -341,8 +365,7 @@ function filtersForm() {
       </select></label>
     </div>
     <fieldset class="geography-fields"><legend>${tHtml("location")}</legend><div class="field-selects">
-      <label>${tHtml("county")}<select name="county">${ordinalOptions([["", t("allCounties")], ...counties.map(({ code, name }): [string, string] => [code, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"))], filters.county)}</select></label>
-      <label>${tHtml("municipality")}<select name="municipality"></select></label>
+      ${directoryPickerField("county")}${directoryPickerField("municipality")}
       <button class="button" type="button" data-action="near-me" aria-pressed="${Boolean(filters.radius)}">${icon("nearby", 17)}${tHtml("nearMe")}</button>
       <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${ordinalOptions([10, 25, 50, 100].map(km => [km, radiusLabel(km)]), filters.radius || 50)}</select></label>
     </div></fieldset>
@@ -758,12 +781,12 @@ function syncFilters() {
   const planPanel = root.querySelector<HTMLElement>("#planner");
   if (planPanel) planPanel.hidden = !plannerOpen;
   for (const select of root.querySelectorAll<HTMLSelectElement>("#extra-filters select")) {
-    if (select.name === "municipality") {
-      const area = municipalities.filter(({ code }) => code.startsWith(filters.county))
-        .map(({ code, name }): [string, string] => [code, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"));
-      select.innerHTML = ordinalOptions([["", t("allMunicipalities")], ...area], filters.municipality);
-    } else if (select.name === "radius") select.value = String(filters.radius || 50);
-    else select.value = String(filters[select.name as "environment" | "access" | "booking" | "length" | "temperature" | "operator" | "county"]);
+    if (select.name === "radius") select.value = String(filters.radius || 50);
+    else select.value = String(filters[select.name as "environment" | "access" | "booking" | "length" | "temperature"]);
+  }
+  for (const key of ["operator", "county", "municipality"] as const) {
+    const value = root.querySelector(`#${key}-value`);
+    if (value) value.textContent = directoryPickerLabel(key);
   }
   root.querySelector('[data-action="near-me"]')?.setAttribute("aria-pressed", String(Boolean(filters.radius)));
   const radiusField = root.querySelector<HTMLElement>("#radius-field");
@@ -860,6 +883,7 @@ function renderResults() {
   const clearSearch = root.querySelector<HTMLButtonElement>('[data-action="clear-search"]');
   if (clearSearch) clearSearch.hidden = !filters.query;
   const guide = guideDirectoryScope();
+  if (!guide && locationFix && (!sortPreference || sortPreference === "nearest")) sort = "nearest";
   const { includeSection, ...scope } = guide ?? {};
   const activeFilters = guide ? { ...initialFilters(), ...scope, operator: guideOperator } : filters;
   scheduleFloatingBackToTop();
@@ -920,6 +944,8 @@ function renderResults() {
   }
   const count = root.querySelector<HTMLElement>("#result-count")!;
   const locationState = root.querySelector<HTMLElement>("#location-state");
+  const sortSelect = root.querySelector<HTMLSelectElement>("#sort");
+  if (sortSelect) sortSelect.value = sort;
   root.querySelector('[data-action="nearest-sort"]')?.setAttribute("aria-pressed", String(sort === "nearest"));
   const density = root.querySelector<HTMLButtonElement>('[data-action="density"]');
   if (density) {
@@ -1304,6 +1330,42 @@ function showLanguagePicker(trigger: HTMLElement) {
   restoreFocus = trigger;
 }
 
+function showDirectoryPicker(key: DirectoryPicker, trigger: HTMLElement) {
+  const options = key === "operator"
+    ? [...new Set(catalogue?.facilities.map(facility => facility.operator).filter(Boolean))].map(name => ({ code: name, name }))
+    : key === "county" ? [...counties] : municipalities.filter(({ code }) => code.startsWith(filters.county));
+  options.sort((a, b) => a.name.localeCompare(b.name, "sv"));
+  const { all, search } = directoryPickerWords[key];
+  const choices = [{ code: "", name: t(all) }, ...options].map(({ code, name }) => {
+    const prefix = !code ? "" : key === "operator" ? operatorLogo(name, true, true)
+      : `<img class="picker-arm" src="${base}arms/${code}.png" width="26" height="30" loading="lazy" decoding="async" alt="">`;
+    const selected = code === filters[key];
+    return `<li data-picker-name="${e(code ? foldSearchText(name) : "")}"><button type="button" data-action="choose-directory-option" data-picker="${key}" data-value="${e(code)}"${selected ? ' aria-current="true"' : ""}>
+      ${prefix}<span>${e(name)}</span>${selected ? icon("check", 18) : ""}</button></li>`;
+  }).join("");
+  modalContent("directory-picker", t(key), `<div class="search directory-picker-search">${icon("search", 25)}
+    <input type="search" id="directory-picker-query" autocomplete="off" autocapitalize="off" aria-controls="directory-picker-choices" placeholder="${tHtml(search)}" aria-label="${tHtml(search)}">
+    <button type="button" class="icon-button search-clear" data-action="clear-picker-search" aria-label="${tHtml("clearSearch")}" hidden>${icon("close", 19)}</button>
+    </div><ul id="directory-picker-choices" class="directory-picker-choices" role="list">${choices}</ul>
+    <p id="directory-picker-empty" class="muted" role="status" hidden>${tHtml("noPickerMatches")}</p>`);
+  restoreFocus = trigger;
+  dialog.querySelector<HTMLInputElement>("#directory-picker-query")?.focus({ preventScroll: true });
+}
+
+function filterDirectoryPicker(query: string) {
+  const terms = foldSearchText(query).split(/\s+/u).filter(Boolean);
+  let matches = 0;
+  const list = dialog.querySelector<HTMLElement>("#directory-picker-choices")!;
+  for (const item of list.querySelectorAll<HTMLElement>("[data-picker-name]")) {
+    const name = item.dataset.pickerName ?? "";
+    item.hidden = !terms.every(term => name.includes(term));
+    if (!item.hidden) matches++;
+  }
+  list.scrollTop = 0;
+  dialog.querySelector<HTMLElement>("#directory-picker-empty")!.hidden = matches > 0;
+  dialog.querySelector<HTMLButtonElement>('[data-action="clear-picker-search"]')!.hidden = !query;
+}
+
 function changeLanguage(language: LanguagePreference) {
   settings.language = language;
   saveSettings(preferredLanguage());
@@ -1519,8 +1581,6 @@ function finishLocationFailure(showFeedback = false) {
     locationError = true;
     filters.radius = 0;
     if (sort === "nearest") sort = defaultSort;
-    const select = root.querySelector<HTMLSelectElement>("#sort");
-    if (select) select.value = sort;
     syncFilters();
   }
   renderLocationResults();
@@ -1599,14 +1659,12 @@ async function observeLocationPermission() {
   } catch {
     // Location remains available through Nearest when the browser cannot report permission status.
   }
-  if (!refreshGrantedLocation() && (sort === "nearest" || filters.radius) && !selectedFacility && !coveragePage()) useLocation();
+  if (!refreshGrantedLocation() && filters.radius && !selectedFacility && !coveragePage()) useLocation();
 }
 
 function selectSort(next: Sort) {
-  sort = next;
+  sort = sortPreference = next;
   locationError = false;
-  const select = root.querySelector<HTMLSelectElement>("#sort");
-  if (select) select.value = sort;
   if (sort === "nearest" && locationNeedsRefresh()) useLocation();
   renderResults();
   if (sort === "popular") void loadRatings();
@@ -1864,6 +1922,28 @@ document.addEventListener("click", event => {
   if (action === "suggest-correction" && venue) showReportForm(venue);
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "language") showLanguagePicker(clicked);
+  const picker = clicked.dataset.picker as DirectoryPicker | undefined;
+  if (action === "directory-picker" && picker) showDirectoryPicker(picker, clicked);
+  if (action === "choose-directory-option" && modal === "directory-picker" && picker) {
+    const value = clicked.dataset.value ?? "";
+    if (filters[picker] !== value) {
+      filters[picker] = value;
+      if (picker === "county") filters.municipality = "";
+      if (picker !== "operator") {
+        filters.radius = 0;
+        locationError = false;
+      }
+      syncFilters();
+      renderResults();
+    }
+    dialog.close();
+  }
+  if (action === "clear-picker-search" && modal === "directory-picker") {
+    const input = dialog.querySelector<HTMLInputElement>("#directory-picker-query")!;
+    input.value = "";
+    filterDirectoryPicker("");
+    input.focus({ preventScroll: true });
+  }
   if (action === "choose-language" && modal === "language") {
     const language = languageChoices.find(key => key === clicked.dataset.language);
     if (language === settings.language && preferredLanguage() === locale) dialog.close();
@@ -1910,6 +1990,7 @@ function updatePlanInputs() {
 document.addEventListener("input", event => {
   const input = event.target as HTMLInputElement;
   if (input.id === "query") { filters.query = input.value; renderResults(); }
+  if (input.id === "directory-picker-query") filterDirectoryPicker(input.value);
 });
 
 document.addEventListener("change", event => {
@@ -1940,20 +2021,10 @@ document.addEventListener("change", event => {
     }
   } else if (["plan-date", "plan-hour", "plan-minute"].includes(control.name)) {
     updatePlanInputs();
-  } else if (control.name === "county" || control.name === "municipality") {
-    if (control.name === "county") {
-      filters.county = control.value;
-      filters.municipality = "";
-    } else filters.municipality = control.value;
-    filters.radius = 0;
-    locationError = false;
-    syncFilters();
-    renderResults();
   } else if (control.name === "radius") {
     filters.radius = Number(control.value);
     renderResults();
-  } else if (control.name === "operator") { filters.operator = control.value; renderResults(); }
-  else if (control.name === "environment") { filters.environment = control.value as typeof filters.environment; renderResults(); }
+  } else if (control.name === "environment") { filters.environment = control.value as typeof filters.environment; renderResults(); }
   else if (control.name === "access") { filters.access = control.value as typeof filters.access; renderResults(); }
   else if (control.name === "booking") { filters.booking = control.value as typeof filters.booking; renderResults(); }
   else if (control.name === "length" || control.name === "temperature") { filters[control.name] = Number(control.value); renderResults(); }
@@ -2016,6 +2087,10 @@ document.addEventListener("error", event => {
 }, true);
 
 dialog.addEventListener("close", () => {
+  if (modal === "directory-picker" && !restoreFocus?.isConnected) {
+    const key = restoreFocus?.dataset.picker;
+    restoreFocus = root.querySelector<HTMLElement>(`[data-action="directory-picker"][data-picker="${key}"]`);
+  }
   if (modal === "language" && !restoreFocus?.isConnected) {
     restoreFocus = root.querySelector<HTMLElement>('[data-action="language"]');
   }
@@ -2048,8 +2123,15 @@ dialog.addEventListener("input", event => {
   if (count) count.textContent = t("reportCharactersLeft", { remaining: String(remaining), limit: String(field.maxLength) });
 });
 dialog.addEventListener("click", event => { if (event.target === dialog) requestDialogClose(); });
+dialog.addEventListener("mousedown", event => {
+  if ((event.target as Element).closest('[data-action="clear-picker-search"]') && document.activeElement?.id === "directory-picker-query") event.preventDefault();
+});
 dialog.addEventListener("cancel", event => { event.preventDefault(); requestDialogClose(); });
 dialog.addEventListener("keydown", event => {
+  if ((event.target as HTMLElement).id === "directory-picker-query" && !event.isComposing && event.key === "ArrowDown") {
+    const first = dialog.querySelector<HTMLButtonElement>("#directory-picker-choices li:not([hidden]) button");
+    if (first) { event.preventDefault(); first.focus(); }
+  }
   if (modal === "photo" && activePhotoFacility && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
     event.preventDefault();
     showPhoto(activePhotoFacility, activePhoto + (event.key === "ArrowLeft" ? -1 : 1), event.key === "ArrowLeft" ? "photo-prev" : "photo-next");

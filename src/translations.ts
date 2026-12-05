@@ -436,6 +436,23 @@ const planner: Record<Exclude<Language, "en">, string> = {
   "pt-PT": "Planear um mergulho|Hora de chegada|Entrada pública prevista|Horário de entrada {day}|Os horários publicados podem mudar.|Abre em breve|Operador|Todos os operadores",
   "zh-TW": "規劃游泳行程|抵達時間|預定開放公眾入場|{day} 入場時間|公布的開放時間與時程可能變動。|即將開幕|營運單位|所有營運單位",
 };
+const directoryPickerCopy: Record<Exclude<Language, "en">, [string, string, string, string]> = {
+  sv: ["Sök aktörer", "Sök län", "Sök kommuner", "Inga träffar."],
+  da: ["Søg efter operatører", "Søg efter län", "Søg efter kommuner", "Ingen resultater."],
+  de: ["Betreiber suchen", "Provinzen suchen", "Gemeinden suchen", "Keine Treffer."],
+  es: ["Buscar operadores", "Buscar condados", "Buscar municipios", "No hay coincidencias."],
+  fr: ["Rechercher des exploitants", "Rechercher des comtés", "Rechercher des communes", "Aucun résultat."],
+  is: ["Leita að rekstraraðilum", "Leita að sýslum", "Leita að sveitarfélögum", "Engar niðurstöður."],
+  it: ["Cerca gestori", "Cerca province", "Cerca comuni", "Nessun risultato."],
+  ja: ["運営者を検索", "県を検索", "自治体を検索", "一致する項目がありません。"],
+  nl: ["Zoek exploitanten", "Zoek provincies", "Zoek gemeenten", "Geen resultaten."],
+  nb: ["Søk etter operatører", "Søk etter län", "Søk etter kommuner", "Ingen treff."],
+  pl: ["Szukaj operatorów", "Szukaj regionów", "Szukaj gmin", "Brak wyników."],
+  fi: ["Hae ylläpitäjiä", "Hae läänejä", "Hae kuntia", "Ei hakutuloksia."],
+  "pt-BR": ["Buscar operadores", "Buscar condados", "Buscar municípios", "Nenhum resultado."],
+  "pt-PT": ["Pesquisar operadores", "Pesquisar condados", "Pesquisar municípios", "Sem resultados."],
+  "zh-TW": ["搜尋營運單位", "搜尋省", "搜尋市鎮", "找不到相符項目。"],
+};
 const classMessages: Record<Exclude<Language, "en">, string> = {
   sv: "Dagens pass|Visa schema och boka|Inga fler pass visas i dag.|Dagens gruppträningsschema är inte tillgängligt.",
   da: "Dagens hold|Se holdplan og book|Der er ingen flere hold på planen i dag.|Dagens holdplan er ikke tilgængelig.",
@@ -456,6 +473,7 @@ const classMessages: Record<Exclude<Language, "en">, string> = {
 
 export const plannerTranslations = Object.fromEntries(Object.entries(planner).map(([locale, catalog]) => {
   const values = catalog.split("|");
+  const [searchOperators, searchCounties, searchMunicipalities, noPickerMatches] = directoryPickerCopy[locale as Exclude<Language, "en">];
   const [todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed] = classMessages[locale as Exclude<Language, "en">].split("|");
   if (values.length !== plannerKeys.length) throw new Error(`Incomplete planner translation for ${locale}`);
   const extra = ({
@@ -683,6 +701,6 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     divingTower, cafe, accessible, relaxArea,
     website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, opensTomorrow, openWindow, laterToday, compactList,
     lastEntryIn, lastEntryAt, moreAmenities, travelMode, routeDefault, driving, walking, transit, cycling,
-    todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed,
+    todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed, searchOperators, searchCounties, searchMunicipalities, noPickerMatches,
     updateReady, updateNow, updateLater, updateHint, checkUpdates, updateChecking, updateCurrent, updateOffline, updateFailed, updateInstalling, updateApplyFailed }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

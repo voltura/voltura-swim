@@ -373,7 +373,7 @@ const operatorLogos = new Map([
 
 export function operatorLogo(operator: string, decorative = false, inOption = false) {
   const logo = operatorLogos.get(operator);
-  return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${decorative ? "" : e(operator)}" width="${logo.width}" height="${logo.height}"></span>` : inOption ? "" : e(operator);
+  return logo ? `<span class="operator-logo operator-logo-${logo.kind}"><img src="${e(logo.src)}" alt="${decorative ? "" : e(operator)}" width="${logo.width}" height="${logo.height}"${inOption ? ' loading="lazy" decoding="async"' : ""}></span>` : inOption ? "" : e(operator);
 }
 
 const facilityBrands = new Map([
