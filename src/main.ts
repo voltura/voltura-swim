@@ -888,10 +888,8 @@ function loadCardThumbnail(card: Element, lazy = false) {
   const thumb = card.querySelector<HTMLImageElement>(".lane-art img[data-src]");
   if (!thumb?.dataset.src) return;
   if (lazy) thumb.loading = "lazy";
-  if (thumb.dataset.srcset) thumb.srcset = thumb.dataset.srcset;
   thumb.src = thumb.dataset.src;
   delete thumb.dataset.src;
-  delete thumb.dataset.srcset;
 }
 
 function trackCards(cards: Iterable<Element>) {
@@ -2194,14 +2192,8 @@ document.addEventListener("error", event => {
   const img = event.target;
   if (!(img instanceof HTMLImageElement)) return;
   if (img.matches(".lane-art img")) {
-    failedThumbnails.add(img.dataset.thumbnail ?? img.src);
-    delete img.dataset.thumbnail;
-    if (img.dataset.fallback) {
-      const fallbackUrl = img.dataset.fallback;
-      delete img.dataset.fallback;
-      img.removeAttribute("srcset");
-      img.src = fallbackUrl;
-    } else img.hidden = true;
+    if (img.dataset.thumbnail) failedThumbnails.add(img.dataset.thumbnail);
+    img.hidden = true;
     return;
   }
   const fallback = img.nextElementSibling;

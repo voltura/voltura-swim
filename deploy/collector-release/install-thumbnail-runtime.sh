@@ -25,16 +25,6 @@ bash "$src/deploy/lenovo-refresh/prepare-runtime.sh" --use-installed-system-deps
 runtime=$(sed -n 's/^Verified publisher runtime //p' "$log" | tail -n 1)
 [[ $(dirname -- "$runtime") == "$base" && $(basename -- "$runtime") =~ ^runtime\.[[:alnum:]._-]+$ && -x "$runtime/node/bin/node" ]]
 
-systemd-run --wait --pipe --collect --quiet \
-  -p User=voltura-swim-publisher -p Group=voltura-swim-publisher \
-  -p StateDirectory=voltura-swim-thumbnail-pilot -p StateDirectoryMode=0700 \
-  -p ProtectSystem=strict -p ProtectHome=yes -p PrivateTmp=yes -p NoNewPrivileges=yes -p UMask=0077 \
-  -p LoadCredential=sftp-password:/etc/voltura-swim/sftp-password \
-  -p LoadCredential=host.sha256:/etc/voltura-swim/host.sha256 \
-  /usr/bin/env SWIM_STAGING=1 "SWIM_THUMBNAIL_PYTHON=$runtime/python/bin/python" \
-  "$runtime/node/bin/node" "$runtime/app/deploy/lenovo-refresh/publish-release.mjs" \
-  --thumbnail-pilot "$runtime/app/public/data/catalog.v1.json"
-
 runuser -u "$account" -- touch "$store/release.lock"
 exec 9<>"$store/release.lock"
 flock -w 60 9

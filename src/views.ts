@@ -194,16 +194,9 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
   const hosted = photo && cardThumbnails?.[photo.url];
-  const variants = hosted && !failedThumbnails.has(hosted) ? hosted : undefined;
-  const preview = photo?.preview && photo.preview !== photo.url && !failedThumbnails.has(photo.preview) ? photo.preview : undefined;
-  const legacyOriginal = !cardThumbnails && photo && !failedThumbnails.has(photo.url) ? photo.url : undefined;
-  const thumbUrl = variants ? variants + "-160.webp" : preview ?? legacyOriginal;
-  const fallback = variants ? preview : preview ? legacyOriginal : undefined;
-  const sizes = "(max-width: 480px) 58px, (max-width: 780px) 82px, (max-width: 1187px) 16vw, 190px";
-  const eager = index < 3;
-  const thumb = thumbUrl ? `<img ${eager ? "src" : "data-src"}="${href(thumbUrl)}" alt="" decoding="async" referrerpolicy="no-referrer"
-    ${variants ? `${eager ? "srcset" : "data-srcset"}="${href(variants)}-160.webp 160w, ${href(variants)}-400.webp 400w" sizes="${sizes}" data-thumbnail="${href(variants)}"` : ""}
-    ${fallback ? `data-fallback="${href(fallback)}"` : ""}>` : "";
+  const thumb = hosted && !failedThumbnails.has(hosted)
+    ? `<img ${index < 3 ? "src" : "data-src"}="${href(hosted)}-400.webp" alt="" decoding="async" referrerpolicy="no-referrer" data-thumbnail="${href(hosted)}">`
+    : "";
   const cutoff = entry.end;
   const remainingHours = cardStatus.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;
   return `<article class="card" data-facility="${e(facility.id)}">

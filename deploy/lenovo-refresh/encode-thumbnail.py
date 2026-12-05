@@ -1,9 +1,7 @@
-"""Read one public photo and encode the two card sizes."""
-import base64
+"""Read one public photo and encode a 400 px card thumbnail."""
 import http.client
 import io
 import ipaddress
-import json
 import socket
 import ssl
 import sys
@@ -70,17 +68,14 @@ def encode(raw):
         oriented = ImageOps.exif_transpose(source)
         mode = "RGBA" if "A" in oriented.getbands() or "transparency" in oriented.info else "RGB"
         image = oriented.convert(mode)
-    variants = {}
-    for width in (160, 400):
-        thumb = ImageOps.fit(image, (width, width * 3 // 4), method=Image.Resampling.LANCZOS)
-        output = io.BytesIO()
-        thumb.save(output, "WEBP", quality=78, method=4)
-        variants[width] = base64.b64encode(output.getvalue()).decode("ascii")
-    return variants
+    thumb = ImageOps.fit(image, (400, 300), method=Image.Resampling.LANCZOS)
+    output = io.BytesIO()
+    thumb.save(output, "WEBP", quality=78, method=4)
+    return output.getvalue()
 
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(encode(download(sys.argv[1]))))
+        sys.stdout.buffer.write(encode(download(sys.argv[1])))
     except (OSError, ValueError, Image.DecompressionBombError) as error:
         sys.exit(str(error))

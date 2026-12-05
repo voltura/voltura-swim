@@ -8,11 +8,13 @@ import { facilityThumbnails } from "../../src/photos.ts";
 
 const exec = promisify(execFile);
 const encoder = fileURLToPath(new URL("./encode-thumbnail.py", import.meta.url));
-const widths = [160, 400];
 const hashPattern = /^[a-f0-9]{64}$/u;
 const day = 86_400_000;
 const cacheRules = Buffer.from([
   "RewriteEngine On",
+  // Previously installed app versions may still request the small variant.
+  "RewriteCond %{REQUEST_FILENAME} !-f",
+  "RewriteRule ^([a-f0-9]{64})-160\\.webp$ $1-400.webp [L]",
   "RewriteCond %{REQUEST_FILENAME} !-f",
   "RewriteRule \\.webp$ - [R=404,L]",
   "AddType image/webp .webp",
@@ -23,13 +25,16 @@ const cacheRules = Buffer.from([
 ].join("\n"));
 
 async function encode(python, url, signal) {
-  const { stdout } = await exec(python, [encoder, url], { timeout: 14_000, signal, maxBuffer: 512_000 });
-  const result = JSON.parse(stdout);
-  return widths.map(width => Buffer.from(result[width], "base64"));
+  const { stdout } = await exec(python, [encoder, url], { encoding: "buffer", timeout: 14_000, signal, maxBuffer: 512_000 });
+  return stdout;
+}
+
+function thumbnailFile(hash) {
+  return "thumbs/" + hash + "-400.webp";
 }
 
 export async function publishCardThumbnails(remote, state, catalogue, {
-  python, limit = 48, now = Date.now(), generate = encode,
+  python, budgetMs = 1_200_000, now = Date.now(), generate = encode,
 } = {}) {
   const index = join(state, remote.staging ? "staging-thumbnails.json" : "thumbnails.json");
   const prefix = remote.url + "thumbs/";
@@ -52,13 +57,15 @@ export async function publishCardThumbnails(remote, state, catalogue, {
     const priorStem = catalogue.cardThumbnails?.[url];
     const previousHash = priorStem?.startsWith(prefix) ? priorStem.slice(prefix.length) : undefined;
     const hash = hashPattern.test(stored?.hash) ? stored.hash : hashPattern.test(previousHash) ? previousHash : undefined;
-    const record = { hash, retryAt: Number.isFinite(stored?.retryAt) ? stored.retryAt : 0 };
+    const record = { hash, digest: hash && hashPattern.test(stored?.digest) ? stored.digest : undefined,
+      retryAt: Number.isFinite(stored?.retryAt) ? stored.retryAt : 0 };
     records.set(url, record);
-    if (record.retryAt <= now) due.push({ url, facility, record });
+    if (!hash || record.retryAt <= now) due.push({ url, facility, record });
   }
   // Fill missing entries before refreshing an existing thumbnail.
   due.sort((a, b) => Number(Boolean(a.record.hash)) - Number(Boolean(b.record.hash)) || a.record.retryAt - b.record.retryAt);
-  let generated = 0;
+  let processed = 0;
+  let uploaded = 0;
   if (due.length) {
     try {
       if (!await remote.exists("thumbs")) await remote.mkdir("thumbs");
@@ -66,26 +73,35 @@ export async function publishCardThumbnails(remote, state, catalogue, {
       if (!(await remote.get("thumbs/.htaccess"))?.equals(cacheRules)) {
         await remote.putAtomic("thumbs/.htaccess", cacheRules);
       }
-      const signal = AbortSignal.timeout(65_000);
-      const queue = due.slice(0, limit).values();
+      const signal = AbortSignal.timeout(budgetMs);
+      const queue = due.values();
+      const uploads = new Map();
       await Promise.all(Array.from({ length: 5 }, async () => {
         for (const { url, facility, record } of queue) {
           if (signal.aborted) return;
           try {
-            const variants = await generate(python, url, signal);
-            const digest = createHash("sha256");
-            for (const bytes of variants) digest.update(createHash("sha256").update(bytes).digest());
-            const hash = digest.digest("hex");
-            if (hash !== record.hash) {
-              for (const [i, width] of widths.entries()) {
-                const name = "thumbs/" + hash + "-" + width + ".webp";
-                if (!await remote.exists(name)) await remote.putAtomic(name, variants[i]);
-                await remote.verifyThumbnail(name, variants[i], signal);
+            const bytes = await generate(python, url, signal);
+            const digest = createHash("sha256").update(bytes).digest("hex");
+            // Compare bytes once for older thumbnails whose filename used a hash of both sizes.
+            const legacy = record.hash && !record.digest && await remote.get(thumbnailFile(record.hash));
+            if (record.digest !== digest && !(legacy && legacy.equals(bytes))) {
+              let upload = uploads.get(digest);
+              if (!upload) {
+                upload = (async () => {
+                  const name = thumbnailFile(digest);
+                  if (await remote.exists(name)) return;
+                  await remote.putAtomic(name, bytes);
+                  uploaded++;
+                })();
+                uploads.set(digest, upload);
               }
+              await upload;
+              record.hash = digest;
             }
-            record.hash = hash;
+            record.digest = digest;
             record.retryAt = now + 14 * day;
-            generated++;
+            processed++;
+            if (processed % 100 === 0) console.log("Card thumbnails processed:", processed);
           } catch (error) {
             if (signal.aborted) return;
             record.retryAt = now + day;
@@ -107,6 +123,7 @@ export async function publishCardThumbnails(remote, state, catalogue, {
   } catch (error) {
     console.warn("Thumbnail index could not be saved:", error.message);
   }
-  console.log("Card thumbnails verified this run:", generated, "Catalogue coverage:", Object.keys(stems).length + "/" + coverPhotos.size);
+  console.log("Card thumbnails processed:", processed, "New uploads:", uploaded,
+    "Catalogue coverage:", Object.keys(stems).length + "/" + coverPhotos.size);
   return stems;
 }

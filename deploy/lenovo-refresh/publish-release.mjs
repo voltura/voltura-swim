@@ -174,21 +174,6 @@ async function connect(staging) {
           throw error;
         }
       },
-      async verifyThumbnail(name, bytes, signal) {
-        for (let attempt = 0; attempt < 3; attempt++) {
-          const response = await fetch(url + name, { cache: "no-store", redirect: "error",
-            signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]) });
-          if (response.status === 200 && response.headers.get("content-type")?.startsWith("image/webp")
-            && /\bimmutable\b/iu.test(response.headers.get("cache-control") ?? "")) {
-            const actual = Buffer.from(await response.arrayBuffer());
-            if (actual.equals(bytes)) return;
-            throw new Error("Thumbnail HTTPS bytes differ at " + url + name);
-          }
-          await response.body?.cancel();
-          if (attempt === 2) throw new Error("Thumbnail HTTPS check returned " + response.status + " or unexpected headers at " + url + name);
-          await sleep(400 * (attempt + 1), undefined, { signal });
-        }
-      },
       async get(name) {
         try {
           if (!(await call("lstat", path(name))).isFile()) throw new Error("Expected regular file " + name);
@@ -366,17 +351,8 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const remote = await connect(process.env.SWIM_STAGING === "1");
   const python = process.env.SWIM_THUMBNAIL_PYTHON;
-  const requestedLimit = Number(process.env.SWIM_THUMBNAIL_LIMIT);
-  const limit = Number.isInteger(requestedLimit) && requestedLimit >= 1 && requestedLimit <= 96
-    ? requestedLimit : remote.staging ? 12 : 48;
-  try {
-    if (process.argv[2] === "--thumbnail-pilot") {
-      if (!remote.staging || !python || !process.argv[3]) throw new Error("Thumbnail pilot requires staging, an encoder and a catalogue");
-      const catalogue = JSON.parse(await readFile(process.argv[3], "utf8"));
-      if (!isCatalogSnapshot(catalogue)) throw new Error("Invalid seed catalogue");
-      const stems = await publishCardThumbnails(remote, process.env.STATE_DIRECTORY, catalogue, { python, limit });
-      if (!Object.keys(stems).length) throw new Error("No staging thumbnails available");
-      console.log("Example staging thumbnail:", Object.values(stems)[0] + "-160.webp");
-    } else await publish(remote, process.env.STATE_DIRECTORY, process.argv[2], python ? { python, limit } : undefined);
-  } finally { remote.close(); }
+  const budgetMs = Number(process.env.SWIM_THUMBNAIL_BUDGET_MS);
+  const thumbnails = python && Number.isInteger(budgetMs) && budgetMs > 0 ? { python, budgetMs } : undefined;
+  try { await publish(remote, process.env.STATE_DIRECTORY, process.argv[2], thumbnails); }
+  finally { remote.close(); }
 }
