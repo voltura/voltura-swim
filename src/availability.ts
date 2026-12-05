@@ -104,6 +104,16 @@ export function visitDisruption(section: Section, notice: NonNullable<Section["c
   return !/\bmusik\b/iu.test(notice.text) || /\b(?:stäng\w*|avstäng\w*|tävling\w*|ingen inpassering)\b/iu.test(notice.text);
 }
 
+export function hoursInPeriod(hours: Hours, date: string) {
+  return (!hours.validFrom || hours.validFrom <= date) && (!hours.validTo || date <= hours.validTo);
+}
+
+export function sameHoursProgramme(left: Hours, right: Hours) {
+  return Boolean(left.validFrom && left.validTo && right.validFrom && right.validTo
+    && left.label === right.label && left.kind === right.kind && left.source.url === right.source.url
+    && left.poolKind === right.poolKind && left.poolLength === right.poolLength && left.poolName === right.poolName);
+}
+
 export function hoursFor(section: Section, hours: Hours, date: string): Interval[] | null {
   if (section.closure && noticeApplies(section.closure, date)) return [];
   const day = weekday(date);
@@ -118,8 +128,7 @@ export function hoursFor(section: Section, hours: Hours, date: string): Interval
     (!override.kind || override.kind === hours.kind) && (!override.label || override.label === hours.label) && noticeApplies(override, date));
   if (published.some(override => override.unconfirmed)) return null;
   const exact = published.filter(override => override.intervals).at(-1)?.intervals;
-  const inPeriod = (!hours.validFrom || hours.validFrom <= date) && (!hours.validTo || date <= hours.validTo);
-  const regular = exact ?? (inPeriod ? hours.week[day] : null);
+  const regular = exact ?? (hoursInPeriod(hours, date) ? hours.week[day] : null);
   const year = Number(date.slice(0, 4));
   if (scheduleHolidayYear !== year) {
     scheduleHolidayDates = holidayDates(year);
@@ -225,11 +234,12 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   if (current) return { kind: "open", start: current.start, end: current.end, today: intervals(verified),
     ...(current.lastEntry && { lastEntry: true }) };
   if (eligible.length < sections.length && sections.some(section => !eligible.includes(section) && !closureVerified(section)) ||
-    eligible.some(section => !(section.closure && noticeApplies(section.closure, date)) && (
-    !section.hours.some(group => group.kind === "swim" && includeHours(section, group)) ||
-    section.hours.filter(group => group.kind === "swim" && includeHours(section, group))
-      .some(group => publicHoursFor(section, group, date) === null && mayHavePublicHours(group))
-  ))) return { kind: "unconfirmed", today: intervals(today) };
+    eligible.some(section => {
+      if (section.closure && noticeApplies(section.closure, date)) return false;
+      const groups = section.hours.filter(group => group.kind === "swim" && includeHours(section, group));
+      return !groups.length || groups.some(group => publicHoursFor(section, group, date) === null && mayHavePublicHours(group)
+        && (hoursInPeriod(group, date) || !groups.some(other => hoursInPeriod(other, date) && sameHoursProgramme(group, other))));
+    })) return { kind: "unconfirmed", today: intervals(today) };
   for (let offset = 0; offset <= 7; offset++) {
     const day = addDays(date, offset);
     const next = at(day, eligible).find(interval => offset > 0 || interval.start > minute);

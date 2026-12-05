@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { parseRegistered } from "../scripts/registered.mjs";
+import { availability, hoursInPeriod, publicHoursFor } from "../src/availability.ts";
 
 const byId = id => venues.find(venue => venue.id === id);
 const stamp = "2026-12-05T05:10:00.000Z";
@@ -46,10 +47,34 @@ test("Vadstena selects the published season and checks current walk-up terms ind
   const read = (date, html = opening) => parseRegistered(venue, html, undefined, date, stamp).sections[0];
   const winter = read("2026-12-05");
   assert.equal(winter.reservationOnly, undefined);
+  assert.deepEqual(winter.hours.map(({ validFrom, validTo }) => [validFrom, validTo]),
+    [["2026-10-06", "2027-05-31"], ["2027-06-01", "2027-10-05"]]);
   assert.deepEqual(winter.hours[0].week[4], [{ start: 660, end: 1350 }]);
   assert.equal(winter.exceptions[0].from, "2026-12-13");
+  assert.deepEqual(publicHoursFor(winter, winter.hours[0], "2026-12-13"), [{ start: 600, end: 840 }]);
   const summer = read("2027-07-14");
   assert.deepEqual(summer.hours[0].week[4], [{ start: 840, end: 1140 }]);
   assert.deepEqual(summer.exceptions, []);
   assert.equal(read("2026-12-05", opening.replace("drop-in samma dag, i mån av plats", "förbokade besök")).reservationOnly, true);
+
+  const checkDate = (importDate, date, minute, expected) => {
+    const checkedAt = importDate + "T08:00:00Z";
+    const facility = parseRegistered(venue, opening, undefined, importDate, checkedAt);
+    const [section] = facility.sections;
+    const groups = section.hours.filter(group => hoursInPeriod(group, date));
+    assert.equal(groups.length, 1, date);
+    assert.deepEqual(availability(facility, new Date(checkedAt), true, facility.sections, { date, minute }), expected, date);
+  };
+  checkDate("2027-05-29", "2027-06-04", 660, {
+    kind: "opens", date: "2027-06-04", start: 840, today: [{ start: 840, end: 1140 }],
+  });
+  checkDate("2027-10-02", "2027-10-08", 1260, {
+    kind: "open", start: 660, end: 1350, today: [{ start: 660, end: 1350 }],
+  });
+  const firstWeekOfSummer = read("2027-06-02");
+  assert.deepEqual(firstWeekOfSummer.hours.map(({ validFrom, validTo }) => [validFrom, validTo]),
+    [["2026-10-06", "2027-05-31"], ["2027-06-01", "2027-10-05"]]);
+  const winterOnly = opening.replace(/<p>1 juni till 5 oktober<\/p>\s*<ul>.*?<\/ul>/u, "");
+  assert.equal(read("2026-12-05", winterOnly).hours.length, 1);
+  assert.throws(() => read("2027-07-14", winterOnly), /Unrecognized published spa timetable/u);
 });

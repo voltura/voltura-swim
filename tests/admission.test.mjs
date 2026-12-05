@@ -66,7 +66,13 @@ test("a booking app can be linked after its official operator confirms the exact
     return `<main><a href="${booking}">Boka</a></main>`;
   }, from, rules);
   const changed = await run(async () => `<main><a href="${booking}2">Boka</a></main>`, "2026-12-05T08:38:00Z", rules, first.section);
+  const unavailable = await run(async () => { throw new Error("Unavailable"); }, "2026-12-05T09:08:00Z", rules, first.section);
+  const errorPage = await run(async () => "<title>Page not found</title><p>Try again later.</p>",
+    "2026-12-05T09:38:00Z", rules, first.section);
   assert.deepEqual(first.section.admission, [{ title: "Boka dagspa", url: booking, checkedAt: from, prices: [], terms: [] }]);
-  assert.deepEqual(changed.section, first.section);
-  assert.equal(changed.failures.length, 1);
+  assert.equal(changed.section.admission, undefined);
+  assert.deepEqual(changed.failures, []);
+  assert.deepEqual(unavailable.section, first.section);
+  assert.deepEqual(unavailable.failures, ["Simhallen admission · " + operator]);
+  assert.deepEqual(errorPage, unavailable);
 });

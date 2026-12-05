@@ -20,6 +20,7 @@ SHA = re.compile(r"[0-9a-f]{40}")
 POLICY = {f"deploy/collector-release/{name}" for name in ("release.py", "install.sh", "run-active.sh")}
 SEED = "public/data/catalog.v1.json"
 SCHEMA = "src/catalogue-schema.mjs"
+PHOTOS = "src/photos.ts"
 MAX_BLOB = 16 * 1024 * 1024
 HTTP = build_opener(ProxyHandler({}))
 
@@ -43,7 +44,7 @@ def role(path):
     if (path in {".node-version", ".npmrc", "package.json", "package-lock.json"}
             or path.startswith("deploy/lenovo-refresh/")):
         return "protected"
-    if path in {SEED, SCHEMA, "src/availability.ts", "src/model.ts", "src/catalogue-schema.d.mts"}:
+    if path in {SEED, SCHEMA, PHOTOS, "src/availability.ts", "src/model.ts", "src/catalogue-schema.d.mts"}:
         return "collector"
     if re.fullmatch(r"data/[a-z0-9-]+\.json", path):
         return "collector"
@@ -78,6 +79,8 @@ def manifest(revision):
 def verify_policy(base, target, policy):
     changes = [p for p in base.keys() | target.keys() if role(p) == "protected" and base.get(p) != target.get(p)]
     changes += [p for p in POLICY if target.get(p, (None, None))[1] != policy[p]]
+    if PHOTOS in base and PHOTOS not in target:
+        changes.append(PHOTOS)
     if changes:
         raise ValueError("Admin runtime update required for: " + ", ".join(sorted(changes)))
 
@@ -177,36 +180,42 @@ def release(store, baseline, base_sha, policy, action, revision):
     return folder
 
 
+def verify_baseline(config):
+    baseline, sha = Path(config["runtime"]), config["sha"]
+    # The installed runtime may use CRLF.
+    for path, (_, digest) in manifest(sha).items():
+        if role(path) != "protected":
+            continue
+        live = baseline / "app" / path
+        if path == ".node-version":
+            version = subprocess.check_output([baseline / "node/bin/node", "--version"]).removeprefix(b"v")
+            if blob_id(version) != digest:
+                raise ValueError("Installed Node differs from bootstrap commit")
+            continue
+        if path.endswith((".service", ".timer")):
+            live = Path("/etc/systemd/system") / live.name
+        if known_file(live, digest) is None:
+            raise ValueError(f"Installed protected file differs from bootstrap commit: {path}")
+
+
 def main():
     import fcntl
     import pwd
     if os.getuid() != pwd.getpwnam("voltura-swim-release").pw_uid:
         raise ValueError("Use the dedicated Swim release account")
     os.umask(0o022)
-    config = json.loads(CONFIG.read_bytes())
-    baseline, sha = Path(config["runtime"]), config["sha"]
-    if sys.argv[1:] == ["--verify-baseline"]:
-        # Called by the administrator during bootstrap. The installed runtime may use CRLF.
-        for path, (_, digest) in manifest(sha).items():
-            if role(path) != "protected":
-                continue
-            live = baseline / "app" / path
-            if path == ".node-version":
-                version = subprocess.check_output([baseline / "node/bin/node", "--version"]).removeprefix(b"v")
-                if blob_id(version) != digest:
-                    raise ValueError("Installed Node differs from bootstrap commit")
-                continue
-            if path.endswith((".service", ".timer")):
-                live = Path("/etc/systemd/system") / live.name
-            if known_file(live, digest) is None:
-                raise ValueError(f"Installed protected file differs from bootstrap commit: {path}")
+    if sys.argv[1:2] == ["--verify-baseline"] and len(sys.argv) <= 3:
+        # The administrator can verify a staged baseline while holding the release lock.
+        config_path = Path(sys.argv[2]) if len(sys.argv) == 3 else CONFIG
+        verify_baseline(json.loads(config_path.read_bytes()))
         return
     if len(sys.argv) != 1:
         raise ValueError("Unexpected arguments")
     action, revision = request(sys.stdin.readline(128))
     with (STORE / "release.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        print(release(STORE, baseline, sha, config["policy"], action, revision))
+        config = json.loads(CONFIG.read_bytes())
+        print(release(STORE, Path(config["runtime"]), config["sha"], config["policy"], action, revision))
 
 
 if __name__ == "__main__":

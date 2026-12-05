@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { expired, nextRelease, publish, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
+import { facilityThumbnails } from "../src/photos.ts";
 
 test("a newly uploaded dictionary waits, retries a delayed 404, and still requires matching bytes", async () => {
   const headers = { "access-control-allow-origin": "https://swim.voltura.se", "cache-control": "public, immutable" };
@@ -123,4 +124,54 @@ test("a failed upload is reclaimed on both sides, a cleanup outage resumes, and 
   await assert.rejects(publish(remote, state, candidate), /Unconfirmed activation/u);
   assert.deepEqual((await readdir(join(state, "snapshots"))).sort(), [confirmed, pending].sort());
   assert.ok(folders.has("releases/" + confirmed) && folders.has("releases/" + pending));
+});
+
+test("refresh carries forward eligible confirmed thumbnails when the local index is corrupt or the budget runs out", async t => {
+  const state = await mkdtemp(join(tmpdir(), "swim-publish-thumbnails-"));
+  t.after(() => rm(state, { recursive: true, force: true }));
+  const data = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url)));
+  const facilityIndex = { version: 1, generatedAt: data.generatedAt, ids: data.facilities.map(f => f.id).sort() };
+  const candidate = join(state, "candidate");
+  const files = new Map(), folders = new Set(["releases"]);
+  const remote = {
+    url: "https://voltura.se/swim/data/",
+    get: path => files.get(path),
+    dir: path => assert.ok(folders.has(path)),
+    exists: path => folders.has(path) || files.has(path),
+    mkdir: path => folders.add(path),
+    put: (path, bytes) => files.set(path, bytes),
+    verify: (path, bytes) => assert.deepEqual(files.get(path), bytes),
+    activate: path => files.set("current.v1.json", files.get(path)),
+  };
+  const [photo] = facilityThumbnails(data.facilities).values();
+  const prefix = remote.url + "thumbs/";
+  const confirmedRefs = { [photo.url]: prefix + "1".repeat(64), "https://pool.example/removed.jpg": prefix + "2".repeat(64) };
+  async function build(thumbnails) {
+    await mkdir(candidate);
+    await writeFile(join(candidate, "catalog.v1.json"), JSON.stringify({ ...data, cardThumbnails: thumbnails }));
+    await writeFile(join(candidate, "facility-ids.v1.json"), JSON.stringify(facilityIndex));
+  }
+  await build(confirmedRefs);
+  await publish(remote, state, candidate);
+
+  for (const thumbnailOptions of [
+    { budgetMs: 0 },
+    { deadlineMs: Date.now() - 1 },
+    { budgetMs: 250 },
+  ]) {
+    const indexPath = join(state, "thumbnails.json");
+    await writeFile(indexPath, "invalid index");
+    let opened = false;
+    remote.openThumbnails = () => {
+      opened = true;
+      return new Promise(() => {});
+    };
+    await build();
+    await publish(remote, state, candidate, thumbnailOptions);
+    assert.equal(opened, thumbnailOptions.budgetMs > 0);
+    const { release } = JSON.parse(files.get("current.v1.json"));
+    assert.deepEqual(JSON.parse(files.get("releases/" + release + "/catalog.v1.json")).cardThumbnails, {
+      [photo.url]: confirmedRefs[photo.url],
+    });
+  }
 });

@@ -23,7 +23,7 @@ ssh lenovo 'readlink -e /opt/voltura-swim/current; systemctl list-timers voltura
 
 The helper checks the SHA against the official GitHub main reference. It validates each collector against the immutable commit's Git blob, parses JSON, checks changed collector syntax and validates the catalogue seed against its staged schema. An atomic symlink switch activates the release for the next scheduled run. The ordinary refresh never fetches code. Confirm the new values in the catalogue release referenced by `https://voltura.se/swim/data/current.v1.json` after that run.
 
-Routine releases cover source collection modules, data registries, the catalogue schema, availability and facility models, and the offline seed. Changes to publisher or dependency files require an administrator to install a new baseline. UI changes are handled by Pages. A change to the installed release policy also requires an administrator installation.
+Routine releases cover source collection modules, data registries, the catalogue schema, photo selection, availability and facility models, and the offline seed. UI changes are handled by Pages. To update the publisher, dependencies or release policy on an existing installation, run `sudo bash deploy/collector-release/install-thumbnail-runtime.sh "$SHA"` on the Lenovo from a clean checkout of the reviewed upstream commit. The installer verifies the new runtime and updates the collector helper with its baseline.
 
 Add reviewed English catalogue phrases in `data/catalogue-english.json`. The app uses that dictionary for source notes and labels, and ordinary collector releases can carry it without modifying the protected translation modules.
 

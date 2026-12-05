@@ -1,10 +1,12 @@
 """Run on Linux: python3 -B -m unittest discover -s deploy/collector-release."""
 
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -36,6 +38,7 @@ class CollectorRelease(unittest.TestCase):
             "package-lock.json": b"{}",
             updater.SEED: (repo / updater.SEED).read_bytes(),
             "src/catalogue-schema.mjs": (repo / "src/catalogue-schema.mjs").read_bytes(),
+            updater.PHOTOS: b"export const photoVersion = 1;\n",
         }
         self.policy = {p: updater.blob_id((repo / p).read_bytes()) for p in updater.POLICY}
         for path, content in self.files.items():
@@ -45,6 +48,7 @@ class CollectorRelease(unittest.TestCase):
         self.next = dict(self.files)
         self.next["scripts/import.mjs"] = b"export const version = 2;\n"
         self.next["scripts/example.mjs"] = b"export const pool = 25;\n"
+        self.next[updater.PHOTOS] = b"export const photoVersion = 2;\n"
         updater.switch(self.store, self.baseline)
         self.responses = patch.object(updater, "read_url", side_effect=self.response)
         self.responses.start()
@@ -70,6 +74,7 @@ class CollectorRelease(unittest.TestCase):
         (old / "app/data/registered-venues.json").write_text('["legacy drift"]')
         new = self.activate("deploy", self.b)
         self.assertEqual(self.next["scripts/import.mjs"], (new / "app/scripts/import.mjs").read_bytes())
+        self.assertEqual(self.next[updater.PHOTOS], (new / "app" / updater.PHOTOS).read_bytes())
         self.assertEqual(self.next["data/registered-venues.json"], (new / "app/data/registered-venues.json").read_bytes())
         self.assertEqual(self.files["scripts/import.mjs"], (old / "app/scripts/import.mjs").read_bytes())
         self.assertEqual(new, self.activate("deploy", self.b))
@@ -113,6 +118,28 @@ class CollectorRelease(unittest.TestCase):
         new = self.activate("deploy", self.b)
         self.assertEqual(self.next[updater.SCHEMA], (new / "app" / updater.SCHEMA).read_bytes())
         self.assertEqual(self.next[updater.SEED], (new / "app" / updater.SEED).read_bytes())
+
+    def test_routine_release_reads_the_baseline_after_locking(self):
+        config = self.store / "baseline.json"
+        updated = self.store / "updated-baseline"
+        config.write_text(json.dumps({"runtime": str(self.baseline), "sha": self.a, "policy": self.policy}))
+
+        def finish_admin_update(_file, _operation):
+            config.write_text(json.dumps({"runtime": str(updated), "sha": self.b, "policy": self.policy}))
+
+        with (patch.object(updater, "CONFIG", config), patch.object(updater, "STORE", self.store),
+              patch("pwd.getpwnam", return_value=SimpleNamespace(pw_uid=os.getuid())),
+              patch("fcntl.flock", side_effect=finish_admin_update),
+              patch("sys.argv", ["voltura-swim-release"]), patch("sys.stdin.readline", return_value=f"deploy {self.b}\n"),
+              patch.object(updater, "release", return_value=updated) as release, patch("builtins.print")):
+            updater.main()
+        release.assert_called_once_with(self.store, updated, self.b, self.policy, "deploy", self.b)
+
+    def test_historical_baseline_without_photos_can_still_deploy(self):
+        del self.files[updater.PHOTOS]
+        (self.baseline / "app" / updater.PHOTOS).unlink()
+        new = self.activate("deploy", self.b)
+        self.assertEqual(self.next[updater.PHOTOS], (new / "app" / updater.PHOTOS).read_bytes())
 
 
 if __name__ == "__main__":

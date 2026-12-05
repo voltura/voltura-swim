@@ -139,20 +139,56 @@ async function connect(staging) {
     password: await readFile(join(credentials, "sftp-password"), "utf8"), readyTimeout: 20000, keepaliveInterval: 10000 });
   try {
     await ready;
-    const session = await promisify(client.sftp.bind(client))();
+    const openSession = promisify(client.sftp.bind(client));
+    const session = await openSession();
     const call = (name, ...args) => promisify(session[name].bind(session))(...args);
     const relative = staging ? "swim/staging/data" : "swim/data";
     const root = posix.join(await call("realpath", "."), relative);
     if (await call("realpath", root) !== root || !(await call("lstat", root)).isDirectory()) throw new Error("Unexpected Swim data directory");
     const path = name => posix.join(root, name);
     const url = "https://voltura.se/" + relative + "/";
+    const fileOperations = sftp => {
+      const call = (name, ...args) => promisify(sftp[name].bind(sftp))(...args);
+      return {
+        async dir(name) { if (!(await call("lstat", path(name))).isDirectory()) throw new Error("Expected directory " + name); },
+        async exists(name) {
+          try { await call("lstat", path(name)); return true; } catch (error) { if (error.code !== 2) throw error; return false; }
+        },
+        async mkdir(name) { await call("mkdir", path(name)); },
+        async get(name, signal) {
+          try {
+            if (!(await call("lstat", path(name))).isFile()) throw new Error("Expected regular file " + name);
+            signal?.throwIfAborted();
+            return await call("readFile", path(name));
+          } catch (error) { if (error.code !== 2) throw error; }
+        },
+        async putAtomic(name, data, signal) {
+          const temp = path("thumbs/." + randomUUID() + ".tmp");
+          try {
+            await call("writeFile", temp, data, { flag: "wx" });
+            signal?.throwIfAborted();
+            await call("ext_openssh_rename", temp, path(name));
+          } catch (error) {
+            await call("unlink", temp).catch(() => undefined);
+            throw error;
+          }
+        },
+      };
+    };
     return {
+      ...fileOperations(session),
       close: () => client.end(),
       staging,
       url,
-      async dir(name) { if (!(await call("lstat", path(name))).isDirectory()) throw new Error("Expected directory " + name); },
-      async exists(name) {
-        try { await call("lstat", path(name)); return true; } catch (error) { if (error.code !== 2) throw error; return false; }
+      async openThumbnails(signal) {
+        // A stalled optional transfer must not occupy the catalogue SFTP channel.
+        const thumbnails = await openSession();
+        thumbnails.on("error", error => console.warn("Thumbnail SFTP channel failed:", error.message));
+        if (signal.aborted) {
+          thumbnails.end();
+          signal.throwIfAborted();
+        }
+        return { ...fileOperations(thumbnails), close: () => thumbnails.end() };
       },
       async removeTemp(id) {
         if (!releasePattern.test(id)) throw new Error("Invalid temporary pointer ID");
@@ -162,24 +198,7 @@ async function connect(staging) {
           await call("unlink", target);
         } catch (error) { if (error.code !== 2) throw error; }
       },
-      async mkdir(name) { await call("mkdir", path(name)); },
       async put(name, data) { await call("writeFile", path(name), data, { flag: "wx" }); },
-      async putAtomic(name, data) {
-        const temp = path("thumbs/." + randomUUID() + ".tmp");
-        try {
-          await call("writeFile", temp, data, { flag: "wx" });
-          await call("ext_openssh_rename", temp, path(name));
-        } catch (error) {
-          await call("unlink", temp).catch(() => undefined);
-          throw error;
-        }
-      },
-      async get(name) {
-        try {
-          if (!(await call("lstat", path(name))).isFile()) throw new Error("Expected regular file " + name);
-          return await call("readFile", path(name));
-        } catch (error) { if (error.code !== 2) throw error; }
-      },
       async verify(name, bytes) {
         await verifyHttps(url, name, bytes);
       },
@@ -289,9 +308,22 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
   const { generatedAt, files, catalogue } = await inspectRelease(candidate);
   if (thumbnailOptions) {
     try {
-      const stems = await publishCardThumbnails(remote, state, catalogue, thumbnailOptions);
-      if (Object.keys(stems).length) {
-        catalogue.cardThumbnails = stems;
+      let previousThumbnails;
+      if (journal.active) {
+        try {
+          if (!releasePattern.test(journal.active.release)) throw new Error("Invalid confirmed release ID");
+          const path = join(state, "snapshots", journal.active.release, "catalog.v1.json");
+          const previous = JSON.parse(await readFile(path));
+          if (previous.generatedAt !== journal.active.generatedAt) throw new Error("Confirmed catalogue timestamp differs");
+          previousThumbnails = previous.cardThumbnails;
+        } catch (error) {
+          console.warn("Confirmed catalogue thumbnail references unavailable:", error.message);
+        }
+      }
+      const stems = await publishCardThumbnails(remote, state, catalogue, { ...thumbnailOptions, previousThumbnails });
+      if (Object.keys(stems).length || catalogue.cardThumbnails) {
+        if (Object.keys(stems).length) catalogue.cardThumbnails = stems;
+        else delete catalogue.cardThumbnails;
         if (!isCatalogSnapshot(catalogue)) throw new Error("Invalid thumbnail references");
         const cataloguePath = join(candidate, "catalog.v1.json");
         const temp = cataloguePath + ".tmp";
@@ -351,8 +383,10 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const remote = await connect(process.env.SWIM_STAGING === "1");
   const python = process.env.SWIM_THUMBNAIL_PYTHON;
-  const budgetMs = Number(process.env.SWIM_THUMBNAIL_BUDGET_MS);
-  const thumbnails = python && Number.isInteger(budgetMs) && budgetMs > 0 ? { python, budgetMs } : undefined;
+  const deadlineMs = Number(process.env.SWIM_THUMBNAIL_DEADLINE_MS);
+  const thumbnails = process.argv[3] === "refresh"
+    ? { python, deadlineMs: python && Number.isSafeInteger(deadlineMs) ? deadlineMs : 0 }
+    : undefined;
   try { await publish(remote, process.env.STATE_DIRECTORY, process.argv[2], thumbnails); }
   finally { remote.close(); }
 }

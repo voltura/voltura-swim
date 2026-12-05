@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { cities, cityForMunicipality, cityPagePath, cityPageTitle, counties, countyName, facilityPageTitle, municipalityCode } from "../src/geography.ts";
-import { countyPagePath, escape as html, facilityPagePath, filteredResultsHash, href, poolMapPath, swedishPagePath } from "../src/html.ts";
+import { browseAreaParam, countyPagePath, escape as html, facilityPagePath, filteredResultsHash, href, poolMapPath, swedishPagePath } from "../src/html.ts";
 import { publicLapLengths, swimmingLength } from "../src/model.ts";
 import { stockholmCountyCode, stockholmLongCourseBody, stockholmLongCourseCopy, stockholmLongCoursePath } from "../src/stockholm-long-course.ts";
 
@@ -122,7 +122,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     for (const city of cities) {
       const county = city.code.slice(0, 2);
       const countyLink = link(countyPagePath(county), countyName(county));
-      const filtered = `${pathFor("")}?${new URLSearchParams({ county, municipality: city.code })}${filteredResultsHash}`;
+      const filtered = `${pathFor("")}?${new URLSearchParams({ county, municipality: city.code, [browseAreaParam]: "1" })}${filteredResultsHash}`;
       const venues = (byMunicipality.get(city.code) ?? []).map(venue => {
         const lapLengths = publicLapLengths(venue);
         return link(facilityPagePath(venue.id), venue.name) + (lapLengths.length ? ` · ${lengths(lapLengths)}` : "");

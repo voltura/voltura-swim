@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -74,4 +74,40 @@ test("one run processes the entire backlog and keeps identical thumbnails at the
   assert.equal(changed[urls[0]], remote.url + "thumbs/" + createHash("sha256").update(photos.get(urls[0])).digest("hex"));
   assert.equal(attempted.length, uploads + 1);
   assert.ok(assets.has(legacy));
+});
+
+test("the thumbnail deadline covers both SFTP setup and transfers", { timeout: 5000 }, async t => {
+  const state = await mkdtemp(join(tmpdir(), "swim-thumbnail-deadline-"));
+  t.after(() => rm(state, { recursive: true, force: true }));
+  const url = "https://pool.example/pool.jpg";
+  const catalogue = { facilities: [{ id: "pool", name: "Pool", sections: [
+    { id: "section", photos: [{ url, caption: "Pool", cover: true }] },
+  ] }] };
+  for (const stallAt of ["setup", "transfer"]) {
+    let closed = false;
+    let finishTransfer;
+    const remote = {
+      url: "https://voltura.se/swim/data/",
+      async openThumbnails() {
+        return {
+          close() { closed = true; },
+          exists: name => name === "thumbs",
+          dir: () => undefined,
+          get: () => stallAt === "setup" ? new Promise(() => {}) : undefined,
+          putAtomic: name => name.endsWith(".webp") ? new Promise(resolve => { finishTransfer = resolve; }) : undefined,
+        };
+      },
+    };
+    const refs = await publishCardThumbnails(remote, state, catalogue, {
+      budgetMs: 100, generate: async () => Buffer.from("encoded"),
+    });
+    assert.ok(closed);
+    assert.deepEqual(refs, {});
+    if (stallAt === "transfer") {
+      assert.equal(typeof finishTransfer, "function");
+      finishTransfer();
+    }
+    const index = JSON.parse(await readFile(join(state, "thumbnails.json")));
+    assert.equal(index[url].hash, undefined);
+  }
 });

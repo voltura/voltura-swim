@@ -33,8 +33,23 @@ function thumbnailFile(hash) {
   return "thumbs/" + hash + "-400.webp";
 }
 
+async function beforeDeadline(signal, action) {
+  signal.throwIfAborted();
+  let abort;
+  const deadline = new Promise((_, reject) => {
+    abort = () => reject(signal.reason);
+    signal.addEventListener("abort", abort, { once: true });
+  });
+  try {
+    return await Promise.race([action(), deadline]);
+  } finally {
+    signal.removeEventListener("abort", abort);
+  }
+}
+
 export async function publishCardThumbnails(remote, state, catalogue, {
-  python, budgetMs = 1_200_000, now = Date.now(), generate = encode,
+  python, budgetMs = 1_200_000, deadlineMs = Date.now() + budgetMs, now = Date.now(), generate = encode,
+  previousThumbnails = catalogue.cardThumbnails,
 } = {}) {
   const index = join(state, remote.staging ? "staging-thumbnails.json" : "thumbnails.json");
   const prefix = remote.url + "thumbs/";
@@ -54,11 +69,14 @@ export async function publishCardThumbnails(remote, state, catalogue, {
   const due = [];
   for (const [url, { facility, preview }] of coverPhotos) {
     const stored = previous?.[url];
-    const priorStem = catalogue.cardThumbnails?.[url];
-    const previousHash = priorStem?.startsWith(prefix) ? priorStem.slice(prefix.length) : undefined;
-    const hash = hashPattern.test(stored?.hash) ? stored.hash : hashPattern.test(previousHash) ? previousHash : undefined;
-    const record = { hash, digest: hash && hashPattern.test(stored?.digest) ? stored.digest : undefined,
-      retryAt: Number.isFinite(stored?.retryAt) ? stored.retryAt : 0 };
+    const priorStem = previousThumbnails?.[url];
+    const previousHash = typeof priorStem === "string" && priorStem.startsWith(prefix) ? priorStem.slice(prefix.length) : undefined;
+    const storedHash = typeof stored?.hash === "string" && hashPattern.test(stored.hash) ? stored.hash : undefined;
+    const hash = hashPattern.test(previousHash) ? previousHash : storedHash;
+    const indexMatches = hash && storedHash === hash;
+    const record = { hash,
+      digest: indexMatches && typeof stored.digest === "string" && hashPattern.test(stored.digest) ? stored.digest : undefined,
+      retryAt: indexMatches && Number.isFinite(stored.retryAt) ? stored.retryAt : 0 };
     records.set(url, record);
     if (!hash || record.retryAt <= now) due.push({ url, facility, preview, record });
   }
@@ -66,34 +84,42 @@ export async function publishCardThumbnails(remote, state, catalogue, {
   due.sort((a, b) => Number(Boolean(a.record.hash)) - Number(Boolean(b.record.hash)) || a.record.retryAt - b.record.retryAt);
   let processed = 0;
   let uploaded = 0;
-  if (due.length) {
+  const remainingMs = deadlineMs - Date.now();
+  if (due.length && remainingMs > 0) {
+    const controller = new AbortController();
+    const { signal } = controller;
+    const timer = setTimeout(() => controller.abort(new Error("Thumbnail time budget exhausted")), remainingMs);
+    const withinBudget = action => beforeDeadline(signal, action);
+    let session;
     try {
-      if (!await remote.exists("thumbs")) await remote.mkdir("thumbs");
-      await remote.dir("thumbs");
-      if (!(await remote.get("thumbs/.htaccess"))?.equals(cacheRules)) {
-        await remote.putAtomic("thumbs/.htaccess", cacheRules);
+      session = remote.openThumbnails
+        ? await withinBudget(() => remote.openThumbnails(signal))
+        : remote;
+      if (!await withinBudget(() => session.exists("thumbs"))) await withinBudget(() => session.mkdir("thumbs"));
+      await withinBudget(() => session.dir("thumbs"));
+      if (!(await withinBudget(() => session.get("thumbs/.htaccess", signal)))?.equals(cacheRules)) {
+        await withinBudget(() => session.putAtomic("thumbs/.htaccess", cacheRules, signal));
       }
-      const signal = AbortSignal.timeout(budgetMs);
       const queue = due.values();
       const uploads = new Map();
       await Promise.all(Array.from({ length: 5 }, async () => {
         for (const { url, facility, preview, record } of queue) {
           if (signal.aborted) return;
           try {
-            const bytes = await generate(python, url, signal).catch(error => {
+            const bytes = await withinBudget(() => generate(python, url, signal)).catch(error => {
               if (!preview || preview === url || signal.aborted) throw error;
-              return generate(python, preview, signal);
+              return withinBudget(() => generate(python, preview, signal));
             });
             const digest = createHash("sha256").update(bytes).digest("hex");
             // Compare bytes once for older thumbnails whose filename used a hash of both sizes.
-            const legacy = record.hash && !record.digest && await remote.get(thumbnailFile(record.hash));
+            const legacy = record.hash && !record.digest && await withinBudget(() => session.get(thumbnailFile(record.hash), signal));
             if (record.digest !== digest && !(legacy && legacy.equals(bytes))) {
               let upload = uploads.get(digest);
               if (!upload) {
                 upload = (async () => {
                   const name = thumbnailFile(digest);
-                  if (await remote.exists(name)) return;
-                  await remote.putAtomic(name, bytes);
+                  if (await withinBudget(() => session.exists(name))) return;
+                  await withinBudget(() => session.putAtomic(name, bytes, signal));
                   uploaded++;
                 })();
                 uploads.set(digest, upload);
@@ -114,7 +140,11 @@ export async function publishCardThumbnails(remote, state, catalogue, {
         }
       }));
     } catch (error) {
-      console.warn("Thumbnail upload setup failed:", error.message);
+      if (!signal.aborted) console.warn("Thumbnail upload setup failed:", error.message);
+    } finally {
+      clearTimeout(timer);
+      if (session !== remote) session?.close();
+      if (signal.aborted) console.warn(signal.reason.message);
     }
   }
 

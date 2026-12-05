@@ -7,7 +7,7 @@ import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipa
 import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, type Filters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
-import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
+import { areaPath, base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
 import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
@@ -109,6 +109,7 @@ let installedHere = false;
 let activePhoto = 0;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
+let returnListPosition: ExpandedListState | undefined;
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
 let modal: "settings" | "language" | "directory-picker" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
@@ -123,17 +124,20 @@ let plannerOpen = Boolean(filters.plan);
 let lastDetailMarkup = "";
 let feedbackTimer = 0;
 const expandedFeatures = new Set<string>();
-const failedThumbnails = new Set<string>();
+const failedThumbnails = new Map<string, number>();
+const thumbnailRetryDelay = 5 * 60_000;
 let featuresFilterKey = "";
 const listPageSize = 100;
 let visibleCards = listPageSize;
 const savedExpandedList = restoreExpandedList();
 let showAll = Boolean(savedExpandedList);
-let listPositionToRestore = !location.hash && savedExpandedList?.url === listUrl() ? savedExpandedList : undefined;
+let listPositionToRestore = !location.hash && savedExpandedList && sameListUrl(savedExpandedList.url, listUrl()) ? savedExpandedList : undefined;
+if (listPositionToRestore) history.scrollRestoration = "manual";
 let listPositionTimer = 0;
 let lastScrollAt = -Infinity;
 let backgroundResultsTimer = 0;
 let listAppendFrame = 0;
+let listRestoreFrame = 0;
 const touchList = matchMedia("(pointer:coarse)");
 let directoryWindow: ReturnType<typeof observeCardWindow> | undefined;
 const listCardHeights = new Map<string, number>();
@@ -144,6 +148,9 @@ let listResultKey = "";
 let listResults: ReturnType<typeof findFacilities> = [];
 let backToTopFrame = 0;
 new ResizeObserver(scheduleFloatingBackToTop).observe(root);
+for (const event of ["pointerdown", "wheel", "keydown"]) {
+  window.addEventListener(event, cancelListRealignment, { passive: true });
+}
 window.addEventListener("scroll", () => {
   scheduleFloatingBackToTop();
   lastScrollAt = performance.now();
@@ -217,18 +224,35 @@ function listUrl() {
 
 type ExpandedListState = { url: string; top: number; facility?: string; offset?: number };
 
+function sameListUrl(left: string, right: string) {
+  if (left === right) return true;
+  const normalize = (value: string) => {
+    const url = new URL(value, location.origin);
+    const { county, municipality } = readDirectoryArea(url.searchParams);
+    if (municipality) url.searchParams.set("county", county);
+    url.searchParams.sort();
+    return url.pathname + url.search;
+  };
+  return normalize(left) === normalize(right);
+}
+
 function restoreExpandedList(): ExpandedListState | undefined {
   try {
     const saved = JSON.parse(sessionStorage.getItem(expandedListKey) || "null");
-    if (typeof saved?.url === "string" && Number.isFinite(saved.top) && saved.top >= 0) return saved;
+    if (typeof saved?.url === "string" && saved.url.startsWith("/") && Number.isFinite(saved.top) && saved.top >= 0) return saved;
   } catch {}
 }
 
-function saveExpandedListPosition() {
+function expandedListPosition() {
   const list = root.querySelector<HTMLElement>("#filtered-cards");
-  if (!showAll || listPositionToRestore || !list) return;
-  const card = directoryWindow ? firstVisibleCard(list) : undefined;
-  const state = { url: listUrl(), top: Math.max(0, scrollY), facility: card?.dataset.facility, offset: card?.getBoundingClientRect().top };
+  if (!showAll || !list) return;
+  const card = list.getBoundingClientRect().top <= 0 ? firstVisibleCard(list) : undefined;
+  return { url: list.dataset.listUrl ?? listUrl(), top: Math.max(0, scrollY), facility: card?.dataset.facility, offset: card?.getBoundingClientRect().top };
+}
+
+function saveExpandedListPosition() {
+  const state = !listPositionToRestore && expandedListPosition();
+  if (!state) return;
   try { sessionStorage.setItem(expandedListKey, JSON.stringify(state)); }
   catch {}
 }
@@ -261,7 +285,10 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
     // Older versions saved Open first even when the user had made no choice.
     const restoredSort = saved.sort === "nearest" || saved.sort === "name" || saved.sort === "popular"
       || saved.sort === defaultSort && saved.sortExplicit === true ? saved.sort : undefined;
-    return { filters: restoredFilters, sortPreference: restoredSort };
+    const savedCounty = saved.municipality ? saved.municipality.slice(0, 2) : saved.county;
+    const newArea = defaults.county && (defaults.county !== savedCounty || defaults.municipality !== (saved.municipality ?? ""));
+    const browseArea = defaults.county && new URLSearchParams(location.search).get(browseAreaParam) === "1";
+    return { filters: newArea || browseArea ? defaults : restoredFilters, sortPreference: restoredSort };
   } catch { return fallback; }
 }
 
@@ -588,7 +615,7 @@ function nearestCoverageArea() {
 }
 
 function render(revealFacilityMap = false) {
-  const listTop = showAll && !selectedFacility && view === "list" && root.querySelector("#filtered-cards") ? scrollY : undefined;
+  const listPosition = !selectedFacility && view === "list" ? expandedListPosition() : undefined;
   revealFacilityMapOnMount = revealFacilityMap;
   const search = root.querySelector<HTMLInputElement>("#query");
   const selection = search && document.activeElement === search
@@ -632,7 +659,7 @@ function render(revealFacilityMap = false) {
   scheduleFloatingBackToTop();
   if (!selectedFacility && (!browse || guide)) {
     if (!guide) syncFilters();
-    renderResults(listTop);
+    renderResults(listPosition);
     if (selection) {
       const input = root.querySelector<HTMLInputElement>("#query")!;
       input.focus({ preventScroll: true });
@@ -991,6 +1018,7 @@ function trackCards(cards: Iterable<Element>) {
 function resetCardObservers() {
   directoryWindow?.disconnect();
   directoryWindow = undefined;
+  cancelListRealignment();
   cancelAnimationFrame(listAppendFrame);
   listAppendFrame = 0;
   nearbyCards?.disconnect();
@@ -1019,17 +1047,51 @@ function syncResultPaging() {
   if (menuToggle) menuToggle.disabled = remaining <= listPageSize;
 }
 
+function cancelListRealignment() {
+  cancelAnimationFrame(listRestoreFrame);
+  listRestoreFrame = 0;
+}
+
+function restoreListPosition(cards: HTMLElement, position: ExpandedListState, onRestored?: () => void) {
+  const card = position.facility && typeof position.offset === "number"
+    ? cards.querySelector<HTMLElement>(`[data-facility="${CSS.escape(position.facility)}"]`) : null;
+  const { offset } = position;
+  if (!card || offset === undefined) {
+    scrollTo({ top: position.top, behavior: "instant" });
+    onRestored?.();
+    return;
+  }
+  directoryWindow?.reveal(card);
+  const align = () => {
+    const shift = card.getBoundingClientRect().top - offset;
+    if (Math.abs(shift) >= 1) scrollBy({ top: shift, behavior: "instant" });
+  };
+  align();
+  if (getComputedStyle(card).contentVisibility !== "auto") {
+    onRestored?.();
+    return;
+  }
+  // Nearby desktop cards replace their estimated heights once they enter the viewport.
+  let framesRemaining = 3;
+  const realign = () => {
+    if (!card.isConnected) return;
+    align();
+    if (--framesRemaining > 0) listRestoreFrame = requestAnimationFrame(realign);
+    else {
+      listRestoreFrame = 0;
+      onRestored?.();
+    }
+  };
+  listRestoreFrame = requestAnimationFrame(realign);
+}
+
 function continueShowingAll(cards: HTMLElement) {
   if (visibleCards >= listResults.length) {
     cards.removeAttribute("aria-busy");
     const restore = listPositionToRestore;
     listPositionToRestore = undefined;
-    if (restore?.url === listUrl()) {
-      const restoredCard = restore.facility && typeof restore.offset === "number"
-        ? cards.querySelector(`[data-facility="${CSS.escape(restore.facility)}"]`) : null;
-      const top = restoredCard && restore.offset !== undefined ? scrollY + restoredCard.getBoundingClientRect().top - restore.offset : restore.top;
-      scrollTo({ top, behavior: "instant" });
-      saveExpandedListPosition();
+    if (restore && sameListUrl(restore.url, listUrl())) {
+      restoreListPosition(cards, restore, saveExpandedListPosition);
     }
     return;
   }
@@ -1069,7 +1131,7 @@ function renderBackgroundResults() {
   } else renderResults();
 }
 
-function renderResults(listTop = showAll && view === "list" && root.querySelector("#filtered-cards") ? scrollY : undefined) {
+function renderResults(listPosition = view === "list" ? expandedListPosition() : undefined) {
   clearTimeout(backgroundResultsTimer);
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
@@ -1090,6 +1152,7 @@ function renderResults(listTop = showAll && view === "list" && root.querySelecto
     if (!routedPath(url.pathname) || isPoolMap(url.pathname)) {
       url.pathname = pagePath(view === "map" ? poolMapPath : "");
     }
+    url.searchParams.delete(browseAreaParam);
     for (const key of ["county", "municipality"] as const) {
       if (filters[key]) url.searchParams.set(key, filters[key]);
       else url.searchParams.delete(key);
@@ -1213,6 +1276,8 @@ function renderResults(listTop = showAll && view === "list" && root.querySelecto
     target.innerHTML = favoriteCards + resultsSection;
     trackCards(target.querySelectorAll(".cards > .card:not([data-window-placeholder])"));
     const matchingList = target.querySelector<HTMLElement>("#filtered-cards");
+    if (matchingList) matchingList.dataset.listUrl = listUrl();
+    history.scrollRestoration = showAll && matchingList ? "manual" : "auto";
     if (windowed && matchingList) {
       directoryWindow = observeCardWindow(matchingList, listCardHeights,
         index => resultCards(listResults, index, index + 1), card => trackCards([card]), untrackCard);
@@ -1238,8 +1303,8 @@ function renderResults(listTop = showAll && view === "list" && root.querySelecto
       if (guide && pagingAction === "back-to-top") requestAnimationFrame(restorePagingFocus);
       else restorePagingFocus();
     }
-    if (!filtersChanged && listTop !== undefined && matchingList && scrollY !== listTop) {
-      scrollTo({ top: listTop, behavior: "instant" });
+    if (!filtersChanged && listPosition && matchingList && sameListUrl(listPosition.url, listUrl())) {
+      restoreListPosition(matchingList, listPosition);
     }
     if (showAll && matchingList) continueShowingAll(matchingList);
     if (jumpToFilteredResults) {
@@ -1248,6 +1313,7 @@ function renderResults(listTop = showAll && view === "list" && root.querySelecto
     }
     return;
   }
+  history.scrollRestoration = "auto";
   if (!online) {
     map?.destroy();
     map = undefined;
@@ -1698,15 +1764,21 @@ function updatePhotoCaption() {
 }
 
 function focusDirectoryReturn() {
+  const card = returnId && root.querySelector<HTMLElement>(`[data-facility="${CSS.escape(returnId)}"]`);
+  if (card && card.parentElement?.id === "filtered-cards") directoryWindow?.reveal(card);
   const control = view === "map" ? root.querySelector<HTMLElement>('[data-view="map"]')
-    : returnId && root.querySelector<HTMLElement>(`[data-facility="${returnId}"] h2 a`);
+    : card && card.querySelector<HTMLElement>("h2 a");
   (control || root.querySelector<HTMLElement>('#query, [data-view="list"]'))?.focus({ preventScroll: true });
 }
 
 function openPage(url: string, mapSection?: string) {
   const wasHome = !selectedFacility;
   const returnGuide = wasHome ? guideDirectoryScope() && location.href : detailHistory()?.returnGuide;
-  if (wasHome) returnScroll = scrollY;
+  if (wasHome) {
+    returnScroll = scrollY;
+    returnListPosition = expandedListPosition();
+    if (returnListPosition) saveExpandedListPosition();
+  }
   const next = new URL(url, location.href);
   selectedFacility = facilityId(next.pathname);
   if (next.href !== location.href) {
@@ -1714,15 +1786,20 @@ function openPage(url: string, mapSection?: string) {
     syncPageLinks();
   }
   if (wasHome && selectedFacility) {
+    history.scrollRestoration = "auto";
     returnId = selectedFacility;
     returnMap = map && { viewport: map.viewport(), filterKey: featuresFilterKey, section: mapSection };
   }
   if (!selectedFacility && (guideDirectoryScope() || returnGuide)) {
     view = isPoolMap(location.pathname) || isGuideMap() ? "map" : "list";
   }
+  const restore = !wasHome && !selectedFacility && !next.hash ? returnListPosition : undefined;
+  if (restore) listPositionToRestore = restore;
   detailTab = savedDetailTab();
   render();
-  if (next.hash !== "#notices") scrollTo(0, !selectedFacility ? returnScroll : 0);
+  if (next.hash !== "#notices" && !(restore && sameListUrl(restore.url, listUrl()))) {
+    scrollTo(0, !selectedFacility ? returnScroll : 0);
+  }
   if (selectedFacility) root.querySelector<HTMLElement>("#main")?.focus({ preventScroll: true });
   else focusDirectoryReturn();
 }
@@ -1886,7 +1963,11 @@ async function observeLocationPermission() {
   } catch {
     // Location remains available through Nearest when the browser cannot report permission status.
   }
-  if (!refreshGrantedLocation() && filters.radius && !selectedFacility && !coveragePage()) useLocation();
+  if (!refreshGrantedLocation() && !selectedFacility && !coveragePage()) {
+    const savedNearest = !locationPermission && sortPreference === "nearest";
+    if (savedNearest) sort = "nearest";
+    if (savedNearest || filters.radius) useLocation();
+  }
 }
 
 function selectSort(next: Sort) {
@@ -2122,6 +2203,7 @@ document.addEventListener("click", event => {
     if (cards && !showAll) {
       const firstAdded = visibleCards;
       showAll = action === "all-results";
+      if (showAll) history.scrollRestoration = "manual";
       if (showAll && usesCardWindow()) {
         const results = root.querySelector<HTMLElement>("#results")!;
         trackCardLayout(results.clientWidth);
@@ -2177,6 +2259,7 @@ document.addEventListener("click", event => {
     if (filters[picker] !== value) {
       filters[picker] = value;
       if (picker === "county") filters.municipality = "";
+      if (picker === "municipality" && value) filters.county = value.slice(0, 2);
       if (picker !== "operator") {
         filters.radius = 0;
         locationError = false;
@@ -2315,7 +2398,7 @@ document.addEventListener("error", event => {
   const img = event.target;
   if (!(img instanceof HTMLImageElement)) return;
   if (img.matches(".lane-art img")) {
-    if (img.dataset.thumbnail) failedThumbnails.add(img.dataset.thumbnail);
+    if (img.dataset.thumbnail) failedThumbnails.set(img.dataset.thumbnail, Date.now() + thumbnailRetryDelay);
     img.hidden = true;
     return;
   }
@@ -2392,17 +2475,22 @@ window.addEventListener("popstate", () => {
   }
   if (!previous && selectedFacility) {
     returnScroll = scrollY;
+    returnListPosition = expandedListPosition();
     returnId = selectedFacility;
     returnMap = map && { viewport: map.viewport(), filterKey: featuresFilterKey, section: map.focusedSection() };
   }
+  const savedPosition = previous && !selectedFacility && showAll && !location.hash
+    ? returnListPosition ?? restoreExpandedList() : undefined;
+  const restore = savedPosition && sameListUrl(savedPosition.url, listUrl()) ? savedPosition : undefined;
+  if (restore) listPositionToRestore = restore;
   detailTab = savedDetailTab();
   render();
   if (!selectedFacility) {
-    scrollTo(0, returnScroll);
+    if (!restore) scrollTo(0, returnScroll);
     if (previous) focusDirectoryReturn();
   }
 });
-window.addEventListener("online", () => { render(); void loadCatalogue(false); });
+window.addEventListener("online", () => { failedThumbnails.clear(); render(); void loadCatalogue(false); });
 window.addEventListener("offline", () => render());
 window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installEvent = event as InstallEvent; });
 window.addEventListener("appinstalled", () => {

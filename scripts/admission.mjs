@@ -24,13 +24,18 @@ function amountColumnRow($, node, cells, { priceColumn, labelColumn }) {
   return `${label}${audience}${period} – ${price}`;
 }
 
-function htmlAdmission(html, rule, today) {
+function loadAdmissionPage(html) {
   const $ = load(html);
   $("script,style,template,noscript,[hidden]").remove();
   const title = normal($("title").first().text());
   if (/\b404\b|sidan (?:kunde inte|kan inte) hittas|page not found|just a moment|access denied/iu.test(title)) {
     throw new Error("Official admission page is unavailable");
   }
+  return $;
+}
+
+function htmlAdmission(html, rule, today) {
+  const $ = loadAdmissionPage(html);
   const main = $(rule.selector ?? "main");
   const scope = main.length ? main : $(rule.selector ?? "body");
   if (!scope.length || rule.match && !normal(scope.text()).toLocaleLowerCase("sv").includes(rule.match.toLocaleLowerCase("sv"))) {
@@ -79,12 +84,13 @@ function htmlAdmission(html, rule, today) {
 async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   let values = { prices: [], terms: [] };
   if (rule.advertisedAt) {
-    const $ = load(await fetchOfficial(rule.advertisedAt));
+    const $ = loadAdmissionPage(await fetchOfficial(rule.advertisedAt));
+    if (!normal($("body").text())) throw new Error("Missing readable official admission page");
     const matches = $("a[href]").toArray().some(element => {
       try { return new URL($(element).attr("href"), rule.advertisedAt).href === rule.url; }
       catch { return false; }
     });
-    if (!matches) throw new Error("Official operator page no longer links to this admission service");
+    if (!matches) return null;
   } else if (rule.format === "pdf") {
     const bytes = await fetchOfficial(rule.url, "bytes");
     if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") throw new Error("Expected the official admission PDF");
@@ -103,8 +109,8 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
-      const current = await trySource(`${facility.name} admission · ${rule.url}`, () => verifiedAdmission(rule, fetchOfficial, stamp, today));
-      if (current) return current;
+      const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => verifiedAdmission(rule, fetchOfficial, stamp, today));
+      if (current !== undefined) return current;
       const previous = previousSections.get(section.id)?.admission?.find(source => source.url === rule.url);
       return previous && { ...previous, title: rule.title, prices: [], terms: [] };
     }));

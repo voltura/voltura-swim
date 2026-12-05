@@ -3,7 +3,7 @@ import { cities, cityForMunicipality, cityForPath, cityPagePath, cityPageTitle, 
 import { countyMap } from "./county-map";
 import { areaAverage, sortCoverageAreas, summarizeCoverage, type CoverageSort } from "./coverage-sort";
 import { icon } from "./icons";
-import { base, countyPagePath, escape as e, filteredResultsHash, ordinalOptions, pagePath, poolMapPath, routedPath } from "./html";
+import { base, browseAreaParam, countyPagePath, escape as e, filteredResultsHash, ordinalOptions, pagePath, poolMapPath, routedPath } from "./html";
 import type { Language } from "./i18n";
 import { formatDistance } from "./preferences";
 import type { Point } from "./location";
@@ -58,7 +58,7 @@ export function coveragePath(page: "counties" | "statistics", county = "") {
 }
 
 export function directoryPath(county: string, municipality?: string, map = false) {
-  return pagePath(map ? poolMapPath : "") + "?" + new URLSearchParams({ county, ...(municipality && { municipality }) });
+  return pagePath(map ? poolMapPath : "") + "?" + new URLSearchParams({ county, ...(municipality && { municipality }), [browseAreaParam]: "1" });
 }
 
 export function municipalityPath(county: string, code: string) {

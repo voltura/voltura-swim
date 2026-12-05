@@ -13537,38 +13537,57 @@ function completeSpaWeek(venue, source, rows, spec = venue.groups[0]) {
 
 function parseSpaDayHours($, venue, source, today, accessPage) {
   const { selector, week: regularWeek, dated = [], seasons, match, walkInPattern, holidayCap } = venue.spaDayHours;
-  const text = lines($, $(selector)).join("\n");
-  const monthDay = today.slice(5);
-  const season = seasons?.find(({ from, to }) => from <= to ? monthDay >= from && monthDay <= to : monthDay >= from || monthDay <= to);
-  if (match && !text.includes(match) || seasons && (!season || !text.includes(season.heading))) {
+  const rows = lines($, $(selector));
+  const text = rows.join("\n");
+  if (match && !text.includes(match)) {
     throw new Error("Unrecognized published spa timetable for " + venue.name);
   }
   const readRanges = range => clockRanges(fullClock(range.replace(/\s+till\s+/giu, "–")));
-  const rules = season?.week ?? regularWeek;
-  const week = emptyWeek();
-  for (const { from, to, pattern } of rules ?? []) {
-    const match = text.match(new RegExp(pattern, "imu"));
-    if (!match) throw new Error("Missing published spa opening hours for " + venue.name);
-    const windows = match.slice(1).flatMap(range => readRanges(range) ?? []);
-    if (!windows.length && !/^stängt$/iu.test(match[1])) {
-      throw new Error("Invalid published spa hours for " + venue.name);
+  const spec = venue.groups[0];
+  const readWeek = (rules, published) => {
+    const week = emptyWeek();
+    for (const { from, to, pattern } of rules ?? []) {
+      const match = published.match(new RegExp(pattern, "imu"));
+      if (!match) throw new Error("Missing published spa opening hours for " + venue.name);
+      const windows = match.slice(1).flatMap(range => readRanges(range) ?? []);
+      if (!windows.length && !/^stängt$/iu.test(match[1])) {
+        throw new Error("Invalid published spa hours for " + venue.name);
+      }
+      for (let day = from; day <= to; day++) week[day] = windows;
     }
-    for (let day = from; day <= to; day++) week[day] = windows;
-  }
-  const hours = makeGroup(venue.groups[0], week, source);
+    return makeGroup(spec, week, source);
+  };
+  let hours;
+  if (seasons) {
+    const weekStart = addDays(today, -weekday(today));
+    const year = Number(weekStart.slice(0, 4));
+    const headings = seasons.map(season => ({ ...season, index: rows.findIndex(row => row.includes(season.heading)) }))
+      .filter(season => season.index >= 0).sort((a, b) => a.index - b.index);
+    hours = headings.map(({ from, to, week, index }, position) => {
+      const endYearOffset = Number(to < from);
+      const { validFrom, validTo } = [year - 1, year, year + 1]
+        .map(startYear => ({ validFrom: `${startYear}-${from}`, validTo: `${startYear + endYearOffset}-${to}` }))
+        .find(period => period.validTo >= weekStart);
+      const published = rows.slice(index + 1, headings[position + 1]?.index).join("\n");
+      return { ...readWeek(week, published), validFrom, validTo };
+    }).sort((a, b) => a.validFrom.localeCompare(b.validFrom));
+    if (!hours.some(group => group.validFrom <= today && today <= group.validTo)) {
+      throw new Error("Unrecognized published spa timetable for " + venue.name);
+    }
+  } else hours = [readWeek(regularWeek, text)];
   const exceptions = [];
   for (const { from, to, pattern } of dated) {
     if (to < today) continue;
     const match = text.match(new RegExp(pattern, "imu"));
     const intervals = match && readRanges(match[1]);
-    if (intervals) exceptions.push({ from, to, label: hours.label, kind: hours.kind, intervals });
+    if (intervals) exceptions.push({ from, to, label: spec.label, kind: spec.kind, intervals });
   }
   const policy = accessPage ?? $;
   const reservationOnly = walkInPattern ? !new RegExp(walkInPattern, "iu").test(normal(policy("body").text())) : undefined;
   const holidayClosing = holidayCap && lines($, $(holidayCap.selector)).join(" ").match(new RegExp(holidayCap.pattern, "iu"))?.[1];
   const cap = holidayClosing && readRanges("00:00–" + holidayClosing)?.[0]?.end;
   const holidays = cap ? holidayCap.names.map(name => ({ name, kind: "cap", end: cap })) : [];
-  return { hours: [hours], exceptions, holidays, reservationOnly };
+  return { hours, exceptions, holidays, reservationOnly };
 }
 
 function parseMoraHotelSpa($, venue, source) {

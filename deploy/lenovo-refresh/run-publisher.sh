@@ -34,6 +34,6 @@ else
   "$runtime/python/bin/python" deploy/lenovo-refresh/build-candidate.py "$workspace/candidate" "$seed" "$PWD/public/data/catalog.v1.json"
   export SWIM_THUMBNAIL_PYTHON="$runtime/python/bin/python"
   # Reserve four minutes of the service deadline for catalogue publication.
-  export SWIM_THUMBNAIL_BUDGET_MS=$(((1500 - SECONDS) * 1000))
+  export SWIM_THUMBNAIL_DEADLINE_MS=$(((EPOCHSECONDS + 1500 - SECONDS) * 1000))
 fi
-node deploy/lenovo-refresh/publish-release.mjs "$workspace/candidate"
+node deploy/lenovo-refresh/publish-release.mjs "$workspace/candidate" "$mode"

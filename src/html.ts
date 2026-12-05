@@ -25,6 +25,7 @@ export const facilityPath = (id: string) => pagePath(facilityPagePath(id));
 export const poolMapPath = "map/";
 export const countyPagePath = (county = "") => county ? `counties/${county}/` : "counties/";
 export const filteredResultsHash = "#matching-results-heading";
+export const browseAreaParam = "browseArea";
 export function areaPath(id: string, area?: string, when?: { date: string; minute: number }) {
   const params = new URLSearchParams();
   if (area) params.set("area", area);
