@@ -40,6 +40,7 @@ const marks = {
   up: '<path d="m6 15 6-6 6 6"/>',
   external: '<path d="M13 4h7v7m0-7-9 9m7-1v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   share: '<path d="M12 16V3m-4 4 4-4 4 4M6 12H4v9h16v-9h-2"/>',
+  pencil: '<path d="m3 21 4.5-1 12-12a2.5 2.5 0 0 0-3.5-3.5l-12 12L3 21Zm11-14 3 3"/>',
   photo: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-4 4 4 4-6 5 5"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
