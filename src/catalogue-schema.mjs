@@ -45,6 +45,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
     if (!id(section?.id) || sectionIds.has(section.id)) return false;
     sectionIds.add(section.id);
     return text(section.name) && ["indoor", "outdoor", "mixed"].includes(section.environment)
+      && optional(section.spaSource, url)
+      && optional(section.spaName, name => text(name) && Boolean(section.spaSource))
       && optional(section.address, text) && optional(section.district, text) && optional(section.location, point)
       && object(section.sources) && source(section.sources.hours) && source(section.sources.facts)
       && Object.values(section.sources).every(source)

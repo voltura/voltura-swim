@@ -23,6 +23,7 @@ import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
 import { refreshBabysim } from "./babysim.mjs";
 import { normalizeHolidayRules } from "../src/availability.ts";
+import { applyReviewedSpas } from "../src/model.ts";
 import { importCityClasses, importMedleyClasses, applyClassTimetables } from "./classes.mjs";
 import { applyReviewedContacts } from "./reviewed-contacts.mjs";
 import admissionSources from "../data/admission-sources.json" with { type: "json" };
@@ -332,6 +333,7 @@ for (const facility of facilities) {
 if (duplicates.size) throw new Error("Duplicate facility IDs: " + [...duplicates].join(", "));
 if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");
 applyReviewedContacts(facilities);
+applyReviewedSpas(facilities);
 const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
   trySource("Medley group training", () => importMedleyClasses(fetchOfficial, trySource, facilities, today, stamp)),

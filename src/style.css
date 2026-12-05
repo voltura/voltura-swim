@@ -583,6 +583,7 @@ button:is(.map-fullscreen-toggle, .map-location-toggle):hover { background:var(-
 .detail-action .button { width:auto; padding-inline:16px; }
 .detail-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
 .detail-links .button { padding-inline:10px; }
+.detail-links .spa-link { grid-column:1 / -1; }
 .alternative { background:var(--tint); border:1px solid var(--edge); padding:11px; border-radius:8px; margin:12px 0; }
 .alternative a { margin-inline-start:6px; font-weight:750; }
 .correction-trigger { display:inline-flex; align-items:center; gap:7px; padding-inline:11px; background:var(--tint); text-align:start; }

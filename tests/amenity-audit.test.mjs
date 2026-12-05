@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { auditAmenities, amenityBaseline, amenityChanges, amenityConflicts } from "../scripts/audit-amenities.mjs";
+import { auditAmenities, auditSpas, amenityBaseline, amenityChanges, amenityConflicts } from "../scripts/audit-amenities.mjs";
 import { refreshBabysim } from "../scripts/babysim.mjs";
 import { tdAccessibilitySource, tdAccessibilitySummary } from "../scripts/td-accessibility-source.mjs";
 import { sitevisionAccessibility } from "../scripts/municipal-accessibility.mjs";
@@ -57,6 +57,21 @@ test("Medley babysim follows the dated event at the assigned business unit", asy
 function section(id, name, environment, amenities = {}) {
   return { id, name, environment, pools: [], notices: [], amenities, website: url, sources: { facts: { url, checkedAt: oldAt } } };
 }
+
+test("spa audit finds offers under a venue name without spa and scopes shared source text", async () => {
+  const facility = { id: "slottet", name: "Slottet", sections: [
+    section("badhuset", "Badhuset", "indoor"), section("badparken", "Badparken", "outdoor"),
+  ] };
+  const report = await auditSpas({ facilities: [facility] }, { fetchPage: async source => ({
+    status: 200, finalUrl: source, body: html(
+      "<nav><a href='/spa'>Spa</a></nav><h1>Slottet</h1><h2>Badhuset</h2><p>Boka dag-spa med bad.</p>" +
+      "<h2>Badparken</h2><p>Familjebad med 25-metersbassäng.</p>"),
+  }) });
+  assert.deepEqual(report.map(row => [row.sectionId, row.spaSource, row.outcome]), [
+    ["badhuset", undefined, "review"], ["badparken", undefined, "no-evidence"],
+  ]);
+  assert.deepEqual(report[0].observations[0].excerpts, ["Boka dag-spa med bad."]);
+});
 
 test("amenity audit scopes shared pages, deduplicates downloads and logs the failed URL", async () => {
   const broken = "https://example.com/unavailable";

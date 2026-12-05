@@ -270,6 +270,7 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
       ...defaults,
       query: typeof saved.query === "string" ? saved.query : defaults.query,
       open: saved.open === true,
+      spa: saved.spa === true,
       environment: saved.environment === "indoor" || saved.environment === "outdoor" ? saved.environment : defaults.environment,
       access: saved.access === "memberSwimming" || saved.access === "withoutMembership" ? saved.access : defaults.access,
       booking: saved.booking === "bookingRequired" || saved.booking === "hideBookingOnly" ? saved.booking : defaults.booking,
@@ -462,7 +463,9 @@ function filtersForm() {
       <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${ordinalOptions([10, 25, 50, 100].map(km => [km, radiusLabel(km)]), filters.radius || 50)}</select></label>
     </div></fieldset>
     <fieldset><legend>${tHtml("facilityAmenities")}</legend><div class="amenity-choices">
-    ${amenityKeys.map(key => `<label class="choice"><input name="amenities" type="checkbox" value="${key}" ${filters.amenities.has(key) ? "checked" : ""}>${icon(key, 17)}${tHtml(key)}</label>`).join("")}</div></fieldset>
+    ${amenityKeys.map(key => `<label class="choice"><input name="amenities" type="checkbox" value="${key}" ${filters.amenities.has(key) ? "checked" : ""}>${icon(key, 17)}${tHtml(key)}</label>`).join("")}
+    <label class="choice"><input name="spa" type="checkbox"${filters.spa ? " checked" : ""}>${icon("relaxArea", 17)}${tHtml("spa")}</label>
+    </div></fieldset>
   </div>`;
 }
 
@@ -893,7 +896,9 @@ function syncFilters() {
   root.querySelector('[data-action="near-me"]')?.setAttribute("aria-pressed", String(Boolean(filters.radius)));
   const radiusField = root.querySelector<HTMLElement>("#radius-field");
   if (radiusField) radiusField.hidden = !filters.radius;
-  for (const checkbox of root.querySelectorAll<HTMLInputElement>("#extra-filters input")) {
+  const spa = root.querySelector<HTMLInputElement>('#extra-filters input[name="spa"]');
+  if (spa) spa.checked = filters.spa;
+  for (const checkbox of root.querySelectorAll<HTMLInputElement>('#extra-filters input[name="amenities"]')) {
     checkbox.checked = filters.amenities.has(checkbox.value as AmenityKey);
   }
 }
@@ -904,7 +909,7 @@ function renderChips(current = filters) {
   const focusKey = chips.contains(focused) ? focused?.dataset.remove ?? focused?.dataset.action : undefined;
   const badge = root.querySelector<HTMLElement>(".filter-count");
   if (badge) {
-    const filterCount = [current.environment, current.access, current.booking, current.length, current.temperature,
+    const filterCount = [current.environment, current.access, current.booking, current.length, current.temperature, current.spa,
       current.operator, current.county || current.municipality || current.radius].filter(Boolean).length + current.amenities.size;
     badge.hidden = !filterCount;
     badge.textContent = filterCount ? new Intl.NumberFormat(locale).format(filterCount) : "";
@@ -921,6 +926,7 @@ function renderChips(current = filters) {
     radius: current.radius ? `${t("nearMe")} · ${radiusLabel(current.radius)}` : "",
     plan: current.plan ? `${formattedDate(current.plan.date, locale, { day: "numeric", month: "short" })} · ${time(current.plan.minute)}` : "",
     exclude: current.exclude ? t("alternative") : "",
+    spa: current.spa ? t("spa") : "",
     ...Object.fromEntries([...current.amenities].map(key => [key, t(key)])),
   }).filter(([, label]) => label);
   chips.innerHTML = items.map(([key, label]) => {
@@ -1189,7 +1195,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), "name", point, now, online)
     : [];
   const pinnedById = new Map(favoriteResults.map(result => [result.facility.id, result]));
-  if (filters.environment || filters.booking) for (const result of results) {
+  if (filters.environment || filters.booking || filters.spa) for (const result of results) {
     if (pinnedById.has(result.facility.id)) pinnedById.set(result.facility.id, result);
   }
   const pinned = [...favorites].flatMap(id => pinnedById.get(id) ?? []);
@@ -2110,6 +2116,7 @@ document.addEventListener("click", event => {
   }
   if (remove) {
     if (remove === "open") filters.open = false;
+    else if (remove === "spa") filters.spa = false;
     else if (remove === "plan") clearPlan();
     else if (remove === "area") { filters.county = ""; filters.municipality = ""; }
     else if (remove === "radius") filters.radius = 0;
@@ -2358,6 +2365,7 @@ document.addEventListener("change", event => {
   } else if (control.name === "environment") { filters.environment = control.value as typeof filters.environment; renderResults(); }
   else if (control.name === "access") { filters.access = control.value as typeof filters.access; renderResults(); }
   else if (control.name === "booking") { filters.booking = control.value as typeof filters.booking; renderResults(); }
+  else if (control.name === "spa" && control instanceof HTMLInputElement) { filters.spa = control.checked; renderResults(); }
   else if (control.name === "length" || control.name === "temperature") { filters[control.name] = Number(control.value); renderResults(); }
   else if (control.name === "amenities" && control instanceof HTMLInputElement) {
     if (control.checked) filters.amenities.add(control.value as AmenityKey);

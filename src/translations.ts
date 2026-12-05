@@ -707,6 +707,7 @@ export const plannerTranslations = Object.fromEntries(Object.entries(planner).ma
     mapLocate, mapLocationUnavailable, mapNoPins,
     filteredResults, otherPools, jumpToResults, matchesInFavorites, matchesFilters,
     divingTower, cafe, accessible, relaxArea,
+    spa: ({ is: "Heilsulind", ja: "スパ", "zh-TW": "水療" } as Record<string, string>)[locale] ?? "Spa",
     website: extra[0], beforeYouGo: extra[1], findAlternative: extra[2], contact, phone, email, availability, straightDistance, planIntro, opensIn, opensTomorrow, openWindow, laterToday, compactList,
     lastEntryIn, lastEntryAt, moreAmenities, travelMode, routeDefault, driving, walking, transit, cycling,
     todayClasses, viewClassSchedule, noClassesToday, classesUnconfirmed, searchOperators, searchCounties, searchMunicipalities, noPickerMatches,

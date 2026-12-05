@@ -12,6 +12,10 @@ Include indoor pools and built outdoor pools where the operator, owner, municipa
 
 Use `spaAmenityPages` when a spa or hotel describes visitor amenities on its official facility, FAQ or day spa page. Each entry lists the exact URL and the amenity keys reviewed for that facility. Check what day visitors can use and use a content selector or an evidence pattern if a page also describes hotel rooms, other properties or a separate facility. These sources refresh independently of admission, with their own check times.
 
+Record spa classifications in [the spa inventory](../data/reviewed-spas.json) with the section ID and the official page for the spa or dedicated wellness area. When the spa is part of an existing listing, use its main section ID and record the spa's name so visitors can search for it. The linked spa page provides its admission details. Where the catalogue lists the spa as a separate section, classify that section, as at Spa Horisont and the Stora Blå family pool. [TanumStrand visitor information](https://tanumstrand.se/en/about-us/good-to-know/)
+
+Run `node scripts/audit-amenities.mjs --release current --spas` to scan official pages for every catalogue section. Use `--catalog public/data/catalog.v1.json` in place of `--release current` to start from the checked-in catalogue. The report records matched text and source failures. Check the operator's wording and which bath the spa admission covers before recording a classification.
+
 ## Amenity audits
 
 Run the audit from the collector checkout on Lenovo with the project's Node version. Capture the immutable release before it is pruned, or use a saved catalogue.

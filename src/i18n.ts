@@ -35,6 +35,7 @@ export const english = {
   length: "Pool length", temperature: "Water temperature", limited: "Restricted access",
   sauna: "Sauna", hotTub: "Hot tub", gym: "Gym", classes: "Classes", babysim: "Baby swimming", present: "Available",
   divingTower: "Diving tower", cafe: "Café", accessible: "Accessibility adaptations", relaxArea: "Relaxation area",
+  spa: "Spa",
   absent: "Unavailable", unpublished: "Unpublished", countUnpublished: "Count unpublished",
   amenity: "Amenities", facilityAmenities: "Facility amenities", noResults: "No swimming pools match these filters.",
   offline: "Offline. Live availability is unconfirmed.", updated: "Catalogue checked {date}",

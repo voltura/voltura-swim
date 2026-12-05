@@ -25,6 +25,7 @@ const terms = {
   cafe: /café|kafé|cafeteria|kiosk|bistro|servering|fikabröd/iu,
   accessible: /tillgänglig|bassänglift|poollift|bassänglyft|badrullstol|(?<!\p{L})ramp|handikapp|duschstol|rullstol|rwc|hwc/iu,
   relaxArea: /relax|spaavdelning|spaområde/iu,
+  spa: /(?<!\p{L})(?:(?:dag|kväll|weekend|day|evening|havs|kust|hotel[l]?)\s*[-–‑]?\s*)?spa(?:et|n|ar|\s*[-–‑]?\s*(?:avdelning|område|behandling|entré|besök|ritual|paket|hotell|upplevelse)\p{L}*)?(?!\p{L})|wellness(?:\s+(?:area|centre|center))?|badhusritual/iu,
 };
 const normalize = text => text.replace(/[\s\u00a0]+/gu, " ").trim();
 const host = url => url.hostname.replace(/^www\./u, "");
@@ -317,6 +318,41 @@ export async function auditAmenities(catalogue, batch, { fetchPage = download, c
   return review;
 }
 
+export async function auditSpas(catalogue, { fetchPage = download } = {}) {
+  const venues = new Map(registry.map(venue => [venue.id, venue]));
+  const getPage = cachePages(fetchPage);
+  const rows = catalogue.facilities.flatMap(facility => facility.sections.map(section => ({ facility, section })));
+  const review = [];
+  async function reviewSection({ facility, section }) {
+    const venue = venues.get(section.id);
+    const urls = new Set();
+    const addSource = value => {
+      try { urls.add(publicUrl(value).href); }
+      catch { /* Older catalogue URLs are not suitable for this fetcher. */ }
+    };
+    for (const url of [section.spaSource, section.website, section.sources.facts.url, section.sources.details?.url,
+      venue?.spaAmenityPages?.[0]?.url, ...section.visit?.links.filter(link => terms.spa.test(link.title)).map(link => link.url) ?? []]) {
+      if (url) addSource(url);
+      if (urls.size === 3) break;
+    }
+    const pages = await Promise.all([...urls].map(async url => [{ url }, await getPage(url)]));
+    const link = pages.flatMap(([, page]) => relatedPages(page, ["spa"])).find(({ url, label }) =>
+      terms.spa.test(label) && !urls.has(url));
+    if (link) pages.push([link, await getPage(link.url)]);
+    const observations = pages.map(([source, page]) => evidence(page, source, facility, section, "spa"));
+    return {
+      id: facility.id, facility: facility.name, sectionId: section.id, section: section.name, spaSource: section.spaSource,
+      outcome: observations.some(item => item.outcome === "review") ? "review"
+        : !observations.length || observations.some(item => item.outcome !== "no-evidence") ? "incomplete" : "no-evidence",
+      observations,
+    };
+  }
+  for (let i = 0; i < rows.length; i += 16) {
+    review.push(...await Promise.all(rows.slice(i, i + 16).map(reviewSection)));
+  }
+  return review;
+}
+
 async function readJson(path) {
   return JSON.parse((await readFile(path, "utf8")).replace(/^\uFEFF/u, ""));
 }
@@ -333,10 +369,10 @@ async function remoteJson(url) {
 async function main() {
   const { values } = parseArgs({ options: {
     release: { type: "string" }, catalog: { type: "string" }, batch: { type: "string" },
-    compare: { type: "string" }, conflicts: { type: "boolean" }, "only-unknown": { type: "boolean" }, help: { type: "boolean" },
+    compare: { type: "string" }, conflicts: { type: "boolean" }, "only-unknown": { type: "boolean" }, spas: { type: "boolean" }, help: { type: "boolean" },
   } });
   if (values.help) {
-    console.log("Usage: node scripts/audit-amenities.mjs [--release current|RELEASE | --catalog PATH] [--batch PATH] [--only-unknown] [--conflicts] [--compare PATH]");
+    console.log("Usage: node scripts/audit-amenities.mjs [--release current|RELEASE | --catalog PATH] [--batch PATH] [--only-unknown] [--spas] [--conflicts] [--compare PATH]");
     return;
   }
   if (values.release && values.catalog) throw new Error("Select --release or --catalog");
@@ -355,6 +391,7 @@ async function main() {
   const report = { checkedAt, release, generatedAt: catalogue.generatedAt, facilities: catalogue.facilities.length, baseline: amenityBaseline(catalogue, today) };
   if (values.conflicts) report.conflicts = amenityConflicts(catalogue, today);
   if (values.batch) report.review = await auditAmenities(catalogue, await readJson(values.batch), { checkedAt, onlyUnknown: values["only-unknown"] });
+  if (values.spas) report.spaReview = await auditSpas(catalogue);
   if (values.compare) {
     const candidate = await readJson(values.compare);
     if (!isCatalogSnapshot(candidate)) throw new Error("Invalid comparison catalogue");

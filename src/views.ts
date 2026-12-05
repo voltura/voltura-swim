@@ -152,7 +152,10 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const distance = nearest ? formatDistance(km, locale, units) : "";
   const distancePill = distance ? `<span class="distance">${e(distance)}</span>` : "";
   const { area, link } = facilityCardRoute(result);
-  const title = `<h2><a href="${link}" data-nav="detail">${e(facility.name)}${icon("chevron", 17)}</a></h2>`;
+  const spa = sections.every(section => section.spaSource);
+  const name = area && spa ? found.name : facility.name;
+  const title = `<h2><a href="${link}" data-nav="detail">${e(name)}${icon("chevron", 17)}</a></h2>`;
+  const spaFeature = spa ? `<span class="feature">${icon("relaxArea", 16)}${e(t("spa"))}</span>` : "";
   const favoriteButton = `<button type="button" class="favorite-button" data-action="favorite" aria-pressed="${favorite}"
     aria-label="${e(t("favoritePool", { name: facility.name }))}" title="${e(t(favorite ? "favoriteRemove" : "favoriteAdd"))}">${icon("heart", 20)}</button>`;
   const grab = reorderable ? `<button type="button" class="favorite-grip icon-button" aria-label="${e(t("reorderFavorite", { name: facility.name }))}"
@@ -167,14 +170,15 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
   const matchBadge = matchesFilters ? `<span class="feature filter-match">${icon("check", 14)}${e(t("matchesFilters"))}</span>` : "";
   const amenityDate = planned?.date ?? today;
-  const availableAmenities = amenityKeys.filter(key => facilityAmenity(facility, key, amenityDate).available === true);
+  const amenitySections = spa ? facility.sections.filter(section => section.spaSource) : facility.sections;
+  const availableAmenities = amenityKeys.filter(key => facilityAmenity(facility, key, amenityDate, amenitySections).available === true);
   const compactAmenities = availableAmenities.filter(key =>
     visitorAmenityKeys.some(visitorKey => visitorKey === key) || poolSetting && selectedAmenities.has(key));
   const orderedAmenities = (keys: AmenityKey[]) =>
     [...keys.filter(key => selectedAmenities.has(key)), ...keys.filter(key => !selectedAmenities.has(key))];
   const amenityLabel = (key: AmenityKey) => {
     if (!poolSetting || !selectedAmenities.has(key)) return t(key);
-    const setting = confirmedAmenitySetting(facility, key, amenityDate);
+    const setting = confirmedAmenitySetting(facility, key, amenityDate, amenitySections);
     return setting && setting !== poolSetting ? `${t(key)} · ${t(setting)}` : t(key);
   };
   const sourceLinks = sources?.length ? `<div class="card-source-links">${sources.map(({ url, label }) =>
@@ -185,7 +189,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${grab}${favoriteButton}
       ${distancePill}
     </div>
-    <div class="compact-facts">${cardStatus.badge}${memberAccess}${matchBadge}
+    <div class="compact-facts">${cardStatus.badge}${memberAccess}${matchBadge}${spaFeature}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
       ${operatorFilter}${rated}
@@ -209,7 +213,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     <div class="card-info"><div class="identity">
       <div class="card-title">${title}${grab}${favoriteButton}</div>
       ${found.address || distance ? `<p class="address-line">${icon("map", 17)}${found.address ? `<span>${e(found.address)}</span>` : ""}${distancePill}</p>` : ""}
-      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${operatorFilter}${rated}${matchBadge}</p>
+      <p class="card-operator">${icon("district", 17)}${place ? `<span>${e(place)}</span>` : ""}${operatorFilter}${rated}${matchBadge}${spaFeature}</p>
     </div>
     <div class="tags card-features"${expanded ? " data-expanded" : ""}>
       ${lengths.map(length => `<span class="feature length" data-pill>${icon("length", 17)}${e(formatLengths([length], locale, units))}</span>`).join("")}
@@ -451,6 +455,7 @@ function sources(facility: Facility, ctx: ViewContext) {
   if (facility.classes) found.set(facility.classes.source.url, facility.classes.source);
   for (const section of facility.sections) for (const source of [
     ...Object.values(section.sources), ...section.admission ?? [], ...section.pools.map(pool => pool.temperatureMinimumSource),
+    section.spaSource ? { url: section.spaSource, checkedAt: "" } : undefined,
   ]) {
     if (source && (!found.has(source.url) || (found.get(source.url)?.checkedAt ?? "") < source.checkedAt)) found.set(source.url, source);
   }
@@ -555,6 +560,9 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   if (facility.sections.some(section => section.location)) tabs.push("map");
   const tab = tabs.includes(requestedTab) ? requestedTab : "hours";
   const notices = facilityNotices(facility, ctx, noticeOpen);
+  const website = main.website ?? main.sources.hours.url;
+  const spaLinks = new Map((area ? [area] : facility.sections).flatMap(section =>
+    section.spaSource && section.spaSource !== website ? [[section.spaSource, section.spaName ?? t("spa")]] : []));
   return `<div class="detail">
     <div class="detail-tools"><a href="${e(back)}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
@@ -564,8 +572,9 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
       ${rating ? poolRating(rating, ctx) : ""}
     </div>
     <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, { upcoming: facility.upcoming, reservationOnly }).markup}</div>
-      <div class="detail-links"><a class="button subtle" href="${href(main.website ?? main.sources.hours.url)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
-        ${directionsButton(facility, t, area?.id)}</div></div>
+      <div class="detail-links"><a class="button subtle" href="${href(website)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
+        ${directionsButton(facility, t, area?.id)}
+        ${[...spaLinks].map(([url, name]) => `<a class="button subtle spa-link" href="${href(url)}" target="_blank" rel="noopener">${icon("relaxArea", 16)}${e(name)}</a>`).join("")}</div></div>
     ${alternate ? `<p class="alternative">${e(t("alternative"))} <a href="${facilityPath(alternate.id)}" data-nav="detail">${e(alternate.name)} ${icon("chevron", 16)}</a></p>` : ""}
     ${!alternate && online && status.kind !== "open" ? `<button class="text-button fallback" data-action="alternative">${e(t("findAlternative"))} ${icon("chevron", 16)}</button>` : ""}
     ${future && planned ? `<div class="section-today planned-summary"><strong>${e(t("plan"))} · ${e(formattedDate(planned.date, ctx.locale))} · ${time(planned.minute)}</strong>

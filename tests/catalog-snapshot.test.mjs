@@ -2,8 +2,29 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, newerCompatibleSnapshot, openingHoursChecked } from "../scripts/catalog-snapshot.mjs";
+import { applyReviewedSpas } from "../src/model.ts";
+import reviewedSpas from "../data/reviewed-spas.json" with { type: "json" };
 
 const checkedIn = JSON.parse(readFileSync(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
+
+test("spa classifications cover the reviewed sections in both legacy and checked-in snapshots", () => {
+  const sections = checkedIn.facilities.flatMap(facility => facility.sections);
+  const sources = entries => Object.fromEntries(entries.filter(section => section.spaSource).map(section =>
+    [section.id, { url: section.spaSource, ...(section.spaName && { name: section.spaName }) }]));
+  assert.deepEqual(sources(sections), reviewedSpas);
+  const legacy = structuredClone(checkedIn);
+  for (const section of legacy.facilities.flatMap(facility => facility.sections)) {
+    delete section.spaSource;
+    delete section.spaName;
+  }
+  assert.equal(isCatalogSnapshot(legacy), true);
+  applyReviewedSpas(legacy.facilities);
+  assert.deepEqual(sources(legacy.facilities.flatMap(facility => facility.sections)), reviewedSpas);
+  const tanumstrand = legacy.facilities.find(facility => facility.id === "stora-bla-tanumstrand");
+  assert.deepEqual(tanumstrand.sections.filter(section => section.spaSource).map(section => section.id), ["tanumstrand-spa-horisont"]);
+  const stillery = legacy.facilities.find(facility => facility.id === "harnosands-simhall");
+  assert.equal(stillery.sections[0].spaName, "Stillery Relax & Poolclub");
+});
 
 test("a widespread refresh outage is caught before replacing the snapshot", () => {
   const baseline = openingHoursChecked(checkedIn.facilities, checkedIn.generatedAt);
