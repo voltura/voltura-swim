@@ -51,6 +51,7 @@ const languageChoices: LanguagePreference[] = ["auto", ...Object.keys(languages)
 const favoritesKey = "voltura-swim-favorites";
 const favoritesCollapsedKey = "voltura-swim-favorites-collapsed";
 const directoryFiltersKey = "voltura-swim-directory-filters";
+const expandedListKey = "voltura-swim-expanded-list";
 const root = document.querySelector<HTMLElement>("#app")!;
 const publishedContent = root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
 const publishedPath = location.pathname;
@@ -125,14 +126,28 @@ const failedThumbnails = new Set<string>();
 let featuresFilterKey = "";
 const listPageSize = 100;
 let visibleCards = listPageSize;
-let showAllPending = false;
+const savedExpandedList = restoreExpandedList();
+let showAll = Boolean(savedExpandedList);
+let listPositionToRestore = !location.hash && savedExpandedList?.url === listUrl() ? savedExpandedList : undefined;
+let listPositionTimer = 0;
+let lastScrollAt = -Infinity;
+let backgroundResultsTimer = 0;
 let listAppendFrame = 0;
 const appendBatchSize = 24;
 let listResultKey = "";
 let listResults: ReturnType<typeof findFacilities> = [];
 let backToTopFrame = 0;
 new ResizeObserver(scheduleFloatingBackToTop).observe(root);
-window.addEventListener("scroll", scheduleFloatingBackToTop, { passive: true });
+window.addEventListener("scroll", () => {
+  scheduleFloatingBackToTop();
+  lastScrollAt = performance.now();
+  if (showAll && !listPositionTimer && !listPositionToRestore) {
+    listPositionTimer = window.setTimeout(() => {
+      listPositionTimer = 0;
+      saveExpandedListPosition();
+    }, 200);
+  }
+}, { passive: true });
 window.addEventListener("resize", scheduleFloatingBackToTop);
 let featureWidths = new WeakMap<HTMLElement, number>();
 const nearbyFeatureRows = new Set<HTMLElement>();
@@ -188,6 +203,23 @@ function saveFavorites() {
 function restoreFavoritesCollapsed() {
   try { return localStorage.getItem(favoritesCollapsedKey) === "true"; }
   catch { return false; }
+}
+
+function listUrl() {
+  return location.pathname + location.search;
+}
+
+function restoreExpandedList(): { url: string; top: number } | undefined {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(expandedListKey) || "null");
+    if (typeof saved?.url === "string" && Number.isFinite(saved.top) && saved.top >= 0) return saved;
+  } catch {}
+}
+
+function saveExpandedListPosition() {
+  if (!showAll || listPositionToRestore || !root.querySelector("#filtered-cards")) return;
+  try { sessionStorage.setItem(expandedListKey, JSON.stringify({ url: listUrl(), top: Math.max(0, scrollY) })); }
+  catch {}
 }
 
 function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
@@ -545,6 +577,7 @@ function nearestCoverageArea() {
 }
 
 function render(revealFacilityMap = false) {
+  const listTop = showAll && !selectedFacility && view === "list" && root.querySelector("#filtered-cards") ? scrollY : undefined;
   revealFacilityMapOnMount = revealFacilityMap;
   const search = root.querySelector<HTMLInputElement>("#query");
   const selection = search && document.activeElement === search
@@ -588,7 +621,7 @@ function render(revealFacilityMap = false) {
   scheduleFloatingBackToTop();
   if (!selectedFacility && (!browse || guide)) {
     if (!guide) syncFilters();
-    renderResults();
+    renderResults(listTop);
     if (selection) {
       const input = root.querySelector<HTMLInputElement>("#query")!;
       input.focus({ preventScroll: true });
@@ -930,21 +963,23 @@ function syncResultPaging() {
   const paging = root.querySelector(".results-paging");
   if (!paging) return;
   const remaining = listResults.length - visibleCards;
-  if (remaining <= 0) {
+  if (showAll || remaining <= 0) {
     paging.remove();
     return;
   }
-  const more = paging.querySelector<HTMLButtonElement>("#more-results-button");
   const menuToggle = paging.querySelector<HTMLButtonElement>("#more-results-toggle");
-  if (more) more.disabled = showAllPending;
-  if (menuToggle) menuToggle.disabled = showAllPending || remaining <= listPageSize;
+  if (menuToggle) menuToggle.disabled = remaining <= listPageSize;
 }
 
 function continueShowingAll(cards: HTMLElement) {
   if (visibleCards >= listResults.length) {
-    showAllPending = false;
     cards.removeAttribute("aria-busy");
-    syncResultPaging();
+    const restore = listPositionToRestore;
+    listPositionToRestore = undefined;
+    if (restore?.url === listUrl()) {
+      scrollTo({ top: restore.top, behavior: "instant" });
+      saveExpandedListPosition();
+    }
     return;
   }
   cards.setAttribute("aria-busy", "true");
@@ -975,7 +1010,16 @@ function directoryTitle() {
   return `${heading} · Voltura Swim`;
 }
 
-function renderResults() {
+function renderBackgroundResults() {
+  const wait = 200 - (performance.now() - lastScrollAt);
+  clearTimeout(backgroundResultsTimer);
+  if (showAll && view === "list" && wait > 0) {
+    backgroundResultsTimer = window.setTimeout(renderBackgroundResults, wait);
+  } else renderResults();
+}
+
+function renderResults(listTop = showAll && view === "list" && root.querySelector("#filtered-cards") ? scrollY : undefined) {
+  clearTimeout(backgroundResultsTimer);
   const target = root.querySelector<HTMLElement>("#results");
   if (!target) return;
   const clearSearch = root.querySelector<HTMLButtonElement>('[data-action="clear-search"]');
@@ -1018,7 +1062,8 @@ function renderResults() {
   }
   syncResultFilterNote();
   const filterKey = JSON.stringify([guide ? routedPath() : "", { ...activeFilters, amenities: [...activeFilters.amenities].sort() }]);
-  if (filterKey !== featuresFilterKey) {
+  const filtersChanged = filterKey !== featuresFilterKey;
+  if (filtersChanged) {
     expandedFeatures.clear();
     featuresFilterKey = filterKey;
   }
@@ -1036,8 +1081,7 @@ function renderResults() {
   const pinned = [...favorites].flatMap(id => pinnedById.get(id) ?? []);
   const nextListKey = JSON.stringify([filterKey, resultSort]);
   if (nextListKey !== listResultKey) {
-    visibleCards = listPageSize;
-    showAllPending = false;
+    if (!showAll || filtersChanged) visibleCards = listPageSize;
     listResultKey = nextListKey;
   }
   const count = root.querySelector<HTMLElement>("#result-count")!;
@@ -1094,9 +1138,9 @@ function renderResults() {
         ${showFavoriteCards ? resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites) : ""}</div></section>` : "";
     const remaining = listResults.length - visibleCards;
     const listActions = view === "list" && listResults.length >= (guide ? 1 : listPageSize) ? `<div class="more-results">
-      ${remaining > 0 ? `<div class="results-paging">
-        <button id="more-results-button" type="button" class="button" data-action="more-results"${showAllPending ? " disabled" : ""}>${tHtml("showMore")}</button>
-        <button id="more-results-toggle" type="button" class="button" data-action="more-results-menu"${showAllPending || remaining <= listPageSize ? " disabled" : ""}
+      ${!showAll && remaining > 0 ? `<div class="results-paging">
+        <button id="more-results-button" type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>
+        <button id="more-results-toggle" type="button" class="button" data-action="more-results-menu"${remaining <= listPageSize ? " disabled" : ""}
           aria-label="${tHtml("moreResultOptions")}" aria-haspopup="menu" aria-controls="more-results-menu" aria-expanded="false">${icon("chevron", 18)}</button>
         <div id="more-results-menu" class="results-context-menu" role="menu" hidden aria-labelledby="more-results-toggle">
           <button type="button" role="menuitem" tabindex="-1" data-action="all-results">${icon("list", 17)}${tHtml("showAll")}</button>
@@ -1113,7 +1157,6 @@ function renderResults() {
     target.innerHTML = favoriteCards + resultsSection;
     trackCards(target.querySelectorAll(".cards > .card"));
     const matchingList = target.querySelector<HTMLElement>("#filtered-cards");
-    if (showAllPending && matchingList) continueShowingAll(matchingList);
     const favoriteList = target.querySelector<HTMLElement>(".favorite-cards");
     if (favoriteList && pinned.length > 1) cancelFavoriteReorder = bindFavoriteReorder(favoriteList, reorderFavorites);
     if (focusFacility) {
@@ -1134,6 +1177,10 @@ function renderResults() {
       if (guide && pagingAction === "back-to-top") requestAnimationFrame(restorePagingFocus);
       else restorePagingFocus();
     }
+    if (!filtersChanged && listTop !== undefined && matchingList && scrollY !== listTop) {
+      scrollTo({ top: listTop, behavior: "instant" });
+    }
+    if (showAll && matchingList) continueShowingAll(matchingList);
     if (jumpToFilteredResults) {
       jumpToFilteredResults = false;
       requestAnimationFrame(() => { if (location.hash === filteredResultsHash) scrollToFilteredResults(); });
@@ -1671,7 +1718,7 @@ function renderLocationResults() {
   const venue = detailTab === "map" && catalogue?.facilities.find(facility => facility.id === selectedFacility);
   if (venue) renderDetailMap(venue);
   else if (nearestCoverageArea()) updateCoverage("counties");
-  else renderResults();
+  else renderBackgroundResults();
 }
 
 function needsLocationRequest() {
@@ -2011,15 +2058,18 @@ document.addEventListener("click", event => {
   }
   if (action === "more-results" || action === "all-results") {
     const cards = root.querySelector<HTMLElement>("#filtered-cards");
-    if (cards && !showAllPending) {
+    if (cards && !showAll) {
       const firstAdded = visibleCards;
-      showAllPending = action === "all-results";
-      appendCards(cards, Math.min(visibleCards + (showAllPending ? appendBatchSize : listPageSize), listResults.length));
+      showAll = action === "all-results";
+      appendCards(cards, Math.min(visibleCards + (showAll ? appendBatchSize : listPageSize), listResults.length));
       const menu = openResultsMenu();
       if (menu) closeResultsMenu(menu);
       syncResultPaging();
-      cards.children[firstAdded]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
-      if (showAllPending) continueShowingAll(cards);
+      cards.children[firstAdded]?.querySelector<HTMLAnchorElement>("h2 a")?.focus({ preventScroll: showAll });
+      if (showAll) {
+        saveExpandedListPosition();
+        continueShowingAll(cards);
+      }
     }
   }
   if (action === "jump-to-results") scrollToFilteredResults();
@@ -2362,7 +2412,7 @@ async function loadCatalogue(showBusy = true) {
       else if (browse && !guideDirectoryScope()) {
         updateCoverage(browse);
         if (popularCoverage()) void loadRatings();
-      } else renderResults();
+      } else renderBackgroundResults();
     }
   } catch {
     const firstFailure = !fetchFailed || loading;
@@ -2393,13 +2443,20 @@ window.setInterval(() => {
       renderLocationResults();
     } else updateDetail();
   } else if (nearestCoverageArea()) refreshGrantedLocation();
-  else if (root.querySelector("#results") && !refreshGrantedLocation()) renderResults();
+  else if (root.querySelector("#results") && !refreshGrantedLocation()) renderBackgroundResults();
   if (selectedFacility || sort === "popular" || popularCoverage()) void loadRatings();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
-window.addEventListener("pagehide", () => stopLocationRefinement?.());
+window.addEventListener("pagehide", () => {
+  saveExpandedListPosition();
+  stopLocationRefinement?.();
+});
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible") { stopLocationRefinement?.(); return; }
+  if (document.visibilityState !== "visible") {
+    saveExpandedListPosition();
+    stopLocationRefinement?.();
+    return;
+  }
   refreshGrantedLocation();
   void loadCatalogue(false);
 });
