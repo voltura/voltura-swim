@@ -40659,6 +40659,7 @@
     "environment": "outdoor",
     "district": "Visby",
     "address": "Irisdalsgatan 29B",
+    "location": [57.641426, 18.316949],
     "pools": [
       {
         "name": "Uppvärmd utomhusbassäng",
@@ -40707,6 +40708,7 @@
     "environment": "outdoor",
     "district": "Visby",
     "address": "Bryggargatan 22",
+    "location": [57.612307, 18.312697],
     "pools": [
       {
         "name": "Uppvärmd utomhusbassäng",
@@ -40776,6 +40778,7 @@
     "groups": [{ "label": "Garden Spa", "kind": "swim" }],
     "address": "Reddvägen 2",
     "district": "Ronneby",
+    "location": [56.194233, 15.290033],
     "pools": [
       {
         "name": "Varmvattenbassäng",
@@ -41267,7 +41270,8 @@
     "operator": "Region Västmanland",
     "municipalityCode": "1980",
     "district": "Västerås",
-    "address": "Sundinska Vreten, Västmanlands sjukhus",
+    "address": "Adelsögatan 47, ingång 22",
+    "location": [59.620500, 16.587784],
     "format": "factsOnly",
     "url": "https://vastmanland.rbu.se/bad/",
     "requiredText": "två varmbassänger",
@@ -41302,6 +41306,10 @@
         {
           "title": "Regionens bassängkontakt",
           "url": "https://regionvastmanland.se/halsa-och-vard/hitta-vard/hjalpmedel-och-habilitering-i-vastmanland/"
+        },
+        {
+          "title": "Badets karta och ingång 22",
+          "url": "https://regionvastmanland.se/halsa-och-vard/hitta-vard/sjukhus/hitta-till-sjukhuset-i-vasteras/?entrance=Ing%C3%A5ng+22"
         }
       ]
     },
