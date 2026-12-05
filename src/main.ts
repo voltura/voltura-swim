@@ -3,7 +3,7 @@ import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
 import { updateCountyMapTooltips } from "./county-map";
 import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea } from "./coverage-view";
-import { directionDestinations, directions, findFacilities, initialFilters, type Sort } from "./directory";
+import { directionDestinations, directions, findFacilities, initialFilters, type Filters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
 import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
@@ -35,6 +35,8 @@ const detailHistory = (): DetailHistory | null => history.state;
 const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true };
 const localKey = "voltura-swim-settings";
 const favoritesKey = "voltura-swim-favorites";
+const favoritesCollapsedKey = "voltura-swim-favorites-collapsed";
+const directoryFiltersKey = "voltura-swim-directory-filters";
 const root = document.querySelector<HTMLElement>("#app")!;
 const publishedContent = root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
 const publishedPath = location.pathname;
@@ -44,7 +46,7 @@ const dark = matchMedia("(prefers-color-scheme: dark)");
 let release = "", retryTimer = 0, retryCount = 0;
 const reportUrl = "https://voltura.se/swim/swim-report.php";
 const correctionMaxLength = 1000;
-let filters = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
+let filters = restoreDirectoryFilters();
 const defaultSort: Sort = "availability";
 const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).get("mapPreview") : null;
 const forceWelcome = import.meta.env.DEV && new URLSearchParams(location.search).get("tourPreview") === "replay";
@@ -57,6 +59,7 @@ let detailTab: DetailTab = "hours";
 let settings = restoreSettings();
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
+let favoritesCollapsed = restoreFavoritesCollapsed();
 let cancelFavoriteReorder: (() => void) | undefined;
 const preferredLanguage = () => resolveLanguage(settings.language, navigator.languages);
 function pageLanguage(): Language {
@@ -96,7 +99,7 @@ let tourOpen = false;
 let activePhotoFacility: Facility | undefined;
 let selectedFacility = facilityId();
 let extraOpen = false;
-let plannerOpen = false;
+let plannerOpen = Boolean(filters.plan);
 let lastDetailMarkup = "";
 let feedbackTimer = 0;
 const expandedFeatures = new Set<string>();
@@ -148,6 +151,42 @@ function restoreFavorites(): Set<string> {
 
 function saveFavorites() {
   try { localStorage.setItem(favoritesKey, JSON.stringify([...favorites])); } catch {}
+}
+
+function restoreFavoritesCollapsed() {
+  try { return localStorage.getItem(favoritesCollapsedKey) === "true"; }
+  catch { return false; }
+}
+
+function restoreDirectoryFilters(): Filters {
+  const defaults = { ...initialFilters(), ...(coveragePage() ? {} : readDirectoryArea()) };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(directoryFiltersKey) || "null") as
+      Partial<Omit<Filters, "amenities">> & { amenities?: AmenityKey[] } | null;
+    if (!saved) return defaults;
+    const today = localClock(new Date()).date;
+    const plan = saved.plan;
+    return {
+      ...defaults,
+      query: typeof saved.query === "string" ? saved.query : defaults.query,
+      open: saved.open === true,
+      environment: saved.environment === "indoor" || saved.environment === "outdoor" ? saved.environment : defaults.environment,
+      access: saved.access === "memberSwimming" || saved.access === "withoutMembership" ? saved.access : defaults.access,
+      booking: saved.booking === "bookingRequired" || saved.booking === "hideBookingOnly" ? saved.booking : defaults.booking,
+      length: Number.isFinite(saved.length) && saved.length! > 0 ? saved.length! : defaults.length,
+      temperature: [27, 28, 29, 30, 32].includes(saved.temperature ?? 0) ? saved.temperature! : defaults.temperature,
+      amenities: new Set(Array.isArray(saved.amenities) ? saved.amenities.filter(key => amenityKeys.includes(key)) : []),
+      operator: typeof saved.operator === "string" ? saved.operator : defaults.operator,
+      radius: !defaults.county && [10, 25, 50, 100].includes(saved.radius ?? 0) ? saved.radius! : defaults.radius,
+      exclude: typeof saved.exclude === "string" ? saved.exclude : undefined,
+      plan: !saved.open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, 31)
+        && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440 ? plan : undefined,
+    };
+  } catch { return defaults; }
+}
+
+function saveDirectoryFilters() {
+  try { sessionStorage.setItem(directoryFiltersKey, JSON.stringify({ ...filters, amenities: [...filters.amenities] })); } catch {}
 }
 
 function reorderFavorites(ids: string[]) {
@@ -838,7 +877,10 @@ function renderResults() {
     const text = stockholmLongCourseNote(catalogue, stockholmGuideText(locale), localClock(now).date);
     if (text !== note.textContent) note.textContent = text;
   }
-  if (!guide && filters.plan) refreshPlanDates(localClock(now).date);
+  if (!guide) {
+    if (filters.plan) refreshPlanDates(localClock(now).date);
+    saveDirectoryFilters();
+  }
   syncResultFilterNote();
   const filterKey = JSON.stringify([guide ? routedPath() : "", { ...activeFilters, amenities: [...activeFilters.amenities].sort() }]);
   if (filterKey !== featuresFilterKey) {
@@ -887,7 +929,9 @@ function renderResults() {
     return;
   }
   if (view === "list" || !results.length) {
-    listResults = pinned.length ? results.filter(result => !favorites.has(result.facility.id)) : results;
+    const showFavoriteCards = pinned.length > 0 && !favoritesCollapsed;
+    listResults = pinned.length && (!filtering || showFavoriteCards)
+      ? results.filter(result => !pinnedById.has(result.facility.id)) : results;
     ++mapSequence;
     map?.destroy();
     map = undefined;
@@ -900,13 +944,16 @@ function renderResults() {
     const focusGrip = focused?.matches(".favorite-grip");
     const focusOperator = focused?.matches(".operator-filter");
     const pagingAction = focused?.matches(".more-results button") ? focused.dataset.action : undefined;
-    const resultNavigation = focused?.matches('[data-action="jump-to-results"], #matching-results-heading') ? focused : undefined;
+    const resultNavigation = focused?.matches('[data-action="toggle-favorites"], [data-action="jump-to-results"], #matching-results-heading') ? focused : undefined;
     const cardClass = settings.compact ? "cards compact-list" : "cards";
-    const matchingFavorites = filtering ? new Set(results.filter(result => favorites.has(result.facility.id)).map(result => result.facility.id)) : undefined;
+    const matchingFavorites = filtering && showFavoriteCards
+      ? new Set(results.filter(result => pinnedById.has(result.facility.id)).map(result => result.facility.id)) : undefined;
     const favoriteCards = pinned.length ? `<section class="favorites" aria-labelledby="favorites-title">
-      <div class="pinned-heading"><h2 id="favorites-title">${icon("heart", 19)}${tHtml("favorites")}</h2>
-        ${filtering ? `<button type="button" class="text-button jump-to-results" data-action="jump-to-results">${tHtml("jumpToResults")}${icon("down", 16)}</button>` : ""}</div>
-      <div class="${cardClass} favorite-cards">${resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites)}</div></section>` : "";
+      <div class="pinned-heading"><h2 id="favorites-title"><button type="button" class="favorites-toggle" data-action="toggle-favorites"
+        aria-expanded="${showFavoriteCards}" aria-controls="favorite-cards">${icon("heart", 19)}${tHtml("favorites")}<span class="favorites-chevron">${icon("chevron", 16)}</span></button></h2>
+        ${filtering && showFavoriteCards ? `<button type="button" class="text-button jump-to-results" data-action="jump-to-results">${tHtml("jumpToResults")}${icon("down", 16)}</button>` : ""}</div>
+      <div id="favorite-cards" ${showFavoriteCards ? `class="${cardClass} favorite-cards"` : "hidden"}>
+        ${showFavoriteCards ? resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites) : ""}</div></section>` : "";
     const listActions = view === "list" && listResults.length >= (guide ? 1 : listPageSize) ? `<div class="more-results">
       ${listResults.length > visibleCards ? `<button type="button" class="button" data-action="more-results">${tHtml("showMore")}</button>` : ""}
       ${backToTopButton(t("backToTop"), guide ? "conditional" : "inline")}</div>` : "";
@@ -932,7 +979,7 @@ function renderResults() {
         : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
       (next ?? card?.querySelector<HTMLElement>("h2 a") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
     } else if (resultNavigation) {
-      const selector = resultNavigation.id ? "#matching-results-heading" : '[data-action="jump-to-results"]';
+      const selector = resultNavigation.id ? "#matching-results-heading" : `[data-action="${resultNavigation.dataset.action}"]`;
       target.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
     } else if (pagingAction) {
       const restorePagingFocus = () => (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]`) ??
@@ -1498,7 +1545,10 @@ async function observeLocationPermission() {
       }
     });
     syncGuideLocationButton();
-    refreshGrantedLocation();
+    if (!refreshGrantedLocation() && filters.radius && !selectedFacility && !coveragePage()) {
+      if (locationPermission?.state === "denied") finishLocationFailure();
+      else useLocation();
+    }
   } catch {
     // Location remains available through Nearest when the browser cannot report permission status.
   }
@@ -1545,8 +1595,9 @@ async function share() {
 }
 
 window.addEventListener("storage", event => {
-  if (event.key !== favoritesKey && event.key !== null) return;
-  favorites = restoreFavorites();
+  if (event.key !== favoritesKey && event.key !== favoritesCollapsedKey && event.key !== null) return;
+  if (event.key !== favoritesCollapsedKey) favorites = restoreFavorites();
+  if (event.key !== favoritesKey) favoritesCollapsed = restoreFavoritesCollapsed();
   renderResults();
 });
 
@@ -1625,6 +1676,13 @@ document.addEventListener("click", event => {
   }
   if (action === "plan") togglePlanner();
   if (action === "density" && view === "list") toggleListDensity();
+  if (action === "toggle-favorites") {
+    favoritesCollapsed = !favoritesCollapsed;
+    try { localStorage.setItem(favoritesCollapsedKey, String(favoritesCollapsed)); } catch {}
+    renderResults();
+    root.querySelector<HTMLElement>('[data-action="toggle-favorites"]')?.focus({ preventScroll: true });
+    return;
+  }
   if (action === "favorite") {
     const id = clicked.closest<HTMLElement>("[data-facility]")?.dataset.facility;
     if (!id) return;

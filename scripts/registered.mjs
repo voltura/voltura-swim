@@ -13535,6 +13535,30 @@ function completeSpaWeek(venue, source, rows, spec = venue.groups[0]) {
   return makeGroup(spec, week, source);
 }
 
+function parseSpaDayHours($, venue, source, today) {
+  const { selector, week: rules, dated = [] } = venue.spaDayHours;
+  const text = lines($, $(selector)).join("\n");
+  const week = emptyWeek();
+  for (const { from, to, pattern } of rules) {
+    const match = text.match(new RegExp(pattern, "imu"));
+    if (!match) throw new Error("Missing published spa opening hours for " + venue.name);
+    const windows = match.slice(1).flatMap(range => clockRanges(fullClock(range)) ?? []);
+    if (!windows.length && !/^stängt$/iu.test(match[1])) {
+      throw new Error("Invalid published spa hours for " + venue.name);
+    }
+    for (let day = from; day <= to; day++) week[day] = windows;
+  }
+  const hours = makeGroup(venue.groups[0], week, source);
+  const exceptions = [];
+  for (const { from, to, pattern } of dated) {
+    if (to < today) continue;
+    const match = text.match(new RegExp(pattern, "imu"));
+    const intervals = match && clockRanges(fullClock(match[1]));
+    if (intervals) exceptions.push({ from, to, label: hours.label, kind: hours.kind, intervals });
+  }
+  return { hours: [hours], exceptions };
+}
+
 function parseMoraHotelSpa($, venue, source) {
   const details = lines($, heading($, "^Information om vår spaavdelning$").nextUntil("h1,h2,h3,h4", "p"));
   const line = details.find(row => /Spat är öppet dagligen kl\./iu.test(row));
@@ -16695,6 +16719,7 @@ const parsers = {
   hotelSkansenSpa: parseHotelSkansenSpa,
   ronnebyGardenSpa: parseRonnebyGardenSpa,
   datedVisbySummerPools: parseVisbySummerPools,
+  spaDayHours: parseSpaDayHours,
   factsOnly: parseSeason,
 };
 

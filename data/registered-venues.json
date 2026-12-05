@@ -47571,9 +47571,8 @@
     "name": "Brösarps Gästgifveri & SPA",
     "operator": "Brösarps Gästgifveri",
     "municipalityCode": "1270",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://www.gastis.se/spa",
-    "requiredText": "Dagspa",
     "environment": "outdoor",
     "district": "Brösarp",
     "address": "Albovägen 21",
@@ -47584,7 +47583,25 @@
     "pools": [
       {
         "name": "Rosenkällan, utomhuspool",
-        "kind": "leisure"
+        "kind": "leisure",
+        "temperature": [
+          25,
+          39
+        ]
+      },
+      {
+        "name": "Champagnepool, utomhus",
+        "kind": "leisure",
+        "temperature": [
+          38,
+          39
+        ]
+      },
+      {
+        "name": "Varma källor utomhus",
+        "kind": "leisure",
+        "quantity": 2,
+        "temperatureApproximate": 39
       }
     ],
     "amenities": [
@@ -47599,9 +47616,15 @@
     ],
     "visit": {
       "notes": [
-        "Spaentré kan köpas separat. Kontrollera dag- och familjetider på operatörens bokningssida."
+        "Spaentré bokas separat. De publicerade tiderna gäller entré utan måltid. Dagspapaket har egna tider.",
+        "Barn under 4 år får inte vistas i spaet. Efter kl. 14.00 är åldersgränsen 12 år. Se särskilda familjetider på spats webbplats."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Dagspa, familjetider och jullovsspa",
+          "url": "https://www.gastis.se/spa"
+        }
+      ]
     },
     "photoSources": [
       {
@@ -47613,7 +47636,37 @@
           }
         ]
       }
-    ]
+    ],
+    "groups": [
+      {
+        "label": "Spa",
+        "kind": "swim"
+      }
+    ],
+    "spaDayHours": {
+      "selector": "#comp-lcjo8gpc, #comp-lcjopl4u",
+      "week": [
+        {
+          "from": 0,
+          "to": 3,
+          "pattern": "^Måndag [–-] torsdag\\s+([0-9:–-]+) [–-] \\d+ kr\\s+([0-9:–-]+) [–-] \\d+ kr"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "pattern": "^Fredagar\\s+([0-9:–-]+) [–-] \\d+ kr\\s+([0-9:–-]+) [–-] \\d+ kr"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "pattern": "^([0-9:–-]+), ([0-9:–-]+) eller ([0-9:–-]+) [–-] \\d+ kr\\s+([0-9:–-]+) [–-] \\d+ kr"
+        }
+      ]
+    },
+    "contact": {
+      "phone": "0414-736 80",
+      "email": "info@gastis.se"
+    }
   },
   {
     "id": "strand-oland-the-treat-club",
@@ -49870,5 +49923,396 @@
         { "url": "/wp-content/uploads/2025/01/Skarmavbild-2025-01-01-kl.-18.03.10.png", "caption": "Inomhuspoolen i relaxavdelningen" }
       ]
     }]
+  },
+  {
+    "id": "lundsbrunn-nova-spa",
+    "name": "Nova Spa – Lundsbrunn Resort & Spa",
+    "operator": "Lundsbrunn Resort & Spa",
+    "municipalityCode": "1471",
+    "format": "spaDayHours",
+    "url": "https://www.lundsbrunn.se/spa",
+    "hoursUrl": "https://www.lundsbrunn.se/fragor-och-svar",
+    "factsUrl": "https://www.lundsbrunn.se/spa",
+    "groups": [
+      {
+        "label": "Spa",
+        "kind": "swim"
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".questions-text",
+      "week": [
+        {
+          "from": 0,
+          "to": 0,
+          "pattern": "^Måndag (stängt)$"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "pattern": "^Tisdag ([0-9–-]+)$"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "pattern": "^Onsdag ([0-9–-]+)$"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "pattern": "^Torsdag ([0-9–-]+)$"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "pattern": "^Fredag ([0-9–-]+)$"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "^Lördag ([0-9–-]+)$"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Söndag ([0-9–-]+)$"
+        }
+      ],
+      "dated": [
+        {
+          "from": "2026-12-21",
+          "to": "2026-12-29",
+          "pattern": "21[–-]29 december\\s+Hela anläggningen är (stängd)"
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "pattern": "spaet är (stängt) den 30 december"
+        },
+        {
+          "from": "2027-01-04",
+          "to": "2027-01-06",
+          "pattern": "4[–-]6 januari\\s+Hela anläggningen är (stängd)"
+        }
+      ]
+    },
+    "environment": "indoor",
+    "district": "Lundsbrunn",
+    "address": "Brunnsvägen 32",
+    "location": [
+      58.47596,
+      13.4469
+    ],
+    "contact": {
+      "phone": "0511-571 90",
+      "email": "info@lundsbrunn.se"
+    },
+    "pools": [
+      {
+        "name": "Varm relaxpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallvattenbassäng",
+        "kind": "leisure"
+      }
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://boka.lundsbrunn.se/extras/75c1bc57-bc67-4e51-8157-e5c777338a94?channelid=756b4c5f-9ad0-4695-9f09-c13238cf7006&category=Spaentreer"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Förbokad spaentré gäller i tre timmar. Åldersgränsen är 18 år, eller 16 år i målsmans sällskap.",
+        "Familjespa erbjuds för barn 3–12 år på utvalda datum. Barn måste vara blöjfria och bada med vuxen.",
+        "Badrock, handduk och tofflor ingår. Lättare mat och dryck kan beställas i spaloungen. Fri parkering finns vid anläggningen.",
+        "Se jul- och nyårstider och kontrollera vilka spapass som går att boka."
+      ],
+      "links": [
+        {
+          "title": "Dagspa och vad som ingår",
+          "url": "https://www.lundsbrunn.se/paket/spaentre"
+        },
+        {
+          "title": "Frågor och svar om spaets öppettider",
+          "url": "https://www.lundsbrunn.se/fragor-och-svar"
+        },
+        {
+          "title": "Vattengympa",
+          "url": "https://www.lundsbrunn.se/aktiviteter/vattengympa"
+        }
+      ]
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://www.lundsbrunn.se/spa",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "relaxArea",
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "kan du beställa salladsbowls",
+          "relaxArea": "I spaloungen finns"
+        }
+      },
+      {
+        "url": "https://www.lundsbrunn.se/aktiviteter/vattengympa",
+        "keys": [
+          "classes"
+        ]
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.lundsbrunn.se/spa",
+        "images": [
+          {
+            "url": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468cec83e6798fd025ae9c_Poolomradet-scaled-p-1080.avif",
+            "caption": "Inomhuspoolen på Nova Spa i Lundsbrunn",
+            "preview": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468cec83e6798fd025ae9c_Poolomradet-scaled-p-500.avif"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viitalize-spa-ulriksdal",
+    "name": "Viitalize Spa & Wellness",
+    "operator": "Viitalize",
+    "hotel": "AC Hotel Stockholm Ulriksdal",
+    "municipalityCode": "0184",
+    "format": "spaDayHours",
+    "url": "https://www.viitalize.se/",
+    "hoursUrl": "https://www.viitalize.se/contact/",
+    "factsUrl": "https://www.viitalize.se/",
+    "contactUrl": "https://www.viitalize.se/contact/",
+    "contactSelector": "#ultimate-heading-83226b139c69972bb",
+    "contactSourceOnly": true,
+    "groups": [
+      {
+        "label": "Spa",
+        "kind": "swim"
+      }
+    ],
+    "spaDayHours": {
+      "selector": "p",
+      "week": [
+        {
+          "from": 0,
+          "to": 4,
+          "pattern": "^Spa Måndag[–-]Fredag ([0-9.:–-]+)$"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "^Spa och Gym ([0-9.:–-]+)\\s*\\(\\s*Lördag\\s*\\)$"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Spa & Gym ([0-9.:–-]+)\\s*\\(\\s*Söndag\\s*\\)$"
+        }
+      ]
+    },
+    "environment": "indoor",
+    "district": "Ulriksdal",
+    "address": "Kolonnvägen 41",
+    "location": [
+      59.38096,
+      18.00118
+    ],
+    "contact": {
+      "phone": "08-400 549 07",
+      "email": "info@viitalize.se"
+    },
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka Spa & Gym",
+        "url": "https://www.viitalize.se/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagentré gäller i upp till tre timmar och omfattar spa, gym och gruppträning. Gruppträning bokas separat.",
+        "Ordinarie åldersgräns är 16 år. Barn 3–15 år får bada med målsman lördagar och söndagar 09.00–11.00. Barn måste vara blöjfria.",
+        "Badrock, handduk och tofflor ingår. Kontrollera avvikande tider under lov och helgdagar."
+      ],
+      "links": [
+        {
+          "title": "Kontakt, öppettider och familjetider",
+          "url": "https://www.viitalize.se/contact/"
+        }
+      ]
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://www.viitalize.se/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym",
+          "classes",
+          "relaxArea"
+        ],
+        "evidence": {
+          "sauna": "tre olika bastutyper",
+          "hotTub": "hot tub",
+          "gym": "nyttja gym, spa och gruppträning",
+          "classes": "nyttja gym, spa och gruppträning",
+          "relaxArea": "sköna spabäddar"
+        }
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.marriott.com/en-us/hotels/stoar-ac-hotel-stockholm-ulriksdal/experiences/",
+        "publisher": "AC Hotel Stockholm Ulriksdal",
+        "images": [
+          {
+            "url": "https://cache.marriott.com/is/image/marriotts7prod/ar-stoar-spa-pool-and-lounge-19056-25482%3AFeature-Hor?fit=constrain&wid=1920",
+            "caption": "Inomhuspoolen på Viitalize Spa i Ulriksdal",
+            "preview": "https://cache.marriott.com/is/image/marriotts7prod/ar-stoar-spa-pool-and-lounge-19056-25482%3AFeature-Hor?fit=constrain&wid=720"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "voco-stockholm-kista-spa",
+    "name": "voco Stockholm – Kista Spa",
+    "operator": "voco Stockholm – Kista",
+    "municipalityCode": "0180",
+    "format": "spaDayHours",
+    "url": "https://stockholmkistahotel.com/spas",
+    "factsUrl": "https://www.stockholmkista.com/spas/spa-visit",
+    "contactUrl": "https://stockholmkistahotel.com/spa-etiquette",
+    "contactSelector": "#contacts div:has(> p > a[href='mailto:spa@stockholmkistahotel.com'])",
+    "contactSourceOnly": true,
+    "groups": [
+      {
+        "label": "Spa",
+        "kind": "swim"
+      }
+    ],
+    "spaDayHours": {
+      "selector": "main p, main strong, #contacts p",
+      "week": [
+        {
+          "from": 0,
+          "to": 3,
+          "pattern": "(?:^|\\n)Mon[–-]Thu:\\s*([0-9:–-]+)"
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "pattern": "Fri[–-]Sun:\\s*([0-9:–-]+)"
+        }
+      ],
+      "dated": [
+        {
+          "from": "2026-12-21",
+          "to": "2026-12-23",
+          "pattern": "21 December [–-] 3 January:\\s*([0-9:–-]+)"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "pattern": "24 December:\\s*([0-9:–-]+)"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2027-01-03",
+          "pattern": "21 December [–-] 3 January:\\s*([0-9:–-]+)"
+        }
+      ]
+    },
+    "environment": "indoor",
+    "district": "Kista",
+    "address": "Torshamnsgatan 39",
+    "location": [
+      59.40666,
+      17.95225
+    ],
+    "contact": {
+      "phone": "08-580 982 98",
+      "email": "spa@stockholmkistahotel.com"
+    },
+    "pools": [
+      {
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure",
+        "length": 13
+      }
+    ],
+    "booking": [
+      {
+        "title": "Se dagpass och boka",
+        "url": "https://www.stockholmkista.com/spas/spa-visit"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagpasset gäller i två timmar och omfattar spa och gym. Förbokning rekommenderas. Drop-in tas emot i mån av plats enligt de aktuella spavillkoren.",
+        "Barn under 16 år får bada före kl. 18.00 i sällskap med en vuxen.",
+        "Badrock, handduk och tofflor ingår för gäster med dagpass."
+      ],
+      "links": [
+        {
+          "title": "Tillträdesregler och bokning",
+          "url": "https://stockholmkistahotel.com/spa-etiquette"
+        }
+      ]
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://www.stockholmkista.com/spas/spa-visit",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ],
+        "evidence": {
+          "sauna": "steam & dry saunas",
+          "hotTub": "hydromassage bath",
+          "gym": "Full gym access included"
+        }
+      },
+      {
+        "url": "https://stockholmkistahotel.com/spas",
+        "keys": [
+          "relaxArea"
+        ],
+        "evidence": {
+          "relaxArea": "unwind and relax in a calm environment"
+        }
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://stockholmkistahotel.com/spas",
+        "images": [
+          {
+            "url": "https://stockholmkistahotel.com/storage/app/media/New%20photos%2001.2025/SPA%20and%20Gym/spa%201920%2012803.jpg",
+            "caption": "13-meterspoolen på voco Stockholm – Kista"
+          },
+          {
+            "url": "https://stockholmkistahotel.com/storage/app/media/New%20photos%2001.2025/SPA%20and%20Gym/spa%201920%2012804.jpg",
+            "caption": "Hydromassagebadet och relaxytan på voco Stockholm – Kista"
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -167,7 +167,9 @@
       "https://stockholm.selmacityspa.se/dagspa",
       "https://stockholm.selmacityspa.se/faq",
       "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness",
-      "https://boka.se/thenestwellness"
+      "https://boka.se/thenestwellness",
+      "https://stockholmkistahotel.com/spas",
+      "https://www.stockholmkista.com/spas/spa-visit"
     ]
   },
   {
@@ -206,7 +208,9 @@
     "sources": [
       "http://www.solna.se/",
       "https://www.hagastrand.se/spa/dagspa",
-      "https://www.hagastrand.se/spa/social-wellness"
+      "https://www.hagastrand.se/spa/social-wellness",
+      "https://www.viitalize.se/",
+      "https://www.viitalize.se/contact/"
     ]
   },
   {
@@ -2528,12 +2532,13 @@
   },
   {
     "municipalityCode": "1471",
-    "status": "reviewed with no eligible pool",
+    "status": "in review",
     "sources": [
       "https://www.gotene.se/upplevaochgora/friluftslivochmotion/idrottsochfritidsanlaggningar/utvecklingavvasterbyomradet/nyabadhuset.270914.html",
       "https://www.gotene.se/byggaboochmiljo/utvecklingavvasterbyomradet.266133.html",
       "https://www.gotene.se/upplevaochgora/friluftslivochmotion/badplatser.1040.html",
-      "https://www.lundsbrunn.se/paket/spaentre"
+      "https://www.lundsbrunn.se/paket/spaentre",
+      "https://www.lundsbrunn.se/fragor-och-svar"
     ],
     "reviewedAt": "2026-12-02"
   },

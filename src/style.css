@@ -333,6 +333,11 @@ legend { padding:0; font-weight:680; }
 .favorites { margin-bottom:22px; }
 .pinned-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; margin-bottom:8px; }
 .pinned-heading h2, .matching-results > h2 { display:flex; align-items:center; gap:7px; margin:0; font-size:1.04rem; color:var(--ink); }
+.pinned-heading h2 { flex:1; }
+.favorites-toggle { display:flex; align-items:center; gap:7px; width:100%; min-height:36px; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:start; border-radius:6px; }
+.favorites-toggle:hover { color:var(--accent-strong); }
+.favorites-chevron { display:inline-flex; }
+.favorites-toggle[aria-expanded="true"] .favorites-chevron { transform:rotate(90deg); }
 :is(.pinned-heading, .matching-results) > h2 svg { color:var(--accent-strong); }
 .jump-to-results { display:inline-flex; align-items:center; gap:5px; font-size:.9rem; }
 .matching-results { border-top:1px solid var(--edge); padding-top:14px; }
