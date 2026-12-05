@@ -1,12 +1,13 @@
 import { once } from "node:events";
-import { createHash } from "node:crypto";
-import { lstat, mkdir, readFile, readdir, rename, rm, open } from "node:fs/promises";
+import { createHash, randomUUID } from "node:crypto";
+import { lstat, mkdir, readFile, readdir, rename, rm, open, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import ssh2 from "ssh2";
 import { isCatalogSnapshot } from "../../scripts/catalog-snapshot.mjs";
+import { publishCardThumbnails } from "./card-thumbnails.mjs";
 
 const releasePattern = /^\d{8}T\d{9}Z$/u;
 const dictionary = /^source-text\/(?:en|da|de|es|fi|fr|is|it|ja|nb|nl|pl|pt-BR|pt-PT|zh-TW)\.v1\.json$/u;
@@ -125,7 +126,7 @@ export async function inspectRelease(directory) {
     }
     files.push(file);
   }
-  return { generatedAt: catalogue.generatedAt, files };
+  return { generatedAt: catalogue.generatedAt, files, catalogue };
 }
 
 async function connect(staging) {
@@ -147,6 +148,8 @@ async function connect(staging) {
     const url = "https://voltura.se/" + relative + "/";
     return {
       close: () => client.end(),
+      staging,
+      url,
       async dir(name) { if (!(await call("lstat", path(name))).isDirectory()) throw new Error("Expected directory " + name); },
       async exists(name) {
         try { await call("lstat", path(name)); return true; } catch (error) { if (error.code !== 2) throw error; return false; }
@@ -161,6 +164,31 @@ async function connect(staging) {
       },
       async mkdir(name) { await call("mkdir", path(name)); },
       async put(name, data) { await call("writeFile", path(name), data, { flag: "wx" }); },
+      async putAtomic(name, data) {
+        const temp = path("thumbs/." + randomUUID() + ".tmp");
+        try {
+          await call("writeFile", temp, data, { flag: "wx" });
+          await call("ext_openssh_rename", temp, path(name));
+        } catch (error) {
+          await call("unlink", temp).catch(() => undefined);
+          throw error;
+        }
+      },
+      async verifyThumbnail(name, bytes, signal) {
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const response = await fetch(url + name, { cache: "no-store", redirect: "error",
+            signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]) });
+          if (response.status === 200 && response.headers.get("content-type")?.startsWith("image/webp")
+            && /\bimmutable\b/iu.test(response.headers.get("cache-control") ?? "")) {
+            const actual = Buffer.from(await response.arrayBuffer());
+            if (actual.equals(bytes)) return;
+            throw new Error("Thumbnail HTTPS bytes differ at " + url + name);
+          }
+          await response.body?.cancel();
+          if (attempt === 2) throw new Error("Thumbnail HTTPS check returned " + response.status + " or unexpected headers at " + url + name);
+          await sleep(400 * (attempt + 1), undefined, { signal });
+        }
+      },
       async get(name) {
         try {
           if (!(await call("lstat", path(name))).isFile()) throw new Error("Expected regular file " + name);
@@ -244,7 +272,7 @@ async function pruneConfirmed(remote, state, ledger, journal) {
   }
 }
 
-export async function publish(remote, state, candidate) {
+export async function publish(remote, state, candidate, thumbnailOptions) {
   const ledger = join(state, "publication.json");
   const journal = JSON.parse(await optional(ledger) ?? '{"history":[]}');
   if (journal.pending) throw new Error("Unconfirmed activation " + journal.pending.release + ". Verify both pointers and approve resumption.");
@@ -273,7 +301,22 @@ export async function publish(remote, state, candidate) {
     await save(ledger, journal);
   }
   if (journal.uploading) await cleanUnpublished(remote, state, ledger, journal);
-  const { generatedAt, files } = await inspectRelease(candidate);
+  const { generatedAt, files, catalogue } = await inspectRelease(candidate);
+  if (thumbnailOptions) {
+    try {
+      const stems = await publishCardThumbnails(remote, state, catalogue, thumbnailOptions);
+      if (Object.keys(stems).length) {
+        catalogue.cardThumbnails = stems;
+        if (!isCatalogSnapshot(catalogue)) throw new Error("Invalid thumbnail references");
+        const cataloguePath = join(candidate, "catalog.v1.json");
+        const temp = cataloguePath + ".tmp";
+        await writeFile(temp, JSON.stringify(catalogue));
+        await rename(temp, cataloguePath);
+      }
+    } catch (error) {
+      console.warn("Publishing catalogue without updated thumbnails:", error.message);
+    }
+  }
   const release = nextRelease(Date.now(), journal.lastId);
   const prefix = "releases/" + release;
   if (await remote.exists(prefix) || await remote.exists(".current-" + release + ".json")) throw new Error("Release ID already exists on one.com");
@@ -322,5 +365,18 @@ export async function publish(remote, state, candidate) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const remote = await connect(process.env.SWIM_STAGING === "1");
-  try { await publish(remote, process.env.STATE_DIRECTORY, process.argv[2]); } finally { remote.close(); }
+  const python = process.env.SWIM_THUMBNAIL_PYTHON;
+  const requestedLimit = Number(process.env.SWIM_THUMBNAIL_LIMIT);
+  const limit = Number.isInteger(requestedLimit) && requestedLimit >= 1 && requestedLimit <= 96
+    ? requestedLimit : remote.staging ? 12 : 48;
+  try {
+    if (process.argv[2] === "--thumbnail-pilot") {
+      if (!remote.staging || !python || !process.argv[3]) throw new Error("Thumbnail pilot requires staging, an encoder and a catalogue");
+      const catalogue = JSON.parse(await readFile(process.argv[3], "utf8"));
+      if (!isCatalogSnapshot(catalogue)) throw new Error("Invalid seed catalogue");
+      const stems = await publishCardThumbnails(remote, process.env.STATE_DIRECTORY, catalogue, { python, limit });
+      if (!Object.keys(stems).length) throw new Error("No staging thumbnails available");
+      console.log("Example staging thumbnail:", Object.values(stems)[0] + "-160.webp");
+    } else await publish(remote, process.env.STATE_DIRECTORY, process.argv[2], python ? { python, limit } : undefined);
+  } finally { remote.close(); }
 }

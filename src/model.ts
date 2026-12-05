@@ -128,6 +128,7 @@ export type Catalog = {
   generatedAt: string;
   directories: Source[];
   facilities: Facility[];
+  cardThumbnails?: Record<string, string>;
   coverage?: Coverage[];
 };
 

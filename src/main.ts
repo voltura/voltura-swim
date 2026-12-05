@@ -26,7 +26,8 @@ import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
-import { backToTopButton, coverageLocationButton, facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo, type ViewContext } from "./views";
+import { backToTopButton, coverageLocationButton, facilityCard, facilityDetail, formattedDate, laneRows, statusText, type DetailTab, type ViewContext } from "./views";
+import { facilityThumbnails, gallery, type Photo } from "./photos";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
@@ -120,34 +121,48 @@ let plannerOpen = Boolean(filters.plan);
 let lastDetailMarkup = "";
 let feedbackTimer = 0;
 const expandedFeatures = new Set<string>();
-const previewsToSkip = new Set<string>();
+const failedThumbnails = new Set<string>();
 let featuresFilterKey = "";
 const listPageSize = 100;
 let visibleCards = listPageSize;
+let showAllPending = false;
+let listAppendFrame = 0;
+const appendBatchSize = 24;
 let listResultKey = "";
 let listResults: ReturnType<typeof findFacilities> = [];
 let backToTopFrame = 0;
 new ResizeObserver(scheduleFloatingBackToTop).observe(root);
 window.addEventListener("scroll", scheduleFloatingBackToTop, { passive: true });
 window.addEventListener("resize", scheduleFloatingBackToTop);
-const featureWidths = new WeakMap<HTMLElement, number>();
+let featureWidths = new WeakMap<HTMLElement, number>();
+const nearbyFeatureRows = new Set<HTMLElement>();
 const featureResize = new ResizeObserver(entries => {
-  requestAnimationFrame(() => fitFeatures(entries.map(({ target }) => target as HTMLElement).filter(row => row.isConnected)));
+  requestAnimationFrame(() => fitFeatures(entries.map(({ target }) => target as HTMLElement)
+    .filter(row => row.isConnected && nearbyFeatureRows.has(row))));
 });
 document.fonts.addEventListener("loadingdone", () => {
-  const rows = [...root.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")];
-  for (const row of rows) featureWidths.delete(row);
-  fitFeatures(rows);
+  featureWidths = new WeakMap();
+  fitFeatures([...nearbyFeatureRows]);
   scheduleFloatingBackToTop();
 });
-const thumbnailPreload = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
+const nearbyCards = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
+  const rows: HTMLElement[] = [];
   for (const { target, isIntersecting } of entries) {
-    if (isIntersecting && target instanceof HTMLImageElement) {
-      target.loading = "eager";
-      thumbnailPreload?.unobserve(target);
+    if (!target.isConnected) continue;
+    const row = target.querySelector<HTMLElement>(".card-features:not([data-expanded])");
+    if (isIntersecting) {
+      loadCardThumbnail(target);
+      if (row && !nearbyFeatureRows.has(row)) {
+        rows.push(row);
+        watchFeatureRow(row);
+      }
+    } else if (row) {
+      nearbyFeatureRows.delete(row);
+      featureResize.unobserve(row);
     }
   }
-}, { rootMargin: "400px 0px 1800px" }) : undefined;
+  fitFeatures(rows);
+}, { rootMargin: "200px 0px 550px" }) : undefined;
 
 window.addEventListener("pointerdown", () => { document.documentElement.dataset.input = "pointer"; }, { capture: true, passive: true });
 window.addEventListener("keydown", event => {
@@ -537,8 +552,7 @@ function render(revealFacilityMap = false) {
   cancelFavoriteReorder?.();
   cancelFavoriteReorder = undefined;
   const { hash } = location;
-  featureResize.disconnect();
-  thumbnailPreload?.disconnect();
+  resetCardObservers();
   ++mapSequence;
   map?.destroy();
   map = undefined;
@@ -615,7 +629,7 @@ async function openWelcomeTour(replay: boolean) {
         const filters = initialFilters();
         const [result] = findFacilities([example], filters, "name", undefined, context.now, context.online);
         const card = facilityCard(result, context, thumbnails, filters.amenities, {
-          compact: settings.compact, expanded: false, favorite: false, reorderable: false, index: 0, previewsToSkip,
+          compact: settings.compact, expanded: false, favorite: false, reorderable: false, index: 0, cardThumbnails: catalogue?.cardThumbnails, failedThumbnails,
         });
         return shell(catalogueView("list", card));
       },
@@ -679,7 +693,7 @@ function detailMarkup(venue: Facility) {
     </nav>` : ""}
     <div class="cards compact-list">${nearby.map((result, index) =>
       facilityCard(result, context, thumbnails, selectedAmenities, {
-        compact: true, expanded: false, favorite: favorites.has(result.facility.id), reorderable: false, index, previewsToSkip,
+        compact: true, expanded: false, favorite: favorites.has(result.facility.id), reorderable: false, index, cardThumbnails: catalogue?.cardThumbnails, failedThumbnails,
       })).join("")}</div></section>`;
 }
 
@@ -860,18 +874,72 @@ function resultCards(results: ReturnType<typeof findFacilities>, start: number, 
       .map(source => result.sections.length === 1 ? source : { ...source, label: `${t(section.environment)} · ${source.label}` })) : undefined;
     return facilityCard(result, context, thumbnails, amenities, { compact: settings.compact,
       expanded: expandedFeatures.has(result.facility.id), favorite: favorites.has(result.facility.id), reorderable, index: start + index,
-      previewsToSkip, matchesFilters: matchingFavorites?.has(result.facility.id), sources,
+      cardThumbnails: catalogue?.cardThumbnails, failedThumbnails, matchesFilters: matchingFavorites?.has(result.facility.id), sources,
       rating: !guide && sort === "popular" ? ratings.get(result.facility.id) : undefined });
   }).join("");
 }
 
-function initializeCards(parent: ParentNode) {
-  const rows = [...parent.querySelectorAll<HTMLElement>(".card-features:not([data-expanded])")];
-  fitFeatures(rows);
-  for (const row of rows) featureResize.observe(row);
-  for (const thumb of parent.querySelectorAll<HTMLImageElement>('.lane-art img[loading="lazy"]')) {
-    if (!thumb.complete) thumbnailPreload?.observe(thumb);
+function watchFeatureRow(row: HTMLElement) {
+  nearbyFeatureRows.add(row);
+  featureResize.observe(row);
+}
+
+function loadCardThumbnail(card: Element, lazy = false) {
+  const thumb = card.querySelector<HTMLImageElement>(".lane-art img[data-src]");
+  if (!thumb?.dataset.src) return;
+  if (lazy) thumb.loading = "lazy";
+  if (thumb.dataset.srcset) thumb.srcset = thumb.dataset.srcset;
+  thumb.src = thumb.dataset.src;
+  delete thumb.dataset.src;
+  delete thumb.dataset.srcset;
+}
+
+function trackCards(cards: Iterable<Element>) {
+  const rows: HTMLElement[] = [];
+  for (const card of cards) {
+    if (nearbyCards) {
+      nearbyCards.observe(card);
+      continue;
+    }
+    loadCardThumbnail(card, true);
+    const row = card.querySelector<HTMLElement>(".card-features:not([data-expanded])");
+    if (row) {
+      watchFeatureRow(row);
+      rows.push(row);
+    }
   }
+  fitFeatures(rows);
+}
+
+function resetCardObservers() {
+  cancelAnimationFrame(listAppendFrame);
+  listAppendFrame = 0;
+  nearbyCards?.disconnect();
+  featureResize.disconnect();
+  nearbyFeatureRows.clear();
+}
+
+function appendCards(cards: HTMLElement, end: number) {
+  const start = visibleCards;
+  cards.insertAdjacentHTML("beforeend", resultCards(listResults, start, end));
+  visibleCards = end;
+  const added: Element[] = [];
+  for (let index = start; index < end; index++) added.push(cards.children[index]);
+  trackCards(added);
+}
+
+function continueShowingAll(cards: HTMLElement) {
+  if (visibleCards >= listResults.length) {
+    showAllPending = false;
+    cards.removeAttribute("aria-busy");
+    return;
+  }
+  cards.setAttribute("aria-busy", "true");
+  listAppendFrame = requestAnimationFrame(() => {
+    listAppendFrame = 0;
+    appendCards(cards, Math.min(visibleCards + appendBatchSize, listResults.length));
+    continueShowingAll(cards);
+  });
 }
 
 function renderRatingsState() {
@@ -924,8 +992,7 @@ function renderResults() {
     history.replaceState(history.state, "", url);
     if (pageChanged) syncPageLinks();
   }
-  featureResize.disconnect();
-  thumbnailPreload?.disconnect();
+  resetCardObservers();
   const { now, online } = ctx();
   const note = root.querySelector("#long-course-note-text");
   if (note && catalogue) {
@@ -957,6 +1024,7 @@ function renderResults() {
   const nextListKey = JSON.stringify([filterKey, resultSort]);
   if (nextListKey !== listResultKey) {
     visibleCards = listPageSize;
+    showAllPending = false;
     listResultKey = nextListKey;
   }
   const count = root.querySelector<HTMLElement>("#result-count")!;
@@ -1012,7 +1080,7 @@ function renderResults() {
       <div id="favorite-cards" ${showFavoriteCards ? `class="${cardClass} favorite-cards"` : "hidden"}>
         ${showFavoriteCards ? resultCards(pinned, 0, pinned.length, pinned.length > 1, matchingFavorites) : ""}</div></section>` : "";
     const listActions = view === "list" && listResults.length >= (guide ? 1 : listPageSize) ? `<div class="more-results">
-      ${listResults.length > visibleCards ? `<button id="more-results-button" type="button" class="button" data-action="more-results"
+      ${!showAllPending && listResults.length > visibleCards ? `<button id="more-results-button" type="button" class="button" data-action="more-results"
         aria-haspopup="menu" aria-controls="more-results-menu" aria-expanded="false">${tHtml("showMore")}</button>
         <div id="more-results-menu" class="results-context-menu" popover="manual" role="menu" aria-labelledby="more-results-button">
           <button type="button" role="menuitem" tabindex="-1" data-action="all-results">${icon("list", 17)}${tHtml("showAll")}</button>
@@ -1027,7 +1095,9 @@ function renderResults() {
       <h2 id="matching-results-heading" tabindex="-1">${icon(filtering ? "filter" : "list", 19)}${tHtml(filtering ? "filteredResults" : "otherPools")}</h2>
       ${matchingCards || (matchingFavorites?.size ? `<p class="muted">${tHtml("matchesInFavorites")}</p>` : "")}</section>` : matchingCards;
     target.innerHTML = favoriteCards + resultsSection;
-    initializeCards(target);
+    trackCards(target.querySelectorAll(".cards > .card"));
+    const matchingList = target.querySelector<HTMLElement>("#filtered-cards");
+    if (showAllPending && matchingList) continueShowingAll(matchingList);
     const favoriteList = target.querySelector<HTMLElement>(".favorite-cards");
     if (favoriteList && pinned.length > 1) cancelFavoriteReorder = bindFavoriteReorder(favoriteList, reorderFavorites);
     if (focusFacility) {
@@ -1899,6 +1969,7 @@ document.addEventListener("click", event => {
     const id = row.closest<HTMLElement>("[data-facility]")!.dataset.facility!;
     expandedFeatures.add(id);
     row.setAttribute("data-expanded", "");
+    nearbyFeatureRows.delete(row);
     featureResize.unobserve(row);
     const hidden = [...row.querySelectorAll<HTMLElement>("[data-pill][hidden]")];
     for (const pill of hidden) pill.hidden = false;
@@ -1918,17 +1989,16 @@ document.addEventListener("click", event => {
   }
   if (action === "more-results" || action === "all-results") {
     const cards = root.querySelector<HTMLElement>("#filtered-cards");
-    if (cards) {
+    if (cards && !showAllPending) {
       const firstAdded = visibleCards;
-      const nextVisibleCards = action === "all-results" ? listResults.length : Math.min(visibleCards + listPageSize, listResults.length);
-      cards.insertAdjacentHTML("beforeend", resultCards(listResults, firstAdded, nextVisibleCards));
-      visibleCards = nextVisibleCards;
-      initializeCards(cards);
-      if (visibleCards === listResults.length) {
+      showAllPending = action === "all-results";
+      appendCards(cards, Math.min(visibleCards + (showAllPending ? appendBatchSize : listPageSize), listResults.length));
+      if (showAllPending || visibleCards === listResults.length) {
         root.querySelector("#more-results-menu")?.remove();
         root.querySelector("#more-results-button")?.remove();
       }
       cards.children[firstAdded]?.querySelector<HTMLAnchorElement>("h2 a")?.focus();
+      if (showAllPending) continueShowingAll(cards);
     }
   }
   if (action === "jump-to-results") scrollToFilteredResults();
@@ -2095,21 +2165,19 @@ document.addEventListener("load", event => {
   const img = event.target;
   if (!(img instanceof HTMLImageElement) || !img.matches(".lane-art img")) return;
   img.dataset.loaded = "";
-  if (img.dataset.failedPreview) {
-    previewsToSkip.add(img.dataset.failedPreview);
-    delete img.dataset.failedPreview;
-  }
 }, true);
 
 document.addEventListener("error", event => {
   const img = event.target;
   if (!(img instanceof HTMLImageElement)) return;
   if (img.matches(".lane-art img")) {
-    if (img.dataset.original) {
-      const original = img.dataset.original;
-      img.dataset.failedPreview = img.src;
-      delete img.dataset.original;
-      img.src = original;
+    failedThumbnails.add(img.dataset.thumbnail ?? img.src);
+    delete img.dataset.thumbnail;
+    if (img.dataset.fallback) {
+      const fallbackUrl = img.dataset.fallback;
+      delete img.dataset.fallback;
+      img.removeAttribute("srcset");
+      img.src = fallbackUrl;
     } else img.hidden = true;
     return;
   }

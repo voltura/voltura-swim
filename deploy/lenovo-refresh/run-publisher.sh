@@ -32,5 +32,6 @@ if [[ "$mode" == rollback ]]; then
   cp -R -- "$seed" "$workspace/candidate"
 else
   "$runtime/python/bin/python" deploy/lenovo-refresh/build-candidate.py "$workspace/candidate" "$seed" "$PWD/public/data/catalog.v1.json"
+  export SWIM_THUMBNAIL_PYTHON="$runtime/python/bin/python"
 fi
 node deploy/lenovo-refresh/publish-release.mjs "$workspace/candidate"

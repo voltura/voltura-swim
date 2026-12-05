@@ -56,9 +56,9 @@ if [[ ${1:-} != --use-installed-system-deps ]]; then
 fi
 python3.14 -m venv "$runtime/python"
 "$runtime/python/bin/python" -m pip install --only-binary=:all: --upgrade 'pip==26.3'
-"$runtime/python/bin/pip" install --only-binary=:all: -r scripts/translation-requirements.txt
+"$runtime/python/bin/pip" install --only-binary=:all: -r scripts/translation-requirements.txt -r scripts/thumbnail-requirements.txt
 "$runtime/python/bin/python" -m pip check
-"$runtime/python/bin/python" -c 'import ctranslate2, sentencepiece; from opencc import OpenCC; assert OpenCC("s2twp").convert("游泳课程") == "游泳課程"'
+"$runtime/python/bin/python" -c 'import ctranslate2, sentencepiece; from PIL import features; assert features.check("webp"); from opencc import OpenCC; assert OpenCC("s2twp").convert("游泳课程") == "游泳課程"'
 if ! id "$account" >/dev/null 2>&1; then
   useradd --system --user-group --home-dir "$state" --no-create-home --shell /usr/sbin/nologin "$account"
 fi

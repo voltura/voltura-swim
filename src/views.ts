@@ -10,6 +10,7 @@ import type { PoolRating } from "./ratings";
 import { localizedSource } from "./catalogue-localization";
 import { sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
+import { gallery, type Photo } from "./photos";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;
 export function backToTopButton(label: string, placement: "floating" | "inline" | "conditional") {
@@ -23,7 +24,6 @@ export function coverageLocationButton(label: string, hidden: boolean, pending =
 
 export type ViewContext = { t: Translate; locale: Language; now: Date; online: boolean; units: DistanceUnits };
 export type DetailTab = "hours" | "pools" | "photos" | "classes" | "map";
-export type Photo = NonNullable<Section["photos"]>[number];
 type RatingState = { summary?: PoolRating; vote: number | null; pending: boolean; unavailable: boolean };
 
 function ratingLabel(rating: PoolRating, { t, locale }: ViewContext) {
@@ -125,50 +125,9 @@ function directionsButton(facility: Facility, t: Translate, area?: string) {
   return `<button class="button directions" ${offered ? `data-directions="${e(facility.id)}"${area ? ` data-area="${e(area)}"` : ""}` : "disabled"}>${icon("directions", 17)}${e(t(offered ? "directions" : "noLocation"))}</button>`;
 }
 
-function photoIdentity(photo: Photo) {
-  const url = new URL(photo.url);
-  const path = url.pathname.replace(/^.*?(?=\/(?:siteassets|filer|uploads)\/)/u, "")
-    .replace(/__[a-f0-9]+(?=\.[a-z]+$)/iu, "");
-  return url.origin + path;
-}
-
-const aminnePhotoOrigin = "https://www.aminnefritid.se/";
-const aminneHostedPhoto = "https://swim.voltura.se/photos/aminne-bassang";
-
-function displayablePhotos(section: Section) {
-  return (section.photos ?? []).flatMap(photo => {
-    // Older catalogues can still point at the operator's image host.
-    if (photo.url === aminnePhotoOrigin + "images/gallery/pool3.jpg") {
-      return [{ ...photo, url: aminneHostedPhoto + ".jpg", preview: aminneHostedPhoto + "-thumb.jpg" }];
-    }
-    if (photo.url.startsWith(aminnePhotoOrigin) || photo.preview?.startsWith(aminnePhotoOrigin)) return [];
-    return [photo];
-  });
-}
-
-export function facilityThumbnails(facilities: Facility[]) {
-  const owners = new Map<string, Set<string>>();
-  for (const facility of facilities) for (const photo of gallery(facility)) {
-    const key = photoIdentity(photo);
-    const existing = owners.get(key) ?? new Set<string>();
-    existing.add(facility.id);
-    owners.set(key, existing);
-  }
-  const bySection = new Map<string, Photo>();
-  for (const facility of facilities) for (const section of facility.sections) {
-    const photos = displayablePhotos(section).filter(photo => !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
-    const candidates = photos.filter(photo => owners.get(photoIdentity(photo))?.size === 1);
-    const photo = candidates.find(photo => photo.cover) ?? candidates.find(photo => /simbassäng|simhall|inomhuspool|utomhusbad|utomhuspool|fasad|entré|anläggning|byggnad/iu.test(photo.caption))
-      ?? candidates.find(photo => !photo.caption || facility.operator === stockholmOperator)
-      ?? photos.find(photo => photo.cover);
-    if (photo) bySection.set(section.id, photo);
-  }
-  return bySection;
-}
-
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
-  { compact, expanded, favorite, reorderable, index, previewsToSkip, rating, matchesFilters, sources }: { compact: boolean; expanded: boolean; favorite: boolean;
-    reorderable: boolean; index: number; previewsToSkip: ReadonlySet<string>; rating?: PoolRating; matchesFilters?: boolean;
+  { compact, expanded, favorite, reorderable, index, cardThumbnails, failedThumbnails, rating, matchesFilters, sources }: { compact: boolean; expanded: boolean; favorite: boolean;
+    reorderable: boolean; index: number; cardThumbnails?: Readonly<Record<string, string>>; failedThumbnails: ReadonlySet<string>; rating?: PoolRating; matchesFilters?: boolean;
     sources?: { url: string; label: string }[] }) {
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo, poolSetting } = result;
   const { t, locale, now, units } = ctx;
@@ -234,9 +193,17 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(amenityLabel(key))}</span>`;
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
-  const preview = photo?.preview && photo.preview !== photo.url && !previewsToSkip.has(photo.preview) ? photo.preview : undefined;
-  const thumb = photo ? `<img src="${href(preview ?? photo.url)}" alt="" loading="${index < 3 ? "eager" : "lazy"}"${index === 0 ? ' fetchpriority="high"' : ""}
-    ${preview ? `data-original="${href(photo.url)}"` : ""} decoding="async" referrerpolicy="no-referrer">` : "";
+  const hosted = photo && cardThumbnails?.[photo.url];
+  const variants = hosted && !failedThumbnails.has(hosted) ? hosted : undefined;
+  const preview = photo?.preview && photo.preview !== photo.url && !failedThumbnails.has(photo.preview) ? photo.preview : undefined;
+  const legacyOriginal = !cardThumbnails && photo && !failedThumbnails.has(photo.url) ? photo.url : undefined;
+  const thumbUrl = variants ? variants + "-160.webp" : preview ?? legacyOriginal;
+  const fallback = variants ? preview : preview ? legacyOriginal : undefined;
+  const sizes = "(max-width: 480px) 58px, (max-width: 780px) 82px, (max-width: 1187px) 16vw, 190px";
+  const eager = index < 3;
+  const thumb = thumbUrl ? `<img ${eager ? "src" : "data-src"}="${href(thumbUrl)}" alt="" decoding="async" referrerpolicy="no-referrer"
+    ${variants ? `${eager ? "srcset" : "data-srcset"}="${href(variants)}-160.webp 160w, ${href(variants)}-400.webp 400w" sizes="${sizes}" data-thumbnail="${href(variants)}"` : ""}
+    ${fallback ? `data-fallback="${href(fallback)}"` : ""}>` : "";
   const cutoff = entry.end;
   const remainingHours = cardStatus.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;
   return `<article class="card" data-facility="${e(facility.id)}">
@@ -455,10 +422,6 @@ function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>
     ${otherLinks.length ? `<ul class="links">${otherLinks.map(link =>
       `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : ""}
   </section>`;
-}
-
-export function gallery(facility: Facility) {
-  return [...new Map(facility.sections.flatMap(displayablePhotos).map(photo => [photo.url, photo])).values()];
 }
 
 function photosView(facility: Facility, ctx: ViewContext) {
