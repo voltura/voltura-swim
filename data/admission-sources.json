@@ -10,11 +10,19 @@
       "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/50-metersbassangen/flikar/pris",
       "title": "Priser för motionssim och 50-metersbassängen",
       "heading": "Engångsbiljett",
-      "prices": true
+      "prices": true,
+      "priceRows": "^(?:Barn 3|Vuxna|Pensionärer)"
     },
     {
       "url": "https://www.molndal.se/abybadet/priser",
       "title": "Alla priser på Åbybadet"
+    },
+    {
+      "url": "https://www.molndal.se/abybadet/priser/pris-familjebad---simning",
+      "title": "Priser för familjebad och simning",
+      "heading": "Engångsbiljett",
+      "prices": true,
+      "priceRows": "^(Barn 3|Vuxna|Pensionärer|Familj)"
     }
   ],
   "actic-friskvagen-varberg": [
@@ -116,7 +124,13 @@
   "aquarena-soderhamn": [
     {
       "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid10_7c7702bd168341467b53d899",
+      "priceColumn": "Entré",
+      "labelColumn": "Kategori",
+      "priceRows": "^(?:0-6|7-17|Från 18|Student|Familj)",
+      "rows": "tr",
+      "prices": true
     }
   ],
   "arctic-camp-utebad": [
@@ -191,7 +205,13 @@
   "aspenbadet": [
     {
       "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html#svid12_452a0c1f18b8cf0db50cc799",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_452a0c1f18b8cf0db50cc799",
+      "rows": "tr",
+      "labelColumn": "Dagbiljett",
+      "priceRows": "^(?:0-6|7-19|Vuxen)",
+      "prices": true,
+      "priceColumn": "Aspenbadet"
     }
   ],
   "astad-vingard-sinnenas-spa": [
@@ -224,7 +244,11 @@
   "backefors-varmvattenbassang": [
     {
       "url": "https://www.bengtsfors.se/uppleva-och-gora/varmvattenbassang",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Prislista",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(Engångsentré|Barn till|Ungdom)"
     }
   ],
   "badhotellet-tranas-spa": [
@@ -262,7 +286,13 @@
   "bjorkangsbadet": [
     {
       "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html#svid12_452a0c1f18b8cf0db50cc799",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_452a0c1f18b8cf0db50cc799",
+      "rows": "tr",
+      "labelColumn": "Dagbiljett",
+      "priceRows": "^(?:0-6|7-19|Vuxen)",
+      "prices": true,
+      "priceColumn": "Björkängsbadet"
     }
   ],
   "bjorna-simhall": [
@@ -294,7 +324,12 @@
   "bolidens-badhus": [
     {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Priser småbadhus",
+      "rows": "tr",
+      "priceColumn": "Vuxen",
+      "priceRows": "^Engångsbad",
+      "prices": true
     }
   ],
   "bollstahallen-simhall": [
@@ -354,7 +389,10 @@
       "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Biljettpriser",
       "title": "Priser och badentré",
       "heading": "Biljettpriser",
-      "prices": true
+      "prices": true,
+      "priceColumn": "Enkel",
+      "labelColumn": "Ålder",
+      "rows": "tr"
     }
   ],
   "brunstorpsbadet": [
@@ -372,19 +410,34 @@
   "burea-badhus": [
     {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Priser småbadhus",
+      "rows": "tr",
+      "priceColumn": "Vuxen",
+      "priceRows": "^Engångsbad",
+      "prices": true
     }
   ],
   "burtrask-badhus": [
     {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Priser småbadhus",
+      "rows": "tr",
+      "priceColumn": "Vuxen",
+      "priceRows": "^Engångsbad",
+      "prices": true
     }
   ],
   "byske-badhus": [
     {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Priser småbadhus",
+      "rows": "tr",
+      "priceColumn": "Vuxen",
+      "priceRows": "^Engångsbad",
+      "prices": true
     }
   ],
   "byske-utebad": [
@@ -520,7 +573,11 @@
   "ekangsbadet": [
     {
       "url": "https://surahammar.se/kultur-fritid-och-turism/ekangsbadet/prislista.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_26d54620193953f5d4b580f table:first-of-type",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(Vuxen|Pensionär|Ungdom 7|Barn upp till 6)"
     }
   ],
   "ekobadet-overtornea": [
@@ -810,7 +867,13 @@
   "halledals-sport-och-simhall": [
     {
       "url": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall/priser-halledals-sport--och-simhall.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Priser för bad och bastu",
+      "priceColumn": "Vuxen",
+      "labelColumn": "Bad och bastu",
+      "priceRows": "^Engångsavgift",
+      "rows": "tr",
+      "prices": true
     }
   ],
   "hallefors-badhus": [
@@ -1213,7 +1276,12 @@
   "kilafors-simhall": [
     {
       "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall#svid10_116571421870d29a14f28d",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "priceColumn": "Vuxen",
+      "priceRows": "^Enkelbiljett",
+      "rows": "tr",
+      "prices": true
     }
   ],
   "klitterbadet": [
@@ -1284,7 +1352,10 @@
   "krokoms-badhus": [
     {
       "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_76e697c618e55cadc6741197 ul:first-of-type",
+      "rows": "li",
+      "prices": true
     }
   ],
   "kronoskogsbadet": [
@@ -1313,7 +1384,11 @@
   "kungsors-badhus": [
     {
       "url": "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/oppettider-och-priser.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "table:has(tr:contains(\"Bad, vuxna\"))",
+      "priceRows": "^(?:Bad, vuxna|Bad, barn och ungdom|Familjebad)",
+      "rows": "tr",
+      "prices": true
     }
   ],
   "kvarnbadet": [
@@ -1354,7 +1429,13 @@
   "larslunda-simhall": [
     {
       "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/priser-larslunda-simhall",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Inträde Larslunda simhall",
+      "priceColumn": "Pris kr",
+      "labelColumn": "Åldersgrupp",
+      "priceRows": "^(?:Vuxen|Studerande|Barn)",
+      "rows": "tr",
+      "prices": true
     }
   ],
   "leksand-sommarland": [
@@ -1405,8 +1486,7 @@
     {
       "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Litsbadet",
       "title": "Fri badentré",
-      "heading": "Litsbadet",
-      "prices": true
+      "match": "På Litsbadet vid Treälvsskolan badar du gratis."
     }
   ],
   "ljungandalens-bad-och-sport": [
@@ -1549,7 +1629,12 @@
   "mullsjo-simhall": [
     {
       "url": "https://www.mullsjo.se/uppleva-och-gora/simhallen/oppettider-och-priser",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Prislista bad",
+      "rows": "tr",
+      "priceColumn": "Badavgift",
+      "labelColumn": "Kundtyp",
+      "prices": true
     }
   ],
   "myresjo-simhall": [
@@ -1867,7 +1952,11 @@
   "savar-simhall": [
     {
       "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/savarsimhall/priser.4.7d7d901172bb372c5d3918.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Entrépris bad",
+      "rows": "li",
+      "priceRows": "^(?:Barn|Vuxen|Minigrupp|Grupp|Extra)",
+      "prices": true
     }
   ],
   "season-spa-ekero": [
@@ -2033,7 +2122,11 @@
   "sparbanken-nord-sport-och-simhall": [
     {
       "url": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_797eaefd19aeece33da76",
+      "rows": "tr,p",
+      "prices": true,
+      "priceRows": "^(Barn/Senior|Vuxen|Gratis entré för barn)"
     }
   ],
   "spjutstorpsbadet": [
@@ -2283,7 +2376,11 @@
   "tollstorpshallen": [
     {
       "url": "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall#svid12_4a3ef41319c1bf17e8c6542",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "table:has(tr:contains(\"En-dags familjekort\"))",
+      "priceRows": "^(?:Vuxen|Ungdom|Pensionär|En-dags familjekort)",
+      "rows": "tr",
+      "prices": true
     }
   ],
   "toreboda-camping-bad": [
@@ -2348,9 +2445,7 @@
   "umelagun": [
     {
       "url": "https://www.umea.se/umelagun",
-      "title": "Priser och badentré",
-      "heading": "Enkel entré",
-      "prices": true
+      "title": "Priser och badentré"
     }
   ],
   "uppsala-simarena": [
@@ -2602,13 +2697,25 @@
   "vendelbadet": [
     {
       "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html#svid12_452a0c1f18b8cf0db50cc799",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_452a0c1f18b8cf0db50cc799",
+      "rows": "tr",
+      "labelColumn": "Dagbiljett",
+      "priceRows": "^(?:0-6|7-19|Vuxen)",
+      "prices": true,
+      "priceColumn": "VendelbadetInomhussäsong"
     }
   ],
   "vendelbadet-utomhus": [
     {
       "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html#svid12_452a0c1f18b8cf0db50cc799",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_452a0c1f18b8cf0db50cc799",
+      "rows": "tr",
+      "labelColumn": "Dagbiljett",
+      "priceRows": "^(?:0-6|7-19|Vuxen)",
+      "prices": true,
+      "priceColumn": "VendelbadetUtomhussäsong"
     }
   ],
   "venjans-simhall": [
