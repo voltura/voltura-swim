@@ -478,7 +478,8 @@ legend { padding:0; font-weight:680; }
 .empty-message svg { color:var(--accent-strong); }
 .offline { display:flex; align-items:center; gap:6px; padding:8px 10px; margin-bottom:12px; border-radius:8px; background:var(--warn-bg); color:var(--warn-ink); }
 .map-frame { height:min(620px, 67vh); min-height:330px; }
-dialog.map-surface { position:relative; inset:auto; margin:0; width:100%; max-width:none; height:100%; max-height:none; border:0; border-radius:12px; box-shadow:none; overflow:hidden; }
+dialog.map-surface { position:relative; inset:auto; margin:0; width:100%; max-width:none; height:100%; max-height:none; border:0; border-radius:12px; box-shadow:none; overflow:hidden;
+  scroll-margin-top:env(safe-area-inset-top); scroll-margin-bottom:env(safe-area-inset-bottom); }
 dialog.map-surface.is-fullscreen { position:fixed; inset:0; height:100dvh; border-radius:0; overscroll-behavior:none; }
 :root:has(.map-surface.is-fullscreen[open]) { overflow:hidden; }
 .leaflet-shell { height:100%; border:1px solid var(--edge); border-radius:inherit; overflow:hidden; z-index:0; }

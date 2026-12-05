@@ -100,6 +100,7 @@ let stopLocationAcquisition: (() => void) | undefined;
 let stopLocationRefinement: (() => void) | undefined;
 let locationPermission: PermissionStatus | undefined;
 let map: SwimMap | undefined, mapSequence = 0;
+let revealFacilityMapOnMount = false;
 let installEvent: InstallEvent | undefined;
 let installedHere = false;
 let activePhoto = 0;
@@ -528,7 +529,8 @@ function nearestCoverageArea() {
   return select?.value === "nearest";
 }
 
-function render() {
+function render(revealFacilityMap = false) {
+  revealFacilityMapOnMount = revealFacilityMap;
   const search = root.querySelector<HTMLInputElement>("#query");
   const selection = search && document.activeElement === search
     ? { start: search.selectionStart, end: search.selectionEnd, direction: search.selectionDirection } : undefined;
@@ -1098,19 +1100,26 @@ function renderDetailMap(venue: Facility, viewport?: ReturnType<SwimMap["viewpor
   if (map) updateMap(map, results);
   else if (!target.querySelector("#map")) mountMap(target, results, active => {
     if (viewport) active.restoreViewport(viewport);
+    if (revealFacilityMapOnMount) {
+      revealFacilityMapOnMount = false;
+      active.revealOnPage();
+    }
     active.highlightPrimaryPin(viewport?.primaryPulseStartedAt);
   }, section.id);
 }
 
 function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities>, afterMount: (active: SwimMap) => void,
   primarySectionId?: string) {
-  target.innerHTML = `<p class="map-error muted" hidden>${tHtml("mapUnavailable")}</p>
-    <div class="map-frame"><dialog id="map-surface" class="map-surface" aria-label="${tHtml("mapLabel")}" open>
+  const errorMessage = `<p class="map-error muted" hidden>${tHtml("mapUnavailable")}</p>`;
+  const frame = `<div class="map-frame"><dialog id="map-surface" class="map-surface" aria-label="${tHtml("mapLabel")}" open>
       <div id="map" class="leaflet-shell" aria-label="${tHtml("mapLabel")}"></div></dialog></div>`;
+  // A late tile error must leave the revealed facility map in place.
+  target.innerHTML = primarySectionId ? frame + errorMessage : errorMessage + frame;
+  const error = target.querySelector<HTMLElement>(".map-error")!;
   const container = target.querySelector<HTMLElement>("#map")!;
   const surface = target.querySelector<HTMLDialogElement>("#map-surface")!;
   const sequence = ++mapSequence;
-  const onError = (failed: boolean) => { target.querySelector<HTMLElement>(".map-error")!.hidden = !failed; };
+  const onError = (failed: boolean) => { error.hidden = !failed; };
   void import("./map").then(({ createMap }) => {
     if (sequence !== mapSequence || !container.isConnected) return;
     map = createMap(container, surface, onError, {
@@ -1124,7 +1133,11 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
     updateMap(map, results);
     map.resize();
     afterMount(map);
-  }).catch(() => { if (sequence === mapSequence && container.isConnected) onError(true); });
+  }).catch(() => {
+    if (sequence !== mapSequence || !container.isConnected) return;
+    target.prepend(error);
+    onError(true);
+  });
 }
 
 function fitFeatures(rows: HTMLElement[]) {
@@ -1841,7 +1854,7 @@ document.addEventListener("click", event => {
   if (isDetailTab(tab)) {
     history.replaceState({ ...detailHistory(), detailTab: tab }, "");
     detailTab = tab;
-    render();
+    render(tab === "map");
     root.querySelector<HTMLElement>(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
   }
   if (photo !== undefined && venue) showPhoto(venue, Number(photo));
