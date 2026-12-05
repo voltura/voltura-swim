@@ -87,7 +87,7 @@ export type Section = {
   address?: string;
   district?: string;
   website?: string;
-  contact?: { phone?: string; email?: string; facebook?: string; source: string; phoneSource?: string };
+  contact?: { phone?: string; email?: string; facebook?: string; source: string; phoneSource?: string; emailSource?: string };
   location?: [number, number];
   hours: Hours[];
   holidays: HolidayRule[];

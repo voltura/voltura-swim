@@ -1,0 +1,684 @@
+{
+  "akerblads-spa": {
+    "akerblads-spa": {
+      "email": "info@akerblads.se",
+      "source": "https://akerblads.se/om-oss/kontakt/"
+    }
+  },
+  "akersbadet": {
+    "akersbadet": {
+      "email": "badhusenheten@strangnas.se",
+      "source": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet"
+    }
+  },
+  "akersberg-andrum-spa": {
+    "akersberg-andrum-spa": {
+      "email": "bokning@akersberg.se",
+      "source": "https://akersberg.se/kontakt/"
+    }
+  },
+  "arena-alvhogsborg": {
+    "arena-alvhogsborg": {
+      "email": "info@alvhogsborg.se",
+      "source": "https://arenaalvhogsborg.se/om-oss/"
+    },
+    "arena-alvhogsborg-utebad": {
+      "email": "info@alvhogsborg.se",
+      "source": "https://arenaalvhogsborg.se/om-oss/"
+    }
+  },
+  "arken-art-garden-spa": {
+    "arken-art-garden-spa": {
+      "email": "spa@arkenhotel.com",
+      "source": "https://arkenhotel.com/om-oss/kontakt/"
+    }
+  },
+  "astad-vingard-sinnenas-spa": {
+    "astad-vingard-sinnenas-spa": {
+      "email": "info@astadvingard.se",
+      "source": "https://astadvingard.se/sinnenas-spa/dagspa/"
+    }
+  },
+  "attarpsbadet": {
+    "attarpsbadet": {
+      "email": "rosenlundsbadet@jonkoping.se",
+      "source": "https://www.jonkoping.se/fritid-kultur--natur/hyra-anlaggningar-arrangera-evenemang/boka-anlaggningar-och-lokaler/prislista-for-hyra-av-planer-hallar-lokaler-och-material"
+    }
+  },
+  "badhotellet-tranas-spa": {
+    "badhotellet-tranas-spa": {
+      "email": "info@badhotellet.com",
+      "source": "https://badhotellet.com/dagspapaket/"
+    }
+  },
+  "badhuset-overkalix": {
+    "badhuset-overkalix": {
+      "email": "mikael.norberg@overkalix.se",
+      "source": "https://www.overkalix.se/kultur-och-fritid/fritidsanlaggningar/badhuset/"
+    }
+  },
+  "bastad-hotel-skansen-spa": {
+    "bastad-hotel-skansen-spa": {
+      "email": "spa@hotelskansen.se",
+      "source": "https://hotelskansen.se/en/day-spa/"
+    }
+  },
+  "billingehus-elevation-spa": {
+    "billingehus-elevation-spa": {
+      "email": "bokning@billingehus.com",
+      "source": "https://billingehus.com/erbjudanden/bara-vara/"
+    }
+  },
+  "bjorna-simhall": {
+    "bjorna-simhall": {
+      "email": "lokalbokningen@ornskoldsvik.se",
+      "source": "https://www.ornskoldsvik.se/lattlast/fritid-och-kultur/simhallar-och-idrottshallar"
+    }
+  },
+  "bjurholms-simhall": {
+    "bjurholms-simhall": {
+      "email": "emma.astergren@bjurholm.se",
+      "source": "https://www.bjurholm.se/kommun-och-politik/kommun/forvaltningsorganisation/kultur--och-utbildningsnamndens-verksamheter"
+    }
+  },
+  "bjursasbadet": {
+    "bjursasbadet": {
+      "email": "kontaktcenter@falun.se",
+      "source": "https://www.falun.se/gora--uppleva/idrott-motion-och-friluftsliv/anlaggningar-hallar-lokaler-och-planer/bad-och-simanlaggningar.html#h-Bjursasbadet"
+    }
+  },
+  "blommenhof-skogens-ro": {
+    "blommenhof-skogens-ro": {
+      "email": "info@blommenhof.se",
+      "source": "https://www.blommenhof.se/infordinviselse.html"
+    }
+  },
+  "brandbergsbadet": {
+    "brandbergsbadet": {
+      "email": "fcbrandbergen@gmail.com",
+      "source": "https://www.fcbrandbergen.se/sida/?ID=626321"
+    }
+  },
+  "bredbyns-simhall": {
+    "bredbyns-simhall": {
+      "email": "lokalbokningen@ornskoldsvik.se",
+      "source": "https://www.ornskoldsvik.se/lattlast/fritid-och-kultur/simhallar-och-idrottshallar"
+    }
+  },
+  "djuronaset": {
+    "djuronaset": {
+      "email": "info@djuronaset.com",
+      "source": "https://www.djuronaset.com/spa/spakort/"
+    }
+  },
+  "dufweholms-herrgard-rosenbadet": {
+    "dufweholms-herrgard-rosenbadet": {
+      "email": "info@dufweholm.se",
+      "source": "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/"
+    }
+  },
+  "edsbyns-simhall": {
+    "edsbyns-simhall": {
+      "email": "Anna-k.hansson@ovanaker.se",
+      "source": "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html"
+    }
+  },
+  "eksjo-simhall": {
+    "eksjo-simhall": {
+      "email": "simhall@eksjo.se",
+      "source": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall"
+    }
+  },
+  "frost-spa-hundfjallet": {
+    "frost-spa-hundfjallet": {
+      "email": "frost@skistar.com",
+      "source": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/behandlingar/"
+    }
+  },
+  "furuboda-simhall": {
+    "furuboda-simhall": {
+      "email": "glenn.bontin@furuboda.se",
+      "source": "https://furuboda.se/mat-och-moten/uthyrning-och-aktiviteter/simhall/"
+    }
+  },
+  "garden-spa-ronneby-brunn": {
+    "garden-spa-ronneby-brunn": {
+      "email": "spa@ronnebybrunn.se",
+      "source": "https://ronnebybrunn.se/garden-spa/spa-2/behandlingar/"
+    }
+  },
+  "gimo-simhall": {
+    "gimo-simhall": {
+      "email": "gimosimhall@osthammar.se",
+      "source": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-gym/gimo-sporthall/"
+    }
+  },
+  "hagabadet-alvstranden": {
+    "hagabadet-alvstranden": {
+      "email": "info@hagabadet.se",
+      "source": "https://www.hagabadet.se/boka-spa/"
+    }
+  },
+  "hagabadet-drottningtorget": {
+    "hagabadet-drottningtorget": {
+      "email": "info@hagabadet.se",
+      "source": "https://www.hagabadet.se/kontakta-oss/"
+    }
+  },
+  "hagabadet-haga": {
+    "hagabadet-haga": {
+      "email": "info@hagabadet.se",
+      "source": "https://www.hagabadet.se/boka-spa/"
+    }
+  },
+  "hagerstensbadet": {
+    "hagerstensbadet": {
+      "email": "vastertorps.simhall.idrott@stockholm.se",
+      "source": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/hagerstensbadet/"
+    }
+  },
+  "hallstaberget-spa": {
+    "hallstaberget-spa": {
+      "email": "reception@hallstaberget.se",
+      "source": "https://hallstaberget.se/spa/"
+    }
+  },
+  "hallstavik-badhus": {
+    "hallstavik-badhus": {
+      "email": "hallsta.badhus@norrtalje.se",
+      "source": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/badhus_broschyr_241011.pdf#page=10"
+    }
+  },
+  "hannabadet": {
+    "hannabadet": {
+      "email": "annette.svensson@markaryd.se",
+      "source": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/hannabadet.html"
+    }
+  },
+  "himmelsby-spa": {
+    "himmelsby-spa": {
+      "email": "info@himmelsbyspa.se",
+      "source": "https://boka.himmelsbyspa.se/se/extras/022e669e-e8af-43da-b16d-5c719b7969ae"
+    }
+  },
+  "hogby-spa": {
+    "hogby-spa": {
+      "email": "bokning@hogbygard.se",
+      "source": "https://spa.hogbygard.se/kontakta-oss/"
+    }
+  },
+  "hotel-strana-ocean-spa": {
+    "hotel-strana-ocean-spa": {
+      "email": "info@hotelstrana.se",
+      "source": "https://www.hotelstrana.com/kontakt"
+    }
+  },
+  "hotell-ostersund-cloud-spa": {
+    "hotell-ostersund-cloud-spa": {
+      "email": "reception@hotellostersund.se",
+      "source": "https://www.hotellostersund.se/om-oss/kontakt"
+    }
+  },
+  "huarodsbadet": {
+    "huarodsbadet": {
+      "email": "info@huarod.nu",
+      "source": "https://huarod.nu/kontakt/"
+    }
+  },
+  "husums-simhall": {
+    "husums-simhall": {
+      "email": "lokalbokningen@ornskoldsvik.se",
+      "source": "https://www.ornskoldsvik.se/lattlast/fritid-och-kultur/simhallar-och-idrottshallar"
+    }
+  },
+  "jacyz-pachanga-pool-club": {
+    "jacyz-pachanga-pool-club": {
+      "email": "reservation@jacyzhotel.com",
+      "source": "https://jacyzhotel.com/en/about-us/"
+    }
+  },
+  "johannesbergs-slott-spa": {
+    "johannesbergs-slott-spa": {
+      "email": "info@johannesbergsslott.se",
+      "source": "https://www.johannesbergsslott.se/dagspa.html"
+    }
+  },
+  "jorns-badhus": {
+    "jorns-badhus": {
+      "email": "info@jornsbadochsport.se",
+      "source": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus"
+    }
+  },
+  "junsele-utomhusbad": {
+    "junsele-utomhusbad": {
+      "email": "info@junseleif.se",
+      "source": "https://www.laget.se/JIFA/Contact"
+    }
+  },
+  "kallinge-simhall": {
+    "kallinge-simhall": {
+      "email": "kontakt@ronneby.se",
+      "source": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Kallingesimhall"
+    }
+  },
+  "klippans-badhus": {
+    "klippans-badhus": {
+      "email": "klippansbadhus@klippan.se",
+      "source": "https://www.klippan.se/uppleva--gora/klippans-badhus"
+    }
+  },
+  "klitterbadet": {
+    "klitterbadet": {
+      "email": "klitterbadet@falkenberg.se",
+      "source": "https://klitterbadet.se/om-vara-bad"
+    }
+  },
+  "kopmanholmens-simhall": {
+    "kopmanholmens-simhall": {
+      "email": "lokalbokningen@ornskoldsvik.se",
+      "source": "https://www.ornskoldsvik.se/lattlast/fritid-och-kultur/simhallar-och-idrottshallar"
+    }
+  },
+  "korpilombolo-utebad": {
+    "korpilombolo-utebad": {
+      "email": "korpilombolouf@gmail.com",
+      "source": "https://svensksimidrott.se/hemsidor-distrikten/distrikt-norrland/om-oss/vara-foreningar"
+    }
+  },
+  "kronoskogsbadet": {
+    "kronoskogsbadet": {
+      "email": "kontaktcenter@ljungby.se",
+      "source": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-KronoskogsbadetLjungby"
+    }
+  },
+  "kumlabybadet": {
+    "kumlabybadet": {
+      "email": "rosenlundsbadet@jonkoping.se",
+      "source": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/kumlabybadet-visingso-"
+    }
+  },
+  "lammhultsbadet": {
+    "lammhultsbadet": {
+      "email": "info@vaxjo.se",
+      "source": "https://upplev.vaxjo.se/se--gora/sport-lek-och-motion/sim-och-bad/lammhultsbadet"
+    }
+  },
+  "landbadet-uddevalla": {
+    "landbadet-uddevalla": {
+      "email": "landbadet@uddevallasim.se",
+      "source": "https://www.uddevallasim.se/sida/?ID=498060"
+    }
+  },
+  "larslunda-simhall": {
+    "larslunda-simhall": {
+      "email": "badhusenheten@strangnas.se",
+      "source": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall"
+    }
+  },
+  "lillpitepoolen": {
+    "lillpitepoolen": {
+      "email": "lillpiteif@gmail.com",
+      "source": "https://www.laget.se/LillpiteIF/Contact"
+    }
+  },
+  "litsbadet": {
+    "litsbadet": {
+      "email": "kundcenter@ostersund.se",
+      "source": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html"
+    }
+  },
+  "lovangers-badhus": {
+    "lovangers-badhus": {
+      "email": "folketshus@lovanger.com",
+      "source": "https://www.folketshuslovanger.se/kalender/"
+    }
+  },
+  "luftabadet": {
+    "luftabadet": {
+      "email": "info@luftacamping.se",
+      "source": "https://www.luftacamping.se/-/poolomradet/"
+    }
+  },
+  "lycksele-simhall": {
+    "lycksele-simhall": {
+      "email": "simhall@lycksele.se",
+      "source": "https://www.lycksele.se/kommun/kalender/hostlov-pa-lycksele-simhall7/"
+    }
+  },
+  "marstrands-havshotell-kontrasternas-spa": {
+    "marstrands-havshotell-kontrasternas-spa": {
+      "email": "spaochsport@marstrands.se",
+      "source": "https://marstrands.se/vanliga-fragor"
+    }
+  },
+  "maryhill-estate-pool-club": {
+    "maryhill-estate-pool-club": {
+      "email": "reservation@maryhillestate.com",
+      "source": "https://maryhillestate.com/en/book/"
+    }
+  },
+  "maserhallen": {
+    "maserhallen": {
+      "email": "info@maserhallen.se",
+      "source": "https://www.maserhallen.se/infor-besoket/boka---hyra"
+    }
+  },
+  "melonenbadet": {
+    "melonenbadet": {
+      "email": "info@wisbysim.se",
+      "source": "https://www.wisbysim.se/sida/?ID=376691"
+    }
+  },
+  "midgardsbadet": {
+    "midgardsbadet": {
+      "email": "kontaktcenter@sigtuna.se",
+      "source": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/bra-att-veta-infor-besoket/folj-oss-pa-sociala-medier.html"
+    },
+    "midgardsbadet-outdoor": {
+      "email": "kontaktcenter@sigtuna.se",
+      "source": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/bra-att-veta-infor-besoket/folj-oss-pa-sociala-medier.html"
+    }
+  },
+  "norrahammar-sportcenter": {
+    "norrahammar-sportcenter": {
+      "email": "Norrahammar-sportcenter@jonkoping.se",
+      "source": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt"
+    }
+  },
+  "nynas-havsbad-spa": {
+    "nynas-havsbad-spa": {
+      "email": "havsbad@nynashavsbad.se",
+      "source": "https://nynashavsbad.se/sv/spa-bad"
+    }
+  },
+  "orjanshallen": {
+    "orjanshallen": {
+      "email": "kundtjanst@skelleftea.se",
+      "source": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen/oppettider-orjanshallen"
+    }
+  },
+  "ormobadet": {
+    "ormobadet": {
+      "email": "konga@kongask.se",
+      "source": "https://www.laget.se/KongaSK/Contact"
+    }
+  },
+  "ostbergsbadet": {
+    "ostbergsbadet": {
+      "email": "kundcenter@ostersund.se",
+      "source": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html"
+    }
+  },
+  "pajala-badhus": {
+    "pajala-badhus": {
+      "email": "peter.liinanki@pajala.se",
+      "source": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/"
+    }
+  },
+  "pite-havsbad": {
+    "pite-havsbad": {
+      "email": "info@pitehavsbad.se",
+      "source": "https://pitehavsbad.se/aktiviteter/utomhuspool/"
+    },
+    "pite-havsbad-utomhuspool": {
+      "email": "info@pitehavsbad.se",
+      "source": "https://pitehavsbad.se/aktiviteter/utomhuspool/"
+    }
+  },
+  "ramundbergets-fjallgard-pool": {
+    "ramundbergets-fjallgard-pool": {
+      "email": "receptionen@ramundberget.se",
+      "source": "https://www.ramundberget.se/sv/information/oppettider"
+    }
+  },
+  "riksgransen-spa": {
+    "riksgransen-spa": {
+      "email": "bokning@laplandresorts.se",
+      "source": "https://riksgransen.se/om-oss/kontakt/"
+    }
+  },
+  "ringbadet-lagan": {
+    "ringbadet-lagan": {
+      "email": "kontaktcenter@ljungby.se",
+      "source": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-RingbadetiLagan"
+    }
+  },
+  "robertsfors-badhus": {
+    "robertsfors-badhus": {
+      "email": "madelene.persson@robertsfors.se",
+      "source": "https://www.robertsfors.se/upplevaochgora/kontakterupplevaochgora.873.html"
+    }
+  },
+  "ronneby-simhall": {
+    "ronneby-simhall": {
+      "email": "kontakt@ronneby.se",
+      "source": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html#h-Ronnebysimhall"
+    }
+  },
+  "rorholmsbadet": {
+    "rorholmsbadet": {
+      "email": "info@rorholmsbadet.se",
+      "source": "https://www.rorholmsbadet.se/kontakt/"
+    }
+  },
+  "segevangsbadet": {
+    "segevangsbadet": {
+      "email": "kansliet@skran.se",
+      "source": "https://skran.se/sida/?ID=281670"
+    }
+  },
+  "sigtuna-fritidscenter": {
+    "sigtuna-fritidscenter": {
+      "email": "kontaktcenter@sigtuna.se",
+      "source": "https://www.destinationsigtuna.se/sv/verksamheter/sigtuna-fritidscenter/"
+    }
+  },
+  "sjovikens-badanlaggning-atran": {
+    "sjovikens-badanlaggning-atran": {
+      "email": "info@atransturist.se",
+      "source": "https://atransturist.se/kontakt/"
+    }
+  },
+  "skepplanda-simhall": {
+    "skepplanda-simhall": {
+      "email": "kerstin@parsback.se",
+      "source": "https://ale.se/uppleva-och-gora/idrott-motion-och-fritid/simhall.html#Kontakt"
+    }
+  },
+  "skytteholm-nordic-spa": {
+    "skytteholm-nordic-spa": {
+      "email": "welcome@skytteholm.se",
+      "source": "https://www.skytteholm.se/kontakt/"
+    }
+  },
+  "smedstorpsbadet": {
+    "smedstorpsbadet": {
+      "email": "sif@smedstorp.se",
+      "source": "https://www.laget.se/SmedstorpsIF/Contact"
+    }
+  },
+  "soderkopings-friluftsbad": {
+    "soderkopings-friluftsbad": {
+      "email": "idrott.fritid@soderkoping.se",
+      "source": "https://www.soderkoping.se/kultur-fritid/natur-friluftsliv/bad/friluftsbadet/"
+    }
+  },
+  "sodra-berget-vida-spa": {
+    "sodra-berget-vida-spa": {
+      "email": "spa@sodraberget.com",
+      "source": "https://www.sodraberget.se/kontakt"
+    }
+  },
+  "solleftea-aquarena": {
+    "solleftea-aquarena": {
+      "email": "sollefteaaquarena@solleftea.se",
+      "source": "https://www.solleftea.se/solleftea-aquarena"
+    }
+  },
+  "spangabadet": {
+    "spangabadet": {
+      "email": "bokningen.idrott@stockholm.se",
+      "source": "https://foreningsservice.stockholm/lokaler-och-anlaggningar/boka-idrottsanlaggning/"
+    }
+  },
+  "sparbanken-nord-sport-och-simhall": {
+    "sparbanken-nord-sport-och-simhall": {
+      "email": "simhallen@arvidsjaur.se",
+      "source": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html"
+    }
+  },
+  "spjutstorpsbadet": {
+    "spjutstorpsbadet": {
+      "email": "spjutstorp@hotmail.se",
+      "source": "https://www.spjutstorpsif.se/kontakt"
+    }
+  },
+  "stadsgardsbadet": {
+    "stadsgardsbadet": {
+      "email": "stadsgardsbadet@jonkoping.se",
+      "source": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/oppettider-och-kontakt"
+    }
+  },
+  "starby-spa": {
+    "starby-spa": {
+      "email": "starby@starbyhotell.se",
+      "source": "https://starbyhotell.se/kontakt/"
+    }
+  },
+  "storfors-simbassang": {
+    "storfors-simbassang": {
+      "email": "malin.larsson@storfors.se",
+      "source": "https://www.storfors.se/download/18.c3fc19f199781b106e50286/1766998072284/Folder%20f%C3%B6reningar%202025%20h%C3%B6sten%20A4%20bl%C3%A4ddderbar.pdf#page=4"
+    }
+  },
+  "storhogna-pool": {
+    "storhogna-pool": {
+      "email": "spa@storhogna.com",
+      "source": "https://storhogna.se/att-gora/spa-och-pool/"
+    }
+  },
+  "storsjobadet": {
+    "storsjobadet": {
+      "email": "storsjobadet.reception@ostersund.se",
+      "source": "https://www.storsjobadet.se/om-oss/kontakta-oss/"
+    },
+    "storsjobadet-sommarbad": {
+      "email": "storsjobadet.reception@ostersund.se",
+      "source": "https://www.storsjobadet.se/om-oss/kontakta-oss/"
+    }
+  },
+  "strandangsbadet": {
+    "strandangsbadet": {
+      "email": "info@hotellvalhall.com",
+      "source": "https://www.hotellvalhall.com/kontaka-oss/"
+    }
+  },
+  "stromsnasbadet": {
+    "stromsnasbadet": {
+      "email": "annette.svensson@markaryd.se",
+      "source": "https://www.markaryd.se/download/18.6804e3c11a12f8caf126a81/1791883545715/Kulturlovet%202026%20f%C3%A4rg.pdf#page=2"
+    }
+  },
+  "stromsunds-camping-friluftsbad": {
+    "stromsunds-camping-friluftsbad": {
+      "email": "turistinformation@stromsund.se",
+      "source": "https://www.stromsund.se/4354.html"
+    }
+  },
+  "sturebadet": {
+    "sturebadet": {
+      "email": "info@sturebadet.se",
+      "source": "https://www.sturebadet.se/om-sturebadet"
+    }
+  },
+  "terra-novabadet": {
+    "terra-novabadet": {
+      "email": "info@wisbysim.se",
+      "source": "https://www.wisbysim.se/sida/?ID=376691"
+    }
+  },
+  "tjornbro-arena-pool": {
+    "tjornbro-arena-pool": {
+      "email": "info@tjornbroarena.se",
+      "source": "https://tjornbroarena.se/kontaktpersoner/"
+    }
+  },
+  "upper-house-spa": {
+    "upper-house-spa": {
+      "email": "spa@upperhouse.se",
+      "source": "https://upperhouse.se/om-oss/kontakt/"
+    }
+  },
+  "vadstena-simhall": {
+    "vadstena-simhall": {
+      "email": "lokalbokning@vadstena.se",
+      "source": "https://www.vadstena.se/kultur-fritid/sportanlaggningar/hyr-vara-sportanlaggningar/"
+    }
+  },
+  "valabadet": {
+    "valabadet": {
+      "email": "kansliet@tomelillaif.com",
+      "source": "https://www.tomelillaif.se/"
+    }
+  },
+  "vann-spa": {
+    "vann-spa": {
+      "email": "spa@vann.se",
+      "source": "https://www.vann.se/kontakt/"
+    }
+  },
+  "vannasbadet": {
+    "vannasbadet": {
+      "email": "vannasbadet@vannas.se",
+      "source": "https://www.vannasfastigheter.se/artikel/hamta-ditt-badkort-pa-sondag-och-undvik-koerna-pa-oppningsdagen"
+    }
+  },
+  "vara-badhus": {
+    "vara-badhus": {
+      "email": "varabadhus@vara.se",
+      "source": "https://www.vastsverige.com/vara/produkter/vara-badhus/"
+    }
+  },
+  "varbergs-stadshotell-asia-spa": {
+    "varbergs-stadshotell-asia-spa": {
+      "email": "bokning@varbergsstadshotell.com",
+      "source": "https://varbergsstadshotell.com/erbjudanden/dagspa/"
+    }
+  },
+  "vessigebrobadet": {
+    "vessigebrobadet": {
+      "email": "klitterbadet@falkenberg.se",
+      "source": "https://klitterbadet.se/om-vara-bad"
+    }
+  },
+  "viitalize-spa-ulriksdal": {
+    "viitalize-spa-ulriksdal": {
+      "email": "info@viitalize.se",
+      "source": "https://www.viitalize.se/contact/"
+    }
+  },
+  "vilhelmina-simhall": {
+    "vilhelmina-simhall": {
+      "email": "daniel.svensson@vilhelmina.se",
+      "source": "https://www.vilhelmina.se/uppleva-och-gora/simhallen/"
+    }
+  },
+  "virda-bad-och-sportcenter": {
+    "virda-bad-och-sportcenter": {
+      "email": "timothy.hansen@alvesta.se",
+      "source": "https://alvesta.entryevent.se/ticketshop/"
+    }
+  },
+  "vislandabadet": {
+    "vislandabadet": {
+      "email": "timothy.hansen@alvesta.se",
+      "source": "https://www.alvesta.se/wp-content/uploads/2025/04/Kompiskortet-Anslutna-verksamheter-2025.pdf#page=4"
+    }
+  },
+  "vitbergsbadet": {
+    "vitbergsbadet": {
+      "email": "skellefteacamping@skelleftea.se",
+      "source": "https://skellefteacamping.se/skelleftea/en/skelleftea-camping/about-us/opening-hours"
+    }
+  }
+}
