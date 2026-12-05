@@ -47610,14 +47610,17 @@
     "reservationOnly": true,
     "booking": [
       {
-        "title": "Dagspa och entré",
-        "url": "https://www.gastis.se/spa"
+        "title": "Boka dagspa eller entré",
+        "url": "https://boka.gastis.se/extras?channelId=ae290c7f-0cef-4a2f-a16c-3b81d95a9c5a"
       }
     ],
     "visit": {
       "notes": [
         "Spaentré bokas separat. De publicerade tiderna gäller entré utan måltid. Dagspapaket har egna tider.",
-        "Barn under 4 år får inte vistas i spaet. Efter kl. 14.00 är åldersgränsen 12 år. Se särskilda familjetider på spats webbplats."
+        "Barn under 4 år får inte vistas i spaet. Efter kl. 14.00 är åldersgränsen 12 år. Se särskilda familjetider på spats webbplats.",
+        "Spaentré utan måltid kostar 395–450 kr måndag–torsdag, 475–525 kr fredag och 495–595 kr lördag–söndag.",
+        "Inomhus finns en bubbelpool på cirka 37–38 °C. Badrock, handduk och tofflor ingår vid bokad spaentré.",
+        "Särskilda tider gäller för jullovsspa den 4 och 5 januari. Se bokningen för familjepassen och andra helgdagar."
       ],
       "links": [
         {
@@ -48715,15 +48718,21 @@
         "url": "https://www.lognasgard.se/spa/spa-oversikt",
         "keys": [
           "sauna",
-          "hotTub"
-        ]
+          "hotTub",
+          "relaxArea",
+          "cafe"
+        ],
+        "evidence": {
+          "relaxArea": "kan koppla av framför den öppna brasan",
+          "cafe": "ostbricka, toast, sallader, baguetter"
+        }
       }
     ],
     "name": "Lögnäs Gård Spa",
     "operator": "Lögnäs Gård",
     "municipalityCode": "1381",
     "format": "factsOnly",
-    "url": "https://lognasgard.se/spa/dagspa",
+    "url": "https://www.lognasgard.se/spa/dagspa",
     "factsUrl": "https://www.lognasgard.se/spa/spa-oversikt",
     "requiredText": "DagSpa med frukost",
     "environment": "mixed",
@@ -48745,13 +48754,15 @@
     "reservationOnly": true,
     "booking": [
       {
-        "title": "Boka dagspa",
-        "url": "https://lognasgard.se/spa/dagspa"
+        "title": "Priser och bokningsförfrågan",
+        "url": "https://www.lognasgard.se/spa/dagspa"
       }
     ],
     "visit": {
       "notes": [
-        "Dagspa och kvällsspa bokas separat. Kontrollera åldersgränsen för det pass du väljer."
+        "Dagspa och kvällsspa bokas separat. Kontrollera åldersgränsen för det pass du väljer.",
+        "Dagspapass börjar vanligtvis kl. 09.30 eller 13.00. Kvällspass erbjuds kl. 18.00–22.00 på utvalda dagar. Se bokningen för tillgängliga pass.",
+        "Dagspa med frukost kostar från 550 kr. Kvällsentré utan måltid kostar från 395 kr. Lättare måltider och dryck kan köpas i spaloungen."
       ],
       "links": [
         {
@@ -48770,7 +48781,11 @@
           }
         ]
       }
-    ]
+    ],
+    "contact": {
+      "phone": "0430-230 76",
+      "email": "info@lognasgard.se"
+    }
   },
   {
     "id": "nynas-havsbad-spa",
@@ -50029,7 +50044,8 @@
         "Förbokad spaentré gäller i tre timmar. Åldersgränsen är 18 år, eller 16 år i målsmans sällskap.",
         "Familjespa erbjuds för barn 3–12 år på utvalda datum. Barn måste vara blöjfria och bada med vuxen.",
         "Badrock, handduk och tofflor ingår. Lättare mat och dryck kan beställas i spaloungen. Fri parkering finns vid anläggningen.",
-        "Se jul- och nyårstider och kontrollera vilka spapass som går att boka."
+        "Se jul- och nyårstider och kontrollera vilka spapass som går att boka.",
+        "Ordinarie spaentré från 595 kr. Se tillgängliga tider och aktuellt pris vid bokning."
       ],
       "links": [
         {
@@ -50075,6 +50091,10 @@
             "url": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468cec83e6798fd025ae9c_Poolomradet-scaled-p-1080.avif",
             "caption": "Inomhuspoolen på Nova Spa i Lundsbrunn",
             "preview": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468cec83e6798fd025ae9c_Poolomradet-scaled-p-500.avif"
+          },
+          {
+            "url": "https://cdn.prod.website-files.com/682b10d0848f2f32e2b6b2c6/68468bf21062c2bf7acd87c7_Nova-Spa-Torrbastu-02-lr.avif",
+            "caption": "En av bastur på Nova Spa i Lundsbrunn"
           }
         ]
       }
@@ -50147,9 +50167,15 @@
       "notes": [
         "Dagentré gäller i upp till tre timmar och omfattar spa, gym och gruppträning. Gruppträning bokas separat.",
         "Ordinarie åldersgräns är 16 år. Barn 3–15 år får bada med målsman lördagar och söndagar 09.00–11.00. Barn måste vara blöjfria.",
-        "Badrock, handduk och tofflor ingår. Kontrollera avvikande tider under lov och helgdagar."
+        "Badrock, handduk och tofflor ingår. Kontrollera avvikande tider under lov och helgdagar.",
+        "Entré kostar 498 kr måndag–torsdag och 698 kr fredag–söndag. Barnentré för spagäster kostar 149 kr under familjetider.",
+        "Kaffe, te, vatten och frukt ingår. Hotellets restaurang Pic Poc serverar även lunch och middag."
       ],
       "links": [
+        {
+          "title": "Aktuella priser och villkor",
+          "url": "https://www.viitalize.se/"
+        },
         {
           "title": "Kontakt, öppettider och familjetider",
           "url": "https://www.viitalize.se/contact/"
@@ -50266,9 +50292,14 @@
       "notes": [
         "Dagpasset gäller i två timmar och omfattar spa och gym. Förbokning rekommenderas. Drop-in tas emot i mån av plats enligt de aktuella spavillkoren.",
         "Barn under 16 år får bada före kl. 18.00 i sällskap med en vuxen.",
-        "Badrock, handduk och tofflor ingår för gäster med dagpass."
+        "Badrock, handduk och tofflor ingår för gäster med dagpass.",
+        "Dagpass kostar 395 kr för vuxna från 16 år och 175 kr för barn upp till 15 år."
       ],
       "links": [
+        {
+          "title": "Dagpass och aktuella priser",
+          "url": "https://www.stockholmkista.com/spas/spa-visit"
+        },
         {
           "title": "Tillträdesregler och bokning",
           "url": "https://stockholmkistahotel.com/spa-etiquette"
@@ -50310,6 +50341,226 @@
           {
             "url": "https://stockholmkistahotel.com/storage/app/media/New%20photos%2001.2025/SPA%20and%20Gym/spa%201920%2012804.jpg",
             "caption": "Hydromassagebadet och relaxytan på voco Stockholm – Kista"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-winery-hotel-rooftop-pool",
+    "name": "The Winery Hotel Rooftop Pool",
+    "operator": "The Winery Hotel",
+    "municipalityCode": "0184",
+    "format": "factsOnly",
+    "url": "https://www.thewineryhotel.se/erbjudanden/winery-daycation",
+    "factsUrl": "https://www.thewineryhotel.se/besok/pool",
+    "requiredText": "Tillgång till takterrass, rooftop pool och gym",
+    "environment": "outdoor",
+    "address": "Rosenborgsgatan 20",
+    "location": [
+      59.37751,
+      18.01231
+    ],
+    "contact": {
+      "phone": "08-14 60 00",
+      "email": "reservations@thewineryhotel.se"
+    },
+    "pools": [
+      {
+        "name": "Uppvärmd takpool",
+        "kind": "leisure",
+        "temperatureMinimum": 30
+      }
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka Daycation och se aktuellt pris",
+        "url": "https://boka.thewineryhotel.se/extras/c1b30c23-4ae6-4f34-bca0-3f87ee2fea78?channelId=60ad81f8-0bf8-4d89-b3f5-34850333692c&culture=sv-SE"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Winery Daycation bokas på utvalda datum. Paketet omfattar rum kl. 09.00–17.00, uppvärmd takpool, gym, italiensk tvårätterslunch kl. 13.00 och fri parkering.",
+        "Barn får bada fram till kl. 12.00. Därefter gäller 16-årsgräns. Takbaren är öppen under den varma delen av året när vädret tillåter."
+      ],
+      "links": [
+        {
+          "title": "Daycation och vad som ingår",
+          "url": "https://www.thewineryhotel.se/erbjudanden/winery-daycation"
+        },
+        {
+          "title": "Takpool och badregler",
+          "url": "https://www.thewineryhotel.se/besok/pool"
+        },
+        {
+          "title": "Hitta hit",
+          "url": "https://www.thewineryhotel.se/besok/hitta-hit"
+        }
+      ]
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://www.thewineryhotel.se/erbjudanden/winery-daycation",
+        "keys": [
+          "gym",
+          "cafe"
+        ],
+        "evidence": {
+          "gym": "Tillgång till takterrass, rooftop pool och gym",
+          "cafe": "Tvårätterslunch i vår italienska trattoria"
+        }
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.thewineryhotel.se/besok/pool",
+        "images": [
+          {
+            "url": "https://www.thewineryhotel.se/assets/local/_1200x630_crop_center-center_82_none/Fredrik-Hjerling_TWH_Rooftop_2022_Pool_Brunnsviken_Morgon.jpg",
+            "preview": "https://www.thewineryhotel.se/assets/local/_800x418_crop_center-center_82_none/Fredrik-Hjerling_TWH_Rooftop_2022_Pool_Brunnsviken_Morgon.jpg",
+            "caption": "Takpoolen vid The Winery Hotel med utsikt mot Brunnsviken"
+          }
+        ]
+      },
+      {
+        "url": "https://www.thewineryhotel.se/erbjudanden/winery-daycation",
+        "images": [
+          {
+            "url": "https://www.thewineryhotel.se/assets/local/_1200x630_crop_center-center_82_none/TWH-ROOFTOP-POOL-VINTER-MORGON-MARS2020_REPRO_FULLRES_03.jpg",
+            "caption": "The Winery Hotels uppvärmda takpool på vintern"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kust-hotell-spa",
+    "name": "KUST Hotell & Spa",
+    "operator": "KUST Hotell & Spa",
+    "municipalityCode": "2581",
+    "format": "spaDayHours",
+    "url": "https://www.hotellkust.se/spa/",
+    "factsUrl": "https://www.hotellkust.se/spa/",
+    "hoursUrl": "https://www.hotellkust.se/spa/oppettider/",
+    "groups": [
+      {
+        "label": "Spa",
+        "kind": "swim"
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".sidebar-item-text",
+      "week": [
+        {
+          "from": 0,
+          "to": 0,
+          "pattern": "^Måndag kl (stängt|[0-9.:-]+)$"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "pattern": "^Tisdag kl (stängt|[0-9.:-]+)$"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "pattern": "^Onsdag kl (stängt|[0-9.:-]+)$"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "pattern": "^Torsdag kl (stängt|[0-9.:-]+)$"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "pattern": "^Fredag kl (stängt|[0-9.:-]+)$"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "^Lördag kl (stängt|[0-9.:-]+)$"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Söndag kl (stängt|[0-9.:-]+)$"
+        }
+      ],
+      "dated": [
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "pattern": "24/12 Julafton (stängt)"
+        }
+      ]
+    },
+    "environment": "outdoor",
+    "address": "Hamngatan 60",
+    "location": [
+      65.31723,
+      21.47628
+    ],
+    "contact": {
+      "phone": "0911-30 000",
+      "email": "spa@hotellkust.se"
+    },
+    "pools": [
+      {
+        "name": "Relaxpooler på takterrassen",
+        "kind": "leisure"
+      }
+    ],
+    "booking": [
+      {
+        "title": "Boka dagspa eller kvällsspa",
+        "url": "https://book.hotellkust.se/extras"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Sparitualen tar cirka två timmar. Badrock, handduk och tofflor ingår. Förbokning rekommenderas och drop-in erbjuds i mån av plats.",
+        "Ordinarie pris för sparitualen är 595 kr tisdag–torsdag och 695 kr fredag–söndag. Barn 5–14 år betalar 495 kr under familjetider.",
+        "Åldersgränsen är 15 år. Barn 5–14 år är välkomna med vuxen under familjetider, normalt tisdag kl. 10.00–19.00 och söndag kl. 14.00–19.00."
+      ],
+      "links": [
+        {
+          "title": "Öppettider, priser och familjetider",
+          "url": "https://www.hotellkust.se/spa/oppettider/"
+        },
+        {
+          "title": "Sparitual och faciliteter",
+          "url": "https://www.hotellkust.se/spa/var-spa-ritual/"
+        },
+        {
+          "title": "Inför ditt spabesök",
+          "url": "https://www.hotellkust.se/spa/infor-ditt-besok/"
+        }
+      ]
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hotellkust.se/spa/var-spa-ritual/",
+        "keys": [
+          "sauna",
+          "relaxArea",
+          "cafe"
+        ],
+        "evidence": {
+          "sauna": "bastur med olika temperaturzoner",
+          "relaxArea": "koppla av i spaloungen",
+          "cafe": "bubbel och snacks till försäljning"
+        }
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.hotellkust.se/spa/",
+        "images": [
+          {
+            "url": "https://www.hotellkust.se/wp-content/uploads/se/2025/09/takterrassen-mildare-farger-mindre-kontrast-7-2-aspect-ratio-800-800-1.jpg",
+            "caption": "KUSTs relaxpooler på spaterrassen i Piteå"
           }
         ]
       }
