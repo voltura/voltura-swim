@@ -46364,6 +46364,16 @@
     },
     "photoSources": [
       {
+        "url": "https://marstrands.se/dagspa",
+        "images": [
+          {
+            "url": "https://a.storyblok.com/f/308107/2048x1365/5fa13407cf/marstrandshavshotell-215.jpg",
+            "preview": "https://a.storyblok.com/f/308107/2048x1365/5fa13407cf/marstrandshavshotell-215.jpg/m/768x0/filters:quality(85)",
+            "caption": "Spapoolen på Marstrands Havshotell."
+          }
+        ]
+      },
+      {
         "url": "https://booking.marstrands.se/se/extras",
         "images": [
           {
