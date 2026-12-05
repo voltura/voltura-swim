@@ -50775,5 +50775,145 @@
         ]
       }
     ]
+  },
+  {
+    "id": "jarvsobaden-spa",
+    "name": "Järvsöbaden Spa",
+    "operator": "Hotell Järvsöbaden",
+    "municipalityCode": "2161",
+    "format": "spaDayHours",
+    "url": "https://www.jarvsobaden.se/spa/",
+    "environment": "mixed",
+    "district": "Järvsö",
+    "address": "Turistvägen 4",
+    "location": [
+      61.7071,
+      16.1634
+    ],
+    "contact": {
+      "phone": "0651-404 00",
+      "email": "info@jarvsobaden.se"
+    },
+    "groups": [
+      {
+        "label": "Inomhusspa",
+        "kind": "swim"
+      }
+    ],
+    "spaDayHours": {
+      "selector": ".elementor-widget-text-editor p",
+      "week": [
+        {
+          "from": 0,
+          "to": 6,
+          "pattern": "^Öppettider\\s+(\\d{2}\\.\\d{2}\\s*[–-]\\s*\\d{2}\\.\\d{2})$"
+        }
+      ]
+    },
+    "pools": [
+      {
+        "name": "Tempererad utomhuspool i trädgården (sommartid)",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallbassäng i potatiskällaren",
+        "kind": "leisure",
+        "temperature": [
+          4,
+          8
+        ]
+      }
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Dagspa och aktuella priser",
+        "url": "https://www.jarvsobaden.se/spa/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Dagspapaket för besökare som inte bor på hotellet kostar 395 kr och bokas via telefon eller e-post.",
+        "I dagspapaketet ingår gym, relax, torrbastu, ångbastu, jacuzzi och kallbadet i potatiskällaren. Badrock, handduk och spakit ingår. Barn är välkomna i målsmans sällskap.",
+        "Den tempererade utomhuspoolen i trädgården används sommartid. Fråga hotellet vid bokning om öppetdatum, badtider och tillträde för daggäster."
+      ],
+      "links": [
+        {
+          "title": "Utomhuspoolen och sommaraktiviteter",
+          "url": "https://www.jarvsobaden.se/konferens/konferensaktiviteter/"
+        },
+        {
+          "title": "Restaurang och lunchmeny",
+          "url": "https://www.jarvsobaden.se/restaurang/"
+        },
+        {
+          "title": "Kontakta receptionen för bokning",
+          "url": "https://www.jarvsobaden.se/kontakt/"
+        }
+      ]
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://www.jarvsobaden.se/spa/",
+        "keys": [
+          "sauna",
+          "hotTub",
+          "gym"
+        ],
+        "evidence": {
+          "sauna": "torrbastu, ångbastu",
+          "hotTub": "jacuzzi, utomhuspool",
+          "gym": "^Gymkort$"
+        }
+      },
+      {
+        "url": "https://www.jarvsobaden.se/hotellet/",
+        "keys": [
+          "relaxArea"
+        ],
+        "evidence": {
+          "relaxArea": "relaxavdelning med torrbastu"
+        }
+      },
+      {
+        "url": "https://www.jarvsobaden.se/restaurang/",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Vi dukar upp lunch och middag"
+        }
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.jarvsobaden.se/wp-json/wp/v2/media/6516",
+        "images": [
+          {
+            "url": "https://www.jarvsobaden.se/wp-content/uploads/2022/05/ettan_pool.jpg",
+            "preview": "https://www.jarvsobaden.se/wp-content/uploads/2022/05/ettan_pool-768x324.jpg",
+            "caption": "Järvsöbadens utomhuspool i trädgården"
+          }
+        ]
+      },
+      {
+        "url": "https://www.jarvsobaden.se/konferens/konferensaktiviteter/",
+        "images": [
+          {
+            "url": "https://www.jarvsobaden.se/wp-content/uploads/2022/04/jarvsobaden_vinter-2.jpg",
+            "caption": "Kallbadet i Järvsöbadens gamla potatiskällare"
+          }
+        ]
+      },
+      {
+        "url": "https://www.jarvsobaden.se/spa/",
+        "images": [
+          {
+            "url": "https://www.jarvsobaden.se/wp-content/uploads/2022/04/spa_jarvsobaden-1-5-768x512.jpg",
+            "caption": "Jacuzzin och bastuområdet på Järvsöbaden"
+          }
+        ]
+      }
+    ]
   }
 ]
