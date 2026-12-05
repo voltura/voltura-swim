@@ -17414,6 +17414,17 @@
     ],
     "photoSources": [
       {
+        "url": "https://www.mariestadstidningen.se/toreboda/toreboda-simhall-ar-stangd/",
+        "publisher": "Jenny Allvin / Mariestads-Tidningen",
+        "images": [
+          {
+            "url": "https://static.bonniernews.se/ba/3b9de361-1dd5-565b-ac99-e2476cb5a567.jpg?crop=3456%2C1944%2Cx0%2Cy180&width=1400&format=pjpg&auto=avif",
+            "preview": "https://static.bonniernews.se/ba/3b9de361-1dd5-565b-ac99-e2476cb5a567.jpg?crop=3456%2C1944%2Cx0%2Cy180&width=640&format=pjpg&auto=avif",
+            "caption": "Bassängen i Töreboda simhall (arkivbild)."
+          }
+        ]
+      },
+      {
         "url": "https://vadsboarkiv.imcode.com/items/show/18050",
         "publisher": "Töreboda bildarkiv / Vadsbo arkiv",
         "images": [
