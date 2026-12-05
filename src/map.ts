@@ -10,7 +10,8 @@ export type SwimMap = ReturnType<typeof createMap>;
 type MarkerStatus = { kind: string; label: string; hours: string };
 type MapLocation = { section: Section; location: Point; status: MarkerStatus; detailUrl: string };
 type ClusterLocation = MapLocation & { pin: L.Marker };
-const poolIcon = (kind: string) => L.divIcon({ className: `pool-marker ${kind}`, iconSize: [25, 30], iconAnchor: [12, 27] });
+const poolIcon = (kind: string, nearby: boolean) => L.divIcon({ className: `pool-marker ${kind}${nearby ? " nearby" : ""}`,
+  iconSize: nearby ? [44, 44] : [25, 30], iconAnchor: nearby ? [22, 33] : [12, 27] });
 
 function clusterList(locations: MapLocation[]) {
   const list = document.createElement("ul");
@@ -191,7 +192,7 @@ function poolPopup(facility: Facility, section: Section, status: MarkerStatus, d
   return popup;
 }
 
-function updatePoolMarker(point: L.Marker, popup: HTMLElement, location: Point, label: string, kind: string, priorKind: string) {
+function updatePoolMarker(point: L.Marker, popup: HTMLElement, location: Point, label: string, kind: string, priorKind: string, nearby: boolean) {
   const active = document.activeElement;
   const markerFocused = point.getElement() === active;
   const content = point.getPopup()?.getContent();
@@ -200,7 +201,7 @@ function updatePoolMarker(point: L.Marker, popup: HTMLElement, location: Point, 
     : undefined;
   point.options.title = label;
   point.options.alt = label;
-  if (kind !== priorKind) point.setIcon(poolIcon(kind));
+  if (kind !== priorKind) point.setIcon(poolIcon(kind, nearby));
   if (!point.getLatLng().equals(location)) point.setLatLng(location);
   point.setPopupContent(popup);
   if (focusSelector) popup.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
@@ -253,8 +254,9 @@ function addFullscreenToggle(map: L.Map, surface: HTMLDialogElement, labels: { o
 export function createMap(container: HTMLElement, surface: HTMLDialogElement, onError: (failed: boolean) => void,
   controls: { fullscreen: { open: string; close: string }; locateLabel: string; locateError: string;
     zoom: { in: string; out: string }; leafletAbout: string; closePopup: string;
-    requestLocation: (complete: (found: boolean) => void) => void; fitPoolAndLocation: boolean;
+    requestLocation: (complete: (found: boolean) => void) => void; primarySectionId?: string;
     clusterLabel?: (count: number) => string }) {
+  const { primarySectionId } = controls;
   const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false, zoomControl: false }).setView([59.33, 18.02], 11);
   L.control.zoom({ zoomInTitle: controls.zoom.in, zoomOutTitle: controls.zoom.out }).addTo(map);
   const attributionPrefix = map.attributionControl.options.prefix;
@@ -284,12 +286,14 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   let markerSignature = "";
   const locateControl = document.createElement("div");
   locateControl.className = "map-location-control";
+  if (primarySectionId) locateControl.classList.add("map-location-detail");
   const locate = document.createElement("button");
   locate.type = "button";
   locate.className = "icon-button map-location-toggle";
   locate.title = controls.locateLabel;
   locate.setAttribute("aria-label", controls.locateLabel);
   locate.innerHTML = icon("nearby", 22);
+  if (primarySectionId) locate.append(controls.locateLabel);
   const locateMessage = document.createElement("span");
   locateMessage.className = "map-location-message";
   locateMessage.setAttribute("role", "status");
@@ -297,21 +301,36 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   locateMessage.textContent = controls.locateError;
   locateControl.append(locate, locateMessage);
   L.DomEvent.disableClickPropagation(locateControl);
+  function syncLocationControl() {
+    const positionVisible = Boolean(userLocation && (!primarySectionId || map.getBounds().contains(userLocation.getLatLng())));
+    const marker = userLocation?.getElement();
+    if (primarySectionId && marker) marker.tabIndex = positionVisible ? 0 : -1;
+    locate.hidden = positionVisible;
+  }
+  function fit(bounds: L.LatLngBounds) {
+    map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
+  }
+  map.on("moveend resize", syncLocationControl);
   locate.addEventListener("click", () => {
     locateMessage.hidden = true;
     const restoreFocus = document.activeElement === locate;
-    controls.requestLocation(found => {
+    const showLocation = (found: boolean) => {
       if (!locateControl.isConnected) return;
       if (!found || !userLocation) {
         locateMessage.hidden = false;
         if (restoreFocus) locate.focus({ preventScroll: true });
         return;
       }
-      if (!controls.fitPoolAndLocation) {
+      const pool = primarySectionId && markerBySection.get(primarySectionId)?.point;
+      if (pool) {
+        fit(L.latLngBounds([pool.getLatLng(), userLocation.getLatLng()]));
+      } else {
         map.setView(userLocation.getLatLng(), Math.max(map.getZoom(), 12), { animate: false });
       }
       if (restoreFocus) userLocation.getElement()?.focus({ preventScroll: true });
-    });
+    };
+    if (userLocation) showLocation(true);
+    else controls.requestLocation(showLocation);
   });
   const control = new L.Control({ position: "bottomleft" });
   control.onAdd = () => locateControl;
@@ -320,14 +339,11 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (id: string, area?: string) => string, directions: string,
       describe: (result: DirectoryResult, section: Section) => MarkerStatus, locating = false) {
       const positionChanged = Boolean(position) !== Boolean(userLocation);
-      const positionMovedOut = controls.fitPoolAndLocation && position && userLocation &&
-        !userLocation.getLatLng().equals(position) && !map.getBounds().contains(position);
-      locate.disabled = locating;
-      locate.hidden = Boolean(position);
+      locate.disabled = locating && !position;
       if (position) {
         locateMessage.hidden = true;
         if (!userLocation) {
-          userLocation = L.marker(position, { alt: positionLabel, zIndexOffset: 1000,
+          userLocation = L.marker(position, { alt: positionLabel, zIndexOffset: 1000, autoPanOnFocus: !primarySectionId,
             icon: L.divIcon({ className: "user-location-marker", iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
           const description = document.createElement("span");
           description.textContent = positionLabel;
@@ -338,6 +354,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         userLocation?.remove();
         userLocation = undefined;
       }
+      syncLocationControl();
       const items = results.flatMap(result => result.sections.flatMap(section => {
         const { id, name, address, location } = section;
         if (!location) return [];
@@ -348,7 +365,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         return [{ facility, section, location, status, detailUrl, payload }];
       })).sort((a, b) => a.section.id.localeCompare(b.section.id));
       const signature = JSON.stringify(items.map(item => item.payload));
-      if (signature === markerSignature && !positionChanged && !positionMovedOut) return;
+      if (signature === markerSignature && (primarySectionId || !positionChanged)) return;
       markerSignature = signature;
       const bounds = L.latLngBounds([]);
       const visibleIds = new Set(items.map(item => item.section.id));
@@ -363,8 +380,10 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         if (existing?.payload === payload) continue;
         const label = `${section.name} · ${status.label}`;
         const popup = poolPopup(facility, section, status, detailUrl, directions);
-        const point = existing?.point ?? L.marker(location, { title: label, alt: label, icon: poolIcon(status.kind) });
-        if (existing) updatePoolMarker(point, popup, location, label, status.kind, existing.kind);
+        const nearby = Boolean(primarySectionId && section.id !== primarySectionId);
+        const point = existing?.point ?? L.marker(location, { title: label, alt: label, icon: poolIcon(status.kind, nearby),
+          zIndexOffset: section.id === primarySectionId ? 500 : 0 });
+        if (existing) updatePoolMarker(point, popup, location, label, status.kind, existing.kind, nearby);
         else point.on("add", () => {
           const element = point.getElement();
           if (!element) return;
@@ -381,10 +400,8 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       }
       const ids = [...visibleIds].join("|");
       clusters?.update(items.map(item => ({ ...item, pin: markerBySection.get(item.section.id)!.point })));
-      if (position && (controls.fitPoolAndLocation || !bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
-      if ((ids !== lastIds || positionChanged || positionMovedOut) && bounds.isValid()) {
-        map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
-      }
+      if (!primarySectionId && position && (!bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
+      if ((ids !== lastIds || !primarySectionId && positionChanged) && bounds.isValid()) fit(bounds);
       lastIds = ids;
     },
     viewport() {

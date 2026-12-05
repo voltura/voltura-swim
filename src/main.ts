@@ -9,7 +9,7 @@ import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, mu
 import { areaPath, base, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
-import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix } from "./location";
+import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
 import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
 import type { SwimMap } from "./map";
@@ -26,11 +26,11 @@ import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
-import { backToTopButton, coverageLocationButton, facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo } from "./views";
+import { backToTopButton, coverageLocationButton, facilityCard, facilityDetail, facilityThumbnails, formattedDate, gallery, laneRows, statusText, type DetailTab, type Photo, type ViewContext } from "./views";
 
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
-type DetailHistory = { returnGuide?: string; detailLanguage?: Language };
+type DetailHistory = { returnGuide?: string; detailLanguage?: Language; detailTab?: DetailTab };
 type DirectoryPicker = "operator" | "county" | "municipality";
 const directoryPickerWords = {
   operator: { all: "allOperators", search: "searchOperators" },
@@ -38,6 +38,12 @@ const directoryPickerWords = {
   municipality: { all: "allMunicipalities", search: "searchMunicipalities" },
 } satisfies Record<DirectoryPicker, { all: Message; search: Message }>;
 const detailHistory = (): DetailHistory | null => history.state;
+const isDetailTab = (tab: unknown): tab is DetailTab =>
+  tab === "hours" || tab === "pools" || tab === "photos" || tab === "classes" || tab === "map";
+function savedDetailTab(): DetailTab {
+  const tab = detailHistory()?.detailTab;
+  return isDetailTab(tab) ? tab : "hours";
+}
 const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true };
 const localKey = "voltura-swim-settings";
 const languageChoices: LanguagePreference[] = ["auto", ...Object.keys(languages) as Language[]];
@@ -64,7 +70,7 @@ let sortPreference = savedDirectory.sortPreference;
 let sort: Sort = sortPreference === "nearest" ? defaultSort : sortPreference ?? defaultSort;
 let view: "list" | "map" = isPoolMap(location.pathname) || isGuideMap() || mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
 let guideOperator = "";
-let detailTab: DetailTab = "hours";
+let detailTab = savedDetailTab();
 let settings = restoreSettings();
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
@@ -633,6 +639,15 @@ function selectedArea() {
   return new URLSearchParams(location.search).get("area") ?? undefined;
 }
 
+function detailMapSection(venue: Facility, area: string | undefined) {
+  return venue.sections.find(section => section.id === area && section.location) ?? venue.sections.find(section => section.location);
+}
+
+function findNearbyPools(venue: Facility, point: Point, context: ViewContext) {
+  const nearbyFilters = { ...initialFilters(), exclude: venue.id, radius: 50 };
+  return findFacilities(catalogue!.facilities, nearbyFilters, "nearest", point, context.now, context.online).slice(0, 4);
+}
+
 function detailMarkup(venue: Facility) {
   const summary = ratings.get(venue.id) ?? (ratingsChecked ? { count: 0, average: 0 } : undefined);
   const context = ctx();
@@ -644,11 +659,11 @@ function detailMarkup(venue: Facility) {
   const detail = facilityDetail(venue, facilities, detailTab, context, area, location.hash === "#notices", plannedVisit(), {
     summary, vote: myPoolRating(venue.id), pending: savingRating, unavailable: ratingsFailed,
   }, back);
-  const point = venue.sections.find(section => section.id === area)?.location ?? venue.sections.find(section => section.location)?.location;
+  const point = detailMapSection(venue, area)?.location;
   if (!point) return detail;
-  const nearbyFilters = { ...initialFilters(), exclude: venue.id, radius: 50 };
-  const nearby = findFacilities(facilities, nearbyFilters, "nearest", point, context.now, context.online).slice(0, 4);
+  const nearby = findNearbyPools(venue, point, context);
   if (!nearby.length) return detail;
+  const selectedAmenities = new Set<AmenityKey>();
   const municipality = municipalityCode(venue);
   const county = municipality.slice(0, 2);
   const locations = [
@@ -661,7 +676,7 @@ function detailMarkup(venue: Facility) {
       ${locations.map(({ code, name, path }) => `<a href="${e(path)}"><img src="${base}arms/${code}.png" width="18" height="22" alt="" loading="lazy" decoding="async"><span>${e(name)}</span></a>`).join(' <span aria-hidden="true">·</span> ')}
     </nav>` : ""}
     <div class="cards compact-list">${nearby.map((result, index) =>
-      facilityCard(result, context, thumbnails, nearbyFilters.amenities, {
+      facilityCard(result, context, thumbnails, selectedAmenities, {
         compact: true, expanded: false, favorite: favorites.has(result.facility.id), reorderable: false, index, previewsToSkip,
       })).join("")}</div></section>`;
 }
@@ -1072,18 +1087,22 @@ function renderDetailMap(venue: Facility, viewport?: ReturnType<SwimMap["viewpor
     target.textContent = t("mapUnavailable");
     return;
   }
-  const area = selectedArea();
-  const section = venue.sections.find(item => item.id === area && item.location) ?? venue.sections.find(item => item.location);
-  if (!section) return;
-  const [result] = findFacilities([venue], initialFilters(), "name", undefined, new Date(), true);
-  const results = [{ ...result, sections: [section] }];
+  const section = detailMapSection(venue, selectedArea());
+  if (!section?.location) return;
+  const context = ctx();
+  const [result] = findFacilities([venue], initialFilters(), "name", undefined, context.now, context.online);
+  const nearby = findNearbyPools(venue, section.location, context).map(pool => ({
+    ...pool, sections: [pool.nearestSection ?? pool.sections[0]],
+  }));
+  const results = [{ ...result, sections: [section] }, ...nearby];
   if (map) updateMap(map, results);
   else if (!target.querySelector("#map")) mountMap(target, results, active => {
     if (viewport) active.restoreViewport(viewport);
-  });
+  }, section.id);
 }
 
-function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities>, afterMount: (active: SwimMap) => void) {
+function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities>, afterMount: (active: SwimMap) => void,
+  primarySectionId?: string) {
   target.innerHTML = `<p class="map-error muted" hidden>${tHtml("mapUnavailable")}</p>
     <div class="map-frame"><dialog id="map-surface" class="map-surface" aria-label="${tHtml("mapLabel")}" open>
       <div id="map" class="leaflet-shell" aria-label="${tHtml("mapLabel")}"></div></dialog></div>`;
@@ -1097,8 +1116,8 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
       fullscreen: { open: t("fullscreenMap"), close: t("exitFullscreenMap") },
       locateLabel: t("mapLocate"), locateError: t("mapLocationUnavailable"),
       zoom: { in: t("zoomIn"), out: t("zoomOut") }, leafletAbout: t("leafletAbout"), closePopup: t("close"),
-      requestLocation: useLocation, fitPoolAndLocation: target.id === "detail-map",
-      ...(target.id !== "detail-map" && mapPreview !== "pins"
+      requestLocation: useLocation, primarySectionId,
+      ...(!primarySectionId && mapPreview !== "pins"
         ? { clusterLabel: (count: number) => t("results", { count }) } : {}),
     });
     updateMap(map, results);
@@ -1493,7 +1512,7 @@ function openPage(url: string, mapSection?: string) {
   if (!selectedFacility && (guideDirectoryScope() || returnGuide)) {
     view = isPoolMap(location.pathname) || isGuideMap() ? "map" : "list";
   }
-  detailTab = "hours";
+  detailTab = savedDetailTab();
   render();
   if (next.hash !== "#notices") scrollTo(0, !selectedFacility ? returnScroll : 0);
   if (selectedFacility) root.querySelector<HTMLElement>("#main")?.focus({ preventScroll: true });
@@ -1818,7 +1837,8 @@ document.addEventListener("click", event => {
   }
   const venue = catalogue?.facilities.find(item => item.id === (destination || selectedFacility));
   if (destination && venue) showDirections(venue, clicked.dataset.area);
-  if (tab === "hours" || tab === "pools" || tab === "photos" || tab === "classes" || tab === "map") {
+  if (isDetailTab(tab)) {
+    history.replaceState({ ...detailHistory(), detailTab: tab }, "");
     detailTab = tab;
     render();
     root.querySelector<HTMLElement>(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
@@ -2155,7 +2175,7 @@ window.addEventListener("popstate", () => {
     returnId = selectedFacility;
     returnMap = map && { viewport: map.viewport(), filterKey: featuresFilterKey, section: map.focusedSection() };
   }
-  detailTab = "hours";
+  detailTab = savedDetailTab();
   render();
   if (!selectedFacility) {
     scrollTo(0, returnScroll);

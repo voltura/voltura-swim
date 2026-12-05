@@ -558,7 +558,7 @@ function contactInformation(sections: Section[], t: Translate) {
       </div>`).join("")}</details>`;
 }
 
-export function facilityDetail(facility: Facility, catalog: Facility[], tab: DetailTab, ctx: ViewContext, areaId?: string,
+export function facilityDetail(facility: Facility, catalog: Facility[], requestedTab: DetailTab, ctx: ViewContext, areaId?: string,
   noticeOpen = false, planned?: { date: string; minute: number }, rating?: RatingState, back = pagePath()) {
   const { t, now, online } = ctx;
   const area = facility.sections.find(section => section.id === areaId);
@@ -576,6 +576,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], tab: Det
   if (babysim.available && babysim.source) booking.unshift({ title: t("babysim"), url: babysim.source.url });
   if (booking.length || facility.classes || facilityAmenity(facility, "classes", today).available === true) tabs.splice(2, 0, "classes");
   if (facility.sections.some(section => section.location)) tabs.push("map");
+  const tab = tabs.includes(requestedTab) ? requestedTab : "hours";
   const notices = facilityNotices(facility, ctx, noticeOpen);
   return `<div class="detail">
     <div class="detail-tools"><a href="${e(back)}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
