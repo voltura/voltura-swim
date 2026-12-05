@@ -286,10 +286,11 @@ function shell(content: string) {
   const armCredit = guideArm || selectedFacility
     ? `<a href="${base}arms/credits.html${guideArm ? "#arm-" + guideArm : ""}">${locale === "sv" ? "Bildkällor" : "Image credits"}</a>` : "";
   const translatedLink = hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
+  const languageTooltip = `${translate("en", "language")} · ${t("language")}`;
   return `<header class="topbar"><div class="topbar-inner">
     <a class="brand" href="${pagePath()}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
     <div class="topbar-actions">
-      <button type="button" class="icon-button" data-action="language" aria-haspopup="dialog" aria-label="${tHtml("language")}" title="${tHtml("language")}">${icon("globe", 22)}</button>
+      <button type="button" class="icon-button" data-action="language" aria-haspopup="dialog" aria-label="${tHtml("language")}" data-tooltip="${e(languageTooltip)}">${icon("globe", 22)}</button>
       <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
     </div>
   </div></header>
