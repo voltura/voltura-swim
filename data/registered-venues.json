@@ -39302,6 +39302,19 @@
   },
   {
     "id": "ytterhogdals-simhall",
+    "photoSources": [
+      {
+        "url": "https://www.instagram.com/hogdalsbygden/p/De8yBzUthET/",
+        "publisher": "Hogdalsbygden",
+        "images": [
+          {
+            "url": "https://www.instagram.com/p/De8yBzUthET/media/?size=l",
+            "preview": "https://www.instagram.com/p/De8yBzUthET/media/?size=m",
+            "caption": "Bassängen i Ytterhogdals simhall."
+          }
+        ]
+      }
+    ],
     "name": "Simhallen i Ytterhogdal",
     "municipalityCode": "2361",
     "operator": "Härjedalens kommun",
