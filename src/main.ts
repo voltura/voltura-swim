@@ -1098,6 +1098,7 @@ function renderDetailMap(venue: Facility, viewport?: ReturnType<SwimMap["viewpor
   if (map) updateMap(map, results);
   else if (!target.querySelector("#map")) mountMap(target, results, active => {
     if (viewport) active.restoreViewport(viewport);
+    active.highlightPrimaryPin(viewport?.primaryPulseStartedAt);
   }, section.id);
 }
 

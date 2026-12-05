@@ -10,6 +10,8 @@ export type SwimMap = ReturnType<typeof createMap>;
 type MarkerStatus = { kind: string; label: string; hours: string };
 type MapLocation = { section: Section; location: Point; status: MarkerStatus; detailUrl: string };
 type ClusterLocation = MapLocation & { pin: L.Marker };
+const primaryPulseDuration = 650;
+const primaryPulseCount = 2;
 const poolIcon = (kind: string, nearby: boolean) => L.divIcon({ className: `pool-marker ${kind}${nearby ? " nearby" : ""}`,
   iconSize: nearby ? [44, 44] : [25, 30], iconAnchor: nearby ? [22, 33] : [12, 27] });
 
@@ -194,14 +196,20 @@ function poolPopup(facility: Facility, section: Section, status: MarkerStatus, d
 
 function updatePoolMarker(point: L.Marker, popup: HTMLElement, location: Point, label: string, kind: string, priorKind: string, nearby: boolean) {
   const active = document.activeElement;
-  const markerFocused = point.getElement() === active;
+  const marker = point.getElement();
+  const markerFocused = marker === active;
   const content = point.getPopup()?.getContent();
   const focusSelector = content instanceof HTMLElement && content.contains(active)
     ? active?.matches(".pool-popup-title") ? ".pool-popup-title" : ".directions"
     : undefined;
   point.options.title = label;
   point.options.alt = label;
-  if (kind !== priorKind) point.setIcon(poolIcon(kind, nearby));
+  if (kind !== priorKind) {
+    // Leaflet clears the marker contents when it changes the icon.
+    const halo = marker?.querySelector(".facility-pin-halo");
+    point.setIcon(poolIcon(kind, nearby));
+    if (halo) point.getElement()?.append(halo);
+  }
   if (!point.getLatLng().equals(location)) point.setLatLng(location);
   point.setPopupContent(popup);
   if (focusSelector) popup.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
@@ -281,6 +289,8 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   const markers = L.layerGroup().addTo(map);
   const markerBySection = new Map<string, { point: L.Marker; kind: string; payload: string }>();
   const clusters = controls.clusterLabel ? createClusters(map, markers, controls.clusterLabel) : undefined;
+  let primaryPulseStartedAt: number | undefined;
+  let primaryPinObserver: IntersectionObserver | undefined;
   let userLocation: L.Marker | undefined;
   let lastIds = "";
   let markerSignature = "";
@@ -404,9 +414,33 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       if ((ids !== lastIds || !primarySectionId && positionChanged) && bounds.isValid()) fit(bounds);
       lastIds = ids;
     },
+    highlightPrimaryPin(startedAt?: number) {
+      primaryPulseStartedAt = startedAt;
+      const marker = primarySectionId && markerBySection.get(primarySectionId)?.point.getElement();
+      const pulseLength = primaryPulseDuration * primaryPulseCount;
+      if (!marker || startedAt !== undefined && performance.now() - startedAt >= pulseLength) return;
+      // On phones the map can open below the fold. Start when the pin is in view.
+      primaryPinObserver = new IntersectionObserver(([entry], observer) => {
+        if (entry.intersectionRatio < 0.75) return;
+        observer.disconnect();
+        const now = performance.now();
+        primaryPulseStartedAt ??= now;
+        const elapsed = now - primaryPulseStartedAt;
+        if (elapsed >= pulseLength) return;
+        const halo = document.createElement("span");
+        halo.className = "facility-pin-halo";
+        halo.setAttribute("aria-hidden", "true");
+        marker.append(halo);
+        const pulse = halo.animate([{ transform: "scale(1)", opacity: 0.85 }, { transform: "scale(2.2)", opacity: 0 }],
+          { duration: primaryPulseDuration, iterations: primaryPulseCount, easing: "ease-out" });
+        pulse.currentTime = elapsed;
+        pulse.onfinish = () => halo.remove();
+      }, { threshold: 0.75 });
+      primaryPinObserver.observe(marker);
+    },
     viewport() {
       const { lat, lng } = map.getCenter();
-      return { center: [lat, lng] as Point, zoom: map.getZoom() };
+      return { center: [lat, lng] as Point, zoom: map.getZoom(), primaryPulseStartedAt };
     },
     focusedSection() {
       const active = document.activeElement;
@@ -417,6 +451,6 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       if (section) (clusters?.markerFor(section) ?? markerBySection.get(section)?.point)?.getElement()?.focus({ preventScroll: true });
     },
     resize() { map.invalidateSize(); },
-    destroy() { surface.close(); map.remove(); },
+    destroy() { primaryPinObserver?.disconnect(); surface.close(); map.remove(); },
   };
 }
