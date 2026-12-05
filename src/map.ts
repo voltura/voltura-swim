@@ -11,7 +11,7 @@ type MarkerStatus = { kind: string; label: string; hours: string };
 type MapLocation = { section: Section; location: Point; status: MarkerStatus; detailUrl: string };
 type ClusterLocation = MapLocation & { pin: L.Marker };
 const primaryPulseDuration = 650;
-const primaryPulseCount = 2;
+const primaryPulseCount = 3;
 const poolIcon = (kind: string, nearby: boolean) => L.divIcon({ className: `pool-marker ${kind}${nearby ? " nearby" : ""}`,
   iconSize: nearby ? [44, 44] : [25, 30], iconAnchor: nearby ? [22, 33] : [12, 27] });
 
