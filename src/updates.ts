@@ -1,6 +1,6 @@
 export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker) => void, canReload = () => true) {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
-  type UpdateState = "ready" | "current" | "checking" | "offline";
+  type UpdateState = "ready" | "applying" | "current" | "checking" | "offline";
   const workers = navigator.serviceWorker;
   const revision = document.querySelector<HTMLMetaElement>('meta[name="voltura-swim-revision"]')?.content;
   let controller = workers.controller;
@@ -16,12 +16,35 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     reloadPending = true;
     resumeReload();
   };
+  const activationListeners = new WeakMap<ServiceWorker, { failed?: () => void }>();
+  const reloadAfterActivation = (worker: ServiceWorker, failed?: () => void) => {
+    if (worker.state === "activated") {
+      requestReload();
+      return;
+    }
+    const existing = activationListeners.get(worker);
+    if (existing) {
+      if (failed) existing.failed = failed;
+      return;
+    }
+    const listener = { failed };
+    const check = () => {
+      if (worker.state !== "activated" && worker.state !== "redundant") return;
+      worker.removeEventListener("statechange", check);
+      activationListeners.delete(worker);
+      if (worker.state === "activated") requestReload();
+      else if (!reloadPending) listener.failed?.();
+    };
+    activationListeners.set(worker, listener);
+    worker.addEventListener("statechange", check);
+    check();
+  };
   workers.addEventListener("controllerchange", () => {
     const next = workers.controller;
     if (!next) return;
     const changed = controller && controller !== next;
     controller = next;
-    if (changed) requestReload();
+    if (changed) reloadAfterActivation(next);
   });
 
   async function register() {
@@ -39,7 +62,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
           if (registration.waiting !== waiting) return false;
           if (revision && revision === waitingRevision) {
             // A hard reload already opened this release. Bring its offline worker along.
-            void activateUpdate(waiting).catch(() => {});
+            try { requestActivation(waiting, registration.active); } catch { /* The worker may have changed. */ }
             return false;
           }
           onReady(waiting);
@@ -59,6 +82,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     };
     const check = async (force = false): Promise<UpdateState> => {
       if (await trackInstallation()) return "ready";
+      if (registration.active?.state === "activating") return "applying";
       if (!navigator.onLine) return "offline";
       if (pending) return pending;
       if (!force && performance.now() - lastCheck < 10_000) return "checking";
@@ -68,6 +92,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
         const worker = registration.installing;
         if (worker) await waitForInstallation(worker);
         if (await trackInstallation()) return "ready";
+        if (registration.active?.state === "activating") return "applying";
         return registration.installing ? "checking" : "current";
       })().finally(() => { pending = undefined; });
       return pending;
@@ -81,11 +106,11 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     document.addEventListener("visibilitychange", foreground);
     window.setInterval(foreground, 60_000);
     foreground();
-    const apply = async (offered: ServiceWorker) => {
+    const apply = (offered: ServiceWorker, failed?: () => void) => {
       const worker = registration.waiting ?? (registration.active === offered ? offered : null);
       if (!worker) throw new Error("App update is no longer available");
-      await activateUpdate(worker, registration.active);
-      requestReload();
+      requestActivation(worker, registration.active);
+      reloadAfterActivation(worker, failed);
     };
     return { check, apply };
   }
@@ -95,7 +120,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
   void ready.catch(() => {});
   return {
     check: async (): Promise<UpdateState> => navigator.onLine ? (await ready).check(true) : "offline",
-    apply: async (worker: ServiceWorker) => (await ready).apply(worker),
+    apply: async (worker: ServiceWorker, failed?: () => void) => (await ready).apply(worker, failed),
     resumeReload,
   };
 }
@@ -116,29 +141,12 @@ function readWorkerRevision(worker: ServiceWorker) {
   });
 }
 
-function activateUpdate(worker: ServiceWorker, outgoing?: ServiceWorker | null) {
-  return new Promise<void>((resolve, reject) => {
-    const finish = (error?: Error) => {
-      worker.removeEventListener("statechange", check);
-      if (error) reject(error);
-      else resolve();
-    };
-    const check = () => {
-      if (worker.state === "activated") finish();
-      if (worker.state === "redundant") finish(new Error("App update was replaced or failed to activate"));
-    };
-    worker.addEventListener("statechange", check);
-    try {
-      if (worker.state === "installed") {
-        try { outgoing?.postMessage({ type: "FINISH_APP_REQUESTS" }); }
-        catch { /* The outgoing worker may already be gone. */ }
-        worker.postMessage({ type: "SKIP_WAITING" });
-      }
-      check();
-    } catch (error) {
-      finish(error instanceof Error ? error : new Error("App update did not start"));
-    }
-  });
+function requestActivation(worker: ServiceWorker, outgoing?: ServiceWorker | null) {
+  if (worker.state === "activated" || worker.state === "activating") return;
+  if (worker.state !== "installed") throw new Error("App update is no longer available");
+  try { outgoing?.postMessage({ type: "FINISH_APP_REQUESTS" }); }
+  catch { /* The outgoing worker may already be gone. */ }
+  worker.postMessage({ type: "SKIP_WAITING" });
 }
 
 function waitForInstallation(worker: ServiceWorker) {

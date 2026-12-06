@@ -10,6 +10,10 @@ Opening [Voltura Swim](https://swim.voltura.se/) downloads the app from GitHub P
 | one.com | Serves the release pointer, immutable data files and two PHP endpoints. Ratings are stored in a private SQLite database. Missing-pool reports are delivered by the host’s mail service. |
 | Visitor’s browser | Loads the catalogue and the selected language over HTTPS. While the app is visible, it checks for a new release every five minutes. The service worker and local cache support offline use after a successful visit. |
 
+## App updates
+
+**Update now** requests activation of the installed service worker and dismisses the prompt as soon as the request is sent. The current directory stays usable while the browser switches workers. The app reloads when the new worker has activated, with reload deferred during the welcome tour or while a report form is open. The outgoing worker cancels pending app downloads on request and can still serve new requests if the handoff takes longer.
+
 ## Public URLs
 
 | Address | What you get |

@@ -29,6 +29,7 @@ function updatesInTab(controller = null, { readyState = "complete", revision, ac
     apply: updates.apply,
     prompts,
     activate(next) {
+      next.state ??= "activated";
       workers.controller = next;
       workers.dispatchEvent(new Event("controllerchange"));
     },
@@ -81,8 +82,8 @@ function waitingWorker(revision) {
       }
       if (type === "SKIP_WAITING") signalSkip();
     },
-    finishActivation() {
-      this.state = "activated";
+    setState(state) {
+      this.state = state;
       this.dispatchEvent(new Event("statechange"));
     },
   });
@@ -92,22 +93,42 @@ test("a page already running the waiting revision applies it without a prompt or
   const worker = waitingWorker("new");
   const tab = updatesInTab(null, { revision: "new", active: {}, waiting: worker });
   await worker.skipRequested;
-  worker.finishActivation();
+  worker.setState("activated");
   tab.activate(worker);
   assert.deepEqual(tab.prompts, []);
   assert.equal(tab.reloads(), 0);
 });
 
-test("Update now asks the outgoing worker to finish its requests and reloads after activation", async () => {
+test("Update now returns after requesting activation and reloads once the worker is active", async () => {
   const messages = [];
   const outgoing = { postMessage: ({ type }) => messages.push(type) };
   const worker = waitingWorker("new");
   const tab = updatesInTab(outgoing, { revision: "old", waiting: worker });
-  const applied = tab.apply(worker);
+  await tab.apply(worker);
   await worker.skipRequested;
   assert.deepEqual(messages, ["FINISH_APP_REQUESTS"]);
   assert.equal(tab.reloads(), 0);
-  worker.finishActivation();
-  await applied;
+  worker.setState("activated");
+  tab.activate(worker);
   assert.equal(tab.reloads(), 1);
+});
+
+test("a controller change during activation waits for the worker to become ready", () => {
+  const tab = updatesInTab({});
+  const worker = waitingWorker("new");
+  worker.setState("activating");
+  tab.activate(worker);
+  assert.equal(tab.reloads(), 0);
+  worker.setState("activated");
+  assert.equal(tab.reloads(), 1);
+});
+
+test("a discarded update reports the failure and leaves the current page open", async () => {
+  const worker = waitingWorker("new");
+  const tab = updatesInTab({}, { waiting: worker });
+  let failures = 0;
+  await tab.apply(worker, () => failures++);
+  worker.setState("redundant");
+  assert.equal(failures, 1);
+  assert.equal(tab.reloads(), 0);
 });

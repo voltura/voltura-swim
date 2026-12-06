@@ -1613,9 +1613,10 @@ async function applyUpdate() {
   const status = dialog.querySelector<HTMLElement>(".update-status");
   if (!button || !status || button.disabled || !waitingUpdate || !appUpdates) return;
   button.disabled = true;
-  status.innerHTML = `${e(t("updateInstalling").replace(/…$/u, ""))}<span class="update-dots" aria-hidden="true">...</span>`;
   try {
-    await appUpdates.apply(waitingUpdate);
+    await appUpdates.apply(waitingUpdate, () => toast("updateApplyFailed"));
+    if (modal === "update" && button.isConnected) dialog.close();
+    toast("updateInstalling");
   } catch {
     status.textContent = t("updateApplyFailed");
     button.disabled = false;
@@ -1631,7 +1632,8 @@ async function checkUpdates() {
     if (modal === "settings" && result === "ready") {
       deferredUpdate = undefined;
       showWaitingUpdate(true);
-    } else if (result !== "ready") toast(result === "current" ? "updateCurrent" : result === "offline" ? "updateOffline" : "updateChecking");
+    } else if (result !== "ready") toast(result === "applying" ? "updateInstalling"
+      : result === "current" ? "updateCurrent" : result === "offline" ? "updateOffline" : "updateChecking");
   } catch { toast("updateFailed"); }
   finally { checkingForAppUpdate = false; }
 }

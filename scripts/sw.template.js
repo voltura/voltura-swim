@@ -12,8 +12,17 @@ const matchesShell = html => html.includes(revisionTag) && shellAssets.every(ass
 let updateRequests = new AbortController();
 
 function networkSignal(request) {
-  const deadline = AbortSignal.timeout(networkTimeout);
-  return AbortSignal.any?.([request.signal, deadline, updateRequests.signal]) ?? deadline;
+  const signals = [request.signal, AbortSignal.timeout(networkTimeout), updateRequests.signal];
+  if (AbortSignal.any) return AbortSignal.any(signals);
+  const controller = new AbortController();
+  for (const signal of signals) {
+    if (signal.aborted) {
+      controller.abort(signal.reason);
+      break;
+    }
+    signal.addEventListener("abort", () => controller.abort(signal.reason), { once: true, signal: controller.signal });
+  }
+  return controller.signal;
 }
 async function openRuntimeCache(name) {
   try { return await caches.open(name); }
@@ -43,10 +52,10 @@ self.addEventListener("install", event => {
 self.addEventListener("message", event => {
   if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());
   if (event.data?.type === "GET_APP_REVISION") event.ports[0]?.postMessage(revision);
-  if (event.data?.type === "FINISH_APP_REQUESTS" && !updateRequests.signal.aborted) {
-    // Chrome waits for this worker to finish its requests before activating the next one.
+  if (event.data?.type === "FINISH_APP_REQUESTS") {
+    // Let pending requests finish without cancelling requests made during a delayed handoff.
     updateRequests.abort();
-    setTimeout(() => { updateRequests = new AbortController(); }, installTimeout);
+    updateRequests = new AbortController();
   }
 });
 
@@ -81,12 +90,13 @@ self.addEventListener("fetch", event => {
   if (navigation) {
     // Visit dates and area selections are interpreted by the client and share one static document.
     const cacheKey = url.pathname;
+    const signal = networkSignal(event.request);
     const preserve = async () => {
       const cache = await openRuntimeCache(cacheName);
       const fallback = async () => await cachedResponse(cache, cacheKey) ??
         await cachedResponse(cache, base);
       try {
-        const response = await fetch(event.request, { signal: networkSignal(event.request) });
+        const response = await fetch(event.request, { signal });
         if (response.status === 404) {
           if (/^(?:sv\/)?bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
           return response;
@@ -104,12 +114,13 @@ self.addEventListener("fetch", event => {
     };
     event.respondWith(preserve());
   } else if (assets.includes(url.pathname) || optionalAssets.has(url.pathname)) {
+    const signal = networkSignal(event.request);
     event.respondWith((async () => {
       const cache = await openRuntimeCache(cacheName);
       const cached = await cachedResponse(cache, url.pathname);
       if (cached) return cached;
       // A pending fetch can hold up activation of a waiting service worker.
-      const response = await fetch(event.request, { signal: networkSignal(event.request) });
+      const response = await fetch(event.request, { signal });
       if (response.ok && optionalAssets.has(url.pathname)) await cacheResponse(cache, url.pathname, response);
       return response;
     })());

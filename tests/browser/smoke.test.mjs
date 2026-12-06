@@ -14,7 +14,7 @@ const poolId = "eriksdalsbadet";
 const poolName = "Eriksdalsbadet";
 const transparent = "rgba(0, 0, 0, 0)";
 
-let server, browser, origin, catalogue;
+let server, browser, origin, catalogue, serveUpdateFixture;
 
 before(async () => {
   await access(new URL("dist/sw.js", root)).catch(() => {
@@ -25,6 +25,15 @@ before(async () => {
   server = await preview({
     root: fileURLToPath(root), configFile: false, appType: "mpa", logLevel: "error",
     preview: { host: "127.0.0.1", port: 0, open: false },
+    plugins: [{
+      name: "browser-update-fixture",
+      configurePreviewServer(server) {
+        server.middlewares.use((request, response, next) => {
+          if (serveUpdateFixture) serveUpdateFixture(request, response, next);
+          else next();
+        });
+      },
+    }],
   });
   origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   browser = await chromium.launch({ headless: true });
@@ -216,4 +225,56 @@ test("the installed service worker can reload the directory and its catalogue of
   await page.getByText("Offline. Live availability is unconfirmed.", { exact: true }).waitFor();
   await page.getByRole("searchbox").fill(poolName);
   await page.locator("#filtered-cards").getByRole("link", { name: poolName, exact: true }).waitFor();
+});
+
+test("accepting an update leaves the app usable while Chrome waits for the outgoing worker", { timeout: 15_000 }, async t => {
+  const [shell, worker] = await Promise.all([
+    readFile(new URL("dist/index.html", root), "utf8"), readFile(new URL("dist/sw.js", root), "utf8"),
+  ]);
+  const revision = shell.match(/name="voltura-swim-revision" content="([\da-f]+)"/u)?.[1];
+  assert.ok(revision);
+  const nextRevision = revision.replace(/^./u, first => first === "0" ? "1" : "0");
+  const heldWorker = worker + `\nself.addEventListener("message", event => {
+    if (event.data?.type === "SMOKE_HOLD") event.waitUntil(fetch("/__smoke-hold"));
+  });`;
+  const held = Promise.withResolvers();
+  let releaseHold, published = false;
+  serveUpdateFixture = (request, response, next) => {
+    if (request.url === "/__smoke-hold") {
+      releaseHold = () => {
+        releaseHold = undefined;
+        response.end("finished");
+      };
+      held.resolve();
+    } else if (request.url === "/sw.js") {
+      response.writeHead(200, { "content-type": "text/javascript", "cache-control": "no-store" });
+      response.end(published ? worker.replace(`const revision = "${revision}"`, `const revision = "${nextRevision}"`) : heldWorker);
+    } else if (request.url === "/" && published) {
+      response.writeHead(200, { "content-type": "text/html", "cache-control": "no-store" });
+      response.end(shell.replace(`content="${revision}"`, `content="${nextRevision}"`));
+    } else next();
+  };
+  t.after(() => { releaseHold?.(); serveUpdateFixture = undefined; });
+
+  const page = await openPage(t, { serviceWorkers: "allow", colorScheme: "light" });
+  await openDirectory(page);
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated");
+  await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+  await page.evaluate(() => navigator.serviceWorker.controller.postMessage({ type: "SMOKE_HOLD" }));
+  await held.promise;
+  published = true;
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+
+  const update = page.getByRole("dialog", { name: "An update is ready" });
+  await update.getByRole("button", { name: "Update now" }).click();
+  await update.waitFor({ state: "hidden" });
+  const revisionTag = page.locator('meta[name="voltura-swim-revision"]');
+  assert.equal(await revisionTag.getAttribute("content"), revision);
+  await page.getByRole("searchbox").fill(poolName);
+
+  releaseHold();
+  await page.waitForFunction(expected => document.querySelector('meta[name="voltura-swim-revision"]')?.content === expected, nextRevision);
+  await page.locator("#filtered-cards").getByRole("link", { name: poolName, exact: true }).waitFor();
+  assert.equal(await page.getByRole("searchbox").inputValue(), poolName);
+  assert.equal(await page.getByRole("button", { name: "Dark mode", exact: true }).getAttribute("aria-pressed"), "true");
 });

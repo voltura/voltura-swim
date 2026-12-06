@@ -56,6 +56,9 @@ function worker(network, stored = new Map(), failure, timeout = AbortSignal.time
       handlers.get("install")({ waitUntil: pending => { installation = pending; } });
       return installation;
     },
+    finishAppRequests() {
+      handlers.get("message")({ data: { type: "FINISH_APP_REQUESTS" } });
+    },
   };
 }
 
@@ -145,6 +148,26 @@ test("optional assets load on browsers without AbortSignal.any", async () => {
     return new Response("<svg/>");
   }, new Map(), undefined, AbortSignal.timeout, null);
   assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
+});
+
+test("an update aborts outgoing downloads and leaves subsequent requests usable", { timeout: 5000 }, async () => {
+  for (const any of [AbortSignal.any, null]) {
+    const started = Promise.withResolvers();
+    let first = true;
+    const app = worker((_path, { signal }) => {
+      if (!first) return new Response("<svg/>");
+      first = false;
+      started.resolve();
+      return new Promise((resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+      });
+    }, new Map(), undefined, AbortSignal.timeout, any);
+    const request = app.fetch(logo);
+    await started.promise;
+    app.finishAppRequests();
+    await assert.rejects(request, { name: "AbortError" });
+    assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
+  }
 });
 
 test("a stalled shell download has a deadline during installation", async () => {
