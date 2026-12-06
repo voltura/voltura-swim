@@ -19,13 +19,13 @@ test("Gottsundabadet attributes the three published water temperatures to the id
 
 test("Fyrishov keeps the closure indefinite and reports the operator's reopening estimate", async () => {
   const venue = venues.find(v => v.id === "fyrishov");
-  const projectUrl = "https://fyrishov.se/om-oss/renovering-av-fyrishovs-bad/";
+  const projectUrl = "https://fyrishov.se/bad/";
   const hours = '<main><table class="tablepress-id-92"><thead><tr><th class="column-2">Hela badet är stängt</th></tr></thead></table></main>';
   const project = `<link rel="canonical" href="${projectUrl}"><main><h3>När kommer planeringen för åtgärderna av Fyrishovs bad att vara klar?</h3>
     <p>Vår uppskattning just nu är att badet öppnar igen under första delen av 2028.</p>
     <h3>Kommer sommarbadet också att vara stängt?</h3><p>Sommarbadet kommer att vara stängt för åtgärder sommaren 2027.</p></main>`;
   const refresh = async (today, page, previous) => {
-    const pages = new Map([[venue.hoursUrl, hours], [venue.url, "<main/>"]]);
+    const pages = new Map([[venue.hoursUrl, hours]]);
     if (page) pages.set(projectUrl, page);
     return importRegistered(async url => pages.get(url), (label, read) =>
       label === venue.name || pages.has(label) ? read() : undefined, previous, today + "T22:00:00Z", today);
@@ -35,6 +35,10 @@ test("Fyrishov keeps the closure indefinite and reports the operator's reopening
   assert.equal(closure.to, undefined);
   assert.equal(closure.url, projectUrl);
   assert.match(closure.text, /kan öppna tidigt 2028.*stängt sommaren 2027/u);
+  const legacy = { ...first[0], sections: [{ ...first[0].sections[0], closure: { ...closure,
+    url: "https://fyrishov.se/om-oss/renovering-av-fyrishovs-bad/" } }] };
+  const outage = await refresh("2026-12-04", undefined, { facilities: [legacy] });
+  assert.deepEqual(outage[0].sections[0].closure, closure);
   const expire = await refresh("2028-07-01", undefined, { facilities: first });
   assert.deepEqual(expire[0].sections[0].closure, { text: venue.closureText, url: venue.hoursUrl });
 });

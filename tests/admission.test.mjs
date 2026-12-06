@@ -56,6 +56,97 @@ test("an approved table column keeps the single-visit audience and price with em
   assert.deepEqual(section.admission[0].prices, ["Vuxen (Vid ett tillfälle) – 80 kronor", "Barn (Vid ett tillfälle) – 40 kr"]);
 });
 
+test("reviewed audience columns retain each single-visit price", async () => {
+  const rules = { hall: [{ url, title: "Badentré", heading: "Badentré", prices: true,
+    priceColumns: ["Vuxen", "Barn"], priceRows: "^Bad " }] };
+  const html = '<main><h2>Badentré</h2><table><tr><th>Entré</th><th>Vuxen</th><th>Barn</th><th>Årskort</th></tr>' +
+    "<tr><td>Bad ordinarie</td><td>90 kr</td><td>Fri entré</td><td>850 kr</td></tr>" +
+    "<tr><td>Bad vardagar</td><td>70 kr</td><td>-</td><td>-</td></tr></table></main>";
+  const { section } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
+  assert.deepEqual(section.admission[0].prices, [
+    "Bad ordinarie (Vuxen) – 90 kr", "Bad ordinarie (Barn) – Fri entré", "Bad vardagar (Vuxen) – 70 kr",
+  ]);
+});
+
+test("grouped paragraphs retain the audience for a single visit", async () => {
+  const rules = { hall: [{ url, title: "Badentré", heading: "Badentré", rows: "p", prices: true,
+    lineBreakRows: true, audienceLine: "^Entréavgift (?:vuxen|barn)$", priceRows: " – Engångsbad",
+    terms: "^Betala med kort\\.$" }] };
+  const html = '<main><h2>Badentré</h2><p>Betala med kort.<br>Entréavgift vuxen<br>Engångsbad 90 kr<br>Årskort 850 kr</p>' +
+    "<p>Entréavgift barn<br>Engångsbad fri entré</p><p>Engångsbad 50 kr</p></main>";
+  const { section } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
+  assert.deepEqual(section.admission[0].prices, [
+    "Entréavgift vuxen – Engångsbad 90 kr", "Entréavgift barn – Engångsbad fri entré",
+  ]);
+  assert.deepEqual(section.admission[0].terms, ["Betala med kort."]);
+});
+
+test("adjacent paragraphs share an audience only within the reviewed price group", async () => {
+  const rules = { hall: [{ url, title: "Badentré", selector: "main", rows: ".tariff", prices: true,
+    lineBreakRows: true, audienceLine: "^Badkort", priceRows: " – 1 bad:", terms: "^Betala med kort\\.$" }] };
+  const html = '<main><div class="tariff"><p>Badkort vuxen</p><p>1 bad: 70:-<br>10 bad: 630:-</p></div>' +
+    '<div class="tariff"><p>Badkort ungdom</p><p>1 bad: 40:-</p><p>Betala med kort.</p></div>' +
+    '<div class="tariff"><p>1 bad: 30:-</p></div></main>';
+  const { section } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
+  assert.deepEqual(section.admission[0].prices, ["Badkort vuxen – 1 bad: 70:-", "Badkort ungdom – 1 bad: 40:-"]);
+  assert.deepEqual(section.admission[0].terms, ["Betala med kort."]);
+});
+
+test("audience headings qualify prices only within their own groups", async () => {
+  const rules = { hall: [{ url, title: "Badentré", heading: "Motionssim", rows: "li", prices: true,
+    audienceHeading: "h4", priceRows: " – Engångsbiljett:" }] };
+  const html = `<main><h2>Motionssim</h2><h3>Entrépriser</h3>
+    <h4>Vuxen</h4><ul><li>Engångsbiljett: 95 konor.</li><li>Årskort: 850 kr</li></ul>
+    <h4>Barn</h4><ul><li>Engångsbiljett: Fri entré</li></ul>
+    <h3>Grupppriser</h3><ul><li>Engångsbiljett: 300 kr</li></ul>
+    <h2>Relax</h2><h4>Vuxen</h4><ul><li>Engångsbiljett: 200 kr</li></ul></main>`;
+  const { section } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
+  assert.deepEqual(section.admission[0].prices, ["Vuxen – Engångsbiljett: 95 kronor.", "Barn – Engångsbiljett: Fri entré"]);
+});
+
+test("a caption selects the city single-entry table within its reviewed section", async () => {
+  const tariff = (caption, charge) => `<table><caption><h3>${caption}</h3></caption>
+    <tr><th></th><th>Pris</th></tr><tr><td>Vuxna</td><td>${charge} kr</td></tr></table>`;
+  const other = tariff("Övriga simhallar", 95);
+  const hall = tariff("Eriksdalsbadet", 105);
+  const passes = tariff("Eriksdalsbadet", 940);
+  const html = `<main><div id="engangsentre">${other}${hall}</div><div>${passes}</div></main>`;
+  const rules = { hall: [{ url, title: "Badentré", selector: "#engangsentre", caption: "Eriksdalsbadet", prices: true }] };
+  const { section, failures } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
+  assert.deepEqual(failures, []);
+  assert.equal(section.admission[0].scope, "Eriksdalsbadet");
+  assert.deepEqual(section.admission[0].prices, ["Vuxna – 105 kr"]);
+  const changed = await run(async () => html.replace(hall, hall + hall), "2026-12-06T09:30:00Z", rules, section);
+  assert.equal(changed.failures.length, 1);
+  assert.deepEqual(changed.section.admission[0].prices, []);
+  assert.equal(changed.section.admission[0].checkedAt, "2026-12-06T09:00:00Z");
+});
+
+test("a reviewed line-break tariff retains each audience, including free admission", async () => {
+  const rules = { hall: [{ url, title: "Badentré", heading: "Engångsentré bad", prices: true, lineBreakRows: true,
+    terms: "köpa på plats" }] };
+  const html = `<main><h3>Engångsentré bad</h3><div>
+    <p>Vuxen: 106 kronor<br>Pensionär: 85 kronor<br>Barn 0–3 år avgiftsfritt</p>
+    <p>Engångsbiljett går bara att köpa på plats i badhuset.</p>
+    </div><h3>Klippkort bad</h3><p>Vuxen: 960 kronor</p></main>`;
+  const { section } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
+  assert.deepEqual(section.admission[0].prices, ["Vuxen: 106 kronor", "Pensionär: 85 kronor", "Barn 0–3 år avgiftsfritt"]);
+  assert.deepEqual(section.admission[0].terms, ["Engångsbiljett går bara att köpa på plats i badhuset."]);
+});
+
+test("Medley rates keep labels, prices and entry-band fees within the reviewed accordion", async () => {
+  const row = (label, charge) => `<li class="price-item"><div class="price-label">${label}</div><div class="price-value">${charge}</div></li>`;
+  const html = `<main><div class="toggle-wrapper">
+    <p>Entréband tillkommer. Kan hyras för 10 kr.</p><h4>BadEntré</h4>
+    <ul>${row("Vuxen", "115 kr")}${row("Student", "95")}${row("Barn", "Gratis")}</ul>
+    <h4>Träning inkl. bad</h4><ul>${row("Vuxen", "190 kr")}</ul></div>
+    <div class="toggle-wrapper"><h4>Klippkort</h4><p>Entréband kostar 150 kr vid köp av klippkort.</p></div></main>`;
+  const rules = { hall: [{ url, title: "Badentré", heading: "BadEntré", format: "medley", prices: true, terms: "entréband" }] };
+  const { section } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
+  assert.deepEqual(section.admission[0].prices, ["Vuxen – 115 kr", "Student – 95 kr", "Barn – Gratis"]);
+  assert.deepEqual(section.admission[0].terms, ["Entréband tillkommer. Kan hyras för 10 kr."]);
+});
+
 test("a booking app can be linked after its official operator confirms the exact product", async () => {
   const operator = "https://bad.example.se/dagspa/";
   const booking = "https://booking.example.se/pass?id=spa";

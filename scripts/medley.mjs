@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { extractText } from "unpdf";
-import { addDays, weekday } from "../src/availability.ts";
+import { addDays, publicHoursFor, weekday } from "../src/availability.ts";
 import { collectSoraPoolTemperatures, hasNamedTemperatureSource, refreshMedleyPoolTemperatures } from "./medley-pool-temperatures.mjs";
 import { collectMedleyLanes, solnaMaintenancePool } from "./medley-lanes.mjs";
 import { collectFamilyPoolTemperatures } from "./medley-family-temperatures.mjs";
@@ -63,10 +63,19 @@ const nackenbadetProjectFaq = "https://www.nacka.se/stadsutveckling-trafik/har-p
 const myrsjoProjectPage = "https://www.nacka.se/stadsutveckling-trafik/har-planerar-och-bygger-vi/sok-projekt-pa-namn/orminge-centrum/myrsjosportcentrum/";
 const soraCoursesPage = medley + "/sora-simhall/simskola-simkurser/";
 const solnaTechnicalReport2020 = "https://www.solna.se/download/18.6743d768179a8f6cc35cee7a/1623307619135/TN%20%C3%85rsredovisning%202020.pdf";
-const munktellLaneInventory = {
-  url: "https://svensksimidrott.se/download/18.5df203be19e201d56b5a55f2/1779100200179/T%C3%A4vlings-PM%20DM%20UDM%20Para-DM%20%2850m%29%20i%20Eskilstuna%202026.pdf#page=1",
-  checkedAt: "2026-12-03T22:04:00.000Z",
-  referenceDate: "2026-05-23",
+const reviewed50mLanes = {
+  munktellbadet: {
+    lanes: 10,
+    lanesSource: {
+      url: "https://svensksimidrott.se/download/18.5df203be19e201d56b5a55f2/1779100200179/T%C3%A4vlings-PM%20DM%20UDM%20Para-DM%20%2850m%29%20i%20Eskilstuna%202026.pdf#page=1",
+      checkedAt: "2026-12-03T22:04:00.000Z",
+      referenceDate: "2026-05-23",
+    },
+  },
+  "kungsbacka-badhus": {
+    lanes: 10,
+    lanesSource: { url: "https://www.afgruppen.se/prosjekter/bygg/se/kungsbacka-badhus/", checkedAt: "2026-12-06T10:03:00.000Z" },
+  },
 };
 const poolAccessibility = {
   abybadet: {
@@ -406,6 +415,7 @@ export function medleyHours($, venue, today, checkedAt) {
   const hours = groups.filter(group => !explicit || group.kind !== "entry" || /entré|insläpp/iu.test(group.label));
   const exceptions = [];
   const notices = [];
+  const holidaySwimming = [];
   const tabyHolidayDates = new Set();
   for (const header of $(".info-box h4").toArray()) {
     const label = normal($(header).text());
@@ -449,7 +459,9 @@ export function medleyHours($, venue, today, checkedAt) {
         }
       } else {
         exceptions.push(override);
-        if (!holiday) {
+        if (holiday && group.kind === "swim" && intervals.length) {
+          holidaySwimming.push({ group, override, name, value });
+        } else if (!holiday) {
           notices.push({ text: `${label}: ${name} · ${value}`, url: source.url, from: date, to: date });
         }
       }
@@ -504,6 +516,12 @@ export function medleyHours($, venue, today, checkedAt) {
       // Date the observation only. The operator has not specified the next opening.
       closure = { from: today, to: today, text: "Stängt för säsongen", url: source.url };
     }
+  }
+  const schedule = { hours, exceptions, holidays: [], closure };
+  for (const { group, override, name, value } of holidaySwimming) {
+    const date = override.from;
+    if (date < today || override.unconfirmed || publicHoursFor(schedule, group, date) !== null) continue;
+    notices.push({ text: `${group.label}: ${name} · ${value}. Insläppstider obekräftade.`, url: source.url, from: date, to: date });
   }
   return { hours, exceptions, notices, source, closure, cafeHours: amenityHours.has("cafe"),
     divingTowerHours: amenityHours.has("divingTower") };
@@ -1244,9 +1262,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         }
         await collectStockholmMedleyPoolFacts(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);
-        if (venue.id === "munktellbadet") {
+        if (Object.hasOwn(reviewed50mLanes, venue.id)) {
           const pools = updated.sections[0].pools.filter(pool => pool.kind === "lap" && pool.length === 50);
-          if (pools.length === 1 && !pools[0].lanes) Object.assign(pools[0], { lanes: 10, lanesSource: munktellLaneInventory });
+          if (pools.length === 1 && !pools[0].lanes) Object.assign(pools[0], reviewed50mLanes[venue.id]);
         }
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);
         await collectFamilyPoolTemperatures(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource, stamp);

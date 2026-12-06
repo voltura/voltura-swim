@@ -72,7 +72,7 @@ const spaTerms = {
 };
 const spaUnavailable = /^(?:(?:är|har|håller|finns|is|remains?)\s+)?(?:för närvarande |tillfälligt |permanent |för tillfället |temporarily |currently )?(?:avstäng[td]\p{L}*|stäng[td]\p{L}*|ur funktion|closed|unavailable|inte (?:öppen|tillgänglig|i drift)|not (?:open|available))(?!\p{L})/iu;
 const spaPrivate = /(?<!\p{L})(?:endast|bara|enbart) (?:för )?(?:boende(?: gäster)?|hotellgäster)|(?:hotel guests|overnight guests) only|only (?:for |available to )?(?:hotel guests|overnight guests)|(?<!\p{L})(?:vår|våra|din|ditt|ert|eget|privata) (?:spa)?svit(?:er)?|(?:på|i) (?:ditt|eget|hotell)rummet|\b(?:in-room|your suite|our suite)\b/iu;
-const spaContent = "h1,h2,h3,h4,h5,h6,p,li,dd,td";
+const spaContent = "h1,h2,h3,h4,h5,h6,p,li,dd,td,figcaption";
 
 function spaAmenityOffers(html, name, { keys, evidence, unavailableEvidence, selector }) {
   const $ = load(html);
@@ -80,7 +80,7 @@ function spaAmenityOffers(html, name, { keys, evidence, unavailableEvidence, sel
   const main = $("main, [role='main']");
   const article = $("article:has(h1)").first();
   const region = selector ? $(selector).first() : main.length ? main : article.length ? article : $("body");
-  const lines = [...new Set(region.find(spaContent + ",div").toArray()
+  const lines = [...new Set(region.filter(spaContent).add(region.find(spaContent + ",div")).toArray()
     .filter(node => !$(node).closest("header, footer, nav, aside, [role='navigation'], .or-sibling-pages").length)
     .filter(node => $(node).is(spaContent) || !$(node).closest("a").length &&
       !$(node).parents(spaContent).length && !$(node).find(spaContent + ",div").length)

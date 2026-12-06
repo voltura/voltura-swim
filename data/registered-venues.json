@@ -1459,6 +1459,7 @@
     "address": "Enhörningsvägen 31",
     "district": "Kubikenborg",
     "location": [62.373875, 17.353546],
+    "reviewedLapPoolLengths": { "Tempererad utomhusbassäng": 25 },
     "pools": [
       { "name": "Tempererad utomhusbassäng", "kind": "lap" },
       { "name": "Plaskbassäng", "kind": "leisure" }
@@ -1466,7 +1467,10 @@
     "amenities": ["sauna"],
     "visit": {
       "notes": ["Säsongsöppet under sommarlovet. Föreningen publicerar aktuella tider."],
-      "links": [{ "title": "Kubenbadets intresseförening", "url": "https://www.facebook.com/kubenbadet/" }]
+      "links": [
+        { "title": "Kubenbadets intresseförening", "url": "https://www.facebook.com/kubenbadet/" },
+        { "title": "Bassängmått på Kubenbadet", "url": "https://www.hsb.se/sodra-norrland/brf/skiftet/fritid/kubenbadet/" }
+      ]
     },
     "photoSources": [
       {
@@ -3118,6 +3122,106 @@
         ]
       }
     ]
+  },
+  {
+    "id": "norr-malarstrands-bassang",
+    "name": "Norr Mälarstrands brygga med bassäng",
+    "operator": "Stockholms stad",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "url": "https://parker.stockholm/hitta-badplats/badplats/norr-malarstrands-brygga-med-bassang/",
+    "directory": "https://parker.stockholm/hitta-badplats/",
+    "requiredText": "en bassäng med sjövatten",
+    "district": "Kungsholmen",
+    "address": "Norr Mälarstrand 20",
+    "location": [59.326514, 18.046039],
+    "contactUrl": "https://parker.stockholm/hitta-badplats/badplats/norr-malarstrands-brygga-med-bassang/",
+    "contactSelector": ".unit-contact:has(> .unit-contact__name:contains('Trafikkontoret'))",
+    "contactSourceOnly": true,
+    "amenitiesPage": {
+      "url": "https://parker.stockholm/hitta-badplats/badplats/norr-malarstrands-brygga-med-bassang/",
+      "keys": ["accessible"],
+      "evidence": { "accessible": "\\bmanuell lift för rullstolsburna\\b" },
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "ramp ner till bryggan och en manuell lift för rullstolsburna",
+        "summary": "Bryggan har ramp och en manuell lift för rullstolsburna."
+      }
+    },
+    "pools": [{ "name": "Bassäng med sjövatten", "kind": "leisure", "length": 19 }],
+    "visit": {
+      "notes": [
+        "Bad är bara tillåtet i bassängen. Bassängen saknar botten och vattendjupet varierar.",
+        "Det finns inget omklädningsrum, offentlig toalett eller dusch vid badet."
+      ],
+      "links": [{
+        "title": "Så kontrolleras badvattnet",
+        "url": "https://parker.stockholm/hitta-badplats/badvattenkvalitet/"
+      }]
+    },
+    "visitPages": [{
+      "url": "https://parker.stockholm/hitta-badplats/badplats/norr-malarstrands-brygga-med-bassang/",
+      "title": "Vinterbad och besöksinformation",
+      "selector": "main p",
+      "rules": [{
+        "pattern": "håller vattnet isfritt runt badstegen",
+        "text": "Vid vinterbad hålls vattnet isfritt runt badstegen."
+      }]
+    }],
+    "photoSources": [{
+      "url": "https://parker.stockholm/hitta-badplats/badplats/norr-malarstrands-brygga-med-bassang/",
+      "publisher": "Stockholms stad",
+      "images": [{
+        "url": "/optimized/serviceunitspage/filer/hitta/00339ffa-1126-4eee-9a77-68dfc9b52f8c.jpg",
+        "caption": "Bassängen vid Kungsholms hamnplan"
+      }]
+    }]
+  },
+  {
+    "id": "soder-malarstrands-badbrygga",
+    "name": "Söder Mälarstrands badbrygga",
+    "operator": "Stockholms stad",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "environment": "outdoor",
+    "url": "https://parker.stockholm/hitta-badplats/badplats/soder-malarstrands-badbrygga/",
+    "directory": "https://parker.stockholm/hitta-badplats/",
+    "requiredText": "kajplats 26 är en större badbrygga med en inramad del för bad",
+    "district": "Södermalm",
+    "address": "Söder Mälarstrand 250",
+    "location": [59.320591, 18.041781],
+    "contactUrl": "https://parker.stockholm/hitta-badplats/badplats/soder-malarstrands-badbrygga/",
+    "contactSelector": ".unit-contact:has(> .unit-contact__name:contains('Trafikkontoret'))",
+    "contactSourceOnly": true,
+    "pools": [{ "name": "Bassäng med sjövatten", "kind": "leisure" }],
+    "visit": {
+      "notes": [
+        "Bad är bara tillåtet innanför räckena vid kajplats 26. Det är förbjudet att dyka från bryggan.",
+        "Badbryggan saknar omklädningsrum och duschar. En tillfällig toalett finns på sommaren."
+      ],
+      "links": [{
+        "title": "Så kontrolleras badvattnet",
+        "url": "https://parker.stockholm/hitta-badplats/badvattenkvalitet/"
+      }]
+    },
+    "visitPages": [{
+      "url": "https://parker.stockholm/hitta-badplats/badplats/soder-malarstrands-badbrygga/",
+      "title": "Vinterbad och besöksinformation",
+      "selector": "main p",
+      "rules": [{
+        "pattern": "håller vattnet isfritt runt badstegen",
+        "text": "Vid vinterbad hålls vattnet isfritt runt badstegen."
+      }]
+    }],
+    "photoSources": [{
+      "url": "https://parker.stockholm/hitta-badplats/badplats/soder-malarstrands-badbrygga/",
+      "publisher": "Stockholms stad",
+      "images": [{
+        "url": "/optimized/serviceunitspage/filer/hitta/b75f377a-6f0d-450f-a443-7de9bebc2462.jpg",
+        "caption": "Bassängen vid kajplats 26 på Söder Mälarstrand"
+      }]
+    }]
   },
   {
     "id": "furulundsbadet",
@@ -4869,7 +4973,7 @@
       "links": [
         {
           "title": "Badentré och biljettköp",
-          "url": "https://piteabad.entryevent.se/ticketshop"
+          "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/priser-ojebyn/"
         }
       ]
     },
@@ -4916,6 +5020,17 @@
         "pattern": "Vissa tider är bassängen delad med Pitesimklubb\\.",
         "text": "Vissa tider delas 25-metersbassängen med Pitesimklubb."
       }]
+    }, {
+      "url": "https://www.pitea.se/Upplev/jul-i-pite/produkt/?TLp=1765235&lang=",
+      "title": "Julaftonsbadet i Munksund",
+      "selector": "#TellusScheduleList .timeHeadline",
+      "requiredText": "^2026-12-24$",
+      "validTo": "2026-12-24",
+      "rules": [{
+        "selector": "p:contains('Årskort gäller ej'):contains('Vuxna 70 kr')",
+        "pattern": "^Pris: \\(Årskort gäller ej\\)\\s*Vuxna 70 kr Barn 35 kr \\(under 7 år gratis i målsmans sällskap\\)$",
+        "text": "På julafton 2026 kostar badet 70 kr för vuxna och 35 kr för barn. Barn under 7 år badar gratis med målsman. Årskort gäller inte."
+      }]
     }],
     "poolDetailsFormat": "pitea",
     "poolPanel": "Munksund bassäng",
@@ -4952,7 +5067,7 @@
     "amenities": ["sauna", "classes"],
     "visit": {
       "notes": [],
-      "links": [{ "title": "Badentré och biljettköp", "url": "https://piteabad.entryevent.se/ticketshop" }]
+      "links": [{ "title": "Badentré och biljettköp", "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/priser-munksund/" }]
     },
     "photoSources": [{
       "images": [{ "url": "/globalassets/tester/webbredaktorer/zanna-gustafsson/munksunds-simhall-04-800x6005725.jpg", "caption": "Bassängen i Munksunds simhall" }]
@@ -6266,7 +6381,7 @@
     "exceptionsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/alla-planerade-avvikande-oppettider-rimbo-badhus/",
     "holidayEvent": {
       "date": "2026-12-24",
-      "url": "https://www.norrtalje.se/nyheterna/2026-11/rimbo-badhus-bjuder-in-till-en-jul-for-alla/"
+      "url": "https://www.norrtalje.se/evenemang/2026/december/en-jul-for-alla/"
     },
     "address": "Krögaregången 3",
     "location": [
@@ -8115,6 +8230,16 @@
   },
   {
     "id": "saby-sim-och-sporthall",
+    "visitPages": [{
+      "url": "https://salem.se/byggaboochmiljo/planerochprojekt/pagaendeplanochbyggprojekt/byggprojekt/sabysimochsporthall.4.1d24c383194d8521899113d2.html",
+      "title": "Kommunens projektstatus",
+      "selector": "main p",
+      "validTo": "2027-08-31",
+      "rules": [{
+        "pattern": "Säby sim- och sporthall öppnar för allmänheten, men planen är våren/sommaren 2027\\.$",
+        "text": "Salems kommun planerar att öppna badet igen våren eller sommaren 2027."
+      }]
+    }],
     "name": "Säby sim- och sporthall",
     "operator": "Salems kommun",
     "municipalityCode": "0128",
@@ -10120,6 +10245,9 @@
     "url": "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
     "hoursUrl": "https://www.actic.se/hitta-gym/finspang/grosvad/oppettider/",
     "factsUrl": "https://www.actic.se/hitta-gym/finspang/grosvad/",
+    "factsClosedHeading": "Actic Grosvad håller stängt tills vidare",
+    "closureText": "Badet och gymmet är stängda tills vidare.",
+    "closureUnavailableAmenities": ["sauna", "hotTub", "gym", "classes", "babysim", "divingTower", "accessible", "relaxArea"],
     "factsSelector": "main .page-component-center-info-contact",
     "directory": "https://finspang.se/kulturochfritid/idrott-motion-och-friluftsliv/arena-grosvad---en-multisportarena",
     "address": "Grosvadsvägen 5",
@@ -10502,6 +10630,14 @@
       "email": "badhuset@skara.se"
     },
     "id": "vilanbadet",
+    "poolTemperatures": {
+      "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
+      "splitSentences": true,
+      "prefixes": {
+        "Motionsbassäng": "Inomhus finns en motionsbassäng på 25 meter",
+        "Varmbassäng": "Varmbassängen håller"
+      }
+    },
     "amenitiesPage": { "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html", "keys": ["relaxArea"], "accessibilityGuide": { "pattern": "^Varmbassängen håller behagliga \\d+ grader och har höj- och sänkbar botten samt handikapplift\\." } },
     "name": "Vilanbadet",
     "format": "datedLimeparkCalendar",
@@ -10522,10 +10658,6 @@
       },
       {
         "name": "Varmbassäng",
-        "temperature": [
-          34,
-          34
-        ],
         "kind": "teaching"
       },
       {
@@ -15505,7 +15637,7 @@
     "visit": {
       "links": [
         { "title": "Relaxbadets stängning", "url": "https://fyrishov.se/bad/relaxavdelning/" },
-        { "title": "Renovering av Fyrishovs bad", "url": "https://fyrishov.se/om-oss/renovering-av-fyrishovs-bad/" }
+        { "title": "Renovering av Fyrishovs bad", "url": "https://fyrishov.se/bad/" }
       ]
     }
   },
@@ -21598,6 +21730,12 @@
   },
   {
     "id": "alvdalens-simhall",
+    "poolLaneCounts": {
+      "url": "https://olka.se/traningslager/simning/sverige/alvdalen/",
+      "selector": ".accommodation-training p",
+      "splitSentences": true,
+      "prefixes": { "Stora bassängen": "Träning sker inomhus i en 50-metersbassäng med " }
+    },
     "name": "Älvdalens simhall",
     "operator": "Älvdalens kommun",
     "municipalityCode": "2039",
@@ -28380,6 +28518,7 @@
     "poolTemperatureMinimums": {
       "url": "https://www.umea.se/savarsimhall",
       "prefixes": {
+        "Motionsbassäng": "Bassängen på 16 meter och plaskbassängen håller minst",
         "Plaskbassängen": "Bassängen på 16 meter och plaskbassängen håller minst"
       },
       "statement": "^Bassängen på 16 meter och plaskbassängen håller",
@@ -28413,6 +28552,7 @@
   },
   {
     "id": "sorsele-simhall",
+    "exceptionsUrl": "https://www.sorsele.se/kultur-och-fritid/simhall/avvikande-oeppettider/",
     "amenitiesPage": {
       "url": "https://www.sorsele.se/kultur-och-fritid/simhall/",
       "selector": "main p:contains('I simhallen finns enklare försäljning')",
@@ -30970,6 +31110,15 @@
   },
   {
     "id": "boras-simarena",
+    "reviewedLapPoolLaneCounts": {
+      "Tävlings- och motionsbassäng": {
+        "lanes": 6,
+        "lanesSource": {
+          "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/omsimhallen.4.3a190f22158fdcf7b0c93bf2.html",
+          "checkedAt": "2026-12-06T10:03:00.000Z"
+        }
+      }
+    },
     "visitPages": [{
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/oppettiderborassimarena.4.3a190f22158fdcf7b0c92642.html",
       "title": "Motionssim på Borås Simarena",
@@ -31315,6 +31464,19 @@
   },
   {
     "id": "badhuset-kaskad",
+    "poolTemperatures": {
+      "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/bassanger-pa-kaskad",
+      "headings": {
+        "Motionsbassäng": "25-metersbassängen",
+        "Nya 25-metersbassängen (främst bokade aktiviteter)": "Nya 25-metersbassängen"
+      },
+      "splitSentences": true,
+      "approximate": true,
+      "prefixes": {
+        "Motionsbassäng": "Det är cirka ",
+        "Nya 25-metersbassängen (främst bokade aktiviteter)": "Temperaturen i bassängen är cirka "
+      }
+    },
     "amenitiesPages": [
       {
         "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/badkalas",
@@ -31358,7 +31520,6 @@
         "kind": "lap",
         "length": 25,
         "lanes": 4,
-        "temperature": [26, 26],
         "restricted": true
       },
       {
@@ -34350,6 +34511,11 @@
       "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/bassanger-och-vattenrutschbana/",
       "title": "Bassänger och temperaturer på Västerviks simhall",
       "rules": [
+        {
+          "heading": "Motionsbassäng",
+          "pattern": "Tre av dem är alltid (?:är )?öppna för motionssim under ordinarie öppettider\\.",
+          "text": "Tre banor i motionsbassängen är öppna för motionssim under ordinarie öppettider."
+        },
         {
           "heading": "Undervisningsbassäng",
           "pattern": "Bassängen går från 60[-–]90 centimeters djup\\.",
@@ -39327,6 +39493,15 @@
   },
   {
     "id": "lillhardals-simhall",
+    "photoSources": [{
+      "url": "https://www.lillhardal.se/service",
+      "publisher": "Lillhärdal",
+      "images": [{
+        "url": "https://static.wixstatic.com/media/9da876_78410a8532e5483d95d2ffbe2849b46f~mv2.jpg/v1/fill/w_490,h_354,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/facebook_1738407611460_7291409998379015592.jpg",
+        "preview": "https://static.wixstatic.com/media/9da876_78410a8532e5483d95d2ffbe2849b46f~mv2.jpg/v1/fill/w_245,h_177,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/facebook_1738407611460_7291409998379015592.jpg",
+        "caption": "Bassängen i Lillhärdals simhall"
+      }]
+    }],
     "name": "Simhallen i Lillhärdal",
     "municipalityCode": "2361",
     "operator": "Härjedalens kommun",
@@ -42947,6 +43122,7 @@
       {
         "name": "Salongsbadet",
         "kind": "lap",
+        "length": 22.86,
         "temperature": [
           28,
           30
@@ -42994,6 +43170,10 @@
         {
           "title": "Renovering och återöppning",
           "url": "https://centralbadet.se/renovering-2026"
+        },
+        {
+          "title": "Salongsbadets bassänglängd",
+          "url": "https://centralbadet.se/salongsbadet"
         }
       ]
     },
@@ -46877,22 +47057,22 @@
     "id": "arken-art-garden-spa",
     "spaAmenityPages": [
       {
-        "url": "https://arkenhotel.com/en/special-offers/njuta-half-day-spa/",
-        "keys": ["sauna", "gym"]
-      },
-      {
-        "url": "https://arkenhotel.com/en/special-offers/njuta-half-day-spa/",
-        "selector": "main figcaption:contains('Whirlpool')",
-        "keys": ["hotTub"],
-        "evidence": {"hotTub": "Whirlpool – here you can enjoy a soothing and revitalizing water massage\\."}
+        "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
+        "keys": ["sauna", "gym", "hotTub", "classes"],
+        "evidence": {
+          "sauna": "fri tillgång till Art Garden Spa med dess utbud av bad, bastur",
+          "gym": "bad, bastur, relax, gym och aktivitetspass",
+          "hotTub": "Bubbelpool – här kan du njuta",
+          "classes": "gym och aktivitetspass"
+        }
       }
     ],
     "name": "Arken Art Garden Spa",
     "operator": "Arken Hotel",
     "municipalityCode": "1480",
     "format": "factsOnly",
-    "url": "https://arkenhotel.com/en/special-offers/njuta-half-day-spa/",
-    "requiredText": "half day",
+    "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
+    "requiredText": "Njuta halvdag",
     "environment": "mixed",
     "district": "Göteborg",
     "address": "Nordatlanten 100",
@@ -46913,7 +47093,7 @@
     "booking": [
       {
         "title": "Dagspa och entré",
-        "url": "https://arkenhotel.com/en/special-offers/njuta-half-day-spa/"
+        "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/"
       }
     ],
     "visit": {
@@ -46924,7 +47104,7 @@
     },
     "photoSources": [
       {
-        "url": "https://arkenhotel.com/en/special-offers/njuta-half-day-spa/",
+        "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
         "images": [
           {
             "url": "https://arkenhotel.com/wp-content/uploads/sites/5/2025/10/utepool-arken-hotel-art-garden-spa-DSC9232-1024x682.jpg",
@@ -49377,13 +49557,13 @@
         "keys": ["sauna"]
       },
       {
-        "url": "https://varbergsstadshotell.com/erbjudanden/bara-vara-dagspa/",
+        "url": "https://varbergsstadshotell.com/asia-spa/",
         "selector": "main figcaption:contains('yogaklasser')",
         "keys": ["classes"],
-        "evidence": {"classes": "som gäst har du tillgång till sköna yogaklasser och inspirerande träningspass"}
+        "evidence": {"classes": "som gäst på Asia Spa har du tillgång till sköna yogaklasser och träningspass"}
       },
       {
-        "url": "https://varbergsstadshotell.com/erbjudanden/bara-vara-dagspa/",
+        "url": "https://varbergsstadshotell.com/asia-spa/",
         "selector": "main figcaption:contains('vill du träna mer')",
         "keys": ["gym"],
         "evidence": {"gym": "vill du träna mer finns även ett gym i anslutning till Asia Spa\\."}
@@ -50112,6 +50292,14 @@
   },
   {
     "id": "hamnbadet-jubileumsparken",
+    "amenitiesPage": {
+      "url": "https://goteborg.se/wps/portal/enheter/jubileumsparken/planera-ditt-besok/toaletter-och-omkladningsrum",
+      "heading": "Toaletter och omklädningsrum",
+      "accessibilityGuide": {
+        "pattern": "rullstolsanpassade \\(RWC\\).*?I samma rum som den rullstolsanpassade toaletten \\(RWC\\) inne i varje byggnad finns även dusch\\.",
+        "summary": "Båda omklädningsbyggnaderna har rullstolsanpassad toalett med dusch. En tredje rullstolsanpassad toalett nås utifrån."
+      }
+    },
     "name": "Hamnbadet i Jubileumsparken",
     "operator": "Göteborgs stad",
     "municipalityCode": "1480",
@@ -51443,6 +51631,43 @@
         { "url": "https://www.toftacamping.se/wp-content/uploads/2020/02/slider-pool-1-1500x430-min.jpg", "caption": "Sommarbad på Tofta Camping" }
       ] }
     ]
+  },
+  {
+    "id": "kalk-spa-face-fairy",
+    "name": "Kalk Spa by Face Fairy",
+    "operator": "Kalk Spa by Face Fairy",
+    "municipalityCode": "1280",
+    "format": "factsOnly",
+    "url": "https://www.kalkbyfacefairy.se/om-oss",
+    "requiredText": "Boka en behandling eller en spa-entré",
+    "environment": "indoor",
+    "district": "Limhamn",
+    "address": "Kalkstensvägen 9",
+    "location": [55.5713, 12.936709],
+    "contactUrl": "https://www.kalkbyfacefairy.se/kontakt",
+    "contactSelector": "main section:has(>h2:contains(Kontakt))",
+    "contact": { "phone": "070-464 79 17", "email": "info@kalkbyfacefairy.se" },
+    "reservationOnly": true,
+    "pools": [{ "name": "Inomhuspool", "kind": "leisure" }],
+    "photoSources": [{
+      "url": "https://www.kalkbyfacefairy.se/",
+      "images": [{
+        "url": "https://wfwfvengcznlelnpcbrd.supabase.co/storage/v1/object/public/profilbilder/sida/11111111-1111-4111-8111-111111111111/13a13320-b8ec-401a-bba6-82bae431a54d.webp",
+        "preview": "/_next/image?url=https%3A%2F%2Fwfwfvengcznlelnpcbrd.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fprofilbilder%2Fsida%2F11111111-1111-4111-8111-111111111111%2F13a13320-b8ec-401a-bba6-82bae431a54d.webp&w=640&q=75",
+        "caption": "Inomhuspoolen på Kalk Spa"
+      }]
+    }],
+    "booking": [
+      { "title": "Boka spaentré", "url": "https://www.kalkbyfacefairy.se/boka?valj=entre" }
+    ],
+    "spaAmenityPages": [{
+      "url": "https://www.kalkbyfacefairy.se/boka",
+      "keys": ["sauna", "relaxArea"],
+      "evidence": {
+        "sauna": "4 timmars vistelse med pool, bastu och relax",
+        "relaxArea": "4 timmars vistelse med pool, bastu och relax"
+      }
+    }]
   },
   {
     "id": "toftagarden-pool",

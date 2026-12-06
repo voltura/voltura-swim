@@ -4,9 +4,9 @@ import { normal } from "./stockholm.mjs";
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
 const money = /\b\d[\d\s]*(?:[.,]\d{1,2})?\s*(?:kr\b|kronor\b|SEK\b|:-)/giu;
-const free = /\b(?:gratis(?:bad)?|fri (?:bad)?entré|kostnadsfri(?:tt)?)\b/iu;
+const free = /(?<![\p{L}\d])(?:gratis(?:bad)?|fri (?:bad)?entré|kostnadsfri(?:tt)?|avgiftsfritt)(?![\p{L}\d])/iu;
 
-function amountColumnRow($, node, cells, { priceColumn, labelColumn }) {
+function amountColumnRow($, node, cells, priceColumn, labelColumn) {
   const table = $(node).closest("table");
   const heading = table.find("tr").toArray().find(row => $(row).children("th,td").toArray()
     .some(cell => normal($(cell).text()) === priceColumn));
@@ -36,16 +36,18 @@ function loadAdmissionPage(html) {
 
 function htmlAdmission(html, rule, today) {
   const $ = loadAdmissionPage(html);
-  const main = $(rule.selector ?? "main");
-  const scope = main.length ? main : $(rule.selector ?? "body");
+  const medley = rule.format === "medley";
+  const main = $(rule.selector ?? (medley ? ".toggle-wrapper" : "main"));
+  const scope = !main.length && !rule.selector && !medley ? $("body") : main;
   if (!scope.length || rule.match && !normal(scope.text()).toLocaleLowerCase("sv").includes(rule.match.toLocaleLowerCase("sv"))) {
     throw new Error("Missing verified admission content");
   }
   if (!(rule.prices || rule.terms)) return { prices: [], terms: [] };
-  if (!rule.selector && !rule.heading) throw new Error("Admission extraction needs a reviewed page section");
+  if (!rule.selector && !rule.heading && !rule.caption) throw new Error("Admission extraction needs a reviewed page section");
 
-  const rows = rule.rows ?? defaultRows;
-  const nodes = scope.filter(rows).add(scope.find(headings + "," + rows)).toArray();
+  const rows = rule.rows ?? (medley ? ".price-item,p" : defaultRows);
+  const priceColumns = rule.priceColumns ?? (rule.priceColumn ? [rule.priceColumn] : []);
+  const nodes = scope.filter(rows).add(scope.find(headings + "," + rows + ",caption")).toArray();
   let first = 0;
   let end = nodes.length;
   if (rule.heading) {
@@ -57,27 +59,66 @@ function htmlAdmission(html, rule, today) {
     const next = nodes.findIndex((node, index) => index >= first && $(node).is(headings) && Number(node.tagName.slice(1)) <= level);
     if (next >= 0) end = next;
   }
+  let candidates = nodes.slice(first, end);
+  if (rule.caption) {
+    const captions = candidates.filter(node => $(node).is("caption") && normal($(node).text()) === rule.caption);
+    if (captions.length !== 1) throw new Error("Expected one verified admission table: " + rule.caption);
+    candidates = $(captions[0]).closest("table").find(rows).toArray();
+  }
   if (rule.validFrom && today < rule.validFrom || rule.validTo && today > rule.validTo) return { prices: [], terms: [] };
-  const headingYear = rule.heading?.match(/\b20\d{2}\b/u)?.[0];
+  const headingYear = (rule.caption ?? rule.heading)?.match(/\b20\d{2}\b/u)?.[0];
   if (headingYear && !rule.validFrom && !rule.validTo && headingYear !== today.slice(0, 4)) return { prices: [], terms: [] };
 
-  const paragraphs = nodes.slice(first, end).filter(node => $(node).is(rows) && !$(node).parents(rows).length)
-    .map(node => {
+  const audienceLine = rule.audienceLine && new RegExp(rule.audienceLine, "iu");
+  const readRows = (selected, includeAudience = false) => selected.filter(node => $(node).is(rows) && !$(node).parents(rows).length)
+    .flatMap(node => {
       const element = $(node).clone();
+      if (medley && element.is(".price-item")) {
+        const label = normal(element.children(".price-label").text());
+        const value = normal(element.children(".price-value").text());
+        if (!label || !value) return "";
+        const charge = /^\d+(?: \d{3})*(?:[.,]\d{1,2})?$/u.test(value) ? value + " kr" : value;
+        return label + " – " + charge;
+      }
+      if (!element.is("tr") && rule.lineBreakRows) {
+        element.find("br").replaceWith("\n");
+        element.find("p").before("\n").after("\n");
+        const lines = element.text().split("\n").map(normal);
+        if (!includeAudience || !audienceLine) return lines;
+        const audiences = lines.filter(line => audienceLine.test(line));
+        if (audiences.length !== 1) return [];
+        return lines.map(line => audiences[0] + " – " + line);
+      }
       element.find("br").replaceWith(" ");
       if (!element.is("tr")) return normal(element.text());
       const cells = element.children("th,td").toArray().map(cell => normal($(cell).text()));
-      if (rule.priceColumn) return amountColumnRow($, node, cells, rule);
+      if (priceColumns.length) return priceColumns.map(column => amountColumnRow($, node, cells, column, rule.labelColumn));
       return cells.filter(cell => cell.match(money)).length <= 1 ? [...new Set(cells.filter(Boolean))].join(" – ") : "";
     }).filter(text => text.length > 0 && text.length <= 280);
   const termsPattern = rule.terms && new RegExp(rule.terms, "iu");
   const priceRows = rule.priceRows && new RegExp(rule.priceRows, "iu");
-  const prices = rule.prices ? [...new Set(paragraphs.filter(text => {
+  const entries = medley ? candidates.filter(node => $(node).is(".price-item")) : candidates;
+  let audience = "";
+  let audienceLevel = 0;
+  const priceLines = rule.audienceHeading ? entries.flatMap(node => {
+    if ($(node).is(headings)) {
+      const level = Number(node.tagName.slice(1));
+      if ($(node).is(rule.audienceHeading)) {
+        audience = normal($(node).text());
+        audienceLevel = level;
+      } else if (level <= audienceLevel) {
+        audience = "";
+      }
+    }
+    return audience ? readRows([node], true).map(text => audience + " – " + text) : [];
+  }) : readRows(entries, true);
+  const prices = rule.prices ? [...new Set(priceLines.map(text => text.replace(/(\d\s+)konor\b/giu, "$1kronor")).filter(text => {
     if (priceRows && !priceRows.test(text)) return false;
     const amounts = [...text.matchAll(money)];
     return (amounts.length > 0 && text.replace(money, "").match(/\p{L}{2,}/u)) || (amounts.length === 0 && free.test(text));
   }))].slice(0, 12) : [];
-  const terms = termsPattern ? [...new Set(paragraphs.filter(text => !prices.includes(text) && termsPattern.test(text)))].slice(0, 6) : [];
+  const termNodes = medley && rule.heading ? $(nodes[first - 1]).siblings("p").toArray() : candidates;
+  const terms = termsPattern ? [...new Set(readRows(termNodes).filter(text => !prices.includes(text) && termsPattern.test(text)))].slice(0, 6) : [];
   return { prices, terms };
 }
 
@@ -97,8 +138,9 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   } else {
     values = htmlAdmission(await fetchOfficial(rule.url), rule, today);
   }
+  const scope = rule.caption ?? rule.heading;
   return { title: rule.title, url: rule.url, checkedAt: stamp,
-    ...(rule.heading && values.prices.length && { scope: rule.heading }), ...values };
+    ...(scope && values.prices.length && { scope }), ...values };
 }
 
 export async function refreshAdmission(facilities, rules, previousSections, fetchOfficial, trySource, stamp, today) {
