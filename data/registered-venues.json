@@ -9979,6 +9979,12 @@
   },
   {
     "id": "orjanshallen",
+    "reviewedLapPoolLengths": { "Badbassäng med höj- och sänkbart golv": 25 },
+    "visit": {
+      "links": [
+        { "title": "Bassänglängd i SVT:s reportage om ombyggnaden", "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/sa-blir-det-nya-orjansbadet" }
+      ]
+    },
     "visitPages": [{
       "url": "https://skelleftea.se/download/18.2bf280261a0423af874c5a3/1788521750050/Erbjudanden%20fr%C3%A5n%20anslutna%20f%C3%B6reningar%20och%20andra%20akt%C3%B6rer%20-%20UPPDATERAD%20-%204%20september%202026.pdf#page=1",
       "linkedFrom": "https://skelleftea.se/invanare/startsida/omsorg-och-stod/funktionsnedsattning/fritid-och-motesplatser-for-dig-med-en-funktionsnedsattning/kompiskortet/har-galler-kompiskortet",
