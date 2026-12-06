@@ -94,13 +94,16 @@ test("the directory keeps a search through pool and fullscreen map navigation", 
 test("the header is sticky on desktop and its color control works by keyboard and touch", async t => {
   const page = await openPage(t, { colorScheme: "dark" });
   await openDirectory(page);
+  const header = page.getByRole("banner");
   const mode = page.getByRole("button", { name: "Dark mode", exact: true });
   const background = button => button.evaluate(element => getComputedStyle(element).backgroundColor);
+  assert.equal(await header.evaluate(element => getComputedStyle(element).boxShadow), "none");
   assert.equal(await mode.getAttribute("aria-pressed"), "true");
   assert.equal(await background(mode), transparent);
   await page.evaluate(() => window.scrollTo(0, 900));
   assert.ok(await page.evaluate(() => scrollY > 0));
-  assert.equal((await page.getByRole("banner").boundingBox()).y, 0);
+  assert.equal((await header.boundingBox()).y, 0);
+  await page.waitForFunction(() => getComputedStyle(document.querySelector(".topbar")).boxShadow !== "none");
   await mode.hover();
   assert.notEqual(await background(mode), transparent);
   assert.equal(await page.getByRole("tooltip").textContent(), "Dark mode");
@@ -112,6 +115,8 @@ test("the header is sticky on desktop and its color control works by keyboard an
   assert.notEqual(await background(mode), transparent);
   await page.keyboard.press("Space");
   assert.equal(await mode.getAttribute("aria-pressed"), "false");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => getComputedStyle(document.querySelector(".topbar")).boxShadow === "none");
   await page.reload({ waitUntil: "domcontentloaded" });
   assert.equal(await mode.getAttribute("aria-pressed"), "false");
 
@@ -122,7 +127,9 @@ test("the header is sticky on desktop and its color control works by keyboard an
   assert.equal(await phoneMode.getAttribute("aria-pressed"), "false");
   assert.equal(await background(phoneMode), transparent);
   await phone.evaluate(() => window.scrollTo(0, 900));
-  assert.ok((await phone.getByRole("banner").boundingBox()).y < 0);
+  const phoneHeader = phone.getByRole("banner");
+  assert.ok((await phoneHeader.boundingBox()).y < 0);
+  assert.equal(await phoneHeader.evaluate(element => getComputedStyle(element).boxShadow), "none");
 });
 
 test("the language tooltip shows English once for automatic and explicit English", async t => {

@@ -125,6 +125,7 @@ h1,h2,h3,h4,p { margin: 0; }
 @media (min-width:1024px) {
   :root { scroll-padding-top:max(70px, 4.375rem); }
   .topbar { position:sticky; top:0; z-index:6; }
+  :root[data-page-scrolled] .topbar { box-shadow:var(--panel-shadow); }
 }
 .page { max-width: 1120px; min-height: calc(100dvh - 175px); margin:auto; padding: 29px 26px 36px; }
 .title { margin-bottom:27px; }

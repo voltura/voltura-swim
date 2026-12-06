@@ -149,13 +149,13 @@ let listCardEstimate: number | undefined;
 const appendBatchSize = 24;
 let listResultKey = "";
 let listResults: ReturnType<typeof findFacilities> = [];
-let backToTopFrame = 0;
-new ResizeObserver(scheduleFloatingBackToTop).observe(root);
+let scrollUpdateFrame = 0;
+new ResizeObserver(scheduleScrollUpdate).observe(root);
 for (const event of ["pointerdown", "wheel", "keydown"]) {
   window.addEventListener(event, cancelListRealignment, { passive: true });
 }
 window.addEventListener("scroll", () => {
-  scheduleFloatingBackToTop();
+  scheduleScrollUpdate();
   lastScrollAt = performance.now();
   if (showAll && !listPositionTimer && !listPositionToRestore) {
     listPositionTimer = window.setTimeout(() => {
@@ -164,7 +164,7 @@ window.addEventListener("scroll", () => {
     }, 200);
   }
 }, { passive: true });
-window.addEventListener("resize", scheduleFloatingBackToTop);
+window.addEventListener("resize", scheduleScrollUpdate);
 let featureWidths = new WeakMap<HTMLElement, number>();
 const nearbyFeatureRows = new Set<HTMLElement>();
 const featureResize = new ResizeObserver(entries => {
@@ -174,7 +174,7 @@ const featureResize = new ResizeObserver(entries => {
 document.fonts.addEventListener("loadingdone", () => {
   featureWidths = new WeakMap();
   fitFeatures([...nearbyFeatureRows]);
-  scheduleFloatingBackToTop();
+  scheduleScrollUpdate();
 });
 const nearbyCards = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
   const rows: HTMLElement[] = [];
@@ -526,10 +526,11 @@ function planner() {
     <p class="muted">${tHtml("planNote")}</p></div>`;
 }
 
-function scheduleFloatingBackToTop() {
-  if (backToTopFrame) return;
-  backToTopFrame = requestAnimationFrame(() => {
-    backToTopFrame = 0;
+function scheduleScrollUpdate() {
+  if (scrollUpdateFrame) return;
+  scrollUpdateFrame = requestAnimationFrame(() => {
+    scrollUpdateFrame = 0;
+    document.documentElement.toggleAttribute("data-page-scrolled", scrollY > 0);
     const floating = root.querySelector("#floating-back-to-top");
     if (!floating) return;
     const inline = root.querySelector('.more-results [data-action="back-to-top"]');
@@ -616,7 +617,7 @@ function updateCoverage(page: BrowsePage) {
   }
   const focused = main.contains(document.activeElement) ? document.activeElement : null;
   main.innerHTML = coverageMarkup(page);
-  scheduleFloatingBackToTop();
+  scheduleScrollUpdate();
   if (!focused) return;
   if (focused.matches('[data-action="back-to-top"]')) {
     requestAnimationFrame(() => main.querySelector<HTMLElement>('[data-action="back-to-top"][data-visible]')?.focus({ preventScroll: true }));
@@ -682,7 +683,7 @@ function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
   }
   lastDetailMarkup = selectedFacility ? content : "";
   root.innerHTML = shell(content);
-  scheduleFloatingBackToTop();
+  scheduleScrollUpdate();
   if (!selectedFacility && (!browse || guide)) {
     if (!guide) syncFilters();
     renderResults(listPosition);
@@ -1170,7 +1171,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   if (!guide && locationFix && (!sortPreference || usesDistanceSort(sortPreference))) sort = sortPreference ?? "nearest";
   const { includeSection, ...scope } = guide ?? {};
   const activeFilters = guide ? { ...initialFilters(), ...scope, operator: guideOperator } : filters;
-  scheduleFloatingBackToTop();
+  scheduleScrollUpdate();
   cancelFavoriteReorder?.();
   cancelFavoriteReorder = undefined;
   const url = new URL(location.href);
