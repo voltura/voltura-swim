@@ -2606,6 +2606,26 @@ test("availability puts public admission first and future openings in time order
     ["C open", "D open", "B soon", "A later", "A closed", "A unconfirmed"]);
 });
 
+test("nearest open first sorts open and other facilities by distance within each group", () => {
+  const now = new Date("2026-12-02T12:00Z");
+  const location = [59.32, 18.07];
+  const venueAt = (name, latitude) => {
+    const venue = openTestVenue(now);
+    venue.name = name;
+    venue.sections[0].location = [latitude, location[1]];
+    return venue;
+  };
+  const closed = venueAt("A closed", 59.33);
+  closed.sections[0].closure = { text: "Closed", url: "https://example.com/" };
+  const opensLater = venueAt("B opens later", 59.36);
+  for (const group of opensLater.sections[0].hours) group.week = group.week.map(() => [{ start: 840, end: 1020 }]);
+  const venues = [venueAt("C open farther", 59.35), opensLater, closed, venueAt("D open nearer", 59.34)];
+  const names = (sort, point) => findFacilities(venues, initialFilters(), sort, point, now, true).map(result => result.facility.name);
+
+  assert.deepEqual(names("nearest-open", location), ["D open nearer", "C open farther", "A closed", "B opens later"]);
+  assert.deepEqual(names("nearest-open"), names("availability"));
+});
+
 test("availability finds the next weekly session after today's final opening", () => {
   const now = new Date("2026-12-04T17:00Z");
   const venue = openTestVenue(now);

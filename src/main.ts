@@ -63,6 +63,8 @@ let release = "", retryTimer = 0, retryCount = 0;
 const reportUrl = "https://voltura.se/swim/swim-report.php";
 const correctionMaxLength = 1000;
 const defaultSort: Sort = "availability";
+const usesDistanceSort = (value?: Sort): value is "nearest" | "nearest-open" =>
+  value === "nearest" || value === "nearest-open";
 const savedDirectory = restoreDirectoryState();
 let filters = savedDirectory.filters;
 const mapPreview = import.meta.env.DEV ? new URLSearchParams(location.search).get("mapPreview") : null;
@@ -70,7 +72,7 @@ const forceWelcome = import.meta.env.DEV && new URLSearchParams(location.search)
 const isPoolMap = (path: string) => routedPath(path) === poolMapPath;
 const isGuideMap = () => guideDirectoryScope() && new URLSearchParams(location.search).get("view") === "map";
 let sortPreference = savedDirectory.sortPreference;
-let sort: Sort = sortPreference === "nearest" ? defaultSort : sortPreference ?? defaultSort;
+let sort: Sort = usesDistanceSort(sortPreference) ? defaultSort : sortPreference ?? defaultSort;
 let view: "list" | "map" = isPoolMap(location.pathname) || isGuideMap() || mapPreview === "clusters" || mapPreview === "pins" ? "map" : "list";
 let guideOperator = "";
 let detailTab = savedDetailTab();
@@ -284,7 +286,7 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
         && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440 ? plan : undefined,
     } satisfies Filters;
     // Older versions saved Open first even when the user had made no choice.
-    const restoredSort = saved.sort === "nearest" || saved.sort === "name" || saved.sort === "popular"
+    const restoredSort = usesDistanceSort(saved.sort) || saved.sort === "name" || saved.sort === "popular"
       || saved.sort === defaultSort && saved.sortExplicit === true ? saved.sort : undefined;
     const savedCounty = saved.municipality ? saved.municipality.slice(0, 2) : saved.county;
     const newArea = defaults.county && (defaults.county !== savedCounty || defaults.municipality !== (saved.municipality ?? ""));
@@ -561,7 +563,8 @@ function catalogueView(activeView = view, sampleCard?: string) {
     <div class="result-bar"><div class="result-summary"><p id="result-count" role="status"></p>
       <button class="button nearest-sort" data-action="nearest-sort" aria-pressed="${sort === "nearest"}">${icon("nearby", 17)}${tHtml("nearest")}</button>
     </div><label>${tHtml("sort")} <select id="sort">
-    ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")], ["popular", t("popular")]], sort)}</select></label></div>
+    ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")],
+      ["nearest-open", t("nearestOpen")], ["popular", t("popular")]], sort)}</select></label></div>
     ${example ? "" : `<div id="result-filter-note" hidden>${filterDisclosure()}</div>`}
     <p id="location-state" class="muted" role="status" hidden></p>
     <p id="ratings-state" class="muted" role="status" hidden></p>
@@ -1144,7 +1147,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   const clearSearch = root.querySelector<HTMLButtonElement>('[data-action="clear-search"]');
   if (clearSearch) clearSearch.hidden = !filters.query;
   const guide = guideDirectoryScope();
-  if (!guide && locationFix && (!sortPreference || sortPreference === "nearest")) sort = "nearest";
+  if (!guide && locationFix && (!sortPreference || usesDistanceSort(sortPreference))) sort = sortPreference ?? "nearest";
   const { includeSection, ...scope } = guide ?? {};
   const activeFilters = guide ? { ...initialFilters(), ...scope, operator: guideOperator } : filters;
   scheduleFloatingBackToTop();
@@ -1219,7 +1222,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   syncGuideLocationButton();
   if (locationState) {
     const show = guide ? view === "list" && (locationError || locationPending)
-      : locationError || (sort === "nearest" || filters.radius) && locationPending;
+      : locationError || (usesDistanceSort(sort) || filters.radius) && locationPending;
     locationState.hidden = !show;
     if (show) locationState.textContent = t(locationPending ? "locating" : guide ? "mapLocationUnavailable" : "locationFailed");
   }
@@ -1887,10 +1890,10 @@ function syncGuideLocationButton() {
 function finishLocationFailure(showFeedback = false) {
   locationPending = false;
   if (showFeedback) locationError = true;
-  if (!locationFix && (sort === "nearest" || filters.radius)) {
+  if (!locationFix && (usesDistanceSort(sort) || filters.radius)) {
     locationError = true;
     filters.radius = 0;
-    if (sort === "nearest") sort = defaultSort;
+    if (usesDistanceSort(sort)) sort = defaultSort;
     syncFilters();
   }
   renderLocationResults();
@@ -1970,16 +1973,16 @@ async function observeLocationPermission() {
     // Location remains available through Nearest when the browser cannot report permission status.
   }
   if (!refreshGrantedLocation() && !selectedFacility && !coveragePage()) {
-    const savedNearest = !locationPermission && sortPreference === "nearest";
-    if (savedNearest) sort = "nearest";
-    if (savedNearest || filters.radius) useLocation();
+    const savedDistanceSort = !locationPermission && usesDistanceSort(sortPreference) ? sortPreference : undefined;
+    if (savedDistanceSort) sort = savedDistanceSort;
+    if (savedDistanceSort || filters.radius) useLocation();
   }
 }
 
 function selectSort(next: Sort) {
   sort = sortPreference = next;
   locationError = false;
-  if (sort === "nearest" && locationNeedsRefresh()) useLocation();
+  if (usesDistanceSort(sort) && locationNeedsRefresh()) useLocation();
   renderResults();
   if (sort === "popular") void loadRatings();
 }

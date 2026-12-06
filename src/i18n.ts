@@ -14,7 +14,8 @@ export const english = {
   favorites: "Favorites", favoritePool: "Favorite {name}", favoriteAdd: "Add to favorites",
   favoriteRemove: "Remove from favorites", favoriteAdded: "Added to favorites", favoriteRemoved: "Removed from favorites",
   reorderFavorite: "Move {name}", favoriteReorderHint: "Drag or use the up and down arrow keys.", favoriteMoved: "Favorite moved.",
-  sort: "Sort by", name: "Name (A–Z)", sortCount: "Count (most to fewest)", nearest: "Nearest", popular: "Popularity",
+  sort: "Sort by", name: "Name (A–Z)", sortCount: "Count (most to fewest)", nearest: "Nearest",
+  nearestOpen: "Nearest + Open 1st", popular: "Popularity",
   ratePool: "Rate this place", rateStars: "Rate {stars} out of 5", ratingSummary: "{average}/5 · Votes: {count}",
   ratingNone: "No ratings yet", ratingRemove: "Remove my rating", ratingSaved: "Rating saved",
   ratingRemoved: "Rating removed", ratingFailed: "Could not save your rating. Try again.",
@@ -151,8 +152,9 @@ const clearSearchLabels: Record<Language, string> = {
   sv: "Rensa sökning", "zh-TW": "清除搜尋",
 };
 
-export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}) {
+export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}): string {
   if (message === "clearSearch") return clearSearchLabels[locale];
+  if (locale !== "en" && message === "nearestOpen") return `${translate(locale, "nearest")} + ${translate(locale, "availability")}`;
   const text = locale === "en" ? english[message] : (locale === "sv" ? swedishRatings[message] : undefined) ??
     reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ?? geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
   return text.replace(/\{(\w+)\}/gu, (token, key: string) => {

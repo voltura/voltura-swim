@@ -14,7 +14,7 @@ export type Filters = {
   exclude?: string;
 };
 export const initialFilters = (): Filters => ({ query: "", open: false, spa: false, environment: "", access: "", booking: "", length: 0, temperature: 0, amenities: new Set(), operator: "", county: "", municipality: "", radius: 0 });
-export type Sort = "availability" | "name" | "nearest" | "popular";
+export type Sort = "availability" | "name" | "nearest" | "nearest-open" | "popular";
 
 export const foldSearchText = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const compareName = new Intl.Collator("sv").compare;
@@ -89,15 +89,22 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: filters.plan, laneInfo }];
   });
   const rank = { open: 0, opens: 1, closed: 2, unconfirmed: 3 };
+  const order = sort === "nearest-open" && !location ? "availability" : sort;
   return result.sort((a, b) => {
-    if (sort === "nearest") return (a.km - b.km) || compareName(a.facility.name, b.facility.name);
-    if (sort === "popular") {
+    if (order === "nearest-open") {
+      const byOpen = Number(b.status.kind === "open") - Number(a.status.kind === "open");
+      if (byOpen) return byOpen;
+    }
+    if (order === "nearest" || order === "nearest-open") {
+      return (a.km - b.km) || compareName(a.facility.name, b.facility.name);
+    }
+    if (order === "popular") {
       const first = ratings?.get(a.facility.id);
       const second = ratings?.get(b.facility.id);
       return (second?.average ?? 0) - (first?.average ?? 0) || (second?.count ?? 0) - (first?.count ?? 0)
         || compareName(a.facility.name, b.facility.name);
     }
-    if (sort === "availability") {
+    if (order === "availability") {
       const byStatus = rank[a.status.kind] - rank[b.status.kind];
       if (byStatus) return byStatus;
       if (a.status.kind === "opens") {
