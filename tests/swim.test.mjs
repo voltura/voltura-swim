@@ -14,6 +14,7 @@ import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, importMedleyClasses, medleyClassSessions } from "../scripts/classes.mjs";
 import { fetchSourceResponse } from "../scripts/source-response.mjs";
 import { refreshAdmission } from "../scripts/admission.mjs";
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, refreshSpaAmenities, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
 
 registerHooks({
@@ -33,6 +34,7 @@ const { englishForSource } = await import("../src/source-english.ts");
 const { formatDistance, formatLengths, installGuidance, languageFlags } = await import("../src/preferences.ts");
 const { reviewedSource } = await import("../src/source-reviewed.ts");
 const { readLocationFix, refineLocation } = await import("../src/location.ts");
+const { facilityThumbnails, gallery } = await import("../src/photos.ts");
 const { amenityKeys, confirmedAmenitySetting, facilityAmenity, normalizeCatalogueTemperatures } = await import("../src/model.ts");
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
@@ -305,8 +307,12 @@ test("a source timeout retains verified facts and publishes independently review
     if (label !== seed.name && label !== "Photos for " + seed.name) return;
     try { return await run(); } catch { return undefined; }
   };
-  const collect = facilities => importRegistered(fetchUnavailable, trySource, { facilities }, checkedAt, "2026-12-04",
-    { facilities: [seed] });
+  const collect = async facilities => {
+    const refreshed = await importRegistered(fetchUnavailable, trySource, { facilities }, checkedAt, "2026-12-04",
+      { facilities: [seed] });
+    applyReviewedPhotos(refreshed);
+    return refreshed;
+  };
   assert.deepEqual(await collect([]), [seed]);
   const [retained] = await collect([existing]);
   assert.deepEqual(retained, { ...existing, sections: [{ ...existing.sections[0], photos }] });
@@ -4420,6 +4426,27 @@ test("official pool galleries retain supplied originals and accept verified phot
   assert.equal(photos[1].preview, "https://example.com/pools/pool-small.jpg");
   assert.equal(photos[1].caption, "Fixture pool");
   assert.equal(photos[1].source, page);
+});
+
+test("reviewed gallery additions preserve existing thumbnails and provide a cover for an empty section", () => {
+  const first = { url: "https://example.com/pool.jpg", preview: "https://example.com/pool-small.jpg", cover: true };
+  const second = { url: "https://example.com/lane-pool.jpg", source: "https://example.com/gallery", caption: "Simbassängen" };
+  const other = { url: "https://example.com/outdoor-pool.jpg", source: "https://example.com/gallery" };
+  const fallback = { url: "https://example.com/another-pool.jpg", caption: "" };
+  const indoor = { id: "indoor", photos: [first] };
+  const outdoor = { id: "outdoor" };
+  const existing = { id: "existing", photos: [fallback] };
+  const facilities = [{ id: "facility", sections: [indoor, outdoor, existing] }];
+  const photos = { indoor: [{ url: first.preview }, second], outdoor: [other], existing: [second], unknown: [first] };
+  applyReviewedPhotos(facilities, photos);
+  applyReviewedPhotos(facilities, photos);
+  assert.deepEqual(indoor.photos, [first, { ...second, cover: false }]);
+  assert.deepEqual(outdoor.photos, [{ ...other, cover: true }]);
+  assert.ok(gallery(facilities[0]).some(photo => photo.url === second.url));
+  assert.deepEqual(facilityThumbnails(facilities).get("existing"), fallback);
+  assert.deepEqual(facilityThumbnails(facilities).get("outdoor"), { ...other, cover: true });
+  assert.equal(Object.hasOwn(other, "cover"), false);
+  assert.equal(Object.hasOwn(second, "cover"), false);
 });
 
 test("Arena Skövde basin temperatures use the degree glyph and distinguish the training pool", async () => {

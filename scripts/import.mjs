@@ -22,6 +22,7 @@ import geography from "../data/sweden-geography.json" with { type: "json" };
 import coverage from "../data/coverage.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
+import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { refreshBabysim } from "./babysim.mjs";
 import { normalizeHolidayRules } from "../src/availability.ts";
 import { applyReviewedSpas } from "../src/model.ts";
@@ -357,6 +358,7 @@ if (duplicates.size) throw new Error("Duplicate facility IDs: " + [...duplicates
 if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");
 applyReviewedContacts(facilities);
 applyReviewedSpas(facilities);
+applyReviewedPhotos(facilities);
 const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
   trySource("Medley group training", () => importMedleyClasses(fetchOfficial, trySource, facilities, today, stamp)),
