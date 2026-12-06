@@ -292,7 +292,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   let primaryPulseStartedAt: number | undefined;
   let primaryPinObserver: IntersectionObserver | undefined;
   let userLocation: L.Marker | undefined;
-  let lastIds = "";
+  let lastFramingIds = "";
   let markerSignature = "";
   const locateControl = document.createElement("div");
   locateControl.className = "map-location-control";
@@ -321,6 +321,14 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
   }
   map.on("moveend resize", syncLocationControl);
+  function syncDetailMarkers() {
+    const bounds = map.getBounds();
+    for (const [id, { point }] of markerBySection) {
+      if (id === primarySectionId || bounds.contains(point.getLatLng())) markers.addLayer(point);
+      else if (markers.hasLayer(point)) markers.removeLayer(point);
+    }
+  }
+  if (primarySectionId) map.on("moveend resize", syncDetailMarkers);
   locate.addEventListener("click", () => {
     locateMessage.hidden = true;
     const restoreFocus = document.activeElement === locate;
@@ -347,7 +355,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   control.addTo(map);
   return {
     update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (id: string, area?: string) => string, directions: string,
-      describe: (result: DirectoryResult, section: Section) => MarkerStatus, locating = false) {
+      describe: (result: DirectoryResult, section: Section) => MarkerStatus, locating = false, framingSections?: ReadonlySet<string>) {
       const positionChanged = Boolean(position) !== Boolean(userLocation);
       locate.disabled = locating && !position;
       if (position) {
@@ -374,10 +382,11 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         const payload = JSON.stringify([id, name, address, location, status, facility.operator, detailUrl, directions]);
         return [{ facility, section, location, status, detailUrl, payload }];
       })).sort((a, b) => a.section.id.localeCompare(b.section.id));
+      const framing = framingSections ? items.filter(item => framingSections.has(item.section.id)) : items;
+      const framingIds = framing.map(item => item.section.id).join("|");
       const signature = JSON.stringify(items.map(item => item.payload));
-      if (signature === markerSignature && (primarySectionId || !positionChanged)) return;
+      if (signature === markerSignature && framingIds === lastFramingIds && (primarySectionId || !positionChanged)) return;
       markerSignature = signature;
-      const bounds = L.latLngBounds([]);
       const visibleIds = new Set(items.map(item => item.section.id));
       for (const [id, { point }] of markerBySection) {
         if (visibleIds.has(id)) continue;
@@ -385,7 +394,6 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         markerBySection.delete(id);
       }
       for (const { facility, section, location, status, detailUrl, payload } of items) {
-        bounds.extend(location);
         const existing = markerBySection.get(section.id);
         if (existing?.payload === payload) continue;
         const label = `${section.name} · ${status.label}`;
@@ -394,12 +402,15 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         const point = existing?.point ?? L.marker(location, { title: label, alt: label, icon: poolIcon(status.kind, nearby),
           zIndexOffset: section.id === primarySectionId ? 500 : 0 });
         if (existing) updatePoolMarker(point, popup, location, label, status.kind, existing.kind, nearby);
-        else point.on("add", () => {
-          const element = point.getElement();
-          if (!element) return;
-          element.setAttribute("aria-label", point.options.title ?? "");
-          element.dataset.mapSection = section.id;
-        }).bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 }).addTo(markers);
+        else {
+          point.on("add", () => {
+            const element = point.getElement();
+            if (!element) return;
+            element.setAttribute("aria-label", point.options.title ?? "");
+            element.dataset.mapSection = section.id;
+          }).bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 });
+          if (!primarySectionId) point.addTo(markers);
+        }
         markerBySection.set(section.id, { point, kind: status.kind, payload });
         const element = point.getElement();
         if (element) {
@@ -408,11 +419,12 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
           element.dataset.mapSection = section.id;
         }
       }
-      const ids = [...visibleIds].join("|");
       clusters?.update(items.map(item => ({ ...item, pin: markerBySection.get(item.section.id)!.point })));
+      const bounds = L.latLngBounds(framing.map(item => item.location));
       if (!primarySectionId && position && (!bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
-      if ((ids !== lastIds || !primarySectionId && positionChanged) && bounds.isValid()) fit(bounds);
-      lastIds = ids;
+      if ((framingIds !== lastFramingIds || !primarySectionId && positionChanged) && bounds.isValid()) fit(bounds);
+      lastFramingIds = framingIds;
+      if (primarySectionId) syncDetailMarkers();
     },
     revealOnPage() {
       if (!primarySectionId) return;

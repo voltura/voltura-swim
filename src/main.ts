@@ -1378,12 +1378,11 @@ function renderDetailMap(venue: Facility, viewport?: ReturnType<SwimMap["viewpor
   const section = detailMapSection(venue, selectedArea());
   if (!section?.location) return;
   const context = ctx();
-  const [result] = findFacilities([venue], initialFilters(), "name", undefined, context.now, context.online);
-  const nearby = findNearbyPools(venue, section.location, context).map(pool => ({
-    ...pool, sections: [pool.nearestSection ?? pool.sections[0]],
-  }));
-  const results = [{ ...result, sections: [section] }, ...nearby];
-  if (map) updateMap(map, results);
+  const nearby = findNearbyPools(venue, section.location, context);
+  const framingSections = new Set([section.id, ...nearby.map(pool => (pool.nearestSection ?? pool.sections[0]).id)]);
+  const results = findFacilities(catalogue!.facilities, initialFilters(), "name", undefined, context.now, context.online)
+    .map(pool => pool.facility.id === venue.id ? { ...pool, sections: [section] } : pool);
+  if (map) updateMap(map, results, framingSections);
   else if (!target.querySelector("#map")) mountMap(target, results, active => {
     if (viewport) active.restoreViewport(viewport);
     if (revealFacilityMapOnMount) {
@@ -1391,11 +1390,12 @@ function renderDetailMap(venue: Facility, viewport?: ReturnType<SwimMap["viewpor
       active.revealOnPage();
     }
     active.highlightPrimaryPin(viewport?.primaryPulseStartedAt);
-  }, section.id);
+  }, { primarySectionId: section.id, framingSections });
 }
 
 function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities>, afterMount: (active: SwimMap) => void,
-  primarySectionId?: string) {
+  detail?: { primarySectionId: string; framingSections: ReadonlySet<string> }) {
+  const primarySectionId = detail?.primarySectionId;
   const errorMessage = `<p class="map-error muted" hidden>${tHtml("mapUnavailable")}</p>`;
   const frame = `<div class="map-frame"><dialog id="map-surface" class="map-surface" aria-label="${tHtml("mapLabel")}" open>
       <div id="map" class="leaflet-shell" aria-label="${tHtml("mapLabel")}"></div></dialog></div>`;
@@ -1416,7 +1416,7 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
       ...(!primarySectionId && mapPreview !== "pins"
         ? { clusterLabel: (count: number) => t("results", { count }) } : {}),
     });
-    updateMap(map, results);
+    updateMap(map, results, detail?.framingSections);
     map.resize();
     afterMount(map);
   }).catch(() => {
@@ -1463,7 +1463,7 @@ function fitFeatures(rows: HTMLElement[]) {
   }
 }
 
-function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) {
+function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>, framingSections?: ReadonlySet<string>) {
   const current = ctx();
   const plan = results[0]?.planned;
   active.update(results, locationFix?.point, t("yourLocation"), (id, area) => areaPath(id, area, plan), t("directions"), (result, section) => {
@@ -1471,7 +1471,7 @@ function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>) 
     return { kind: status.kind, label: statusText(status, current, { planned: Boolean(plan), upcoming: result.facility.upcoming,
       reservationOnly: section.reservationOnly }),
       hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
-  }, locationPending);
+  }, locationPending, framingSections);
 }
 
 function toast(key: Message) {
