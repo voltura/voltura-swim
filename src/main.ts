@@ -1,6 +1,6 @@
 import "./style.css";
 import { addDays, localClock, time } from "./availability";
-import { applyPalette, defaultTheme, isTheme, themeIds, type Theme } from "./appearance";
+import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
 import { firstVisibleCard, observeCardWindow } from "./card-window";
 import { updateCountyMapTooltips } from "./county-map";
 import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
@@ -1706,7 +1706,9 @@ function changeLanguage(language: LanguagePreference) {
 
 function showSettings(showInstall = false) {
   const modes = (["system", "light", "dark"] as const).map(key => [key, t(key)] as [string, string]);
-  const themes = themeIds.map(key => [key, t(key)] as [string, string]);
+  const themeOptions = themeIds.map(theme =>
+    `<option value="${theme}"${theme === settings.theme ? " selected" : ""}><span class="theme-swatch" aria-hidden="true" data-theme="${theme}" style="${themeSwatchStyle(theme)}"></span><span>${tHtml(theme)}</span></option>`
+  ).join("");
   const units: [DistanceUnits, string][] = [["metric", t("metric")], ["imperial", t("imperial")]];
   const selected = displayedLanguage();
   const languageOptions = languageChoices.map(language => {
@@ -1720,7 +1722,7 @@ function showSettings(showInstall = false) {
   modalContent("settings", t("settings"), `<div class="settings-fields">
     <div class="preference-group">
       <label><span>${tHtml("appearance")}</span><select name="preference-mode">${ordinalOptions(modes, settings.mode)}</select></label>
-      <label><span>${tHtml("theme")}</span><select name="preference-theme">${ordinalOptions(themes, settings.theme)}</select></label>
+      <label><span>${tHtml("theme")}</span><select class="theme-select" name="preference-theme">${themeOptions}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>

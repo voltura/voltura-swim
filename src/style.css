@@ -22,18 +22,20 @@
   font-display: swap;
   src: url("https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2") format("woff2");
 }
+:root, .theme-swatch {
+  --background: #eff7f7;
+  --accent: #066575;
+  --tint: #e2f1f0;
+}
 :root {
   --ui-font: "Inter", "Segoe UI", system-ui, sans-serif;
   font-family: var(--ui-font);
   color-scheme: light;
-  --background: #eff7f7;
   --surface: #fff;
   --ink: #122c36;
   --subtle: #435c65;
-  --accent: #066575;
   --accent-strong: #005361;
   --on-accent: var(--surface);
-  --tint: #e2f1f0;
   --edge: #afc8c8;
   --line: #d7e4e6;
   --open-bg: #d7efdd;
@@ -57,18 +59,21 @@
   background: var(--background);
   color: var(--ink);
 }
-:root[data-theme="slate"] { --background:#f1f4f9; --accent:#3f4e88; --accent-strong:#2d3b70; --tint:#e7ebf7; --edge:#b9c3d8; --line:#dce1ec; }
-:root[data-theme="sand"] { --background:#faf4eb; --accent:#8a4228; --accent-strong:#713324; --tint:#f5e5d7; --edge:#d0b8a8; --line:#e6d7cd; }
+:is(:root, .theme-swatch)[data-theme="slate"] { --background:#f1f4f9; --accent:#3f4e88; --accent-strong:#2d3b70; --tint:#e7ebf7; --edge:#b9c3d8; --line:#dce1ec; }
+:is(:root, .theme-swatch)[data-theme="sand"] { --background:#faf4eb; --accent:#8a4228; --accent-strong:#713324; --tint:#f5e5d7; --edge:#d0b8a8; --line:#e6d7cd; }
 :root[data-theme="modern-blue"][data-mode="light"] {
   --page-glow:color-mix(in srgb, var(--background) 78%, var(--accent));
   --page-glow-edge:color-mix(in srgb, var(--background) 92%, var(--accent));
   --page-glow-tail:color-mix(in srgb, var(--background) 90%, var(--accent));
 }
+:root[data-mode="dark"], :root[data-mode="dark"] .theme-swatch {
+  --background:#13282e; --accent:#77dce2; --tint:#29464c;
+}
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --background:#13282e; --surface:#1d353d; --ink:#f2f8f8; --subtle:#bad0d4; --accent:#77dce2; --accent-strong:#a0f4f2;
+  --surface:#1d353d; --ink:#f2f8f8; --subtle:#bad0d4; --accent-strong:#a0f4f2;
   --on-accent:var(--background);
-  --tint:#29464c; --edge:#516e76; --line:#3a555e; --closed-bg:#582e31; --closed-ink:#ffcbcb;
+  --edge:#516e76; --line:#3a555e; --closed-bg:#582e31; --closed-ink:#ffcbcb;
   --open-bg:#2c503b; --open-ink:#cff7d6; --warn-bg:#513c22; --warn-ink:#ffdf9a; --shadow:0 12px 42px #0007;
   --page-glow:color-mix(in srgb, var(--tint) 90%, var(--accent));
   --page-light:color-mix(in srgb, var(--accent-strong) 18%, transparent);
@@ -78,8 +83,8 @@
   --panel-shadow:0 1px 3px #0004;
   --card-hover-shadow:0 4px 8px #000a, 0 10px 24px #000b;
 }
-:root[data-mode="dark"][data-theme="slate"] { --background:#171f30; --surface:#252f45; --accent:#bec7ff; --accent-strong:#d5dcff; --tint:#35405f; --edge:#5a6685; --line:#3e4b66; }
-:root[data-mode="dark"][data-theme="sand"] { --background:#292021; --surface:#362a28; --accent:#ffbc9b; --accent-strong:#ffd4bd; --tint:#48332e; --edge:#71564c; --line:#533f39; }
+:is(:root[data-mode="dark"], :root[data-mode="dark"] .theme-swatch)[data-theme="slate"] { --background:#171f30; --surface:#252f45; --accent:#bec7ff; --accent-strong:#d5dcff; --tint:#35405f; --edge:#5a6685; --line:#3e4b66; }
+:is(:root[data-mode="dark"], :root[data-mode="dark"] .theme-swatch)[data-theme="sand"] { --background:#292021; --surface:#362a28; --accent:#ffbc9b; --accent-strong:#ffd4bd; --tint:#48332e; --edge:#71564c; --line:#533f39; }
 dialog { --scroll-track: var(--surface); }
 @media (forced-colors: none) {
   * { scrollbar-width:thin; scrollbar-color:var(--accent) var(--scroll-track); }
@@ -195,6 +200,12 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
     }
     select option { min-height:44px; padding:9px 10px; border-radius:7px; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
     select option:is(:checked,:focus,:hover) { background:var(--tint); color:var(--ink); }
+    .theme-select option { align-items:center; gap:7px; }
+    .theme-swatch {
+      flex:none; inline-size:24px; block-size:18px; border-radius:4px;
+      border:1px solid color-mix(in srgb, currentColor 35%, transparent);
+      background:linear-gradient(90deg, var(--accent) 42%, var(--tint) 42% 72%, var(--background) 72%);
+    }
   }
 }
 .extra-filters { background:var(--surface); padding:15px; border:1px solid var(--edge); border-radius:12px; margin-top:12px; }
