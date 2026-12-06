@@ -1,10 +1,12 @@
 import { placesThemeNames } from "./appearance";
 import { preferenceTranslations } from "./preference-translations";
-import { favoriteTranslations, geographyTranslations, placesThemeTranslations, plannerTranslations, reportTranslations, translations } from "./translations";
+import { favoriteTranslations, geographyTranslations, openingFilterTranslations, placesThemeTranslations, plannerTranslations, reportTranslations, translations } from "./translations";
 
 export const english = {
   heading: "Find a place to swim", intro: "Swimming pools in Sweden",
   search: "Search by name, address or district", clearSearch: "Clear search", openNow: "Open now", filters: "Filters",
+  openingFilter: "Open", bothOpenAndClosed: "Both open & closed", openingWithin: "Opening within {duration}",
+  openingFilterHint: "Time windows include pools already open.",
   filterNote: "Some pools may be missing from filtered results.", filterHelpTitle: "How filters work",
   filterHelpBody: "A pool may have, **for example, a sauna** even if we haven’t confirmed it. Try removing a filter to see more pools.",
   list: "List", map: "Map", results: "{count} results", oneResult: "{count} result",
@@ -156,7 +158,9 @@ export function translate(locale: Language, message: Message, values: Record<str
   if (message === "clearSearch") return clearSearchLabels[locale];
   if (locale !== "en" && message === "nearestOpen") return `${translate(locale, "nearest")} + ${translate(locale, "availability")}`;
   const text = locale === "en" ? english[message] : (locale === "sv" ? swedishRatings[message] : undefined) ??
-    reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ?? geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ?? plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
+    openingFilterTranslations[locale][message] ?? reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ??
+    geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ??
+    plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];
   return text.replace(/\{(\w+)\}/gu, (token, key: string) => {
     const value = values[key];
     return typeof value === "number" ? new Intl.NumberFormat(locale).format(value) : value ?? token;

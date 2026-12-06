@@ -1,6 +1,29 @@
 import { placesThemes } from "./appearance";
 import type { Language, Message } from "./i18n";
 
+const openingFilterCopy: Record<Exclude<Language, "en">, string> = {
+  sv: "Öppet|Öppna och stängda|Öppnar inom {duration}|Bad som redan är öppna visas också.",
+  da: "Åbent|Åbne og lukkede|Åbner inden for {duration}|Bade der allerede er åbne vises også.",
+  de: "Geöffnet|Geöffnete und geschlossene|Öffnet innerhalb von {duration}|Bereits geöffnete Bäder werden ebenfalls angezeigt.",
+  es: "Apertura|Abiertas y cerradas|Abren en un máximo de {duration}|También se muestran las piscinas que ya están abiertas.",
+  fr: "Ouverture|Ouvertes et fermées|Ouvrent dans les {duration}|Les piscines déjà ouvertes sont aussi affichées.",
+  is: "Opið|Opnar og lokaðar|Opna innan {duration}|Laugar sem eru þegar opnar birtast líka.",
+  it: "Apertura|Aperte e chiuse|Apertura entro {duration}|Sono incluse anche le piscine già aperte.",
+  ja: "営業状況|営業中・営業時間外|{duration}以内に開館|すでに営業中のプールも表示されます。",
+  nl: "Open|Open en gesloten|Opent binnen {duration}|Zwembaden die al open zijn worden ook getoond.",
+  nb: "Åpent|Åpne og stengte|Åpner innen {duration}|Bad som allerede er åpne vises også.",
+  pl: "Otwarcie|Otwarte i zamknięte|Otwarcie w ciągu {duration}|Wyświetlane są też pływalnie, które już są otwarte.",
+  fi: "Aukiolo|Avoinna ja suljettu|Avautuu {duration} kuluessa|Myös jo avoinna olevat uimapaikat näytetään.",
+  "pt-BR": "Abertura|Abertas e fechadas|Abrem em até {duration}|As piscinas que já estão abertas também aparecem.",
+  "pt-PT": "Abertura|Abertas e fechadas|Abrem no prazo de {duration}|As piscinas que já estão abertas também são apresentadas.",
+  "zh-TW": "開放狀態|開放中與未開放|{duration}內開放|已開放的泳池也會顯示。",
+};
+
+export const openingFilterTranslations = Object.fromEntries(Object.entries(openingFilterCopy).map(([locale, copy]) => {
+  const [openingFilter, bothOpenAndClosed, openingWithin, openingFilterHint] = copy.split("|");
+  return [locale, { openingFilter, bothOpenAndClosed, openingWithin, openingFilterHint }];
+})) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
+
 const placesLabels: Record<Exclude<Language, "en">, string> = {
   sv: "Skog|Retroträ|Modern Metall|Modern Svart|Midnatt|Matrix|Blodröd|Bränd Orange|Gyllene Gud|Rosa Pantern",
   da: "Skov|Retrotræ|Moderne metal|Moderne sort|Midnat|Matrix|Blodrød|Brændt orange|Gylden gud|Den lyserøde panter",

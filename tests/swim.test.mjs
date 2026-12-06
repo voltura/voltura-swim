@@ -2626,6 +2626,52 @@ test("nearest open first sorts open and other facilities by distance within each
   assert.deepEqual(names("nearest-open"), names("availability"));
 });
 
+test("opening windows include open pools and verified nearby openings up to each cutoff", () => {
+  const now = new Date("2026-12-06T05:30Z");
+  const point = [59.32, 18.07];
+  const venueAt = (name, start, latitude) => {
+    const venue = openTestVenue(now);
+    venue.name = name;
+    const [section] = venue.sections;
+    section.location = [latitude, point[1]];
+    for (const group of section.hours) group.week = group.week.map(() => [{ start, end: 1020 }]);
+    return venue;
+  };
+  const open = venueAt("Open now", 360, 59.37);
+  const at60 = venueAt("Opens in 60", 450, 59.36);
+  const at90 = venueAt("Opens in 90", 480, 59.35);
+  const at120 = venueAt("Opens in 120", 510, 59.34);
+  const later = venueAt("Opens in 121", 511, 59.33);
+  const unknown = venueAt("Unconfirmed", 360, 59.32);
+  unknown.sections[0].sources = {};
+  at60.sections.push({ ...unknown.sections[0], id: "unknown" });
+  const venues = [open, at60, at90, at120, later, unknown];
+  const search = (mode, online = true) => findFacilities(venues,
+    { ...initialFilters(), open: mode, length: 25 }, "nearest", point, now, online);
+  const names = mode => search(mode).map(result => result.facility.name);
+
+  assert.deepEqual(names(true), ["Open now"]);
+  assert.deepEqual(names(60), ["Opens in 60", "Open now"]);
+  assert.deepEqual(names(90), ["Opens in 90", "Opens in 60", "Open now"]);
+  assert.deepEqual(names(120), ["Opens in 120", "Opens in 90", "Opens in 60", "Open now"]);
+  assert.equal(names(false).length, venues.length);
+  assert.deepEqual(search(120, false), []);
+  const [soon] = search(60);
+  assert.equal(soon.status.kind, "opens");
+  assert.deepEqual(soon.sections.map(section => section.id), ["fixture"]);
+  assert.equal(soon.nearestSection, at60.sections[0]);
+});
+
+test("an opening window can include an opening just after Stockholm midnight", () => {
+  const now = new Date("2026-12-06T22:30Z");
+  const venue = openTestVenue(now);
+  for (const group of venue.sections[0].hours) group.week = group.week.map(() => [{ start: 45, end: 360 }]);
+  const search = open => findFacilities([venue], { ...initialFilters(), open }, "name", undefined, now, true);
+
+  assert.deepEqual(search(60), []);
+  assert.equal(search(90)[0].status.date, "2026-12-07");
+});
+
 test("availability finds the next weekly session after today's final opening", () => {
   const now = new Date("2026-12-04T17:00Z");
   const venue = openTestVenue(now);

@@ -1,4 +1,4 @@
-import { availability, fresh, localClock } from "./availability";
+import { availability, fresh, localClock, minutesUntilLocalTime } from "./availability";
 import { countyName, municipalityCode } from "./geography";
 import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Section } from "./model";
 import { distance, type Point } from "./location";
@@ -6,7 +6,7 @@ import type { PoolRatings } from "./ratings";
 
 export { distance, type Point } from "./location";
 export type Filters = {
-  query: string; open: boolean; spa: boolean; environment: "" | Exclude<Section["environment"], "mixed">;
+  query: string; open: boolean | 60 | 90 | 120; spa: boolean; environment: "" | Exclude<Section["environment"], "mixed">;
   access: "" | "withoutMembership" | "memberSwimming";
   booking: "" | "hideBookingOnly" | "bookingRequired";
   length: number; temperature: number; amenities: Set<AmenityKey>; operator: string; plan?: { date: string; minute: number };
@@ -23,7 +23,8 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   const terms = foldSearchText(filters.query).split(/\s+/u).filter(Boolean);
   const amenities = [...filters.amenities];
   const visitTime = filters.plan ?? localClock(now);
-  const at = filters.open || filters.plan ? visitTime : undefined;
+  const at = filters.open === true || filters.plan ? visitTime : undefined;
+  const openingWithin = !filters.plan && typeof filters.open === "number" ? filters.open : 0;
   if (filters.radius && !location) return [];
   const result = facilities.flatMap(facility => {
     if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
@@ -73,12 +74,19 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
           hours.poolLength === swimmingLength(pool) && Boolean(hours.poolLength) || hours.poolKind === pool.kind && Boolean(pool.kind)));
     };
     const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], visitTime, includeHours)]));
-    const status = sections.length === 1 ? sectionStatuses.get(sections[0].id)!
-      : availability(facility, now, online, sections, visitTime, includeHours);
     const availableSections = (filters.open || filters.plan)
-      ? sections.filter(section => sectionStatuses.get(section.id)?.kind === "open")
+      ? sections.filter(section => {
+        const status = sectionStatuses.get(section.id)!;
+        if (status.kind === "open") return true;
+        if (!openingWithin || status.kind !== "opens" || status.date === undefined || status.start === undefined) return false;
+        return (minutesUntilLocalTime(now, status.date, status.start, true) ?? Infinity) <= openingWithin;
+      })
       : sections;
-    if ((filters.open || filters.plan) && (status.kind !== "open" || !availableSections.length)) return [];
+    if (!availableSections.length) return [];
+    const statusSections = openingWithin ? availableSections : sections;
+    const status = statusSections.length === 1 ? sectionStatuses.get(statusSections[0].id)!
+      : availability(facility, now, online, statusSections, visitTime, includeHours);
+    if (at && status.kind !== "open") return [];
     const laneInfo = filters.plan ? availableSections.flatMap(section => currentWindows(section).flatMap(({ length, window }) =>
       (!filters.length || length === filters.length) && window.publicLanes !== null ? [{ length, count: window.publicLanes }] : [])) : [];
     const entrances = location ? availableSections.filter(section => sectionStatuses.get(section.id)?.kind === status.kind).map(section => ({

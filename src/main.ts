@@ -63,6 +63,7 @@ let release = "", retryTimer = 0, retryCount = 0;
 const reportUrl = "https://voltura.se/swim/swim-report.php";
 const correctionMaxLength = 1000;
 const defaultSort: Sort = "availability";
+const openingFilterOptions = [true, 60, 90, 120, false] as const satisfies readonly Filters["open"][];
 const usesDistanceSort = (value?: Sort): value is "nearest" | "nearest-open" =>
   value === "nearest" || value === "nearest-open";
 const savedDirectory = restoreDirectoryState();
@@ -268,10 +269,11 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
     if (!saved) return fallback;
     const today = localClock(new Date()).date;
     const plan = saved.plan;
+    const open = openingFilterOptions.find(value => value === saved.open) ?? false;
     const restoredFilters = {
       ...defaults,
       query: typeof saved.query === "string" ? saved.query : defaults.query,
-      open: saved.open === true,
+      open,
       spa: saved.spa === true,
       environment: saved.environment === "indoor" || saved.environment === "outdoor" ? saved.environment : defaults.environment,
       access: saved.access === "memberSwimming" || saved.access === "withoutMembership" ? saved.access : defaults.access,
@@ -282,7 +284,7 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
       operator: typeof saved.operator === "string" ? saved.operator : defaults.operator,
       radius: !defaults.county && [10, 25, 50, 100].includes(saved.radius ?? 0) ? saved.radius! : defaults.radius,
       exclude: typeof saved.exclude === "string" ? saved.exclude : undefined,
-      plan: !saved.open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, 31)
+      plan: !open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, 31)
         && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440 ? plan : undefined,
     } satisfies Filters;
     // Older versions saved Open first even when the user had made no choice.
@@ -442,6 +444,15 @@ function directoryPickerField(key: DirectoryPicker) {
   </div>`;
 }
 
+function openingFilterLabel(value: Filters["open"]) {
+  if (value === true) return t("openNow");
+  if (value === false) return t("bothOpenAndClosed");
+  const duration = new Intl.NumberFormat(locale, {
+    style: "unit", unit: value === 120 ? "hour" : "minute", unitDisplay: "long",
+  }).format(value === 120 ? 2 : value);
+  return t("openingWithin", { duration });
+}
+
 function filtersForm() {
   return `<div class="extra-filters" id="extra-filters"${extraOpen ? "" : " hidden"}>
     ${filterDisclosure()}
@@ -458,6 +469,12 @@ function filtersForm() {
       <label>${tHtml("swimBooking")}<select name="booking">
       ${ordinalOptions([["", t("any")], ["hideBookingOnly", t("hideBookingOnly")], ["bookingRequired", t("bookingRequired")]], filters.booking)}
       </select></label>
+      <div class="opening-filter-field">
+        <label for="opening-filter">${tHtml("openingFilter")}<select id="opening-filter" name="open" aria-describedby="opening-filter-hint">
+        ${ordinalOptions(openingFilterOptions.map(value => [String(value), openingFilterLabel(value)]), String(filters.open))}
+        </select></label>
+        <p id="opening-filter-hint" class="muted">${tHtml("openingFilterHint")}</p>
+      </div>
     </div>
     <fieldset class="geography-fields"><legend>${tHtml("location")}</legend><div class="field-selects">
       ${directoryPickerField("county")}${directoryPickerField("municipality")}
@@ -554,7 +571,7 @@ function catalogueView(activeView = view, sampleCard?: string) {
       <button type="button" class="icon-button search-clear" data-action="clear-search" aria-label="${tHtml("clearSearch")}"${example || !filters.query ? " hidden" : ""}>${icon("close", 19)}</button>
     </div>
     <div class="controls"><div class="quick-filters">
-       <button class="button open-filter" data-action="open-filter" aria-pressed="${filters.open}">${icon("clock", 20)}${tHtml("openNow")}</button>
+       <button class="button open-filter" data-action="open-filter" aria-pressed="${filters.open === true}">${icon("clock", 20)}${tHtml("openNow")}</button>
        <button class="button" data-action="filters" aria-expanded="${extraOpen}" aria-controls="extra-filters">${icon("sliders", 19)}${tHtml("filters")}<span class="filter-count" hidden></span>${icon("down", 14)}</button>
        <button class="button plan-button" data-action="plan" aria-expanded="${plannerOpen}" aria-controls="planner">${icon("calendar", 19)}${tHtml("plan")}${icon("down", 14)}</button>
     </div>${directoryViewControls(activeView)}</div>
@@ -884,13 +901,13 @@ function syncFilters() {
   const extraPanel = root.querySelector<HTMLElement>("#extra-filters");
   if (extraPanel) extraPanel.hidden = !extraOpen;
   syncResultFilterNote();
-  root.querySelector('[data-action="open-filter"]')?.setAttribute("aria-pressed", String(filters.open));
+  root.querySelector('[data-action="open-filter"]')?.setAttribute("aria-pressed", String(filters.open === true));
   root.querySelector('[data-action="plan"]')?.setAttribute("aria-expanded", String(plannerOpen));
   const planPanel = root.querySelector<HTMLElement>("#planner");
   if (planPanel) planPanel.hidden = !plannerOpen;
   for (const select of root.querySelectorAll<HTMLSelectElement>("#extra-filters select")) {
     if (select.name === "radius") select.value = String(filters.radius || 50);
-    else select.value = String(filters[select.name as "environment" | "access" | "booking" | "length" | "temperature"]);
+    else select.value = String(filters[select.name as "environment" | "access" | "booking" | "length" | "temperature" | "open"]);
   }
   for (const key of ["operator", "county", "municipality"] as const) {
     const value = root.querySelector(`#${key}-value`);
@@ -912,13 +929,13 @@ function renderChips(current = filters) {
   const focusKey = chips.contains(focused) ? focused?.dataset.remove ?? focused?.dataset.action : undefined;
   const badge = root.querySelector<HTMLElement>(".filter-count");
   if (badge) {
-    const filterCount = [current.environment, current.access, current.booking, current.length, current.temperature, current.spa,
+    const filterCount = [current.open, current.environment, current.access, current.booking, current.length, current.temperature, current.spa,
       current.operator, current.county || current.municipality || current.radius].filter(Boolean).length + current.amenities.size;
     badge.hidden = !filterCount;
     badge.textContent = filterCount ? new Intl.NumberFormat(locale).format(filterCount) : "";
   }
   const items = Object.entries({
-    query: current.query.trim(), open: current.open ? t("openNow") : "",
+    query: current.query.trim(), open: current.open ? openingFilterLabel(current.open) : "",
     environment: current.environment ? t(current.environment) : "",
     access: current.access ? t(current.access) : "",
     booking: current.booking ? t(current.booking) : "",
@@ -1828,6 +1845,13 @@ function clearPlan() {
   plannerOpen = false;
 }
 
+function setOpeningFilter(value: Filters["open"]) {
+  filters.open = value;
+  if (value) clearPlan();
+  syncFilters();
+  renderResults();
+}
+
 function refreshPlanDates(today: string) {
   if (!filters.plan) return;
   if (filters.plan.date < today) {
@@ -2151,12 +2175,7 @@ document.addEventListener("click", event => {
     extraOpen = !extraOpen;
     syncFilters();
   }
-  if (action === "open-filter") {
-    filters.open = !filters.open;
-    if (filters.open) clearPlan();
-    syncFilters();
-    renderResults();
-  }
+  if (action === "open-filter") setOpeningFilter(filters.open !== true);
   if (action === "plan") togglePlanner();
   if (action === "density" && view === "list") toggleListDensity();
   if (action === "toggle-favorites") {
@@ -2365,6 +2384,8 @@ document.addEventListener("change", event => {
   } else if (control.name === "radius") {
     filters.radius = Number(control.value);
     renderResults();
+  } else if (control.id === "opening-filter") {
+    setOpeningFilter(openingFilterOptions.find(value => String(value) === control.value) ?? false);
   } else if (control.name === "environment") { filters.environment = control.value as typeof filters.environment; renderResults(); }
   else if (control.name === "access") { filters.access = control.value as typeof filters.access; renderResults(); }
   else if (control.name === "booking") { filters.booking = control.value as typeof filters.booking; renderResults(); }

@@ -204,6 +204,8 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 }
 .field-selects label, .field-selects select, .directory-picker-field { min-width:0; }
 .field-selects select { width:100%; }
+.opening-filter-field { grid-column:span 2; min-width:0; }
+.opening-filter-field .muted { font-size:.88rem; margin-top:5px; }
 .button.directory-picker-trigger { justify-content:space-between; min-width:0; padding:8px 10px; min-height:42px; font-weight:630; text-align:start; }
 .directory-picker-trigger > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .directory-picker-trigger > svg { flex:none; color:var(--accent-strong); }

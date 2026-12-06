@@ -252,11 +252,12 @@ export function time(minute: number) {
   return `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
 }
 
-export function minutesUntilLocalTime(now: Date, date: string, target: number) {
+export function minutesUntilLocalTime(now: Date, date: string, target: number, includeTomorrow = false) {
   const clock = localClock(now);
-  if (date !== clock.date || target <= clock.minute) return undefined;
+  const sameDay = date === clock.date;
+  if (sameDay ? target <= clock.minute : !includeTomorrow || date !== addDays(clock.date, 1)) return undefined;
   const minuteMs = 60_000;
-  const estimatedMinute = Math.floor(now.getTime() / minuteMs) + target - clock.minute;
+  const estimatedMinute = Math.floor(now.getTime() / minuteMs) + target - clock.minute + (sameDay ? 0 : 1440);
   // Stockholm changes its UTC offset by one hour at the daylight-saving transitions.
   for (const adjustment of [-60, 0, 60]) {
     const candidate = new Date((estimatedMinute + adjustment) * minuteMs);
