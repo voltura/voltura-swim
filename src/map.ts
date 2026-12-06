@@ -35,11 +35,13 @@ function clusterList(locations: MapLocation[]) {
   return list;
 }
 
-function createClusters(map: L.Map, markers: L.LayerGroup, label: (count: number) => string) {
+function createClusters(map: L.Map, markers: L.LayerGroup, label: (count: number) => string,
+  primaryLocation?: () => L.LatLng | undefined) {
   const layer = L.layerGroup().addTo(map);
   const clusters = new Map<string, { marker: L.Marker; locations: ClusterLocation[] }>();
   const clusterBySection = new Map<string, L.Marker>();
   let locations: ClusterLocation[] = [];
+  let ungroupedZoom: number | undefined;
   let openList: { key: string; popup: L.Popup } | undefined;
 
   function activate(key: string) {
@@ -79,16 +81,25 @@ function createClusters(map: L.Map, markers: L.LayerGroup, label: (count: number
 
   const render = () => {
     clusterBySection.clear();
+    const bounds = primaryLocation ? map.getBounds() : undefined;
+    const primary = primaryLocation?.();
+    const primaryCenter = primary && map.latLngToContainerPoint(primary).subtract([0, 13]);
+    const grouping = ungroupedZoom === undefined || map.getZoom() < ungroupedZoom;
     const groups: { anchor: L.Point; locations: ClusterLocation[] }[] = [];
     for (const location of locations) {
+      if (bounds && !bounds.contains(location.location)) {
+        if (markers.hasLayer(location.pin)) markers.removeLayer(location.pin);
+        continue;
+      }
       const anchor = map.project(location.location);
-      const group = groups.find(candidate => candidate.anchor.distanceTo(anchor) <= 48);
+      const group = grouping ? groups.find(candidate => candidate.anchor.distanceTo(anchor) <= 48) : undefined;
       if (group) group.locations.push(location);
       else groups.push({ anchor, locations: [location] });
     }
 
     const activeKeys = new Set<string>();
-    for (const { locations: members } of groups) {
+    for (const group of groups) {
+      const { locations: members } = group;
       if (members.length === 1) {
         const { pin } = members[0];
         if (!markers.hasLayer(pin)) markers.addLayer(pin);
@@ -98,14 +109,31 @@ function createClusters(map: L.Map, markers: L.LayerGroup, label: (count: number
       const key = JSON.stringify(members.map(item => item.section.id));
       activeKeys.add(key);
       // Keep circles at the separated group anchors. Zooming still uses the group's center.
-      const location = members[0].location;
+      const count = members.length;
+      const size = count >= 100 ? 48 : count >= 10 ? 42 : 36;
+      let location: L.LatLngExpression = members[0].location;
+      if (primaryCenter) {
+        const anchor = map.latLngToContainerPoint(location);
+        const radius = size / 2;
+        const gap = radius + 18;
+        const offset = anchor.subtract(primaryCenter);
+        if (Math.abs(offset.x) < gap && Math.abs(offset.y) < gap) {
+          const dx = offset.x < 0 ? -gap : gap;
+          const dy = offset.y < 0 ? -gap : gap;
+          const viewport = map.getSize();
+          const candidates = [L.point(dx, 0), L.point(-dx, 0), L.point(0, dy), L.point(0, -dy)].map(delta => primaryCenter.add(delta))
+            .filter(point => point.x >= radius && point.x <= viewport.x - radius && point.y >= radius && point.y <= viewport.y - radius);
+          const clear = candidates.find(point => groups.every(other => other === group ||
+            point.distanceTo(map.latLngToContainerPoint(other.locations[0].location)) >= radius + 24));
+          const shifted = clear ?? candidates[0];
+          if (shifted) location = map.containerPointToLatLng(shifted);
+        }
+      }
       let cluster = clusters.get(key);
       if (cluster) {
         cluster.locations = members;
         if (!cluster.marker.getLatLng().equals(location)) cluster.marker.setLatLng(location);
       } else {
-        const count = members.length;
-        const size = count >= 100 ? 48 : count >= 10 ? 42 : 36;
         const text = label(count);
         const marker = L.marker(location, {
           title: text,
@@ -142,11 +170,12 @@ function createClusters(map: L.Map, markers: L.LayerGroup, label: (count: number
     popup.setLatLng(cluster.marker.getLatLng()).setContent(list);
     if (section) [...list.querySelectorAll("a")].find(link => link.dataset.mapSection === section)?.focus({ preventScroll: true });
   };
-  map.on("zoomend", render);
+  map.on(primaryLocation ? "moveend resize" : "zoomend", render);
   return {
     markerFor(section: string) { return clusterBySection.get(section); },
-    update(next: ClusterLocation[]) {
+    update(next: ClusterLocation[], openingZoom?: number) {
       locations = next;
+      ungroupedZoom = openingZoom;
       render();
     },
   };
@@ -288,11 +317,13 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   base.addTo(map);
   const markers = L.layerGroup().addTo(map);
   const markerBySection = new Map<string, { point: L.Marker; kind: string; payload: string }>();
-  const clusters = controls.clusterLabel ? createClusters(map, markers, controls.clusterLabel) : undefined;
+  const primaryLocation = primarySectionId ? () => markerBySection.get(primarySectionId)?.point.getLatLng() : undefined;
+  const clusters = controls.clusterLabel ? createClusters(map, markers, controls.clusterLabel, primaryLocation) : undefined;
   let primaryPulseStartedAt: number | undefined;
   let primaryPinObserver: IntersectionObserver | undefined;
   let userLocation: L.Marker | undefined;
   let lastFramingIds = "";
+  let openingZoom: number | undefined;
   let markerSignature = "";
   const locateControl = document.createElement("div");
   locateControl.className = "map-location-control";
@@ -317,8 +348,10 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     if (primarySectionId && marker) marker.tabIndex = positionVisible ? 0 : -1;
     locate.hidden = positionVisible;
   }
+  const fitPadding = L.point(28, 28);
+  const maxFitZoom = 14;
   function fit(bounds: L.LatLngBounds) {
-    map.fitBounds(bounds, { maxZoom: 14, padding: [28, 28], animate: false });
+    map.fitBounds(bounds, { maxZoom: maxFitZoom, padding: fitPadding, animate: false });
   }
   map.on("moveend resize", syncLocationControl);
   function syncDetailMarkers() {
@@ -328,7 +361,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       else if (markers.hasLayer(point)) markers.removeLayer(point);
     }
   }
-  if (primarySectionId) map.on("moveend resize", syncDetailMarkers);
+  if (primarySectionId && !clusters) map.on("moveend resize", syncDetailMarkers);
   locate.addEventListener("click", () => {
     locateMessage.hidden = true;
     const restoreFocus = document.activeElement === locate;
@@ -409,7 +442,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
             element.setAttribute("aria-label", point.options.title ?? "");
             element.dataset.mapSection = section.id;
           }).bindPopup(popup, { autoPanPadding: [16, 16], maxWidth: 250 });
-          if (!primarySectionId) point.addTo(markers);
+          if (!nearby) point.addTo(markers);
         }
         markerBySection.set(section.id, { point, kind: status.kind, payload });
         const element = point.getElement();
@@ -419,12 +452,20 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
           element.dataset.mapSection = section.id;
         }
       }
-      clusters?.update(items.map(item => ({ ...item, pin: markerBySection.get(item.section.id)!.point })));
       const bounds = L.latLngBounds(framing.map(item => item.location));
       if (!primarySectionId && position && (!bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
-      if ((framingIds !== lastFramingIds || !primarySectionId && positionChanged) && bounds.isValid()) fit(bounds);
+      const needsFit = (framingIds !== lastFramingIds || !primarySectionId && positionChanged) && bounds.isValid();
+      if (primarySectionId && needsFit) {
+        openingZoom = Math.min(maxFitZoom, map.getBoundsZoom(bounds, false, fitPadding.multiplyBy(2)));
+      }
+      if (clusters) {
+        const otherPins = items.filter(item => item.section.id !== primarySectionId)
+          .map(item => ({ ...item, pin: markerBySection.get(item.section.id)!.point }));
+        clusters.update(otherPins, openingZoom);
+      }
+      if (needsFit) fit(bounds);
       lastFramingIds = framingIds;
-      if (primarySectionId) syncDetailMarkers();
+      if (primarySectionId && !clusters) syncDetailMarkers();
     },
     revealOnPage() {
       if (!primarySectionId) return;

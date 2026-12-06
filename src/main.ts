@@ -1413,8 +1413,7 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
       locateLabel: t("mapLocate"), locateError: t("mapLocationUnavailable"),
       zoom: { in: t("zoomIn"), out: t("zoomOut") }, leafletAbout: t("leafletAbout"), closePopup: t("close"),
       requestLocation: useLocation, primarySectionId,
-      ...(!primarySectionId && mapPreview !== "pins"
-        ? { clusterLabel: (count: number) => t("results", { count }) } : {}),
+      clusterLabel: mapPreview === "pins" ? undefined : count => t("results", { count }),
     });
     updateMap(map, results, detail?.framingSections);
     map.resize();
