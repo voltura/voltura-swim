@@ -10,6 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -24,4 +25,23 @@ jobs:
         run: |
           php tests/swim-report.test.php
           php tests/swim-ratings.test.php
+      - name: Check collector activation and retention when affected
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- \
+            deploy data scripts public/data/catalog.v1.json \
+            src/availability.ts src/model.ts src/photos.ts 'src/catalogue-schema.*' 'src/source-*' \
+            package.json package-lock.json .npmrc .node-version .gitattributes .github/workflows/check.yml; then
+            exit 0
+          fi
+          python3 -B -m unittest discover -s deploy/collector-release
       - run: npm run build
+      - name: Check the published app in Chromium when affected
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- \
+            src public data index.html vite.config.ts tsconfig.json package.json package-lock.json .node-version \
+            scripts/publish.mjs scripts/search-pages.mjs scripts/sw.template.js scripts/theme-assets.mjs scripts/catalog-snapshot.mjs \
+            tests/browser .github/workflows/check.yml; then
+            exit 0
+          fi
+          npx playwright install --with-deps --only-shell chromium
+          npm run test:browser

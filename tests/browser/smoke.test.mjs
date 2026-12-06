@@ -1,0 +1,186 @@
+import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
+import { after, before, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { preview } from "vite";
+
+const root = new URL("../../", import.meta.url);
+const catalogueFile = new URL("public/data/catalog.v1.json", root);
+const dataHost = "https://voltura.se/swim/";
+const ratingsUrl = dataHost + "swim-ratings.php";
+const reportUrl = dataHost + "swim-report.php";
+const poolId = "eriksdalsbadet";
+const poolName = "Eriksdalsbadet";
+const transparent = "rgba(0, 0, 0, 0)";
+
+let server, browser, origin, catalogue;
+
+before(async () => {
+  await access(new URL("dist/sw.js", root)).catch(() => {
+    throw new Error("Run npm run build before npm run test:browser.");
+  });
+  const { generatedAt } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  catalogue = { version: 1, release: generatedAt.replace(/[-:.]/gu, ""), generatedAt, publishedAt: generatedAt };
+  server = await preview({
+    root: fileURLToPath(root), configFile: false, appType: "mpa", logLevel: "error",
+    preview: { host: "127.0.0.1", port: 0, open: false },
+  });
+  origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+  browser = await chromium.launch({ headless: true });
+});
+
+after(async () => {
+  try { await browser?.close(); }
+  finally { await server?.close(); }
+});
+
+function reply(route, json, status = 200) {
+  return route.fulfill({ json, status, headers: { "access-control-allow-origin": origin } });
+}
+
+async function openPage(t, options = {}) {
+  const context = await browser.newContext({
+    locale: "en-US", timezoneId: "Europe/Stockholm", viewport: { width: 1440, height: 900 },
+    serviceWorkers: "block", ...options,
+  });
+  t.after(() => context.close());
+  await context.addInitScript(() => localStorage.setItem("voltura-swim-welcome-seen", "1"));
+  // Serve fixtures for the public contracts and keep every browser request local.
+  await context.route("**/*", route => {
+    const url = route.request().url();
+    if (new URL(url).origin === origin) return route.continue();
+    if (url === dataHost + "data/current.v1.json") return reply(route, catalogue);
+    if (url === `${dataHost}data/releases/${catalogue.release}/catalog.v1.json`) {
+      return route.fulfill({ path: fileURLToPath(catalogueFile), headers: { "access-control-allow-origin": origin } });
+    }
+    if (url === ratingsUrl && route.request().method() === "GET") return reply(route, { ratings: {} });
+    return route.abort();
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  page.setDefaultNavigationTimeout(10000);
+  return page;
+}
+
+async function openDirectory(page) {
+  await page.goto(origin, { waitUntil: "domcontentloaded" });
+  await page.locator("#filtered-cards .card").first().waitFor();
+}
+
+test("the directory keeps a search through pool and fullscreen map navigation", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const search = page.getByRole("searchbox", { name: "Search by name, address or district" });
+  await search.fill(poolName);
+  const result = page.locator("#filtered-cards").getByRole("link", { name: poolName, exact: true });
+  await result.click();
+  await page.waitForURL(`${origin}/bad/${poolId}/`);
+  await page.getByRole("heading", { name: poolName, exact: true }).waitFor();
+  await page.getByRole("link", { name: "Back to pools" }).click();
+  await result.waitFor();
+  assert.equal(await search.inputValue(), poolName);
+
+  await page.getByRole("button", { name: "Map", exact: true }).click();
+  await page.getByRole("button", { name: "Open fullscreen map" }).click();
+  assert.equal(await page.locator(".map-surface").evaluate(dialog => dialog.matches(":modal")), true);
+  assert.equal(await page.evaluate(() => !!document.elementFromPoint(30, 30)?.closest(".map-surface")), true);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "List", exact: true }).click();
+  await result.waitFor();
+  assert.equal(await search.inputValue(), poolName);
+});
+
+test("the header is sticky on desktop and its color control works by keyboard and touch", async t => {
+  const page = await openPage(t, { colorScheme: "dark" });
+  await openDirectory(page);
+  const mode = page.getByRole("button", { name: "Dark mode", exact: true });
+  const background = button => button.evaluate(element => getComputedStyle(element).backgroundColor);
+  assert.equal(await mode.getAttribute("aria-pressed"), "true");
+  assert.equal(await background(mode), transparent);
+  await page.evaluate(() => window.scrollTo(0, 900));
+  assert.ok(await page.evaluate(() => scrollY > 0));
+  assert.equal((await page.getByRole("banner").boundingBox()).y, 0);
+  await mode.hover();
+  assert.notEqual(await background(mode), transparent);
+  assert.equal(await page.getByRole("tooltip").textContent(), "Dark mode");
+  await page.mouse.move(10, 250);
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  assert.equal(await mode.evaluate(button => button.matches(":focus-visible")), true);
+  assert.notEqual(await background(mode), transparent);
+  await page.keyboard.press("Space");
+  assert.equal(await mode.getAttribute("aria-pressed"), "false");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  assert.equal(await mode.getAttribute("aria-pressed"), "false");
+
+  const phone = await openPage(t, { colorScheme: "dark", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await openDirectory(phone);
+  const phoneMode = phone.getByRole("button", { name: "Dark mode", exact: true });
+  await phoneMode.tap();
+  assert.equal(await phoneMode.getAttribute("aria-pressed"), "false");
+  assert.equal(await background(phoneMode), transparent);
+  await phone.evaluate(() => window.scrollTo(0, 900));
+  assert.ok((await phone.getByRole("banner").boundingBox()).y < 0);
+});
+
+test("ratings and reports handle failed responses and successful retries", async t => {
+  const page = await openPage(t);
+  const votes = [], reports = [];
+  let rating = { count: 0, average: 0 };
+  await page.context().route(ratingsUrl, route => {
+    if (route.request().method() === "GET") return reply(route, { ratings: { [poolId]: rating } });
+    const vote = route.request().postDataJSON();
+    votes.push(vote);
+    if (votes.length === 1) return reply(route, {}, 503);
+    rating = vote.stars === null ? { count: 0, average: 0 } : { count: 1, average: vote.stars };
+    return reply(route, rating);
+  });
+  await page.context().route(reportUrl, route => {
+    reports.push(route.request().postDataJSON());
+    return reports.length === 1 ? reply(route, { ok: false }, 503) : reply(route, { ok: true });
+  });
+  await page.goto(`${origin}/bad/${poolId}/`, { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Rate this place", exact: true }).click();
+  const star = page.getByRole("button", { name: "Rate 4 out of 5" });
+  await star.click();
+  await page.getByText("Could not save your rating. Try again.", { exact: true }).waitFor();
+  assert.equal(await star.getAttribute("aria-pressed"), "false");
+  await star.click();
+  await page.getByText("Rating saved", { exact: true }).waitFor();
+  assert.equal(await star.getAttribute("aria-pressed"), "true");
+  await page.getByRole("button", { name: "Remove my rating" }).click();
+  await page.getByText("Rating removed", { exact: true }).waitFor();
+  assert.deepEqual(votes.map(({ facility, stars }) => [facility, stars]), [[poolId, 4], [poolId, 4], [poolId, null]]);
+
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByRole("button", { name: "Suggest a correction", exact: true }).click();
+  const correction = page.getByRole("dialog", { name: "Suggest a correction" });
+  const details = correction.getByRole("textbox", { name: "What should change?" });
+  await details.fill("Smoke test correction");
+  const submit = correction.getByRole("button", { name: "Send suggestion" });
+  await submit.click();
+  const failure = correction.locator(".report-response[data-error]");
+  await failure.waitFor();
+  assert.equal(await failure.textContent(), "The report could not be sent. Please try again.");
+  assert.equal(await details.inputValue(), "Smoke test correction");
+  await submit.click();
+  const success = correction.locator(".report-response:not([data-error]):not([hidden])");
+  await success.waitFor();
+  assert.equal(await success.textContent(), "Thanks! We received your suggestion.");
+  assert.deepEqual(reports.map(({ type, name, details }) => [type, name, details]),
+    Array.from({ length: 2 }, () => ["correction", poolName, "Smoke test correction"]));
+});
+
+test("the installed service worker can reload the directory and its catalogue offline", async t => {
+  const page = await openPage(t, { serviceWorkers: "allow" });
+  await openDirectory(page);
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
+  await page.context().route(`${dataHost}data/**`, route => route.abort("internetdisconnected"));
+  await page.context().setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.getByText("Offline. Live availability is unconfirmed.", { exact: true }).waitFor();
+  await page.getByRole("searchbox").fill(poolName);
+  await page.locator("#filtered-cards").getByRole("link", { name: poolName, exact: true }).waitFor();
+});

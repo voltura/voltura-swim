@@ -36,7 +36,7 @@ npx playwright install chromium
 npm run import
 ```
 
-Run `npm test` for the test suite or `npm run build` to generate the site and shareable facility pages in `dist/`.
+Run `npm run build` to generate the site and shareable facility pages in `dist/`. See the [verification guide](docs/verification.md) for focused checks and the headless browser smoke suite.
 
 ## Data and deployment
 

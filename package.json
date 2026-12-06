@@ -8,7 +8,8 @@
     "import": "node scripts/import.mjs",
     "build": "tsc --noEmit && vite build && node scripts/publish.mjs",
     "lint": "oxlint -D correctness src scripts deploy/lenovo-refresh tests vite.config.ts",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser/smoke.test.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4"
