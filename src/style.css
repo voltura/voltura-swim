@@ -125,7 +125,8 @@ h1,h2,h3,h4,p { margin: 0; }
 @media (min-width:1024px) {
   :root { scroll-padding-top:max(70px, 4.375rem); }
   .topbar { position:sticky; top:0; z-index:6; }
-  :root[data-page-scrolled] .topbar { box-shadow:var(--panel-shadow); }
+  :root[data-page-scrolled] .topbar { box-shadow:0 4px 10px rgb(20 33 48 / 24%); }
+  :root[data-page-scrolled][data-mode="dark"] .topbar { box-shadow:0 5px 12px rgb(0 0 0 / 60%); }
 }
 .page { max-width: 1120px; min-height: calc(100dvh - 175px); margin:auto; padding: 29px 26px 36px; }
 .title { margin-bottom:27px; }
