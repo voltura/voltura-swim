@@ -125,6 +125,32 @@ test("the header is sticky on desktop and its color control works by keyboard an
   assert.ok((await phone.getByRole("banner").boundingBox()).y < 0);
 });
 
+test("the language tooltip shows English once for automatic and explicit English", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const globe = page.locator('.topbar [data-action="language"]');
+  const dialog = page.locator("#dialog");
+  const tooltip = page.getByRole("tooltip");
+
+  async function checkTooltip(expected) {
+    await page.mouse.move(10, 250);
+    await globe.hover();
+    await tooltip.waitFor();
+    assert.equal(await tooltip.textContent(), expected);
+  }
+
+  await checkTooltip("Language");
+  await globe.click();
+  await dialog.getByRole("button", { name: "English", exact: true }).click();
+  await dialog.waitFor({ state: "hidden" });
+  await checkTooltip("Language");
+
+  await globe.click();
+  await dialog.getByRole("button", { name: "Svenska", exact: true }).click();
+  await dialog.waitFor({ state: "hidden" });
+  await checkTooltip("Language · Språk");
+});
+
 test("ratings and reports handle failed responses and successful retries", async t => {
   const page = await openPage(t);
   const votes = [], reports = [];
