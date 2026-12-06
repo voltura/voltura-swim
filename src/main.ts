@@ -637,10 +637,10 @@ function nearestCoverageArea() {
   return select?.value === "nearest";
 }
 
-function render(revealFacilityMap = false) {
+function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
   const listPosition = !selectedFacility && view === "list" ? expandedListPosition() : undefined;
   revealFacilityMapOnMount = revealFacilityMap;
-  const search = root.querySelector<HTMLInputElement>("#query");
+  const search = restoreSearchFocus ? root.querySelector<HTMLInputElement>("#query") : null;
   const selection = search && document.activeElement === search
     ? { start: search.selectionStart, end: search.selectionEnd, direction: search.selectionDirection } : undefined;
   cancelFavoriteReorder?.();
@@ -683,7 +683,7 @@ function render(revealFacilityMap = false) {
   if (!selectedFacility && (!browse || guide)) {
     if (!guide) syncFilters();
     renderResults(listPosition);
-    if (selection) {
+    if (selection && !guide) {
       const input = root.querySelector<HTMLInputElement>("#query")!;
       input.focus({ preventScroll: true });
       input.setSelectionRange(selection.start, selection.end, selection.direction ?? undefined);
@@ -1319,13 +1319,13 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
         : focusFeatures ? card?.querySelector<HTMLElement>(".more-features:not([hidden])")
         : focusOperator ? card?.querySelector<HTMLElement>(".operator-filter")
         : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
-      (next ?? card?.querySelector<HTMLElement>("h2 a") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+      (next ?? card?.querySelector<HTMLElement>("h2 a") ?? directoryFocusTarget())?.focus({ preventScroll: true });
     } else if (resultNavigation) {
       const selector = resultNavigation.id ? "#matching-results-heading" : `[data-action="${resultNavigation.dataset.action}"]`;
       target.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
     } else if (pagingAction) {
       const restorePagingFocus = () => (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]:enabled`) ??
-        target.querySelector<HTMLElement>(".more-results button:enabled") ?? root.querySelector<HTMLElement>("#query"))?.focus({ preventScroll: true });
+        target.querySelector<HTMLElement>(".more-results button:enabled") ?? directoryFocusTarget())?.focus({ preventScroll: true });
       if (guide && pagingAction === "back-to-top") requestAnimationFrame(restorePagingFocus);
       else restorePagingFocus();
     }
@@ -1788,12 +1788,16 @@ function updatePhotoCaption() {
   if (caption) { caption.textContent = copy.text; caption.lang = copy.lang; }
 }
 
+function directoryFocusTarget() {
+  return root.querySelector<HTMLElement>("#directory-heading") ?? root.querySelector<HTMLElement>("#main");
+}
+
 function focusDirectoryReturn() {
-  const card = returnId && root.querySelector<HTMLElement>(`[data-facility="${CSS.escape(returnId)}"]`);
+  const card = returnId ? root.querySelector<HTMLElement>(`[data-facility="${CSS.escape(returnId)}"]`) : null;
   if (card && card.parentElement?.id === "filtered-cards") directoryWindow?.reveal(card);
   const control = view === "map" ? root.querySelector<HTMLElement>('[data-view="map"]')
-    : card && card.querySelector<HTMLElement>("h2 a");
-  (control || root.querySelector<HTMLElement>('#query, [data-view="list"]'))?.focus({ preventScroll: true });
+    : card?.querySelector<HTMLElement>("h2 a");
+  (control ?? directoryFocusTarget())?.focus({ preventScroll: true });
 }
 
 function openPage(url: string, mapSection?: string) {
@@ -1821,7 +1825,7 @@ function openPage(url: string, mapSection?: string) {
   const restore = !wasHome && !selectedFacility && !next.hash ? returnListPosition : undefined;
   if (restore) listPositionToRestore = restore;
   detailTab = savedDetailTab();
-  render();
+  render({ restoreSearchFocus: false });
   if (next.hash !== "#notices" && !(restore && sameListUrl(restore.url, listUrl()))) {
     scrollTo(0, !selectedFacility ? returnScroll : 0);
   }
@@ -2163,7 +2167,7 @@ document.addEventListener("click", event => {
   if (isDetailTab(tab)) {
     history.replaceState({ ...detailHistory(), detailTab: tab }, "");
     detailTab = tab;
-    render(tab === "map");
+    render({ revealFacilityMap: tab === "map" });
     root.querySelector<HTMLElement>(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
   }
   if (photo !== undefined && venue) showPhoto(venue, Number(photo));
@@ -2520,7 +2524,7 @@ window.addEventListener("popstate", () => {
   const restore = savedPosition && sameListUrl(savedPosition.url, listUrl()) ? savedPosition : undefined;
   if (restore) listPositionToRestore = restore;
   detailTab = savedDetailTab();
-  render();
+  render({ restoreSearchFocus: false });
   if (!selectedFacility) {
     if (!restore) scrollTo(0, returnScroll);
     if (previous) focusDirectoryReturn();

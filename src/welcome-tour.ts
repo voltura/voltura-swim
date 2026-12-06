@@ -91,7 +91,7 @@ export function showWelcomeTour({ app, locale, replay, renderPage, onClose }: {
     dialog.remove();
     scrollTo({ ...originalScroll, behavior: "instant" });
     const restore = originalFocus instanceof HTMLElement && app.contains(originalFocus) ? originalFocus
-      : app.querySelector<HTMLElement>(replay ? '[data-action="settings"]' : "#query") ?? app.querySelector<HTMLElement>("#main");
+      : app.querySelector<HTMLElement>(replay ? '[data-action="settings"]' : "#directory-heading") ?? app.querySelector<HTMLElement>("#main");
     restore?.focus({ preventScroll: true });
     onClose();
   };
