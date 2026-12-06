@@ -7831,6 +7831,10 @@
       "url": "https://www.destinationsigtuna.se/sv/verksamheter/sigtuna-fritidscenter/",
       "keys": ["cafe"],
       "evidence": { "cafe": "I cafét finns snacks och smörgåsar till försäljning" }
+    }, {
+      "url": "https://www.hotellkristina.se/sv/simma-och-relaxa-i-sigtuna-simhall",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "gör imponerande volter från hopptornen på\\s+\\d" }
     }],
     "amenitiesPage": {
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bra-att-veta-infor-besoket/trivselregler.html",
