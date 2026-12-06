@@ -2050,6 +2050,15 @@
       "priceRows": "^(?:Vuxen|Barn|Pensionär|Studerande|Familjebad|Funktionsnedsättning|Entré utan bad)\\b"
     }
   ],
+  "hogbo-brukshotell-spa": [
+    {
+      "url": "https://www.hogbobrukshotell.se/spa",
+      "title": "Spaentré och frånpris",
+      "selector": ".questions-text:has(a[href$='/paket/spaentre'])",
+      "prices": true,
+      "priceRows": "Boka spaentré från \\d+ kr"
+    }
+  ],
   "hogby-spa": [
     {
       "url": "https://spa.hogbygard.se/paket/badpaket/",
@@ -4192,6 +4201,16 @@
       "title": "Entré och säsongskort för friluftsbad",
       "heading": "Entré friluftsbaden",
       "prices": true
+    }
+  ],
+  "sandhamn-seglarhotell-spa": [
+    {
+      "url": "https://www.sandhamn.com/sv/spa",
+      "title": "Spaentré och åldersgränser",
+      "selector": ".innerSection:has(h2:contains('Skärgårdsspa')) .contentWrapper",
+      "prices": true,
+      "priceRows": "icke hotellgäster.*pris:\\s*\\d+",
+      "terms": "16-årsgräns"
     }
   ],
   "sandsborgsbadet": [

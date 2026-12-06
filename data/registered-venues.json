@@ -45439,6 +45439,224 @@
     ]
   },
   {
+    "id": "hogbo-brukshotell-spa",
+    "name": "Högbo Brukshotell & Spa",
+    "operator": "Högbo Brukshotell & Spa",
+    "municipalityCode": "2181",
+    "format": "spaDayHours",
+    "url": "https://www.hogbobrukshotell.se/spa",
+    "factsSelector": ".questions-text:has(a[href='mailto:spa@hogbobrukshotell.se'])",
+    "environment": "mixed",
+    "district": "Högbo Bruk",
+    "address": "Hans Hiertas väg 5",
+    "location": [60.672222, 16.812278],
+    "contact": { "phone": "026-24 52 00", "email": "spa@hogbobrukshotell.se" },
+    "pools": [
+      { "name": "Uppvärmd inomhuspool", "kind": "leisure" },
+      { "name": "Fyra uppvärmda utomhuspooler", "kind": "leisure", "quantity": 4, "temperature": [35, 38] }
+    ],
+    "amenities": ["sauna", "hotTub", "relaxArea", "cafe"],
+    "spaAmenityPages": [
+      {
+        "url": "https://www.hogbobrukshotell.se/spa",
+        "selector": ".questions-text:has(p:contains('Tre olika bastukoncept'))",
+        "keys": ["sauna", "relaxArea", "cafe"],
+        "evidence": {
+          "sauna": "Tre olika bastukoncept",
+          "relaxArea": "Spalounge",
+          "cafe": "Spabar"
+        }
+      }
+    ],
+    "reservationOnly": true,
+    "groups": [{ "label": "Spa", "kind": "swim" }],
+    "spaDayHours": {
+      "selector": ".questions-text:has(p:contains('Spaets öppettider:')) > p",
+      "match": "Spaets öppettider:",
+      "week": [
+        { "from": 0, "to": 3, "pattern": "^[\\u200d ]*Måndag[–-]torsdag\\s+klockan\\s+([0-9:–-]+)$" },
+        { "from": 4, "to": 5, "pattern": "^[\\u200d ]*Fredag[–-]lördag\\s+klockan\\s+([0-9:–-]+)$" },
+        { "from": 6, "to": 6, "pattern": "^[\\u200d ]*Söndag\\s+([0-9:–-]+)$" }
+      ]
+    },
+    "booking": [
+      {
+        "title": "Boka spaentré",
+        "url": "https://boka.hogbobrukshotell.se/se/extras/1f52c228-01ad-4b98-860e-6a76e770b838"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Boka ett tre timmar långt spapass utan övernattning. Badrock, handduk och tofflor ingår.",
+        "Barn från 3 år kan boka passen med start kl. 09.00, 10.00 och 11.00. Pass med start kl. 12.00 eller senare har 18-årsgräns. Kontrollera lediga pass i bokningen.",
+        "Spaet har torrbastu, ångbastu och aromabastu, fotbad, kallvattenhink, monsundusch, utomhusdusch, lounge och spabar.",
+        "Hotellet anger att spaet öppnar kl. 09.00 måndag–lördag under höstlovet (v. 44), sportlovet (v. 9) och jullovet (28/12–10/1).",
+        "Gästparkering är gratis. Buss 44 från Sandviken stannar vid Högbo kyrka, en kort promenad från hotellet."
+      ],
+      "links": [
+        { "title": "Dagspa och åldersgränser", "url": "https://www.hogbobrukshotell.se/paket/spaentre" },
+        { "title": "Spabehandlingar", "url": "https://www.hogbobrukshotell.se/spabehandlingar" },
+        { "title": "Adress och kontakt", "url": "https://www.hogbobrukshotell.se/kontakt" }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.hogbobrukshotell.se/paket/spaentre",
+        "images": [
+          {
+            "url": "https://cdn.prod.website-files.com/62c6bb50181cab60f1e1c419/68da768da5fddf9087bcf4a1_H%C3%B6gbobrukshotell-086.jpg",
+            "preview": "https://cdn.prod.website-files.com/62c6bb50181cab60f1e1c419/68da768da5fddf9087bcf4a1_H%C3%B6gbobrukshotell-086-p-800.jpg",
+            "caption": "Gäster vid inomhuspoolen på Högbo Brukshotell & Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://boka.hogbobrukshotell.se/se/extras/1f52c228-01ad-4b98-860e-6a76e770b838",
+        "images": [
+          {
+            "url": "https://images.bookvisit.com/img/0d72cfcf-b8e9-4248-8406-f22bcb72b7db.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Utomhuspoolerna vid Högbo Brukshotell & Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/25235db3-20ac-4b4f-a730-ad2aa198ca31.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "En varm utomhuspool på spaterrassen"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/f439dfc3-9aec-4176-8457-063473be0563.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Vid bassängkanten i inomhuspoolen"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/b5ec6cac-5b73-4ca9-af76-01fee31636ed.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Bastun på Högbo Brukshotell & Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/d938b58d-4ece-4d9e-926d-d23ad399b3e7.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Fotbaden på Högbo Brukshotell & Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/6885df6e-a927-4a1e-aa68-28d6920c3254.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Kallvattenhinken på Högbo Brukshotell & Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/d5d74cda-6080-4554-9399-7a1fceef5963.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Loungen på Högbo Brukshotell & Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/d89d8ca2-c066-4423-82f3-f9633d8b6dbf.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Spabaren på Högbo Brukshotell & Spa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sandhamn-seglarhotell-spa",
+    "name": "Sandhamn Seglarhotell Spa",
+    "operator": "Sandhamn Seglarhotell",
+    "municipalityCode": "0120",
+    "format": "spaDayHours",
+    "url": "https://www.sandhamn.com/sv/spa",
+    "factsSelector": ".innerSection:has(h2:contains('Skärgårdsspa')) .contentWrapper",
+    "environment": "indoor",
+    "district": "Sandhamn",
+    "address": "Sandhamn 439",
+    "location": [59.28793, 18.91859],
+    "contact": { "phone": "08-574 504 00", "email": "reception@sandhamn.com" },
+    "pools": [{ "name": "Uppvärmd inomhuspool", "kind": "leisure" }],
+    "amenities": ["sauna", "hotTub", "gym", "relaxArea", "cafe"],
+    "spaAmenityPages": [
+      {
+        "url": "https://www.sandhamn.com/sv/spa",
+        "selector": ".innerSection:has(h2:contains('Skärgårdsspa')) .contentWrapper",
+        "keys": ["sauna", "hotTub", "gym", "relaxArea", "cafe"],
+        "evidence": {
+          "relaxArea": "luta er tillbaka i en rofylld miljö",
+          "cafe": "Spa-baren är öppen varje dag"
+        }
+      }
+    ],
+    "groups": [{ "label": "Spa", "kind": "swim" }],
+    "spaDayHours": {
+      "selector": ".innerSection:has(h2:contains('Skärgårdsspa')) .contentWrapper",
+      "match": "Icke hotellgäster är välkomna i mån av plats.",
+      "week": [
+        { "from": 0, "to": 6, "pattern": "^Spa och gym har öppet dagligen mellan ([0-9.:]+\\s*[–-]\\s*[0-9.:]+)\\.$" }
+      ]
+    },
+    "visit": {
+      "notes": [
+        "Dagbesökare är välkomna i mån av plats. Kontrollera gärna med receptionen innan du åker.",
+        "Spaet har 16-årsgräns efter kl. 17.00. Gymmet har 16-årsgräns hela dagen.",
+        "Vid inomhuspoolen finns jacuzzi, bastu, spabar och en lounge med öppen spis.",
+        "Ta båt till Sandhamn via Stavsnäs Vinterhamn året runt eller från centrala Stockholm under sommaren. Hotellet ligger nära bryggan."
+      ],
+      "links": [
+        { "title": "Adress och kontakt", "url": "https://www.sandhamn.com/sv/kontakta-oss" },
+        { "title": "Båt till Sandhamn", "url": "https://www.sandhamn.com/sv/hitta-hit" },
+        { "title": "Spabehandlingar", "url": "https://www.sandhamn.com/sv/spa/treatments" },
+        { "title": "Bastuflottar bokas separat", "url": "https://www.sandhamn.com/sv/spa/bastuflottar" }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.sandhamn.com/sv/spa",
+        "images": [
+          {
+            "url": "https://www.sandhamn.com/proxy/wp-content/uploads/2025/11/DSC3856-scaled.jpg",
+            "preview": "https://www.sandhamn.com/_next/image?url=https%3A%2F%2Fsandhamn.10web.site%2Fwp-content%2Fuploads%2F2025%2F11%2FDSC3856-scaled.jpg&w=828&q=75",
+            "caption": "Inomhuspoolen på Sandhamn Seglarhotell"
+          }
+        ]
+      },
+      {
+        "url": "https://www.sandhamn.com/sv/galleri",
+        "images": [
+          {
+            "url": "https://www.sandhamn.com/proxy/wp-content/uploads/2026/08/bubbelpool-scaled.jpg",
+            "caption": "Jacuzzin på Sandhamn Seglarhotell"
+          }
+        ]
+      },
+      {
+        "url": "https://www.sandhamn.com/sv/spa",
+        "publisher": "Sandhamn Seglarhotell · Dan Kullberg",
+        "images": [
+          {
+            "url": "https://www.sandhamn.com/proxy/wp-content/uploads/2025/10/PHOTO-DAN-KULLBERG-FINAL-HIGH-RES-TO-SEGALARHOTELLET-250924_ANK1527-4-scaled.jpg",
+            "caption": "Spagäster på bryggan vid Sandhamn Seglarhotell"
+          },
+          {
+            "url": "https://www.sandhamn.com/proxy/wp-content/uploads/2026/09/PHOTO-DAN-KULLBERG-FINAL-HIGHRES-TO-SEGLARHOTELLET-2026_ANK1640-5-scaled.jpg",
+            "caption": "Bastuflottarna i Sandhamns hamn"
+          }
+        ]
+      },
+      {
+        "url": "https://www.sandhamn.com/sv/spa",
+        "images": [
+          {
+            "url": "https://www.sandhamn.com/proxy/wp-content/uploads/2026/09/STD1091-3-scaled.jpg",
+            "caption": "Havsutsikt vid Sandhamn Seglarhotell"
+          },
+          {
+            "url": "https://www.sandhamn.com/proxy/wp-content/uploads/2026/08/ANK5529-sv-test-scaled-e1790279651878.jpg",
+            "caption": "Massage på Sandhamn Seglarhotell"
+          }
+        ]
+      },
+      {
+        "url": "https://www.sandhamn.com/sv/galleri",
+        "publisher": "Sandhamn Seglarhotell · Dan Kullberg",
+        "images": [
+          {
+            "url": "https://www.sandhamn.com/proxy/wp-content/uploads/2026/11/PHOTO-DAN-KULLBERG-FINAL-HIGH-RES-TO-SEGALARHOTELLET-250924_ANK1352-scaled-e1793830403854.jpg",
+            "caption": "Sandhamn Seglarhotell sett från hamnen"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "stenungsbaden-bluewater-spa",
     "spaAmenityPages": [
       {
