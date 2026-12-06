@@ -1,0 +1,11 @@
+[Unit]
+Description=Prune old Voltura Swim collector releases
+
+[Service]
+Type=oneshot
+User=voltura-swim-release
+ExecStart=/usr/bin/python3 -I /usr/local/lib/voltura-swim-release/prune-releases.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/voltura-swim/collector-releases

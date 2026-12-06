@@ -1,0 +1,9 @@
+[Unit]
+Description=Prune old Voltura Swim collector releases periodically
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=10min
+
+[Install]
+WantedBy=timers.target

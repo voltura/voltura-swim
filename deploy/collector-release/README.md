@@ -35,7 +35,15 @@ Use the full SHA of the currently active collector. The helper verifies it and r
 printf 'rollback %s\n' "$SHA" | ssh lenovo 'sudo -n -u voltura-swim-release /usr/local/bin/voltura-swim-release'
 ```
 
-The bootstrap baseline and earlier release directories remain on disk so in-flight runs finish against the version they started with. To retire the helper, an administrator can point `/opt/voltura-swim/current` back to the original physical runtime recorded in `/usr/local/lib/voltura-swim-release/baseline.json` and remove `/etc/sudoers.d/voltura-swim-release`.
+The installed baseline stays on disk. To retain only the active release and its two predecessors, install the cleanup timer from a trusted checkout on Lenovo:
+
+```sh
+sudo bash deploy/collector-release/install-retention.sh
+```
+
+The installer runs cleanup once and enables a timer that retries every ten minutes. Cleanup uses the release lock and waits for publication and snapshot rollback to be idle. It follows the active release's recorded predecessors, so rollback can reach up to two earlier releases after cleanup.
+
+To retire the helper, an administrator can point `/opt/voltura-swim/current` back to the original physical runtime recorded in `/usr/local/lib/voltura-swim-release/baseline.json` and remove `/etc/sudoers.d/voltura-swim-release`.
 
 ## Test locally
 
