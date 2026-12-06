@@ -2,6 +2,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
   type UpdateState = "ready" | "current" | "checking" | "offline";
   const workers = navigator.serviceWorker;
+  const revision = document.querySelector<HTMLMetaElement>('meta[name="voltura-swim-revision"]')?.content;
   let controller = workers.controller;
   let reloadPending = false;
   let reloading = false;
@@ -25,16 +26,28 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
 
   async function register() {
     const registration = await workers.register(path, { updateViaCache: "none" });
-    let announced: ServiceWorker | null = null;
+    let offered: { worker: ServiceWorker; available: Promise<boolean> } | undefined;
     let installing: ServiceWorker | null = null;
     let lastCheck = -Infinity;
     let pending: Promise<UpdateState> | undefined;
     const announce = () => {
       const { waiting } = registration;
-      if (registration.active && waiting && waiting !== announced) {
-        announced = waiting;
-        onReady(waiting);
+      if (!registration.active || !waiting) return false;
+      if (offered?.worker !== waiting) {
+        const available = (async () => {
+          const waitingRevision = revision ? await readWorkerRevision(waiting) : undefined;
+          if (registration.waiting !== waiting) return false;
+          if (revision && revision === waitingRevision) {
+            // A hard reload already opened this release. Bring its offline worker along.
+            void activateUpdate(waiting).catch(() => {});
+            return false;
+          }
+          onReady(waiting);
+          return true;
+        })();
+        offered = { worker: waiting, available };
       }
+      return offered.available;
     };
     const trackInstallation = () => {
       if (installing !== registration.installing) {
@@ -42,11 +55,10 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
         installing = registration.installing;
         installing?.addEventListener("statechange", announce);
       }
-      announce();
+      return announce();
     };
     const check = async (force = false): Promise<UpdateState> => {
-      trackInstallation();
-      if (registration.active && registration.waiting) return "ready";
+      if (await trackInstallation()) return "ready";
       if (!navigator.onLine) return "offline";
       if (pending) return pending;
       if (!force && performance.now() - lastCheck < 10_000) return "checking";
@@ -55,8 +67,8 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
         if (!registration.installing) await registration.update();
         const worker = registration.installing;
         if (worker) await waitForInstallation(worker);
-        trackInstallation();
-        return registration.active && registration.waiting ? "ready" : registration.installing || registration.waiting ? "checking" : "current";
+        if (await trackInstallation()) return "ready";
+        return registration.installing ? "checking" : "current";
       })().finally(() => { pending = undefined; });
       return pending;
     };
@@ -72,7 +84,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     const apply = async (offered: ServiceWorker) => {
       const worker = registration.waiting ?? (registration.active === offered ? offered : null);
       if (!worker) throw new Error("App update is no longer available");
-      await activateUpdate(worker);
+      await activateUpdate(worker, registration.active);
       requestReload();
     };
     return { check, apply };
@@ -88,10 +100,25 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
   };
 }
 
-function activateUpdate(worker: ServiceWorker) {
+function readWorkerRevision(worker: ServiceWorker) {
+  return new Promise<string | undefined>(resolve => {
+    const channel = new MessageChannel();
+    const finish = (revision?: string) => {
+      window.clearTimeout(timeout);
+      channel.port1.close();
+      resolve(revision);
+    };
+    // Older workers lack this message. Continue to offer their updates as usual.
+    const timeout = window.setTimeout(finish, 1_500);
+    channel.port1.onmessage = event => finish(typeof event.data === "string" ? event.data : undefined);
+    try { worker.postMessage({ type: "GET_APP_REVISION" }, [channel.port2]); }
+    catch { channel.port2.close(); finish(); }
+  });
+}
+
+function activateUpdate(worker: ServiceWorker, outgoing?: ServiceWorker | null) {
   return new Promise<void>((resolve, reject) => {
     const finish = (error?: Error) => {
-      window.clearTimeout(timeout);
       worker.removeEventListener("statechange", check);
       if (error) reject(error);
       else resolve();
@@ -100,10 +127,13 @@ function activateUpdate(worker: ServiceWorker) {
       if (worker.state === "activated") finish();
       if (worker.state === "redundant") finish(new Error("App update was replaced or failed to activate"));
     };
-    const timeout = window.setTimeout(() => finish(new Error("App update timed out")), 12_000);
     worker.addEventListener("statechange", check);
     try {
-      if (worker.state === "installed") worker.postMessage({ type: "SKIP_WAITING" });
+      if (worker.state === "installed") {
+        try { outgoing?.postMessage({ type: "FINISH_APP_REQUESTS" }); }
+        catch { /* The outgoing worker may already be gone. */ }
+        worker.postMessage({ type: "SKIP_WAITING" });
+      }
       check();
     } catch (error) {
       finish(error instanceof Error ? error : new Error("App update did not start"));

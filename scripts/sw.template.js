@@ -2,11 +2,19 @@ const base = __BASE__;
 const networkTimeout = 8500;
 const installTimeout = 30000;
 const prefix = `voltura-swim:${base}:`;
-const cacheName = prefix + "__REVISION__";
+const revision = "__REVISION__";
+const cacheName = prefix + revision;
 const assets = __ASSETS__;
 const optionalAssets = new Set(__OPTIONAL_ASSETS__);
 const shellAssets = assets.filter(asset => asset.includes("/assets/index-"));
-const matchesShell = html => shellAssets.every(asset => html.includes(asset));
+const revisionTag = `<meta name="voltura-swim-revision" content="${revision}">`;
+const matchesShell = html => html.includes(revisionTag) && shellAssets.every(asset => html.includes(asset));
+let updateRequests = new AbortController();
+
+function networkSignal(request) {
+  const deadline = AbortSignal.timeout(networkTimeout);
+  return AbortSignal.any?.([request.signal, deadline, updateRequests.signal]) ?? deadline;
+}
 async function openRuntimeCache(name) {
   try { return await caches.open(name); }
   catch { return undefined; }
@@ -34,6 +42,12 @@ self.addEventListener("install", event => {
 
 self.addEventListener("message", event => {
   if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());
+  if (event.data?.type === "GET_APP_REVISION") event.ports[0]?.postMessage(revision);
+  if (event.data?.type === "FINISH_APP_REQUESTS" && !updateRequests.signal.aborted) {
+    // Chrome waits for this worker to finish its requests before activating the next one.
+    updateRequests.abort();
+    setTimeout(() => { updateRequests = new AbortController(); }, installTimeout);
+  }
 });
 
 self.addEventListener("activate", event => {
@@ -72,7 +86,7 @@ self.addEventListener("fetch", event => {
       const fallback = async () => await cachedResponse(cache, cacheKey) ??
         await cachedResponse(cache, base);
       try {
-        const response = await fetch(event.request, { signal: AbortSignal.timeout(networkTimeout) });
+        const response = await fetch(event.request, { signal: networkSignal(event.request) });
         if (response.status === 404) {
           if (/^(?:sv\/)?bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
           return response;
@@ -95,9 +109,7 @@ self.addEventListener("fetch", event => {
       const cached = await cachedResponse(cache, url.pathname);
       if (cached) return cached;
       // A pending fetch can hold up activation of a waiting service worker.
-      const deadline = AbortSignal.timeout(networkTimeout);
-      const signal = AbortSignal.any?.([event.request.signal, deadline]) ?? deadline;
-      const response = await fetch(event.request, { signal });
+      const response = await fetch(event.request, { signal: networkSignal(event.request) });
       if (response.ok && optionalAssets.has(url.pathname)) await cacheResponse(cache, url.pathname, response);
       return response;
     })());

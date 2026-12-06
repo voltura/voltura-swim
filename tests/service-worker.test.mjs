@@ -7,7 +7,7 @@ const origin = "https://example.test";
 const entry = "/assets/index-test.js";
 const icon = "/icons/test/icon-192.png";
 const logo = "/operators/municipality.svg";
-const shell = '<script src="' + entry + '"></script>';
+const shell = '<meta name="voltura-swim-revision" content="test"><script src="' + entry + '"></script>';
 const script = (await readFile(new URL("../scripts/sw.template.js", import.meta.url), "utf8"))
   .replace("__BASE__", JSON.stringify("/"))
   .replace("__REVISION__", "test")
@@ -37,7 +37,7 @@ function worker(network, stored = new Map(), failure, timeout = AbortSignal.time
     },
   };
   runInNewContext(script, {
-    Request: WorkerRequest, Response, URL, AbortSignal: { any, timeout },
+    Request: WorkerRequest, Response, URL, AbortController, AbortSignal: { any, timeout },
     self: { location: { origin }, addEventListener: (event, listener) => handlers.set(event, listener) },
     caches: { async open() { if (failure === "open") throw new Error("Cache unavailable"); return cache; } },
     fetch: (request, options) => network(key(request), options),
@@ -80,7 +80,7 @@ test("upgrading preserves the former Pages catalogue before evicting its shell",
       return { match: async path => entries.get(path)?.clone(), put: async (path, response) => entries.set(path, response) };
     },
   };
-  runInNewContext(script, { caches, self: { addEventListener: (key, fn) => events.set(key, fn), clients: { claim() {} } } });
+  runInNewContext(script, { AbortController, caches, self: { addEventListener: (key, fn) => events.set(key, fn), clients: { claim() {} } } });
   let pending;
   events.get("activate")({ waitUntil(task) { pending = task; } });
   await pending;
@@ -100,7 +100,7 @@ test("an update takes control and retains the old catalogue if offline migration
       return { match: async () => undefined, put: async () => { throw new DOMException("Cache is full", "QuotaExceededError"); } };
     },
   };
-  runInNewContext(script, { caches, self: {
+  runInNewContext(script, { AbortController, caches, self: {
     addEventListener: (key, fn) => events.set(key, fn), clients: { claim() { claimed = true; } },
   } });
   let pending;
@@ -130,10 +130,10 @@ test("operator logos are cached on demand and a missing logo cannot prevent inst
   assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
 });
 
-test("an uncached operator logo has a network deadline before the update prompt times out", async () => {
+test("an uncached operator logo has a bounded network deadline", async () => {
   const reason = new DOMException("Logo download timed out", "TimeoutError");
   const app = worker((_path, options) => options.signal.throwIfAborted(), new Map(), undefined, milliseconds => {
-    assert.ok(milliseconds > 0 && milliseconds < 12_000);
+    assert.ok(milliseconds > 0 && milliseconds < 10_000);
     return AbortSignal.abort(reason);
   });
   await assert.rejects(app.fetch(logo), { name: reason.name, message: reason.message });
@@ -160,7 +160,7 @@ test("detail navigations use the verified shell if the network is offline or ser
   const absentDetail = "/bad/unvisited/";
   const cachedDetail = "/bad/visited/";
   const oldDetail = '<title>Visited pool</title>' + shell;
-  const newDetail = '<script src="/assets/index-new.js"></script>';
+  const newDetail = shell.replace('content="test"', 'content="new"');
   const html = page => new Response(page, { headers: { "Content-Type": "text/html" } });
   const stored = new Map([["/", html(shell)], [cachedDetail, html(oldDetail)]]);
   const mixed = worker(() => html(newDetail), stored);

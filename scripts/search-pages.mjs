@@ -54,13 +54,17 @@ const copy = {
 
 const relativePath = (path, language) => language === "sv" ? swedishPagePath(path) : path;
 
-export async function publishSearchPages({ dist, template, base, site, catalogue, production }) {
+export function withAppRevision(document, revision) {
+  return document.replace("</head>", `<meta name="voltura-swim-revision" content="${revision}">\n  </head>`);
+}
+
+export async function publishSearchPages({ dist, template, base, site, catalogue, production, createRevision }) {
   const facilities = [...catalogue.facilities].sort(byName);
   const byMunicipality = Map.groupBy(facilities, municipalityCode);
   const byCounty = Map.groupBy(facilities, facility => municipalityCode(facility).slice(0, 2));
   const sortedCounties = [...counties].sort(byName);
   const locations = [];
-  let root = "";
+  let revision;
 
   for (const language of languages) {
     const words = copy[language];
@@ -101,8 +105,8 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         .replace("Enable JavaScript for live opening hours, filters and directions.", words.noScript);
       const directory = new URL(relativePath(path, language), dist);
       await mkdir(directory, { recursive: true });
-      await writeFile(new URL("index.html", directory), document);
-      if (!path && !swedish) root = document;
+      if (!path && !swedish) revision = createRevision(document);
+      await writeFile(new URL("index.html", directory), withAppRevision(document, revision));
       locations.push(location);
     }
 
@@ -173,5 +177,5 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       facilityPageTitle(facility.name, facility.municipality, swedish));
     }
   }
-  return { root, locations };
+  return { revision, locations };
 }

@@ -9,20 +9,25 @@ const source = (await readFile(new URL("../src/updates.ts", import.meta.url), "u
 const { code } = await transformWithOxc(source.replace("export function", "function"), "updates.ts");
 const script = code + "\nwatchForAppUpdates;";
 
-function updatesInTab(controller = null, readyState = "complete") {
-  const registration = new EventTarget();
+function updatesInTab(controller = null, { readyState = "complete", revision, active = controller, waiting = null } = {}) {
+  const registration = Object.assign(new EventTarget(), { active, waiting, async update() {} });
   let registrations = 0;
   const workers = Object.assign(new EventTarget(), { controller, async register() { registrations++; return registration; } });
   let blocked = false;
   let reloads = 0;
+  const prompts = [];
   const watch = runInNewContext(script, {
     navigator: { serviceWorker: workers, onLine: false },
-    document: Object.assign(new EventTarget(), { readyState, visibilityState: "visible" }),
-    window: Object.assign(new EventTarget(), { setInterval() {} }),
+    document: Object.assign(new EventTarget(), { readyState, visibilityState: "visible",
+      querySelector: () => revision ? { content: revision } : null }),
+    window: Object.assign(new EventTarget(), { setInterval() {}, setTimeout, clearTimeout }),
+    MessageChannel,
     location: { reload() { reloads++; } },
   });
-  const updates = watch("/sw.js", () => assert.fail("This tab did not receive an update prompt"), () => !blocked);
+  const updates = watch("/sw.js", worker => prompts.push(worker), () => !blocked);
   return {
+    apply: updates.apply,
+    prompts,
     activate(next) {
       workers.controller = next;
       workers.dispatchEvent(new Event("controllerchange"));
@@ -49,7 +54,7 @@ test("a worker activation preserves an open report in another tab until the repo
 });
 
 test("registers the service worker before unrelated page assets finish", () => {
-  const tab = updatesInTab(null, "interactive");
+  const tab = updatesInTab(null, { readyState: "interactive" });
   assert.equal(tab.registrations(), 1);
 });
 
@@ -61,5 +66,48 @@ test("a normal worker upgrade reloads immediately, and first installation does n
   assert.equal(tab.reloads(), 0);
 
   tab.activate({});
+  assert.equal(tab.reloads(), 1);
+});
+
+function waitingWorker(revision) {
+  let signalSkip;
+  const skipRequested = new Promise(resolve => { signalSkip = resolve; });
+  return Object.assign(new EventTarget(), {
+    state: "installed", skipRequested,
+    postMessage({ type }, ports) {
+      if (type === "GET_APP_REVISION") {
+        ports[0].postMessage(revision);
+        ports[0].close();
+      }
+      if (type === "SKIP_WAITING") signalSkip();
+    },
+    finishActivation() {
+      this.state = "activated";
+      this.dispatchEvent(new Event("statechange"));
+    },
+  });
+}
+
+test("a page already running the waiting revision applies it without a prompt or reload", async () => {
+  const worker = waitingWorker("new");
+  const tab = updatesInTab(null, { revision: "new", active: {}, waiting: worker });
+  await worker.skipRequested;
+  worker.finishActivation();
+  tab.activate(worker);
+  assert.deepEqual(tab.prompts, []);
+  assert.equal(tab.reloads(), 0);
+});
+
+test("Update now asks the outgoing worker to finish its requests and reloads after activation", async () => {
+  const messages = [];
+  const outgoing = { postMessage: ({ type }) => messages.push(type) };
+  const worker = waitingWorker("new");
+  const tab = updatesInTab(outgoing, { revision: "old", waiting: worker });
+  const applied = tab.apply(worker);
+  await worker.skipRequested;
+  assert.deepEqual(messages, ["FINISH_APP_REQUESTS"]);
+  assert.equal(tab.reloads(), 0);
+  worker.finishActivation();
+  await applied;
   assert.equal(tab.reloads(), 1);
 });
