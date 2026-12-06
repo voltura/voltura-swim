@@ -374,6 +374,7 @@ function applySettings(language = locale) {
   }
   const mark = root.querySelector<HTMLImageElement>(".brand img");
   if (mark) mark.src = dir + "icon.svg";
+  root.querySelector('[data-action="toggle-color-mode"]')?.setAttribute("aria-pressed", String(colorScheme === "dark"));
 }
 
 function appearanceAssets() {
@@ -401,6 +402,7 @@ function shell(content: string) {
     <a class="brand" href="${pagePath()}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
     <div class="topbar-actions">
       <button type="button" class="icon-button" data-action="language" aria-haspopup="dialog" aria-label="${tHtml("language")}" data-tooltip="${e(languageTooltip)}">${icon("globe", 22)}</button>
+      <button type="button" class="icon-button" data-action="toggle-color-mode" aria-pressed="${document.documentElement.dataset.mode === "dark"}" aria-label="${tHtml("darkMode")}" data-tooltip="${tHtml("darkMode")}">${icon("colorMode", 22)}</button>
       <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
     </div>
   </div></header>
@@ -2286,6 +2288,10 @@ document.addEventListener("click", event => {
   if (action === "suggest-correction" && venue) showReportForm(venue);
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "language") showLanguagePicker(clicked);
+  if (action === "toggle-color-mode") {
+    settings.mode = document.documentElement.dataset.mode === "dark" ? "light" : "dark";
+    saveSettings();
+  }
   const picker = clicked.dataset.picker as DirectoryPicker | undefined;
   if (action === "directory-picker" && picker) showDirectoryPicker(picker, clicked);
   if (action === "choose-directory-option" && modal === "directory-picker" && picker) {

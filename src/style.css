@@ -117,7 +117,15 @@ h1,h2,h3,h4,p { margin: 0; }
 .brand { color: var(--ink); text-decoration:none; display:inline-flex; align-items:center; gap:9px; font-size:1.2rem; font-weight:600; letter-spacing:-.025em; min-height:44px; }
 .settings, .text-button, .icon-button { border:0; background:transparent; color:var(--accent-strong); padding:7px; border-radius:8px; min-height:44px; }
 .settings { display:flex; align-items:center; gap:8px; font-weight:650; border:1px solid var(--edge); padding-inline:12px; }
-.settings:hover, .text-button:hover, .icon-button:hover { background:var(--tint); }
+.settings:hover, .text-button:hover, .icon-button:not([data-action="toggle-color-mode"]):hover { background:var(--tint); }
+[data-action="toggle-color-mode"]:focus-visible { background:var(--tint); }
+@media (hover:hover) {
+  [data-action="toggle-color-mode"]:hover { background:var(--tint); }
+}
+@media (min-width:1024px) {
+  :root { scroll-padding-top:max(70px, 4.375rem); }
+  .topbar { position:sticky; top:0; z-index:6; }
+}
 .page { max-width: 1120px; min-height: calc(100dvh - 175px); margin:auto; padding: 29px 26px 36px; }
 .title { margin-bottom:27px; }
 .title h1, .card .identity h2 { font-family: "Satoshi", var(--ui-font); }

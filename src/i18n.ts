@@ -56,7 +56,7 @@ export const english = {
   booking: "Classes & booking", share: "Share", copied: "Link copied", alternative: "Nearby alternative",
   todayClasses: "Today’s classes", viewClassSchedule: "View schedule & book",
   noClassesToday: "No more classes are listed for today.", classesUnconfirmed: "Today’s class schedule is unavailable.",
-  language: "Language", automatic: "Automatic", appearance: "Color mode", theme: "Theme",
+  language: "Language", automatic: "Automatic", appearance: "Color mode", darkMode: "Dark mode", theme: "Theme",
   system: "System", light: "Light", dark: "Dark", baltic: "Baltic", slate: "Slate", sand: "Sand",
   "modern-blue": "Modern Blue",
   ...placesThemeNames,

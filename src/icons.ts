@@ -1,6 +1,7 @@
 const marks = {
   search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/>',
   globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  colorMode: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>',
   map: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   district: '<path d="M3 21h18M5 21V10h5v11m0 0V4h5v17m0 0v-8h4v8M7 13h.01m0 3h.01m5-9h.01m0 4h.01m0 4h.01m5 1h.01"/>',
   list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
