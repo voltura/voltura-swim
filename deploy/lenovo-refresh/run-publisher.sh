@@ -16,8 +16,8 @@ import { readFile } from "node:fs/promises";
 let ledger = {};
 try { ledger = JSON.parse(await readFile(process.argv[2], "utf8")); }
 catch (error) { if (error.code !== "ENOENT") throw error; }
-if (ledger.pending) throw new Error("Unconfirmed activation " + ledger.pending.release);
 const rollback = process.argv[3] === "rollback";
+if (rollback && ledger.pending) throw new Error("Unconfirmed activation " + ledger.pending.release);
 const record = rollback ? ledger.previous : ledger.active;
 if (!record && rollback) throw new Error("No previous snapshot to roll back to");
 if (record && !/^\d{8}T\d{9}Z$/u.test(record.release)) throw new Error("Invalid local release ID");
@@ -28,12 +28,18 @@ seed=${SWIM_SEED_DIRECTORY:-"$PWD/public/data"}
 if [[ -n "$snapshot" ]]; then seed="$STATE_DIRECTORY/snapshots/$snapshot"; fi
 workspace=$(mktemp -d "$STATE_DIRECTORY/run.XXXXXXXX")
 trap 'result=$?; rm -rf -- "$workspace"; echo "Publisher exit=$result"; if [[ -s "$ledger" ]]; then node --input-type=module -e '\''import fs from "node:fs"; console.log("Last confirmed publication:", JSON.parse(fs.readFileSync(process.argv[1])).active?.publishedAt ?? "none")'\'' "$ledger"; fi' EXIT
+candidate="$workspace/candidate"
 if [[ "$mode" == rollback ]]; then
-  cp -R -- "$seed" "$workspace/candidate"
+  cp -R -- "$seed" "$candidate"
 else
-  "$runtime/python/bin/python" deploy/lenovo-refresh/build-candidate.py "$workspace/candidate" "$seed" "$PWD/public/data/catalog.v1.json"
+  if ! "$runtime/python/bin/python" deploy/lenovo-refresh/build-candidate.py "$candidate" "$seed" "$PWD/public/data/catalog.v1.json"; then
+    echo "Catalogue build failed; retrying in 15s"
+    sleep 15
+    candidate="$workspace/retry"
+    "$runtime/python/bin/python" deploy/lenovo-refresh/build-candidate.py "$candidate" "$seed" "$PWD/public/data/catalog.v1.json"
+  fi
   export SWIM_THUMBNAIL_PYTHON="$runtime/python/bin/python"
   # Reserve four minutes of the service deadline for catalogue publication.
   export SWIM_THUMBNAIL_DEADLINE_MS=$(((EPOCHSECONDS + 1500 - SECONDS) * 1000))
 fi
-node deploy/lenovo-refresh/publish-release.mjs "$workspace/candidate" "$mode"
+node deploy/lenovo-refresh/publish-release.mjs "$candidate" "$mode"

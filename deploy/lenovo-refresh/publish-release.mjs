@@ -1,6 +1,6 @@
 import { once } from "node:events";
 import { createHash, randomUUID } from "node:crypto";
-import { lstat, mkdir, readFile, readdir, rename, rm, open, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, readFile, readdir, rename, rm, open, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,8 @@ const releasePattern = /^\d{8}T\d{9}Z$/u;
 const dictionary = /^source-text\/(?:en|da|de|es|fi|fr|is|it|ja|nb|nl|pl|pt-BR|pt-PT|zh-TW)\.v1\.json$/u;
 const required = ["catalog.v1.json", "facility-ids.v1.json"];
 const transientVerificationErrors = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
+const transportError = (message, cause, retryAfter = 0) =>
+  Object.assign(new Error(message, { cause }), { code: "PUBLICATION_TRANSPORT", retryAfter });
 const compact = date => date.toISOString().replace(/[-:.]/gu, "");
 export function nextRelease(now, previous = "") {
   const iso = previous.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)(\d{3})Z$/u, "$1-$2-$3T$4:$5:$6.$7Z");
@@ -77,7 +79,7 @@ export async function verifyHttps(url, name, bytes, request = fetch, wait = slee
       const code = error.cause?.code ?? error.name;
       if (code !== "TimeoutError" && !transientVerificationErrors.has(code)) throw error;
       const reason = `HTTPS read failed for ${address} (${code})`;
-      if (attempt >= 3) throw new Error(reason, { cause: error });
+      if (attempt >= 3) throw transportError(reason, error);
       await retry(reason, 2 ** attempt);
       continue;
     }
@@ -87,15 +89,18 @@ export async function verifyHttps(url, name, bytes, request = fetch, wait = slee
       const reason = `HTTP ${response.status} for ${address}` + (retryAfter ? ` (Retry-After: ${retryAfter})` : "");
       const seconds = retryAfter && !/^\d+$/u.test(retryAfter) ? (Date.parse(retryAfter) - Date.now()) / 1000 : Number(retryAfter);
       const newFileMissing = (name === "current.v1.json" || name.startsWith("releases/")) && response.status === 404;
-      if ((!newFileMissing && ![429, 502, 503, 504].includes(response.status)) || attempt >= 3 || seconds > 60) throw new Error(reason);
+      if ((!newFileMissing && ![429, 502, 503, 504].includes(response.status)) || seconds > 60) throw new Error(reason);
+      if (attempt >= 3) throw transportError(reason, undefined, Number.isFinite(seconds) ? seconds : 0);
       const delay = Math.max(2 ** attempt, Number.isFinite(seconds) ? seconds : 0);
       await retry(reason, delay);
       continue;
     }
     if (!actual.equals(bytes)) {
       const servedRelease = expectedRelease && pointerRelease(actual);
-      if (servedRelease && servedRelease < expectedRelease && attempt < 3) {
-        await retry("HTTPS still serves the earlier release " + servedRelease + " for " + address, 2 ** attempt);
+      if (servedRelease && servedRelease < expectedRelease) {
+        const reason = "HTTPS still serves the earlier release " + servedRelease + " for " + address;
+        if (attempt >= 3) throw transportError("HTTPS content mismatch: " + reason);
+        await retry(reason, 2 ** attempt);
         continue;
       }
       const describe = b => b.length + " bytes, SHA-256 " + createHash("sha256").update(b).digest("hex");
@@ -129,66 +134,100 @@ export async function inspectRelease(directory) {
   return { generatedAt: catalogue.generatedAt, files, catalogue };
 }
 
+export async function sftpRequest(operation, action, abort, timeoutMs = 60_000) {
+  let timer;
+  try {
+    return await Promise.race([Promise.resolve().then(action), new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        const error = transportError(`SFTP ${operation} timed out after ${timeoutMs} ms`);
+        reject(error);
+        abort(error);
+      }, timeoutMs);
+    })]);
+  } finally { clearTimeout(timer); }
+}
+
+async function openFileSession(options, signal) {
+  const client = new ssh2.Client();
+  let failure;
+  client.on("error", error => {
+    failure ??= ["client-socket", "client-timeout"].includes(error.level) || transientVerificationErrors.has(error.code)
+      ? transportError(`SFTP connection failed: ${error.message}`, error) : error;
+  });
+  client.on("close", () => { failure ??= transportError("SFTP connection closed"); });
+  const abort = () => client.destroy();
+  const close = () => { signal?.removeEventListener("abort", abort); abort(); };
+  signal?.throwIfAborted();
+  signal?.addEventListener("abort", abort, { once: true });
+  const request = async (operation, action) => {
+    signal?.throwIfAborted();
+    if (failure) throw failure;
+    try { return await sftpRequest(operation, action, error => { failure ??= error; abort(); }); }
+    catch (error) {
+      throw failure ?? (error.message === "No response from server" ? transportError(`SFTP ${operation} lost its channel`, error) : error);
+    }
+  };
+  try {
+    await request("connect", () => {
+      const ready = once(client, "ready");
+      client.connect(options);
+      return ready;
+    });
+    const session = await request("open channel", promisify(client.sftp.bind(client)));
+    return {
+      call: (name, ...args) => request(name, () => promisify(session[name].bind(session))(...args)),
+      close,
+    };
+  } catch (error) { close(); throw error; }
+}
+
 async function connect(staging) {
   const credentials = process.env.CREDENTIALS_DIRECTORY;
   const pin = (await readFile(join(credentials, "host.sha256"), "utf8")).trim();
   if (!/^[a-f0-9]{64}$/u.test(pin)) throw new Error("Invalid SFTP host fingerprint");
-  const client = new ssh2.Client();
-  const ready = once(client, "ready");
-  client.connect({ host: "ssh.voltura.se", username: "voltura.se", hostHash: "sha256", hostVerifier: hash => hash === pin,
-    password: await readFile(join(credentials, "sftp-password"), "utf8"), readyTimeout: 20000, keepaliveInterval: 10000 });
+  const options = { host: "ssh.voltura.se", username: "voltura.se", hostHash: "sha256", hostVerifier: hash => hash === pin,
+    password: await readFile(join(credentials, "sftp-password"), "utf8"), readyTimeout: 20000, keepaliveInterval: 10000 };
+  const { call, close } = await openFileSession(options);
   try {
-    await ready;
-    const openSession = promisify(client.sftp.bind(client));
-    const session = await openSession();
-    const call = (name, ...args) => promisify(session[name].bind(session))(...args);
     const relative = staging ? "swim/staging/data" : "swim/data";
     const root = posix.join(await call("realpath", "."), relative);
     if (await call("realpath", root) !== root || !(await call("lstat", root)).isDirectory()) throw new Error("Unexpected Swim data directory");
     const path = name => posix.join(root, name);
     const url = "https://voltura.se/" + relative + "/";
-    const fileOperations = sftp => {
-      const call = (name, ...args) => promisify(sftp[name].bind(sftp))(...args);
-      return {
-        async dir(name) { if (!(await call("lstat", path(name))).isDirectory()) throw new Error("Expected directory " + name); },
-        async exists(name) {
-          try { await call("lstat", path(name)); return true; } catch (error) { if (error.code !== 2) throw error; return false; }
-        },
-        async mkdir(name) { await call("mkdir", path(name)); },
-        async get(name, signal) {
-          try {
-            if (!(await call("lstat", path(name))).isFile()) throw new Error("Expected regular file " + name);
-            signal?.throwIfAborted();
-            return await call("readFile", path(name));
-          } catch (error) { if (error.code !== 2) throw error; }
-        },
-        async putAtomic(name, data, signal) {
-          const temp = path("thumbs/." + randomUUID() + ".tmp");
-          try {
-            await call("writeFile", temp, data, { flag: "wx" });
-            signal?.throwIfAborted();
-            await call("ext_openssh_rename", temp, path(name));
-          } catch (error) {
-            await call("unlink", temp).catch(() => undefined);
-            throw error;
-          }
-        },
-      };
-    };
+    const fileOperations = call => ({
+      async dir(name) { if (!(await call("lstat", path(name))).isDirectory()) throw new Error("Expected directory " + name); },
+      async exists(name) {
+        try { await call("lstat", path(name)); return true; } catch (error) { if (error.code !== 2) throw error; return false; }
+      },
+      async mkdir(name) { await call("mkdir", path(name)); },
+      async get(name, signal) {
+        try {
+          if (!(await call("lstat", path(name))).isFile()) throw new Error("Expected regular file " + name);
+          signal?.throwIfAborted();
+          return await call("readFile", path(name));
+        } catch (error) { if (error.code !== 2) throw error; }
+      },
+      async putAtomic(name, data, signal) {
+        const temp = path("thumbs/." + randomUUID() + ".tmp");
+        try {
+          await call("writeFile", temp, data, { flag: "wx" });
+          signal?.throwIfAborted();
+          await call("ext_openssh_rename", temp, path(name));
+        } catch (error) {
+          await call("unlink", temp).catch(() => undefined);
+          throw error;
+        }
+      },
+    });
     return {
-      ...fileOperations(session),
-      close: () => client.end(),
+      ...fileOperations(call),
+      close,
       staging,
       url,
       async openThumbnails(signal) {
-        // A stalled optional transfer must not occupy the catalogue SFTP channel.
-        const thumbnails = await openSession();
-        thumbnails.on("error", error => console.warn("Thumbnail SFTP channel failed:", error.message));
-        if (signal.aborted) {
-          thumbnails.end();
-          signal.throwIfAborted();
-        }
-        return { ...fileOperations(thumbnails), close: () => thumbnails.end() };
+        // Keep image transfers and catalogue uploads on independent transports.
+        const thumbnails = await openFileSession(options, signal);
+        return { ...fileOperations(thumbnails.call), close: thumbnails.close };
       },
       async removeTemp(id) {
         if (!releasePattern.test(id)) throw new Error("Invalid temporary pointer ID");
@@ -228,7 +267,7 @@ async function connect(staging) {
         await call("rmdir", path(folder));
       },
     };
-  } catch (error) { client.end(); throw error; }
+  } catch (error) { close(); throw error; }
 }
 
 async function checkActive(remote, journal) {
@@ -276,10 +315,45 @@ async function pruneConfirmed(remote, state, ledger, journal) {
   }
 }
 
+async function confirmPending(remote, ledger, journal) {
+  const pointer = journal.pending;
+  const bytes = Buffer.from(JSON.stringify(pointer));
+  if (!pointerRelease(bytes) || pointer.release !== journal.lastId || journal.uploading
+    || journal.history.some(record => record.release === pointer.release)) throw new Error("Unsafe pending release");
+  const current = await remote.get("current.v1.json");
+  if (!current?.equals(bytes)) {
+    // A previous attempt may have stopped before the atomic rename took effect.
+    if ((current?.toString() ?? "") !== (journal.active ? JSON.stringify(journal.active) : "")) {
+      throw new Error("Remote pointer differs from the active and pending releases");
+    }
+    const temp = ".current-" + pointer.release + ".json";
+    if (!(await remote.get(temp))?.equals(bytes)) throw new Error("Pending release pointer is unavailable or differs from the journal");
+    if (current) await remote.verify("current.v1.json", current);
+    else await remote.verifyNoPointer();
+    await remote.activate(temp);
+    if (!(await remote.get("current.v1.json"))?.equals(bytes)) throw new Error("SFTP pointer confirmation failed");
+  }
+  await remote.verify("current.v1.json", bytes);
+  if (journal.previous) {
+    journal.retiredSnapshots = [...new Set([...(journal.retiredSnapshots ?? []), journal.previous.release])];
+  }
+  journal.previous = journal.active;
+  journal.active = pointer;
+  delete journal.pending;
+  journal.history.push(pointer);
+  await save(ledger, journal);
+  console.log("Last successful publication:", pointer.publishedAt, pointer.release);
+}
+
 export async function publish(remote, state, candidate, thumbnailOptions) {
   const ledger = join(state, "publication.json");
   const journal = JSON.parse(await optional(ledger) ?? '{"history":[]}');
-  if (journal.pending) throw new Error("Unconfirmed activation " + journal.pending.release + ". Verify both pointers and approve resumption.");
+  const { generatedAt, files, catalogue } = await inspectRelease(candidate);
+  if (journal.pending) {
+    console.log("Checking previously unconfirmed activation:", journal.pending.release);
+    await confirmPending(remote, ledger, journal);
+    if (journal.active.generatedAt === generatedAt) return;
+  }
   await checkActive(remote, journal);
   await remote.dir("releases");
   if (journal.active && (journal.retiredSnapshots?.length || journal.history.some(item => expired(item, journal.active)))) {
@@ -305,7 +379,6 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
     await save(ledger, journal);
   }
   if (journal.uploading) await cleanUnpublished(remote, state, ledger, journal);
-  const { generatedAt, files, catalogue } = await inspectRelease(candidate);
   if (thumbnailOptions) {
     try {
       let previousThumbnails;
@@ -342,10 +415,11 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
   await save(ledger, journal);
   const snapshot = join(state, "snapshots", release);
   const temp = ".current-" + release + ".json";
-  let pointer, bytes;
+  let pointer;
   try {
     await mkdir(join(state, "snapshots"), { recursive: true });
-    await rename(candidate, snapshot);
+    await cp(candidate, snapshot, { recursive: true, force: false, errorOnExist: true });
+    console.log("Uploading catalogue release:", release);
     await remote.mkdir(prefix);
     if (files.length > required.length) await remote.mkdir(prefix + "/source-text");
     for (const file of files) {
@@ -354,8 +428,7 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
       await remote.verify(prefix + "/" + file, content);
     }
     pointer = { version: 1, release, publishedAt: new Date().toISOString(), generatedAt };
-    bytes = Buffer.from(JSON.stringify(pointer));
-    await remote.put(temp, bytes);
+    await remote.put(temp, Buffer.from(JSON.stringify(pointer)));
   } catch (error) {
     try { await cleanUnpublished(remote, state, ledger, journal); }
     catch (cleanup) { console.error("Cleanup deferred until next run:", cleanup.message); }
@@ -365,28 +438,36 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
   journal.pending = pointer;
   await save(ledger, journal);
   await remote.activate(temp);
-  if (!(await remote.get("current.v1.json"))?.equals(bytes)) throw new Error("SFTP pointer confirmation failed");
-  await remote.verify("current.v1.json", bytes);
-  if (journal.previous) {
-    journal.retiredSnapshots = [...new Set([...(journal.retiredSnapshots ?? []), journal.previous.release])];
+  await confirmPending(remote, ledger, journal);
+  try {
+    await pruneConfirmed(remote, state, ledger, journal);
+    console.log("Retained confirmed remote releases:", journal.history.length);
+  } catch (error) {
+    if (error.code !== "PUBLICATION_TRANSPORT") throw error;
+    console.warn("Published successfully, with retention deferred:", error.message);
   }
-  journal.previous = journal.active;
-  journal.active = pointer;
-  delete journal.pending;
-  journal.history.push(pointer);
-  await save(ledger, journal);
-  console.log("Last successful publication:", pointer.publishedAt, release);
-  await pruneConfirmed(remote, state, ledger, journal);
-  console.log("Retained confirmed remote releases:", journal.history.length);
+}
+
+export async function publishWithRetry(connect, state, candidate, thumbnails, wait = sleep) {
+  for (let attempt = 0; ; attempt++) {
+    let remote, delay;
+    try {
+      remote = await connect();
+      return await publish(remote, state, candidate, thumbnails);
+    } catch (error) {
+      if (attempt || error.code !== "PUBLICATION_TRANSPORT") throw error;
+      delay = Math.max(15, error.retryAfter ?? 0);
+      console.warn(`${error.message}; retrying publication on a new connection in ${delay}s`);
+    } finally { remote?.close(); }
+    await wait(delay * 1000);
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const remote = await connect(process.env.SWIM_STAGING === "1");
   const python = process.env.SWIM_THUMBNAIL_PYTHON;
   const deadlineMs = Number(process.env.SWIM_THUMBNAIL_DEADLINE_MS);
   const thumbnails = process.argv[3] === "refresh"
     ? { python, deadlineMs: python && Number.isSafeInteger(deadlineMs) ? deadlineMs : 0 }
     : undefined;
-  try { await publish(remote, process.env.STATE_DIRECTORY, process.argv[2], thumbnails); }
-  finally { remote.close(); }
+  await publishWithRetry(() => connect(process.env.SWIM_STAGING === "1"), process.env.STATE_DIRECTORY, process.argv[2], thumbnails);
 }

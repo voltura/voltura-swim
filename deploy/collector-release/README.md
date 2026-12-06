@@ -2,6 +2,8 @@
 
 Each 30-minute refresh uses the collector runtime active when the run starts. The timer continues to publish when GitHub is unavailable. The checked-in catalogue remains the offline seed and the publisher keeps its existing snapshots and data rollback.
 
+A failed catalogue build retries once. A transient publication failure retries on a new SFTP connection with the validated candidate. Thumbnail uploads use their own connection. If activation was interrupted, the publisher can recover a pointer that matches its saved journal and verifies over HTTPS. A pointer that differs from both recorded releases still requires investigation.
+
 ## Install once
 
 Run this on the Lenovo from a trusted copy of this directory after reviewing the release helper. Supply the full upstream commit corresponding to the installed Swim runtime as BASELINE_SHA and the reviewed current upstream main commit containing the helper as SHA. Run `git rev-parse <revision>` in the development checkout to get the full SHA. Transfer shell and Python files with LF line endings. On the Lenovo, run:

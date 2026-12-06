@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { expired, nextRelease, publish, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
+import { expired, nextRelease, publish, publishWithRetry, sftpRequest, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
 import { facilityThumbnails } from "../src/photos.ts";
 
 test("a newly uploaded dictionary waits, retries a delayed 404, and still requires matching bytes", async () => {
@@ -42,6 +42,14 @@ test("confirmation of an activated pointer retries a transport failure and a del
   assert.deepEqual(waits, [1000, 2000, 4000]);
 });
 
+test("an exhausted rate limit passes the server's retry delay to the publisher", async () => {
+  const waits = [];
+  await assert.rejects(verifyHttps("https://example.test/", "current.v1.json", Buffer.from("pointer"),
+    async () => new Response("", { status: 429, headers: { "retry-after": "20" } }),
+    async ms => { waits.push(ms); }), { code: "PUBLICATION_TRANSPORT", retryAfter: 20 });
+  assert.deepEqual(waits, [1000, 20_000, 20_000]);
+});
+
 test("HTTPS pointer confirmation retries a valid older pointer and rejects an unexpected newer pointer", async () => {
   const headers = { "access-control-allow-origin": "https://swim.voltura.se", "cache-control": "no-cache" };
   const pointer = time => JSON.stringify({
@@ -64,7 +72,16 @@ test("HTTPS pointer confirmation retries a valid older pointer and rejects an un
   assert.deepEqual(waits, [1000, 2000, 4000]);
 });
 
-test("a failed upload is reclaimed on both sides, a cleanup outage resumes, and uncertain activation preserves both sides", async t => {
+test("an unresponsive SFTP request closes its connection and can be retried", async () => {
+  let closed = false;
+  await assert.rejects(sftpRequest("writeFile", () => new Promise(() => {}), () => { closed = true; }, 5), {
+    code: "PUBLICATION_TRANSPORT",
+    message: /SFTP writeFile timed out/u,
+  });
+  assert.ok(closed);
+});
+
+test("failed uploads retry on a new connection and uncertain activation reconciles only journaled pointers", async t => {
   const state = await mkdtemp(join(tmpdir(), "swim-publication-"));
   t.after(() => rm(state, { recursive: true, force: true }));
   const catalogue = await readFile(new URL("../public/data/catalog.v1.json", import.meta.url));
@@ -72,7 +89,7 @@ test("a failed upload is reclaimed on both sides, a cleanup outage resumes, and 
   const index = { version: 1, generatedAt: data.generatedAt, ids: data.facilities.map(f => f.id).sort() };
   const candidate = join(state, "candidate");
   async function build() {
-    await mkdir(candidate);
+    await mkdir(candidate, { recursive: true });
     await writeFile(join(candidate, "catalog.v1.json"), catalogue);
     await writeFile(join(candidate, "facility-ids.v1.json"), JSON.stringify(index));
   }
@@ -88,10 +105,18 @@ test("a failed upload is reclaimed on both sides, a cleanup outage resumes, and 
     async put(path, bytes) { files.set(path, bytes); },
     async verify(path, bytes) {
       if (mode === "upload" && path.endsWith("facility-ids.v1.json")) throw Error("upload interrupted");
+      if (mode === "retry" && path.endsWith("facility-ids.v1.json")) {
+        mode = "success";
+        throw Object.assign(new Error("temporary upload outage"), { code: "PUBLICATION_TRANSPORT" });
+      }
       if (mode === "uncertain" && path === "current.v1.json") throw Error("activation uncertain");
       assert.deepEqual(bytes, files.get(path));
     },
-    async activate(temp) { files.set("current.v1.json", files.get(temp)); files.delete(temp); },
+    async activate(temp) {
+      if (mode === "before-rename") throw Error("connection lost before rename");
+      files.set("current.v1.json", files.get(temp));
+      files.delete(temp);
+    },
     async prune(id) {
       if (denyCleanup) throw Error("cleanup unavailable");
       pruned.push(id);
@@ -121,9 +146,38 @@ test("a failed upload is reclaimed on both sides, a cleanup outage resumes, and 
   mode = "uncertain";
   await assert.rejects(publish(remote, state, candidate), /activation uncertain/u);
   const pending = (await ledger()).pending.release;
-  await assert.rejects(publish(remote, state, candidate), /Unconfirmed activation/u);
+  await assert.rejects(publish(remote, state, candidate), /activation uncertain/u);
   assert.deepEqual((await readdir(join(state, "snapshots"))).sort(), [confirmed, pending].sort());
   assert.ok(folders.has("releases/" + confirmed) && folders.has("releases/" + pending));
+  mode = "success";
+  const pendingPointer = files.get("current.v1.json");
+  files.set("current.v1.json", Buffer.from("unexpected publisher"));
+  await assert.rejects(publish(remote, state, candidate), /Remote pointer differs/u);
+  assert.equal((await ledger()).pending.release, pending);
+  files.set("current.v1.json", pendingPointer);
+  await publish(remote, state, candidate);
+  assert.equal((await ledger()).active.release, pending);
+  assert.equal((await ledger()).pending, undefined);
+
+  mode = "before-rename";
+  await assert.rejects(publish(remote, state, candidate), /lost before rename/u);
+  const beforeRename = (await ledger()).pending.release;
+  assert.equal(JSON.parse(files.get("current.v1.json")).release, pending);
+  mode = "success";
+  await publish(remote, state, candidate);
+  assert.equal(JSON.parse(files.get("current.v1.json")).release, beforeRename);
+  assert.equal((await ledger()).active.release, beforeRename);
+
+  mode = "retry";
+  const waits = [];
+  let opened = 0, closed = 0;
+  await publishWithRetry(async () => {
+    opened++;
+    return { ...remote, close: () => { closed++; } };
+  }, state, candidate, undefined, async ms => { waits.push(ms); });
+  assert.deepEqual([opened, closed, waits], [2, 2, [15_000]]);
+  assert.equal((await ledger()).uploading, undefined);
+  assert.equal(JSON.parse(files.get("current.v1.json")).release, (await ledger()).active.release);
 });
 
 test("refresh carries forward eligible confirmed thumbnails when the local index is corrupt or the budget runs out", async t => {
@@ -147,7 +201,7 @@ test("refresh carries forward eligible confirmed thumbnails when the local index
   const prefix = remote.url + "thumbs/";
   const confirmedRefs = { [photo.url]: prefix + "1".repeat(64), "https://pool.example/removed.jpg": prefix + "2".repeat(64) };
   async function build(thumbnails) {
-    await mkdir(candidate);
+    await mkdir(candidate, { recursive: true });
     await writeFile(join(candidate, "catalog.v1.json"), JSON.stringify({ ...data, cardThumbnails: thumbnails }));
     await writeFile(join(candidate, "facility-ids.v1.json"), JSON.stringify(facilityIndex));
   }
