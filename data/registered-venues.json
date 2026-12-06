@@ -41063,6 +41063,31 @@
             "caption": "Bubbelbad i Garden Spa på Ronneby Brunn"
           }
         ]
+      },
+      {
+        "url": "https://boka.ronnebybrunn.se/sv/extras/d336bd3b-70dc-42e3-9fda-4313b5138712",
+        "images": [
+          {
+            "url": "https://images.bookvisit.com/img/56430e26-5918-41ad-8b39-fa6b5e88f3d9.jpg",
+            "caption": "Inomhuspoolen på Garden Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/c26f2def-d3a1-457b-9b10-eacc080ea70e.jpg?maxwidth=900&maxheight=900&mode=scale",
+            "caption": "Två gäster vid inomhuspoolen på Garden Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/5bdea2bf-7e94-45d4-b302-10afa44b26cb.jpg",
+            "caption": "En gäst vid bassängkanten på Garden Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/d99f3319-d35f-4091-8f5e-d7bcf0bda470.jpg?maxwidth=1200&maxheight=1200&mode=scale",
+            "caption": "Trädgården vid Garden Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/15d2526a-6a83-43d6-9cfa-2e6ac479e2ed.jpg",
+            "caption": "Relaxavdelningen på Garden Spa"
+          }
+        ]
       }
     ]
   },
@@ -41914,6 +41939,38 @@
           {
             "url": "https://www.fagelbrosateri.se/media/1gapfuju/fagelbro-sateri-sommar-pool-relax-johanna-hennerberg-7.jpg?rxy=0.4485796171497472,0.5805845683492334&width=1312&height=610&v=1dd4b89aec60a40&quality=80",
             "caption": "Fågelbro Säteris utomhuspool och pooldäck"
+          },
+          {
+            "url": "https://www.fagelbrosateri.se/media/zfzfh25r/_g1a0059.jpg?rxy=0.4944623666815867,0.7308847638364874&width=1440&height=640&v=1dc22323643e280&format=webp&quality=80",
+            "caption": "Ånga över utomhuspoolen på Fågelbro Säteri"
+          },
+          {
+            "url": "https://www.fagelbrosateri.se/media/nbynbhtd/f%C3%A5gelbrohus-spa-relax-utomhuspool-utsikt-sommar-hanness%C3%B6derlund.jpg?rxy=0.2484545265088937,0.738312447108521&width=1312&height=610&v=1dc2233b6bcb850&quality=80",
+            "caption": "Utomhuspoolen och solterrassen på Fågelbro Säteri"
+          },
+          {
+            "url": "https://www.fagelbrosateri.se/media/1j2dbc0d/fagelbro-sateri-sommar-pool-relax-johanna-hennerberg-2.jpg?rxy=0.4587814782080007,0.6691232868905165&width=640&height=400&v=1dd3c46341c4c70",
+            "caption": "Gäster vid utomhuspoolen på Fågelbro Säteri"
+          },
+          {
+            "url": "https://www.fagelbrosateri.se/media/igrbw2r3/f%C3%A5gelbrohus-spa-relax-utomhuspool-utsikt-sommar-hanness%C3%B6derlund-3.jpg?width=640&height=842&v=1dc222b66189f20&format=webp&quality=80",
+            "caption": "Trappan ner i utomhuspoolen på Fågelbro Säteri"
+          },
+          {
+            "url": "https://www.fagelbrosateri.se/media/ltdg4l3w/header-fagelbrohus-sommar-spa-relax-utomhuspool-utsikt-simonkarlsson-2.png?width=510&height=562&v=1dc222f4b5d1130&format=webp&quality=80",
+            "caption": "Utsikt från poolkanten på Fågelbro Säteri"
+          },
+          {
+            "url": "https://www.fagelbrosateri.se/media/uxxptjtr/_g1a1032.jpg?rxy=0.22761510432480112,0.5762354459004883&width=1312&height=610&v=1dc222e8c7f5f70&quality=80",
+            "caption": "Relaxavdelningen på Fågelbro Säteri"
+          },
+          {
+            "url": "https://www.fagelbrosateri.se/media/rv3hgkdy/f%C3%A5gelbrohus-spa-relax-bastu-lounge-hanness%C3%B6derlund.jpg?rxy=0.9694267274165886,0.7861128487470314&width=1312&height=610&v=1dc2233060af490&quality=80",
+            "caption": "Bastu på Fågelbro Säteri"
+          },
+          {
+            "url": "https://www.fagelbrosateri.se/media/lxxlf5n0/f%C3%A5gelbrohus-spa-behandling-ansiktsmask-kerstinflorian-hanness%C3%B6derlund.jpg?width=1312&height=610&v=1dc2232ddab4310&quality=80",
+            "caption": "Ansiktsbehandling på Fågelbro Säteri"
           }
         ]
       }
@@ -49086,6 +49143,18 @@
           {
             "url": "https://astadvingard.se/wp-content/uploads/2020/09/sinnenas-spa-pool-ute-768x512.jpg",
             "caption": "Utomhuspoolen på Sinnenas Spa"
+          },
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2020/11/pool-solstol-768x576.jpg",
+            "caption": "Solstolar vid utomhuspoolen på Sinnenas Spa"
+          },
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2020/11/bastu-undervatten-768x576.jpg",
+            "caption": "Bastun vid dammen på Sinnenas Spa en vinterdag"
+          },
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2020/11/undervattensbastu-spa-1-768x576.jpg",
+            "caption": "Undervattensbastun på Sinnenas Spa"
           }
         ]
       },
@@ -49095,6 +49164,32 @@
           {
             "url": "https://astadvingard.se/wp-content/uploads/2020/09/sinnenas-spa-pool-inne-768x512.jpg",
             "caption": "Poolmiljö inomhus på Sinnenas Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://astadvingard.se/paket-priser-2/",
+        "images": [
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2020/11/furu-bastu-768x576.jpg",
+            "caption": "Bastu med träbänkar på Sinnenas Spa"
+          },
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2025/12/eldstad-vinhuset-768x576.jpg",
+            "caption": "Eldstaden i Vinhuset på Ästad Vingård"
+          }
+        ]
+      },
+      {
+        "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
+        "images": [
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2020/11/pool-solnedgang-768x576.jpg",
+            "caption": "Låg sol över utomhuspoolen på Sinnenas Spa"
+          },
+          {
+            "url": "https://astadvingard.se/wp-content/uploads/2020/09/spa-bastu-skog-768x512.jpg",
+            "caption": "Hängmattor i relaxavdelningen på Sinnenas Spa"
           }
         ]
       }
