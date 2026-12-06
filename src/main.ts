@@ -1957,7 +1957,8 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
   };
   locationPending = true;
   if (complete || showFeedback()) renderLocationResults();
-  stopLocationAcquisition = acquireLocation(geo, receive, rememberFailure);
+  stopLocationAcquisition = acquireLocation(geo, receive, rememberFailure,
+    locationFix ? undefined : () => locationPermission?.state);
 }
 
 function locationNeedsRefresh() {
@@ -1982,7 +1983,8 @@ async function observeLocationPermission() {
       previousState = state;
       syncGuideLocationButton();
       if (state === "granted") refreshGrantedLocation();
-      else if (locationFix || revoked && locationPending) {
+      // A prompt status can coexist with a successful one-time location result.
+      else if (state === "denied" && (locationFix || revoked && locationPending)) {
         ++locationRequest;
         stopLocationAcquisition?.();
         stopLocationAcquisition = undefined;

@@ -48,3 +48,34 @@ test("stopping an acquisition cancels a pending permission retry", t => {
   t.mock.timers.tick(1000);
   assert.equal(attempts.length, 1);
 });
+
+test("a first location request can recover while permission status still reports prompt", t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const attempts = [];
+  const fixes = [];
+  const errors = [];
+  acquireLocation({ getCurrentPosition: (...args) => attempts.push(args) },
+    fix => fixes.push(fix), error => errors.push(error), () => "prompt");
+  attempts[0][1](denied);
+  t.mock.timers.tick(1000);
+  attempts[1][1](denied);
+  assert.deepEqual(errors, []);
+  t.mock.timers.tick(2000);
+  attempts[2][0](reading());
+  assert.deepEqual(fixes[0].point, [59.32, 18.07]);
+  assert.deepEqual(errors, []);
+});
+
+test("an explicit denial ends a first location request without another lookup", t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const attempts = [];
+  const errors = [];
+  let permission = "prompt";
+  acquireLocation({ getCurrentPosition: (...args) => attempts.push(args) },
+    () => assert.fail("A denied request must not get a position"), error => errors.push(error), () => permission);
+  attempts[0][1](denied);
+  permission = "denied";
+  t.mock.timers.tick(1000);
+  assert.deepEqual(errors, [denied]);
+  assert.equal(attempts.length, 1);
+});

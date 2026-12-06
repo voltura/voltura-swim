@@ -22,8 +22,10 @@ export function readLocationFix(position: GeolocationPosition, now = Date.now())
 }
 
 export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, received: (fix: LocationFix) => void,
-  failed: (error?: GeolocationPositionError) => void) {
+  failed: (error?: GeolocationPositionError) => void, firstFixPermission?: () => PermissionState | undefined) {
   let active = true;
+  let attempts = 0;
+  const maxAttempts = firstFixPermission ? 3 : 2;
   let retry: ReturnType<typeof setTimeout> | undefined;
 
   function stop() {
@@ -31,22 +33,34 @@ export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, re
     clearTimeout(retry);
   }
 
-  function acquire(fresh: boolean) {
+  function retryOrFail(error?: GeolocationPositionError) {
+    if (!active) return;
+    const permissionDenied = () => firstFixPermission?.() === "denied";
+    if (attempts < maxAttempts && !permissionDenied()) {
+      // The first location grant and the device's first usable fix can arrive on separate attempts.
+      const delay = attempts > 1 ? 2000 : error?.code === 1 ? 1000 : 0;
+      if (!delay) { acquire(); return; }
+      retry = setTimeout(() => {
+        if (permissionDenied()) { stop(); failed(error); }
+        else acquire();
+      }, delay);
+      return;
+    }
+    stop();
+    failed(error);
+  }
+
+  function acquire() {
+    if (!active) return;
+    const fresh = attempts++ > 0;
     try {
       geo.getCurrentPosition(position => {
         if (!active) return;
         const fix = readLocationFix(position);
-        if (!fix && !fresh) { acquire(true); return; }
+        if (!fix) { retryOrFail(); return; }
         stop();
-        if (fix) received(fix);
-        else failed();
-      }, error => {
-        if (!active) return;
-        if (fresh) { stop(); failed(error); return; }
-        // A native refusal can arrive before a first grant reaches the browser.
-        if (error.code === 1) retry = setTimeout(() => acquire(true), 1000);
-        else acquire(true);
-      }, fresh
+        received(fix);
+      }, retryOrFail, fresh
         ? { enableHighAccuracy: true, maximumAge: 0, timeout: 12_000 }
         : { maximumAge: locationRefreshAge, timeout: 8_000 });
     } catch {
@@ -54,7 +68,7 @@ export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, re
     }
   }
 
-  acquire(false);
+  acquire();
   return stop;
 }
 
