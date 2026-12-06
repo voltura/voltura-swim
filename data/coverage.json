@@ -831,7 +831,8 @@
       "https://www.medley.se/kungsbacka-badhus/oppettider/",
       "https://www.medley.se/fjaras-simhall/oppettider/",
       "https://sarohus.se/dagspa/",
-      "https://sarohus.se/egenbehandling/"
+      "https://sarohus.se/egenbehandling/",
+      "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/"
     ]
   },
   {
@@ -1587,6 +1588,7 @@
       "https://kiruna.se/utbildning--barnomsorg/grundskola/lov-lasarsplan-och-ledigheter.html",
       "https://kiruna.se/stadsomvandling/startsida/invanare/aktuella-projekt/badhus.html",
       "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/",
+      "https://ripan.se/spa/oppettider/",
       "https://riksgransen.se/om-oss/oppettider-vintersasong/"
     ]
   },
@@ -1700,7 +1702,7 @@
       "https://norsjo.se/kultur-fritid/norsjoarena/",
       "https://norsjo.se/kultur-fritid/idrott-motion-och-friluftsliv/badplatser/",
       "https://norsjo.se/ny-sim-och-sporthall/",
-      "https://www.kallan-hotell.se/spa-relax/"
+      "https://kallanhotel.com/relax"
     ]
   },
   {
@@ -1788,6 +1790,7 @@
       "https://www.wisbysim.se/sida/?ID=517699",
       "https://gotlandshem.se/kontakt/sa-funkar-det/for-dig-som-ar-hyresgast/vara-badpooler/",
       "https://www.toftacamping.se/pool/",
+      "https://www.slitestrand.se/aktiviteter/poolen-paa-strandbaren/",
       "https://www.toftagarden.se/pub-pool"
     ]
   },
@@ -2019,7 +2022,8 @@
       "https://olandsdjurpark.com/oppettider/",
       "https://www.hotelskansen.com/spa/dagspa/",
       "https://www.hotelskansen.com/spa/",
-      "https://www.nayaretreat.se/spa-pa-oland/"
+      "https://www.nayaretreat.se/spa-pa-oland/",
+      "https://ottenbyvandrarhem.se/priser/"
     ]
   },
   {
@@ -2440,6 +2444,8 @@
       "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
       "https://www.visitkarlskrona.se/sv/rodeby-simhall",
       "https://www.visitkarlskrona.se/sv/karlskrona-varmbadhus",
+      "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness",
+      "https://barnensgard.se/om-barnensgard/vattenlandet/",
       "https://karlskrona.actorsmartbook.se/Default.aspx",
       "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-karlskrona-kommun/saltosand.html"
     ]
@@ -3011,6 +3017,172 @@
       "https://elisefarm.se/spa/",
       "https://akersberg.se/andrum/",
       "https://akersberg.se/spa-skane/"
+    ]
+  },
+  {
+    "municipalityCode": "1214",
+    "status": "in review",
+    "sources": [
+      "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter"
+    ]
+  },
+  {
+    "municipalityCode": "1230",
+    "status": "in review",
+    "sources": [
+      "https://staffanstorp.se/uppleva-och-gora/natur-kultur-och-sevart/badet/",
+      "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/utomhusbadet/"
+    ]
+  },
+  {
+    "municipalityCode": "1231",
+    "status": "in review",
+    "sources": [
+      "https://burlov.se/kulturfritid/burlovsbadet"
+    ]
+  },
+  {
+    "municipalityCode": "1233",
+    "status": "in review",
+    "sources": [
+      "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus",
+      "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/badhuset-vastra-ingelstad",
+      "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool"
+    ]
+  },
+  {
+    "municipalityCode": "1256",
+    "status": "in review",
+    "sources": [
+      "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad"
+    ]
+  },
+  {
+    "municipalityCode": "1257",
+    "status": "in review",
+    "sources": [
+      "https://www.orkelljunga.se/16/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/sim-motion-och-bowling.html",
+      "https://www.simmotionbowling.se/simhall-2/"
+    ]
+  },
+  {
+    "municipalityCode": "1262",
+    "status": "in review",
+    "sources": [
+      "https://lomma.se/upplevaochgora/idrottmotionochfriluftsliv/simhall.933.html",
+      "https://pilangen.se/bad/"
+    ]
+  },
+  {
+    "municipalityCode": "1263",
+    "status": "in review",
+    "sources": [
+      "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/",
+      "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/"
+    ]
+  },
+  {
+    "municipalityCode": "1265",
+    "status": "in review",
+    "sources": [
+      "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo.html",
+      "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning.html"
+    ]
+  },
+  {
+    "municipalityCode": "1266",
+    "status": "in review",
+    "sources": [
+      "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/"
+    ]
+  },
+  {
+    "municipalityCode": "1272",
+    "status": "in review",
+    "sources": [
+      "https://www.bromolla.se/simhallen/"
+    ]
+  },
+  {
+    "municipalityCode": "1273",
+    "status": "in review",
+    "sources": [
+      "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall.html",
+      "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html"
+    ]
+  },
+  {
+    "municipalityCode": "1275",
+    "status": "in review",
+    "sources": [
+      "https://www.ugglebadet.se/bad/",
+      "https://www.ugglebadet.se/utomhusbad/"
+    ]
+  },
+  {
+    "municipalityCode": "1276",
+    "status": "in review",
+    "sources": [
+      "https://www.klippan.se/uppleva--gora/idrott--fritid/friluftsbad",
+      "https://www.klippan.se/uppleva--gora/klippans-badhus"
+    ]
+  },
+  {
+    "municipalityCode": "1277",
+    "status": "in review",
+    "sources": [
+      "https://astorp.se/uppleva-och-gora/idrott-motion-och-friluftsliv/kvidinge-friluftsbad.html"
+    ]
+  },
+  {
+    "municipalityCode": "1284",
+    "status": "in review",
+    "sources": [
+      "https://www.hoganas.se/besok--upplev/hoganas-sportcenter.html",
+      "https://www.hoganas.se/besok--upplev/badplatser-och-strander/har-kan-du-bada.html",
+      "https://arild.se/bassangen/",
+      "https://firstcamp.se/destinationer/molle-hoganas/aktiviteter"
+    ]
+  },
+  {
+    "municipalityCode": "1285",
+    "status": "in review",
+    "sources": [
+      "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/",
+      "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/",
+      "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/marieholmsbadet/"
+    ]
+  },
+  {
+    "municipalityCode": "1292",
+    "status": "in review",
+    "sources": [
+      "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html",
+      "https://vattnetshusangelholm.se/bad/"
+    ]
+  },
+  {
+    "municipalityCode": "2034",
+    "status": "in review",
+    "sources": [
+      "https://www.orsa.se/uppleva-och-gora/idrott-motion-och-aktiviteter/simhallar-badhus.html",
+      "https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter"
+    ]
+  },
+  {
+    "municipalityCode": "2084",
+    "status": "in review",
+    "sources": [
+      "https://www.avesta.se/gora-och-uppleva/aktivitet-och-friluftsliv/sport-motion-och-bad/",
+      "https://www.avesta.se/gora-och-uppleva/metropoolen/",
+      "https://www.avesta.se/gora-och-uppleva/horndals-badhus2/"
+    ]
+  },
+  {
+    "municipalityCode": "2085",
+    "status": "in review",
+    "sources": [
+      "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/vi-finns-i-sporthallen/simhall-och-familjebad"
     ]
   }
 ]

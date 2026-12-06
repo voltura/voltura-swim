@@ -1,11 +1,12 @@
 import { execFile } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
 
 export const ersbodabadetHoursUrl = "https://ersbodabadet.valei.com/";
 
 export async function fetchErsbodabadetHours() {
   const curl = process.platform === "win32" ? "curl.exe" : "curl";
-  const { stdout } = await promisify(execFile)(curl, [
+  const args = [
     "--disable", "--fail", "--silent", "--show-error", "--max-time", "8",
     "--max-filesize", "2000000",
     "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
@@ -20,6 +21,18 @@ export async function fetchErsbodabadetHours() {
     "-H", "Sec-Fetch-Site: none",
     "-H", "Sec-Fetch-User: ?1",
     ersbodabadetHoursUrl,
-  ], { encoding: "utf8", maxBuffer: 2_000_000, timeout: 10_000, windowsHide: true });
-  return stdout;
+  ];
+  const download = () => promisify(execFile)(curl, args, {
+    encoding: "utf8", maxBuffer: 2_000_000, timeout: 10_000, windowsHide: true,
+  }).then(({ stdout }) => stdout);
+  try {
+    return await download().catch(async error => {
+      // A fresh transfer discards any partial response from the first process.
+      if (![18, 28, 52, 55, 56].includes(error.code)) throw error;
+      await delay(500);
+      return download();
+    });
+  } catch (error) {
+    throw new Error(`Could not read ${ersbodabadetHoursUrl}: ${error.stderr?.trim() || error.code || error.name}`, { cause: error });
+  }
 }

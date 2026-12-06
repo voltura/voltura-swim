@@ -2,6 +2,55 @@ const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 const sourceHost = url => url.hostname.replace(/^www\./u, "");
 const officialUrl = url => url.protocol === "https:" && !url.port && !url.username && !url.password;
 
+export const bookVisitHost = "online.bookvisit.com";
+const bookVisitAliases = new Set([
+  "boka.astadvingard.se",
+  "boka.elisefarm.se",
+  "boka.gastis.se",
+  "boka.granso.se",
+  "boka.himmelsbyspa.se",
+  "boka.hogberga.se",
+  "boka.lokabrunn.se",
+  "boka.lundsbrunn.se",
+  "boka.naasfabriker.se",
+  "boka.ripan.se",
+  "boka.ronnebybrunn.se",
+  "boka.skepparholmen.se",
+  "boka.starbyhotell.se",
+  "boka.thewineryhotel.se",
+  "boka.varbergskusthotell.se",
+  "boka.varbergsstadshotell.com",
+  "boka.welcomehotel.se",
+  "bokning.djuronaset.com",
+  "bokning.kallanhotel.com",
+  "book.hotel1622.se",
+  "book.hotellkust.se",
+  "book.storhogna.se",
+  "booking.carlia.com",
+  "booking.ellerybeachhouse.com",
+  "booking.hjortviken.se",
+  "booking.jacyzhotel.com",
+  "booking.kusthotelletstyrso.se",
+  "booking.marstrands.se",
+  "booking.maryhillestate.com",
+  "booking.seasonhotel.se",
+  "booking.steamhotel.se",
+  "booking.strandbaden.se",
+  "booking.ysb.se",
+]);
+
+export function sourceDownloadGroup(url) {
+  const host = sourceHost(url);
+  return bookVisitAliases.has(host) ? bookVisitHost : host;
+}
+
+export function retryAfterMilliseconds(value, now = Date.now()) {
+  const header = value?.trim() ?? "";
+  if (/^\d+$/u.test(header)) return Number(header) * 1000;
+  const target = /^[A-Z]{3},\s/iu.test(header) ? Date.parse(header) : NaN;
+  return Number.isFinite(target) ? Math.max(0, target - now) : undefined;
+}
+
 export class SourceWriteRedirect extends Error {
   constructor(source, destination) {
     super("Unexpected redirect for a source write at " + source.origin + source.pathname);

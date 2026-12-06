@@ -1,12 +1,34 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "../scripts/source-response.mjs";
+import { fetchSourceResponse, readSourceResponse, retryAfterMilliseconds, sourceDiagnostic,
+  sourceDownloadGroup } from "../scripts/source-response.mjs";
 import { salaBrowserSource } from "../scripts/sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "../scripts/karlskrona-browser-source.mjs";
 import { aminneBrowserSource } from "../scripts/aminne-browser-source.mjs";
-import { hotelSpaBrowserSource } from "../scripts/hotel-spa-browser-source.mjs";
+import { hotelSpaBrowserSource, kallanRelaxUrl } from "../scripts/hotel-spa-browser-source.mjs";
 
-test("hotel spa browser fallback is limited to the two reviewed empty application shells", async () => {
+test("booking aliases share a request group while source redirects remain same-host", async () => {
+  const hotel = new URL("https://booking.strandbaden.se/se/standalone-extras");
+  assert.equal(sourceDownloadGroup(hotel), "online.bookvisit.com");
+  assert.equal(sourceDownloadGroup(new URL("https://boka.granso.se/extras")), "online.bookvisit.com");
+  assert.equal(sourceDownloadGroup(new URL("https://boka.himmelsbyspa.se/sv/extras")), "online.bookvisit.com");
+  assert.equal(sourceDownloadGroup(new URL("https://boka.lokabrunn.se/sv/extras")), "online.bookvisit.com");
+  assert.equal(sourceDownloadGroup(new URL("https://booking.marstrands.se/se/extras")), "online.bookvisit.com");
+  assert.equal(sourceDownloadGroup(new URL("https://www.strandbaden.se/dagspa")), "strandbaden.se");
+  await assert.rejects(() => fetchSourceResponse(hotel, {}, async () => Response.redirect("https://boka.granso.se/extras")),
+    /Unapproved official source destination/);
+});
+
+test("source retries read seconds and HTTP dates without shortening the operator's wait", () => {
+  const now = Date.parse("2026-12-06T12:00:00Z");
+  assert.equal(retryAfterMilliseconds(" 2 ", now), 2_000);
+  assert.equal(retryAfterMilliseconds("0", now), 0);
+  assert.equal(retryAfterMilliseconds("Sun, 06 Dec 2026 12:00:35 GMT", now), 35_000);
+  assert.equal(retryAfterMilliseconds("Sun, 06 Dec 2026 11:59:55 GMT", now), 0);
+  assert.equal(retryAfterMilliseconds("unknown", now), undefined);
+});
+
+test("hotel spa browser fallback is limited to the reviewed empty application shells", async () => {
   const cloud = "https://www.hotellostersund.se/spa";
   const vida = "https://www.sodraberget.se/";
   const shell = '<head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body>';
@@ -14,12 +36,16 @@ test("hotel spa browser fallback is limited to the two reviewed empty applicatio
   const read = async (url, { title }) => { reads.push([url, title]); return "<main>Rendered spa</main>"; };
   assert.equal(await hotelSpaBrowserSource(cloud, shell, read), "<main>Rendered spa</main>");
   assert.equal(await hotelSpaBrowserSource(vida, shell, read), "<main>Rendered spa</main>");
+  const kallanShell = shell.replace("<body>", "<body><noscript>Enable JavaScript</noscript>");
+  assert.equal(await hotelSpaBrowserSource(kallanRelaxUrl, kallanShell, read), "<main>Rendered spa</main>");
+  assert.equal(hotelSpaBrowserSource(kallanRelaxUrl + "/upplevelser", kallanShell, read), undefined);
+  assert.equal(hotelSpaBrowserSource(kallanRelaxUrl, kallanShell.replace("</body>", "<p>Daggäster är välkomna</p></body>"), read), undefined);
   assert.equal(hotelSpaBrowserSource(cloud + "?view=spa", shell, read), undefined);
   assert.equal(hotelSpaBrowserSource(vida + "spa/", shell, read), undefined);
   assert.equal(hotelSpaBrowserSource(cloud, shell.replace("</div>", "<p>Official amenities</p></div>"), read), undefined);
   assert.equal(hotelSpaBrowserSource(vida, shell.replace("</body>", "<p>Maintenance</p></body>"), read), undefined);
   assert.equal(hotelSpaBrowserSource(cloud, '<div id="root"></div>', read), undefined);
-  assert.deepEqual(reads, [[cloud, "Cloud Spa"], [vida, "VIDA Spa"]]);
+  assert.deepEqual(reads, [[cloud, "Cloud Spa"], [vida, "VIDA Spa"], [kallanRelaxUrl, "Daggäster är välkomna"]]);
 });
 
 test("Åminne uses its pinned Chromium reader only for the public activities page after certificate expiry", async () => {

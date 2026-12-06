@@ -1,23 +1,31 @@
 import { load } from "cheerio";
+import { readAdmissionPdf } from "./admission-pdf.mjs";
 import { normal } from "./stockholm.mjs";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
 const money = /\b\d[\d\s]*(?:[.,]\d{1,2})?\s*(?:kr\b|kronor\b|SEK\b|:-)/giu;
-const free = /(?<![\p{L}\d])(?:gratis(?:bad)?|fri (?:bad)?entré|kostnadsfri(?:tt)?|avgiftsfritt)(?![\p{L}\d])/iu;
+const free = /(?<![\p{L}\d])(?:gratis(?:bad)?|fri (?:bad)?entré|fritt inträde|kostnadsfri(?:tt)?|avgiftsfritt)(?![\p{L}\d])/iu;
+
+function admissionCell($, cell) {
+  const element = $(cell).clone();
+  element.find("br").replaceWith(" ");
+  element.find("p,div").before(" ").after(" ");
+  return normal(element.text());
+}
 
 function amountColumnRow($, node, cells, priceColumn, labelColumn) {
   const table = $(node).closest("table");
   const heading = table.find("tr").toArray().find(row => $(row).children("th,td").toArray()
-    .some(cell => normal($(cell).text()) === priceColumn));
+    .some(cell => admissionCell($, cell) === priceColumn));
   if (!heading || heading === node) return "";
-  const headers = $(heading).children("th,td").toArray().map(cell => normal($(cell).text()));
+  const headers = $(heading).children("th,td").toArray().map(cell => admissionCell($, cell));
   const index = headers.indexOf(priceColumn);
   const labelIndex = labelColumn ? headers.indexOf(labelColumn) : 0;
   if (index < 0 || labelIndex < 0 || labelIndex === index || headers.lastIndexOf(priceColumn) !== index || cells.length !== headers.length) return "";
   const label = cells[labelIndex];
   const charge = cells[index];
-  if (!label || !charge || !/\p{L}/u.test(label)) return "";
+  if (!label || !charge || !/\p{L}|^\d{1,2}\s*[-–]\s*\d{1,2}$/u.test(label)) return "";
   const price = /^\d+(?: \d{3})*(?:[.,]\d{1,2})?$/u.test(charge) ? `${charge} kr` : charge;
   const audience = /\b(?:vuxen|barn|familj)\b/iu.test(headers[labelIndex]) ? ` (${headers[labelIndex]})` : "";
   const period = /^(?:pris|kostnad)(?: \(kr\))?$/iu.test(priceColumn) ? "" : ` (${priceColumn})`;
@@ -44,10 +52,17 @@ function htmlAdmission(html, rule, today) {
   }
   if (!(rule.prices || rule.terms)) return { prices: [], terms: [] };
   if (!rule.selector && !rule.heading && !rule.caption) throw new Error("Admission extraction needs a reviewed page section");
+  if (rule.editionHeading) {
+    const pattern = new RegExp(rule.editionHeading, "u");
+    const editions = scope.find(headings).toArray().flatMap(node => normal($(node).text()).match(pattern)?.[1] ?? []);
+    if (editions.length !== 1) throw new Error("Missing unique admission tariff edition");
+    if (editions[0] !== today.slice(0, 4)) return { prices: [], terms: [] };
+  }
 
   const rows = rule.rows ?? (medley ? ".price-item,p" : defaultRows);
   const priceColumns = rule.priceColumns ?? (rule.priceColumn ? [rule.priceColumn] : []);
-  const nodes = scope.filter(rows).add(scope.find(headings + "," + rows + ",caption")).toArray();
+  const rowSelectors = [headings, rows, "caption", rule.audienceHeading].filter(Boolean).join(",");
+  const nodes = scope.filter(rows).add(scope.find(rowSelectors)).toArray();
   let first = 0;
   let end = nodes.length;
   if (rule.heading) {
@@ -82,7 +97,7 @@ function htmlAdmission(html, rule, today) {
       }
       if (!element.is("tr") && rule.lineBreakRows) {
         element.find("br").replaceWith("\n");
-        element.find("p").before("\n").after("\n");
+        element.find("p,li").before("\n").after("\n");
         const lines = element.text().split("\n").map(normal);
         if (!includeAudience || !audienceLine) return lines;
         const audiences = lines.filter(line => audienceLine.test(line));
@@ -91,7 +106,7 @@ function htmlAdmission(html, rule, today) {
       }
       element.find("br").replaceWith(" ");
       if (!element.is("tr")) return normal(element.text());
-      const cells = element.children("th,td").toArray().map(cell => normal($(cell).text()));
+      const cells = element.children("th,td").toArray().map(cell => admissionCell($, cell));
       if (priceColumns.length) return priceColumns.map(column => amountColumnRow($, node, cells, column, rule.labelColumn));
       return cells.filter(cell => cell.match(money)).length <= 1 ? [...new Set(cells.filter(Boolean))].join(" – ") : "";
     }).filter(text => text.length > 0 && text.length <= 280);
@@ -101,16 +116,20 @@ function htmlAdmission(html, rule, today) {
   let audience = "";
   let audienceLevel = 0;
   const priceLines = rule.audienceHeading ? entries.flatMap(node => {
-    if ($(node).is(headings)) {
-      const level = Number(node.tagName.slice(1));
-      if ($(node).is(rule.audienceHeading)) {
-        audience = normal($(node).text());
-        audienceLevel = level;
-      } else if (level <= audienceLevel) {
-        audience = "";
-      }
+    if ($(node).is(rule.audienceHeading)) {
+      audience = normal($(node).text());
+      audienceLevel = $(node).is(headings) ? Number(node.tagName.slice(1)) : Infinity;
+      return [];
     }
-    return audience ? readRows([node], true).map(text => audience + " – " + text) : [];
+    if ($(node).is(headings) && Number(node.tagName.slice(1)) <= audienceLevel) audience = "";
+    return readRows([node]).flatMap(text => {
+      if (audienceLine?.test(text)) {
+        audience = text;
+        audienceLevel = Infinity;
+        return [];
+      }
+      return audience ? [audience + " – " + text] : [];
+    });
   }) : readRows(entries, true);
   const prices = rule.prices ? [...new Set(priceLines.map(text => text.replace(/(\d\s+)konor\b/giu, "$1kronor")).filter(text => {
     if (priceRows && !priceRows.test(text)) return false;
@@ -124,18 +143,27 @@ function htmlAdmission(html, rule, today) {
 
 async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   let values = { prices: [], terms: [] };
+  const pdf = rule.format === "pdf";
   if (rule.advertisedAt) {
     const $ = loadAdmissionPage(await fetchOfficial(rule.advertisedAt));
     if (!normal($("body").text())) throw new Error("Missing readable official admission page");
     const matches = $("a[href]").toArray().some(element => {
-      try { return new URL($(element).attr("href"), rule.advertisedAt).href === rule.url; }
+      try {
+        const href = new URL($(element).attr("href"), rule.advertisedAt).href;
+        return pdf ? href.split("#")[0] === rule.url.split("#")[0] : href === rule.url;
+      }
       catch { return false; }
     });
     if (!matches) return null;
-  } else if (rule.format === "pdf") {
+  }
+  const active = (!rule.validFrom || today >= rule.validFrom) && (!rule.validTo || today <= rule.validTo);
+  if (pdf && (!rule.advertisedAt || rule.pdfTable && active)) {
     const bytes = await fetchOfficial(rule.url, "bytes");
     if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") throw new Error("Expected the official admission PDF");
-  } else {
+    if (rule.pdfTable && active) {
+      values.prices = await readAdmissionPdf(bytes, rule.pdfTable);
+    }
+  } else if (!rule.advertisedAt) {
     values = htmlAdmission(await fetchOfficial(rule.url), rule, today);
   }
   const scope = rule.caption ?? rule.heading;

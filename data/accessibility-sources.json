@@ -31,6 +31,11 @@
     "evidence": ["Även RWC-toaletten har gjorts större då den var en aning för liten tidigare\\. Här finns nu även en dusch\\."],
     "summary": "Omklädningsbyggnaden har en rullstolsanpassad toalett med dusch."
   },
+  "barnens-gard-vattenland": {
+    "url": "https://barnensgard.se/vi-tipsar/planera-ditt-besok/",
+    "evidence": ["Handikapptoaletter finns både vid poolområdet och i huvudbyggnaden", "automatiska skjutdörrar som är 120 cm breda"],
+    "summary": "Tillgängliga toaletter finns vid poolområdet och i huvudbyggnaden. Parkentréns automatiska skjutdörrar är 120 cm breda."
+  },
   "billingebadet": {
     "url": "https://www.t-d.se/sv/TD3/Avtal/Skovde-kommun/Billingens-fritidsomrade-Billingebadet/",
     "inventory": [
@@ -42,6 +47,17 @@
       { "path": ["Utomhusbassäng - Plaskbassäng", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] }
     ],
     "summary": "Den tillgängliga toaletten har 86 cm fri dörrbredd, ingen tröskel och uppfällbara armstöd. 50-metersbassängen har sex trappsteg till vilplanet, med ledstänger på båda sidor. De tre bassängerna saknar personlift enligt inventeringen."
+  },
+  "camp-ripan-aurora-spa": {
+    "url": "https://ripan.se/boende/hotellstuga-handikappanpassad/",
+    "heading": "Aurora Spa",
+    "evidence": ["rullstol kommer in i vår entré och in i våra omklädningsrum", "handikappanpassad toalett och dusch", "komma in via en dörr i entrén", "flera trappor med ledstång", "kant som är 73 cm hög"],
+    "summary": "Spaentrén och omklädningsrummen kan nås med rullstol. Anpassad toalett och dusch finns. En dörr vid entrén ger en annan väg in till spaet. Utomhuspoolen nås via trappor med ledstång. Inomhuspoolens kant är 60 respektive 73 cm hög."
+  },
+  "strannegarden-pool": {
+    "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/",
+    "evidence": ["Alla faciliteter är tillgängliga med rullstol", "tempererad pool med ramp"],
+    "summary": "Den tempererade utomhuspoolen har ramp ner i vattnet. Gårdens övriga utrymmen kan också nås med rullstol."
   },
   "flammabadet": {
     "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad",

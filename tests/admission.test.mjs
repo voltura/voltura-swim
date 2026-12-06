@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { refreshAdmission } from "../scripts/admission.mjs";
+import { admissionTableRows } from "../scripts/admission-pdf.mjs";
 
 const url = "https://bad.example.se/entre";
 const sources = { hall: [{ url, title: "Priser och badentré", heading: "Badentré", match: "Badentré",
@@ -45,6 +46,37 @@ test("a dated price list can remain available as a link after the published vali
   const rules = { hall: [{ ...sources.hall[0], validTo: "2026-08-31" }] };
   const { section } = await run(async () => page(90), "2026-12-05T08:08:00Z", rules);
   assert.deepEqual(section.admission, [{ title: "Priser och badentré", url, checkedAt: "2026-12-05T08:08:00Z", prices: [], terms: [] }]);
+});
+
+test("annual admission headings expire old prices and follow the operator's next edition", async () => {
+  const rules = { hall: [{ ...sources.hall[0], selector: "main", editionHeading: "^Priser (20\\d{2})$" }] };
+  const html = year => `<main><h1>Priser ${year}</h1>${page(90).replace(/<\/?main>/gu, "")}</main>`;
+  const current = await run(async () => html(2026), "2026-12-31T12:00:00Z", rules);
+  const stale = await run(async () => html(2026), "2027-01-01T12:00:00Z", rules, current.section);
+  const replacement = await run(async () => html(2027).replace("90 kr", "95 kr"), "2027-01-02T12:00:00Z", rules, stale.section);
+  assert.deepEqual(current.section.admission[0].prices, ["Vuxen – 90 kr (barn 50 kr)"]);
+  assert.deepEqual(stale.section.admission[0].prices, []);
+  assert.deepEqual(stale.section.admission[0].terms, []);
+  assert.deepEqual(stale.failures, []);
+  assert.deepEqual(replacement.section.admission[0].prices, ["Vuxen – 95 kr (barn 50 kr)"]);
+});
+
+test("reviewed PDF admission tables use the charged amount and reject missing or ambiguous rows", () => {
+  const cell = (text, x, y) => ({ text, x, y });
+  const table = { start: "Dagsentré", end: "10 kort", labelX: [50, 80], amountX: [240, 260], count: 2,
+    labels: "^(?:Vuxen|Barn)$", context: "^Simhall$" };
+  const items = [
+    cell("Dagsentré", 50, 100),
+    cell("Vuxen", 50, 80), cell("64,75", 200, 80), cell("65,00", 245, 79), cell("Simhall", 300, 79),
+    cell("Barn", 50, 60), cell("Gratis", 245, 60), cell("Simhall", 300, 60),
+    cell("Vuxen", 50, 50), cell("100", 245, 50), cell("Idrottshall", 300, 50),
+    cell("10 kort", 50, 40), cell("Vuxen", 50, 30), cell("550", 245, 30), cell("Simhall", 300, 30),
+    cell("10 kort", 50, 20),
+  ];
+  assert.deepEqual(admissionTableRows(items, table), ["Vuxen – 65 kr", "Barn – Gratis"]);
+  assert.throws(() => admissionTableRows(items.filter(item => item.text !== "Gratis"), table), /ambiguous/iu);
+  assert.throws(() => admissionTableRows(items.filter(item => item.y !== 60), table), /incomplete/iu);
+  assert.throws(() => admissionTableRows([...items, cell("80", 249, 80)], table), /ambiguous/iu);
 });
 
 test("an approved table column keeps the single-visit audience and price with empty pass columns", async () => {
@@ -102,6 +134,18 @@ test("audience headings qualify prices only within their own groups", async () =
     <h2>Relax</h2><h4>Vuxen</h4><ul><li>Engångsbiljett: 200 kr</li></ul></main>`;
   const { section } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
   assert.deepEqual(section.admission[0].prices, ["Vuxen – Engångsbiljett: 95 kronor.", "Barn – Engångsbiljett: Fri entré"]);
+});
+
+test("reviewed audience markers can share a page with prices in the paragraphs that follow", async () => {
+  const rules = { hall: [{ url, title: "Badentré", heading: "Badentré", rows: "p", prices: true, lineBreakRows: true,
+    audienceHeading: "h3,.audience", audienceLine: "^Ungdom$", priceRows: " – Engångspris:" }] };
+  const html = `<main><h2>Badentré</h2><h3>Barn</h3><p>Engångspris: 35 kr<br>Klippkort: 350 kr</p>
+    <p class="audience">Vuxen</p><p>Engångspris: 65 kr<br>Ungdom<br>Engångspris: 45 kr</p>
+    <h3>Abonnemang</h3><p>Årskort: 600 kr</p>
+    <h2>Relax</h2><p>Engångspris: 120 kr</p></main>`;
+  const { section } = await run(async () => html, "2026-12-06T09:00:00Z", rules);
+  assert.deepEqual(section.admission[0].prices, ["Barn – Engångspris: 35 kr", "Vuxen – Engångspris: 65 kr",
+    "Ungdom – Engångspris: 45 kr"]);
 });
 
 test("a caption selects the city single-entry table within its reviewed section", async () => {

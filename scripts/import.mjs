@@ -11,7 +11,8 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   refreshStockholmRenovation, refreshStockholmSupportAdmission } from "./stockholm.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
-import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, SourceWriteRedirect } from "./source-response.mjs";
+import { bookVisitHost, fetchSourceResponse, readSourceResponse, retryAfterMilliseconds,
+  sourceDiagnostic, sourceDownloadGroup, SourceWriteRedirect } from "./source-response.mjs";
 import { salaBrowserSource } from "./sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "./karlskrona-browser-source.mjs";
 import { aminneBrowserSource } from "./aminne-browser-source.mjs";
@@ -30,6 +31,7 @@ import admissionSources from "../data/admission-sources.json" with { type: "json
 import { refreshAdmission } from "./admission.mjs";
 import accessibilitySources from "../data/accessibility-sources.json" with { type: "json" };
 import { refreshReviewedAccessibility } from "./reviewed-accessibility.mjs";
+import { hotelSpaBrowserSource, kallanRelaxUrl } from "./hotel-spa-browser-source.mjs";
 
 const checkedIn = new URL("../public/data/catalog.v1.json", import.meta.url);
 const target = process.env.SWIM_DATA_DIR
@@ -38,6 +40,10 @@ const target = process.env.SWIM_DATA_DIR
 const stamp = new Date().toISOString();
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" }).format(new Date(stamp));
 const eriksPools = city + "/trana-gymma-simma/eriksdalsbadet/bassanger/";
+const scandicKarlskronaPages = new Set([
+  "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness",
+  "https://www.scandichotels.com/sv/hotell/scandic-karlskrona",
+]);
 // Cross-region runners can take longer to connect. Try IPv4 first and keep IPv6 available.
 setDefaultResultOrder("ipv4first");
 setDefaultAutoSelectFamilyAttemptTimeout(1500);
@@ -59,6 +65,9 @@ const requests = new Map();
 const hostDownloads = new Map();
 const pendingDownloads = [];
 let activeDownloads = 0;
+let nextBookVisitRequest = 0;
+const bookVisitRequestSpacing = 1_500;
+const maxSourceRetryDelay = 15_000;
 const sourceFailures = new Map();
 const localInput = await priorLocal();
 const local = isCatalogSnapshot(localInput) ? localInput : undefined;
@@ -89,7 +98,7 @@ const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source
 ]));
 function startPendingDownloads() {
   while (activeDownloads < 32) {
-    const index = pendingDownloads.findIndex(({ host }) => (hostDownloads.get(host) ?? 0) < 5);
+    const index = pendingDownloads.findIndex(({ host }) => (hostDownloads.get(host) ?? 0) < (host === bookVisitHost ? 1 : 5));
     if (index < 0) return;
     const [{ host, run }] = pendingDownloads.splice(index, 1);
     activeDownloads++;
@@ -109,11 +118,11 @@ function fetchOfficial(url, format = "text", init = {}) {
   const fallback = cacheable && format === "text" ? lenovoSources.get(source.href) : undefined;
   const key = format + " " + source.href;
   if (cacheable && requests.has(key)) return requests.get(key);
-  const host = source.hostname.replace(/^www\./u, "");
+  const host = sourceDownloadGroup(source);
   const promise = new Promise((resolve, reject) => {
     pendingDownloads.push({
       host,
-      run: () => downloadOfficial(source.href, format, init).then(resolve, error => {
+      run: () => downloadOfficial(source.href, format, init, host === bookVisitHost).then(resolve, error => {
         if (fallback === undefined) {
           reject(error);
           return;
@@ -130,20 +139,32 @@ function fetchOfficial(url, format = "text", init = {}) {
   return promise;
 }
 
-async function downloadOfficial(url, format, init) {
-  const options = { ...init, headers: { "User-Agent": "VolturaSwim/1.0 (+https://swim.voltura.se)", ...init.headers } };
+async function downloadOfficial(url, format, init, bookVisit) {
+  // These two public Scandic pages time out on Lenovo with the collector's default user agent.
+  const userAgent = scandicKarlskronaPages.has(url) && (!init.method || init.method === "GET")
+    ? "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+    : "VolturaSwim/1.0 (+https://swim.voltura.se)";
+  const options = { ...init, headers: { "User-Agent": userAgent, ...init.headers } };
   const temporary = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
   const request = async (attempt = 0) => {
     try {
-      const response = await fetchSourceResponse(url, { ...options, signal: AbortSignal.timeout(16_000) });
-      if (attempt < 2 && [408, 429, 500, 502, 503, 504].includes(response.status)) {
-        await response.body?.cancel();
-        const retryAfter = Number(response.headers.get("retry-after"));
-        await delay(retryAfter > 0 ? Math.min(retryAfter, 15) * 1000 : 500 * (attempt + 1));
-        return request(attempt + 1);
+      if (bookVisit) {
+        const wait = nextBookVisitRequest - Date.now();
+        if (wait > maxSourceRetryDelay) throw new Error("BookVisit requested a later retry for " + url);
+        if (wait > 0) await delay(wait);
+        nextBookVisitRequest = Date.now() + bookVisitRequestSpacing;
       }
+      const response = await fetchSourceResponse(url, { ...options, signal: AbortSignal.timeout(16_000) });
       if (!response.ok) {
         await response.body?.cancel();
+        const retryAfter = retryAfterMilliseconds(response.headers.get("retry-after"));
+        const rateLimited = response.status === 429;
+        const backoff = retryAfter ?? (rateLimited ? 2_000 : 500) * (attempt + 1);
+        if (bookVisit && rateLimited) nextBookVisitRequest = Math.max(nextBookVisitRequest, Date.now() + backoff);
+        if (attempt < 2 && [408, 429, 500, 502, 503, 504].includes(response.status) && backoff <= maxSourceRetryDelay) {
+          await delay(backoff);
+          return request(attempt + 1);
+        }
         const error = new Error(`HTTP ${response.status} for ${url}`);
         error.status = response.status;
         throw error;
@@ -156,7 +177,9 @@ async function downloadOfficial(url, format, init) {
     }
   };
   try {
-    return await request();
+    const value = await request();
+    if (url !== kallanRelaxUrl || format !== "text" || options.method && options.method !== "GET") return value;
+    return await (hotelSpaBrowserSource(url, value) ?? value);
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;
     const browserSource = salaBrowserSource(url, format, options.method, error)

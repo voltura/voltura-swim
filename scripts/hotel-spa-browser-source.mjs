@@ -1,21 +1,26 @@
 import { load } from "cheerio";
 
+export const kallanRelaxUrl = "https://kallanhotel.com/relax";
+
 const sources = new Map([
   ["https://www.hotellostersund.se/spa", { marker: "h1", title: "Cloud Spa" }],
   ["https://www.sodraberget.se/", {
     marker: "main section a[href='/spa']", title: "VIDA Spa",
     contentApi: "https://bafxsbxviiqizretexrj.supabase.co/rest/v1/site_content",
   }],
+  [kallanRelaxUrl, { marker: "section p", title: "Daggäster är välkomna" }],
 ]);
 
 export function hotelSpaBrowserSource(url, html, read = readHotelSpaPage) {
   const source = sources.get(url);
   if (!source) return;
   const $ = load(html);
-  // Both operators serve an empty application root and a same-origin module.
-  const root = $("body > #root");
+  // These operators serve an empty application root and a same-origin module.
+  const body = $("body").clone();
+  body.children("noscript").remove();
+  const root = body.children("#root");
   if (root.length !== 1 || root.children().length || root.text().trim()
-    || $("body").children().length !== 1 || $("body").text().trim()
+    || body.children().length !== 1 || body.text().trim()
     || !$("head script[type='module'][src^='/assets/']").length) return;
   return read(url, source);
 }

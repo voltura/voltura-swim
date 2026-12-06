@@ -13,6 +13,7 @@ import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
 import { applyClassTimetables, importCityClasses, importMedleyClasses, medleyClassSessions } from "../scripts/classes.mjs";
 import { fetchSourceResponse } from "../scripts/source-response.mjs";
+import { refreshAdmission } from "../scripts/admission.mjs";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, refreshSpaAmenities, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "../scripts/visitor-amenities.mjs";
 
 registerHooks({
@@ -36,6 +37,31 @@ const { amenityKeys, confirmedAmenitySetting, facilityAmenity, normalizeCatalogu
 const fixture = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const facility = id => fixture.facilities.find(entry => entry.id === id);
 const stamp = date => ({ url: "https://example.com/", checkedAt: date.toISOString() });
+
+test("Härnösand uses the linked Christmas poster for pool and reception hours across New Year", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "harnosands-simhall");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const row = cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join("")}</tr>`;
+  const week = [row(["Veckodag", "Bad", "Reception"]), ...days.map(day => row([day, "11.30–19.30", "08.00–20.00"]))];
+  const holidays = [row(["Dag", "Bad", "Reception"]), row(["Annandag Jul", "09.00–15.30", "09.00–18.00"]),
+    row(["Nyårsafton", "Stängt", "Stängt"]), row(["Nyårsdagen", "Stängt", "Stängt"])];
+  const parse = image => {
+    const page = `<main class="entry-content"><table>${week.join("")}</table><img src="${image}">` +
+      `<h5>Avvikande öppettider 2026</h5><table>${holidays.join("")}</table></main>`;
+    return parseRegistered(venue, page, page, "2026-12-06", "2026-12-06T14:00:00Z").sections[0];
+  };
+  const section = parse(venue.holidayHours.image);
+  const [swim, entry] = section.hours;
+  assert.deepEqual(hoursFor(section, swim, "2026-12-23"), [{ start: 600, end: 1020 }]);
+  assert.deepEqual(publicHoursFor(section, swim, "2026-12-23"), [{ start: 600, end: 990 }]);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-26"), [{ start: 540, end: 1140 }]);
+  assert.deepEqual(hoursFor(section, swim, "2027-01-01"), []);
+  assert.deepEqual(hoursFor(section, swim, "2027-01-05"), [{ start: 600, end: 1110 }]);
+  const updated = parse("https://harnosandssimhall.se/new-timetable.jpg");
+  assert.deepEqual(hoursFor(updated, updated.hours[0], "2026-12-23"), [{ start: 690, end: 1170 }]);
+  assert.deepEqual(hoursFor(updated, updated.hours[1], "2026-12-26"), [{ start: 540, end: 1080 }]);
+});
 
 test("Inre hamnen publishes daily summer hours and gives the municipal closure priority", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
@@ -1858,7 +1884,10 @@ test("reviewed amenity counts require an explicit quantity and yield to an indef
 });
 
 function municipalDocument(lines, pageCount = 1) {
-  const stream = `BT /F1 8 Tf 10 80 Td 12 TL (${lines.join(") Tj T* (")}) Tj ET`;
+  const text = Array.isArray(lines[0])
+    ? lines.map(([value, x, y]) => `1 0 0 1 ${x} ${y} Tm (${value}) Tj`).join("\n")
+    : `10 80 Td 12 TL (${lines.join(") Tj T* (")}) Tj`;
+  const stream = `BT /F1 8 Tf ${text} ET`;
   const pages = Array.from({ length: pageCount }, () =>
     "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 640 100] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>");
   const pageReferences = pages.map((_, index) => `${index + 5} 0 R`).join(" ");
@@ -1879,6 +1908,37 @@ function municipalDocument(lines, pageCount = 1) {
   file += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.join("")}trailer\n`;
   return Uint8Array.from(Buffer.from(file + `<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`, "latin1"));
 }
+
+test("admission refresh verifies the advertised PDF and reads only the active price table", async () => {
+  const landing = "https://bad.example.se/avgifter";
+  const tariff = "https://bad.example.se/avgifter.pdf#page=1";
+  const bytes = municipalDocument([
+    ["Simhall", 20, 90], ["Vuxen", 20, 72], ["65,00", 210, 72], ["40,00", 290, 72],
+    ["Barn", 20, 56], ["Gratis", 210, 56], ["10-kort", 20, 40], ["Vuxen", 20, 24], ["620", 210, 24],
+  ]);
+  const rules = { hall: [{ url: tariff, title: "Badentré", format: "pdf", advertisedAt: landing,
+    validFrom: "2026-01-01", validTo: "2026-12-31", pdfTable: {
+      page: 1, start: "Simhall", end: "10-kort", labels: "^(?:Vuxen|Barn)$", labelX: [19, 21], amountX: [209, 211], count: 2,
+    } }] };
+  const parse = async (date, advertises) => {
+    const section = { id: "hall" };
+    const requests = [];
+    await refreshAdmission([{ name: "Simhall", sections: [section] }], rules, new Map(), async (url, format) => {
+      requests.push([url, format]);
+      return url === landing ? `<main><a href="${advertises ? tariff : "/ny-prislista.pdf"}">Priser</a></main>` : bytes;
+    }, (_label, fetch) => fetch(), date + "T12:00Z", date);
+    return { admission: section.admission, requests };
+  };
+  const current = await parse("2026-12-06", true);
+  assert.deepEqual(current.requests, [[landing, undefined], [tariff, "bytes"]]);
+  assert.deepEqual(current.admission[0].prices, ["Vuxen – 65 kr", "Barn – Gratis"]);
+  const expired = await parse("2027-01-01", true);
+  assert.deepEqual(expired.requests, [[landing, undefined]]);
+  assert.deepEqual(expired.admission[0].prices, []);
+  const unlisted = await parse("2026-12-06", false);
+  assert.deepEqual(unlisted.requests, [[landing, undefined]]);
+  assert.equal(unlisted.admission, undefined);
+});
 
 test("Borås amenity evidence respects venue closure and isolates PDF sentences", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
@@ -5859,14 +5919,83 @@ test("Värnamo reads a dated competition closure from the hours page when the di
     ${venue.groups.map(group => `<table><caption>Öppettider i ${group.heading}, ${day}ar.</caption>
       <tr><td>12.00–16.00</td><td>Öppet</td></tr></table>`).join("")}`).join("")}
     <h2>Lördag 5 december är simhallen och bastun är stängda</h2><p>${competition}</p>
-    <table><caption>Ändrade öppettider</caption><tr><td>Julafton 24 december</td>
-    <td>Simhallen, bastun, receptionen och gymmet är stängda.</td></tr></table></main>`;
+    <p>Öppettiderna gäller främst för receptionen, gymmet, simhallen och bastun 2026.</p>
+    <table><caption>Ändrade öppettider</caption>
+    <tr><td>Nyårsdagen, 1 januari</td><td>Simhallen, bastun, receptionen och gymmet är stängda.</td></tr>
+    <tr><td>Trettondag jul, 6 januari</td><td>Simhallen och bastun är öppna kl. 10.00–14.00.</td></tr>
+    <tr><td>Julafton 24 december</td><td>Simhallen, bastun, receptionen och gymmet är stängda.</td></tr></table></main>`;
   const [section] = parseRegistered(venue, html, undefined, "2026-12-03", "2026-12-03T19:00Z",
     "<h1>Driftmeddelanden</h1>").sections;
   assert.deepEqual(section.hours.map(group => hoursFor(section, group, "2026-12-05")),
     [[], [], [{ start: 720, end: 930 }]]);
   assert.ok(section.notices.some(notice => notice.from === "2026-12-05" &&
     notice.text === competition && notice.url === "https://example.com/hours"));
+  assert.equal(hoursFor(section, section.hours[0], "2027-01-01"), null);
+  assert.equal(hoursFor(section, section.hours[0], "2027-01-06"), null);
+  const updated = html.replace("gymmet är stängda.</td></tr></table>", "gymmet är stängda.</td></tr>" +
+    "<tr><td>Trettondag jul, 6 januari 2027</td><td>Simhallen och bastun är öppna kl. 10.00–14.00.</td></tr></table>");
+  const next = parseRegistered(venue, updated, undefined, "2026-12-03", "2026-12-03T19:00Z").sections[0];
+  assert.deepEqual(hoursFor(next, next.hours[0], "2027-01-06"), [{ start: 600, end: 840 }]);
+});
+
+test("Bäckefors holiday closures cross the new year and expire with the published edition", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "backefors-varmvattenbassang");
+  const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const html = `<main><div><h3>Bokningsbara tider</h3><table>${days.map(day =>
+    `<tr><td>${day}</td><td><p>09.00–10.00</p></td></tr>`).join("")}</table>
+    <p><strong>Avvikande öppetider:</strong></p><p>24–27 december: Bassängen är stängd</p>
+    <p>31 december - 3 januari: Bassängen är stängd</p></div></main>
+    <dl><dt>Senast uppdaterad:</dt>\n<dd>29 oktober 2026</dd></dl>`;
+  const parse = today => parseRegistered(venue, html, undefined, today, today + "T12:00:00Z").sections[0];
+  const section = parse("2026-12-06");
+  assert.deepEqual(section.exceptions, [
+    { from: "2026-12-24", to: "2026-12-27", intervals: [] },
+    { from: "2026-12-31", to: "2027-01-03", intervals: [] },
+  ]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-01"), []);
+  assert.equal(hoursFor(section, section.hours[0], "2027-01-04")[0].restricted, true);
+  assert.deepEqual(parse("2027-12-06").exceptions, []);
+});
+
+test("Scandic Karlskrona publishes only its verified winter wellness hours", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "scandic-karlskrona-wellness");
+  const html = `<main><section><h1>Wellness</h1><h3>Öppettider</h3>
+    <p>Till och med 20/12</p><p>Mån- tors 15:00-20:45</p><p>Fre - lör 11:00-20.45</p><p>Sön 11:00-16.45</p>
+    <p>21/12-10/1</p><p>Alla dagar 11:00-16:45</p><p>Undantag 24, 26, 31/12 har vi öppet 11:00-14:45</p>
+    <p>25/12 har vi öppet 11:00-20:45</p><p>11/1-28/2</p><p>Ons - tors 15:00-20:45</p><p>Fre - lör 11:00-20:45</p>
+    <h3>Bokningsbara tider</h3><p>Alla dagar 07:00–21:00</p></section></main>`;
+  const parse = today => parseRegistered(venue, html, undefined, today, today + "T12:00:00Z").sections[0];
+  const section = parse("2026-12-06");
+  const [december, holiday, winter] = section.hours;
+  assert.equal(section.reservationOnly, true);
+  assert.deepEqual(hoursFor(section, december, "2026-12-07"), [{ start: 900, end: 1245 }]);
+  assert.deepEqual(hoursFor(section, holiday, "2026-12-24"), [{ start: 660, end: 885 }]);
+  assert.deepEqual(hoursFor(section, holiday, "2026-12-25"), [{ start: 660, end: 1245 }]);
+  assert.deepEqual(hoursFor(section, holiday, "2027-01-06"), [{ start: 660, end: 1005 }]);
+  assert.deepEqual(hoursFor(section, winter, "2027-01-11"), []);
+  assert.deepEqual(hoursFor(section, winter, "2027-01-13"), [{ start: 900, end: 1245 }]);
+  assert.deepEqual(parse("2027-03-01").hours, []);
+  assert.equal(parse("2027-03-01").sources.hours.checkedAt, "");
+});
+
+test("public water park hours apply only within the operator's dated edition", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(item => item.id === "barnens-gard-vattenland");
+  const page = year => `<main><h1>Poolfloden</h1><h2>Öppettider - 2025</h2><p>1 Maj till 6 Maj 08:00 - 09:00</p></main><footer><div class="text">
+    <h1>Öppettider - ${year}</h1><p>13 Juni till 16 Augusti 10:00 - 18:00</p>
+    <p>Midsommarafton har vi stängt!</p></div></footer>`;
+  const parse = (today, year) => parseRegistered(venue, page(year), undefined, today, today + "T12:00:00Z").sections[0];
+  const section = parse("2026-06-15", 2026);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-06-18"), [{ start: 600, end: 1080 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-06-19"), []);
+  assert.equal(hoursFor(section, section.hours[0], "2027-06-18"), null);
+  assert.deepEqual(parse("2027-01-01", 2026).hours, []);
+  assert.equal(parse("2027-01-01", 2026).closure, undefined);
+  const next = parse("2027-06-15", 2027);
+  assert.deepEqual(hoursFor(next, next.hours[0], "2027-06-24"), [{ start: 600, end: 1080 }]);
+  assert.deepEqual(hoursFor(next, next.hours[0], "2027-06-25"), []);
 });
 
 test("Nybro keeps the whole-hall holiday hours separate from the regular swimming activities", async () => {

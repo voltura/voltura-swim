@@ -476,6 +476,26 @@
     "format": "harnosand",
     "url": "https://harnosandssimhall.se/",
     "hoursUrl": "https://harnosandssimhall.se/oppettider-priser/",
+    "holidayHours": {
+      "image": "https://harnosandssimhall.se/wp-content/uploads/2026/12/julsommar-oppettider-Instagram-inlagg-34-768x1024.jpg",
+      "dates": {
+        "2026-12-23": ["10.00–17.00", "10.00–16.30"],
+        "2026-12-24": ["Stängt", "Stängt"],
+        "2026-12-25": ["Stängt", "Stängt"],
+        "2026-12-26": ["08.00–09.00, 09.00–15.30", "09.00–19.00"],
+        "2026-12-27": ["10.00–14.30", "10.00–14.30"],
+        "2026-12-28": ["10.00–19.30, 19.30–21.00", "08.00–20.00"],
+        "2026-12-29": ["10.00–18.30", "08.00–20.00"],
+        "2026-12-30": ["10.00–18.30", "08.00–18.30"],
+        "2026-12-31": ["Stängt", "Stängt"],
+        "2027-01-01": ["Stängt", "Stängt"],
+        "2027-01-02": ["08.00–09.00, 09.00–15.30", "09.00–19.00"],
+        "2027-01-03": ["10.00–14.30", "10.00–14.30"],
+        "2027-01-04": ["10.00–19.30", "08.00–20.00"],
+        "2027-01-05": ["10.00–18.30", "08.00–20.00"],
+        "2027-01-06": ["10.00–14.30", "10.00–14.30"]
+      }
+    },
     "factsUrl": "https://harnosandssimhall.se/kontakt/",
     "directory": "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser.html",
     "address": "Kanaludden 4",
@@ -50550,23 +50570,20 @@
     "address": "Åmliden 70",
     "location": [65.0273426, 19.0249268],
     "format": "factsOnly",
-    "url": "https://www.kallan-hotell.se/spa-relax/",
-    "requiredText": "Daggäster välkomnas vid förbokning",
-    "contactUrl": "https://kallan-hotell.se/kontakta-oss/",
-    "contactSelector": "#kontakta-oss",
-    "contactSourceOnly": true,
+    "url": "https://kallanhotel.com/relax",
+    "requiredText": "Daggäster är välkomna med förbokning",
+    "contact": { "phone": "0918-321 00", "email": "info@kallanhotel.com" },
     "reservationOnly": true,
     "pools": [{ "name": "Uppvärmd inomhuspool", "kind": "leisure", "temperature": [37, 37] }],
     "amenities": ["sauna", "relaxArea", "hotTub"],
     "booking": [
-      { "title": "Fråga hotellet om bokning av dagbesök", "url": "https://kallan-hotell.se/kontakta-oss/" }
+      { "title": "Boka dagbesök via hotellet", "url": "https://kallanhotel.com/relax" }
     ],
     "visit": {
-      "notes": ["Daggäster förbokar relaxavdelningen. Hotellet anger 13:00–18:00 för dagbesök. Utomhusjacuzzin kan bokas via receptionen."],
+      "notes": ["Daggäster förbokar relaxavdelningen. Hotellet anger 13:00–18:00 för dagbesök."],
       "links": [
-        { "title": "Relaxavdelning och villkor för daggäster", "url": "https://www.kallan-hotell.se/spa-relax/" },
-        { "title": "Relaxavdelningens vattentemperatur", "url": "https://kallanhotel.com/relax" },
-        { "title": "Utomhusjacuzzi och bokning", "url": "https://kallan.kub.se/serviceutbud/" }
+        { "title": "Relaxavdelning och villkor för daggäster", "url": "https://kallanhotel.com/relax" },
+        { "title": "Utomhusjacuzzi", "url": "https://kallanhotel.com/upplevelser" }
       ]
     },
     "photoSources": [{
@@ -51667,6 +51684,259 @@
         "sauna": "4 timmars vistelse med pool, bastu och relax",
         "relaxArea": "4 timmars vistelse med pool, bastu och relax"
       }
+    }]
+  },
+  {
+    "id": "scandic-karlskrona-wellness",
+    "name": "Scandic Karlskrona Wellness",
+    "hotel": "Scandic Karlskrona",
+    "operator": "Scandic Hotels",
+    "municipalityCode": "1080",
+    "format": "spaDayHours",
+    "url": "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness",
+    "contactUrl": "https://www.scandichotels.com/sv/hotell/scandic-karlskrona",
+    "environment": "outdoor",
+    "district": "Trossö",
+    "address": "Skeppsgossegatan 2",
+    "location": [56.1625, 15.5782],
+    "pools": [{ "name": "Takpool", "kind": "leisure", "length": 8, "depth": [0.75, 0.75] }],
+    "amenities": ["sauna", "relaxArea"],
+    "contact": { "phone": "+46 455 37 20 00", "email": "karlskrona@scandichotels.com" },
+    "reservationOnly": true,
+    "groups": [{ "label": "Wellness", "kind": "swim" }],
+    "spaDayHours": {
+      "selector": "h3:contains('Öppettider') ~ p:not(h3:contains('Bokningsbara tider') ~ p)",
+      "reviewedThrough": "2027-02-28",
+      "seasons": [
+        {
+          "heading": "Till och med 20/12", "from": "12-06", "to": "12-20",
+          "week": [
+            { "from": 0, "to": 3, "pattern": "^Mån\\s*-\\s*tors\\s+(.+)$" },
+            { "from": 4, "to": 5, "pattern": "^Fre\\s*-\\s*lör\\s+(.+)$" },
+            { "from": 6, "to": 6, "pattern": "^Sön\\s+(.+)$" }
+          ]
+        },
+        {
+          "heading": "21/12-10/1", "from": "12-21", "to": "01-10",
+          "week": [{ "from": 0, "to": 6, "pattern": "^Alla dagar\\s+(.+)$" }]
+        },
+        {
+          "heading": "11/1-28/2", "from": "01-11", "to": "02-28", "closedUnlistedDays": true,
+          "week": [
+            { "from": 2, "to": 3, "pattern": "^Ons\\s*-\\s*tors\\s+(.+)$" },
+            { "from": 4, "to": 5, "pattern": "^Fre\\s*-\\s*lör\\s+(.+)$" }
+          ]
+        }
+      ],
+      "dated": [
+        { "from": "2026-12-24", "to": "2026-12-24", "pattern": "^Undantag 24, 26, 31/12 har vi öppet (.+)$" },
+        { "from": "2026-12-25", "to": "2026-12-25", "pattern": "^25/12 har vi öppet (.+)$" },
+        { "from": "2026-12-26", "to": "2026-12-26", "pattern": "^Undantag 24, 26, 31/12 har vi öppet (.+)$" },
+        { "from": "2026-12-31", "to": "2026-12-31", "pattern": "^Undantag 24, 26, 31/12 har vi öppet (.+)$" }
+      ]
+    },
+    "booking": [{ "title": "Boka wellnessentré", "url": "https://boka.se/ScandicKarlskrona" }],
+    "visit": {
+      "notes": ["Förbokning krävs. Barn från 10 år får delta i vuxens sällskap under angivna pass. Övriga pass har 16-årsgräns. Kontrollera pass och åldersgräns i bokningen."],
+      "links": [
+        { "title": "Öppettider, priser och åldersgränser", "url": "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness" },
+        { "title": "Adress och kontakt", "url": "https://www.scandichotels.com/sv/hotell/scandic-karlskrona" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness",
+      "images": [{
+        "url": "https://imagevault.scandichotels.com/publishedmedia/si3smrkctvqxxb5cxup3/Scandic-Karlskrona-wellness-02.jpg",
+        "preview": "https://img.scandichotels.com/.netlify/images?url=https://imagevault.scandichotels.com/publishedmedia/si3smrkctvqxxb5cxup3/Scandic-Karlskrona-wellness-02.jpg&w=540&q=50",
+        "caption": "Takpoolen vid Scandic Karlskrona Wellness"
+      }]
+    }]
+  },
+  {
+    "id": "ottenby-vandrarhem-pool",
+    "name": "Ottenby Vandrarhem & Camping – poolen",
+    "operator": "Ottenby Vandrarhem & Camping",
+    "municipalityCode": "0840",
+    "format": "datedDayVisitorPool",
+    "url": "https://ottenbyvandrarhem.se/priser/",
+    "factsUrl": "https://ottenbyvandrarhem.se/om-oss/",
+    "contactUrl": "https://ottenbyvandrarhem.se/kontakt/",
+    "environment": "outdoor",
+    "district": "Ottenby",
+    "address": "Ottenby 106",
+    "location": [56.238035, 16.453412],
+    "pools": [{ "name": "Utomhuspool", "kind": "leisure" }, { "name": "Barnpool", "kind": "leisure" }],
+    "contact": { "phone": "0485-662 062", "email": "info@ottenbyvandrarhem.se" },
+    "dayVisitorSeason": {
+      "selector": ".post-content:has(>h3:contains('Poolen'))",
+      "yearPattern": "^Priser (20\\d{2})$",
+      "datesPattern": "^Poolen är öppen för allmänheten (\\d{1,2}/\\d{1,2})\\s*[-–]\\s*(\\d{1,2}/\\d{1,2})\\.",
+      "hoursPattern": "^Öppettider:\\s*kl\\.?\\s*(\\d{1,2}(?:[.:]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.:]\\d{2})?)$",
+      "publicAccess": "Poolen är öppen för allmänheten"
+    },
+    "visit": {
+      "notes": ["Solvärmda sommarpooler med dagbiljett för allmänheten under publicerad period. Öppet när vädret tillåter."],
+      "links": [{ "title": "Poolens säsong och dagbiljett", "url": "https://ottenbyvandrarhem.se/priser/" }]
+    },
+    "photoSources": [{
+      "url": "https://ottenbyvandrarhem.se/om-oss/",
+      "images": [{
+        "url": "https://ottenbyvandrarhem.se/wp-content/uploads/2022/04/ute_pool_1000_OI002145-01.jpg",
+        "preview": "https://ottenbyvandrarhem.se/wp-content/uploads/2022/04/ute_pool_1000_OI002145-01-320x320.jpg",
+        "caption": "Utomhuspoolen på Ottenby Vandrarhem & Camping"
+      }]
+    }]
+  },
+  {
+    "id": "slite-strand-resort-pool",
+    "name": "Poolen på Strandbaren – Slite Strand Resort",
+    "operator": "Slite Strand Resort",
+    "municipalityCode": "0980",
+    "format": "datedDayVisitorPool",
+    "url": "https://www.slitestrand.se/aktiviteter/poolen-paa-strandbaren/",
+    "contactUrl": "https://www.slitestrand.se/kontakta-oss/",
+    "environment": "outdoor",
+    "district": "Slite",
+    "address": "Strandvägen 4",
+    "location": [57.69791, 18.79967],
+    "pools": [{ "name": "Utomhuspool", "kind": "leisure" }],
+    "contact": { "phone": "072-243 51 00", "email": "info@slitestrand.se" },
+    "reservationOnly": true,
+    "dayVisitorSeason": {
+      "selector": "main article:has(h1:contains('Poolen på strandbaren'))",
+      "yearPattern": "^Öppettider (20\\d{2})\\b",
+      "datesPattern": "mellan (\\d{1,2}(?::[ea])?\\s+\\p{L}+) till (\\d{1,2}(?::[ea])?\\s+\\p{L}+)\\.?$",
+      "hoursPattern": "^Öppettider 20\\d{2} (\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2}) mellan",
+      "publicAccess": "För att bada i poolen måste du boka och betala för en fast solsäng"
+    },
+    "booking": [{ "title": "Boka solsäng och bad", "url": "https://booking-legacy.caspeco.net/public/webBooking?system=se_sligot3&unitId=13&v=1" }],
+    "visit": {
+      "notes": ["Poolbad bokas med en solsäng. Barn under 18 år badar i målsmans sällskap. Se bokningen för priser och villkor."],
+      "links": [{ "title": "Poolsäsong och bokningsvillkor", "url": "https://www.slitestrand.se/aktiviteter/poolen-paa-strandbaren/" }]
+    },
+    "photoSources": [{
+      "url": "https://www.slitestrand.se/aktiviteter/poolen-paa-strandbaren/",
+      "images": [{ "url": "https://www.slitestrand.se/media/1751/img_6018-3.jpg", "caption": "Poolen vid Strandbaren i Slite" }]
+    }]
+  },
+  {
+    "id": "camp-ripan-aurora-spa",
+    "name": "Aurora Spa – Camp Ripan",
+    "hotel": "Camp Ripan",
+    "operator": "Camp Ripan",
+    "municipalityCode": "2584",
+    "format": "factsOnly",
+    "url": "https://ripan.se/spa/oppettider/",
+    "requiredText": "Pris för icke boende gäster",
+    "factsUrl": "https://ripan.se/spa/",
+    "contactUrl": "https://ripan.se/kontakt/",
+    "environment": "mixed",
+    "district": "Kiruna",
+    "address": "Campingvägen 5",
+    "location": [67.8607013, 20.2405932],
+    "contact": { "phone": "0980-630 00", "email": "info@ripan.se" },
+    "pools": [
+      { "name": "Inomhuspool", "kind": "leisure", "depth": [0.6, 0.6] },
+      { "name": "Utomhuspool", "kind": "leisure", "depth": [1, 1] }
+    ],
+    "amenities": ["sauna", "relaxArea"],
+    "reservationOnly": true,
+    "booking": [{
+      "title": "Boka spa som daggäst",
+      "url": "https://boka.ripan.se/extras/9867a48e-7802-4460-8f9a-bbfcc7722b5d?channelid=c6626ac6-d46f-42a9-9dd5-bf74eae3c60a&langid=1&currency=SEK"
+    }],
+    "visit": {
+      "notes": ["Daggäster förbokar ett tvåtimmarspass. Se bokningen för lediga pass och åldersvillkor."],
+      "links": [
+        { "title": "Öppettider och priser", "url": "https://ripan.se/spa/oppettider/" },
+        { "title": "Tillgänglighet på Aurora Spa", "url": "https://ripan.se/boende/hotellstuga-handikappanpassad/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://ripan.se/spa/",
+      "publisher": "Camp Ripan / Björn Wanhatalo",
+      "images": [
+        {
+          "url": "https://ripan.se/wp-content/uploads/2015/03/Camp_Ripan_Aurora_Spa_19_PHOTO_Bjorn_Wanhatalo_WEBB-1200x786.jpg",
+          "caption": "Inomhuspoolen på Aurora Spa"
+        },
+        {
+          "url": "https://ripan.se/wp-content/uploads/2015/05/Camp_Ripan_Aurora_Spa_21_PHOTO_Bj%C3%B6rn_Wanhatalo-1200x803.jpg",
+          "caption": "Utomhuspoolen på Aurora Spa"
+        }
+      ]
+    }]
+  },
+  {
+    "id": "barnens-gard-vattenland",
+    "name": "Barnens Gård – vattenlandet",
+    "operator": "Karlskrona Sommarland Barnens Gård",
+    "municipalityCode": "1080",
+    "format": "datedDayVisitorPool",
+    "url": "https://barnensgard.se/om-barnensgard/vattenlandet/",
+    "contactUrl": "https://barnensgard.se/kontakt/",
+    "environment": "outdoor",
+    "district": "Lösen",
+    "address": "Vietvägen",
+    "location": [56.1954837, 15.6952572],
+    "contact": { "phone": "0455-155 55", "email": "info@barnensgard.se" },
+    "pools": [{ "name": "Vattenlandet", "kind": "leisure", "depth": [0.2, 1.2] }],
+    "dayVisitorSeason": {
+      "selector": "main",
+      "seasonSelector": "footer .text:has(> h1)",
+      "yearPattern": "^Öppettider\\s*-\\s*(20\\d{2})$",
+      "datesPattern": "^(\\d{1,2} \\p{L}+) till (\\d{1,2} \\p{L}+) \\d",
+      "hoursPattern": "^\\d{1,2} \\p{L}+ till \\d{1,2} \\p{L}+ (\\d{1,2}:\\d{2}\\s*[-–]\\s*\\d{1,2}:\\d{2})$",
+      "publicAccess": "Poolfloden",
+      "midsummerEveClosedText": "Midsommarafton har vi stängt!"
+    },
+    "booking": [{ "title": "Köp entrébiljett", "url": "https://www.nortic.se/ticket/organizer/2414" }],
+    "visit": {
+      "links": [
+        { "title": "Öppettider och vattenattraktioner", "url": "https://barnensgard.se/om-barnensgard/vattenlandet/" },
+        { "title": "Priser och biljetter", "url": "https://barnensgard.se/priser-biljetter/" },
+        { "title": "Tillgänglighet och praktiska frågor", "url": "https://barnensgard.se/vi-tipsar/planera-ditt-besok/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://barnensgard.se/priser-biljetter/",
+      "images": [{ "url": "https://barnensgard.se/wp-content/uploads/2025/04/2020-10-13.jpg", "caption": "Vattenlandet på Barnens Gård" }]
+    }]
+  },
+  {
+    "id": "strannegarden-pool",
+    "name": "D & J Strannegården – poolen",
+    "operator": "Neuroförbundet Göteborg",
+    "municipalityCode": "1384",
+    "format": "factsOnly",
+    "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/gaest-paa-strannegaarden/",
+    "requiredText": "Du kan välja att komma som daggäst",
+    "factsUrl": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/",
+    "contactUrl": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/kontakta-oss/",
+    "contactSelector": "main p:contains('031-774 01 83')",
+    "environment": "outdoor",
+    "district": "Onsala",
+    "address": "Jojos väg 33",
+    "location": [57.398547, 12.017219],
+    "contact": { "phone": "031-774 01 83", "email": "strannegarden.gbg@neuro.se" },
+    "pools": [{ "name": "Tempererad utomhuspool", "kind": "leisure" }],
+    "amenities": ["sauna", "gym"],
+    "memberSwimming": true,
+    "reservationOnly": true,
+    "booking": [{ "title": "Kontakta Strannegården för dagbesök", "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/kontakta-oss/" }],
+    "visit": {
+      "notes": ["Förbokade sommarbesök för personer med neurologisk diagnos eller skada. Medlemmar i Neuroförbundet Göteborg kan boka. Medlemmar i andra Neuroföreningar kan boka i mån av plats."],
+      "links": [
+        { "title": "Vem kan boka på Strannegården?", "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/vem-kan-boka/" },
+        { "title": "Adress och vägbeskrivning", "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/hitta-hit/" }
+      ]
+    },
+    "photoSources": [{
+      "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/vem-kan-boka/",
+      "images": [{
+        "url": "/media/15696/pool.jpg?width=560&height=290&v=1d9145f14d592d0",
+        "caption": "Utomhuspoolen på Strannegården"
+      }]
     }]
   },
   {
