@@ -388,7 +388,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   control.onAdd = () => locateControl;
   control.addTo(map);
   return {
-    update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (id: string, area?: string) => string, directions: string,
+    update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (result: DirectoryResult, section: Section) => string, directions: string,
       describe: (result: DirectoryResult, section: Section) => MarkerStatus, locating = false, framingSections?: ReadonlySet<string>) {
       const positionChanged = Boolean(position) !== Boolean(userLocation);
       locate.disabled = locating && !position;
@@ -412,7 +412,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         if (!location) return [];
         const { facility } = result;
         const status = describe(result, section);
-        const detailUrl = link(facility.id, facility.sections.length > 1 ? id : undefined);
+        const detailUrl = link(result, section);
         const payload = JSON.stringify([id, name, address, location, status, facility.operator, detailUrl, directions]);
         return [{ facility, section, location, status, detailUrl, payload }];
       })).sort((a, b) => a.section.id.localeCompare(b.section.id));

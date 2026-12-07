@@ -1,4 +1,4 @@
-import { availability, fresh, localClock, minutesUntilLocalTime } from "./availability";
+import { availability, fresh, localClock, minutesUntilLocalTime, plannedSwimWindows, swimProgrammeKey, type SharedSwimPlan } from "./availability";
 import { countyName, municipalityCode } from "./geography";
 import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Section } from "./model";
 import { distance, type Point } from "./location";
@@ -9,17 +9,21 @@ export type Filters = {
   query: string; open: boolean | 60 | 90 | 120; spa: boolean; environment: "" | Exclude<Section["environment"], "mixed">;
   access: "" | "withoutMembership" | "memberSwimming";
   booking: "" | "hideBookingOnly" | "bookingRequired";
-  length: number; temperature: number; amenities: Set<AmenityKey>; operator: string; plan?: { date: string; minute: number };
+  length: number; temperature: number; amenities: Set<AmenityKey>; operator: string; plan?: SharedSwimPlan;
   county: string; municipality: string; radius: number;
   exclude?: string;
 };
 export const initialFilters = (): Filters => ({ query: "", open: false, spa: false, environment: "", access: "", booking: "", length: 0, temperature: 0, amenities: new Set(), operator: "", county: "", municipality: "", radius: 0 });
+export const radiusOptions = [10, 25, 50, 100] as const;
 export type Sort = "availability" | "name" | "nearest" | "nearest-open" | "popular";
+type SwimMatch = ReturnType<typeof plannedSwimWindows>[number] & { hours: Hours };
 
 export const foldSearchText = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const compareName = new Intl.Collator("sv").compare;
 export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
-  ratings?: PoolRatings, includeSection?: (section: Section) => boolean) {
+  ratings?: PoolRatings, { includeSection, includeOutsideHours = false }: {
+    includeSection?: (section: Section) => boolean; includeOutsideHours?: boolean;
+  } = {}) {
   const terms = foldSearchText(filters.query).split(/\s+/u).filter(Boolean);
   const amenities = [...filters.amenities];
   const visitTime = filters.plan ?? localClock(now);
@@ -34,13 +38,16 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     if (!candidateSections.length || amenities.some(key => facilityAmenity(facility, key, visitTime.date, candidateSections).available !== true)) return [];
     const matchingPools = (section: Section) => section.pools.filter(pool => !pool.restricted && (!filters.length || swimmingLength(pool) === filters.length)
       && (!filters.temperature || (pool.temperature?.[0] ?? pool.temperatureMinimum ?? -Infinity) >= filters.temperature));
-    const currentWindows = (section: Section) => !at ? [] : section.schedules.flatMap(schedule => {
+    const datedWindows = (section: Section) => !at ? [] : section.schedules.flatMap(schedule => {
       if (!schedule.checkedAt || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
         || !schedule.from || !schedule.to || at.date < schedule.from || at.date > schedule.to) return [];
-      const window = schedule.windows?.find(window => window.date === at.date && window.start <= at.minute && at.minute < window.end
-        && window.publicLanes !== null);
-      return window ? [{ length: schedule.length, window }] : [];
+      return (schedule.windows ?? []).filter(window => window.date === at.date && window.publicLanes !== null)
+        .map(window => ({ length: schedule.length, window }));
     });
+    const currentWindows = (section: Section) => at ? datedWindows(section)
+      .filter(({ window }) => window.start <= at.minute && at.minute < window.end) : [];
+    const swimmingPoolCount = (section: Section, length: number | undefined) => section.pools.reduce((count, entry) =>
+      count + (!entry.restricted && swimmingLength(entry) === length ? entry.quantity ?? 1 : 0), 0);
     const sections = candidateSections.filter(section => {
       if (includeSection && !includeSection(section)) return false;
       if (filters.radius && location && (!section.location || distance(location, section.location) > filters.radius)) return false;
@@ -49,10 +56,10 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       if (filters.booking && Boolean(section.reservationOnly) !== (filters.booking === "bookingRequired")) return false;
       if (filters.length || filters.temperature) {
         const pools = matchingPools(section);
-        const blocked = currentWindows(section).filter(item => item.length && item.window.publicLanes === 0)
+        const blocked = (filters.plan?.duration && !includeOutsideHours ? [] : currentWindows(section))
+          .filter(item => item.length && item.window.publicLanes === 0)
           .map(item => item.length);
-        return pools.some(pool => !blocked.includes(swimmingLength(pool)) ||
-          section.pools.reduce((count, entry) => count + (!entry.restricted && swimmingLength(entry) === swimmingLength(pool) ? entry.quantity ?? 1 : 0), 0) > 1);
+        return pools.some(pool => !blocked.includes(swimmingLength(pool)) || swimmingPoolCount(section, swimmingLength(pool)) > 1);
       }
       return true;
     });
@@ -63,6 +70,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       if (!terms.every(term => searchable.includes(term))) return [];
     }
     const includeHours = (section: Section, group: Hours) => {
+      if (filters.plan?.programme && swimProgrammeKey(group) !== filters.plan.programme) return false;
       if (!filters.length && !filters.temperature) return true;
       const pools = matchingPools(section);
       if (group.poolName) return pools.some(pool => pool.name === group.poolName);
@@ -74,8 +82,29 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
           hours.poolLength === swimmingLength(pool) && Boolean(hours.poolLength) || hours.poolKind === pool.kind && Boolean(pool.kind)));
     };
     const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], visitTime, includeHours)]));
-    const availableSections = (filters.open || filters.plan)
+    const planMatches = new Map<string, SwimMatch>();
+    const plan = filters.plan;
+    if (plan && !includeOutsideHours) for (const section of sections) {
+      if (sectionStatuses.get(section.id)?.kind !== "open") continue;
+      const duration = plan.duration;
+      const laneClosures = duration ? datedWindows(section).filter(({ window }) => window.publicLanes === 0) : [];
+      const matches = section.hours.flatMap(hours => {
+        if (hours.kind !== "swim" || !includeHours(section, hours)) return [];
+        const pools = matchingPools(section).filter(pool => (!hours.poolName || pool.name === hours.poolName)
+          && (!hours.poolLength || swimmingLength(pool) === hours.poolLength) && (!hours.poolKind || pool.kind === hours.poolKind));
+        const lengths = hours.poolLength ? [hours.poolLength] : filters.length ? [filters.length]
+          : [...new Set(pools.map(swimmingLength))];
+        return plannedSwimWindows(section, hours, now, plan).filter(({ swimFrom }) => !duration || !lengths.length
+          || lengths.some(length => !length || !hours.poolName && swimmingPoolCount(section, length) > 1 || !laneClosures.some(closure =>
+            closure.length === length && closure.window.start < swimFrom + duration && swimFrom < closure.window.end)))
+          .map(window => ({ ...window, hours }));
+      });
+      matches.sort((a, b) => a.swimFrom - b.swimFrom || b.end - a.end);
+      if (matches[0]) planMatches.set(section.id, matches[0]);
+    }
+    const availableSections = !includeOutsideHours && (filters.open || filters.plan)
       ? sections.filter(section => {
+        if (plan) return planMatches.has(section.id);
         const status = sectionStatuses.get(section.id)!;
         if (status.kind === "open") return true;
         if (!openingWithin || status.kind !== "opens" || status.date === undefined || status.start === undefined) return false;
@@ -83,10 +112,10 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       })
       : sections;
     if (!availableSections.length) return [];
-    const statusSections = openingWithin ? availableSections : sections;
+    const statusSections = !includeOutsideHours && (openingWithin || plan) ? availableSections : sections;
     const status = statusSections.length === 1 ? sectionStatuses.get(statusSections[0].id)!
       : availability(facility, now, online, statusSections, visitTime, includeHours);
-    if (at && status.kind !== "open") return [];
+    if (!includeOutsideHours && at && status.kind !== "open") return [];
     const laneInfo = filters.plan ? availableSections.flatMap(section => currentWindows(section).flatMap(({ length, window }) =>
       (!filters.length || length === filters.length) && window.publicLanes !== null ? [{ length, count: window.publicLanes }] : [])) : [];
     const entrances = location ? availableSections.filter(section => sectionStatuses.get(section.id)?.kind === status.kind).map(section => ({
@@ -94,7 +123,8 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     })).sort((a, b) => a.km - b.km) : [];
     const closest = entrances[0];
     return [{ facility, sections: availableSections, sectionStatuses, status, poolSetting: filters.environment, km: closest?.km ?? Infinity,
-      nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: filters.plan, laneInfo }];
+      nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: plan, planMatches, laneInfo,
+      plannedLength: plan ? filters.length : 0, plannedTemperature: plan ? filters.temperature : 0 }];
   });
   const rank = { open: 0, opens: 1, closed: 2, unconfirmed: 3 };
   const order = sort === "nearest-open" && !location ? "availability" : sort;

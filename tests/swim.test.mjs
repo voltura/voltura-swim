@@ -24,10 +24,11 @@ registerHooks({
   },
 });
 
-const { availability, fresh, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, upcomingHolidays, visitDisruption } = await import("../src/availability.ts");
+const { availability, fresh, hoursFor, holidayDates, localClock, minutesUntilLocalTime, publicHoursFor, swimProgrammeKey, upcomingHolidays, visitDisruption } = await import("../src/availability.ts");
 const { counties, municipalities } = await import("../src/geography.ts");
 const { findFacilities, initialFilters, directions, directionDestinations } = await import("../src/directory.ts");
-const { areaPath } = await import("../src/html.ts");
+const { directoryRecovery } = await import("../src/directory-recovery.ts");
+const { areaPath, plannedVisit } = await import("../src/html.ts");
 const { english, languages, resolveLanguage, translate } = await import("../src/i18n.ts");
 const { tourCopy } = await import("../src/tour-copy.ts");
 const { englishForSource } = await import("../src/source-english.ts");
@@ -108,6 +109,10 @@ test("facility links retain the pool area and planned time without URLSearchPara
     assert.equal(areaPath("malmabadet", "indoor"), "/bad/malmabadet/?area=indoor");
     assert.equal(areaPath("malmabadet", undefined, visit), "/bad/malmabadet/?when=2026-12-05T11%3A00");
     assert.equal(areaPath("malmabadet"), "/bad/malmabadet/");
+    assert.deepEqual(plannedVisit(new URLSearchParams("when=2026-12-05T11%3A00")), visit);
+    const scoped = { ...visit, programme: '["50-m motionssim","",50,""]', length: 50, temperature: 27, duration: 45 };
+    const link = new URL(areaPath("malmabadet", "indoor", scoped), "https://example.com");
+    assert.deepEqual(plannedVisit(link.searchParams), scoped);
   } finally {
     if (size) Object.defineProperty(URLSearchParams.prototype, "size", size);
   }
@@ -2371,6 +2376,83 @@ function openTestVenue(date) {
     }],
   };
 }
+
+test("a swim plan allows time after last entry but cannot bridge a break or switch programmes", () => {
+  const now = new Date("2026-12-07T08:00Z");
+  const venue = openTestVenue(now);
+  const [section] = venue.sections;
+  const [lap, entry, teaching] = section.hours;
+  const week = (...intervals) => Array.from({ length: 7 }, () => intervals);
+  lap.week = week({ start: 600, end: 660 }, { start: 720, end: 840 });
+  entry.week = week({ start: 540, end: 780 });
+  teaching.week = week({ start: 630, end: 840 });
+  const search = (minute, duration, programme = swimProgrammeKey(lap)) =>
+    findFacilities([venue], { ...initialFilters(), plan: { date: "2026-12-07", minute, duration, programme } },
+      "name", undefined, now, true);
+
+  assert.equal(search(645, undefined).length, 1);
+  assert.equal(search(645, 30).length, 0);
+  assert.equal(search(645, 30, swimProgrammeKey(teaching)).length, 1);
+  const [match] = search(765, 60);
+  assert.deepEqual(match.planMatches.get(section.id), { hours: lap, start: 720, end: 840, swimFrom: 765, lastEntry: 780 });
+  assert.equal(search(780, 30).length, 0);
+  assert.equal(search(765, 60, "missing programme").length, 0);
+
+  section.schedules.push({ length: 25, url: section.sources.hours.url, checkedAt: now.toISOString(), from: "2026-12-07",
+    to: "2026-12-07", windows: [{ date: "2026-12-07", start: 800, end: 830, publicLanes: 0, activities: [] }] });
+  assert.equal(search(765, 30).length, 1);
+  assert.equal(search(765, 60).length, 0);
+
+  section.schedules = [];
+  lap.week = week({ start: 720, end: 780 }, { start: 780, end: 840 });
+  assert.equal(search(765, 60)[0].planMatches.get(section.id).lastEntry, 780);
+  entry.entryBeforeSwim = true;
+  entry.week = week({ start: 690, end: 720 });
+  const [early] = search(705, 60);
+  assert.equal(early.planMatches.get(section.id).swimFrom, 720);
+  assert.equal(early.planMatches.get(section.id).lastEntry, 720);
+});
+
+test("empty search suggests a confirmed swim time that still matches pool and lane filters", () => {
+  const now = new Date("2026-12-07T08:00Z");
+  const venue = openTestVenue(now);
+  const [section] = venue.sections;
+  section.hours[0].week = section.hours[0].week.map(() => [{ start: 677, end: 1020 }]);
+  const other = openTestVenue(now);
+  other.id = "other-operator";
+  other.operator = "Another operator";
+  const filters = { ...initialFilters(), query: "Åby", county: "01", length: 25, operator: venue.operator, open: true };
+  assert.equal(findFacilities([venue, other], filters, "name", undefined, now, true).length, 0);
+  const recovery = directoryRecovery([venue, other], filters, undefined, now, true);
+  assert.deepEqual(recovery, { kind: "time", plan: { date: "2026-12-07", minute: 677 } });
+  assert.deepEqual(findFacilities([venue, other], { ...filters, open: false, plan: recovery.plan }, "name", undefined, now, true)
+    .map(result => result.facility.id), [venue.id]);
+
+  section.schedules.push({ length: 25, url: section.sources.hours.url, checkedAt: now.toISOString(), from: "2026-12-07",
+    to: "2026-12-07", windows: [{ date: "2026-12-07", start: 660, end: 720, publicLanes: 0 }] });
+  assert.notDeepEqual(directoryRecovery([venue], filters, undefined, now, true), recovery);
+});
+
+test("empty search chooses one matching radius or filter adjustment and keeps unknown hours separate", () => {
+  const now = new Date("2026-12-07T08:00Z");
+  const venue = openTestVenue(now);
+  venue.sections[0].location = [59.55, 18.0];
+  const location = [59.36, 18.0];
+  const filters = { ...initialFilters(), query: "Åby", radius: 10, length: 25 };
+  assert.deepEqual(directoryRecovery([venue], filters, location, now, true), { kind: "radius", radius: 25, count: 1 });
+  assert.deepEqual(directoryRecovery([venue], { ...filters, radius: 0, length: 50 }, location, now, true),
+    { kind: "remove", filter: "length", count: 1 });
+
+  const stale = openTestVenue(new Date("2026-12-06T08:00Z"));
+  const booked = openTestVenue(now);
+  booked.sections[0].reservationOnly = true;
+  const confirmedClosed = openTestVenue(now);
+  confirmedClosed.sections[0].hours.forEach(group => { group.week = Array.from({ length: 7 }, () => []); });
+  const recovery = directoryRecovery([stale, booked, confirmedClosed], { ...filters, radius: 0, open: true }, location, now, true);
+  assert.deepEqual(recovery, { kind: "unconfirmed", pools: [{ facility: stale, sections: stale.sections }] });
+  assert.deepEqual(directoryRecovery([venue], { ...initialFilters(), query: "Danderyd kommun" }, undefined, now, true),
+    { kind: "coverage", municipality: "0162", county: "01" });
+});
 
 test("restricted reception times cannot make swimming available to all", () => {
   const now = new Date("2026-12-02T12:00Z");
@@ -6575,7 +6657,10 @@ test("all 16 locales cover every UI key and preserve replacement fields", () => 
   assert.equal(resolveLanguage("auto", ["zh-Hans-HK", "sv-SE"]), "sv");
   assert.equal(translate("sv", "facilityAmenities"), "Anläggningens utbud");
   for (const locale of Object.keys(languages).filter(locale => locale !== "en")) {
-    assert.notEqual(translate(locale, "facilityAmenities"), english.facilityAmenities, locale);
+    for (const key of ["facilityAmenities", "noPoolListing", "editFilters", "trySwimTime", "widenSearchRadius",
+      "reviewUnconfirmedHours", "officialHours", "swimPlan", "timeToSwim", "swimmingSession", "swimPlanUnavailable"]) {
+      assert.notEqual(translate(locale, key), english[key], `${locale}: ${key}`);
+    }
   }
   for (const locale of Object.keys(languages)) for (const [key, value] of Object.entries(english)) {
     const translated = translate(locale, key);

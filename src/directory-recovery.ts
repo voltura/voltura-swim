@@ -1,0 +1,81 @@
+import { addDays, localClock, planDateCount, type SwimPlan } from "./availability";
+import { findFacilities, foldSearchText, initialFilters, radiusOptions, type DirectoryResult, type Filters, type Point } from "./directory";
+import { municipalities, municipalityCode } from "./geography";
+import type { Facility } from "./model";
+
+const optionalFilters = { operator: "", environment: "", length: 0, temperature: 0, spa: false } as const;
+type Recovery =
+  | { kind: "time"; plan: SwimPlan }
+  | { kind: "radius"; radius: number; count: number }
+  | { kind: "unconfirmed"; pools: { facility: Facility; sections: DirectoryResult["sections"] }[] }
+  | { kind: "coverage"; municipality: string; county: string }
+  | { kind: "remove"; filter: string; count: number }
+  | { kind: "filters" };
+
+export function directoryRecovery(facilities: Facility[], filters: Filters, point: Point | undefined, now: Date, online: boolean): Recovery {
+  const search = (candidate: Filters, venues = facilities, includeOutsideHours = false) =>
+    findFacilities(venues, candidate, "name", point, now, online, undefined, { includeOutsideHours });
+  const timeFiltered = Boolean(filters.open || filters.plan);
+  const candidates = timeFiltered ? search(filters, facilities, true) : [];
+  if (online && timeFiltered) {
+    const today = localClock(now);
+    const lastDate = addDays(today.date, planDateCount - 1);
+    const reference = filters.plan ?? today;
+    const candidateTime = (date: string, minute: number): SwimPlan => ({ date, minute,
+      ...(filters.plan?.duration && { duration: filters.plan.duration }) });
+    const openings = candidates.flatMap(({ facility, sectionStatuses }) => facility.upcoming ? [] :
+      [...sectionStatuses.values()].flatMap(status => {
+        const times = status.kind === "opens" && status.date && status.start !== undefined ? [candidateTime(status.date, status.start)] : [];
+        if (filters.plan?.duration && status.kind === "open") {
+          times.push(...status.today.filter(window => window.start > reference.minute).map(window => candidateTime(reference.date, window.start)));
+        }
+        return times.filter(({ date, minute }) => date <= lastDate && (date > today.date || date === today.date && minute > today.minute))
+          .map(plan => ({ facility, plan }));
+      }));
+    openings.sort((a, b) => a.plan.date.localeCompare(b.plan.date) || a.plan.minute - b.plan.minute);
+    // Recheck the proposed time through the planner, including dated lane and amenity rules.
+    const next = openings.find(({ facility, plan }) => search({ ...filters, open: false, plan }, [facility]).length);
+    if (next) return { kind: "time", plan: next.plan };
+  }
+  if (filters.radius && point) {
+    for (const radius of radiusOptions) {
+      if (radius <= filters.radius) continue;
+      const count = search({ ...filters, radius }).length;
+      if (count) return { kind: "radius", radius, count };
+    }
+  }
+  if (timeFiltered) {
+    const pools = candidates.flatMap(({ facility, sections, sectionStatuses }) => {
+      if (facility.upcoming) return [];
+      const unconfirmed = sections.filter(section => !section.reservationOnly && sectionStatuses.get(section.id)?.kind === "unconfirmed");
+      return unconfirmed.length ? [{ facility, sections: unconfirmed }] : [];
+    });
+    if (pools.length) return { kind: "unconfirmed", pools };
+  }
+  const query = foldSearchText(filters.query.trim());
+  if (query || filters.municipality || filters.county) {
+    const namedMunicipality = query && municipalities.find(({ code, name }) => {
+      const folded = foldSearchText(name);
+      return (!filters.county || code.startsWith(filters.county)) && (query === folded || query === folded + " kommun");
+    });
+    const municipality = filters.municipality || (namedMunicipality ? namedMunicipality.code : "");
+    const county = filters.county || municipality.slice(0, 2);
+    const listings = municipality && (!query || namedMunicipality && namedMunicipality.code === municipality)
+      ? facilities.some(facility => municipalityCode(facility) === municipality)
+      : search({ ...initialFilters(), query: filters.query, county, municipality: filters.municipality }).length > 0;
+    if (!listings) return { kind: "coverage", municipality, county };
+  }
+  for (const [filter, value] of Object.entries(optionalFilters) as [keyof typeof optionalFilters, string | number | boolean][]) {
+    if (!filters[filter]) continue;
+    const count = search({ ...filters, [filter]: value }).length;
+    if (count) return { kind: "remove", filter, count };
+  }
+  for (const filter of filters.amenities) {
+    if (filter === "accessible") continue;
+    const amenities = new Set(filters.amenities);
+    amenities.delete(filter);
+    const count = search({ ...filters, amenities }).length;
+    if (count) return { kind: "remove", filter, count };
+  }
+  return { kind: "filters" };
+}

@@ -41,6 +41,9 @@ export const english = {
   spa: "Spa",
   absent: "Unavailable", unpublished: "Unpublished", countUnpublished: "Count unpublished",
   amenity: "Amenities", facilityAmenities: "Facility amenities", noResults: "No swimming pools match these filters.",
+  noPoolListing: "No pools are listed for this search.", editFilters: "Edit filters",
+  trySwimTime: "Try {day} at {time}", widenSearchRadius: "Search within {radius}",
+  reviewUnconfirmedHours: "Review pools with unconfirmed hours", officialHours: "Official hours",
   offline: "Offline. Live availability is unconfirmed.", updated: "Catalogue checked {date}",
   failed: "The catalogue could not be loaded.", retry: "Try again", loading: "Loading swimming pools…",
   locationFailed: "Location is unavailable. You can still search by district.", locating: "Finding your location…",
@@ -84,6 +87,8 @@ export const english = {
   stale: "Information may be out of date.", asOf: "Last checked {date}", scheduled: "Scheduled, subject to change",
   todayHours: "Today’s entry", lastEntry: "Last entry", poolSeason: "Seasonal pool",
   plan: "Plan a swim", arrival: "Arrival time", plannedEntry: "Public entry scheduled",
+  swimPlan: "Your swim plan", timeToSwim: "Time to swim", swimmingSession: "Swim session",
+  swimPlanUnavailable: "This swim plan does not fit the published schedule.",
   hour: "Hour", minute: "Minute", quarterHours: "Quarter hours", otherMinutes: "Other minutes",
   planIntro: "Choose when you want to arrive to find pools admitting swimmers at that time.",
   plannedHours: "Entry hours for {day}", planNote: "Published hours and schedules may change.",
@@ -154,10 +159,35 @@ const clearSearchLabels: Record<Language, string> = {
   sv: "Rensa sökning", "zh-TW": "清除搜尋",
 };
 
+const directoryExtraKeys = ["noPoolListing", "editFilters", "trySwimTime", "widenSearchRadius", "reviewUnconfirmedHours", "officialHours",
+  "swimPlan", "timeToSwim", "swimmingSession", "swimPlanUnavailable"] as const;
+const directoryExtraText = {
+  sv: "Inga bad finns listade för den här sökningen.|Ändra filter|Prova {day} kl. {time}|Sök inom {radius}|Visa bad med obekräftade öppettider|Officiella öppettider|Din simplan|Simtid|Simpass|Planen ryms inte i de publicerade öppettiderna.",
+  da: "Ingen svømmebade er registreret for denne søgning.|Rediger filtre|Prøv {day} kl. {time}|Søg inden for {radius}|Se svømmebade med ubekræftede åbningstider|Officielle åbningstider|Din svømmeplan|Svømmetid|Svømmepas|Planen passer ikke til de offentliggjorte åbningstider.",
+  de: "Für diese Suche sind keine Schwimmbäder gelistet.|Filter bearbeiten|{day} um {time} versuchen|Im Umkreis von {radius} suchen|Schwimmbäder mit unbestätigten Öffnungszeiten ansehen|Offizielle Öffnungszeiten|Dein Schwimmplan|Schwimmdauer|Schwimmzeitfenster|Der Schwimmplan passt nicht zu den veröffentlichten Zeiten.",
+  es: "No hay piscinas registradas para esta búsqueda.|Editar filtros|Probar el {day} a las {time}|Buscar en un radio de {radius}|Ver piscinas con horarios sin confirmar|Horarios oficiales|Tu plan de natación|Tiempo para nadar|Sesión de natación|El plan no encaja en el horario publicado.",
+  fi: "Tällä haulla ei löydy luetteloituja uimapaikkoja.|Muokkaa suodattimia|Kokeile {day} klo {time}|Hae {radius} säteellä|Näytä uimapaikat, joiden aukioloaikoja ei ole vahvistettu|Viralliset aukioloajat|Uintisuunnitelmasi|Uintiaika|Uintivuoro|Suunnitelma ei sovi julkaistuun aikatauluun.",
+  fr: "Aucune piscine n’est répertoriée pour cette recherche.|Modifier les filtres|Essayer le {day} à {time}|Rechercher dans un rayon de {radius}|Voir les piscines aux horaires non confirmés|Horaires officiels|Votre programme de baignade|Durée de baignade|Créneau de baignade|Le programme ne correspond pas aux horaires publiés.",
+  is: "Engar sundlaugar eru skráðar fyrir þessa leit.|Breyta síum|Prófa {day} kl. {time}|Leita innan {radius}|Skoða sundlaugar með óstaðfestan opnunartíma|Opinber opnunartími|Sundáætlunin þín|Sundtími|Sundlota|Áætlunin passar ekki við birtan opnunartíma.",
+  it: "Non ci sono piscine in elenco per questa ricerca.|Modifica i filtri|Prova il {day} alle {time}|Cerca entro {radius}|Vedi le piscine con orari non confermati|Orari ufficiali|Il tuo piano di nuoto|Durata della nuotata|Sessione di nuoto|Il piano non è compatibile con gli orari pubblicati.",
+  ja: "この検索に該当するプールは掲載されていません。|絞り込み条件を変更|{day}の{time}で検索|半径{radius}以内で検索|営業時間が未確認のプールを見る|公式の営業時間|遊泳プラン|遊泳時間|遊泳枠|公開されている時間内にこのプランは収まりません。",
+  nb: "Ingen svømmebasseng er oppført for dette søket.|Endre filtre|Prøv {day} kl. {time}|Søk innenfor {radius}|Se svømmebasseng med ubekreftede åpningstider|Offisielle åpningstider|Svømmeplanen din|Svømmetid|Svømmeøkt|Planen passer ikke med de publiserte tidene.",
+  nl: "Er staan geen zwembaden vermeld voor deze zoekopdracht.|Filters aanpassen|Probeer {day} om {time}|Zoek binnen {radius}|Bekijk zwembaden met onbevestigde openingstijden|Officiële openingstijden|Je zwemplan|Zwemduur|Zwemsessie|Het zwemplan past niet binnen de gepubliceerde tijden.",
+  pl: "W katalogu nie ma basenów pasujących do tego wyszukiwania.|Edytuj filtry|Sprawdź {day} o {time}|Szukaj w promieniu {radius}|Zobacz baseny z niepotwierdzonymi godzinami|Oficjalne godziny otwarcia|Twój plan pływania|Czas pływania|Sesja pływania|Plan nie mieści się w opublikowanych godzinach.",
+  "pt-BR": "Nenhuma piscina está cadastrada para esta busca.|Editar filtros|Tentar em {day} às {time}|Buscar em um raio de {radius}|Ver piscinas com horários não confirmados|Horários oficiais|Seu plano de natação|Tempo para nadar|Sessão de natação|O plano não cabe no horário publicado.",
+  "pt-PT": "Nenhuma piscina consta da lista para esta pesquisa.|Editar filtros|Experimentar em {day} às {time}|Pesquisar num raio de {radius}|Ver piscinas com horários por confirmar|Horários oficiais|O seu plano de natação|Tempo para nadar|Sessão de natação|O plano não se enquadra no horário publicado.",
+  "zh-TW": "沒有符合這項搜尋的泳池收錄在名錄中。|編輯篩選條件|試試 {day} {time}|搜尋半徑 {radius} 內的泳池|查看開放時間尚未確認的泳池|官方開放時間|你的游泳計畫|游泳時長|游泳時段|這項計畫超出已公布的時段。",
+} satisfies Record<Exclude<Language, "en">, string>;
+const directoryExtraTranslations = Object.fromEntries(Object.entries(directoryExtraText).map(([locale, copy]) => {
+  const words = copy.split("|");
+  return [locale, Object.fromEntries(directoryExtraKeys.map((key, index) => [key, words[index]]))];
+})) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;
+
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}): string {
   if (message === "clearSearch") return clearSearchLabels[locale];
   if (locale !== "en" && message === "nearestOpen") return `${translate(locale, "nearest")} + ${translate(locale, "availability")}`;
-  const text = locale === "en" ? english[message] : (locale === "sv" ? swedishRatings[message] : undefined) ??
+  const text = locale === "en" ? english[message] : directoryExtraTranslations[locale][message] ??
+    (locale === "sv" ? swedishRatings[message] : undefined) ??
     openingFilterTranslations[locale][message] ?? reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ??
     geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ??
     plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];

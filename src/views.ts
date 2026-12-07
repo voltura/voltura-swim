@@ -1,5 +1,5 @@
-import { addDays, availability, fresh, hoursFor, hoursInPeriod, localClock, minutesUntilLocalTime, noticeApplies, publicHoursFor, sameHoursProgramme, time, upcomingHolidays, visitDisruption, weekday, zone } from "./availability";
-import type { DirectoryResult } from "./directory";
+import { addDays, availability, fresh, hoursFor, hoursInPeriod, localClock, minutesUntilLocalTime, noticeApplies, planDateCount, publicHoursFor, sameHoursProgramme, swimProgrammeKey, time, upcomingHolidays, visitDisruption, weekday, zone, type SharedSwimPlan } from "./availability";
+import { findFacilities, initialFilters, type DirectoryResult } from "./directory";
 import { areaPath, escape as e, facilityPath, href, pagePath } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
@@ -125,9 +125,15 @@ function directionsButton(facility: Facility, t: Translate, area?: string) {
   return `<button class="button directions" ${offered ? `data-directions="${e(facility.id)}"${area ? ` data-area="${e(area)}"` : ""}` : "disabled"}>${icon("directions", 17)}${e(t(offered ? "directions" : "noLocation"))}</button>`;
 }
 
-export function facilityCardRoute({ facility, sections, planned }: DirectoryResult) {
-  const area = sections.length === 1 && facility.sections.length > 1 ? sections[0].id : undefined;
-  return { area, link: areaPath(facility.id, area, planned) };
+export function facilityCardRoute(result: DirectoryResult, section?: Section) {
+  const { facility, sections, planned, planMatches, plannedLength, plannedTemperature, nearestSection } = result;
+  const target = section ?? (planned ? nearestSection ?? sections.find(area => area.address) ?? sections[0]
+    : sections.length === 1 ? sections[0] : undefined);
+  const area = facility.sections.length > 1 ? target?.id : undefined;
+  const match = target && planMatches.get(target.id);
+  const visit = planned && { ...planned, length: plannedLength, temperature: plannedTemperature,
+    programme: match ? swimProgrammeKey(match.hours) : planned.programme };
+  return { area, link: areaPath(facility.id, area, visit) };
 }
 
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
@@ -165,6 +171,9 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     aria-label="${operatorFilterLabel}" title="${operatorFilterLabel}">${facilityOperatorLogo(facility, true)}</button>` : "";
   const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming,
     reservationOnly: sections.every(section => section.reservationOnly), summarizeWindow: !compact });
+  const match = result.planMatches.get(found.id);
+  const plannedWindow = match ? `<div class="today-line">${sourceSpan(match.hours.label, locale)}
+      <span class="interval">${time(match.start)}–${time(match.end)}</span></div>` : "";
   const memberAccess = sections.some(section => section.memberSwimming)
     ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : "";
   const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
@@ -195,7 +204,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${operatorFilter}${rated}
       ${(poolSetting ? orderedAmenities(compactAmenities) : compactAmenities)
         .map(key => `<span class="feature">${icon(key, 14)}${e(amenityLabel(key))}</span>`).join("")}
-    </div>${sourceLinks}
+    </div>${plannedWindow}${sourceLinks}
   </article>`;
   const place = found.district || facility.municipality;
   const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(amenityLabel(key))}</span>`;
@@ -223,7 +232,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     </div></div>
     </div>
     <div class="card-status">${cardStatus.markup}${memberAccess}
-      ${remainingHours.length ? `<div class="today-line"><span>${e(cardStatus.summarized ? t("laterToday") : hoursLabel)}</span>${intervals(remainingHours, t)}</div>` : ""}
+      ${plannedWindow || (remainingHours.length ? `<div class="today-line"><span>${e(cardStatus.summarized ? t("laterToday") : hoursLabel)}</span>${intervals(remainingHours, t)}</div>` : "")}
       ${laneInfo.length ? `<div class="today-line">${laneInfo.map(item => `<span>${item.length ? e(formatLengths([item.length], locale, units)) + " · " : ""}${e(t("publicLanes", { count: item.count }))}</span>`).join("")}</div>` : ""}
       ${disruption ? `<a class="notice-link" href="${link}#notices" data-nav="detail">${icon("warning", 16)}${e(t("notices"))}</a>` : ""}
       ${directionsButton(facility, t, area ?? nearest?.id)}
@@ -540,8 +549,33 @@ function contactInformation(sections: Section[], t: Translate) {
       </div>`).join("")}</details>`;
 }
 
+function plannedSummary(facility: Facility, areaId: string | undefined, plan: SharedSwimPlan, { t, now, online, locale }: ViewContext) {
+  const today = localClock(now).date;
+  if (plan.date < today || plan.date > addDays(today, planDateCount)) return "";
+  const filters = { ...initialFilters(), length: plan.length ?? 0, temperature: plan.temperature ?? 0, plan };
+  const includeSection = (section: Section) => !areaId || section.id === areaId;
+  const [result] = findFacilities([facility], filters, "name", undefined, now, online, undefined, { includeSection });
+  const section = result?.sections[0];
+  const match = section && result.planMatches.get(section.id);
+  const unavailable = !match && findFacilities([facility], filters, "name", undefined, now, online, undefined,
+    { includeSection, includeOutsideHours: true })[0];
+  const status = match ? "plannedEntry" : unavailable && unavailable.status.kind !== "unconfirmed" ? "swimPlanUnavailable"
+    : facility.sections.filter(includeSection).every(section => section.reservationOnly) && facility.sections.some(includeSection)
+      ? "bookingRequired" : "unconfirmed";
+  const badge = match ? "open" : status === "swimPlanUnavailable" ? "closed" : "unconfirmed";
+  return `<section class="planned-summary" aria-labelledby="swim-plan-heading">
+    <div class="planned-heading"><h2 id="swim-plan-heading">${icon("calendar", 19)}${e(t("swimPlan"))}</h2>
+      <span class="badge ${badge}">${icon(match ? "check" : "info", 15)}${e(t(status))}</span></div>
+    <dl>
+      <div><dt>${e(t("arrival"))}</dt><dd>${e(formattedDate(plan.date, locale))} · ${time(plan.minute)}</dd></div>
+      ${match ? `<div><dt>${e(t("swimmingSession"))}</dt><dd>${sourceSpan(match.hours.label, locale)} · <span class="interval">${time(match.start)}–${time(match.end)}</span></dd>
+        ${match.lastEntry === undefined ? "" : `<dd class="muted">${e(t("lastEntryAt", { time: time(match.lastEntry) }))}</dd>`}</div>` : ""}
+      ${plan.duration ? `<div><dt>${e(t("timeToSwim"))}</dt><dd>${e(new Intl.NumberFormat(locale, { style: "unit", unit: "minute" }).format(plan.duration))}</dd></div>` : ""}
+    </dl><small>${e(t("planNote"))}</small></section>`;
+}
+
 export function facilityDetail(facility: Facility, catalog: Facility[], requestedTab: DetailTab, ctx: ViewContext, areaId?: string,
-  noticeOpen = false, planned?: { date: string; minute: number }, rating?: RatingState, back = pagePath()) {
+  noticeOpen = false, planned?: SharedSwimPlan, rating?: RatingState, back = pagePath()) {
   const { t, now, online } = ctx;
   const area = facility.sections.find(section => section.id === areaId);
   const main = area ?? facility.sections[0];
@@ -550,8 +584,6 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   const status = availability(facility, now, online, area ? [area] : facility.sections);
   const reservationOnly = area ? area.reservationOnly : facility.sections.every(section => section.reservationOnly);
   const today = localClock(now).date;
-  const future = planned && planned.date >= today && planned.date <= new Date(now.getTime() + 32 * 86_400_000).toISOString().slice(0, 10)
-    ? availability(facility, now, online, area ? [area] : facility.sections, planned) : undefined;
   const tabs: DetailTab[] = gallery(facility).length ? ["hours", "pools", "photos"] : ["hours", "pools"];
   const booking = classLinks(facility);
   const babysim = facilityAmenity(facility, "babysim", today);
@@ -577,9 +609,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
         ${[...spaLinks].map(([url, name]) => `<a class="button subtle spa-link" href="${href(url)}" target="_blank" rel="noopener">${icon("relaxArea", 16)}${e(name)}</a>`).join("")}</div></div>
     ${alternate ? `<p class="alternative">${e(t("alternative"))} <a href="${facilityPath(alternate.id)}" data-nav="detail">${e(alternate.name)} ${icon("chevron", 16)}</a></p>` : ""}
     ${!alternate && online && status.kind !== "open" ? `<button class="text-button fallback" data-action="alternative">${e(t("findAlternative"))} ${icon("chevron", 16)}</button>` : ""}
-    ${future && planned ? `<div class="section-today planned-summary"><strong>${e(t("plan"))} · ${e(formattedDate(planned.date, ctx.locale))} · ${time(planned.minute)}</strong>
-      <span>${e(t(future.kind === "open" ? "plannedEntry" : future.kind === "unconfirmed" ? reservationOnly ? "bookingRequired" : "unconfirmed" : "closed"))}</span>
-      <small>${e(t("planNote"))}</small></div>` : ""}
+    ${planned ? plannedSummary(facility, areaId, planned, ctx) : ""}
     <nav class="tabs detail-tabs${tabs.length >= 4 ? " multi-row" : ""}" aria-label="${e(t("section"))}">${tabs.map(value =>
       `<button data-tab="${value}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : value === "map" ? icon("map", 17) : ""}${e(t(value))}</button>`).join("")}</nav>
     ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx)).join("")}${notices.other}

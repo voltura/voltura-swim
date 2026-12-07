@@ -2,6 +2,10 @@ import type { Facility, HolidayRule, Hours, Interval, Section, Source } from "./
 
 export const zone = "Europe/Stockholm";
 export const staleMs = 3 * 60 * 60 * 1000;
+export const swimDurations = [30, 45, 60] as const;
+export const planDateCount = 32;
+export type SwimPlan = { date: string; minute: number; duration?: (typeof swimDurations)[number] };
+export type SharedSwimPlan = SwimPlan & { length?: number; temperature?: number; programme?: string };
 const dayMs = 86_400_000;
 const stockholm = new Intl.DateTimeFormat("en-CA", {
   timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
@@ -149,10 +153,10 @@ export function publicHoursFor(section: Section, hours: Hours, date: string): In
   return publicWindowsFor(section, hours, date);
 }
 
-type PublicWindow = Interval & { lastEntry?: true };
+type PublicWindow = Interval & { lastEntry?: true; swimStart?: number; gateEnd?: number };
 
-function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Date): PublicWindow[] | null {
-  const swimming = hoursFor(section, hours, date);
+function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Date,
+  swimming = hoursFor(section, hours, date)): PublicWindow[] | null {
   if (hours.kind !== "swim" || !swimming?.length) return swimming;
   const entry = section.hours.filter(group => group.kind === "entry").map(group => ({
     intervals: hoursFor(section, group, date),
@@ -169,6 +173,7 @@ function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Da
     if (start >= end) return [];
     const note = interval.note ?? gate.note;
     return [{ start, end, ...(interval.restricted || gate.restricted ? { restricted: true } : {}), ...(note ? { note } : {}),
+      ...(now && { swimStart: interval.start }), ...(checked && { gateEnd: gate.end }),
       ...(checked && gate.end < interval.end ? { lastEntry: true as const } : {}) }];
   }));
 }
@@ -178,6 +183,25 @@ export function fresh(source: Source | undefined, now: Date) {
   const age = now.getTime() - Date.parse(source.checkedAt);
   // Allow minor clock skew without trusting a timestamp arbitrarily far in the future.
   return age >= -5 * 60_000 && age <= staleMs;
+}
+
+export function swimProgrammeKey(hours: Hours) {
+  return JSON.stringify([hours.label, hours.poolName ?? "", hours.poolLength ?? 0, hours.poolKind ?? ""]);
+}
+
+export function plannedSwimWindows(section: Section, hours: Hours, now: Date, plan: SwimPlan) {
+  const swimming = hoursFor(section, hours, plan.date);
+  const sessions = merge((swimming ?? []).filter(interval => !interval.restricted));
+  return (publicWindowsFor(section, hours, plan.date, now, swimming) ?? []).flatMap(window => {
+    if (window.restricted || plan.minute < window.start || plan.minute >= window.end) return [];
+    const starts = window.swimStart ?? window.start;
+    const session = sessions.find(interval => interval.start <= starts && starts < interval.end);
+    if (!session) return [];
+    const swimFrom = Math.max(starts, plan.minute);
+    if (swimFrom + (plan.duration ?? 0) > session.end) return [];
+    return [{ start: session.start, end: session.end, swimFrom,
+      lastEntry: window.gateEnd !== undefined && window.gateEnd < session.end ? window.gateEnd : undefined }];
+  });
 }
 
 type Availability = {

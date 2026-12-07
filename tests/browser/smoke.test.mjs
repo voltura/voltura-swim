@@ -77,6 +77,180 @@ async function openDirectory(page) {
   await page.locator("#filtered-cards .card").first().waitFor();
 }
 
+async function serveSearchFixture(page, updateSection) {
+  const checkedAt = await page.evaluate(() => new Date().toISOString());
+  const data = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const venue = data.facilities.find(facility => facility.id === poolId);
+  const [section] = venue.sections;
+  section.sources.hours.checkedAt = checkedAt;
+  section.holidays = [];
+  section.exceptions = [];
+  section.schedules = [];
+  delete section.closure;
+  delete section.statusRequired;
+  delete section.outdoorStatusRequired;
+  section.hours = [{
+    label: "Public swimming", kind: "swim", notes: [], source: section.sources.hours,
+    week: Array.from({ length: 7 }, () => [{ start: 677, end: 1000 }]),
+  }];
+  updateSection?.(section);
+  venue.sections = [section];
+  await page.route(`${dataHost}data/releases/${catalogue.release}/catalog.v1.json`,
+    route => reply(route, { ...data, facilities: [venue] }));
+  return section;
+}
+
+test("the desktop empty search applies a confirmed time and preserves search and filters", async t => {
+  const page = await openPage(t);
+  await page.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
+  await serveSearchFixture(page);
+  await page.goto(origin + "/?municipality=0180", { waitUntil: "domcontentloaded" });
+  await page.locator("#filtered-cards .card").first().waitFor();
+  await page.locator("#query").fill(poolName);
+  await page.locator('[data-action="filters"]').click();
+  await page.locator('[name="environment"]').selectOption("indoor");
+  await page.locator('[data-action="open-filter"]').click();
+  const action = page.getByRole("button", { name: /Try .*11:17/u });
+  await action.waitFor();
+  assert.equal(await page.locator("#result-count").textContent(), "0 results");
+  assert.equal(await page.locator('[data-action="open-filter"]').getAttribute("aria-pressed"), "true");
+  await action.press("Enter");
+  assert.equal(await page.locator("#result-count").textContent(), "1 result");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "result-count");
+  assert.equal(await page.locator("#query").inputValue(), poolName);
+  assert.equal(await page.locator('[name="environment"]').inputValue(), "indoor");
+  assert.equal(new URL(page.url()).searchParams.get("municipality"), "0180");
+  assert.equal(await page.locator('[name="plan-date"]').inputValue(), "2026-12-07");
+  assert.equal(await page.locator('[name="plan-hour"]').inputValue(), "11");
+  assert.equal(await page.locator('[name="plan-minute"]').inputValue(), "17");
+  assert.equal(await page.locator(".search-empty").count(), 0);
+
+  await page.locator('[name="environment"]').selectOption("outdoor");
+  await page.getByRole("button", { name: /Remove Outdoor.*1 result/iu }).click();
+  assert.equal(await page.locator("#result-count").textContent(), "1 result");
+  assert.equal(await page.locator('[name="environment"]').inputValue(), "");
+  assert.equal(await page.locator("#query").inputValue(), poolName);
+  assert.equal(await page.locator('[name="plan-hour"]').inputValue(), "11");
+});
+
+test("the phone empty search widens the radius by one choice and shows the matching count", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], viewport: { width: 320, height: 700 },
+    permissions: ["geolocation"], geolocation: { latitude: 59.48, longitude: 18.08 } });
+  await serveSearchFixture(page);
+  await openDirectory(page);
+  await page.locator("#query").fill(poolName);
+  await page.locator('[data-action="filters"]').tap();
+  await page.locator('[data-action="near-me"]').tap();
+  const radius = page.locator('[name="radius"]');
+  await radius.selectOption("10");
+  const action = page.getByRole("button", { name: /Search within 25 km.*1 result/u });
+  await action.waitFor();
+  const bounds = await action.boundingBox();
+  assert.ok(bounds.height >= 44 && bounds.x >= 0 && bounds.x + bounds.width <= 320);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  assert.equal(await radius.inputValue(), "10");
+  await action.tap();
+  assert.equal(await radius.inputValue(), "25");
+  assert.equal(await page.locator("#query").inputValue(), poolName);
+  assert.equal(await page.locator("#result-count").textContent(), "1 result");
+});
+
+test("the Swedish phone empty search exposes official hours and preselects a known missing municipality", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], viewport: { width: 320, height: 700 }, colorScheme: "dark" });
+  await page.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
+  const section = await serveSearchFixture(page, section => { section.sources.hours.checkedAt = "2026-12-06T08:00:00Z"; });
+  await page.goto(origin + "/sv/", { waitUntil: "domcontentloaded" });
+  await page.locator("#filtered-cards .card").first().waitFor();
+  await page.locator("#query").fill(poolName);
+  await page.locator('[data-action="open-filter"]').tap();
+  const official = page.getByRole("link", { name: /Officiella öppettider.*Eriksdalsbadet/u });
+  assert.equal(await official.isVisible(), false);
+  await page.getByText("Visa bad med obekräftade öppettider").tap();
+  await official.waitFor();
+  assert.equal(await official.getAttribute("href"), section.sources.hours.url);
+  assert.equal(await page.locator(".recovery-pools .badge.unconfirmed").count(), 1);
+  assert.equal(await page.locator('[data-action="open-filter"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+
+  await page.locator("#query").fill("Danderyd");
+  assert.equal(await page.locator(".search-empty a").getAttribute("href"), "/sv/counties/01/");
+  const report = page.locator('.search-empty [data-action="report"]');
+  await report.tap();
+  await page.locator("#pool-report").waitFor();
+  assert.equal(await page.locator('#pool-report [name="municipality"]').inputValue(), "Danderyd");
+  await page.locator('dialog [data-action="close"]').tap();
+  assert.equal(await report.evaluate(button => button === document.activeElement), true);
+});
+
+test("the mobile planner carries a localized swim duration and the exact programme through a shared link", async t => {
+  const phone = { ...devices["iPhone 13"], viewport: { width: 320, height: 700 } };
+  const addProgrammes = section => {
+    const week = (...intervals) => Array.from({ length: 7 }, () => intervals);
+    section.hours = [
+      { ...section.hours[0], label: "50 m lap swim", poolLength: 50, week: week({ start: 600, end: 660 }, { start: 720, end: 840 }) },
+      { ...section.hours[0], label: "Family swim", poolKind: "leisure", week: week({ start: 540, end: 840 }) },
+      { ...section.hours[0], label: "Reception", kind: "entry", week: week({ start: 540, end: 780 }) },
+    ];
+    section.pools = [{ name: "50 m", kind: "lap", length: 50 }, { name: "Family pool", kind: "leisure" }];
+  };
+  const page = await openPage(t, phone);
+  await page.addInitScript(() => Object.defineProperty(navigator, "share", {
+    value: async data => sessionStorage.setItem("sharedSwimPlan", data.url),
+  }));
+  await page.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
+  await serveSearchFixture(page, addProgrammes);
+  await openDirectory(page);
+  await page.locator('#filtered-cards [data-action="favorite"]').tap();
+  await page.locator('[data-action="language"]').tap();
+  await page.getByRole("button", { name: "Deutsch", exact: true }).tap();
+  assert.equal(await page.locator("html").getAttribute("lang"), "de");
+  await page.locator("#query").fill(poolName);
+  await page.locator('[data-action="filters"]').tap();
+  await page.locator('[name="length"]').selectOption("50");
+  await page.locator('[data-action="plan"]').tap();
+  await page.locator('[name="plan-hour"]').selectOption("10");
+  await page.locator('[name="plan-minute"]').selectOption("45");
+  await page.getByLabel("Schwimmdauer").selectOption("60");
+  await page.getByRole("button", { name: /um 12:00 versuchen/u }).waitFor();
+  assert.match(await page.locator("#result-count").textContent(), /^0 /u);
+  await page.getByRole("button", { name: /um 12:00 versuchen/u }).tap();
+  assert.equal(await page.locator('[name="plan-duration"]').inputValue(), "60");
+  await page.locator('[name="plan-minute"]').selectOption("45");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+
+  await page.locator('[data-view="map"]').tap();
+  await page.locator(".leaflet-marker-icon").first().tap();
+  const mapLink = page.locator(".leaflet-popup a[data-nav='detail']");
+  await mapLink.waitFor();
+  const mapPlan = new URL(await mapLink.getAttribute("href"), origin);
+  assert.match(mapPlan.searchParams.get("programme"), /50 m lap swim/u);
+  await page.locator('[data-view="list"]').tap();
+  await page.locator(".favorite-cards").getByRole("link", { name: poolName, exact: true }).tap();
+  const summary = page.locator(".planned-summary");
+  await summary.getByRole("heading", { name: "Dein Schwimmplan" }).waitFor();
+  assert.match(await summary.innerText(), /50 m lap swim.*12:00–14:00/u);
+  assert.match(await summary.innerText(), /12:45/u);
+  assert.match(await summary.innerText(), /13:00/u);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  await page.locator('[data-action="share"]').tap();
+  const url = new URL(await page.evaluate(() => sessionStorage.getItem("sharedSwimPlan")));
+  assert.equal(url.searchParams.get("duration"), "60");
+  assert.equal(url.searchParams.get("length"), "50");
+  assert.equal(url.searchParams.get("programme"), mapPlan.searchParams.get("programme"));
+
+  const recipient = await openPage(t);
+  await recipient.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
+  await serveSearchFixture(recipient, addProgrammes);
+  await recipient.goto(url.href);
+  await recipient.getByRole("heading", { name: "Your swim plan" }).waitFor();
+  assert.match(await recipient.locator(".planned-summary").innerText(), /50 m lap swim.*12:00–14:00/u);
+
+  url.searchParams.set("when", "2026-12-07T10:45");
+  await recipient.goto(url.href);
+  await recipient.getByText("This swim plan does not fit the published schedule.").waitFor();
+  assert.equal(await recipient.locator(".planned-summary").getByText("Family swim").count(), 0);
+});
+
 test("spa guides keep their county and spa scope in both languages", async t => {
   const page = await openPage(t, { locale: "sv-SE" });
   await page.goto(origin + "/sv/spas/");

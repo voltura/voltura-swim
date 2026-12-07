@@ -1,14 +1,15 @@
 import "./style.css";
-import { addDays, localClock, time } from "./availability";
+import { addDays, localClock, planDateCount, swimDurations, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
 import { firstVisibleCard, observeCardWindow } from "./card-window";
 import { updateCountyMapTooltips } from "./county-map";
 import { coveragePage, coveragePath, coverageSortOptions, coverageView, guideDirectoryScope, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
-import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, type Filters, type Sort } from "./directory";
+import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, radiusOptions, type Filters, type Sort } from "./directory";
+import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
 import { counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
 import { imageCredits, municipalityGuideTitle, spaGuideText } from "./guide-copy";
-import { areaPath, base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
+import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
 import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
@@ -282,6 +283,7 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
     if (!saved) return fallback;
     const today = localClock(new Date()).date;
     const plan = saved.plan;
+    const duration = swimDurations.find(value => value === plan?.duration);
     const open = openingFilterOptions.find(value => value === saved.open) ?? false;
     const restoredFilters = {
       ...defaults,
@@ -295,10 +297,11 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
       temperature: [27, 28, 29, 30, 32].includes(saved.temperature ?? 0) ? saved.temperature! : defaults.temperature,
       amenities: new Set(Array.isArray(saved.amenities) ? saved.amenities.filter(key => amenityKeys.includes(key)) : []),
       operator: typeof saved.operator === "string" ? saved.operator : defaults.operator,
-      radius: !defaults.county && [10, 25, 50, 100].includes(saved.radius ?? 0) ? saved.radius! : defaults.radius,
+      radius: !defaults.county ? radiusOptions.find(radius => radius === saved.radius) ?? defaults.radius : defaults.radius,
       exclude: typeof saved.exclude === "string" ? saved.exclude : undefined,
-      plan: !open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, 31)
-        && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440 ? plan : undefined,
+      plan: !open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, planDateCount - 1)
+        && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440
+        ? { date: plan.date, minute: plan.minute, ...(duration && { duration }) } : undefined,
     } satisfies Filters;
     // Older versions saved Open first even when the user had made no choice.
     const restoredSort = usesDistanceSort(saved.sort) || saved.sort === "name" || saved.sort === "popular"
@@ -497,7 +500,7 @@ function filtersForm() {
     <fieldset class="geography-fields"><legend>${tHtml("location")}</legend><div class="field-selects">
       ${directoryPickerField("county")}${directoryPickerField("municipality")}
       <button class="button" type="button" data-action="near-me" aria-pressed="${Boolean(filters.radius)}">${icon("nearby", 17)}${tHtml("nearMe")}</button>
-      <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${ordinalOptions([10, 25, 50, 100].map(km => [km, radiusLabel(km)]), filters.radius || 50)}</select></label>
+      <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${ordinalOptions(radiusOptions.map(km => [km, radiusLabel(km)]), filters.radius || 50)}</select></label>
     </div></fieldset>
     <fieldset><legend>${tHtml("facilityAmenities")}</legend><div class="amenity-choices">
     ${amenityKeys.map(key => `<label class="choice"><input name="amenities" type="checkbox" value="${key}" ${filters.amenities.has(key) ? "checked" : ""}>${icon(key, 17)}${tHtml(key)}</label>`).join("")}
@@ -508,7 +511,7 @@ function filtersForm() {
 
 function planDateOptions(today: string, selected: string) {
   const dateLabel = new Intl.DateTimeFormat(locale, { timeZone:"UTC", weekday:"short", month:"short", day:"numeric" });
-  return ordinalOptions(Array.from({ length: 32 }, (_, offset) => {
+  return ordinalOptions(Array.from({ length: planDateCount }, (_, offset) => {
     const day = addDays(today, offset);
     const label = dateLabel.format(new Date(day + "T12:00:00Z"));
     return [day, offset === 0 ? t("today") + " · " + label : label];
@@ -537,7 +540,10 @@ function planner() {
         <span aria-hidden="true">:</span>
         <select name="plan-minute" aria-label="${tHtml("minute")}">${minuteOptions(minute % 60)}</select>
       </div>
-    </div></div>
+    </div><label class="plan-duration">${tHtml("timeToSwim")}<select name="plan-duration">
+      ${ordinalOptions([[0, t("any")], ...swimDurations.map(value => [value,
+        new Intl.NumberFormat(locale, { style: "unit", unit: "minute" }).format(value)] as [number, string])], filters.plan?.duration ?? 0)}
+    </select></label></div>
     <p class="muted">${tHtml("planNote")}</p></div>`;
 }
 
@@ -601,7 +607,7 @@ function catalogueView(activeView = view, sampleCard?: string) {
     </div>${directoryViewControls(activeView)}</div>
     ${example ? "" : filtersForm() + planner()}
     <div id="chips" class="chips"></div>
-    <div class="result-bar"><div class="result-summary"><p id="result-count" role="status"></p>
+    <div class="result-bar"><div class="result-summary"><p id="result-count" role="status" tabindex="-1"></p>
       <button class="button nearest-sort" data-action="nearest-sort" aria-pressed="${sort === "nearest"}">${icon("nearby", 17)}${tHtml("nearest")}</button>
     </div><label>${tHtml("sort")} <select id="sort">
     ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")],
@@ -975,6 +981,25 @@ function syncFilters() {
   }
 }
 
+function directoryFilterLabels(current: Filters): Record<string, string> {
+  return {
+    query: current.query.trim(), open: current.open ? openingFilterLabel(current.open) : "",
+    environment: current.environment ? t(current.environment) : "",
+    access: current.access ? t(current.access) : "",
+    booking: current.booking ? t(current.booking) : "",
+    length: current.length ? formatLengths([current.length], locale, settings.units) : "",
+    temperature: current.temperature ? `≥ ${current.temperature} °C` : "",
+    operator: current.operator,
+    area: current.radius ? "" : municipalityName(current.municipality) || countyName(current.county),
+    radius: current.radius ? `${t("nearMe")} · ${radiusLabel(current.radius)}` : "",
+    plan: current.plan ? `${formattedDate(current.plan.date, locale, { day: "numeric", month: "short" })} · ${time(current.plan.minute)}${current.plan.duration
+      ? " · " + new Intl.NumberFormat(locale, { style: "unit", unit: "minute" }).format(current.plan.duration) : ""}` : "",
+    exclude: current.exclude ? t("alternative") : "",
+    spa: current.spa ? t("spa") : "",
+    ...Object.fromEntries([...current.amenities].map(key => [key, t(key)])),
+  };
+}
+
 function renderChips(current = filters) {
   const chips = root.querySelector<HTMLElement>("#chips")!;
   const focused = document.activeElement as HTMLElement | null;
@@ -986,21 +1011,7 @@ function renderChips(current = filters) {
     badge.hidden = !filterCount;
     badge.textContent = filterCount ? new Intl.NumberFormat(locale).format(filterCount) : "";
   }
-  const items = Object.entries({
-    query: current.query.trim(), open: current.open ? openingFilterLabel(current.open) : "",
-    environment: current.environment ? t(current.environment) : "",
-    access: current.access ? t(current.access) : "",
-    booking: current.booking ? t(current.booking) : "",
-    length: current.length ? formatLengths([current.length], locale, settings.units) : "",
-    temperature: current.temperature ? `≥ ${current.temperature} °C` : "",
-    operator: current.operator,
-    area: current.radius ? "" : municipalityName(current.municipality) || countyName(current.county),
-    radius: current.radius ? `${t("nearMe")} · ${radiusLabel(current.radius)}` : "",
-    plan: current.plan ? `${formattedDate(current.plan.date, locale, { day: "numeric", month: "short" })} · ${time(current.plan.minute)}` : "",
-    exclude: current.exclude ? t("alternative") : "",
-    spa: current.spa ? t("spa") : "",
-    ...Object.fromEntries([...current.amenities].map(key => [key, t(key)])),
-  }).filter(([, label]) => label);
+  const items = Object.entries(directoryFilterLabels(current)).filter(([, label]) => label);
   chips.innerHTML = items.map(([key, label]) => {
     const isOperator = key === "operator";
     return `<button class="chip" data-remove="${key}" aria-label="${e(t("remove", { filter: label }))}"${isOperator ? ` data-tooltip="${e(label)}"` : ""}>${isOperator ? operatorLogo(label, true) : e(label)}${icon("close", 15)}</button>`;
@@ -1210,6 +1221,54 @@ function renderBackgroundResults() {
   } else renderResults();
 }
 
+function emptySearch(recovery: ReturnType<typeof directoryRecovery>, showUnconfirmed: boolean) {
+  const heading = recovery.kind === "coverage" ? "noPoolListing" : "noResults";
+  let actions: string;
+  switch (recovery.kind) {
+    case "time": {
+      const { date, minute } = recovery.plan;
+      const day = formattedDate(date, locale, { weekday: "short", day: "numeric", month: "short" });
+      actions = `<button type="button" class="button" data-action="recover-search-time" data-recovery-focus="time"
+        data-date="${date}" data-minute="${minute}">${icon("calendar", 17)}${tHtml("trySwimTime", { day, time: time(minute) })}</button>`;
+      break;
+    }
+    case "radius":
+    case "remove": {
+      const count = t(recovery.count === 1 ? "oneResult" : "results", { count: recovery.count });
+      const radius = recovery.kind === "radius";
+      const label = radius ? t("widenSearchRadius", { radius: radiusLabel(recovery.radius) })
+        : t("remove", { filter: directoryFilterLabels(filters)[recovery.filter] });
+      const action = radius ? `data-action="recover-search-radius" data-radius="${recovery.radius}"` : `data-remove="${e(recovery.filter)}"`;
+      actions = `<button type="button" class="button" ${action} data-recovery-focus="${recovery.kind}">
+        ${icon(radius ? "nearby" : "filter", 17)}<span>${e(label)} <span class="recovery-count">· ${e(count)}</span></span></button>`;
+      break;
+    }
+    case "unconfirmed": {
+      const pools = recovery.pools.flatMap(({ facility, sections }) => sections.map(section => {
+        const label = facility.sections.length > 1 ? `${facility.name} · ${section.name}` : facility.name;
+        const source = href(section.sources.hours.url);
+        return `<li><div><strong>${e(label)}</strong><span class="badge unconfirmed">${icon("info", 15)}${tHtml("unconfirmed")}</span></div>
+          ${source === "#" ? "" : `<a href="${source}" data-recovery-focus="${e(facility.id + "/" + section.id)}"
+            aria-label="${e(t("officialHours") + " · " + label)}">${tHtml("officialHours")}</a>`}</li>`;
+      })).join("");
+      return `<div class="empty search-empty"><h2 class="empty-message">${icon("search", 22)}${tHtml(heading)}</h2>
+        <details class="recovery-hours"${showUnconfirmed ? " open" : ""}>
+          <summary class="button" data-recovery-focus="unconfirmed">${icon("clock", 17)}${tHtml("reviewUnconfirmedHours")}${icon("down", 15)}</summary>
+          <ul class="recovery-pools" role="list">${pools}</ul></details></div>`;
+    }
+    case "coverage":
+      actions = `<a class="button" href="${coveragePath("counties", recovery.county)}" data-recovery-focus="coverage">${icon("map", 17)}${tHtml("browseCounties")}</a>
+        <button type="button" class="text-button" data-action="report" data-recovery-focus="report"
+          data-municipality="${e(recovery.municipality)}">${tHtml("reportMissing")}</button>`;
+      break;
+    case "filters":
+      actions = `<button type="button" class="button" data-action="edit-search-filters" data-recovery-focus="filters">${icon("sliders", 17)}${tHtml("editFilters")}</button>`;
+      break;
+  }
+  return `<div class="empty search-empty"><h2 class="empty-message">${icon("search", 22)}${tHtml(heading)}</h2>
+    <div class="recovery-actions">${actions}</div></div>`;
+}
+
 function renderResults(listPosition = view === "list" ? expandedListPosition() : undefined) {
   clearTimeout(backgroundResultsTimer);
   const target = root.querySelector<HTMLElement>("#results");
@@ -1269,7 +1328,9 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   const facilities = catalogue?.facilities ?? [];
   const point = locationFix?.point;
   const resultSort = guide ? guideResultSort(guide) : sort;
-  const results = findFacilities(facilities, activeFilters, resultSort === "count" ? "name" : resultSort, point, now, online, ratings, includeSection);
+  const results = findFacilities(facilities, activeFilters, resultSort === "count" ? "name" : resultSort, point, now, online, ratings, { includeSection });
+  const waitingForLocation = Boolean(activeFilters.radius && !point && locationPending);
+  const emptyResult = !results.length && !waitingForLocation;
   if (resultSort === "count") {
     const groups = new Map<string, typeof results>();
     for (const result of results) {
@@ -1285,7 +1346,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), "name", point, now, online)
     : [];
   const pinnedById = new Map(favoriteResults.map(result => [result.facility.id, result]));
-  if (filters.environment || filters.booking || filters.spa) for (const result of results) {
+  if (filters.environment || filters.booking || filters.spa || filters.plan) for (const result of results) {
     if (pinnedById.has(result.facility.id)) pinnedById.set(result.facility.id, result);
   }
   const pinned = [...favorites].flatMap(id => pinnedById.get(id) ?? []);
@@ -1297,8 +1358,16 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   const count = root.querySelector<HTMLElement>("#result-count")!;
   const locationState = root.querySelector<HTMLElement>("#location-state");
   const sortSelect = root.querySelector<HTMLSelectElement>("#sort");
-  if (sortSelect) sortSelect.value = sort;
-  root.querySelector('[data-action="nearest-sort"]')?.setAttribute("aria-pressed", String(sort === "nearest"));
+  const hideSortOptions = Boolean(catalogue && emptyResult);
+  if (sortSelect) {
+    sortSelect.value = sort;
+    sortSelect.parentElement!.hidden = hideSortOptions;
+  }
+  const nearest = root.querySelector<HTMLButtonElement>('[data-action="nearest-sort"]');
+  if (nearest) {
+    nearest.hidden = hideSortOptions;
+    nearest.setAttribute("aria-pressed", String(sort === "nearest"));
+  }
   const density = root.querySelector<HTMLButtonElement>('[data-action="density"]');
   if (density) {
     density.hidden = view === "map";
@@ -1316,7 +1385,8 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     if (show) locationState.textContent = t(locationPending ? "locating" : guide ? "mapLocationUnavailable" : "locationFailed");
   }
   renderRatingsState();
-  count.textContent = !catalogue ? "" : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
+  const resultCount = !catalogue || waitingForLocation ? "" : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
+  if (count.textContent !== resultCount) count.textContent = resultCount;
   const filtering = renderChips(guide ? { ...initialFilters(), operator: guideOperator } : filters);
   if (!catalogue) {
     target.innerHTML = `<div class="empty"><p class="empty-message" role="status">${icon(loading ? "swim" : "info", 22)}${e(t(loading ? "loading" : "failed"))}</p>${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
@@ -1338,6 +1408,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     const focusGrip = focused?.matches(".favorite-grip");
     const focusOperator = focused?.matches(".operator-filter");
     const pagingAction = focused?.matches(".more-results button") ? focused.dataset.action : undefined;
+    const recoveryFocus = focused?.dataset.recoveryFocus;
     const resultNavigation = focused?.matches('[data-action="toggle-favorites"], [data-action="jump-to-results"], #matching-results-heading') ? focused : undefined;
     const cardClass = settings.compact ? "cards compact-list" : "cards";
     const matchingFavorites = filtering && showFavoriteCards
@@ -1363,15 +1434,19 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
           <button type="button" role="menuitem" tabindex="-1" data-action="all-results">${icon("list", 17)}${tHtml("showAll")}</button>
         </div></div>` : ""}
       ${backToTopButton(t("backToTop"), guide ? "conditional" : "inline")}</div>` : "";
+    const emptyMarkup = !emptyResult ? "" : !guide || scope.municipality && !guideOperator
+      ? emptySearch(directoryRecovery(facilities, activeFilters, point, now, online),
+        !filtersChanged && Boolean(target.querySelector(".recovery-hours[open]")))
+      : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
+        ${guideOperator ? `<button class="button" data-action="clear">${tHtml("clear")}</button>` : ""}</div>`;
     const matchingCards = listResults.length
       ? `<div class="${cardClass}" id="filtered-cards"${guide ? " data-back-to-top-list" : ""}${windowed ? " data-card-window" : ""}>${windowed ? windowCardSummaries() : resultCards(listResults, 0, visibleCards)}</div>${listActions}`
-      : results.length || activeFilters.radius && locationPending ? "" : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
-        ${!guide || guideOperator ? `<button class="button" data-action="clear">${tHtml("clear")}</button>` : ""}</div>`;
+      : emptyMarkup;
     const showResultsHeading = pinned.length && (matchingCards || filtering) || filtering && location.hash === filteredResultsHash;
     const resultsSection = showResultsHeading ? `<section class="matching-results" aria-labelledby="matching-results-heading">
       <h2 id="matching-results-heading" tabindex="-1">${icon(filtering ? "filter" : "list", 19)}${tHtml(filtering ? "filteredResults" : "otherPools")}</h2>
       ${matchingCards || (matchingFavorites?.size ? `<p class="muted">${tHtml("matchesInFavorites")}</p>` : "")}</section>` : matchingCards;
-    target.innerHTML = favoriteCards + resultsSection;
+    target.innerHTML = emptyResult ? resultsSection + favoriteCards : favoriteCards + resultsSection;
     trackCards(target.querySelectorAll(".cards > .card:not([data-window-placeholder])"));
     const matchingList = target.querySelector<HTMLElement>("#filtered-cards");
     if (matchingList) matchingList.dataset.listUrl = listUrl();
@@ -1395,6 +1470,9 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     } else if (resultNavigation) {
       const selector = resultNavigation.id ? "#matching-results-heading" : `[data-action="${resultNavigation.dataset.action}"]`;
       target.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+    } else if (recoveryFocus) {
+      (target.querySelector<HTMLElement>(`[data-recovery-focus="${CSS.escape(recoveryFocus)}"]`)
+        ?? target.querySelector<HTMLElement>("[data-recovery-focus]") ?? count).focus({ preventScroll: true });
     } else if (pagingAction) {
       const restorePagingFocus = () => (target.querySelector<HTMLElement>(`.more-results [data-action="${pagingAction}"]:enabled`) ??
         target.querySelector<HTMLElement>(".more-results button:enabled") ?? directoryFocusTarget())?.focus({ preventScroll: true });
@@ -1547,12 +1625,13 @@ function fitFeatures(rows: HTMLElement[]) {
 
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>, framingSections?: ReadonlySet<string>) {
   const current = ctx();
-  const plan = results[0]?.planned;
-  active.update(results, locationFix?.point, t("yourLocation"), (id, area) => areaPath(id, area, plan), t("directions"), (result, section) => {
+  active.update(results, locationFix?.point, t("yourLocation"), (result, section) => facilityCardRoute(result, section).link, t("directions"), (result, section) => {
     const status = result.sectionStatuses.get(section.id) ?? result.status;
-    return { kind: status.kind, label: statusText(status, current, { planned: Boolean(plan), upcoming: result.facility.upcoming,
+    const match = result.planMatches.get(section.id);
+    return { kind: status.kind, label: statusText(status, current, { planned: Boolean(result.planned), upcoming: result.facility.upcoming,
       reservationOnly: section.reservationOnly }),
-      hours: status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
+      hours: match ? time(match.start) + "–" + time(match.end)
+        : status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
   }, locationPending, framingSections);
 }
 
@@ -1576,8 +1655,8 @@ function modalContent(kind: typeof modal, title: string, content: string, closeL
   else if (kind === "update") dialog.querySelector<HTMLElement>('[data-action="update-now"]')?.focus();
 }
 
-function showReportForm(correction?: Facility) {
-  const suggested = correction ? municipalityCode(correction) : filters.municipality
+function showReportForm(correction?: Facility, reportMunicipality?: string) {
+  const suggested = correction ? municipalityCode(correction) : reportMunicipality || guideDirectoryScope()?.municipality || filters.municipality
     || municipalityCode(catalogue?.facilities.find(facility => facility.id === selectedFacility) ?? { municipality: "" });
   const areas = municipalities.map(({ name }): [string, string] => [name, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"));
   const details = correction ? `<label><span id="correction-label">${tHtml("reportCorrectionDetails")}</span>
@@ -1985,18 +2064,25 @@ function togglePlanner() {
     syncFilters();
     return;
   }
-  filters.open = false;
   const minute = Math.ceil((clock.minute + 1) / 30) * 30;
-  filters.plan = { date: minute >= 1440 ? addDays(clock.date, 1) : clock.date, minute: minute % 1440 };
+  setSwimPlan({ date: minute >= 1440 ? addDays(clock.date, 1) : clock.date, minute: minute % 1440 }, clock.date);
+  renderResults();
+}
+
+function setSwimPlan(plan: NonNullable<Filters["plan"]>, today: string) {
+  filters.open = false;
+  filters.plan = plan;
+  plannerOpen = true;
   const panel = root.querySelector<HTMLElement>("#planner");
   const dateField = panel?.querySelector<HTMLSelectElement>('[name="plan-date"]');
   const hourField = panel?.querySelector<HTMLSelectElement>('[name="plan-hour"]');
   const minuteField = panel?.querySelector<HTMLSelectElement>('[name="plan-minute"]');
-  if (dateField) dateField.innerHTML = planDateOptions(clock.date, filters.plan.date);
-  if (hourField) hourField.value = String(Math.floor(filters.plan.minute / 60));
-  if (minuteField) minuteField.value = String(filters.plan.minute % 60);
+  const durationField = panel?.querySelector<HTMLSelectElement>('[name="plan-duration"]');
+  if (dateField) dateField.innerHTML = planDateOptions(today, plan.date);
+  if (hourField) hourField.value = String(Math.floor(plan.minute / 60));
+  if (minuteField) minuteField.value = String(plan.minute % 60);
+  if (durationField) durationField.value = String(plan.duration ?? 0);
   syncFilters();
-  renderResults();
 }
 
 function renderLocationResults() {
@@ -2329,7 +2415,8 @@ document.addEventListener("click", event => {
     else filters.amenities.delete(remove as AmenityKey);
     syncFilters();
     renderResults();
-    const next = root.querySelector<HTMLElement>("#chips button") ?? root.querySelector<HTMLElement>("[data-action='filters'], [data-view='list']");
+    const next = clicked.dataset.recoveryFocus ? root.querySelector<HTMLElement>("#result-count")
+      : root.querySelector<HTMLElement>("#chips button") ?? root.querySelector<HTMLElement>("[data-action='filters'], [data-view='list']");
     next?.focus();
   }
   const venue = catalogue?.facilities.find(item => item.id === (destination || selectedFacility));
@@ -2456,7 +2543,25 @@ document.addEventListener("click", event => {
       root.querySelector<HTMLElement>('[data-view][aria-pressed="true"]')?.focus();
     } else clearFilters();
   }
-  if (action === "report") showReportForm();
+  if (action === "edit-search-filters") {
+    extraOpen = true;
+    syncFilters();
+    root.querySelector<HTMLElement>('[data-action="filters"]')?.focus();
+  }
+  if (action === "recover-search-time" || action === "recover-search-radius") {
+    if (action === "recover-search-time") {
+      const { date, minute } = clicked.dataset;
+      if (!date || minute === undefined) return;
+      setSwimPlan({ date, minute: Number(minute), duration: filters.plan?.duration }, localClock(new Date()).date);
+    } else {
+      filters.radius = Number(clicked.dataset.radius);
+      syncFilters();
+    }
+    renderResults();
+    root.querySelector<HTMLElement>("#result-count")?.focus();
+    return;
+  }
+  if (action === "report") showReportForm(undefined, clicked.dataset.municipality);
   if (action === "suggest-correction" && venue) showReportForm(venue);
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "language") showLanguagePicker(clicked);
@@ -2523,10 +2628,12 @@ function updatePlanInputs() {
   const date = root.querySelector<HTMLSelectElement>('[name="plan-date"]')?.value;
   const hour = root.querySelector<HTMLSelectElement>('[name="plan-hour"]')?.value;
   const minute = root.querySelector<HTMLSelectElement>('[name="plan-minute"]')?.value;
+  const durationField = root.querySelector<HTMLSelectElement>('[name="plan-duration"]')?.value;
+  const duration = swimDurations.find(value => String(value) === durationField);
   if (!date || !hour || !minute) return;
   const value = Number(hour) * 60 + Number(minute);
-  if (filters.plan?.date === date && filters.plan.minute === value) return;
-  filters.plan = { date, minute: value };
+  if (filters.plan?.date === date && filters.plan.minute === value && filters.plan.duration === duration) return;
+  filters.plan = { date, minute: value, ...(duration && { duration }) };
   renderResults();
 }
 
@@ -2545,7 +2652,7 @@ document.addEventListener("change", event => {
     selectScopedSort(control.value, control.name === "guide-sort");
   } else if (control.name === "travel-mode" && modal === "directions") {
     setDirectionsMode(parseTravelMode(control.value));
-  } else if (["plan-date", "plan-hour", "plan-minute"].includes(control.name)) {
+  } else if (["plan-date", "plan-hour", "plan-minute", "plan-duration"].includes(control.name)) {
     updatePlanInputs();
   } else if (control.name === "radius") {
     filters.radius = Number(control.value);
@@ -2619,6 +2726,9 @@ dialog.addEventListener("close", () => {
   if (modal === "filter-help" && !restoreFocus?.isConnected) {
     restoreFocus = root.querySelector<HTMLElement>('[data-action="filter-help"]:not([hidden] *)')
       ?? root.querySelector<HTMLElement>('[data-action="filters"]');
+  }
+  if (modal === "report" && !restoreFocus?.isConnected && restoreFocus?.dataset.recoveryFocus === "report") {
+    restoreFocus = root.querySelector<HTMLElement>('[data-recovery-focus="report"]') ?? root.querySelector<HTMLElement>("#result-count");
   }
   dialog.removeAttribute("aria-describedby");
   if (modal === "update") deferredUpdate = waitingUpdate;
