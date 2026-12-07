@@ -543,8 +543,7 @@ function planner() {
     </div><label class="plan-duration">${tHtml("timeToSwim")}<select name="plan-duration">
       ${ordinalOptions([[0, t("any")], ...swimDurations.map(value => [value,
         new Intl.NumberFormat(locale, { style: "unit", unit: "minute" }).format(value)] as [number, string])], filters.plan?.duration ?? 0)}
-    </select></label></div>
-    <p class="muted">${tHtml("planNote")}</p></div>`;
+    </select></label></div></div>`;
 }
 
 function scheduleScrollUpdate() {
