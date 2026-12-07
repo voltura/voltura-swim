@@ -1784,7 +1784,9 @@ function changeLanguage(language: LanguagePreference) {
 }
 
 function showSettings(showInstall = false) {
-  const modes = (["system", "light", "dark"] as const).map(key => [key, t(key)] as [string, string]);
+  const modes = [["system", "colorMode"], ["light", "colorModeLight"], ["dark", "colorModeDark"]] as const;
+  const modeOptions = modes.map(([mode, glyph]) =>
+    `<option value="${mode}"${mode === settings.mode ? " selected" : ""}>${icon(glyph, 20)}<span>${tHtml(mode)}</span></option>`).join("");
   const themeOptions = themeIds.map(theme =>
     `<option value="${theme}"${theme === settings.theme ? " selected" : ""}><span class="theme-swatch" aria-hidden="true" data-theme="${theme}" style="${themeSwatchStyle(theme)}"></span><span>${tHtml(theme)}</span></option>`
   ).join("");
@@ -1800,8 +1802,8 @@ function showSettings(showInstall = false) {
     ${canPrompt ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
   modalContent("settings", t("settings"), `<div class="settings-fields">
     <div class="preference-group">
-      <label><span>${tHtml("appearance")}</span><select name="preference-mode">${ordinalOptions(modes, settings.mode)}</select></label>
-      <label><span>${tHtml("theme")}</span><select class="theme-select" name="preference-theme">${themeOptions}</select></label>
+      <label><span>${tHtml("appearance")}</span><select class="mode-select" name="preference-mode"><button><selectedcontent></selectedcontent></button>${modeOptions}</select></label>
+      <label><span>${tHtml("theme")}</span><select class="theme-select" name="preference-theme"><button><selectedcontent></selectedcontent></button>${themeOptions}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
       <label><span>${tHtml("travelMode")}</span><select name="preference-travel-mode">${travelModeOptions(settings.travelMode)}</select></label>

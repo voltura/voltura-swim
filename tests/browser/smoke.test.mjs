@@ -423,6 +423,37 @@ test("the travel-mode setting controls each Directions dialog and its provider l
   assert.equal(await providerMode("google", "travelmode"), null);
 });
 
+test("color mode and theme keep their previews visible in the closed settings controls", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], locale: "sv-SE", colorScheme: "light" });
+  await page.goto(origin + "/sv/");
+  const settings = page.locator('button[data-action="settings"]');
+  const mode = page.locator('#dialog select[name="preference-mode"]');
+  const theme = page.locator('#dialog select[name="preference-theme"]');
+  const modePreview = mode.locator("selectedcontent svg");
+  const themePreview = theme.locator("selectedcontent .theme-swatch");
+  const headerIcon = page.locator('[data-action="toggle-color-mode"] svg');
+
+  await settings.tap();
+  await modePreview.waitFor();
+  assert.equal(await modePreview.innerHTML(), await headerIcon.innerHTML());
+  await mode.tap();
+  await mode.locator("option[value=light] svg").waitFor();
+  await mode.locator("option[value=dark]").tap();
+  assert.equal(await mode.inputValue(), "dark");
+  assert.equal(await modePreview.locator("circle").getAttribute("fill"), "#122c36");
+  await mode.selectOption("light");
+  assert.equal(await modePreview.locator("circle").getAttribute("fill"), "#f2f8f8");
+
+  await theme.selectOption("sand");
+  await page.reload();
+  await settings.tap();
+  assert.equal(await modePreview.locator("circle").getAttribute("fill"), "#f2f8f8");
+  assert.equal(await themePreview.getAttribute("data-theme"), "sand");
+  assert.ok((await themePreview.boundingBox()).width > 0);
+  assert.equal(await themePreview.getAttribute("style"), await theme.locator("option[value=sand] .theme-swatch").getAttribute("style"));
+  assert.match(await themePreview.evaluate(swatch => getComputedStyle(swatch).backgroundImage), /^linear-gradient/);
+});
+
 test("the header is sticky on desktop and its color control works by keyboard and touch", async t => {
   const page = await openPage(t, { colorScheme: "dark" });
   await openDirectory(page);
