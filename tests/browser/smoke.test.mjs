@@ -278,6 +278,9 @@ test("spa guides keep their county and spa scope in both languages", async t => 
 });
 
 test("the day spas by county page uses the county rows, sorting and map", async t => {
+  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const stockholmSpaCount = facilities.filter(facility => facility.municipalityCode?.startsWith("01") &&
+    facility.sections.some(section => section.spaSource)).length;
   const page = await openPage(t, { locale: "sv-SE", viewport: { width: 390, height: 844 } });
   await page.goto(origin + "/sv/spas/");
   await page.getByRole("link", { name: "Dagspa per län", exact: true }).click();
@@ -288,14 +291,14 @@ test("the day spas by county page uses the county rows, sorting and map", async 
   assert.match(await rows.first().innerText(), /Blekinge län/u);
   const sort = page.locator('select[name="coverage-sort"]');
   await sort.selectOption("count");
-  assert.match(await rows.first().innerText(), /Stockholms län\s+32 span/u);
+  assert.match(await rows.first().innerText(), new RegExp(`Stockholms län\\s+${stockholmSpaCount} span`, "u"));
   assert.equal(await rows.first().locator("img").getAttribute("src"), "/arms/01.png");
   await page.getByRole("link", { name: "Karta", exact: true }).click();
   const map = page.locator(".county-map");
   const stockholm = map.getByRole("link", { name: "Stockholms län", exact: true });
   await stockholm.waitFor({ state: "attached" });
   assert.equal(await stockholm.getAttribute("href"), "/sv/spas/01/?view=map");
-  assert.match(await stockholm.getAttribute("data-tooltip"), /32 span/u);
+  assert.match(await stockholm.getAttribute("data-tooltip"), new RegExp(`\\b${stockholmSpaCount} span`, "u"));
   assert.equal(await map.getByRole("link", { name: "Gotlands län", exact: true }).count(), 0);
   await stockholm.locator("text").click();
   await page.getByRole("heading", { name: "Spa och dagspa i Stockholms län" }).waitFor();

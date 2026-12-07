@@ -680,5 +680,17 @@
       "email": "skellefteacamping@skelleftea.se",
       "source": "https://skellefteacamping.se/skelleftea/en/skelleftea-camping/about-us/opening-hours"
     }
+  },
+  "piggelins-ronnen": {
+    "piggelins-ronnen": {
+      "email": "info@piggelins.se",
+      "source": "https://piggelins.se/wp-content/uploads/Valkomstbrev-Piggelins_barnsim.pdf"
+    }
+  },
+  "piggelins-martenslund": {
+    "piggelins-martenslund": {
+      "email": "info@piggelins.se",
+      "source": "https://piggelins.se/wp-content/uploads/Valkomstbrev-Piggelins_barnsim.pdf"
+    }
   }
 }

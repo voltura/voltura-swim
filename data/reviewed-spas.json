@@ -144,5 +144,23 @@
   "welcome-spa-barkarby": { "url": "https://www.welcomehotel.se/spa/" },
   "willow-noory-spa": { "url": "https://www.willowhotel.se/spa-pages/spa" },
   "yasuragi": { "url": "https://yasuragi.se/en/spa-package-day-evening/" },
-  "ystad-saltsjobad": { "url": "https://www.ysb.se/spa/" }
+  "ystad-saltsjobad": { "url": "https://www.ysb.se/spa/" },
+  "kiviks-hotell-spa": {
+    "url": "https://kivikshotell.se/spa/"
+  },
+  "smygehus-havsbad-spa": {
+    "url": "https://smygehushavsbad.se/spa-relax/"
+  },
+  "hotel-riviera-strand-poolhus": {
+    "url": "https://hotelrivierastrand.se/relax-aktivitet/pool-och-relax/"
+  },
+  "santai-spa-skogshojd": {
+    "url": "https://ligula.se/sv/spa/santai-spa-skogshojd/"
+  },
+  "hotel-corallen-pool-club": {
+    "url": "https://www.hotelcorallen.se/relax-lk/vra-pooler"
+  },
+  "duva-pool-motion": {
+    "url": "https://duvapool.se/spa-pa-duva-pool/"
+  }
 }

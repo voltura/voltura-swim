@@ -182,7 +182,8 @@
       "http://www.sodertalje.se/",
       "https://www.sodertalje.se/kultur-och-fritid/boka-idrottsanlaggning/anlaggningsregister/actic-sydpoolen/",
       "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
-      "https://www.thedockhotel.se/spa"
+      "https://www.thedockhotel.se/spa",
+      "https://ligula.se/sv/spa/santai-spa-skogshojd/"
     ]
   },
   {
@@ -434,7 +435,11 @@
       "https://valkebobadet.se/Information/%C3%96ppettider",
       "https://digitaltmuseum.se/0210116903185/barnbassang-cirkular-bassang-for-barn-utomhusbadet-glyttingebadet-i-linkoping",
       "https://sammantraden.linkoping.se/welcome-sv/namnder-styrelser/arbetsmarknadsnamnden/2023-04-19-arbetsmarknadsnamnden/agenda/bilaga-5-nulagesbild-ryd-211217pdf?downloadMode=download",
-      "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/"
+      "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/",
+      "https://duvapool.se/familjesim/",
+      "https://monasimskola.com/platser/linkoping-simskola/linkoping-duva-pool/",
+      "https://duvapool.se/kontakt/",
+      "https://duvapool.se/spa-pa-duva-pool/"
     ]
   },
   {
@@ -670,7 +675,10 @@
       "https://www.skran.se/sida/?ID=281670",
       "https://www.ribersborgskallbadhus.se/bad",
       "https://www.kalkbyfacefairy.se/om-oss",
-      "https://www.kalkbyfacefairy.se/boka"
+      "https://www.kalkbyfacefairy.se/boka",
+      "https://www.piggelins.se/uthyrning-malmo/",
+      "https://www.piggelins.se/om-oss/",
+      "https://www.piggelins.se/kontakt/"
     ]
   },
   {
@@ -681,7 +689,11 @@
       "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall",
       "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/bad/",
       "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
-      "https://www.thelodge.se/svenska/honulelespa/"
+      "https://www.thelodge.se/svenska/honulelespa/",
+      "https://www.piggelins.se/bad-for-pensionarer/",
+      "https://www.piggelins.se/om-oss/",
+      "https://www.piggelins.se/babysim-i-lund/",
+      "https://www.piggelins.se/kontakt/"
     ]
   },
   {
@@ -1963,7 +1975,10 @@
     "sources": [
       "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/",
       "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/oppettider-i-simhallen/",
-      "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/"
+      "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
+      "https://www.hotelcorallen.se/relax-lk/hyra-relaxavdelningen",
+      "https://www.hotelcorallen.se/relax-lk/vra-pooler",
+      "https://www.hotelcorallen.se/om-oss/hitta-hit"
     ]
   },
   {
@@ -2084,7 +2099,11 @@
       "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
       "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_46efd5d5196c8e877443a167",
       "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd14859",
-      "https://www.svenskalag.se/sanktolofsif/sida/15119/sankt-olofsbadet"
+      "https://www.svenskalag.se/sanktolofsif/sida/15119/sankt-olofsbadet",
+      "https://kivikshotell.se/dagspa-upplevelser/",
+      "https://kivikshotell.se/spa/",
+      "https://kivikshotell.se/kontakt/",
+      "https://kivikshotell.se/category/spa/"
     ]
   },
   {
@@ -2986,7 +3005,11 @@
     "status": "in review",
     "sources": [
       "https://www.willowhotel.se/spa-pages/dagspa",
-      "https://www.willowhotel.se/spa-pages/spa"
+      "https://www.willowhotel.se/spa-pages/spa",
+      "https://smygehushavsbad.se/paket/bara-spa/",
+      "https://smygehushavsbad.se/spa-relax/",
+      "https://smygehushavsbad.se/kontakt/",
+      "https://smygehushavsbad.se/aktuellt/fragor-svar/"
     ]
   },
   {
@@ -3008,7 +3031,10 @@
     "status": "in review",
     "sources": [
       "https://hotelskansen.se/en/day-spa/",
-      "https://hotelskansen.se/spa/rooftop/"
+      "https://hotelskansen.se/spa/rooftop/",
+      "https://hotelrivierastrand.se/relax-aktivitet/poolday/",
+      "https://hotelrivierastrand.se/relax-aktivitet/pool-och-relax/",
+      "https://hotelrivierastrand.se/kontakt/"
     ]
   },
   {

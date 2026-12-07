@@ -571,5 +571,15 @@
     "heading": "Återinvigning av populärt friluftsbad",
     "evidence": ["Vejbybadet återinvigdes i juni efter en omfattande renovering","mellanbassängen tillgänglighetsanpassad genom en ramp som underlättar för rullstolsburna att komma ner i vattnet","Tre nya tillgänglighetsanpassade toaletter"],
     "summary": "En ramp leder ner i mellanbassängen. Det finns tre tillgängliga toaletter."
+  },
+  "smygehus-havsbad-spa": {
+    "url": "https://smygehushavsbad.se/aktuellt/fragor-svar/",
+    "selector": "p",
+    "evidence": [
+      "låst ingång med ramp",
+      "hiss till SPA",
+      "handikappsplatser"
+    ],
+    "summary": "Sidoentrén har ramp. Kontakta receptionen så öppnar de dörren. Det finns hiss till spaet och två tillgängliga parkeringsplatser vid sidoentrén. Badrummet i korridoren har ett handtag."
   }
 }

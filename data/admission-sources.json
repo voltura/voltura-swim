@@ -5849,5 +5849,99 @@
       "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn)\\b",
       "prices": true
     }
+  ],
+  "kiviks-hotell-spa": [
+    {
+      "title": "Morgonsim och priser",
+      "url": "https://kivikshotell.se/dagspa-upplevelser/",
+      "prices": true,
+      "lineBreakRows": true,
+      "selector": "main, .elementor-location-single, .elementor[data-elementor-type='wp-page']",
+      "heading": "Morgon-sim",
+      "priceRows": "^Pris \\d+ kr/person"
+    },
+    {
+      "title": "Dagspa och priser",
+      "url": "https://kivikshotell.se/dagspa-upplevelser/",
+      "prices": true,
+      "lineBreakRows": true,
+      "selector": "p:contains('Inträde i Spa med tillgång till pool')",
+      "priceRows": "^(Måndag – Torsdag|Fredag – Söndag),"
+    }
+  ],
+  "smygehus-havsbad-spa": [
+    {
+      "title": "Bokning och pris",
+      "url": "https://smygehushavsbad.se/paket/bara-spa/",
+      "match": "Se bokningskalendern"
+    }
+  ],
+  "hotel-riviera-strand-poolhus": [
+    {
+      "title": "Pool Day & Lunch – priser",
+      "url": "https://hotelrivierastrand.se/relax-aktivitet/poolday/",
+      "prices": true,
+      "lineBreakRows": true,
+      "selector": "p:contains('Pris (vuxen)')",
+      "priceRows": "^Pris (\\(vuxen\\)|för medföljande barn)"
+    }
+  ],
+  "santai-spa-skogshojd": [
+    {
+      "title": "Dagspa och priser",
+      "url": "https://ligula.se/sv/spa/santai-spa-skogshojd/",
+      "prices": true,
+      "lineBreakRows": true,
+      "selector": "#oppettider-priser p:contains('För externa gäster') + p",
+      "priceRows": "^(Vuxen:|Barn 3|Ett barn per betalande vuxen)",
+      "terms": "^Barn är välkomna dagligen"
+    }
+  ],
+  "hotel-corallen-pool-club": [
+    {
+      "title": "Daggästpris på Pool Club",
+      "url": "https://www.hotelcorallen.se/relax-lk/hyra-relaxavdelningen",
+      "prices": true,
+      "lineBreakRows": true,
+      "selector": "p:has(em:contains('495'))",
+      "priceRows": "^Pris:"
+    }
+  ],
+  "duva-pool-motion": [
+    {
+      "title": "Familjesim – bokning och pris",
+      "url": "https://duvapool.se/familjesim/",
+      "match": "tillgänglighet, priser"
+    },
+    {
+      "title": "Privat spa – pris per sällskap",
+      "url": "https://duvapool.se/uthyrning/",
+      "prices": true,
+      "lineBreakRows": true,
+      "selector": "p:contains('5 111 kr')",
+      "priceRows": "^2 timmar:"
+    }
+  ],
+  "piggelins-ronnen": [
+    {
+      "title": "Bassänghyra och pris",
+      "url": "https://www.piggelins.se/uthyrning-malmo/",
+      "prices": true,
+      "lineBreakRows": true,
+      "selector": "p:contains('2500 kr'), p:contains('1500 kr')",
+      "priceRows": "^(Pris:|1500 kr)"
+    }
+  ],
+  "piggelins-martenslund": [
+    {
+      "title": "Pensionärsbad hösten 2026",
+      "url": "https://www.piggelins.se/bad-for-pensionarer/",
+      "prices": true,
+      "lineBreakRows": true,
+      "selector": "p:has(strong:contains('Kostnad'))",
+      "priceRows": "^(Enstaka bad:|Terminskort:)",
+      "validFrom": "2026-08-17",
+      "validTo": "2026-12-17"
+    }
   ]
 }
