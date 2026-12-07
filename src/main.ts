@@ -1806,7 +1806,7 @@ function showSettings(showInstall = false) {
       <label><span>${tHtml("theme")}</span><select class="theme-select" name="preference-theme"><button><selectedcontent></selectedcontent></button>${themeOptions}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
-      <label><span>${tHtml("travelMode")}</span><select name="preference-travel-mode">${travelModeOptions(settings.travelMode)}</select></label>
+      <label><span>${tHtml("travelMode")}</span><select class="travel-mode-select" name="preference-travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
     ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${e(replayTourLabel[locale])}</button>` : ""}

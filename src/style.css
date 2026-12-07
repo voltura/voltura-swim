@@ -200,10 +200,10 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
     }
     select option { min-height:44px; padding:9px 10px; border-radius:7px; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
     select option:is(:checked,:focus,:hover) { background:var(--tint); color:var(--ink); }
-    :is(.mode-select, .theme-select) :is(option, selectedcontent) { align-items:center; gap:7px; }
-    :is(.mode-select, .theme-select) selectedcontent { display:flex; min-width:0; text-align:start; }
-    :is(.mode-select, .theme-select) selectedcontent span { min-width:0; white-space:normal; overflow-wrap:anywhere; }
-    .mode-select svg { flex:none; }
+    :is(.mode-select, .theme-select, .travel-mode-select) :is(option, selectedcontent) { align-items:center; gap:7px; }
+    :is(.mode-select, .theme-select, .travel-mode-select) selectedcontent { display:flex; min-width:0; text-align:start; }
+    :is(.mode-select, .theme-select, .travel-mode-select) selectedcontent span { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+    :is(.mode-select, .travel-mode-select) svg { flex:none; }
     .theme-swatch {
       flex:none; inline-size:24px; block-size:18px; border-radius:4px;
       border:1px solid color-mix(in srgb, currentColor 35%, transparent);

@@ -386,6 +386,7 @@ test("the travel-mode setting controls each Directions dialog and its provider l
   const directions = page.locator("#filtered-cards button[data-directions]").first();
   const settings = page.locator('button[data-action="settings"]');
   const preference = dialog.locator('select[name="preference-travel-mode"]');
+  const preferenceIcon = preference.locator("selectedcontent svg");
   const mode = dialog.locator('select[name="travel-mode"]');
   const close = dialog.locator('button[data-action="close"]');
   const providerMode = async (provider, key) =>
@@ -398,8 +399,15 @@ test("the travel-mode setting controls each Directions dialog and its provider l
   await close.click();
 
   await settings.click();
-  assert.equal(await preference.inputValue(), "");
-  await preference.selectOption("cycling");
+  for (const value of ["", "driving", "transit", "walking", "cycling"]) {
+    if (value) await preference.selectOption(value);
+    assert.equal(await preference.inputValue(), value);
+    const optionIcon = preference.locator(`option[value="${value}"] svg`);
+    assert.equal(await preferenceIcon.innerHTML(), await optionIcon.innerHTML());
+    const { x, width } = await preferenceIcon.boundingBox();
+    const label = await preference.locator("selectedcontent span").boundingBox();
+    assert.ok(width > 0 && x + width < label.x);
+  }
   await page.reload();
   await directions.click();
   assert.equal(await mode.inputValue(), "cycling");
@@ -415,6 +423,7 @@ test("the travel-mode setting controls each Directions dialog and its provider l
 
   await settings.click();
   assert.equal(await preference.inputValue(), "cycling");
+  assert.equal(await preferenceIcon.innerHTML(), await preference.locator('option[value="cycling"] svg').innerHTML());
   await preference.selectOption("");
   await close.click();
   await directions.click();
