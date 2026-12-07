@@ -3,7 +3,7 @@ import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
 import { firstVisibleCard, observeCardWindow } from "./card-window";
 import { updateCountyMapTooltips } from "./county-map";
-import { coveragePage, coveragePath, coverageView, guideDirectoryScope, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
+import { coveragePage, coveragePath, coverageSortOptions, coverageView, guideDirectoryScope, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, type Filters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
 import { counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
@@ -108,6 +108,7 @@ let locationRequest = 0;
 let stopLocationAcquisition: (() => void) | undefined;
 let stopLocationRefinement: (() => void) | undefined;
 let locationPermission: PermissionStatus | undefined;
+let locationPermissionChecked = false;
 let map: SwimMap | undefined, mapSequence = 0;
 let revealFacilityMapOnMount = false;
 let installEvent: InstallEvent | undefined;
@@ -557,14 +558,18 @@ function directoryViewControls(activeView = view) {
 }
 
 function guideResultsView() {
+  const guide = guideDirectoryScope();
+  const nationalSpaGuide = guide?.spa && !guide.county;
+  const options = nationalSpaGuide ? coverageSortOptions(t) : [["name", t("name")], ["nearest", t("nearest")]] satisfies [string, string][];
   return `<div class="guide-directory directory">
     <div class="controls"><div class="result-summary"><p id="result-count" role="status"></p>
       ${coverageLocationButton(t("mapLocate"), true)}
     </div>${directoryViewControls()}</div>
     <div class="guide-sort result-bar"${view === "map" ? " hidden" : ""}><label>${tHtml("sort")}
-      <select name="guide-sort">${ordinalOptions([["name", t("name")], ["nearest", t("nearest")]], readCoverageSort())}</select>
+      <select name="guide-sort">${ordinalOptions(options, guideResultSort(guide))}</select>
     </label></div>
     <p id="location-state" class="muted" role="status" hidden></p>
+    ${nationalSpaGuide ? '<p id="ratings-state" class="muted" role="status" hidden></p>' : ""}
     <div id="chips" class="chips"></div>${backToTopButton(t("backToTop"), "floating")}<div id="results"></div>
   </div>`;
 }
@@ -641,6 +646,18 @@ function popularCoverage() {
   return select?.value === "popular";
 }
 
+function guideResultSort(guide = guideDirectoryScope()) {
+  const requested = new URLSearchParams(location.search).get("sort");
+  if (requested === "nearest") return guide?.spa && locationError && !locationFix ? "name" : "nearest";
+  if (requested === "name") return "name";
+  if (guide?.spa && !guide.county && (requested === "count" || requested === "popular")) return requested;
+  return guide?.spa && locationFix ? "nearest" : "name";
+}
+
+function popularDirectory(guide = guideDirectoryScope()) {
+  return guide ? guideResultSort(guide) === "popular" : sort === "popular";
+}
+
 function nearestCoverageArea() {
   const select = root.querySelector<HTMLSelectElement>('select[name="coverage-sort"]');
   return select?.value === "nearest";
@@ -705,7 +722,7 @@ function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
   }
   if (venue && detailTab === "map") renderDetailMap(venue);
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
-  if (venue || !browse && sort === "popular" || popularCoverage()) void loadRatings();
+  if (venue || (!browse || guide) && popularDirectory() || popularCoverage()) void loadRatings();
   maybeOfferWelcome();
 }
 
@@ -824,7 +841,7 @@ async function loadRatings() {
   }
   if (selectedFacility) updateDetail();
   else if (popularCoverage()) updateCoverage();
-  else if (sort === "popular" && view === "list") renderResults();
+  else if (popularDirectory() && view === "list") renderResults();
   else renderRatingsState();
 }
 
@@ -847,8 +864,8 @@ async function updateRating(id: string, stars: number | null) {
   updateDetail();
   if (selectedFacility === id) toast(feedback);
   else if (popularCoverage()) updateCoverage();
-  else if (!selectedFacility && sort === "popular" && view === "list") renderResults();
-  if (selectedFacility || sort === "popular" || popularCoverage()) void loadRatings();
+  else if (!selectedFacility && popularDirectory() && view === "list") renderResults();
+  if (selectedFacility || popularDirectory() || popularCoverage()) void loadRatings();
 }
 
 function updateDetail() {
@@ -980,13 +997,14 @@ function resultCards(results: ReturnType<typeof findFacilities>, start: number, 
   const guide = guideDirectoryScope();
   const longCourseWords = routedPath() === stockholmLongCoursePath ? stockholmGuideText(locale) : undefined;
   const amenities = guide ? new Set<AmenityKey>() : filters.amenities;
+  const showRatings = popularDirectory(guide);
   return results.slice(start, end).map((result, index) => {
     const sources = longCourseWords ? result.sections.flatMap(section => longCourseOfficialLinks(section, longCourseWords)
       .map(source => result.sections.length === 1 ? source : { ...source, label: `${t(section.environment)} · ${source.label}` })) : undefined;
     return facilityCard(result, context, thumbnails, amenities, { compact: settings.compact,
       expanded: expandedFeatures.has(result.facility.id), favorite: favorites.has(result.facility.id), reorderable, index: start + index,
       cardThumbnails: catalogue?.cardThumbnails, failedThumbnails, matchesFilters: matchingFavorites?.has(result.facility.id), sources,
-      rating: !guide && sort === "popular" ? ratings.get(result.facility.id) : undefined });
+      rating: showRatings ? ratings.get(result.facility.id) : undefined });
   }).join("");
 }
 
@@ -1146,7 +1164,7 @@ function continueShowingAll(cards: HTMLElement) {
 function renderRatingsState() {
   const notice = root.querySelector<HTMLElement>("#ratings-state");
   if (!notice) return;
-  notice.hidden = sort !== "popular" || Boolean(ratingsChecked) || navigator.onLine && !ratingsFailed;
+  notice.hidden = !popularDirectory() || Boolean(ratingsChecked) || navigator.onLine && !ratingsFailed;
   notice.textContent = notice.hidden ? "" : t("ratingsUnavailable");
 }
 
@@ -1229,8 +1247,19 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   }
   const facilities = catalogue?.facilities ?? [];
   const point = locationFix?.point;
-  const resultSort = guide ? readCoverageSort() === "nearest" ? "nearest" : "name" : sort;
-  const results = findFacilities(facilities, activeFilters, resultSort, point, now, online, ratings, includeSection);
+  const resultSort = guide ? guideResultSort(guide) : sort;
+  const results = findFacilities(facilities, activeFilters, resultSort === "count" ? "name" : resultSort, point, now, online, ratings, includeSection);
+  if (resultSort === "count") {
+    const groups = new Map<string, typeof results>();
+    for (const result of results) {
+      const code = municipalityCode(result.facility).slice(0, 2);
+      const group = groups.get(code) ?? [];
+      group.push(result);
+      groups.set(code, group);
+    }
+    results.splice(0, results.length, ...[...groups].sort(([first, a], [second, b]) =>
+      b.length - a.length || countyName(first).localeCompare(countyName(second), "sv")).flatMap(([, group]) => group));
+  }
   const favoriteResults = !guide && view === "list" && favorites.size
     ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), "name", point, now, online)
     : [];
@@ -1256,6 +1285,8 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   }
   const guideSort = root.querySelector<HTMLElement>(".guide-sort");
   if (guideSort) guideSort.hidden = view === "map";
+  const guideSortSelect = guideSort?.querySelector("select");
+  if (guideSortSelect) guideSortSelect.value = resultSort;
   syncGuideLocationButton();
   if (locationState) {
     const show = guide ? view === "list" && (locationError || locationPending)
@@ -1926,15 +1957,21 @@ function needsLocationRequest() {
 function scopedNearestSort() {
   const params = new URLSearchParams(location.search);
   const page = coveragePage(params);
-  return readCoverageSort(params) === "nearest" && params.get("view") !== "map" &&
-    (page === "counties" || page === "spa-counties" || Boolean(guideDirectoryScope()));
+  if (params.get("view") === "map") return false;
+  const guide = guideDirectoryScope();
+  if (guide) {
+    return guideResultSort(guide) === "nearest" ||
+      (guide.spa === true && !params.has("sort") && locationPermission?.state === "granted");
+  }
+  return (page === "counties" || page === "spa-counties") && readCoverageSort(params) === "nearest";
 }
 
 function syncGuideLocationButton() {
   const button = root.querySelector<HTMLButtonElement>('[data-action="coverage-location"]');
   if (!button) return;
   const focused = document.activeElement === button;
-  button.hidden = view === "map" || !needsLocationRequest();
+  button.hidden = view === "map" || !needsLocationRequest() ||
+    (guideDirectoryScope()?.spa === true && (!locationPermissionChecked || locationPermission?.state === "granted"));
   button.setAttribute("aria-disabled", String(locationPending));
   if (focused && button.hidden) root.querySelector<HTMLElement>('[data-view="list"]')?.focus({ preventScroll: true });
 }
@@ -2022,9 +2059,11 @@ async function observeLocationPermission() {
         finishLocationFailure(scopedNearestSort() || locationPending && Boolean(guideDirectoryScope()));
       }
     });
-    syncGuideLocationButton();
   } catch {
     // Location remains available through Nearest when the browser cannot report permission status.
+  } finally {
+    locationPermissionChecked = true;
+    syncGuideLocationButton();
   }
   if (!refreshGrantedLocation() && !selectedFacility && !coveragePage()) {
     const savedDistanceSort = !locationPermission && usesDistanceSort(sortPreference) ? sortPreference : undefined;
@@ -2039,6 +2078,20 @@ function selectSort(next: Sort) {
   if (usesDistanceSort(sort) && locationNeedsRefresh()) useLocation();
   renderResults();
   if (sort === "popular") void loadRatings();
+}
+
+function selectScopedSort(choice: string, isGuide: boolean) {
+  const url = new URL(location.href);
+  url.searchParams.set("sort", choice);
+  const next = readCoverageSort(url.searchParams);
+  if (!isGuide) saveCoverageSort(next);
+  if (next === "name" && (!isGuide || !guideDirectoryScope()?.spa)) url.searchParams.delete("sort");
+  history.replaceState(history.state, "", url);
+  locationError = false;
+  if (isGuide) renderResults();
+  else updateCoverage();
+  if (next === "nearest" && locationNeedsRefresh()) useLocation(undefined, true);
+  if (next === "popular") void loadRatings();
 }
 
 function toggleListDensity() {
@@ -2291,7 +2344,10 @@ document.addEventListener("click", event => {
     root.querySelector<HTMLElement>("#directory-heading")?.focus({ preventScroll: true });
     scrollTo({ top: 0, behavior: "smooth" });
   }
-  if (action === "coverage-location") useLocation(undefined, true);
+  if (action === "coverage-location") {
+    if (guideDirectoryScope()?.spa) selectScopedSort("nearest", true);
+    else useLocation(undefined, true);
+  }
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear-search") {
     const input = root.querySelector<HTMLInputElement>("#query");
@@ -2393,17 +2449,7 @@ document.addEventListener("change", event => {
   if (control.id === "sort") {
     selectSort(control.value as Sort);
   } else if (control.name === "coverage-sort" || control.name === "guide-sort") {
-    const url = new URL(location.href);
-    url.searchParams.set("sort", control.value);
-    const sort = readCoverageSort(url.searchParams);
-    if (control.name === "coverage-sort") saveCoverageSort(sort);
-    if (sort === "name") url.searchParams.delete("sort");
-    history.replaceState(history.state, "", url);
-    locationError = false;
-    if (control.name === "guide-sort") renderResults();
-    else updateCoverage();
-    if (sort === "nearest" && locationNeedsRefresh()) useLocation(undefined, true);
-    if (sort === "popular") void loadRatings();
+    selectScopedSort(control.value, control.name === "guide-sort");
   } else if (control.name === "travel-mode" && modal === "directions") {
     for (const link of dialog.querySelectorAll<HTMLAnchorElement>("[data-provider]")) {
       const url = new URL(link.href);
@@ -2674,7 +2720,7 @@ window.setInterval(() => {
     } else updateDetail();
   } else if (nearestCoverageArea()) refreshGrantedLocation();
   else if (root.querySelector("#results") && !refreshGrantedLocation()) renderBackgroundResults();
-  if (selectedFacility || sort === "popular" || popularCoverage()) void loadRatings();
+  if (selectedFacility || popularDirectory() || popularCoverage()) void loadRatings();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
 window.addEventListener("pagehide", () => {

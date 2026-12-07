@@ -61,6 +61,10 @@ export function saveCoverageSort(sort: CoverageSort) {
   try { localStorage.setItem(coverageSortKey, sort); } catch {}
 }
 
+export function coverageSortOptions(t: ViewContext["t"]): [CoverageSort, string][] {
+  return [["name", t("name")], ["count", t("sortCount")], ["popular", t("popular")], ["nearest", t("nearest")]];
+}
+
 export function coveragePath(page: "counties" | "statistics", county = "") {
   return page === "counties" ? pagePath(countyPagePath(county)) : pagePath() + "?browse=statistics";
 }
@@ -180,7 +184,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
       : items.some(({ code }) => areaAverage(totals.get(code)) !== undefined) ? undefined : "ratingNone";
     const locationMessage = nearest && (state.locating ? "locating" : state.locationError ? "mapLocationUnavailable" : undefined);
     const message = ratingMessage || locationMessage;
-    const options = ordinalOptions([["name", t("name")], ["count", t("sortCount")], ["popular", t("popular")], ["nearest", t("nearest")]], sort);
+    const options = ordinalOptions(coverageSortOptions(t), sort);
     return `<div class="coverage-controls result-bar">${viewSwitch}
       ${nearest ? coverageLocationButton(t("mapLocate"), !state.showLocationRequest, state.locating) : ""}
       <label>${e(t("sort"))}<select name="coverage-sort">${options}</select></label>

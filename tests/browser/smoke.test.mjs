@@ -142,6 +142,68 @@ test("the national spa guide carries its active view into the county directory",
   assert.equal(new URL(page.url()).searchParams.has("view"), false);
 });
 
+test("the national spa guide uses granted location by default and respects an explicit sort", async t => {
+  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const [latitude, longitude] = facilities.find(facility => facility.id === "arken-art-garden-spa").sections[0].location;
+  const page = await openPage(t, { permissions: ["geolocation"], geolocation: { latitude, longitude }, locale: "sv-SE" });
+  await page.route(ratingsUrl, route => reply(route, { ratings: { "centralbadet-stockholm": { count: 3, average: 5 } } }));
+  await page.goto(origin + "/sv/spas/");
+  const sort = page.locator('select[name="guide-sort"]');
+  const first = page.locator("#filtered-cards .card").first();
+  await first.and(page.locator('[data-facility="arken-art-garden-spa"]')).waitFor();
+  assert.equal(await sort.inputValue(), "nearest");
+  assert.equal(await page.locator('[data-action="coverage-location"]').isVisible(), false);
+  assert.deepEqual(await sort.locator("option").evaluateAll(options => options.map(option => option.value)),
+    ["name", "count", "popular", "nearest"]);
+  await sort.selectOption("name");
+  await page.reload();
+  await first.and(page.locator('[data-facility="villa-foresta-acqua-di-foresta"]')).waitFor();
+  assert.equal(await sort.inputValue(), "name");
+  assert.equal(new URL(page.url()).searchParams.get("sort"), "name");
+  await sort.selectOption("count");
+  const listed = await page.locator("#filtered-cards .card").evaluateAll(cards => cards.map(card => card.dataset.facility));
+  const stockholmSpas = new Set(facilities.filter(facility => facility.municipalityCode.startsWith("01") &&
+    facility.sections.some(section => section.spaSource)).map(facility => facility.id));
+  assert(stockholmSpas.size > 1);
+  assert.deepEqual(new Set(listed.slice(0, stockholmSpas.size)), stockholmSpas);
+  assert.equal(stockholmSpas.has(listed[stockholmSpas.size]), false);
+  await sort.selectOption("popular");
+  await first.and(page.locator('[data-facility="centralbadet-stockholm"]')).waitFor();
+  assert.equal(await sort.inputValue(), "popular");
+});
+
+test("the spa location button and Nearest option share the same location flow", async t => {
+  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const point = facilities.find(facility => facility.id === "arken-art-garden-spa").sections[0].location;
+  for (const control of ["button", "dropdown"]) await t.test(control, async actionTest => {
+    const page = await openPage(actionTest);
+    await page.addInitScript(([latitude, longitude]) => {
+      let locationRequests = 0;
+      Geolocation.prototype.getCurrentPosition = success => {
+        locationRequests++;
+        queueMicrotask(() => success({ coords: { latitude, longitude, accuracy: 5 }, timestamp: Date.now() }));
+      };
+      Object.defineProperty(window, "locationRequests", { get: () => locationRequests });
+    }, point);
+    await page.goto(origin + "/spas/");
+    const button = page.locator('[data-action="coverage-location"]');
+    const sort = page.locator('select[name="guide-sort"]');
+    const first = page.locator("#filtered-cards .card").first();
+    await button.waitFor();
+    await first.waitFor();
+    assert.equal(await sort.inputValue(), "name");
+    assert.equal(await page.evaluate(() => window.locationRequests), 0);
+    await sort.selectOption("count");
+    if (control === "button") await button.click();
+    else await sort.selectOption("nearest");
+    await first.and(page.locator('[data-facility="arken-art-garden-spa"]')).waitFor();
+    assert.equal(await sort.inputValue(), "nearest");
+    assert.equal(new URL(page.url()).searchParams.get("sort"), "nearest");
+    assert.equal(await page.evaluate(() => window.locationRequests), 1);
+    assert.equal(await button.isVisible(), false);
+  });
+});
+
 test("the selected app language persists across spa and municipality guides", async t => {
   const page = await openPage(t);
   await page.goto(origin + "/sv/spas/");
