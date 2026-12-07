@@ -91,7 +91,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     const poolMap = link(poolMapPath, words.map);
     const countyLinks = list(sortedCounties.map(({ code, name }) => link(countyPagePath(code), name)));
 
-    async function publish(path, heading, description, body, title = heading) {
+    async function publish(path, heading, description, body, { title = heading, navigation = "", intro = "" } = {}) {
       const location = absolute(path);
       const pageTitle = html(`${title} · Voltura Swim`);
       const alternateLinks = languages.map(lang =>
@@ -109,7 +109,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         .replaceAll(site + '/"', html(location) + '"')
         .replace("</head>", () => `  ${alternateLinks.join("\n    ")}\n  </head>`)
         .replace('<div id="app"></div>', () => `<div id="app"><main class="page" data-published-page>
-          <div class="title"><h1>${html(heading)}</h1></div>${body}${languageLink}
+          ${navigation}<div class="title"><h1>${html(heading)}</h1>${intro ? `<p>${html(intro)}</p>` : ""}</div>${body}${languageLink}
         </main></div>`)
         .replace("Enable JavaScript for live opening hours, filters and directions.", words.noScript);
       const directory = new URL(relativePath(path, language), dist);
@@ -160,7 +160,9 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       return coverageRow(base, code, name, pathFor(spaPagePath(code)), spaCountLabel(language, count));
     });
     await publish(spaCountyIndexPath, spaDirectoryTitle, spaGuideCopy("", language).description,
-      `<p>${spaLink()}</p><ul class="coverage-list" role="list">${spaRows.join("")}</ul>`);
+      `<ul class="coverage-list" role="list">${spaRows.join("")}</ul>`, {
+        navigation: `<nav class="coverage-nav spa-header-nav">${spaLink()}</nav>`,
+      });
 
     for (const county of ["", ...countiesWithSpas.map(({ code }) => code)]) {
       const words = spaGuideCopy(county, language);
@@ -171,13 +173,11 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         const booking = sections.every(section => section.reservationOnly) ? ` · ${html(words.booking)}` : "";
         return `${link(facilityPagePath(facility.id), facility.name)} · ${html(facility.municipality)}${booking}${official}`;
       });
-      const intro = `<p>${html(words.intro)}</p>`;
-      const header = county
-        ? `${intro}<p>${spaDirectory} · ${link(countyPagePath(county), countyName(county))}</p>`
-        : `<nav class="coverage-nav spa-overview-nav">${link("", swedish ? "Tillbaka till baden" : "Back to pools")}
-          <span class="spa-county-nav"><span aria-hidden="true">·</span>${spaDirectory}</span></nav>${intro}`;
-      await publish(spaPagePath(county), words.title, words.description,
-        `${header}${list(entries)}`);
+      const navigation = county
+        ? `<nav class="coverage-nav spa-header-nav">${spaDirectory}${link(countyPagePath(county), countyName(county))}</nav>`
+        : `<nav class="coverage-nav spa-header-nav spa-overview-nav">${link("", swedish ? "Tillbaka till baden" : "Back to pools")}
+          <span class="spa-county-nav"><span aria-hidden="true">·</span>${spaDirectory}</span></nav>`;
+      await publish(spaPagePath(county), words.title, words.description, list(entries), { navigation, intro: words.intro });
     }
 
     for (const facility of facilities) {
@@ -214,7 +214,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         ${sources.size ? list([...sources].map(([url, label]) => `<a href="${url}">${html(label)}</a>`)) : ""}
         ${list([...(municipality ? [municipalityLink({ code, name: municipality })] : []),
           county ? link(countyPagePath(county.code), words.county(county.name)) : countyDirectory])}`,
-      facilityPageTitle(facility.name, facility.municipality, swedish));
+      { title: facilityPageTitle(facility.name, facility.municipality, swedish) });
     }
   }
   return { revision, locations };

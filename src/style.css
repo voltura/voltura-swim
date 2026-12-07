@@ -235,6 +235,7 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-note a { display:inline-block; padding-block:5px; }
 .coverage-nav { display:flex; flex-wrap:wrap; gap:0 20px; margin-bottom:12px; }
 .coverage-nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+.spa-header-nav { margin-bottom:7px; }
 .spa-overview-nav { column-gap:10px; }
 .spa-county-nav { display:inline-flex; align-items:center; gap:10px; max-width:100%; }
 .spa-county-nav > span { color:var(--subtle); }
@@ -318,8 +319,9 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-credits { margin:12px 0 0; font-size:.8rem; }
 .coverage-count { color:var(--subtle); text-align:end; font-size:.875rem; font-weight:500; max-inline-size:clamp(7rem,40vw,14rem); }
 .coverage-explainer { color:var(--subtle); margin:0 0 16px; max-width:66ch; }
-.spa-intro { display:flex; align-items:center; gap:4px; }
-.spa-visit-info { display:inline-grid; place-items:center; flex:0 0 44px; }
+.spa-intro { display:flex; align-items:center; gap:4px; max-width:66ch; }
+/* Keep the 44px touch target without adding to the intro line height. */
+.spa-visit-info { display:inline-grid; place-items:center; flex:0 0 44px; margin-block:min(0px, calc((1lh - 44px) / 2)); }
 .coverage-heading { margin:24px 0 12px; }
 .long-course-note { margin:-8px 0 16px; }
 .long-course-note > summary { display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:4px 0; list-style:none; color:var(--accent-strong); }

@@ -77,9 +77,9 @@ function longCourseLink(locale: Language) {
   return `<p class="coverage-explainer"><a href="${pagePath(stockholmLongCoursePath)}">${e(stockholmGuideText(locale).title)}</a></p>`;
 }
 
-function coverageHeading(title: string, code?: string) {
+function coverageHeading(title: string, code?: string, intro = "") {
   const arm = code ? `<img src="${base}arms/${code}.png" width="48" height="54" alt="">` : "";
-  return `<div class="title"><h1 id="directory-heading" tabindex="-1"${arm ? ' class="area-title"' : ""}>${arm}<span>${e(title)}</span></h1></div>`;
+  return `<div class="title"><h1 id="directory-heading" tabindex="-1"${arm ? ' class="area-title"' : ""}>${arm}<span>${e(title)}</span></h1>${intro}</div>`;
 }
 
 function municipalityDirectory(municipality: NonNullable<ReturnType<typeof municipalityForPath>>, { t, locale }: ViewContext) {
@@ -114,12 +114,12 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     const mapQuery = new URLSearchParams(location.search).get("view") === "map" ? "?view=map" : "";
     const countyIndex = pagePath(spaCountyIndexPath) + mapQuery;
     const back = county ? countyIndex : pagePath();
-    return `<nav class="coverage-nav${county ? "" : " spa-overview-nav"}" aria-label="${e(t("location"))}"><a class="back" href="${back}"${county ? " data-follow-spa-view" : ""}>${icon("back", 18)}${e(county ? national.counties : t("back"))}</a>
+    const intro = `<p class="spa-intro"><span>${e(words.intro)}</span><button type="button" class="icon-button spa-visit-info"
+      data-action="spa-visit-info" aria-haspopup="dialog" aria-label="${e(t("beforeYouGo"))}">${icon("info", 20)}</button></p>`;
+    return `<nav class="coverage-nav spa-header-nav${county ? "" : " spa-overview-nav"}" aria-label="${e(t("location"))}"><a class="back" href="${back}"${county ? " data-follow-spa-view" : ""}>${icon("back", 18)}${e(county ? national.counties : t("back"))}</a>
       ${county ? `<a href="${coveragePath("counties", county) + mapQuery}" data-follow-spa-view>${e(countyName(county))}</a>`
         : `<span class="spa-county-nav"><span aria-hidden="true">·</span><a href="${countyIndex}" data-follow-spa-view>${e(words.counties)}</a></span>`}</nav>
-      ${coverageHeading(words.title, county)}
-      <p class="coverage-explainer spa-intro"><span>${e(words.intro)}</span><button type="button" class="icon-button spa-visit-info"
-        data-action="spa-visit-info" aria-haspopup="dialog" aria-label="${e(t("beforeYouGo"))}">${icon("info", 20)}</button></p>`;
+      ${coverageHeading(words.title, county, intro)}`;
   }
   const spaDirectory = page === "spa-counties";
   const countyDirectory = spaDirectory || page === "counties";
@@ -139,7 +139,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     return path + (search ? `?${search}` : "");
   };
   const back = spaDirectory ? pagePath(spaPagePath()) + (map ? "?view=map" : "") : pagePath();
-  const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${back}">${icon("back", 18)}${e(spaDirectory ? spaWords.title : t("back"))}</a>
+  const links = `<nav class="coverage-nav${spaDirectory ? " spa-header-nav" : ""}" aria-label="${e(t("location"))}"><a class="back" href="${back}">${icon("back", 18)}${e(spaDirectory ? spaWords.title : t("back"))}</a>
     ${page === "statistics" || region ? `<a href="${e(countyPath("", map))}">${e(t("browseCounties"))}</a>` : ""}
     ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
   const header = links + coverageHeading(title, region?.code);
