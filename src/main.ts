@@ -1790,7 +1790,9 @@ function showSettings(showInstall = false) {
   const themeOptions = themeIds.map(theme =>
     `<option value="${theme}"${theme === settings.theme ? " selected" : ""}><span class="theme-swatch" aria-hidden="true" data-theme="${theme}" style="${themeSwatchStyle(theme)}"></span><span>${tHtml(theme)}</span></option>`
   ).join("");
-  const units: [DistanceUnits, string][] = [["metric", t("metric")], ["imperial", t("imperial")]];
+  const units = [["metric", "metric"], ["imperial", "footprint"]] as const;
+  const unitOptions = units.map(([unit, glyph]) =>
+    `<option value="${unit}"${unit === settings.units ? " selected" : ""}>${icon(glyph)}<span>${tHtml(unit)}</span></option>`).join("");
   const selected = displayedLanguage();
   const languageOptions = languageChoices.map(language => {
     const lang = language === "auto" ? "" : ` lang="${e(language)}"`;
@@ -1802,11 +1804,11 @@ function showSettings(showInstall = false) {
     ${canPrompt ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
   modalContent("settings", t("settings"), `<div class="settings-fields">
     <div class="preference-group">
-      <label><span>${tHtml("appearance")}</span><select class="mode-select" name="preference-mode"><button><selectedcontent></selectedcontent></button>${modeOptions}</select></label>
-      <label><span>${tHtml("theme")}</span><select class="theme-select" name="preference-theme"><button><selectedcontent></selectedcontent></button>${themeOptions}</select></label>
+      <label><span>${tHtml("appearance")}</span><select class="select-preview" name="preference-mode"><button><selectedcontent></selectedcontent></button>${modeOptions}</select></label>
+      <label><span>${tHtml("theme")}</span><select class="select-preview" name="preference-theme"><button><selectedcontent></selectedcontent></button>${themeOptions}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
-      <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
-      <label><span>${tHtml("travelMode")}</span><select class="travel-mode-select" name="preference-travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
+      <label><span>${tHtml("distanceUnits")}</span><select class="select-preview" name="preference-units"><button><selectedcontent></selectedcontent></button>${unitOptions}</select></label>
+      <label><span>${tHtml("travelMode")}</span><select class="select-preview" name="preference-travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
     ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${e(replayTourLabel[locale])}</button>` : ""}

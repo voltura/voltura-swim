@@ -24,6 +24,13 @@ const marks = {
   bicycle: '<circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 4-7h6l4 7m-7-7 2-4h3m-8 4-2-3H5"/>',
   nearby: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
   length: '<path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/>',
+  metric: '<path d="M5 19V5l7 8 7-8v14" stroke-width="2.4"/>',
+  footprint: `<g fill="currentColor" stroke="none">
+    <path d="M5.2 12c0-2.7 3.6-5.3 7.6-5.3 3.4 0 5.2 1.8 5.2 4.5 0 2.6-1.6 4.1-1.8 6.7-.2 2.8-1.5 4.2-3.7 4.2-2.5 0-3.8-1.7-3.6-4.1.1-1.8-.2-2.7-1.6-3.2-1.5-.5-2.1-1.5-2.1-2.8Z"/>
+    <ellipse cx="4.9" cy="6.8" rx="1.9" ry="2.5" transform="rotate(-25 4.9 6.8)"/>
+    <circle cx="8.9" cy="4.1" r="1.5"/><circle cx="12.5" cy="3.4" r="1.4"/>
+    <circle cx="15.9" cy="3.9" r="1.2"/><circle cx="18.7" cy="5.6" r="1.1"/>
+  </g>`,
   sauna: '<path d="M5 21c4-5-4-7 0-12m7 12c4-5-4-7 0-12m7 12c4-5-4-7 0-12"/>',
   hotTub: '<path d="M3 13h18l-2 6H5l-2-6Zm5-3c3-2-2-3 0-6m4 6c3-2-2-3 0-6m4 6c3-2-2-3 0-6"/>',
   gym: '<path d="M5 8v8m14-8v8M8 6v12m8-12v12m-8-6h8M3 10v4m18-4v4"/>',

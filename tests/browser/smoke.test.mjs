@@ -432,14 +432,16 @@ test("the travel-mode setting controls each Directions dialog and its provider l
   assert.equal(await providerMode("google", "travelmode"), null);
 });
 
-test("color mode and theme keep their previews visible in the closed settings controls", async t => {
+test("color mode, theme and distance units show previews in the closed settings controls", async t => {
   const page = await openPage(t, { ...devices["iPhone 13"], locale: "sv-SE", colorScheme: "light" });
   await page.goto(origin + "/sv/");
   const settings = page.locator('button[data-action="settings"]');
   const mode = page.locator('#dialog select[name="preference-mode"]');
   const theme = page.locator('#dialog select[name="preference-theme"]');
+  const units = page.locator('#dialog select[name="preference-units"]');
   const modePreview = mode.locator("selectedcontent svg");
   const themePreview = theme.locator("selectedcontent .theme-swatch");
+  const unitsPreview = units.locator("selectedcontent svg");
   const headerIcon = page.locator('[data-action="toggle-color-mode"] svg');
 
   await settings.tap();
@@ -454,6 +456,11 @@ test("color mode and theme keep their previews visible in the closed settings co
   assert.equal(await modePreview.locator("circle").getAttribute("fill"), "#f2f8f8");
 
   await theme.selectOption("sand");
+  assert.equal(await unitsPreview.innerHTML(), await units.locator('option[value="metric"] svg').innerHTML());
+  await units.tap();
+  await units.locator('option[value="imperial"]').tap();
+  assert.equal(await units.inputValue(), "imperial");
+  assert.equal(await unitsPreview.innerHTML(), await units.locator('option[value="imperial"] svg').innerHTML());
   await page.reload();
   await settings.tap();
   assert.equal(await modePreview.locator("circle").getAttribute("fill"), "#f2f8f8");
@@ -461,6 +468,10 @@ test("color mode and theme keep their previews visible in the closed settings co
   assert.ok((await themePreview.boundingBox()).width > 0);
   assert.equal(await themePreview.getAttribute("style"), await theme.locator("option[value=sand] .theme-swatch").getAttribute("style"));
   assert.match(await themePreview.evaluate(swatch => getComputedStyle(swatch).backgroundImage), /^linear-gradient/);
+  assert.equal(await units.inputValue(), "imperial");
+  const { x, width } = await unitsPreview.boundingBox();
+  const unitsLabel = await units.locator("selectedcontent span").boundingBox();
+  assert.ok(width > 0 && x + width < unitsLabel.x);
 });
 
 test("the header is sticky on desktop and its color control works by keyboard and touch", async t => {
