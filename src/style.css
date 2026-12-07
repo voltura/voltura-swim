@@ -235,6 +235,9 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-note a { display:inline-block; padding-block:5px; }
 .coverage-nav { display:flex; flex-wrap:wrap; gap:0 20px; margin-bottom:12px; }
 .coverage-nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+.spa-overview-nav { column-gap:10px; }
+.spa-county-nav { display:inline-flex; align-items:center; gap:10px; max-width:100%; }
+.spa-county-nav > span { color:var(--subtle); }
 .area-title { display:flex; align-items:center; gap:clamp(10px, 2vw, 18px); }
 .area-title img { width:.85em; height:.95em; flex:none; object-fit:contain; }
 .area-title span { min-width:0; overflow-wrap:anywhere; }

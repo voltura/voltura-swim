@@ -172,11 +172,13 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         const booking = sections.every(section => section.reservationOnly) ? ` · ${html(words.booking)}` : "";
         return `${link(facilityPagePath(facility.id), facility.name)} · ${html(facility.municipality)}${booking}${official}`;
       });
-      const navigation = county
-        ? `<p>${spaDirectory} · ${link(countyPagePath(county), countyName(county))}</p>`
-        : `<p>${spaDirectory}</p>`;
+      const intro = `<p>${html(words.intro)}</p>`;
+      const header = county
+        ? `${intro}<p>${spaDirectory} · ${link(countyPagePath(county), countyName(county))}</p>`
+        : `<nav class="coverage-nav spa-overview-nav">${link("", swedish ? "Tillbaka till baden" : "Back to pools")}
+          <span class="spa-county-nav"><span aria-hidden="true">·</span>${spaDirectory}</span></nav>${intro}`;
       await publish(spaPagePath(county), words.title, words.description,
-        `<p>${html(words.intro)}</p>${navigation}${list(entries)}`);
+        `${header}${list(entries)}`);
     }
 
     for (const facility of facilities) {
