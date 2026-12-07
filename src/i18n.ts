@@ -86,7 +86,7 @@ export const english = {
   noLocation: "Directions unavailable", date: "Date", swimming: "Swimming", shareFailed: "Copy the link from the address bar.",
   stale: "Information may be out of date.", asOf: "Last checked {date}", scheduled: "Scheduled, subject to change",
   todayHours: "Today’s entry", lastEntry: "Last entry", poolSeason: "Seasonal pool",
-  plan: "Plan a swim", arrival: "Arrival time", plannedEntry: "Public entry scheduled",
+  plan: "Plan a swim", arrival: "Arrival time", plannedEntry: "Planned entry",
   swimPlan: "Your swim plan", timeToSwim: "Time to swim", swimmingSession: "Swim session",
   swimPlanUnavailable: "This swim plan does not fit the published schedule.",
   hour: "Hour", minute: "Minute", quarterHours: "Quarter hours", otherMinutes: "Other minutes",

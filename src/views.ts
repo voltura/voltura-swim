@@ -169,9 +169,11 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const operatorFilterLabel = e(t("filterByOperator", { operator: facility.operator }));
   const operatorFilter = facility.operator ? `<button type="button" class="operator-filter" data-filter-operator="${e(facility.operator)}"
     aria-label="${operatorFilterLabel}" title="${operatorFilterLabel}">${facilityOperatorLogo(facility, true)}</button>` : "";
-  const cardStatus = statusBadge(entry, ctx, { planned: Boolean(planned), upcoming: facility.upcoming,
-    reservationOnly: sections.every(section => section.reservationOnly), summarizeWindow: !compact });
   const match = result.planMatches.get(found.id);
+  const cardStatus = match && !facility.upcoming ? undefined : statusBadge(entry, ctx, {
+    planned: Boolean(planned), upcoming: facility.upcoming,
+    reservationOnly: sections.every(section => section.reservationOnly), summarizeWindow: !compact,
+  });
   const plannedWindow = match ? `<div class="today-line">${sourceSpan(match.hours.label, locale)}
       <span class="interval">${time(match.start)}–${time(match.end)}</span></div>` : "";
   const memberAccess = sections.some(section => section.memberSwimming)
@@ -198,7 +200,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       ${grab}${favoriteButton}
       ${distancePill}
     </div>
-    <div class="compact-facts">${cardStatus.badge}${memberAccess}${matchBadge}${spaFeature}
+    <div class="compact-facts">${cardStatus?.badge ?? ""}${memberAccess}${matchBadge}${spaFeature}
       ${lengths.length ? `<span class="feature length">${icon("length", 14)}${e(formatLengths(lengths, locale, units))}</span>` : ""}
       ${settings.map(kind => `<span class="compact-setting" role="img" title="${e(t(kind))}" aria-label="${e(t(kind))}">${icon(kind, 15)}<span aria-hidden="true">${e(t(kind))}</span></span>`).join("")}
       ${operatorFilter}${rated}
@@ -215,7 +217,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     ? `<img ${index < 3 ? "src" : "data-src"}="${href(hosted)}-400.webp" alt="" decoding="async" referrerpolicy="no-referrer" data-thumbnail="${href(hosted)}">`
     : "";
   const cutoff = entry.end;
-  const remainingHours = cardStatus.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;
+  const remainingHours = cardStatus?.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;
   return `<article class="card" data-facility="${e(facility.id)}">
     <div class="card-overview">
     <div class="lane-art" aria-hidden="true"><span class="thumb-fallback">${icon("swim", 30)}</span>${thumb}</div>
@@ -231,8 +233,8 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
       <button class="more-features" data-action="more-features" hidden></button>
     </div></div>
     </div>
-    <div class="card-status">${cardStatus.markup}${memberAccess}
-      ${plannedWindow || (remainingHours.length ? `<div class="today-line"><span>${e(cardStatus.summarized ? t("laterToday") : hoursLabel)}</span>${intervals(remainingHours, t)}</div>` : "")}
+    <div class="card-status">${cardStatus?.markup ?? ""}${memberAccess}
+      ${plannedWindow || (remainingHours.length ? `<div class="today-line"><span>${e(cardStatus?.summarized ? t("laterToday") : hoursLabel)}</span>${intervals(remainingHours, t)}</div>` : "")}
       ${laneInfo.length ? `<div class="today-line">${laneInfo.map(item => `<span>${item.length ? e(formatLengths([item.length], locale, units)) + " · " : ""}${e(t("publicLanes", { count: item.count }))}</span>`).join("")}</div>` : ""}
       ${disruption ? `<a class="notice-link" href="${link}#notices" data-nav="detail">${icon("warning", 16)}${e(t("notices"))}</a>` : ""}
       ${directionsButton(facility, t, area ?? nearest?.id)}

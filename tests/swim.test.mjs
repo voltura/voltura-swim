@@ -6656,6 +6656,7 @@ test("all 16 locales cover every UI key and preserve replacement fields", () => 
   assert.equal(resolveLanguage("auto", ["pt-PT"]), "pt-PT");
   assert.equal(resolveLanguage("auto", ["zh-Hans-HK", "sv-SE"]), "sv");
   assert.equal(translate("sv", "facilityAmenities"), "Anläggningens utbud");
+  assert.equal(translate("sv", "plannedEntry"), "Planerad inpassering");
   for (const locale of Object.keys(languages).filter(locale => locale !== "en")) {
     for (const key of ["facilityAmenities", "noPoolListing", "editFilters", "trySwimTime", "widenSearchRadius",
       "reviewUnconfirmedHours", "officialHours", "swimPlan", "timeToSwim", "swimmingSession", "swimPlanUnavailable"]) {

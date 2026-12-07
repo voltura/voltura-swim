@@ -216,6 +216,13 @@ test("the mobile planner carries a localized swim duration and the exact program
   await page.getByRole("button", { name: /um 12:00 versuchen/u }).tap();
   assert.equal(await page.locator('[name="plan-duration"]').inputValue(), "60");
   await page.locator('[name="plan-minute"]').selectOption("45");
+  const favorite = page.locator(`.favorite-cards [data-facility="${poolId}"]`);
+  assert.equal(await favorite.locator(".badge.open").count(), 0);
+  assert.match(await favorite.innerText(), /50 m lap swim\s*12:00–14:00/u);
+  await page.locator('[data-action="density"]').tap();
+  await favorite.and(page.locator(".compact-card")).waitFor();
+  assert.equal(await favorite.locator(".badge.open").count(), 0);
+  assert.match(await favorite.innerText(), /50 m lap swim\s*12:00–14:00/u);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
 
   await page.locator('[data-view="map"]').tap();
@@ -228,6 +235,7 @@ test("the mobile planner carries a localized swim duration and the exact program
   await page.locator(".favorite-cards").getByRole("link", { name: poolName, exact: true }).tap();
   const summary = page.locator(".planned-summary");
   await summary.getByRole("heading", { name: "Dein Schwimmplan" }).waitFor();
+  assert.equal((await summary.locator(".badge.open").textContent()).trim(), "Geplanter Einlass");
   assert.match(await summary.innerText(), /50 m lap swim.*12:00–14:00/u);
   assert.match(await summary.innerText(), /12:45/u);
   assert.match(await summary.innerText(), /13:00/u);
