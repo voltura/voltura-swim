@@ -249,7 +249,7 @@ function updatePoolMarker(point: L.Marker, popup: HTMLElement, location: Point, 
 function addFullscreenToggle(map: L.Map, surface: HTMLDialogElement, labels: { open: string; close: string }) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "icon-button map-fullscreen-toggle";
+  button.className = "icon-button fullscreen-toggle map-fullscreen-toggle";
   button.setAttribute("aria-controls", surface.id);
   L.DomEvent.disableClickPropagation(button);
 

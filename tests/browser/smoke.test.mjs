@@ -522,6 +522,46 @@ test("county navigation opens a dedicated municipality guide with a scoped map",
   await page.locator(`[data-facility="${poolId}"]`).waitFor();
 });
 
+test("facility photos expand, support touch swipes, and restore the current photo", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], locale: "sv-SE" });
+  const pixel = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
+  await page.route("https://cdn.medley.se/**", route => route.fulfill({ contentType: "image/gif", body: pixel }));
+  await page.goto(origin + "/sv/bad/medley-nackenbadet/");
+  await page.locator('[data-tab="photos"]').tap();
+  await page.locator('[data-photo="2"]').tap();
+  const viewer = page.getByRole("dialog", { name: "Bilder" });
+  const image = viewer.locator(".photo-stage img");
+  const count = viewer.locator(".photo-nav [role=status]");
+  const original = await image.getAttribute("src");
+  assert.equal(await count.textContent(), "3 / 4");
+  await viewer.getByRole("button", { name: "Visa bilden i helskärm" }).tap();
+  const collapse = viewer.getByRole("button", { name: "Avsluta helskärmsvisning" });
+  assert.equal(await collapse.getAttribute("aria-expanded"), "true");
+  assert.deepEqual(await viewer.boundingBox(), { x: 0, y: 0, ...page.viewportSize() });
+
+  const session = await page.context().newCDPSession(page);
+  async function swipe(from, to) {
+    await session.send("Input.synthesizeScrollGesture", {
+      ...from, xDistance: to.x - from.x, yDistance: to.y - from.y, gestureSourceType: "touch", preventFling: true,
+    });
+  }
+  await swipe({ x: 200, y: 320 }, { x: 195, y: 450 });
+  assert.equal(await count.textContent(), "3 / 4");
+  await swipe({ x: 300, y: 350 }, { x: 90, y: 350 });
+  assert.equal(await count.textContent(), "4 / 4");
+  assert.notEqual(await image.getAttribute("src"), original);
+  await swipe({ x: 300, y: 350 }, { x: 90, y: 350 });
+  assert.equal(await count.textContent(), "1 / 4");
+  await swipe({ x: 90, y: 350 }, { x: 300, y: 350 });
+  assert.equal(await count.textContent(), "4 / 4");
+  const restoredPhoto = await image.getAttribute("src");
+  await collapse.tap();
+  assert.equal(await viewer.getByRole("button", { name: "Visa bilden i helskärm" }).getAttribute("aria-expanded"), "false");
+  assert.equal(await image.getAttribute("src"), restoredPhoto);
+  assert.equal(await count.textContent(), "4 / 4");
+  await viewer.getByRole("link", { name: "Öppna original" }).waitFor();
+});
+
 test("switching to Map reveals the whole map across the app", async t => {
   const page = await openPage(t, { locale: "sv-SE", viewport: { width: 390, height: 620 }, reducedMotion: "reduce" });
   const directoryToggle = 'button[data-view="map"]';

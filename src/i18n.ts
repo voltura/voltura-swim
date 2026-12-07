@@ -56,6 +56,7 @@ export const english = {
   sourceOriginal: "Show Swedish source text",
   sourceTranslation: "Some operator text is translated automatically. The official links have the published wording.",
   photoError: "This photo could not be loaded.", original: "Open original", previous: "Previous", next: "Next",
+  fullscreenPhoto: "Open fullscreen photo", exitFullscreenPhoto: "Exit fullscreen photo",
   booking: "Classes & booking", share: "Share", copied: "Link copied", alternative: "Nearby alternative",
   todayClasses: "Today’s classes", viewClassSchedule: "View schedule & book",
   noClassesToday: "No more classes are listed for today.", classesUnconfirmed: "Today’s class schedule is unavailable.",
@@ -159,6 +160,24 @@ const clearSearchLabels: Record<Language, string> = {
   sv: "Rensa sökning", "zh-TW": "清除搜尋",
 };
 
+const photoFullscreenLabels: Record<Exclude<Language, "en">, readonly [open: string, exit: string]> = {
+  da: ["Vis billedet i fuld skærm", "Afslut fuldskærmsvisning"],
+  de: ["Foto im Vollbild öffnen", "Vollbildansicht verlassen"],
+  es: ["Ver foto a pantalla completa", "Salir de pantalla completa"],
+  fi: ["Näytä kuva koko näytöllä", "Poistu koko näytön tilasta"],
+  fr: ["Afficher la photo en plein écran", "Quitter le plein écran"],
+  is: ["Sýna mynd á öllum skjánum", "Hætta í skjáfylli"],
+  it: ["Visualizza foto a schermo intero", "Esci da schermo intero"],
+  ja: ["写真を全画面で表示", "全画面表示を終了"],
+  nb: ["Vis bildet i fullskjerm", "Avslutt fullskjermvisning"],
+  nl: ["Foto op volledig scherm bekijken", "Volledig scherm verlaten"],
+  pl: ["Pokaż zdjęcie na pełnym ekranie", "Zamknij tryb pełnoekranowy"],
+  "pt-BR": ["Ver foto em tela cheia", "Sair da tela cheia"],
+  "pt-PT": ["Ver fotografia em ecrã inteiro", "Sair do ecrã inteiro"],
+  sv: ["Visa bilden i helskärm", "Avsluta helskärmsvisning"],
+  "zh-TW": ["全螢幕顯示照片", "結束全螢幕顯示"],
+};
+
 const directoryExtraKeys = ["noPoolListing", "editFilters", "trySwimTime", "widenSearchRadius", "reviewUnconfirmedHours", "officialHours",
   "swimPlan", "timeToSwim", "swimmingSession", "swimPlanUnavailable"] as const;
 const directoryExtraText = {
@@ -185,6 +204,9 @@ const directoryExtraTranslations = Object.fromEntries(Object.entries(directoryEx
 
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}): string {
   if (message === "clearSearch") return clearSearchLabels[locale];
+  if (locale !== "en" && (message === "fullscreenPhoto" || message === "exitFullscreenPhoto")) {
+    return photoFullscreenLabels[locale][message === "fullscreenPhoto" ? 0 : 1];
+  }
   if (locale !== "en" && message === "nearestOpen") return `${translate(locale, "nearest")} + ${translate(locale, "availability")}`;
   const text = locale === "en" ? english[message] : directoryExtraTranslations[locale][message] ??
     (locale === "sv" ? swedishRatings[message] : undefined) ??

@@ -9,9 +9,13 @@ export function ordinalOptions(items: [string | number, string][], active: strin
   return items.map(([value, name]) => `<option value="${escape(value)}"${value === active ? " selected" : ""}>${escape(name)}</option>`).join("");
 }
 
-export function href(value: string) {
-  try { return new URL(value).protocol === "https:" ? escape(value) : "#"; }
+export function httpsUrl(value: string) {
+  try { return new URL(value).protocol === "https:" ? value : "#"; }
   catch { return "#"; }
+}
+
+export function href(value: string) {
+  return escape(httpsUrl(value));
 }
 
 export const base = import.meta.env?.BASE_URL ?? "/";

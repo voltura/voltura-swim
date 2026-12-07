@@ -11,7 +11,7 @@ import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
 import { counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
 import { imageCredits, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
-import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
+import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, httpsUrl, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
 import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
@@ -126,6 +126,7 @@ let revealMapOnMount = arrivingFromMapLink();
 let installEvent: InstallEvent | undefined;
 let installedHere = false;
 let activePhoto = 0;
+let photoSwipeStart: Touch | undefined;
 let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let returnListPosition: ExpandedListState | undefined;
@@ -1649,6 +1650,7 @@ function toast(key: Message) {
 
 function modalContent(kind: typeof modal, title: string, content: string, closeLabel = t("close")) {
   if (!dialog.open) restoreFocus = document.activeElement as HTMLElement;
+  if (kind !== "photo") dialog.classList.remove("photo-fullscreen");
   modal = kind;
   dialog.setAttribute("aria-labelledby", "dialog-title");
   dialog.innerHTML = `<div class="dialog-frame"><div class="dialog-head"><h2 id="dialog-title">${e(title)}</h2>
@@ -1950,23 +1952,64 @@ function showDirections(venue: Facility, area?: string) {
   if (settings.travelMode) setDirectionsMode(settings.travelMode);
 }
 
-function showPhoto(venue: Facility, index: number, focus?: string) {
+function showPhoto(venue: Facility, index: number) {
   const items = gallery(venue);
+  if (!items.length) return;
   activePhotoFacility = venue;
+  modalContent("photo", t("photos"), `<div class="lightbox">
+    <div id="photo-stage" class="photo-stage">
+      <img alt="" referrerpolicy="no-referrer" draggable="false">
+      <span class="photo-error" hidden>${icon("photo")}${tHtml("photoError")}</span>
+      <button type="button" class="icon-button fullscreen-toggle photo-fullscreen-toggle" data-action="photo-fullscreen" aria-controls="photo-stage"></button>
+    </div>
+    <p hidden></p>
+    <div class="photo-links"><a class="photo-credit" target="_blank" rel="noopener"></a>
+    <a class="photo-original" target="_blank" rel="noopener">${tHtml("original")}</a></div>
+    ${items.length > 1 ? `<div class="photo-nav"><button class="button" data-action="photo-prev">${tHtml("previous")}</button>
+       <span role="status"></span><button class="button" data-action="photo-next">${tHtml("next")}</button></div>` : ""}
+  </div>`);
+  setPhotoFullscreen(false);
+  renderPhoto(index);
+}
+
+function renderPhoto(index: number) {
+  if (!activePhotoFacility) return;
+  const items = gallery(activePhotoFacility);
   activePhoto = (index + items.length) % items.length;
   const item = items[activePhoto];
   if (!item) return;
-  modalContent("photo", t("photos"), `<div class="lightbox">
-    <img src="${href(item.url)}" alt="" referrerpolicy="no-referrer">
-    <span class="photo-error" hidden>${icon("photo")}${tHtml("photoError")}</span>
-    ${item.caption ? "<p></p>" : ""}
-    <div class="photo-links"><a href="${href(item.source)}" target="_blank" rel="noopener">${tHtml("photoBy")} · ${e(item.publisher ?? venue.operator)}</a>
-    <a href="${href(item.url)}" target="_blank" rel="noopener">${tHtml("original")}</a></div>
-    ${items.length > 1 ? `<div class="photo-nav"><button class="button" data-action="photo-prev">${tHtml("previous")}</button>
-       <span role="status">${activePhoto + 1} / ${items.length}</span><button class="button" data-action="photo-next">${tHtml("next")}</button></div>` : ""}
-  </div>`);
+  const image = dialog.querySelector<HTMLImageElement>(".photo-stage img")!;
+  const credit = dialog.querySelector<HTMLAnchorElement>(".photo-credit")!;
+  const original = dialog.querySelector<HTMLAnchorElement>(".photo-original")!;
+  const count = dialog.querySelector<HTMLElement>(".photo-nav [role=status]");
+  image.hidden = false;
+  dialog.querySelector<HTMLElement>(".photo-stage .photo-error")!.hidden = true;
+  image.src = httpsUrl(item.url);
+  original.href = httpsUrl(item.url);
+  credit.href = httpsUrl(item.source);
+  credit.textContent = `${t("photoBy")} · ${item.publisher ?? activePhotoFacility.operator}`;
+  if (count) count.textContent = `${activePhoto + 1} / ${items.length}`;
   updatePhotoCaption();
-  if (focus) dialog.querySelector<HTMLElement>(`[data-action="${focus}"]`)?.focus();
+}
+
+function setPhotoFullscreen(expanded: boolean, focus = false) {
+  const button = dialog.querySelector<HTMLButtonElement>('[data-action="photo-fullscreen"]');
+  if (!button) return;
+  photoSwipeStart = undefined;
+  dialog.classList.toggle("photo-fullscreen", expanded);
+  const label = t(expanded ? "exitFullscreenPhoto" : "fullscreenPhoto");
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-expanded", String(expanded));
+  button.innerHTML = icon(expanded ? "exitFullscreen" : "fullscreen", 22);
+  if (focus) button.focus({ preventScroll: true });
+}
+
+function navigatePhoto(step: -1 | 1, focus?: string) {
+  if (modal === "photo" && activePhotoFacility && dialog.querySelector(".photo-nav")) {
+    renderPhoto(activePhoto + step);
+    if (focus) dialog.querySelector<HTMLElement>(`[data-action="${focus}"]`)?.focus({ preventScroll: true });
+  }
 }
 
 function updatePhotoCaption() {
@@ -1978,7 +2021,11 @@ function updatePhotoCaption() {
   image.alt = copy.text;
   image.lang = copy.lang;
   const caption = dialog.querySelector<HTMLElement>(".lightbox p");
-  if (caption) { caption.textContent = copy.text; caption.lang = copy.lang; }
+  if (caption) {
+    caption.hidden = !item.caption;
+    caption.textContent = copy.text;
+    caption.lang = copy.lang;
+  }
 }
 
 function directoryFocusTarget() {
@@ -2631,9 +2678,8 @@ document.addEventListener("click", event => {
     if (!filters.plan) filters.open = true;
     openPage(pagePath());
   }
-  if (activePhotoFacility && (action === "photo-prev" || action === "photo-next")) {
-    showPhoto(activePhotoFacility, activePhoto + (action === "photo-prev" ? -1 : 1), action);
-  }
+  if (action === "photo-fullscreen") setPhotoFullscreen(!dialog.classList.contains("photo-fullscreen"), true);
+  if (action === "photo-prev" || action === "photo-next") navigatePhoto(action === "photo-prev" ? -1 : 1, action);
 });
 
 function updatePlanInputs() {
@@ -2746,9 +2792,11 @@ dialog.addEventListener("close", () => {
     restoreFocus = root.querySelector<HTMLElement>('[data-recovery-focus="report"]') ?? root.querySelector<HTMLElement>("#result-count");
   }
   dialog.removeAttribute("aria-describedby");
+  dialog.classList.remove("photo-fullscreen");
   if (modal === "update") deferredUpdate = waitingUpdate;
   modal = "";
   activePhotoFacility = undefined;
+  photoSwipeStart = undefined;
   if (tourOpen) return;
   restoreFocus?.focus();
   if (!appUpdates?.resumeReload()) showWaitingUpdate();
@@ -2776,15 +2824,37 @@ dialog.addEventListener("click", event => {
 dialog.addEventListener("mousedown", event => {
   if ((event.target as Element).closest('[data-action="clear-picker-search"]') && document.activeElement?.id === "directory-picker-query") event.preventDefault();
 });
-dialog.addEventListener("cancel", event => { event.preventDefault(); requestDialogClose(); });
+dialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  if (dialog.classList.contains("photo-fullscreen")) setPhotoFullscreen(false, true);
+  else requestDialogClose();
+});
+dialog.addEventListener("touchstart", event => {
+  const target = event.target as Element;
+  photoSwipeStart = dialog.classList.contains("photo-fullscreen") && event.touches.length === 1
+    && target.closest(".photo-stage") && !target.closest("button") ? event.touches[0] : undefined;
+}, { passive: true });
+dialog.addEventListener("touchend", event => {
+  const start = photoSwipeStart;
+  photoSwipeStart = undefined;
+  const end = event.changedTouches[0];
+  if (!start || event.touches.length || end?.identifier !== start.identifier) return;
+  const horizontal = end.clientX - start.clientX;
+  const vertical = end.clientY - start.clientY;
+  if (Math.abs(horizontal) >= 48 && Math.abs(horizontal) > Math.abs(vertical) * 1.5) {
+    navigatePhoto(horizontal < 0 ? 1 : -1);
+  }
+}, { passive: true });
+dialog.addEventListener("touchcancel", () => { photoSwipeStart = undefined; }, { passive: true });
 dialog.addEventListener("keydown", event => {
   if ((event.target as HTMLElement).id === "directory-picker-query" && !event.isComposing && event.key === "ArrowDown") {
     const first = dialog.querySelector<HTMLButtonElement>("#directory-picker-choices li:not([hidden]) button");
     if (first) { event.preventDefault(); first.focus(); }
   }
-  if (modal === "photo" && activePhotoFacility && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+  if (modal === "photo" && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
     event.preventDefault();
-    showPhoto(activePhotoFacility, activePhoto + (event.key === "ArrowLeft" ? -1 : 1), event.key === "ArrowLeft" ? "photo-prev" : "photo-next");
+    const previous = event.key === "ArrowLeft";
+    navigatePhoto(previous ? -1 : 1, previous ? "photo-prev" : "photo-next");
   }
 });
 
