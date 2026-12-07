@@ -5365,8 +5365,12 @@
   ],
   "vana-spa-saltsjoqvarn": [
     {
-      "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#button-53659-top-cta",
-      "title": "Priser och bokning för dagspa"
+      "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#42227",
+      "title": "Spa- och gymentré",
+      "selector": ".spa-service-block[id='42227']",
+      "heading": "Spa- & gymentré",
+      "rows": ".spa-service-block__price-container",
+      "prices": true
     }
   ],
   "vana-spa-skelleftea": [
