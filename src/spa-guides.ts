@@ -3,6 +3,7 @@ import { spaGuideArea, spaGuideText } from "./guide-copy.ts";
 import type { Facility } from "./model.ts";
 
 export const spaPagePath = (county = "") => county ? `spas/${county}/` : "spas/";
+export const spaCountyIndexPath = "spas/counties/";
 
 export function spaCountyForPath(path: string) {
   if (path === spaPagePath()) return "";

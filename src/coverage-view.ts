@@ -2,6 +2,7 @@ import { localClock } from "./availability";
 import { counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
 import { imageCredits, municipalityGuideTitle, spaGuideText } from "./guide-copy";
 import { countyMap } from "./county-map";
+import { coverageRow } from "./coverage-list";
 import { areaAverage, sortCoverageAreas, summarizeCoverage, type CoverageSort } from "./coverage-sort";
 import { icon } from "./icons";
 import { base, browseAreaParam, countyPagePath, escape as e, filteredResultsHash, ordinalOptions, pagePath, poolMapPath, routedPath } from "./html";
@@ -11,7 +12,7 @@ import type { Point } from "./location";
 import type { PoolRatings } from "./ratings";
 import type { Catalog, Section } from "./model";
 import { municipalityMap } from "./municipality-map";
-import { spaCounties, spaCountyForPath, spaPagePath } from "./spa-guides";
+import { spaCounties, spaCountyForPath, spaCountyIndexPath, spaFacilities, spaPagePath } from "./spa-guides";
 import { stockholmGuideText } from "./stockholm-50m-translations";
 import { isLongCourse, stockholmCountyCode, stockholmLongCourseDisclosure, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
 import { backToTopButton, coverageLocationButton, type ViewContext } from "./views";
@@ -32,6 +33,7 @@ export function coveragePage(params = new URLSearchParams(location.search)) {
   const path = routedPath();
   if (path === stockholmLongCoursePath) return "stockholm-50m";
   if (municipalityForPath(path)) return "municipality";
+  if (path === spaCountyIndexPath) return "spa-counties";
   if (spaCountyForPath(path) !== undefined) return "spa";
   if (countyRoute.test(path)) return "counties";
   const page = params.get("browse");
@@ -48,7 +50,8 @@ export function readDirectoryArea(params = new URLSearchParams(location.search))
 
 export function readCoverageSort(params = new URLSearchParams(location.search)): CoverageSort {
   let sort = params.get("sort");
-  if (sort === null && coveragePage(params) === "counties") {
+  const page = coveragePage(params);
+  if (sort === null && (page === "counties" || page === "spa-counties")) {
     try { sort = localStorage.getItem(coverageSortKey); } catch {}
   }
   return sort === "count" || sort === "popular" || sort === "nearest" ? sort : "name";
@@ -104,47 +107,54 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     const county = spaCountyForPath(routedPath()) ?? "";
     const words = spaGuideText(locale, county);
     const national = spaGuideText(locale);
-    const back = county ? pagePath(spaPagePath()) : pagePath();
-    const regions = county ? [] : spaCounties(catalog?.facilities ?? []);
-    return `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${back}">${icon("back", 18)}${e(county ? national.title : t("back"))}</a>
-      ${county ? `<a href="${coveragePath("counties", county)}">${e(countyName(county))}</a>` : ""}</nav>
+    const mapQuery = new URLSearchParams(location.search).get("view") === "map" ? "?view=map" : "";
+    const countyIndex = pagePath(spaCountyIndexPath) + mapQuery;
+    const back = county ? countyIndex : pagePath();
+    return `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${back}"${county ? " data-follow-spa-view" : ""}>${icon("back", 18)}${e(county ? national.counties : t("back"))}</a>
+      ${county ? `<a href="${coveragePath("counties", county) + mapQuery}" data-follow-spa-view>${e(countyName(county))}</a>` : ""}</nav>
       ${coverageHeading(words.title, county)}
       <p class="coverage-explainer">${e(words.intro)}</p>
-      ${regions.length ? `<details class="coverage-explainer"><summary>${e(words.counties)}</summary><ul>${regions.map(region =>
-        `<li><a href="${pagePath(spaPagePath(region.code))}">${e(region.name)}</a></li>`).join("")}</ul></details>` : ""}`;
+      ${county ? "" : `<p class="coverage-explainer"><a href="${countyIndex}" data-follow-spa-view>${e(words.counties)}</a></p>`}`;
   }
+  const spaDirectory = page === "spa-counties";
+  const countyDirectory = spaDirectory || page === "counties";
+  const spaWords = spaGuideText(locale);
   const { county: selectedCounty } = readDirectoryArea();
   const region = page === "counties" ? counties.find(({ code }) => code === selectedCounty) : undefined;
-  const title = region?.name ?? t(page === "statistics" ? "poolStatistics" : "browseCounties");
+  const title = spaDirectory ? spaWords.counties : region?.name ?? t(page === "statistics" ? "poolStatistics" : "browseCounties");
   const params = new URLSearchParams(location.search);
-  const map = page === "counties" && params.get("view") === "map";
+  const map = countyDirectory && params.get("view") === "map";
   const sort = readCoverageSort(params);
   const countyPath = (code = "", asMap = false) => {
     const query = new URLSearchParams();
     if (asMap) query.set("view", "map");
     if (sort !== "name" || params.has("sort")) query.set("sort", sort);
     const search = query.toString();
-    return coveragePath("counties", code) + (search ? `?${search}` : "");
+    const path = spaDirectory ? pagePath(spaCountyIndexPath) : coveragePath("counties", code);
+    return path + (search ? `?${search}` : "");
   };
-  const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${pagePath()}">${icon("back", 18)}${e(t("back"))}</a>
+  const back = spaDirectory ? pagePath(spaPagePath()) + (map ? "?view=map" : "") : pagePath();
+  const links = `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${back}">${icon("back", 18)}${e(spaDirectory ? spaWords.title : t("back"))}</a>
     ${page === "statistics" || region ? `<a href="${e(countyPath("", map))}">${e(t("browseCounties"))}</a>` : ""}
     ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
   const header = links + coverageHeading(title, region?.code);
   const armsCredits = `<p class="coverage-credits"><a href="${base}arms/credits.html">${e(imageCredits(locale))} · Wikimedia Commons</a></p>`;
   let viewSwitch = "";
-  if (page === "counties") {
+  if (countyDirectory) {
     viewSwitch = `<nav class="tabs county-switch" aria-label="${e(title)}">
       <a class="button" href="${e(countyPath(region?.code))}"${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(t("list"))}</a>
       <a class="button" href="${e(countyPath(region?.code, true))}"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
     </nav>`;
-    if (map && !region) return header + viewSwitch + countyMap(title, code => countyPath(code, true), t, catalog);
+    if (map && !region && !spaDirectory) return header + viewSwitch + countyMap(title, code => countyPath(code, true), t, catalog);
   }
   if (!catalog) return `${header}${viewSwitch}<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
     ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}${region ? armsCredits : ""}`;
 
-  const point = page === "counties" && sort === "nearest" ? state.point : undefined;
-  const { totals, listedCount } = summarizeCoverage(catalog.facilities, state.ratings, point);
-  const countLabel = (count: number) => t(count === 1 ? "oneListedPool" : "listedPoolsCount", { count });
+  const point = countyDirectory && !map && sort === "nearest" ? state.point : undefined;
+  const facilities = spaDirectory ? spaFacilities(catalog.facilities) : catalog.facilities;
+  const { totals, listedCount } = summarizeCoverage(facilities, state.ratings, point, spaDirectory);
+  const countLabel = (count: number) => t(spaDirectory ? (count === 1 ? "oneResult" : "results")
+    : (count === 1 ? "oneListedPool" : "listedPoolsCount"), { count });
   const number = new Intl.NumberFormat(locale);
   const ratingNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const rows = (items: { code: string; name: string }[], url: (code: string) => string, showRatings = false, scrollButtons = false) =>
@@ -154,12 +164,9 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
       const average = showRatings ? areaAverage(area) : undefined;
       const km = area?.nearest ?? Infinity;
       const distance = point && Number.isFinite(km) ? formatDistance(km, locale, units) : "";
-      return `<li><a href="${e(url(code))}">
-        <span class="coverage-place"><img src="${base}arms/${code}.png" width="30" height="32" loading="lazy" decoding="async" alt=""><span>${e(name)}</span></span>
-        <span class="coverage-meta"><span class="coverage-count">${e(countLabel(count))}</span>
-        ${average === undefined ? "" : `<span class="coverage-rating" title="${e(t("popular"))}">${icon("star", 15)}${ratingNumber.format(average)}/5</span>`}
-        ${distance ? `<span class="distance" title="${e(t("nearest"))}">${e(distance)}</span>` : ""}</span>
-      </a></li>`;
+      const rating = average === undefined ? "" : `<span class="coverage-rating" title="${e(t("popular"))}">${icon("star", 15)}${ratingNumber.format(average)}/5</span>`;
+      const distanceLabel = distance ? `<span class="distance" title="${e(t("nearest"))}">${e(distance)}</span>` : "";
+      return coverageRow(base, code, name, url(code), countLabel(count), rating + distanceLabel);
     }).join("")}</ul>
     ${scrollButtons ? `${backToTopButton(t("backToTop"), "floating")}
       <div class="more-results coverage-actions">${backToTopButton(t("backToTop"), "conditional")}</div>` : ""}
@@ -194,13 +201,21 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     <h2 class="coverage-heading">${e(t("mostListedPools"))}</h2>
     ${rows(sortCoverageAreas(withListings, totals, "count"), code => pagePath(municipalityPagePath(code)))}`;
   }
+  if (spaDirectory) {
+    const regions = counties.filter(({ code }) => totals.has(code));
+    if (map) {
+      const tooltips = new Map(regions.map(({ code, name }) => [code, `${name} · ${countLabel(totals.get(code)!.count)}`]));
+      return header + viewSwitch + countyMap(title, code => totals.has(code) ? pagePath(spaPagePath(code)) + "?view=map" : undefined, t, catalog, tooltips);
+    }
+    return header + sortableRows(regions, code => pagePath(spaPagePath(code)));
+  }
   if (!region) return `${header}${sortableRows(counties, countyPath)}`;
   if (!totals.has(region.code)) return `${header}${viewSwitch}<p class="coverage-explainer">${e(t("noPoolsListed"))}</p>${armsCredits}`;
   const inCounty = municipalities.filter(({ code }) => code.startsWith(region.code) && totals.has(code));
   const spaGuide = spaCounties(catalog.facilities).some(county => county.code === region.code);
   const introduction = `${header}<p class="coverage-explainer"><a href="${e(directoryPath(region.code, undefined, map))}">${e(t("allPoolsInCounty", { county: region.name }))}</a></p>
     ${region.code === stockholmCountyCode ? longCourseLink(locale) : ""}
-    ${spaGuide ? `<p class="coverage-explainer"><a href="${pagePath(spaPagePath(region.code))}">${e(spaGuideText(locale, region.code).title)}</a></p>` : ""}`;
+    ${spaGuide ? `<p class="coverage-explainer"><a href="${pagePath(spaPagePath(region.code)) + (map ? "?view=map" : "")}">${e(spaGuideText(locale, region.code).title)}</a></p>` : ""}`;
   if (map) {
     const entries = sortCoverageAreas(inCounty, totals, "name").map(item => ({ ...item, countLabel: countLabel(totals.get(item.code)!.count) }));
     return introduction + viewSwitch + municipalityMap(region.code, title, entries, code => pagePath(municipalityPagePath(code)) + "?view=map",

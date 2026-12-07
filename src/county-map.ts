@@ -66,8 +66,8 @@ export function updateCountyMapTooltips(map: Element, t: ViewContext["t"], catal
   }
 }
 
-export function countyMap(title: string, countyPath: (code: string) => string, t: ViewContext["t"], catalog?: Catalog) {
-  const tooltips = countyTooltips(t, catalog);
+export function countyMap(title: string, countyPath: (code: string) => string | undefined, t: ViewContext["t"], catalog?: Catalog,
+  tooltips = countyTooltips(t, catalog)) {
   const shape = (code: string) => `href="${e(boundaries)}#county-${code}"`;
   const land = counties.map(({ code }) =>
     `<use class="county-color-${labels[code].color}" ${shape(code)}/>`).join("");
@@ -77,7 +77,9 @@ export function countyMap(title: string, countyPath: (code: string) => string, t
     const label = wrap ? `<tspan x="${x}" dy="-.5em">${e(first)}</tspan> <tspan x="${x}" dy="1.1em">${e(rest.join(" "))}</tspan>` : e(name);
     const caption = (leader ? `<polyline class="county-leader" points="${leader}"/>` : "") +
       `<text x="${x}" y="${y}" text-anchor="${align}" dy=".35em">${label}</text>`;
-    return `<a href="${e(countyPath(code))}" aria-label="${e(name)}" class="county-link" data-county-code="${code}"
+    const url = countyPath(code);
+    if (!url) return `<g class="county-label" aria-hidden="true">${caption}</g>`;
+    return `<a href="${e(url)}" aria-label="${e(name)}" class="county-link" data-county-code="${code}"
       data-tooltip="${e(tooltips.get(code))}" data-tooltip-immediate>
       <use class="county-shape" ${shape(code)}/>${caption}</a>`;
   });

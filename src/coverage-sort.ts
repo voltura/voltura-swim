@@ -9,7 +9,7 @@ type AreaTotals = { count: number; rated: number; totalRating: number; nearest: 
 
 const byName = new Intl.Collator("sv").compare;
 
-export function summarizeCoverage(facilities: readonly Facility[], ratings: PoolRatings, point?: Point) {
+export function summarizeCoverage(facilities: readonly Facility[], ratings: PoolRatings, point?: Point, spaOnly = false) {
   const totals = new Map<string, AreaTotals>();
   const listed = new Set<string>();
   for (const facility of facilities) {
@@ -20,7 +20,7 @@ export function summarizeCoverage(facilities: readonly Facility[], ratings: Pool
     const rating = ratings.get(facility.id);
     let nearest = Infinity;
     if (point) for (const section of facility.sections) {
-      if (section.location) nearest = Math.min(nearest, distance(point, section.location));
+      if (section.location && (!spaOnly || section.spaSource)) nearest = Math.min(nearest, distance(point, section.location));
     }
     for (const code of [municipality.slice(0, 2), municipality]) {
       const area = totals.get(code) ?? { count: 0, rated: 0, totalRating: 0, nearest: Infinity };

@@ -21,7 +21,7 @@ import { formatLengths, installGuidance, languageFlags, type DistanceUnits } fro
 import { installPointerLight } from "./pointer-light";
 import { stockholmGuideText } from "./stockholm-50m-translations";
 import { longCourseOfficialLinks, stockholmCountyCode, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
-import { spaCountyForPath, spaPagePath } from "./spa-guides";
+import { spaCountyForPath, spaCountyIndexPath, spaPagePath } from "./spa-guides";
 import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
@@ -91,7 +91,7 @@ function pageLanguage(): Language {
   const detailLanguage = facilityId() && detailHistory()?.detailLanguage;
   if (detailLanguage) return detailLanguage;
   const preferred = preferredLanguage();
-  if (preferred === "sv" && guideDirectoryScope()) return "en";
+  if (preferred === "sv" && (guideDirectoryScope() || routedPath() === spaCountyIndexPath)) return "en";
   return preferred;
 }
 let locale = pageLanguage();
@@ -333,7 +333,7 @@ function restoreSettings(): Settings {
 
 function hasLanguageVersion(path: string) {
   return !path || path === poolMapPath || Boolean(selectedFacility) || path.startsWith("counties/") ||
-    Boolean(municipalityForPath(path)) || spaCountyForPath(path) !== undefined;
+    Boolean(municipalityForPath(path)) || spaCountyForPath(path) !== undefined || path === spaCountyIndexPath;
 }
 
 function syncPageLinks() {
@@ -612,11 +612,11 @@ function coverageMarkup(page: BrowsePage) {
   });
 }
 
-function updateCoverage(page: BrowsePage) {
+function updateCoverage(page: BrowsePage | undefined = coveragePage()) {
   const main = root.querySelector<HTMLElement>("#main");
-  if (!main) return;
+  if (!main || !page) return;
   const countyMap = main.querySelector(".county-map");
-  if (countyMap) {
+  if (countyMap && page === "counties") {
     updateCountyMapTooltips(countyMap, t, catalogue);
     return;
   }
@@ -673,6 +673,8 @@ function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
     if (municipality) document.title = `${municipalityGuideTitle(locale, municipality.name)} · Voltura Swim`;
   } else if (browse === "spa") {
     document.title = `${spaGuideText(locale, spaCountyForPath(routedPath())).title} · Voltura Swim`;
+  } else if (browse === "spa-counties") {
+    document.title = `${spaGuideText(locale).counties} · Voltura Swim`;
   } else if (browse) {
     const region = browse === "counties" ? countyName(readDirectoryArea().county) : "";
     document.title = `${region ? municipalityGuideTitle(locale, region) : t(browse === "statistics" ? "poolStatistics" : "browseCounties")} · Voltura Swim`;
@@ -683,7 +685,7 @@ function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
         <p class="empty" role="status">${tHtml(loading ? "loading" : fetchFailed ? "failed" : "unknownFacility")}</p>
         ${fetchFailed ? `<button class="button" data-action="retry">${tHtml("retry")}</button>` : ""}`;
   }
-  const publishedGuide = (browse === "municipality" || browse === "spa" || routedPath().startsWith("counties/")) &&
+  const publishedGuide = (browse === "municipality" || browse === "spa" || browse === "spa-counties" || routedPath().startsWith("counties/")) &&
     new URLSearchParams(location.search).get("view") !== "map";
   if (!catalogue && !fetchFailed && publishedContent && location.pathname === publishedPath && locale === publishedLanguage
     && (selectedFacility || publishedGuide)) {
@@ -821,7 +823,7 @@ async function loadRatings() {
     ratingsLoading = false;
   }
   if (selectedFacility) updateDetail();
-  else if (popularCoverage()) updateCoverage("counties");
+  else if (popularCoverage()) updateCoverage();
   else if (sort === "popular" && view === "list") renderResults();
   else renderRatingsState();
 }
@@ -844,7 +846,7 @@ async function updateRating(id: string, stars: number | null) {
   }
   updateDetail();
   if (selectedFacility === id) toast(feedback);
-  else if (popularCoverage()) updateCoverage("counties");
+  else if (popularCoverage()) updateCoverage();
   else if (!selectedFacility && sort === "popular" && view === "list") renderResults();
   if (selectedFacility || sort === "popular" || popularCoverage()) void loadRatings();
 }
@@ -1186,6 +1188,12 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   if (guide) {
     if (view === "map") url.searchParams.set("view", "map");
     else url.searchParams.delete("view");
+    for (const link of root.querySelectorAll<HTMLAnchorElement>("[data-follow-spa-view]")) {
+      const destination = new URL(link.href);
+      if (view === "map") destination.searchParams.set("view", "map");
+      else destination.searchParams.delete("view");
+      if (link.href !== destination.href) link.href = destination.href;
+    }
   } else {
     if (!routedPath(url.pathname) || isPoolMap(url.pathname)) {
       url.pathname = pagePath(view === "map" ? poolMapPath : "");
@@ -1907,7 +1915,7 @@ function togglePlanner() {
 function renderLocationResults() {
   const venue = detailTab === "map" && catalogue?.facilities.find(facility => facility.id === selectedFacility);
   if (venue) renderDetailMap(venue);
-  else if (nearestCoverageArea()) updateCoverage("counties");
+  else if (nearestCoverageArea()) updateCoverage();
   else renderBackgroundResults();
 }
 
@@ -1917,8 +1925,9 @@ function needsLocationRequest() {
 
 function scopedNearestSort() {
   const params = new URLSearchParams(location.search);
+  const page = coveragePage(params);
   return readCoverageSort(params) === "nearest" && params.get("view") !== "map" &&
-    (coveragePage(params) === "counties" || Boolean(guideDirectoryScope()));
+    (page === "counties" || page === "spa-counties" || Boolean(guideDirectoryScope()));
 }
 
 function syncGuideLocationButton() {
@@ -2392,7 +2401,7 @@ document.addEventListener("change", event => {
     history.replaceState(history.state, "", url);
     locationError = false;
     if (control.name === "guide-sort") renderResults();
-    else updateCoverage("counties");
+    else updateCoverage();
     if (sort === "nearest" && locationNeedsRefresh()) useLocation(undefined, true);
     if (sort === "popular") void loadRatings();
   } else if (control.name === "travel-mode" && modal === "directions") {
@@ -2587,7 +2596,7 @@ async function loadCatalogue(showBusy = true) {
   const renderCatalogueState = () => {
     if (root.querySelector(".county-map")) {
       root.querySelector("#catalogue-age")!.textContent = catalogueAge();
-      updateCoverage("counties");
+      updateCoverage();
     } else render();
   };
   if (showBusy && !catalogue) {

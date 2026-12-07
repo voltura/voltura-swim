@@ -82,8 +82,8 @@ test("spa guides keep their county and spa scope in both languages", async t => 
   await page.goto(origin + "/sv/spas/");
   await page.getByRole("heading", { name: "Spa och dagspa i Sverige" }).waitFor();
   await page.locator('[data-facility="arken-art-garden-spa"]').waitFor({ state: "attached" });
-  await page.getByText("Dagspa per län", { exact: true }).click();
-  await page.getByRole("link", { name: "Stockholms län", exact: true }).click();
+  await page.getByRole("link", { name: "Dagspa per län", exact: true }).click();
+  await page.getByRole("link", { name: /^Stockholms län/u }).click();
   await page.getByRole("heading", { name: "Spa och dagspa i Stockholms län" }).waitFor();
   await page.locator('[data-facility="centralbadet-stockholm"]').waitFor();
   assert.equal(await page.locator('[data-facility="arken-art-garden-spa"]').count(), 0);
@@ -95,14 +95,62 @@ test("spa guides keep their county and spa scope in both languages", async t => 
   await page.locator('[data-facility="centralbadet-stockholm"]').waitFor();
 });
 
+test("the day spas by county page uses the county rows, sorting and map", async t => {
+  const page = await openPage(t, { locale: "sv-SE", viewport: { width: 390, height: 844 } });
+  await page.goto(origin + "/sv/spas/");
+  await page.getByRole("link", { name: "Dagspa per län", exact: true }).click();
+  await page.getByRole("heading", { name: "Dagspa per län", exact: true }).waitFor();
+  assert.equal(new URL(page.url()).pathname, "/sv/spas/counties/");
+  const rows = page.locator(".coverage-list a");
+  await rows.first().waitFor();
+  assert.match(await rows.first().innerText(), /Blekinge län/u);
+  const sort = page.locator('select[name="coverage-sort"]');
+  await sort.selectOption("count");
+  assert.match(await rows.first().innerText(), /Stockholms län\s+32 träffar/u);
+  assert.equal(await rows.first().locator("img").getAttribute("src"), "/arms/01.png");
+  await page.getByRole("link", { name: "Karta", exact: true }).click();
+  const map = page.locator(".county-map");
+  const stockholm = map.getByRole("link", { name: "Stockholms län", exact: true });
+  await stockholm.waitFor({ state: "attached" });
+  assert.equal(await stockholm.getAttribute("href"), "/sv/spas/01/?view=map");
+  assert.match(await stockholm.getAttribute("data-tooltip"), /32 träffar/u);
+  assert.equal(await map.getByRole("link", { name: "Gotlands län", exact: true }).count(), 0);
+  await stockholm.locator("text").click();
+  await page.getByRole("heading", { name: "Spa och dagspa i Stockholms län" }).waitFor();
+  await page.locator(".leaflet-container").waitFor();
+  await page.getByRole("link", { name: "Dagspa per län", exact: true }).click();
+  await map.waitFor();
+  await page.getByRole("link", { name: "Lista", exact: true }).click();
+  assert.equal(await sort.inputValue(), "count");
+  await rows.first().click();
+  await page.getByRole("heading", { name: "Spa och dagspa i Stockholms län" }).waitFor();
+  assert.equal(new URL(page.url()).searchParams.has("view"), false);
+});
+
+test("the national spa guide carries its active view into the county directory", async t => {
+  const page = await openPage(t, { locale: "sv-SE" });
+  await page.goto(origin + "/sv/spas/");
+  await page.locator('[data-view="map"]').click();
+  await page.getByRole("link", { name: "Dagspa per län", exact: true }).click();
+  await page.locator(".county-map").waitFor();
+  assert.equal(new URL(page.url()).searchParams.get("view"), "map");
+  await page.getByRole("link", { name: "Spa och dagspa i Sverige", exact: true }).click();
+  await page.locator(".leaflet-container").waitFor();
+  await page.locator('[data-view="list"]').click();
+  await page.getByRole("link", { name: "Dagspa per län", exact: true }).click();
+  await page.locator(".coverage-list a").first().waitFor();
+  assert.equal(new URL(page.url()).searchParams.has("view"), false);
+});
+
 test("the selected app language persists across spa and municipality guides", async t => {
   const page = await openPage(t);
   await page.goto(origin + "/sv/spas/");
   await page.locator('button[data-action="language"]').click();
   await page.getByRole("button", { name: "Suomi", exact: true }).click();
   await page.getByRole("heading", { name: "Päiväkylpylät Ruotsissa" }).waitFor();
-  await page.getByText("Päiväkylpylät lääneittäin", { exact: true }).click();
-  await page.getByRole("link", { name: "Stockholms län", exact: true }).click();
+  await page.getByRole("link", { name: "Päiväkylpylät lääneittäin", exact: true }).click();
+  await page.getByRole("heading", { name: "Päiväkylpylät lääneittäin", exact: true }).waitFor();
+  await page.getByRole("link", { name: /^Stockholms län/u }).click();
   await page.getByRole("heading", { name: "Päiväkylpylät – Stockholms län" }).waitFor();
   await page.reload();
   await page.getByText("Näihin kylpylöihin voi tulla päiväkäynnille.", { exact: false }).waitFor();
