@@ -374,6 +374,55 @@ test("the directory keeps a search through pool and fullscreen map navigation", 
   assert.equal(await search.inputValue(), poolName);
 });
 
+test("the travel-mode setting controls each Directions dialog and its provider links", async t => {
+  const page = await openPage(t, { locale: "sv-SE", viewport: { width: 390, height: 844 } });
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("voltura-swim-settings")) {
+      localStorage.setItem("voltura-swim-settings", JSON.stringify({ language: "sv", units: "metric" }));
+    }
+  });
+  await page.goto(origin + "/sv/");
+  const dialog = page.locator("#dialog");
+  const directions = page.locator("#filtered-cards button[data-directions]").first();
+  const settings = page.locator('button[data-action="settings"]');
+  const preference = dialog.locator('select[name="preference-travel-mode"]');
+  const mode = dialog.locator('select[name="travel-mode"]');
+  const close = dialog.locator('button[data-action="close"]');
+  const providerMode = async (provider, key) =>
+    new URL(await dialog.locator(`[data-provider="${provider}"]`).first().getAttribute("href")).searchParams.get(key);
+
+  await directions.click();
+  assert.equal(await mode.inputValue(), "");
+  assert.equal(await providerMode("apple", "mode"), null);
+  assert.equal(await providerMode("google", "travelmode"), null);
+  await close.click();
+
+  await settings.click();
+  assert.equal(await preference.inputValue(), "");
+  await preference.selectOption("cycling");
+  await page.reload();
+  await directions.click();
+  assert.equal(await mode.inputValue(), "cycling");
+  assert.equal(await providerMode("apple", "mode"), "cycling");
+  assert.equal(await providerMode("google", "travelmode"), "bicycling");
+  await mode.selectOption("walking");
+  assert.equal(await providerMode("apple", "mode"), "walking");
+  assert.equal(await providerMode("google", "travelmode"), "walking");
+  await close.click();
+  await directions.click();
+  assert.equal(await mode.inputValue(), "cycling");
+  await close.click();
+
+  await settings.click();
+  assert.equal(await preference.inputValue(), "cycling");
+  await preference.selectOption("");
+  await close.click();
+  await directions.click();
+  assert.equal(await mode.inputValue(), "");
+  assert.equal(await providerMode("apple", "mode"), null);
+  assert.equal(await providerMode("google", "travelmode"), null);
+});
+
 test("the header is sticky on desktop and its color control works by keyboard and touch", async t => {
   const page = await openPage(t, { colorScheme: "dark" });
   await openDirectory(page);

@@ -33,7 +33,11 @@ import { watchForAppUpdates } from "./updates";
 import { backToTopButton, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, statusText, type DetailTab, type ViewContext } from "./views";
 import { facilityThumbnails, gallery, type Photo } from "./photos";
 
-type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean; units: DistanceUnits; pointerLight: boolean };
+const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
+  ["walking", "walking", "walking"], ["cycling", "cycling", "bicycle"]] as const;
+type TravelMode = (typeof travelModes)[number][0];
+type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean;
+  units: DistanceUnits; pointerLight: boolean; travelMode: TravelMode };
 type InstallEvent = Event & { prompt(): Promise<void> };
 type DetailHistory = { returnGuide?: string; detailLanguage?: Language; detailTab?: DetailTab };
 type DirectoryPicker = "operator" | "county" | "municipality";
@@ -49,7 +53,9 @@ function savedDetailTab(): DetailTab {
   const tab = detailHistory()?.detailTab;
   return isDetailTab(tab) ? tab : "hours";
 }
-const fallbackSettings: Settings = { language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true };
+const fallbackSettings: Settings = {
+  language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true, travelMode: "",
+};
 const localKey = "voltura-swim-settings";
 const languageChoices: LanguagePreference[] = ["auto", ...Object.keys(languages) as Language[]];
 const favoritesKey = "voltura-swim-favorites";
@@ -331,6 +337,7 @@ function restoreSettings(): Settings {
       compact: stored.compact === true,
       units: stored.units === "imperial" ? "imperial" : "metric",
       pointerLight: typeof stored.pointerLight === "boolean" ? stored.pointerLight : fallbackSettings.pointerLight,
+      travelMode: parseTravelMode(stored.travelMode),
     };
   } catch { return { ...fallbackSettings }; }
 }
@@ -1797,6 +1804,7 @@ function showSettings(showInstall = false) {
       <label><span>${tHtml("theme")}</span><select class="theme-select" name="preference-theme">${themeOptions}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select name="preference-units">${ordinalOptions(units, settings.units)}</select></label>
+      <label><span>${tHtml("travelMode")}</span><select name="preference-travel-mode">${travelModeOptions(settings.travelMode)}</select></label>
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
     ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${e(replayTourLabel[locale])}</button>` : ""}
@@ -1820,13 +1828,30 @@ function showPrivacy() {
   heading.focus({ preventScroll: true });
 }
 
+function parseTravelMode(value: unknown): TravelMode {
+  return travelModes.find(([mode]) => mode === value)?.[0] ?? fallbackSettings.travelMode;
+}
+
+function travelModeOptions(selected: TravelMode) {
+  return travelModes.map(([value, name, glyph]) =>
+    `<option value="${value}"${value === selected ? " selected" : ""}>${icon(glyph, 18)}<span>${tHtml(name)}</span></option>`).join("");
+}
+
+function setDirectionsMode(mode: TravelMode) {
+  for (const link of dialog.querySelectorAll<HTMLAnchorElement>("[data-provider]")) {
+    const url = new URL(link.href);
+    const apple = link.dataset.provider === "apple";
+    const parameter = apple ? "mode" : "travelmode";
+    if (mode) url.searchParams.set(parameter, !apple && mode === "cycling" ? "bicycling" : mode);
+    else url.searchParams.delete(parameter);
+    link.href = url.href;
+  }
+}
+
 function showDirections(venue: Facility, area?: string) {
   const areas = area ? venue.sections.filter(section => section.id === area) : venue.sections;
   const destinations = directionDestinations(areas);
-  const modes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
-    ["walking", "walking", "walking"], ["cycling", "cycling", "bicycle"]] as const;
-  const options = modes.map(([value, name, glyph]) => `<option value="${value}">${icon(glyph, 18)}<span>${tHtml(name)}</span></option>`).join("");
-  modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select name="travel-mode">${options}</select></label>
+  modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select name="travel-mode">${travelModeOptions(settings.travelMode)}</select></label>
     <div class="directions-options">${destinations.map(({ sections, location, address }) => {
       const label = destinations.length === 1 && !area ? venue.name : sections.map(section => section.name).join(" / ");
       const routeAddress = address && [address, venue.municipality].filter(Boolean).join(", ");
@@ -1835,6 +1860,7 @@ function showDirections(venue: Facility, area?: string) {
         <a class="button" data-provider="apple" href="${href(directions("apple", location, routeAddress))}" target="_blank" rel="noopener">${icon("directions", 17)} Apple Maps</a>
         <a class="button" data-provider="google" href="${href(directions("google", location, routeAddress))}" target="_blank" rel="noopener">${icon("directions", 17)} Google Maps</a></section>`;
     }).join("")}</div>`);
+  if (settings.travelMode) setDirectionsMode(settings.travelMode);
 }
 
 function showPhoto(venue: Facility, index: number, focus?: string) {
@@ -2514,14 +2540,7 @@ document.addEventListener("change", event => {
   } else if (control.name === "coverage-sort" || control.name === "guide-sort") {
     selectScopedSort(control.value, control.name === "guide-sort");
   } else if (control.name === "travel-mode" && modal === "directions") {
-    for (const link of dialog.querySelectorAll<HTMLAnchorElement>("[data-provider]")) {
-      const url = new URL(link.href);
-      const parameter = link.dataset.provider === "apple" ? "mode" : "travelmode";
-      const mode = control.value === "cycling" && parameter === "travelmode" ? "bicycling" : control.value;
-      if (mode) url.searchParams.set(parameter, mode);
-      else url.searchParams.delete(parameter);
-      link.href = url.href;
-    }
+    setDirectionsMode(parseTravelMode(control.value));
   } else if (["plan-date", "plan-hour", "plan-minute"].includes(control.name)) {
     updatePlanInputs();
   } else if (control.name === "radius") {
@@ -2544,6 +2563,7 @@ document.addEventListener("change", event => {
     if (control.name === "preference-mode") settings.mode = control.value as Settings["mode"];
     if (control.name === "preference-theme" && isTheme(control.value)) settings.theme = control.value;
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
+    if (control.name === "preference-travel-mode") settings.travelMode = parseTravelMode(control.value);
     if (control.name === "preference-pointer-light" && control instanceof HTMLInputElement) settings.pointerLight = control.checked;
     saveSettings();
     if (control.name === "preference-units") {
