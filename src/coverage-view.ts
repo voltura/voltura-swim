@@ -117,7 +117,8 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     return `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${back}"${county ? " data-follow-spa-view" : ""}>${icon("back", 18)}${e(county ? national.counties : t("back"))}</a>
       ${county ? `<a href="${coveragePath("counties", county) + mapQuery}" data-follow-spa-view>${e(countyName(county))}</a>` : ""}</nav>
       ${coverageHeading(words.title, county)}
-      <p class="coverage-explainer">${e(words.intro)}</p>
+      <p class="coverage-explainer spa-intro"><span>${e(words.intro)}</span><button type="button" class="icon-button spa-visit-info"
+        data-action="spa-visit-info" aria-haspopup="dialog" aria-label="${e(t("beforeYouGo"))}">${icon("info", 20)}</button></p>
       ${county ? "" : `<p class="coverage-explainer"><a href="${countyIndex}" data-follow-spa-view>${e(words.counties)}</a></p>`}`;
   }
   const spaDirectory = page === "spa-counties";

@@ -128,7 +128,7 @@ let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let returnListPosition: ExpandedListState | undefined;
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
-let modal: "settings" | "language" | "directory-picker" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "" = "";
+let modal: "settings" | "language" | "directory-picker" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "spa-visit-info" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
@@ -2433,6 +2433,11 @@ document.addEventListener("click", event => {
     modalContent("filter-help", t("filterHelpTitle"), `<p id="filter-help-body">${body}</p>`);
     dialog.setAttribute("aria-describedby", "filter-help-body");
   }
+  if (action === "spa-visit-info") {
+    modalContent("spa-visit-info", t("beforeYouGo"), `<p id="spa-visit-advice">${e(spaGuideText(locale).visitAdvice)}</p>`);
+    dialog.setAttribute("aria-describedby", "spa-visit-advice");
+    restoreFocus = clicked;
+  }
   if (action === "filters") {
     extraOpen = !extraOpen;
     syncFilters();
@@ -2725,6 +2730,9 @@ dialog.addEventListener("close", () => {
   if (modal === "filter-help" && !restoreFocus?.isConnected) {
     restoreFocus = root.querySelector<HTMLElement>('[data-action="filter-help"]:not([hidden] *)')
       ?? root.querySelector<HTMLElement>('[data-action="filters"]');
+  }
+  if (modal === "spa-visit-info" && !restoreFocus?.isConnected) {
+    restoreFocus = root.querySelector<HTMLElement>('[data-action="spa-visit-info"]');
   }
   if (modal === "report" && !restoreFocus?.isConnected && restoreFocus?.dataset.recoveryFocus === "report") {
     restoreFocus = root.querySelector<HTMLElement>('[data-recovery-focus="report"]') ?? root.querySelector<HTMLElement>("#result-count");
