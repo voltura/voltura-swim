@@ -1,0 +1,36 @@
+{
+  "app": {
+    "platform": "iOS",
+    "version": "1.0",
+    "bundleID": "se.voltura.swim",
+    "sku": "voltura-swim-ios",
+    "primaryLanguage": "sv",
+    "primaryCategory": "Lifestyle",
+    "price": "Free",
+    "storefronts": ["Sweden"],
+    "release": "Manual",
+    "license": "Apple standard EULA"
+  },
+  "localizations": {
+    "sv": {
+      "name": "Voltura Swim",
+      "subtitle": "Hitta bad och simhallar",
+      "promotionalText": "Hitta ett bad för nästa simtur. Se publicerade öppettider, jämför bad på kartan och spara dina favoriter.",
+      "description": "Hitta simhallar, utebad och dagspa i Sverige. Sök på karta eller i lista, se publicerade öppettider och planera när du vill komma fram.\n\nFiltrera efter bassänglängd, vattentemperatur, bastu eller uppgifter om tillgänglighet. På badets sida hittar du publicerade priser, simtider och länkar till anläggningens egen information där uppgifter finns.\n\nSpara dina favoritbad och bläddra i den senast hämtade katalogen utan uppkoppling. Använd Nära mig om du vill hitta bad utifrån din plats. Du kan också söka på ort eller välja kommun.\n\nVoltura Swim är gratis och kan användas utan konto.",
+      "keywords": "simhall,simning,bassäng,utebad,öppettider,motionssim,bastu,Sverige",
+      "supportURL": "https://swim.voltura.se/ios/sv/support/",
+      "privacyURL": "https://swim.voltura.se/ios/sv/privacy/",
+      "marketingURL": "https://swim.voltura.se/sv/"
+    },
+    "en-GB": {
+      "name": "Voltura Swim",
+      "subtitle": "Find pools and public hours",
+      "promotionalText": "Find a pool for your next swim. Check published opening hours, compare places on the map, and save your favourites.",
+      "description": "Find swimming pools, outdoor baths, and day spas in Sweden. Browse the map or directory, check published opening hours, and plan when to arrive.\n\nFilter by pool length, water temperature, sauna, or accessibility information. Facility pages show published prices, swim times, and links to the operator's own information where available.\n\nSave your favourite pools and browse the last downloaded catalogue offline. Use Nearby to find pools around you, or search for a place or municipality.\n\nVoltura Swim is free and works without an account.",
+      "keywords": "swimming,pool,opening hours,Sweden,lap swim,sauna,swim planner",
+      "supportURL": "https://swim.voltura.se/ios/support/",
+      "privacyURL": "https://swim.voltura.se/ios/privacy/",
+      "marketingURL": "https://swim.voltura.se/"
+    }
+  }
+}

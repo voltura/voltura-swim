@@ -1,0 +1,234 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+
+public struct ReleasePointer: Codable, Equatable, Sendable {
+    public let version: Int
+    public let release: String
+    public let generatedAt: String
+    public let publishedAt: String
+
+    public static func validated(_ bytes: Data) throws -> Self {
+        let pointer = try JSONDecoder().decode(Self.self, from: bytes)
+        guard pointer.version == 1, validReleaseID(pointer.release),
+              catalogueTimestamp(pointer.generatedAt) != nil, catalogueTimestamp(pointer.publishedAt) != nil else {
+            throw CatalogueError.invalidData
+        }
+        return pointer
+    }
+
+    static func validReleaseID(_ text: String) -> Bool {
+        text.wholeMatch(of: #/[0-9]{8}T[0-9]{9}Z/#) != nil
+    }
+}
+
+public struct PublishedCatalogue: Sendable {
+    public let catalogue: Catalogue
+    public let release: String?
+
+    public init(catalogue: Catalogue, release: String?) {
+        self.catalogue = catalogue
+        self.release = release
+    }
+}
+
+public struct SwimTransport: Sendable {
+    public typealias Send = @Sendable (URLRequest) async throws -> (Data, Int)
+    private let send: Send
+
+    public init(send: @escaping Send = { request in
+        let (bytes, response) = try await URLSession.shared.data(for: request)
+        guard let response = response as? HTTPURLResponse else { throw CatalogueError.invalidData }
+        return (bytes, response.statusCode)
+    }) {
+        self.send = send
+    }
+
+    func read(_ request: URLRequest, maximum: Int) async throws -> Data {
+        let (bytes, status) = try await send(request)
+        guard (200..<300).contains(status) else { throw CatalogueError.httpStatus(status) }
+        guard bytes.count <= maximum else { throw CatalogueError.invalidData }
+        return bytes
+    }
+}
+
+public actor CatalogueRepository {
+    public static let production = URL(string: "https://voltura.se/swim/")!
+    private let root: URL
+    private let directory: URL
+    private let transport: SwimTransport
+
+    private struct SavedCatalogue: Codable {
+        let pointer: ReleasePointer
+        let bytes: Data
+    }
+
+    private struct SourceDictionary: Codable {
+        let version: Int
+        let locale: String
+        let texts: [String: String]
+    }
+
+    private struct SavedDictionary: Codable {
+        let release: String
+        let dictionary: SourceDictionary
+    }
+
+    public init(root: URL = production, storage: URL, transport: SwimTransport = .init()) {
+        self.root = root.appendingPathComponent("data", isDirectory: true)
+        directory = storage
+        self.transport = transport
+    }
+
+    private var catalogueFile: URL { directory.appendingPathComponent("current-catalogue.json") }
+
+    public func saved() -> PublishedCatalogue? {
+        guard let bytes = try? Data(contentsOf: catalogueFile),
+              let saved = try? JSONDecoder().decode(SavedCatalogue.self, from: bytes),
+              saved.pointer.version == 1, ReleasePointer.validReleaseID(saved.pointer.release),
+              let catalogue = try? Catalogue.validated(saved.bytes, generatedAt: saved.pointer.generatedAt) else { return nil }
+        return PublishedCatalogue(catalogue: catalogue, release: saved.pointer.release)
+    }
+
+    public func refresh(after previous: String?) async throws -> PublishedCatalogue? {
+        let first = try await active()
+        if let previous, first.release <= previous { return nil }
+        let pointer: ReleasePointer
+        let bytes: Data
+        do {
+            bytes = try await download(first)
+            pointer = first
+        } catch CatalogueError.httpStatus(404) {
+            let next = try await active()
+            guard next.release > first.release else { throw CatalogueError.httpStatus(404) }
+            bytes = try await download(next)
+            pointer = next
+        }
+        try Task.checkCancellation()
+        let catalogue = try Catalogue.validated(bytes, generatedAt: pointer.generatedAt)
+        // A late response from an earlier request cannot replace a newer persisted release.
+        if let existing = saved(), let release = existing.release, release >= pointer.release { return existing }
+        try? persist(SavedCatalogue(pointer: pointer, bytes: bytes), at: catalogueFile)
+        return PublishedCatalogue(catalogue: catalogue, release: pointer.release)
+    }
+
+    public func translations(release: String, locale: String) async throws -> [String: String] {
+        guard ReleasePointer.validReleaseID(release),
+              locale.wholeMatch(of: #/[a-z]{2}(?:-[A-Z]{2})?/#) != nil, locale != "sv" else { return [:] }
+        let file = directory.appendingPathComponent("source-\(locale).json")
+        if let cached = try? Data(contentsOf: file),
+           let saved = try? JSONDecoder().decode(SavedDictionary.self, from: cached),
+           saved.release == release, saved.dictionary.locale == locale, saved.dictionary.version == 1 {
+            return saved.dictionary.texts
+        }
+        let url = releaseURL(release).appendingPathComponent("source-text/\(locale).v1.json")
+        let bytes = try await transport.read(URLRequest(url: url, timeoutInterval: 12), maximum: 8 * 1024 * 1024)
+        let dictionary = try JSONDecoder().decode(SourceDictionary.self, from: bytes)
+        guard dictionary.version == 1, dictionary.locale == locale else { throw CatalogueError.invalidData }
+        try Task.checkCancellation()
+        try? persist(SavedDictionary(release: release, dictionary: dictionary), at: file)
+        return dictionary.texts
+    }
+
+    private func active() async throws -> ReleasePointer {
+        let url = root.appendingPathComponent("current.v1.json")
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+        let bytes = try await transport.read(request, maximum: 2_048)
+        return try ReleasePointer.validated(bytes)
+    }
+
+    private func releaseURL(_ release: String) -> URL {
+        root.appendingPathComponent("releases", isDirectory: true).appendingPathComponent(release, isDirectory: true)
+    }
+
+    private func download(_ pointer: ReleasePointer) async throws -> Data {
+        let url = releaseURL(pointer.release).appendingPathComponent("catalog.v1.json")
+        return try await transport.read(URLRequest(url: url, timeoutInterval: 20), maximum: 32 * 1024 * 1024)
+    }
+
+    private func persist<Value: Encodable>(_ value: Value, at file: URL) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try JSONEncoder().encode(value).write(to: file, options: .atomic)
+    }
+}
+
+public struct PoolReport: Encodable, Sendable {
+    public enum Kind: String, Encodable, Sendable { case missing, correction }
+    public let type: Kind
+    public var name: String
+    public var municipality: String
+    public var website: String
+    public var details: String
+    private let company = ""
+
+    public init(type: Kind, name: String = "", municipality: String = "", website: String = "", details: String = "") {
+        self.type = type
+        self.name = name
+        self.municipality = municipality
+        self.website = website
+        self.details = details
+    }
+
+    public var valid: Bool {
+        let nonempty = [name, municipality].allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        return nonempty && name.unicodeScalars.count <= 120 && municipality.unicodeScalars.count <= 90
+            && (type == .correction ? !details.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                && details.utf16.count <= 1000 : details.unicodeScalars.count <= 1200)
+    }
+}
+
+public struct SwimCommunity: Sendable {
+    private let root: URL
+    private let transport: SwimTransport
+
+    public init(root: URL = CatalogueRepository.production, transport: SwimTransport = .init()) {
+        self.root = root
+        self.transport = transport
+    }
+
+    public func ratings() async throws -> [String: PoolRating] {
+        struct Summary: Decodable { let ratings: [String: PoolRating] }
+        let request = URLRequest(url: root.appendingPathComponent("swim-ratings.php"), timeoutInterval: 9)
+        let bytes = try await transport.read(request, maximum: 1_048_576)
+        return try JSONDecoder().decode(Summary.self, from: bytes).ratings.filter { isFacilityID($0.key) && $0.value.valid }
+    }
+
+    public func rate(facility: String, voter: String, stars: Int?) async throws -> PoolRating {
+        struct Vote: Encodable {
+            let facility: String
+            let voter: String
+            let stars: Int?
+            enum Keys: CodingKey { case facility, voter, stars }
+            func encode(to encoder: Encoder) throws {
+                var values = encoder.container(keyedBy: Keys.self)
+                try values.encode(facility, forKey: .facility)
+                try values.encode(voter, forKey: .voter)
+                try values.encode(stars, forKey: .stars)
+            }
+        }
+        guard isFacilityID(facility), voter.wholeMatch(of: #/[a-f0-9]{64}/#) != nil,
+              stars.map({ (1...5).contains($0) }) ?? true else { throw CatalogueError.invalidData }
+        let bytes = try await post("swim-ratings.php", payload: Vote(facility: facility, voter: voter, stars: stars))
+        let rating = try JSONDecoder().decode(PoolRating.self, from: bytes)
+        guard rating.valid else { throw CatalogueError.invalidData }
+        return rating
+    }
+
+    public func report(_ report: PoolReport) async throws {
+        struct Receipt: Decodable { let ok: Bool }
+        guard report.valid else { throw CatalogueError.invalidData }
+        let bytes = try await post("swim-report.php", payload: report)
+        guard try JSONDecoder().decode(Receipt.self, from: bytes).ok else { throw CatalogueError.invalidData }
+    }
+
+    private func post<Value: Encodable>(_ path: String, payload: Value) async throws -> Data {
+        var request = URLRequest(url: root.appendingPathComponent(path), timeoutInterval: 12)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("ios-v1", forHTTPHeaderField: "X-Voltura-Swim-Client")
+        request.httpBody = try JSONEncoder().encode(payload)
+        return try await transport.read(request, maximum: 4_096)
+    }
+}

@@ -157,15 +157,19 @@ function handlePoolReport(): void
     header('X-Content-Type-Options: nosniff');
     header('Vary: Origin');
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-    if ($origin !== REPORT_ORIGIN) {
+    $method = $_SERVER['REQUEST_METHOD'] ?? '';
+    $nativePost = $method === 'POST' && $origin === ''
+        && ($_SERVER['HTTP_X_VOLTURA_SWIM_CLIENT'] ?? '') === 'ios-v1';
+    if ($origin !== REPORT_ORIGIN && !$nativePost) {
         http_response_code(403);
         echo '{"ok":false}';
         return;
     }
-    header('Access-Control-Allow-Origin: ' . REPORT_ORIGIN);
-    header('Access-Control-Allow-Methods: POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type');
-    $method = $_SERVER['REQUEST_METHOD'] ?? '';
+    if ($origin === REPORT_ORIGIN) {
+        header('Access-Control-Allow-Origin: ' . REPORT_ORIGIN);
+        header('Access-Control-Allow-Methods: POST, OPTIONS');
+        header('Access-Control-Allow-Headers: Content-Type');
+    }
     if ($method === 'OPTIONS') {
         http_response_code(function_exists('mail') ? 204 : 503);
         return;

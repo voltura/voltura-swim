@@ -1,0 +1,11 @@
+Voltura Swim is a free SwiftUI directory for swimming pools, outdoor baths, and day spas in Sweden. The app opens directly to the directory and works without an account.
+
+To try the main flows:
+1. Skip the optional welcome tour and search for Eriksdalsbadet. Open the result to see public entry hours, pool information, and operator sources.
+2. Return to the directory and select Map to see the results on the map. Plan a swim lets you choose an arrival date and time. Actual availability depends on operator schedules and when the information was last checked.
+3. Use the heart on a pool page to save it, then open Favorites. The app can show a saved catalogue when offline and labels live opening status as unconfirmed.
+4. Near me requests iOS location permission only after a location-based feature is chosen. The directory remains usable with location permission denied.
+
+Anyone can submit a 1–5 star facility rating. The public sees the average and count. The app uses a random installation identifier to let the same installation change or remove its rating. Suggest a correction and Report a missing pool send the information privately to Voltura.
+
+The app loads versioned catalogue data managed by Voltura. Facility listings, schedules, and photos can be updated by the catalogue publisher between App Store versions. The app provides links to facility operators for physical admissions or booking where available.

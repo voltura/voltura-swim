@@ -1,0 +1,13 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Voltura Swim uses your location to show nearby swimming pools and their distance from you." } },
+        "sv": { "stringUnit": { "state": "translated", "value": "Voltura Swim använder din plats för att visa bad i närheten och hur långt bort de ligger." } }
+      }
+    }
+  },
+  "version": "1.0"
+}

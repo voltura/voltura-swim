@@ -191,6 +191,8 @@ function handleSwimRatings(): void
 {
     $method = $_SERVER['REQUEST_METHOD'] ?? '';
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $nativePost = $method === 'POST' && $origin === ''
+        && ($_SERVER['HTTP_X_VOLTURA_SWIM_CLIENT'] ?? '') === 'ios-v1';
     header('Content-Type: application/json; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
     header('Cache-Control: no-store');
@@ -199,7 +201,7 @@ function handleSwimRatings(): void
         header('Access-Control-Allow-Origin: ' . SWIM_RATINGS_ORIGIN);
         header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
         header('Access-Control-Allow-Headers: Content-Type');
-    } elseif ($method !== 'GET') {
+    } elseif ($method !== 'GET' && !$nativePost) {
         http_response_code(403);
         return;
     }
