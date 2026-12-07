@@ -573,12 +573,22 @@ test("the travel-mode setting controls each Directions dialog and its provider l
   const preference = dialog.locator('select[name="preference-travel-mode"]');
   const preferenceIcon = preference.locator("selectedcontent svg");
   const mode = dialog.locator('select[name="travel-mode"]');
+  const selectedModeIcon = mode.locator("selectedcontent svg");
   const close = dialog.locator('button[data-action="close"]');
   const providerMode = async (provider, key) =>
     new URL(await dialog.locator(`[data-provider="${provider}"]`).first().getAttribute("href")).searchParams.get(key);
 
   await directions.click();
   assert.equal(await mode.inputValue(), "");
+  const providerIcons = await Promise.all(["apple", "google"].map(async provider => {
+    const image = dialog.locator(`[data-provider="${provider}"] img`).first();
+    return image.evaluate(async icon => {
+      await icon.decode();
+      return { src: icon.src, rendered: icon.clientWidth > 0 && icon.naturalWidth > 0, alt: icon.alt };
+    });
+  }));
+  assert.ok(providerIcons.every(icon => icon.rendered && icon.alt === ""));
+  assert.notEqual(providerIcons[0].src, providerIcons[1].src);
   assert.equal(await providerMode("apple", "mode"), null);
   assert.equal(await providerMode("google", "travelmode"), null);
   await close.click();
@@ -596,9 +606,12 @@ test("the travel-mode setting controls each Directions dialog and its provider l
   await page.reload();
   await directions.click();
   assert.equal(await mode.inputValue(), "cycling");
+  assert.ok(await selectedModeIcon.isVisible());
+  assert.equal(await selectedModeIcon.innerHTML(), await mode.locator('option[value="cycling"] svg').innerHTML());
   assert.equal(await providerMode("apple", "mode"), "cycling");
   assert.equal(await providerMode("google", "travelmode"), "bicycling");
   await mode.selectOption("walking");
+  assert.equal(await selectedModeIcon.innerHTML(), await mode.locator('option[value="walking"] svg').innerHTML());
   assert.equal(await providerMode("apple", "mode"), "walking");
   assert.equal(await providerMode("google", "travelmode"), "walking");
   await close.click();

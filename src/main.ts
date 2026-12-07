@@ -1,6 +1,8 @@
 import "./style.css";
 import { addDays, localClock, planDateCount, swimDurations, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
+import appleMapsIcon from "./assets/apple-maps.svg";
+import googleMapsIcon from "./assets/google-maps.svg";
 import { firstVisibleCard, observeCardWindow } from "./card-window";
 import { updateCountyMapTooltips } from "./county-map";
 import { coveragePage, coveragePath, coverageSortOptions, coverageView, guideDirectoryScope, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
@@ -1934,14 +1936,16 @@ function setDirectionsMode(mode: TravelMode) {
 function showDirections(venue: Facility, area?: string) {
   const areas = area ? venue.sections.filter(section => section.id === area) : venue.sections;
   const destinations = directionDestinations(areas);
-  modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select name="travel-mode">${travelModeOptions(settings.travelMode)}</select></label>
+  modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select class="select-preview" name="travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
     <div class="directions-options">${destinations.map(({ sections, location, address }) => {
       const label = destinations.length === 1 && !area ? venue.name : sections.map(section => section.name).join(" / ");
       const routeAddress = address && [address, venue.municipality].filter(Boolean).join(", ");
       return `<section><h3>${e(label)}</h3>
         ${address ? `<p>${e(address)}</p>` : ""}
-        <a class="button" data-provider="apple" href="${href(directions("apple", location, routeAddress))}" target="_blank" rel="noopener">${icon("directions", 17)} Apple Maps</a>
-        <a class="button" data-provider="google" href="${href(directions("google", location, routeAddress))}" target="_blank" rel="noopener">${icon("directions", 17)} Google Maps</a></section>`;
+        <div class="direction-providers">
+          <a class="button" data-provider="apple" href="${href(directions("apple", location, routeAddress))}" target="_blank" rel="noopener"><img src="${e(appleMapsIcon)}" width="22" height="22" alt="">Apple Maps</a>
+          <a class="button" data-provider="google" href="${href(directions("google", location, routeAddress))}" target="_blank" rel="noopener"><img src="${e(googleMapsIcon)}" width="22" height="22" alt="">Google Maps</a>
+        </div></section>`;
     }).join("")}</div>`);
   if (settings.travelMode) setDirectionsMode(settings.travelMode);
 }
