@@ -120,7 +120,7 @@ let stopLocationAcquisition: (() => void) | undefined;
 let stopLocationRefinement: (() => void) | undefined;
 let locationPermission: PermissionStatus | undefined;
 let locationPermissionChecked = false;
-let spaLocationRestoreAttempted = false;
+let locationRestoreAttempted = false;
 let map: SwimMap | undefined, mapSequence = 0;
 let revealMapOnMount = arrivingFromMapLink();
 let installEvent: InstallEvent | undefined;
@@ -2184,14 +2184,17 @@ function locationNeedsRefresh() {
   return !locationFix || Date.now() - locationFix.timestamp > locationRefreshAge;
 }
 
-function canRestoreSpaLocation() {
-  if (!locationPermissionChecked || spaLocationRestoreAttempted || !guideDirectoryScope()?.spa || !isAppleMobile(navigator)) return false;
-  const requested = new URLSearchParams(location.search).get("sort");
+function canRestoreLocation() {
+  if (!locationPermissionChecked || locationRestoreAttempted || selectedFacility || !isAppleMobile(navigator)) return false;
+  const spaGuide = guideDirectoryScope()?.spa === true;
+  if (!spaGuide && coveragePage()) return false;
+  const requested = spaGuide ? new URLSearchParams(location.search).get("sort") : null;
   if (view === "list" && requested && requested !== "nearest") return false;
   let priorUse: string | null = null;
   try { priorUse = localStorage.getItem(locationUseKey); } catch {}
   // iOS can report "prompt" until the page actually reads an existing location grant.
-  return priorUse !== "denied" && (priorUse === "used" || isInstalled() || requested === "nearest" || usesDistanceSort(sortPreference));
+  return priorUse !== "denied" && (priorUse === "used" || usesDistanceSort(sortPreference)
+    || spaGuide && (isInstalled() || requested === "nearest"));
 }
 
 function refreshGrantedLocation() {
@@ -2199,8 +2202,8 @@ function refreshGrantedLocation() {
   if (locationPending || permission === "denied" || document.visibilityState !== "visible" || !locationNeedsRefresh()) return false;
   const restoringAccess = permission !== "granted" && !locationFix;
   if (restoringAccess) {
-    if (!canRestoreSpaLocation()) return false;
-    spaLocationRestoreAttempted = true;
+    if (!canRestoreLocation()) return false;
+    locationRestoreAttempted = true;
   }
   useLocation(undefined, restoringAccess, restoringAccess);
   return true;

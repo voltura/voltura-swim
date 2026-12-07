@@ -1,9 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { acquireLocation } from "../src/location.ts";
+import { acquireLocation, readLocationFix } from "../src/location.ts";
 
 const reading = (timestamp = Date.now()) => ({ coords: { latitude: 59.32, longitude: 18.07, accuracy: 10 }, timestamp });
 const denied = { code: 1 };
+
+test("location fixes with microsecond timestamps use the same freshness checks", () => {
+  const now = Date.parse("2026-12-07T10:00:00Z");
+  assert.equal(readLocationFix(reading(now * 1000), now)?.timestamp, now);
+  assert.equal(readLocationFix(reading((now - 60_000) * 1000), now), undefined);
+  assert.equal(readLocationFix(reading((now + 10_000) * 1000), now), undefined);
+});
 
 test("the first native refusal retries once before surfacing a location error", t => {
   t.mock.timers.enable({ apis: ["setTimeout"] });

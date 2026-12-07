@@ -15,7 +15,8 @@ const refinementDuration = 15_000;
 
 export function readLocationFix(position: GeolocationPosition, now = Date.now()): LocationFix | undefined {
   const { latitude, longitude, accuracy } = position.coords;
-  const { timestamp } = position;
+  // WebKit can supply epoch microseconds instead of milliseconds.
+  const timestamp = position.timestamp >= 1e14 ? position.timestamp / 1_000 : position.timestamp;
   if (![latitude, longitude, accuracy, timestamp].every(Number.isFinite) || Math.abs(latitude) > 90
     || Math.abs(longitude) > 180 || accuracy < 0 || timestamp < now - locationRefreshAge - 1_000 || timestamp > now + 5_000) return;
   return { point: [latitude, longitude], accuracy, timestamp };

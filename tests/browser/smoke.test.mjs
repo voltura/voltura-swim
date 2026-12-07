@@ -327,6 +327,45 @@ test("the national spa guide carries its active view into the county directory",
   assert.equal(new URL(page.url()).searchParams.has("view"), false);
 });
 
+test("the pool directory defaults to Nearest with granted location and keeps explicit sorts", async t => {
+  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const [latitude, longitude] = facilities.find(facility => facility.id === poolId).sections[0].location;
+  const page = await openPage(t, { permissions: ["geolocation"], geolocation: { latitude, longitude } });
+  const sort = page.locator("#sort");
+  const closest = page.locator("#filtered-cards .card").first().and(page.locator(`[data-facility="${poolId}"]`));
+  await openDirectory(page);
+  await closest.waitFor();
+  assert.equal(await sort.inputValue(), "nearest");
+  await sort.selectOption("availability");
+  await page.reload();
+  await page.locator("#filtered-cards .card").first().waitFor();
+  assert.equal(await sort.inputValue(), "availability");
+});
+
+test("reopening the pool directory restores Nearest when iOS still reports prompt", async t => {
+  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const point = facilities.find(facility => facility.id === poolId).sections[0].location;
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  const context = page.context();
+  await context.addInitScript(([latitude, longitude]) => {
+    Geolocation.prototype.getCurrentPosition = success => {
+      queueMicrotask(() => success({ coords: { latitude, longitude, accuracy: 5 }, timestamp: Date.now() }));
+    };
+  }, point);
+  await openDirectory(page);
+  assert.equal(await page.evaluate(async () => (await navigator.permissions.query({ name: "geolocation" })).state), "prompt");
+  assert.equal(await page.locator("#sort").inputValue(), "availability");
+  assert.equal(await page.evaluate(() => localStorage.getItem("voltura-swim-location-use")), null);
+  await page.getByRole("button", { name: "Nearest", exact: true }).click();
+  await page.locator("#filtered-cards .card").first().and(page.locator(`[data-facility="${poolId}"]`)).waitFor();
+  await page.close();
+
+  const reopened = await context.newPage();
+  await openDirectory(reopened);
+  await reopened.locator("#filtered-cards .card").first().and(reopened.locator(`[data-facility="${poolId}"]`)).waitFor({ timeout: 5000 });
+  assert.equal(await reopened.locator("#sort").inputValue(), "nearest");
+});
+
 test("the national spa guide uses granted location by default and respects an explicit sort", async t => {
   const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
   const [latitude, longitude] = facilities.find(facility => facility.id === "arken-art-garden-spa").sections[0].location;
