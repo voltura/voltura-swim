@@ -828,6 +828,9 @@ dialog::backdrop { background:#0a1e2bb0; }
   .directory-picker-choices { max-height:min(37dvh, 24rem); }
 }
 .settings-fields details { border-top:1px solid var(--line); }
+.settings-fields :is(.settings-action-label, .privacy-link) { display:inline-flex; align-items:center; gap:8px; }
+.settings-action-label { vertical-align:middle; }
+.settings-fields :is(.button, .settings-action-label, .privacy-link) > svg { flex:none; }
 .settings-fields p, .directions-options p { margin:6px 0; line-height:1.4; }
 .privacy-link { justify-self:start; text-decoration:underline; text-underline-offset:.18em; }
 .privacy-copy { display:grid; gap:14px; line-height:1.5; }

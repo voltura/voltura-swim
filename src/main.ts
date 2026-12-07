@@ -1881,8 +1881,8 @@ function showSettings(showInstall = false) {
   }).join("");
   const installed = isInstalled();
   const canPrompt = Boolean(installEvent);
-  const installation = installed ? "" : `<details data-install-settings${showInstall ? " open" : ""}><summary>${tHtml("install")}</summary><p>${tHtml(installGuidance(navigator, canPrompt), { install: t("install") })}</p>
-    ${canPrompt ? `<button class="button" data-action="native-install">${tHtml("install")}</button>` : ""}</details>`;
+  const installation = installed ? "" : `<details data-install-settings${showInstall ? " open" : ""}><summary><span class="settings-action-label">${icon("download", 18)}${tHtml("install")}</span></summary><p>${tHtml(installGuidance(navigator, canPrompt), { install: t("install") })}</p>
+    ${canPrompt ? `<button class="button" data-action="native-install">${icon("download")}${tHtml("install")}</button>` : ""}</details>`;
   modalContent("settings", t("settings"), `<div class="settings-fields">
     <div class="preference-group">
       <label><span>${tHtml("appearance")}</span><select class="select-preview" name="preference-mode"><button><selectedcontent></selectedcontent></button>${modeOptions}</select></label>
@@ -1892,13 +1892,13 @@ function showSettings(showInstall = false) {
       <label><span>${tHtml("travelMode")}</span><select class="select-preview" name="preference-travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
-    ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${e(replayTourLabel[locale])}</button>` : ""}
-    ${appUpdates ? `<button class="button" data-action="check-update">${tHtml("checkUpdates")}</button>` : ""}
-    ${privacyLink()}</div>`);
+    ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${icon("route")}${e(replayTourLabel[locale])}</button>` : ""}
+    ${appUpdates ? `<button class="button" data-action="check-update">${icon("refresh")}${tHtml("checkUpdates")}</button>` : ""}
+    ${privacyLink(true)}</div>`);
 }
 
-function privacyLink() {
-  return `<button type="button" class="text-button privacy-link" data-action="privacy" aria-haspopup="dialog">${e(privacyNotice[locale].title)}</button>`;
+function privacyLink(inSettings = false) {
+  return `<button type="button" class="text-button privacy-link" data-action="privacy" aria-haspopup="dialog">${inSettings ? icon("shield", 18) : ""}${e(privacyNotice[locale].title)}</button>`;
 }
 
 function showPrivacy() {
