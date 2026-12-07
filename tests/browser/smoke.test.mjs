@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { chromium, devices } from "playwright";
 import { preview } from "vite";
 
 const root = new URL("../../", import.meta.url);
@@ -201,6 +201,52 @@ test("the spa location button and Nearest option share the same location flow", 
     assert.equal(new URL(page.url()).searchParams.get("sort"), "nearest");
     assert.equal(await page.evaluate(() => window.locationRequests), 1);
     assert.equal(await button.isVisible(), false);
+  });
+});
+
+test("spa guides restore location when iOS still reports prompt", async t => {
+  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const id = "hagabadet-drottningtorget";
+  const point = facilities.find(facility => facility.id === id).sections[0].location;
+  for (const mode of ["installed", "previously used", "declined"]) await t.test(mode, async locationTest => {
+    const page = await openPage(locationTest, { ...devices["iPhone 13"], locale: "sv-SE" });
+    await page.addInitScript(({ mode, point: [latitude, longitude] }) => {
+      if (mode !== "previously used") Object.defineProperty(navigator, "standalone", { value: true });
+      if (mode === "previously used") localStorage.setItem("voltura-swim-location-use", "used");
+      const readsKey = "test-location-reads";
+      Geolocation.prototype.getCurrentPosition = (success, failure) => {
+        sessionStorage.setItem(readsKey, String(Number(sessionStorage.getItem(readsKey)) + 1));
+        queueMicrotask(() => {
+          if (mode === "declined") failure({ code: 1 });
+          else success({ coords: { latitude, longitude, accuracy: 5 }, timestamp: Date.now() });
+        });
+      };
+    }, { mode, point });
+    await page.goto(origin + "/sv/spas/14/");
+    assert.equal(await page.evaluate(async () => (await navigator.permissions.query({ name: "geolocation" })).state), "prompt");
+    const sort = page.locator('select[name="guide-sort"]');
+    const button = page.locator('[data-action="coverage-location"]');
+    const first = page.locator("#filtered-cards .card").first();
+    const reads = () => page.evaluate(() => Number(sessionStorage.getItem("test-location-reads")));
+    if (mode === "declined") {
+      await button.waitFor();
+      assert.equal(await sort.inputValue(), "name");
+      assert.equal(await reads(), 1);
+      await page.reload();
+      await button.waitFor();
+      assert.equal(await reads(), 1);
+      return;
+    }
+    await first.and(page.locator(`[data-facility="${id}"]`)).waitFor();
+    assert.equal(await sort.inputValue(), "nearest");
+    assert.equal(await button.isVisible(), false);
+    assert.equal(await reads(), 1);
+    assert.equal(await page.evaluate(() => localStorage.getItem("voltura-swim-location-use")), "used");
+    await page.goto(origin + "/sv/spas/");
+    await first.and(page.locator(`[data-facility="${id}"]`)).waitFor();
+    assert.equal(await sort.inputValue(), "nearest");
+    assert.equal(await button.isVisible(), false);
+    assert.equal(await reads(), 2);
   });
 });
 

@@ -29,12 +29,18 @@ export function formatDistance(kilometres: number, locale: Language, units: Dist
   return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value) + " " + unit;
 }
 
-export function installGuidance(nav: Pick<Navigator, "userAgent" | "platform" | "maxTouchPoints">, canPrompt = false): Message {
+type BrowserDevice = Pick<Navigator, "userAgent" | "platform" | "maxTouchPoints">;
+
+export function isAppleMobile(nav: BrowserDevice) {
+  return /iPhone|iPad|iPod/iu.test(nav.userAgent) || nav.platform === "MacIntel" && nav.maxTouchPoints > 1;
+}
+
+export function installGuidance(nav: BrowserDevice, canPrompt = false): Message {
   const agent = nav.userAgent;
   const embedded = /GSA\/|FBAN|FBAV|Instagram|Line\/|; wv\)|\bVersion\/.*Chrome\//iu.test(agent);
   const safari = !embedded && /Safari\//iu.test(agent) && /Version\//iu.test(agent) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/iu.test(agent);
   const chrome = !embedded && /Chrome\//iu.test(agent) && !/Edg|OPR|SamsungBrowser|Vivaldi|DuckDuckGo/iu.test(agent);
-  if (/iPhone|iPad|iPod/iu.test(agent) || nav.platform === "MacIntel" && nav.maxTouchPoints > 1) {
+  if (isAppleMobile(nav)) {
     return !embedded && /CriOS\//iu.test(agent) ? "installIOSChrome" : safari ? "ios" : "installIOSOther";
   }
   if (/Android/iu.test(agent)) return chrome ? "android" : "installAndroidOther";

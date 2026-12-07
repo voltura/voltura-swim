@@ -22,7 +22,8 @@ export function readLocationFix(position: GeolocationPosition, now = Date.now())
 }
 
 export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, received: (fix: LocationFix) => void,
-  failed: (error?: GeolocationPositionError) => void, firstFixPermission?: () => PermissionState | undefined) {
+  failed: (error?: GeolocationPositionError) => void, firstFixPermission?: () => PermissionState | undefined,
+  { stopOnDenial = false } = {}) {
   let active = true;
   let attempts = 0;
   const maxAttempts = firstFixPermission ? 3 : 2;
@@ -35,7 +36,7 @@ export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, re
 
   function retryOrFail(error?: GeolocationPositionError) {
     if (!active) return;
-    const permissionDenied = () => firstFixPermission?.() === "denied";
+    const permissionDenied = () => firstFixPermission?.() === "denied" || stopOnDenial && error?.code === 1;
     if (attempts < maxAttempts && !permissionDenied()) {
       // The first location grant and the device's first usable fix can arrive on separate attempts.
       const delay = attempts > 1 ? 2000 : error?.code === 1 ? 1000 : 0;

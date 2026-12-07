@@ -17,7 +17,7 @@ import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
 import type { SwimMap } from "./map";
 import { installMunicipalityHighlight } from "./municipality-map";
 import { operatorLogo } from "./operator-branding";
-import { formatLengths, installGuidance, languageFlags, type DistanceUnits } from "./preferences";
+import { formatLengths, installGuidance, isAppleMobile, languageFlags, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
 import { stockholmGuideText } from "./stockholm-50m-translations";
 import { longCourseOfficialLinks, stockholmCountyCode, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
@@ -54,6 +54,7 @@ const languageChoices: LanguagePreference[] = ["auto", ...Object.keys(languages)
 const favoritesKey = "voltura-swim-favorites";
 const favoritesCollapsedKey = "voltura-swim-favorites-collapsed";
 const directoryFiltersKey = "voltura-swim-directory-filters";
+const locationUseKey = "voltura-swim-location-use";
 const expandedListKey = "voltura-swim-expanded-list";
 const root = document.querySelector<HTMLElement>("#app")!;
 const publishedContent = root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
@@ -109,6 +110,7 @@ let stopLocationAcquisition: (() => void) | undefined;
 let stopLocationRefinement: (() => void) | undefined;
 let locationPermission: PermissionStatus | undefined;
 let locationPermissionChecked = false;
+let spaLocationRestoreAttempted = false;
 let map: SwimMap | undefined, mapSequence = 0;
 let revealFacilityMapOnMount = false;
 let installEvent: InstallEvent | undefined;
@@ -1971,7 +1973,7 @@ function syncGuideLocationButton() {
   if (!button) return;
   const focused = document.activeElement === button;
   button.hidden = view === "map" || !needsLocationRequest() ||
-    (guideDirectoryScope()?.spa === true && (!locationPermissionChecked || locationPermission?.state === "granted"));
+    (guideDirectoryScope()?.spa === true && (!locationPermissionChecked || locationPending || locationPermission?.state === "granted"));
   button.setAttribute("aria-disabled", String(locationPending));
   if (focused && button.hidden) root.querySelector<HTMLElement>('[data-view="list"]')?.focus({ preventScroll: true });
 }
@@ -1988,7 +1990,11 @@ function finishLocationFailure(showFeedback = false) {
   renderLocationResults();
 }
 
-function useLocation(complete?: (found: boolean) => void, showCoverageFeedback = false) {
+function rememberLocationUse(state: "used" | "denied") {
+  try { localStorage.setItem(locationUseKey, state); } catch {}
+}
+
+function useLocation(complete?: (found: boolean) => void, showCoverageFeedback = false, restoringAccess = false) {
   if (locationPending) return;
   const geo = navigator.geolocation;
   const request = ++locationRequest;
@@ -1999,7 +2005,10 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
   const rememberFailure = (error?: GeolocationPositionError) => {
     if (!isCurrent()) return;
     stopLocationAcquisition = undefined;
-    if (error?.code === 1) locationFix = undefined;
+    if (error?.code === 1) {
+      locationFix = undefined;
+      rememberLocationUse("denied");
+    }
     finishLocationFailure(showFeedback());
     complete?.(false);
   };
@@ -2008,6 +2017,7 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
     if (!isCurrent()) return;
     stopLocationAcquisition = undefined;
     locationFix = fix;
+    rememberLocationUse("used");
     if (filters.radius) { filters.county = ""; filters.municipality = ""; syncFilters(); }
     locationPending = false;
     renderLocationResults();
@@ -2023,17 +2033,32 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
   locationPending = true;
   if (complete || showFeedback()) renderLocationResults();
   stopLocationAcquisition = acquireLocation(geo, receive, rememberFailure,
-    locationFix ? undefined : () => locationPermission?.state);
+    locationFix ? undefined : () => locationPermission?.state, { stopOnDenial: restoringAccess });
 }
 
 function locationNeedsRefresh() {
   return !locationFix || Date.now() - locationFix.timestamp > locationRefreshAge;
 }
 
+function canRestoreSpaLocation() {
+  if (!locationPermissionChecked || spaLocationRestoreAttempted || !guideDirectoryScope()?.spa || !isAppleMobile(navigator)) return false;
+  const requested = new URLSearchParams(location.search).get("sort");
+  if (view === "list" && requested && requested !== "nearest") return false;
+  let priorUse: string | null = null;
+  try { priorUse = localStorage.getItem(locationUseKey); } catch {}
+  // iOS can report "prompt" until the page actually reads an existing location grant.
+  return priorUse !== "denied" && (priorUse === "used" || isInstalled() || requested === "nearest" || usesDistanceSort(sortPreference));
+}
+
 function refreshGrantedLocation() {
-  if (locationPending || !(locationPermission?.state === "granted" || !locationPermission && locationFix)
-    || document.visibilityState !== "visible" || !locationNeedsRefresh()) return false;
-  useLocation();
+  const permission = locationPermission?.state;
+  if (locationPending || permission === "denied" || document.visibilityState !== "visible" || !locationNeedsRefresh()) return false;
+  const restoringAccess = permission !== "granted" && !locationFix;
+  if (restoringAccess) {
+    if (!canRestoreSpaLocation()) return false;
+    spaLocationRestoreAttempted = true;
+  }
+  useLocation(undefined, restoringAccess, restoringAccess);
   return true;
 }
 
@@ -2046,6 +2071,7 @@ async function observeLocationPermission() {
       const state = permission.state;
       const revoked = previousState === "granted" && state === "denied";
       previousState = state;
+      if (state === "denied") rememberLocationUse("denied");
       syncGuideLocationButton();
       if (state === "granted") refreshGrantedLocation();
       // A prompt status can coexist with a successful one-time location result.
@@ -2063,9 +2089,10 @@ async function observeLocationPermission() {
     // Location remains available through Nearest when the browser cannot report permission status.
   } finally {
     locationPermissionChecked = true;
-    syncGuideLocationButton();
   }
-  if (!refreshGrantedLocation() && !selectedFacility && !coveragePage()) {
+  const refreshing = refreshGrantedLocation();
+  syncGuideLocationButton();
+  if (!refreshing && !selectedFacility && !coveragePage()) {
     const savedDistanceSort = !locationPermission && usesDistanceSort(sortPreference) ? sortPreference : undefined;
     if (savedDistanceSort) sort = savedDistanceSort;
     if (savedDistanceSort || filters.radius) useLocation();
