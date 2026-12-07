@@ -20,12 +20,19 @@ export const cities = [
 ].map(city => ({ ...city, name: municipalityName(city.code) }));
 
 export const cityPagePath = (slug: string) => `cities/${slug}/`;
-export const cityForMunicipality = (code: string) => cities.find(city => city.code === code);
-export function cityForPath(path: string) {
-  return cities.find(city => cityPagePath(city.slug) === path);
+export function municipalityPagePath(code: string) {
+  const city = cities.find(city => city.code === code);
+  return city ? cityPagePath(city.slug) : `municipalities/${code}/`;
 }
 
-export const cityPageTitle = (name: string, swedish: boolean) =>
-  swedish ? `Simhallar i ${name}` : `Swimming pools in ${name}`;
+export function municipalityForPath(path: string) {
+  const city = cities.find(city => cityPagePath(city.slug) === path);
+  if (city) return city;
+  const code = /^municipalities\/(\d{4})\/$/u.exec(path)?.[1];
+  if (!code || municipalityPagePath(code) !== path) return;
+  const name = municipalityName(code);
+  if (name) return { code, name };
+}
+
 export const facilityPageTitle = (name: string, area: string, swedish: boolean) =>
   swedish ? `${name} i ${area}` : `${name} in ${area}`;

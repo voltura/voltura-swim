@@ -3,10 +3,11 @@ import { addDays, localClock, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
 import { firstVisibleCard, observeCardWindow } from "./card-window";
 import { updateCountyMapTooltips } from "./county-map";
-import { coveragePage, coveragePath, coverageView, guideDirectoryScope, municipalityPath, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
+import { coveragePage, coveragePath, coverageView, guideDirectoryScope, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, type Filters, type Sort } from "./directory";
 import { bindFavoriteReorder } from "./favorite-order";
-import { cityForPath, cityPageTitle, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName } from "./geography";
+import { counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
+import { imageCredits, municipalityGuideTitle, spaGuideText } from "./guide-copy";
 import { areaPath, base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
@@ -20,6 +21,7 @@ import { formatLengths, installGuidance, languageFlags, type DistanceUnits } fro
 import { installPointerLight } from "./pointer-light";
 import { stockholmGuideText } from "./stockholm-50m-translations";
 import { longCourseOfficialLinks, stockholmCountyCode, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
+import { spaCountyForPath, spaPagePath } from "./spa-guides";
 import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
@@ -56,6 +58,7 @@ const expandedListKey = "voltura-swim-expanded-list";
 const root = document.querySelector<HTMLElement>("#app")!;
 const publishedContent = root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
 const publishedPath = location.pathname;
+const publishedLanguage = document.documentElement.lang;
 let jumpToFilteredResults = location.hash === filteredResultsHash;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
@@ -85,11 +88,11 @@ let cancelFavoriteReorder: (() => void) | undefined;
 const preferredLanguage = () => resolveLanguage(settings.language, navigator.languages);
 function pageLanguage(): Language {
   if (isSwedishPage()) return "sv";
-  const path = routedPath();
-  if (path === stockholmLongCoursePath || cityForPath(path)) return "en";
   const detailLanguage = facilityId() && detailHistory()?.detailLanguage;
   if (detailLanguage) return detailLanguage;
-  return preferredLanguage();
+  const preferred = preferredLanguage();
+  if (preferred === "sv" && guideDirectoryScope()) return "en";
+  return preferred;
 }
 let locale = pageLanguage();
 let catalogue: Catalog | undefined;
@@ -329,7 +332,8 @@ function restoreSettings(): Settings {
 }
 
 function hasLanguageVersion(path: string) {
-  return !path || path === poolMapPath || Boolean(selectedFacility) || path.startsWith("counties/") || Boolean(cityForPath(path));
+  return !path || path === poolMapPath || Boolean(selectedFacility) || path.startsWith("counties/") ||
+    Boolean(municipalityForPath(path)) || spaCountyForPath(path) !== undefined;
 }
 
 function syncPageLinks() {
@@ -393,9 +397,9 @@ function shell(content: string) {
   const swedish = isSwedishPage();
   const local = routedPath();
   const translatedUrl = pagePath(local, !swedish) + location.search + location.hash;
-  const guideArm = cityForPath(local)?.code ?? (local === stockholmLongCoursePath ? stockholmCountyCode : undefined);
+  const guideArm = municipalityForPath(local)?.code ?? (local === stockholmLongCoursePath ? stockholmCountyCode : spaCountyForPath(local));
   const armCredit = guideArm || selectedFacility || !local || local === poolMapPath
-    ? `<a href="${base}arms/credits.html${guideArm ? "#arm-" + guideArm : ""}">${locale === "sv" ? "Bildkällor" : "Image credits"}</a>` : "";
+    ? `<a href="${base}arms/credits.html${guideArm ? "#arm-" + guideArm : ""}">${e(imageCredits(locale))}</a>` : "";
   const translatedLink = hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${swedish ? "en" : "sv"}" lang="${swedish ? "en" : "sv"}"${swedish ? ' data-english-page' : ""}>${swedish ? "English" : "Svenska"}</a>` : "";
   const languageLabel = t("language");
   const languageTooltip = locale === "en" ? languageLabel : `${translate("en", "language")} · ${languageLabel}`;
@@ -569,7 +573,8 @@ function catalogueView(activeView = view, sampleCard?: string) {
   const example = sampleCard !== undefined;
   return `<div class="directory">
     <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
-    <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a></p></div>
+    <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a> <span aria-hidden="true">·</span>
+      <a href="${pagePath(spaPagePath())}">${e(spaGuideText(locale).title)}</a></p></div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <div class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${example ? "" : e(filters.query)}">
       <button type="button" class="icon-button search-clear" data-action="clear-search" aria-label="${tHtml("clearSearch")}"${example || !filters.query ? " hidden" : ""}>${icon("close", 19)}</button>
@@ -663,12 +668,14 @@ function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
   else if (!selectedFacility && !browse) document.title = directoryTitle();
   if (browse === "stockholm-50m") {
     document.title = `${stockholmGuideText(locale).title} · Voltura Swim`;
-  } else if (browse === "city") {
-    const city = cityForPath(routedPath());
-    if (city) document.title = `${cityPageTitle(city.name, locale === "sv")} · Voltura Swim`;
+  } else if (browse === "municipality") {
+    const municipality = municipalityForPath(routedPath());
+    if (municipality) document.title = `${municipalityGuideTitle(locale, municipality.name)} · Voltura Swim`;
+  } else if (browse === "spa") {
+    document.title = `${spaGuideText(locale, spaCountyForPath(routedPath())).title} · Voltura Swim`;
   } else if (browse) {
     const region = browse === "counties" ? countyName(readDirectoryArea().county) : "";
-    document.title = `${region ? cityPageTitle(region, locale === "sv") : t(browse === "statistics" ? "poolStatistics" : "browseCounties")} · Voltura Swim`;
+    document.title = `${region ? municipalityGuideTitle(locale, region) : t(browse === "statistics" ? "poolStatistics" : "browseCounties")} · Voltura Swim`;
   }
   if (selectedFacility) {
     content = venue ? detailMarkup(venue)
@@ -676,9 +683,10 @@ function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
         <p class="empty" role="status">${tHtml(loading ? "loading" : fetchFailed ? "failed" : "unknownFacility")}</p>
         ${fetchFailed ? `<button class="button" data-action="retry">${tHtml("retry")}</button>` : ""}`;
   }
-  const publishedCounty = routedPath().startsWith("counties/") && new URLSearchParams(location.search).get("view") !== "map";
-  if (!catalogue && !fetchFailed && publishedContent && location.pathname === publishedPath
-    && (selectedFacility || browse === "city" || publishedCounty)) {
+  const publishedGuide = (browse === "municipality" || browse === "spa" || routedPath().startsWith("counties/")) &&
+    new URLSearchParams(location.search).get("view") !== "map";
+  if (!catalogue && !fetchFailed && publishedContent && location.pathname === publishedPath && locale === publishedLanguage
+    && (selectedFacility || publishedGuide)) {
     content = publishedContent;
   }
   lastDetailMarkup = selectedFacility ? content : "";
@@ -781,7 +789,7 @@ function detailMarkup(venue: Facility) {
   const municipality = municipalityCode(venue);
   const county = municipality.slice(0, 2);
   const locations = [
-    { code: municipality, name: municipalityName(municipality), path: municipalityPath(county, municipality) },
+    { code: municipality, name: municipalityName(municipality), path: pagePath(municipalityPagePath(municipality)) },
     { code: county, name: countyName(county), path: coveragePath("counties", county) },
   ].filter(({ name }) => name);
   return detail + `<section class="detail nearby-pools" aria-labelledby="nearby-pools-heading">

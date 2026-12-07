@@ -77,6 +77,71 @@ async function openDirectory(page) {
   await page.locator("#filtered-cards .card").first().waitFor();
 }
 
+test("spa guides keep their county and spa scope in both languages", async t => {
+  const page = await openPage(t, { locale: "sv-SE" });
+  await page.goto(origin + "/sv/spas/");
+  await page.getByRole("heading", { name: "Spa och dagspa i Sverige" }).waitFor();
+  await page.locator('[data-facility="arken-art-garden-spa"]').waitFor({ state: "attached" });
+  await page.getByText("Dagspa per län", { exact: true }).click();
+  await page.getByRole("link", { name: "Stockholms län", exact: true }).click();
+  await page.getByRole("heading", { name: "Spa och dagspa i Stockholms län" }).waitFor();
+  await page.locator('[data-facility="centralbadet-stockholm"]').waitFor();
+  assert.equal(await page.locator('[data-facility="arken-art-garden-spa"]').count(), 0);
+  assert.equal(await page.locator(`[data-facility="${poolId}"]`).count(), 0);
+  await page.locator('footer a[hreflang="en"]').click();
+  await page.getByRole("heading", { name: "Day spas in Stockholm County" }).waitFor();
+  assert.equal(new URL(page.url()).pathname, "/spas/01/");
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://swim.voltura.se/spas/01/");
+  await page.locator('[data-facility="centralbadet-stockholm"]').waitFor();
+});
+
+test("the selected app language persists across spa and municipality guides", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/sv/spas/");
+  await page.locator('button[data-action="language"]').click();
+  await page.getByRole("button", { name: "Suomi", exact: true }).click();
+  await page.getByRole("heading", { name: "Päiväkylpylät Ruotsissa" }).waitFor();
+  await page.getByText("Päiväkylpylät lääneittäin", { exact: true }).click();
+  await page.getByRole("link", { name: "Stockholms län", exact: true }).click();
+  await page.getByRole("heading", { name: "Päiväkylpylät – Stockholms län" }).waitFor();
+  await page.reload();
+  await page.getByText("Näihin kylpylöihin voi tulla päiväkäynnille.", { exact: false }).waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"), "fi");
+  assert.equal(await page.title(), "Päiväkylpylät – Stockholms län · Voltura Swim");
+
+  const venue = page.locator('[data-facility="centralbadet-stockholm"]');
+  await venue.waitFor();
+  const density = page.locator('[data-action="density"]');
+  await density.click();
+  await venue.and(page.locator(".compact-card")).waitFor();
+  await density.click();
+  await venue.and(page.locator(".card:not(.compact-card)")).waitFor();
+  await page.locator('[data-view="map"]').click();
+  await page.locator(".leaflet-container").waitFor();
+  assert.equal(new URL(page.url()).search, "?view=map");
+
+  await page.goto(origin + "/municipalities/0182/");
+  await page.getByRole("heading", { name: "Uimapaikat – Nacka" }).waitFor();
+  await page.locator('[data-facility="medley-nacka-simhall"]').waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"), "fi");
+});
+
+test("county navigation opens a dedicated municipality guide with a scoped map", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/counties/01/");
+  await page.locator('.coverage-list a[href="/municipalities/0182/"]').click();
+  await page.getByRole("heading", { name: "Swimming pools in Nacka" }).waitFor();
+  await page.locator('[data-facility="medley-nacka-simhall"]').waitFor();
+  assert.equal(await page.locator(`[data-facility="${poolId}"]`).count(), 0);
+  await page.getByRole("button", { name: "Map", exact: true }).click();
+  await page.getByRole("button", { name: "Open fullscreen map" }).waitFor();
+  assert.equal(new URL(page.url()).search, "?view=map");
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://swim.voltura.se/municipalities/0182/");
+  await page.goto(origin + "/cities/stockholm/");
+  await page.getByRole("heading", { name: "Swimming pools in Stockholm" }).waitFor();
+  await page.locator(`[data-facility="${poolId}"]`).waitFor();
+});
+
 test("the directory keeps a search through pool and fullscreen map navigation", async t => {
   const page = await openPage(t);
   await openDirectory(page);

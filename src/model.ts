@@ -146,6 +146,13 @@ export function applyReviewedSpas(facilities: Facility[]) {
   }
 }
 
+export function backfillReviewedSpas(facilities: Facility[]) {
+  // Releases produced before spa classification still work with the bundled review.
+  if (!facilities.some(facility => facility.sections.some(section => section.spaSource))) {
+    applyReviewedSpas(facilities);
+  }
+}
+
 export function normalizeCatalogueTemperatures(catalogue: Catalog) {
   for (const facility of catalogue.facilities) {
     for (const section of facility.sections) {

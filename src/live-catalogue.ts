@@ -2,7 +2,7 @@ import { isCatalogue } from "./catalogue-schema.mjs";
 import { base } from "./html";
 import { cachedRelease, saveRelease } from "./release-cache";
 import type { Language } from "./i18n";
-import { applyReviewedSpas } from "./model";
+import { backfillReviewedSpas } from "./model";
 
 const root = import.meta.env.DEV ? base + "data/" : "https://voltura.se/swim/data/";
 const current = root + "current.v1.json";
@@ -27,10 +27,7 @@ async function parseCatalogue(response: Response, p?: Pointer) {
   if (!response.ok) throw new Error("Unavailable catalogue");
   const data: unknown = await response.json();
   if (!isCatalogue(data) || p && data.generatedAt !== p.generatedAt) throw new Error("Invalid release catalogue");
-  // Releases produced before spa classification still work with the bundled review.
-  if (!data.facilities.some(facility => facility.sections.some(section => section.spaSource))) {
-    applyReviewedSpas(data.facilities);
-  }
+  backfillReviewedSpas(data.facilities);
   return { data, release: p?.release ?? data.generatedAt };
 }
 export async function offlineCatalogue() {
