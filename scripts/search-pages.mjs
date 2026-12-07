@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { coverageRow } from "../src/coverage-list.ts";
 import { cities, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName, municipalityPagePath } from "../src/geography.ts";
-import { municipalityGuideTitle, spaGuideText } from "../src/guide-copy.ts";
+import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
 import { browseAreaParam, countyPagePath, escape as html, facilityPagePath, filteredResultsHash, href, poolMapPath, swedishPagePath } from "../src/html.ts";
 import { backfillReviewedSpas, publicLapLengths, swimmingLength } from "../src/model.ts";
 import { spaCountyIndexPath, spaFacilities, spaGuideCopy, spaPagePath } from "../src/spa-guides.ts";
@@ -157,8 +157,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     const spaDirectory = link(spaCountyIndexPath, spaDirectoryTitle);
     const spaRows = countiesWithSpas.map(({ code, name }) => {
       const count = spasByCounty.get(code).length;
-      const label = swedish ? (count === 1 ? "träff" : "träffar") : (count === 1 ? "result" : "results");
-      return coverageRow(base, code, name, pathFor(spaPagePath(code)), `${format.format(count)} ${label}`);
+      return coverageRow(base, code, name, pathFor(spaPagePath(code)), spaCountLabel(language, count));
     });
     await publish(spaCountyIndexPath, spaDirectoryTitle, spaGuideCopy("", language).description,
       `<p>${spaLink()}</p><ul class="coverage-list" role="list">${spaRows.join("")}</ul>`);

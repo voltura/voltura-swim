@@ -158,6 +158,31 @@ const copy = {
   },
 } satisfies Record<Language, GuideCopy>;
 
+const spaCounts: Record<Language, Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }> = {
+  en: { one: "{count} spa", other: "{count} spas" },
+  sv: { one: "{count} spa", other: "{count} span" },
+  da: { one: "{count} spa", other: "{count} spaer" },
+  de: { one: "{count} Spa", other: "{count} Spas" },
+  es: { one: "{count} spa", other: "{count} spas" },
+  fr: { one: "{count} spa", other: "{count} spas" },
+  is: { one: "{count} heilsulind", other: "{count} heilsulindir" },
+  it: { other: "{count} spa" },
+  ja: { other: "{count}件のスパ" },
+  nl: { one: "{count} spa", other: "{count} spa’s" },
+  nb: { other: "{count} spaanlegg" },
+  pl: { one: "{count} obiekt spa", few: "{count} obiekty spa", other: "{count} obiektów spa" },
+  fi: { one: "{count} päiväkylpylä", other: "{count} päiväkylpylää" },
+  "pt-BR": { one: "{count} spa", other: "{count} spas" },
+  "pt-PT": { one: "{count} spa", other: "{count} spas" },
+  "zh-TW": { other: "{count} 間水療場所" },
+};
+
+export function spaCountLabel(locale: Language, count: number) {
+  const labels = spaCounts[locale];
+  const plural = new Intl.PluralRules(locale).select(count);
+  return (labels[plural] ?? labels.other).replace("{count}", new Intl.NumberFormat(locale).format(count));
+}
+
 export function municipalityGuideTitle(locale: Language, name: string) {
   return copy[locale].municipality.replace("{name}", () => name);
 }

@@ -288,14 +288,14 @@ test("the day spas by county page uses the county rows, sorting and map", async 
   assert.match(await rows.first().innerText(), /Blekinge län/u);
   const sort = page.locator('select[name="coverage-sort"]');
   await sort.selectOption("count");
-  assert.match(await rows.first().innerText(), /Stockholms län\s+32 träffar/u);
+  assert.match(await rows.first().innerText(), /Stockholms län\s+32 span/u);
   assert.equal(await rows.first().locator("img").getAttribute("src"), "/arms/01.png");
   await page.getByRole("link", { name: "Karta", exact: true }).click();
   const map = page.locator(".county-map");
   const stockholm = map.getByRole("link", { name: "Stockholms län", exact: true });
   await stockholm.waitFor({ state: "attached" });
   assert.equal(await stockholm.getAttribute("href"), "/sv/spas/01/?view=map");
-  assert.match(await stockholm.getAttribute("data-tooltip"), /32 träffar/u);
+  assert.match(await stockholm.getAttribute("data-tooltip"), /32 span/u);
   assert.equal(await map.getByRole("link", { name: "Gotlands län", exact: true }).count(), 0);
   await stockholm.locator("text").click();
   await page.getByRole("heading", { name: "Spa och dagspa i Stockholms län" }).waitFor();

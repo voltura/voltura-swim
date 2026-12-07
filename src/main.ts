@@ -8,7 +8,7 @@ import { directionDestinations, directions, findFacilities, foldSearchText, init
 import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
 import { counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
-import { imageCredits, municipalityGuideTitle, spaGuideText } from "./guide-copy";
+import { imageCredits, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
 import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, isSwedishPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
@@ -1384,7 +1384,8 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     if (show) locationState.textContent = t(locationPending ? "locating" : guide ? "mapLocationUnavailable" : "locationFailed");
   }
   renderRatingsState();
-  const resultCount = !catalogue || waitingForLocation ? "" : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
+  const resultCount = !catalogue || waitingForLocation ? "" : guide?.spa ? spaCountLabel(locale, results.length)
+    : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
   if (count.textContent !== resultCount) count.textContent = resultCount;
   const filtering = renderChips(guide ? { ...initialFilters(), operator: guideOperator } : filters);
   if (!catalogue) {

@@ -1,6 +1,6 @@
 import { localClock } from "./availability";
 import { counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
-import { imageCredits, municipalityGuideTitle, spaGuideText } from "./guide-copy";
+import { imageCredits, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
 import { countyMap } from "./county-map";
 import { coverageRow } from "./coverage-list";
 import { areaAverage, sortCoverageAreas, summarizeCoverage, type CoverageSort } from "./coverage-sort";
@@ -158,8 +158,8 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const point = countyDirectory && !map && sort === "nearest" ? state.point : undefined;
   const facilities = spaDirectory ? spaFacilities(catalog.facilities) : catalog.facilities;
   const { totals, listedCount } = summarizeCoverage(facilities, state.ratings, point, spaDirectory);
-  const countLabel = (count: number) => t(spaDirectory ? (count === 1 ? "oneResult" : "results")
-    : (count === 1 ? "oneListedPool" : "listedPoolsCount"), { count });
+  const countLabel = (count: number) => spaDirectory ? spaCountLabel(locale, count)
+    : t(count === 1 ? "oneListedPool" : "listedPoolsCount", { count });
   const number = new Intl.NumberFormat(locale);
   const ratingNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const rows = (items: { code: string; name: string }[], url: (code: string) => string, showRatings = false, scrollButtons = false) =>
