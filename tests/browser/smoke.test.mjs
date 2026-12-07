@@ -298,6 +298,59 @@ test("county navigation opens a dedicated municipality guide with a scoped map",
   await page.locator(`[data-facility="${poolId}"]`).waitFor();
 });
 
+test("switching to Map reveals the whole map across the app", async t => {
+  const page = await openPage(t, { locale: "sv-SE", viewport: { width: 390, height: 620 }, reducedMotion: "reduce" });
+  const directoryToggle = 'button[data-view="map"]';
+  const countyToggle = ".county-switch a:last-child";
+  for (const [path, control, surface] of [
+    ["/sv/", directoryToggle, ".map-surface"],
+    ["/sv/spas/", directoryToggle, ".map-surface"],
+    ["/sv/spas/14/", directoryToggle, ".map-surface"],
+    ["/sv/municipalities/0182/", directoryToggle, ".map-surface"],
+    ["/sv/counties/01/50m/", directoryToggle, ".map-surface"],
+    ["/sv/counties/", countyToggle, ".county-map"],
+    ["/sv/counties/01/", countyToggle, ".municipality-map"],
+    ["/sv/spas/counties/", countyToggle, ".county-map"],
+    [`/sv/bad/${poolId}/`, 'button[data-tab="map"]', ".map-surface"],
+  ]) {
+    await page.goto(origin + path);
+    await page.locator(control).click();
+    if (surface === ".map-surface") await page.locator(".leaflet-container").waitFor();
+    await page.waitForFunction(selector => {
+      const map = document.querySelector(selector);
+      if (!map) return false;
+      const bounds = map.getBoundingClientRect();
+      const viewport = window.visualViewport;
+      const top = viewport?.offsetTop ?? 0;
+      const bottom = top + (viewport?.height ?? innerHeight);
+      return bounds.height > 0 && bounds.top >= top - 1 && bounds.bottom <= bottom + 1;
+    }, surface, { timeout: 5000 }).catch(error => { throw new Error(`Map was clipped on ${path}`, { cause: error }); });
+  }
+});
+
+test("county maps fit below the sticky header and restore scroll on reload", async t => {
+  const page = await openPage(t, { viewport: { width: 1100, height: 400 } });
+  await page.goto(origin + "/counties/");
+  await page.locator(".county-switch a:last-child").click();
+  await page.waitForFunction(() => {
+    const map = document.querySelector(".county-map")?.getBoundingClientRect();
+    const header = document.querySelector(".topbar")?.getBoundingClientRect();
+    return map && header && map.top >= header.bottom - 1 && map.bottom <= innerHeight + 1;
+  }, null, { timeout: 5000 });
+  assert(await page.evaluate(() => scrollY > 0));
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.reload();
+  await page.locator(".county-map").waitFor();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await page.evaluate(() => scrollY), 0);
+
+  await page.setViewportSize({ width: 1100, height: 1400 });
+  await page.goto(origin + "/spas/");
+  await page.locator('button[data-view="map"]').click();
+  await page.locator(".leaflet-container").waitFor();
+  assert.equal(await page.evaluate(() => scrollY), 0);
+});
+
 test("the directory keeps a search through pool and fullscreen map navigation", async t => {
   const page = await openPage(t);
   await openDirectory(page);

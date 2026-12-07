@@ -1,5 +1,6 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { revealMapSurface } from "./map-scroll";
 import type { DirectoryResult, Point } from "./directory";
 import type { Facility, Section } from "./model";
 import { icon } from "./icons";
@@ -468,24 +469,9 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       if (primarySectionId && !clusters) syncDetailMarkers();
     },
     revealOnPage() {
-      if (!primarySectionId) return;
-      const viewport = window.visualViewport;
-      const offsetTop = viewport?.offsetTop ?? 0;
-      const style = getComputedStyle(surface);
-      const top = offsetTop + (Number.parseFloat(style.scrollMarginTop) || 0);
-      const bottom = offsetTop + (viewport?.height ?? document.documentElement.clientHeight)
-        - (Number.parseFloat(style.scrollMarginBottom) || 0);
-      const height = bottom - top;
-      const frame = surface.getBoundingClientRect();
-      const frameFits = frame.height <= height;
-      const target = frameFits ? frame : markerBySection.get(primarySectionId)?.point.getElement()?.getBoundingClientRect();
-      if (!target) return;
-      const padding = Math.min(16, Math.max(0, (height - target.height) / 2));
-      const margin = frameFits ? 0 : padding;
-      const clippedBelow = target.bottom > bottom - margin;
-      if (!clippedBelow && target.top >= top + margin) return;
-      const distance = clippedBelow ? target.bottom - bottom + padding : target.top - top - padding;
-      window.scrollBy({ top: distance, behavior: "instant" });
+      revealMapSurface(surface, primarySectionId
+        ? () => markerBySection.get(primarySectionId)?.point.getElement()?.getBoundingClientRect()
+        : undefined);
     },
     highlightPrimaryPin(startedAt?: number) {
       primaryPulseStartedAt = startedAt;

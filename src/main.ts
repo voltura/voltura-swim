@@ -14,6 +14,7 @@ import { languages, resolveLanguage, translate, type Language, type LanguagePref
 import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
 import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
+import { arrivingFromMapLink, rememberMapNavigation, revealMapSurface } from "./map-scroll";
 import type { SwimMap } from "./map";
 import { installMunicipalityHighlight } from "./municipality-map";
 import { operatorLogo } from "./operator-branding";
@@ -112,7 +113,7 @@ let locationPermission: PermissionStatus | undefined;
 let locationPermissionChecked = false;
 let spaLocationRestoreAttempted = false;
 let map: SwimMap | undefined, mapSequence = 0;
-let revealFacilityMapOnMount = false;
+let revealMapOnMount = arrivingFromMapLink();
 let installEvent: InstallEvent | undefined;
 let installedHere = false;
 let activePhoto = 0;
@@ -629,6 +630,7 @@ function updateCoverage(page: BrowsePage | undefined = coveragePage()) {
   }
   const focused = main.contains(document.activeElement) ? document.activeElement : null;
   main.innerHTML = coverageMarkup(page);
+  revealCoverageMap();
   scheduleScrollUpdate();
   if (!focused) return;
   if (focused.matches('[data-action="back-to-top"]')) {
@@ -641,6 +643,16 @@ function updateCoverage(page: BrowsePage | undefined = coveragePage()) {
     : focused.matches('select[name="coverage-sort"]') ? sortControl
     : focused.matches("a[href]") ? [...main.querySelectorAll<HTMLElement | SVGElement>("a[href]")].find(link => link.getAttribute("href") === focused.getAttribute("href")) : undefined;
   control?.focus({ preventScroll: true });
+}
+
+function revealCoverageMap() {
+  if (!revealMapOnMount) return;
+  requestAnimationFrame(() => {
+    const surface = root.querySelector(".county-map, .municipality-map");
+    if (!revealMapOnMount || !surface) return;
+    revealMapOnMount = false;
+    revealMapSurface(surface);
+  });
 }
 
 function popularCoverage() {
@@ -665,9 +677,8 @@ function nearestCoverageArea() {
   return select?.value === "nearest";
 }
 
-function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
+function render({ restoreSearchFocus = true } = {}) {
   const listPosition = !selectedFacility && view === "list" ? expandedListPosition() : undefined;
-  revealFacilityMapOnMount = revealFacilityMap;
   const search = restoreSearchFocus ? root.querySelector<HTMLInputElement>("#query") : null;
   const selection = search && document.activeElement === search
     ? { start: search.selectionStart, end: search.selectionEnd, direction: search.selectionDirection } : undefined;
@@ -712,6 +723,7 @@ function render({ revealFacilityMap = false, restoreSearchFocus = true } = {}) {
   }
   lastDetailMarkup = selectedFacility ? content : "";
   root.innerHTML = shell(content);
+  revealCoverageMap();
   scheduleScrollUpdate();
   if (!selectedFacility && (!browse || guide)) {
     if (!guide) syncFilters();
@@ -1394,12 +1406,14 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   }
   history.scrollRestoration = "auto";
   if (!online) {
+    revealMapOnMount = false;
     map?.destroy();
     map = undefined;
     target.innerHTML = `<div class="empty">${tHtml("mapUnavailable")}</div>`;
     return;
   }
   if (!results.some(result => result.sections.some(section => section.location))) {
+    revealMapOnMount = false;
     ++mapSequence;
     map?.destroy();
     map = undefined;
@@ -1408,6 +1422,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   }
   if (map) {
     updateMap(map, results);
+    revealMountedMap(map);
     return;
   }
   mountMap(target, results, active => {
@@ -1425,11 +1440,15 @@ function renderDetailMap(venue: Facility, viewport?: ReturnType<SwimMap["viewpor
   const target = root.querySelector<HTMLElement>("#detail-map");
   if (!target) return;
   if (!navigator.onLine) {
+    revealMapOnMount = false;
     target.textContent = t("mapUnavailable");
     return;
   }
   const section = detailMapSection(venue, selectedArea());
-  if (!section?.location) return;
+  if (!section?.location) {
+    revealMapOnMount = false;
+    return;
+  }
   const context = ctx();
   const nearby = findNearbyPools(venue, section.location, context);
   const framingSections = new Set([section.id, ...nearby.map(pool => (pool.nearestSection ?? pool.sections[0]).id)]);
@@ -1438,12 +1457,14 @@ function renderDetailMap(venue: Facility, viewport?: ReturnType<SwimMap["viewpor
   if (map) updateMap(map, results, framingSections);
   else if (!target.querySelector("#map")) mountMap(target, results, active => {
     if (viewport) active.restoreViewport(viewport);
-    if (revealFacilityMapOnMount) {
-      revealFacilityMapOnMount = false;
-      active.revealOnPage();
-    }
     active.highlightPrimaryPin(viewport?.primaryPulseStartedAt);
   }, { primarySectionId: section.id, framingSections });
+}
+
+function revealMountedMap(active: SwimMap) {
+  if (!revealMapOnMount) return;
+  revealMapOnMount = false;
+  active.revealOnPage();
 }
 
 function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities>, afterMount: (active: SwimMap) => void,
@@ -1452,8 +1473,8 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
   const errorMessage = `<p class="map-error muted" hidden>${tHtml("mapUnavailable")}</p>`;
   const frame = `<div class="map-frame"><dialog id="map-surface" class="map-surface" aria-label="${tHtml("mapLabel")}" open>
       <div id="map" class="leaflet-shell" aria-label="${tHtml("mapLabel")}"></div></dialog></div>`;
-  // A late tile error must leave the revealed facility map in place.
-  target.innerHTML = primarySectionId ? frame + errorMessage : errorMessage + frame;
+  // A late tile error must leave the revealed map in place.
+  target.innerHTML = frame + errorMessage;
   const error = target.querySelector<HTMLElement>(".map-error")!;
   const container = target.querySelector<HTMLElement>("#map")!;
   const surface = target.querySelector<HTMLDialogElement>("#map-surface")!;
@@ -1471,8 +1492,10 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
     updateMap(map, results, detail?.framingSections);
     map.resize();
     afterMount(map);
+    revealMountedMap(map);
   }).catch(() => {
     if (sequence !== mapSequence || !container.isConnected) return;
+    revealMapOnMount = false;
     target.prepend(error);
     onError(true);
   });
@@ -1858,6 +1881,7 @@ function focusDirectoryReturn() {
 }
 
 function openPage(url: string, mapSection?: string) {
+  revealMapOnMount = false;
   const wasHome = !selectedFacility;
   const returnGuide = wasHome ? guideDirectoryScope() && location.href : detailHistory()?.returnGuide;
   if (wasHome) {
@@ -2217,9 +2241,19 @@ document.addEventListener("pointerdown", event => {
 }, true);
 
 document.addEventListener("click", event => {
-  const clicked = (event.target as Element).closest<HTMLElement>("button, a[data-nav], a[data-english-page]");
+  const target = event.target as Element;
+  const sameTab = !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+  const link = target.closest('a:is([href*="view=map"], [href*="/map/"]):not([data-nav], [download], [target]:not([target="_self"]))');
+  if (link && sameTab && !event.defaultPrevented) {
+    const destination = new URL(link.getAttribute("href")!, location.href);
+    if (destination.origin === location.origin && destination.href !== location.href &&
+      (isPoolMap(destination.pathname) || destination.searchParams.get("view") === "map")) {
+      rememberMapNavigation(destination);
+    }
+  }
+  const clicked = target.closest<HTMLElement>("button, a[data-nav], a[data-english-page]");
   if (!clicked) return;
-  if (clicked.hasAttribute("data-english-page") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+  if (clicked.hasAttribute("data-english-page") && sameTab) {
     settings.language = "en";
     saveSettings();
     return;
@@ -2241,12 +2275,13 @@ document.addEventListener("click", event => {
     root.querySelector<HTMLButtonElement>('#chips [data-remove="operator"]')?.focus();
     return;
   }
-  if (nav && clicked instanceof HTMLAnchorElement && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+  if (nav && clicked instanceof HTMLAnchorElement && sameTab) {
     event.preventDefault();
     openPage(clicked.href, clicked.dataset.mapSection);
   }
   if (nextView === "list" || nextView === "map") {
     view = nextView;
+    revealMapOnMount = nextView === "map";
     if (!guideDirectoryScope()) document.title = directoryTitle();
     root.querySelectorAll("[data-view]").forEach(button => button.setAttribute("aria-pressed", String((button as HTMLElement).dataset.view === view)));
     renderResults();
@@ -2272,7 +2307,8 @@ document.addEventListener("click", event => {
   if (isDetailTab(tab)) {
     history.replaceState({ ...detailHistory(), detailTab: tab }, "");
     detailTab = tab;
-    render({ revealFacilityMap: tab === "map" });
+    revealMapOnMount = tab === "map";
+    render();
     root.querySelector<HTMLElement>(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
   }
   if (photo !== undefined && venue) showPhoto(venue, Number(photo));
@@ -2604,6 +2640,7 @@ dialog.addEventListener("keydown", event => {
 });
 
 window.addEventListener("popstate", () => {
+  revealMapOnMount = false;
   const previous = selectedFacility;
   selectedFacility = facilityId();
   applySettings(pageLanguage());
