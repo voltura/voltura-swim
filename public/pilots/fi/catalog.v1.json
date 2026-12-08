@@ -20230,6 +20230,13 @@
               "publisher": "lapinlahdenlahde.fi",
               "caption": "Exteriör",
               "cover": true
+            },
+            {
+              "url": "https://lapinlahdenlahde.fi/wp-content/uploads/2022-2-4-Saunassa-Kirsi-Aalto-scaled.jpg",
+              "source": "https://lapinlahdenlahde.fi/en/the-lahde-sauna/",
+              "publisher": "Kirsi Aalto / Lapinlahden Lähde",
+              "caption": "Bastu",
+              "cover": false
             }
           ]
         }
