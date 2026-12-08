@@ -957,7 +957,16 @@
                 "url": "https://www.northiceland.is/en/experiences/bathing-wellness/geothermal-baths/the-beer-spa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.visitakureyri.is/static/gallery/bjorbodin-beer-spa/sm/crop-bjorbod-10.jpeg",
+              "source": "https://www.visitakureyri.is/en/moya/gallery/index/index/radstefnur/bjorbodin-beer-spa",
+              "publisher": "Visit Akureyri",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7538,6 +7547,27 @@
               "publisher": "The Reykjavík EDITION",
               "caption": "Spaavdelning",
               "cover": true
+            },
+            {
+              "url": "https://marriott.scene7.com/is/image/marriotts7prod/eb-rekeb-spa-facilities-31179:Pano-Hor?wid=1600&fit=constrain",
+              "source": "https://www.marriott.com/en-us/hotels/rekeb-the-reykjavik-edition/experiences/",
+              "publisher": "The Reykjavík EDITION",
+              "caption": "Relaxavdelning",
+              "cover": false
+            },
+            {
+              "url": "https://marriott.scene7.com/is/image/marriotts7prod/eb-rekeb-spa-facilities-28336:Pano-Hor?wid=1600&fit=constrain",
+              "source": "https://www.marriott.com/en-us/hotels/rekeb-the-reykjavik-edition/experiences/",
+              "publisher": "The Reykjavík EDITION",
+              "caption": "Relaxavdelning",
+              "cover": false
+            },
+            {
+              "url": "https://marriott.scene7.com/is/image/marriotts7prod/eb-rekeb-spa-11365-60025:Pano-Hor?wid=1600&fit=constrain",
+              "source": "https://www.marriott.com/en-us/hotels/rekeb-the-reykjavik-edition/experiences/",
+              "publisher": "The Reykjavík EDITION",
+              "caption": "Behandlingsrum",
+              "cover": false
             }
           ]
         }
@@ -7709,6 +7739,27 @@
               "publisher": "west.is",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--jkeFKSkt--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/jhkswpyywyjek16c3ysa",
+              "source": "https://www.west.is/is/thjonustur/saelingsdalslaug",
+              "publisher": "Visit West Iceland",
+              "caption": "Bubbelbad",
+              "cover": false
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--1DeCxCMK--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/k2iq3f8vjcqqgt0v7flv",
+              "source": "https://www.west.is/is/thjonustur/saelingsdalslaug",
+              "publisher": "Visit West Iceland",
+              "caption": "Utomhuspool",
+              "cover": false
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--2V6cGFKN--/c_limit,f_auto,q_auto:eco,w_2560/v1/ServiceProviders/eecg5pgvdaycpisg4ujp",
+              "source": "https://www.west.is/is/thjonustur/saelingsdalslaug",
+              "publisher": "Visit West Iceland",
+              "caption": "Utomhuspool",
+              "cover": false
             }
           ]
         }
@@ -12432,7 +12483,16 @@
           "contact": {
             "phone": "433 9910",
             "phoneSource": "https://laug.is/laug/sundlaug-olafsvikur"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://static.wixstatic.com/media/050f48_61f61c12039c455c951ee48eba4be4fe~mv2.jpg/v1/fill/w_996,h_665,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/050f48_61f61c12039c455c951ee48eba4be4fe~mv2.jpg",
+              "source": "https://www.arkiteo.is/sundlaug-olafsvikur",
+              "publisher": "Arkiteo",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12592,7 +12652,16 @@
             "phoneSource": "https://laug.is/laug/sundlaug-raufarhafnar",
             "email": "manouck@nordurthing.is",
             "emailSource": "https://laug.is/laug/sundlaug-raufarhafnar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://nordicnatura.is/wp-content/uploads/2018/06/sundlaug-raufarhofn.jpg",
+              "source": "https://nordicnatura.is/en/portfolio-posts/sundlaugin-a-raufarhofn/",
+              "publisher": "Nordic Natura",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12760,7 +12829,16 @@
             "phoneSource": "https://laug.is/laug/sundlaug-saudarkroks",
             "email": "sundlaug@skagafjordur.is",
             "emailSource": "https://laug.is/laug/sundlaug-saudarkroks"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.skagafjordur.is/static/gallery/sundlaugsaudarkroks/xs/sundlaug.jpg",
+              "source": "https://www.skagafjordur.is/is/frettir/formleg-opnun-1-afanga-sundlaugar-saudarkroks",
+              "publisher": "Skagafjörður",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13523,7 +13601,16 @@
             "phoneSource": "https://laug.is/laug/sundlaug-svalbardsstrandar",
             "email": "postur@svalbardsstrond.is",
             "emailSource": "https://laug.is/laug/sundlaug-svalbardsstrandar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.svalbardsstrond.is/static/news/md/eaa2f289-404f-4bf7-aed1-c628ba4f1ff2.jpg",
+              "source": "https://www.svalbardsstrond.is/is/mannlifid/frettir/undirbuningur-opnunar-sundlaugar-i-fullum-gangi",
+              "publisher": "Svalbarðsstrandarhreppur",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
