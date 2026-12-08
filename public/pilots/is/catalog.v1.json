@@ -9360,9 +9360,9 @@
               "notes": [],
               "source": {
                 "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-                "checkedAt": "2026-12-08T00:13:27.411Z"
+                "checkedAt": "2026-12-08T14:20:26.671Z"
               },
-              "validFrom": "2026-12-08",
+              "validFrom": "2026-12-07",
               "validTo": "2027-05-31"
             },
             {
@@ -9548,7 +9548,7 @@
           "sources": {
             "hours": {
               "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-              "checkedAt": "2026-12-08T00:13:27.411Z"
+              "checkedAt": "2026-12-08T14:20:26.671Z"
             },
             "facts": {
               "url": "https://laug.is/laug/stefanslaug",
@@ -11368,9 +11368,9 @@
               "notes": [],
               "source": {
                 "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-                "checkedAt": "2026-12-08T00:13:27.411Z"
+                "checkedAt": "2026-12-08T14:20:26.671Z"
               },
-              "validFrom": "2026-12-08",
+              "validFrom": "2026-12-07",
               "validTo": "2027-05-31"
             },
             {
@@ -11546,7 +11546,7 @@
           "sources": {
             "hours": {
               "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-              "checkedAt": "2026-12-08T00:13:27.411Z"
+              "checkedAt": "2026-12-08T14:20:26.671Z"
             },
             "facts": {
               "url": "https://laug.is/laug/sundlaug-eskifjardar",
@@ -15822,9 +15822,9 @@
               "notes": [],
               "source": {
                 "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-                "checkedAt": "2026-12-08T00:13:27.411Z"
+                "checkedAt": "2026-12-08T14:20:26.671Z"
               },
-              "validFrom": "2026-12-08",
+              "validFrom": "2026-12-07",
               "validTo": "2027-05-14"
             },
             {
@@ -15957,7 +15957,7 @@
           "sources": {
             "hours": {
               "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-              "checkedAt": "2026-12-08T00:13:27.411Z"
+              "checkedAt": "2026-12-08T14:20:26.671Z"
             },
             "facts": {
               "url": "https://laug.is/laug/sundlaugin-faskrudsfirdi",

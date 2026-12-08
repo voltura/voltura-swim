@@ -2,6 +2,8 @@ import { load } from "cheerio";
 
 const normalized = value => value.replace(/\s+/gu, " ").trim();
 const dateIn = (source, timeZone) => new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
+// The reviewed regular timetables cover this edition, including days before a refresh.
+const editionStart = "2026-12-07";
 const asDate = (d, m, y) => y + "-" + m.padStart(2, "0") + "-" + d.padStart(2, "0");
 
 function interval(value) {
@@ -49,7 +51,7 @@ export function parseFinnishCityPool(html, source, id) {
   }
   const today = dateIn(source, "Europe/Helsinki");
   const until = "2027-01-07";
-  if (today < "2026-12-07" || today > until) throw new Error("Finnish city timetable needs review for the next edition");
+  if (today < editionStart || today > until) throw new Error("Finnish city timetable needs review for the next edition");
   const week = Array(7).fill(null);
   const dated = new Map();
   const lines = candidate.text().split("\n").map(normalized).filter(Boolean).slice(1);
@@ -69,7 +71,7 @@ export function parseFinnishCityPool(html, source, id) {
     const [, label, d, m, y, d2, m2, y2, value] = match;
     const from = asDate(d, m, y);
     const to = d2 ? asDate(d2, m2, y2) : from;
-    if (from > until || to < today) continue;
+    if (from > until || to < editionStart) continue;
     if (!/^(?:Joulu|Tapaninpäivä|Uudenvuoden|Loppiai|Uintikilpailut|Allasosasto|Uimahalli on kilpailukäytössä|Aikajakso)/u.test(label)) {
       throw new Error("Unknown Finnish schedule exception: " + label);
     }
@@ -108,8 +110,8 @@ export function parseFinnishCityPool(html, source, id) {
     ["Kassan aukiolo", "entry", 0],
   ];
   const hours = definitions.map(([label, kind, offset]) =>
-    regularHours(label, kind, week.map((slots, index) => applyWomenOnly(open(slots, offset), index)), today, until, source));
-  const days = new Set([...finHolidayDays.filter(day => day >= today), ...dated.keys()]);
+    regularHours(label, kind, week.map((slots, index) => applyWomenOnly(open(slots, offset), index)), editionStart, until, source));
+  const days = new Set([...finHolidayDays.filter(day => day >= editionStart), ...dated.keys()]);
   const exceptions = definitions.flatMap(([, kind, offset]) => [...days].sort().map(day => {
     const record = dated.get(day);
     if (!record) return { from: day, to: day, kind, unconfirmed: true };
@@ -155,7 +157,7 @@ export function parseReykjavikPool(html, source, id) {
   const prose = normalized($("main, [role='main']").text());
   const today = dateIn(source, "Atlantic/Reykjavik");
   const until = "2027-01-06";
-  if (!prose.includes("Afgreiðslutímar á almennum frídögum 2026") || today < "2026-12-07" || today > until) {
+  if (!prose.includes("Afgreiðslutímar á almennum frídögum 2026") || today < editionStart || today > until) {
     throw new Error("Missing reviewed Reykjavík holiday edition");
   }
   const tables = readTables($);
@@ -179,7 +181,7 @@ export function parseReykjavikPool(html, source, id) {
     }
     return { from: day, to: day, kind: "swim", intervals: icelandInterval(rows[0][holidayColumn]) };
   });
-  return { hours: [regularHours("Almennur opnunartími", "swim", week, today, until, source)], exceptions };
+  return { hours: [regularHours("Almennur opnunartími", "swim", week, editionStart, until, source)], exceptions };
 }
 
 const kopavogurPools = { "is-sundlaug-kopavogs": "kopavogslaug", "is-salalaug": "salalaug" };
@@ -194,7 +196,7 @@ export function parseKopavogurPool(html, source) {
   const until = "2027-01-06";
   const winter = $("main p").toArray().map(node => normalized($(node).text())).filter(line => line.startsWith("Vetrartími"));
   const slots = winter[0]?.match(/^Vetrartími \(1\. október til 30\. apríl\)\s*Mánudaga til föstudaga kl\. (\d{2}:\d{2}) til (\d{2}:\d{2})\s*Laugar- og sunnudaga kl\. (\d{2}:\d{2}) til (\d{2}:\d{2})$/u);
-  if (winter.length !== 1 || !slots || today < "2026-12-07" || today > until) throw new Error("Missing reviewed Kópavogur winter timetable");
+  if (winter.length !== 1 || !slots || today < editionStart || today > until) throw new Error("Missing reviewed Kópavogur winter timetable");
   const tables = readTables($).filter(table => table[0]?.[0] === "Dagsetning" && table[0]?.[1] === "Opnunartími");
   if (tables.length !== 1) throw new Error("Missing Kópavogur holiday table");
   const [work, weekend] = [interval(slots[1] + "-" + slots[2]), interval(slots[3] + "-" + slots[4])];
@@ -207,7 +209,7 @@ export function parseKopavogurPool(html, source) {
     }
     return { from: day, to: day, kind: "swim", intervals: icelandInterval(rows[0][1]) };
   });
-  return { hours: [regularHours("Vetraropnun", "swim", [work, work, work, work, work, weekend, weekend].map(i => [i]), today, until, source)], exceptions };
+  return { hours: [regularHours("Vetraropnun", "swim", [work, work, work, work, work, weekend, weekend].map(i => [i]), editionStart, until, source)], exceptions };
 }
 
 const hafnarfjordurPools = {
@@ -228,7 +230,7 @@ export function parseHafnarfjordurPool(html, source, id) {
   const groups = id === "is-sundholl-hafnarfjardar"
     ? [["Mánudaga–föstudaga", 5], ["Laugardag–sunnudag", 2]]
     : [["Mánudaga–fimmtudaga", 4], ["Föstudaga", 1], ["Laugardaga", 1], ["Sunnudaga", 1]];
-  if (today < "2026-12-07" || today > until || weekly.length !== groups.length) {
+  if (today < editionStart || today > until || weekly.length !== groups.length) {
     throw new Error("Missing reviewed Hafnarfjörður weekly timetable");
   }
   const week = groups.flatMap(([label, days], index) => {
@@ -243,7 +245,7 @@ export function parseHafnarfjordurPool(html, source, id) {
     if (rows.length !== 1 || rows[0].length !== 2) throw new Error("Missing Hafnarfjörður holiday: " + holidays[index]);
     return { from: day, to: day, kind: "swim", intervals: icelandInterval(rows[0][1]) };
   });
-  return { hours: [regularHours("Almennur opnunartími", "swim", week, today, until, source)], exceptions };
+  return { hours: [regularHours("Almennur opnunartími", "swim", week, editionStart, until, source)], exceptions };
 }
 
 export const ouluHoursUrl = "https://www.ouka.fi/en/swimming-pools";
@@ -276,7 +278,7 @@ export function parseOuluPool(html, source, directoryHtml = "") {
   if (headings.length !== 1 || table.length !== 1 ||
       !lines.some(line => line.includes("sisäänpääsy päättyy tuntia ennen hallin sulkeutumista.") &&
         line.includes("kuntoiluaika päättyy 30 minuuttia ennen hallin sulkemista.")) ||
-      today < "2026-12-07" || today > until) throw new Error("Missing Oulu timetable or current holiday edition");
+      today < editionStart || today > until) throw new Error("Missing Oulu timetable or current holiday edition");
   const ambiguousDays = [];
   const week = table.find("tr").toArray().map((row, index) => {
     const [day, span, note] = $(row).children("td").toArray().map(cell => normalized($(cell).text()));
@@ -312,7 +314,7 @@ export function parseOuluPool(html, source, directoryHtml = "") {
     const value = normalized(epiphany.children("div").text());
     dated.set(until, value === "Suljettu" ? [] : [interval(value)]);
   }
-  for (let date = new Date(today); date.toISOString().slice(0, 10) <= until; date.setUTCDate(date.getUTCDate() + 1)) {
+  for (let date = new Date(editionStart); date.toISOString().slice(0, 10) <= until; date.setUTCDate(date.getUTCDate() + 1)) {
     const day = date.toISOString().slice(0, 10);
     if (!dated.has(day) && (day === until || ambiguousDays.includes((date.getUTCDay() + 6) % 7))) dated.set(day, null);
   }
@@ -323,8 +325,8 @@ export function parseOuluPool(html, source, directoryHtml = "") {
   };
   return {
     hours: kinds.map(([label, kind, offset]) =>
-      regularHours(label, kind, week.map(span => [offsetEnd(span, offset)]), today, until, source)),
-    exceptions: [...dated].filter(([day]) => day >= today).flatMap(([day, spans]) => kinds.map(([, kind, offset]) =>
+      regularHours(label, kind, week.map(span => [offsetEnd(span, offset)]), editionStart, until, source)),
+    exceptions: [...dated].filter(([day]) => day >= editionStart && day <= until).flatMap(([day, spans]) => kinds.map(([, kind, offset]) =>
       ({ from: day, to: day, kind, ...(spans ? { intervals: spans.map(span => offsetEnd(span, offset)) } : { unconfirmed: true }) }))),
   };
 }

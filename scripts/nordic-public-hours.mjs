@@ -43,8 +43,9 @@ export function parseBergenPool(html, source, id) {
     throw new Error("Bergen closure notice requires review");
   }
   const day = dateIn(source, "Europe/Oslo");
+  const from = "2026-12-07";
   const until = "2026-12-22";
-  if (day < "2026-12-07" || day > until) throw new Error("Bergen holiday or next season timetable requires review");
+  if (day < from || day > until) throw new Error("Bergen holiday or next season timetable requires review");
   const weekFor = (lines, expected) => {
     const result = Array.from({ length: 7 }, () => []);
     const matchDays = /^(?:åpent\s+|åpningstid for badegjester:\s*)?(mandag|tirsdag|onsdag|torsdag|fredag|lørdag(?:er)?|søndag)(?: og (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag))?\s*:?\s*klokken\s+/iu;
@@ -70,19 +71,19 @@ export function parseBergenPool(html, source, id) {
       throw new Error("New Bergen exception requires review");
     }
     const exceptions = alerts.length ? [{ from: "2026-12-17", to: "2026-12-17", kind: "swim", floor: 1140 }] : [];
-    return { hours: [timetable("Publikumsbading", "swim", weekFor(rows, [1, 3, 5, 6]), day, until, source)], exceptions };
+    return { hours: [timetable("Publikumsbading", "swim", weekFor(rows, [1, 3, 5, 6]), from, until, source)], exceptions };
   }
   if (id === "no-ortun") {
     const training = rows.findIndex(line => line.startsWith("Treningsbasseng - temperatur:"));
     const teaching = rows.findIndex(line => line.startsWith("Opplæringsbasseng - temperatur:"));
     if (training < 0 || teaching <= training) throw new Error("Missing separate Ortun timetables");
     return { hours: [
-      timetable("Treningsbasseng", "swim", weekFor(rows.slice(training + 1, teaching), [2, 5, 6]), day, until, source, { poolLength: 25, poolKind: "lap" }),
-      timetable("Opplæringsbasseng", "swim", weekFor(rows.slice(teaching + 1), [0, 5, 6]), day, until, source, { poolLength: 16.75, poolKind: "teaching" }),
+      timetable("Treningsbasseng", "swim", weekFor(rows.slice(training + 1, teaching), [2, 5, 6]), from, until, source, { poolLength: 25, poolKind: "lap" }),
+      timetable("Opplæringsbasseng", "swim", weekFor(rows.slice(teaching + 1), [0, 5, 6]), from, until, source, { poolLength: 16.75, poolKind: "teaching" }),
     ], exceptions: [] };
   }
   const expected = id === "no-garnes" ? [5] : id === "no-stemmemyren-svommehall" ? [2] : [1, 3, 5, 6];
-  return { hours: [timetable("Publikumsbading", "swim", weekFor(rows, expected), day, until, source)], exceptions: [] };
+  return { hours: [timetable("Publikumsbading", "swim", weekFor(rows, expected), from, until, source)], exceptions: [] };
 }
 
 const stavangerPaths = {
@@ -160,8 +161,9 @@ export function parseAarhusPool(html, source, id) {
   const title = id === "dk-aarhus-svoemmestadion" ? "Normale åbningstider" : "Åbningstider";
   const regular = headings(title).filter((_, node) => /^Mandag/iu.test(text($(node).next("p").text())));
   const today = dateIn(source, "Europe/Copenhagen");
+  const startDate = "2026-12-07";
   const endDate = "2027-01-03";
-  if (regular.length !== 1 || today < "2026-12-07" || today > endDate) {
+  if (regular.length !== 1 || today < startDate || today > endDate) {
     throw new Error("Missing reviewed Aarhus winter edition");
   }
   const paragraphs = main.find("p").toArray().map(node => text($(node).text()));
@@ -234,20 +236,20 @@ export function parseAarhusPool(html, source, id) {
   }
   const definitions = [["Offentlig svømning", "swim", 20], ["Sidste indgang", "entry", 45]];
   const hours = definitions.map(([label, kind, offset]) => timetable(label, kind,
-    schedule.map((slot, i) => deadline(slot, offset, spanien && [1, 3].includes(i))), today, endDate, source));
+    schedule.map((slot, i) => deadline(slot, offset, spanien && [1, 3].includes(i))), startDate, endDate, source));
   const exceptions = definitions.flatMap(([, kind, offset]) => [...holidayDays].map(([day, slots]) => ({
     from: day, to: day, kind, intervals: deadline(slots, offset, spanien && [1, 3].includes(weekday(day))),
   })));
   if (!stadium) return { hours, exceptions };
 
   const shortOnOpeningDay = paragraphs.some(line => line === "7. december er der kortbaner");
-  if (shortOnOpeningDay && today === "2026-12-07") holidayDays.set(today, schedule[0]);
+  if (shortOnOpeningDay) holidayDays.set(startDate, schedule[0]);
   const lapSchedules = [25, 50].map(length => {
-    const isLength = date => ([1, 2].includes(weekday(date)) || shortOnOpeningDay && date === "2026-12-07" ? 25 : 50) === length;
+    const isLength = date => ([1, 2].includes(weekday(date)) || shortOnOpeningDay && date === startDate ? 25 : 50) === length;
     const label = length === 25 ? "Kortbane 25 m" : "Langbane 50 m";
     const week = schedule.map((slots, index) => ([1, 2].includes(index) ? 25 : 50) === length ? deadline(slots, 20) : []);
     return {
-      hours: timetable(label, "swim", week, today, endDate, source, { poolLength: length }),
+      hours: timetable(label, "swim", week, startDate, endDate, source, { poolLength: length }),
       exceptions: [...holidayDays].map(([day, slots]) => ({
         from: day, to: day, label, kind: "swim", intervals: isLength(day) ? deadline(slots, 20) : [],
       })),

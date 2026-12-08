@@ -97,9 +97,10 @@ test("Espoo distinguishes the ticket gate, pool exit and unconfirmed holiday dat
   const html = `<main><p>Kassan aukioloajat:<br>– ma-pe 7.00-20.00<br>– la-su 9.00-19.00<br>
     Jouluaatto: 24.12.2026 - 6.00-11.00<br>Joulupäivä: 25.12.2026 suljettu</p>
     <p>Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen.</p></main>`;
-  const source = { url: "https://example.test/leppavaaran-uimahalli", checkedAt: "2026-12-07T17:00:00Z" };
+  const source = { url: "https://example.test/leppavaaran-uimahalli", checkedAt: "2026-12-08T17:00:00Z" };
   const { hours: [swim, entry], exceptions } = parseFinnishCityPool(html, source, "fi-leppavaaran-uimahalli");
   const section = { exceptions, holidays: [] };
+  assert.deepEqual(hoursFor(section, swim, "2026-12-07"), [{ start: 420, end: 1240 }]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-24"), [{ start: 360, end: 700 }]);
   assert.deepEqual(hoursFor(section, entry, "2026-12-24"), [{ start: 360, end: 660 }]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-25"), []);
@@ -113,9 +114,10 @@ test("Oulu applies dated Christmas hours and withholds contradictory weekday hou
     <p>ti-pe 22. - 25.12.2026 suljettu<br>la 26.12. ja su 27.12. avoinna klo 8.00 - 15.15<br>
     to 31.12.2026 avoinna klo 6.15 - 15.00<br>pe 1.1.2027 suljettu</p>
     <p>Palvelupiste suljetaan ja sisäänpääsy päättyy tuntia ennen hallin sulkeutumista. Uinti- ja kuntoiluaika päättyy 30 minuuttia ennen hallin sulkemista.</p></div>`;
-  const source = { url: "https://example.test/oulu", checkedAt: "2026-12-07T17:00:00Z" };
+  const source = { url: "https://example.test/oulu", checkedAt: "2026-12-08T17:00:00Z" };
   const { hours: [swim, entry], exceptions } = parseOuluPool(html, source);
   const section = { exceptions, holidays: [] };
+  assert.deepEqual(hoursFor(section, swim, "2026-12-07"), [{ start: 375, end: 1290 }]);
   assert.equal(hoursFor(section, swim, "2026-12-13"), null);
   assert.deepEqual(hoursFor(section, swim, "2026-12-22"), []);
   assert.deepEqual(hoursFor(section, swim, "2026-12-27"), [{ start: 480, end: 885 }]);
@@ -136,9 +138,10 @@ test("Hafnarfjörður reads each pool's holiday table independently of its regul
     <table><tr><th>Frídagar</th><th>Opnunartímar</th></tr>
     ${["Þorláksmessa", "Aðfangadagur jóla", "Jóladagur", "Annar í jólum", "Gamlársdagur", "Nýársdagur"]
     .map((day, i) => `<tr><td>${day}</td><td>${i % 3 === 2 ? "Lokað" : "06:30–11.00"}</td></tr>`).join("")}</table></main>`;
-  const source = { url: "https://example.test/pool", checkedAt: "2026-12-07T17:00:00Z" };
+  const source = { url: "https://example.test/pool", checkedAt: "2026-12-08T17:00:00Z" };
   const { hours: [swim], exceptions } = parseHafnarfjordurPool(html, source, "is-sundholl-hafnarfjardar");
   const section = { exceptions, holidays: [] };
+  assert.deepEqual(hoursFor(section, swim, "2026-12-07"), [{ start: 390, end: 1260 }]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-19"), []);
   assert.deepEqual(hoursFor(section, swim, "2026-12-26"), [{ start: 390, end: 660 }]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-25"), []);
@@ -155,8 +158,9 @@ test("Reykjavík matches independent holiday columns and refuses missing holiday
     <table>${row(["Frídagur", ...columns.slice().reverse()])}
     ${["23. desember", "24. desember", "25. desember", "26. desember", "31. desember", "1. janúar"].map(d =>
       row([d + " - frídagur 2027", ...columns.map((_, i) => i === 1 ? "Lokað" : "08:00–13:00")])).join("")}</table></div>`;
-  const source = { url: reykjavikHoursUrl, checkedAt: "2026-12-07T17:00:00Z" };
+  const source = { url: reykjavikHoursUrl, checkedAt: "2026-12-08T17:00:00Z" };
   const { hours, exceptions } = parseReykjavikPool(html, source, "is-sundholl-reykjavikur");
+  assert.deepEqual(hoursFor({ exceptions, holidays: [] }, hours[0], "2026-12-07"), [{ start: 390, end: 1320 }]);
   assert.deepEqual(hoursFor({ exceptions, holidays: [] }, hours[0], "2026-12-25"), []);
   assert.throws(() => parseReykjavikPool(html.replace("25. desember", "27. desember"), source, "is-sundholl-reykjavikur"),
     /Missing exact Reykjavík holiday/);
@@ -167,12 +171,13 @@ test("Kópavogur marks Christmas Day unconfirmed when the pool's table omits it"
     Laugar- og sunnudaga kl. 08:00 til 18:00</p><table><tr><th>Dagsetning</th><th>Opnunartími</th></tr>
     ${["Þorláksmessa","Aðfangadagur","Annar í jólum","Gamlársdagur","Nýársdagur"].map(n => `<tr><td>${n}</td><td>08:00–12:00</td></tr>`).join("")}
     </table></main>`;
-  const { hours, exceptions } = parseKopavogurPool(html, { url: "https://example.test", checkedAt: "2026-12-07T17:00:00Z" });
+  const { hours, exceptions } = parseKopavogurPool(html, { url: "https://example.test", checkedAt: "2026-12-08T17:00:00Z" });
+  assert.deepEqual(hoursFor({ exceptions, holidays: [] }, hours[0], "2026-12-07"), [{ start: 390, end: 1320 }]);
   assert.equal(hoursFor({ exceptions, holidays: [] }, hours[0], "2026-12-25"), null);
 });
 
 test("Bergen publishes separate Ortun hours and keeps the previous check when a venue disappears", async () => {
-  const now = new Date("2026-12-07T17:00:00Z");
+  const now = new Date("2026-12-08T17:00:00Z");
   const source = { url: bergenHoursUrl, checkedAt: now.toISOString() };
   const html = `<div class="accordion__item"><h2>Ortun svømmehall</h2>
     <p>Treningsbasseng - temperatur: 27 grader</p>
@@ -180,6 +185,8 @@ test("Bergen publishes separate Ortun hours and keeps the previous check when a 
     <p>Opplæringsbasseng - temperatur: over 30 grader</p>
     <p>Mandag: Klokken 14.30–17.30<br>Lørdag: Klokken 09.00–14.30<br>Søndag: Klokken 10.00–14.30</p></div>`;
   const { hours } = parseBergenPool(html, source, "no-ortun");
+  assert.deepEqual(hoursFor({ exceptions: [], holidays: [] }, hours[0], "2026-12-07"), []);
+  assert.deepEqual(hoursFor({ exceptions: [], holidays: [] }, hours[1], "2026-12-07"), [{ start: 870, end: 1050 }]);
   assert.equal(hours[0].poolLength, 25);
   assert.deepEqual(hours[0].week[0], []);
   assert.deepEqual(hours[1].week[0], [{ start: 870, end: 1050 }]);
@@ -215,8 +222,9 @@ test("Aarhus preserves the adult-only switch and applies exact holiday closures"
     Lørdag kl. 10.00-15.00 + voksensvømning 15-18<br>Søndag kl. 10.00-15.00</p>
     <h3>Juleåbningstider</h3><ul><li>21.-23. december kl. 10.00-15.00</li><li>24., 25. og 26. december LUKKET</li>
     <li>27.-30. december kl. 10.00-15.00</li><li>31. december LUKKET</li><li>1. januar LUKKET</li></ul></main>`;
-  const source = { url: "https://example.test/gellerupbadet", checkedAt: "2026-12-07T17:00:00Z" };
+  const source = { url: "https://example.test/gellerupbadet", checkedAt: "2026-12-08T17:00:00Z" };
   const { hours, exceptions } = parseAarhusPool(html, source, "dk-gellerupbadet");
+  assert.deepEqual(hoursFor({ exceptions, holidays: [] }, hours[0], "2026-12-07"), [{ start: 360, end: 700 }]);
   assert.deepEqual(hours[1].week[5], [{ start: 600, end: 900 }, {
     start: 900, end: 1035, restricted: true, note: "Voksensvømning",
   }]);
