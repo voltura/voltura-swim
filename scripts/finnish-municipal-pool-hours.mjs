@@ -55,7 +55,7 @@ function parseFinnishWeek(html, source, { exitRule, swimOffset, entryOffset, exc
   const $ = load(html);
   $("br").replaceWith("\n");
   const page = normalized($("main").text());
-  if (!page.includes(exitRule)) throw new Error("Missing public swim exit rule");
+  if (!page.toLowerCase().includes(exitRule.toLowerCase())) throw new Error("Missing public swim exit rule");
   const paragraphs = $("main p");
   const candidate = paragraphs.filter((_, n) => finWeekLine.test(normalized($(n).text().split("\n")[0] ?? "")) || normalized($(n).text()).includes("– ma"));
   // DRAFT: the timetable-block selector is not yet verified against live HTML.
