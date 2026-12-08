@@ -1279,9 +1279,262 @@
             9.2556059
           ],
           "website": "https://alhede-hallerne.dk/svoemmehal/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 540
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 600
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "restricted": true,
+                    "note": "Voksenaften fra 18 år"
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 600
+                  },
+                  {
+                    "start": 870,
+                    "end": 990
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "På børnenes præmisser"
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 780
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 780
+                  }
+                ]
+              ],
+              "notes": [
+                "Der kaldes op 15 min. før lukketid"
+              ],
+              "source": {
+                "url": "https://alhede-hallerne.dk/",
+                "checkedAt": "2026-12-08T10:47:45.264Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 540
+                },
+                {
+                  "start": 900,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 900,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 600
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 780
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 780
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 540
+                },
+                {
+                  "start": 900,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 900,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 600
+                },
+                {
+                  "start": 900,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 660
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 780
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "label": "Julens åbningstider i svømmehallen",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 780
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -1292,6 +1545,26 @@
               "lanesSource": {
                 "url": "https://svomning.dk/haller/haller_info.php?id=217&tilf=111",
                 "checkedAt": "2026-12-07T15:38:04.198Z"
+              },
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://alhede-hallerne.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:47:45.264Z"
+              }
+            },
+            {
+              "name": "Lille varmtvandsbassin",
+              "kind": "leisure",
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://alhede-hallerne.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:47:45.264Z"
               }
             }
           ],
@@ -1313,8 +1586,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://alhede-hallerne.dk/svoemmehal/",
-              "checkedAt": ""
+              "url": "https://alhede-hallerne.dk/",
+              "checkedAt": "2026-12-08T10:47:45.264Z"
             },
             "facts": {
               "url": "https://svomning.dk/haller/haller_info.php?id=217&tilf=111",
@@ -1335,9 +1608,36 @@
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://alhede-hallerne.dk/svoemmehal/"
+              },
+              {
+                "title": "Julens åbningstider i svømmehallen",
+                "url": "https://alhede-hallerne.dk/julens-aabningstider-i-svoemmehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://godadgang.dk/pictures/regs/39424.jpg",
+              "source": "https://godadgang.dk/faktaark/alhedens-idraets-og-kulturcenter-svoemmehal-14109",
+              "publisher": "God Adgang",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://godadgang.dk/pictures/regs/39426.jpg",
+              "source": "https://godadgang.dk/faktaark/alhedens-idraets-og-kulturcenter-svoemmehal-14109",
+              "publisher": "God Adgang",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://godadgang.dk/pictures/regs/39427.jpg",
+              "source": "https://godadgang.dk/faktaark/alhedens-idraets-og-kulturcenter-svoemmehal-14109",
+              "publisher": "God Adgang",
+              "caption": "Vattenrutschbana",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -6029,7 +6329,23 @@
                 "url": "https://feriecentersamso.dk/aktiviteter/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://feriecentersamso.dk/wp-content/uploads/2025/04/dsc00293-beskaaret_72_2903.jpg",
+              "source": "https://feriecentersamso.dk/aktiviteter/gratis-aktiviteter/",
+              "publisher": "Camping og Feriecenter Samsø",
+              "caption": "Utomhuspool",
+              "cover": true
+            },
+            {
+              "url": "https://feriecentersamso.dk/wp-content/uploads/2025/05/galleri_9_3092.jpg",
+              "source": "https://feriecentersamso.dk/aktiviteter/gratis-aktiviteter/",
+              "publisher": "Camping og Feriecenter Samsø",
+              "caption": "Bastu",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -9245,7 +9561,16 @@
                 "url": "https://www.vestfynssvoemmeklub.dk/priser-info/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://glamsdalen.dk/wp-content/uploads/2022/05/Billede_slider_svoemmehal-1152x649.jpg",
+              "source": "https://glamsdalen.dk/faciliteter/",
+              "publisher": "Glamsdalens Idrætsefterskole",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10762,10 +11087,261 @@
             55.7809482,
             9.6905497
           ],
-          "website": "https://hedenstedcentret.dk/",
-          "hours": [],
+          "website": "https://hedenstedcentret.dk/svoemmehal/",
+          "hours": [
+            {
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 480,
+                    "note": "Baneopdelt morgensvømning uden brug af vipper"
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480,
+                    "note": "Baneopdelt morgensvømning uden brug af vipper"
+                  },
+                  {
+                    "start": 840,
+                    "end": 960,
+                    "note": "Banesvømning uden leg eller brug af vipper"
+                  },
+                  {
+                    "start": 960,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480,
+                    "note": "Baneopdelt morgensvømning uden brug af vipper"
+                  },
+                  {
+                    "start": 1085,
+                    "end": 1260,
+                    "restricted": true,
+                    "note": "Wellness for voksne og børn over 13 år ledsaget af en voksen"
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480,
+                    "note": "Baneopdelt morgensvømning uden brug af vipper"
+                  },
+                  {
+                    "start": 960,
+                    "end": 1065,
+                    "note": "Kun det store bassin er åbent til banesvømning. Ingen spring fra vipper."
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480,
+                    "note": "Baneopdelt morgensvømning uden brug af vipper"
+                  },
+                  {
+                    "start": 1085,
+                    "end": 1260,
+                    "restricted": true,
+                    "note": "Wellness for voksne og børn over 13 år ledsaget af en voksen"
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 840
+                  }
+                ]
+              ],
+              "notes": [
+                "Opkald 15 minutter før lukketid. Derefter 15 minutter til sidste omklædning."
+              ],
+              "source": {
+                "url": "https://hedenstedcentret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 840,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480,
+                  "note": "Baneopdelt morgensvømning uden brug af vipper"
+                },
+                {
+                  "start": 660,
+                  "end": 840
+                },
+                {
+                  "start": 1080,
+                  "end": 1260,
+                  "restricted": true,
+                  "note": "Wellness for voksne og børn over 13 år ledsaget af en voksen"
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480,
+                  "note": "Baneopdelt morgensvømning uden brug af vipper"
+                },
+                {
+                  "start": 660,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 840,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480,
+                  "note": "Baneopdelt morgensvømning uden brug af vipper"
+                },
+                {
+                  "start": 660,
+                  "end": 840
+                },
+                {
+                  "start": 1080,
+                  "end": 1260,
+                  "restricted": true,
+                  "note": "Wellness for voksne og børn over 13 år ledsaget af en voksen"
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "label": "Julens åbningstider i svømmehallen",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -10774,23 +11350,79 @@
               "kind": "lap",
               "lanes": 6,
               "lanesSource": {
-                "url": "https://svomning.dk/haller/haller_info.php?id=188&tilf=111",
-                "checkedAt": "2026-12-07T15:38:04.198Z"
+                "url": "https://hedenstedcentret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
+              },
+              "temperature": [
+                27,
+                27
+              ],
+              "temperatureSource": {
+                "url": "https://hedenstedcentret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
+              }
+            },
+            {
+              "name": "Øvelsesbassin",
+              "kind": "teaching",
+              "temperature": [
+                31,
+                31
+              ],
+              "temperatureSource": {
+                "url": "https://hedenstedcentret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
+              }
+            },
+            {
+              "name": "Babybassin",
+              "kind": "leisure",
+              "temperature": [
+                33,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://hedenstedcentret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
+              }
+            },
+            {
+              "name": "Loungepool",
+              "kind": "leisure",
+              "temperature": [
+                38,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://hedenstedcentret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://hedenstedcentret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://hedenstedcentret.dk/aabningstider/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://hedenstedcentret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T10:49:36.372Z"
+              }
             },
             "divingTower": {
               "available": true,
@@ -10804,8 +11436,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://hedenstedcentret.dk/",
-              "checkedAt": ""
+              "url": "https://hedenstedcentret.dk/svoemmehal/",
+              "checkedAt": "2026-12-08T10:49:36.372Z"
             },
             "facts": {
               "url": "https://svomning.dk/haller/haller_info.php?id=188&tilf=111",
@@ -10821,14 +11453,29 @@
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Babysvømning for 0–3 år tirsdag kl. 14–16."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
-                "url": "https://hedenstedcentret.dk/"
+                "url": "https://hedenstedcentret.dk/svoemmehal/"
+              },
+              {
+                "title": "Julens åbningstider i svømmehallen",
+                "url": "https://hedenstedcentret.dk/aabningstider/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hedenstedcentret.dk/wp-content/uploads/2025/02/DSC01043-scaled.jpg",
+              "source": "https://hedenstedcentret.dk/svoemmehal/",
+              "publisher": "Hedensted Centret",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12331,7 +12978,16 @@
                 "url": "https://herlev.dk/borger/boern-unge-og-familier/skole/skoler-i-herlev/ferieplan-folkeskolerne"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.herlev.dk/herlevkommune/Media/638684732556532170/Rutchebane.png",
+              "source": "https://go.herlev.dk/hjortespringbadet/faciliteter",
+              "publisher": "Herlev Kommune",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },

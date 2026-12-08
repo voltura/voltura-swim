@@ -9201,5 +9201,68 @@
       "caption": "Entré",
       "cover": true
     }
+  ],
+  "dk-alhede-hallernes-svoemmehal": [
+    {
+      "url": "https://godadgang.dk/pictures/regs/39424.jpg",
+      "source": "https://godadgang.dk/faktaark/alhedens-idraets-og-kulturcenter-svoemmehal-14109",
+      "publisher": "God Adgang",
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://godadgang.dk/pictures/regs/39426.jpg",
+      "source": "https://godadgang.dk/faktaark/alhedens-idraets-og-kulturcenter-svoemmehal-14109",
+      "publisher": "God Adgang",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://godadgang.dk/pictures/regs/39427.jpg",
+      "source": "https://godadgang.dk/faktaark/alhedens-idraets-og-kulturcenter-svoemmehal-14109",
+      "publisher": "God Adgang",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-feriecenter-samso": [
+    {
+      "url": "https://feriecentersamso.dk/wp-content/uploads/2025/04/dsc00293-beskaaret_72_2903.jpg",
+      "source": "https://feriecentersamso.dk/aktiviteter/gratis-aktiviteter/",
+      "publisher": "Camping og Feriecenter Samsø",
+      "caption": "Utomhuspool",
+      "cover": true
+    },
+    {
+      "url": "https://feriecentersamso.dk/wp-content/uploads/2025/05/galleri_9_3092.jpg",
+      "source": "https://feriecentersamso.dk/aktiviteter/gratis-aktiviteter/",
+      "publisher": "Camping og Feriecenter Samsø",
+      "caption": "Bastu"
+    }
+  ],
+  "dk-glamsbjerg-svoemmehal": [
+    {
+      "url": "https://glamsdalen.dk/wp-content/uploads/2022/05/Billede_slider_svoemmehal-1152x649.jpg",
+      "source": "https://glamsdalen.dk/faciliteter/",
+      "publisher": "Glamsdalens Idrætsefterskole",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "dk-hedenstedcentret": [
+    {
+      "url": "https://hedenstedcentret.dk/wp-content/uploads/2025/02/DSC01043-scaled.jpg",
+      "source": "https://hedenstedcentret.dk/svoemmehal/",
+      "publisher": "Hedensted Centret",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "dk-hjortespringbadet": [
+    {
+      "url": "https://cdn.herlev.dk/herlevkommune/Media/638684732556532170/Rutchebane.png",
+      "source": "https://go.herlev.dk/hjortespringbadet/faciliteter",
+      "publisher": "Herlev Kommune",
+      "caption": "Vattenrutschbana",
+      "cover": true
+    }
   ]
 }
