@@ -13633,7 +13633,53 @@
             56.315236,
             10.31602
           ],
-          "hours": [],
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 780,
+                    "note": "Motionssvømning med banetov"
+                  },
+                  {
+                    "start": 780,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 510,
+                    "end": 570,
+                    "note": "Motionssvømning med banetov"
+                  },
+                  {
+                    "start": 570,
+                    "end": 750
+                  }
+                ]
+              ],
+              "notes": [
+                "Åbningstiderne følger Hornslet Skoles ferieplan og lukkedage."
+              ],
+              "source": {
+                "url": "https://hornsletif.dk/svoemning/svoemning-offentlig-adgang/",
+                "checkedAt": "2026-12-08T11:26:56.872Z"
+              }
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -13668,7 +13714,7 @@
           "sources": {
             "hours": {
               "url": "https://hornsletif.dk/svoemning/svoemning-offentlig-adgang/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-08T11:26:56.872Z"
             },
             "facts": {
               "url": "https://hornsletif.dk/svoemning/svoemning-offentlig-adgang/",
