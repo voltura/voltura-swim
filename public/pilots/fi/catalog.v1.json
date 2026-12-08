@@ -31964,6 +31964,20 @@
               "preview": "https://www.myhelsinki.fi/wp-content/uploads/2024/09/af5f5904-b74b-436f-96cd-ae07c6ecacd2.jpg",
               "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://liikunta2.content.api.hel.fi/app/uploads/sites/9/2024/09/a7df3693-medium_sisaliikunta_lapset_ja_nuoret_pirkkolan_uimahalli_2023_kuva_aki_rask_111.jpg",
+              "source": "https://liikunta.hel.fi/fi/articles/aikuiset/maksuttomia-lyhytkursseja-%E2%94%80-aamuherattelya-luontoliikuntaa-vahvaa-kehoa-ja-naisten-liikuntastarttia",
+              "publisher": "Aki Rask / Helsingin kaupunki",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://liikunta2.content.api.hel.fi/app/uploads/sites/9/2023/06/5fe3ceb8-vesiliikunta_pirkkolan_uimahalli_2022_kuva_maarit_hohteri_141.jpgmuokattu-1024x683.jpg",
+              "source": "https://liikunta.hel.fi/fi/pages/liikuntapaikat/uimahallit",
+              "publisher": "Maarit Hohteri / Helsingin kaupunki",
+              "caption": "Simbassäng",
+              "cover": false
             }
           ]
         }
