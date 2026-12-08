@@ -85,8 +85,8 @@ export function parseFjardabyggdPool(html, source, slug) {
   const tables = readTables($, elements);
   if (tables.length !== 1) throw new Error("Expected exactly one Fjarðabyggð timetable for " + pool.heading);
   const rows = tables[0];
-  const winter = rows.filter(row => /^Vetur /u.test(row[0] ?? ""));
-  const summer = rows.filter(row => /^Sumar /u.test(row[0] ?? ""));
+  const winter = rows.filter(row => (row[0] ?? "").startsWith("Vetur "));
+  const summer = rows.filter(row => (row[0] ?? "").startsWith("Sumar "));
   if (winter.length !== 1 || summer.length !== 1) {
     throw new Error("Missing Fjarðabyggð winter/summer rows for " + pool.heading);
   }

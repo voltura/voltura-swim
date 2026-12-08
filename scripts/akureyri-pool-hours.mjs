@@ -64,7 +64,7 @@
 import { load } from "cheerio";
 import {
   buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,
-  elementLines, findHeadings, holidayName, icelandInterval, normalized,
+  findHeadings, holidayName, icelandInterval, normalized,
   parseWeekdayLine, readTables, regularHours, requireSeasonLabel,
   sectionElements, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";

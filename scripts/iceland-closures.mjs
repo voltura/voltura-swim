@@ -65,7 +65,7 @@ export function validateIcelandClosures(records = icelandClosures) {
       throw new Error(`Iceland closure ${record.slug} has no sources`);
     }
     for (const source of record.sources) {
-      if (!/^https:\/\//u.test(source.url)) throw new Error(`Iceland closure ${record.slug} has a non-HTTPS source`);
+      if (!source.url.startsWith("https://")) throw new Error(`Iceland closure ${record.slug} has a non-HTTPS source`);
       if (!source.note) throw new Error(`Iceland closure ${record.slug} source missing note`);
     }
     if (record.reopening !== null) throw new Error(`Iceland closure ${record.slug} claims a reopening date — re-verify`);

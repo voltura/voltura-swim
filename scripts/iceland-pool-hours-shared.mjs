@@ -96,7 +96,6 @@ const DAY_TOKENS = [
 // Þriðjudagar, …) as used in the Skeiðalaug hours table. Longest tokens
 // first so "mánudagar" wins over "mánudag".
 const DAY_TOKEN_SOURCE = DAY_TOKENS.map(([token]) => token).join("|");
-const DAY_TOKEN_RE = new RegExp(`^(${DAY_TOKEN_SOURCE})$`, "iu");
 
 function dayIndex(token) {
   const clean = normalized(token).toLowerCase();
@@ -172,7 +171,6 @@ export function parseDayValuePairs(text, prefix) {
   const valueSource = `(?:lokað(?:\\s*\\(closed\\))?|\\d{1,2}(?:[:.]\\d{2})?\\s*(?:[-–—]|til)\\s*\\d{1,2}(?:[:.]\\d{2})?(?:\\s*og\\s*\\d{1,2}(?:[:.]\\d{2})?\\s*(?:[-–—]|til)\\s*\\d{1,2}(?:[:.]\\d{2})?)?)`;
   const pairRe = new RegExp(`(${labelSource})\\s*:\\s*(${valueSource})`, "giu");
   const found = new Map();
-  let consumed = "";
   let match;
   while ((match = pairRe.exec(rest)) !== null) {
     const [, label, value] = match;
@@ -182,7 +180,6 @@ export function parseDayValuePairs(text, prefix) {
       if (found.has(index)) throw new Error("Duplicate Icelandic weekday in: " + text);
       found.set(index, slots);
     }
-    consumed += match[0];
   }
   if (!found.size) throw new Error("No Icelandic weekday pairs in: " + text);
   const leftover = rest.replace(pairRe, "").replace(/[\s,]/gu, "");

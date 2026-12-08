@@ -42,7 +42,7 @@
 import { load } from "cheerio";
 import {
   buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,
-  elementLines, findHeadings, normalized, parseWeekdayLine, regularHours,
+  elementLines, findHeadings, parseWeekdayLine, regularHours,
   requireSeasonLabel, sectionElements, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
@@ -62,11 +62,6 @@ const WINTER_LABELS = [
   "Vetraropnun, 1. september til 15. júní",
   "Vetraropnun, 1. september til 31. maí",
 ];
-const SUMMER_LABELS = [
-  "Sumaropnun, 15. júní til 31. ágúst",
-  "Sumaropnun, 1. júní til 31. ágúst",
-];
-
 // Read one "Opnunartími*" section: a season heading line followed by
 // weekday lines. Returns { season, groups }. `seasonHeading` is a RegExp
 // matching the season line (e.g. /^Vetraropnun,/). Lines after the next

@@ -100,7 +100,7 @@ test("assertNordicCoverage refuses to publish below 75% with failures", () => {
 });
 
 const venue = (slug, parse) => ({ slug, url: `https://example.is/${slug}`, parse });
-const okParse = html => ({ hours: [{ label: "parsed", kind: "swim", week: [], validFrom: "2026-12-08", validTo: "2027-01-31", source: null, notes: [] }], exceptions: [] });
+const okParse = () => ({ hours: [{ label: "parsed", kind: "swim", week: [], validFrom: "2026-12-08", validTo: "2027-01-31", source: null, notes: [] }], exceptions: [] });
 
 test("refreshNordicVenues: a fetch throw in one venue must not stop the others", async () => {
   const logs = [];
