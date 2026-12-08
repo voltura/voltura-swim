@@ -9512,6 +9512,12 @@
               "publisher": "ferdalag.is",
               "caption": "Geotermisk bassäng",
               "cover": true
+            },
+            {
+              "url": "https://www.fjardabyggd.is/cdn/transforms/_1260xAUTO_crop_center-center_none/12672/stefanslaug.avif?v=1768223463",
+              "source": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
+              "publisher": "Fjarðabyggð",
+              "caption": "Flygfoto över Stefánslaugs utomhusbassänger"
             }
           ]
         }
@@ -15907,7 +15913,16 @@
             "phoneSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
             "email": "sund.fask@fjardabyggd.is",
             "emailSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.fjardabyggd.is/cdn/transforms/Sundlaugar/_768xAUTO_crop_center-center_none/504099218_10234429040481491_5828774774268006258_n.jpg?v=1774289963",
+              "source": "https://www.fjardabyggd.is/tilkynningar/opnunartimar-i-sundlauginni-a-faskrudsfirdi-yfir-franska-daga",
+              "publisher": "Fjarðabyggð",
+              "caption": "Simhallens fasad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
