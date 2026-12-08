@@ -465,7 +465,16 @@
                 "url": "https://www.atlanterhavsbadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.atlanterhavsbadet.no/media/tbsnoijz/foto_per_kvalvik-per_kvalvik_20160623114959_7716.jpg?width=748&height=442",
+              "source": "https://www.atlanterhavsbadet.no/om-oss/atlanterhavsbadet/",
+              "publisher": "Per Kvalvik",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1100,7 +1109,16 @@
                 "url": "https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vkvas.no/wp-content/uploads/2019/05/9-Bakkenteigen-Sv%C3%B8mmehall-665x435.jpg",
+              "source": "https://www.vkvas.no/prosjektreferanser/bakkenteigen-svommehall-horten/",
+              "publisher": "Bakkenteigen Svømmehall",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2053,7 +2071,16 @@
               }
             ]
           },
-          "address": "Parkgata 11B, 6003 Ålesund"
+          "address": "Parkgata 11B, 6003 Ålesund",
+          "photos": [
+            {
+              "url": "https://bybadet.no/imager/images/20682/sv%C3%B8mmebasseng_e58182653a5a450f0e103040abd4f757.jpg",
+              "source": "https://bybadet.no/fasiliteter",
+              "publisher": "Bybadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2659,7 +2686,16 @@
                 "url": "https://www.fetsk.no/folkebad/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.lillestrom.kommune.no/globalassets/mediaflow/svommebasseng-dalen-skole.webp",
+              "source": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/dalen-svommehall/",
+              "publisher": "Dalen svømmehall",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2724,7 +2760,16 @@
                 "url": "https://dampsaga-bad.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://dampsaga-bad.no/wp-content/uploads/2024/06/IMG_5063-768x1024.webp",
+              "source": "https://dampsaga-bad.no/spa",
+              "publisher": "Dampsaga Bad & Gym",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3075,7 +3120,16 @@
                 "url": "https://drammensbadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://drammensbadet.no/wp-content/uploads/2025/03/hinderloype.jpg",
+              "source": "https://drammensbadet.no/bad/",
+              "publisher": "Drammensbadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3772,6 +3826,15 @@
           "location": [
             59.049709641063416,
             10.019720843104809
+          ],
+          "photos": [
+            {
+              "url": "https://static.thatsup.website/364/37885/_DSF1767-HDR.jpg?v=1718715526",
+              "source": "https://farrisbad.no/om-farris-bad-spa",
+              "publisher": "Farris Bad",
+              "caption": "Simbassäng",
+              "cover": true
+            }
           ]
         }
       ]
@@ -4512,7 +4575,16 @@
                 "url": "https://svom.no/svommehall/forsand-svommehall"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.prod.website-files.com/684bdb280de9c4d2beaab17c/68665d471dc10ec70216a940_Forsand%20Sv%C3%B8mmehall.jpg",
+              "source": "https://www.aktivisandnes.no/aktivitet/ta-en-tur-i-svommehallen",
+              "publisher": "Sandnes kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6706,7 +6778,16 @@
               }
             ]
           },
-          "address": "Håkons gate 7, 9405 Harstad"
+          "address": "Håkons gate 7, 9405 Harstad",
+          "photos": [
+            {
+              "url": "https://grottebadet.no/wp-content/uploads/2018/05/eksterior-1024x682.jpg",
+              "source": "https://grottebadet.no/om-oss/",
+              "publisher": "Grottebadet",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7733,7 +7814,16 @@
                 "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.asplanviak.no/content/uploads/2024/10/Hjeltefjorden-arena_foto_Foto_Sindre-Ellingsen_1-1600x900.jpg",
+              "source": "https://www.asplanviak.no/prosjekter/hjeltefjorden-arena-symjehall/",
+              "publisher": "Sindre Ellingsen",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9548,7 +9638,16 @@
                 "url": "https://visithelgeland.com/no/product/kippermoen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://visithelgeland.com/app/uploads/2024/01/foto_-kjetil-nesje_-hovedbasseng-169-1024x576.jpg",
+              "source": "https://visithelgeland.com/no/product/kippermoen/",
+              "publisher": "Kjetil Nesje",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9621,7 +9720,16 @@
                 "url": "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.lorenskog.kommune.no/handlers/bv.ashx/ia61410d4-f3c1-4f0e-a1a6-14dacee70987/w1200/q1196/k2d5dfd94fef5/badstue.jpg",
+              "source": "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/fasiliteter/",
+              "publisher": "Lørenskog kommune",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9900,7 +10008,16 @@
                 "url": "https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://g.acdn.no/obscura/API/dynamic/r1/cue/tr_2000_2000_s_f/1744720966000/glomda/2025/4/15/12/5_19_1487129_svein4%2B%25281%2529.jpg?chk=167000",
+              "source": "https://www.glomdalen.no/dette-er-status-for-kongsbadet-vi-ma-forholde-oss-til-den-okonomiske-hverdagen/s/80-19-11418",
+              "publisher": "Kongsvinger kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10296,7 +10413,16 @@
                 "url": "https://www.kragero.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrett/apningstider-svommehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.visittelemark.info/imageresizer/?image=%2Fdmsimgs%2FF5EF7A73FD2D2D93FB80CB088B172DA49BECC0F9.jpg&action=ProductDetailProFullWidth&crop=4A166111A6CA2AD15D88F26EF2",
+              "source": "https://www.visittelemark.info/kragero/ting-a-gjore/kragero-svommehall-p514183",
+              "publisher": "Kragerø kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13478,7 +13604,16 @@
                 "url": "https://www.norefjellskiogspa.no/apningstider/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.norefjellskiogspa.no/wp-content/uploads/2026/02/Spa-16-683x1024.jpg",
+              "source": "https://www.norefjellskiogspa.no/spa/",
+              "publisher": "Norefjell Ski & Spa",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13552,7 +13687,16 @@
                 "url": "https://ovre-eiker.kommune.no/tjenester/kultur-og-fritid/idrett-og-aktivitet/svommehaller/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://ovre-eiker.kommune.no/handlers/bv.ashx/i093e3d32-e592-4d67-866a-94a66f08307b/w1200/q1189/kc2b33f47ca6f/img_0499.jpeg",
+              "source": "https://ovre-eiker.kommune.no/nyheter/gleder-du-deg-til-a-bade-i-ny-svommehall.5648.aspx",
+              "publisher": "Øvre Eiker kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14212,7 +14356,16 @@
                 "url": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sel.kommune.no/handlers/bv.ashx/e1/ibb580ffb-cb6a-4cb3-936e-8f41a24d4bd6/w1200/h630/q39975/k23a6b641468b/otta-svommehall2.jpg",
+              "source": "https://www.sel.kommune.no/aktuelt/otta-svommehall-apner-for-publikumsbading-tirsdag-2-september.97987.aspx",
+              "publisher": "Sel kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16273,7 +16426,16 @@
                 "url": "https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/ssp/image/fetch/w_698,q_100,c_fill/https://www.eidsvoll.kommune.no/globalassets/aeidsvoll/30-bilder/raholt-bad/foto/eidsvoll-kommune---raholt-bad---leie-av-bane.jpg",
+              "source": "https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/fasiliteter-badets-innhold/",
+              "publisher": "Eidsvoll kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16338,7 +16500,16 @@
                 "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hammerfest.kommune.no/handlers/bv.ashx/e1/i9463b6a4-39b3-41c0-9e49-18af02cdfb59/w1280/h375/k26c38fdd7532/sanitetsbadet.jpg",
+              "source": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/sanitetsbadet/",
+              "publisher": "Hammerfest kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17392,7 +17563,16 @@
                 "url": "https://sonspa.no/en/spa-and-fitness/day-spa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://static.thatsup.website/530/61902/responsive-images/_DSF6802___media_library_original_481_321.jpg?v=1750163352",
+              "source": "https://sonspa.no/galleri",
+              "publisher": "Son Spa",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19102,7 +19282,16 @@
                 "url": "https://www.suldal-bad.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.suldal-bad.no/uploads/qk3C6ypT/640x640_640x640/1Z7A9100-HDR.jpg",
+              "source": "https://www.suldal-bad.no/fasilitetar",
+              "publisher": "Suldal Bad",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20918,7 +21107,16 @@
                 "url": "https://www.totenbadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://static.wixstatic.com/media/86a16c_0022bc6cd6aa4d7796a26e41dd81f72b~mv2.jpg/v1/fill/w_495,h_249,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Relax%20Avdeling_edited.jpg",
+              "source": "https://www.totenbadet.no/relaxavdeling",
+              "publisher": "Totenbadet",
+              "caption": "Relaxavdelning",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21170,7 +21368,16 @@
                 "url": "https://pers.no/tropicana-badeland/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.golinfo.no/wp-content/uploads/2023/07/Tropicana2023_002-1536x1152.jpg",
+              "source": "https://www.golinfo.no/tropicana-badeland/",
+              "publisher": "Tropicana Badeland",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21307,7 +21514,16 @@
                 "url": "https://www.tynset.kommune.no/tjenester/kultur-fritid-og-turistinformasjon/idrett-og-mosjon/svommehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.tynsetingen.no/wp-content/uploads/sites/3/2020/09/bassenget-1-1-1024x576.jpg",
+              "source": "https://www.tynsetingen.no/2020/nyheter/svommehallen-klar-for-bruk-etter-rehabilitering/",
+              "publisher": "Tynset kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21380,7 +21596,16 @@
                 "url": "https://www.tysvertunet.kulturhus.no/bad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://dx-cw-static-files.imgix.net/122/-dsc6928.jpg",
+              "source": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+              "publisher": "Tysværtunet Badeanlegg",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22405,7 +22630,16 @@
                 "url": "https://vestkantenopplevelser.no/badeland"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.stoltz.no/wp-content/uploads/2025/03/Foto-Vannkanten2-320x240.jpg",
+              "source": "https://www.stoltz.no/referanseprosjekter/stoltz-riving-miljosanering-as/vannkanten/",
+              "publisher": "Vannkanten badeland",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22969,7 +23203,16 @@
                 "url": "https://www.volda.kommune.no/voldabadet/aktuelt/jul-og-nyttar-2026.206124.aspx"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.volda.kommune.no/handlers/bv.ashx/i0d4b0d96-de00-4fce-8391-8cee349df0d1/w1200/q62730/k386295faf946/bilde-anlegg-1.jpg",
+              "source": "https://www.volda.kommune.no/voldabadet/i-voldabadet/innhald-i-anlegget/",
+              "publisher": "Volda kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23500,7 +23743,16 @@
               }
             ]
           },
-          "address": "P.M. Røwdes gate 8, 1811 Askim"
+          "address": "P.M. Røwdes gate 8, 1811 Askim",
+          "photos": [
+            {
+              "url": "https://ostfoldbadet.no/wp-content/uploads/2022/05/kompbassenget2-740x416.jpg",
+              "source": "https://ostfoldbadet.no/badeland/",
+              "publisher": "Østfoldbadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24840,7 +25092,16 @@
             "phoneSource": "https://meretesgarden.no/kontakt/",
             "email": "life@meretesgarden.no",
             "emailSource": "https://meretesgarden.no/kontakt/"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://meretesgarden.no/wp-content/uploads/2017/09/badstue01-1-of-1.jpg",
+              "source": "https://meretesgarden.no/english/meditation-yoga-spa/",
+              "publisher": "Meretes Garden",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },

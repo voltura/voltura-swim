@@ -1579,7 +1579,7 @@
       "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/%C3%9Eingholt/Other/thingholt-centerhotels-reykjavik-thingholt-spa-guests_1920x1080.jpg.webp",
       "source": "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa",
       "publisher": "Center Hotels",
-      "caption": "Simbassäng"
+      "caption": "Bubbelbad"
     }
   ],
   "is-sundlaugin-i-grimsey": [
@@ -3084,6 +3084,25 @@
       "source": "https://reykjavik.is/ylstrondin",
       "publisher": "reykjavik.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2026-02/nautholsvik_pottur_01.jpg?h=9dc6acf4&itok=oX--ZcED",
+      "source": "https://reykjavik.is/ylstrondin",
+      "publisher": "Reykjavíkurborg",
+      "caption": "Bubbelbad",
+      "cover": true
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2025-02/nautholsvik_sol.ff3469c4.fill-1920x980-c100.format-jpeg.jpg?h=92ea295d&itok=y-zxj5Xa",
+      "source": "https://reykjavik.is/ylstrondin",
+      "publisher": "Reykjavíkurborg",
+      "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/super_hero_city_1368x464/public/2026-02/nautholsvik_panorama.jpg?h=39a0d004&itok=sbJzUt4R",
+      "source": "https://reykjavik.is/ylstrondin",
+      "publisher": "Reykjavíkurborg",
+      "caption": "Badstrand"
     }
   ],
   "is-sundlaugin-hrafnagili": [
@@ -5158,7 +5177,7 @@
     {
       "url": "https://visitkurikka.fi/wp-content/uploads/2021/06/02-Sarvijoen-maauimala-Helmiina-Hyvarinen-pienennetty.jpg",
       "source": "https://visitkurikka.fi/aktiviteetit-ja-elamykset/sarvijoen-maauimala/",
-      "publisher": "visitkurikka.fi",
+      "publisher": "Helmiina Hyvärinen",
       "caption": "Utomhuspool"
     }
   ],
@@ -5335,6 +5354,1498 @@
       "source": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
       "publisher": "Mariehamns stad",
       "caption": "Lekbassäng"
+    }
+  ],
+  "dk-broenderslev-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/414/233170_saunagus_brnderslev_svmmehal_gdk.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.enjoynordjylland.dk/nordjylland/planlaeg-din-tur/broenderslev-svoemmehal-og-wellness-gdk600885",
+      "publisher": "Brønderslev Hallerne",
+      "caption": "Bastu"
+    }
+  ],
+  "dk-great-northern": [
+    {
+      "url": "https://files.guidedanmark.org/files/435/224875_Great_Northern_L_46.jpg",
+      "source": "https://www.visitkerteminde.dk/kerteminde/planlaeg-din-tur/great-northern-spa-gdk1111539",
+      "publisher": "Great Northern",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://files.guidedanmark.org/files/435/224872_Great_Northern_L_44.jpg",
+      "source": "https://www.visitkerteminde.dk/kerteminde/planlaeg-din-tur/great-northern-spa-gdk1111539",
+      "publisher": "Great Northern",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-svoemmecenter-nordvest": [
+    {
+      "url": "https://cdn.moliri.dk/image/moliri-public/silkeborgkommune/thumbnail?filename=sauna.jpg&folderPath=Subsites%2fNordvestbadet%2fnordvestbadet+billeder&width=800",
+      "source": "https://nordvestbadet.silkeborg.dk/billedgalleri",
+      "publisher": "Silkeborg Kommune",
+      "caption": "Bastu"
+    }
+  ],
+  "dk-gudhjem-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/412/369155_Gudhjem_Svmmehal.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.bornholminfo.dk/visit/ferie-paa-bornholm/gudhjem-svoemmehal-gdk614642",
+      "publisher": "bornholminfo.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-hilleroed-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/408/183666_Hillerd_Svmmehal_edited.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitnordsjaelland.dk/nordsjaelland/det-sker/hilleroed-svoemmehal-svoemning-og-velvaere-i-hjertet-af-nordsjaelland-gdk620553",
+      "publisher": "visitnordsjaelland.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-struer-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/459/459_158704.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.destinationlimfjorden.dk/limfjorden/den-store-guide/struer-svoemmehal-gdk606363",
+      "publisher": "destinationlimfjorden.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-bagsvaerd-svoemmehal": [
+    {
+      "url": "https://cdn.moliri.dk/image/moliri-public/gladsaxekommune/thumbnail?filename=Bagsv%c3%a6rd-Sv%c3%b8mmehal-bassin.png&folderPath=BKF-Billeder%2fIdraetsanlaeg%2fBagsv%c3%a6rd+Sv%c3%b8mmehal&width=800",
+      "source": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/velkommen-til-bagsvaerd-svoemmehal",
+      "publisher": "Gladsaxe Idrætsanlæg",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-forum-faaborg-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/423/172961_forum_faaborg_svmmehal_inde_1024x.jpg",
+      "source": "https://www.visitfaaborg.dk/forum-faaborg-svoemmehallen-gdk1114683",
+      "publisher": "visitfaaborg.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-haarby-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/465/255833_Haarby_hallerne_svmmehal.jpg",
+      "source": "https://www.visitassens.dk/assens/det-sker/haarby-svoemmehal-gdk614207",
+      "publisher": "visitassens.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-hirtshals-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/425/193850_Hirtshals-svmmehal_ok.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/svoemmehallen-hirtshals-idraetscenter-gdk1100713",
+      "publisher": "visitnordvestkysten.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-roedding-centret": [
+    {
+      "url": "https://files.guidedanmark.org/files/469/214773_svmmehal_rc_red.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitvejen.dk/visitvejen/planlaeg-din-tur/roedding-svoemmehal-gdk849235",
+      "publisher": "visitvejen.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-arrild-svoemmehal": [
+    {
+      "url": "https://arrild-svoemmehal.dk/wp-content/uploads/Arrild_svoemmehal_7-1536x996.webp",
+      "source": "https://arrild-svoemmehal.dk/faciliteter/badeland/",
+      "publisher": "arrild-svoemmehal.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-saeby-svoemmebad": [
+    {
+      "url": "https://usercontent.one/wp/saebysvoemmebad.dk/wp-content/uploads/2025/03/IMG_20220312_154851-scaled.jpg?media=1742290415",
+      "source": "https://saebysvoemmebad.dk/svoemning-og-familie-bassin/",
+      "publisher": "saebysvoemmebad.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-dgi-huset-vejle": [
+    {
+      "url": "https://files.guidedanmark.org/files/480/216540_DGI_Huset_Vejle_-_1.jpg",
+      "source": "https://www.visitvejle.dk/vejle/planlaeg-ferien/dgi-huset-vejles-svoemmehal-gdk1077836",
+      "publisher": "Vejle Kommune",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://files.guidedanmark.org/files/480/216549_DGI_Huset_Vejle_-_2.jpg",
+      "source": "https://www.visitvejle.dk/vejle/planlaeg-ferien/dgi-huset-vejles-svoemmehal-gdk1077836",
+      "publisher": "Vejle Kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-helsingoer-svoemmearena": [
+    {
+      "url": "https://cdn.helsingor.dk/helsingoerkommune/Media/639101082788070443/indvielse_sv%C3%B8mmearena.jpg?width=1024&height=512&format=jpg&mode=crop&quality=85",
+      "source": "https://www.helsingor.dk/nyheder-og-fakta/nyheder-og-presse/nyheder/2026/april/svoemmearenaen-blev-indviet",
+      "publisher": "Helsingør Kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-aire": [
+    {
+      "url": "https://files.guidedanmark.org/files/382/269016_preview7.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitcopenhagen.dk/koebenhavn/planlaeg-din-tur/aire-ancient-baths-gdk1126415",
+      "publisher": "AIRE Ancient Baths",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-erritsoe-idraetscenter": [
+    {
+      "url": "https://eic.dk/wp-content/uploads/elementor/thumbs/Sv%C3%B8mmehal-ny-lille-orhgyjcj4aykvc990ye50ye9ua94scbpdtxjbi7wzc.png",
+      "source": "https://eic.dk/svoemmehal-2/",
+      "publisher": "eic.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-sakskoebing-svoemmehal": [
+    {
+      "url": "https://saxsport.dk/wp-content/uploads/2014/11/5-svoemme-300x225.gif",
+      "source": "https://saxsport.dk/svoemmehal/",
+      "publisher": "Sakskøbing Sportcenter",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-himmerland": [
+    {
+      "url": "https://himmerlandresort.dk/wp-content/uploads/2022/06/Svoemmehal-1.jpg",
+      "source": "https://himmerlandresort.dk/aktiviteter/svoemmehal/",
+      "publisher": "HimmerLand",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-hammel-svoemmehal": [
+    {
+      "url": "https://hichammel.dk/wp-content/uploads/2024/01/svoemmehal-hic-scaled-e1704807596338-600x400.jpg",
+      "source": "https://hichammel.dk/faciliteter/",
+      "publisher": "hichammel.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-nyborg-svoemme-og-badeland": [
+    {
+      "url": "https://ni-f.dk/wp-content/uploads/2025/04/Badeland-2-1024x768.jpg",
+      "source": "https://ni-f.dk/svoemme-og-badeland/",
+      "publisher": "Nyborg Idræts- & Fritidscenter",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-oelstykke-svoemmehal": [
+    {
+      "url": "https://vogm.dk/wp-content/uploads/px1000_660_DSC7011-4-1000x630-1.jpg",
+      "source": "https://vogm.dk/projekter/oelstykke-svoemmehal/",
+      "publisher": "Egedal Kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-ribe-fritidscenter": [
+    {
+      "url": "https://ribefritidscenter.dk/wp-content/uploads/2024/04/svoemm7785-scaled-e1714380031167.jpg",
+      "source": "https://ribefritidscenter.dk/svoemmebad/",
+      "publisher": "ribefritidscenter.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-aars-svoemmehal": [
+    {
+      "url": "https://cdn.vesthimmerland.dk/vesthimmerlandkommune/Media/638591351036361570/Sv%C3%B8mmecenter%20Vesthimmerland.jpg?width=1024&height=512&format=jpg&mode=crop",
+      "source": "https://www.svommecenter.vesthimmerland.dk/",
+      "publisher": "Vesthimmerlands Kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-farum-svoemmehal": [
+    {
+      "url": "https://cdn.moliri.dk/image/moliri-public/furesoekommune/thumbnail?filename=farum-afsluttet-1-scaled.jpg&folderPath=Sv%c3%b8mmehaller.furesoe.dk%2fFarum+Sv%c3%b8mmehal&width=800",
+      "source": "https://farumsvommehal.furesoe.dk/om-farum-svoemmehal/bassiner-og-faciliteter",
+      "publisher": "Furesø Kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-idraetscenter-midtfyn-svoemmehal": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/60e2e510660f2200a1b1b9e7/a5a05167-7bc4-429c-903b-82abd3ccea4f/a.jfif?format=1500w",
+      "source": "https://www.icmidtfyn.dk/trsvmmebassiner",
+      "publisher": "Idrætscenter Midtfyn",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-sommerland-sjaelland": [
+    {
+      "url": "https://sommerlandsj.dk/userFiles/assetManager/Forlystelser/den-blaa-lagune-sommerland-sjaelland-sommerlandsj-forlystelsespark-odsherred-vandland-badeland-sommer-ferie-familie-boernevenlig-aktivitet-oplevelser-minder-grineflip-hyggestunder-sjov-vandbane-vand-leg-boern.jpeg",
+      "source": "https://sommerlandsj.dk/da/page/den-blaa-lagune",
+      "publisher": "Sommerland Sjælland",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-kattegat-strand-camping-pool": [
+    {
+      "url": "https://kattegatstrandcamping.dk/wp-content/uploads/2025/01/Poolen-er-opvarmet-til-min.-26-grader.jpg",
+      "source": "https://kattegatstrandcamping.dk/om-campingpladsen/swimmingpool/",
+      "publisher": "Kattegat Strand Camping",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-braendesgaardshaven": [
+    {
+      "url": "https://www.braendesgaardshaven.com/cdn/shop/t/54/assets/photo-water-hero.webp?v=90056907990851148901796028376&width=1400&quality=70",
+      "source": "https://www.braendesgaardshaven.com/pages/vandland",
+      "publisher": "Brændesgårdshaven",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-djurs": [
+    {
+      "url": "https://files.guidedanmark.org/files/484/361768_Vandland_Djurs-Sommerland_4.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitaarhus.dk/aarhusregionen/planlaeg-ferien/kaempe-vandland-i-djurs-sommerland-gdk634338",
+      "publisher": "Djurs Sommerland",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-faarup-sommerland": [
+    {
+      "url": "https://www.faarupsommerland.dk/media/m3yjy4eb/aquaparken_drone_1_2026.jpg?rmode=crop&width=1216&height=608&v2&format=webp",
+      "source": "https://www.faarupsommerland.dk/planlaeg/aquaparken/",
+      "publisher": "Fårup Sommerland",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-jesperhus": [
+    {
+      "url": "https://www.jesperhus.dk/media/mgbney2w/feriecenter_blomsterpark_jesperhus_152_1920px.jpeg?v=1da1247f87758c0&rmode=pad&width=1280&format=webp",
+      "source": "https://www.jesperhus.dk/aktiviteter/feriecenter/badeland/",
+      "publisher": "Jesperhus",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-nakskov-svoemmecenter": [
+    {
+      "url": "https://files.guidedanmark.org/files/447/146294_Nakskov_Svmmecenter.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitlolland-falster.dk/turist/planlaeg-din-ferie/nakskov-svoemmecenter-gdk616290",
+      "publisher": "Lolland Kommune",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-ringsted-svoemmeland": [
+    {
+      "url": "https://files.guidedanmark.org/files/452/341557_Svmmeland.png?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitringsted.dk/turist/planlaeg-din-tur/ringsted-svoemmeland-gdk619996",
+      "publisher": "visitringsted.dk",
+      "caption": "Exteriör"
+    }
+  ],
+  "dk-jyderup-svoemmehal": [
+    {
+      "url": "https://cdn1.gopublic.dk/holbaekkommune/media/64705/jyderup-bad1-1.jpe?width=1024&height=512&format=jpe&mode=crop",
+      "source": "https://holbaek.dk/kultur-og-fritid/anlaeg-og-faciliteter/svoemmehaller/jyderup-svoemmehal",
+      "publisher": "holbaek.dk",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-hervannan-uimahalli": [
+    {
+      "url": "https://www.tampere.fi/sites/default/files/styles/image_gallery_thumbnail_image_style/public/2022-04/hervannanuimahalliallaspaadysta.jpg?itok=yhW66n9L",
+      "source": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
+      "publisher": "Tampere",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-kumpeli-spa": [
+    {
+      "url": "https://visitlahti.fi/wp-content/uploads/2020/10/DSC_1666-546x546.jpg",
+      "source": "https://visitlahti.fi/etusivu/ravintolat/maukkaita-tarinoita/kumpeli-spa/",
+      "publisher": "visitlahti.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-ametistikylpyla": [
+    {
+      "url": "https://www.luosto.fi/sites/luosto/files/styles/large/public/media/image/2022-12/ametistikylpyl%C3%A4.jpg?itok=B8kaZJEN",
+      "source": "https://www.luosto.fi/fi/ametistikylpyla",
+      "publisher": "luosto.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-impivaaran-uimahalli": [
+    {
+      "url": "https://www.turku.fi/sites/default/files/styles/og_image/public/image/impivaaran-uimahalli-altaat-kuvaaja-eeva-haapanen.jpg?h=42189d31&itok=AmlNJaLX",
+      "source": "https://www.turku.fi/impivaaran-uimahalli/altaat-vesipeuhut-ja-hyppyajat-impivaarassa",
+      "publisher": "Eeva Haapanen",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-kivimaan-uimahalli": [
+    {
+      "url": "https://www.lahti.fi/app/uploads/2024/07/fd8e18f2-kivimaan_uimahalli-1.jpg",
+      "source": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/kivimaan-uimahalli/",
+      "publisher": "Lahti",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-lapland-hotels-saagan-kylpyla": [
+    {
+      "url": "https://www.laplandhotels.com/_next/image?url=https%3A%2F%2Fa.storyblok.com%2Ff%2F279002%2F3000x2000%2Fcf47e1ea39%2Flapland-hotels-saaga-spa-pool-2.jpg%2Fm%2Ffilters%3Abrightness(-23)&w=1080&q=75",
+      "source": "https://www.laplandhotels.com/en/hotels-and-destinations/yllas/lapland-hotels-saaga/spa",
+      "publisher": "laplandhotels.com",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-pajulahden-uimahalli": [
+    {
+      "url": "https://www.kolmekampusta.fi/sites/default/files/styles/16_7_1300x580_focal_point_webp/public/2025-06/pajulahti_uimahalli.jpg.webp?h=ada05aa9&itok=4RC4VeRo",
+      "source": "https://www.kolmekampusta.fi/fi/meista/tilat/pajulahden-uimahalli",
+      "publisher": "kolmekampusta.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-paimion-uimahalli-solina": [
+    {
+      "url": "https://www.paimio.fi/uploads/2023/12/fdb467bc-allaskuva-1024x771.jpg",
+      "source": "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/",
+      "publisher": "Paimio",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-savitaipaleen-uimahalli": [
+    {
+      "url": "https://www.savitaipale.fi/media/kuvia/img_2272.png?v=Ryy911FmLHAmzpeHWRPNiNMJFV0edOhZV_88D3q0Krs&width=680&height=510&rmode=crop&quality=80&rxy=0.5,0.5&token=WlT94ILVsjgaQMz1%2BC3DEoJulIE5sUpFvf7AU%2BSaFLY%3D",
+      "source": "https://www.savitaipale.fi/uimahalli",
+      "publisher": "Savitaipale",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-karhulan-uimahalli": [
+    {
+      "url": "https://www.kotka.fi/wp-content/uploads/2026/09/P1111719-1-scaled.jpg",
+      "source": "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/",
+      "publisher": "Kotka",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-mustasaaren-uimahalli": [
+    {
+      "url": "https://mustasaari.fi/wp-content/uploads/2024/06/0K0A2184-HDR-%C2%A9-Christoffer-Bjo%CC%88rklund-1600x1080.jpg",
+      "source": "https://mustasaari.fi/hyvinvointi/uimahalli",
+      "publisher": "Christoffer Björklund",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-heinolan-uimahalli": [
+    {
+      "url": "https://www.heinola.fi/wp-content/uploads/2024/10/uimahalli-2-1024x768.jpg",
+      "source": "https://www.heinola.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli/uimahallin-aukioloajat/",
+      "publisher": "Heinola",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-harman-kylpyla": [
+    {
+      "url": "https://harmankylpyla.fi/wp-content/uploads/2020/09/Harman-kylpyla-sauna-1280x853.jpg",
+      "source": "https://harmankylpyla.fi/altaat-ja-saunat/",
+      "publisher": "harmankylpyla.fi",
+      "caption": "Bastu"
+    }
+  ],
+  "fi-oulun-saunalautta-hehku": [
+    {
+      "url": "https://bastusauna.fi/__l5e/assets-v1/bacbfbe6-7a04-4e3a-a5e6-fb1a06d0aaaa/Y18A7309_202.JPG",
+      "source": "https://bastusauna.fi/yleinen-sauna-oulu",
+      "publisher": "bastusauna.fi",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://bastusauna.fi/__l5e/assets-v1/44ca6487-ed39-47ce-9072-fd9cee4a3b87/Y18A7382_202.JPG",
+      "source": "https://bastusauna.fi/yleinen-sauna-oulu",
+      "publisher": "bastusauna.fi",
+      "caption": "Bastuflotte"
+    }
+  ],
+  "fi-kulttuurisauna-helsinki": [
+    {
+      "url": "https://openhousehelsinki.fi/wp-content/uploads/2020/08/cms_kulttuurisauna.jpg",
+      "source": "https://openhousehelsinki.fi/portfolio/kulttuurisauna/",
+      "publisher": "openhousehelsinki.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-jatkankampan-savusauna": [
+    {
+      "url": "https://www.rauhalahti.fi/wp-content/uploads/sites/3/2025/12/Savusauna_talvi.webp",
+      "source": "https://www.rauhalahti.fi/jatkankamppa/savusauna/",
+      "publisher": "rauhalahti.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-kontiolahden-avantouimarit": [
+    {
+      "url": "https://www.visitkontiolahti.fi/wp-content/uploads/2024/01/PLAY_Kontiolahti_Blogi_Avanto_Sauna_Kontiolahden_Avantouimarit_IMG_3344_s-1024x768.jpg",
+      "source": "https://www.visitkontiolahti.fi/avantouinti-ihastuttaa-ja-pistaa-veret-kiertamaan/",
+      "publisher": "Kontiolahden Avantouimarit ry",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-kiteen-uimahalli-vespeli": [
+    {
+      "url": "https://www.kitee.fi/documents/1486274/2326758/DJI_0085-2.jpg/4dadd4bb-1f58-4418-681a-41e34f7bcb5e?t=1543489451030",
+      "source": "https://www.kitee.fi/vespeli",
+      "publisher": "Kitee",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-olkkolan-rantasauna-savitaipale": [
+    {
+      "url": "https://olkkolanhovi.fi/wp-content/uploads/2022/11/olkkolanhovi-sauna-960x707.jpg",
+      "source": "https://olkkolanhovi.fi/en/saunas-activities/",
+      "publisher": "olkkolanhovi.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-rajaportin-sauna-tampere": [
+    {
+      "url": "https://www.rajaportinsauna.fi/sauna/galleria/rajaporttikuvat/kuva1.jpg",
+      "source": "https://www.rajaportinsauna.fi/sauna/galleria.html",
+      "publisher": "rajaportinsauna.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-kommatin-rantasauna-sodankyla": [
+    {
+      "url": "https://www.sodankyla.fi/wp-content/uploads/2022/05/sodankyla-81.jpg",
+      "source": "https://www.sodankyla.fi/vapaa-aika-ja-hyvinvointi/tilavarauskalenteri-ja-hinnasto/vuokrattavat-tilat/kommatin-rantasauna/",
+      "publisher": "sodankyla.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-niemenkylan-maauimala": [
+    {
+      "url": "https://visitkurikka.fi/wp-content/uploads/2021/06/Niemenkylan-maauimala-1-768x768.jpg",
+      "source": "https://visitkurikka.fi/aktiviteetit-ja-elamykset/niemenkylan-maauimala/",
+      "publisher": "visitkurikka.fi",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "fi-kuopion-saana": [
+    {
+      "url": "https://www.kuopionsaana.fi/wp-content/uploads/2026/06/kuopion_saana_sauna_kylpyla_800x800.jpg",
+      "source": "https://www.kuopionsaana.fi/sauna-kylpyla/",
+      "publisher": "kuopionsaana.fi",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "fi-levi-hotel-spa": [
+    {
+      "url": "https://images.ctfassets.net/sqofpczsslzu/3Wo2b3dqY5ui4iJqnKzCYj/19eeb67f857974139f559d8184a90287/Kylpyl___2.jpg?w=1440&h=960&q=50&fm=webp&bg=transparent",
+      "source": "https://www.levi.fi/en/services/water-world-levi/",
+      "publisher": "levi.fi",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "fi-kumpulan-maauimala": [
+    {
+      "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_5_863w_576h/azure/externals/0ec260e149c66a057061426bbe3dbfcc.jpg.webp?itok=xB469pkK",
+      "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat/kumpulan-maauimala",
+      "publisher": "Helsinki",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "fi-lainesauna": [
+    {
+      "url": "https://www.lainesauna.fi/wp-content/uploads/2025/08/IMG_9894-1536x1152.jpg.webp",
+      "source": "https://www.lainesauna.fi/",
+      "publisher": "lainesauna.fi",
+      "caption": "Bastuflotte"
+    }
+  ],
+  "fi-kylpyla-vesileppis": [
+    {
+      "url": "https://www.vesileppis.fi/app/uploads/2026/09/muumitalo-lastenallas_web1080-633x1024.jpg",
+      "source": "https://www.vesileppis.fi/palvelut/kylpyla/",
+      "publisher": "Leppävirta",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "is-krauma": [
+    {
+      "url": "https://irp.cdn-website.com/33e1f341/dms3rep/multi/opt/_PIV8265-6ce2a296-1920w.jpg",
+      "source": "https://www.krauma.is/en/Krauma-geothermal-baths",
+      "publisher": "krauma.is",
+      "caption": "Geotermisk bassäng"
+    }
+  ],
+  "is-skogarbod": [
+    {
+      "url": "https://www.efla.is/_next/image?url=%2Fmedia%2Ffile%2Fskogarbodin-i-eyjafirdi-opnud-1920x1080.jpg&w=2048&q=80&dpl=dpl_3cdjSSUwwnjvNyvBsThTnTmykmBg",
+      "source": "https://www.efla.is/frettir-og-blogg/skogarbodin-i-eyjafirdi-opnud",
+      "publisher": "efla.is",
+      "caption": "Geotermisk bassäng"
+    }
+  ],
+  "is-hrunalaug": [
+    {
+      "url": "https://www.fludir.is/static/files/_blob/3grm95n7qzxy0o2qjowbdf.jpeg",
+      "source": "https://www.fludir.is/is/mannlif/afthreying/hrunalaug",
+      "publisher": "Hrunalaug",
+      "caption": "Geotermisk bassäng"
+    }
+  ],
+  "is-geosea": [
+    {
+      "url": "https://visit-husavik.payload.is/api/media/file/Sj%C3%B3b%C3%B6%C3%B0%20Gaukur.jpg",
+      "source": "https://www.visithusavik.is/is/afthreying/sjobodin",
+      "publisher": "visithusavik.is",
+      "caption": "Geotermisk bassäng"
+    }
+  ],
+  "is-reykholtslaug": [
+    {
+      "url": "https://www.blaskogabyggd.is/static/news/2025-sundlaug.jpg",
+      "source": "https://www.blaskogabyggd.is/is/moya/news/sidasti-opnunardagur-i-reykholtslaug",
+      "publisher": "blaskogabyggd.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-laugum": [
+    {
+      "url": "https://www.thingeyjarsveit.is/static/files/myndir/sundlaugar/sundlaugin-a-laugum.jpg",
+      "source": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus/sundlaugin-a-laugum",
+      "publisher": "thingeyjarsveit.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaug-akureyrar": [
+    {
+      "url": "https://www.akureyri.is/_next/image?url=https%3A%2F%2Fakureyri.payload.is%2Fapi%2Fmedia%2Ffile%2Fsundlaug-akureyrar-hero-2000x1027.jpg&w=3840&q=80",
+      "source": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar",
+      "publisher": "akureyri.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-a-hvammstanga": [
+    {
+      "url": "https://www.visithunathing.is/static/news/1378540926_sundlaugin-hvammstangab.jpg?v2",
+      "source": "https://www.visithunathing.is/is/afthreying/sund-og-heitar-laugar/sundlaugin-a-hvammstanga-1",
+      "publisher": "visithunathing.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-blonduosi": [
+    {
+      "url": "https://imb.is/wp-content/uploads/2014/11/Sundlaug-thumbnail.jpg",
+      "source": "https://imb.is/ithrottamidstodin/",
+      "publisher": "imb.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-lagafellslaug": [
+    {
+      "url": "https://mos.is/wp-content/uploads/2026/07/lagafellslaug_opnar_sumargledi-scaled.jpeg",
+      "source": "https://mos.is/mannlif/um-mosfellsbae/frettir/endurnyjun-flisa-i-lendingarlaug-lagafellslaugar/",
+      "publisher": "mos.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-selarlaug": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--9IzVBi2Q--/c_limit,f_auto,q_auto:eco,w_2560/v1/ServiceProviders/pycjk46szjptvs2qvrjs",
+      "source": "https://www.east.is/is/thjonusta/sundlaugin-selardalur",
+      "publisher": "east.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-varmarlaug": [
+    {
+      "url": "https://visitreykjavik.is/sites/default/files/styles/1279x550/public/2025-06/596745112252856044981302555545410originalformat-jpeg.jpg.avif?itok=B-xQ7-w7",
+      "source": "https://visitreykjavik.is/service/varmarlaug-pool",
+      "publisher": "visitreykjavik.is",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://mos.is/wp-content/uploads/2025/09/moso-9745-1536x1025.jpg",
+      "source": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/",
+      "publisher": "Mosfellsbær",
+      "caption": "Utomhuspool",
+      "cover": true
+    },
+    {
+      "url": "https://mos.is/wp-content/uploads/2025/09/moso-9748-1536x1025.jpg",
+      "source": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/",
+      "publisher": "Mosfellsbær",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "is-vatnaverold-reykjanesbae": [
+    {
+      "url": "https://visitreykjanesbaer.is/wp-content/uploads/2021/10/Visit.Reykjanesbaer-FINAL_0427.jpg",
+      "source": "https://visitreykjanesbaer.is/upplifun/sundlaugar/",
+      "publisher": "visitreykjanesbaer.is",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.reykjanesbaer.is/media/file/vatnaverold-2-2000x1334.jpg",
+      "source": "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
+      "publisher": "Reykjanesbær",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.reykjanesbaer.is/media/file/vatnaverold-1-2000x1334.jpg",
+      "source": "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
+      "publisher": "Reykjanesbær",
+      "caption": "Vattenrutschbana",
+      "cover": true
+    },
+    {
+      "url": "https://www.reykjanesbaer.is/media/file/vatnaverold-2000x1334.jpg",
+      "source": "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
+      "publisher": "Reykjanesbær",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "is-sundlaugin-a-hunavollum": [
+    {
+      "url": "https://assets.laug.is/images/hotel-huni/1777766942949-gehrw7.jpg",
+      "source": "https://laug.is/laug/hotel-huni",
+      "publisher": "Húnavellir Guesthouse",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-grettislaug": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--l2oRoRxI--/c_limit,f_auto,q_auto:eco,w_2560/v1/ServiceProviders/b705559237fc7aab03e5e2450fcc0969",
+      "source": "https://www.westfjords.is/en/service/grettislaug",
+      "publisher": "westfjords.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaug-stykkisholms": [
+    {
+      "url": "https://www.stykkisholmur.is/static/files/myndir/sund.jpg",
+      "source": "https://www.stykkisholmur.is/is/thjonusta/ithrottir-og-tomstundir/sundlaug",
+      "publisher": "stykkisholmur.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-stapalaug": [
+    {
+      "url": "https://sundlaugar.is/wp-content/uploads/2025/06/Stapalaug-2025-1-900x675.jpg",
+      "source": "https://sundlaugar.is/sundlaugasafn/stapalaug/",
+      "publisher": "sundlaugar.is",
+      "caption": "Simbassäng"
+    }
+  ],
+  "is-sundlaugin-djupavogi": [
+    {
+      "url": "https://www.mulathing.is/static/news/1793094410_sundlaug-bulandstindur-andres-skulason.jpg",
+      "source": "https://www.mulathing.is/is/frettir/takmorkud-opnun-sundlaugar-a-djupavogi",
+      "publisher": "Andrés Skúlason",
+      "caption": "Simbassäng"
+    }
+  ],
+  "is-sundholl-isafjardar": [
+    {
+      "url": "https://www.isafjardarbaer.is/static/extras/images/.m/SundhollIsafjordur222.jpg",
+      "source": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar/sundholl-isafjardar",
+      "publisher": "isafjardarbaer.is",
+      "caption": "Exteriör"
+    }
+  ],
+  "is-bjarnalaug": [
+    {
+      "url": "https://www.akranes.is/static/news/lg/1503504334_bjarnalaug.jpg",
+      "source": "https://www.akranes.is/thatttaka/frettasafn/vetraropnun-i-bjarnalaug",
+      "publisher": "akranes.is",
+      "caption": "Exteriör"
+    }
+  ],
+  "is-sundlaugin-skagastrond": [
+    {
+      "url": "https://www.skagastrond.is/static/news/md/skagastrond-safn416.jpg",
+      "source": "https://www.skagastrond.is/is/moya/news/mynd-vikunnar-189",
+      "publisher": "skagastrond.is",
+      "caption": "Exteriör"
+    }
+  ],
+  "is-parliament-spa": [
+    {
+      "url": "https://www.icelandhotelcollectionbyberjaya.com/static/files/untitled-design-32-.png",
+      "source": "https://www.icelandhotelcollectionbyberjaya.com/is/hotel/reykjavik/iceland-parliament-hotel-1/parliament-spa",
+      "publisher": "Iceland Parliament Hotel",
+      "caption": "Spaavdelning"
+    }
+  ],
+  "no-bakkenteigen-svommehall": [
+    {
+      "url": "https://www.vkvas.no/wp-content/uploads/2019/05/9-Bakkenteigen-Sv%C3%B8mmehall-665x435.jpg",
+      "source": "https://www.vkvas.no/prosjektreferanser/bakkenteigen-svommehall-horten/",
+      "publisher": "Bakkenteigen Svømmehall",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-kragero-svommehall": [
+    {
+      "url": "https://www.visittelemark.info/imageresizer/?image=%2Fdmsimgs%2FF5EF7A73FD2D2D93FB80CB088B172DA49BECC0F9.jpg&action=ProductDetailProFullWidth&crop=4A166111A6CA2AD15D88F26EF2",
+      "source": "https://www.visittelemark.info/kragero/ting-a-gjore/kragero-svommehall-p514183",
+      "publisher": "Kragerø kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-dalen-svommehall": [
+    {
+      "url": "https://www.lillestrom.kommune.no/globalassets/mediaflow/svommebasseng-dalen-skole.webp",
+      "source": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/dalen-svommehall/",
+      "publisher": "Dalen svømmehall",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-sanitetsbadet-hammerfest": [
+    {
+      "url": "https://hammerfest.kommune.no/handlers/bv.ashx/e1/i9463b6a4-39b3-41c0-9e49-18af02cdfb59/w1280/h375/k26c38fdd7532/sanitetsbadet.jpg",
+      "source": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/sanitetsbadet/",
+      "publisher": "Hammerfest kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-tynset-svommehall": [
+    {
+      "url": "https://www.tynsetingen.no/wp-content/uploads/sites/3/2020/09/bassenget-1-1-1024x576.jpg",
+      "source": "https://www.tynsetingen.no/2020/nyheter/svommehallen-klar-for-bruk-etter-rehabilitering/",
+      "publisher": "Tynset kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-voldabadet": [
+    {
+      "url": "https://www.volda.kommune.no/handlers/bv.ashx/i0d4b0d96-de00-4fce-8391-8cee349df0d1/w1200/q62730/k386295faf946/bilde-anlegg-1.jpg",
+      "source": "https://www.volda.kommune.no/voldabadet/i-voldabadet/innhald-i-anlegget/",
+      "publisher": "Volda kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-raholt-bad": [
+    {
+      "url": "https://res.cloudinary.com/ssp/image/fetch/w_698,q_100,c_fill/https://www.eidsvoll.kommune.no/globalassets/aeidsvoll/30-bilder/raholt-bad/foto/eidsvoll-kommune---raholt-bad---leie-av-bane.jpg",
+      "source": "https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/fasiliteter-badets-innhold/",
+      "publisher": "Eidsvoll kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-hjeltefjorden-arena-svommehall": [
+    {
+      "url": "https://www.asplanviak.no/content/uploads/2024/10/Hjeltefjorden-arena_foto_Foto_Sindre-Ellingsen_1-1600x900.jpg",
+      "source": "https://www.asplanviak.no/prosjekter/hjeltefjorden-arena-symjehall/",
+      "publisher": "Sindre Ellingsen",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-ostfoldbadet": [
+    {
+      "url": "https://ostfoldbadet.no/wp-content/uploads/2022/05/kompbassenget2-740x416.jpg",
+      "source": "https://ostfoldbadet.no/badeland/",
+      "publisher": "Østfoldbadet",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-kippermoen-idrettssenter": [
+    {
+      "url": "https://visithelgeland.com/app/uploads/2024/01/foto_-kjetil-nesje_-hovedbasseng-169-1024x576.jpg",
+      "source": "https://visithelgeland.com/no/product/kippermoen/",
+      "publisher": "Kjetil Nesje",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-atlanterhavsbadet": [
+    {
+      "url": "https://www.atlanterhavsbadet.no/media/tbsnoijz/foto_per_kvalvik-per_kvalvik_20160623114959_7716.jpg?width=748&height=442",
+      "source": "https://www.atlanterhavsbadet.no/om-oss/atlanterhavsbadet/",
+      "publisher": "Per Kvalvik",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-forsand-svommehall": [
+    {
+      "url": "https://cdn.prod.website-files.com/684bdb280de9c4d2beaab17c/68665d471dc10ec70216a940_Forsand%20Sv%C3%B8mmehall.jpg",
+      "source": "https://www.aktivisandnes.no/aktivitet/ta-en-tur-i-svommehallen",
+      "publisher": "Sandnes kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-hokksund-svommehall": [
+    {
+      "url": "https://ovre-eiker.kommune.no/handlers/bv.ashx/i093e3d32-e592-4d67-866a-94a66f08307b/w1200/q1189/kc2b33f47ca6f/img_0499.jpeg",
+      "source": "https://ovre-eiker.kommune.no/nyheter/gleder-du-deg-til-a-bade-i-ny-svommehall.5648.aspx",
+      "publisher": "Øvre Eiker kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-suldal-bad": [
+    {
+      "url": "https://www.suldal-bad.no/uploads/qk3C6ypT/640x640_640x640/1Z7A9100-HDR.jpg",
+      "source": "https://www.suldal-bad.no/fasilitetar",
+      "publisher": "Suldal Bad",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-vannkanten-badeland": [
+    {
+      "url": "https://www.stoltz.no/wp-content/uploads/2025/03/Foto-Vannkanten2-320x240.jpg",
+      "source": "https://www.stoltz.no/referanseprosjekter/stoltz-riving-miljosanering-as/vannkanten/",
+      "publisher": "Vannkanten badeland",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-drammensbadet": [
+    {
+      "url": "https://drammensbadet.no/wp-content/uploads/2025/03/hinderloype.jpg",
+      "source": "https://drammensbadet.no/bad/",
+      "publisher": "Drammensbadet",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-farris-bad": [
+    {
+      "url": "https://static.thatsup.website/364/37885/_DSF1767-HDR.jpg?v=1718715526",
+      "source": "https://farrisbad.no/om-farris-bad-spa",
+      "publisher": "Farris Bad",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-kongsbadet": [
+    {
+      "url": "https://g.acdn.no/obscura/API/dynamic/r1/cue/tr_2000_2000_s_f/1744720966000/glomda/2025/4/15/12/5_19_1487129_svein4%2B%25281%2529.jpg?chk=167000",
+      "source": "https://www.glomdalen.no/dette-er-status-for-kongsbadet-vi-ma-forholde-oss-til-den-okonomiske-hverdagen/s/80-19-11418",
+      "publisher": "Kongsvinger kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-tysvaertunet-badeanlegg": [
+    {
+      "url": "https://dx-cw-static-files.imgix.net/122/-dsc6928.jpg",
+      "source": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+      "publisher": "Tysværtunet Badeanlegg",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-grottebadet": [
+    {
+      "url": "https://grottebadet.no/wp-content/uploads/2018/05/eksterior-1024x682.jpg",
+      "source": "https://grottebadet.no/om-oss/",
+      "publisher": "Grottebadet",
+      "caption": "Exteriör"
+    }
+  ],
+  "no-norefjell-velvaere-spa": [
+    {
+      "url": "https://www.norefjellskiogspa.no/wp-content/uploads/2026/02/Spa-16-683x1024.jpg",
+      "source": "https://www.norefjellskiogspa.no/spa/",
+      "publisher": "Norefjell Ski & Spa",
+      "caption": "Bastu"
+    }
+  ],
+  "no-dampsaga-bad-gym": [
+    {
+      "url": "https://dampsaga-bad.no/wp-content/uploads/2024/06/IMG_5063-768x1024.webp",
+      "source": "https://dampsaga-bad.no/spa",
+      "publisher": "Dampsaga Bad & Gym",
+      "caption": "Bastu"
+    }
+  ],
+  "no-totenbadet": [
+    {
+      "url": "https://static.wixstatic.com/media/86a16c_0022bc6cd6aa4d7796a26e41dd81f72b~mv2.jpg/v1/fill/w_495,h_249,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Relax%20Avdeling_edited.jpg",
+      "source": "https://www.totenbadet.no/relaxavdeling",
+      "publisher": "Totenbadet",
+      "caption": "Relaxavdelning"
+    }
+  ],
+  "dk-sydthy": [
+    {
+      "url": "https://files.guidedanmark.org/files/463/307785_Sydthy_Kurbad_indendrs_faciliteter.png?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/sydthy-kurbad-wellness-spa-gdk606293",
+      "publisher": "Sydthy Kurbad",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-vorbasse-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/410/234060_vorbasse_svmmehal.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.destinationtrekantomraadet.dk/destination-trekantomraadet/planlaeg-din-tur/vorbasse-svoemmehal-hyggelig-svoemmehal-med-plads-til-alle-naer-billund-gdk611679",
+      "publisher": "Vorbasse Fritidscenter",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-kellers-park": [
+    {
+      "url": "https://files.guidedanmark.org/files/480/349974_Comwell_-_spa_og_pool.png?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitvejle.dk/vejle/planlaeg-ferien/comwell-kellers-park-vejle-spa-gdk1077554",
+      "publisher": "Comwell",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-lystrup-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/484/292497_Momentet-Lystrup-Svmme--og-Aktivitetscenter-hans-krull.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitaarhus.dk/aarhusregionen/planlaeg-ferien/momentet-lystrup-svoemme-og-aktivitetscenter-gdk1133309",
+      "publisher": "visitaarhus.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-vojens-svoemmehal": [
+    {
+      "url": "https://vojens.dk/wp-content/uploads/2017/10/vojens-sv%C3%B8mmehal.jpg",
+      "source": "https://vojens.dk/svoemmehal/",
+      "publisher": "vojens.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-skanderborg-svoemmehal": [
+    {
+      "url": "https://vandvirke.dk/media/a2kaikor/skanderborg-svoemmehal-print-fotograf-per-bille-20260121-aaa03671_ny.jpg?cc=0.20762089407553783,0.22761390203250667,0.22714291040602513,0.09943286687472734&width=1260&height=1000&v=1dc8f998b0c2730",
+      "source": "https://vandvirke.dk/faciliteter/",
+      "publisher": "Per Bille",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-thyhallens-svoemmecenter": [
+    {
+      "url": "https://files.guidedanmark.org/files/463/273888_Thyhallen_Svmmecenter_-_Thisted_Kommune_2_GD.jpg",
+      "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/thyhallen-svoemmecenter-gdk601600",
+      "publisher": "Thyhallen",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-vallensbaek-vand-og-idraetsby": [
+    {
+      "url": "https://cdn.vallensbaek.dk/vallensbaekkommune/Media/639032786348494834/Ny%20sv%C3%B8mmehal.jpg?width=1024&height=512&format=jpg&mode=crop",
+      "source": "https://www.vallensbaek.dk/nyheder/2026/jan/ny-hjemmeside-for-vallensbaek-vand-og-idraetsby",
+      "publisher": "Vallensbæk Kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-vejlefjord": [
+    {
+      "url": "https://backoffice.hotelvejlefjord.dk/media/nsnkcg0a/kig-til-skovbadet-spagaest-op-af-vandet.jpg?width=2400&height=1300&rxy=0.5451127819548872,0.3256389008760481&mode=crop&format=webp&quality=75",
+      "source": "https://www.hotelvejlefjord.dk/spa-behandlinger/de-termiske-bade",
+      "publisher": "Hotel Vejlefjord",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-svommecenter-falster": [
+    {
+      "url": "https://files.guidedanmark.org/files/447/45052_Svmmecenter_Falster.jpg",
+      "source": "https://www.visitlolland-falster.dk/turist/planlaeg-din-ferie/svoemmecenter-falster-gdk615489",
+      "publisher": "Guldborgsundhallerne",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-grindsted-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/410/286418_MAGION_SvmmehalGDK.jpg",
+      "source": "https://www.destinationtrekantomraadet.dk/destination-trekantomraadet/planlaeg-din-tur/magion-svoemmehal-svoemmehal-med-plads-til-baade-afslapning-og-aktiv-motion-i-grindsted-gdk727889",
+      "publisher": "destinationtrekantomraadet.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-hobro-svoemmehal": [
+    {
+      "url": "https://www.hobroic.dk/wp-content/uploads/2020/08/svoemmehal.jpg",
+      "source": "https://www.hobroic.dk/hobro-svoemmeklub/",
+      "publisher": "Hobro Idrætscenter",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-slangerup-svoemmehal": [
+    {
+      "url": "https://oplev.frederikssund.dk/media/f8176b89-a33c-4914-ad9d-08973a46b010",
+      "source": "https://oplev.frederikssund.dk/hovedmenu/indendoers-idraet/slangerup-svoemmehal",
+      "publisher": "Frederikssund Idrætsanlæg",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-tarm-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/451/288865_Tarm_Idrtscenter.jpg",
+      "source": "https://www.visitvesterhavet.dk/vesterhavet/vesterhavsferie/tarm-idraetscenter-svoemmehallen-gdk1116441",
+      "publisher": "visitvesterhavet.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-sluseholmen": [
+    {
+      "url": "https://files.guidedanmark.org/files/382/221309_Sluseholmen_Havnebad_Thomas_Hyrup_Christensen.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitcopenhagen.dk/koebenhavn/planlaeg-din-tur/havnebadet-sluseholmen-gdk713181",
+      "publisher": "Københavns Kommune",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-tangsoe-idraetscenter-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/437/316600_Design_uden_navn_1.png",
+      "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/tangsoe-svoemmehal-gdk722189",
+      "publisher": "Tangsø Idrætscenter",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-gudskov-svoemmehal-fyzfit": [
+    {
+      "url": "https://fyzfit.dk/wp-content/uploads/forside-saunagus.jpg",
+      "source": "https://fyzfit.dk/",
+      "publisher": "FyzFit Spa & Wellness",
+      "caption": "Bastu"
+    }
+  ],
+  "dk-kastrup-lystbadehavns-sauna": [
+    {
+      "url": "https://www.taarnby.dk/media/c1ffqp0f/sauna-indvendig-1.webp?width=1200&height=630&v=1dd678867b0b4f0",
+      "source": "https://www.taarnby.dk/nyheder/2026/ny-sauna-abner-pa-kastrup-lystbadehavn-med-placering-taet-pa-vandet/",
+      "publisher": "Tårnby Kommune",
+      "caption": "Bastu"
+    }
+  ],
+  "dk-lemvig-idraets-kulturcenter": [
+    {
+      "url": "https://files.guidedanmark.org/files/437/27045_3_700_25544.jpg.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+      "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/lemvig-idraets-og-kulturcenter-gdk606637",
+      "publisher": "visitnordvestkysten.dk",
+      "caption": "Exteriör"
+    }
+  ],
+  "no-otta-svommehall": [
+    {
+      "url": "https://www.sel.kommune.no/handlers/bv.ashx/e1/ibb580ffb-cb6a-4cb3-936e-8f41a24d4bd6/w1200/h630/q39975/k23a6b641468b/otta-svommehall2.jpg",
+      "source": "https://www.sel.kommune.no/aktuelt/otta-svommehall-apner-for-publikumsbading-tirsdag-2-september.97987.aspx",
+      "publisher": "Sel kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-bybadet": [
+    {
+      "url": "https://bybadet.no/imager/images/20682/sv%C3%B8mmebasseng_e58182653a5a450f0e103040abd4f757.jpg",
+      "source": "https://bybadet.no/fasiliteter",
+      "publisher": "Bybadet",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-kjenn-folkebad": [
+    {
+      "url": "https://www.lorenskog.kommune.no/handlers/bv.ashx/ia61410d4-f3c1-4f0e-a1a6-14dacee70987/w1200/q1196/k2d5dfd94fef5/badstue.jpg",
+      "source": "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/fasiliteter/",
+      "publisher": "Lørenskog kommune",
+      "caption": "Bastu"
+    }
+  ],
+  "no-meretes-garden-badehus": [
+    {
+      "url": "https://meretesgarden.no/wp-content/uploads/2017/09/badstue01-1-of-1.jpg",
+      "source": "https://meretesgarden.no/english/meditation-yoga-spa/",
+      "publisher": "Meretes Garden",
+      "caption": "Bastu"
+    }
+  ],
+  "no-tropicana-badeland": [
+    {
+      "url": "https://www.golinfo.no/wp-content/uploads/2023/07/Tropicana2023_002-1536x1152.jpg",
+      "source": "https://www.golinfo.no/tropicana-badeland/",
+      "publisher": "Tropicana Badeland",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "no-son-spa": [
+    {
+      "url": "https://static.thatsup.website/530/61902/responsive-images/_DSF6802___media_library_original_481_321.jpg?v=1750163352",
+      "source": "https://sonspa.no/galleri",
+      "publisher": "Son Spa",
+      "caption": "Bubbelbad"
+    }
+  ],
+  "fi-tampereen-uintikeskus": [
+    {
+      "url": "https://www.tampere.fi/sites/default/files/styles/hero_short_large_image_style/public/2022-10/uintikeskus%20allasp%C3%A4%C3%A4ty.jpg?h=c1866092&itok=raKeAO-a",
+      "source": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus",
+      "publisher": "Tampere",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-lahden-uimahalli": [
+    {
+      "url": "https://www.lahti.fi/app/uploads/2024/07/db4e4b44-lahdenuimahalli-3.jpg",
+      "source": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/",
+      "publisher": "Lahti",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-tesoman-uimahalli": [
+    {
+      "url": "https://www.tampere.fi/sites/default/files/styles/image_gallery_thumbnail_image_style/public/2023-09/tesoman_iso_allas_2300.jpg?itok=8_5tY95u",
+      "source": "https://www.tampere.fi/en/sports-and-exercise/sports-and-exercise-facilities/swimming-pools-and-outdoor-swimming-pool/tesoma-swimming-pool",
+      "publisher": "Tampere",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-kampin-liikuntakeskuksen-uima-allas": [
+    {
+      "url": "https://liikunta.content.api.hel.fi/uploads/sites/2/2022/01/2bd76c7a-kampin_liikuntakeskuksen_uima-allas_2015_kuva_nina_kaverinen_9-1024x683.jpg",
+      "source": "https://liikunta.hel.fi/fi/venues/tprek:45928",
+      "publisher": "liikunta.hel.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-saksalan-uimahalli": [
+    {
+      "url": "https://www.lahti.fi/app/uploads/2024/07/912465e4-liikunta_saksalauimahalli-27.jpg",
+      "source": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/",
+      "publisher": "Lahti",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-uintikeskus-vesiveijari": [
+    {
+      "url": "https://www.kokkola.fi/app/uploads/2021/01/20190330-dsc_2354-1024x683.jpg",
+      "source": "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/altaat/",
+      "publisher": "Kokkola",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-vesiliikuntakeskus-aaltoalvari": [
+    {
+      "url": "https://www.jyvaskyla.fi/sites/default/files/2025-03/aaltoalvarin-50-metrin-allas.jpg",
+      "source": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari/aaltoalvarin-altaat",
+      "publisher": "Jyväskylä",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-vapaa-aikakeskus-rysan-uimahalli": [
+    {
+      "url": "https://merikarvia.fi/wp-content/uploads/2024/08/ARTIKKELIKUVAT-uimahalli.jpg",
+      "source": "https://merikarvia.fi/vapaa-aika-ja-hyvinvointi/liikuntatilat/uimahalli/",
+      "publisher": "Merikarvia",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-tahko-spa": [
+    {
+      "url": "https://tahkospa.fi/wp-content/uploads/2019/12/Tahko_Tahko-Spa-1-scaled.jpg",
+      "source": "https://tahkospa.fi/en/spa/",
+      "publisher": "tahkospa.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-sysman-uimahalli": [
+    {
+      "url": "https://sysma.fi/wp-content/uploads/2023/10/uimahalli.jpg",
+      "source": "https://sysma.fi/uimahalli/",
+      "publisher": "Sysmä",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-vierumaen-uimahalli": [
+    {
+      "url": "https://images.ctfassets.net/52ru8guso1i6/RiDrS7y1GilVBZEHsF28Z/7a72f59de8465502965164d855229200/Uimahalli_uinti_5.jpg",
+      "source": "https://vierumaki.fi/liikuntapalveluiden-paasivu/liikuntatilat-ja-liikuntapaikat/uimahalli",
+      "publisher": "vierumaki.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-valkeakosken-uimahalli": [
+    {
+      "url": "https://www.valkeakoski.fi/uploads/2019/09/bad64a0a-valkeakosken_uimahalli_2850x1900-1024x683.jpg",
+      "source": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+      "publisher": "Valkeakoski",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-nastolan-uimahalli": [
+    {
+      "url": "https://www.lahti.fi/app/uploads/2020/09/4b4be099-nastola-10.jpg",
+      "source": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/nastolan-uimahalli/",
+      "publisher": "Lahti",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-virkistysuimala-neidonkeidas": [
+    {
+      "url": "https://www.lohja.fi/wp-content/uploads/2018/03/IMG_7756-1024x683.jpg",
+      "source": "https://www.lohja.fi/kulttuuri-vapaa-aika-liikunta/liikunta/virkistysuimalaneidonkeidas/",
+      "publisher": "Lohja",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-kemijarven-uimahalli-poukama": [
+    {
+      "url": "https://kemijarvi.fi/wp-content/uploads/2025/03/IMG202210210923592-1-398x530.jpg",
+      "source": "https://kemijarvi.fi/vapaa-aika-ja-matkailu/kemijarven-liikuntapalvelut/kylpyla-uimahalli-poukama/",
+      "publisher": "Kemijärvi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-pieksamaen-uimahalli": [
+    {
+      "url": "https://sport.pieksamaki.fi/wp-content/uploads/2014/10/allas2-e1431504652605.jpg",
+      "source": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/tilat/allasosasto/",
+      "publisher": "Pieksämäki",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-olosauna": [
+    {
+      "url": "https://www.olosauna.fi/wp-content/uploads/2025/12/olosauna_fullsize_bw-12-400x284.jpg",
+      "source": "https://www.olosauna.fi/olosauna-kuvina/",
+      "publisher": "olosauna.fi",
+      "caption": "Bastu"
+    }
+  ],
+  "fi-jyvaskylan-saunakyla": [
+    {
+      "url": "https://visithimosjamsa.fi/wp-content/uploads/2026/01/Sauna_Village_JWF_25_print-720x480.jpg",
+      "source": "https://visithimosjamsa.fi/saunakyla/",
+      "publisher": "visithimosjamsa.fi",
+      "caption": "Bastu"
+    }
+  ],
+  "fi-vesipuisto-serena": [
+    {
+      "url": "https://serena.fi/wp-content/uploads/2024/12/SAUNAT-w.webp",
+      "source": "https://serena.fi/attraction/saunaosasto/saunat/",
+      "publisher": "serena.fi",
+      "caption": "Bastu"
+    }
+  ],
+  "fi-rauman-maauimala-makis": [
+    {
+      "url": "https://www.visitrauma.fi/wp-content/uploads/sites/2/2024/05/maauimala__makis_-928x575.jpg",
+      "source": "https://www.visitrauma.fi/kayntikohteet/makis/",
+      "publisher": "Rauman maauimala Makis",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "fi-sulvan-maauimala": [
+    {
+      "url": "https://mustasaari.fi/wp-content/uploads/2021/04/Solf-Friluftsbad.jpg",
+      "source": "https://mustasaari.fi/hyvinvointi/vapaa-aikatoiminta/uimarannat-ja-maauimala/sulvan-maauimala-suljettu-toistaiseksi",
+      "publisher": "mustasaari.fi",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "fi-kauhtuan-sauna-hameenkyro": [
+    {
+      "url": "https://visithameenkyro.fi/site/assets/files/2732/kauhtua.376x0.jpg",
+      "source": "https://visithameenkyro.fi/ulkoilu-ja-liikunta/saunat/kauhtuan-sauna/",
+      "publisher": "visithameenkyro.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo": [
+    {
+      "url": "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/05/Varvoj%C3%A4rvi-web-1366x768.jpg",
+      "source": "https://kohteet.visitsalo.fi/varvojarven-uimaranta/",
+      "publisher": "kohteet.visitsalo.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-tervanokan-sauna": [
+    {
+      "url": "https://i.media.fi/incoming/usznb5/10778562.jpg/alternates/WEBP_FREE_1440/10778562.webp",
+      "source": "https://www.keski-uusimaa.fi/paikalliset/8474055",
+      "publisher": "Tervanokan Satama",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-niihaman-sauna-tampere": [
+    {
+      "url": "https://cdn-datahub.visitfinland.com/images/d7fc3d40-6779-11ee-9fca-6fdb01d69922.jpeg",
+      "source": "https://visittampere.fi/en/destination/niihaman-ulkoilumajas-sauna/",
+      "publisher": "visittampere.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-noitajarven-rantasauna-rauma": [
+    {
+      "url": "https://www.visitrauma.fi/wp-content/uploads/sites/2/2024/06/noitajarvi_rantasauna.jpg",
+      "source": "https://www.visitrauma.fi/en/destinations/rauma-city-lakeside-seaside-saunas/",
+      "publisher": "visitrauma.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-vaajakosken-uimahalli-wellamo": [
+    {
+      "url": "https://www.jyvaskyla.fi/sites/default/files/thumbnails/image/wellamo_etuovi.jpg",
+      "source": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo",
+      "publisher": "Jyväskylä",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-harrin-uimarannan-sauna": [
+    {
+      "url": "https://www.alavus.fi/media/tekniset-palvelut/uimarannat/alavus-harrin-uimaranta_uusi-hyppytorni_heina2025.jpg",
+      "source": "https://www.alavus.fi/fi/asuminen-ja-ymparisto/asuminen/viherpalvelut/uimarannat/harrin-uimala.html",
+      "publisher": "Alavuden Avantouimarit ry",
+      "caption": "Badbrygga"
+    }
+  ],
+  "fi-kaenkosken-sauna": [
+    {
+      "url": "https://www.parkanonurheilijat.fi/kunto/wp-content/uploads/sites/5/2015/04/PC240126.jpg",
+      "source": "https://www.parkanonurheilijat.fi/kunto/avantouinti/",
+      "publisher": "Parkanon Urheilijat",
+      "caption": "Badbrygga"
+    }
+  ],
+  "fi-caf-laiturin-sauna-kotka": [
+    {
+      "url": "https://www.visitkotkahamina.fi/app/uploads/2021/12/c6f0c40e-julia-kivela-owned-3419-wl-019c0ad5-c8d8-4ff6-b8e8-f800d197daf7-medium-1024x682.jpg",
+      "source": "https://www.visitkotkahamina.fi/en/places/marina-cafe-laituri/",
+      "publisher": "visitkotkahamina.fi",
+      "caption": "Badbrygga"
+    }
+  ],
+  "is-sundlaugin-hofsosi": [
+    {
+      "url": "https://www.skagafjordur.is/static/extras/images/xs/sundlaugin-hofsos32176.jpg",
+      "source": "https://www.skagafjordur.is/is/frettir/sundlaugin-a-hofsosi",
+      "publisher": "skagafjordur.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-storutjornum": [
+    {
+      "url": "https://www.thingeyjarsveit.is/static/files/myndir/sundlaugar/sundlaugin-a-storutjornum-1685458414111.jpg",
+      "source": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+      "publisher": "thingeyjarsveit.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-hellu": [
+    {
+      "url": "https://www.ry.is/static/news/sundlaug_620w.jpg",
+      "source": "https://www.ry.is/is/frettir/sundlaugin-a-hellu-opnar-eftir-breytingar-og-lagfaeringar",
+      "publisher": "ry.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaug-husavikur": [
+    {
+      "url": "https://visit-husavik.payload.is/api/media/file/Swimming_pool%20(1).jpg",
+      "source": "https://www.visithusavik.is/is/afthreying/sundlaug-husavikur",
+      "publisher": "visithusavik.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaug-bolungarvikur": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--_mZ1Q0eh--/c_limit,f_auto,q_auto:eco,w_2560/v1/ServiceProviders/30ba91a247eb4a85fa838336d5cea4d8",
+      "source": "https://www.westfjords.is/is/thjonusta/sundlaug-bolungarvikur",
+      "publisher": "westfjords.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-sudureyri": [
+    {
+      "url": "https://www.isafjardarbaer.is/static/extras/images/.m/IthrottamidstodSudureyri21.jpg",
+      "source": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar/sudureyrarlaug",
+      "publisher": "isafjardarbaer.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-kirkjubaejarklaustri": [
+    {
+      "url": "https://assets.laug.is/images/sundlaugin-kirkjubaejarklaustri/main.jpg",
+      "source": "https://laug.is/laug/sundlaugin-kirkjubaejarklaustri",
+      "publisher": "laug.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-thelamork": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--5OpzaCKB--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/7778374e0f9cd3102e6e61c0fcab1a61",
+      "source": "https://www.ferdalag.is/en/service/thelamork-swimming-pool",
+      "publisher": "ferdalag.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-a-birkimel": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--tXeLqQti--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/n58xintbl2grbtqys9wf",
+      "source": "https://www.westfjords.is/is/thjonusta/sundlaugin-birkimel",
+      "publisher": "westfjords.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-sundlaugin-laugarvatni": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--bmmEcwtZ--/c_limit,f_auto,q_auto:eco,w_2560/v1/ServiceProviders/gjup7mok6raxg3hxwvwp",
+      "source": "https://www.south.is/is/thjonusta/sundlaugin-a-laugarvatni",
+      "publisher": "south.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-gudlaug": [
+    {
+      "url": "https://www.akranes.is/static/files/gudlaugin.jpg",
+      "source": "https://www.akranes.is/mannlif/hreyfingogutivist/gudlaug",
+      "publisher": "akranes.is",
+      "caption": "Geotermisk bassäng"
+    }
+  ],
+  "is-sundlaug-siglufjardar": [
+    {
+      "url": "https://www.fjallabyggd.is/static/gallery/vidhald-a-sundholl-siglufjardar/sm/crop-sundlaugabakki.jpg",
+      "source": "https://www.fjallabyggd.is/is/frettir/gallery/vidhald-a-sundholl-siglufjardar",
+      "publisher": "fjallabyggd.is",
+      "caption": "Simbassäng"
+    }
+  ],
+  "is-sundholl-seydisfjardar": [
+    {
+      "url": "https://sundlaugar.is/wp-content/uploads/2016/11/Seydisfjordur-2021.jpg",
+      "source": "https://sundlaugar.is/sundlaugasafn/sundholl-seydisfjardar-2/",
+      "publisher": "sundlaugar.is",
+      "caption": "Simbassäng"
+    }
+  ],
+  "is-vok-baths": [
+    {
+      "url": "https://irp.cdn-website.com/0334652e/dms3rep/multi/opt/556854365_1576811043622621_7768024849139425683_n-a36b8ad9-c8f20a67-1920w.webp",
+      "source": "https://www.vokbaths.is/",
+      "publisher": "Vök Baths",
+      "caption": "Geotermisk bassäng",
+      "cover": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/0334652e/dms3rep/multi/opt/DJI_0881+%282%29-1920w.jpg",
+      "source": "https://www.vokbaths.is/",
+      "publisher": "Vök Baths",
+      "caption": "Geotermisk bassäng"
+    },
+    {
+      "url": "https://irp.cdn-website.com/0334652e/dms3rep/multi/opt/574601688_1608862817084110_1889109535123503242_n-1920w.webp",
+      "source": "https://www.vokbaths.is/",
+      "publisher": "Vök Baths",
+      "caption": "Spaavdelning"
+    }
+  ],
+  "is-vesturbaejarlaug": [
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/vesturbaejarlaug-03.jpg?h=a28f795e&itok=OQziq1Aa",
+      "source": "https://reykjavik.is/vesturbaejarlaug",
+      "publisher": "Reykjavíkurborg",
+      "caption": "Utomhuspool",
+      "cover": true
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2025-10/vesturbaejarlaug.jpg?h=707772c7&itok=Yv24g4ew",
+      "source": "https://reykjavik.is/vesturbaejarlaug",
+      "publisher": "Reykjavíkurborg",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/large_image/public/2021-12/vesturbaejarlaug-04.jpg?h=a28f795e&itok=QZ4LnAfo",
+      "source": "https://reykjavik.is/vesturbaejarlaug",
+      "publisher": "Reykjavíkurborg",
+      "caption": "Utomhuspool"
     }
   ]
 }
