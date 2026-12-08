@@ -63,7 +63,8 @@ export async function liveCatalogue(previous: string) {
   }
 }
 export async function sourceDictionary(release: string, locale: Language, changed: () => void) {
-  if (activeMarket !== "se" && local) return;
+  // Only the Swedish publisher generates release-level source dictionaries.
+  if (activeMarket !== "se") return;
   const url = releaseUrl(release) + "source-text/" + locale + ".v1.json";
   const storage = await cache();
   const saved = import.meta.env.DEV ? undefined : await storage?.match(url).catch(() => undefined);

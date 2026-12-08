@@ -1,4 +1,4 @@
-import { activeMarket, publishedMarkets } from "./markets";
+import { activeMarket, marketInfo, publishedMarkets } from "./markets";
 import { addDays, availability, fresh, hoursFor, hoursInPeriod, localClock, minutesUntilLocalTime, noticeApplies, planDateCount, publicHoursFor, sameHoursProgramme, swimProgrammeKey, time, upcomingHolidays, visitDisruption, weekday, zone, type SharedSwimPlan } from "./availability";
 import { findFacilities, initialFilters, type DirectoryResult } from "./directory";
 import { areaPath, escape as e, facilityPath, href, pagePath } from "./html";
@@ -478,7 +478,7 @@ function sources(facility: Facility, ctx: ViewContext) {
     if (source && (!found.has(source.url) || (found.get(source.url)?.checkedAt ?? "") < source.checkedAt)) found.set(source.url, source);
   }
   return `<details class="panel sources"><summary class="detail-section-toggle">${e(t("sources"))}</summary>
-    ${locale === "sv" ? "" : `<p class="muted">${e(t("sourceTranslation"))}</p>
+    ${locale === marketInfo.language ? "" : `<p class="muted">${e(t("sourceTranslation"))}</p>
       <button class="button subtle" data-action="source-original" aria-pressed="${sourceTextIsOriginal()}">${e(t("sourceOriginal"))}</button>`}
     <ul class="links">
     ${[...found.values()].map(source => `<li><a href="${href(source.url)}" target="_blank" rel="noopener">${e(new URL(source.url).hostname + new URL(source.url).pathname)}</a>

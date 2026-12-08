@@ -2976,7 +2976,7 @@ async function loadSourceCopy() {
   const activeLocale = locale;
   const activeRelease = release;
   void loadCataloguePhrases(activeLocale, () => {
-    if (locale !== "sv" && selectedFacility) {
+    if (locale !== marketInfo.language && selectedFacility) {
       updateDetail();
       updatePhotoCaption();
     }
