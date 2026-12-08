@@ -3374,7 +3374,16 @@
                 "url": "https://www.stad.kommune.no/tenester/kultur-idrett-og-fritid/svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.stad.kommune.no/handlers/bv.ashx/id5ac73b7-55fd-47fc-a03b-5a7ca67bc0e0/w1200/q638/k6f0da93a3e8c/118292532_422891645337972_4826986502958512831_n-elin-p-fri-bruk.jpg",
+              "source": "https://www.stad.kommune.no/tenester/kultur-idrett-og-fritid/svommehall/",
+              "publisher": "Stad kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4808,7 +4817,23 @@
               }
             ]
           },
-          "address": "Glasmestermoen 10, 2647 Sør-Fron"
+          "address": "Glasmestermoen 10, 2647 Sør-Fron",
+          "photos": [
+            {
+              "url": "https://fronbadeland.no/wp-content/uploads/2025/04/Fron-Badeland_folk_1726-scaled.jpg",
+              "source": "https://fronbadeland.no/",
+              "publisher": "Fron Badeland",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://fronbadeland.no/wp-content/uploads/2025/04/Fron-Badeland_anlegget_0706-scaled.jpg",
+              "source": "https://fronbadeland.no/",
+              "publisher": "Fron Badeland",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -7212,7 +7237,16 @@
                 "url": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sel.kommune.no/handlers/bv.ashx/i1c1c8bce-a8c0-48bc-ad36-16129e0f9fb6/w1200/q35667/kc77ef03279f3/heidal-svommehall.jpg",
+              "source": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+              "publisher": "Heidal IL / Sel kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7765,7 +7799,23 @@
                 "title": "Publikumsbading og åpningstider"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hitrahallen.com/wp-content/uploads/2017/12/plaskebasseng_barn.jpg",
+              "source": "https://www.hitrahallen.com/svommehall/",
+              "publisher": "Hitrahallen",
+              "caption": "Lekbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://www.hitrahallen.com/wp-content/uploads/2017/12/bassenglek.jpg",
+              "source": "https://www.hitrahallen.com/svommehall/",
+              "publisher": "Hitrahallen",
+              "caption": "Lekbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -16380,7 +16430,16 @@
                 "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.naroysund.kommune.no/handlers/bv.ashx/id557d822-ff00-4a8a-a4e0-cde0e5915eb4/w1200/q6231/kdd8a48599c92/img_2433.jpg",
+              "source": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+              "publisher": "Nærøysund kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16954,7 +17013,16 @@
                 "url": "https://www.tritonlillestrom.no/folkebad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://irp.cdn-website.com/78a2c2cb/dms3rep/multi/opt/Skjermbilde+2024-09-16+kl.+08.30.56-1920w.png",
+              "source": "https://www.tritonlillestrom.no/folkebad",
+              "publisher": "Skjetten svømmehall",
+              "caption": "Lekbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23805,7 +23873,16 @@
                 "url": "https://www.orland.no/idrett-og-aktiviteter/svomming"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.prod.website-files.com/66756efb1f79a8b75aeb0d94/67b6eccf8b2a3db0b6690740_idrett.avif",
+              "source": "https://www.orland.no/idrett-og-aktiviteter/svomming",
+              "publisher": "Ørland svømmehall",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24009,7 +24086,16 @@
                 "url": "https://www.bvsk.no/publikumssvomming/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://st-bergenvestsvoemmeklubb.nf.cdn.netflexapp.com/media/o/1733994255/20241124t120626-vestbo-pa3-1675.jpg",
+              "source": "https://www.bvsk.no/publikumssvomming/",
+              "publisher": "Ågotnes",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },

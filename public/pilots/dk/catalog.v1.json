@@ -7986,7 +7986,16 @@
                 "url": "https://xn--badesen-u1a.albertslund.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://xn--badesen-u1a.albertslund.dk/media/fp4khqju/blaa.jpg?rxy=0.51642942941305814,0.24630051482252735&width=1920&height=640&format=jpg&quality=50&bgcolor=fff&v=1d835234176ecb0",
+              "source": "https://xn--badesen-u1a.albertslund.dk/",
+              "publisher": "Albertslund Kommune",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10290,7 +10299,16 @@
                 "url": "https://hadsund-skole.aula.dk/hadsund-svoemmehal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hadsund-skole.aula.dk/sites/hadsund-skole.aula.dk/files/styles/crop/public/arkiv/Billeder/Artikler/Baggrund/svom.jpg?itok=ijo58Ym3",
+              "source": "https://hadsund-skole.aula.dk/hadsund-svoemmehal",
+              "publisher": "Hadsund Skole",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13338,7 +13356,16 @@
                 "url": "https://svommecenter.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svommecenter.dk/wp-content/uploads/elementor/thumbs/sauanahytte-300x300-1-pvphw2ghbprshaes88arfpqid5wz9e2n5zcyfy645k.png",
+              "source": "https://svommecenter.dk/",
+              "publisher": "svommecenter.dk",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20924,7 +20951,16 @@
                 "url": "https://ronnesvommehal.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://impro.usercontent.one/appid/oneComWsb/domain/ronnesvommehal.dk/media/ronnesvommehal.dk/onewebmedia/Resized_20190207_152633_9867%20(002).jpeg?etag=W%2F%221cb6d-16a54d5f060%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=370%2B278&extract=0%2B0%2B370%2B250&quality=85",
+              "source": "https://ronnesvommehal.dk/",
+              "publisher": "ronnesvommehal.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21890,7 +21926,16 @@
                 "url": "https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://skaerbaekcentret.dk/app/webroot/uploads/billeder/svommehal/skaerbaekcentret_svoemmehal---1-.jpg?timestamp=1646917271",
+              "source": "https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen",
+              "publisher": "Skærbækcentret",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24510,7 +24555,44 @@
                 "url": "https://www.svendborgsvoemmeland.dk/da/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.svendborgsvoemmeland.dk/media/wnflp2dr/vandrutsjebane.jpg?width=3840&height=2560&v=1dc6f5d028032f0&rmode=crop&autoorient=true&format=jpeg&quality=80",
+              "source": "https://www.svendborgsvoemmeland.dk/da/",
+              "publisher": "svendborgsvoemmeland.dk",
+              "caption": "Vattenrutschbana",
+              "cover": false
+            },
+            {
+              "url": "https://www.svendborgsvoemmeland.dk/media/1adkxp1t/boern-springer-i-vandet.jpg?width=3840&height=2560&v=1dc5e052f25dc10&rmode=crop&autoorient=true&format=jpeg&quality=80",
+              "source": "https://www.svendborgsvoemmeland.dk/da/",
+              "publisher": "svendborgsvoemmeland.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://www.svendborgsvoemmeland.dk/media/adcja0u5/aquazumba.jpg?rxy=0.4962425002593077%2C0.4248496892058858&width=3840&height=2880&v=1dc5e0141f621a0&rmode=crop&autoorient=true&format=jpeg&quality=80",
+              "source": "https://www.svendborgsvoemmeland.dk/da/",
+              "publisher": "svendborgsvoemmeland.dk",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.svendborgsvoemmeland.dk/media/paaj4cpy/boern-i-vandbil.jpg?width=3840&height=2560&v=1dc5e0534c4c370&rmode=crop&autoorient=true&format=jpeg&quality=80",
+              "source": "https://www.svendborgsvoemmeland.dk/da/",
+              "publisher": "svendborgsvoemmeland.dk",
+              "caption": "Lekbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.svendborgsvoemmeland.dk/media/ol3dmauq/spa.jpg?rxy=0.49874751027934777%2C0.4492880536132348&width=3840&height=2562&v=1dc5e0532b6f210&rmode=crop&autoorient=true&format=jpeg&quality=80",
+              "source": "https://www.svendborgsvoemmeland.dk/da/",
+              "publisher": "svendborgsvoemmeland.dk",
+              "caption": "Bubbelbad",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -26829,7 +26911,16 @@
                 "url": "https://www.vadumsvoemmehal.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vadumsvoemmehal.dk/images/vadum-svoemmehal.jpg",
+              "source": "https://www.vadumsvoemmehal.dk/",
+              "publisher": "vadumsvoemmehal.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },

@@ -4645,7 +4645,23 @@
                 "url": "https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://era-static-public-content-production.s3.eu-central-1.amazonaws.com/media/Hannukuru_Sauna_Sisa_Saija_Keskitalo_f33aece34c.jpg",
+              "source": "https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61",
+              "publisher": "Saija Keskitalo / Metsähallitus",
+              "caption": "Bastu",
+              "cover": true
+            },
+            {
+              "url": "https://era-static-public-content-production.s3.eu-central-1.amazonaws.com/media/Hannukuru_Sauna_Ulko_Saija_Keskitalo_569260fd9b.jpg",
+              "source": "https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61",
+              "publisher": "Saija Keskitalo / Metsähallitus",
+              "caption": "Exteriör",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -5561,7 +5577,16 @@
           "contact": {
             "phone": "040 836 7035",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/621903"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.heinavesi.fi/wp-content/uploads/2023/03/EL-uimarit.jpg",
+              "source": "https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/allas-osaston-varaus/",
+              "publisher": "Heinäveden kunta",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7038,7 +7063,23 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505758",
             "email": "info@hotellilahde.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505758"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hotellilahde.fi/wp-content/uploads/2026/10/398A2169-1024x683.jpg",
+              "source": "https://hotellilahde.fi/kylpyla/",
+              "publisher": "hotellilahde.fi",
+              "caption": "Bastu",
+              "cover": true
+            },
+            {
+              "url": "https://hotellilahde.fi/wp-content/uploads/2024/11/398A1126_JPG8-1024x683.jpg",
+              "source": "https://hotellilahde.fi/kylpyla/",
+              "publisher": "hotellilahde.fi",
+              "caption": "Bastu",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -21253,7 +21294,30 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505887",
             "email": "liikuntatilat@lauttasaarenyhteiskoulu.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505887"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://lauttasaarenyhteiskoulu.fi/wp-content/uploads/2023/06/lyk-uimahalli.jpg",
+              "source": "https://lauttasaarenyhteiskoulu.fi/uimahalli/",
+              "publisher": "lauttasaarenyhteiskoulu.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://lauttasaarenyhteiskoulu.fi/wp-content/uploads/2023/06/uimahalli-kuva.jpg",
+              "source": "https://lauttasaarenyhteiskoulu.fi/uimahalli/",
+              "publisher": "lauttasaarenyhteiskoulu.fi",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://lauttasaarenyhteiskoulu.fi/wp-content/uploads/2023/06/lyk-uimahalli-uimari.jpg",
+              "source": "https://lauttasaarenyhteiskoulu.fi/uimahalli/",
+              "publisher": "lauttasaarenyhteiskoulu.fi",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -21338,7 +21402,16 @@
           "contact": {
             "phone": "040 035 3826",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505923"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.lehtimaenopisto.fi/images/kuvapankki/maxi/kelan-kurssit-ja-terapia-9_64.jpeg",
+              "source": "https://www.lehtimaenopisto.fi/palvelut/",
+              "publisher": "Lehtimäen Opisto",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21421,7 +21494,16 @@
           "contact": {
             "phone": "0400 396 321",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505888"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.joutsa.fi/joutsa/wp-content/uploads/2021/06/5-uimahalli-paakuva.png",
+              "source": "https://www.joutsa.fi/vapaa-aika/liikuntapaikat/",
+              "publisher": "Joutsa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27914,7 +27996,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505919",
             "email": "simhallen@narpes.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505919"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.narpes.fi/wp-content/uploads/2025/12/fritid_simhall_8878_webb-768x330.jpg",
+              "source": "https://www.narpes.fi/fi/kulttuuri-vapaa-aika-ja-nuoriso/liikunta-ja-ulkoilu/uimahalli/",
+              "publisher": "Närpiö",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -28558,7 +28649,30 @@
                 "url": "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://wa-uploads.profitroom.com/sahanlahtiresort/610x458/17491080416724_sahanlahtisaunatsavusauna.jpg",
+              "source": "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
+              "publisher": "sahanlahtiresort.fi",
+              "caption": "Bastu",
+              "cover": true
+            },
+            {
+              "url": "https://wa-uploads.profitroom.com/sahanlahtiresort/610x713/17816015494328_sahanlahti022025jaanakomulainen4689.jpg",
+              "source": "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
+              "publisher": "sahanlahtiresort.fi",
+              "caption": "Bastu",
+              "cover": false
+            },
+            {
+              "url": "https://wa-uploads.profitroom.com/sahanlahtiresort/610x713/17557745431477_sahanlahtiavanto.jpg",
+              "source": "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
+              "publisher": "sahanlahtiresort.fi",
+              "caption": "Kallbad",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -31896,7 +32010,44 @@
           "contact": {
             "phone": "016 275 070",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/603087"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://pohjanranta.fi/wp-content/uploads/2026/02/1000005781-768x1024.jpg",
+              "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+              "publisher": "Pohjanranta Oy",
+              "caption": "Bastu",
+              "cover": false
+            },
+            {
+              "url": "https://pohjanranta.fi/wp-content/uploads/2025/10/1000000186-2-768x1024.jpg",
+              "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+              "publisher": "Pohjanranta Oy",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://pohjanranta.fi/wp-content/uploads/2025/10/1000000181-1-768x1024.jpg",
+              "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+              "publisher": "Pohjanranta Oy",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://pohjanranta.fi/wp-content/uploads/2026/02/1000005787-768x1024.jpg",
+              "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+              "publisher": "Pohjanranta Oy",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://pohjanranta.fi/wp-content/uploads/2025/10/1000000185.jpg",
+              "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+              "publisher": "Pohjanranta Oy",
+              "caption": "Bubbelbad",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -39053,7 +39204,21 @@
               "source": "https://www.stgeorgehelsinki.com/care/spa-and-gym",
               "publisher": "Hotel St. George",
               "caption": "Kallbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://d2wxmbjkuhn0pi.cloudfront.net/Hotel_St_George_St_George_Care_Pool_Mikko_Ryhanen.jpg?mtime=20181016163216",
+              "source": "https://www.stgeorgehelsinki.com/private-parties-at-st-george-sare-spa",
+              "publisher": "Mikko Ryhänen / Hotel St. George",
+              "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://marriott.scene7.com/is/image/marriotts7prod/heldg-carespa-1675:Classic-Hor?wid=1200&fit=constrain",
+              "source": "https://www.marriott.com/en-us/hotels/heldg-hotel-st-george-helsinki-a-member-of-design-hotels/experiences/",
+              "publisher": "Hotel St. George",
+              "caption": "Relaxavdelning",
+              "cover": false
             }
           ]
         }
@@ -40823,7 +40988,23 @@
                 "url": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.rauma.fi/wp-content/uploads/2024/06/tenhonperan-sauna-928x575.jpg",
+              "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+              "publisher": "rauma.fi",
+              "caption": "Exteriör",
+              "cover": true
+            },
+            {
+              "url": "https://www.rauma.fi/wp-content/uploads/2024/06/tenhonperan-sauna5-928x575.jpg",
+              "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+              "publisher": "rauma.fi",
+              "caption": "Exteriör",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -42657,7 +42838,23 @@
           "contact": {
             "phone": "040 7071855",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505996"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kinnula.fi/media/vapaa-aika/kuvat/uimahalli/kuvat/1830.jpg",
+              "source": "https://www.kinnula.fi/hyvinvointi-liikunta-ja-sote-palvelut/liikuntapalvelut/uimahalli.html",
+              "publisher": "kinnula.fi",
+              "caption": "Exteriör",
+              "cover": false
+            },
+            {
+              "url": "https://www.kinnula.fi/media/vapaa-aika/kuvat/uimahalli/kuvat/1810.jpg",
+              "source": "https://www.kinnula.fi/hyvinvointi-liikunta-ja-sote-palvelut/liikuntapalvelut/uimahalli.html",
+              "publisher": "kinnula.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },

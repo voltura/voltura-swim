@@ -3039,6 +3039,19 @@
       "source": "https://www.stgeorgehelsinki.com/care/spa-and-gym",
       "publisher": "Hotel St. George",
       "caption": "Kallbassäng"
+    },
+    {
+      "url": "https://d2wxmbjkuhn0pi.cloudfront.net/Hotel_St_George_St_George_Care_Pool_Mikko_Ryhanen.jpg?mtime=20181016163216",
+      "source": "https://www.stgeorgehelsinki.com/private-parties-at-st-george-sare-spa",
+      "publisher": "Mikko Ryhänen / Hotel St. George",
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://marriott.scene7.com/is/image/marriotts7prod/heldg-carespa-1675:Classic-Hor?wid=1200&fit=constrain",
+      "source": "https://www.marriott.com/en-us/hotels/heldg-hotel-st-george-helsinki-a-member-of-design-hotels/experiences/",
+      "publisher": "Hotel St. George",
+      "caption": "Relaxavdelning"
     }
   ],
   "fi-koli-relax-spa": [
@@ -7929,6 +7942,326 @@
       "source": "https://www.hotelselfoss.is/is/spa",
       "publisher": "Hótel Selfoss",
       "caption": "Spaavdelning"
+    }
+  ],
+  "dk-friluftsbadet-badesoeen": [
+    {
+      "url": "https://xn--badesen-u1a.albertslund.dk/media/fp4khqju/blaa.jpg?rxy=0.51642942941305814,0.24630051482252735&width=1920&height=640&format=jpg&quality=50&bgcolor=fff&v=1d835234176ecb0",
+      "source": "https://xn--badesen-u1a.albertslund.dk/",
+      "publisher": "Albertslund Kommune",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-hadsund-svoemmehal": [
+    {
+      "url": "https://hadsund-skole.aula.dk/sites/hadsund-skole.aula.dk/files/styles/crop/public/arkiv/Billeder/Artikler/Baggrund/svom.jpg?itok=ijo58Ym3",
+      "source": "https://hadsund-skole.aula.dk/hadsund-svoemmehal",
+      "publisher": "Hadsund Skole",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-svendborg-svoemmeland": [
+    {
+      "url": "https://www.svendborgsvoemmeland.dk/media/wnflp2dr/vandrutsjebane.jpg?width=3840&height=2560&v=1dc6f5d028032f0&rmode=crop&autoorient=true&format=jpeg&quality=80",
+      "source": "https://www.svendborgsvoemmeland.dk/da/",
+      "publisher": "svendborgsvoemmeland.dk",
+      "caption": "Vattenrutschbana"
+    },
+    {
+      "url": "https://www.svendborgsvoemmeland.dk/media/1adkxp1t/boern-springer-i-vandet.jpg?width=3840&height=2560&v=1dc5e052f25dc10&rmode=crop&autoorient=true&format=jpeg&quality=80",
+      "source": "https://www.svendborgsvoemmeland.dk/da/",
+      "publisher": "svendborgsvoemmeland.dk",
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://www.svendborgsvoemmeland.dk/media/adcja0u5/aquazumba.jpg?rxy=0.4962425002593077%2C0.4248496892058858&width=3840&height=2880&v=1dc5e0141f621a0&rmode=crop&autoorient=true&format=jpeg&quality=80",
+      "source": "https://www.svendborgsvoemmeland.dk/da/",
+      "publisher": "svendborgsvoemmeland.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.svendborgsvoemmeland.dk/media/paaj4cpy/boern-i-vandbil.jpg?width=3840&height=2560&v=1dc5e0534c4c370&rmode=crop&autoorient=true&format=jpeg&quality=80",
+      "source": "https://www.svendborgsvoemmeland.dk/da/",
+      "publisher": "svendborgsvoemmeland.dk",
+      "caption": "Lekbassäng"
+    },
+    {
+      "url": "https://www.svendborgsvoemmeland.dk/media/ol3dmauq/spa.jpg?rxy=0.49874751027934777%2C0.4492880536132348&width=3840&height=2562&v=1dc5e0532b6f210&rmode=crop&autoorient=true&format=jpeg&quality=80",
+      "source": "https://www.svendborgsvoemmeland.dk/da/",
+      "publisher": "svendborgsvoemmeland.dk",
+      "caption": "Bubbelbad"
+    }
+  ],
+  "dk-roenne-svoemmehal": [
+    {
+      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/ronnesvommehal.dk/media/ronnesvommehal.dk/onewebmedia/Resized_20190207_152633_9867%20(002).jpeg?etag=W%2F%221cb6d-16a54d5f060%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=370%2B278&extract=0%2B0%2B370%2B250&quality=85",
+      "source": "https://ronnesvommehal.dk/",
+      "publisher": "ronnesvommehal.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-skaerbaekcentret-svoemmehal": [
+    {
+      "url": "https://skaerbaekcentret.dk/app/webroot/uploads/billeder/svommehal/skaerbaekcentret_svoemmehal---1-.jpg?timestamp=1646917271",
+      "source": "https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen",
+      "publisher": "Skærbækcentret",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-ikast-svoemmecenter": [
+    {
+      "url": "https://svommecenter.dk/wp-content/uploads/elementor/thumbs/sauanahytte-300x300-1-pvphw2ghbprshaes88arfpqid5wz9e2n5zcyfy645k.png",
+      "source": "https://svommecenter.dk/",
+      "publisher": "svommecenter.dk",
+      "caption": "Bastu"
+    }
+  ],
+  "dk-vadum-svoemmehal": [
+    {
+      "url": "https://www.vadumsvoemmehal.dk/images/vadum-svoemmehal.jpg",
+      "source": "https://www.vadumsvoemmehal.dk/",
+      "publisher": "vadumsvoemmehal.dk",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-hotelli-lahteen-kylpyla": [
+    {
+      "url": "https://hotellilahde.fi/wp-content/uploads/2026/10/398A2169-1024x683.jpg",
+      "source": "https://hotellilahde.fi/kylpyla/",
+      "publisher": "hotellilahde.fi",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://hotellilahde.fi/wp-content/uploads/2024/11/398A1126_JPG8-1024x683.jpg",
+      "source": "https://hotellilahde.fi/kylpyla/",
+      "publisher": "hotellilahde.fi",
+      "caption": "Bastu"
+    }
+  ],
+  "fi-hannukuru-sauna-enontekio": [
+    {
+      "url": "https://era-static-public-content-production.s3.eu-central-1.amazonaws.com/media/Hannukuru_Sauna_Sisa_Saija_Keskitalo_f33aece34c.jpg",
+      "source": "https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61",
+      "publisher": "Saija Keskitalo / Metsähallitus",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://era-static-public-content-production.s3.eu-central-1.amazonaws.com/media/Hannukuru_Sauna_Ulko_Saija_Keskitalo_569260fd9b.jpg",
+      "source": "https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61",
+      "publisher": "Saija Keskitalo / Metsähallitus",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-niskalammen-rantasauna-puumala": [
+    {
+      "url": "https://wa-uploads.profitroom.com/sahanlahtiresort/610x458/17491080416724_sahanlahtisaunatsavusauna.jpg",
+      "source": "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
+      "publisher": "sahanlahtiresort.fi",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://wa-uploads.profitroom.com/sahanlahtiresort/610x713/17816015494328_sahanlahti022025jaanakomulainen4689.jpg",
+      "source": "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
+      "publisher": "sahanlahtiresort.fi",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://wa-uploads.profitroom.com/sahanlahtiresort/610x713/17557745431477_sahanlahtiavanto.jpg",
+      "source": "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
+      "publisher": "sahanlahtiresort.fi",
+      "caption": "Kallbad"
+    }
+  ],
+  "fi-pohjanrannan-kylpyla": [
+    {
+      "url": "https://pohjanranta.fi/wp-content/uploads/2026/02/1000005781-768x1024.jpg",
+      "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+      "publisher": "Pohjanranta Oy",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://pohjanranta.fi/wp-content/uploads/2025/10/1000000186-2-768x1024.jpg",
+      "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+      "publisher": "Pohjanranta Oy",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://pohjanranta.fi/wp-content/uploads/2025/10/1000000181-1-768x1024.jpg",
+      "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+      "publisher": "Pohjanranta Oy",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://pohjanranta.fi/wp-content/uploads/2026/02/1000005787-768x1024.jpg",
+      "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+      "publisher": "Pohjanranta Oy",
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://pohjanranta.fi/wp-content/uploads/2025/10/1000000185.jpg",
+      "source": "https://pohjanranta.fi/palvelut/kylpyla/",
+      "publisher": "Pohjanranta Oy",
+      "caption": "Bubbelbad"
+    }
+  ],
+  "fi-tenhonperan-rantasauna-rauma": [
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/tenhonperan-sauna-928x575.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+      "publisher": "rauma.fi",
+      "caption": "Exteriör"
+    },
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/tenhonperan-sauna5-928x575.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+      "publisher": "rauma.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-uimahalli-heikinhalli": [
+    {
+      "url": "https://www.kinnula.fi/media/vapaa-aika/kuvat/uimahalli/kuvat/1830.jpg",
+      "source": "https://www.kinnula.fi/hyvinvointi-liikunta-ja-sote-palvelut/liikuntapalvelut/uimahalli.html",
+      "publisher": "kinnula.fi",
+      "caption": "Exteriör"
+    },
+    {
+      "url": "https://www.kinnula.fi/media/vapaa-aika/kuvat/uimahalli/kuvat/1810.jpg",
+      "source": "https://www.kinnula.fi/hyvinvointi-liikunta-ja-sote-palvelut/liikuntapalvelut/uimahalli.html",
+      "publisher": "kinnula.fi",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-lehtimaen-opiston-uimahalli": [
+    {
+      "url": "https://www.lehtimaenopisto.fi/images/kuvapankki/maxi/kelan-kurssit-ja-terapia-9_64.jpeg",
+      "source": "https://www.lehtimaenopisto.fi/palvelut/",
+      "publisher": "Lehtimäen Opisto",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-leivonmaen-uimahalli": [
+    {
+      "url": "https://www.joutsa.fi/joutsa/wp-content/uploads/2021/06/5-uimahalli-paakuva.png",
+      "source": "https://www.joutsa.fi/vapaa-aika/liikuntapaikat/",
+      "publisher": "Joutsa",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu": [
+    {
+      "url": "https://lauttasaarenyhteiskoulu.fi/wp-content/uploads/2023/06/lyk-uimahalli.jpg",
+      "source": "https://lauttasaarenyhteiskoulu.fi/uimahalli/",
+      "publisher": "lauttasaarenyhteiskoulu.fi",
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://lauttasaarenyhteiskoulu.fi/wp-content/uploads/2023/06/uimahalli-kuva.jpg",
+      "source": "https://lauttasaarenyhteiskoulu.fi/uimahalli/",
+      "publisher": "lauttasaarenyhteiskoulu.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://lauttasaarenyhteiskoulu.fi/wp-content/uploads/2023/06/lyk-uimahalli-uimari.jpg",
+      "source": "https://lauttasaarenyhteiskoulu.fi/uimahalli/",
+      "publisher": "lauttasaarenyhteiskoulu.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-heinaveden-allasosasto": [
+    {
+      "url": "https://www.heinavesi.fi/wp-content/uploads/2023/03/EL-uimarit.jpg",
+      "source": "https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/allas-osaston-varaus/",
+      "publisher": "Heinäveden kunta",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-narpion-uimahalli": [
+    {
+      "url": "https://www.narpes.fi/wp-content/uploads/2025/12/fritid_simhall_8878_webb-768x330.jpg",
+      "source": "https://www.narpes.fi/fi/kulttuuri-vapaa-aika-ja-nuoriso/liikunta-ja-ulkoilu/uimahalli/",
+      "publisher": "Närpiö",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-fron-badeland": [
+    {
+      "url": "https://fronbadeland.no/wp-content/uploads/2025/04/Fron-Badeland_folk_1726-scaled.jpg",
+      "source": "https://fronbadeland.no/",
+      "publisher": "Fron Badeland",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://fronbadeland.no/wp-content/uploads/2025/04/Fron-Badeland_anlegget_0706-scaled.jpg",
+      "source": "https://fronbadeland.no/",
+      "publisher": "Fron Badeland",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-eid-svommehall": [
+    {
+      "url": "https://www.stad.kommune.no/handlers/bv.ashx/id5ac73b7-55fd-47fc-a03b-5a7ca67bc0e0/w1200/q638/k6f0da93a3e8c/118292532_422891645337972_4826986502958512831_n-elin-p-fri-bruk.jpg",
+      "source": "https://www.stad.kommune.no/tenester/kultur-idrett-og-fritid/svommehall/",
+      "publisher": "Stad kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-rorvikhallen": [
+    {
+      "url": "https://www.naroysund.kommune.no/handlers/bv.ashx/id557d822-ff00-4a8a-a4e0-cde0e5915eb4/w1200/q6231/kdd8a48599c92/img_2433.jpg",
+      "source": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+      "publisher": "Nærøysund kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-heidal-svommehall": [
+    {
+      "url": "https://www.sel.kommune.no/handlers/bv.ashx/i1c1c8bce-a8c0-48bc-ad36-16129e0f9fb6/w1200/q35667/kc77ef03279f3/heidal-svommehall.jpg",
+      "source": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+      "publisher": "Heidal IL / Sel kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-agotnes": [
+    {
+      "url": "https://st-bergenvestsvoemmeklubb.nf.cdn.netflexapp.com/media/o/1733994255/20241124t120626-vestbo-pa3-1675.jpg",
+      "source": "https://www.bvsk.no/publikumssvomming/",
+      "publisher": "Ågotnes",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-orland-svommehall": [
+    {
+      "url": "https://cdn.prod.website-files.com/66756efb1f79a8b75aeb0d94/67b6eccf8b2a3db0b6690740_idrett.avif",
+      "source": "https://www.orland.no/idrett-og-aktiviteter/svomming",
+      "publisher": "Ørland svømmehall",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-hitrahallen-svommebasseng": [
+    {
+      "url": "https://www.hitrahallen.com/wp-content/uploads/2017/12/plaskebasseng_barn.jpg",
+      "source": "https://www.hitrahallen.com/svommehall/",
+      "publisher": "Hitrahallen",
+      "caption": "Lekbassäng"
+    },
+    {
+      "url": "https://www.hitrahallen.com/wp-content/uploads/2017/12/bassenglek.jpg",
+      "source": "https://www.hitrahallen.com/svommehall/",
+      "publisher": "Hitrahallen",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "no-skjetten-svommehall": [
+    {
+      "url": "https://irp.cdn-website.com/78a2c2cb/dms3rep/multi/opt/Skjermbilde+2024-09-16+kl.+08.30.56-1920w.png",
+      "source": "https://www.tritonlillestrom.no/folkebad",
+      "publisher": "Skjetten svømmehall",
+      "caption": "Lekbassäng"
     }
   ]
 }
