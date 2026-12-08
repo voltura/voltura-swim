@@ -6,6 +6,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: '26.14.0'
@@ -20,13 +23,14 @@ jobs:
           }
           for (const url of [
             'https://voltura.se/swim/data/current.v1.json',
+            'https://voltura.se/swim/data/ax/current.v1.json',
             'https://voltura.se/swim/staging/data/ax/current.v1.json',
             'https://swim.voltura.se/robots.txt',
           ]) {
-            for (const opts of [{}, {headers:{Origin:origin}}]) {
+            for (const opts of [{redirect:'manual'}, {cache:'no-store', redirect:'error',headers:{Origin:origin}}]) {
               try {
                 const r=await fetch(url, {...opts, signal:AbortSignal.timeout(6000)});
-                console.log(url, Boolean(opts.headers), r.status, r.headers.get('content-type'));
+                console.log(url, Boolean(opts.headers), r.status, r.headers.get('content-type'), r.headers.get('location'));
                 await r.body?.cancel();
               } catch(e) { console.log(url, Boolean(opts.headers), e.name, e.cause?.code, e.cause?.message); }
             }
@@ -35,3 +39,5 @@ jobs:
           for url in 'https://voltura.se/swim/data/current.v1.json' 'https://voltura.se/swim/staging/data/ax/current.v1.json' 'https://swim.voltura.se/robots.txt'; do
             curl -fsS --max-time 8 -o /dev/null -w '%{http_code} %{content_type}\n' -H 'Origin: https://swim.voltura.se' "$url" || true
           done
+      - name: Run the release verifier on the five staged catalogues
+        run: node scripts/check-nordic-publication.mjs --staging
