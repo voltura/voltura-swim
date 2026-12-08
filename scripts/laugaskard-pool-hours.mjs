@@ -1,0 +1,101 @@
+// Laugaskarð (Hveragerði) — PDF-derived asserted lines.
+// Sources (official municipal documents on hveragerdi.oneportal.is):
+//   PDF:  https://hveragerdi.oneportal.is/meetingsearch/displaydocument.aspx?itemid=uNMfDFyW1kGfPs4pzIRvFg&meetingid=phFA48okDEunaLqZbFEUhg1&filename=Laugaskarð opnunartímar.pdf&cc=Document
+//   xlsx: https://hveragerdi.oneportal.is/meetingsearch/displaydocument.aspx?itemid=04tX7UOgEOHxWU0pFU8yA&meetingid=phFA48okDEunaLqZbFEUhg1&filename=Opnunartími Sundlaugar.xlsx&cc=Document
+// Captured 2026-12-08 (search extraction of both documents).
+//
+// The source is a PDF, so this module does NOT parse HTML: it takes the
+// PDF's extracted text, requires the captured winter lines to be present
+// verbatim (any changed line throws), and returns the week built from
+// those lines. The fixture in the test file is the captured PDF text.
+//
+// Winter (15 Sep–14 May): Mon–Fri 06:45–20:30, Sat–Sun 10:00–17:30
+// ("laugard - sunnud og flesta rauða daga"). Summer (15 May–14 Sep):
+// Mon–Fri 06:45–21:30, Sat–Sun 09:00–19:00 (xlsx + Ferdalag; summer
+// is outside the edition window and is not asserted here).
+// Corroborated by Ferdalag
+// (https://www.ferdalag.is/en/activities/family/swimming-pools,
+// crawled 2026-12-08 22:46 UTC), adventures.is and south.is. The
+// "06:30" variant (icelandauthority.com only) is superseded; round 1's
+// "most likely 06:30–20:30" is superseded by 06:45.
+//
+// TRAP in the same documents: they also contain a PROPOSAL to extend
+// hours (PDF: Mon–Fri 06:30–21:00, Sat–Sun 09:00–17:30; xlsx:
+// Mon–Fri 06:30–21:00, Sat–Sun 10:00–18:00). The proposal is NOT the
+// current hours — the parser asserts only the current lines, and the
+// test fixture includes the proposal line to prove it is ignored.
+// Staffing 6.3 FTE, shifts on a 4-week cycle.
+//
+// Facilities: 50 m pool (for years the largest in Iceland), hot pots,
+// whirlpools, natural steam bath, fitness centre; pool heated with
+// steam directly from the ground; open all year. Also: 50×12 m outdoor
+// pool (built 1938, renovated 2021), children's pool, hydro-massage
+// hot tub, natural steam bath, whirlpool, fitness centre. Prices 2026:
+// adult 1,500 kr, child 440 kr, under-5 free; Hveragerði residents:
+// children free, 67+ free. Phone 483-4113, laugaskard@hveragerdi.is.
+// Christmas 2026 unpublished.
+//
+// Validation status: PDF text is NOT HTML — the wiring step must
+// extract the PDF text (same extractor the Lenovo publisher already
+// uses for PDF sources, if any) and pass it here; validate the
+// extracted text against the fixture before wiring. The weekend line's
+// tail ("10:00-17:30") was truncated to "10:00-17" in the search
+// snippet and is confirmed by the xlsx — confirm the exact spacing
+// against the extracted PDF on the Lenovo. Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
+
+import {
+  buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,
+  normalized, parseWeekdayLine, regularHours, unconfirmedExceptions,
+} from "./iceland-pool-hours-shared.mjs";
+
+export const laugaskardPdfUrl = "https://hveragerdi.oneportal.is/meetingsearch/displaydocument.aspx?itemid=uNMfDFyW1kGfPs4pzIRvFg&meetingid=phFA48okDEunaLqZbFEUhg1&filename=Laugaskarð opnunartímar.pdf&cc=Document";
+
+// Catalogue ids are NOT in this module: they live in
+// public/pilots/is/catalog.v1.json and must be mapped at wiring time.
+export const laugaskardPools = {
+  laugaskard: { url: laugaskardPdfUrl },
+};
+
+export const isLaugaskardPool = slug => Object.hasOwn(laugaskardPools, slug);
+
+// Captured PDF lines, winter. The season header is asserted too, so a
+// document from a different season cannot be mistaken for this one.
+const SEASON_LINE = "Vetraropnun, 15. september – 14. maí";
+const WINTER_LINES = [
+  "Mánudaga – föstudaga kl. 06:45 – 20:30",
+  "Laugardaga – sunnudaga kl. 10:00-17:30",
+];
+
+function assertPdfLines(text, expected) {
+  const lines = normalized(text).split(/\n/u).map(normalized).filter(Boolean);
+  const flat = lines.join("\n");
+  for (const line of expected) {
+    if (!flat.includes(normalized(line))) {
+      throw new Error("Missing captured Laugaskarð PDF line: " + line);
+    }
+  }
+}
+
+export function parseLaugaskardPool(pdfText, source, slug) {
+  checkEdition(source);
+  if (!isLaugaskardPool(slug)) throw new Error("Unknown Laugaskarð pool: " + slug);
+  if (typeof pdfText !== "string" || !/laugaskarð/iu.test(normalized(pdfText))) {
+    throw new Error("Unexpected Laugaskarð PDF text (missing Laugaskarð header)");
+  }
+  assertPdfLines(pdfText, [SEASON_LINE, ...WINTER_LINES]);
+  const week = buildWeek(WINTER_LINES.map(line => parseWeekdayLine(line)));
+  return {
+    hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
+    exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
+  };
+}
+
+// Descriptors for refreshNordicVenues() (see nordic-source-resilience.mjs).
+// NOTE: the refresh loop fetches HTML; the wiring step must fetch this
+// PDF and pass its extracted text to parseLaugaskardPool.
+export function laugaskardVenuesForRefresh() {
+  return Object.entries(laugaskardPools).map(([slug, { url }]) => ({
+    slug, url, parse: (pdfText, source, id) => parseLaugaskardPool(pdfText, source, id),
+  }));
+}

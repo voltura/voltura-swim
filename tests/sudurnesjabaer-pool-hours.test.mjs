@@ -1,0 +1,108 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { parseSudurnesjabaerPool, sudurnesjabaerVenuesForRefresh } from "../scripts/sudurnesjabaer-pool-hours.mjs";
+
+const gardurSource = { url: "https://www.ig.is/opnunartimi", checkedAt: "2026-12-08T10:00:00Z" };
+const sandgerdiSource = { url: "https://www.ig.is/sandgerdi/opnunartimi", checkedAt: "2026-12-08T10:00:00Z" };
+
+// Captured page text, Garður, 2026-12-08 22:46 UTC.
+const gardurPage = `<main>
+<h1>Opnunartími</h1>
+<p><strong>Vetraropnunartími er frá 1.sept - 31.maí: Garður</strong></p>
+<p>Mánudaga- föstudaga 06:00-08:00 og 14:30-20:30 <strong>(Þrek og ljós frá 06:00 - 21:00)</strong></p>
+<p>Laugardaga og sunnudaga 10:00 - 16:00</p>
+<p><strong>Sumaropnunartími er frá 1.júní – 22.ágúst Garður</strong></p>
+<p>Mánudaga-föstudaga 06:00 - 21:00</p>
+<p>Laugardaga og sunnudaga 10:00 - 16:00</p>
+<p><strong>(</strong> 06:00 - 08:00 og 14:30 -21:00 <strong>23.ágúst - 31 ágúst )</strong></p>
+<p><strong>Jólin 2026</strong></p>
+<p><strong>23.des Þorláksmessa</strong> Opið 06:00 - 18:00 Garði. Opið 06:30 - 18:00 í Sandgerði.</p>
+<p><strong>24.des Aðfangadagur</strong> Opið 09:00 - 11:00 á báðum stöðum.</p>
+<p><strong>25.des Jóladagur</strong> Lokað</p>
+<p><strong>26.des Annar í jólum</strong> Lokað</p>
+<p><strong>27.des - 30.des</strong> venjuleg opnun</p>
+<p><strong>31.des Gamlársdagur</strong> Opið í Garði 06:00 - 11:00 . Lokað í Sandgerði</p>
+<p><strong>1.jan Nýársdagur</strong> Lokað</p>
+</main>`;
+
+// Captured page text, Sandgerði, 2026-12-08 22:41 UTC.
+const sandgerdiPage = `<main>
+<h1>Opnunartími</h1>
+<p><strong>Vetraropnunartími er frá 1.sept - 31.maí:</strong></p>
+<p>Sundlaug, mánudaga - föstudaga 06:30-20:30. Þreksalur 06:30 - 21:00</p>
+<p>Laugardaga og sunnudaga 10:00 - 16:00</p>
+<p><strong>Sumaropnunartími er frá 1.júní – 31.ágúst:</strong></p>
+<p>Mánudaga - föstudaga 06:30 - 21:00</p>
+<p>Laugardaga og sunnudaga 10:00 - 16:00</p>
+<p><strong>Jólin 2026</strong></p>
+<p>23.des <strong>Þorláksmessa</strong> Opið 06:00 - 18:00 Garði. Opið 06:30 - 18:00 í Sandgerði.</p>
+<p>24.des <strong>Aðfangadagur</strong> Opið 09:00 - 11:00 á báðum stöðum.</p>
+<p>25.des <strong>Jóladagur</strong> Lokað</p>
+<p>26.des <strong>Annar í jólum</strong> Lokað</p>
+<p>27.des - 30.des venjuleg opnun</p>
+<p>31.des <strong>Gamlársdagur</strong> Opið í Garði 06:00 - 11:00 . Lokað í Sandgerði</p>
+<p>1.jan <strong>Nýársdagur</strong> Lokað</p>
+</main>`;
+
+const I = (start, end) => [{ start, end }];
+
+test("Suðurnesjabær: Sandgerði winter week parses (gym note is not pool hours)", () => {
+  const result = parseSudurnesjabaerPool(sandgerdiPage, sandgerdiSource, "sandgerdi");
+  assert.deepEqual(result.hours[0].week,
+    [I(390, 1230), I(390, 1230), I(390, 1230), I(390, 1230), I(390, 1230), I(600, 960), I(600, 960)]);
+  assert.equal(result.hours[0].label, "Vetraropnun");
+});
+
+test("Suðurnesjabær: Sandgerði Jólin 2026 (31 Dec closed)", () => {
+  const { exceptions } = parseSudurnesjabaerPool(sandgerdiPage, sandgerdiSource, "sandgerdi");
+  assert.deepEqual(exceptions, [
+    { from: "2026-12-23", to: "2026-12-23", kind: "swim", intervals: I(390, 1080) },
+    { from: "2026-12-24", to: "2026-12-24", kind: "swim", intervals: I(540, 660) },
+    { from: "2026-12-25", to: "2026-12-25", kind: "swim", intervals: [] },
+    { from: "2026-12-26", to: "2026-12-26", kind: "swim", intervals: [] },
+    { from: "2026-12-31", to: "2026-12-31", kind: "swim", intervals: [] },
+    { from: "2027-01-01", to: "2027-01-01", kind: "swim", intervals: [] },
+  ]);
+});
+
+test("Suðurnesjabær: Garður winter week parses (split weekday, gym note asserted)", () => {
+  const result = parseSudurnesjabaerPool(gardurPage, gardurSource, "gardur");
+  const split = [{ start: 360, end: 480 }, { start: 870, end: 1230 }];
+  assert.deepEqual(result.hours[0].week,
+    [split, split, split, split, split, I(600, 960), I(600, 960)]);
+});
+
+test("Suðurnesjabær: Garður Jólin 2026 (31 Dec open, unlike Sandgerði)", () => {
+  const { exceptions } = parseSudurnesjabaerPool(gardurPage, gardurSource, "gardur");
+  assert.deepEqual(exceptions, [
+    { from: "2026-12-23", to: "2026-12-23", kind: "swim", intervals: I(360, 1080) },
+    { from: "2026-12-24", to: "2026-12-24", kind: "swim", intervals: I(540, 660) },
+    { from: "2026-12-25", to: "2026-12-25", kind: "swim", intervals: [] },
+    { from: "2026-12-26", to: "2026-12-26", kind: "swim", intervals: [] },
+    { from: "2026-12-31", to: "2026-12-31", kind: "swim", intervals: I(360, 660) },
+    { from: "2027-01-01", to: "2027-01-01", kind: "swim", intervals: [] },
+  ]);
+});
+
+test("Suðurnesjabær: throws on a changed winter opening time", () => {
+  const changed = sandgerdiPage.replace("06:30-20:30", "06:45-20:30");
+  assert.throws(() => parseSudurnesjabaerPool(changed, sandgerdiSource, "sandgerdi"), /Missing captured/);
+});
+
+test("Suðurnesjabær: throws on a changed Jólin 2026 line", () => {
+  const changed = gardurPage.replace("Opið í Garði 06:00 - 11:00 . Lokað í Sandgerði", "Opið í Garði 06:00 - 12:00 . Lokað í Sandgerði");
+  assert.throws(() => parseSudurnesjabaerPool(changed, gardurSource, "gardur"), /Missing captured/);
+});
+
+test("Suðurnesjabær: throws on a changed gym cross-check", () => {
+  const changed = gardurPage.replace("(Þrek og ljós frá 06:00 - 21:00)", "(Þrek og ljós frá 06:00 - 22:00)");
+  assert.throws(() => parseSudurnesjabaerPool(changed, gardurSource, "gardur"), /Missing captured/);
+});
+
+test("Suðurnesjabær: throws on an unknown pool slug", () => {
+  assert.throws(() => parseSudurnesjabaerPool(gardurPage, gardurSource, "keflavik"), /Unknown Suðurnesjabær pool/);
+});
+
+test("Suðurnesjabær: refresh descriptors cover 2 pools", () => {
+  assert.equal(sudurnesjabaerVenuesForRefresh().length, 2);
+});
