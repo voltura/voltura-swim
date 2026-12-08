@@ -162,7 +162,16 @@
             "phoneSource": "https://laug.is/laug/alftaneslaug",
             "email": "thorkell@thorkell.lv",
             "emailSource": "https://laug.is/laug/alftaneslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--00ozG6vc--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/onvjd8dblkhly5poebgb",
+              "source": "https://www.ferdalag.is/is/thjonusta/alftaneslaug",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1413,7 +1422,37 @@
           "contact": {
             "phone": "4208800",
             "phoneSource": "https://laug.is/laug/blue-lagoon"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--5bahjsck--/c_limit,f_auto,q_auto:eco,w_2560/v1/ServiceProviders/3cf220ffb40bdfe10895d8e1eace8830",
+              "source": "https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/wellness-spa/the-blue-lagoon",
+              "publisher": "Visit Reykjanes",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--nkMOcs0M--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/aeb63b5228ffb4728c48cf7569942fd7",
+              "source": "https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/wellness-spa/the-blue-lagoon",
+              "publisher": "Visit Reykjanes",
+              "caption": "Geotermisk bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--zicsLAO5--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/a09f39c70fad72eac223f828b1876395",
+              "source": "https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/wellness-spa/the-blue-lagoon",
+              "publisher": "Visit Reykjanes",
+              "caption": "Geotermisk bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--myy2pszc--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/ls7kmixx7ubpsbw5si82",
+              "source": "https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/wellness-spa/the-blue-lagoon",
+              "publisher": "Visit Reykjanes",
+              "caption": "Geotermisk bassäng",
+              "cover": false
+            }
+          ]
         },
         {
           "id": "is-blue-lagoon-retreat-spa",
@@ -3201,6 +3240,13 @@
               "publisher": "akranes.is",
               "caption": "Geotermisk bassäng",
               "cover": true
+            },
+            {
+              "url": "https://sundlaugar.is/wp-content/uploads/2022/01/Gudlaug-2022-1536x1024.jpg",
+              "source": "https://sundlaugar.is/sundlaugasafn/gudlaug/",
+              "publisher": "sundlaugar.is",
+              "caption": "Geotermisk bassäng",
+              "cover": false
             }
           ]
         }
@@ -4747,7 +4793,23 @@
           "contact": {
             "phone": "4331100",
             "phoneSource": "https://laug.is/laug/jadarsbakkalaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://sundlaugar.is/wp-content/uploads/2026/03/jadarsbakkalaug_akranesi-2026-Custom-768x486.jpg",
+              "source": "https://sundlaugar.is/sundlaugasafn/jadarsbakkalaug/",
+              "publisher": "sundlaugar.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--FVEi82Wn--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/uv7yyrubnojhb6mk9ybm",
+              "source": "https://www.ferdalag.is/is/thjonusta/jadarsbakkalaug",
+              "publisher": "ferdalag.is",
+              "caption": "Bubbelbad",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -5221,7 +5283,16 @@
             "phoneSource": "https://laug.is/laug/krossneslaug",
             "email": "info@krossneslaug.is",
             "emailSource": "https://laug.is/laug/krossneslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--wgsxb2LN--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/0e011f39f206327d87de04e1b7dbc4f2",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaug-krossness",
+              "publisher": "ferdalag.is",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7958,7 +8029,16 @@
           "contact": {
             "phone": "441 8500",
             "phoneSource": "https://laug.is/laug/salalaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--v876wBTc--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/vjwbmfxsiwrjjgx8zhjj",
+              "source": "https://www.ferdalag.is/is/thjonusta/salalaug",
+              "publisher": "ferdalag.is",
+              "caption": "Lekbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8085,7 +8165,16 @@
           "contact": {
             "phone": "555 3351",
             "phoneSource": "https://laug.is/laug/secret-lagoon"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--jaTUVxBU--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/96a335267f090b56519bd958fc042104",
+              "source": "https://www.ferdalag.is/is/thjonusta/gamla-laugin-secret-lagoon",
+              "publisher": "ferdalag.is",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9285,7 +9374,16 @@
             "phoneSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
             "email": "itr.nesk@fjardabyggd.is",
             "emailSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--gXA_mxmf--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/59cb98b822f2b5311f440286518b4d42",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-nordfirdi",
+              "publisher": "ferdalag.is",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11259,7 +11357,16 @@
             "phoneSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
             "email": "itr.esk@fjardabyggd.is",
             "emailSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--dcWzAGKb--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/obwqz6jwa7oskuoey13o",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-eskifirdi",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12122,7 +12229,16 @@
             "phoneSource": "https://laug.is/laug/sundlaug-kopavogs",
             "email": "jakob@kopavogur.is",
             "emailSource": "https://laug.is/laug/sundlaug-kopavogs"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--aFJGh_mh--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/cqcxlmn3uknrgcwwcmkw",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaug-kopavogs",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12315,7 +12431,16 @@
           "contact": {
             "phone": "420 1515",
             "phoneSource": "https://laug.is/laug/sundlaug-njardvikur"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--hLuFVVur--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/53c4f6e11b7cc753813ac2aa2c657d7b",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-njardvik",
+              "publisher": "ferdalag.is",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12404,7 +12529,16 @@
             "phoneSource": "https://laug.is/laug/sundlaug-olafsfjardar",
             "email": "skarphedinn@fjallabyggd.is",
             "emailSource": "https://laug.is/laug/sundlaug-olafsfjardar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--pMSzfXOu--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/7a7bf5005f901aed52c1b3096116f802",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-olafsfirdi",
+              "publisher": "ferdalag.is",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12491,6 +12625,13 @@
               "publisher": "Arkiteo",
               "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--_R5dnKaS--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/l54eiycsx4xxfkcquo0w",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-olafsvik",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": false
             }
           ]
         }
@@ -12573,7 +12714,16 @@
           "contact": {
             "phone": "450 2350",
             "phoneSource": "https://laug.is/laug/sundlaug-patreksfjardar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--4h97I5jt--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/8e8f7ec7f19b4282d71af45951094f69",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaug-patreksfjardar",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12660,6 +12810,13 @@
               "publisher": "Nordic Natura",
               "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--UKBopDVx--/c_limit,f_auto,q_auto:eco,w_2560/v1/ServiceProviders/kqs2qp4atakft8qjefwg",
+              "source": "https://www.northiceland.is/en/service/raufarhofn-swimming-pool",
+              "publisher": "Visit North Iceland",
+              "caption": "Simbassäng",
+              "cover": false
             }
           ]
         }
@@ -12748,7 +12905,16 @@
           "contact": {
             "phone": "425 3140",
             "phoneSource": "https://laug.is/laug/sundlaug-sandgerdis"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--TH6Y5dV0--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/9746f8a64b466065d269ee608c07223e",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-sandgerdi-i-sudurnesjabae",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12837,6 +13003,13 @@
               "publisher": "Skagafjörður",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--I2mBX-Q4--/c_limit,f_auto,q_auto:eco,w_2560/v1/ServiceProviders/f898d328c7f7c459733d48cc2d83f1ad",
+              "source": "https://www.northiceland.is/en/service/saudarkrokur-swimming-pool",
+              "publisher": "Visit North Iceland",
+              "caption": "Bubbelbad",
+              "cover": false
             }
           ]
         }
@@ -13111,7 +13284,16 @@
             "phoneSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
             "email": "itn.stod@fjardabyggd.is",
             "emailSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--2ypuV8jv--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/9369bf4170f8bf403ed5163892aa95f4",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-stodvarfirdi",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13609,6 +13791,13 @@
               "publisher": "Svalbarðsstrandarhreppur",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--NKbp3PT0--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/wptu70gxurvknkptoctw",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-svalbardseyri",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": false
             }
           ]
         }
@@ -15097,7 +15286,16 @@
             "phone": "+3544337140",
             "email": "sundlaug@borgarbyggd.is",
             "source": "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--Ya_QmRmk--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/8098611b083b84bb47a4b404c3e12998",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-i-borgarnesi",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15250,7 +15448,16 @@
             "phoneSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
             "email": "johanna.gudnadottir@fjardabyggd.is",
             "emailSource": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--mz17zskv--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/37c865c2ae621386c6a0ea586f80aec0",
+              "source": "https://www.ferdalag.is/is/thjonusta/ithrottamidstod-breiddalshrepps",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17763,7 +17970,16 @@
             "phoneSource": "https://laug.is/laug/sundlaugin-laugalandi",
             "email": "ry@ry.is",
             "emailSource": "https://laug.is/laug/sundlaugin-laugalandi"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--oAEPZrcJ--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/2f5146beb7b3da8af220a3e772e730ab",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-laugalandi",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19444,7 +19660,16 @@
             "phoneSource": "https://laug.is/laug/sundlaugin-varmahlid",
             "email": "sundvhl@skagafjordur.is",
             "emailSource": "https://laug.is/laug/sundlaugin-varmahlid"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--fanQTLgT--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/5318c87d2a289c23c459a685f1d15064",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-varmahlid",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19541,7 +19766,23 @@
             "to": "2027-05-31",
             "text": "Lokað yfir veturinn fram í júní 2027. Athugaðu opnunardag hjá Borgarbyggð.",
             "url": "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://dev.borgarbyggd.is/ithrottamannvirki/wp-content/uploads/sites/11/2024/04/Varmaland.png",
+              "source": "https://borgarbyggd.is/stofnun/ithrottamannvirki/sidur/sundlaugin-og-ithrottamidstodin-a-varmalandi",
+              "publisher": "Borgarbyggð",
+              "caption": "Utomhuspool",
+              "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--rXkpBIlR--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/169ccf192c6aed6476a22d69e8cb7888",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-varmalandi",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -19652,7 +19893,16 @@
             "phoneSource": "https://www.vik.is/is/thjonusta/ithrottamannvirki/sundlaug",
             "email": "ithrottamidstod@vik.is",
             "emailSource": "https://www.vik.is/is/thjonusta/ithrottamannvirki/sundlaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--W-g2ulgT--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/a44bdf5e11d84064881abc1c6aa7052e",
+              "source": "https://www.ferdalag.is/is/thjonusta/sundlaugin-i-vik",
+              "publisher": "ferdalag.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
