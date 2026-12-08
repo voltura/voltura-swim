@@ -1,6 +1,6 @@
 # Facility image and thumbnail gaps
 
-Live catalogue snapshot for 8 December 2026 at 12:48:44 (Stockholm).
+Live catalogue snapshot for 8 December 2026 at 12:57:00 (Stockholm).
 
 A facility appears here when its published record lacks a gallery photo or its selected card cover has no hosted thumbnail entry. A card can still fall back to the original photo. This report uses the app’s cover-selection rules, published thumbnail indexes and catalogue source links.
 
@@ -9,7 +9,7 @@ A facility appears here when its published record lacks a gallery photo or its s
 | Åland | 7 | 7 | 0 | 0 | [20261208T114634343Z](<https://voltura.se/swim/data/ax/releases/20261208T114634343Z/catalog.v1.json>) |
 | Denmark | 266 | 263 | 3 | 0 | [20261208T114621016Z](<https://voltura.se/swim/data/dk/releases/20261208T114621016Z/catalog.v1.json>) |
 | Finland | 366 | 329 | 37 | 0 | [20261208T114535414Z](<https://voltura.se/swim/data/fi/releases/20261208T114535414Z/catalog.v1.json>) |
-| Iceland | 149 | 143 | 6 | 0 | [20261208T114538634Z](<https://voltura.se/swim/data/is/releases/20261208T114538634Z/catalog.v1.json>) |
+| Iceland | 149 | 146 | 3 | 0 | [20261208T115628393Z](<https://voltura.se/swim/data/is/releases/20261208T115628393Z/catalog.v1.json>) |
 | Norway | 216 | 191 | 25 | 0 | [20261208T114530138Z](<https://voltura.se/swim/data/no/releases/20261208T114530138Z/catalog.v1.json>) |
 | Sweden | 806 | 800 | 6 | 0 | [20261208T114115714Z](<https://voltura.se/swim/data/releases/20261208T114115714Z/catalog.v1.json>) |
 
@@ -75,17 +75,12 @@ No gaps in this release.
 
 ## Iceland
 
-The photos for Hreyfing Spa, Reykjaböð and Grettislaug og Jarlslaug á Reykjaströnd are on `main` and await the next Iceland catalogue release. The Hjalteyri photo supplied from the municipality’s lodging page shows Bakkakot Cabins, so the shore hot pot remains an image gap.
-
-[Published catalogue 20261208T114538634Z](<https://voltura.se/swim/data/is/releases/20261208T114538634Z/catalog.v1.json>)
+[Published catalogue 20261208T115628393Z](<https://voltura.se/swim/data/is/releases/20261208T115628393Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
 | Bylta Bíldudal | Vesturbyggð | Missing image and thumbnail | [Facility website or listing](<https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/>) · [Catalogue source](<https://laug.is/laug/bylta>) |
-| Grettislaug og Jarlslaug á Reykjaströnd | Skagafjörður | Missing image and thumbnail | [Facility website or listing](<https://www.northiceland.is/en/experiences/bathing-wellness/geothermal-baths/reykir-reykjastrond-guesthouse>) · [Catalogue source](<https://www.visitskagafjordur.is/matur---drykkur>) |
 | Heiti potturinn á Hjalteyri | Hörgársveit | Missing image and thumbnail | [Facility website or listing](<https://www.horgarsveit.is/is/mannlif/ferdathjonusta/gisting>) · [Catalogue source](<https://www.hotelhjalteyri.is/is/about-us>) |
-| Hreyfing Spa | Reykjavík | Missing image and thumbnail | [Facility website or listing](<https://www.hreyfing.is/gjafakort/spa-adgangur/>) |
-| Reykjaböð | Sveitarfélagið Ölfus | Missing image and thumbnail | [Facility website or listing](<https://reykjabod.is/>) · [Catalogue source](<https://reykjabod.is/faq>) |
 | Sauna í Íþróttahúsi Vopnafjarðar | Vopnafjarðarhreppur | Missing image and thumbnail | [Facility website or listing](<https://vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus>) · [Catalogue source](<https://vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus/verdskra>) |
 
 ## Norway
