@@ -8587,7 +8587,16 @@
           "contact": {
             "phone": "527 6800",
             "phoneSource": "https://laug.is/laug/sky-lagoon"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.skylagoon.com/getContentAsset/cc244b01-534a-418c-94b1-ace1c2605847/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/IMH-Dry-Sauna-Ocean-View.jpg?language=en-CA",
+              "source": "https://www.skylagoon.com/",
+              "publisher": "skylagoon.com",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },

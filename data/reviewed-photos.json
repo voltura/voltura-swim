@@ -3922,5 +3922,273 @@
       "publisher": "regattaspahotel.fi",
       "caption": "Spaavdelning"
     }
+  ],
+  "dk-hoejme-svoemmehal": [
+    {
+      "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/banner%20hjemmesiderne%20(1200%20x%20425%20px)%20(21).jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+      "source": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-hoejme",
+      "publisher": "Odense Idrætspark",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-bolbro-svoemmehal": [
+    {
+      "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/banner%20hjemmesiderne%20(1200%20x%20425%20px)%20(19).jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+      "source": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-bolbro",
+      "publisher": "Odense Idrætspark",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-klosterbakken-svoemmehal": [
+    {
+      "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/banner%20hjemmesiderne%20(1200%20x%20425%20px)%20(2).jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+      "source": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-klosterbakken",
+      "publisher": "Odense Idrætspark",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-oebro-hallen": [
+    {
+      "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop/public/2021-06/Hallen_1.png.avif?itok=NyqfLNpx",
+      "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+      "publisher": "Københavns Kommune",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://svoemkbh.kk.dk/sites/default/files/styles/4_3_1392/public/2026-08/Babybassin.jpg.avif?itok=mF_B92x2",
+      "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+      "publisher": "Københavns Kommune",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "dk-oerestad-svoemmehal": [
+    {
+      "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop/public/2026-12/16-9_1.jpg.avif?itok=JbeNQXWY",
+      "source": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oerestad-svoemmehal",
+      "publisher": "Københavns Kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-universitetet-svoemmehal": [
+    {
+      "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/banner%20hjemmesiderne%20(1200%20x%20425%20px)%20(22).jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+      "source": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-universitetet",
+      "publisher": "Odense Idrætspark",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-espoonlahden-uimahalli": [
+    {
+      "url": "https://c1.staticflickr.com/5/4297/36131960386_ac3ffda8aa_b.jpg",
+      "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/espoonlahden-uimahalli",
+      "publisher": "Espoo",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-keski-espoon-uimahalli": [
+    {
+      "url": "https://c1.staticflickr.com/5/4329/35996611106_6c1a05fca9_b.jpg",
+      "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
+      "publisher": "Espoo",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-matinkylan-uimahalli": [
+    {
+      "url": "https://static.espoo.fi/cdn/ff/BcayzRY0NOB11SYw-G2zH0kva169iI3NxA3KpHTA66k/1647861685/public/2022-03/Matinkyl%C3%A4n%20uimahalli%20allaskuva.jpg",
+      "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",
+      "publisher": "Espoo",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-leppavaaran-uimahalli": [
+    {
+      "url": "https://admin.espoo.fi/sites/default/files/2024-10/SAD%202023_Ronja%20Maatta-16.jpg",
+      "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
+      "publisher": "Espoo",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-boler-bad": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765794/16-9_800/0/0/265f58284daf5c221d3ed7ba322e69c2b09c389363f75c431566de931f3bebe6",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/boler-bad/",
+      "publisher": "Oslo kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-finnoy-svommebasseng": [
+    {
+      "url": "https://www.stavanger.kommune.no/siteassets/kultur-og-fritid/svommehaller/finnoy-sentralskulebasseng/basseng-finnoy-sentralskule.jpg?width=2560&height=1200&rmode=Min&h=0bb935fd6358803fa402382e737427a90c42b9db2322f0fb602361222573a597",
+      "source": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/finnoy-sentralskule-svommebasseng/",
+      "publisher": "Stavanger kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-furuset-bad": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765800/16-9_800/0/0/d31c5b8c85f3492500862900aec40f8c899229062b936a969ec09481814c8ffd",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+      "publisher": "Oslo kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-manglerud-bad": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765809/16-9_800/0/0/eb36791991f17ee59fd5f0b6e8e70c3045314d41385fb8e08081edfe16d98225",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+      "publisher": "Oslo kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-hetlandshallen": [
+    {
+      "url": "https://www.stavanger.kommune.no/siteassets/kultur-og-fritid/svommehaller/hetland-svommehall/pt6a2438-kopi.jpg?width=2560&height=1200&rmode=Min&h=0bb935fd6358803fa402382e737427a90c42b9db2322f0fb602361222573a597",
+      "source": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/hetlandshallen/",
+      "publisher": "Stavanger kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-holmlia-bad": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765805/16-9_800/0/0/37f10cbe2b3528c27294f400eaa07ca500dbd97b5ae0d5d4aae1707d0e18a1c7",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/holmlia-bad/",
+      "publisher": "Oslo kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-kvernevik-svommehall": [
+    {
+      "url": "https://www.stavanger.kommune.no/siteassets/kultur-og-fritid/svommehaller/kvernevik-svommehall/pt6a2027-kopi.jpg?width=2560&height=1200&rmode=Min&h=0bb935fd6358803fa402382e737427a90c42b9db2322f0fb602361222573a597",
+      "source": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/kvernevik-svommehall/",
+      "publisher": "Stavanger kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-romsas-bad": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765817/16-9_800/0/0/a09f834a98d01b44f95bf759c7e1535d6550160f10b80d68bf44c368ce43e157",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+      "publisher": "Oslo kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-rennesoyhallen": [
+    {
+      "url": "https://www.stavanger.kommune.no/siteassets/kultur-og-fritid/svommehaller/rennesoy-svommehall/basseng-rennesoyhallen.jpg?width=2560&height=1200&rmode=Min&h=0bb935fd6358803fa402382e737427a90c42b9db2322f0fb602361222573a597",
+      "source": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/rennesoysvommehall/",
+      "publisher": "Stavanger kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-toyenbadet": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765823/16-9_800/0/0/cc6d9832205b126e54a935b03fda0f54a42373b2d65488902524236bb487bd0d",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+      "publisher": "Oslo kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-stovner-bad": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/2053043/16-9_800/0/0/3584842adc4d413d0c874f55799513bbaf955be5346e02a5466c84f75533613b",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+      "publisher": "Oslo kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-tastahallen": [
+    {
+      "url": "https://www.stavanger.kommune.no/siteassets/kultur-og-fritid/svommehaller/tastahallen/pt6a2377-kopi.jpg?width=2560&height=1200&rmode=Min&h=0bb935fd6358803fa402382e737427a90c42b9db2322f0fb602361222573a597",
+      "source": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/tastahallen/",
+      "publisher": "Stavanger kommune",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-okern-bad": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765827/16-9_800/0/0/9f20427e50d4e1cb602911f73de21d29d61bb03cf8850971827f01bacd517758",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+      "publisher": "Oslo kommune",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765829/16-9_800/0/0/f51879b922d439ccb2c1c68d4d7e186fd357095be4b728f9bb9c5fc81d53d1ae",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+      "publisher": "Oslo kommune",
+      "caption": "Exteriör"
+    }
+  ],
+  "dk-bellahoej": [
+    {
+      "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop/public/2021-06/Rutchebane.png.avif?itok=qoxdfAho",
+      "source": "https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bellahoej",
+      "publisher": "Københavns Kommune",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-odense-havnebad": [
+    {
+      "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/Design%20uden%20navn.jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+      "source": "https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad",
+      "publisher": "Odense Idrætspark",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "no-frognerbadet": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/765799/16-9_800/0/0/4e2bd7afbfd94a30fa682350f1985f1b19976562cdab803e6fc847b77cb0b042",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/frognerbadet/",
+      "publisher": "Oslo kommune",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "no-sorenga-sjobad": [
+    {
+      "url": "https://www.oslo.kommune.no/get-image/766350/16-9_800/0/0/3d6699515ac8ef36ce220c356ec4dca20edaa487e9c8d5d54e31ca8ea960c53e",
+      "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/sorenga-sjobad",
+      "publisher": "Oslo kommune",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-lalandia-billund": [
+    {
+      "url": "https://www.lalandia.dk/-/media/lalandia/images/billund/ga-pa-opdagelse/aquadome/kids-area---fontaner.jpg?mw=500",
+      "source": "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome",
+      "publisher": "Lalandia",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "dk-lalandia-rodby": [
+    {
+      "url": "https://www.lalandia.dk/-/media/lalandia/images/rodby/ga-pa-opdagelse/aquadome/valg-et-board.jpg?mw=500",
+      "source": "https://www.lalandia.dk/en/rodby/go-exploring/the-aquadome",
+      "publisher": "Lalandia",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "fi-tapiolan-uimahalli": [
+    {
+      "url": "https://admin.espoo.fi/sites/default/files/styles/scaled_medium/public/2025-04/Tapiola%2C%20uimahalli-29.jpg?itok=Y7zeVR42",
+      "source": "https://www.espoo.fi/fi/uutiset/2025/06/tapiolan-uimahallin-peruskorjaus-ja-laajennusurakka-on-alkanut",
+      "publisher": "Espoo",
+      "caption": "Exteriör"
+    }
+  ],
+  "dk-lalandia-sondervig": [
+    {
+      "url": "https://www.lalandia.dk/-/media/lalandia/images/sondervig/ga-pa-opdagelse/aquadome/bestil-en-cabana-i-aquadome.jpg?mw=650",
+      "source": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome",
+      "publisher": "Lalandia",
+      "caption": "Relaxavdelning"
+    }
+  ],
+  "is-sky-lagoon": [
+    {
+      "url": "https://www.skylagoon.com/getContentAsset/cc244b01-534a-418c-94b1-ace1c2605847/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/IMH-Dry-Sauna-Ocean-View.jpg?language=en-CA",
+      "source": "https://www.skylagoon.com/",
+      "publisher": "skylagoon.com",
+      "caption": "Bastu"
+    }
   ]
 }

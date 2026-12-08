@@ -2603,7 +2603,16 @@
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bellahoej"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop/public/2021-06/Rutchebane.png.avif?itok=qoxdfAho",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bellahoej",
+              "publisher": "Københavns Kommune",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3409,7 +3418,16 @@
                 "url": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-bolbro"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/banner%20hjemmesiderne%20(1200%20x%20425%20px)%20(19).jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+              "source": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-bolbro",
+              "publisher": "Odense Idrætspark",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12056,7 +12074,16 @@
                 "url": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-hoejme"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/banner%20hjemmesiderne%20(1200%20x%20425%20px)%20(21).jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+              "source": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-hoejme",
+              "publisher": "Odense Idrætspark",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15596,7 +15623,16 @@
                 "url": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-klosterbakken"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/banner%20hjemmesiderne%20(1200%20x%20425%20px)%20(2).jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+              "source": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-klosterbakken",
+              "publisher": "Odense Idrætspark",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16200,7 +16236,16 @@
                 "url": "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.lalandia.dk/-/media/lalandia/images/billund/ga-pa-opdagelse/aquadome/kids-area---fontaner.jpg?mw=500",
+              "source": "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome",
+              "publisher": "Lalandia",
+              "caption": "Lekbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16264,7 +16309,16 @@
               }
             ]
           },
-          "address": "Lalandiacentret 1, 4970 Rødby"
+          "address": "Lalandiacentret 1, 4970 Rødby",
+          "photos": [
+            {
+              "url": "https://www.lalandia.dk/-/media/lalandia/images/rodby/ga-pa-opdagelse/aquadome/valg-et-board.jpg?mw=500",
+              "source": "https://www.lalandia.dk/en/rodby/go-exploring/the-aquadome",
+              "publisher": "Lalandia",
+              "caption": "Lekbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16328,7 +16382,16 @@
               }
             ]
           },
-          "address": "Vestkystvej 2, 6950 Ringkøbing"
+          "address": "Vestkystvej 2, 6950 Ringkøbing",
+          "photos": [
+            {
+              "url": "https://www.lalandia.dk/-/media/lalandia/images/sondervig/ga-pa-opdagelse/aquadome/bestil-en-cabana-i-aquadome.jpg?mw=650",
+              "source": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome",
+              "publisher": "Lalandia",
+              "caption": "Relaxavdelning",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18835,7 +18898,16 @@
                 "url": "https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/Design%20uden%20navn.jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+              "source": "https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad",
+              "publisher": "Odense Idrætspark",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19023,7 +19095,23 @@
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop/public/2021-06/Hallen_1.png.avif?itok=NyqfLNpx",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/4_3_1392/public/2026-08/Babybassin.jpg.avif?itok=mF_B92x2",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+              "publisher": "Københavns Kommune",
+              "caption": "Lekbassäng",
+              "cover": false
+            }
+          ]
         },
         {
           "id": "dk-oebro-hallen-kurbad",
@@ -19474,7 +19562,16 @@
             "to": "2026-12-13",
             "text": "Første offentlige åbningsdag er 14. december 2026.",
             "url": "https://svoemkbh.kk.dk/en/swimming-facilities/swimming-centres/orestad-svommehal"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop/public/2026-12/16-9_1.jpg.avif?itok=JbeNQXWY",
+              "source": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oerestad-svoemmehal",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25770,7 +25867,16 @@
                 "url": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-universitetet"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://odense-idraetspark.dk/Admin/Public/GetImage.ashx?Image=/Files/Images/Banner/banner%20hjemmesiderne%20(1200%20x%20425%20px)%20(22).jpg&Format=.jpg&Width=1140&Crop=6&DoNotUpscale=1&Compression=70",
+              "source": "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-universitetet",
+              "publisher": "Odense Idrætspark",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },

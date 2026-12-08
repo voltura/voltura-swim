@@ -2491,7 +2491,16 @@
           "contact": {
             "phone": "09 816 57562",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505790"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://c1.staticflickr.com/5/4297/36131960386_ac3ffda8aa_b.jpg",
+              "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/espoonlahden-uimahalli",
+              "publisher": "Espoo",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13177,7 +13186,16 @@
           "contact": {
             "phone": "(09) 8164 3469",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505843"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://c1.staticflickr.com/5/4329/35996611106_6c1a05fca9_b.jpg",
+              "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
+              "publisher": "Espoo",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21236,7 +21254,16 @@
           "contact": {
             "phone": "09 8165 7570",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505889"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://admin.espoo.fi/sites/default/files/2024-10/SAD%202023_Ronja%20Maatta-16.jpg",
+              "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
+              "publisher": "Espoo",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         },
         {
           "id": "fi-leppavaaran-maauimala",
@@ -25248,7 +25275,16 @@
           "contact": {
             "phone": "0406365588",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/606243"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://static.espoo.fi/cdn/ff/BcayzRY0NOB11SYw-G2zH0kva169iI3NxA3KpHTA66k/1647861685/public/2022-03/Matinkyl%C3%A4n%20uimahalli%20allaskuva.jpg",
+              "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",
+              "publisher": "Espoo",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -39402,7 +39438,16 @@
           "closure": {
             "text": "Uimahalli on suljettu peruskorjauksen vuoksi. Kaupungin arvioima avaus on vuonna 2028.",
             "url": "https://www.espoo.fi/fi/uutiset/2025/06/tapiolan-uimahallin-peruskorjaus-ja-laajennusurakka-on-alkanut"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://admin.espoo.fi/sites/default/files/styles/scaled_medium/public/2025-04/Tapiola%2C%20uimahalli-29.jpg?itok=Y7zeVR42",
+              "source": "https://www.espoo.fi/fi/uutiset/2025/06/tapiolan-uimahallin-peruskorjaus-ja-laajennusurakka-on-alkanut",
+              "publisher": "Espoo",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
