@@ -9265,6 +9265,30 @@
       "cover": true
     }
   ],
+  "dk-svoemmehallen-i-gudenaacenteret": [
+    {
+      "url": "https://gudenaacenteret.dk/wp-content/uploads/2022/09/image00004-1-scaled.jpeg",
+      "source": "https://gudenaacenteret.dk/svoemmehal/",
+      "publisher": "Gudenåcenteret",
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://gudenaacenteret.dk/wp-content/uploads/2016/04/RIMG0003-e1534769962579.jpg",
+      "source": "https://gudenaacenteret.dk/",
+      "publisher": "Gudenåcenteret",
+      "caption": "Fasad"
+    }
+  ],
+  "dk-solroed-svoemmehal": [
+    {
+      "url": "https://cdn.solrod.dk/solroedkommune/Media/639076215959768325/fb-svoemmehal-2020-cover.png?width=820",
+      "source": "https://solrod.dk/fritidsliv/solroed-svoemmehal",
+      "publisher": "Solrød Kommune",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
   "dk-solbjerg-svoemmehal": [
     {
       "url": "https://xn--svm-1na.solbjerg-if.dk/media/3235/billede_boernehold.jpg?anchor=center&mode=crop&width=500&height=325&rnd=134115710200000000",

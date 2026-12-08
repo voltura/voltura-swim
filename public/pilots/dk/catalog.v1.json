@@ -24360,7 +24360,16 @@
           "contact": {
             "phone": "56 18 25 90",
             "phoneSource": "https://solrod.dk/fritidsliv/solroed-svoemmehal"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.solrod.dk/solroedkommune/Media/639076215959768325/fb-svoemmehal-2020-cover.png?width=820",
+              "source": "https://solrod.dk/fritidsliv/solroed-svoemmehal",
+              "publisher": "Solrød Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -26025,8 +26034,60 @@
             55.8604896,
             9.4828534
           ],
-          "website": "https://gudenaacenteret.dk/",
-          "hours": [],
+          "website": "https://gudenaacenteret.dk/svoemmehal/",
+          "hours": [
+            {
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480,
+                    "note": "Morgensvømning for voksne",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 780
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 840
+                  }
+                ]
+              ],
+              "notes": [
+                "Der kaldes op fra bassinerne 20 minutter før lukketid."
+              ],
+              "source": {
+                "url": "https://gudenaacenteret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T11:14:27.946Z"
+              }
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -26037,14 +26098,30 @@
               "kind": "lap",
               "lanes": 6,
               "lanesSource": {
-                "url": "https://svomning.dk/haller/haller_info.php?id=213&tilf=111",
-                "checkedAt": "2026-12-07T15:38:04.198Z"
+                "url": "https://gudenaacenteret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T11:14:27.946Z"
+              }
+            },
+            {
+              "name": "Lille bassin",
+              "kind": "leisure",
+              "temperature": [
+                33,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://gudenaacenteret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T11:14:27.946Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://gudenaacenteret.dk/svoemmehal/",
+                "checkedAt": "2026-12-08T11:14:27.946Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -26060,16 +26137,16 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://gudenaacenteret.dk/",
-              "checkedAt": ""
+              "url": "https://gudenaacenteret.dk/svoemmehal/",
+              "checkedAt": "2026-12-08T11:14:27.946Z"
             },
             "facts": {
               "url": "https://svomning.dk/haller/haller_info.php?id=213&tilf=111",
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=213&tilf=111",
-              "checkedAt": "2026-12-07T15:38:04.198Z"
+              "url": "https://gudenaacenteret.dk/svoemmehal/",
+              "checkedAt": "2026-12-08T11:14:27.946Z"
             },
             "directory": {
               "url": "https://svomning.dk/haller/",
@@ -26081,10 +26158,25 @@
             "links": [
               {
                 "title": "Se åbningstider og adgang",
-                "url": "https://gudenaacenteret.dk/"
+                "url": "https://gudenaacenteret.dk/svoemmehal/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://gudenaacenteret.dk/wp-content/uploads/2022/09/image00004-1-scaled.jpeg",
+              "source": "https://gudenaacenteret.dk/svoemmehal/",
+              "publisher": "Gudenåcenteret",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://gudenaacenteret.dk/wp-content/uploads/2016/04/RIMG0003-e1534769962579.jpg",
+              "source": "https://gudenaacenteret.dk/",
+              "publisher": "Gudenåcenteret",
+              "caption": "Fasad"
+            }
+          ]
         }
       ]
     },
