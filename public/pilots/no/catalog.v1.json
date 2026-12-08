@@ -3692,9 +3692,9 @@
               "notes": [],
               "source": {
                 "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/elnesvagen-svommehall/",
-                "checkedAt": "2026-12-08T00:16:40.647Z"
+                "checkedAt": "2026-12-08T14:28:35.238Z"
               },
-              "validFrom": "2026-12-08",
+              "validFrom": "2026-12-07",
               "validTo": "2027-03-19"
             }
           ],
@@ -3734,7 +3734,7 @@
           "sources": {
             "hours": {
               "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/elnesvagen-svommehall/",
-              "checkedAt": "2026-12-08T00:16:40.647Z"
+              "checkedAt": "2026-12-08T14:28:35.238Z"
             },
             "facts": {
               "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
@@ -24905,9 +24905,9 @@
               "notes": [],
               "source": {
                 "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
-                "checkedAt": "2026-12-08T00:16:40.647Z"
+                "checkedAt": "2026-12-08T14:28:35.238Z"
               },
-              "validFrom": "2026-12-08",
+              "validFrom": "2026-12-07",
               "validTo": "2027-04-30"
             }
           ],
@@ -24973,7 +24973,7 @@
           "sources": {
             "hours": {
               "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
-              "checkedAt": "2026-12-08T00:16:40.647Z"
+              "checkedAt": "2026-12-08T14:28:35.238Z"
             },
             "facts": {
               "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",

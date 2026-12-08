@@ -402,7 +402,7 @@ test("Mariebad separates last admission, timed exceptions and advance-ticket ses
   assert.deepEqual(result.exceptions.find(item => item.kind === "swim" && item.from === "2026-12-24").intervals, []);
 });
 
-test("Oslo public swim windows end after ticket sales and expire at the end of each published week", () => {
+test("Oslo public swim windows end after ticket sales and expire at the end of each published week", async () => {
   const days = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
   const html = `<main><section><h2 class="io-openinghours__title">Åpningstid—billettsalg</h2>
     ${["07.12.2026–13.12.2026", "14.12.2026–20.12.2026", "21.12.2026–27.12.2026"].map(range => `<div role="tabpanel">
@@ -417,6 +417,21 @@ test("Oslo public swim windows end after ticket sales and expire at the end of e
   assert.deepEqual(hours[0].week[0], [{ start: 510, end: 1170 }]);
   assert.deepEqual(hours[1].week[0], [{ start: 510, end: 1200 }]);
   assert.deepEqual(hours[1].week[6], []);
+  const undifferentiated = html.replace("Åpningstid—billettsalg", "Åpningstid");
+  assert.throws(() => parseOsloPool(undifferentiated, hours[0].source), /missing ticket and swim closing terms/);
+  const closed = parseOsloPool(undifferentiated.replace(/<time [^>]+><\/time>/gu, "Stengt"), hours[0].source);
+  assert.deepEqual(closed.map(group => [group.kind, group.validTo]), [
+    ["swim", "2026-12-13"], ["swim", "2026-12-20"], ["swim", "2026-12-27"],
+  ]);
+  assert.deepEqual(closed[0].week, Array.from({ length: 7 }, () => []));
+  const seed = await pilot("no");
+  const frogner = seed.facilities.find(item => item.id === "no-frognerbadet");
+  const now = new Date(hours[0].source.checkedAt);
+  const [section] = frogner.sections;
+  section.hours = closed;
+  section.sources.hours = hours[0].source;
+  assert.equal(availability(frogner, now, true).kind, "closed");
+  assert.equal(availability(frogner, new Date("2026-12-07T12:00:00Z"), true).kind, "unconfirmed");
 });
 
 

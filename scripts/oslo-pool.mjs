@@ -18,8 +18,11 @@ const minute = value => {
 export function parseOsloPool(html, source) {
   const $ = load(html);
   const title = $("main .io-openinghours__title").filter((_, element) => /Åpningstid[—–-]billettsalg/iu.test($(element).text()));
-  const context = title.parent();
-  if (title.length !== 1 || !/Bassenget stenger 30 minutter etter billettsalget/u.test(context.text())) {
+  const closedCalendar = !title.length && $("main .io-openinghours__title")
+    .filter((_, element) => $(element).text().trim() === "Åpningstid");
+  const closedOnly = closedCalendar?.length === 1;
+  const context = (closedOnly ? closedCalendar : title).parent();
+  if (!closedOnly && (title.length !== 1 || !/Bassenget stenger 30 minutter etter billettsalget/u.test(context.text()))) {
     throw new Error("Oslo pool ticket counter and swim closing terms changed");
   }
   const panels = context.find("[role=tabpanel]").toArray();
@@ -40,15 +43,16 @@ export function parseOsloPool(html, source) {
       if (current.find(".io-openinghours__day_title").text().trim() !== days[index]) throw new Error("Unexpected Oslo pool weekday");
       const entries = current.find("time");
       if (!entries.length && !/\bStengt\b/iu.test(current.text())) throw new Error("Unknown Oslo pool opening hours");
+      if (closedOnly && entries.length) throw new Error("Oslo opening calendar is missing ticket and swim closing terms");
       return entries.map((_, entry) => {
         const start = minute($(entry).attr("data-ods-dat-from")), end = minute($(entry).attr("data-ods-dat-to"));
         if (start >= end || end + 30 > 1440) throw new Error("Invalid Oslo pool time range");
         return { start, end };
       }).get();
     });
-    hours.push({ label: "Billettsalg", kind: "entry", source, notes: [], week, validFrom: from, validTo: to },
-      { label: "Publikumsbading", kind: "swim", source, notes: [], validFrom: from, validTo: to,
-        week: week.map(day => day.map(interval => ({ ...interval, end: interval.end + 30 }))) });
+    if (!closedOnly) hours.push({ label: "Billettsalg", kind: "entry", source, notes: [], week, validFrom: from, validTo: to });
+    hours.push({ label: "Publikumsbading", kind: "swim", source, notes: [], validFrom: from, validTo: to,
+      week: week.map(day => day.map(interval => ({ ...interval, end: interval.end + 30 }))) });
     previousEnd = to;
   }
   return hours;

@@ -243,7 +243,11 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     const closure = section.closure;
     if (!closure || !noticeApplies(closure, date)) return false;
     const { hours, status, directory, details } = section.sources;
-    return [hours, status, directory, details].some(source => source?.url === closure.url && fresh(source, now));
+    if ([hours, status, directory, details].some(source => source?.url === closure.url && fresh(source, now))) return true;
+    // A current, explicitly closed calendar can corroborate an existing closure notice from another official page.
+    const dated = section.hours.filter(group => group.kind === "swim" && group.validFrom && group.validTo && hoursInPeriod(group, date));
+    return fresh(hours, now) && dated.length > 0 && dated.every(group => fresh(group.source, now)
+      && group.week.every(day => day?.length === 0));
   };
   const eligible = sections.filter(section => (!section.reservationOnly || section.closure && noticeApplies(section.closure, date))
     && fresh(section.sources.hours, now)
