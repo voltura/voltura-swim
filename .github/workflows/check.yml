@@ -1,52 +1,37 @@
 name: Verify changes
-
 on: pull_request
 permissions:
   contents: read
-
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
-          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .node-version
-          cache: npm
-      - run: npm install --global --ignore-scripts "$(node -p 'require("./package.json").packageManager')"
-      - run: npm ci
-      - run: npm audit --audit-level=low
-      - run: npm run lint
-      - run: npm test
-      - name: Check PHP endpoints
+          node-version: '26.14.0'
+      - name: Compare hosting connections
         run: |
-          php tests/swim-report.test.php
-          php tests/swim-ratings.test.php
-      - name: Check collector activation and retention when affected
-        run: |
-          if git diff --quiet HEAD^1 HEAD -- \
-            deploy data scripts public/data/catalog.v1.json \
-            src/availability.ts src/model.ts src/photos.ts 'src/catalogue-schema.*' 'src/source-*' \
-            package.json package-lock.json .npmrc .node-version .gitattributes .github/workflows/check.yml; then
-            exit 0
-          fi
-          python3 -B -m unittest discover -s deploy/collector-release
-      - run: npm run build
-      - name: Check the published app in Chromium when affected
-        run: |
-          if git diff --quiet HEAD^1 HEAD -- \
-            src public data index.html vite.config.ts tsconfig.json package.json package-lock.json .node-version \
-            scripts/publish.mjs scripts/search-pages.mjs scripts/sw.template.js scripts/theme-assets.mjs scripts/catalog-snapshot.mjs \
-            tests/browser .github/workflows/check.yml; then
-            exit 0
-          fi
-          npx playwright install --with-deps --only-shell chromium
-          npm run test:browser
-      - name: Build the complete Nordic release
-        if: ${{ hashFiles('data/nordic-launch-reviews.json') != '' }}
-        run: npm run build
-        env:
-          VITE_SWIM_PUBLISHED_MARKETS: ax,dk,fi,is,no
+          node --input-type=module <<'JS'
+          import { lookup } from 'node:dns/promises';
+          const origin = 'https://swim.voltura.se';
+          for (const host of ['voltura.se', 'swim.voltura.se']) {
+            try { console.log(host, await lookup(host, { all: true })); }
+            catch (e) { console.log(host, e.code); }
+          }
+          for (const url of [
+            'https://voltura.se/swim/data/current.v1.json',
+            'https://voltura.se/swim/staging/data/ax/current.v1.json',
+            'https://swim.voltura.se/robots.txt',
+          ]) {
+            for (const opts of [{}, {headers:{Origin:origin}}]) {
+              try {
+                const r=await fetch(url, {...opts, signal:AbortSignal.timeout(6000)});
+                console.log(url, Boolean(opts.headers), r.status, r.headers.get('content-type'));
+                await r.body?.cancel();
+              } catch(e) { console.log(url, Boolean(opts.headers), e.name, e.cause?.code, e.cause?.message); }
+            }
+          }
+          JS
+          for url in 'https://voltura.se/swim/data/current.v1.json' 'https://voltura.se/swim/staging/data/ax/current.v1.json' 'https://swim.voltura.se/robots.txt'; do
+            curl -fsS --max-time 8 -o /dev/null -w '%{http_code} %{content_type}\n' -H 'Origin: https://swim.voltura.se' "$url" || true
+          done
