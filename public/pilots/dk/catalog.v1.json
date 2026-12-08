@@ -26391,7 +26391,16 @@
                 "url": "https://tstsvomning.klub-modul.dk/cms/TeamEnrollmentAlt.aspx?TeamNameID=1420"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.holdsport.dk/media/W1siZiIsIjIwMjYvMTEvMTEvdGd2ajN6bWFnMF90c3QxLmpwZyJdLFsicCIsInRodW1iIiwiMTIwMHgiXV0=?sha=a0b2db89dfd7b7dc",
+              "source": "https://www.tst-tilst.dk/",
+              "publisher": "TST Aktiv Center",
+              "caption": "Entré",
+              "cover": true
+            }
+          ]
         }
       ]
     },
