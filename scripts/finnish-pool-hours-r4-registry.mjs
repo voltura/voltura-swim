@@ -13,12 +13,14 @@
 //
 // Kinnula and Rautalampi here SUPERSEDE the round-3 entries for the same ids
 // (round 3 forced Kinnula Saturdays closed and left Rautalampi 6.1
-// unconfirmed; round 4 fixes both). On merge, replace the round-3 entries
-// with these two. SaniFani and Ikaalinen are new (no earlier parser).
+// unconfirmed; round 4 fixes both). The round-3 entries were deleted
+// 2026-12-09, so these are the only live Kinnula/Rautalampi entries.
+// SaniFani is new (no earlier parser). Ikaalinen moved to round 5, which
+// SUPERSEDES this file's entry — the round-4 Ikaalinen parser, registry
+// entry and tests were deleted 2026-12-09, not kept as a live candidate.
 import { tryNordicSource, fetchNordicSource, nordicFailureCount } from "./nordic-source-resilience.mjs";
 import {
   saniFaniPoolUrl, parseSaniFaniPool,
-  ikaalinenPoolUrl, ikaalinenChristmasUrl, parseIkaalinenPool,
   kinnulaR4PoolUrl, parseKinnulaR4Pool,
   rautalampiR4PoolUrl, parseRautalampiR4Pool,
 } from "./finnish-pool-hours-r4.mjs";
@@ -27,14 +29,8 @@ const single = (urlFn, parse) => ({
   urls: id => [urlFn(id)],
   parse: (pages, source, id) => parse(pages[0], source, id),
 });
-const ikaalinen = (id, urlFn, parse) => ({
-  urls: () => [urlFn(id), ikaalinenChristmasUrl],
-  parse: (pages, source, id) => parse(pages[0], pages[1], source, id),
-});
-
 export const finnishRound4Pools = {
   "fi-kylpyla-sanifani": { name: "Kylpylä SaniFani", ...single(saniFaniPoolUrl, parseSaniFaniPool) },
-  "fi-ikaalisten-kylpyla": { name: "Ikaalisten kylpylä", ...ikaalinen("fi-ikaalisten-kylpyla", ikaalinenPoolUrl, parseIkaalinenPool) },
   "fi-uimahalli-heikinhalli": { name: "Uimahalli Heikinhalli", ...single(kinnulaR4PoolUrl, parseKinnulaR4Pool) },
   "fi-rautalammin-uimahalli": { name: "Rautalammin uimahalli", ...single(rautalampiR4PoolUrl, parseRautalampiR4Pool) },
 };

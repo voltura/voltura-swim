@@ -48,7 +48,10 @@ function isoDate(year, month, day) {
 //   pe – suljettu (joulupäivä)
 //   la – suljettu (tapaninpäivä)
 //   su – suljettu
-// Pool closes 30 min before hall close, showers 15 min before (same page).
+// Pool closes 30 min before hall close, showers 15 min before (same page),
+// so the emitted close is the SWIM close (hall close minus 30). Entry
+// (ticket sales end 60 min before close) is not represented in this record
+// shape, which carries swim hours only — same as the round-3 parser.
 // Emits the 7 dated records for 2026-12-21..27. Throws on any deviation:
 // a missing day, a reordered day, an unexpected time, a different week header.
 export function parseKuhmoR5(text, venueId = 'fi-kuhmon-uimahalli') {
@@ -71,8 +74,10 @@ export function parseKuhmoR5(text, venueId = 'fi-kuhmon-uimahalli') {
     if (openMatch) {
       records.push({
         venueId, date, status: 'open',
-        open: fmt(toMinutes(openMatch[1])), close: fmt(toMinutes(openMatch[2])),
-        source: 'kuhmo.fi week block 21.-27.12.',
+        // Swim close: the week block prints hall hours; the pool closes
+        // 30 min before the hall (round-3 parser applied the same -30).
+        open: fmt(toMinutes(openMatch[1])), close: fmt(toMinutes(openMatch[2]) - 30),
+        source: 'kuhmo.fi week block 21.-27.12. (swim close = hall close -30)',
       });
     } else if (closedMatch || closedBare) {
       records.push({
@@ -103,10 +108,14 @@ export function kuhmoHolidayClosures(venueId = 'fi-kuhmon-uimahalli') {
 // kotka.fi Karhula page text must contain the week line and the eve rule:
 //   Syksyn aukioloajat 24.8. alkaen: Ma klo 12-20 Ti klo 6.30-21 Ke klo 6.30-20 To ja pe klo 6.30-21 La ja su klo 9-16
 //   Pyhäsulkua edeltävänä aattona liikuntapaikat suljetaan klo 18.00.
+//   Kassa ja ulko-ovi menevät kiinni tuntia ennen ja uintiaika päättyy 30 min
+//   ennen uimahallin sulkeutumista (same page) — so the emitted 31.12 close
+//   is the SWIM close 17:30, not the hall close 18:00 (round-2 parser
+//   emitted the same 17:30 dated swim record).
 // hyvinvointia.kymenhva.fi (text by Kotkan kaupunki) must list:
 //   Uudenvuodenpäivä / Suljettu 1.1.2027
 // Emits exactly two dated records:
-//   2026-12-31 open 06:30-18:00 (Thu week hours, early close by eve rule)
+//   2026-12-31 open 06:30-17:30 swim (Thu week hours, hall closes 18:00 by eve rule, swim -30)
 //   2027-01-01 closed
 // 6.1 is NOT emitted: no source confirms it. If the hyvinvointia 1.1 line
 // or the kotka.fi eve rule disappears, this throws instead of guessing.
@@ -118,15 +127,18 @@ export function parseKarhulaR5(kotkaText, hyvinvointiaText, venueId = 'fi-karhul
   if (!kotkaText.includes('Pyhäsulkua edeltävänä aattona liikuntapaikat suljetaan klo 18.00.')) {
     throw new Error('Karhula: kotka.fi eve rule changed or missing');
   }
+  if (!kotkaText.includes('uintiaika päättyy 30 min ennen uimahallin sulkeutumista.')) {
+    throw new Error('Karhula: kotka.fi swim exit rule changed or missing');
+  }
   const hwLines = hyvinvointiaText.split('\n').map((l) => l.trim());
   const idx = hwLines.findIndex((l) => l === 'Uudenvuodenpäivä');
   if (idx < 0 || hwLines[idx + 1] !== 'Suljettu 1.1.2027') {
     throw new Error('Karhula: hyvinvointia 1.1.2027 closure not found');
   }
   return [
-    { venueId, date: '2026-12-31', status: 'open', open: '06:30', close: '18:00',
+    { venueId, date: '2026-12-31', status: 'open', open: '06:30', close: '17:30',
       derived: true,
-      source: 'kotka.fi eve rule (closes 18:00) + hyvinvointia 1.1.2027 closure + Thu week hours 6.30-21' },
+      source: 'kotka.fi eve rule (hall closes 18:00, swim ends 17:30) + hyvinvointia 1.1.2027 closure + Thu week hours 6.30-21' },
     { venueId, date: '2027-01-01', status: 'closed', open: null, close: null,
       source: 'hyvinvointia.kymenhva.fi: Uudenvuodenpäivä, Suljettu 1.1.2027' },
   ];
@@ -140,6 +152,9 @@ export function parseKarhulaR5(kotkaText, hyvinvointiaText, venueId = 'fi-karhul
 //   Sisäänpääsy kylpylään tuntia ennen sulkemista.
 // Christmas programme page (joulu-kylpylassa) must contain:
 //   Vesitropiikki 24.12 8:00–20:00, 25.12 8:00–21:00, 26.12 8:00–21:00
+// Programme/week times are HALL hours; the emitted close is the SWIM close
+// (hall −30: 24.12 19:30, otherwise 20:30), matching the round-2/round-4
+// parsers. Entry (−60) is not represented in this record shape.
 // Emits 7 dated records. 24/25/26.12 come from the programme rows.
 // 23.12, 31.12, 1.1, 6.1 are DERIVED (derived: true): the operator states
 // the spa serves every day of the year, the week table gives the hours,
@@ -173,11 +188,11 @@ export function parseIkaalinenR5(weekText, programmeText, venueId = 'fi-ikaalist
       throw new Error(`Ikaalinen: programme row ${d} ${hours} changed or missing`);
     }
   }
-  const normal = { open: '08:00', close: '21:00' };
+  const normal = { open: '08:00', close: '20:30' };  // swim close = hall 21:00 -30
   return [
     { venueId, date: '2026-12-23', status: 'open', ...normal, derived: true,
       source: 'ikaalinenspa.fi: open every day of the year + Wed week hours 8:00-21:00; no published exception' },
-    { venueId, date: '2026-12-24', status: 'open', open: '08:00', close: '20:00',
+    { venueId, date: '2026-12-24', status: 'open', open: '08:00', close: '19:30',
       source: 'ikaalinenspa.fi Christmas programme: Vesitropiikki 24.12 8:00–20:00' },
     { venueId, date: '2026-12-25', status: 'open', ...normal,
       source: 'ikaalinenspa.fi Christmas programme: Vesitropiikki 25.12 8:00–21:00' },

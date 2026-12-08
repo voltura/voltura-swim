@@ -5,8 +5,9 @@
 // allow-list, a dated edition window. A changed page must throw, never
 // publish wrong hours. See ../README.md for per-venue status.
 //
-// Edition window: 2026-12-08 → 2027-01-31 (Kuhmo entry valid 2026-12-21 →
-// 2026-12-27 only, see its parser). Re-review before the window ends.
+// Edition window: 2026-12-08 → 2027-01-31. Re-review before the window ends.
+// (Kuhmo moved to round 5; Kinnula and Rautalampi moved to round 4 — their
+// round-3 parsers were deleted 2026-12-09, see the round-3 registry.)
 // Pool facts, contacts, amenities and spa are NOT returned here (except
 // where noted). Those go via the reviewed seed.
 //
@@ -16,9 +17,9 @@
 // round-2 file (same content, 2026-12-08) so this directory is
 // self-contained; do not merge two copies into scripts/.
 import {
-  editionStart, editionUntil, finHolidayDays, finWeekdaysShort, finWeekdaysLong,
-  normalized, dateIn, asDate, weekdayOf, assertEdition, parseClock, parseInterval,
-  parseDayGroup, hoursEntry, mainLines, findTable, tableAfterHeading,
+  editionStart, editionUntil, finHolidayDays, finWeekdaysLong,
+  normalized, asDate, assertEdition, parseInterval,
+  parseDayGroup, hoursEntry, mainLines, findTable,
   requireText, checkWeekday, exceptionListForKind, applyOffset,
 } from "./finnish-pool-hours-shared.mjs";
 
@@ -125,51 +126,6 @@ export function parseRaumaPool(html, source, id) {
   return { hours, exceptions };
 }
 
-// --- Kuhmo: kuhmo.fi …/liikuntapaikat/uimahalli/
-// The page publishes week-by-week blocks, not a stable week, so this parser
-// encodes ONLY the 21–27.12.2026 block (exactly Mon–Sun) as a dated entry
-// valid 2026-12-21 → 2026-12-27. The 28.12–6.1 blocks were not published as
-// of 2026-12-08; Lenovo must re-check the page for later blocks. Outer door
-// locks 30 min before close, kassa closes the same time, pool exit −30.
-// The Suomi.fi generic week conflicts with the kuhmo.fi blocks; the blocks
-// win and are never read.
-export function kuhmoPoolUrl(id) {
-  return id === "fi-kuhmon-uimahalli"
-    ? "https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/"
-    : undefined;
-}
-export function parseKuhmoPool(html, source, id) {
-  if (!kuhmoPoolUrl(id)) throw new Error(`Not a Kuhmo pool: ${id}`);
-  assertEdition(source);
-  const lines = mainLines(html);
-  requireText(lines, "21.–27.12.", "Kuhmo Christmas week block");
-  requireText(lines, "30 minuuttia ennen sulkemisaikaa", "Kuhmo cutoff rule");
-  const blockStart = lines.findIndex(line => line.includes("21.–27.12."));
-  const block = lines.slice(blockStart, blockStart + 9);
-  const week = parseWeekdayLines(block, "Kuhmo Christmas week");
-  const swimWeek = week.map(slots => applyOffset(slots, -30));
-  const entryWeek = entryFrom(week, 30);
-  checkWeekday("ke", "2026-12-23");
-  checkWeekday("to", "2026-12-24");
-  checkWeekday("pe", "2026-12-25");
-  checkWeekday("la", "2026-12-26");
-  const swimDated = new Map();
-  swimDated.set("2026-12-23", [{ start: 420, end: 750 }]);
-  swimDated.set("2026-12-24", []);
-  swimDated.set("2026-12-25", []);
-  swimDated.set("2026-12-26", []);
-  const entryDated = new Map(swimDated);
-  const exceptions = [
-    ...exceptionListForKind(swimDated, finHolidayDays, "2026-12-21", "2026-12-27", "swim"),
-    ...exceptionListForKind(entryDated, finHolidayDays, "2026-12-21", "2026-12-27", "entry"),
-  ];
-  const hours = [
-    hoursEntry("Yleisöuinti", "swim", swimWeek, "2026-12-21", "2026-12-27", source),
-    hoursEntry("Lipunmyynti", "entry", entryWeek, "2026-12-21", "2026-12-27", source),
-  ];
-  return { hours, exceptions };
-}
-
 // --- Virkku, Kauhajoki: virkku.fi
 // Week 28.9.2026–30.4.2027; pool −30, showers −15, ticket sales end −60.
 // The week/exception line wordings below reproduce the 2026-12-08 research
@@ -206,51 +162,6 @@ export function parseVirkkuPool(html, source, id) {
     hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
     hoursEntry("Lipunmyynti", "entry", entryWeek, editionStart, editionUntil, source),
   ];
-  return { hours, exceptions };
-}
-
-// --- Kinnula Heikinhalli: kinnula.fi …/uimahalli/aukioloajat.html
-// Week: Tue 18–20, Wed–Fri 15:30–20, Mon/Sun closed. Saturday is open on
-// EVEN weeks only (10–18) — a 7-day week cannot represent that, so Saturday
-// is forced closed here and only the dated 26.12 record re-opens it; even
-// Saturdays 12.12, 9.1 and 23.1 are wrongly closed in this edition (see
-// README). No pool-early-close rule was found on the page; the printed
-// hours are encoded as-is — Lenovo must confirm whether they are hall or
-// swim hours. The Christmas list as crawled ends at 30.12; 31.12/1.1/6.1
-// are NOT on it and are emitted as unconfirmed (the list may be
-// non-exhaustive — do not infer closures).
-export function kinnulaPoolUrl(id) {
-  return id === "fi-uimahalli-heikinhalli"
-    ? "https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/uimahalli/aukioloajat.html"
-    : undefined;
-}
-export function parseKinnulaPool(html, source, id) {
-  if (!kinnulaPoolUrl(id)) throw new Error(`Not a Kinnula pool: ${id}`);
-  assertEdition(source);
-  const lines = mainLines(html);
-  requireText(lines, "JOULUN JA VUODENVAIHTEEN AUKIOLOAJAT", "Kinnula Christmas heading");
-  requireText(lines, "21.12. klo 14-20", "Kinnula 21.12");
-  requireText(lines, "22.12. klo 14-20", "Kinnula 22.12");
-  requireText(lines, "26.12. klo 10-18", "Kinnula 26.12");
-  requireText(lines, "28.12. klo 14-20", "Kinnula 28.12");
-  requireText(lines, "29.12. klo 14-20", "Kinnula 29.12");
-  requireText(lines, "30.12. klo 14-20", "Kinnula 30.12");
-  const week = parseWeekdayLines(lines, "Kinnula hours", { force: { 5: [] }, defaults: { 0: [], 6: [] } });
-  checkWeekday("ma", "2026-12-21");
-  checkWeekday("ti", "2026-12-22");
-  checkWeekday("la", "2026-12-26");
-  checkWeekday("ma", "2026-12-28");
-  checkWeekday("ti", "2026-12-29");
-  checkWeekday("ke", "2026-12-30");
-  const dated = new Map();
-  dated.set("2026-12-21", [{ start: 840, end: 1200 }]);
-  dated.set("2026-12-22", [{ start: 840, end: 1200 }]);
-  dated.set("2026-12-26", [{ start: 600, end: 1080 }]);
-  dated.set("2026-12-28", [{ start: 840, end: 1200 }]);
-  dated.set("2026-12-29", [{ start: 840, end: 1200 }]);
-  dated.set("2026-12-30", [{ start: 840, end: 1200 }]);
-  const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim");
-  const hours = [hoursEntry("Yleisöuinti", "swim", week, editionStart, editionUntil, source)];
   return { hours, exceptions };
 }
 
@@ -364,45 +275,6 @@ export function parseRaahePool(html, source, id) {
     hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
     hoursEntry("Lipunmyynti", "entry", entryWeek, editionStart, editionUntil, source),
   ];
-  return { hours, exceptions };
-}
-
-// --- Rautalampi: rautalampi.fi …/liikunta/uimahalli/
-// Hall week; pool −30. Only PUBLIC sessions are encoded: Tuesday's
-// 16–17:30 pensioners session is NOT general public (the public fitness
-// swim is 17:30–20), and Thursday is citizens' college water gym only (no
-// public swim). Christmas break 23.12.2026–3.1.2027 closed. 6.1 is
-// UNCONFIRMED: the break-ends-3.1 reading (normal Tuesday) conflicts with
-// the hall's "public holidays closed" rule — do not publish either.
-// The pool-length conflict (municipal page 8 m vs LIPAS 16.6 m) is a seed
-// fact, not hours. The week/session line wordings below reproduce the
-// 2026-12-08 research notes, not byte-exact page text — Lenovo must confirm
-// the raw HTML.
-export function rautalampiPoolUrl(id) {
-  return id === "fi-rautalammin-uimahalli"
-    ? "https://www.rautalampi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/"
-    : undefined;
-}
-export function parseRautalampiPool(html, source, id) {
-  if (!rautalampiPoolUrl(id)) throw new Error(`Not a Rautalampi pool: ${id}`);
-  assertEdition(source);
-  const lines = mainLines(html);
-  requireText(lines, "joulutauolla 23.12.2026-3.1.2027", "Rautalampi Christmas break");
-  requireText(lines, "vesijuoksu", "Rautalampi Tuesday fitness swim");
-  requireText(lines, "kansalaisopisto", "Rautalampi Thursday water gym");
-  requireText(lines, "Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.", "Rautalampi swim exit rule");
-  const hall = parseWeekdayLines(lines, "Rautalampi hours");
-  if (!weekIsFull(hall)) throw new Error("Incomplete Rautalampi weekday timetable");
-  const swimWeek = hall.map(slots => applyOffset(slots, -30));
-  swimWeek[1] = [{ start: 1050, end: 1170 }];
-  swimWeek[3] = [];
-  checkWeekday("ke", "2026-12-23");
-  checkWeekday("su", "2027-01-03");
-  const dated = new Map();
-  for (let day = 23; day <= 31; day += 1) dated.set(asDate(day, 12, 2026), []);
-  for (let day = 1; day <= 3; day += 1) dated.set(asDate(day, 1, 2027), []);
-  const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim");
-  const hours = [hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source)];
   return { hours, exceptions };
 }
 

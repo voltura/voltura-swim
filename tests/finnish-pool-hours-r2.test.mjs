@@ -3,17 +3,13 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import {
   katariinaPoolUrl, parseKatariinaPool,
-  karhulaPoolUrl, karhulaRulesUrl, parseKarhulaPool,
   pikkuSaimaaPoolUrl, parsePikkuSaimaaPool,
   seinajokiPoolUrl, parseSeinajokiPool,
   someroPoolUrl, parseSomeroPool,
   wintteriPoolUrl, parseWintteriPool,
   savitaipalePoolUrl, parseSavitaipalePool,
-  vesiVelhoPoolUrl, parseVesiVelhoPool,
-  suolahtiPoolUrl, parseSuolahtiPool,
   kiteePoolUrl, parseKiteePool,
   ilomantsiPoolUrl, parseIlomantsiPool,
-  ikaalinenPoolUrl, ikaalinenChristmasUrl, parseIkaalinenPool,
   luumakiPoolUrl, parseLuumakiPool,
 } from "../scripts/finnish-pool-hours-r2.mjs";
 import { finnishRound2PoolIds } from "../scripts/finnish-pool-hours-r2-registry.mjs";
@@ -32,13 +28,6 @@ const katariinaHtml = `<main>
 <p>24.12.-25.12. Suljettu (Jouluaatto ja joulupäivä)</p>
 <p>26.12. klo 11-18 (Tapaninpäivä)</p>
 <p>Pyhäsulkua edeltävänä aattona liikuntapaikat suljetaan klo 18.00.</p></main>`;
-
-const karhulaHtml = `<main>
-<h2>Palveluajat</h2>
-<p>maanantai 12.00–20.00, tiistai 6.30–21.00, keskiviikko 6.30–20.00, torstai-perjantai 6.30–21.00, lauantai-sunnuntai 9.00–16.00</p>
-<h3>Poikkeavat palveluajat</h3>
-<p>24.12.2026 jouluaatto, Suljettu, 25.12.2026 joulupäivä, Suljettu, 26.12.2026 tapaninpäivä, Suljettu, 1.1.2027 uudenvuodenpäivä, Suljettu, 6.12.2027 itsenäisyyspäivä, Suljettu</p></main>`;
-const karhulaRulesHtml = `<main><p>Kassa menee kiinni tuntia ennen uimahallin sulkeutumista. Uintiaika päättyy 30 min ennen ja saunojen lämmitys päättyy 20 min ennen uimahallin sulkeutumista. Kuntosali suljetaan 45 min ennen uimahallin sulkeutumista.</p></main>`;
 
 const pikkuSaimaaHtml = `<main>
 <p>Uintiaika on 2 tuntia.</p>
@@ -81,38 +70,6 @@ const savitaipaleHtml = `<main>
 <p>la 1.5.2027 suljettu, vappu</p>
 <p>to 6.5.2027 suljettu, helatorstai</p></main>`;
 
-const vesiVelhoHtml = `<main>
-<p>Kassa 0400 115 345 (ma, ke-pe klo 14-20.30, ti klo 7-20.30, la-su 12.00-17.30)</p>
-<ul><li>Poikkeusaukioloaikoja: su 6.12. itsenäisyyspäivänä suljettu, joulun aikaan ke-pe 23.-25.12. suljettu, uutena vuotena to 31.12. ja pe 1.1. suljettu, loppiaisena 6.1. suljettu.</li></ul>
-<h2>VesiVelhon aukioloajat 17.8.2026 alkaen</h2>
-<table><tr><th>PÄIVÄ</th><th>UIMAHALLI</th><th>KASSAPALVELUT, LIPUNMYYNTI</th></tr>
-<tr><td>Maanantai</td><td>14.00 - 21.00</td><td>14.00 - 20.30</td></tr>
-<tr><td>Tiistai</td><td>06.00 - 10.00 ja 14.00 - 21.00</td><td>14.00 - 20.30</td></tr>
-<tr><td>Keskiviikko</td><td>14.00 - 21.00</td><td>14.00 - 20.30</td></tr>
-<tr><td>Torstai</td><td>14.00 - 21.00</td><td>14.00 - 20.30</td></tr>
-<tr><td>Perjantai</td><td>06.00 - 10.00*</td><td>SULJETTU</td></tr>
-<tr><td>Lauantai</td><td>12.00 - 18.00</td><td>12.00 - 17.30</td></tr>
-<tr><td>Sunnuntai</td><td>12.00 - 18.00</td><td>12.00 - 17.30</td></tr></table>
-<p>Kassapalvelut suljetaan 30 min ennen sulkemisaikaa.</p>
-<p>Kertalippujen myynti samalle päivälle uimahalliin tai kuntosalille loppuu 60 min ennen sulkemisaikaa, mutta kassalta voi ostaa muita tuotteita kassan aukioloajan.</p>
-<p>Tiistain ja perjantain aamu-uinnilla lippukassa on suljettu.</p>
-<p>Allastilasta poistuttava 30 min ennen sulkemisaikaa. Uinti- ja pukeutumisaika on yhteensä 1,5 h.</p></main>`;
-
-const suolahtiHtml = `<main>
-<h2>Suolahden uimahallin aukioloajat 12.8.2026 alkaen</h2>
-<table><tr><th>PÄIVÄ</th><th>UIMAHALLI</th><th>KASSAPALVELUT, LIPUNMYYNTI</th></tr>
-<tr><td>Maanantai</td><td>14.00 - 21.00</td><td>14.00 - 20.30</td></tr>
-<tr><td>Tiistai</td><td>14.00 - 20.00</td><td>14.00 - 19.30</td></tr>
-<tr><td>Keskiviikko</td><td>06.00 - 09.00 ja 14.00 - 20.00</td><td>06.00 - 08.30 ja 14.00 - 19.30</td></tr>
-<tr><td>Torstai</td><td>14.00 - 21.00</td><td>14.00 - 20.30</td></tr>
-<tr><td>Perjantai</td><td>14.00 - 21.00</td><td>14.00 - 20.30</td></tr>
-<tr><td>Lauantai</td><td>12.00 - 18.00</td><td>12.00 - 17.30</td></tr>
-<tr><td>Sunnuntai</td><td>SULJETTU*</td><td>SULJETTU</td></tr>
-<tr><td></td><td>*HUOM! VesiVelho on auki su</td><td></td></tr></table>
-<p>Lippukassa ja ulko-ovi suljetaan 30 min ennen hallin sulkemisaikaa</p>
-<p>Kertalipun myynti samalle päivälle uimahalliin tai kuntosalille loppuu 60 min ennen uimahallin sulkemisaikaa</p>
-<p>Uintiaika loppuu 30 min ennen sulkemisaikaa. Uinti- ja pukeutumisaika on yhteensä 1,5 h.</p></main>`;
-
 const kiteeHtml = `<main>
 <p>Ma–to 14.30–20</p>
 <p>Aamu-uinti ti ja to 6.15–8</p>
@@ -131,20 +88,6 @@ const ilomantsiHtml = `<main>
 <p>Uimahallia huolletaan 11.1.-17.1.2027 (suljettu)</p>
 <p>Uintiaika on 1½ h. Lipunmyynti päättyy tuntia ennen uimahallin sulkeutumista. Suljemme allasoston 30 min ja saunatilat 15 min ennen aukioloajan päättymistä.</p></main>`;
 
-const ikaalinenHoursHtml = `<main>
-<p>Maanantai–lauantai klo 8.00–21.00</p>
-<p>Sunnuntai klo 8.00–19.00</p>
-<p>Allas suljetaan 30 minuuttia ennen sulkemisaikaa.</p>
-<p>Lipunmyynti päättyy tuntia ennen sulkemisaikaa.</p></main>`;
-const ikaalinenChristmasHtml = `<main>
-<h2>JOULU KYLPYLÄSSÄ - Jouluohjelma</h2>
-<h3>Jouluaatto 24.12.</h3>
-<table><tr><td>Vesitropiikki</td><td>8:00-20:00</td></tr><tr><td>Playroom</td><td>9:00-14:00</td></tr></table>
-<h3>Joulupäivä 25.12.</h3>
-<table><tr><td>Vesitropiikki</td><td>8:00-21:00</td></tr><tr><td>Playroom</td><td>9:00-21:00</td></tr></table>
-<h3>tapaninpäivä 26.12.</h3>
-<table><tr><td>Vesitropiikki</td><td>8:00-21:00</td></tr><tr><td>Playroom</td><td>9:00-23:00</td></tr></table></main>`;
-
 const luumakiHtml = `<main>
 <h2>YLEISET VUOROT 2026</h2>
 <p>MAANANTAI, TIISTAI, KESKIVIIKKO, TORSTAI klo 14.00 - 19.00</p>
@@ -153,36 +96,26 @@ const luumakiHtml = `<main>
 <p>SUNNUNTAI klo 10.00 - 14.00</p>
 <p>Noudata aikataulua! Jos vuoro alkaa klo 10, mene pukuhuoneeseen aikaisintaan klo 10! Poistu pukuhuoneesta vuoron loppumisajankohtaan mennessä.</p></main>`;
 
-test("URL helpers map the thirteen round-2 venues", () => {
+test("URL helpers map the nine round-2 venues", () => {
   assert.equal(katariinaPoolUrl("fi-kotkan-uimala-katariina"), "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/kotkan-uimala-katariina/");
-  assert.equal(karhulaPoolUrl("fi-karhulan-uimahalli"), "https://suomi.fi/palvelut/palvelupiste/karhulan-uimahalli-kotkan-kaupunki/7e06efb5-bd57-492e-820a-f35450a5912f");
-  assert.equal(karhulaRulesUrl, "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/");
   assert.equal(pikkuSaimaaPoolUrl("fi-uimahalli-pikkusaimaa"), "https://savonlinna.fi/asukas/liikunta-ja-ulkoilu/uimahalli/");
   assert.equal(seinajokiPoolUrl("fi-seinajoen-uimahalli"), "https://www.seinajoki.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli-urheilutalo/");
   assert.equal(someroPoolUrl("fi-someron-uimahalli-loiske"), "https://somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/");
   assert.equal(wintteriPoolUrl("fi-wintterin-uimahalli"), "https://uusikaupunki.fi/fi/yhteystiedot/uudenkaupungin-uimahalli");
   assert.equal(savitaipalePoolUrl("fi-savitaipaleen-uimahalli"), "https://savitaipale.fi/uimahalli");
-  assert.equal(vesiVelhoPoolUrl("fi-aanekosken-uimahalli-vesivelho"), "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-vesivelho-aanekoski");
-  assert.equal(suolahtiPoolUrl("fi-suolahden-uimahalli"), "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-suolahti");
   assert.equal(kiteePoolUrl("fi-kiteen-uimahalli-vespeli"), "https://miunhyvinvointi.fi/palvelu/urheilutalo-uimahalli-vespeli/");
   assert.equal(ilomantsiPoolUrl("fi-ilomantsin-uimahalli"), "https://www.ilomantsi.fi/vapaa-aika/liikunta/uimahalli/");
-  assert.equal(ikaalinenPoolUrl("fi-ikaalisten-kylpyla"), "https://ikaalinenspa.fi/vesitropiikki/vesitropiikki/aukioloajat-ja-hinnasto");
-  assert.equal(ikaalinenChristmasUrl, "https://ikaalinenspa.fi/tapahtumat-keikat/sesongit/joulu-kylpylassa");
   assert.equal(luumakiPoolUrl("fi-luumaen-palvelukeskuksen-allasosasto"), "https://luumaki.fi/fi/palvelut/palvelukeskus/allasosasto");
   assert.equal(katariinaPoolUrl("fi-karhulan-uimahalli"), undefined);
   assert.deepEqual(finnishRound2PoolIds, [
     "fi-kotkan-uimala-katariina",
-    "fi-karhulan-uimahalli",
     "fi-uimahalli-pikkusaimaa",
     "fi-seinajoen-uimahalli",
     "fi-someron-uimahalli-loiske",
     "fi-wintterin-uimahalli",
     "fi-savitaipaleen-uimahalli",
-    "fi-aanekosken-uimahalli-vesivelho",
-    "fi-suolahden-uimahalli",
     "fi-kiteen-uimahalli-vespeli",
     "fi-ilomantsin-uimahalli",
-    "fi-ikaalisten-kylpyla",
     "fi-luumaen-palvelukeskuksen-allasosasto",
   ]);
 });
@@ -205,26 +138,6 @@ test("Katariina applies the -30 min swim offset and the eve-rule 18:00 closes", 
 test("Katariina throws when the exit-rule guard changes", () => {
   assert.throws(() => parseKatariinaPool(katariinaHtml.replace("30 min ennen", "20 min ennen"), source, "fi-kotkan-uimala-katariina"), /Katariina exit rule/);
   assert.throws(() => parseKatariinaPool(katariinaHtml.replace("Aukioloajat Ma-ti", "Aukiolo Ma-ti"), source, "fi-kotkan-uimala-katariina"), /Katariina week not found/);
-});
-
-test("Karhula parses the Suomi.fi week and the shared-Kotka eve closes", () => {
-  const { hours: [swim], exceptions } = parseKarhulaPool(karhulaHtml, karhulaRulesHtml, source, "fi-karhulan-uimahalli");
-  assert.deepEqual(swim.week[0], [{ start: 720, end: 1170 }]);
-  assert.deepEqual(swim.week[1], [{ start: 390, end: 1230 }]);
-  assert.deepEqual(swim.week[2], [{ start: 390, end: 1170 }]);
-  assert.deepEqual(swim.week[5], [{ start: 540, end: 930 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, []);
-  assert.deepEqual(findException(exceptions, "2026-12-26", "swim").intervals, []);
-  assert.deepEqual(findException(exceptions, "2027-01-01", "swim").intervals, []);
-  assert.deepEqual(findException(exceptions, "2026-12-23", "swim").intervals, [{ start: 390, end: 1050 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-31", "swim").intervals, [{ start: 390, end: 1050 }]);
-  assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
-  // 6.12.2027 is outside the edition window and must not be emitted.
-  assert.equal(exceptions.some(item => item.from === "2027-12-06"), false);
-});
-
-test("Karhula throws when the rules page loses the exit rule", () => {
-  assert.throws(() => parseKarhulaPool(karhulaHtml, "<main><p>Ei sääntöjä.</p></main>", source, "fi-karhulan-uimahalli"), /Karhula kassa cutoff/);
 });
 
 test("PikkuSaimaa week is swim time; entry ends 30 min earlier; 31.12 short day", () => {
@@ -303,40 +216,6 @@ test("Savitaipale handles Sunday closed, the 26.12 free swim and the 1.1 typo", 
   assert.equal(exceptions.some(item => item.from >= "2027-02-01"), false);
 });
 
-test("VesiVelho table gives swim -30 and the kassa column, Friday entry closed", () => {
-  const { hours: [swim, entry], exceptions } = parseVesiVelhoPool(vesiVelhoHtml, source, "fi-aanekosken-uimahalli-vesivelho");
-  assert.deepEqual(swim.week[0], [{ start: 840, end: 1230 }]);
-  assert.deepEqual(swim.week[1], [{ start: 360, end: 570 }, { start: 840, end: 1230 }]);
-  assert.deepEqual(swim.week[4], [{ start: 360, end: 570 }]);
-  assert.deepEqual(swim.week[5], [{ start: 720, end: 1050 }]);
-  assert.deepEqual(entry.week[0], [{ start: 840, end: 1230 }]);
-  assert.deepEqual(entry.week[1], [{ start: 840, end: 1230 }]);
-  assert.deepEqual(entry.week[4], []);
-  assert.deepEqual(entry.week[5], [{ start: 720, end: 1050 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-23", "swim").intervals, []);
-  assert.deepEqual(findException(exceptions, "2026-12-31", "entry").intervals, []);
-  assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, []);
-  assert.equal(findException(exceptions, "2026-12-26", "swim").unconfirmed, true);
-});
-
-test("VesiVelho throws when the exceptions line changes", () => {
-  assert.throws(() => parseVesiVelhoPool(vesiVelhoHtml.replace("ke-pe 23.-25.12.", "ke-to 23.-24.12."), source, "fi-aanekosken-uimahalli-vesivelho"), /VesiVelho exceptions/);
-});
-
-test("Suolahti table gives swim -30, Sunday closed, and all holidays unconfirmed", () => {
-  const { hours: [swim, entry], exceptions } = parseSuolahtiPool(suolahtiHtml, source, "fi-suolahden-uimahalli");
-  assert.deepEqual(swim.week[0], [{ start: 840, end: 1230 }]);
-  assert.deepEqual(swim.week[1], [{ start: 840, end: 1170 }]);
-  assert.deepEqual(swim.week[2], [{ start: 360, end: 510 }, { start: 840, end: 1170 }]);
-  assert.deepEqual(swim.week[6], []);
-  assert.deepEqual(entry.week[2], [{ start: 360, end: 510 }, { start: 840, end: 1170 }]);
-  assert.deepEqual(entry.week[6], []);
-  for (const day of ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"]) {
-    assert.equal(findException(exceptions, day, "swim").unconfirmed, true, day);
-    assert.equal(findException(exceptions, day, "entry").unconfirmed, true, day);
-  }
-});
-
 test("Kitee closes Friday, ends the edition 2027-01-01, and keeps morning swims", () => {
   const { hours: [swim], exceptions } = parseKiteePool(kiteeHtml, source, "fi-kiteen-uimahalli-vespeli");
   assert.deepEqual(swim.week[0], [{ start: 870, end: 1170 }]);
@@ -373,20 +252,6 @@ test("Ilomantsi encodes the Christmas week, the 23.12 ticket cutoff and the main
 
 test("Ilomantsi throws when the Christmas week drifts from the normal week", () => {
   assert.throws(() => parseIlomantsiPool(ilomantsiHtml.replace("21.12. ma klo 14.00-20.00", "21.12. ma klo 12.00-20.00"), source, "fi-ilomantsin-uimahalli"), /drifted from normal week/);
-});
-
-test("Ikaalinen applies the programme exceptions as hall hours", () => {
-  const { hours: [swim, entry], exceptions } = parseIkaalinenPool(ikaalinenHoursHtml, ikaalinenChristmasHtml, source, "fi-ikaalisten-kylpyla");
-  assert.deepEqual(swim.week[0], [{ start: 480, end: 1230 }]);
-  assert.deepEqual(swim.week[6], [{ start: 480, end: 1110 }]);
-  assert.deepEqual(entry.week[0], [{ start: 480, end: 1200 }]);
-  assert.deepEqual(entry.week[6], [{ start: 480, end: 1080 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, [{ start: 480, end: 1170 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-24", "entry").intervals, [{ start: 480, end: 1140 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-25", "swim").intervals, [{ start: 480, end: 1230 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-26", "entry").intervals, [{ start: 480, end: 1200 }]);
-  assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2027-01-01", "swim").unconfirmed, true);
 });
 
 test("Luumäki week is the swim week with no offset", () => {

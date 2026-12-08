@@ -17,8 +17,8 @@
 // self-contained; do not merge two copies into scripts/.
 import {
   editionStart, editionUntil, finHolidayDays, finWeekdaysShort, finWeekdaysLong,
-  normalized, dateIn, asDate, weekdayOf, assertEdition, parseClock, parseInterval,
-  parseDayGroup, hoursEntry, mainLines, findTable, tableAfterHeading,
+  asDate, weekdayOf, assertEdition, parseClock, parseInterval,
+  parseDayGroup, hoursEntry, mainLines,
   requireText, checkWeekday, exceptionListForKind, applyOffset,
 } from "./finnish-pool-hours-shared.mjs";
 
@@ -45,13 +45,6 @@ function parseLongDayGroup(value) {
   if (!days.length || new Set(days).size !== days.length) throw new Error(`Unrecognised Finnish weekday group: ${value}`);
   return days;
 }
-
-// One weekday's interval, or "" when closed. "6.30–21.00", "6-21", "12:00-21:00".
-const intervalOrClosed = cell => {
-  const text = normalized(cell).replace(/\*/gu, "");
-  if (/^suljettu$/iu.test(text)) return null;
-  return parseInterval(text);
-};
 
 // --- Kotka Katariina: kotka.fi …/kotkan-uimala-katariina/
 // Hall week from the "Aukioloajat" header block; swim ends 30 min before
@@ -98,48 +91,6 @@ export function parseKatariinaPool(html, source, id) {
   return { hours, exceptions };
 }
 
-// --- Kotka Karhula: Suomi.fi directory (week + exceptions) + the shared
-// Kotka rules page (cutoffs). Week from Suomi.fi, NOT kotka.fi — flag in
-// README. The eve-close derivation (23.12/31.12 close 18:00) is the shared
-// Kotka rule, verified on the Katariina page only; confirm it applies to
-// Karhula on Lenovo. The feed lists 6.12.2027 (not 2026) — no 6.12.2026
-// record exists; the feed was last updated 1.12.2025.
-export function karhulaPoolUrl(id) {
-  return id === "fi-karhulan-uimahalli"
-    ? "https://suomi.fi/palvelut/palvelupiste/karhulan-uimahalli-kotkan-kaupunki/7e06efb5-bd57-492e-820a-f35450a5912f"
-    : undefined;
-}
-export const karhulaRulesUrl = "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/";
-export function parseKarhulaPool(directoryHtml, rulesHtml, source, id) {
-  if (!karhulaPoolUrl(id)) throw new Error(`Not a Karhula pool: ${id}`);
-  assertEdition(source);
-  const lines = mainLines(directoryHtml);
-  const joined = lines.join(" ");
-  const weekMatch = /maanantai\s+(\S+),\s*tiistai\s+(\S+),\s*keskiviikko\s+(\S+),\s*torstai-perjantai\s+(\S+),\s*lauantai-sunnuntai\s+(\S+)/iu.exec(joined);
-  if (!weekMatch) throw new Error("Karhula week not found");
-  const hall = [1, 2, 3, 4, 5].map(n => [parseInterval(weekMatch[n])]);
-  const week = [hall[0], hall[1], hall[2], hall[3], hall[3], hall[4], hall[4]];
-  if (!weekIsFull(week)) throw new Error("Incomplete Karhula weekday timetable");
-  const swimWeek = week.map(slots => applyOffset(slots, -30));
-  requireText(lines, "24.12.2026 jouluaatto, Suljettu, 25.12.2026 joulupäivä, Suljettu, 26.12.2026 tapaninpäivä, Suljettu, 1.1.2027 uudenvuodenpäivä, Suljettu", "Karhula Christmas exceptions");
-  const dated = new Map();
-  const excLine = lines.find(line => line.toLowerCase().includes("24.12.2026 jouluaatto"));
-  for (const match of excLine.matchAll(/(\d{1,2})\.(\d{1,2})\.(\d{4})\s+[^,]*,\s*suljettu/giu)) {
-    dated.set(asDate(+match[1], +match[2], +match[3]), []);
-  }
-  const ruleLines = mainLines(rulesHtml);
-  requireText(ruleLines, "Kassa menee kiinni tuntia ennen uimahallin sulkeutumista.", "Karhula kassa cutoff");
-  requireText(ruleLines, "Uintiaika päättyy 30 min ennen", "Karhula swim exit rule");
-  // Shared Kotka eve rule (see header): 23.12 (Wed) and 31.12 (Thu) close 18:00.
-  checkWeekday("ke", "2026-12-23");
-  checkWeekday("to", "2026-12-31");
-  dated.set("2026-12-23", [{ start: week[2][0].start, end: 18 * 60 - 30 }]);
-  dated.set("2026-12-31", [{ start: week[3][0].start, end: 18 * 60 - 30 }]);
-  const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim");
-  const hours = [hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source)];
-  return { hours, exceptions };
-}
-
 // --- Savonlinna PikkuSaimaa: savonlinna.fi …/uimahalli/
 // The printed week IS swim time (uintiaika): ticket sales end 30 min before
 // swim ends, exit 30 min after swim end, swim time 2 h. Entry start is NOT
@@ -160,7 +111,6 @@ export function parsePikkuSaimaaPool(html, source, id) {
   const lines = mainLines(html);
   requireText(lines, "Uintiaika on 2 tuntia.", "PikkuSaimaa swim time");
   requireText(lines, "Lipunmyynti päättyy 30 minuuttia ennen uintiajan päättymistä.", "PikkuSaimaa ticket cutoff");
-  const joined = lines.join(" ");
   const week = Array(7).fill(null);
   for (const line of lines) {
     const match = /^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2}(?:[.:]\d{2})?\s*[–—−-]\s*\d{1,2}(?:[.:]\d{2})?)$/iu.exec(line);
@@ -403,7 +353,6 @@ export function parseSavitaipalePool(html, source, id) {
   assertEdition(source);
   const lines = mainLines(html);
   requireText(lines, "Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.", "Savitaipale swim exit rule");
-  const joined = lines.join(" ");
   const week = Array(7).fill(null);
   for (const line of lines) {
     const match = /^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2}(?:[.:]\d{2})?\s*[–—−-]\s*\d{1,2}(?:[.:]\d{2})?)$/iu.exec(line);
@@ -441,111 +390,6 @@ export function parseSavitaipalePool(html, source, id) {
   dated.set("2027-05-06", []);
   const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim");
   const hours = [hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source)];
-  return { hours, exceptions };
-}
-
-// Shared table shape for the two Äänekoski halls: rows are
-// [weekday (long form), hall hours, kassa hours]; a cell is one interval,
-// two intervals joined by "ja", or SULJETTU. Rows with an empty first cell
-// (footnotes) are skipped.
-function parseAanekoskiTable(html, what) {
-  const rows = findTable(html, cell => cell.toLowerCase() === "päivä", what);
-  const week = Array(7).fill(null);
-  const entryWeek = Array(7).fill(null);
-  for (const row of rows.slice(1)) {
-    if (!row[0]) continue;
-    const index = finWeekdaysLong.indexOf(row[0].toLowerCase());
-    if (index < 0) throw new Error(`Unrecognised ${what} weekday: ${row[0]}`);
-    if (week[index] !== null) throw new Error(`Duplicate ${what} weekday`);
-    const hallCell = row[1] ?? "";
-    const kassaCell = row[2] ?? "";
-    const parseCell = cell => {
-      const text = normalized(cell).replace(/\*/gu, "");
-      if (/^suljettu$/iu.test(text)) return [];
-      return text.split(/\s+ja\s+/iu).map(part => parseInterval(part));
-    };
-    week[index] = parseCell(hallCell);
-    entryWeek[index] = parseCell(kassaCell);
-  }
-  if (!weekIsFull(week) || !weekIsFull(entryWeek)) throw new Error(`Incomplete ${what} weekday timetable`);
-  return { week, entryWeek };
-}
-
-// --- Äänekoski VesiVelho: aanekoski.fi …/uimahalli-vesivelho-aanekoski
-// Hall + kassa table; swim ends 30 min before close. The contact line says
-// Tue kassa 7–20:30, but the table + the morning-swim note say Tue morning
-// has no kassa — the table wins and the contact line is never read.
-// 26.12 is not in the exceptions line (normal Saturday by that reading);
-// the adapter still emits it as unconfirmed per the fail-closed contract.
-export function vesiVelhoPoolUrl(id) {
-  return id === "fi-aanekosken-uimahalli-vesivelho"
-    ? "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-vesivelho-aanekoski"
-    : undefined;
-}
-export function parseVesiVelhoPool(html, source, id) {
-  if (!vesiVelhoPoolUrl(id)) throw new Error(`Not a VesiVelho pool: ${id}`);
-  assertEdition(source);
-  const lines = mainLines(html);
-  requireText(lines, "Kassapalvelut suljetaan 30 min ennen sulkemisaikaa.", "VesiVelho kassa cutoff");
-  requireText(lines, "Kertalippujen myynti samalle päivälle uimahalliin tai kuntosalille loppuu 60 min ennen sulkemisaikaa, mutta kassalta voi ostaa muita tuotteita kassan aukioloajan.", "VesiVelho single-ticket cutoff");
-  requireText(lines, "Tiistain ja perjantain aamu-uinnilla lippukassa on suljettu.", "VesiVelho morning-swim kassa rule");
-  requireText(lines, "Allastilasta poistuttava 30 min ennen sulkemisaikaa. Uinti- ja pukeutumisaika on yhteensä 1,5 h.", "VesiVelho swim exit rule");
-  requireText(lines, "Poikkeusaukioloaikoja: su 6.12. itsenäisyyspäivänä suljettu, joulun aikaan ke-pe 23.-25.12. suljettu, uutena vuotena to 31.12. ja pe 1.1. suljettu, loppiaisena 6.1. suljettu.", "VesiVelho exceptions");
-  const { week, entryWeek } = parseAanekoskiTable(html, "VesiVelho hours");
-  const swimWeek = week.map(slots => applyOffset(slots, -30));
-  checkWeekday("su", "2026-12-06");
-  checkWeekday("ke", "2026-12-23");
-  checkWeekday("to", "2026-12-24");
-  checkWeekday("pe", "2026-12-25");
-  checkWeekday("to", "2026-12-31");
-  checkWeekday("pe", "2027-01-01");
-  const dated = new Map();
-  dated.set("2026-12-06", []);
-  dated.set("2026-12-23", []);
-  dated.set("2026-12-24", []);
-  dated.set("2026-12-25", []);
-  dated.set("2026-12-31", []);
-  dated.set("2027-01-01", []);
-  dated.set("2027-01-06", []);
-  const exceptions = [
-    ...exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim"),
-    ...exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "entry"),
-  ];
-  const hours = [
-    hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
-    hoursEntry("Kassapalvelut", "entry", entryWeek, editionStart, editionUntil, source),
-  ];
-  return { hours, exceptions };
-}
-
-// --- Äänekoski Suolahti: aanekoski.fi …/uimahalli-suolahti
-// Hall + kassa table; swim ends 30 min before close. Christmas exceptions
-// are NOT separately confirmed for Suolahti (the VesiVelho exceptions may
-// cover both halls, but that is unconfirmed), so every holiday day is
-// emitted as unconfirmed. If Lenovo confirms the shared exceptions apply,
-// copy the dated records from parseVesiVelhoPool.
-export function suolahtiPoolUrl(id) {
-  return id === "fi-suolahden-uimahalli"
-    ? "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-suolahti"
-    : undefined;
-}
-export function parseSuolahtiPool(html, source, id) {
-  if (!suolahtiPoolUrl(id)) throw new Error(`Not a Suolahti pool: ${id}`);
-  assertEdition(source);
-  const lines = mainLines(html);
-  requireText(lines, "Lippukassa ja ulko-ovi suljetaan 30 min ennen hallin sulkemisaikaa", "Suolahti kassa cutoff");
-  requireText(lines, "Kertalipun myynti samalle päivälle uimahalliin tai kuntosalille loppuu 60 min ennen uimahallin sulkemisaikaa", "Suolahti single-ticket cutoff");
-  requireText(lines, "Uintiaika loppuu 30 min ennen sulkemisaikaa. Uinti- ja pukeutumisaika on yhteensä 1,5 h.", "Suolahti swim exit rule");
-  const { week, entryWeek } = parseAanekoskiTable(html, "Suolahti hours");
-  const swimWeek = week.map(slots => applyOffset(slots, -30));
-  const exceptions = [
-    ...exceptionListForKind(new Map(), finHolidayDays, editionStart, editionUntil, "swim"),
-    ...exceptionListForKind(new Map(), finHolidayDays, editionStart, editionUntil, "entry"),
-  ];
-  const hours = [
-    hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
-    hoursEntry("Kassapalvelut", "entry", entryWeek, editionStart, editionUntil, source),
-  ];
   return { hours, exceptions };
 }
 
@@ -657,62 +501,6 @@ export function parseIlomantsiPool(html, source, id) {
   entryDated.set("2027-01-01", []);
   entryDated.set("2027-01-06", []);
   for (let day = 11; day <= 17; day += 1) entryDated.set(asDate(day, 1, 2027), []);
-  const exceptions = [
-    ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
-    ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
-  ];
-  const hours = [
-    hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
-    hoursEntry("Lipunmyynti", "entry", entryWeek, editionStart, editionUntil, source),
-  ];
-  return { hours, exceptions };
-}
-
-// --- Ikaalinen: hours page + Christmas programme page.
-// Week (hall): Mon–Sat 8–21, Sun 8–19; pool −30, sauna −15, entry −60.
-// The programme times (24.12 8:00–20:00, 25/26.12 8:00–21:00) are read as
-// HALL hours — the programme does not say whether they are hall or pool
-// times. Flagged in README. 23.12/31.12/1.1/6.1 exact hours unknown.
-export function ikaalinenPoolUrl(id) {
-  return id === "fi-ikaalisten-kylpyla"
-    ? "https://ikaalinenspa.fi/vesitropiikki/vesitropiikki/aukioloajat-ja-hinnasto"
-    : undefined;
-}
-export const ikaalinenChristmasUrl = "https://ikaalinenspa.fi/tapahtumat-keikat/sesongit/joulu-kylpylassa";
-export function parseIkaalinenPool(hoursHtml, christmasHtml, source, id) {
-  if (!ikaalinenPoolUrl(id)) throw new Error(`Not an Ikaalinen pool: ${id}`);
-  assertEdition(source);
-  const lines = mainLines(hoursHtml);
-  requireText(lines, "Allas suljetaan 30 minuuttia ennen sulkemisaikaa.", "Ikaalinen swim exit rule");
-  requireText(lines, "Lipunmyynti päättyy tuntia ennen sulkemisaikaa.", "Ikaalinen entry cutoff");
-  const joined = lines.join(" ");
-  const weekMatch = /maanantai[–—−-]lauantai\s+klo\s+(\S+)\s+sunnuntai\s+klo\s+(\S+)/iu.exec(joined);
-  if (!weekMatch) throw new Error("Ikaalinen week not found");
-  const monSat = [parseInterval(weekMatch[1])];
-  const sun = [parseInterval(weekMatch[2])];
-  const week = [monSat, monSat, monSat, monSat, monSat, monSat, sun];
-  if (!weekIsFull(week)) throw new Error("Incomplete Ikaalinen weekday timetable");
-  const swimWeek = week.map(slots => applyOffset(slots, -30));
-  const entryWeek = week.map(slots => applyOffset(slots, -60).map(slot => ({ start: slots[0].start, end: slot.end })));
-  const xmasLines = mainLines(christmasHtml);
-  requireText(xmasLines, "JOULU KYLPYLÄSSÄ - Jouluohjelma", "Ikaalinen Christmas programme");
-  const xmasDay = (heading, day) => {
-    const rows = tableAfterHeading(christmasHtml, heading, `Ikaalinen ${day}`);
-    const row = rows.find(cells => normalized(cells[0] ?? "").toLowerCase() === "vesitropiikki");
-    if (!row) throw new Error(`Ikaalinen Vesitropiikki row not found for ${day}`);
-    return parseInterval(row[1]);
-  };
-  const dec24 = xmasDay("Jouluaatto 24.12.", "2026-12-24");
-  const dec25 = xmasDay("Joulupäivä 25.12.", "2026-12-25");
-  const dec26 = xmasDay("tapaninpäivä 26.12.", "2026-12-26");
-  const swimDated = new Map();
-  swimDated.set("2026-12-24", applyOffset([dec24], -30));
-  swimDated.set("2026-12-25", applyOffset([dec25], -30));
-  swimDated.set("2026-12-26", applyOffset([dec26], -30));
-  const entryDated = new Map();
-  entryDated.set("2026-12-24", [{ start: dec24.start, end: dec24.end - 60 }]);
-  entryDated.set("2026-12-25", [{ start: dec25.start, end: dec25.end - 60 }]);
-  entryDated.set("2026-12-26", [{ start: dec26.start, end: dec26.end - 60 }]);
   const exceptions = [
     ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
     ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),

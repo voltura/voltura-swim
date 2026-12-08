@@ -11,8 +11,8 @@
 // Pool facts, contacts, amenities and spa are NOT returned here (except where
 // noted). Those go via the reviewed seed.
 import {
-  editionStart, editionUntil, finHolidayDays, finWeekdaysShort, finWeekdaysLong,
-  normalized, dateIn, asDate, weekdayOf, assertEdition, parseClock, parseInterval,
+  editionStart, editionUntil, finHolidayDays, finWeekdaysLong,
+  asDate, weekdayOf, assertEdition, parseClock, parseInterval,
   parseDayGroup, hoursEntry, mainLines, findTable, requireText, checkWeekday,
   exceptionListForKind, applyOffset,
 } from "./finnish-pool-hours-shared.mjs";

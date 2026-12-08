@@ -3,7 +3,6 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import {
   saniFaniPoolUrl, parseSaniFaniPool,
-  ikaalinenPoolUrl, ikaalinenChristmasUrl, parseIkaalinenPool,
   kinnulaR4PoolUrl, parseKinnulaR4Pool,
   rautalampiR4PoolUrl, parseRautalampiR4Pool,
 } from "../scripts/finnish-pool-hours-r4.mjs";
@@ -32,43 +31,6 @@ const saniFaniHtml = `<main>
 <p>2.2.2027 alkaen uimahalli avoinna</p>
 <p>Sisäänpääsy allasosastolle päättyy 1 tunti ennen sulkemisaikaa. Uintiaika päättyy 15 minuuttia ennen sulkemisaikaa.</p></main>`;
 
-const ikaalinenHtml = `<main>
-<h2>Vesitropiikki</h2>
-<h3>Aukioloajat / Opening hours</h3>
-<table>
-<tr><td>Ma / Mon</td><td>8:00-21:00</td></tr>
-<tr><td>Ti / Tue</td><td>8:00-21:00</td></tr>
-<tr><td>Ke / Wed</td><td>8:00-21:00</td></tr>
-<tr><td>To / Thu</td><td>8:00-21:00</td></tr>
-<tr><td>Pe / Fri</td><td>8:00-21:00</td></tr>
-<tr><td>La / Sat</td><td>8:00-21:00</td></tr>
-<tr><td>Su / Sun</td><td>8:00-19:00</td></tr></table>
-<p>Altaista tulee poistua 30 min ja saunatiloista 15 min ennen sulkemisaikaa. Aamurannekkeet vastaanotosta klo 8-10 välillä. Sisäänpääsy kylpylään tuntia ennen sulkemista.</p>
-<h3>Saunamaailma Utu</h3>
-<table>
-<tr><td>Ma / Mon</td><td>12:00-20:30</td></tr>
-<tr><td>Ti / Tue</td><td>12:00-20:30</td></tr>
-<tr><td>Ke / Wed</td><td>12:00-20:30</td></tr>
-<tr><td>To / Thu</td><td>12:00-20:30</td></tr>
-<tr><td>Pe / Fri</td><td>12:00-20:30</td></tr>
-<tr><td>La / Sat</td><td>12:00-20:30</td></tr>
-<tr><td>Su / Sun</td><td>12:00-18:30</td></tr></table></main>`;
-
-const ikaalinenProgrammeHtml = `<main>
-<h2>JOULU KYLPYLÄSSÄ - Jouluohjelma</h2>
-<h3>Jouluaatto 24.12.</h3>
-<table>
-<tr><td>Vesitropiikki</td><td>8:00-20:00</td></tr>
-<tr><td>Playroom</td><td>9:00-14:00</td></tr></table>
-<h3>Joulupäivä 25.12.</h3>
-<table>
-<tr><td>Vesitropiikki</td><td>8:00-21:00</td></tr>
-<tr><td>Playroom</td><td>9:00-21:00</td></tr></table>
-<h3>tapaninpäivä 26.12.</h3>
-<table>
-<tr><td>Vesitropiikki</td><td>8:00-21:00</td></tr>
-<tr><td>Playroom</td><td>9:00-23:00</td></tr></table></main>`;
-
 // Kinnula fixture uses the LONG weekday names the live page actually
 // carries ("Tiistai klo 18.00-20.00 ..."), unlike the short forms the
 // round-3 fixture used.
@@ -89,16 +51,13 @@ const rautalampiHtml = `<main>
 <p>Tiistaisin eläkeläiset klo 16–17.30 ja vesijuoksu ja kuntouinti klo 17.30–20.</p>
 <p>Torstaisin kansalaisopiston vesijumppa klo 16–18.25.</p></main>`;
 
-test("URL helpers map the four round-4 venues", () => {
+test("URL helpers map the three round-4 venues", () => {
   assert.equal(saniFaniPoolUrl("fi-kylpyla-sanifani"), "https://sanifani.fi/");
-  assert.equal(ikaalinenPoolUrl("fi-ikaalisten-kylpyla"), "https://ikaalinenspa.fi/vesitropiikki/vesitropiikki/aukioloajat-ja-hinnasto");
-  assert.equal(ikaalinenChristmasUrl, "https://ikaalinenspa.fi/tapahtumat-keikat/sesongit/joulu-kylpylassa");
   assert.equal(kinnulaR4PoolUrl("fi-uimahalli-heikinhalli"), "https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/uimahalli/aukioloajat.html");
   assert.equal(rautalampiR4PoolUrl("fi-rautalammin-uimahalli"), "https://www.rautalampi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/");
   assert.equal(saniFaniPoolUrl("fi-ikaalisten-kylpyla"), undefined);
   assert.deepEqual(finnishRound4PoolIds, [
     "fi-kylpyla-sanifani",
-    "fi-ikaalisten-kylpyla",
     "fi-uimahalli-heikinhalli",
     "fi-rautalammin-uimahalli",
   ]);
@@ -140,32 +99,6 @@ test("SaniFani applies -15 min swim / -60 min entry and the Christmas list", () 
 test("SaniFani throws when the Christmas list changes", () => {
   assert.throws(() => parseSaniFaniPool(saniFaniHtml.replace("18.1.-1.2.2027 KYLPYLÄ-UIMAHALLIN TÄYSSULKU", "18.1.-1.2.2027 suljettu"), source, "fi-kylpyla-sanifani"), /SaniFani 18.1-1.2 closure/);
   assert.throws(() => parseSaniFaniPool(saniFaniHtml.replace("15 minuuttia ennen", "30 minuuttia ennen"), source, "fi-kylpyla-sanifani"), /SaniFani swim exit rule/);
-});
-
-test("Ikaalinen takes the Vesitropiikki table, not the Utu table, and the programme dates", () => {
-  const { hours: [swim, entry], exceptions } = parseIkaalinenPool(ikaalinenHtml, ikaalinenProgrammeHtml, source, "fi-ikaalisten-kylpyla");
-  assert.deepEqual(swim.week[0], [{ start: 480, end: 1230 }]);
-  assert.deepEqual(swim.week[5], [{ start: 480, end: 1230 }]);
-  assert.deepEqual(swim.week[6], [{ start: 480, end: 1110 }]);
-  assert.deepEqual(entry.week[0], [{ start: 480, end: 1200 }]);
-  assert.deepEqual(entry.week[6], [{ start: 480, end: 1080 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, [{ start: 480, end: 1170 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-24", "entry").intervals, [{ start: 480, end: 1140 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-25", "swim").intervals, [{ start: 480, end: 1230 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-26", "swim").intervals, [{ start: 480, end: 1230 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-26", "entry").intervals, [{ start: 480, end: 1200 }]);
-  // 23.12, 31.12, 1.1, 6.1 are unpublished: unconfirmed, never guessed.
-  assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2026-12-31", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2027-01-01", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
-  // 3 dated + 4 unconfirmed holiday days, per kind, for both kinds.
-  assert.equal(exceptions.length, 14);
-});
-
-test("Ikaalinen throws when a programme row or the Utu table changes", () => {
-  assert.throws(() => parseIkaalinenPool(ikaalinenHtml, ikaalinenProgrammeHtml.replace("8:00-20:00", "8:00-21:00"), source, "fi-ikaalisten-kylpyla"), /Ikaalinen 24.12 programme row/);
-  assert.throws(() => parseIkaalinenPool(ikaalinenHtml.replace("12:00-18:30", "12:00-18:00"), ikaalinenProgrammeHtml, source, "fi-ikaalisten-kylpyla"), /Saunamaailma week changed/);
 });
 
 test("Kinnula round 4 re-opens the even Saturdays 12.12, 16.1 and 30.1", () => {

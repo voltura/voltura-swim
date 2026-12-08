@@ -24,11 +24,11 @@ test('Kuhmo: 21-27.12 block parses to 7 dated records', () => {
   assert.equal(recs.length, 7);
   assert.deepEqual(byDate(recs, '2026-12-21'), {
     venueId: 'fi-kuhmon-uimahalli', date: '2026-12-21', status: 'open',
-    open: '13:00', close: '20:00', source: 'kuhmo.fi week block 21.-27.12.',
+    open: '13:00', close: '19:30', source: 'kuhmo.fi week block 21.-27.12. (swim close = hall close -30)',
   });
   assert.equal(byDate(recs, '2026-12-22').open, '13:00');
   assert.equal(byDate(recs, '2026-12-23').open, '07:00');
-  assert.equal(byDate(recs, '2026-12-23').close, '13:00');
+  assert.equal(byDate(recs, '2026-12-23').close, '12:30');
   for (const d of ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27']) {
     assert.equal(byDate(recs, d).status, 'closed');
     assert.equal(byDate(recs, d).open, null);
@@ -57,13 +57,13 @@ test('Kuhmo: rule closures are 1.1 and 6.1 only — 31.12 is NOT emitted', () =>
 });
 
 // ---------------------------------------------------------------- Karhula
-test('Karhula: 31.12 early close 18:00 + 1.1 closed', () => {
+test('Karhula: 31.12 swim ends 17:30 (hall closes 18:00) + 1.1 closed', () => {
   const recs = parseKarhulaR5(read('karhula-kotka.txt'), read('karhula-hyvinvointia.txt'));
   assert.equal(recs.length, 2);
   assert.deepEqual(byDate(recs, '2026-12-31'), {
     venueId: 'fi-karhulan-uimahalli', date: '2026-12-31', status: 'open',
-    open: '06:30', close: '18:00', derived: true,
-    source: 'kotka.fi eve rule (closes 18:00) + hyvinvointia 1.1.2027 closure + Thu week hours 6.30-21',
+    open: '06:30', close: '17:30', derived: true,
+    source: 'kotka.fi eve rule (hall closes 18:00, swim ends 17:30) + hyvinvointia 1.1.2027 closure + Thu week hours 6.30-21',
   });
   assert.equal(byDate(recs, '2027-01-01').status, 'closed');
   assert.equal(byDate(recs, '2027-01-06'), undefined, '6.1 must not be emitted');
@@ -88,15 +88,15 @@ test('Karhula: changed week line throws', () => {
 test('Ikaalinen: programme rows + 4 derived normal-hours records', () => {
   const recs = parseIkaalinenR5(read('ikaalinen-week.txt'), read('ikaalinen-christmas.txt'));
   assert.equal(recs.length, 7);
-  assert.equal(byDate(recs, '2026-12-24').close, '20:00');
+  assert.equal(byDate(recs, '2026-12-24').close, '19:30');
   assert.equal(byDate(recs, '2026-12-24').derived, undefined);
-  assert.equal(byDate(recs, '2026-12-25').close, '21:00');
-  assert.equal(byDate(recs, '2026-12-26').close, '21:00');
+  assert.equal(byDate(recs, '2026-12-25').close, '20:30');
+  assert.equal(byDate(recs, '2026-12-26').close, '20:30');
   for (const d of ['2026-12-23', '2026-12-31', '2027-01-01', '2027-01-06']) {
     const r = byDate(recs, d);
     assert.equal(r.status, 'open');
     assert.equal(r.open, '08:00');
-    assert.equal(r.close, '21:00');
+    assert.equal(r.close, '20:30');
     assert.equal(r.derived, true, `${d} must be flagged derived`);
   }
 });

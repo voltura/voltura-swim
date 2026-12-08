@@ -3,12 +3,9 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import {
   raumaPoolUrl, parseRaumaPool,
-  kuhmoPoolUrl, parseKuhmoPool,
   virkkuPoolUrl, parseVirkkuPool,
-  kinnulaPoolUrl, parseKinnulaPool,
   teuvaPoolUrl, parseTeuvaPool,
   raahePoolUrl, parseRaahePool,
-  rautalampiPoolUrl, parseRautalampiPool,
   kunnonpaikkaPoolUrl, parseKunnonpaikkaPool,
   vesiVelhoR3PoolUrl, aanekoskiNewsUrl, parseVesiVelhoR3Pool,
   suolahtiR3PoolUrl, parseSuolahtiR3Pool,
@@ -28,22 +25,11 @@ const raumaHtml = `<main>
 <p>23.12. klo 10-16</p><p>24.-26.12. suljettu</p><p>31.12. klo 8-16</p>
 <p>1.1. suljettu</p><p>6.1. klo 10-18</p><p>8.1. klo 8-14</p></main>`;
 
-const kuhmoHtml = `<main>
-<p>Jouluviikko 21.–27.12.</p>
-<ul><li>Ma 13–20</li><li>Ti 13–20</li><li>Ke 7–13</li><li>To suljettu</li><li>Pe suljettu</li><li>La suljettu</li><li>Su suljettu</li></ul>
-<p>Ulko-ovi lukittuu 30 minuuttia ennen sulkemisaikaa.</p></main>`;
-
 const virkkuHtml = `<main>
 <p>Allasosasto suljetaan 30 minuuttia ennen sulkemisaikaa.</p>
 <p>Lipunmyynti päättyy tuntia ennen sulkemisaikaa.</p>
 <ul><li>Ma, ti, to 13–20</li><li>Ke 7–9 ja 13–20</li><li>Pe 7–9 ja 13–18</li><li>La 12–18</li><li>Su suljettu</li></ul>
 <p>Käyttövesiputkiston saneeraustyön vuoksi kaikki Virkun tilat ovat suljettuina 17.12.–18.12.</p></main>`;
-
-const kinnulaHtml = `<main>
-<h2>JOULUN JA VUODENVAIHTEEN AUKIOLOAJAT</h2>
-<p>21.12. klo 14-20</p><p>22.12. klo 14-20</p><p>26.12. klo 10-18</p>
-<p>28.12. klo 14-20</p><p>29.12. klo 14-20</p><p>30.12. klo 14-20</p>
-<ul><li>Ma suljettu</li><li>Ti 18–20</li><li>Ke, to, pe 15.30–20</li><li>La 10–18</li><li>Su suljettu</li></ul></main>`;
 
 const teuvaHtml = `<main>
 <p>Ma: Suljettu; Ti–Pe: klo 13–15 Eläk./aik./sop.as. uintivuoro, klo 15–20 Yleinen uintiaika; La: klo 11–17 Yleinen uintiaika; Su: Suljettu.</p>
@@ -56,13 +42,6 @@ const raaheHtml = `<main>
 <p>Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.</p>
 <p>Lipunmyynti päättyy tuntia ennen sulkemisaikaa.</p>
 <ul><li>Ma 6.15–21</li><li>Ti 7.45–21</li><li>Ke 6.15–21</li><li>To 7.45–20</li><li>Pe 7.45–20</li><li>La 10–18</li><li>Su 10–16</li></ul></main>`;
-
-const rautalampiHtml = `<main>
-<p>Uimahalli on joulutauolla 23.12.2026-3.1.2027, jolloin uimahalli on kiinni.</p>
-<p>Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.</p>
-<ul><li>Ma 17–20.30</li><li>Ti 16–20</li><li>Ke 17–20.30</li><li>To 16–18.25</li><li>Pe 17–20.30</li><li>La suljettu</li><li>Su suljettu</li></ul>
-<p>Tiistaisin eläkeläiset klo 16–17.30 ja vesijuoksu ja kuntouinti klo 17.30–20.</p>
-<p>Torstaisin kansalaisopiston vesijumppa klo 16–18.25.</p></main>`;
 
 const kunnonpaikkaHtml = `<main>
 <p>On public holidays, the spa follows Sunday opening hours.</p>
@@ -117,14 +96,11 @@ const aanekoskiNewsHtml = `<main>
 <li>Ti 5.1. VesiVelho klo 6-10 ja klo 14-21, Suolahden uimahalli klo 14-20</li>
 <li>Ke 6.1. Suljettu</li></ul></main>`;
 
-test("URL helpers map the ten round-3 venues", () => {
+test("URL helpers map the seven round-3 venues", () => {
   assert.equal(raumaPoolUrl("fi-rauman-uimahalli"), "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/karin-kampuksen-uimahalli/");
-  assert.equal(kuhmoPoolUrl("fi-kuhmon-uimahalli"), "https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/");
   assert.equal(virkkuPoolUrl("fi-virkistysuimala-virkku"), "https://www.virkku.fi/");
-  assert.equal(kinnulaPoolUrl("fi-uimahalli-heikinhalli"), "https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/uimahalli/aukioloajat.html");
   assert.equal(teuvaPoolUrl("fi-teuvan-uimahalli"), "https://teuva.fi/vapaa-aika-ja-matkailu/uimahalli-ja-kuntosali/");
   assert.equal(raahePoolUrl("fi-kuntokeidas-vesipekka"), "https://www.liikkuvaraahe.fi/kuntokeidas-vesipekka/kuntokeidas-vesipekka");
-  assert.equal(rautalampiPoolUrl("fi-rautalammin-uimahalli"), "https://www.rautalampi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/");
   assert.equal(kunnonpaikkaPoolUrl("fi-kylpylahotelli-kunnonpaikka"), "https://kunnonpaikka.com/info/aukioloajat/");
   assert.equal(vesiVelhoR3PoolUrl("fi-aanekosken-uimahalli-vesivelho"), "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-vesivelho-aanekoski");
   assert.equal(suolahtiR3PoolUrl("fi-suolahden-uimahalli"), "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-suolahti");
@@ -132,12 +108,9 @@ test("URL helpers map the ten round-3 venues", () => {
   assert.equal(raumaPoolUrl("fi-kuhmon-uimahalli"), undefined);
   assert.deepEqual(finnishRound3PoolIds, [
     "fi-rauman-uimahalli",
-    "fi-kuhmon-uimahalli",
     "fi-virkistysuimala-virkku",
-    "fi-uimahalli-heikinhalli",
     "fi-teuvan-uimahalli",
     "fi-kuntokeidas-vesipekka",
-    "fi-rautalammin-uimahalli",
     "fi-kylpylahotelli-kunnonpaikka",
     "fi-aanekosken-uimahalli-vesivelho",
     "fi-suolahden-uimahalli",
@@ -168,28 +141,6 @@ test("Rauma throws when the exit-rule guard changes", () => {
   assert.throws(() => parseRaumaPool(raumaHtml.replace("Ti 6–21", "Ma 6–21"), source, "fi-rauman-uimahalli"), /Duplicate Rauma hours weekday/);
 });
 
-test("Kuhmo encodes only the 21–27.12 block as a dated entry", () => {
-  const { hours: [swim, entry], exceptions } = parseKuhmoPool(kuhmoHtml, source, "fi-kuhmon-uimahalli");
-  assert.equal(swim.validFrom, "2026-12-21");
-  assert.equal(swim.validTo, "2026-12-27");
-  assert.equal(entry.validFrom, "2026-12-21");
-  assert.equal(entry.validTo, "2026-12-27");
-  assert.deepEqual(swim.week[0], [{ start: 780, end: 1170 }]);
-  assert.deepEqual(swim.week[2], [{ start: 420, end: 750 }]);
-  assert.deepEqual(swim.week[3], []);
-  assert.deepEqual(swim.week[6], []);
-  assert.deepEqual(entry.week[0], [{ start: 780, end: 1170 }]);
-  assert.deepEqual(entry.week[2], [{ start: 420, end: 750 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-23", "swim").intervals, [{ start: 420, end: 750 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, []);
-  assert.deepEqual(findException(exceptions, "2026-12-26", "entry").intervals, []);
-  assert.equal(exceptions.length, 8);
-});
-
-test("Kuhmo throws when the Christmas week block is missing", () => {
-  assert.throws(() => parseKuhmoPool(kuhmoHtml.replace("21.–27.12.", "28.12.–3.1."), source, "fi-kuhmon-uimahalli"), /Kuhmo Christmas week block/);
-});
-
 test("Virkku keeps the two-slot Wed/Fri week and closes 17–18.12", () => {
   const { hours: [swim, entry], exceptions } = parseVirkkuPool(virkkuHtml, source, "fi-virkistysuimala-virkku");
   assert.deepEqual(swim.week[0], [{ start: 780, end: 1170 }]);
@@ -203,26 +154,6 @@ test("Virkku keeps the two-slot Wed/Fri week and closes 17–18.12", () => {
   assert.deepEqual(findException(exceptions, "2026-12-17", "swim").intervals, []);
   assert.deepEqual(findException(exceptions, "2026-12-18", "entry").intervals, []);
   assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
-});
-
-test("Kinnula forces Saturday closed and encodes the Christmas list", () => {
-  const { hours: [swim], exceptions } = parseKinnulaPool(kinnulaHtml, source, "fi-uimahalli-heikinhalli");
-  assert.deepEqual(swim.week[0], []);
-  assert.deepEqual(swim.week[1], [{ start: 1080, end: 1200 }]);
-  assert.deepEqual(swim.week[2], [{ start: 930, end: 1200 }]);
-  assert.deepEqual(swim.week[4], [{ start: 930, end: 1200 }]);
-  assert.deepEqual(swim.week[5], []);
-  assert.deepEqual(swim.week[6], []);
-  assert.deepEqual(findException(exceptions, "2026-12-21", "swim").intervals, [{ start: 840, end: 1200 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-22", "swim").intervals, [{ start: 840, end: 1200 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-26", "swim").intervals, [{ start: 600, end: 1080 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-28", "swim").intervals, [{ start: 840, end: 1200 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-30", "swim").intervals, [{ start: 840, end: 1200 }]);
-  assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2026-12-24", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2026-12-31", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2027-01-01", "swim").unconfirmed, true);
   assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
 });
 
@@ -275,21 +206,6 @@ test("Raahe uses the venue page's 5.1 hours, not the central page's", () => {
   assert.equal(exceptions.some(item => item.from === "2026-12-06"), false);
 });
 
-test("Rautalampi encodes public sessions only and the Christmas break", () => {
-  const { hours: [swim], exceptions } = parseRautalampiPool(rautalampiHtml, source, "fi-rautalammin-uimahalli");
-  assert.deepEqual(swim.week[0], [{ start: 1020, end: 1200 }]);
-  assert.deepEqual(swim.week[1], [{ start: 1050, end: 1170 }]);
-  assert.deepEqual(swim.week[2], [{ start: 1020, end: 1200 }]);
-  assert.deepEqual(swim.week[3], []);
-  assert.deepEqual(swim.week[4], [{ start: 1020, end: 1200 }]);
-  assert.deepEqual(swim.week[5], []);
-  for (const day of ["2026-12-23", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-03"]) {
-    assert.deepEqual(findException(exceptions, day, "swim").intervals, [], day);
-  }
-  // 6.1 is unconfirmed: break-ends-3.1 vs "public holidays closed" conflict.
-  assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
-});
-
 test("Kunnonpaikka applies Sunday hours on 1.1 and 6.1 by the stated rule", () => {
   const { hours: [swim], exceptions } = parseKunnonpaikkaPool(kunnonpaikkaHtml, source, "fi-kylpylahotelli-kunnonpaikka");
   assert.deepEqual(swim.week[0], [{ start: 420, end: 1230 }]);
@@ -330,7 +246,7 @@ test("VesiVelho round 3 throws when a news line changes", () => {
 });
 
 test("Suolahti round 3 adds the dated schedule, including the 30.12 evening extension", () => {
-  const { hours: [swim, entry], exceptions } = parseSuolahtiR3Pool(suolahtiHtml, aanekoskiNewsHtml, source, "fi-suolahden-uimahalli");
+  const { hours: [swim], exceptions } = parseSuolahtiR3Pool(suolahtiHtml, aanekoskiNewsHtml, source, "fi-suolahden-uimahalli");
   assert.deepEqual(swim.week[0], [{ start: 840, end: 1230 }]);
   assert.deepEqual(swim.week[2], [{ start: 360, end: 510 }, { start: 840, end: 1170 }]);
   assert.deepEqual(swim.week[6], []);

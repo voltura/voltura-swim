@@ -14,8 +14,8 @@
 // noted). Those go via the reviewed seed.
 import {
   editionStart, editionUntil, finHolidayDays, finWeekdaysShort, finWeekdaysLong,
-  normalized, asDate, weekdayOf, assertEdition, parseClock, parseInterval,
-  parseDayGroup, hoursEntry, mainLines, findTable, tableAfterHeading,
+  asDate, weekdayOf, assertEdition, parseClock, parseInterval,
+  parseDayGroup, hoursEntry, mainLines, tableAfterHeading,
   requireText, checkWeekday, exceptionListForKind, applyOffset,
 } from "./finnish-pool-hours-shared.mjs";
 
@@ -506,7 +506,7 @@ export function parseValkealaRantasauna(hallHtml, exceptionsHtml, source) {
     if (!match) throw new Error(`Valkeala rantasauna timetable changed: ${line}`);
     const main = match[2].replace(/\s*\(18\.00–20\.30\)\s*$/u, "");
     const slots = [parseInterval(main)];
-    if (/\(18\.00–20\.30\)$/u.test(match[2])) slots.push({ start: 18 * 60, end: 20 * 60 + 30 });
+    if (match[2].endsWith('(18.00–20.30)')) slots.push({ start: 18 * 60, end: 20 * 60 + 30 });
     weekLines += 1;
     for (const index of parseDayGroup(match[1])) {
       if (week[index] !== null) throw new Error("Duplicate Valkeala rantasauna weekday");
@@ -530,7 +530,7 @@ export function parseValkealaRantasauna(hallHtml, exceptionsHtml, source) {
     }
     const main = sauna.replace(/^klo\s+/u, "").replace(/\s*\(18-20\.30\)\s*$/u, "");
     const slots = [parseInterval(main)];
-    if (/\(18-20\.30\)$/u.test(sauna)) slots.push({ start: 18 * 60, end: 20 * 60 + 30 });
+    if (sauna.endsWith('(18-20.30)')) slots.push({ start: 18 * 60, end: 20 * 60 + 30 });
     dated.set(iso, slots);
   }
   if (dated.size !== 7) throw new Error("Incomplete Valkeala rantasauna exceptions");

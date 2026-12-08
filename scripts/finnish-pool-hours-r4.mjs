@@ -14,10 +14,9 @@
 // path. The shared module in this directory is a verbatim copy of the
 // round-3 file (same content, 2026-12-08) so this directory is
 // self-contained; do not merge two copies into scripts/.
-import { load } from "cheerio";
 import {
-  editionStart, editionUntil, finHolidayDays, finWeekdaysShort,
-  normalized, asDate, weekdayOf, assertEdition, parseClock, parseInterval,
+  editionStart, editionUntil, finHolidayDays,
+  normalized, asDate, assertEdition, parseInterval,
   parseDayGroup, hoursEntry, mainLines, requireText, checkWeekday,
   exceptionListForKind, applyOffset,
 } from "./finnish-pool-hours-shared.mjs";
@@ -35,13 +34,6 @@ function requireJoined(lines, pattern, what) {
   if (!pattern.test(lines.join(" "))) throw new Error(`Finnish timetable changed: ${what}`);
 }
 
-// Whole normalised body text of a page (tables collapse to space-separated
-// cell text). Used by the Ikaalinen parser, whose week lives in two tables
-// with identical day labels.
-function bodyText(html) {
-  const $ = load(html);
-  return normalized($("body").text());
-}
 
 // --- SaniFani, Kalajoki: sanifani.fi/
 // Hall week Mon–Fri 14–20, Sat 10–20, Sun 10–18, plus Wednesday morning swim
@@ -105,83 +97,6 @@ export function parseSaniFaniPool(html, source, id) {
   entryDated.set("2027-01-01", [{ start: 600, end: 1020 }]);
   entryDated.set("2027-01-06", [{ start: 600, end: 1020 }]);
   for (let day = 18; day <= 31; day += 1) entryDated.set(asDate(day, 1, 2027), []);
-  const exceptions = [
-    ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
-    ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
-  ];
-  const hours = [
-    hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
-    hoursEntry("Sisäänpääsy", "entry", entryWeek, editionStart, editionUntil, source),
-  ];
-  return { hours, exceptions };
-}
-
-// --- Ikaalinen Vesitropiikki: ikaalinenspa.fi
-// Two pages: the hours/price page (week table) and the Christmas programme
-// page ("Joulu kylpylässä"). Week Mon–Sat 8–21, Sun 8–19; pools −30,
-// entry −60. The week lives in TWO tables with identical day labels
-// (Vesitropiikki first, Saunamaailma Utu second), so the parser collects
-// all day/time matches in page order and requires exactly 14: the first 7
-// must be the Vesitropiikki week, the last 7 the Utu week (a drift guard).
-// The "Poikkeukset aukioloajoissa" heading on the hours page carries no text
-// — its image is a decorative photo, verified visually 2026-12-08 — so the
-// Christmas hours come ONLY from the programme page: 24.12 8–20, 25.12 8–21,
-// 26.12 8–21 (programme times read as hall hours; swim −30 / entry −60
-// applied). 23.12, 31.12, 1.1 and 6.1 are NOT published anywhere (the New
-// Year page says "Lisätietoa vuoden 2026 uudenvuoden bileistä tulossa
-// myöhemmin!") and are emitted as unconfirmed. The week/time wordings below
-// reproduce the 2026-12-08 research notes, not byte-exact page text —
-// Lenovo must confirm the raw HTML.
-export function ikaalinenPoolUrl(id) {
-  return id === "fi-ikaalisten-kylpyla"
-    ? "https://ikaalinenspa.fi/vesitropiikki/vesitropiikki/aukioloajat-ja-hinnasto"
-    : undefined;
-}
-export const ikaalinenChristmasUrl = "https://ikaalinenspa.fi/tapahtumat-keikat/sesongit/joulu-kylpylassa";
-const ikaalinenDayPattern = /((?:ma|ti|ke|to|pe|la|su)\s*\/\s*(?:mon|tue|wed|thu|fri|sat|sun))\s*(\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})/giu;
-function parseIkaalinenWeek(text, what) {
-  const matches = [...text.matchAll(ikaalinenDayPattern)];
-  if (matches.length !== 14) throw new Error(`Ikaalinen week tables changed: ${matches.length} day rows`);
-  const rows = matches.map(match => [match[1].slice(0, 2).toLowerCase(), parseInterval(match[2])]);
-  const expectedVesi = [["ma", 480, 1260], ["ti", 480, 1260], ["ke", 480, 1260], ["to", 480, 1260], ["pe", 480, 1260], ["la", 480, 1260], ["su", 480, 1140]];
-  const expectedUtu = [["ma", 720, 1230], ["ti", 720, 1230], ["ke", 720, 1230], ["to", 720, 1230], ["pe", 720, 1230], ["la", 720, 1230], ["su", 720, 1110]];
-  for (const [index, [day, start, end]] of expectedVesi.entries()) {
-    const [gotDay, gotSlot] = rows[index];
-    if (gotDay !== day || gotSlot.start !== start || gotSlot.end !== end) throw new Error(`Ikaalinen Vesitropiikki week changed: ${gotDay}`);
-  }
-  for (const [index, [day, start, end]] of expectedUtu.entries()) {
-    const [gotDay, gotSlot] = rows[7 + index];
-    if (gotDay !== day || gotSlot.start !== start || gotSlot.end !== end) throw new Error(`Ikaalinen Saunamaailma week changed: ${gotDay}`);
-  }
-  const week = Array(7).fill(null);
-  for (let index = 0; index < 7; index += 1) week[index] = [rows[index][1]];
-  if (!weekIsFull(week)) throw new Error(`Incomplete ${what} weekday timetable`);
-  return week;
-}
-export function parseIkaalinenPool(html, programmeHtml, source, id) {
-  if (!ikaalinenPoolUrl(id)) throw new Error(`Not an Ikaalinen pool: ${id}`);
-  assertEdition(source);
-  const lines = mainLines(html);
-  requireText(lines, "Altaista tulee poistua 30 min", "Ikaalinen swim exit rule");
-  requireText(lines, "Sisäänpääsy kylpylään tuntia ennen sulkemista.", "Ikaalinen entry cutoff");
-  const week = parseIkaalinenWeek(bodyText(html), "Ikaalinen hours");
-  const programme = bodyText(programmeHtml);
-  if (!/jouluaatto\s+24\.12\.[\s\S]{0,200}?vesitropiikki\s*8:00-20:00/iu.test(programme)) throw new Error("Ikaalinen 24.12 programme row not found");
-  if (!/joulupäivä\s+25\.12\.[\s\S]{0,200}?vesitropiikki\s*8:00-21:00/iu.test(programme)) throw new Error("Ikaalinen 25.12 programme row not found");
-  if (!/tapaninpäivä\s+26\.12\.[\s\S]{0,200}?vesitropiikki\s*8:00-21:00/iu.test(programme)) throw new Error("Ikaalinen 26.12 programme row not found");
-  const swimWeek = week.map(slots => applyOffset(slots, -30));
-  const entryWeek = entryFrom(week, 60);
-  checkWeekday("to", "2026-12-24");
-  checkWeekday("pe", "2026-12-25");
-  checkWeekday("la", "2026-12-26");
-  const swimDated = new Map();
-  swimDated.set("2026-12-24", [{ start: 480, end: 1170 }]);
-  swimDated.set("2026-12-25", [{ start: 480, end: 1230 }]);
-  swimDated.set("2026-12-26", [{ start: 480, end: 1230 }]);
-  const entryDated = new Map();
-  entryDated.set("2026-12-24", [{ start: 480, end: 1140 }]);
-  entryDated.set("2026-12-25", [{ start: 480, end: 1200 }]);
-  entryDated.set("2026-12-26", [{ start: 480, end: 1200 }]);
   const exceptions = [
     ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
     ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),

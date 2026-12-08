@@ -14,16 +14,16 @@
 // VesiVelho and Suolahti here SUPERSEDE the round-2 entries for the same
 // ids (the round-2 parsers had 26.12 unconfirmed / all holidays unconfirmed;
 // round 3 has the dated 23.12–6.1 schedule from the Äänekoski news page).
-// On merge, replace the round-2 entries with these two.
+// The round-2 entries were deleted 2026-12-09, so these are the only live
+// VesiVelho/Suolahti entries. SUPERSEDED entries removed 2026-12-09: Kuhmo
+// lives in round 5; Kinnula and Rautalampi live in round 4. Their round-3
+// parsers, registry entries and tests were deleted, not kept as candidates.
 import { tryNordicSource, fetchNordicSource, nordicFailureCount } from "./nordic-source-resilience.mjs";
 import {
   raumaPoolUrl, parseRaumaPool,
-  kuhmoPoolUrl, parseKuhmoPool,
   virkkuPoolUrl, parseVirkkuPool,
-  kinnulaPoolUrl, parseKinnulaPool,
   teuvaPoolUrl, parseTeuvaPool,
   raahePoolUrl, parseRaahePool,
-  rautalampiPoolUrl, parseRautalampiPool,
   kunnonpaikkaPoolUrl, parseKunnonpaikkaPool,
   vesiVelhoR3PoolUrl, aanekoskiNewsUrl, parseVesiVelhoR3Pool,
   suolahtiR3PoolUrl, parseSuolahtiR3Pool,
@@ -40,12 +40,9 @@ const aanekoski = (id, urlFn, parse) => ({
 
 export const finnishRound3Pools = {
   "fi-rauman-uimahalli": { name: "Rauman uimahalli", ...single(raumaPoolUrl, parseRaumaPool) },
-  "fi-kuhmon-uimahalli": { name: "Kuhmon uimahalli", ...single(kuhmoPoolUrl, parseKuhmoPool) },
   "fi-virkistysuimala-virkku": { name: "Virkistysuimala Virkku", ...single(virkkuPoolUrl, parseVirkkuPool) },
-  "fi-uimahalli-heikinhalli": { name: "Uimahalli Heikinhalli", ...single(kinnulaPoolUrl, parseKinnulaPool) },
   "fi-teuvan-uimahalli": { name: "Teuvan uimahalli", ...single(teuvaPoolUrl, parseTeuvaPool) },
   "fi-kuntokeidas-vesipekka": { name: "Kuntokeidas Vesipekka", ...single(raahePoolUrl, parseRaahePool) },
-  "fi-rautalammin-uimahalli": { name: "Rautalammin uimahalli", ...single(rautalampiPoolUrl, parseRautalampiPool) },
   "fi-kylpylahotelli-kunnonpaikka": { name: "Kylpylähotelli Kunnonpaikka", ...single(kunnonpaikkaPoolUrl, parseKunnonpaikkaPool) },
   "fi-aanekosken-uimahalli-vesivelho": { name: "Äänekosken uimahalli VesiVelho", ...aanekoski("fi-aanekosken-uimahalli-vesivelho", vesiVelhoR3PoolUrl, parseVesiVelhoR3Pool) },
   "fi-suolahden-uimahalli": { name: "Suolahden uimahalli", ...aanekoski("fi-suolahden-uimahalli", suolahtiR3PoolUrl, parseSuolahtiR3Pool) },
