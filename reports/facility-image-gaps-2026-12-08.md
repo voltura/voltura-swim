@@ -1,27 +1,27 @@
 # Facility image and thumbnail gaps
 
-Live catalogue snapshot for 8 December 2026 at 12:32:04 (Stockholm).
+Live catalogue snapshot for 8 December 2026 at 12:48:44 (Stockholm).
 
 A facility appears here when its published record lacks a gallery photo or its selected card cover has no hosted thumbnail entry. A card can still fall back to the original photo. This report uses the app’s cover-selection rules, published thumbnail indexes and catalogue source links.
 
 | Catalogue | Venues | With a photo and hosted thumbnail | Missing a photo and thumbnail | Photo available, thumbnail missing | Published release |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Åland | 7 | 7 | 0 | 0 | [20261208T111654505Z](<https://voltura.se/swim/data/ax/releases/20261208T111654505Z/catalog.v1.json>) |
-| Denmark | 266 | 263 | 3 | 0 | [20261208T113122628Z](<https://voltura.se/swim/data/dk/releases/20261208T113122628Z/catalog.v1.json>) |
-| Finland | 366 | 329 | 37 | 0 | [20261208T113107427Z](<https://voltura.se/swim/data/fi/releases/20261208T113107427Z/catalog.v1.json>) |
-| Iceland | 149 | 141 | 8 | 0 | [20261208T111642946Z](<https://voltura.se/swim/data/is/releases/20261208T111642946Z/catalog.v1.json>) |
-| Norway | 216 | 191 | 25 | 0 | [20261208T111601389Z](<https://voltura.se/swim/data/no/releases/20261208T111601389Z/catalog.v1.json>) |
-| Sweden | 806 | 800 | 6 | 0 | [20261208T111123514Z](<https://voltura.se/swim/data/releases/20261208T111123514Z/catalog.v1.json>) |
+| Åland | 7 | 7 | 0 | 0 | [20261208T114634343Z](<https://voltura.se/swim/data/ax/releases/20261208T114634343Z/catalog.v1.json>) |
+| Denmark | 266 | 263 | 3 | 0 | [20261208T114621016Z](<https://voltura.se/swim/data/dk/releases/20261208T114621016Z/catalog.v1.json>) |
+| Finland | 366 | 329 | 37 | 0 | [20261208T114535414Z](<https://voltura.se/swim/data/fi/releases/20261208T114535414Z/catalog.v1.json>) |
+| Iceland | 149 | 143 | 6 | 0 | [20261208T114538634Z](<https://voltura.se/swim/data/is/releases/20261208T114538634Z/catalog.v1.json>) |
+| Norway | 216 | 191 | 25 | 0 | [20261208T114530138Z](<https://voltura.se/swim/data/no/releases/20261208T114530138Z/catalog.v1.json>) |
+| Sweden | 806 | 800 | 6 | 0 | [20261208T114115714Z](<https://voltura.se/swim/data/releases/20261208T114115714Z/catalog.v1.json>) |
 
 ## Åland
 
-[Published catalogue 20261208T111654505Z](<https://voltura.se/swim/data/ax/releases/20261208T111654505Z/catalog.v1.json>)
+[Published catalogue 20261208T114634343Z](<https://voltura.se/swim/data/ax/releases/20261208T114634343Z/catalog.v1.json>)
 
 No gaps in this release.
 
 ## Denmark
 
-[Published catalogue 20261208T113122628Z](<https://voltura.se/swim/data/dk/releases/20261208T113122628Z/catalog.v1.json>)
+[Published catalogue 20261208T114621016Z](<https://voltura.se/swim/data/dk/releases/20261208T114621016Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ No gaps in this release.
 
 ## Finland
 
-[Published catalogue 20261208T113107427Z](<https://voltura.se/swim/data/fi/releases/20261208T113107427Z/catalog.v1.json>)
+[Published catalogue 20261208T114535414Z](<https://voltura.se/swim/data/fi/releases/20261208T114535414Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
@@ -75,7 +75,9 @@ No gaps in this release.
 
 ## Iceland
 
-[Published catalogue 20261208T111642946Z](<https://voltura.se/swim/data/is/releases/20261208T111642946Z/catalog.v1.json>)
+The Hreyfing Spa and Reykjaböð photo galleries are on `main` and await the next Iceland catalogue release. The Hjalteyri photo supplied from the municipality’s lodging page shows Bakkakot Cabins, so the shore hot pot remains an image gap.
+
+[Published catalogue 20261208T114538634Z](<https://voltura.se/swim/data/is/releases/20261208T114538634Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
@@ -83,14 +85,12 @@ No gaps in this release.
 | Grettislaug og Jarlslaug á Reykjaströnd | Skagafjörður | Missing image and thumbnail | [Facility website or listing](<https://www.northiceland.is/en/experiences/bathing-wellness/geothermal-baths/reykir-reykjastrond-guesthouse>) · [Catalogue source](<https://www.visitskagafjordur.is/matur---drykkur>) |
 | Heiti potturinn á Hjalteyri | Hörgársveit | Missing image and thumbnail | [Facility website or listing](<https://www.horgarsveit.is/is/mannlif/ferdathjonusta/gisting>) · [Catalogue source](<https://www.hotelhjalteyri.is/is/about-us>) |
 | Hreyfing Spa | Reykjavík | Missing image and thumbnail | [Facility website or listing](<https://www.hreyfing.is/gjafakort/spa-adgangur/>) |
-| Hveravellir | Húnabyggð | Missing image and thumbnail | [Facility website or listing](<https://hveravellir.is/pricelist/>) · [Catalogue source](<https://ust.is/english/visiting-iceland/protected-areas/north-west/hveravellir-in-kjolur/access-and-services/>) |
 | Reykjaböð | Sveitarfélagið Ölfus | Missing image and thumbnail | [Facility website or listing](<https://reykjabod.is/>) · [Catalogue source](<https://reykjabod.is/faq>) |
 | Sauna í Íþróttahúsi Vopnafjarðar | Vopnafjarðarhreppur | Missing image and thumbnail | [Facility website or listing](<https://vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus>) · [Catalogue source](<https://vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus/verdskra>) |
-| Sundlaugin Fáskrúðsfirði | Fjarðabyggð | Missing image and thumbnail | [Facility website or listing](<https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar#accordion-sundlaug-faskrudsfjardar>) · [Catalogue source](<https://laug.is/laug/sundlaugin-faskrudsfirdi>) |
 
 ## Norway
 
-[Published catalogue 20261208T111601389Z](<https://voltura.se/swim/data/no/releases/20261208T111601389Z/catalog.v1.json>)
+[Published catalogue 20261208T114530138Z](<https://voltura.se/swim/data/no/releases/20261208T114530138Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ No gaps in this release.
 
 ## Sweden
 
-[Published catalogue 20261208T111123514Z](<https://voltura.se/swim/data/releases/20261208T111123514Z/catalog.v1.json>)
+[Published catalogue 20261208T114115714Z](<https://voltura.se/swim/data/releases/20261208T114115714Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
