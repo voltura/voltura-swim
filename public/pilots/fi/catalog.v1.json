@@ -48367,7 +48367,35 @@
               "source": "https://commons.wikimedia.org/wiki/File:Yrj%C3%B6nkadun_uimahalli.jpg",
               "caption": "Yrjönkadun uimahalli",
               "publisher": "Cecil · CC BY-SA 3.0",
+              "cover": false
+            },
+            {
+              "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_812w_812h_lq/azure/yrjonkadun_uimahalli_2021_kuva_maarit_hohteri_2.jpg.webp?itok=gejdxpn9",
+              "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli",
+              "publisher": "Maarit Hohteri / Helsingin kaupunki",
+              "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_812w_812h_lq/azure/testi2_yrjonkadun_uimahalli_2021_kuva_maarit_hohteri_21.jpg.webp?itok=gKIuI6RI",
+              "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli",
+              "publisher": "Maarit Hohteri / Helsingin kaupunki",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/2_6_1534w_600h_lq/azure/yrjonkadun_uimahalli_iso_allas_2021-copy.jpg.webp?itok=J-0nGD24",
+              "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli",
+              "publisher": "Maarit Hohteri / Helsingin kaupunki",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_812w_812h_lq/azure/yrjonkadun_uimahalli_pikkuallas_katri_lehtola.jpg.webp?itok=kgGY6whl",
+              "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli",
+              "publisher": "Katri Lehtola / Helsingin kaupunki",
+              "caption": "Liten bassäng",
+              "cover": false
             }
           ]
         }

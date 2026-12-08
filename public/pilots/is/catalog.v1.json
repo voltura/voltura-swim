@@ -545,7 +545,16 @@
           "contact": {
             "phone": "5502300",
             "phoneSource": "https://laug.is/laug/asgardslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://gardabaer.payload.is/api/media/file/asgardslaug-barnapottur.jpg",
+              "source": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
+              "publisher": "gardabaer.is",
+              "caption": "Lekbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2462,7 +2471,16 @@
           "contact": {
             "phone": "435 1551",
             "phoneSource": "https://laug.is/laug/giljabodin"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.prod.website-files.com/5ce2936624b02ebb6c55a32d/5d7130884df04f7d7a770346_hero-hot-spring.jpg",
+              "source": "https://www.husafell.com/activities/husafell-canyon-baths",
+              "publisher": "husafell.com",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3402,7 +3420,16 @@
           "contact": {
             "phone": "4643903",
             "phoneSource": "https://laug.is/laug/heidarbaer"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://static.wixstatic.com/media/8fa618_4123a1c03ad34e46949cecd559014233~mv2.jpg",
+              "source": "https://www.heidarbaer.is/sundlaug",
+              "publisher": "heidarbaer.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3626,7 +3653,23 @@
           "contact": {
             "phone": "4564824",
             "phoneSource": "https://laug.is/laug/heydalur"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.heydalur.is/images/7/c/8/0/2/7c80295f913f61a8a604e6273392aed79f3844af-img7044.jpeg",
+              "source": "https://www.heydalur.is/",
+              "publisher": "heydalur.is",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://www.heydalur.is/images/d/2/1/b/7/d21b7f2aef857557a72f99f7938feb8ac9ed5828-img4632-1.jpeg",
+              "source": "https://www.heydalur.is/",
+              "publisher": "heydalur.is",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -6588,7 +6631,44 @@
             "phoneSource": "https://laug.is/laug/myvatn-nature-baths",
             "email": "info@jardbodin.is",
             "emailSource": "https://laug.is/laug/myvatn-nature-baths"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://irp.cdn-website.com/3b0d6c0c/dms3rep/multi/opt/DSCF0677-2880w.webp",
+              "source": "https://www.earthlagoon.is/is",
+              "publisher": "earthlagoon.is",
+              "caption": "Geotermisk bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://irp.cdn-website.com/3b0d6c0c/dms3rep/multi/opt/DSCF9919-2880w.jpg",
+              "source": "https://www.earthlagoon.is/is",
+              "publisher": "earthlagoon.is",
+              "caption": "Geotermisk bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://irp.cdn-website.com/3b0d6c0c/dms3rep/multi/opt/DSCF0682-2880w.webp",
+              "source": "https://www.earthlagoon.is/is",
+              "publisher": "earthlagoon.is",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            },
+            {
+              "url": "https://irp.cdn-website.com/3b0d6c0c/dms3rep/multi/opt/DSCF0676-2880w.webp",
+              "source": "https://www.earthlagoon.is/is",
+              "publisher": "earthlagoon.is",
+              "caption": "Geotermisk bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://irp.cdn-website.com/3b0d6c0c/dms3rep/multi/opt/DSCF0570-2880w.webp",
+              "source": "https://www.earthlagoon.is/is",
+              "publisher": "earthlagoon.is",
+              "caption": "Behandlingsrum",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -7719,7 +7799,30 @@
                 "url": "https://www.hotelselfoss.is/is/spa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://irp.cdn-website.com/5309cbf5/dms3rep/multi/ZrlvuplU-3fbb0d4e.jpeg",
+              "source": "https://www.hotelselfoss.is/is/spa",
+              "publisher": "Hótel Selfoss",
+              "caption": "Bastu",
+              "cover": true
+            },
+            {
+              "url": "https://irp.cdn-website.com/5309cbf5/dms3rep/multi/hs34-f862b73b.jpg",
+              "source": "https://www.hotelselfoss.is/is/spa",
+              "publisher": "Hótel Selfoss",
+              "caption": "Spaavdelning",
+              "cover": false
+            },
+            {
+              "url": "https://irp.cdn-website.com/5309cbf5/dms3rep/multi/Spa+-+2_-bc25b104.jpg",
+              "source": "https://www.hotelselfoss.is/is/spa",
+              "publisher": "Hótel Selfoss",
+              "caption": "Spaavdelning",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -11081,7 +11184,16 @@
             "phoneSource": "https://laug.is/laug/sundlaug-egilsstada",
             "email": "ithrottamidstod.egilsstadir@mulathing.is",
             "emailSource": "https://laug.is/laug/sundlaug-egilsstada"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.mulathing.is/static/files/Myndir/myndir_a_sidum/sundlaugin-egs.jpg",
+              "source": "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
+              "publisher": "mulathing.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
