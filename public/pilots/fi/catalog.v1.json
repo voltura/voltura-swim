@@ -9612,6 +9612,7 @@
               "url": "https://api.hel.fi/servicemap/v2/unit/40838/picture/",
               "source": "https://palvelukartta.hel.fi/fi/unit/40838",
               "publisher": "Helsinki",
+              "preview": "https://www.myhelsinki.fi/wp-content/uploads/2024/09/2bc312ad-28e3-4ba1-a73c-df9b3d237609.jpg",
               "caption": "Simbassäng",
               "cover": true
             }
@@ -25100,6 +25101,27 @@
               "publisher": "Urheiluhallit",
               "caption": "Barnbassäng",
               "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/09/Hallit-Makelanrinne-ylakuva_2_1958x745px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/makelanrinne/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Makelanrinne-tilaussauna_4_1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/makelanrinne/",
+              "publisher": "Urheiluhallit",
+              "caption": "Bastu för privat bokning",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Makelanrinne-tilaussauna_6_1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/makelanrinne/",
+              "publisher": "Urheiluhallit",
+              "caption": "Bastu för privat bokning",
+              "cover": false
             }
           ]
         }
@@ -29698,7 +29720,16 @@
           "contact": {
             "phone": "0975275050",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/506037"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://tprimages.blob.core.windows.net/public/4280/9bf667a0-8f7f-4cc8-ab23-bf70e0a59452.jpg",
+              "source": "https://tpr.hel.fi/TPRalusta/en/notification/info/4280/",
+              "publisher": "Oltermannikeskus",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -39329,39 +39360,11 @@
           },
           "photos": [
             {
-              "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd1fjjanticmqPC9CaaeU1_9gJYL563HKTL2s95B0W-v5MmMV_8Y4gRnPZhs84b6_aMnK0QUkmWx0wRG5khTWbR5E1A2BIYDOXnecrGzWFiuC_CVjCj6POEgFcpEQGJ26gBH-a_bAYBWjGAh5hMNKjMqFJAjYtaKA3AJo-8NaD2_SNmIjayXBYmoG8T93oyPcW0XYdsSS0kL4fBub8eI4mtxmP4o6-gN2WjlVqL9SE=w1280",
-              "source": "https://www.soke.fi/tietoa-mokkilaisille/sauna",
-              "publisher": "Sotainvalidien kesämajayhdistys ry",
-              "caption": "Bastu",
-              "cover": false
-            },
-            {
-              "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcOzALx95VKVNyYpzLEmWjAgkxtAZgyE90FI-MSEQ0RsidRq_QpP-ePvWFosIcUsm1lQ5U-xRvsxqLreG-DoNKwCmEcmHudxjE2nvdHnvu_iRKC3aexaP-6VTIZ0aiYYS7vdpdzq9iD3BlzO4UZrZD4hOkgbd9rwtsg9pVxzjYbmoCAAlDhkt4mOb8BrzJ6GHLl0xtMX6GKcvRPHHCvjKiBh3SwX8KXWkBAwXO_N4U=w1280",
-              "source": "https://www.soke.fi/kesasaunat",
-              "publisher": "Sotainvalidien kesämajayhdistys ry",
-              "caption": "Badbrygga",
-              "cover": false
-            },
-            {
-              "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcidAG4WthKtFadkhMYjcoMShlhZ3oDR10Xluckx0bo0uKtuFwg7lG4Hv8N1PYNSwC54RhGcC5wJr6jV4A1K1NVhMuFtghIFdPAlB8RxWip5GCSow-nw6w-V7BbjlWpQ4WvL1PixXVMJ0sgJ5sP-v7Tsp-MFA3P5m3MG3NzE0gdUlIWrQHyK_cZYvxHC6XOGB_Xtrmz21ZXB6BZ3vjTJlkO1WFfP9wlrTKfYNDKqFQ=w1280",
-              "source": "https://www.soke.fi/kesasaunat",
-              "publisher": "Sotainvalidien kesämajayhdistys ry",
-              "caption": "Exteriör",
-              "cover": false
-            },
-            {
-              "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcxiL5OlmFSSXvSqgrfFQz8H0NVX2erpJai4ZN1shKk6FCPnkNCaR1gJmSErfLCQNueH86ZbxPyhMi0hoJLOVDgMM8t4_HNZ2la_Hd69BHOTKRFjI1D0XV1CXBtShz3tJWWJTfKocQ2Gc6wjvgXyD40D-1FnvO52z-Y0ovCbXf1BO4j9bt_DjZzj4WzOjmZEs7o0jqYwgqeJyucbJvY2fDo8MI--hejaH81Ba19K2g=w1280",
-              "source": "https://www.soke.fi/tietoa-mokkilaisille/sauna",
+              "url": "https://s3-eu-west-1.amazonaws.com/digitalbooker.ui/customers/sotainvalidiensauna/header-bg-img.jpeg",
+              "source": "https://www.varaaheti.fi/sotainvalidiensauna/fi/saunavuorot",
               "publisher": "Sotainvalidien kesämajayhdistys ry",
               "caption": "Exteriör",
               "cover": true
-            },
-            {
-              "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfCF65hlWXE02TGsk-yhGUOpDMth1SZFdN4R8tQumuMcxs-Ro-Oi8u7uL7uv8DlO08os7lDgVPc5yvmJjkQ4eVQbXPiGH_QnBWoIqxQC8A3R9iMqWAki-sY11E2dURk-FiE5TvvBy5yvDUehRreLhbKCTuhz6B3ViSEnieSjY9r5iJjF0wO-JaDlKfcwsPSiDALM2b7VRokOnSwzV1lodFK95YrF0DL1WNIsVHJ=w1280",
-              "source": "https://www.soke.fi/tietoa-mokkilaisille/sauna",
-              "publisher": "Sotainvalidien kesämajayhdistys ry",
-              "caption": "Exteriör",
-              "cover": false
             }
           ]
         }
