@@ -8,6 +8,10 @@ import { facilityThumbnails } from "../../src/photos.ts";
 
 const exec = promisify(execFile);
 const encoder = fileURLToPath(new URL("./encode-thumbnail.py", import.meta.url));
+const kotkaPhotos = new Set([
+  "https://www.kotka.fi/wp-content/uploads/2026/09/P1111719-1-scaled.jpg",
+  "https://www.kotka.fi/wp-content/uploads/2026/09/image00004-scaled.jpg",
+]);
 const hashPattern = /^[a-f0-9]{64}$/u;
 const day = 86_400_000;
 const cacheRules = Buffer.from([
@@ -25,8 +29,40 @@ const cacheRules = Buffer.from([
 ].join("\n"));
 
 async function encode(python, url, signal) {
-  const { stdout } = await exec(python, [encoder, url], { encoding: "buffer", timeout: 14_000, signal, maxBuffer: 512_000 });
-  return stdout;
+  const options = { encoding: "buffer", timeout: 14_000, signal, maxBuffer: 512_000 };
+  try {
+    return (await exec(python, [encoder, url], options)).stdout;
+  } catch (error) {
+    if (signal.aborted || !kotkaPhotos.has(url)
+      || !error.stderr?.toString().includes("CERTIFICATE_VERIFY_FAILED")) throw error;
+  }
+  // Chromium can retrieve the missing intermediate while still validating the certificate.
+  const { chromium } = await import("playwright");
+  const browser = await chromium.launch({ timeout: 10_000 });
+  try {
+    signal.throwIfAborted();
+    const page = await browser.newPage({ javaScriptEnabled: false, serviceWorkers: "block" });
+    await page.route("**/*", route => {
+      const request = route.request();
+      return request.isNavigationRequest() && request.frame() === page.mainFrame() && request.url() === url
+        ? route.continue() : route.abort();
+    });
+    const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 10_000 });
+    const headers = response?.headers() ?? {};
+    const size = Number(headers["content-length"]);
+    if (response?.status() !== 200 || response.url() !== url || response.request().redirectedFrom()
+      || !/^image\/jpeg\b/iu.test(headers["content-type"] ?? "") || !(size > 0 && size <= 12 * 1024 * 1024)) {
+      throw new Error("Unexpected Kotka browser response for " + url);
+    }
+    const download = await response.body();
+    signal.throwIfAborted();
+    const encoding = exec(python, [encoder, "-"], options);
+    encoding.child.stdin.on("error", () => {});
+    encoding.child.stdin.end(download);
+    return (await encoding).stdout;
+  } finally {
+    await browser.close();
+  }
 }
 
 function thumbnailFile(hash) {

@@ -80,6 +80,9 @@ def encode(raw):
 
 if __name__ == "__main__":
     try:
-        sys.stdout.buffer.write(encode(download(sys.argv[1])))
+        raw = sys.stdin.buffer.read(MAX_BYTES + 1) if sys.argv[1] == "-" else download(sys.argv[1])
+        if len(raw) > MAX_BYTES:
+            raise ValueError(f"Photo exceeds {MAX_BYTES} bytes")
+        sys.stdout.buffer.write(encode(raw))
     except (OSError, ValueError, Image.DecompressionBombError) as error:
         sys.exit(str(error))
