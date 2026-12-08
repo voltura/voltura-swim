@@ -2228,6 +2228,30 @@
       "source": "https://www.urheiluhallit.fi/hallit/kontula/",
       "publisher": "Helsinki",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/kontula-allasalue3-1200x800px.jpg",
+      "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+      "publisher": "Urheiluhallit",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Kontula_allas-alue_3_1200x800px.jpg",
+      "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+      "publisher": "Urheiluhallit",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/kontula-allasalue2-1200x800px.jpg",
+      "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+      "publisher": "Urheiluhallit",
+      "caption": "Liten bassäng"
+    },
+    {
+      "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/kontula-allasalue-1200x800px.jpg",
+      "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+      "publisher": "Urheiluhallit",
+      "caption": "Liten bassäng"
     }
   ],
   "fi-malmin-uimahalli": [
@@ -8475,22 +8499,6 @@
       "caption": "Lekbassäng"
     }
   ],
-  "dk-strandpark-wellness": [
-    {
-      "url": "https://imagevault.scandichotels.com/publishedmedia/daicwg27azk2bkra53to/Scandic_CPH_Strandpark_wellness_walking-_wide.jpg",
-      "source": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
-      "publisher": "Scandic Hotels",
-      "caption": "Spaavdelning",
-      "cover": true
-    },
-    {
-      "url": "https://www.skargaarden.com/wp-content/uploads/2022/12/Scandic-CPH-Strandpark-Spa-scaled.jpg?size=2000",
-      "source": "https://www.skargaarden.com/referencesproject/scandic-cph-strandpark-in-copenhagen/",
-      "publisher": "Skargaarden",
-      "caption": "Spaavdelning",
-      "cover": true
-    }
-  ],
   "fi-arctic-sauna-world": [
     {
       "url": "https://harriniva.fi/wp-content/uploads/2025/07/Arctic-Sauna-World-Outside-6.jpg",
@@ -9159,6 +9167,15 @@
       "source": "https://www.bookup.no/utleie/Index/767",
       "publisher": "bookup.no",
       "caption": "Exteriör"
+    }
+  ],
+  "dk-strandpark-wellness": [
+    {
+      "url": "https://www.skargaarden.com/wp-content/uploads/2022/12/Scandic-CPH-Strandpark-Spa-scaled.jpg?size=2000",
+      "source": "https://www.skargaarden.com/referencesproject/scandic-cph-strandpark-in-copenhagen/",
+      "publisher": "Skargaarden",
+      "caption": "Spaavdelning",
+      "cover": true
     }
   ],
   "fi-sotainvalidien-sauna-helsinki": [

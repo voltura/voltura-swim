@@ -15863,6 +15863,34 @@
               "publisher": "Helsinki",
               "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/kontula-allasalue3-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Kontula_allas-alue_3_1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/kontula-allasalue2-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/kontula-allasalue-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
             }
           ]
         }
