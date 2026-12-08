@@ -9352,6 +9352,24 @@
       "caption": "Hoppbassängen och hopptornet"
     }
   ],
+  "dk-islevbadet": [
+    {
+      "url": "https://islevbadets-motionister.dk/wp-content/uploads/2025/01/csm_Nyt_bad_a863327488.jpg",
+      "source": "https://islevbadets-motionister.dk/home/csm_nyt_bad_a863327488/",
+      "publisher": "Islevbadets Motionister",
+      "caption": "Simbassängen med simbanor",
+      "cover": true
+    }
+  ],
+  "dk-hvidovre-friluftsbad": [
+    {
+      "url": "https://cdn.hvidovre.dk/hvidovrekommune/Media/638683895146158685/Pr%C3%A6stemosen%20Manon%202.jpg",
+      "source": "https://friluftsbadet.hvidovre.dk/",
+      "publisher": "Hvidovre Kommune",
+      "caption": "Friluftsbadets stora och lilla bassäng",
+      "cover": true
+    }
+  ],
   "dk-solbjerg-svoemmehal": [
     {
       "url": "https://xn--svm-1na.solbjerg-if.dk/media/3235/billede_boernehold.jpg?anchor=center&mode=crop&width=500&height=325&rnd=134115710200000000",

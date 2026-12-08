@@ -13,7 +13,7 @@ A facility appears here when its published record lacks a gallery photo or its s
 | Norway | 216 | 191 | 25 | 0 | [20261208T111601389Z](<https://voltura.se/swim/data/no/releases/20261208T111601389Z/catalog.v1.json>) |
 | Sweden | 806 | 800 | 6 | 0 | [20261208T111123514Z](<https://voltura.se/swim/data/releases/20261208T111123514Z/catalog.v1.json>) |
 
-Facility photos for Gudenåcenteret, Solrød Svømmehal, Rødby Svømmehal, Lem Svømmebad and Kalundborg Svømmehal are on `main` and await the next catalogue release. The publisher fix for the two Kotka thumbnails was verified on Lenovo and awaits installation.
+Facility photos for Gudenåcenteret, Solrød Svømmehal, Rødby Svømmehal, Lem Svømmebad, Kalundborg Svømmehal, Islevbadet and Hvidovre Friluftsbad are on `main` and await the next catalogue release. The publisher fix for the two Kotka thumbnails was verified on Lenovo and awaits installation.
 
 ## Åland
 

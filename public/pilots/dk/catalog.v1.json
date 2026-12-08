@@ -14025,7 +14025,16 @@
               }
             ]
           },
-          "address": "Præstemosen 209B, 2650 Hvidovre"
+          "address": "Præstemosen 209B, 2650 Hvidovre",
+          "photos": [
+            {
+              "url": "https://cdn.hvidovre.dk/hvidovrekommune/Media/638683895146158685/Pr%C3%A6stemosen%20Manon%202.jpg",
+              "source": "https://friluftsbadet.hvidovre.dk/",
+              "publisher": "Hvidovre Kommune",
+              "caption": "Friluftsbadets stora och lilla bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14996,7 +15005,16 @@
                 "url": "https://islevbadets-motionister.dk/about/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://islevbadets-motionister.dk/wp-content/uploads/2025/01/csm_Nyt_bad_a863327488.jpg",
+              "source": "https://islevbadets-motionister.dk/home/csm_nyt_bad_a863327488/",
+              "publisher": "Islevbadets Motionister",
+              "caption": "Simbassängen med simbanor",
+              "cover": true
+            }
+          ]
         }
       ]
     },
