@@ -17,7 +17,7 @@ Detail per venue is in `reports/norway-chunk-1-2026-12-09.md` … `reports/norwa
 
 ## Result
 
-- **Closures — do not list as open:** Tingvoll (legionella 26 Oct 2026, reopening unconfirmed — highest risk), Frognerbadet Oslo (rehabilitation), Brattvåg Ålesund (closed, no date), Ålgård Gjesdal (renovation since 13 Apr 2026, no date), Karasjok (closed to autumn 2027), Bjugn Ørland (closed indefinitely), Eidebakken Lyngen (waterworks, no date). Montebello and Røabadet Oslo are members-only.
+- **Closures — do not list as open:** Tingvoll (legionella in shower system, not pool basin, 26 Oct 2026 — closure VERIFIED 2026-12-08 via Driva 2026-10-26 and NanoSWIM citing NRK; closed indefinitely until documented safe; no illness reported; reopening unconfirmed), Frognerbadet Oslo (rehabilitation), Brattvåg Ålesund (closed, no date), Ålgård Gjesdal (renovation since 13 Apr 2026, no date), Karasjok (closed to autumn 2027), Bjugn Ørland (closed indefinitely), Eidebakken Lyngen (waterworks, no date). Montebello and Røabadet Oslo are members-only.
 - **Partly closed:** Ankerskogen Hamar — 50 m pool + diving tower + warm pool closed for rehab, reopening expected end Mar 2027; saunas closed to end Jan 2027; family area closes week 2 for 6–8 weeks. Hitrahallen therapy + baby/splash pool closed for repairs since 20 Jan 2026, no reopening info.
 - **Closure risk:** Førdehuset — Sweco report Dec 2025 recommended closing the pool as it stands (damage under floor/pool); operator still publishes hours, status unresolved. Voldabadet — closure rumours, no annual cards sold. Suldal Bad just reopened 9 Dec 2026 after a technical fault (children's pool/hot tub status unknown). Smia closed Apr–week 40 2026 (savings), reopening unconfirmed. Bjerkvik closed Mar 2026 (heating), hours now listed — confirm reopened.
 - **Reopened/new:** Fauskebadet (3 Nov 2026), Oasen Namsos (3 Mar 2026, booking-only, 40-visitor cap), Rørvikhallen (14 Jan 2026, after storm Ingunn flood), Solabadet Sola (opened 21 Aug 2026), Hovden Fjellbad (27 Sep 2025, after fire rebuild), Ueneshallen Flekkefjord (21 Sep 2026, after technical upgrade).
@@ -46,7 +46,7 @@ Detail per venue is in `reports/norway-chunk-1-2026-12-09.md` … `reports/norwa
 1. Bergen re-review before 22 Dec 2026 expiry (next-season timetable).
 2. Oslo parser raw-HTML validation + Holmlia weekend hours.
 3. Raw-HTML capture for each candidate above before parsers are written (Pirbadet first).
-4. Råholt Bad conflict (live check or call 909 47 597). Tingvoll reopening status. Holmen/Risenga PDF timetables weeks 50–53.
+4. Råholt Bad conflict (live check or call 909 47 597). Tingvoll reopening status (closure verified 2026-12-08; reopening still unconfirmed). Holmen/Risenga PDF timetables weeks 50–53.
 5. Grottebadet + Austevollbadet JS hours pages (Playwright). Oasen booking-flow hours. Lofoten Arena / Kippermoen hours. Sofiemyr + Langevåg re-check (were 429). Bakkenteigen official SSN hours. Barentsbadet special-hours 2026 table content. Hitrahallen Christmas hours (image-only). Frolandia / Ankerskogen / Førdehuset official Christmas 2026 hours. Suldal children's pool + hot tub status.
 6. Full refresh/reseed run on Lenovo after any seed update; verify on the live iOS web app.
 
