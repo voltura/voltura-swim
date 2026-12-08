@@ -643,6 +643,21 @@ test("county maps fit below the sticky header and restore scroll on reload", asy
   assert.equal(await page.evaluate(() => scrollY), 0);
 });
 
+test("Back to pools opens the Swedish catalogue in the Nordic build", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS,
+}, async t => {
+  const page = await openPage(t);
+  for (const path of [`/bad/${poolId}/`, "/spas/", "/counties/"]) {
+    await page.goto(origin + path);
+    const back = page.getByRole("link", { name: "Back to pools", exact: true });
+    await page.locator("header.topbar").waitFor();
+    assert.equal(await back.getAttribute("href"), "/se/", path);
+    await back.click();
+    await page.waitForURL(origin + "/se/");
+    await page.getByRole("searchbox", { name: "Search by name, address or district" }).waitFor();
+  }
+});
+
 test("the directory keeps a search through pool and fullscreen map navigation", async t => {
   const page = await openPage(t);
   await openDirectory(page);

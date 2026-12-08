@@ -1,4 +1,4 @@
-import { activeMarket, base, marketLanguage, marketRoute } from "./markets.ts";
+import { activeMarket, availableMarkets, base, marketLanguage, marketRoute } from "./markets.ts";
 import { swimDurations, type SharedSwimPlan } from "./availability.ts";
 
 export function escape(value: unknown) {
@@ -31,7 +31,9 @@ export function pagePath(path = "", languageOverride?: boolean | string) {
   const { market, explicit, path: current } = marketRoute(globalThis.location?.pathname ?? base);
   const language = languageOverride === undefined ? marketLanguage(current, market) :
     typeof languageOverride === "string" ? languageOverride === "en" ? undefined : languageOverride : languageOverride ? "sv" : undefined;
-  const prefix = market !== "se" || explicit && !path ? market + "/" : "";
+  // The unprefixed root is the country chooser when multiple catalogues are enabled.
+  const swedishCatalogueHome = !path && (explicit || !language && availableMarkets.length > 1);
+  const prefix = market !== "se" || swedishCatalogueHome ? market + "/" : "";
   return base + prefix + (language ? language + "/" : "") + path;
 }
 export const facilityPagePath = (id: string) => "bad/" + encodeURIComponent(activeMarket !== "se" && id.startsWith(activeMarket + "-") ? id.slice(activeMarket.length + 1) : id) + "/";
