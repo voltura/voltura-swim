@@ -709,7 +709,21 @@
               "source": "https://commons.wikimedia.org/wiki/File:Mariebad_Mariehamn_(Kenny_McFly).jpg",
               "caption": "Mariebad",
               "publisher": "Kenny McFly · CC BY-SA 3.0",
+              "cover": false
+            },
+            {
+              "url": "https://www.mariehamn.ax/sites/default/files/styles/teaser_style_normal/public/images/entrance_teaser/DSC04135_edited.jpg?h=c0986e8b&itok=M2aI2DIR",
+              "source": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+              "publisher": "Mariehamns stad",
+              "caption": "Motionsbassäng",
               "cover": true
+            },
+            {
+              "url": "https://www.mariehamn.ax/sites/default/files/styles/teaser_style_normal/public/images/entrance_teaser/mariebad_kompisar.jpg?itok=qD09C5Cu",
+              "source": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+              "publisher": "Mariehamns stad",
+              "caption": "Lekbassäng",
+              "cover": false
             }
           ]
         }
@@ -1052,13 +1066,27 @@
               "source": "https://www.idrottscenter.com/",
               "publisher": "Ålands Idrottscenter",
               "caption": "Motionsbassäng",
-              "cover": true
+              "cover": false
             },
             {
               "url": "https://www.idrottscenter.com/wp-content/uploads/2017/04/MOB-51-1024x768.jpg",
               "source": "https://www.idrottscenter.com/",
               "publisher": "Ålands Idrottscenter",
               "caption": "Lekbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.idrottscenter.com/wp-content/uploads/2017/04/SLIDE-12.jpg",
+              "source": "https://www.idrottscenter.com/simhall/",
+              "publisher": "Ålands Idrottscenter",
+              "caption": "Motionsbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://www.idrottscenter.com/wp-content/uploads/2017/04/SLIDE-24.jpg",
+              "source": "https://www.idrottscenter.com/simhall/",
+              "publisher": "Ålands Idrottscenter",
+              "caption": "Simbassäng",
               "cover": false
             }
           ]
@@ -1191,7 +1219,21 @@
               "source": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
               "publisher": "Folkhälsan på Åland",
               "caption": "Entré",
+              "cover": false
+            },
+            {
+              "url": "https://production.folkhalsan.fi/cdn-cgi/image/width=1536,quality=75,format=auto/globalassets/bilder/boka/konferens-och-moten/allaktivitetshuset-i-mariehamn/simbassangen.jpg",
+              "source": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+              "publisher": "Folkhälsan på Åland",
+              "caption": "Inomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://production.folkhalsan.fi/cdn-cgi/image/width=1536,quality=75,format=auto/globalassets/bilder/boka/fodelsedagskalas/kalassim_flyer_2022.jpg",
+              "source": "https://www.folkhalsan.fi/boka/fodelsedagskalas-och-fest-for-barn",
+              "publisher": "Folkhälsan på Åland",
+              "caption": "Vattenrutschbana",
+              "cover": false
             }
           ]
         }
@@ -1344,6 +1386,13 @@
               "publisher": "Havsvidden",
               "caption": "Inomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.vikingline.se/cdn-cgi/image/w=1600,h=900,q=80,f=webp,fit=crop,g=auto/globalassets/images/destinations/aland/hotels/havsvidden/pool-havsvidden-1920x1080.jpg",
+              "source": "https://www.vikingline.se/destinationer/aland/hotell/havsvidden-resort/",
+              "publisher": "Viking Line",
+              "caption": "Inomhuspool",
+              "cover": false
             }
           ]
         }
@@ -1463,6 +1512,13 @@
               "publisher": "Ålandhotels",
               "caption": "Inomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.alandhotels.fi/sites/default/files/styles/hero/public/media/image/b_89I1522.jpg?itok=9Dg59vAo",
+              "source": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+              "publisher": "Ålandhotels",
+              "caption": "Inomhuspool",
+              "cover": false
             }
           ]
         }
@@ -1591,6 +1647,13 @@
               "publisher": "Ålandhotels",
               "caption": "Inomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.alandhotels.fi/sites/default/files/styles/hero/public/media/image/b_56I9094.jpg?h=499725ec&itok=mVYO0r4C",
+              "source": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+              "publisher": "Ålandhotels",
+              "caption": "Inomhuspool",
+              "cover": false
             }
           ]
         }
@@ -1717,6 +1780,13 @@
               "source": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
               "publisher": "Käringsund Resort & Conference",
               "caption": "Bubbelbad",
+              "cover": false
+            },
+            {
+              "url": "https://www.karingsund.ax/sites/default/files/styles/teaser_small/public/media/image/20210824_082332.jpg.webp?itok=-zYnb6Qi",
+              "source": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+              "publisher": "Käringsund Resort & Conference",
+              "caption": "Utomhuspool",
               "cover": true
             }
           ]

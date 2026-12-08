@@ -4529,6 +4529,12 @@ test("reviewed gallery additions preserve existing thumbnails and provide a cove
   assert.deepEqual(facilityThumbnails(facilities).get("outdoor"), { ...other, cover: true });
   assert.equal(Object.hasOwn(other, "cover"), false);
   assert.equal(Object.hasOwn(second, "cover"), false);
+
+  const preferred = { indoor: [{ ...second, cover: true }] };
+  assert.equal(applyReviewedPhotos(facilities, preferred), 1);
+  assert.equal(applyReviewedPhotos(facilities, preferred), 0);
+  assert.deepEqual(indoor.photos, [{ ...first, cover: false }, { ...second, cover: true }]);
+  assert.equal(facilityThumbnails(facilities).get("indoor").url, second.url);
 });
 
 test("Arena Skövde basin temperatures use the degree glyph and distinguish the training pool", async () => {
