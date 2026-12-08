@@ -79,8 +79,11 @@ export function isCatalogue(data, minimumFacilities = 1) {
   }
 
   return data?.version === 1 && timestamp(data.generatedAt) && list(data.directories, source)
-    && optional(data.cardThumbnails, thumbnails => object(thumbnails) && Object.entries(thumbnails).every(([original, stem]) =>
-      url(original) && text(stem) && /^https:\/\/voltura\.se\/swim\/(?:staging\/)?data\/thumbs\/[a-f0-9]{64}$/u.test(stem)))
+    && optional(data.cardThumbnails, thumbnails => object(thumbnails) && Object.entries(thumbnails).every(([original, stem]) => {
+      if (!url(original) || !text(stem)) return false;
+      const match = /^https:\/\/voltura\.se\/swim\/(?:staging\/)?data\/(?:(ax|dk|fi|is|no)\/)?thumbs\/[a-f0-9]{64}$/u.exec(stem);
+      return !!match && (match[1] ?? "se") === (data.market ?? "se");
+    }))
     && optional(data.coverage, coverage => list(coverage, entry => text(entry?.municipalityCode)
       && ["in review", "coverage verified", "reviewed with no eligible pool"].includes(entry.status)
       && list(entry.sources, address => url(address, true))))

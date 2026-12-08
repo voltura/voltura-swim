@@ -24,6 +24,14 @@ test("an Åland candidate is isolated from Sweden and staging keeps the producti
   await assert.rejects(inspectRelease(directory, "ax"), /Finish the municipality coverage review/);
   await assert.rejects(inspectRelease(directory), /Invalid Swedish catalogue/);
   await assert.rejects(inspectRelease(directory, "fi", true), /Invalid Swim catalogue for fi/);
+  const photo = [...facilityThumbnails(snapshot.facilities).values()][0];
+  const hash = "a".repeat(64);
+  snapshot.cardThumbnails = { [photo.url]: `https://voltura.se/swim/data/ax/thumbs/${hash}` };
+  await writeCandidate(snapshot);
+  assert.deepEqual((await inspectRelease(directory, "ax")).catalogue.cardThumbnails, snapshot.cardThumbnails);
+  snapshot.cardThumbnails[photo.url] = `https://voltura.se/swim/data/fi/thumbs/${hash}`;
+  await writeCandidate(snapshot);
+  await assert.rejects(inspectRelease(directory, "ax"), /Invalid Swim catalogue for ax/);
 });
 
 test("Pages requires the hosted market, venue index, and cache headers to match its catalogue", async () => {

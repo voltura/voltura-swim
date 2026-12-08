@@ -53,8 +53,12 @@ else
     candidate="$workspace/retry"
     "$runtime/python/bin/python" deploy/lenovo-refresh/build-candidate.py "$candidate" "$seed" "$PWD/public/data/catalog.v1.json"
   fi
+fi
+if [[ "$mode" == refresh ]]; then
+  thumbnailCutoff=960
+  if [[ "$market" == se ]]; then thumbnailCutoff=1500; fi
   export SWIM_THUMBNAIL_PYTHON="$runtime/python/bin/python"
-  # Reserve four minutes of the service deadline for catalogue publication.
-  export SWIM_THUMBNAIL_DEADLINE_MS=$(((EPOCHSECONDS + 1500 - SECONDS) * 1000))
+  # Reserve time for catalogue publication before systemd stops the service.
+  export SWIM_THUMBNAIL_DEADLINE_MS=$(((EPOCHSECONDS + thumbnailCutoff - SECONDS) * 1000))
 fi
 node deploy/lenovo-refresh/publish-release.mjs "$candidate" "$mode"

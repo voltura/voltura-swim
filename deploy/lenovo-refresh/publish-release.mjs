@@ -424,7 +424,8 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
       if (Object.keys(stems).length || catalogue.cardThumbnails) {
         if (Object.keys(stems).length) catalogue.cardThumbnails = stems;
         else delete catalogue.cardThumbnails;
-        if (!isCatalogSnapshot(catalogue)) throw new Error("Invalid thumbnail references");
+        if (remote.market && remote.market !== "se") validateMarketCatalogue(remote.market, catalogue);
+        else if (!isCatalogSnapshot(catalogue)) throw new Error("Invalid thumbnail references");
         const cataloguePath = join(candidate, "catalog.v1.json");
         const temp = cataloguePath + ".tmp";
         await writeFile(temp, JSON.stringify(catalogue));
@@ -504,6 +505,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (market !== "se") await inspectRelease(process.argv[2], market, staging);
   const directory = market === "se" ? state : join(state, market);
   await mkdir(directory, { recursive: true });
-  await publishWithRetry(() => connectPublisher(staging, market), directory, process.argv[2],
-    market === "se" ? thumbnails : undefined);
+  await publishWithRetry(() => connectPublisher(staging, market), directory, process.argv[2], thumbnails);
 }
