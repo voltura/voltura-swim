@@ -13,6 +13,7 @@ import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHou
   parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
   reykjavikHoursUrl } from "./finnish-icelandic-pool-hours.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
+import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 
 async function sourceHtml(url) {
   const response = await fetchSourceResponse(url, { signal: AbortSignal.timeout(15000), headers: { accept: "text/html" } });
@@ -97,6 +98,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
     }
   }
+  if (applyReviewedPhotos(candidate.facilities)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;
 }

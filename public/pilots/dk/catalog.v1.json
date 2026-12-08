@@ -983,7 +983,16 @@
                 "url": "https://auf.dk/idraetstilbud/svoemning/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://agerskovungdomsskole.dk/wp-content/uploads/2023/08/AU_Slider-billeder_svoemning3-768x423.webp",
+              "source": "https://agerskovungdomsskole.dk/faciliteter/svoemmehal/",
+              "publisher": "Agerskov Ungdomsskole",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1212,7 +1221,16 @@
                 "url": "https://xn--svmogfitness-wjb.albertslund.dk/vaerd-at-vide/lukkedage-2026"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://xn--svmogfitness-wjb.albertslund.dk/media/1709458/svoemmehal-3.jpg?width=1420&format=jpg&quality=100&bgcolor=fff&v=1d75afbb40f1f20",
+              "source": "https://xn--svmogfitness-wjb.albertslund.dk/faciliteter/svoemmehallen/",
+              "publisher": "Albertslund Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1358,7 +1376,16 @@
                 "url": "https://alsik.dk/en/alsik-spa/spa-day-prices/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://alsik.dk/wp-content/uploads/2025/01/Spadag-priser-2-scaled.jpg",
+              "source": "https://alsik.dk/en/alsik-spa/spa-day-prices/",
+              "publisher": "Alsik Hotel & Spa",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1765,7 +1792,16 @@
                 "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.odsherred.dk/media/lwnmhgnz/img_6191.jpg?width=1200&height=630&v=1dc27e5f92be5f0",
+              "source": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+              "publisher": "Odsherred Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2459,7 +2495,16 @@
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bavnehoej"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2021-06/Badebro.png.avif?itok=DdSdQf-M",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bavnehoej",
+              "publisher": "Københavns Kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2895,7 +2940,16 @@
                 "url": "https://rudersdal.dk/kultur-og-fritid/idraetsanlaeg/birkeroed-idraetscenter"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://rudersdal.dk/sites/rudersdal.dk/files/styles/header_2xl/public/2025-05/Birker%C3%B8d%20Idr%C3%A6tscenter.JPG?h=a75e8614&itok=G8XCSe1d",
+              "source": "https://rudersdal.dk/kultur-og-fritid/idraetsanlaeg/birkeroed-idraetscenter",
+              "publisher": "Rudersdal Kommune",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3105,7 +3159,16 @@
                 "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vejle.dk/media/0u1e5rdj/boerkop-svoemmehal-2.jpg?width=3200&height=1800&v=1dbaa0ccd4df790&rmode=crop&autoorient=true&format=webp&quality=80",
+              "source": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
+              "publisher": "Vejle Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3492,7 +3555,16 @@
                 "url": "https://www.bosei.dk/om-bosei/offentlig-svomning/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.bosei.dk/wp-content/uploads/2016/06/Bosei-overview-cut2.jpg",
+              "source": "https://www.bosei.dk/om-bosei/offentlig-svomning/",
+              "publisher": "bosei.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3586,7 +3658,16 @@
                 "url": "https://aktivaabenraa.dk/svoemmehaller/priser-og-aabningstider"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://aktivaabenraa.dk/media/rm3fscc2/livredder.jpg?rxy=0.5023651099315325,0.3875658793675581&width=375&height=253&quality=100&bgcolor=fff&v=1da2da7894e0130",
+              "source": "https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal",
+              "publisher": "Aabenraa Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3666,7 +3747,16 @@
                 "url": "https://sportshallerne.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://sportshallerne.dk/wp-content/uploads/Svoemning-11-768x512.webp",
+              "source": "https://sportshallerne.dk/",
+              "publisher": "sportshallerne.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3811,7 +3901,16 @@
                 "url": "https://svdk.dk/priser-bramming/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svdk.dk/wp-content/uploads/2026/02/486748164_28944603351821424_2974522925731005710_n.jpg",
+              "source": "https://svdk.dk/priser-bramming/",
+              "publisher": "Svømmestadion Danmark",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4041,7 +4140,16 @@
                 "url": "https://brolokke.dk/ophold/dagsspa/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://brolokke.dk/wp-content/uploads/2025/09/Spa-facade-2.jpg",
+              "source": "https://brolokke.dk/ophold/dagsspa/",
+              "publisher": "Broløkke Herregård",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4186,7 +4294,16 @@
                 "url": "https://dgihusetaabybro.dk/dgi-badet/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://dgihusetaabybro.dk/wp-content/uploads/2023/04/svommehal_001-1536x1152.webp",
+              "source": "https://dgihusetaabybro.dk/dgi-badet/",
+              "publisher": "dgihusetaabybro.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4327,7 +4444,16 @@
                 "url": "https://dgihusetvordingborg.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://dgihusetvordingborg.dk/wp-content/uploads/DGI-HusetVordingborg-LoRes-254.png",
+              "source": "https://dgihusetvordingborg.dk/",
+              "publisher": "dgihusetvordingborg.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4478,7 +4604,16 @@
                 "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/svoemmehallens-aabningstider"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.dragoer.dk/media/hkxf4plo/babysvoemnng-8652.jpg?width=445&height=222&quality=100&v=1d8f9a5b3526070",
+              "source": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal",
+              "publisher": "dragoer.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4569,7 +4704,16 @@
                 "url": "https://farsoehallerne.dk/dronning-ingrid-hallerne/svoemmehallen"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://farsoehallerne.dk/media/5934/billede-svoemmehallen-2019.jpg?width=1920&height=400&mode=crop",
+              "source": "https://farsoehallerne.dk/dronning-ingrid-hallerne/svoemmehallen",
+              "publisher": "farsoehallerne.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4816,7 +4960,16 @@
                 "url": "https://www.ebic.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ebic.dk/wp-content/uploads/2024/11/Svoemmehal-Custom-450x253.jpg",
+              "source": "https://www.ebic.dk/",
+              "publisher": "ebic.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5125,7 +5278,16 @@
                 "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/emdrup-bad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2026-08/Billede-27.jpg.avif?itok=PTvXtYv3",
+              "source": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/emdrup-bad",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5472,7 +5634,16 @@
                 "url": "https://faxehallerne.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://faxehallerne.dk/wp-content/uploads/2024/03/faxe_svoemmehal-2048x1152.jpg",
+              "source": "https://faxehallerne.dk/",
+              "publisher": "faxehallerne.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5634,7 +5805,16 @@
             55.6627172,
             12.5640505
           ],
-          "address": "Kalvebod Brygge 55, 1560 København V"
+          "address": "Kalvebod Brygge 55, 1560 København V",
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2026-09/fisk1.png.avif?itok=VVxJuhR2",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",
+              "publisher": "Københavns Kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5717,7 +5897,16 @@
                 "url": "https://icjb.dk/svommehal/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://icjb.dk//wp-content/uploads/2025/04/svommebassin-traening.webp",
+              "source": "https://icjb.dk/svommehal/",
+              "publisher": "Idrætscenter Jammerbugt",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5866,7 +6055,16 @@
                 "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://fladsaahallen.dk/uf/110000_119999/111949/c0f868e4e79e3fbd98a6364462d4c5db.jpg",
+              "source": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+              "publisher": "Fladsåhallen",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6134,7 +6332,16 @@
                 "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/nyheder/julens-aabningstider-2026"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/media/ijzcaj4m/_dsf6214-flintholm.jpg?width=1200&height=630&quality=90&v=1dd57e006f19790",
+              "source": "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal",
+              "publisher": "Frederiksberg Badene",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         },
         {
           "id": "dk-flintholm-svoemmehal-kurbad",
@@ -6636,7 +6843,16 @@
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/frankrigsgade"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2021-06/hallen.png.avif?itok=7aPprpVZ",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/frankrigsgade",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7028,7 +7244,16 @@
                 "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/nyheder/julens-aabningstider-2026"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/media/qltgzqot/_c__5857-undervisningsbassin-og-25-m.jpg?width=420&height=300&format=jpg&quality=100&bgcolor=fff&v=1dac6d2d2e4e920",
+              "source": "https://frederiksbergbadene.frederiksberg.dk/frederiksberg-svoemmehal",
+              "publisher": "Frederiksberg Badene",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         },
         {
           "id": "dk-frederiksberg-svoemmehal-kurbad",
@@ -7586,7 +7811,16 @@
                 "url": "https://fyrtaarntommerup.dk/svoem-leg/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://fyrtaarntommerup.dk/wp-content/uploads/2023/07/FyrtaarnTommerup-18-07-23-0465.jpg",
+              "source": "https://fyrtaarntommerup.dk/svoem-leg/",
+              "publisher": "Fyrtårn Tommerup",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8138,7 +8372,16 @@
                 "title": "Åbningstider og ferieafvigelser"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://vigirbyenpuls.dk/media/zzpad0iw/gellerupbadets-bassiner.jpg?width=800&height=250&format=jpg&quality=100&bgcolor=fff&v=1d85fba63d21de0",
+              "source": "https://vigirbyenpuls.dk/svoemmehaller/gellerupbadet/",
+              "publisher": "Aarhus Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8280,7 +8523,16 @@
               }
             ]
           },
-          "address": "Skovbakken 34, 7323 Give"
+          "address": "Skovbakken 34, 7323 Give",
+          "photos": [
+            {
+              "url": "https://www.vejle.dk/media/tkmjps3f/give-friluftsbad-6.jpg?width=3200&height=1800&v=1dbaa0ccd75a3d0&rmode=crop&autoorient=true&format=webp&quality=80",
+              "source": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/give-friluftsbad/",
+              "publisher": "Vejle Kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8477,7 +8729,16 @@
             "url": "https://glamsbjergfritidscenter.dk/friluftsbadet/",
             "from": "2026-12-07",
             "ongoing": true
-          }
+          },
+          "photos": [
+            {
+              "url": "https://glamsbjergfritidscenter.dk/wp-content/uploads/2025/12/glamsbjerg-friluftsbad-solskinsdag.jpg",
+              "source": "https://glamsbjergfritidscenter.dk/friluftsbadet/",
+              "publisher": "Glamsbjerg Fritidscenter",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9118,7 +9379,16 @@
                 "url": "https://gsh.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://gsh.dk/media/3ymbhdqo/boernebassiner5.jpg?width=420&height=300&format=jpg&quality=100&bgcolor=fff&v=1d7e11d6ef57440",
+              "source": "https://gsh.dk/",
+              "publisher": "gsh.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9198,7 +9468,16 @@
                 "url": "https://xn--gribskovsvm-pgb.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.gribskov.dk/gribskovkommune/Media/3/F/gribskov_sv%c3%b8mmehal.jpg?crop=0%2c0%2c2043%2c1150&width=960",
+              "source": "https://xn--gribskovsvm-pgb.dk/",
+              "publisher": "xn--gribskovsvm-pgb.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9265,7 +9544,16 @@
                 "url": "https://bornholmhotels.dk/griffen-spa-hotel/spa-wellness/priser/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://bornholmhotels.dk/media/tubfpfbv/griffen-spa-123-web.jpg?mode=crop&width=1140&height=700&quality=65",
+              "source": "https://bornholmhotels.dk/griffen-spa-hotel/spa-wellness/priser/",
+              "publisher": "Bornholm Hotels",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9592,7 +9880,16 @@
                 "url": "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.haderslevic.dk/media/d1cnnojj/svoemmehal.jpg?width=800&height=530&v=1dad6ac3f8e72b0",
+              "source": "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal",
+              "publisher": "Haderslev Idrætscenter",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9830,7 +10127,16 @@
                 "url": "https://haraldslund.com/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://haraldslund.com/wp-content/uploads/2025/07/2024-Haraldslund_Wellness_013-600x400.jpg",
+              "source": "https://haraldslund.com/",
+              "publisher": "Aalborg Kommune",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10262,7 +10568,16 @@
                 "url": "https://svoemmeland.dk/herfoelge-svoemmehal.16879.aspx"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemmeland.dk/files/$images/25mHerf2016-5.jpg",
+              "source": "https://svoemmeland.dk/herfoelge-svoemmehal.16879.aspx",
+              "publisher": "Køge Svømmeklub",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10431,7 +10746,16 @@
                 "url": "https://herningbad.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://herningbad.dk/sites/default/files/styles/xl/public/Velkommmen_til_HerningSv%C3%B8mmehal-poster_0.webp?itok=_-j8iGCJ",
+              "source": "https://herningbad.dk/",
+              "publisher": "herningbad.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10651,7 +10975,16 @@
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/hilleroedgade"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2021-09/hiller%C3%B8dgade_0.jpg.avif?itok=n4zr3evd",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/hilleroedgade",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10797,7 +11130,16 @@
                 "url": "https://hinnerupbadet.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hinnerupbadet.dk/wp-content/uploads/2025/11/DSC04441-scaled.jpg",
+              "source": "https://hinnerupbadet.dk/",
+              "publisher": "hinnerupbadet.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10957,7 +11299,16 @@
                 "url": "https://www.hjallerup-ic.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://impro.usercontent.one/appid/oneComWsb/domain/hjallerup-ic.dk/media/hjallerup-ic.dk/Sv%C3%B8mmehallen/sv%C3%B8mmehal1.JPG?etag=%221df05-6239c96b%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=539,359&quality=85",
+              "source": "https://www.hjallerup-ic.dk/",
+              "publisher": "hjallerup-ic.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11849,7 +12200,16 @@
                 "url": "https://holbaeksportsby.dk/faciliteter/svoemmecenter/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://holbaeksportsby.dk/wp-content/uploads/2018/11/sportsby_pool.jpg",
+              "source": "https://holbaeksportsby.dk/faciliteter/svoemmecenter/",
+              "publisher": "Holbæk Sportsby",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13122,7 +13482,16 @@
                 "url": "https://ishojsvommehal.dk/aabningstider/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://ishojsvommehal.dk/wp-content/uploads/2026/07/DSC00631-495x400.jpg",
+              "source": "https://ishojsvommehal.dk/",
+              "publisher": "ishojsvommehal.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13196,7 +13565,16 @@
             55.6684496,
             12.5776135
           ],
-          "address": "Islands Brygge 14, 2300 København S"
+          "address": "Islands Brygge 14, 2300 København S",
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2024-10/ib5.JPG.avif?itok=ZxaIH92y",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/islands-brygge",
+              "publisher": "Københavns Kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13341,7 +13719,16 @@
               }
             ]
           },
-          "address": "Mølvangvej 53, 7300 Jelling"
+          "address": "Mølvangvej 53, 7300 Jelling",
+          "photos": [
+            {
+              "url": "https://www.vejle.dk/media/a2fnbjoh/jelling-friluftsbad-3.jpg?width=2000&height=1125&v=1dbaa0ccd5d39d0&rmode=crop&autoorient=true&format=webp&quality=80",
+              "source": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/jelling-friluftsbad/",
+              "publisher": "Vejle Kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13919,7 +14306,37 @@
                 "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kai.kk.dk/sites/default/files/styles/4_3_1392/public/2026-12/Rasmus_Hjortshoj__Vandkulturhuset_PRESS_WEB-10.jpg.avif?itok=a7iwg7Cc",
+              "source": "https://kai.kk.dk/forside/presse/pressepakke-05122026?language=da",
+              "publisher": "Rasmus Hjortshøj / Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://kai.kk.dk/sites/default/files/styles/4_3_1392/public/2026-12/Rasmus_Hjortshoj__Vandkulturhuset_PRESS_WEB-24.jpg.avif?itok=cMemD5iz",
+              "source": "https://kai.kk.dk/forside/presse/pressepakke-05122026?language=da",
+              "publisher": "Rasmus Hjortshøj / Københavns Kommune",
+              "caption": "Utomhuspool",
+              "cover": false
+            },
+            {
+              "url": "https://kai.kk.dk/sites/default/files/styles/4_3_1392/public/2026-12/Rasmus_Hjortshoj__Vandkulturhuset_PRESS_WEB-5.jpg.avif?itok=fY4-DFcM",
+              "source": "https://kai.kk.dk/forside/presse/pressepakke-05122026?language=da",
+              "publisher": "Rasmus Hjortshøj / Københavns Kommune",
+              "caption": "Exteriör",
+              "cover": false
+            },
+            {
+              "url": "https://kai.kk.dk/sites/default/files/styles/4_3_1392/public/2026-12/Rasmus_Hjortshoj__Vandkulturhuset_PRESS_WEB-18.jpg.avif?itok=iL3_fRBL",
+              "source": "https://kai.kk.dk/forside/presse/pressepakke-05122026?language=da",
+              "publisher": "Rasmus Hjortshøj / Københavns Kommune",
+              "caption": "Bastu",
+              "cover": false
+            }
+          ]
         },
         {
           "id": "dk-kai-vandkulturhuset-papiroeen-varmtvand",
@@ -14883,7 +15300,16 @@
                 "url": "https://kildeskovshallen.gentofte.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kildeskovshallen.gentofte.dk/media/tcjop1zr/forsidebilled_hjemmeside_sommer2025.jpg?rxy=0.5430868241908878,0.47049188183683516&width=1440&height=810&quality=75&v=1dbe66e34b379d0",
+              "source": "https://kildeskovshallen.gentofte.dk/",
+              "publisher": "kildeskovshallen.gentofte.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15330,7 +15756,16 @@
                 "url": "https://kokkedalslotcopenhagen.dk/wellness"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kokkedalslotcopenhagen.dk/optimized/fbf881c5ecdc-1350.webp",
+              "source": "https://kokkedalslotcopenhagen.dk/wellness",
+              "publisher": "Kokkedal Slot Copenhagen",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15410,7 +15845,16 @@
                 "url": "https://akturum.dk/kongeabadet/priser/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://akturum.dk/wp-content/uploads/2024/06/Kongeaabadet-juni2024_%C2%A9FlyingOctober-500k-scaled-1-1.jpg",
+              "source": "https://akturum.dk/kongeabadet/priser/",
+              "publisher": "Akturum",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15683,7 +16127,16 @@
                 "url": "https://saltkur.dk/booking/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://saltkur.dk/wp-content/uploads/2025/03/35_56A7296-scaled.jpg",
+              "source": "https://saltkur.dk/booking/",
+              "publisher": "Læsø Kur",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15939,7 +16392,16 @@
               }
             ]
           },
-          "address": "Livøvej 80, 9681 Ranum"
+          "address": "Livøvej 80, 9681 Ranum",
+          "photos": [
+            {
+              "url": "https://www.landal.dk/-/media/images/mdm/rjg/07_zwembad/rjg_07_121465_4_3_121534.jpg?cx=0.5&cy=0.5&cw=750&ch=760&hash=362E3C0E95D3968CFC150FE6C48FC3C3",
+              "source": "https://www.landal.dk/park/ronbjerg/dagsgaester",
+              "publisher": "Landal",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16436,7 +16898,16 @@
                 "url": "https://www.lubker.com/spa-wellness/dagspa/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.lubker.com/media/tkzpgbux/lubker_raisfoto_0011.jpg?anchor=center&mode=crop&quality=75&width=960&height=550&rnd=132641802493000000",
+              "source": "https://www.lubker.com/spa-wellness/dagspa/",
+              "publisher": "Lübker Golf & Spa Resort",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16516,7 +16987,16 @@
                 "url": "https://lyngbyidraetsby.ltk.dk/svoemmehal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://lyngbyidraetsby.ltk.dk/media/mrddscjn/lyngby-svoemmehal.jpg?width=375&height=250&format=jpg&quality=90&bgcolor=fff&v=1dc4d85ac0e9c20",
+              "source": "https://lyngbyidraetsby.ltk.dk/svoemmehal",
+              "publisher": "lyngbyidraetsby.ltk.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17173,7 +17653,16 @@
                 "title": "Morgensvømning og kontakt"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.roskildebadene.dk/media/xcejvo4u/maglegardsbadet-bassinet-set-fra-3-meter-vippen.jpg?width=1200&height=630&v=1dd7b35dc0d5f90",
+              "source": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+              "publisher": "Roskilde Badene",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17239,7 +17728,16 @@
               }
             ]
           },
-          "address": "Gyldenløvesgade 19, 1600 København"
+          "address": "Gyldenløvesgade 19, 1600 København",
+          "photos": [
+            {
+              "url": "https://guldsmedenhotels.com/wp-content/uploads/2024/08/rsz_1manon_les_suits_-_pool_-_model_-_vertical_2_1-min.jpg",
+              "source": "https://guldsmedenhotels.com/spa-day-pass-at-manon-les-suites/",
+              "publisher": "Guldsmeden Hotels",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17326,7 +17824,16 @@
                 "url": "https://maribohallerne.dk/svoemmehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://maribohallerne.dk/wp-content/uploads/2022/10/svoemmehal-alle-baner-1024x768.jpg",
+              "source": "https://maribohallerne.dk/svoemmehallen/",
+              "publisher": "maribohallerne.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17392,7 +17899,16 @@
               }
             ]
           },
-          "address": "Ndr. Strandvej 2, 3000 Helsingør"
+          "address": "Ndr. Strandvej 2, 3000 Helsingør",
+          "photos": [
+            {
+              "url": "https://media.essgroup.se/marienlyst/media/Pool-Club-inde.png",
+              "source": "https://www.marienlyst.dk/pool-club/dagsspa/",
+              "publisher": "Marienlyst Strandhotel",
+              "caption": "Spaavdelning",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17552,7 +18068,16 @@
                 "url": "https://www.friluftsbad.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/445/58234_morud_friluftsbad_1.jpg?width=1600&height=727&mode=crop&scale=both&format=webp&webp.quality=60",
+              "source": "https://www.visitfyn.dk/fyn/oplevelser/morud-friluftsbad-gdk623265",
+              "publisher": "Morud Friluftsbad",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17689,7 +18214,16 @@
                 "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.naestvedsvoemmehal.dk/media/coapvnno/svoemmehal-marts-8-2025-9.jpg?width=800&height=250&format=jpg&quality=100&bgcolor=fff&v=1db91bd3043fc90",
+              "source": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
+              "publisher": "Næstved Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18234,7 +18768,16 @@
                 "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.odsherred.dk/media/ca4hg0kf/nykoebing-svoemmehal-7.jpg?width=1000&height=563&v=1dc257545f7a090&rmode=crop&autoorient=true&format=webp&quality=80",
+              "source": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+              "publisher": "Odsherred Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18626,7 +19169,16 @@
                 "url": "https://www.oelgod-hallerne.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.oelgod-hallerne.dk/uploads/9DjT1WhE/767x0_2560x0/indgang10_srcset-large__msi___jpg.webp",
+              "source": "https://www.oelgod-hallerne.dk/",
+              "publisher": "oelgod-hallerne.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19002,7 +19554,16 @@
                 "url": "https://www.oikc.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.oikc.dk/uploads/X06gFvTQ/768x0_1200x0/luftfoto_oikc__msi___png.webp",
+              "source": "https://www.oikc.dk/",
+              "publisher": "oikc.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19482,7 +20043,16 @@
                 "url": "https://aktivaabenraa.dk/svoemmehaller/priser-og-aabningstider"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://aktivaabenraa.dk/media/nejfcxf4/hjemmeside-i-svoemmehaller-i-roedekro-svoemmehal-i-1080x1080-i-boern-paa-badedyr.jpg?width=1420&format=jpg&quality=100&bgcolor=fff&v=1d9e6e468ba1da0",
+              "source": "https://aktivaabenraa.dk/svoemmehaller/priser-og-aabningstider",
+              "publisher": "Aabenraa Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19630,7 +20200,16 @@
               }
             ]
           },
-          "address": "Nordre Klitvej 21, 9800 Hjørring"
+          "address": "Nordre Klitvej 21, 9800 Hjørring",
+          "photos": [
+            {
+              "url": "https://skallerup.dk/media/ktwe2phv/romulusindgang1.jpg?width=1414&height=1014&quality=77&rnd=133354562264800000",
+              "source": "https://skallerup.dk/wellness",
+              "publisher": "Skallerup Seaside Resort",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19871,7 +20450,16 @@
                 "title": "Åbningstider og bassiner"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.roskildebadene.dk/media/mrxoiypk/svommere-i-50-meter-bassinet-med-gaester-i-cafeen.jpg?width=1200&height=630&v=1dc1295434191f0",
+              "source": "https://www.roskildebadene.dk/da-dk/",
+              "publisher": "Roskilde Badene",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20088,7 +20676,16 @@
                 "url": "https://rudersdal.dk/kultur-og-fritid/svoemmehaller/rundforbi-svoemmehal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://rudersdal.dk/sites/rudersdal.dk/files/styles/16_9_xl/public/2026-10/idr%C3%A6tsanl%C3%A6g-71.jpg?h=9dd951d5&itok=x_kSMGSu",
+              "source": "https://rudersdal.dk/kultur-og-fritid/svoemmehaller/rundforbi-svoemmehal",
+              "publisher": "Rudersdal Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20289,7 +20886,16 @@
                 "url": "https://www.sandagernaes.dk/dagsgaest/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sandagernaes.dk/wp-content/uploads/2025/04/spa-scaled.jpg",
+              "source": "https://www.sandagernaes.dk/dagsgaest/",
+              "publisher": "Sandager Næs Camping",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20616,7 +21222,16 @@
                 "url": "https://www.skalsidraetscenter.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.skalsidraetscenter.dk/images/nicepage-images/f1c5f49e-6388-4a99-8871-5b7c69213cb1.jpg",
+              "source": "https://www.skalsidraetscenter.dk/",
+              "publisher": "skalsidraetscenter.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20832,7 +21447,16 @@
                 "url": "https://kcskive.dk/badeland/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kcskive.dk/wp-content/uploads/2021/10/udspring.jpg",
+              "source": "https://kcskive.dk/badeland/",
+              "publisher": "KulturCenter Skive",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20898,7 +21522,16 @@
                 "url": "https://skodsborg.dk/spaoplevelser-spa-day/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://skodsborg.dk/wp-content/uploads/2023/08/spa-_1_-1536x480.png",
+              "source": "https://skodsborg.dk/spaoplevelser-spa-day/",
+              "publisher": "Kurhotel Skodsborg",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21085,7 +21718,16 @@
                 "url": "https://akturum.dk/slotssobadet/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://akturum.dk/wp-content/uploads/2024/06/Slotssoebadet-aften-juni2024_%C2%A9FlyingOctober-500k-5-scaled-1-1.jpg",
+              "source": "https://akturum.dk/slotssobadet/",
+              "publisher": "akturum.dk",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21313,7 +21955,16 @@
                 "url": "https://www.snejbjergsvoemmehal.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.snejbjergsvoemmehal.dk/wp-content/uploads/2016/05/SnejbjergSv%C3%B8mBanner-1.jpg",
+              "source": "https://www.snejbjergsvoemmehal.dk/",
+              "publisher": "snejbjergsvoemmehal.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22007,7 +22658,16 @@
                 "url": "https://spektrumodder.dk/svoemmehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://spektrumodder.dk/wp-content/uploads/2025/09/DSC_0240-scaled.jpg",
+              "source": "https://spektrumodder.dk/svoemmehallen/",
+              "publisher": "Spektrum Odder",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22087,7 +22747,16 @@
                 "url": "https://spjaldcenter.dk/faciliteter/svoemmehal-2/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://spjaldcenter.dk/wp-content/uploads/2015/12/svoemmehal_udspring_pigerogdrenge.jpg",
+              "source": "https://spjaldcenter.dk/faciliteter/svoemmehal-2/",
+              "publisher": "spjaldcenter.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22173,7 +22842,16 @@
                 "url": "https://sportium.dk/aabningstider/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://sportium.dk/media/3txjuibu/sportium_fritidscenter_svoemmehal_sma-boern_dreng.jpg?width=2400&height=2400&format=webp&quality=80&v=1dd711b3d90ac10&hmac=85b633606dbd907e4a46be46d8acd5810225a75bf4d1568df8bb3e087711dcd9",
+              "source": "https://sportium.dk/sport-og-fritid/svoemmehal-og-wellness-spa/",
+              "publisher": "Sportium",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22256,7 +22934,16 @@
                 "url": "https://sportscenterdk.com/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://sportscenterdk.com/wp-content/uploads/2025/04/danhostel-sport-resort-vejen-luftfoto.jpg",
+              "source": "https://sportscenterdk.com/",
+              "publisher": "Sportscenter Danmark",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22347,7 +23034,16 @@
                 "url": "https://sportspark.dk/svoemmehal-badeland/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://sportspark.dk/wp-content/uploads/2026/10/svoemmehal-hero2-poster.jpg",
+              "source": "https://sportspark.dk/svoemmehal-badeland/",
+              "publisher": "sportspark.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22408,7 +23104,16 @@
                 "url": "https://www.stevns.dk/oplev-stevns/fritid-and-foreningsliv/stevnsbadet"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.stevns.dk/stevnskommune/Media/638114429187321097/stevnsbadet_2.jpg?crop=0%2c0%2c3801%2c2852&width=960",
+              "source": "https://www.stevns.dk/oplev-stevns/fritid-and-foreningsliv/stevnsbadet",
+              "publisher": "Stevns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22488,7 +23193,16 @@
                 "url": "https://www.xn--stvringmultihus-6tb.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.xn--stvringmultihus-6tb.dk/site/assets/files/1/facade.2000x600.jpg",
+              "source": "https://www.xn--stvringmultihus-6tb.dk/",
+              "publisher": "xn--stvringmultihus-6tb.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22568,7 +23282,16 @@
                 "url": "https://lsok.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://lsok.dk/wp-content/uploads/2025/09/forside-hero-lille-480x360.png",
+              "source": "https://lsok.dk/",
+              "publisher": "lsok.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22816,7 +23539,16 @@
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2021-06/Bassin.png.avif?itok=6UBSCBP3",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23545,7 +24277,16 @@
                 "url": "https://www.svendborgsvoemmeland.dk/da/svoemmehal/aabningstider/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.svendborgsvoemmeland.dk/media/d12pwrxt/svendborg-svoemmehal-reception.jpg?width=1200&height=630&v=1dc5e052c5d4630",
+              "source": "https://www.svendborgsvoemmeland.dk/da/svoemmehal/aabningstider/",
+              "publisher": "Svendborg Svømmeland",
+              "caption": "Entré",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23824,7 +24565,16 @@
                 "url": "https://www.sydthy-svbad.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/6751cd3d6b4e676e9ada13d5/3a870186-84bf-4436-8cff-5b148cf0496b/sydthy-svoemmebad-stort-bassin-03.jpg",
+              "source": "https://www.sydthy-svbad.dk/",
+              "publisher": "Sydthy Svømmebad",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24133,7 +24883,16 @@
                 "url": "https://themhallerne.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://themhallerne.dk/media/fgtenjxo/swimming.jpg?width=480&height=540&format=webp&quality=60&v=1da535aeec79430",
+              "source": "https://themhallerne.dk/",
+              "publisher": "themhallerne.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24419,6 +25178,15 @@
           "location": [
             55.7190968,
             12.4844421
+          ],
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2026-11/Detaljeret%20indend%C3%B8rs%20sv%C3%B8mmehal%20med%20pool.png.avif?itok=yNQn8Poy",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/tingbjerg",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
           ]
         }
       ]
@@ -24499,7 +25267,16 @@
                 "url": "https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://aktivaabenraa.dk/media/xrio3lo0/tinglevsvjpg.jpg?rxy=0.3689397041841452,0.5443042332769902&width=375&height=253&quality=100&bgcolor=fff&v=1d9eb00bbe53b70",
+              "source": "https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/",
+              "publisher": "aktivaabenraa.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24579,7 +25356,16 @@
                 "url": "https://tonderhallerne.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://tonderhallerne.dk/filer/TSFC_luftfoto-e1610711611550.jpg",
+              "source": "https://tonderhallerne.dk/",
+              "publisher": "tonderhallerne.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24640,7 +25426,16 @@
               }
             ]
           },
-          "address": "Espagervej 15, 6100 Haderslev"
+          "address": "Espagervej 15, 6100 Haderslev",
+          "photos": [
+            {
+              "url": "https://sandersvig.dk/wp-content/uploads/2017/01/20050611_1-682x1024.jpg",
+              "source": "https://sandersvig.dk/camping-med-badeland/",
+              "publisher": "Sandersvig Camping",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24707,7 +25502,16 @@
                 "url": "https://holbaek.dk/kultur-og-fritid/anlaeg-og-faciliteter/svoemmehaller/ugerloese-friluftsbad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn1.gopublic.dk/holbaekkommune/Media/639077086203970323/ugerloese-friluftsbad.jpg?crop=0%2c109%2c720%2c405&width=720",
+              "source": "https://holbaek.dk/kultur-og-fritid/anlaeg-og-faciliteter/svoemmehaller/ugerloese-friluftsbad",
+              "publisher": "Holbæk Kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25288,7 +26092,16 @@
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/valby"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2021-06/Udsnit%20sv%20hal.png.avif?itok=5L4py00X",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/valby",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25819,7 +26632,16 @@
                 "url": "https://hjoerringhallerne.hjoerring.dk/vandhuset/vandhusets-bassiner-and-wellness"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.hjoerring.dk/hjoerringkommune/Media/637538340041536606/P1010555-1600px.jpg?crop=507%2c305%2c660%2c660&width=660",
+              "source": "https://hjoerringhallerne.hjoerring.dk/vandhuset/vandhusets-bassiner-and-wellness",
+              "publisher": "Hjørring Hallerne",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -26317,7 +27139,16 @@
             "notes": [
               "Banebassinet bruges med forskellige banelængder. Se kommunens skema for tider, og køb billet senest én time før hallen lukker."
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.taarnby.dk/media/dsqjczut/vestamager-svommehal-indefra.jpg?width=1200&height=630&v=1d74247add026d0",
+              "source": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/",
+              "publisher": "Tårnby Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27007,7 +27838,16 @@
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/vesterbro"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2021-06/Selve%20hallen.png.avif?itok=ciBuNBMx",
+              "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/vesterbro",
+              "publisher": "Københavns Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27087,7 +27927,16 @@
                 "url": "https://viborgsvoemmehal.viborg.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://viborgsvoemmehal.viborg.dk/media/4v2bxjiv/grundlovsdag-forside.jpg?width=1200&height=630&v=1dbd55f096e6200",
+              "source": "https://viborgsvoemmehal.viborg.dk/",
+              "publisher": "viborgsvoemmehal.viborg.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27167,7 +28016,16 @@
                 "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.odsherred.dk/media/daej1hon/img_5847.jpg?width=1200&height=630&v=1dc27e5f702eb70",
+              "source": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/",
+              "publisher": "Odsherred Kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27313,7 +28171,16 @@
                 "url": "https://www.sportscenter.dk/svoemmehal/svoemmehallen"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sportscenter.dk/app/webroot/_resized/uploads/fotos/svommehallen/svommehal---1920-px-7a68ae757c1bbf09a3ad9be04841154c.jpg",
+              "source": "https://www.sportscenter.dk/svoemmehal/svoemmehallen",
+              "publisher": "sportscenter.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27473,7 +28340,16 @@
                 "url": "https://www.virumsvoemmehal.ltk.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.virumsvoemmehal.ltk.dk/media/nirjuxha/virum-svoemmehal.jpg?width=420&height=300&format=jpg&quality=100&bgcolor=fff&v=1dc5e046c7920f0",
+              "source": "https://www.virumsvoemmehal.ltk.dk/",
+              "publisher": "virumsvoemmehal.ltk.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27952,7 +28828,16 @@
               }
             ],
             "notes": []
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.taarnby.dk/media/ed4dexb4/kastrup-soebad.jpg?width=1200&height=630&v=1d6f31d8edda5a0",
+              "source": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/kastrup-sobad/",
+              "publisher": "Tårnby Kommune",
+              "caption": "Badbrygga",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -28432,7 +29317,16 @@
             "notes": [
               "Havbadet er gratis hele året. Banebøjerne fjernes om vinteren. Gæster kan få en gratis midlertidig kode til sauna og bruser hos VisitNordfyn på 64 81 20 44. Saunaen er normalt i drift fra midten af september til sidst i maj."
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/445/169878_bogense-soebad-plask-i-vand.jpg?width=1600&height=727&mode=crop&scale=both&format=webp&webp.quality=60",
+              "source": "https://www.visitfyn.dk/fyn/oplevelser/bogense-soebad-gdk942904",
+              "publisher": "Nordfyns Kommune",
+              "caption": "Badbrygga",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -28529,7 +29423,16 @@
             "notes": [
               "Dagsgæster kan købe entré uden for uge 26–32. I de uger er badelandet for overnattende gæster. Se udbyderens side for næste sæson."
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/12/Hasmark-pladsen-diakrit-70.jpg",
+              "source": "https://firstcamp.dk/destinationer/hasmark-strand-fyn/badeland",
+              "publisher": "First Camp",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     }

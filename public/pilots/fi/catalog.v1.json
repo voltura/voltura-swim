@@ -1277,7 +1277,16 @@
                 "url": "https://apianavantouimarit.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://apianavantouimarit.fi/wp-content/uploads/2025/09/Apianrantsasauna-scaled.jpg",
+              "source": "https://apianavantouimarit.fi/",
+              "publisher": "apianavantouimarit.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1518,7 +1527,16 @@
                 "url": "https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/saunavuoro"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.johku.com/nature360finland/files/97/w412-h733-s/avif/unisex-saunavuoro.avif",
+              "source": "https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/unisex-saunavuoro",
+              "publisher": "nature360finland.johku.com",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1584,7 +1602,16 @@
                 "url": "https://www.aetsankunto81.fi/aurajarven-rantasauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.aetsankunto81.fi/wp-content/uploads/2025/03/Aurajarvi-2-768x432.jpg",
+              "source": "https://www.aetsankunto81.fi/aurajarven-rantasauna/",
+              "publisher": "aetsankunto81.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1650,7 +1677,16 @@
                 "url": "https://www.baseeatheat.fi/sauna-x-heat"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://static.wixstatic.com/media/a173fe_82293d63cd5f4dbdb1cc80dba2ac9b54~mv2.jpg/v1/crop/x_0,y_46,w_1920,h_851/fill/w_1920,h_851,al_c,q_85,enc_avif,quality_auto/pools%20BASE_edited.jpg",
+              "source": "https://www.baseeatheat.fi/sauna-x-heat",
+              "publisher": "baseeatheat.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1794,7 +1830,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505771",
             "email": "sales.karelia@sokoshotels.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505771"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.s-cloud.fi/v1/assets/dam-id/7xCuRBCH4zSAYXCOn07Qq1.webp",
+              "source": "https://www.sokoshotels.fi/hotellit/nurmes/break-sokos-hotel-bomba/kylpyla",
+              "publisher": "sokoshotels.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2778,7 +2823,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505730",
             "email": "info@flamingospa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505730"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://evermade-flamingospa-fi.s3.eu-central-1.amazonaws.com/wp-content/uploads/2024/12/17082330/flamingo_spa_001.jpg",
+              "source": "https://www.flamingospa.fi/en/home-2/sauna-and-treatment-world-for-adults/",
+              "publisher": "flamingospa.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         },
         {
           "id": "fi-flamingo-spa-vesipuisto",
@@ -3001,7 +3055,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505781",
             "email": "myyntipalvelu@fontanella.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505781"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://fontanella.fi/wp-content/uploads/2025/09/fontanella-21.jpg",
+              "source": "https://fontanella.fi/",
+              "publisher": "Siilinjärvi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3086,7 +3149,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505792",
             "email": "toolo@foreverclub.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505792"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.foreverclub.fi/wp-content/uploads/2024/08/Toolo-uima-allas-25.jpg",
+              "source": "https://www.foreverclub.fi/toimipisteet/helsinki/toolo/",
+              "publisher": "foreverclub.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3152,7 +3224,16 @@
                 "url": "https://forumsauna.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://forumsauna.fi/wp-content/uploads/2025/02/sauna-accessories-detail-bucket-birch-broom-spoon-2024-10-31-00-40-58-utc-scaled.jpg",
+              "source": "https://forumsauna.fi/",
+              "publisher": "forumsauna.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3438,7 +3519,16 @@
           "contact": {
             "phone": "044 3993 987",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/529736"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.haapajarvi.fi/sites/haapajarvi.fi/files/styles/nostokuva_iso/public/nostot/uimahalli%2520ulkoa.jpg?itok=PzlMZcxJ",
+              "source": "https://www.haapajarvi.fi/uimahalli",
+              "publisher": "Haapajärvi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4265,7 +4355,16 @@
           "contact": {
             "phone": "043 827 2573",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505797"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vantaa.fi/sites/default/files/styles/embed_large/public/image/Hakunila_uimahalli_terapia-allas_2.JPG?itok=ks_oTeoS",
+              "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
+              "publisher": "Vantaa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4705,7 +4804,16 @@
           "contact": {
             "phone": "044 432 5443",
             "phoneSource": "https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.harjavalta.fi/wp-content/uploads/2025/09/HLU-Lippunmyynti-tiskista-valokuva-480x320.jpeg",
+              "source": "https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/",
+              "publisher": "Harjavalta",
+              "caption": "Entré",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5217,7 +5325,16 @@
                 "url": "https://www.suomi.fi/palvelut/palvelupiste/uimahalli-vesi-jatuli-oulun-kaupunki/492a455d-b59a-4c1d-8638-8943ae18de71"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ouka.fi/sites/default/files/styles/scaled_l/public/2024-06/p%C3%A4%C3%A4allasjatuli.JPG?itok=FAiItII0",
+              "source": "https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli",
+              "publisher": "Oulu",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6230,7 +6347,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505779",
             "email": "hotellimyynti.caribia@holidayclub.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505779"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.holidayclubresorts.com/globalassets/brand-update-caribia/hero/hc_caribia_kylpyla_allaskuva_02_tbwa-retouched_01_2023-1.jpg?width=1400&quality=80",
+              "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/turun-caribia/kylpyla-ja-hoidot/",
+              "publisher": "holidayclubresorts.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6317,7 +6443,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505734",
             "email": "hotellimyynti.saariselka@holidayclub.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505734"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.holidayclubresorts.com/globalassets/destinations/saariselka/gallery/front-page/saariselka-hotelli-kylpyla2-2500x1600.jpg",
+              "source": "https://www.holidayclubresorts.com/fi/etusivu/uutiset/Saariselankylpylaremontti/",
+              "publisher": "holidayclubresorts.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6398,7 +6533,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/508103",
             "email": "reception.salla@holidayclub.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/508103"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.holidayclubresorts.com/globalassets/brand-update-loma-asuntokohteet/hero-kuvat/salla_hero_mobile.jpg?width=1400&quality=80",
+              "source": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
+              "publisher": "holidayclubresorts.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6498,7 +6642,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505806",
             "email": "uimahalli@hollola.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505806"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hollola.fi/wp-content/uploads/2026/01/Hollolan-uimahalli-allas-768x512.jpg",
+              "source": "https://hollola.fi/vapaa-aika/liikunta/uimahalli/",
+              "publisher": "Hollola",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6648,7 +6801,16 @@
             "text": "Sauna- ja allasosasto on suljettu remontin vuoksi.",
             "url": "https://www.korpilampi.fi/en/amenities/"
           },
-          "spaSource": "https://www.korpilampi.fi/palvelut/"
+          "spaSource": "https://www.korpilampi.fi/palvelut/",
+          "photos": [
+            {
+              "url": "https://www.korpilampi.fi/wp-content/uploads/2024/05/Hotelli-Korpilampi-Espoo-savusauna-riihi.jpg",
+              "source": "https://www.korpilampi.fi/palvelut/",
+              "publisher": "Hotelli Korpilampi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6827,7 +6989,16 @@
           "contact": {
             "phone": "02-5604337",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505811"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.huittinen.fi/wp-content/uploads/2025/01/Huittinen-uimahalli-kuntoallas-570x380.jpg",
+              "source": "https://www.huittinen.fi/vapaa-aika/liikuntapalvelut/uimahalli/",
+              "publisher": "Huittinen",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6986,7 +7157,16 @@
             "text": "Kattoallas ja sauna ovat kiinni vuosihuollon ajan. Allas avautuu 17.12. kylmäaltaana.",
             "url": "https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool"
           },
-          "spaSource": "https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool"
+          "spaSource": "https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool",
+          "photos": [
+            {
+              "url": "https://cdn.sanity.io/images/7minzrmg/production/c2f528e1d96e147f07d43213e9cb2c9989f5b87e-4284x5712.jpg?rect=0%2C1471%2C4284%2C2770&w=1920&h=1242&q=75&fit=max&auto=format",
+              "source": "https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool",
+              "publisher": "Hybridiarena Hype",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7864,7 +8044,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505741",
             "email": "myynti@imatrankylpyla.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505741"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.imatrankylpyla.fi/resources/public/kuvaukset/drone-4-8-2026/imatran-kylpyla-ilmakuva-saimaa-3.jpg",
+              "source": "https://www.imatrankylpyla.fi/",
+              "publisher": "imatrankylpyla.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8292,7 +8481,16 @@
                 "url": "https://www.rayskala.fi/palvelut/talviuinti-avantouinti/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.rayskala.fi/files/talviuinti.jpg",
+              "source": "https://www.rayskala.fi/palvelut/talviuinti-avantouinti/",
+              "publisher": "rayskala.fi",
+              "caption": "Badbrygga",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8880,7 +9078,16 @@
           "closure": {
             "text": "Uimahalli on suljettu remontin vuoksi. Arvioitu avaus on loppukesällä 2027.",
             "url": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.inari.fi/media/tiedostot-2021/sivistys-2021/vapaa-aikatoimi/cache/uimahalli-allas-400x300,q=85.jpg",
+              "source": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli",
+              "publisher": "inari.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9266,7 +9473,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505829",
             "email": "katja.pohjoismaki@jamsa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505829"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://jamsa.fi/wp-content/uploads/sites/2/2022/04/uimarit.jpg",
+              "source": "https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/",
+              "publisher": "Jämsä",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9573,7 +9789,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505830",
             "email": "info@jarvenpaa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505830"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.jarvenpaa.fi/files/19e4c4f3ce933cf3b024a3dcd6750253dfa59f8d/uimahalli-1-836x627.jpg",
+              "source": "https://www.jarvenpaa.fi/vapaa-aika-ja-harrastaminen/liikunta-ja-ulkoilu/liikunta-ja-ulkoilupaikat/uimahalli",
+              "publisher": "Järvenpää",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9652,7 +9877,16 @@
           "contact": {
             "email": "jarvisydan@jarvisydan.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/529421"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.jarvisydan.com/wp-content/gallery/spa/DSC0560.jpg",
+              "source": "https://www.jarvisydan.com/jarvikylpyla-day-spa/",
+              "publisher": "jarvisydan.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9895,7 +10129,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505831",
             "email": "uimahalli@kaarina.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505831"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kaarina.fi/sites/default/files/styles/image_w_800_h_400_scale_crop/public/media/images/uimahalli_poreallas_kokonaan_0.jpg?itok=TfHBlME7",
+              "source": "https://kaarina.fi/fi/kulttuuri-ja-vapaa-aika/liikunta",
+              "publisher": "Kaarina",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10148,7 +10391,16 @@
                 "url": "https://www.hotelkamp.com/en/new-kamp-spa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://static.thatsup.website/662/99146/responsive-images/ka%CC%88mp_spa-18___media_library_original_2000_2667.jpg?v=1788855220",
+              "source": "https://hotelkamp.com/kamp-spa",
+              "publisher": "hotelkamp.com",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10367,7 +10619,16 @@
           "contact": {
             "phone": "03 3640 501",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505868"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kangasalanuimahalli.fi/wp-content/uploads/2019/06/kuntouintiallas-0251-kuohu-400x267.jpg",
+              "source": "https://kangasalanuimahalli.fi/",
+              "publisher": "Kangasala",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10753,7 +11014,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505835",
             "email": "kassa.liikuntakeskus@kankaanpaa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505835"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kankaanpaa.fi/wp-content/uploads/2019/10/Info_ja_sis%C3%A4%C3%A4nk%C3%A4yntiportit.jpg",
+              "source": "https://www.kankaanpaa.fi/kulttuuri-liikunta-ja-nuoriso/liikunta/uimahalli/",
+              "publisher": "Kankaanpää",
+              "caption": "Entré",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11037,7 +11307,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505746",
             "email": "hotellimyynti.katinkulta@holidayclub.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505746"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.holidayclubresorts.com/globalassets/brand-update-katinkulta/kylpyla/katinkulta_kylpyla_a-lehdet_1500x1000-2.jpeg?width=1400&quality=80",
+              "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/",
+              "publisher": "holidayclubresorts.com",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11103,7 +11382,16 @@
                 "url": "https://katismaansaari.fi/sauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://katismaansaari.fi/wp-content/uploads/2025/01/318042590-815055926229764-6477362975220055177-n-1152x1536.jpg",
+              "source": "https://katismaansaari.fi/sauna/",
+              "publisher": "katismaansaari.fi",
+              "caption": "Badbrygga",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11438,7 +11726,16 @@
           "contact": {
             "phone": "050 411 6346",
             "phoneSource": "https://www.kauniainen.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kauniainen.fi/wp-content/uploads/2021/09/Kauniaisten-uimahalli-918x480.jpg",
+              "source": "https://www.kauniainen.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+              "publisher": "Kauniainen",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11504,7 +11801,16 @@
                 "url": "https://talviuimarit.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://talviuimarit.fi/wp-content/uploads/2024/07/kaupinojan-sauna-6-768x519.jpg",
+              "source": "https://talviuimarit.fi/",
+              "publisher": "talviuimarit.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11818,7 +12124,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505841",
             "email": "kemin.uimahalli@kemi.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505841"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kemi.fi/wp-content/uploads/2019/11/Uimahalli1-975x650.jpg",
+              "source": "https://www.kemi.fi/vapaa-aika-ja-kulttuuri/liikunta-ja-luonto/uimahalli/",
+              "publisher": "Kemi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12495,7 +12810,16 @@
                 "url": "https://kesansauna.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://i0.wp.com/kesansauna.fi/wp-content/uploads/2021/04/OI000250-scaled.jpg?resize=2048%2C1536&ssl=1",
+              "source": "https://kesansauna.fi/",
+              "publisher": "kesansauna.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12938,7 +13262,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/508121",
             "email": "myynti@hotelkeurusselka.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/508121"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.keurusselkaresort.fi/wp-content/uploads/2023/02/kylpyla-hotelli-keurusselka-06.jpg",
+              "source": "https://www.keurusselkaresort.fi/kylpyla/",
+              "publisher": "keurusselkaresort.fi",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13175,7 +13508,16 @@
           "contact": {
             "phone": "0447541204",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/616997"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kihnio.fi/media/vapaa-aika-ja-hyvinvointi/liikunta/terapia-allas.jpeg",
+              "source": "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",
+              "publisher": "kihnio.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13307,7 +13649,16 @@
                 "url": "https://www.kiilopaa.fi/kuurakaltio-savusauna-ja-uintipaikka"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kiilopaa.fi/media/savusauna-talvella-63.jpg",
+              "source": "https://www.kiilopaa.fi/kuurakaltio-savusauna-ja-uintipaikka",
+              "publisher": "kiilopaa.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13398,7 +13749,16 @@
           "contact": {
             "phone": "050 5200023",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/529056"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/604207bf69b9ec5adb5c0ac3/de2540af-d287-4b5f-9447-f93c569d2879/kilon-uimahalli-aula-ja-allasnakyma.jpg",
+              "source": "https://www.fitpit.fi/fi/kilon-uimahalli",
+              "publisher": "FitPit Oy",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13502,7 +13862,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505849",
             "email": "uimahalli@kirkkonummi.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505849"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kirkkonummi.fi/wp-content/uploads/files/59646653c91058c94600100a/isoallas2017-e1741679648388.jpg",
+              "source": "https://kirkkonummi.fi/uimahalli/",
+              "publisher": "Kirkkonummi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14258,7 +14627,16 @@
                 "url": "https://koivurannansaunalautta.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://koivurannansaunalautta.fi/wp-content/uploads/2019/10/20190922_Koivurannan_saunalautta_Full-34-scaled.jpg",
+              "source": "https://koivurannansaunalautta.fi/",
+              "publisher": "koivurannansaunalautta.fi",
+              "caption": "Bastuflotte",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14358,7 +14736,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505853",
             "email": "uimahalli@kokemaki.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505853"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kokemaki.fi/wp-content/uploads/2025/05/Uimahalli-1-1024x768.jpg",
+              "source": "https://kokemaki.fi/vapaa-aika/uimahalli/",
+              "publisher": "Kokemäki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14439,7 +14826,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/609429",
             "email": "sales.karelia@sokoshotels.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/609429"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kolirelaxspa.fi/site/assets/files/1103/kolir-yhteys-min.1920x1080.jpg",
+              "source": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+              "publisher": "kolirelaxspa.fi",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14919,7 +15315,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505856",
             "email": "asiakaspalvelu@urheiluhallit.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505856"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Kontula_allas-alue_1_1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kontula/",
+              "publisher": "Helsinki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15208,7 +15613,16 @@
           "contact": {
             "phone": "043 827 1222",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505857"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vantaa.fi/sites/default/files/styles/16_9_xl/public/image/Vantaan%20kaupunki%20Korson%20Uimahalli-2.jpg?h=fcf25457&itok=L2jsuwzD",
+              "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli",
+              "publisher": "Vantaa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15648,7 +16062,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505861",
             "email": "myyntipalvelu@kruunupuisto.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505861"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kruunupuisto.fi/wp-content/uploads/2023/05/Kruunupuisto2023-05-03_kylpyla-0139-1024x683.jpg",
+              "source": "https://www.kruunupuisto.fi/kruunupuisto-spa/",
+              "publisher": "kruunupuisto.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16156,7 +16579,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505867",
             "email": "respa@kuntke.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505867"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kunnonlahde.fi/wp-content/uploads/2023/10/KaKu_SOMEkuva651-e1698741078938-1280x720.jpg",
+              "source": "https://www.kunnonlahde.fi/liikunta-ja-hyvinvointi/",
+              "publisher": "kunnonlahde.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17204,7 +17636,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/506135",
             "email": "asiakaspalvelu@holidayclub.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/506135"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.holidayclubresorts.com/globalassets/brand-update-kuusamon-tropiikki-2023/hero/rukakuusamo_holiday_club_mikkosantasalo-7-1.jpg?width=1400&quality=80",
+              "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
+              "publisher": "holidayclubresorts.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17410,7 +17851,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505873",
             "email": "kuusankosken.uimahalli@kouvola.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505873"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kouvola.fi/wp-content/uploads/2022/06/Kuusankosken-uimahalli-2-2048x1367.jpg",
+              "source": "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/kuusankosken-uimahalli/",
+              "publisher": "Kouvola",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17476,7 +17926,16 @@
                 "url": "https://www.cafekuusijarvi.fi/saunat"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/64759af04a46e1271e91bce3/779f3fc1-8586-4027-96ab-0290d9391020/IMG_6812_.jpg",
+              "source": "https://www.cafekuusijarvi.fi/saunat",
+              "publisher": "cafekuusijarvi.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17742,7 +18201,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/508116",
             "email": "laajavuori.kylpyla@scandichotels.com",
             "emailSource": "https://api.lipas.fi/v1/sports-places/508116"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://imagevault.scandichotels.com/publishedmedia/mok3gn4yvncslgiofbr8/scandic-jyvaskyla-lvuori-spa-15.jpg",
+              "source": "https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",
+              "publisher": "scandichotels.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17976,7 +18444,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505770",
             "email": "hyvinvointi@kunnonpaikka.com",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505770"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kunnonpaikka.com/wp-content/uploads/2026/04/Kunnonpaikka_Kylpyla_hero_WEB-1536x1024.jpg",
+              "source": "https://kunnonpaikka.com/",
+              "publisher": "kunnonpaikka.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18076,7 +18553,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/529314",
             "email": "myynti@rauhalahti.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/529314"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.rauhalahti.fi/wp-content/uploads/sites/3/2026/04/Air-3-1024x576.webp",
+              "source": "https://www.rauhalahti.fi/",
+              "publisher": "rauhalahti.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18242,7 +18728,16 @@
                 "url": "https://laguuniin.fi/m-s-laguuni-on-taalla-uusi-sauna-keilaniemen-laiturilla/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://laguuniin.fi/app/uploads/2026/11/P1522481-600x450.jpg",
+              "source": "https://laguuniin.fi/m-s-laguuni-on-taalla-uusi-sauna-keilaniemen-laiturilla/",
+              "publisher": "Laguuni",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18932,7 +19427,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505879",
             "email": "toimisto@liikuntahallit.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505879"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hameenlinna.fi/wp-content/uploads/2026/09/uimahalli-14-520x347.jpg",
+              "source": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/",
+              "publisher": "Hämeenlinna",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18998,7 +19502,16 @@
                 "url": "https://lapinlahdenlahde.fi/en/the-lahde-sauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://lapinlahdenlahde.fi/wp-content/uploads/yootheme/cache/de/2022-6-1-Saunarakennus-kesalla-Jukka-Leppikangas-scaled-def0bf80.webp",
+              "source": "https://lapinlahdenlahde.fi/en/the-lahde-sauna/",
+              "publisher": "lapinlahdenlahde.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21429,7 +21942,16 @@
           "contact": {
             "phone": "044 7038 009",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/618913"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ouka.fi/sites/default/files/styles/scaled_l/public/2025-07/Linnanmaan%20uimahalli%20paakuva%20pieni_0.jpg?itok=rU9y9EG2",
+              "source": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+              "publisher": "Oulu",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21617,7 +22139,16 @@
           "contact": {
             "phone": "040 679 3632",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/529312"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.liperi.fi/wp-content/uploads/2024/04/liprakka-uusi-1200x250-1.jpg",
+              "source": "https://www.liperi.fi/vapaa-aika/liikunta-ja-ulkoilu/sisaliikuntapaikat/uimahalli/",
+              "publisher": "Liperi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21986,7 +22517,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505895",
             "email": "lippumaki@kuopio.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505895"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kuopio.fi/uploads/2023/03/lippumaen-uimahalli3-320x240.jpg",
+              "source": "https://www.kuopio.fi/kohteet/lippumaen-uimahalli/",
+              "publisher": "Kuopio",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22164,7 +22704,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505897",
             "email": "vesihovi@loimaa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505897"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vesihovi.fi/wp-content/uploads/sites/3/2024/01/vesihovi-sisakuva-418x238.jpg",
+              "source": "https://www.vesihovi.fi/",
+              "publisher": "Loimaa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22339,7 +22888,16 @@
                 "url": "https://www.lonna.fi/saaren-palvelut/sauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna.jpg",
+              "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+              "publisher": "lonna.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22481,7 +23039,16 @@
           "contact": {
             "phone": "+358 50 443 1204",
             "phoneSource": "https://loviisanseudunpalvelutalosaatio.fi/palvelut/"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://loviisanseudunpalvelutalosaatio.fi/wp-content/uploads/lspts-uima-allasosasto.jpeg",
+              "source": "https://loviisanseudunpalvelutalosaatio.fi/palvelut/",
+              "publisher": "Loviisan seudun palvelutalosäätiö",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22548,7 +23115,16 @@
                 "url": "https://www.loylyhelsinki.fi/yleinensauna"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.prod.website-files.com/64635bd73c547e7eabe3cd83/64720189e59c74968702ccee_loyly-helsinki.webp",
+              "source": "https://www.loylyhelsinki.fi/yleinensauna",
+              "publisher": "loylyhelsinki.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22614,7 +23190,16 @@
                 "url": "https://www.loylykontti.fi/fi/saunas/espoo/kivenlahti"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.loylykontti.fi/images/share/kivenlahti-share-29472d6774.jpg",
+              "source": "https://www.loylykontti.fi/fi/saunas/espoo/kivenlahti",
+              "publisher": "loylykontti.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22682,7 +23267,16 @@
                 "url": "https://www.loylykontti.fi/fi/saunas/espoo/laaksolahti"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.loylykontti.fi/images/share/laaksolahti-share-29d8e76760.jpg",
+              "source": "https://www.loylykontti.fi/fi/saunas/espoo/laaksolahti",
+              "publisher": "Löylykontti",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22748,7 +23342,16 @@
                 "url": "https://www.loylykontti.fi/fi/saunas/espoo/matinkyla"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.loylykontti.fi/images/share/matinkyla-share-cfedea4297.jpg",
+              "source": "https://www.loylykontti.fi/fi/saunas/espoo/matinkyla",
+              "publisher": "loylykontti.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22815,7 +23418,16 @@
                 "url": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hellokuopio.fi/app/uploads/2023/03/Avantouinti_Jatkankamppa_Kuopio-1024x576.jpg",
+              "source": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
+              "publisher": "hellokuopio.fi",
+              "caption": "Badbrygga",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22972,6 +23584,15 @@
                 "Pelkkä sauna 3,50 €"
               ],
               "terms": []
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://www.luumaki.fi/media/Editor%20Edited/c6ac8dc0-b8b9-6f5c-c63e-4170db2dbb4b-allas.jpg",
+              "source": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+              "publisher": "Luumäen kunta",
+              "caption": "Simbassäng",
+              "cover": true
             }
           ]
         }
@@ -23553,7 +24174,16 @@
                 "title": "Aukioloajat ja poikkeukset"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Makelanrinne_2_1200x800px-1080x720.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/makelanrinne/",
+              "publisher": "Helsinki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23733,7 +24363,16 @@
                 "title": "Aukioloajat ja poikkeukset"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Allasalue-2-Malmi-1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/malmi/",
+              "publisher": "Helsinki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23905,7 +24544,16 @@
                 "url": "https://www.satamarine.fi/kahvila/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.satamarine.fi/wp-content/uploads/2024/08/kahvila-ja-sauna-satamarine-300x225.jpg",
+              "source": "https://www.satamarine.fi/kahvila/",
+              "publisher": "satamarine.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24241,7 +24889,16 @@
           "contact": {
             "phone": "043 827 2574",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505902"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vantaa.fi/sites/default/files/styles/embed_large/public/image/Martinlaakso-uimahalli-vesijuoksu-opaskyltti-JT-3997.JPG?itok=iyiLKg7b",
+              "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/martinlaakson-uimahalli",
+              "publisher": "Vantaa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24905,7 +25562,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505904",
             "email": "meri-pori.uimahalli@pori.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505904"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.pori.fi/app/uploads/sites/2/2022/09/meri-porin_uimahalli_isoallas-1920x1080.jpg",
+              "source": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/meri-porin-uimahalli/",
+              "publisher": "Pori",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25054,7 +25720,16 @@
             "email": "elisa.karppinen@ristijarvi.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/512639"
           },
-          "reservationOnly": true
+          "reservationOnly": true,
+          "photos": [
+            {
+              "url": "https://www.ristijarvi.fi/media/vapaa_aika_kuvat/allas.jpeg",
+              "source": "https://www.ristijarvi.fi/matkailu-ja-vapaa-aika/retkeily-hiihto-ja-maastopyoraily/monitoimikeskus-virtaala",
+              "publisher": "Satu Matilainen",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25142,7 +25817,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/98173",
             "email": "askola@askola.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/98173"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://askola.fi/wp-content/uploads/maauimala2023-scaled-e1709638331676-300x260.jpg",
+              "source": "https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/",
+              "publisher": "Askola",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25448,7 +26132,16 @@
           "contact": {
             "email": "info@muurame.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505907"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.muurame.fi/wp-content/uploads/library/files/5874e61ec91058970b004ad9/Uimahalli_nettisivut_1.JPG",
+              "source": "https://www.muurame.fi/palvelut/uimahalli-kuntosali-aallotar/",
+              "publisher": "Muurame",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25901,7 +26594,16 @@
           "contact": {
             "phone": "043 825 7500",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505910"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vantaa.fi/sites/default/files/styles/16_9_xl/public/image/myyrm%C3%A4ki_MG_8660.jpg?h=9be7e505&itok=3nqyy4xZ",
+              "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/myyrmaen-uimahalli",
+              "publisher": "Vantaa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25986,7 +26688,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505762",
             "email": "info@naantalispa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505762"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.naantalispa.fi/wp-content/uploads/2018/12/pools-naantalis-spa-hotel-1-1800x750.jpg",
+              "source": "https://www.naantalispa.fi/kylpylan-altaat/",
+              "publisher": "naantalispa.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27156,7 +27867,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505916",
             "email": "uikko@nivala.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505916"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://liikunta.nivala.fi/wp-content/uploads/2021/06/uikko_25m_allas.jpg",
+              "source": "https://liikunta.nivala.fi/liikuntakeskus-uikko/uimala/",
+              "publisher": "Nivala",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27313,7 +28033,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505763",
             "email": "spa.eden@scandichotels.com",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505763"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://imagevault.scandichotels.com/publishedmedia/ldmouy83iyjsw0zsy4dq/scandic-eden-nokia-spa-7.jpg",
+              "source": "https://www.scandichotels.com/fi/hotellit/scandic-eden-nokia/kylpyla",
+              "publisher": "scandichotels.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -28187,7 +28916,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/98172",
             "email": "liikunta@kajaani.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/98172"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kajaani.fi/wp-content/uploads/2020/10/ff849c97-otanmaki-4-scaled.jpg",
+              "source": "https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+              "publisher": "Kajaani",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -28354,7 +29092,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505929",
             "email": "tommi.parkkinen@outokummunkaupunki.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505929"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.outokummunkaupunki.fi/wp-content/uploads/2024/04/Uimahalli_03-768x473.jpg",
+              "source": "https://www.outokummunkaupunki.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/uimahalli/",
+              "publisher": "Outokumpu",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -28783,7 +29530,16 @@
                 "url": "https://www.vihti.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilatjapaikat/talviliikunta-alueet/talviuinti/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vihti.fi/wp-content/uploads/2023/09/enajarvi-ojakkala-25.1.2023-e1698380726811-412x380.jpg",
+              "source": "https://www.vihti.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilatjapaikat/talviliikunta-alueet/talviuinti/",
+              "publisher": "vihti.fi",
+              "caption": "Badbrygga",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -29173,7 +29929,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/609428",
             "email": "peurunka@peurunka.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/609428"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://peurunka.fi/wp-content/uploads/2024/02/Peurunka-kylpyla-poreet.jpg",
+              "source": "https://peurunka.fi/",
+              "publisher": "peurunka.fi",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -30002,7 +30767,16 @@
                 "url": "https://www.pitkajarvi.fi/rantasauna"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://irp.cdn-website.com/a8d483a7/dms3rep/multi/opt/Pitkajarvi_Rantasauna8-1920w.jpeg",
+              "source": "https://www.pitkajarvi.fi/rantasauna",
+              "publisher": "pitkajarvi.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -30538,7 +31312,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/508176",
             "email": "keskusta.uimahalli@pori.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/508176"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.pori.fi/app/uploads/sites/2/2022/08/keskustan_uimahalli11_juliakeinanen-1920x1280.jpg",
+              "source": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+              "publisher": "Pori",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -30631,7 +31414,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/98163",
             "email": "maauimala@pori.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/98163"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.pori.fi/app/uploads/sites/2/2025/01/maauimala_talviuinti.png",
+              "source": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/",
+              "publisher": "Pori",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -31539,7 +32331,16 @@
           "contact": {
             "phone": "08 558 48105",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505949"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ouka.fi/sites/default/files/styles/scaled_l/public/2024-06/raatti%20kuntoallas%20k%C3%A4sitelty.jpg?itok=DPcUTzM5",
+              "source": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
+              "publisher": "Oulu",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -31779,7 +32580,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505952",
             "email": "asiakaspalvelu@rajamaen-uh.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505952"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.rajamaen-uh.fi/wp-content/uploads/2023/01/yksityistunnit.jpg",
+              "source": "https://www.rajamaen-uh.fi/",
+              "publisher": "rajamaen-uh.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -32290,7 +33100,16 @@
                 "url": "https://radallaresort.fi/saunat/rantasauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://radallaresort.fi/wp-content/uploads/rantasaunan-ulkoapain2.jpeg",
+              "source": "https://radallaresort.fi/saunat/rantasauna/",
+              "publisher": "radallaresort.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -32356,7 +33175,16 @@
                 "url": "https://kauppa.kolmekampusta.fi/tuote/rantasauna-kk-yleisovuorot/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kauppa.kolmekampusta.fi/wp-content/uploads/2026/06/kk_rantasauna-webp1200x900.webp",
+              "source": "https://kauppa.kolmekampusta.fi/tuote/rantasauna-kk-yleisovuorot/",
+              "publisher": "kauppa.kolmekampusta.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -32761,7 +33589,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/617415",
             "email": "liikuntapalvelut@rauma.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/617415"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.rauma.fi/wp-content/uploads/2025/02/paaallas-2-770x513.jpg",
+              "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/karin-kampuksen-uimahalli/",
+              "publisher": "Rauma",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -32935,7 +33772,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/609408",
             "email": "info@regattaspa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/609408"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://regattaspahotel.fi/wp-content/uploads/2022/07/spa-bubbles-e1657967410293-2048x1315.jpeg",
+              "source": "https://regattaspahotel.fi/spa-kylpyla/",
+              "publisher": "regattaspahotel.fi",
+              "caption": "Spaavdelning",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -33001,7 +33847,16 @@
                 "url": "https://www.pirkkala.fi/toimipisteet/reipin-sauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.pirkkala.fi/wp-content/uploads/sites/4/files/5f60fddc475a6c3696d134df/Reipin_sauna-scaled.jpg",
+              "source": "https://www.pirkkala.fi/toimipisteet/reipin-sauna/",
+              "publisher": "pirkkala.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -33482,7 +34337,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/508117",
             "email": "myynti@rokua.com",
             "emailSource": "https://api.lipas.fi/v1/sports-places/508117"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.rokua.com/wp-content/uploads/2021/04/rokua-kylpylahotelli_kylpylapaiva.jpg",
+              "source": "https://www.rokua.com/hotelli/kylpyla/",
+              "publisher": "rokua.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -33629,7 +34493,16 @@
                 "url": "https://rukatonttu.fi/sauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://rukatonttu.fi/wp-content/uploads/2023/03/Sauna-4.webp",
+              "source": "https://rukatonttu.fi/sauna/",
+              "publisher": "rukatonttu.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -33738,7 +34611,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/516724",
             "email": "varaukset@spahotelrunni.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/516724"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://spahotelrunni.fi/wp-content/uploads/2024/03/kylpyla-4-2048x1365.jpg",
+              "source": "https://spahotelrunni.fi/",
+              "publisher": "spahotelrunni.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -33814,7 +34696,16 @@
               }
             ]
           },
-          "reservationOnly": true
+          "reservationOnly": true,
+          "photos": [
+            {
+              "url": "https://ruokolahti.fi/media/kuvat/nae-ja-koe/rantasauna-20260826_191954.jpg?v=HvY7rgPN-U68xdt9U-QRKVQYYnbgAAv2Fzy4Jn_C0R8&autoorient=true&width=1360&height=765&rmode=crop&format=webp&quality=80&rxy=0.5,0.5&token=7JaDa9ebL5Mw%2BfwapWyJyHcQde9%2F0NrY%2BkN6Xt19aIo%3D",
+              "source": "https://ruokolahti.fi/fi/ajankohtaista/sataman-rantasauna-on-vuokrattavissa",
+              "publisher": "Ruokolahden kunta",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -33931,7 +34822,16 @@
           "contact": {
             "phone": "044 7811222",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505935"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://parikkala.fi/wp-content/uploads/2022/01/Saaren-uimahalli-2048x922.jpg",
+              "source": "https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntapaikat/saaren-uimahalli-ja-kuntosali/",
+              "publisher": "Parikkala",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -34276,7 +35176,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/508102",
             "email": "hotellimyynti.saimaa@holidayclub.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/508102"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/hero/hcr-saimaa-kylpyla-lapset-768x1321-4.jpg?width=1400&quality=80",
+              "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+              "publisher": "holidayclubresorts.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -34713,7 +35622,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505988",
             "email": "uimahalli@salo.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505988"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/08/Uippis-scaled.jpg",
+              "source": "https://kohteet.visitsalo.fi/salon-uimahalli/",
+              "publisher": "Salo",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -34866,7 +35784,16 @@
                 "url": "https://kaupunginosat.fi/vuosaari/sannan-sauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://vuosaari.fi/wp-content/uploads/sites/7/2023/05/Sauna_piha-scaled.jpg",
+              "source": "https://kaupunginosat.fi/vuosaari/sannan-sauna/",
+              "publisher": "kaupunginosat.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -34994,7 +35921,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505880",
             "email": "info@santasport.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505880"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://santasport.fi/wp-content/uploads/2022/08/kylpyla051920x960acfcropped-aspect-ratio-x.jpg",
+              "source": "https://santasport.fi/vapaa-aika/kylpyla/",
+              "publisher": "santasport.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35142,7 +36078,16 @@
                 "url": "https://satamanviilu.fi/saunaan/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://satamanviilu.fi/wp-content/uploads/2025/09/Viilu_sauna-33.jpg",
+              "source": "https://satamanviilu.fi/saunaan/",
+              "publisher": "satamanviilu.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35208,7 +36153,16 @@
                 "url": "https://ekvas.fi/saunat/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://ekvas.fi/wp-content/uploads/2026/04/ruha-2021-ho-3.jpg",
+              "source": "https://ekvas.fi/saunat/",
+              "publisher": "ekvas.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35336,7 +36290,16 @@
                 "url": "https://creativecommons.org/licenses/by/4.0/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://iisalmi.fi/wp-content/uploads/2024/02/3C2A7447-1-2048x1285.jpg",
+              "source": "https://iisalmi.fi/vapaa-aika/liikunta/saukkouimahalli/",
+              "publisher": "Iisalmi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35402,7 +36365,16 @@
                 "url": "https://vitoren.com/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://impro.usercontent.one/appid/oneComWsb/domain/vitoren.com/media/vitoren.com/onewebmedia/DSC_0678.JPG?etag=W%2F%22b4f1ed-6586eeeb%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=1226%2B817&extract=0%2B0%2B1200%2B817&quality=85",
+              "source": "https://vitoren.com/",
+              "publisher": "vitoren.com",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35468,7 +36440,16 @@
                 "url": "https://www.saunaravintolakuuma.fi/saunat/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.saunaravintolakuuma.fi/wp-content/uploads/2025/08/Saunaravintola-Kuuma-Tampere-53-min-scaled.jpg",
+              "source": "https://www.saunaravintolakuuma.fi/saunat/",
+              "publisher": "saunaravintolakuuma.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35534,7 +36515,16 @@
                 "url": "https://www.saunatemppeli.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/65f97458421bfd2e51ee99d7/ef32aa26-76c1-49a3-8a3f-5f803424349a/Saunatemppeli_Sauna_Temple_Rauhaniemi_Visit_Tampere_Laura_Vanzo-17.jpg",
+              "source": "https://www.saunatemppeli.fi/",
+              "publisher": "saunatemppeli.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35669,7 +36659,16 @@
                 "url": "https://linnakallio.fi/saunat/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://linnakallio.fi/wp-content/uploads/2024/03/Saunatsavusauna-1536x2048.jpg",
+              "source": "https://linnakallio.fi/saunat/",
+              "publisher": "linnakallio.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35798,7 +36797,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505729",
             "email": "aulanko@scandichotels.com",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505729"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://imagevault.scandichotels.com/publishedmedia/91yym7sr5yz4df5lv369/scandic-aulanko-spa-outdoor-pool.jpg",
+              "source": "https://www.scandichotels.com/fi/hotellit/scandic-aulanko/kylpyla",
+              "publisher": "scandichotels.com",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -35920,7 +36928,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505991",
             "email": "uimahalli-urheilutalo@seinajoki.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505991"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.seinajoki.fi/wp-content/uploads/2020/04/uimahalli-urheilutalo-280420-2.jpg",
+              "source": "https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/",
+              "publisher": "Seinäjoki",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -36101,7 +37118,16 @@
                 "title": "Aukioloajat ja poikkeukset"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/Siltamaki-allasalue-1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/siltamaki/",
+              "publisher": "Helsinki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -36407,7 +37433,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505865",
             "email": "uimahalli@siuntio.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505865"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.siuntio.fi/wp-content/uploads/2023/08/Vesiliikunta-allas-2-1160x774.jpg",
+              "source": "https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
+              "publisher": "Siuntio",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -36561,7 +37596,16 @@
                 "url": "https://saunat.fi/lippu/solvallan-rantasaunat/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://saunat-images.s3.eu-central-1.amazonaws.com/places/161/s/3288/solvallan-rantasaunat_1796649705.jpg",
+              "source": "https://saunat.fi/lippu/solvallan-rantasaunat/",
+              "publisher": "Folkhälsan Solvalla",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -36876,7 +37920,16 @@
                 "url": "https://www.stgeorgehelsinki.com/care/treatments"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://d2wxmbjkuhn0pi.cloudfront.net/_400x400_crop_center-center/Hotel_St_George_Care_Cold_Dipping_Pool_Robbie_Lawrence_for_Design_Hotels-copy.jpg?mtime=20230713173717",
+              "source": "https://www.stgeorgehelsinki.com/care/spa-and-gym",
+              "publisher": "Hotel St. George",
+              "caption": "Kallbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -37131,7 +38184,16 @@
                 "url": "https://juttusauna.fi/suolijarven-sauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://juttusauna.fi/wp-content/uploads/2018/10/DSC02220-1024x768.jpg",
+              "source": "https://juttusauna.fi/suolijarven-sauna/",
+              "publisher": "juttusauna.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -37229,7 +38291,16 @@
           "contact": {
             "phone": "044-758 1482",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/608046"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://suonenjoki.fi/wp-content/uploads/2023/08/51816651925_efc07756a5_k.jpg",
+              "source": "https://suonenjoki.fi/vapaa-aika/liikunta/lintharjun-liikuntakeskus/uimahalli/",
+              "publisher": "Suonenjoki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -37602,7 +38673,16 @@
           "contact": {
             "phone": "019 289 2190",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505787"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.raseborg.fi/wp-content/uploads/2026/11/DSC_2382-2048x1363.jpg",
+              "source": "https://www.raseborg.fi/fi/",
+              "publisher": "Raasepori",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -37701,7 +38781,16 @@
           "contact": {
             "phone": "0300 870 931",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/508104"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.holidayclubresorts.com/globalassets/brand-update-tampere/kylpyla/tampereen-kehraamo---allasjooga---1500x1000.jpg?format=webp&width=1600&quality=80",
+              "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/",
+              "publisher": "holidayclubresorts.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -37782,7 +38871,16 @@
           "contact": {
             "phone": "Kassa 044 4863681",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/602802"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.tampere.fi/sites/default/files/styles/hero_short_large_image_style/public/2025-06/Visit_Tampere_Maauimala_outdoor_swimming_pool_drone_view_Laura_Vanzo.jpg?h=569c5deb&itok=6BZQZMiD",
+              "source": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
+              "publisher": "Tampere",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -38220,7 +39318,16 @@
           "contact": {
             "phone": "015-739 000",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505973"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://tanhuvaara.fi/wp-content/uploads/2024/12/sport-spa-liukumaet-391x260.jpg",
+              "source": "https://tanhuvaara.fi/sport-spa/",
+              "publisher": "tanhuvaara.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -38386,7 +39493,16 @@
           "contact": {
             "phone": "(08) 466 622",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/98162"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://tapiontupa.fi/wp-content/uploads/2022/04/waterslide.jpg",
+              "source": "https://tapiontupa.fi/nae-ja-koe/tapioland/",
+              "publisher": "Tapion Tupa",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -38452,7 +39568,16 @@
                 "url": "https://teivaanhehku.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://teivaanhehku.fi/wp-content/uploads/2025/04/saunavuokraus-lahti-teivaan-hehku.jpg",
+              "source": "https://teivaanhehku.fi/",
+              "publisher": "teivaanhehku.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -39424,7 +40549,16 @@
           "contact": {
             "phone": "043 827 2577",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505983"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vantaa.fi/sites/default/files/styles/16_9_xl/public/image/TL_Tikkurilanuimahalli_630.jpg?h=9b8bd6ff&itok=X17aeo8N",
+              "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
+              "publisher": "Vantaa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -39665,7 +40799,16 @@
                 "title": "Aukioloajat ja poikkeukset"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Toolo_2_1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Helsinki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -39790,7 +40933,16 @@
           "contact": {
             "email": "uimahalli@tornio.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505984"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.tornio.fi/wp-content/uploads/2021/10/Tornion_uimahalli_juha_aman-1200x630.jpg",
+              "source": "https://www.tornio.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+              "publisher": "Tornio",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -39885,7 +41037,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505774",
             "email": "info.tropiclandia@puuhagroup.com",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505774"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.tropiclandia.fi/wp-content/uploads/2025/03/SPA-tausta_OIKEA-scaled-1-2048x1362.webp",
+              "source": "https://www.tropiclandia.fi/",
+              "publisher": "tropiclandia.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -39967,7 +41128,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/509908",
             "email": "turku@jukupark.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/509908"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://jukupark.fi/wp-content/uploads/2021/03/Kalajoki-vaaka-4.jpg",
+              "source": "https://jukupark.fi/",
+              "publisher": "jukupark.fi",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -40089,7 +41259,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505986",
             "email": "liikunta@tuusula.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505986"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://tuusula.fi/wp-content/uploads/2024/11/15052024_Unelmien_liikuntapaiva_2024_Timo_Nurmi-6-1600x1067.jpg",
+              "source": "https://tuusula.fi/etusivu/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+              "publisher": "Tuusula",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -40273,7 +41452,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/529636",
             "email": "uimahalli@oulainen.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/529636"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Monitoimiallas%20jumppa.jpg",
+              "source": "https://www.oulainen.fi/uimahalli-lahde",
+              "publisher": "Oulainen",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -40483,7 +41671,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505998",
             "email": "vtsliikuntapaikat@viitasaari.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505998"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://viitasaari.fi/wp-content/uploads/2019/06/ulkokuva-2-simmari-taito-tammelin-2.jpg",
+              "source": "https://viitasaari.fi/kulttuuri-ja-vapaa-aika/simmari/",
+              "publisher": "Viitasaari",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -41115,7 +42312,16 @@
                 "title": "Aukioloajat ja poikkeukset"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Allasalue-Kallio-1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kallio/",
+              "publisher": "Helsinki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -41431,7 +42637,16 @@
                 "url": "https://uusisauna.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://uusisauna.fi/assets/img/129A4117.jpeg",
+              "source": "https://uusisauna.fi/",
+              "publisher": "uusisauna.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -41644,7 +42859,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/506009",
             "email": "uimahalli.kassa@vaasa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/506009"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vaasa.fi/wp-content/uploads/2026/03/uimahalli_-sanna_raback_37-1920x1280.jpg",
+              "source": "https://www.vaasa.fi/liikunta/",
+              "publisher": "Vaasa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -41850,7 +43074,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/506014",
             "email": "valkealatalon.uimahalli@kouvola.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/506014"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kouvola.fi/wp-content/uploads/2024/12/valkealan-uimahalli-2048x1152.jpg",
+              "source": "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/valkealatalon-uimahalli/",
+              "publisher": "Kouvola",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -42065,7 +43298,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505997",
             "email": "uimahalli.ilopisara@varkaus.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505997"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://varkaus.fi/sites/default/files/styles/cke_media_resize_medium/public/2026-03/dsc00768.JPG?itok=Wz68kBSn",
+              "source": "https://varkaus.fi/fi/sivu/ulkoilu-ja-liikuntapaikat",
+              "publisher": "Varkaus",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -42197,7 +43439,16 @@
                 "url": "https://www.ylojarvenavantouimarit.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ylojarvenavantouimarit.fi/wp-content/uploads/2026/05/Veittijarvi_Sauna-1-768x576.jpg",
+              "source": "https://www.ylojarvenavantouimarit.fi/",
+              "publisher": "ylojarvenavantouimarit.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -42516,7 +43767,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/516720",
             "email": "info@kaukavesi.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/516720"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kajaani.fi/wp-content/uploads/2020/10/91b1ec92-p75b8384.jpg",
+              "source": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/",
+              "publisher": "Kajaani",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -42710,7 +43970,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/614616",
             "email": "info@vesimaailmapalvelut.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/614616"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://vesimaailmalouhi.fi/wp-content/uploads/2026/11/Louhi_JukkaSalminen-9974-lisaa-pienennetty-480x320.jpg",
+              "source": "https://vesimaailmalouhi.fi/",
+              "publisher": "Lempäälä",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -42961,7 +44230,16 @@
           "contact": {
             "phone": "0207751410",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/602169"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://veteraanitalo.fi/wp-content/uploads/2019/07/allasosasto.jpg",
+              "source": "https://veteraanitalo.fi/tilat/",
+              "publisher": "veteraanitalo.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -43335,7 +44613,16 @@
                 "url": "https://creativecommons.org/licenses/by/4.0/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://rantakeidas.fi/wp-content/uploads/elementor/thumbs/little-girl-slides-in-aquapark-on-a-slide-e1610303316427-p166tnbfxyda6ro0gravildd4xgsctetwzri5vnlug.jpg",
+              "source": "https://rantakeidas.fi/",
+              "publisher": "Mikkeli",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -43471,7 +44758,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/506023",
             "email": "vesihelmi@forssa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/506023"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vesihelmi.fi/client/vesihelmi21/userfiles/dsc-7751.jpg",
+              "source": "https://www.vesihelmi.fi/",
+              "publisher": "Forssa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -44401,7 +45697,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/506027",
             "email": "liikunta@joensuu.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/506027"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.joensuu.fi/app/uploads/2025/11/joensuu-2021-vesikko-edit-scaled-1648x1099.jpg",
+              "source": "https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/vesikko/",
+              "publisher": "Joensuu",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -44831,7 +46136,16 @@
                 "title": "Aukioloajat ja poikkeukset"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Allasalue_allasosasto2_Vuosaari-1200x800px-1080x720.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/vuosaari/",
+              "publisher": "Helsinki",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -45191,7 +46505,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/616924",
             "email": "uimahalli@uusikaupunki.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/616924"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://uusikaupunki.fi/sites/default/files/2025-02/Wintteri_edusta.jpg",
+              "source": "https://uusikaupunki.fi/fi/uimahalli?p=liikunta",
+              "publisher": "Uusikaupunki",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -45304,7 +46627,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/512025",
             "email": "liikunta@ylivieska.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/512025"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ylivieska.fi/wp-content/uploads/2026/01/uimahalli-800x480-1.png",
+              "source": "https://www.ylivieska.fi/vapaa-ajan-palvelut/liikuntapalvelut/uimahalli/",
+              "publisher": "Ylivieska",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },

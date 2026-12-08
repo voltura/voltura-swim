@@ -1045,6 +1045,22 @@
                 "Assistenter går in gratis."
               ]
             }
+          ],
+          "photos": [
+            {
+              "url": "https://www.idrottscenter.com/wp-content/uploads/2017/09/M18A7666M18A7666-1024x683.jpg",
+              "source": "https://www.idrottscenter.com/",
+              "publisher": "Ålands Idrottscenter",
+              "caption": "Motionsbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://www.idrottscenter.com/wp-content/uploads/2017/04/MOB-51-1024x768.jpg",
+              "source": "https://www.idrottscenter.com/",
+              "publisher": "Ålands Idrottscenter",
+              "caption": "Lekbassäng",
+              "cover": false
+            }
           ]
         }
       ],
@@ -1168,6 +1184,15 @@
           "location": [
             60.102972,
             19.938691
+          ],
+          "photos": [
+            {
+              "url": "https://production.folkhalsan.fi/cdn-cgi/image/width=1536,quality=75,format=auto/globalassets/bilder/vara-verksamhetspunkter/mariehamn/mariehamns-allaktivitetshus_0870.jpg",
+              "source": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+              "publisher": "Folkhälsan på Åland",
+              "caption": "Entré",
+              "cover": true
+            }
           ]
         }
       ]
@@ -1311,7 +1336,16 @@
             19.915083
           ],
           "spaSource": "https://www.havsvidden.com/sv/information",
-          "spaName": "Havsviddens poolhus"
+          "spaName": "Havsviddens poolhus",
+          "photos": [
+            {
+              "url": "https://www.havsvidden.com/sites/cb_havsvidden/files/styles/w767/public/pool_och_lounge_0.jpg.webp?itok=00ewCX3n",
+              "source": "https://www.havsvidden.com/sv/aktiviteter",
+              "publisher": "Havsvidden",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1420,6 +1454,15 @@
               "terms": [
                 "Kontakta hotellet för aktuell tillgänglighet."
               ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://www.alandhotels.fi/sites/default/files/styles/teaser_medium/public/media/image/b_89I1529.jpg?itok=HMzHIET9",
+              "source": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+              "publisher": "Ålandhotels",
+              "caption": "Inomhuspool",
+              "cover": true
             }
           ]
         }
@@ -1540,6 +1583,15 @@
           "location": [
             60.100107,
             19.938554
+          ],
+          "photos": [
+            {
+              "url": "https://www.alandhotels.fi/sites/default/files/styles/teaser_medium/public/media/image/b_56I9488.jpg?h=f3144050&itok=fhzRn52o",
+              "source": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+              "publisher": "Ålandhotels",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
           ]
         }
       ]
@@ -1658,7 +1710,16 @@
               "checkedAt": "2026-12-07T14:44:23.842Z"
             }
           },
-          "reservationOnly": true
+          "reservationOnly": true,
+          "photos": [
+            {
+              "url": "https://www.karingsund.ax/sites/default/files/styles/teaser_large/public/media/image/Kerningsund_Jeremic%20%28139%29.jpg.webp?itok=qNGpDfE_",
+              "source": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+              "publisher": "Käringsund Resort & Conference",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     }

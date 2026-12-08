@@ -383,7 +383,16 @@
           "contact": {
             "phone": "411 5200",
             "phoneSource": "https://laug.is/laug/arbaejarlaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/large_image/public/2022-08/arbaejarlaug-08.jpg?h=16cc2030&itok=wRDKDHi9",
+              "source": "https://reykjavik.is/arbaejarlaug",
+              "publisher": "Reykjavíkurborg",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -786,7 +795,16 @@
           "contact": {
             "phone": "512 4050 ",
             "phoneSource": "https://laug.is/laug/asvallalaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hafnarfjordur.is/wp-content/uploads/2022/09/a%CC%81svallalaug.jpeg",
+              "source": "https://hafnarfjordur.is/sundlaug/asvallalaug/",
+              "publisher": "hafnarfjordur.is",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1742,7 +1760,16 @@
           "contact": {
             "phone": "411 5250",
             "phoneSource": "https://laug.is/laug/breidholtslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/original_full/public/2021-12/breidholtslaug-01.jpg?itok=4O_SEC-o",
+              "source": "https://reykjavik.is/breidholtslaug",
+              "publisher": "Reykjavíkurborg",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2053,7 +2080,16 @@
           "contact": {
             "phone": "411 5650",
             "phoneSource": "https://laug.is/laug/dalslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/original_full/public/2021-12/dalslaug_01.jpg?itok=yCtDutPt",
+              "source": "https://reykjavik.is/dalslaug",
+              "publisher": "Reykjavíkurborg",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2120,7 +2156,16 @@
           "contact": {
             "phone": "4347853",
             "phoneSource": "https://laug.is/laug/djupidalur"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/djupidalur/main.jpg",
+              "source": "https://laug.is/laug/djupidalur",
+              "publisher": "laug.is",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2495,7 +2540,16 @@
           "contact": {
             "phone": "4621539",
             "phoneSource": "https://laug.is/laug/glerarlaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://akureyri.payload.is/api/media/file/glerarlaug-litil-mynd-2000x2016.jpg",
+              "source": "https://www.akureyri.is/ithrottir/sundlaugar/glerarlaug",
+              "publisher": "akureyri.is",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2721,7 +2775,16 @@
           "contact": {
             "phone": "4115300",
             "phoneSource": "https://laug.is/laug/grafarvogslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/large_image/public/2021-12/grafarvogslaug-02.jpg?h=a28f795e&itok=zzzLQ61w",
+              "source": "https://reykjavik.is/grafarvogslaug",
+              "publisher": "Reykjavíkurborg",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2851,7 +2914,16 @@
                 "url": "https://www.centerhotels.com/is/spa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/4.%20Spa%20and%20gym/grandi-spa-hot-tubs-centerhotels_625x410.png",
+              "source": "https://www.centerhotels.com/is/spa",
+              "publisher": "Center Hotels",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3303,7 +3375,16 @@
           "contact": {
             "phone": "4338541",
             "phoneSource": "https://laug.is/laug/heidarborg"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/heidarborg/main.jpg",
+              "source": "https://laug.is/laug/heidarborg",
+              "publisher": "laug.is",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3510,7 +3591,16 @@
                 "url": "https://highlandbase.is/highland-baths"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.datocms-assets.com/213834/1789046986-hb_baths_summer_cr_0724-unl-12.jpg?w=1200&h=630&fit=crop",
+              "source": "https://highlandbase.is/highland-baths",
+              "publisher": "Highland Base",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3702,7 +3792,16 @@
                 "url": "https://www.hiltonreykjavikspa.is/heilsulind"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://le-de.cdn-website.com/feb2ad9b51f54ad0abda14e3da00c6d9/dms3rep/multi/opt/Hilton_Reykjavik_Spa_04-1920w.jpg",
+              "source": "https://www.hiltonreykjavikspa.is/en/spa",
+              "publisher": "Hilton Reykjavík Nordica",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3781,7 +3880,16 @@
           "contact": {
             "phone": "4864414",
             "phoneSource": "https://laug.is/laug/hraunborgir"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hraunborgircamping.is/wp-content/uploads/2026/07/IMG_0122-scaled.jpg",
+              "source": "https://hraunborgircamping.is/sundlaug/",
+              "publisher": "hraunborgircamping.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3853,7 +3961,16 @@
                 "url": "https://www.hraunsnef.is/opening-hours"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hraunsnef.is/images/naturebaths3.webp",
+              "source": "https://www.hraunsnef.is/nature-baths",
+              "publisher": "Hraunsnef Sveitahótel",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4224,7 +4341,16 @@
           "contact": {
             "phone": "4351551",
             "phoneSource": "https://laug.is/laug/husafell"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.prod.website-files.com/5ce2936624b02ebb6c55a32d/683ed52d3aab2220a056752a_sundlaugin-DJI_0344_2000px.jpg",
+              "source": "https://www.husafell.com/activities/thermal-baths",
+              "publisher": "husafell.com",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4295,7 +4421,16 @@
           "contact": {
             "phone": "510 5900",
             "phoneSource": "https://laug.is/laug/hvammsvik"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.hvammsvik.com/2048/2026/10/videoframe_760.png.webp",
+              "source": "https://hvammsvik.com/",
+              "publisher": "hvammsvik.com",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4439,7 +4574,16 @@
             "phoneSource": "https://laug.is/laug/illugastadir",
             "email": "illugastadir@simnet.is",
             "emailSource": "https://laug.is/laug/illugastadir"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://le-de.cdn-website.com/620566e16a2a40d5b46e67c19f514a78/dms3rep/multi/opt/illugastadir7-1920w.jpg",
+              "source": "https://www.illugastadir.is/sundlaugin",
+              "publisher": "illugastadir.is",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4604,7 +4748,16 @@
                 "url": "https://en.kef.is/kefspa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://irp.cdn-website.com/29ac451c/dms3rep/multi/opt/imgi_7_KEF-SPA-and-fitness-8-e1730893494836-1920w.jpg",
+              "source": "https://en.kef.is/kefspa",
+              "publisher": "Hotel Keflavík",
+              "caption": "Spaavdelning",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4811,7 +4964,16 @@
           "contact": {
             "phone": "4117174",
             "phoneSource": "https://laug.is/laug/klebergslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/original_full/public/2026-06/klebergslaug-20220713.jpg?itok=uzYiknOJ",
+              "source": "https://reykjavik.is/klebergslaug",
+              "publisher": "Reykjavíkurborg",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5351,7 +5513,16 @@
               }
             ]
           },
-          "reservationOnly": true
+          "reservationOnly": true,
+          "photos": [
+            {
+              "url": "https://laugarspa.is/spa/badstofa/kaldur-pottur.webp",
+              "source": "https://laugarspa.is/en/badstofa",
+              "publisher": "Laugar Spa",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5418,7 +5589,16 @@
                 "url": "https://www.laugaraslagoon.is/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.laugaraslagoon.is/media/file/heita-vatnid-taer-nattura.jpg",
+              "source": "https://www.laugaraslagoon.is/",
+              "publisher": "Laugarás Lagoon",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5700,7 +5880,16 @@
           "contact": {
             "phone": "4115100",
             "phoneSource": "https://laug.is/laug/laugardalslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/original_full/public/2021-12/laugardalslaug-12.jpg?itok=DiaYrKnE",
+              "source": "https://reykjavik.is/laugardalslaug",
+              "publisher": "Reykjavíkurborg",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5779,7 +5968,16 @@
           "contact": {
             "phone": "4408822",
             "phoneSource": "https://laug.is/laug/laugarfell"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://laugarfell.is/wp-content/uploads/2024/08/Laugarfell-Hot-Spring-Dawn-480x640.jpeg",
+              "source": "https://laugarfell.is/hot-springs/",
+              "publisher": "laugarfell.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5914,7 +6112,16 @@
           "contact": {
             "phone": "4861400",
             "phoneSource": "https://laug.is/laug/laugarvatn-fontana"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.prod.website-files.com/6932ba01bcb050f8373e007b/6a8d7f482da14174ce274fc6_fontana-hero-banner-no-border.png",
+              "source": "https://fontana.is/",
+              "publisher": "fontana.is",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5989,7 +6196,16 @@
           "contact": {
             "phone": "4339917",
             "phoneSource": "https://laug.is/laug/lysuholslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://lysulaugar.is/wp-content/uploads/2022/06/Lysulaugar-pool-1.jpg",
+              "source": "https://lysulaugar.is/",
+              "publisher": "lysulaugar.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6117,7 +6333,16 @@
               }
             ]
           },
-          "reservationOnly": true
+          "reservationOnly": true,
+          "photos": [
+            {
+              "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/Mi%C3%B0gar%C3%B0ur/Hero/midgardur-centerhotels-reykjavik-spa-women-outdoor-hero_1920x1080.png.webp",
+              "source": "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa",
+              "publisher": "Center Hotels",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6271,7 +6496,16 @@
                 "url": "https://www.icelandhotelcollectionbyberjaya.com/static/files/hotel/natura/verdskra-spa.pdf#page=1"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.icelandhotelcollectionbyberjaya.com/static/extras/images/xs/_z9a8078564.jpg",
+              "source": "https://www.icelandhotelcollectionbyberjaya.com/is/hotel/reykjavik/icelandair-hotel-reykjavik-natura/natura-spa",
+              "publisher": "Berjaya Reykjavík Natura",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6354,7 +6588,16 @@
           "contact": {
             "phone": "4115330",
             "phoneSource": "https://laug.is/laug/nautholsvik"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2022-08/12155-157-106.png.jpg?h=fd1318e9&itok=WHjnj217",
+              "source": "https://reykjavik.is/ylstrondin",
+              "publisher": "reykjavik.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6427,7 +6670,16 @@
           "contact": {
             "phone": "4866117",
             "phoneSource": "https://laug.is/laug/neslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.skeidgnup.is/static/files/Myndir/Sundlaugar/neslaug-arnesi-1666176923788.jpg",
+              "source": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+              "publisher": "skeidgnup.is",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6753,7 +7005,16 @@
                 "url": "https://www.drangsnes.is/pottarnir-a-drangsnesi"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.drangsnes.is/data/files/greinamyndir/pottar.webp",
+              "source": "https://www.drangsnes.is/pottarnir-a-drangsnesi",
+              "publisher": "Kaldrananeshreppur",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7067,7 +7328,16 @@
           "contact": {
             "phone": "4564844",
             "phoneSource": "https://laug.is/laug/reykjanes-isafjardardjupi"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/reykjanes-isafjardardjupi/main.jpg",
+              "source": "https://laug.is/laug/reykjanes-isafjardardjupi",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7975,7 +8245,16 @@
                 "url": "https://www.minjastofnun.is/is/byggingararfur/fridlyst-hus-og-mannvirki/seljavallalaug"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://visitguide.is/assets/place-photos/133/seljavallalaug.jpg",
+              "source": "https://visitguide.is/place/seljavallalaug",
+              "publisher": "visitguide.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8063,7 +8342,16 @@
           "contact": {
             "phone": "561 1551",
             "phoneSource": "https://laug.is/laug/seltjarnarneslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/seltjarnarneslaug/main.jpg",
+              "source": "https://laug.is/laug/seltjarnarneslaug",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8136,7 +8424,16 @@
           "contact": {
             "phone": "486 5500  ",
             "phoneSource": "https://laug.is/laug/skeidalaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/skeidalaug/main.jpg",
+              "source": "https://laug.is/laug/skeidalaug",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8957,7 +9254,16 @@
           "contact": {
             "phone": "565 3080",
             "phoneSource": "https://laug.is/laug/sudurbaejarlaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hafnarfjordur.is/wp-content/uploads/2022/09/sudurbaejarlaug-1800x1201.jpg",
+              "source": "https://hafnarfjordur.is/sundlaug/sudurbaejarlaug/",
+              "publisher": "hafnarfjordur.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9142,7 +9448,16 @@
           "contact": {
             "phone": "555 0088 ",
             "phoneSource": "https://laug.is/laug/sundholl-hafnarfjardar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hafnarfjordur.is/wp-content/uploads/2022/09/Sundho%CC%88llin.jpeg",
+              "source": "https://hafnarfjordur.is/sundlaug/sundholl-hafnarfjardar/",
+              "publisher": "hafnarfjordur.is",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9766,7 +10081,16 @@
           "contact": {
             "phone": "480 1960",
             "phoneSource": "https://laug.is/laug/sundholl-selfoss"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.arborg.is/media/stofnanir/xlarge/sundholl-selfoss.jpg",
+              "source": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss",
+              "publisher": "arborg.is",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10304,7 +10628,16 @@
           "contact": {
             "phone": "460 4940",
             "phoneSource": "https://laug.is/laug/sundlaug-dalvikur"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.dalvikurbyggd.is/cdn/transforms/Frettamyndir-almennt/_1200x630_crop_center-center_none/IMG_2277.jpg?v=1781626888",
+              "source": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
+              "publisher": "dalvikurbyggd.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11002,7 +11335,16 @@
           "contact": {
             "phone": "430 8564",
             "phoneSource": "https://laug.is/laug/sundlaug-grundarfjardar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.grundarfjordur.is/static/files/images/Iprottamidstod/sundlaug-grundarfjardar-2.jpg",
+              "source": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
+              "publisher": "grundarfjordur.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11143,7 +11485,16 @@
             "phoneSource": "https://laug.is/laug/sundlaug-hafnar-i-hornafirdi",
             "email": "sundlaug@hornafjordur.is",
             "emailSource": "https://laug.is/laug/sundlaug-hafnar-i-hornafirdi"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hornafjordur.is/cdn/transforms/Sundlaug/_360xAUTO_crop_center-center_none/14331/hornafjordur_sumar23-0442_72dpi.avif?v=1777555277",
+              "source": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
+              "publisher": "hornafjordur.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12999,7 +13350,16 @@
           "contact": {
             "phone": "456 2639",
             "phoneSource": "https://laug.is/laug/sundlaug-talknafjardar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/sundlaug-talknafjardar/main.jpg",
+              "source": "https://laug.is/laug/sundlaug-talknafjardar",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13136,7 +13496,16 @@
           "contact": {
             "phone": "480 3890",
             "phoneSource": "https://laug.is/laug/sundlaug-thorlakshafnar"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.olfus.is/static/files/Thjonusta/Ithrottir-og-tomstundir/thorlakshofn-3.jpg",
+              "source": "https://www.olfus.is/is/mannlif/gestir-og-gangandi/sundlaug-thorlakshafnar",
+              "publisher": "olfus.is",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13205,7 +13574,16 @@
           "contact": {
             "phone": "488 2400",
             "phoneSource": "https://laug.is/laug/sundlaug-vestmannaeyja"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/sundlaug-vestmannaeyja/main.jpg",
+              "source": "https://laug.is/laug/sundlaug-vestmannaeyja",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13506,7 +13884,16 @@
           "contact": {
             "phone": "480 6625",
             "phoneSource": "https://laug.is/laug/sundlaugin-a-fludum"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/sundlaugin-a-fludum/main.jpg",
+              "source": "https://laug.is/laug/sundlaugin-a-fludum",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14171,7 +14558,16 @@
           "contact": {
             "phone": "4805530",
             "phoneSource": "https://laug.is/laug/sundlaugin-borg"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.gogg.is/static/files/myndir/20181031_155329.jpg",
+              "source": "https://www.gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug",
+              "publisher": "gogg.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14982,7 +15378,16 @@
           "contact": {
             "phone": "450 8460",
             "phoneSource": "https://laug.is/laug/sundlaugin-flateyri"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.isafjardarbaer.is/static/extras/images/.m/IthrottamidstodFlateyri20.jpg",
+              "source": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar/flateyrarlaug",
+              "publisher": "isafjardarbaer.is",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15059,7 +15464,16 @@
           "contact": {
             "phone": "425 3145",
             "phoneSource": "https://laug.is/laug/sundlaugin-gardi"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/sundlaugin-gardi/main.jpg",
+              "source": "https://laug.is/laug/sundlaugin-gardi",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15262,7 +15676,16 @@
           "contact": {
             "phone": "414 5420",
             "phoneSource": "https://laug.is/laug/sundlaugin-grenivik"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.grenivik.is/static/files/sundlaugmai2022.jpg",
+              "source": "https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/sundlaug",
+              "publisher": "grenivik.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15725,7 +16148,16 @@
           "contact": {
             "phone": "451 3560 ",
             "phoneSource": "https://laug.is/laug/sundlaugin-holmavik"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.strandabyggd.is/cdn/transforms/Starfsfolk/_1200x630_crop_center-center_none/20251006-DSC03599.jpg?v=1774365042",
+              "source": "https://www.strandabyggd.is/thjonusta/ithrottamidstodin-a-holmavik",
+              "publisher": "strandabyggd.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15933,7 +16365,16 @@
             "phoneSource": "https://laug.is/laug/sundlaugin-hrafnagili",
             "email": "sundlaug@esveit.is",
             "emailSource": "https://laug.is/laug/sundlaugin-hrafnagili"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.esveit.is/static/gallery/forsidumyndir/sm/crop-sundlaug_stor.jpg?v=1796713326",
+              "source": "https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar",
+              "publisher": "esveit.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16072,7 +16513,16 @@
           "contact": {
             "phone": "461 2255",
             "phoneSource": "https://laug.is/laug/sundlaugin-hrisey"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/sundlaugin-hrisey/1777857549658-q3x33q.jpg",
+              "source": "https://laug.is/laug/sundlaugin-hrisey",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16215,7 +16665,16 @@
           "contact": {
             "phone": "488 4297",
             "phoneSource": "https://laug.is/laug/sundlaugin-hvolsvelli"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hvolsvollur.is/static/files/Itrottir/20160906_091400.jpg",
+              "source": "https://www.hvolsvollur.is/is/ibuar/ithrottamidstodin/sundlaug",
+              "publisher": "hvolsvollur.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16296,7 +16755,16 @@
             "phoneSource": "https://laug.is/laug/sundlaugin-i-grimsey",
             "email": "sund@akureyri.is",
             "emailSource": "https://laug.is/laug/sundlaugin-i-grimsey"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://akureyri.payload.is/api/media/file/sundlaugin-i-grimsey-2000x924.jpg",
+              "source": "https://www.akureyri.is/grimsey/afthreying/sundlaug",
+              "publisher": "akureyri.is",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16448,7 +16916,16 @@
           "contact": {
             "phone": "440 6220",
             "phoneSource": "https://laug.is/laug/sundlaugin-i-vogum"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vogar.is/static/files/myndir/i-thro-ttamidsto-d-medium-.jpg",
+              "source": "https://www.vogar.is/is/thjonusta/irottir-og-tomstundir/ithrottamidstod-og-sundlaug",
+              "publisher": "vogar.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16779,7 +17256,16 @@
           "contact": {
             "phone": "435 1140",
             "phoneSource": "https://laug.is/laug/sundlaugin-kleppjarnsreykjum"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://assets.laug.is/images/sundlaugin-kleppjarnsreykjum/main.jpg",
+              "source": "https://laug.is/laug/sundlaugin-kleppjarnsreykjum",
+              "publisher": "laug.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17080,7 +17566,16 @@
           "contact": {
             "phone": "483 4113",
             "phoneSource": "https://laug.is/laug/sundlaugin-laugaskardi"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hveragerdi.is/static/extras/images/sundlaugin2.jpg?v=1796713157",
+              "source": "https://www.hveragerdi.is/is/mannlif/hvad-er-i-hvergerdi/sundlaugin-laugaskardi",
+              "publisher": "hveragerdi.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17525,7 +18020,16 @@
           "contact": {
             "phone": "480 3260",
             "phoneSource": "https://laug.is/laug/sundlaugin-stokkseyri"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.arborg.is/media/stofnanir/xlarge/sundlaug-stokkseyri.jpg",
+              "source": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar",
+              "publisher": "arborg.is",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18096,7 +18600,16 @@
           "contact": {
             "phone": "450 8470",
             "phoneSource": "https://laug.is/laug/sundlaugin-thingeyri"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.isafjardarbaer.is/static/extras/images/.m/IthrottamidstodThingeyri19.jpg",
+              "source": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar/thingeyrarlaug",
+              "publisher": "isafjardarbaer.is",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18373,7 +18886,16 @@
             "phoneSource": "https://laug.is/laug/sundlaugin-thorshofn",
             "email": "langanesbyggd@langanesbyggd.is",
             "emailSource": "https://laug.is/laug/sundlaugin-thorshofn"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.langanesbyggd.is/static/files/greta_myndir/Sparimyndir/sundlaug.jpg",
+              "source": "https://www.langanesbyggd.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
+              "publisher": "langanesbyggd.is",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18987,7 +19509,16 @@
                 "url": "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/%C3%9Eingholt/Other/thingholt-centerhotels-reykjavik-thingholt-spa-guests_1920x1080.jpg.webp",
+              "source": "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa",
+              "publisher": "Center Hotels",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },

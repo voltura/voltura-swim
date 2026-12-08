@@ -317,7 +317,16 @@
                 "url": "https://www.ankerskogen.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ankerskogen.no/wp-content/uploads/2020/06/cropped-ankerskogen_sommerkort.jpg",
+              "source": "https://www.ankerskogen.no/",
+              "publisher": "Ankerskogen svømmehall",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -667,7 +676,16 @@
                 "url": "https://www.dyreparken.no/badelandet/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.dyreparken.no/content/uploads/2019/02/DSC_0764_Tweens_2019_BADELAND_DS-768x511.jpg",
+              "source": "https://www.dyreparken.no/badelandet/",
+              "publisher": "Badelandet i Dyreparken",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1199,7 +1217,16 @@
                 "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.narvik.kommune.no/handlers/bv.ashx/i50697f9d-ba75-463f-b22d-9e8934a724cf/w1200/q201/k57b961b93fa2/ballangen-svommehall2-1.jpeg",
+              "source": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",
+              "publisher": "Narvik kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1329,7 +1356,16 @@
                 "url": "https://sor-varanger.kommune.no/tjenester/kommunale-foretak/barentshallene-kf/anlegg-og-haller/barentsbadet/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://sor-varanger.kommune.no/handlers/bv.ashx/iacaee465-491f-4e1b-9b0d-d1403f5af629/w1200/q10528/k2e2835428135/barentsbadet-1024x701.jpg",
+              "source": "https://sor-varanger.kommune.no/tjenester/kommunale-foretak/barentshallene-kf/anlegg-og-haller/barentsbadet/",
+              "publisher": "Barentshallene KF",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1394,7 +1430,16 @@
                 "url": "https://www.bhss.no/utleie/offentlig-bading"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.bhss.no/media/vregg1pi/img_0219.jpg?rxy=0.512,0.5330239534992735&width=1920&height=700&format=webp&v=1dc23d637a47310",
+              "source": "https://www.bhss.no/utleie/offentlig-bading",
+              "publisher": "Beitostølen helsesportsenter",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1510,7 +1555,16 @@
                 "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.narvik.kommune.no/handlers/bv.ashx/id1f5041d-d242-4940-b859-e9135738d2da/w1200/q202/kce1bf3bd44aa/bjerkvik-svommehall-1.jpg",
+              "source": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+              "publisher": "Narvik kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1813,7 +1867,16 @@
                 "url": "https://britannia.no/en/spa/spa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cms.britannia.no/wp-content/uploads/2019/02/Britannia_Spa_photo_Marius_Rua_RUA9514-1024x683.jpg",
+              "source": "https://britannia.no/en/spa/spa",
+              "publisher": "Marius Rua / Britannia Hotel",
+              "caption": "Spaavdelning",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1889,7 +1952,16 @@
                 "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.time.kommune.no/handlers/bv.ashx/i05a5796a-c03c-43a4-bbd2-b277a1207214/w1200/q476/k9f4db8525c29/svommehall-005.jpg",
+              "source": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+              "publisher": "Time kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2019,7 +2091,16 @@
                 "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.baerum.kommune.no/globalassets/tjenester/natur-kultur-og-fritid/svommehaller/svommehaller---bilder/bip-svommehall-utvendig1.jpg?mode=pad&anchor=middlecenter&scale=down&factor=2&width=900",
+              "source": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+              "publisher": "Bærum kommune",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2459,7 +2540,16 @@
                 "url": "https://bolgenbad.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://bolgenbad.no/wp-content/uploads/2022/11/Home-badet2.jpg",
+              "source": "https://bolgenbad.no/",
+              "publisher": "Bølgen bad & aktivitetssenter",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3111,7 +3201,16 @@
                 "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sola.kommune.no/handlers/bv.ashx/i7daa83bc-c55c-4b10-b29f-274ce70d8b4d/w1200/q7356/ka38dc622933f/img_3063.jpg",
+              "source": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+              "publisher": "Sola kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3354,7 +3453,16 @@
                 "url": "https://drammensbadet.no/eknes-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://drammensbadet.no/wp-content/uploads/2024/02/Eknes-jan-2024.jpg",
+              "source": "https://drammensbadet.no/eknes-svommehall/",
+              "publisher": "Eknes svømmehall",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3702,7 +3810,16 @@
                 "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/farrishallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.larvik.kommune.no/media/2770/farrishallen-foto-jarle-a-melby-770x433.jpg?width=720&height=405&format=webp&quality=80&autoorient=true&v=1d853ea7be29850",
+              "source": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/farrishallen/",
+              "publisher": "Jarle A. Melby",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4684,7 +4801,16 @@
               }
             ]
           },
-          "address": "Furumoveien, 3360 Geithus"
+          "address": "Furumoveien, 3360 Geithus",
+          "photos": [
+            {
+              "url": "https://furumo-svommehall.no/wp-content/uploads/2020/08/Oversiktsbilde-Furumo-640x400.jpg",
+              "source": "https://furumo-svommehall.no/",
+              "publisher": "Furumo svømmehall",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5219,7 +5345,16 @@
                 "url": "https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.fyresdal.kommune.no/images/200.34951818193deb62ce1eb7c/1737020610840/Fyresdal%20symjehall.jpg",
+              "source": "https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall",
+              "publisher": "Fyresdal kommune",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5927,7 +6062,16 @@
                 "url": "https://www.stavanger.kommune.no/gamlingen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.stavanger.kommune.no/siteassets/kultur-og-fritid/svommehaller/gamlingen/gamlingen-ovenfra-kvadrat-nett.jpg",
+              "source": "https://www.stavanger.kommune.no/gamlingen/",
+              "publisher": "Stavanger kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6093,7 +6237,16 @@
                 "url": "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/gaustadbadet-svoemmehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.fredrikstad.kommune.no/media/fisjq4ar/gaustadbadet.jpg?cc=0.01596724076704548,0.29440194348643783,0.01685502485795451,0.30260733385731226&width=1280&height=400&v=1db9cc8900e9a70",
+              "source": "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/gaustadbadet-svoemmehall/",
+              "publisher": "Fredrikstad kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6158,7 +6311,16 @@
                 "url": "https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/gimse-svommehall"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.melhus.kommune.no/images/18.4ff8dba919a0f52c85599c7/1761731303095/Gimse_svommehall__MSK.JPG",
+              "source": "https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/gimse-svommehall",
+              "publisher": "Melhus kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6566,7 +6728,16 @@
                 "url": "https://skienfritidspark.no/aktiviteter/haller-og-utleie/kommunale-haller"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://skienfritidspark.no/img/asset/YXNzZXRzL2hhbGxlci9ndWxzZXRoYWxsZW4tKDEpLmpwZw/gulsethallen-%281%29.jpg?fit=crop&fm=webp&w=1600&h=900&s=2d9ddd684dfd91609f0f2794f064f8bd",
+              "source": "https://skienfritidspark.no/aktiviteter/haller-og-utleie/kommunale-haller",
+              "publisher": "Gulset svømmehall",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6631,7 +6802,16 @@
                 "url": "https://www.hardangerbadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hardangerbadet.no/wp-content/uploads/2023/03/3-2-400x250.jpg",
+              "source": "https://www.hardangerbadet.no/",
+              "publisher": "Hardangerbadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6694,7 +6874,16 @@
                 "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.larvik.kommune.no/media/2033/svoemming.jpg",
+              "source": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+              "publisher": "Larvik kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6938,7 +7127,16 @@
             "phoneSource": "https://heitsauna.no/sunde",
             "email": "mail@sundefjordhotel.no",
             "emailSource": "https://heitsauna.no/sunde"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/6a2179aa9762c86b1a316036/1793128471291-LB1W6FBQ7B2FCY77HJJV/Sunde1.png",
+              "source": "https://heitsauna.no/sunde",
+              "publisher": "Heit Sauna",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7474,7 +7672,16 @@
                 "url": "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.asker.kommune.no/globalassets/natur-kultur.-idrett-og-fritid/idrett/holmen-svommehall/holmen-svommehall-hovedbasseng.jpg?mode=crop&quality=80&width=1200&height=675",
+              "source": "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
+              "publisher": "Asker kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8054,7 +8261,16 @@
                 "url": "https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/the-pool-spa"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://imagevault.scandichotels.com/publishedmedia/qml4zbn1zmil1y02yv6e/Hotel_Norge_by_Scandic_spa_pool.jpg",
+              "source": "https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/the-pool-spa",
+              "publisher": "Hotel Norge by Scandic",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8119,7 +8335,16 @@
                 "url": "https://hovden.com/hovden-fjellbad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hovden.com/sites/cb_visithovden/files/styles/slide_medium/public/hovden%20fjellbad_visitsorlandet%20iselinn%20andersen_9.jpg.webp?itok=FgaF8Arb",
+              "source": "https://hovden.com/hovden-fjellbad",
+              "publisher": "Hovden Fjellbad",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8471,7 +8696,16 @@
                 "url": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/hundvag-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.stavanger.kommune.no/siteassets/kultur-og-fritid/svommehaller/hundvag-svommehall-inne.jpg",
+              "source": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/hundvag-svommehall/",
+              "publisher": "Stavanger kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8536,7 +8770,16 @@
                 "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.trondheim.kommune.no/globalassets/10-bilder-og-filer/10-byutvikling/trondheim-bydrift/img_3489.jpg?mode=crop&scale=both&quality=80&format=webp&width=1920",
+              "source": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+              "publisher": "Trondheim kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8619,7 +8862,16 @@
                 "url": "https://www.hoyanger.kommune.no/hoyangerbadet/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hoyanger.kommune.no/handlers/bv.ashx/e1/i0b91f6c9-bfe5-47d6-8659-da2c34b9ad43/w396/h222/k3b452d31c8c7/opning-hoyangerbadet-044.jpg",
+              "source": "https://www.hoyanger.kommune.no/hoyangerbadet/",
+              "publisher": "Høyanger kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8844,7 +9096,16 @@
                 "url": "https://www.jessheimbadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://jessheimbadet-no.s3.amazonaws.com/images/frontpage_hinderloype_qmLxIqv.2e16d0ba.fill-1200x630.jpg",
+              "source": "https://www.jessheimbadet.no/",
+              "publisher": "Jessheimbadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8909,7 +9170,16 @@
                 "url": "https://jorekstad.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.jorekstad.no/wp-content/uploads/2026/03/jorekstad-fritidsbad-utendorsanlegg.jpg",
+              "source": "https://jorekstad.no/",
+              "publisher": "Jorekstad Fritidsbad",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9045,7 +9315,16 @@
                 "url": "https://www.karmoy.kommune.no/innbygger/kultur-og-fritid/karmoyhallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.karmoy.kommune.no/handlers/bv.ashx/e1/ifbc9de7d-1df1-49fe-9cc4-0e2192814d4e/w1200/h630/k3bb85fc1a543/karmoyhallen-73-9.jpg",
+              "source": "https://www.karmoy.kommune.no/innbygger/kultur-og-fritid/karmoyhallen/",
+              "publisher": "Karmøy kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9273,7 +9552,16 @@
           "contact": {
             "email": "post@hellandbadstue.no",
             "emailSource": "https://hellandbadstue.no/"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.sanity.io/images/4olwmjjr/production/28bc63f9c4dec77a5ea3340bc034f9a1d66f93e6-1844x853.png?auto=format&fit=max&q=75&rect=0,48,1844,805&w=1844",
+              "source": "https://hellandbadstue.no/",
+              "publisher": "Helland badstuforening",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9711,7 +9999,16 @@
                 "title": "Publikumsbading og åpningstider"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.fredrikstad.kommune.no/media/xpfpilag/3p5a2737-copy.jpg?cc=0,0.10664483995730895,0,0.42460516004269105&width=1280&height=400&v=1db9cc8900c9ea0",
+              "source": "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
+              "publisher": "Fredrikstad kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9781,6 +10078,15 @@
           "location": [
             58.84812075821773,
             9.39962814317771
+          ],
+          "photos": [
+            {
+              "url": "https://www.krageroresort.no/wp-content/uploads/KrageroSpa-MortenBergene-68.jpg-scaled.jpg",
+              "source": "https://www.krageroresort.no/en/spa-2/",
+              "publisher": "Morten Bergene / Kragerø Resort",
+              "caption": "Spaavdelning",
+              "cover": true
+            }
           ]
         }
       ]
@@ -10513,7 +10819,16 @@
             "phoneSource": "https://kvildeg.no/asset/devold",
             "email": "post@kvildeg.no",
             "emailSource": "https://kvildeg.no/asset/devold"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.sanity.io/images/gstliq0q/production/2f2730b09f2191532fc844b9c7c28760d006af7e-1536x2048.jpg?auto=format&fit=max&q=75&rect=0,227,1536,1267&w=1536",
+              "source": "https://kvildeg.no/asset/devold",
+              "publisher": "Kvile Badstu",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10578,7 +10893,16 @@
                 "url": "https://kvinabadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kvinabadet.no/handlers/bv.ashx/ic2a5fd18-9d97-406c-a4ac-33df6309f183/w1920/k5b1503257932/kvinabadet-sklie-stupetaern.jpg",
+              "source": "https://kvinabadet.no/",
+              "publisher": "Kvinabadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11172,7 +11496,16 @@
                 "url": "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vestvagoy.kommune.no/handlers/bv.ashx/i83d8a166-ab07-4d54-a88b-5cd5280b0769/w1200/q7859/k56462465fefb/lofotenarena_foto-dorota-milewicz_2-dm_07380.jpg",
+              "source": "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+              "publisher": "Vestvågøy kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11237,7 +11570,16 @@
                 "url": "https://www.lustrabadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/61f93be8ad75195f57fbe332/a01b63c4-66e2-4387-8f69-ca44d806bca7/%237_ferdig.jpg",
+              "source": "https://www.lustrabadet.no/",
+              "publisher": "Lustrabadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11937,7 +12279,16 @@
                 "url": "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ringsaker.kommune.no/images/200.6ca3585b19980e967c037e55/1759241822424/Mj%C3%B8sbadet.jpg",
+              "source": "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+              "publisher": "Ringsaker kommune",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12071,7 +12422,16 @@
                 "url": "https://www.moldebadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.moldebadet.no/handlers/bv.ashx/i026e0dd0-6ad5-4555-8ebf-2e31a6130c22/w1920/k1c9c59209988/erbi_130612moldebadet4751-2.jpg",
+              "source": "https://www.moldebadet.no/",
+              "publisher": "Moldebadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12211,7 +12571,16 @@
                 "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.baerum.kommune.no/globalassets/tjenester/natur-kultur-og-fritid/svommehaller/nadderudhallen/nadderudhallen-baerum-kommune-4.jpg?anchor=middlecenter&mode=crop&width=1500&height=700",
+              "source": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+              "publisher": "Bærum kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12276,7 +12645,16 @@
                 "url": "https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/svommehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/ssp/image/fetch/w_654,h_368,c_fill/https://testweb.nannestad.kommune.no//contentassets/31625228f9bf4659942ecd726f1921f8/stupetarn.jpg",
+              "source": "https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/svommehallen/",
+              "publisher": "Nannestad kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12348,7 +12726,16 @@
                 "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/narvik-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.narvik.kommune.no/handlers/bv.ashx/e1/i8f903082-8213-431c-962e-316455e22b8c/w1200/h630/k9f6c68e2c884/narvik-svommehall_0375.jpg",
+              "source": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/narvik-svommehall/",
+              "publisher": "Narvik kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12573,7 +12960,16 @@
                 "url": "https://www.molde.kommune.no/artikkel.aspx?AId=58&MId1=1035"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.molde.kommune.no/handlers/bv.ashx/i39192091-f9bf-4ecf-a99c-635b73c484d0/w1200/q14340/k2d1b16f1cec5/eidsvag-svommehall.jpg",
+              "source": "https://www.molde.kommune.no/kultur-idrett-og-fritid/fritid/svommehall-eidsvag/",
+              "publisher": "Molde kommune",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12638,7 +13034,16 @@
                 "url": "https://bodospektrum.no/nordlandsbadet/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://bodospektrum.no/wp-content/uploads/2023/11/20231117_105910.jpg",
+              "source": "https://bodospektrum.no/nordlandsbadet/",
+              "publisher": "Nordlandsbadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12707,7 +13112,16 @@
                 "url": "https://www.nordlysbadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.nordlysbadet.no/wp-content/uploads/2020/04/Nordlysbadet-nordlys.jpg",
+              "source": "https://www.nordlysbadet.no/",
+              "publisher": "Nordlysbadet",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12781,7 +13195,16 @@
                 "url": "https://nordnessjobad.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://adoarena-no.s3.amazonaws.com/images/nattbading.f3aaab78.fill-1200x630.jpg",
+              "source": "https://nordnessjobad.no/",
+              "publisher": "Nordnes sjøbad",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12998,7 +13421,16 @@
                 "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.naroysund.kommune.no/handlers/bv.ashx/ib22b4d17-0dc7-48ba-aa16-b1a939f89f6c/w1200/q1598/k1ebbec1bc751/dji_0263.JPG",
+              "source": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+              "publisher": "Nærøysund kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13943,7 +14375,16 @@
                 "title": "Basseng og temperaturer"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/60850952f186c82f77b9995e/1621570776789-4VR84YVWG9RN395R9B2C/Pirbadet-FotoKnoff-sven-erik-knoff-3005.jpg",
+              "source": "https://www.pirbadet.no/",
+              "publisher": "Sven-Erik Knoff / Pirbadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14142,7 +14583,16 @@
                 "url": "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.halden.kommune.no/handlers/bv.ashx/e1/if1584b15-5e84-4a76-a85b-d515cd77f68d/w1440/q17855/kc93d92c87254/remmen1.jpg",
+              "source": "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/",
+              "publisher": "Halden kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14545,7 +14995,16 @@
                 "url": "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/risenga-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.asker.kommune.no/contentassets/3f0113860d264d25a1697e0282657f3b/risengash.jpg?mode=crop&quality=80&width=1200&height=675",
+              "source": "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/risenga-svommehall/",
+              "publisher": "Asker kommune",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14697,6 +15156,15 @@
           "location": [
             59.43928375235575,
             10.663257177786722
+          ],
+          "photos": [
+            {
+              "url": "https://static.thatsup.website/608/104515/responsive-images/FXT49946___media_library_original_4000_2667.jpg?v=1793104466",
+              "source": "https://hotelriviera.no/en/day-spa",
+              "publisher": "Hotel Riviera",
+              "caption": "Simbassäng",
+              "cover": true
+            }
           ]
         }
       ]
@@ -15244,7 +15712,16 @@
                 "url": "https://www.roabadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.roabadet.no/wp-content/uploads/2024/12/Roabadet_Badeland_web_brp-1-768x768.webp",
+              "source": "https://www.roabadet.no/",
+              "publisher": "Røabadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15313,6 +15790,15 @@
           "location": [
             59.7325785244814,
             11.743389795309259
+          ],
+          "photos": [
+            {
+              "url": "https://www.romskogspa.no/media/posts/63/responsive/spa_topp-dag-w_2000.jpg",
+              "source": "https://romskogspa.no/dagspa/",
+              "publisher": "Rømskog Hotell Spa & Resort",
+              "caption": "Simbassäng",
+              "cover": true
+            }
           ]
         }
       ]
@@ -15638,7 +16124,16 @@
                 "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/ssp/image/fetch/w_833/http://www.sarpsborg.com/globalassets/bilder/bygninger-og-anlegg/idrettsanlegg/svommehall1-foto-oc-foss.jpg",
+              "source": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+              "publisher": "Sarpsborg svømmehall",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15703,7 +16198,16 @@
                 "url": "https://saudahallen.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://saudahallen.no/wp-content/uploads/2018/12/IMG_7516.jpg",
+              "source": "https://saudahallen.no/",
+              "publisher": "Saudahallen",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15833,7 +16337,16 @@
                 "url": "https://skienfritidspark.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://skienfritidspark.no/img/asset/YXNzZXRzL3ZzLTM0LmpwZw/vs-34.jpg?w=1920&h=1080&fit=crop-53-97-1&fm=webp&q=75&s=bc0c8deadaa29989b633108c8b0f505c",
+              "source": "https://skienfritidspark.no/",
+              "publisher": "Skien fritidspark",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16274,7 +16787,16 @@
               }
             ]
           },
-          "spaSource": "https://www.solastrandhotel.no/sola-strand-spa"
+          "spaSource": "https://www.solastrandhotel.no/sola-strand-spa",
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/602bc4cf04b36d0a00c132da/1750862519657-HJ3XLVQEU7GA5YPDA3BC/Sola_Strand_April21_372.jpg",
+              "source": "https://www.solastrandhotel.no/sola-strand-spa",
+              "publisher": "Sola Strand Hotel",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16508,7 +17030,16 @@
                 "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sola.kommune.no/handlers/bv.ashx/i08140856-fb29-434f-a951-eda913dfa828/w1200/q26145/k5dd2648b6ecf/20260618_081719927_ios-1.jpg",
+              "source": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+              "publisher": "Sola kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17316,7 +17847,16 @@
                 "url": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/stavanger-svommehall2/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.stavanger.kommune.no/siteassets/kultur-og-fritid/kultur/kunst-i-stavanger-svommehall/stavanger-svommehall-fasade.jpg",
+              "source": "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/stavanger-svommehall2/",
+              "publisher": "Stavanger kommune",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -17499,7 +18039,16 @@
                 "url": "https://www.arendal.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller-og-basseng/stinta-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.arendal.kommune.no/handlers/bv.ashx/i2791f750-1683-4933-9dc3-3c8719c0f425/w1200/q1226/k19d0205b5d8d/stinta_svommehall_785.jpg",
+              "source": "https://www.arendal.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller-og-basseng/stinta-svommehall/",
+              "publisher": "Arendal kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18173,7 +18722,16 @@
                 "url": "https://www.strynkulturhus.no/informasjon/om-symjehallen"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.sanity.io/images/y0a86khn/production/6174cdfceeb3037020026d96d104ce02bac49517-2000x1332.jpg?w=1450&auto=format",
+              "source": "https://www.strynkulturhus.no/informasjon/om-symjehallen",
+              "publisher": "Stryn symjehall",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18385,7 +18943,16 @@
                 "url": "https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sunndal.kommune.no/handlers/bv.ashx/e1/i1c06826b-891c-4b1b-9d13-47263c095c29/w1200/h630/k1b2c79477bd3/sunndal-svommehall-2.jpg",
+              "source": "https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",
+              "publisher": "Sunndal kommune",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18579,7 +19146,16 @@
                 "url": "https://www.surnadal.kommune.no/tenester/kultur-idrett-og-fritid/idrettsaktivitetar-og-anlegg/idrettsanlegg/svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.surnadal.kommune.no/handlers/bv.ashx/i750b257a-1b88-4a95-8cff-2df57441c067/w1179/h680/q2993/k11b0558e6910/svommehallen-2024.jpg",
+              "source": "https://www.surnadal.kommune.no/tenester/kultur-idrett-og-fritid/idrettsaktivitetar-og-anlegg/idrettsanlegg/svommehall/",
+              "publisher": "Surnadal kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18917,7 +19493,16 @@
                 "url": "https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sor-odal.kommune.no/getfile.php/13119423-1742827281/Sor-Odal/Kultur-idrett-fritid/Idrett%20og%20friluftsliv/Svommehallen_Skarnes/Image%20%288%29.jpeg%20%28optimized_original%29.webp",
+              "source": "https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/",
+              "publisher": "Sør-Odal kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19053,7 +19638,16 @@
                 "url": "https://sorlandsbadet.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://sorlandsbadet.no/wp-content/uploads/2025/11/DSC_2447-scaled.jpg",
+              "source": "https://sorlandsbadet.no/",
+              "publisher": "Sørlandsbadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19319,7 +19913,16 @@
                 "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sola.kommune.no/handlers/bv.ashx/i4f2d3716-08a3-4a5d-a4e0-b6bc4308cdff/w1200/q7357/kf0f3c594fa16/pano_20190617_075834_resized_20190617_080823754-002.jpg",
+              "source": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+              "publisher": "Sola kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19662,6 +20265,15 @@
           "location": [
             59.791640786919345,
             10.820034533546908
+          ],
+          "photos": [
+            {
+              "url": "https://thewell.no/media/vngbdc5u/japansk-sauna-the-well.jpg",
+              "source": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+              "publisher": "The Well",
+              "caption": "Bastu",
+              "cover": true
+            }
           ]
         }
       ]
@@ -19776,7 +20388,16 @@
             "text": "Dusjanlegget i garderobene er stengt inntil videre. Ny åpningsdato er ikke bekreftet.",
             "url": "https://www.tingvoll.kommune.no/aktuelt/pressemelding-fra-tingvoll-kommune-pavist-legionella.10155.aspx",
             "from": "2026-11-09"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.tingvoll.kommune.no/handlers/bv.ashx/icaee22a7-29d0-407e-b0c4-6a4031106b1d/w1200/q588/k3784ddaa1c9b/img20221117182321-1.jpg",
+              "source": "https://www.tingvoll.kommune.no/tjenester/natur-kultur-og-fritid/idrettshaller-og-svommehall/tingvoll-svommehall/",
+              "publisher": "Tingvoll Røde Kors",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19890,7 +20511,16 @@
             "notes": [
               "Barn som sym åleine, må gå i minst 6. trinn og vere symjedyktige. Ei badetid varer 50 minutt pluss dusj."
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vestnes.kommune.no/handlers/bv.ashx/e1/i99a83e14-c2e1-4403-8a56-e3af4431c898/w1200/h630/kf8eebfc55d04/svommehall-tomrefjord.jpg",
+              "source": "https://www.vestnes.kommune.no/tenester/kultur-idrett-og-fritid/idrett/svomming/tomrefjord-svommehall/",
+              "publisher": "Tomrefjord IL",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20482,7 +21112,16 @@
                 "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.tonsberg.kommune.no/handlers/bv.ashx/i508f9a27-bd07-48e5-a1ea-7bddd1ffa40b/w1200/q6941/k5045e3a864ae/tonsberg-svommehall-nedre-basseng.jpg",
+              "source": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/",
+              "publisher": "Tønsberg kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21270,7 +21909,16 @@
                 "url": "https://www.ulsteinarena.no/ulsteinbadet"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/661e27a1d7dce8234ab01a89/b43eba96-ff88-40d2-898d-377a784b525f/Ulsteinbadet%C2%A9Fotograf-Cecilie-Hatl%C3%B8y-%284%29-web.jpg",
+              "source": "https://www.ulsteinarena.no/ulsteinbadet",
+              "publisher": "Cecilie Hatløy / Ulsteinbadet",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21480,7 +22128,16 @@
                 "url": "https://www.vardo.kommune.no/tjenester/kultur-idrett-og-fritid/idrettsanlegg/svommehall"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vardo.kommune.no/images/200.56ecbac619afcdbda3113c8/1765965057062/Sv%C3%B8mmebassenget.jpg",
+              "source": "https://www.vardo.kommune.no/tjenester/kultur-idrett-og-fritid/idrettsanlegg/svommehall",
+              "publisher": "Vardø kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21545,7 +22202,16 @@
                 "url": "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vennesla.kommune.no/handlers/bv.ashx/ia65c0945-1ad8-4bf5-b8fb-f072ccf906b0/w1920/k02fda5b6437f/svommehall-oversikt.jpg",
+              "source": "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/",
+              "publisher": "Vennesla kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21671,7 +22337,16 @@
                 "url": "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sommerrohouse.com/wp-content/uploads/2023/07/2021.05.05-Jan-Thomas-Sommerro-2495-754x1130.jpg",
+              "source": "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
+              "publisher": "Sommerro",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22825,7 +23500,16 @@
                 "url": "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.rauma.kommune.no/handlers/bv.ashx/ia2e34f00-6287-46fb-b060-3ca0834afa62/w1920/h1080/q2918/k97d7f2862cfc/stor_a2e34f00-6287-46fb-b060-3ca0834afa62.jpg",
+              "source": "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
+              "publisher": "Rauma kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22898,7 +23582,16 @@
                 "url": "https://www.ardal.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idrett-og-fritid/idrettsanlegg/basseng/ardalshallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.ardal.kommune.no/handlers/bv.ashx/i033c5ab7-424a-4dad-b499-946b5aff5884/w1200/q96/k2505b2c0ee40/basseng-ardalshallen.jpg",
+              "source": "https://www.ardal.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idrett-og-fritid/idrettsanlegg/basseng/ardalshallen/",
+              "publisher": "Årdal kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -22963,7 +23656,16 @@
                 "url": "https://www.asnes.kommune.no/tjenester/kultur-idrett-og-fritid/asnes-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.asnes.kommune.no/handlers/bv.ashx/i92032d65-c11d-4d5a-86cc-7e65926ce47e/w2048/kffdfe73ae508/asnes-svommehall-86-b.jpg",
+              "source": "https://www.asnes.kommune.no/tjenester/kultur-idrett-og-fritid/asnes-svommehall/",
+              "publisher": "Åsnes kommune",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23285,7 +23987,16 @@
               }
             ],
             "notes": []
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.sanity.io/images/zs15r63j/production/f960ea8c82984f8a0631543e6f37929e4769111e-4032x3024.jpg?auto=format&fit=max&q=75&w=800",
+              "source": "https://budbadstue.no/",
+              "publisher": "Bud Sauna",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23423,7 +24134,16 @@
               }
             ],
             "notes": []
-          }
+          },
+          "photos": [
+            {
+              "url": "https://i0.wp.com/svettsjo.com/wp-content/uploads/2026/03/badstue-utvendig.jpg?fit=1440%2C1920&ssl=1",
+              "source": "https://svettsjo.com/",
+              "publisher": "Svett & Sjø",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -23824,7 +24544,16 @@
             "notes": [
               "Badstova kan bestillast av alle. Bestilling utan hotellopphald gjeld grupper på 2–8."
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://valldalfjordhotell.no/wp-content/uploads/sites/11/2026/09/Foto_Kalim_Tulpatowicz_kokk_15-e1788439273770-1024x875.jpg.webp",
+              "source": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+              "publisher": "OPPKOK",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     }

@@ -1,6 +1,7 @@
 import reviewedPhotos from "../data/reviewed-photos.json" with { type: "json" };
 
 export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
+  let added = 0;
   for (const facility of facilities) for (const section of facility.sections) {
     const additions = sources[section.id];
     if (!Array.isArray(additions) || !additions.length) continue;
@@ -16,5 +17,7 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
     }
     if (!extra.length) continue;
     section.photos = [...photos, ...extra];
+    added += extra.length;
   }
+  return added;
 }
