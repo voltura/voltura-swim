@@ -3345,7 +3345,16 @@
           "contact": {
             "phone": "451 3380",
             "phoneSource": "https://laug.is/laug/gvendarlaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--A99PxIG8--/c_fill%2Cdpr_auto%2Cf_auto%2Cq_auto%3Aeco%2Cw_1280/v1/ServiceProviders/pv8or8zwbcph2hfizrjs",
+              "source": "https://www.vestfjardaleidin.is/is/thjonusta/laugarholl-swimming-pool",
+              "publisher": "vestfjardaleidin.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7149,7 +7158,16 @@
                 "url": "https://www.westfjords.is/en/place/pollurinn"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://gti.images.tshiftcdn.com/869224/x/0/pollurinn-swimming-pool-talknafjordur-westfjords-summer-wm-1.jpg?ixlib=php-3.3.0",
+              "source": "https://guidetoiceland.is/travel-iceland/drive/pollurinn-hot-springs",
+              "publisher": "guidetoiceland.is",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7523,7 +7541,16 @@
           "contact": {
             "phone": "8921545",
             "phoneSource": "https://laug.is/laug/reykjafjardarlaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://marinatravel.is/wp-content/uploads/2021/08/reykjafjardarlaug.jpg",
+              "source": "https://marinatravel.is/reykjafjardarlaug/",
+              "publisher": "marinatravel.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },

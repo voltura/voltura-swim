@@ -637,7 +637,23 @@
                 "url": "https://austratt.actorsmartbook.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://premium.vgc.no/v2/images/4f588850-48c9-4507-bc59-9daf1816f037?fit=crop&format=auto&h=1267&s=c7059136d3b678607397edea1d59b4273be42269&w=1900",
+              "source": "https://www.aftenbladet.no/lokalt/i/gWWBo5/stor-rift-om-plassen-i-ny-svoemmehall-paa-austraatt",
+              "publisher": "aftenbladet.no",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://premium.vgc.no/v2/images/ac0ea50f-356c-47cb-8a8f-1ac828e4d019?fit=crop&format=auto&h=1267&s=b7aa2a21b498daa9836498a67687c136203b97e9&w=1900",
+              "source": "https://www.aftenbladet.no/lokalt/i/gWWBo5/stor-rift-om-plassen-i-ny-svoemmehall-paa-austraatt",
+              "publisher": "aftenbladet.no",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -1042,7 +1058,30 @@
             "phoneSource": "https://badeparken.no/badeparken",
             "email": "q.badeparken@strawberry.no",
             "emailSource": "https://badeparken.no/badeparken"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://static.thatsup.website/512/55229/_DSF1580-HDR.jpg?v=1742569199",
+              "source": "https://badeparken.no/apningstider-og-priser",
+              "publisher": "badeparken.no",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            },
+            {
+              "url": "https://static.thatsup.website/512/55213/_DSF1133.jpg?v=1742568867",
+              "source": "https://badeparken.no/apningstider-og-priser",
+              "publisher": "badeparken.no",
+              "caption": "Vattenrutschbana",
+              "cover": false
+            },
+            {
+              "url": "https://thatsup.website/storage/512/55226/responsive-images/_DSF1455___media_library_original_2176_1451.jpg",
+              "source": "https://badeparken.no/",
+              "publisher": "badeparken.no",
+              "caption": "Lekbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -1327,7 +1366,23 @@
                 "url": "https://www.bardu.kommune.no/barduhallen.533378.no.html"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.bardu.kommune.no/getfile.php/5389980.181.jipsznbmbzktkq/Sv%C3%B8mmehall%2B7.jpg",
+              "source": "https://www.bardu.kommune.no/offentlig-bading.543611.no.html",
+              "publisher": "bardu.kommune.no",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://img1.custompublish.com/getfile.php/5254827.181.k777zslkqqz7pj/Sv%C3%B8mmehall%2B1.jpg?return=www.bardu.kommune.no",
+              "source": "https://www.bardu.kommune.no/renovering-av-svoemmehallen.543616.no.html",
+              "publisher": "bardu.kommune.no",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -2977,7 +3032,8 @@
             {
               "url": "https://dx-cw-static-files.imgix.net/419/volleyballnett-bassenget.png",
               "caption": "Bassenget i Aukra kulturhus",
-              "source": "https://aukrakulturhus.no/bassenget"
+              "source": "https://aukrakulturhus.no/bassenget",
+              "cover": true
             }
           ]
         }
@@ -3764,7 +3820,23 @@
                 "url": "https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://prokomsaas.blob.core.windows.net/bookup/Private/ykxvkdtfxu/SH_stort%20basseng_d057be.jpg",
+              "source": "https://www.bookup.no/utleie/Index/3444",
+              "publisher": "Elverum kommune / Bookup",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://tellusdmsmedia.newmindmedia.com/wsimgs/Untitled-1_639243803.jpg",
+              "source": "https://visitostnorge.no/listing/elverum-sv%C3%B8mmehall/295203306/",
+              "publisher": "Visit Øst-Norge",
+              "caption": "Lekbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -4318,7 +4390,30 @@
                 "url": "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.lorenskog.kommune.no/handlers/bv.ashx/i4dec7486-744c-40a2-95cc-ff6937b5d603/w1200/q11229/k43dce1fab3bd/svommehall.JPG",
+              "source": "https://www.lorenskog.kommune.no/fjellhamar-skole/aktuelt/fjellhamar-arena.144349.aspx",
+              "publisher": "lorenskog.kommune.no",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250%2Ch_610%2Cc_fill/https%3A/prokomsaas.blob.core.windows.net/bookup/Private/mqleryelnc/Fjellhamar-arena-32-26667523-Foto_Farid_Dino_Omer_fff5fd.jpg",
+              "source": "https://www.bookup.no/utleie/Index/5038",
+              "publisher": "bookup.no",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://prokomsaas.blob.core.windows.net/bookup/Private/tmovjfyuln/Fjellhamar-arena-27-26667521-Foto_Farid_Dino_Omer_954128.jpg",
+              "source": "https://www.bookup.no/utleie/Index/5037",
+              "publisher": "bookup.no",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -5695,7 +5790,16 @@
                 "url": "https://fordehuset.no/symjehallen"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://mff.dx.no/94925.jpg?auto=compress&crop=faces%2Ctop&fit=crop&h=1080&w=1920",
+              "source": "https://fordehuset.no/familiebading-fm6c4y/",
+              "publisher": "fordehuset.no",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6756,7 +6860,16 @@
                 "url": "https://www.grimstad.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://vcdn.polarismedia.no/ef28ef90-a378-4cca-a5bb-ae736c3404c6?fit=crop&q=80&tight=false&w=1000",
+              "source": "https://www.gat.no/sport/i/QynpPA/haaper-aa-fylle-hallen-i-hoest",
+              "publisher": "gat.no",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8493,7 +8606,23 @@
                 "url": "https://www.horten.kommune.no/kultur-idrett-og-fritid/idrett-og-friluftsliv/horten-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://hortensk.no/sk_content/uploads/19052025-155358-5-scaled.jpg",
+              "source": "https://hortensk.no/om-oss/horten-svommehall/",
+              "publisher": "hortensk.no",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://hortensk.no/sk_content/uploads/IMG_0139-scaled.jpg",
+              "source": "https://hortensk.no/om-oss/horten-svommehall/",
+              "publisher": "hortensk.no",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -9946,7 +10075,16 @@
                 "url": "https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.porsgrunn.kommune.no/media/4507/kjoelnesbadet-nm-2021.jpeg?rmode=min&width=1440",
+              "source": "https://www.porsgrunn.kommune.no/kultur-idrett-og-fritid/aktuelt/porsgrunn-er-vertskap-for-nm-i-svoemming/",
+              "publisher": "porsgrunn.kommune.no",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10011,7 +10149,16 @@
                 "url": "https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/kultur-og-fritidsaktiviteter/svommehaller-og-bad/folkebadet-pa-knapstad/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://prokomsaas.blob.core.windows.net/bookup/Private/npanfqnitu/Inngang%20sv%C3%B8mmehall%20Knapstad_fdbc20.jpg",
+              "source": "https://www.bookup.no/utleie/Index/1815",
+              "publisher": "bookup.no",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11376,7 +11523,16 @@
                 "url": "https://www.lsvk.no/publikumsbading-2/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.lsvk.no/wp-content/uploads/2022/12/20221214_185326812_iOS.jpg",
+              "source": "https://www.lsvk.no/julepremiefesten-2022/",
+              "publisher": "lsvk.no",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13973,7 +14129,16 @@
                 "url": "https://namsos.kommune.no/oasen-namsos/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://namsos.kommune.no/handlers/bv.ashx/i04165e97-9942-4831-b85b-744083e0334c/w1280/h720/kf54ca1919a8e/oasen.jpg",
+              "source": "https://namsos.kommune.no/bli-kjent-med-namsos/ny-i-namsos/",
+              "publisher": "namsos.kommune.no",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16874,7 +17039,23 @@
                 "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.time.kommune.no/handlers/bv.ashx/i766ef3fd-6406-4620-8af1-b258a83aba2a/w1000/h1000/q3086/kc33eb4b2d630/img_1736.JPG",
+              "source": "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+              "publisher": "time.kommune.no",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://www.time.kommune.no/handlers/bv.ashx/i5d2d68d1-4774-4f51-8ea1-959478d80c33/w1920/h1080/q3084/kdef7fa2a4757/img_1741.JPG",
+              "source": "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+              "publisher": "time.kommune.no",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -17154,7 +17335,16 @@
                 "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://st-bergenvestsvoemmeklubb.nf.cdn.netflexapp.com/media/rc/856x482/1748415532/20250525t084737-fanacup-pa4-3608.jpg",
+              "source": "https://www.bvsk.no/artikkel/fana-sparebank-cup-2025-svoemmefest-i-slaatthaughallen/",
+              "publisher": "bvsk.no",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18597,7 +18787,16 @@
                 "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://st-bergensvommeclub.nf.cdn.netflexapp.com/media/rc/1296x729/1754979805/309383774-5825935040784259-2270363880855844107-n.jpg",
+              "source": "https://www.bsc1908.com/artikler/bsc-blir-vertskap-for-stemmemyren/",
+              "publisher": "bsc1908.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19304,7 +19503,16 @@
                 "url": "https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250%2Ch_610%2Cc_fill/https%3A/prokomsaas.blob.core.windows.net/bookup/Private/irixecakege/_DSC6417_7a020a.jpg",
+              "source": "https://www.bookup.no/utleie/Index/767",
+              "publisher": "bookup.no",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19673,7 +19881,23 @@
               }
             ]
           },
-          "address": "Lisjebøvegen 10B, 6091 Fosnavåg"
+          "address": "Lisjebøvegen 10B, 6091 Fosnavåg",
+          "photos": [
+            {
+              "url": "https://static.wixstatic.com/media/90bf20_9f0b18dcf52d4729b4f4b5b281473fde~mv2.jpg/v1/fill/w_640%2Ch_482%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/90bf20_9f0b18dcf52d4729b4f4b5b281473fde~mv2.jpg",
+              "source": "https://www.sunnmorsbadet.no/bu-bad-og-et",
+              "publisher": "sunnmorsbadet.no",
+              "caption": "Lekbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://static.wixstatic.com/media/2ad4ec_d15ca105be824c81b25b35e6a136f0b3~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/2ad4ec_d15ca105be824c81b25b35e6a136f0b3~mv2.jpg",
+              "source": "https://www.sunnmorsbadet.no/prisar",
+              "publisher": "sunnmorsbadet.no",
+              "caption": "Lekbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -23047,7 +23271,16 @@
                 "url": "https://ovre-eiker.kommune.no/tjenester/kultur-og-fritid/idrett-og-aktivitet/svommehaller/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://prokomsaas.blob.core.windows.net/bookup/Private/vpkaygtvsc/Sv%C3%B8mmehallen%20fylles%20med%20vann%20igjen%20foto%20SRB%20lite_377a_3276f0.jpg",
+              "source": "https://www.bookup.no/utleie/Index/1213",
+              "publisher": "bookup.no",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24169,7 +24402,23 @@
             "from": "2026-04-13",
             "text": "Stengt for rehabilitering. Offentlig bading er flyttet til Oltedal. Gjenåpningsdato er ikke fastsatt.",
             "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp.533783.aspx"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250%2Ch_610%2Cc_fill/https%3A/prokomsaas.blob.core.windows.net/bookup/Private/laawehhrzk/aalgaardsvommehallinne_c97b.jpg",
+              "source": "https://www.bookup.no/utleie/Index/1099",
+              "publisher": "bookup.no",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250%2Ch_610%2Cc_fill/https%3A/prokomsaas.blob.core.windows.net/bookup/Private/laawehhrzk/algard-svommehall-GK-00438-%20Foto_Geir_EinarsenBU_d7aa.jpg",
+              "source": "https://www.bookup.no/utleie/Index/1099",
+              "publisher": "bookup.no",
+              "caption": "Exteriör",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -25311,6 +25560,7 @@
               "url": "https://meretesgarden.no/wp-content/uploads/2017/09/badstue01-1-of-1.jpg",
               "source": "https://meretesgarden.no/english/meditation-yoga-spa/",
               "publisher": "Meretes Garden",
+              "preview": "https://meretesgarden.no/wp-content/uploads/2017/09/badstue01-1-of-1-1024x683.jpg",
               "caption": "Bastu",
               "cover": true
             }

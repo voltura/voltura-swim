@@ -2244,6 +2244,12 @@
       "source": "https://www.urheiluhallit.fi/hallit/siltamaki/",
       "publisher": "Helsinki",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/11/siltamaki_ylakuva_1958x745px.jpg",
+      "source": "https://www.urheiluhallit.fi/hallit/siltamaki/",
+      "publisher": "Urheiluhallit",
+      "caption": "Simbassäng"
     }
   ],
   "fi-tammisaaren-uimahalli": [
@@ -2967,6 +2973,18 @@
       "source": "https://kaupunginosat.fi/vuosaari/sannan-sauna/",
       "publisher": "kaupunginosat.fi",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://kaupunginosat.fi/vuosaari/wp-content/uploads/sites/7/2023/05/Sauna_loyly_1-1536x1152.jpg",
+      "source": "https://kaupunginosat.fi/vuosaari/sannan-sauna/",
+      "publisher": "Vuosaaren kaupunginosasivusto",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://kaupunginosat.fi/vuosaari/wp-content/uploads/sites/7/2025/01/Talviuinti_laituri-merelta-1536x896-2.jpg",
+      "source": "https://kaupunginosat.fi/vuosaari/sannan-sauna/",
+      "publisher": "Vuosaaren kaupunginosasivusto",
+      "caption": "Badbrygga"
     }
   ],
   "fi-vesiliikuntakeskus-kaukavesi": [
@@ -4630,6 +4648,13 @@
       "url": "https://api.hel.fi/servicemap/v2/unit/41835/picture/",
       "source": "https://palvelukartta.hel.fi/fi/unit/41835",
       "publisher": "Helsinki",
+      "preview": "https://www.myhelsinki.fi/wp-content/uploads/2024/09/e76d9b69-4157-4484-9e25-40b15b4dd9e5.jpg",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://stplattaprod.blob.core.windows.net/etusivu64e62prod/styles/1_5_863w_576h/azure/jpg-1_itakeskuksen_uimahalli_2021_kuva_maarit_hohteri_2021_53_alle2mt.jpg?h=e5aec6c8&itok=zEAXgqTk",
+      "source": "https://www.hel.fi/en/news/new-signs-in-itakeskus-swimming-hall",
+      "publisher": "Maarit Hohteri / Helsingin kaupunki",
       "caption": "Simbassäng"
     }
   ],
@@ -4646,6 +4671,14 @@
       "url": "https://api.hel.fi/servicemap/v2/unit/40774/picture/",
       "source": "https://palvelukartta.hel.fi/fi/unit/40774",
       "publisher": "Helsinki",
+      "preview": "https://www.myhelsinki.fi/wp-content/uploads/2024/09/af5f5904-b74b-436f-96cd-ae07c6ecacd2.jpg",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://liikunta2.content.api.hel.fi/app/uploads/sites/9/2024/09/a7df3693-medium_sisaliikunta_lapset_ja_nuoret_pirkkolan_uimahalli_2023_kuva_aki_rask_111.jpg",
+      "source": "https://liikunta.hel.fi/fi/articles/aikuiset/maksuttomia-lyhytkursseja-%E2%94%80-aamuherattelya-luontoliikuntaa-vahvaa-kehoa-ja-naisten-liikuntastarttia",
+      "publisher": "Aki Rask / Helsingin kaupunki",
+      "preview": "https://www.myhelsinki.fi/wp-content/uploads/2024/09/af5f5904-b74b-436f-96cd-ae07c6ecacd2.jpg",
       "caption": "Simbassäng"
     }
   ],
@@ -5930,6 +5963,7 @@
       "url": "https://www.laplandhotels.com/_next/image?url=https%3A%2F%2Fa.storyblok.com%2Ff%2F279002%2F3000x2000%2Fcf47e1ea39%2Flapland-hotels-saaga-spa-pool-2.jpg%2Fm%2Ffilters%3Abrightness(-23)&w=1080&q=75",
       "source": "https://www.laplandhotels.com/en/hotels-and-destinations/yllas/lapland-hotels-saaga/spa",
       "publisher": "laplandhotels.com",
+      "preview": "https://a.storyblok.com/f/279002/3000x2000/cf47e1ea39/lapland-hotels-saaga-spa-pool-2.jpg",
       "caption": "Simbassäng"
     }
   ],
@@ -6680,6 +6714,7 @@
       "url": "https://meretesgarden.no/wp-content/uploads/2017/09/badstue01-1-of-1.jpg",
       "source": "https://meretesgarden.no/english/meditation-yoga-spa/",
       "publisher": "Meretes Garden",
+      "preview": "https://meretesgarden.no/wp-content/uploads/2017/09/badstue01-1-of-1-1024x683.jpg",
       "caption": "Bastu"
     }
   ],
@@ -8294,6 +8329,715 @@
       "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfCF65hlWXE02TGsk-yhGUOpDMth1SZFdN4R8tQumuMcxs-Ro-Oi8u7uL7uv8DlO08os7lDgVPc5yvmJjkQ4eVQbXPiGH_QnBWoIqxQC8A3R9iMqWAki-sY11E2dURk-FiE5TvvBy5yvDUehRreLhbKCTuhz6B3ViSEnieSjY9r5iJjF0wO-JaDlKfcwsPSiDALM2b7VRokOnSwzV1lodFK95YrF0DL1WNIsVHJ=w1280",
       "source": "https://www.soke.fi/tietoa-mokkilaisille/sauna",
       "publisher": "Sotainvalidien kesämajayhdistys ry",
+      "caption": "Exteriör"
+    }
+  ],
+  "dk-arden-svoemmehal": [
+    {
+      "url": "https://arden-hallerne.dk/images/1a09237e-ce71-4744-875a-4d6632a16a18.jpg",
+      "source": "https://arden-hallerne.dk/DK/Sv%C3%B8mmehal/Aktiv%20Senior%20%28x30x%29%20sv%C3%B8mning.aspx",
+      "publisher": "Arden Hallerne",
+      "caption": "Vattengympa"
+    }
+  ],
+  "fi-alajarven-uimahalli": [
+    {
+      "url": "https://alajarvi.fi/wp-content/uploads/alajarvi045-1024x681.jpg",
+      "source": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/allastietoa/",
+      "publisher": "Alajärven kaupunki",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-elverum-svommehall": [
+    {
+      "url": "https://prokomsaas.blob.core.windows.net/bookup/Private/ykxvkdtfxu/SH_stort%20basseng_d057be.jpg",
+      "source": "https://www.bookup.no/utleie/Index/3444",
+      "publisher": "Elverum kommune / Bookup",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://tellusdmsmedia.newmindmedia.com/wsimgs/Untitled-1_639243803.jpg",
+      "source": "https://visitostnorge.no/listing/elverum-sv%C3%B8mmehall/295203306/",
+      "publisher": "Visit Øst-Norge",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "dk-strandpark-wellness": [
+    {
+      "url": "https://imagevault.scandichotels.com/publishedmedia/daicwg27azk2bkra53to/Scandic_CPH_Strandpark_wellness_walking-_wide.jpg",
+      "source": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+      "publisher": "Scandic Hotels",
+      "caption": "Spaavdelning",
+      "cover": true
+    }
+  ],
+  "fi-arctic-sauna-world": [
+    {
+      "url": "https://harriniva.fi/wp-content/uploads/2025/07/Arctic-Sauna-World-Outside-6.jpg",
+      "source": "https://harriniva.fi/en/arctic-sauna-world/",
+      "publisher": "Harriniva Hotels & Safaris",
+      "caption": "Exteriör",
+      "cover": true
+    }
+  ],
+  "no-djupet-aukra-kulturhus": [
+    {
+      "url": "https://dx-cw-static-files.imgix.net/419/volleyballnett-bassenget.png",
+      "source": "https://aukrakulturhus.no/bassenget",
+      "publisher": "Aukra kommune",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-sompasauna": [
+    {
+      "url": "https://tprimages.blob.core.windows.net/public/2707/12422d3b-1bcc-4c40-9929-2177db96b744.jpg",
+      "source": "https://tpr.hel.fi/TPRalusta/en/notification/info/2707/",
+      "publisher": "Alessandro Rampazzo / Sompasauna",
+      "caption": "Exteriör"
+    }
+  ],
+  "is-gvendarlaug": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--A99PxIG8--/c_fill%2Cdpr_auto%2Cf_auto%2Cq_auto%3Aeco%2Cw_1280/v1/ServiceProviders/pv8or8zwbcph2hfizrjs",
+      "source": "https://www.vestfjardaleidin.is/is/thjonusta/laugarholl-swimming-pool",
+      "publisher": "vestfjardaleidin.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-reykjafjardarlaug": [
+    {
+      "url": "https://marinatravel.is/wp-content/uploads/2021/08/reykjafjardarlaug.jpg",
+      "source": "https://marinatravel.is/reykjafjardarlaug/",
+      "publisher": "marinatravel.is",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "is-pollurinn": [
+    {
+      "url": "https://gti.images.tshiftcdn.com/869224/x/0/pollurinn-swimming-pool-talknafjordur-westfjords-summer-wm-1.jpg?ixlib=php-3.3.0",
+      "source": "https://guidetoiceland.is/travel-iceland/drive/pollurinn-hot-springs",
+      "publisher": "guidetoiceland.is",
+      "caption": "Geotermisk bassäng"
+    }
+  ],
+  "dk-aeroe-svoemmehal": [
+    {
+      "url": "https://aero.klub-modul.dk/cms/Clubaero/images/meta/101.png",
+      "source": "https://aero.klub-modul.dk/aeroe-aaben-2025",
+      "publisher": "aero.klub-modul.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-bjerringbro-svoemmehal": [
+    {
+      "url": "https://picassoonline.techotel.dk/media/3rfdqq3e/img_0684.jpeg",
+      "source": "https://picassoonline.techotel.dk/da/bjerringbro-idraets-kulturcenter/bjerringbro-idraets-kulturcenter/booking/rooms/",
+      "publisher": "picassoonline.techotel.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-blovstroed-svoemmehal": [
+    {
+      "url": "https://cdn1.gopublic.dk/alleroedkommune/media/9456/Blovstr%C3%B8d%20sv%C3%B8mmehal%20Vipper%2002.jpe?width=960",
+      "source": "https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller",
+      "publisher": "alleroed.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/555a2794e4b0aa1e8329b9e0/1618346809568-DGXTU9X4W7B6MIQSCS5F/SV%C3%98M2.jpg",
+      "source": "https://blovstroed.dk/blog-nyheder/2021/4/13/ny-udsmykning-i-blovstrd-svmmehal",
+      "publisher": "blovstroed.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/555a2794e4b0aa1e8329b9e0/1517050546033-6T5ZMPWP9HGTGY16E58H/sv%C3%B8m.jpeg",
+      "source": "https://blovstroed.dk/blog-nyheder/2018/1/27/dryland-til-blovstrd-svmmehal",
+      "publisher": "blovstroed.dk",
+      "caption": "Exteriör"
+    }
+  ],
+  "dk-engholm-svoemmehal": [
+    {
+      "url": "https://cdn1.gopublic.dk/alleroedkommune/media/9457/Engholm%20Sv%C3%B8mmehal%20bassin%2002.jpe?width=768",
+      "source": "https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller",
+      "publisher": "alleroed.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-floeng-svoemmehal": [
+    {
+      "url": "https://cdn.moliri.dk/image/moliri-public/hojetaastrupkommune/thumbnail?ConvertToWebP=false&ResizeMode=0&filename=25-m--1-.png&folderPath=Billeder+Subsites%2FHTK-Idr%C3%A6tsteam%2FFl%C3%B8ng+Sv%C3%B8mmehal&height=630&width=1200",
+      "source": "https://floengsv.dk/faciliteter",
+      "publisher": "floengsv.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-frederikshavn-svoemmehal": [
+    {
+      "url": "https://www.kanalfrederikshavn.dk/fileadmin/_processed_/b/2/csm_307524093_501006688703061_223915357206188970_n_ed6ee0a907.jpg",
+      "source": "https://www.kanalfrederikshavn.dk/vis/nyhed/frederikshavn-svoemmehal-lukker-alle-sine-bassiner-til-torsdag-morgen",
+      "publisher": "kanalfrederikshavn.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-frederiksvaerk-svoemmehal": [
+    {
+      "url": "https://cdn.halsnaes.dk/halsnaeskommune/Media/638458431794895107/Wellness_NY_REG.jpg?crop=135%2C0%2C3454%2C3456&width=640",
+      "source": "https://svoemmehal.halsnaes.dk/",
+      "publisher": "svoemmehal.halsnaes.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://via.ritzau.dk/data/images/public/13560140/13714799/c8224ba7-2386-4af8-a917-cced1deb205f-w_720.jpg",
+      "source": "https://via.ritzau.dk/pressemeddelelse/13714799/svommehallen-abner-igen?lang=da",
+      "publisher": "via.ritzau.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://cdn.halsnaes.dk/halsnaeskommune/Media/638458405674644965/Sv%C3%B8mmehal%20udefra.JPG?crop=240%2C0%2C2306%2C2304&width=640",
+      "source": "https://svoemmehal.halsnaes.dk/",
+      "publisher": "svoemmehal.halsnaes.dk",
+      "caption": "Exteriör"
+    },
+    {
+      "url": "https://svoemmehal.halsnaes.dk/Media/638458441053553958/sv%C3%B8mme%20event.JPG?crop=286%2C0%2C2447%2C2448&width=768",
+      "source": "https://svoemmehal.halsnaes.dk/",
+      "publisher": "svoemmehal.halsnaes.dk",
+      "caption": "Vattengympa"
+    }
+  ],
+  "dk-glostrup-svoemmehal": [
+    {
+      "url": "https://cdns3.fitfit.fitness/dk/media/items/originals/2571-GLOSTRUP-SVMMEHAL-FRITIDSCENTER-DqZwK.jpg",
+      "source": "https://gymfitfit.dk/da/i/2571-glostrup-svmmehal-fritidscenter/",
+      "publisher": "gymfitfit.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://media.lex.dk/media/61756/standard_scanpixId20180805-180537-1",
+      "source": "https://trap.lex.dk/Glostrup",
+      "publisher": "trap.lex.dk",
+      "caption": "Exteriör"
+    }
+  ],
+  "dk-hornsyld-idraetscenter": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/5ed64e771c0ada00f307f149/1600330900302-CP4SYXIN5D5DXG9Z2V07/hornsyld_svoemmehal_web.jpg",
+      "source": "https://www.hedenstederne.dk/hornsyld",
+      "publisher": "hedenstederne.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-humlehoej-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/462/462_309432.jpg",
+      "source": "https://www.visitsonderjylland.com/tourist/information/humlehoj-hallen-gdk611222",
+      "publisher": "visitsonderjylland.com",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-hvide-sande-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/451/359663_Hvide-Sande-Hallen-2025--19_16.9.jpg",
+      "source": "https://www.visitdenmark.nl/denemarken/reis-plannen/hvide-sande-swimming-pool-gdk738770",
+      "publisher": "visitdenmark.nl",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://files.guidedanmark.org/files/451/359680_Hvide-Sande-Hallen-2025--25_169.jpg",
+      "source": "https://www.visitdenmark.com/denmark/plan-your-trip/hvide-sande-swimming-pool-gdk738770",
+      "publisher": "visitdenmark.com",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-kastrup-svoemmehal": [
+    {
+      "url": "https://api.bruce.app/v55/image/fl_progressive/vybupfftjvjy8jyc0lpc",
+      "source": "https://www.brucestudios.com/en/studios/3380/kastrup-svommehal",
+      "publisher": "brucestudios.com",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-korsoer-svoemmehal": [
+    {
+      "url": "https://www.green-key.dk/images/Podio/2095367225-traeningslejr.png?height=587&mode=pad&width=1000",
+      "source": "https://www.green-key.dk/map-details/korsr-svmmehal?h=2095367225",
+      "publisher": "green-key.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://mvpolering.dk/vinduespudser/kors%C3%B8r/Kors%C3%B8r%20sv%C3%B8mmehal.jpg",
+      "source": "https://mvpolering.dk/vinduespudser/kors%C3%B8r/",
+      "publisher": "mvpolering.dk",
+      "caption": "Exteriör"
+    }
+  ],
+  "dk-nibe-svoemmebad": [
+    {
+      "url": "https://nibeavis.dk/images/Artikel-fotos/2019/15/w.Nibe-Svmmebad_brnebassin_6429.jpg",
+      "source": "https://nibeavis.dk/lokalt/nibe/5389-realitet-nu-abner-nibe-svommebad",
+      "publisher": "nibeavis.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-noerre-nebel-svoemmehal": [
+    {
+      "url": "https://www.formogfritid.dk/app/webroot/_resized/uploads/formogfritid/indgangsvinkler/190705_spp_2446-9b73366e3641a4ce275462ad920fe2e6.jpg",
+      "source": "https://formogfritid.dk/",
+      "publisher": "formogfritid.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.formogfritid.dk/app/webroot/_resized/uploads/formogfritid/indgangsvinkler/190705_spp_2451-8c3e97dd4f40f058fadb98fca475d1d6.jpg",
+      "source": "https://formogfritid.dk/",
+      "publisher": "formogfritid.dk",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "dk-skagen-kultur-og-fritidscenter": [
+    {
+      "url": "https://files.guidedanmark.org/files/455/266494_SkagenSvmmehal.png",
+      "source": "https://www.visitdenmark.nl/denemarken/reis-plannen/skagen-kultur-og-fritidscenter-gdk642544",
+      "publisher": "visitdenmark.nl",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-slagelse-svoemmehal": [
+    {
+      "url": "https://www.green-key.dk/images/Podio/2095364060-slagelse-svoemmehal_bassin-sedit.jpg?height=600&mode=pad&width=1000",
+      "source": "https://www.green-key.dk/map-details/slagelse-svmmehal?h=2095364060",
+      "publisher": "green-key.dk",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.green-key.dk/images/Podio/2095364060-Slagelse-Sv%C3%B8mmehal.jpg?height=600&mode=pad&width=1000",
+      "source": "https://www.green-key.dk/map-details/slagelse-svmmehal?h=2095364060",
+      "publisher": "green-key.dk",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "dk-snedsted-hallen": [
+    {
+      "url": "https://thyholmmurer.dk/wp-content/uploads/2022/09/TM-Thyholm-Murer-AS-Snedsted-Svommehal-18-1-scaled.jpg",
+      "source": "https://thyholmmurer.dk/referencer/snedsted-svommehal/",
+      "publisher": "thyholmmurer.dk",
+      "caption": "Simbassäng"
+    }
+  ],
+  "dk-taastrup-svoemmehal": [
+    {
+      "url": "https://www.eurospapoolnews.com/userfiles/images/Taastrup-Sv%C3%B8mmehal_myrthapools.jpg",
+      "source": "https://www.eurospapoolnews.com/actualites_piscines_spas-en/58264-taastrup%2Csvommehal%2Ccopenhagen%2Cmyrthapools%2Cdish%2Cpools.htm",
+      "publisher": "eurospapoolnews.com",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://cdn.moliri.dk/image/moliri-public/hojetaastrupkommune/thumbnail?ConvertToWebP=false&ResizeMode=0&filename=IMG_7632--1-.jpg&folderPath=Billeder+Subsites%2FHTK-Idr%C3%A6tsteam%2FTaastrup+Sv%C3%B8mmehal&height=630&width=1200",
+      "source": "https://taastrupsv.dk/faciliteter",
+      "publisher": "taastrupsv.dk",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "dk-egelund-svoemmehal": [
+    {
+      "url": "https://motivu-uploads.s3.eu-west-1.amazonaws.com/tryouts/images/7103/dqwiOb-1601369373.png",
+      "source": "https://motivu.dk/klubber/645/beder-malling-idraetsforening/traeninger/1147/morgenfriske-svoemmere",
+      "publisher": "motivu.dk",
+      "caption": "Vattengympa"
+    }
+  ],
+  "dk-durup-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/456/314645_Durup_Idrts-__Svmmehal_5.jpg",
+      "source": "https://www.destinationlimfjorden.dk/limfjorden/den-store-guide/durup-idraets-svoemmehal-gdk602200",
+      "publisher": "destinationlimfjorden.dk",
+      "caption": "Vattenrutschbana"
+    },
+    {
+      "url": "https://files.guidedanmark.org/files/456/314648_Durup_Idrts-__Svmmehal_4.jpg",
+      "source": "https://www.destinationlimfjorden.com/fjord-holiday/the-guide/durup-indoor-swimming-pool-gdk602200",
+      "publisher": "destinationlimfjorden.com",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-vandhalla": [
+    {
+      "url": "https://files.guidedanmark.org/files/472/109305_vandhalla-vandrutsjebane-handicapvenlig.jpg",
+      "source": "https://www.kystlandet.com/kystlandet/plan-your-trip/vandhalla-gdk911137",
+      "publisher": "kystlandet.com",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "dk-ruds-vedby-friluftsbad": [
+    {
+      "url": "https://cdn.soroe.dk/soroekommune/Media/638230324834563423/B%C3%B8rnebassin.jpg?crop=147%2C0%2C3733%2C2797&width=960",
+      "source": "https://rvfriluftsbad.soroe.dk/praktiske-oplysninger",
+      "publisher": "rvfriluftsbad.soroe.dk",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://soroe.dk/Media/638169643428290665/friluftsbad.jpg?crop=0%2C0%2C770%2C434&width=768",
+      "source": "https://soroe.dk/kultur-og-faellesskab/ud-i-naturen/bademuligheder",
+      "publisher": "soroe.dk",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "dk-valhal-havbad": [
+    {
+      "url": "https://www.vallensbaek.dk/Media/638676328364099951/valhalgena%C2%B0bner.Jpg",
+      "source": "https://www.vallensbaek.dk/nyheder/2023/nov/valhal-havnebad-genaabner",
+      "publisher": "vallensbaek.dk",
+      "caption": "Havsbad"
+    }
+  ],
+  "fi-euran-uimahalli": [
+    {
+      "url": "https://uploads-ssl.webflow.com/632845a31e19f1a52ac19086/633eb29045ec62b437b1d9ac_Euran_uimahalli_opetusallas.jpg",
+      "source": "https://www.euranurheilutalo.fi/uimahalli/esittely",
+      "publisher": "euranurheilutalo.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://uploads-ssl.webflow.com/632845a31e19f1a52ac19086/6332e49217e49ab9cc273c56_Euran_uimahalli_lastenallas.jpg",
+      "source": "https://www.euranurheilutalo.fi/uimahalli/esittely",
+      "publisher": "euranurheilutalo.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://uploads-ssl.webflow.com/632845a31e19f1a52ac19086/6332e4921216d960342114f2_Euran_uimahalli_monitoimiallas.jpg",
+      "source": "https://www.euranurheilutalo.fi/uimahalli/esittely",
+      "publisher": "euranurheilutalo.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://uploads-ssl.webflow.com/632845a31e19f1a52ac19086/6332e492f0e62d46e0d14d1e_Euran_uimahalli_kylmaallas.jpg",
+      "source": "https://www.euranurheilutalo.fi/uimahalli/esittely",
+      "publisher": "euranurheilutalo.fi",
+      "caption": "Liten bassäng"
+    }
+  ],
+  "fi-ikaalisten-kylpyla": [
+    {
+      "url": "https://ikaalinenspa.fi/application/files/2316/4267/2642/KYLPYLA1.jpg",
+      "source": "https://ikaalinenspa.fi/en/swimming-saunas/water-tropic/opening-hours-prices",
+      "publisher": "ikaalinenspa.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://ikaalinenspa.fi/application/files/7416/4267/2280/IMG_4710.JPEG",
+      "source": "https://ikaalinenspa.fi/en/swimming-saunas/water-tropic/opening-hours-prices",
+      "publisher": "ikaalinenspa.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-imatran-uimahalli": [
+    {
+      "url": "https://s.familywithkids.com/sites/default/files/styles/oww/public/04/18/2016-2138/img_1485.jpg",
+      "source": "https://www.familywithkids.com/finland/en/catalog/imatra-indoor-swimming-pool-imatran-uimahalli-finland",
+      "publisher": "familywithkids.com",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-kurikan-uimahalli-molskis": [
+    {
+      "url": "https://cdn-datahub.visitfinland.com/images/24b3f180-c530-11f0-aae8-d523926c30ae.jpeg",
+      "source": "https://visitseinajokiregion.fi/yritys/simhallen-molskis-i-kurikka/",
+      "publisher": "visitseinajokiregion.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://cdn-datahub.visitfinland.com/images/26f04cf0-c530-11f0-aae8-d523926c30ae.jpeg",
+      "source": "https://visitseinajokiregion.fi/yritys/simhallen-molskis-i-kurikka/",
+      "publisher": "visitseinajokiregion.fi",
+      "caption": "Liten bassäng"
+    },
+    {
+      "url": "https://cdn-datahub.visitfinland.com/images/21fa4fc0-c530-11f0-aae8-d523926c30ae.jpeg",
+      "source": "https://visitseinajokiregion.fi/sv/yritys/simhallen-molskis-i-kurikka-2/",
+      "publisher": "visitseinajokiregion.fi",
+      "caption": "Liten bassäng"
+    }
+  ],
+  "fi-lapuan-virkistysuimala-sateenkaari": [
+    {
+      "url": "https://img2.oastatic.com/img2/609822628/max/variant.jpg",
+      "source": "https://www.outdooractive.com/mobile/en/poi/southern-ostrobothnia/virkistysuimala-sateenkaari-lapua/64345370/",
+      "publisher": "outdooractive.com",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-naisvuoren-uimahalli": [
+    {
+      "url": "https://cdn-datahub.visitfinland.com/images/b71a5030-8351-11f0-bb95-59fb21061ddd.jpeg?s=1920",
+      "source": "https://www.visitmikkeli.fi/palvelut/naisvuoren-uimahalli",
+      "publisher": "visitmikkeli.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-olarin-uimahalli": [
+    {
+      "url": "https://admin.espoo.fi/sites/default/files/styles/scaled_medium/public/2025-10/Merenneitouinti_Ronja%20Maatta-02.jpg?itok=Y7NRIXXr",
+      "source": "https://www.espoo.fi/en/sports-and-nature/indoor-sports-facilities/indoor-swimming-pools/olari-indoor-swimming-pool",
+      "publisher": "espoo.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-ruissalon-kylpyla": [
+    {
+      "url": "https://elamys-group2.imgix.net/sites/3/sites/book_turku/2025/11/ruissalon-kylpyla-kylpyla-10-1.jpg?auto=compress%2Cformat&ixlib=php-3.3.1&s=34279871466375f6b3422e5a81a150fc",
+      "source": "https://bookturku.fi/external_packages/ruissalo-spa-getaway-rentoudu-ruissalon-syleilyssa/",
+      "publisher": "bookturku.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-virkistysuimala-puikkari": [
+    {
+      "url": "https://kuvat.kaleva.media/images/v1/kalevacdn/UoaSGBkap2ajJ6qpir5FyWO0LmvRTsZLUcacuOTlAqbGPUaCcX7ml_fH9VYqG8_X5J1MY31ozazuCwTQFwuejXsgg3--Qdc-uhwq5VMgZVq7sCh9exykl_71YmRPdRS3JQ4XuLA9sWCw3ZcUam9p3A.jpg?format=jpeg&quality=80&width=1290",
+      "source": "https://www.iijokiseutu.fi/pudasjarven-virkistysuimala-puikkari-ja-kuntosali/3564631",
+      "publisher": "iijokiseutu.fi",
+      "caption": "Simbassäng"
+    }
+  ],
+  "fi-bodom-bar-sauna": [
+    {
+      "url": "https://images.ctfassets.net/4zjnzn055a4v/7zpHPI8S1e5ncn6URoc34I/d8becc6c926939634bf84cfa70333a0d/Bodom_Bar_PR_Image_2.jpg?fm=jpg&w=1200",
+      "source": "https://www.genelec.com/-/press/finland-s-revered-death-metal-scene-honoured-by-genelec-at-new-espoo-bar",
+      "publisher": "genelec.com",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-pitkajarven-rantasauna-rauma": [
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/mantereenpaan_sauna_rantaan.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+      "publisher": "rauma.fi",
+      "caption": "Exteriör"
+    }
+  ],
+  "fi-kupittaan-uimala": [
+    {
+      "url": "https://www.turku.fi/sites/default/files/styles/width_704_1_1_fallback/public/image/493262937_1266294415501805_3768557226322813214_n.jpg?h=3cd06fc8&itok=-hmlps7p",
+      "source": "https://www.turku.fi/kupittaan-maauimala",
+      "publisher": "turku.fi",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.turku.fi/sites/default/files/styles/width_704_4_3_fallback/public/image/kupittaan_maauimala_2.jpg?h=617cd0c3&itok=hhKSrZDt",
+      "source": "https://www.turku.fi/kupittaan-maauimala",
+      "publisher": "turku.fi",
+      "caption": "Utomhuspool"
+    }
+  ],
+  "fi-saaronniemen-saukkojen-sauna-turku": [
+    {
+      "url": "https://www.turku.fi/sites/default/files/styles/og_image/public/image/talviuinti_saaronniemi_netti_0.jpg?h=4f9a2e3e&itok=VpTCu-gO",
+      "source": "https://www.turku.fi/toimipaikat/saaronniemen-talviuinti",
+      "publisher": "turku.fi",
+      "caption": "Badbrygga"
+    }
+  ],
+  "no-austratt-svommehall": [
+    {
+      "url": "https://premium.vgc.no/v2/images/4f588850-48c9-4507-bc59-9daf1816f037?fit=crop&format=auto&h=1267&s=c7059136d3b678607397edea1d59b4273be42269&w=1900",
+      "source": "https://www.aftenbladet.no/lokalt/i/gWWBo5/stor-rift-om-plassen-i-ny-svoemmehall-paa-austraatt",
+      "publisher": "aftenbladet.no",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://premium.vgc.no/v2/images/ac0ea50f-356c-47cb-8a8f-1ac828e4d019?fit=crop&format=auto&h=1267&s=b7aa2a21b498daa9836498a67687c136203b97e9&w=1900",
+      "source": "https://www.aftenbladet.no/lokalt/i/gWWBo5/stor-rift-om-plassen-i-ny-svoemmehall-paa-austraatt",
+      "publisher": "aftenbladet.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-barduhallen-svommehall": [
+    {
+      "url": "https://www.bardu.kommune.no/getfile.php/5389980.181.jipsznbmbzktkq/Sv%C3%B8mmehall%2B7.jpg",
+      "source": "https://www.bardu.kommune.no/offentlig-bading.543611.no.html",
+      "publisher": "bardu.kommune.no",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://img1.custompublish.com/getfile.php/5254827.181.k777zslkqqz7pj/Sv%C3%B8mmehall%2B1.jpg?return=www.bardu.kommune.no",
+      "source": "https://www.bardu.kommune.no/renovering-av-svoemmehallen.543616.no.html",
+      "publisher": "bardu.kommune.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-fjellhamar": [
+    {
+      "url": "https://www.lorenskog.kommune.no/handlers/bv.ashx/i4dec7486-744c-40a2-95cc-ff6937b5d603/w1200/q11229/k43dce1fab3bd/svommehall.JPG",
+      "source": "https://www.lorenskog.kommune.no/fjellhamar-skole/aktuelt/fjellhamar-arena.144349.aspx",
+      "publisher": "lorenskog.kommune.no",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250%2Ch_610%2Cc_fill/https%3A/prokomsaas.blob.core.windows.net/bookup/Private/mqleryelnc/Fjellhamar-arena-32-26667523-Foto_Farid_Dino_Omer_fff5fd.jpg",
+      "source": "https://www.bookup.no/utleie/Index/5038",
+      "publisher": "bookup.no",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://prokomsaas.blob.core.windows.net/bookup/Private/tmovjfyuln/Fjellhamar-arena-27-26667521-Foto_Farid_Dino_Omer_954128.jpg",
+      "source": "https://www.bookup.no/utleie/Index/5037",
+      "publisher": "bookup.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-grimstad-svommehall": [
+    {
+      "url": "https://vcdn.polarismedia.no/ef28ef90-a378-4cca-a5bb-ae736c3404c6?fit=crop&q=80&tight=false&w=1000",
+      "source": "https://www.gat.no/sport/i/QynpPA/haaper-aa-fylle-hallen-i-hoest",
+      "publisher": "gat.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-horten-svommehall": [
+    {
+      "url": "https://hortensk.no/sk_content/uploads/19052025-155358-5-scaled.jpg",
+      "source": "https://hortensk.no/om-oss/horten-svommehall/",
+      "publisher": "hortensk.no",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://hortensk.no/sk_content/uploads/IMG_0139-scaled.jpg",
+      "source": "https://hortensk.no/om-oss/horten-svommehall/",
+      "publisher": "hortensk.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-kjolnesbadet": [
+    {
+      "url": "https://www.porsgrunn.kommune.no/media/4507/kjoelnesbadet-nm-2021.jpeg?rmode=min&width=1440",
+      "source": "https://www.porsgrunn.kommune.no/kultur-idrett-og-fritid/aktuelt/porsgrunn-er-vertskap-for-nm-i-svoemming/",
+      "publisher": "porsgrunn.kommune.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-lambertseter-bad": [
+    {
+      "url": "https://www.lsvk.no/wp-content/uploads/2022/12/20221214_185326812_iOS.jpg",
+      "source": "https://www.lsvk.no/julepremiefesten-2022/",
+      "publisher": "lsvk.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-oasen-svomme-og-miljosenter": [
+    {
+      "url": "https://namsos.kommune.no/handlers/bv.ashx/i04165e97-9942-4831-b85b-744083e0334c/w1280/h720/kf54ca1919a8e/oasen.jpg",
+      "source": "https://namsos.kommune.no/bli-kjent-med-namsos/ny-i-namsos/",
+      "publisher": "namsos.kommune.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-sivdammen-helsebasseng": [
+    {
+      "url": "https://www.time.kommune.no/handlers/bv.ashx/i766ef3fd-6406-4620-8af1-b258a83aba2a/w1000/h1000/q3086/kc33eb4b2d630/img_1736.JPG",
+      "source": "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+      "publisher": "time.kommune.no",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.time.kommune.no/handlers/bv.ashx/i5d2d68d1-4774-4f51-8ea1-959478d80c33/w1920/h1080/q3084/kdef7fa2a4757/img_1741.JPG",
+      "source": "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+      "publisher": "time.kommune.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-slatthaughallen": [
+    {
+      "url": "https://st-bergenvestsvoemmeklubb.nf.cdn.netflexapp.com/media/rc/856x482/1748415532/20250525t084737-fanacup-pa4-3608.jpg",
+      "source": "https://www.bvsk.no/artikkel/fana-sparebank-cup-2025-svoemmefest-i-slaatthaughallen/",
+      "publisher": "bvsk.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-stemmemyren-svommehall": [
+    {
+      "url": "https://st-bergensvommeclub.nf.cdn.netflexapp.com/media/rc/1296x729/1754979805/309383774-5825935040784259-2270363880855844107-n.jpg",
+      "source": "https://www.bsc1908.com/artikler/bsc-blir-vertskap-for-stemmemyren/",
+      "publisher": "bsc1908.com",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-vestfossen-folkebad": [
+    {
+      "url": "https://prokomsaas.blob.core.windows.net/bookup/Private/vpkaygtvsc/Sv%C3%B8mmehallen%20fylles%20med%20vann%20igjen%20foto%20SRB%20lite_377a_3276f0.jpg",
+      "source": "https://www.bookup.no/utleie/Index/1213",
+      "publisher": "bookup.no",
+      "caption": "Simbassäng"
+    }
+  ],
+  "no-algard-svommehall": [
+    {
+      "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250%2Ch_610%2Cc_fill/https%3A/prokomsaas.blob.core.windows.net/bookup/Private/laawehhrzk/aalgaardsvommehallinne_c97b.jpg",
+      "source": "https://www.bookup.no/utleie/Index/1099",
+      "publisher": "bookup.no",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250%2Ch_610%2Cc_fill/https%3A/prokomsaas.blob.core.windows.net/bookup/Private/laawehhrzk/algard-svommehall-GK-00438-%20Foto_Geir_EinarsenBU_d7aa.jpg",
+      "source": "https://www.bookup.no/utleie/Index/1099",
+      "publisher": "bookup.no",
+      "caption": "Exteriör"
+    }
+  ],
+  "no-badeparken-i-langesund": [
+    {
+      "url": "https://static.thatsup.website/512/55229/_DSF1580-HDR.jpg?v=1742569199",
+      "source": "https://badeparken.no/apningstider-og-priser",
+      "publisher": "badeparken.no",
+      "caption": "Vattenrutschbana"
+    },
+    {
+      "url": "https://static.thatsup.website/512/55213/_DSF1133.jpg?v=1742568867",
+      "source": "https://badeparken.no/apningstider-og-priser",
+      "publisher": "badeparken.no",
+      "caption": "Vattenrutschbana"
+    },
+    {
+      "url": "https://thatsup.website/storage/512/55226/responsive-images/_DSF1455___media_library_original_2176_1451.jpg",
+      "source": "https://badeparken.no/",
+      "publisher": "badeparken.no",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "no-fordehuset-svommehall": [
+    {
+      "url": "https://mff.dx.no/94925.jpg?auto=compress&crop=faces%2Ctop&fit=crop&h=1080&w=1920",
+      "source": "https://fordehuset.no/familiebading-fm6c4y/",
+      "publisher": "fordehuset.no",
+      "caption": "Vattenrutschbana"
+    }
+  ],
+  "no-sunnmorsbadet-fosnavag-as": [
+    {
+      "url": "https://static.wixstatic.com/media/90bf20_9f0b18dcf52d4729b4f4b5b281473fde~mv2.jpg/v1/fill/w_640%2Ch_482%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/90bf20_9f0b18dcf52d4729b4f4b5b281473fde~mv2.jpg",
+      "source": "https://www.sunnmorsbadet.no/bu-bad-og-et",
+      "publisher": "sunnmorsbadet.no",
+      "caption": "Lekbassäng"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/2ad4ec_d15ca105be824c81b25b35e6a136f0b3~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/2ad4ec_d15ca105be824c81b25b35e6a136f0b3~mv2.jpg",
+      "source": "https://www.sunnmorsbadet.no/prisar",
+      "publisher": "sunnmorsbadet.no",
+      "caption": "Lekbassäng"
+    }
+  ],
+  "no-knapstad-svommehall": [
+    {
+      "url": "https://prokomsaas.blob.core.windows.net/bookup/Private/npanfqnitu/Inngang%20sv%C3%B8mmehall%20Knapstad_fdbc20.jpg",
+      "source": "https://www.bookup.no/utleie/Index/1815",
+      "publisher": "bookup.no",
+      "caption": "Exteriör"
+    }
+  ],
+  "no-stridsklevhallen": [
+    {
+      "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250%2Ch_610%2Cc_fill/https%3A/prokomsaas.blob.core.windows.net/bookup/Private/irixecakege/_DSC6417_7a020a.jpg",
+      "source": "https://www.bookup.no/utleie/Index/767",
+      "publisher": "bookup.no",
       "caption": "Exteriör"
     }
   ]
