@@ -9423,5 +9423,50 @@
       "caption": "Geotermisk badbassäng vid fjällstugan",
       "cover": true
     }
+  ],
+  "is-hreyfing-spa": [
+    {
+      "url": "https://www.hreyfing.is/media/tq1m04f5/spa02_1080x1080.jpg",
+      "preview": "https://www.hreyfing.is/media/tq1m04f5/spa02_1080x1080.jpg?width=400&mode=webp",
+      "source": "https://www.hreyfing.is/um-hreyfingu/hreyfing-nyr-taekjasalur/",
+      "publisher": "Hreyfing",
+      "caption": "Varmbad i spaets relaxavdelning",
+      "cover": true
+    },
+    {
+      "url": "https://www.hreyfing.is/media/l4jb4jj0/spa_ki-sil_1080x1080.jpg",
+      "preview": "https://www.hreyfing.is/media/l4jb4jj0/spa_ki-sil_1080x1080.jpg?width=400&mode=webp",
+      "source": "https://www.hreyfing.is/um-hreyfingu/hreyfing-nyr-taekjasalur/",
+      "publisher": "Hreyfing",
+      "caption": "Rum för kiselbehandling"
+    },
+    {
+      "url": "https://www.hreyfing.is/media/mnlffn11/pottarg2.jpg",
+      "preview": "https://www.hreyfing.is/media/mnlffn11/pottarg2.jpg?width=400&mode=webp",
+      "source": "https://www.hreyfing.is/um-hreyfingu/hreyfing-nyr-taekjasalur/",
+      "publisher": "Hreyfing",
+      "caption": "Utomhusbad på terrassen"
+    }
+  ],
+  "is-reykjabod": [
+    {
+      "url": "https://cdn.sanity.io/images/lf2d8f6r/production/fa9d01556a809694e47264d87886a0ef27a1ce47-2500x1667.jpg?w=1600&q=85",
+      "source": "https://www.icelandia.com/attractions/reykjabod-hot-springs",
+      "publisher": "Icelandia",
+      "caption": "Geotermisk lagun och badhus",
+      "cover": true
+    },
+    {
+      "url": "https://cdn.sanity.io/images/lf2d8f6r/production/dcf3c245112728b1e6a776f3fc0888a9ca344b0f-2500x1668.jpg?w=1600&q=85",
+      "source": "https://www.icelandia.com/attractions/reykjabod-hot-springs",
+      "publisher": "Icelandia",
+      "caption": "Badgäster i lagunen vid badhuset"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/lf2d8f6r/production/08ee9047e4248f230e2fef02622d941b55ea5715-2500x1883.jpg?w=1600&q=85",
+      "source": "https://www.icelandia.com/attractions/reykjabod-hot-springs",
+      "publisher": "Icelandia",
+      "caption": "Lagun med utsikt mot dalen"
+    }
   ]
 }
