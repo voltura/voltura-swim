@@ -2234,7 +2234,16 @@
                 "url": "https://www.fjorubodin.is/hauganes-beach"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://framerusercontent.com/images/V2MgXR1tH77jPjggG0f0BGSXy4.webp?width=2048&height=1366",
+              "source": "https://www.fjorubodin.is/hauganes-beach",
+              "publisher": "Ektaböð",
+              "caption": "Geotermisk bassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4051,7 +4060,16 @@
           "contact": {
             "phone": "4370027",
             "phoneSource": "https://laug.is/laug/hreppslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--o1LXW9QX--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/mscigvnsenjndb6apsrx",
+              "source": "https://www.west.is/en/service/hreppslaug-swimming-pool",
+              "publisher": "west.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7410,7 +7428,16 @@
                 "url": "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://marriott.scene7.com/is/image/marriotts7prod/eb-rekeb-spa-facilities-12642:Pano-Hor?wid=1200&fit=constrain",
+              "source": "https://www.marriott.com/en-us/hotels/rekeb-the-reykjavik-edition/experiences/",
+              "publisher": "The Reykjavík EDITION",
+              "caption": "Spaavdelning",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7572,7 +7599,16 @@
           "contact": {
             "phone": "4341465",
             "phoneSource": "https://laug.is/laug/saelingsdalslaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--urxLCMPF--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/hp2ft3olci0rfdjcjowh",
+              "source": "https://www.west.is/is/thjonustur/saelingsdalslaug",
+              "publisher": "west.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11183,7 +11219,16 @@
             "phoneSource": "https://www.grindavik.is/sundlaug",
             "email": "ithrottahus@grindavik.is",
             "emailSource": "https://www.grindavik.is/sundlaug"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.grindavik.is/media/file/sundlaug-2.jpg",
+              "source": "https://www.grindavik.is/sundlaug",
+              "publisher": "grindavik.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -13814,7 +13859,16 @@
           "contact": {
             "phone": "451 3201",
             "phoneSource": "https://laug.is/laug/sundlaugin-a-drangsnesi"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.drangsnes.is/data/files/bakgrunnar/169232_455922564469158_70181928_o.jpg",
+              "source": "https://www.drangsnes.is/sundlaugin-a-drangsnesi",
+              "publisher": "drangsnes.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15856,7 +15910,16 @@
           "contact": {
             "phone": "433 8980",
             "phoneSource": "https://laug.is/laug/sundlaugin-hlodum"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.hvalfjardarsveit.is/static/files/_blob/uijyknu6cbx54omdpa4u9.jpg",
+              "source": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum",
+              "publisher": "hvalfjardarsveit.is",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },

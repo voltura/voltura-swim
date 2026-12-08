@@ -1468,7 +1468,16 @@
                 "url": "https://forumhorsens.dk/aqua-forum/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://forumhorsens.dk/media/nuyawzq0/horsens_forum_013.jpeg?width=1000&height=1000&v=1dc807d98d670d0",
+              "source": "https://forumhorsens.dk/aqua-forum/",
+              "publisher": "Forum Horsens",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2881,7 +2890,16 @@
                 "url": "https://billund-bad.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://billund-bad.dk/wp-content/uploads/2024/03/Billund-Bad-fotos-til-hjemmesiden-19-of-51-1024x684.jpg",
+              "source": "https://billund-bad.dk/",
+              "publisher": "billund-bad.dk",
+              "caption": "Entré",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -3493,7 +3511,16 @@
               }
             ]
           },
-          "address": "Nørrevej 80, 3070 Snekkersten"
+          "address": "Nørrevej 80, 3070 Snekkersten",
+          "photos": [
+            {
+              "url": "https://cdn.media.comwell.com/cdn/xZdnVB/spa-borupgaard-helsingor10.webp?d=26140",
+              "source": "https://www.comwell.com/en/hotels/comwell-hotel-borupgaard/spa",
+              "publisher": "Comwell",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4008,7 +4035,23 @@
                 "url": "https://www.brande-hallerne.dk/idraetsfaciliteter/svoemmecenter/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.brande-hallerne.dk/wp-content/uploads/2019/04/Brande-Sv%C3%B8mmecenter.jpg",
+              "source": "https://www.brande-hallerne.dk/idraetsfaciliteter/svoemmecenter/",
+              "publisher": "Brande Hallerne",
+              "caption": "Inomhuspool",
+              "cover": true
+            },
+            {
+              "url": "https://www.brande-hallerne.dk/wp-content/uploads/2019/04/IMG_20190403_160310.jpg",
+              "source": "https://www.brande-hallerne.dk/idraetsfaciliteter/svoemmecenter/",
+              "publisher": "Brande Hallerne",
+              "caption": "Bubbelbad",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -4898,7 +4941,16 @@
                 "url": "https://www.eastkilbride.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.eastkilbride.dk/media/4961/image00007.jpeg?anchor=center&mode=crop&quality=90&width=1000&heightratio=0.6&slimmage=true&rnd=134132374530000000",
+              "source": "https://www.eastkilbride.dk/",
+              "publisher": "eastkilbride.dk",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -5993,6 +6045,15 @@
           "location": [
             56.0952238,
             8.2362888
+          ],
+          "photos": [
+            {
+              "url": "https://hotelfjordgaarden.dk/Admin/Public/GetImage.ashx?Image=%2FFiles%2FImages%2FKurbad%2FDSC_1335.jpg&Width=1200&Height=1200&Crop=7&Format=webP&Quality=50&FillCanvas=False&DoNotUpscale=False&ForceDownload=False&DoNotCache=False",
+              "source": "https://hotelfjordgaarden.dk/da/spa/dagspa",
+              "publisher": "Fjordgaarden",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
           ]
         }
       ]
@@ -7895,7 +7956,16 @@
                 "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/ganloese-friluftsbad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.egedalkommune.dk/i/Nyheder/2022/dji_0247.jpg?width=1500",
+              "source": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/ganloese-friluftsbad",
+              "publisher": "Egedal Kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8479,7 +8549,16 @@
                 "url": "https://gigantium.dk/svoemmehal/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://gigantium.dk/wp-content/uploads/2025/08/Gigantium-252-1024x683.jpg",
+              "source": "https://gigantium.dk/svoemmehal/",
+              "publisher": "Aalborg Kommune",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -9317,7 +9396,16 @@
                 "url": "https://www.grenaaic.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.grenaaic.dk/uploads/ZaW5jF4C/768x0_480x0/20250311_0850011__msi___png.webp",
+              "source": "https://www.grenaaic.dk/",
+              "publisher": "grenaaic.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12294,7 +12382,16 @@
               }
             ]
           },
-          "address": "Boldhusgade 1, 7500 Holstebro"
+          "address": "Boldhusgade 1, 7500 Holstebro",
+          "photos": [
+            {
+              "url": "https://www.holstebro.dk/admin/public/getimage.ashx?Crop=0&Image=/Files/Images/4-kultur/Holstebro-Friluftsbad.jpg&Format=jpg&Width=1280&Height=0&Quality=75",
+              "source": "https://www.holstebro.dk/friluftsbad",
+              "publisher": "Holstebro Kommune",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -15712,7 +15809,16 @@
                 "url": "https://svoemmeland.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://svoemmeland.dk/files/sample/Galleri2023/K%C3%B8geSv%C3%B8mmeland_2023_CS1_1567.jpg",
+              "source": "https://svoemmeland.dk/",
+              "publisher": "svoemmeland.dk",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16097,7 +16203,16 @@
                 "url": "https://kurbadlimfjorden.dk/dagspa/dagspa-entre/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kurbadlimfjorden.dk/media/kbtf3n0z/bassinudsigt-i-kurbad-limfjorden.jpg?width=1600&format=webp&quality=80&v=1dd71d8fe2fc100&hmac=b92b722c3a5def34b4c6e2e72cd1cf9cd2836336939ee801855687f35371ed6f",
+              "source": "https://kurbadlimfjorden.dk/dagspa/dagspa-entre/",
+              "publisher": "Kurbad Limfjorden",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16527,7 +16642,16 @@
                 "url": "https://www.landal.dk/park/seawest/dagsgaester"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/3924165-4x3?t=w600",
+              "source": "https://www.landal.dk/park/seawest/dagsgaester",
+              "publisher": "Landal",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16591,7 +16715,16 @@
               }
             ]
           },
-          "address": "Lille Amerika 10, 8883 Gjern"
+          "address": "Lille Amerika 10, 8883 Gjern",
+          "photos": [
+            {
+              "url": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/4143864-4x3?t=w600",
+              "source": "https://www.landal.dk/park/sohojlandet/dagsgaester",
+              "publisher": "Landal",
+              "caption": "Bubbelbad",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16895,7 +17028,16 @@
                 "url": "https://loekkenklit.dk/aktiviteter/camping-med-badeland/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://loekkenklit.dk/wp-content/uploads/2026/07/badeland1-scaled.jpg",
+              "source": "https://loekkenklit.dk/aktiviteter/camping-med-badeland/",
+              "publisher": "Løkken Klit Camping",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18051,7 +18193,16 @@
                 "url": "https://www.moena.dk/svommehal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/56cae0e2e707eb01debfab32/1624611204582-UW01XO097LCC71Q4N64P/Farvet+lys+sv%C3%B8mmehal4.jpg",
+              "source": "https://www.moena.dk/svommehal",
+              "publisher": "Moena Mønshallerne",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18220,7 +18371,16 @@
                 "url": "https://www.kertemindesport.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.kertemindesport.dk/wp-content/uploads/2022/03/munkebo_svoemmehal_4-1-1536x1024.jpg",
+              "source": "https://www.kertemindesport.dk/",
+              "publisher": "kertemindesport.dk",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -18516,7 +18676,16 @@
                 "url": "https://nimat.dk/Praktisk-info/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://arthurhotels.com/hotel-kong-arthur/wp-content/uploads/2022/11/Stine-temple-sidste-kopi-scaled-58394ba5.jpeg",
+              "source": "https://arthurhotels.com/hotel-kong-arthur/wellness/nimat-spa/",
+              "publisher": "Ni’mat Spa",
+              "caption": "Spaavdelning",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20622,7 +20791,23 @@
                 "url": "https://roxresort.com/spa/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://roxresort.com/wp-content/uploads/2026/10/ROX_Winter_14_V2.webp",
+              "source": "https://roxresort.com/spa/",
+              "publisher": "Rox Resort",
+              "caption": "Inomhuspool",
+              "cover": true
+            },
+            {
+              "url": "https://roxresort.com/wp-content/uploads/2026/10/ROX_Winter_10.webp",
+              "source": "https://roxresort.com/spa/",
+              "publisher": "Rox Resort",
+              "caption": "Utomhuspool",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -21079,7 +21264,16 @@
                 "url": "https://sindalhallerne.dk/svoemmehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://impro.usercontent.one/appid/oneComWsb/domain/sindalhallerne.dk/media/sindalhallerne.dk/onewebmedia/IMG_4536.JPG?etag=%226454e8-5c37318a%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=669,446&quality=85",
+              "source": "https://sindalhallerne.dk/svoemmehallen/",
+              "publisher": "sindalhallerne.dk",
+              "caption": "Inomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21472,7 +21666,16 @@
                 "url": "https://oplevskansen.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://oplevskansen.dk/CustomerData/Files/Images/Archive/40-events-p%C3%A5-forsiden/sauna-02_5587.png",
+              "source": "https://oplevskansen.dk/",
+              "publisher": "Nørresundby Idrætscenter",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24181,7 +24384,16 @@
                 "url": "https://www.terndrupby.dk/tic/svoemmehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.terndrupby.dk/wp-content/uploads/2017/04/sauna-large.jpg",
+              "source": "https://www.terndrupby.dk/tic/svoemmehallen/",
+              "publisher": "terndrupby.dk",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -27573,7 +27785,16 @@
           "contact": {
             "phone": "36 37 94 50",
             "phoneSource": "https://vestbad.halbooking.dk/newlook/proc_info.asp?side=25"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://portal.halbooking.dk/images/intro_items/VESTBAD01/010_31072026130518.JPG",
+              "source": "https://vestbad.dk/newlook/",
+              "publisher": "Vestbad",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         },
         {
           "id": "dk-vestbad-friluftsbad",
@@ -28699,7 +28920,16 @@
                 "url": "https://www.waterwellness.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.waterwellness.dk/image/cache/catalog/wellnesshave8-cropresize-490x410.jpg",
+              "source": "https://www.waterwellness.dk/",
+              "publisher": "waterwellness.dk",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
