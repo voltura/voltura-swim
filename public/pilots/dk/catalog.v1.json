@@ -18118,7 +18118,22 @@
                 "url": "https://lemboldklub.dk/svoemning/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.xn--lemsvmmebad-kgb.dk/images/Svommehal2.jpg",
+              "source": "https://www.xn--lemsvmmebad-kgb.dk/svommebad.html",
+              "publisher": "Fonden Lem Svømmebad",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://www.xn--lemsvmmebad-kgb.dk/style/bygning-udefra.jpg",
+              "source": "https://www.xn--lemsvmmebad-kgb.dk/",
+              "publisher": "Fonden Lem Svømmebad",
+              "caption": "Fasad"
+            }
+          ]
         }
       ]
     },

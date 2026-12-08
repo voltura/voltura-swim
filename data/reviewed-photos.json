@@ -9298,6 +9298,21 @@
       "cover": true
     }
   ],
+  "dk-lem-svoemmebad": [
+    {
+      "url": "https://www.xn--lemsvmmebad-kgb.dk/images/Svommehal2.jpg",
+      "source": "https://www.xn--lemsvmmebad-kgb.dk/svommebad.html",
+      "publisher": "Fonden Lem Svømmebad",
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://www.xn--lemsvmmebad-kgb.dk/style/bygning-udefra.jpg",
+      "source": "https://www.xn--lemsvmmebad-kgb.dk/",
+      "publisher": "Fonden Lem Svømmebad",
+      "caption": "Fasad"
+    }
+  ],
   "dk-solbjerg-svoemmehal": [
     {
       "url": "https://xn--svm-1na.solbjerg-if.dk/media/3235/billede_boernehold.jpg?anchor=center&mode=crop&width=500&height=325&rnd=134115710200000000",
