@@ -6583,7 +6583,16 @@
                 "url": "https://svom.no/svommehall/giskehallen-svommehall"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://arkitekt.modena.no/_next/image?url=https%3A%2F%2Fcms.modena.no%2Fapi%2Fimages%2Ffile%2FArkipartner%252B-%252BGiskehallen%252B-%252B300EDIT.jpg%3Fupdated%3D2026-10-23T08%253A44%253A25.535Z&w=3840&q=82",
+              "source": "https://arkitekt.modena.no/referanser/giskehallen",
+              "publisher": "arkitekt.modena.no",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -6648,7 +6657,16 @@
                 "url": "https://www.vestby.kommune.no/tjenester/kultur-og-idrett/svommehall"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.vestby.kommune.no/images/18.18c119ba194d84639a51958a/1740389270751/x320p/Grevlingen%20idrettsanlegg.jpg",
+              "source": "https://www.vestby.kommune.no/tjenester/kultur-og-idrett/idrettsanlegg-og-kulturlokaler/grevlingen-flerbrukshall",
+              "publisher": "vestby.kommune.no",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10662,7 +10680,16 @@
                 "title": "Publikumsbading og åpningstider"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.petal.no/media/projects/34-kulturbadet-i-sandnessjen/3c98c3ba68e0/2400.webp",
+              "source": "https://www.petal.no/prosjekt/kulturbadet-i-sandnessjen",
+              "publisher": "petal.no",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -11476,7 +11503,16 @@
                 "url": "https://www.sula.kommune.no/tenester/kultur-idrett-og-fritid/aktivitetstilbod-til-eldre/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://tempra.no/images/fullscreen_17061-1557748820-rodekorslangevag.jpg",
+              "source": "https://tempra.no/luft-til-vann-varmepumper-varmer-opp-langevag-rode-kors/b/7173/",
+              "publisher": "tempra.no",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12374,7 +12410,23 @@
                 "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://obygg.no/wp-content/uploads/2019/06/relative_widen_8e4af7fc349e35d47cd7769a24e89d99-705x404.jpg",
+              "source": "https://obygg.no/portfolio-item/melvold-svommehall-frogner/",
+              "publisher": "obygg.no",
+              "caption": "Exteriör",
+              "cover": true
+            },
+            {
+              "url": "https://obygg.no/wp-content/uploads/2019/06/4762e17b1c-705x527.jpg",
+              "source": "https://obygg.no/portfolio-item/melvold-svommehall-frogner/",
+              "publisher": "obygg.no",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -12529,7 +12581,16 @@
                 "url": "https://www.meloy.kommune.no/fritidsbad"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.meloy.no/wp-content/uploads/2023/10/Meloy-fritidsbad-1280x718.jpg",
+              "source": "https://www.meloy.no/bo-og-leve/fritidstilbud/",
+              "publisher": "meloy.no",
+              "caption": "Vattenrutschbana",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12823,7 +12884,23 @@
                 "url": "https://montebellobad.no/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://media.aktivioslo.no/media/95098215-abf0-4216-93d6-347cbe54aca4/v2/gallery-853.webp",
+              "source": "https://aktivioslo.no/presentasjon/montebello-bad-og-trim",
+              "publisher": "aktivioslo.no",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://media.aktivioslo.no/media/da178278-9a58-4c4b-b8d3-d675f7ba75c9/v1/gallery-960.webp",
+              "source": "https://aktivioslo.no/presentasjon/montebello-bad-og-trim",
+              "publisher": "aktivioslo.no",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -14166,7 +14243,23 @@
                 "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://norconsult.no/media/ic4dymq4/ortun-svoemmeanlegg_foto-hugo-lucherath_2.jpg?width=2560&height=1440&v=1d98fde03cfc500&format=webp",
+              "source": "https://norconsult.no/prosjekter/ortun-svoemmeanlegg/",
+              "publisher": "Hugo Lucherath / Norconsult",
+              "caption": "Exteriör",
+              "cover": true
+            },
+            {
+              "url": "https://norconsult.no/media/eqvha2mv/ortun-svoemmeanlegg_foto-hugo-lucherath_7.jpg?width=995&height=600&v=1d98fddfcf48d10&format=webp",
+              "source": "https://norconsult.no/prosjekter/ortun-svoemmeanlegg/",
+              "publisher": "Hugo Lucherath / Norconsult",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -19725,7 +19818,23 @@
           "contact": {
             "email": "post@sussauna.no",
             "emailSource": "https://sussauna.no/asset/vestnes"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://agraff.no/wp-content/uploads/2020/12/02_Ziggi_Vestnes_2000px-768x512.jpg",
+              "source": "https://agraff.no/prosjekter/vestnes-sjofront",
+              "publisher": "agraff.no",
+              "caption": "Exteriör",
+              "cover": true
+            },
+            {
+              "url": "https://agraff.no/wp-content/uploads/2020/12/04_Ziggi_Vestnes_2000px-768x512.jpg",
+              "source": "https://agraff.no/prosjekter/vestnes-sjofront",
+              "publisher": "agraff.no",
+              "caption": "Exteriör",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -19923,7 +20032,16 @@
                 "url": "https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://image.bygg.no/2302466.webp?imageId=2302466&width=2116&height=1412&format=webp",
+              "source": "https://byggeprosjekter.bygg.no/2020-innlandet/sor-aurdalshallen/2302393",
+              "publisher": "byggeprosjekter.bygg.no",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -21449,7 +21567,16 @@
                 "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://image.bygg.no/2470394.webp?imageId=2470394&width=2116&height=1024&format=webp",
+              "source": "https://byggeprosjekter.bygg.no/2011-bildekarusell-prosjekter/tronderhallen/2470362",
+              "publisher": "byggeprosjekter.bygg.no",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },

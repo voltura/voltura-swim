@@ -18613,7 +18613,16 @@
             "phoneSource": "https://laug.is/laug/sundlaugin-solgordum",
             "email": "sundlaug@skagafjordur.is",
             "emailSource": "https://laug.is/laug/sundlaugin-solgordum"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.skagafjordur.is/static/extras/images/lg/solgardar2177.jpg",
+              "source": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+              "publisher": "Skagafjörður",
+              "caption": "Utomhuspool",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19668,6 +19677,13 @@
               "publisher": "ferdalag.is",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.skagafjordur.is/static/extras/images/lg/1672830611_crop-rennibraut-i-varmahlid-7.jpg",
+              "source": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+              "publisher": "Skagafjörður",
+              "caption": "Vattenrutschbana",
+              "cover": false
             }
           ]
         }

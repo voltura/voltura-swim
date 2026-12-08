@@ -195,7 +195,16 @@
               "url": "https://xocenter.fi/palvelut/spa/",
               "checkedAt": "2026-12-08T00:13:51.132Z"
             }
-          }
+          },
+          "photos": [
+            {
+              "url": "https://tekova.fi/wp-content/uploads/2025/10/xo-center-kerava-liikuntahalli-ulkokuva6.jpg.webp",
+              "source": "https://tekova.fi/referenssit/xo-training-center-kerava/",
+              "publisher": "tekova.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -2114,7 +2123,16 @@
                 "url": "https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.visitpyhajarviseutu.fi/wp-content/uploads/elorannan-sauna-1600x530.jpg",
+              "source": "https://www.visitpyhajarviseutu.fi/company/elorannan-sauna/",
+              "publisher": "visitpyhajarviseutu.fi",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7424,7 +7442,23 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505814",
             "email": "uimala.valvomo@hyvinkaa.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/505814"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.sttinfo.fi/data/images/00908/3a67d644-85e6-4a3e-8421-46f425a3a409-w_960.jpg",
+              "source": "https://www.sttinfo.fi/tiedote/69915726/hyvinkaan-sveitsin-uimahallin-laajennus-valmistumassa?publisherId=69817797",
+              "publisher": "Teemu Heikkilä / Hyvinkään kaupunki",
+              "caption": "Utomhuspool",
+              "cover": true
+            },
+            {
+              "url": "https://www.sttinfo.fi/data/images/00728/fc55b760-a6bc-440c-b7cb-310258b2be56-w_960.jpg",
+              "source": "https://www.sttinfo.fi/tiedote/69915726/hyvinkaan-sveitsin-uimahallin-laajennus-valmistumassa?publisherId=69817797",
+              "publisher": "Teemu Heikkilä / Hyvinkään kaupunki",
+              "caption": "Exteriör",
+              "cover": false
+            }
+          ]
         },
         {
           "id": "fi-hyvinkaan-sveitsin-ulkouimala",
@@ -14454,7 +14488,23 @@
                 "url": "https://www.otalampi.fi/kiulu-rantasauna/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://ikikiuas.com/wp-content/uploads/2021/06/Kiulu-otalampi-iki-wood-burning-stove.jpg",
+              "source": "https://ikikiuas.com/portfolio/kiulu-lakesauna/",
+              "publisher": "ikikiuas.com",
+              "caption": "Bastu",
+              "cover": true
+            },
+            {
+              "url": "https://ikikiuas.com/wp-content/uploads/2021/06/log-sauna-finland.jpg",
+              "source": "https://ikikiuas.com/portfolio/kiulu-lakesauna/",
+              "publisher": "ikikiuas.com",
+              "caption": "Exteriör",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -16905,7 +16955,23 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/98182",
             "email": "sfcsatakunta@sfcsatakunta.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/98182"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://jami.fi/wp-content/uploads/2021/08/SFC-Kuninkaanlahde-Maauimala-Jamijarvi-4-1000x1000.jpg",
+              "source": "https://jami.fi/aktiviteetit/tekemista/kuninkaanlahteen-maauimala/",
+              "publisher": "jami.fi",
+              "caption": "Utomhuspool",
+              "cover": true
+            },
+            {
+              "url": "https://jami.fi/wp-content/uploads/2021/08/SFC-Kuninkaanlahde-Maauimala-Jamijarvi-3-1000x1000.jpg",
+              "source": "https://jami.fi/aktiviteetit/tekemista/kuninkaanlahteen-maauimala/",
+              "publisher": "jami.fi",
+              "caption": "Utomhuspool",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -24259,7 +24325,16 @@
           "contact": {
             "phone": "(06) 862 3161",
             "phoneSource": "https://api.lipas.fi/v1/sports-places/505898"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.toholamminkehitys.fi/wp-content/uploads/2016/09/lontoosta-1024x678.jpg",
+              "source": "https://www.toholamminkehitys.fi/lylyn-pisaran-uimahalli-palvellut-jo-kymmenen-vuotta/",
+              "publisher": "toholamminkehitys.fi",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -24482,7 +24557,23 @@
             "text": "Allasosasto on suljettu 13.12.–10.1. ja avautuu 11.1.2027.",
             "url": "https://majvik.fi/en/open-hours/"
           },
-          "spaSource": "https://majvik.fi/en/spa/"
+          "spaSource": "https://majvik.fi/en/spa/",
+          "photos": [
+            {
+              "url": "https://www.laattapiste.fi/globalassets/Kuvat-ja-dokumentit/Referenssit/Majvik/majvik-kylpyla-paakuva.jpg?preset=1160w&timestamp=639014840330000000",
+              "source": "https://www.laattapiste.fi/referenssit/Majvik-kokous--ja-kongressihotelli/",
+              "publisher": "laattapiste.fi",
+              "caption": "Spaavdelning",
+              "cover": true
+            },
+            {
+              "url": "https://www.laattapiste.fi/globalassets/Kuvat-ja-dokumentit/Referenssit/Majvik/Allasosasto_1.jpg?preset=1180w&timestamp=638888555480000000",
+              "source": "https://www.laattapiste.fi/referenssit/Majvik-kokous--ja-kongressihotelli/",
+              "publisher": "laattapiste.fi",
+              "caption": "Spaavdelning",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -28965,7 +29056,16 @@
                 "url": "https://www.oittaanetti.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://admin.espoo.fi/sites/default/files/2024-12/Talviuinti%20Oittaa.jpg",
+              "source": "https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/talviuintipaikat/oittaan-talviuintipaikka",
+              "publisher": "espoo.fi",
+              "caption": "Badbrygga",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -38684,7 +38784,16 @@
             "phoneSource": "https://api.lipas.fi/v1/sports-places/510581",
             "email": "mira.teravainan@somero.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/510581"
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.topcer.com//storage/2026/01/19/1686/conversions/81812280-thumbnail_460x460.jpg",
+              "source": "https://www.topcer.com/en/topcer-projects/swimming-pools-spas-wellness-facilities/swimming-pool-sauna-facilities-someron-uimahalli-finland",
+              "publisher": "topcer.com",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -43681,7 +43790,23 @@
                 "url": "https://uunisauna.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://ikikiuas.fi/wp-content/uploads/2022/10/iki-kiuas-uunisauna.jpg",
+              "source": "https://ikikiuas.fi/portfolio/uunisauna/",
+              "publisher": "ikikiuas.fi",
+              "caption": "Bastu",
+              "cover": true
+            },
+            {
+              "url": "https://ikikiuas.fi/wp-content/uploads/2022/07/karkkilan-uunisauna-1024x683.jpg",
+              "source": "https://ikikiuas.fi/portfolio/uunisauna/",
+              "publisher": "ikikiuas.fi",
+              "caption": "Bastu",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -44660,7 +44785,16 @@
                 "url": "https://luviantalviuimarit.fi/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://luviantalviuimarit.fi/wp-content/uploads/2020/12/hankekuva.jpg",
+              "source": "https://luviantalviuimarit.fi/verkkorannan-rantasauna/",
+              "publisher": "luviantalviuimarit.fi",
+              "caption": "Bastu",
+              "cover": true
+            }
+          ]
         }
       ]
     },

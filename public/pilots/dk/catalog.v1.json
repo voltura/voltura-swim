@@ -1659,7 +1659,16 @@
                 "url": "https://arenaaabenraa.dk/svoemmehal/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://arkitekttegnestuen.net/wp-content/uploads/2016/02/Aabenraa-sv%C3%B8mmehal-1024x768.jpg",
+              "source": "https://arkitekttegnestuen.net/projekter/aabenraa-svoemmehal-familiebad/",
+              "publisher": "arkitekttegnestuen.net",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -1898,7 +1907,16 @@
                 "url": "https://aic.hvidovre.dk/aabningstider"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://cdn.hvidovre.dk/hvidovrekommune/Media/639062399640523984/AIC%20svoemmehal.png?width=1024&height=512&format=png&mode=crop",
+              "source": "https://www.hvidovre.dk/om-kommunen/nyheder/2026/feb/svoemmehallen-i-avedoere-idraetscenter-er-aaben-igen",
+              "publisher": "hvidovre.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -4329,7 +4347,23 @@
                 "url": "https://centerthyregod.dk/svommehal-badeland"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/480/480_311796.jpg",
+              "source": "https://www.visitvejle.dk/vejle/planlaeg-ferien/thyregod-svoemmehal-og-badeland-gdk608140",
+              "publisher": "visitvejle.dk",
+              "caption": "Lekbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://files.guidedanmark.org/files/480/480_311797.jpg",
+              "source": "https://www.visitvejle.dk/vejle/planlaeg-ferien/thyregod-svoemmehal-og-badeland-gdk608140",
+              "publisher": "visitvejle.dk",
+              "caption": "Lekbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -5259,7 +5293,16 @@
                 "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.cc-contractor.dk/admin/public/getimage.ashx?Image=//Files/Images/cc-contractor/projekter/Idr%C3%A6t/2369-Egtved-Svoemmehal/Egtved-svoemmehal-1920px.jpg&Width=600&Height=350&Format=jpg&Quality=75&Crop=2",
+              "source": "https://www.cc-contractor.dk/projekter/projekt/egtved-svoemmehal?Action=1&M=NewsV2&PID=10085",
+              "publisher": "cc-contractor.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7111,7 +7154,16 @@
                 "url": "https://www.fic.dk/da"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/420/325434_Badeland_i_Fredericia.png",
+              "source": "https://www.visitfredericia.dk/turist/planlaeg-din-tur/fredericia-svoemmehal-og-tropisk-badeland-gdk1152587",
+              "publisher": "visitfredericia.dk",
+              "caption": "Lekbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -7769,7 +7821,16 @@
                 "url": "https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.gvl.dk/cgi-files/mdmgfx/postcard-1033285-21226-b.jpg",
+              "source": "https://www.gvl.dk/Sportshaller/Frederikssund-sv%C3%B8mmehal",
+              "publisher": "gvl.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -8809,7 +8870,16 @@
                 "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/aabningstider-for-gladsaxe-svoemmehal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/65670332140a465cc8aa6b35/0ba8993f-6263-497b-9714-5654514383f9/IMG_6774.JPG",
+              "source": "https://en.lumega.eu/case/gladsaxe-svommehal",
+              "publisher": "en.lumega.eu",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         },
         {
           "id": "dk-gladsaxe-friluftsbad",
@@ -10489,7 +10559,23 @@
                 "url": "https://svoemmehal.faxekommune.dk/da"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/444/231437_Haslev_Svmmehal.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+              "source": "https://www.sydsjaellandmoen.dk/haslev-svoemmehal-gdk1059142",
+              "publisher": "sydsjaellandmoen.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://files.guidedanmark.org/files/444/231443_Haslev_Svmmehal.jpg",
+              "source": "https://www.sydsjaellandmoen.dk/haslev-svoemmehal-gdk1059142",
+              "publisher": "sydsjaellandmoen.dk",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -10656,7 +10742,16 @@
                 "url": "https://hellehallen.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/451/280129_Helle_Hallen.jpg",
+              "source": "https://www.visitvesterhavet.com/northsea/north-sea-vacation/helle-hallen-swimming-pool-playground-ball-games-disc-golf-accommodation-gdk1130820",
+              "publisher": "visitvesterhavet.com",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -10942,7 +11037,23 @@
                 "url": "https://www.herlufmaglehallen.dk/svoemmebad/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.naestved.dk/media/wagftrlt/svoemmebaner-herlufmagle-hallen.jpg?width=920&height=613&quality=100&v=1d7e200c10003c0",
+              "source": "https://www.naestved.dk/flyt-til-naestved/her-kan-du-bo/omraader-i-naestved/herlufmagle-og-omegn",
+              "publisher": "naestved.dk",
+              "caption": "Utomhuspool",
+              "cover": true
+            },
+            {
+              "url": "https://files.guidedanmark.org/files/444/218337_Friluftsbad_Herlufmaglehallens_Idrtscenter.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+              "source": "https://www.sydsjaellandmoen.dk/herlufmagle-friluftsbad-gdk1059001",
+              "publisher": "sydsjaellandmoen.dk",
+              "caption": "Utomhuspool",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -12444,7 +12555,16 @@
                 "url": "https://www.horsholm.dk/nyhed/fra-renovering-til-rekreation-kom-og-oplev-genaabningen-af-din-svoemmehal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.svommebad.dk/image/cache/catalog/ERFA-dage/hholm-cropresize-600x400.png",
+              "source": "https://www.svommebad.dk/event-erfa-dag-hos-momentet-i-lystrup-463",
+              "publisher": "svommebad.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -12660,7 +12780,16 @@
               }
             ]
           },
-          "address": "Jeppe Schous Gade 14, 7500 Holstebro"
+          "address": "Jeppe Schous Gade 14, 7500 Holstebro",
+          "photos": [
+            {
+              "url": "https://afry.com/sites/default/files/styles/hero_type_l_tablet_landscape_up/public/2023-09/holstebro_svommecenter.jpg.webp?h=a2624e27&itok=eqFzKyuV",
+              "source": "https://afry.com/da-dk/case/projekt-renovering-af-holstebro-svommecenter",
+              "publisher": "afry.com",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14230,7 +14359,16 @@
                 "url": "https://jic.dk/aabningstid/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/432/292418_Jetsmark_Idrtscenter_-_svmmehal.jpg",
+              "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/jetsmark-idraetscenter-svoemmehal-gdk1001550",
+              "publisher": "visitnordvestkysten.dk",
+              "caption": "Lekbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -14409,7 +14547,16 @@
                 "url": "https://jyllingehallerne.dk/aabningstider/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.arkitekturbilleder.dk/api/image/21256/678597da9775fe28815fd43d47d9ea91?height=600&return=webp",
+              "source": "https://www.arkitekturbilleder.dk/bygning/jyllingehallerne-kultur-og-idraetscenter-jyllinge",
+              "publisher": "arkitekturbilleder.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -16394,7 +16541,23 @@
                 "url": "https://kraftvaerket-videbaek.dk/traen-bevaeg-dig/svoemmehal/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://kraftvaerket-videbaek.dk/wp-content/smush-webp/2026/09/20260929-FOM-7392-1024x683.jpg.webp",
+              "source": "https://kraftvaerket-videbaek.dk/traen-bevaeg-dig/svoemmehal/",
+              "publisher": "kraftvaerket-videbaek.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://kraftvaerket-videbaek.dk/wp-content/smush-webp/2026/09/20260929-FOM-7423-1024x683.jpg.webp",
+              "source": "https://kraftvaerket-videbaek.dk/traen-bevaeg-dig/svoemmehal/",
+              "publisher": "kraftvaerket-videbaek.dk",
+              "caption": "Simbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -17234,7 +17397,16 @@
                 "url": "https://lic.dk/svoemmehal"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/439/145876_Lkken_Idrtcenter.jpg",
+              "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/loekken-idraetscenter-og-hostel-gdk596887",
+              "publisher": "visitnordvestkysten.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -19129,7 +19301,16 @@
                 "url": "https://www.n-i-c.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/462/184911_Nordborg-svmmehal.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+              "source": "https://www.visitsonderjylland.com/tourist/plan-your-holiday/nordborg-swimming-bath-gdk611427",
+              "publisher": "visitsonderjylland.com",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -20300,7 +20481,16 @@
                 "url": "https://www.ringkobingsvommehal.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://loa-fonden.dk/wp-content/uploads/2022/11/d4x7104-1-1536x640.jpg",
+              "source": "https://loa-fonden.dk/projekter/ringkoebing-svoemmehal/",
+              "publisher": "loa-fonden.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -25061,7 +25251,23 @@
                 "url": "https://svdk.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.esbjergcity.dk/wp-content/uploads/2018/05/DSCF2087.jpg",
+              "source": "https://www.esbjergcity.dk/project/svoemmestadion-danmark-sport-eventpark-esbjerg/",
+              "publisher": "esbjergcity.dk",
+              "caption": "Lekbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://www.esbjergcity.dk/wp-content/uploads/2018/05/b2998315c5c52ceacadf58dd07edc24e-600x338.jpg",
+              "source": "https://www.esbjergcity.dk/project/svoemmestadion-danmark-sport-eventpark-esbjerg/",
+              "publisher": "esbjergcity.dk",
+              "caption": "Relaxavdelning",
+              "cover": false
+            }
+          ]
         }
       ]
     },
@@ -26346,7 +26552,16 @@
                 "url": "https://sportogfritidholstebro.dk/svoemmehallen/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/428/201596_Vestjysk_Fritidscenter2.jpg?width=1280&height=582&mode=crop&scale=both&format=webp&webp.quality=60",
+              "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/vestjydsk-fritidscenter-ulfborg-gdk607359",
+              "publisher": "visitnordvestkysten.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -26675,7 +26890,16 @@
                 "url": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.arkitekturbilleder.dk/api/image/27226/b83bdfe57fe7ed2403f8af48d68fe805?height=600&return=webp",
+              "source": "https://www.arkitekturbilleder.dk/bygning/vaerloese-svoemmehal",
+              "publisher": "arkitekturbilleder.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -28882,7 +29106,16 @@
                 "url": "https://hotelviking.dk/vare/dagsoplevelse-vaelg-selv/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.enggaard.dk/media/rcklexzr/hotel-viking-4.jpg",
+              "source": "https://www.enggaard.dk/referencer/hotel-viking-saeby/",
+              "publisher": "enggaard.dk",
+              "caption": "Exteriör",
+              "cover": true
+            }
+          ]
         }
       ]
     },
@@ -29051,7 +29284,23 @@
                 "url": "https://www.vinderup-hallerne.dk/"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://files.guidedanmark.org/files/428/202023_Vinderup_Svmmehal.jpg",
+              "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/vinderup-svoemmehal-gdk601956",
+              "publisher": "visitnordvestkysten.dk",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://files.guidedanmark.org/files/428/202024_Vinderup_Svmmehal.jpg",
+              "source": "https://www.visitnordvestkysten.dk/nordvestkysten/planlaeg-din-tur/vinderup-svoemmehal-gdk601956",
+              "publisher": "visitnordvestkysten.dk",
+              "caption": "Lekbassäng",
+              "cover": false
+            }
+          ]
         }
       ]
     },
