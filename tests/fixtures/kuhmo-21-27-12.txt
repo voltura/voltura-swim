@@ -1,0 +1,8 @@
+Aukioloajat 21.-27.12.
+ma – klo 13.00-20.00
+ti – klo 13.00-20.00
+ke – klo 7.00-13.00
+to – suljettu (jouluaatto)
+pe – suljettu (joulupäivä)
+la – suljettu (tapaninpäivä)
+su – suljettu
