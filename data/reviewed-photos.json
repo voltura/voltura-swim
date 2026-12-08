@@ -4649,6 +4649,7 @@
       "url": "https://api.hel.fi/servicemap/v2/unit/41047/picture/",
       "source": "https://palvelukartta.hel.fi/fi/unit/41047",
       "publisher": "Helsinki",
+      "preview": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_5_863w_576h/azure/externals/134a52715fef21daf4ab56bc3f51bab6.jpg.webp?itok=g6237W_V",
       "caption": "Utomhuspool"
     }
   ],

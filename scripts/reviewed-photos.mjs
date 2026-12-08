@@ -6,7 +6,15 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
     const additions = sources[section.id];
     if (!Array.isArray(additions) || !additions.length) continue;
 
-    const photos = section.photos ?? [];
+    const previousPhotos = section.photos ?? [];
+    const previews = new Map(additions.filter(photo => photo.preview).map(photo => [photo.url, photo.preview]));
+    let previewChanged = false;
+    const photos = previousPhotos.map(photo => {
+      const preview = previews.get(photo.url);
+      if (photo.preview || !preview) return photo;
+      previewChanged = true;
+      return { ...photo, preview };
+    });
     const preferredCover = additions.find(photo => photo.cover === true)?.url;
     const known = new Set(photos.flatMap(photo => [photo.url, photo.preview].filter(Boolean)));
     const extra = [];
@@ -26,7 +34,7 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
         return { ...photo, cover };
       });
     }
-    if (!extra.length && !coverChanged) continue;
+    if (!extra.length && !coverChanged && !previewChanged) continue;
     section.photos = updated;
     changed += extra.length || 1;
   }
