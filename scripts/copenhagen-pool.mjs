@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { addDays, weekday } from "../src/availability.ts";
 
 const days = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
 const localDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" });
@@ -44,9 +45,9 @@ export function parseCopenhagenPool(html, source) {
     week.fill([], 0, 5);
   }
   if (week.includes(null) || !week.some(day => day.length)) throw new Error("Incomplete Copenhagen opening hours");
-  const validFrom = localDate.format(new Date(source.checkedAt));
-  const sunday = new Date(validFrom + "T00:00:00Z");
-  sunday.setUTCDate(sunday.getUTCDate() + (7 - sunday.getUTCDay()) % 7);
-  const validTo = sunday.toISOString().slice(0, 10);
+  // The default table covers the whole selected week, including weekdays before the refresh.
+  const today = localDate.format(new Date(source.checkedAt));
+  const validFrom = addDays(today, -weekday(today));
+  const validTo = addDays(validFrom, 6);
   return [{ label: "Offentlig svømning", kind: "swim", week, validFrom, validTo, notes: [], source }];
 }

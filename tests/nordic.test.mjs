@@ -255,6 +255,24 @@ test("Copenhagen swim hours preserve split shifts and distinguish Tingbjerg's pu
     [{ start: 360, end: 540 }, { start: 780, end: 930 }]);
 });
 
+test("Copenhagen midweek refresh retains Emdrup Bad's published Monday hours", () => {
+  const source = {
+    url: "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/emdrup-bad",
+    checkedAt: "2026-12-07T23:15:00Z",
+  };
+  const rows = [
+    ["Mandag", "06:00 - 16:00"], ["Tirsdag", "10:00 - 16:00"],
+    ["Onsdag - Torsdag", "06:00 - 16:00"], ["Fredag", "07:00 - 16:00"],
+    ["Lørdag - Søndag", "09:00 - 15:00"],
+  ].map(([day, hours]) => `<tr><td>${day}</td><td>${hours}</td></tr>`).join("");
+  const [hours] = parseCopenhagenPool(`<main><table><tr><th></th><th>Åbningstider</th></tr>${rows}</table></main>`, source);
+  const section = { exceptions: [], holidays: [] };
+  assert.equal(hours.validFrom, "2026-12-07");
+  assert.equal(hours.validTo, "2026-12-13");
+  assert.deepEqual(hoursFor(section, hours, "2026-12-07"), [{ start: 360, end: 960 }]);
+  assert.equal(hoursFor(section, hours, "2026-12-14"), null);
+});
+
 test("Odense swim calendars preserve closures and date each visible week across the year boundary", () => {
   const days = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
   const panel = (dates, active = "") => `<div class="item ${active}"><ul class="opening-hours">${dates.map((day, index) =>
