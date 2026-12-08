@@ -20,7 +20,27 @@ const introductions = {
   "zh-TW": "{market}的游泳池、公共浴場和日間水療中心",
 } satisfies Record<Language, string>;
 
+const finlandIntroductions = {
+  en: "Swimming pools, public baths, saunas and day spas in Finland",
+  da: "Svømmehaller, offentlige bade, saunaer og dagspa i Finland",
+  de: "Schwimmhallen, öffentliche Bäder, Saunen und Day Spas in Finnland",
+  es: "Piscinas, baños públicos, saunas y spas de día en Finlandia",
+  fi: "Uimahallit, yleiset uimapaikat, saunat ja päiväkylpylät Suomessa",
+  fr: "Piscines, bains publics, saunas et spas à la journée en Finlande",
+  is: "Sundlaugar, almenningsböð, gufuböð og heilsulindir með dagsaðgangi í Finnlandi",
+  it: "Piscine, bagni pubblici, saune e spa con ingresso giornaliero in Finlandia",
+  ja: "フィンランドのプール、公衆浴場、サウナ、日帰りスパ",
+  nb: "Svømmehaller, offentlige bad, badstuer og dagspa i Finland",
+  nl: "Zwembaden, openbare baden, sauna’s en dagspa’s in Finland",
+  pl: "Pływalnie, kąpieliska, sauny i spa z wejściem dziennym w Finlandii",
+  "pt-BR": "Piscinas, banhos públicos, saunas e spas com acesso diário na Finlândia",
+  "pt-PT": "Piscinas, banhos públicos, saunas e spas com entrada diária na Finlândia",
+  sv: "Simhallar, bassängbad, bastur och dagspa i Finland",
+  "zh-TW": "芬蘭的游泳池、公共浴場、桑拿和日間水療中心",
+} satisfies Record<Language, string>;
+
 export function catalogueIntro(locale: Language, market: Market) {
+  if (market === "fi") return finlandIntroductions[locale];
   const place = localizedMarketName(market, locale);
   return introductions[locale].replace("{market}", locale === "en" && market === "ax" ? `the ${place}` : place);
 }
