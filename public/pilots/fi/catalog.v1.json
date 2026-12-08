@@ -16824,6 +16824,13 @@
               "publisher": "openhousehelsinki.fi",
               "caption": "Exteriör",
               "cover": true
+            },
+            {
+              "url": "https://kulttuurisauna.fi/wp-content/uploads/2022/09/matchbox_sauna.jpeg",
+              "source": "https://kulttuurisauna.fi/",
+              "publisher": "Kulttuurisauna",
+              "caption": "Illustration",
+              "cover": false
             }
           ]
         }
