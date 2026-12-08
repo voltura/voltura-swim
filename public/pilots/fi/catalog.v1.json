@@ -23739,6 +23739,48 @@
               "publisher": "lonna.fi",
               "caption": "Exteriör",
               "cover": true
+            },
+            {
+              "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_1.jpg",
+              "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+              "publisher": "Lonna",
+              "caption": "Exteriör",
+              "cover": false
+            },
+            {
+              "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_3.jpg",
+              "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+              "publisher": "Lonna",
+              "caption": "Bastu",
+              "cover": false
+            },
+            {
+              "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_6.jpg",
+              "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+              "publisher": "Lonna",
+              "caption": "Bastu",
+              "cover": false
+            },
+            {
+              "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_4.jpg",
+              "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+              "publisher": "Lonna",
+              "caption": "Havsutsikt",
+              "cover": false
+            },
+            {
+              "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_7.jpg",
+              "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+              "publisher": "Lonna",
+              "caption": "Reception",
+              "cover": false
+            },
+            {
+              "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_2.jpg",
+              "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+              "publisher": "Lonna",
+              "caption": "Duschar",
+              "cover": false
             }
           ]
         }
@@ -23966,6 +24008,20 @@
               "publisher": "loylyhelsinki.fi",
               "caption": "Bastu",
               "cover": true
+            },
+            {
+              "url": "https://cdn.prod.website-files.com/64635bd73c547e7eabe3cd83/647201896573641a5de52141_yleinen-sauna-helsinki.webp",
+              "source": "https://www.loylyhelsinki.fi/yleinensauna",
+              "publisher": "Löyly",
+              "caption": "Bastu",
+              "cover": false
+            },
+            {
+              "url": "https://cdn.prod.website-files.com/64635bd73c547e7eabe3cd83/647201895908e6f00a386798_yleinen-sauna-loyly.webp",
+              "source": "https://www.loylyhelsinki.fi/yleinensauna",
+              "publisher": "Löyly",
+              "caption": "Bastu",
+              "cover": false
             }
           ]
         }
@@ -25311,6 +25367,34 @@
               "publisher": "Helsinki",
               "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Hallit-Malmi-ylakuva2-1958x745px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/malmi/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/08/Allasalue-Malmi_6-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/malmi/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/08/Allasalue-Malmi_8_1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/malmi/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Allasalue-Malmi4-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/malmi/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
             }
           ]
         }
