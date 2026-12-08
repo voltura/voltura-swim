@@ -32,7 +32,7 @@
 //
 // Resilience: the parser throws per venue only. The batch runner
 // refreshDanishGapfillRound5Status() runs every venue through
-// tryNordicSource (../../../denmark/scripts/nordic-source-resilience.mjs):
+// tryNordicSource (./nordic-source-resilience.mjs):
 // one venue's fetch/parse failure is logged and the batch continues,
 // the prior section is kept verbatim with its old checkedAt, and
 // assertNordicCoverage refuses to publish when failures exist and
@@ -79,7 +79,7 @@
 //   only (info@oplevskansen.dk). No adapter (centre hours ≠ pool
 //   hours).
 import { load } from "cheerio";
-import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "../../../denmark/scripts/nordic-source-resilience.mjs";
+import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 const editionStart = "2026-12-09";
 const editionUntil = "2027-01-31";

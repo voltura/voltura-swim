@@ -196,7 +196,7 @@ export function parseErritsoePool(html, source, id) {
   const week = Array(7).fill(null);
   let current = -1;
   let intervalCount = 0;
-  for (const [all, day, time, restriction] of tokens) {
+  for (const [, day, time, restriction] of tokens) {
     if (day) {
       current = dkWeekdays.indexOf(day.toLowerCase());
       if (week[current] !== null) throw new Error("Duplicate Erritsø weekday");

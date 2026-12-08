@@ -30,7 +30,7 @@
 //
 // Resilience: parsers throw per venue only. The batch runner
 // refreshDanishGapfillRound4Status() runs every venue through
-// tryNordicSource (../../../denmark/scripts/nordic-source-resilience.mjs):
+// tryNordicSource (./nordic-source-resilience.mjs):
 // one venue's fetch/parse failure is logged and the batch continues,
 // the prior section is kept verbatim with its old checkedAt, and
 // assertNordicCoverage refuses to publish when failures exist and
@@ -77,7 +77,7 @@
 //   "Ændringer" list sheds past dates, so asserting on it would throw
 //   spuriously. Re-check after 16 Jan 2027.
 import { load } from "cheerio";
-import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "../../../denmark/scripts/nordic-source-resilience.mjs";
+import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 const editionStart = "2026-12-08";
 const editionUntil = "2027-01-31";

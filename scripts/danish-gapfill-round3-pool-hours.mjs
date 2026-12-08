@@ -12,9 +12,9 @@
 // on Lenovo before the wiring change is merged. A changed page must
 // throw, never publish a wrong status.
 //
-// Round 3 is STATUS adapters, not hours parsers: the three venues
+// Round 3 is STATUS adapters, not hours parsers: the two venues
 // below have no publishable hours this round (a temp conflict, a
-// long closure, a closure with no reopening date), but each has a
+// closure with no reopening date), but each has a
 // machine-checkable fact that must keep being true. Each parser
 // asserts the exact reviewed sentence(s) on the operator's own page
 // and returns a status record; if the operator changes the page — a
@@ -22,12 +22,15 @@
 // the re-review signal. Nothing here publishes opening hours.
 //
 // Edition window: 2026-12-08 → 2027-01-31. Re-review before 2027-01-31.
-// (The Lyngby closure itself runs past the window; the CHECK expires,
-// not the closure. The status record asserts no reopening date.)
+// Lyngby was a third venue here until 2026-12-09: its round-3 closure
+// adapter was DELETED (independent review) because the round-5 Lyngby
+// parser SUPERSEDES it — wire round 5 only, never both. The Lyngby
+// closure itself runs past the window; the round-5 CHECK expires, not
+// the closure.
 //
 // Resilience: parsers throw per venue only. The batch runner
 // refreshDanishGapfillRound3Status() runs every venue through
-// tryNordicSource (../../../denmark/scripts/nordic-source-resilience.mjs):
+// tryNordicSource (./nordic-source-resilience.mjs):
 // one venue's fetch/parse failure is logged and the batch continues,
 // the prior section is kept verbatim with its old checkedAt, and
 // assertNordicCoverage refuses to publish when failures exist and
@@ -48,8 +51,10 @@
 //   faulty vapour barriers, condensation, leaks; +2.5 m DKK proposed,
 //   total 42 m, council decision pending). The round-2 reopening date
 //   1 Sep 2027 is NOT re-confirmed: the operator news page says
-//   "cirka 9 måneder" (≈ mid-Sep 2027), "i løbet af 2027". This adapter
-//   asserts NO reopening date.
+//   "cirka 9 måneder" (≈ mid-Sep 2027), "i løbet af 2027". The round-3
+//   Lyngby adapter asserted NO reopening date; it was deleted 2026-12-09
+//   — the round-5 parser supersedes it (operator now publishes 1 Sep
+//   2027) and is the only live Lyngby adapter.
 // - Helsingør: still closed, no reopening date. The arena's OWN booking
 //   site (halbooking.dk) now confirms the ventilation closure — that is
 //   the operator source. The municipality page is STALE (says the arena
@@ -74,7 +79,7 @@
 // - Hvide Sande "Haw på land": opening still planned 27 Dec 2026; no
 //   hours for the new outdoor area published yet. Re-check after 27 Dec.
 import { load } from "cheerio";
-import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "../../../denmark/scripts/nordic-source-resilience.mjs";
+import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 const editionStart = "2026-12-08";
 const editionUntil = "2027-01-31";
@@ -140,46 +145,6 @@ export function parseErritsoeTempConflict(htmls, source, id) {
   ], ["Hours re-verified 2026-12-09: round-1 adapter timetable matches both live pages."]);
 }
 
-// ------------------------------------------------------------ Lyngby closure
-// Lyngby Svømmehal, Lundtoftevej 53a, 2800 Kgs. Lyngby.
-// Source: https://lyngbyidraetsby.ltk.dk/svoemmehal/aabningstider-i-lyngby-svoemmehal
-// (operator hours page, fetched 2026-12-09). "Lyngby Svømmehal lukker
-// den 14. december 2026 pga. tagrenovering." Extended hours 1–13 Dec
-// 2026 (Mon/Wed/Fri 06:30–12:00; Tue/Thu 15:00–20:00; Sat/Sun
-// 10:00–14:00). Roof over 50 years old; work planned to begin Dec 2026.
-// The per-basin tables further down the SAME page are the OLD normal
-// hours (page "Published: 2024-09-25") — stale, do not use as hours.
-// Operator news page (…/nyheder/renovering-af-tag-i-lyngby-svoemmehal-2026-2027,
-// published 2025-12-09): hall "nødt til at holde helt lukket fra den
-// 14. december 2026 og cirka 9 måneder frem", back "i løbet af 2027".
-// Cause: vapour barriers defectively executed, condensation in the roof
-// structures, 50-year-old roofs leaking; whole roof structure must be
-// renovated. Dagblad 5 Dec 2026: +2.5 m DKK proposed (total 42 m),
-// bids over budget, council decision pending; hall and Hal 3 close in turn.
-// REOPENING DATE: round 2's "1 Sep 2027" is NOT re-confirmed — it
-// appears on neither operator page fetched in round 3. This adapter
-// asserts NO reopening date: reopening is unknown. If the operator
-// page drops the closure sentence (e.g. a reopening is announced),
-// the parser throws — the reopening is never silently published.
-export const lyngbyPoolUrl = id => id === "dk-lyngby-svoemmehal"
-  ? "https://lyngbyidraetsby.ltk.dk/svoemmehal/aabningstider-i-lyngby-svoemmehal"
-  : undefined;
-
-export function parseLyngbyClosure(html, source, id) {
-  assertEdition(source);
-  if (id !== "dk-lyngby-svoemmehal") throw new Error("Not a Lyngby pool");
-  const text = pageText(load(html));
-  if (!text.includes("Åbningstider i Lyngby Svømmehal")) throw new Error("Missing Lyngby hours page");
-  if (!text.includes("Lyngby Svømmehal lukker den 14. december 2026 pga. tagrenovering")) throw new Error("Lyngby closure notice changed — re-review (a reopening may have been announced)");
-  return statusRecord("dk-lyngby-svoemmehal", "closed", {
-    closedFrom: "2026-12-14",
-    closedUntil: null,
-    reason: "Roof renovation: roof over 50 years old, faulty vapour barriers, condensation, leaks; whole roof structure must be replaced.",
-    reopening: "unknown — operator news page says approx. 9 months from 14 Dec 2026, back in the course of 2027; round-2 date 1 Sep 2027 NOT re-confirmed, do not seed it.",
-  }, [{ url: "https://lyngbyidraetsby.ltk.dk/svoemmehal/aabningstider-i-lyngby-svoemmehal", checkedAt: source.checkedAt }],
-  ["Extended public hours 1–13 Dec 2026 only; per-basin tables on the same page are old normal hours (published 2024-09-25) — stale."]);
-}
-
 // --------------------------------------------------------- Helsingør closure
 // Helsingør Svømmearena, Borgmester P. Christensens Vej 14, 3000 Helsingør.
 // Source: https://helsingor.halbooking.dk/newlook/default.asp?pid=02 — the
@@ -221,11 +186,12 @@ export function parseHelsingoerClosure(html, source, id) {
 // The registry is the wiring surface: one entry per venue with its
 // catalogue id, source URL(s) and parser. Erritsø takes TWO pages
 // (main + Generelt) so the runner downloads both and passes an array;
-// single-URL venues pass one HTML string. All three ids are confirmed
-// in catalog.v1.json (checked 2026-12-09).
+// single-URL venues pass one HTML string. Both ids are confirmed
+// in catalog.v1.json (checked 2026-12-09). Lyngby was removed from this
+// registry 2026-12-09 — the round-5 Lyngby parser supersedes it; wire
+// round 5 only, never both.
 export const gapfillRound3Venues = [
   { id: "dk-erritsoe-idraetscenter", urls: erritsoeTempUrls("dk-erritsoe-idraetscenter"), parse: parseErritsoeTempConflict },
-  { id: "dk-lyngby-svoemmehal", urls: [lyngbyPoolUrl("dk-lyngby-svoemmehal")], parse: parseLyngbyClosure },
   { id: "dk-helsingoer-svoemmearena", urls: [helsingoerPoolUrl("dk-helsingoer-svoemmearena")], parse: parseHelsingoerClosure },
 ];
 

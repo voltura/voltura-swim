@@ -315,7 +315,7 @@ const fixtureByUrl = new Map([
   ["https://durup-hallen.dk/svommehal", durupHtml],
   ["https://eic.dk/svoemmehal-aabningstider/", erritsoeHtml],
 ]);
-const priorSection = id => ({
+const priorSection = () => ({
   hours: [{ label: "old", kind: "swim", week: [[{ start: 0, end: 60 }]], validFrom: "2026-12-01", validTo: "2026-12-07", source: { url: "https://example.test/old", checkedAt: "2026-12-01T10:00:00Z" } }],
   exceptions: [],
   sources: { hours: { url: "https://example.test/old", checkedAt: "2026-12-01T10:00:00Z" } },
@@ -340,8 +340,8 @@ test("Runner: one venue's fetch failure does not stop the other venue", async ()
 
 test("Runner: a failed fetch leaves the prior section untouched with its old checkedAt", async () => {
   const prior = new Map([
-    ["dk-durup-svoemmehal", priorSection("dk-durup-svoemmehal")],
-    ["dk-erritsoe-idraetscenter", priorSection("dk-erritsoe-idraetscenter")],
+    ["dk-durup-svoemmehal", priorSection()],
+    ["dk-erritsoe-idraetscenter", priorSection()],
   ]);
   const download = async url => {
     if (url === "https://durup-hallen.dk/svommehal") throw new Error("boom");
@@ -368,7 +368,7 @@ test("Runner: a 429 is retried and then succeeds (real fetchNordicSource, stub f
     return { ok: true, status: 200, headers: { get: () => null }, text: async () => fixtureByUrl.get(url) };
   };
   const download = url => fetchNordicSource(url, { fetchImpl, sleep: async () => {} });
-  const { updated, failures, refreshed } = await refreshDanishGapfillPools({
+  const { failures, refreshed } = await refreshDanishGapfillPools({
     venues: twoVenues, download, now: new Date("2026-12-08T18:00:00Z"),
     report: () => {}, baseline: 2,
   });

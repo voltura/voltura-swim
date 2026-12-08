@@ -19,5 +19,5 @@ Branch `denmark-data-quality-2026-12-09`, PR #8. ONE batched push, draft, no mer
 
 ## Round 5 (added 2026-12-09, 00:06 CET)
 - Files: docs/gapfill-round5-denmark-2026-12-09.md, scripts/danish-gapfill-round5-pool-hours.mjs, tests/danish-gapfill-round5-pool-hours.test.mjs, README-round5.md. Tests 6/6 pass locally as reported.
-- Resolved: Lyngby reopening 1 Sep 2027 — operator hours page now states it ("forventes at åbne 1. september 2027"). Round-5 Lyngby parser SUPERSEDES round-3 Lyngby closure adapter — do not wire both. +2.5m DKK council decision still NOT found. Helsingør still closed, no date (ventilation tests pass, cold-water tub trouble).
+- Resolved: Lyngby reopening 1 Sep 2027 — operator hours page now states it ("forventes at åbne 1. september 2027"). Round-5 Lyngby parser SUPERSEDES round-3 Lyngby closure adapter — do not wire both. The round-3 Lyngby parser, registry entry and tests were DELETED 2026-12-09 (independent review); round 5 is the only live Lyngby adapter. +2.5m DKK council decision still NOT found. Helsingør still closed, no date (ventilation tests pass, cold-water tub trouble).
 - Still unknown: Erritsø temp, Helsingør date, Sjørring Thursday, Skansen 50m temp (phone-only), Slagelse (after 4 Jan 2027), Hvide Sande (after 27 Dec 2026), Aarhus after 16 Jan 2027.
