@@ -66,11 +66,10 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
   const byMunicipality = Map.groupBy(facilities, municipalityCode);
   const byCounty = Map.groupBy(facilities, facility => municipalityCode(facility).slice(0, 2));
   const sortedCounties = [...counties].sort(byName);
-  const listedMunicipalities = municipalities.filter(({ code }) => byMunicipality.has(code)).sort(byName);
+  const sortedMunicipalities = [...municipalities].sort(byName);
   backfillReviewedSpas(facilities);
   const spas = spaFacilities(facilities);
   const spasByCounty = Map.groupBy(spas, facility => municipalityCode(facility).slice(0, 2));
-  const countiesWithSpas = sortedCounties.filter(({ code }) => spasByCounty.has(code));
   const locations = [];
   let revision;
 
@@ -92,11 +91,11 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     const poolMap = link(poolMapPath, words.map);
     const countyLinks = list(sortedCounties.map(({ code, name }) => link(countyPagePath(code), name)));
 
-    async function publish(path, heading, description, body, { title = heading, navigation = "", intro = "" } = {}) {
+    async function publish(path, heading, description, body, { title = heading, navigation = "", intro = "", index = true } = {}) {
       const location = absolute(path);
       const pageTitle = html(`${title} · Voltura Swim`);
-      const alternateLinks = languages.map(lang =>
-        `<link rel="alternate" hreflang="${lang}" href="${html(absolute(path, lang))}">`);
+      const alternateLinks = index ? languages.map(lang =>
+        `<link rel="alternate" hreflang="${lang}" href="${html(absolute(path, lang))}">`) : ['<meta name="robots" content="noindex">'];
       if (production && !international && !path && !swedish) {
         alternateLinks.push('<meta name="google-site-verification" content="IgaWcUJSeCeBDPc2B6g16qNweuWu149sjShGiNw_Cks">');
       }
@@ -117,7 +116,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       await mkdir(directory, { recursive: true });
       if (!path && !swedish) revision = createRevision(document);
       await writeFile(new URL("index.html", directory), withAppRevision(document, revision));
-      locations.push(location);
+      if (index) locations.push(location);
     }
 
     const cityLinks = cities.filter(({ code }) => byMunicipality.has(code)).map(municipalityLink);
@@ -128,7 +127,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       `<p>${html(words.countyIntro)}</p>${countyLinks}<p>${poolMap}</p>${list(cityLinks)}`);
     for (const { code, name } of counties) {
       const venues = byCounty.get(code) ?? [];
-      const localLinks = listedMunicipalities.filter(municipality => municipality.code.startsWith(code)).map(municipalityLink);
+      const localLinks = sortedMunicipalities.filter(municipality => municipality.code.startsWith(code)).map(municipalityLink);
       await publish(countyPagePath(code), words.county(name), words.countySummary(name),
         `<p>${countyDirectory}</p>${code === stockholmCountyCode ? longCourseLink : ""}${spasByCounty.has(code) ? `<p>${spaLink(code)}</p>` : ""}
         ${localLinks.length ? list(localLinks) : ""}
@@ -136,18 +135,19 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
           `${link(facilityPagePath(venue.id), venue.name)} · ${html(venue.municipality)}`)) : `<p>${words.emptyCounty}</p>`}`);
     }
 
-    for (const { code, name } of listedMunicipalities) {
+    for (const { code, name } of sortedMunicipalities) {
       const county = code.slice(0, 2);
       const countyLink = link(countyPagePath(county), countyName(county));
       const filtered = `${pathFor("")}?${new URLSearchParams({ county, municipality: code, [browseAreaParam]: "1" })}${filteredResultsHash}`;
-      const venues = byMunicipality.get(code).map(venue => {
+      const venues = (byMunicipality.get(code) ?? []).map(venue => {
         const lapLengths = publicLapLengths(venue);
         return link(facilityPagePath(venue.id), venue.name) + (lapLengths.length ? ` · ${lengths(lapLengths)}` : "");
       });
       const summary = words.citySummary(name);
       await publish(municipalityPagePath(code), municipalityGuideTitle(language, name), summary,
         `<p>${html(summary)}</p><p><a href="${html(filtered)}">${html(words.allCityPools(name))}</a></p>
-        ${county === stockholmCountyCode ? longCourseLink : ""}${list(venues)}<p>${countyLink}</p>`);
+        ${county === stockholmCountyCode ? longCourseLink : ""}${venues.length ? list(venues) : `<p>${words.emptyCounty}</p>`}<p>${countyLink}</p>`,
+        { index: venues.length > 0 });
     }
 
     await publish(stockholmLongCoursePath, longCourse.title, longCourse.description,
@@ -156,8 +156,8 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
 
     const spaDirectoryTitle = spaGuideText(language).counties;
     const spaDirectory = link(spaCountyIndexPath, spaDirectoryTitle);
-    const spaRows = countiesWithSpas.map(({ code, name }) => {
-      const count = spasByCounty.get(code).length;
+    const spaRows = sortedCounties.map(({ code, name }) => {
+      const count = spasByCounty.get(code)?.length ?? 0;
       return coverageRow(base, code, name, pathFor(spaPagePath(code)), spaCountLabel(language, count));
     });
     await publish(spaCountyIndexPath, spaDirectoryTitle, spaGuideCopy("", language).description,
@@ -165,9 +165,9 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         navigation: `<nav class="coverage-nav spa-header-nav">${spaLink()}</nav>`,
       });
 
-    for (const county of ["", ...countiesWithSpas.map(({ code }) => code)]) {
+    for (const county of ["", ...sortedCounties.map(({ code }) => code)]) {
       const words = spaGuideCopy(county, language);
-      const entries = (county ? spasByCounty.get(county) : spas).map(facility => {
+      const entries = (county ? spasByCounty.get(county) ?? [] : spas).map(facility => {
         const sections = facility.sections.filter(section => section.spaSource);
         const sources = [...new Set(sections.map(section => href(section.spaSource)))].filter(url => url !== "#");
         const official = sources.length === 1 ? ` · <a href="${sources[0]}">${html(words.official)}</a>` : "";
@@ -178,7 +178,8 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         ? `<nav class="coverage-nav spa-header-nav">${spaDirectory}${link(countyPagePath(county), countyName(county))}</nav>`
         : `<nav class="coverage-nav spa-header-nav spa-overview-nav">${link("", swedish ? "Tillbaka till baden" : "Back to pools")}
           <span class="spa-county-nav"><span aria-hidden="true">·</span>${spaDirectory}</span></nav>`;
-      await publish(spaPagePath(county), words.title, words.description, list(entries), { navigation, intro: words.intro });
+      await publish(spaPagePath(county), words.title, words.description, entries.length ? list(entries) : `<p>${html(spaCountLabel(language, 0))}</p>`,
+        { navigation, intro: words.intro, index: !county || entries.length > 0 });
     }
 
     for (const facility of facilities) {

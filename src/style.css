@@ -307,13 +307,14 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 }
 .coverage-controls { max-width:760px; margin:0 0 12px; }
 .coverage-controls .county-switch { margin:0; }
+.coverage-listed-toggle[aria-pressed="true"] { background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); }
 .coverage-actions { max-width:760px; }
 .coverage-controls label { margin-inline-start:auto; }
 .guide-sort { margin:0 0 12px; justify-content:flex-end; }
 .coverage-meta { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
 .coverage-rating { display:inline-flex; align-items:center; gap:4px; color:var(--accent-strong); font-size:.875rem; white-space:nowrap; }
 .coverage-list { list-style:none; padding:0; margin:0; max-width:760px; display:grid; gap:7px; }
-.coverage-list a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; min-height:48px; padding:8px 14px; border:1px solid var(--line); border-radius:9px; background:var(--surface); font-weight:650; }
+.coverage-list a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; min-height:48px; padding:8px 14px; font-weight:650; }
 .coverage-place { display:flex; align-items:center; gap:10px; min-width:0; overflow-wrap:anywhere; }
 .coverage-place img { width:30px; height:32px; object-fit:contain; flex:none; }
 .coverage-credits { margin:12px 0 0; font-size:.8rem; }
@@ -430,7 +431,8 @@ legend { padding:0; font-weight:680; }
 .favorite-reorder-slot > * { visibility:hidden; }
 .card.favorite-drag-ghost { position:fixed; z-index:20; margin:0; opacity:.91; pointer-events:none; box-shadow:var(--shadow); }
 .favorite-button[aria-pressed="true"] svg { fill:currentColor; }
-.card { --card-thumb:clamp(115px,16vw,190px); background:var(--surface); border:1px solid var(--edge); border-radius:12px; display:grid; grid-template-columns:var(--card-thumb) minmax(0,1fr) minmax(172px,.44fr); gap:15px; padding:11px; align-items:stretch; }
+.card, .coverage-list a { background:var(--surface); border:1px solid var(--edge); border-radius:12px; }
+.card { --card-thumb:clamp(115px,16vw,190px); display:grid; grid-template-columns:var(--card-thumb) minmax(0,1fr) minmax(172px,.44fr); gap:15px; padding:11px; align-items:stretch; }
 .card.compact-card { position:relative; isolation:isolate; grid-template-columns:minmax(0,1fr); gap:1px; padding:3px 11px 8px; }
 @media (hover:hover) {
   .cards > .card:where(:not(.favorite-reorder-slot, .favorite-drag-ghost)),
@@ -532,8 +534,9 @@ legend { padding:0; font-weight:680; }
 .status-clock { color:var(--ink); font-size:.84rem; font-weight:650; }
 .today-line { display:flex; flex-wrap:wrap; gap:3px 7px; align-items:baseline; color:var(--subtle); font-size:.76rem; }
 .today-line .interval { font-weight:650; }
-.button.directions { width:100%; border-color:var(--accent); color:var(--accent-strong); min-height:42px; padding:7px 9px; }
-.button.directions:hover { background:var(--tint); }
+.button:is(.directions, #suggest-market) { border-color:var(--accent); color:var(--accent-strong); }
+.button.directions { width:100%; min-height:42px; padding:7px 9px; }
+.button:is(.directions, #suggest-market):hover { background:var(--tint); }
 .muted, .footer { color:var(--subtle); }
 .empty { display:grid; gap:11px; padding:24px; background:var(--surface); border:1px solid var(--edge); border-radius:12px; justify-items:start; }
 .empty-message { display:flex; align-items:flex-start; gap:9px; font-size:1.1rem; line-height:1.4; font-weight:680; }
@@ -584,8 +587,7 @@ button:is(.fullscreen-toggle, .map-location-toggle):hover { background:var(--tin
 .map-location-detail .map-location-toggle { display:flex; justify-content:center; gap:6px; width:auto; padding-inline:10px;
   max-width:min(16rem,70vw); font-family:inherit; font-size:.875rem; line-height:1.2; }
 .map-location-detail .map-location-toggle svg { flex:none; }
-.map-location-message { max-width:min(16rem,55vw); padding:6px 9px; border:1px solid var(--edge);
-  border-radius:8px; background:var(--surface); color:var(--ink); line-height:1.35; }
+.map-location-message { max-width:min(16rem,55vw); line-height:1.35; }
 .leaflet-shell .leaflet-popup-content-wrapper,
 .leaflet-shell .leaflet-popup-tip { background:var(--surface); color:var(--ink); }
 .leaflet-shell .leaflet-popup-content-wrapper { border:1px solid var(--edge); box-shadow:0 6px 24px #0005; }
@@ -687,7 +689,7 @@ button:is(.fullscreen-toggle, .map-location-toggle):hover { background:var(--tin
         var(--page-glow), var(--page-glow-edge) 47%, transparent 92%),
       linear-gradient(132deg, var(--background) 45%, var(--page-glow-tail));
   }
-  :root[data-mode="light"] :is(.title p, .detail-identity p, #location-state, .footer, .footer a) {
+  :root[data-mode="light"] :is(.title p, .detail-identity p, .footer, .footer a) {
     color:color-mix(in srgb, var(--ink) 75%, var(--subtle));
   }
   :is(.card, .panel, .extra-filters, .empty) { background-image:var(--panel-gradient); box-shadow:var(--panel-shadow); }
@@ -922,6 +924,9 @@ dialog::backdrop { background:#0a1e2bb0; }
 .market-switch {
   display:inline-flex;
   align-items:center;
+  justify-content:center;
+  min-width:44px;
+  min-height:44px;
   gap:.35rem;
   color: var(--ink);
   font-size: .875rem;
@@ -932,6 +937,27 @@ dialog::backdrop { background:#0a1e2bb0; }
 .market-chooser {
   max-width: 42rem;
 }
+#suggest-market[aria-disabled="true"] { cursor:progress; opacity:.65; }
+.market-chooser .coverage-list { margin-block-start:10px; }
+#market-status:not(:empty) { margin-block-start:10px; }
+[data-location-status] {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:10px 12px;
+  border:1px solid var(--edge);
+  border-radius:9px;
+  background:var(--tint);
+  color:var(--accent-strong);
+}
+[data-location-status="warning"] {
+  border-color:color-mix(in srgb, var(--warn-ink) 35%, transparent);
+  background:var(--warn-bg);
+  color:var(--warn-ink);
+}
+[data-location-status] svg { flex:none; margin-block-start:2px; }
+.map-location-message[data-location-status] { padding:6px 9px; }
+img.market-flag { object-fit:cover; }
 .market-place img.market-flag {
   width: 32px;
   height: 24px;

@@ -1,11 +1,13 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { municipalityGuideTitle } from "../src/guide-copy.ts";
+import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
 import { geographyForMarket } from "../src/market-geography.ts";
 import { escape as e, href } from "../src/html.ts";
 import { languages, translate } from "../src/i18n.ts";
 import { localizedMarketName, marketFlag, markets } from "../src/markets.ts";
+import { catalogueIntro } from "../src/market-translations.ts";
 import { publicLapLengths } from "../src/model.ts";
 import { featuredNordicCities } from "../src/nordic-cities.ts";
+import { spaFacilities, spaPagePath, spaRegionIndexPath } from "../src/spa-guides.ts";
 import { withAppRevision } from "./search-pages.mjs";
 
 export async function publishMarketPages({ dist, template, base, site, revision, catalogues, locations, production }) {
@@ -50,6 +52,9 @@ export async function publishMarketPages({ dist, template, base, site, revision,
     const marketLanguages = market === "fi" ? ["en", "fi", "sv"] : ["en", info.language];
     const byMunicipality = Map.groupBy(snapshot.facilities, facility => facility.municipalityCode);
     const cities = featuredNordicCities(market);
+    const spas = spaFacilities(snapshot.facilities);
+    const regionForMunicipality = new Map(geo.municipalities.map(([code, , region]) => [code, region]));
+    const spasByRegion = Map.groupBy(spas, facility => regionForMunicipality.get(facility.municipalityCode));
     for (const locale of marketLanguages) {
       const prefix = lang => market + "/" + (lang === "en" ? "" : lang + "/");
       const t = (message, values) => translate(locale, message, values);
@@ -69,7 +74,29 @@ export async function publishMarketPages({ dist, template, base, site, revision,
       const cityLinks = cities.filter(city => byMunicipality.has(city.code))
         .map(city => link(prefix(locale) + city.path, municipalityGuideTitle(locale, city.name)));
       const guide = cityLinks.length ? list(cityLinks) : "";
-      await page("", municipalityGuideTitle(locale, marketName), guide + regions + venues);
+      const intro = catalogueIntro(locale, market);
+      const spaCopy = spaGuideText(locale, "", market);
+      const spaHome = spas.length ? link(prefix(locale) + spaPagePath(), spaCopy.title) : "";
+      await page("", municipalityGuideTitle(locale, marketName),
+        `<p>${e(intro)}</p><p>${regionsHome}${spaHome ? " · " + spaHome : ""}</p>` + guide + regions + venues, !pilot, intro);
+      if (spas.length) {
+        const indexPath = spaRegionIndexPath(market);
+        const spaIndex = geo.regions.length > 1 ? link(prefix(locale) + indexPath, spaCopy.counties) : "";
+        const spaList = facilities => `<p>${e(spaCountLabel(locale, facilities.length))}</p>` +
+          list(facilities.map(facility => link(venueUrl(facility), facility.name)));
+        await page(spaPagePath(), spaCopy.title,
+          `<p>${e(spaCopy.intro)}</p><p>${home}${spaIndex ? " · " + spaIndex : ""}</p>` + spaList(spas), !pilot, spaCopy.intro);
+        if (spaIndex) {
+          await page(indexPath, spaCopy.counties, `<p>${spaHome}</p>` + list(geo.regions.map(([code, name]) =>
+            link(prefix(locale) + spaPagePath(code), `${name} · ${spaCountLabel(locale, spasByRegion.get(code)?.length ?? 0)}`))));
+          for (const [code] of geo.regions) {
+            const copy = spaGuideText(locale, code, market);
+            const regionalSpas = spasByRegion.get(code) ?? [];
+            await page(spaPagePath(code), copy.title, `<p>${e(copy.intro)}</p><p>${spaHome} · ${spaIndex}</p>` +
+              spaList(regionalSpas), !pilot && regionalSpas.length > 0, copy.intro);
+          }
+        }
+      }
       await page("map/", `${t("map")} · ${municipalityGuideTitle(locale, marketName)}`, `<p>${home}</p>` + venues);
       await page("regions/", `${t("browseRegions")} · ${marketName}`, `<p>${home}</p>` + regions);
       for (const [region, name] of geo.regions) {

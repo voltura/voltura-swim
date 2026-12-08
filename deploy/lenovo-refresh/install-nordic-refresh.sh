@@ -9,9 +9,17 @@ esac
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 runtime=$(readlink -e -- /opt/voltura-swim/current)
 export VITE_SWIM_PUBLISHED_MARKETS=ax,dk,fi,is,no
+install_units() {
+  local units=("$here/voltura-swim-nordic-refresh@.service" "$here/voltura-swim-nordic-refresh@.timer")
+  systemd-analyze verify "${units[@]}"
+  install -m 0644 "${units[@]}" /etc/systemd/system/
+}
+
 if [[ $# -eq 2 ]]; then
   [[ $2 =~ ^[0-9a-f]{40}$ ]] || { echo "Expected a full reviewed commit SHA." >&2; exit 2; }
   "$runtime/node/bin/node" "$here/../../scripts/check-nordic-publication.mjs" --staging
+  # Baseline verification reads the installed units. Install them before activation.
+  install_units
   bash "$here/../collector-release/install-thumbnail-runtime.sh" "$2"
   runtime=$(readlink -e -- /opt/voltura-swim/current)
 fi
@@ -29,8 +37,7 @@ if [[ ${1:-} == --publish-first ]]; then
 else
   "${verify[@]}"
 fi
-systemd-analyze verify "$here/voltura-swim-nordic-refresh@.service" "$here/voltura-swim-nordic-refresh@.timer"
-install -m 0644 "$here/voltura-swim-nordic-refresh@.service" "$here/voltura-swim-nordic-refresh@.timer" /etc/systemd/system/
+if [[ $# -ne 2 ]]; then install_units; fi
 systemctl daemon-reload
 if [[ ${1:-} == --publish-first ]]; then
   for market in "${markets[@]}"; do

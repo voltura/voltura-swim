@@ -1,5 +1,7 @@
 import "./style.css";
-import { activeMarket, availableMarkets, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketInfo, marketLanguage, marketRoute } from "./markets";
+import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketInfo, marketLanguage, marketPreferenceKey, marketRoute, markets, preferredMarket } from "./markets";
+import { locateMarket, marketChooserView, updateMarketSuggestion, type MarketSuggestion } from "./market-chooser";
+import { catalogueIntro } from "./market-translations";
 import { featuredNordicCities } from "./nordic-cities";
 import { addDays, localClock, planDateCount, swimDurations, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
@@ -7,7 +9,7 @@ import appleMapsIcon from "./assets/apple-maps.svg";
 import googleMapsIcon from "./assets/google-maps.svg";
 import { firstVisibleCard, observeCardWindow } from "./card-window";
 import { updateCountyMapTooltips } from "./county-map";
-import { coveragePage, coveragePath, coverageSortOptions, coverageView, guideDirectoryScope, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
+import { coveragePage, coveragePath, coverageSortOptions, coverageView, guideDirectoryScope, listedAreasParam, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, radiusOptions, type Filters, type Sort } from "./directory";
 import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
@@ -17,6 +19,7 @@ import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, hr
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
 import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
+import { updateLocationStatus } from "./location-status";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
 import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
 import { arrivingFromMapLink, rememberMapNavigation, revealMapSurface } from "./map-scroll";
@@ -27,7 +30,7 @@ import { formatLengths, installGuidance, isAppleMobile, languageFlags, settingsP
 import { installPointerLight } from "./pointer-light";
 import { stockholmGuideText } from "./stockholm-50m-translations";
 import { longCourseOfficialLinks, stockholmCountyCode, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
-import { spaCountyForPath, spaCountyIndexPath, spaPagePath } from "./spa-guides";
+import { spaCountyForPath, spaFacilities, spaPagePath, spaRegionIndexPath } from "./spa-guides";
 import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
@@ -94,18 +97,20 @@ let view: "list" | "map" = isPoolMap(location.pathname) || isGuideMap() || mapPr
 let guideOperator = "";
 let detailTab = savedDetailTab();
 let settings = restoreSettings();
+let marketSuggestion: MarketSuggestion = "idle";
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
 let favoritesCollapsed = restoreFavoritesCollapsed();
 let cancelFavoriteReorder: (() => void) | undefined;
 const preferredLanguage = () => resolveLanguage(settings.language, navigator.languages);
 function pageLanguage(): Language {
+  if (isMarketChooser()) return preferredLanguage();
   const routeLanguage = marketLanguage(marketRoute(location.pathname).path, activeMarket);
   if (routeLanguage) return routeLanguage;
   const detailLanguage = facilityId() && detailHistory()?.detailLanguage;
   if (detailLanguage) return detailLanguage;
   const preferred = preferredLanguage();
-  if (preferred === "sv" && (guideDirectoryScope() || routedPath() === spaCountyIndexPath)) return "en";
+  if (activeMarket === "se" && preferred === "sv" && (guideDirectoryScope() || routedPath() === spaRegionIndexPath())) return "en";
   return preferred;
 }
 let locale = pageLanguage();
@@ -222,7 +227,6 @@ window.addEventListener("keydown", event => {
 
 const t = (message: Message, values?: Record<string, string | number>) => {
   if (activeMarket !== "se") {
-    if (message === "intro") return localizedMarketName(activeMarket, locale);
     if (message === "county") return locale === marketInfo.language ? marketInfo.region : translate(locale, "region");
     if (message === "browseCounties") return translate(locale, "browseRegions");
     if (message === "allCounties") return translate(locale, "allRegions");
@@ -363,7 +367,7 @@ function restoreSettings(): Settings {
 
 function hasLanguageVersion(path: string) {
   return !path || path === poolMapPath || Boolean(selectedFacility) || (path.startsWith("counties/") || path.startsWith("regions/")) ||
-    Boolean(municipalityForPath(path)) || spaCountyForPath(path) !== undefined || path === spaCountyIndexPath;
+    Boolean(municipalityForPath(path)) || spaCountyForPath(path) !== undefined || path === spaRegionIndexPath();
 }
 
 function syncPageLinks() {
@@ -386,7 +390,7 @@ function syncPageLinks() {
 function applySettings(language = locale) {
   locale = language;
   const path = routedPath();
-  if (hasLanguageVersion(path)) {
+  if (!isMarketChooser() && hasLanguageVersion(path)) {
     const pathname = pagePath(path, language === marketInfo.language || activeMarket === "fi" && language === "sv" ? language : "en");
     const state = detailHistory();
     if (location.pathname !== pathname || selectedFacility && state?.detailLanguage !== language) {
@@ -429,27 +433,30 @@ function saveSettings(language?: Language) {
 }
 
 function shell(content: string) {
+  const chooser = isMarketChooser();
   const local = routedPath();
   const alternate = marketLanguage(marketRoute(location.pathname).path, activeMarket) ? "en" : marketInfo.language;
   const translatedUrl = pagePath(local, alternate) + location.search + location.hash;
   const guideArm = municipalityForPath(local)?.code ?? (local === stockholmLongCoursePath ? stockholmCountyCode : spaCountyForPath(local));
-  const armCredit = activeMarket === "se" && (guideArm || selectedFacility || !local || local === poolMapPath)
+  const armCredit = !chooser && activeMarket === "se" && (guideArm || selectedFacility || !local || local === poolMapPath)
     ? `<a href="${base}arms/credits.html${guideArm ? "#arm-" + guideArm : ""}">${e(imageCredits(locale))}</a>` : "";
-  const translatedLink = hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${alternate}" lang="${alternate}"${alternate === "en" ? ' data-english-page' : ""}>${e(languages[alternate])}</a>` : "";
+  const translatedLink = !chooser && hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${alternate}" lang="${alternate}"${alternate === "en" ? ' data-english-page' : ""}>${e(languages[alternate])}</a>` : "";
   const languageLabel = t("language");
   const languageTooltip = locale === "en" ? languageLabel : `${translate("en", "language")} · ${languageLabel}`;
+  const country = chooser ? preferredMarket() : activeMarket;
+  const marketLabel = country ? tHtml("changeMarket", { market: localizedMarketName(country, locale) }) : tHtml("chooseMarket");
   return `<header class="topbar"><div class="topbar-inner">
-    <a class="brand" href="${pagePath()}" data-nav="home"><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
+    <a class="brand" href="${chooser ? marketChooser() : pagePath()}"${chooser ? "" : ' data-nav="home"'}><img src="${appearanceAssets().dir}icon.svg" width="38" height="38" alt="">Voltura Swim</a>
     <div class="topbar-actions">
-      ${availableMarkets.length > 1 ? `<a class="market-switch" href="${marketChooser()}" aria-label="${tHtml("changeMarket", { market: localizedMarketName(activeMarket, locale) })}">${marketFlag(activeMarket)}<span lang="${marketInfo.language}">${e(marketInfo.native)}</span></a>` : ""}
+      ${availableMarkets.length > 1 ? `<a class="market-switch" href="${marketChooser()}"${chooser ? ' aria-current="page"' : ` data-market="${activeMarket}"`} aria-label="${marketLabel}" data-tooltip="${tHtml("chooseMarket")}">${country ? `${marketFlag(country)}<span lang="${markets[country].language}">${e(markets[country].native)}</span>` : icon("map", 20)}</a>` : ""}
       <button type="button" class="icon-button" data-action="language" aria-haspopup="dialog" aria-label="${e(languageLabel)}" data-tooltip="${e(languageTooltip)}">${icon("globe", 22)}</button>
       <button type="button" class="icon-button" data-action="toggle-color-mode" aria-pressed="${document.documentElement.dataset.mode === "dark"}" aria-label="${tHtml("darkMode")}" data-tooltip="${tHtml("darkMode")}">${icon("colorMode", 22)}</button>
       <button class="settings" data-action="settings" aria-label="${tHtml("settings")}">${icon("settings", 22)}<span>${tHtml("settings")}</span></button>
     </div>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>${translatedLink}${armCredit}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a><button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>${privacyLink()}</div>
-    <p id="catalogue-age">${e(catalogueAge())}</p>
+  <footer class="footer"><div>${chooser ? "" : `<a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>`}${translatedLink}${armCredit}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a>${chooser ? "" : `<button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>`}${privacyLink()}</div>
+    ${chooser ? "" : `<p id="catalogue-age">${e(catalogueAge())}</p>`}
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
 }
@@ -605,7 +612,7 @@ function guideResultsView() {
     <div class="guide-sort result-bar"${view === "map" ? " hidden" : ""}><label>${tHtml("sort")}
       <select name="guide-sort">${ordinalOptions(options, guideResultSort(guide))}</select>
     </label></div>
-    <p id="location-state" class="muted" role="status" hidden></p>
+    <p id="location-state" role="status" hidden></p>
     ${nationalSpaGuide ? '<p id="ratings-state" class="muted" role="status" hidden></p>' : ""}
     <div id="chips" class="chips"></div>${backToTopButton(t("backToTop"), "floating")}<div id="results"></div>
   </div>`;
@@ -613,14 +620,14 @@ function guideResultsView() {
 
 function catalogueView(activeView = view, sampleCard?: string) {
   const example = sampleCard !== undefined;
+  const hasDaySpas = activeMarket === "se" || Boolean(catalogue && spaFacilities(catalogue.facilities).length);
   const cityLinks = featuredNordicCities(activeMarket)
     .map(city => `<a href="${pagePath(city.path)}">${e(city.name)}</a>`);
   return `<div class="directory">
-    <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${tHtml("intro")}</p>
+    <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${e(catalogueIntro(locale, activeMarket))}</p>
     <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a>
-      ${activeMarket === "se" ? ` <span aria-hidden="true">·</span> <a href="${pagePath(spaPagePath())}">${e(spaGuideText(locale).title)}</a>` : ""}</p>
-    ${cityLinks.length ? `<nav class="coverage-note" aria-label="${tHtml("location")}">${cityLinks.join(' <span aria-hidden="true">·</span> ')}</nav>` : ""}
-    ${trialCatalogue ? `<p class="coverage-note">${tHtml("pilotCatalogue")}</p>` : ""}</div>
+      ${hasDaySpas ? ` <span aria-hidden="true">·</span> <a href="${pagePath(spaPagePath())}">${e(spaGuideText(locale).title)}</a>` : ""}</p>
+    ${cityLinks.length ? `<nav class="coverage-note" aria-label="${tHtml("location")}">${cityLinks.join(' <span aria-hidden="true">·</span> ')}</nav>` : ""}</div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <div class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${example ? "" : e(filters.query)}">
       <button type="button" class="icon-button search-clear" data-action="clear-search" aria-label="${tHtml("clearSearch")}"${example || !filters.query ? " hidden" : ""}>${icon("close", 19)}</button>
@@ -638,7 +645,7 @@ function catalogueView(activeView = view, sampleCard?: string) {
     ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")],
       ["nearest-open", t("nearestOpen")], ["popular", t("popular")]], sort)}</select></label></div>
     ${example ? "" : `<div id="result-filter-note" hidden>${filterDisclosure()}</div>`}
-    <p id="location-state" class="muted" role="status" hidden></p>
+    <p id="location-state" role="status" hidden></p>
     <p id="ratings-state" class="muted" role="status" hidden></p>
     ${example ? "" : backToTopButton(t("backToTop"), "floating")}
     <div id="results">${example ? `<div class="cards${settings.compact ? " compact-list" : ""}">${sampleCard}</div>` : ""}</div>
@@ -658,11 +665,11 @@ function coverageMarkup(page: BrowsePage) {
   });
 }
 
-function updateCoverage(page: BrowsePage | undefined = coveragePage()) {
+function updateCoverage(page: BrowsePage | undefined = coveragePage(), refreshMap = false) {
   const main = root.querySelector<HTMLElement>("#main");
   if (!main || !page) return;
   const countyMap = main.querySelector(".county-map");
-  if (countyMap && page === "counties") {
+  if (countyMap && page === "counties" && !refreshMap) {
     updateCountyMapTooltips(countyMap, t, catalogue);
     return;
   }
@@ -679,6 +686,7 @@ function updateCoverage(page: BrowsePage | undefined = coveragePage()) {
   const control = focused.matches('[data-action="coverage-location"]')
     ? main.querySelector<HTMLElement>('[data-action="coverage-location"]:not([hidden])') ?? sortControl
     : focused.matches('select[name="coverage-sort"]') ? sortControl
+    : focused.matches('[data-action="coverage-listed"]') ? main.querySelector<HTMLElement>('[data-action="coverage-listed"]')
     : focused.matches("a[href]") ? [...main.querySelectorAll<HTMLElement | SVGElement>("a[href]")].find(link => link.getAttribute("href") === focused.getAttribute("href")) : undefined;
   control?.focus({ preventScroll: true });
 }
@@ -716,6 +724,13 @@ function nearestCoverageArea() {
 }
 
 function render({ restoreSearchFocus = true } = {}) {
+  if (isMarketChooser()) {
+    document.title = `${t("chooseMarket")} · Voltura Swim`;
+    root.innerHTML = shell(marketChooserView(locale));
+    updateMarketSuggestion(root, locale, marketSuggestion);
+    scheduleScrollUpdate();
+    return;
+  }
   const listPosition = !selectedFacility && view === "list" ? expandedListPosition() : undefined;
   const search = restoreSearchFocus ? root.querySelector<HTMLInputElement>("#query") : null;
   const selection = search && document.activeElement === search
@@ -1412,7 +1427,8 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     const show = guide ? view === "list" && (locationError || locationPending)
       : locationError || (usesDistanceSort(sort) || filters.radius) && locationPending;
     locationState.hidden = !show;
-    if (show) locationState.textContent = t(locationPending ? "locating" : guide ? "mapLocationUnavailable" : "locationFailed");
+    updateLocationStatus(locationState, show ? t(locationPending ? "locating" : guide ? "mapLocationUnavailable" : "locationFailed") : "",
+      show ? locationPending ? "info" : "warning" : undefined);
   }
   renderRatingsState();
   const resultCount = !catalogue || waitingForLocation ? "" : guide?.spa ? spaCountLabel(locale, results.length)
@@ -1600,7 +1616,7 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
     if (sequence !== mapSequence || !container.isConnected) return;
     map = createMap(container, surface, onError, {
       fullscreen: { open: t("fullscreenMap"), close: t("exitFullscreenMap") },
-      locateLabel: t("mapLocate"), locateError: t("mapLocationUnavailable"),
+      locateLabel: t("mapLocate"), locatePending: t("locating"), locateError: t("mapLocationUnavailable"),
       zoom: { in: t("zoomIn"), out: t("zoomOut") }, leafletAbout: t("leafletAbout"), closePopup: t("close"),
       requestLocation: useLocation, primarySectionId,
       clusterLabel: mapPreview === "pins" ? undefined : count => t("results", { count }),
@@ -2442,6 +2458,10 @@ document.addEventListener("pointerdown", event => {
 document.addEventListener("click", event => {
   const target = event.target as Element;
   const sameTab = !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+  const market = target.closest<HTMLElement>("a[data-market]")?.dataset.market;
+  if (market && isMarket(market) && sameTab) {
+    try { localStorage.setItem(marketPreferenceKey, market); } catch {}
+  }
   const link = target.closest('a:is([href*="view=map"], [href*="/map/"]):not([data-nav], [download], [target]:not([target="_self"]))');
   if (link && sameTab && !event.defaultPrevented) {
     const destination = new URL(link.getAttribute("href")!, location.href);
@@ -2617,6 +2637,13 @@ document.addEventListener("click", event => {
     if (guideDirectoryScope()?.spa) selectScopedSort("nearest", true);
     else useLocation(undefined, true);
   }
+  if (action === "coverage-listed") {
+    const url = new URL(location.href);
+    if (url.searchParams.get(listedAreasParam) === "1") url.searchParams.delete(listedAreasParam);
+    else url.searchParams.set(listedAreasParam, "1");
+    history.replaceState(history.state, "", url);
+    updateCoverage(undefined, true);
+  }
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
   if (action === "clear-search") {
     const input = root.querySelector<HTMLInputElement>("#query");
@@ -2654,6 +2681,14 @@ document.addEventListener("click", event => {
   if (action === "suggest-correction" && venue) showReportForm(venue);
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "language") showLanguagePicker(clicked);
+  if (action === "suggest-market" && marketSuggestion !== "locating") {
+    marketSuggestion = "locating";
+    updateMarketSuggestion(root, locale, marketSuggestion);
+    void locateMarket().then(state => {
+      marketSuggestion = state;
+      updateMarketSuggestion(root, locale, marketSuggestion);
+    });
+  }
   if (action === "toggle-color-mode") {
     settings.mode = document.documentElement.dataset.mode === "dark" ? "light" : "dark";
     saveSettings();
@@ -2937,6 +2972,7 @@ window.addEventListener("appinstalled", () => {
 dark.addEventListener("change", () => applySettings());
 
 async function loadSourceCopy() {
+  if (isMarketChooser()) return;
   const activeLocale = locale;
   const activeRelease = release;
   void loadCataloguePhrases(activeLocale, () => {
@@ -2953,7 +2989,7 @@ async function loadSourceCopy() {
 }
 
 async function loadCatalogue(showBusy = true) {
-  if (fetchingCatalogue) return;
+  if (isMarketChooser() || fetchingCatalogue) return;
   fetchingCatalogue = true;
   clearTimeout(retryTimer);
   // The county map can be used while the catalogue loads. Keep its active link focused.
@@ -3027,10 +3063,10 @@ applySettings();
 render();
 installTooltips();
 installMunicipalityHighlight(root);
-void observeLocationPermission();
+if (!isMarketChooser()) void observeLocationPermission();
 void loadCatalogue(false);
 window.setInterval(() => {
-  if (document.visibilityState !== "visible") return;
+  if (document.visibilityState !== "visible" || isMarketChooser()) return;
   if (selectedFacility) {
     if (detailTab === "map" && map) {
       refreshGrantedLocation();
@@ -3051,7 +3087,7 @@ document.addEventListener("visibilitychange", () => {
     stopLocationRefinement?.();
     return;
   }
-  refreshGrantedLocation();
+  if (!isMarketChooser()) refreshGrantedLocation();
   void loadCatalogue(false);
 });
 const appUpdates = watchForAppUpdates(base + "sw.js", worker => {

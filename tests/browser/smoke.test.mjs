@@ -299,17 +299,45 @@ test("the day spas by county page uses the county rows, sorting and map", async 
   await stockholm.waitFor({ state: "attached" });
   assert.equal(await stockholm.getAttribute("href"), "/sv/spas/01/?view=map");
   assert.match(await stockholm.getAttribute("data-tooltip"), new RegExp(`\\b${stockholmSpaCount} span`, "u"));
-  assert.equal(await map.getByRole("link", { name: "Gotlands län", exact: true }).count(), 0);
+  const gotland = map.getByRole("link", { name: "Gotlands län", exact: true });
+  assert.match(await gotland.getAttribute("data-tooltip"), /0 span/u);
+  const listed = page.getByRole("button", { name: "Visa bara områden med listade bad" });
+  await listed.click();
+  assert.equal(await gotland.count(), 0);
+  assert.equal(await listed.getAttribute("aria-pressed"), "true");
+  assert.equal(await listed.evaluate(button => button === document.activeElement), true);
   await stockholm.locator("text").click();
   await page.getByRole("heading", { name: "Spa och dagspa i Stockholms län" }).waitFor();
   await page.locator(".leaflet-container").waitFor();
   await page.getByRole("link", { name: "Dagspa per län", exact: true }).click();
   await map.waitFor();
   await page.getByRole("link", { name: "Lista", exact: true }).click();
+  assert.equal(await listed.getAttribute("aria-pressed"), "true");
+  assert.equal(await rows.filter({ hasText: "Gotlands län" }).count(), 0);
+  await listed.click();
+  assert.match(await rows.filter({ hasText: "Gotlands län" }).innerText(), /0 span/u);
   assert.equal(await sort.inputValue(), "count");
   await rows.first().click();
   await page.getByRole("heading", { name: "Spa och dagspa i Stockholms län" }).waitFor();
   assert.equal(new URL(page.url()).searchParams.has("view"), false);
+});
+
+test("zero-listing Swedish municipalities can be shown, hidden and selected in reports", async t => {
+  const page = await openPage(t, { locale: "en-US" });
+  await page.goto(origin + "/counties/01/?sort=count");
+  const vaxholm = page.locator('.coverage-list a[href$="/municipalities/0187/"]');
+  await vaxholm.waitFor();
+  assert.match(await vaxholm.innerText(), /0 (?:listed )?pools/u);
+  const listed = page.getByRole("button", { name: "Show only areas with listings" });
+  await listed.click();
+  assert.equal(await vaxholm.count(), 0);
+  assert.equal(new URL(page.url()).searchParams.get("sort"), "count");
+  await page.reload();
+  assert.equal(await listed.getAttribute("aria-pressed"), "true");
+  await listed.click();
+  await vaxholm.click();
+  await page.locator("footer").getByRole("button", { name: "Report a missing pool" }).click();
+  assert.equal(await page.locator('#pool-report select[name="municipality"]').inputValue(), "Vaxholm");
 });
 
 test("the national spa guide carries its active view into the county directory", async t => {

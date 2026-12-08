@@ -20,8 +20,40 @@ export const availableMarkets: Market[] = import.meta.env?.DEV || import.meta.en
   ? Object.keys(markets) as Market[] : ["se", ...publishedMarkets];
 export const marketHome = (market: Market) => base + market + "/";
 export const marketChooser = () => base + "?choose=1";
-export const localizedMarketName = (market: Market, locale: Language) =>
-  new Intl.DisplayNames(locale, { type: "region" }).of(market.toUpperCase()) ?? markets[market].name;
+export function preferredMarket() {
+  try {
+    const value = localStorage.getItem(marketPreferenceKey) ?? "";
+    if (isMarket(value) && availableMarkets.includes(value)) return value;
+  } catch {}
+}
+
+export function isMarketChooser() {
+  return !availableMarkets.includes(marketRoute(location.pathname).market) ||
+    location.pathname === base && (new URLSearchParams(location.search).has("choose") ||
+      availableMarkets.length > 1 && !location.search && !location.hash);
+}
+// Keep names consistent in browsers with limited locale data and in generated pages.
+const marketNameIndex = { se: 0, ax: 1, no: 2, fi: 3, dk: 4, is: 5 } as const;
+const marketNames = {
+  en: ["Sweden", "Åland Islands", "Norway", "Finland", "Denmark", "Iceland"],
+  da: ["Sverige", "Åland", "Norge", "Finland", "Danmark", "Island"],
+  de: ["Schweden", "Ålandinseln", "Norwegen", "Finnland", "Dänemark", "Island"],
+  es: ["Suecia", "Islas Åland", "Noruega", "Finlandia", "Dinamarca", "Islandia"],
+  fi: ["Ruotsi", "Ahvenanmaa", "Norja", "Suomi", "Tanska", "Islanti"],
+  fr: ["Suède", "Îles Åland", "Norvège", "Finlande", "Danemark", "Islande"],
+  is: ["Svíþjóð", "Álandseyjar", "Noregur", "Finnland", "Danmörk", "Ísland"],
+  it: ["Svezia", "Isole Åland", "Norvegia", "Finlandia", "Danimarca", "Islanda"],
+  ja: ["スウェーデン", "オーランド諸島", "ノルウェー", "フィンランド", "デンマーク", "アイスランド"],
+  nb: ["Sverige", "Åland", "Norge", "Finland", "Danmark", "Island"],
+  nl: ["Zweden", "Ålandeilanden", "Noorwegen", "Finland", "Denemarken", "IJsland"],
+  pl: ["Szwecja", "Wyspy Alandzkie", "Norwegia", "Finlandia", "Dania", "Islandia"],
+  "pt-BR": ["Suécia", "Ilhas Åland", "Noruega", "Finlândia", "Dinamarca", "Islândia"],
+  "pt-PT": ["Suécia", "Ilhas Åland", "Noruega", "Finlândia", "Dinamarca", "Islândia"],
+  sv: ["Sverige", "Åland", "Norge", "Finland", "Danmark", "Island"],
+  "zh-TW": ["瑞典", "奧蘭群島", "挪威", "芬蘭", "丹麥", "冰島"],
+} satisfies Record<Language, readonly [string, string, string, string, string, string]>;
+
+export const localizedMarketName = (market: Market, locale: Language) => marketNames[locale][marketNameIndex[market]];
 export const marketFlag = (market: Market, assetBase = base) =>
   `<img class="market-flag" src="${assetBase}flags/${market}.svg" width="32" height="24" alt="">`;
 

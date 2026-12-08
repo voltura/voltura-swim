@@ -48,6 +48,13 @@ test("market guides have unique canonicals and only published pages have hreflan
     const preview = await read("is/municipalities/0000/");
     assert(preview.includes('name="robots" content="noindex"'));
     assert(!preview.includes('rel="alternate"'));
+    const alandSpas = await read("ax/spas/");
+    assert(alandSpas.includes("Day spas in the Åland Islands"));
+    assert(alandSpas.includes("2 spas"));
+    assert(alandSpas.includes("Havsviddens poolhus"));
+    assert(!alandSpas.includes("/ax/spas/regions/"));
+    assert(locations.includes(site + "/ax/spas/"));
+    assert((await read("is/spas/regions/")).includes('name="robots" content="noindex"'));
     assert(locations.every(url => !url.startsWith(site + "/is/")));
     assert.equal(new Set(locations).size, locations.length);
     assert((await read("")).includes('name="google-site-verification"'));

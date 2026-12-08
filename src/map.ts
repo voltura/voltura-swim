@@ -5,6 +5,7 @@ import { revealMapSurface } from "./map-scroll";
 import type { DirectoryResult, Point } from "./directory";
 import type { Facility, Section } from "./model";
 import { icon } from "./icons";
+import { updateLocationStatus } from "./location-status";
 import { facilityOperatorLogo } from "./operator-branding";
 
 export type SwimMap = ReturnType<typeof createMap>;
@@ -291,7 +292,7 @@ function addFullscreenToggle(map: L.Map, surface: HTMLDialogElement, labels: { o
 }
 
 export function createMap(container: HTMLElement, surface: HTMLDialogElement, onError: (failed: boolean) => void,
-  controls: { fullscreen: { open: string; close: string }; locateLabel: string; locateError: string;
+  controls: { fullscreen: { open: string; close: string }; locateLabel: string; locatePending: string; locateError: string;
     zoom: { in: string; out: string }; leafletAbout: string; closePopup: string;
     requestLocation: (complete: (found: boolean) => void) => void; primarySectionId?: string;
     clusterLabel?: (count: number) => string }) {
@@ -341,7 +342,6 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   locateMessage.className = "map-location-message";
   locateMessage.setAttribute("role", "status");
   locateMessage.hidden = true;
-  locateMessage.textContent = controls.locateError;
   locateControl.append(locate, locateMessage);
   L.DomEvent.disableClickPropagation(locateControl);
   function syncLocationControl() {
@@ -370,6 +370,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     const showLocation = (found: boolean) => {
       if (!locateControl.isConnected) return;
       if (!found || !userLocation) {
+        updateLocationStatus(locateMessage, controls.locateError, "warning");
         locateMessage.hidden = false;
         if (restoreFocus) locate.focus({ preventScroll: true });
         return;
@@ -383,7 +384,11 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       if (restoreFocus) userLocation.getElement()?.focus({ preventScroll: true });
     };
     if (userLocation) showLocation(true);
-    else controls.requestLocation(showLocation);
+    else {
+      updateLocationStatus(locateMessage, controls.locatePending, "info");
+      locateMessage.hidden = false;
+      controls.requestLocation(showLocation);
+    }
   });
   const control = new L.Control({ position: "bottomleft" });
   control.onAdd = () => locateControl;

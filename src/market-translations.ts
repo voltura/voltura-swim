@@ -1,3 +1,30 @@
+import type { Language } from "./i18n.ts";
+import { localizedMarketName, type Market } from "./markets.ts";
+
+const introductions = {
+  en: "Swimming pools, public baths and day spas in {market}",
+  da: "Svømmehaller, bassiner og dagspa i {market}",
+  de: "Schwimmhallen, öffentliche Bäder und Day Spas · {market}",
+  es: "Piscinas, baños públicos y spas de día · {market}",
+  fi: "Uimahallit, yleiset uima-altaat ja päiväkylpylät · {market}",
+  fr: "Piscines, bains publics et spas à la journée · {market}",
+  is: "Sundlaugar, almenningsböð og heilsulindir með dagsaðgangi · {market}",
+  it: "Piscine, bagni pubblici e spa con ingresso giornaliero · {market}",
+  ja: "{market}のプール、公衆浴場、日帰りスパ",
+  nb: "Svømmehaller, offentlige bad og dagspa i {market}",
+  nl: "Zwembaden, openbare baden en dagspa’s · {market}",
+  pl: "Pływalnie, kąpieliska i spa z wejściem dziennym · {market}",
+  "pt-BR": "Piscinas, banhos públicos e spas com acesso diário · {market}",
+  "pt-PT": "Piscinas, banhos públicos e spas com entrada diária · {market}",
+  sv: "Simhallar, bassängbad och dagspa i {market}",
+  "zh-TW": "{market}的游泳池、公共浴場和日間水療中心",
+} satisfies Record<Language, string>;
+
+export function catalogueIntro(locale: Language, market: Market) {
+  const place = localizedMarketName(market, locale);
+  return introductions[locale].replace("{market}", locale === "en" && market === "ax" ? `the ${place}` : place);
+}
+
 const keys = [
   "chooseMarket", "changeMarket", "useLocation", "findingLocation", "marketLocationUnavailable",
   "marketSuggestionFailed", "suggestedMarket", "marketSuggested", "pilotCatalogue", "pilotReportsUnavailable",

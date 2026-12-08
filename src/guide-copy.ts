@@ -1,4 +1,5 @@
-import { countyName } from "./geography.ts";
+import { geographyForMarket } from "./market-geography.ts";
+import { activeMarket, localizedMarketName } from "./markets.ts";
 import type { Language } from "./i18n.ts";
 
 type GuideCopy = {
@@ -187,19 +188,51 @@ export function municipalityGuideTitle(locale: Language, name: string) {
   return copy[locale].municipality.replace("{name}", () => name);
 }
 
-export function spaGuideArea(county: string, locale: Language) {
-  if (!county) return locale === "sv" ? "Sverige" : "Sweden";
-  const name = countyName(county);
-  return locale === "en" ? name.replace(/s? län$/u, " County") : name;
+export const onlyListedAreasLabel = {
+  en: "Show only areas with listings",
+  da: "Vis kun områder med registrerede steder",
+  de: "Nur Gebiete mit Einträgen anzeigen",
+  es: "Mostrar solo zonas con establecimientos registrados",
+  fi: "Näytä vain alueet, joilla on kohteita",
+  fr: "Afficher uniquement les zones avec des établissements répertoriés",
+  is: "Sýna aðeins svæði með skráðum stöðum",
+  it: "Mostra solo le aree con strutture in elenco",
+  ja: "掲載施設のある地域のみ表示",
+  nb: "Vis bare områder med oppføringer",
+  nl: "Toon alleen gebieden met vermeldingen",
+  pl: "Pokaż tylko obszary z obiektami w katalogu",
+  "pt-BR": "Mostrar apenas áreas com locais cadastrados",
+  "pt-PT": "Mostrar apenas áreas com locais listados",
+  sv: "Visa bara områden med listade bad",
+  "zh-TW": "只顯示有收錄設施的地區",
+} satisfies Record<Language, string>;
+
+const regionalSpaLabels: Partial<Record<Language, string>> = {
+  en: "Day spas by region", sv: "Dagspa per region", es: "Spas de día por región",
+  fr: "Spas à la journée par région", is: "Heilsulindir með dagsaðgangi eftir svæðum",
+  it: "Spa con ingresso giornaliero per regione", ja: "地域別の日帰りスパ",
+  nl: "Spa’s voor dagbezoek per regio", fi: "Päiväkylpylät alueittain", "zh-TW": "按地區瀏覽一日水療",
+};
+
+export function spaGuideArea(county: string, locale: Language, market = activeMarket) {
+  if (!county) {
+    const name = localizedMarketName(market, locale);
+    return market === "ax" && locale === "en" ? `the ${name}` : name;
+  }
+  const name = geographyForMarket(market).regions.find(([code]) => code === county)?.[1] ?? "";
+  return market === "se" && locale === "en" ? name.replace(/s? län$/u, " County") : name;
 }
 
-export function spaGuideText(locale: Language, county = "") {
+export function spaGuideText(locale: Language, county = "", market = activeMarket) {
   const words = copy[locale];
+  const place = spaGuideArea(county, locale, market);
+  const title = market !== "se" && !county && locale === "sv" ? `Dagspa ${market === "ax" ? "på" : "i"} ${place}`
+    : county || market !== "se" ? words.countySpas.replace("{name}", () => place) : words.nationalSpas;
   return {
-    title: county ? words.countySpas.replace("{name}", () => spaGuideArea(county, locale)) : words.nationalSpas,
+    title,
     intro: words.spaIntro,
     visitAdvice: words.spaVisitAdvice,
-    counties: words.spaCounties,
+    counties: market === "se" ? words.spaCounties : regionalSpaLabels[locale] ?? words.spaCounties,
   };
 }
 
