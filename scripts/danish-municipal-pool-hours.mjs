@@ -4,12 +4,13 @@
 // The parsers below follow the strict, fail-closed contract of
 // scripts/copenhagen-pool.mjs, scripts/odense-pool.mjs and
 // scripts/nordic-public-hours.mjs (parseAarhusPool): exactly one timetable
-// block, exactly 7 weekdays covered, dated exceptions only from an allow-list,
-// and a dated edition window. Their HTML selectors are DRAFT placeholders
-// derived from rendered text fetched 2026-12-08, not from raw HTML. Each
-// parser must be run against live HTML via scripts/source-response.mjs /
-// Playwright on Lenovo before merging the wiring change. A changed page must
-// throw, never publish wrong hours.
+// block, a complete 7-day week (except Sønderborg Monday, which the
+// operator page omits and which is therefore treated as closed), dated
+// exceptions only from an allow-list, and a dated edition window. Their
+// HTML selectors are DRAFT placeholders derived from rendered text fetched
+// 2026-12-08, not from raw HTML. Each parser must be run against live HTML
+// via scripts/source-response.mjs / Playwright on Lenovo before merging the
+// wiring change. A changed page must throw, never publish wrong hours.
 //
 // Edition window: 2026-12-08 → 2027-01-31. Re-review before 2027-01-31.
 // The Aarhus adapter expires 2027-01-03 — this file does not touch it and
@@ -21,12 +22,14 @@
 // source-precedence rule.
 //
 // Known gaps in the draft data (see docs/denmark-research-2026-12-09.md):
-// - Sønderborg: Monday is not listed on the operator page; the parser treats
-//   Monday as closed and throws if a Monday line appears.
+// - Sønderborg: Monday is not listed on the operator page. The parser
+//   treats a missing Monday line as closed and throws if a Monday line
+//   with hours appears (that would contradict the reviewed fact).
 // - Hjørring: the full weekday timetable was NOT captured in the research
-//   (only morning swim + Thu 20-22 adult evening are recorded). The draft
-//   parser parses generic Danish weekday lines and throws if any day is
-//   missing — verify the full timetable on Lenovo before wiring.
+//   (only morning swim + Thu 20-22 adult evening are recorded). The parser
+//   verifies those captured facts and then REFUSES to publish until the
+//   full 7-day timetable is captured on Lenovo — a partial week must never
+//   be published as if it were complete.
 // - No entry/last-admission rule is published for any of these four cities,
 //   so the parsers return swim hours only (no "entry" window).
 import { load } from "cheerio";
@@ -63,8 +66,9 @@ const closedDays = (from, to) => {
 
 // Parse Danish weekday lines ("Mandag 06.00-21.00", "Tirsdag 06.00-07.45 og 14.00-20.00",
 // "Lørdag Lukket", "Mandag - torsdag 06-21"). Exactly one timetable block,
-// exactly 7 days, no duplicates, no leftover text.
-function parseDanishWeek(html, source, { anchor, venueId, id }) {
+// no duplicates, no leftover text. Returns the week with `null` for any day
+// not listed on the page — callers decide what a missing day means.
+function parseDanishWeekPartial(html, source, { anchor, venueId, id }) {
   assertEdition(source);
   if (id !== venueId) throw new Error(`Not a ${anchor} pool`);
   const $ = load(html);
@@ -91,6 +95,25 @@ function parseDanishWeek(html, source, { anchor, venueId, id }) {
       week[index] = slots;
     }
   }
+  return week;
+}
+
+// Full-week version: exactly 7 days, no duplicates, no leftover text.
+// `closedIfMissing` lists weekday indexes (0 = Monday) that the operator
+// page is known not to list because the hall is closed that day: a missing
+// line is treated as closed, a "Lukket" line is accepted, but a line with
+// hours for that day throws — it contradicts the reviewed fact. Every
+// other missing day still throws, so a changed page can never publish
+// wrong hours.
+function parseDanishWeek(html, source, { anchor, venueId, id, closedIfMissing = [] }) {
+  const week = parseDanishWeekPartial(html, source, { anchor, venueId, id });
+  for (const index of closedIfMissing) {
+    if (week[index] === null) {
+      week[index] = [];
+    } else if (week[index].length > 0) {
+      throw new Error(`Danish timetable changed: ${dkWeekdays[index]} is closed in the reviewed timetable but the page now lists hours`);
+    }
+  }
   if (week.includes(null)) throw new Error("Danish timetable is incomplete");
   return { week, swim: regularHours("Offentlig svømning", "swim", week, editionStart, editionUntil, source) };
 }
@@ -101,7 +124,9 @@ export const hjoerringPoolUrl = id => id === "dk-vandhuset-hjoerring" ? "https:/
 export const viborgPoolUrl = id => id === "dk-viborg-svoemmehal" ? "https://viborgsvoemmehal.viborg.dk/aabningstider-for-svoemmehallen-og-varmtvandsbassin/" : undefined;
 
 export function parseSonderborgPool(html, source, id) {
-  const { swim } = parseDanishWeek(html, source, { anchor: "Humlehøj", venueId: "dk-humlehoej-svoemmehal", id });
+  // Monday is not listed on the operator page: a missing Monday line is
+  // treated as closed, a Monday line with hours throws.
+  const { swim } = parseDanishWeek(html, source, { anchor: "Humlehøj", venueId: "dk-humlehoej-svoemmehal", id, closedIfMissing: [0] });
   // Operator: closed 24 Dec–1 Jan, normal from 2 Jan 2027.
   return { hours: [swim], exceptions: closedDays("2026-12-24", "2027-01-01") };
 }
@@ -114,18 +139,22 @@ export function parseEsbjergPool(html, source, id) {
 }
 
 export function parseHjoerringPool(html, source, id) {
-  const { week, swim } = parseDanishWeek(html, source, { anchor: "Vandhuset", venueId: "dk-vandhuset-hjoerring", id });
-  // DRAFT: full timetable not captured in research. The only recorded facts
-  // are morning swim Mon-Thu 06-08, Fri 06-10, Sat 07-09 and Thu 20-22 adult
-  // evening (16+). If the parsed week contradicts either, fail closed.
+  // Only two facts were captured in the research (2026-12-08):
+  // morning swim Mon-Thu 06-08, Fri 06-10, Sat 07-09, and Thu 20-22
+  // adult evening (16+). The full weekday timetable was NOT captured.
+  // Verify the captured facts, then refuse to publish: a partial week
+  // must never be published as if it were complete. Capture the full
+  // timetable on Lenovo and only then return hours from a complete week.
+  const week = parseDanishWeekPartial(html, source, { anchor: "Vandhuset", venueId: "dk-vandhuset-hjoerring", id });
   const morning = [[360, 480], [360, 480], [360, 480], [360, 480], [360, 600], [420, 540], null];
   for (let index = 0; index < 7; index += 1) {
-    if (morning[index] && !week[index].some(slot => slot.start <= morning[index][0] && slot.end >= morning[index][1])) {
+    if (morning[index] && (!week[index] || !week[index].some(slot => slot.start <= morning[index][0] && slot.end >= morning[index][1]))) {
       throw new Error("Hjørring morning swim does not match the reviewed timetable");
     }
   }
-  if (!week[3].some(slot => slot.start <= 1200 && slot.end >= 1320)) throw new Error("Hjørring Thursday adult evening missing");
-  return { hours: [swim], exceptions: [] };
+  if (!week[3] || !week[3].some(slot => slot.start <= 1200 && slot.end >= 1320)) throw new Error("Hjørring Thursday adult evening missing");
+  if (week.includes(null)) throw new Error("Hjørring full timetable not yet captured — verify on Lenovo before wiring");
+  return { hours: [regularHours("Offentlig svømning", "swim", week, editionStart, editionUntil, source)], exceptions: [] };
 }
 
 export function parseViborgPool(html, source, id) {
