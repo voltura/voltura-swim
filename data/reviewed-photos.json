@@ -4801,6 +4801,13 @@
       "publisher": "Aki Rask / Helsingin kaupunki",
       "preview": "https://www.myhelsinki.fi/wp-content/uploads/2024/09/af5f5904-b74b-436f-96cd-ae07c6ecacd2.jpg",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://liikunta2.content.api.hel.fi/app/uploads/sites/9/2023/06/5fe3ceb8-vesiliikunta_pirkkolan_uimahalli_2022_kuva_maarit_hohteri_141.jpgmuokattu-1024x683.jpg",
+      "source": "https://liikunta.hel.fi/fi/pages/liikuntapaikat/uimahallit",
+      "publisher": "Maarit Hohteri / Helsingin kaupunki",
+      "preview": "https://www.myhelsinki.fi/wp-content/uploads/2024/09/af5f5904-b74b-436f-96cd-ae07c6ecacd2.jpg",
+      "caption": "Simbassäng"
     }
   ],
   "fi-riihimaen-uimahalli": [
@@ -6243,6 +6250,12 @@
       "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_5_863w_576h/azure/externals/0ec260e149c66a057061426bbe3dbfcc.jpg.webp?itok=xB469pkK",
       "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat/kumpulan-maauimala",
       "publisher": "Helsinki",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.sttinfo.fi/data/images/public/60579873/72016768/50a85dcb-3e82-466d-85a7-4162da16531c-w_960.jpg",
+      "source": "https://www.sttinfo.fi/tiedote/72016768/helsingin-maauimalakausi-alkaa-tutusti-aitienpaivana?lang=fi&publisherId=60579873",
+      "publisher": "Sami Saastamoinen / Helsingin kaupunki",
       "caption": "Utomhuspool"
     }
   ],

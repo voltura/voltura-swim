@@ -17018,6 +17018,13 @@
               "publisher": "Helsinki",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.sttinfo.fi/data/images/public/60579873/72016768/50a85dcb-3e82-466d-85a7-4162da16531c-w_960.jpg",
+              "source": "https://www.sttinfo.fi/tiedote/72016768/helsingin-maauimalakausi-alkaa-tutusti-aitienpaivana?lang=fi&publisherId=60579873",
+              "publisher": "Sami Saastamoinen / Helsingin kaupunki",
+              "caption": "Utomhuspool",
+              "cover": false
             }
           ]
         }
