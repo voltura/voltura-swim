@@ -43571,7 +43571,35 @@
               "source": "https://www.urheiluhallit.fi/hallit/kallio/",
               "publisher": "Helsinki",
               "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Hallit-Kallio-ylakuva-1958x745px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kallio/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Allasalue3-Kallio-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kallio/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/06/Allasalue2-Kallio-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kallio/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/Kallio-sauna-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/kallio/",
+              "publisher": "Urheiluhallit",
+              "caption": "Bastu",
+              "cover": false
             }
           ]
         }
