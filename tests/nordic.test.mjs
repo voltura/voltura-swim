@@ -39,6 +39,19 @@ test("Nordic refresh publishes newer reviewed hours without replacing a newer li
   assert.deepEqual(candidate.facilities[1].sections[0].hours, hedensted.hours);
 });
 
+test("Nordic refresh can publish approved additions from the seed", async () => {
+  const reviewedSeed = await pilot("dk");
+  const snapshot = structuredClone(reviewedSeed);
+  const additions = snapshot.facilities.splice(-3);
+  const candidate = await refreshNordicCatalogue(snapshot, { reviewedSeed,
+    download: () => { throw new Error("Offline fixture"); }, report: () => {} });
+  assert.deepEqual(candidate.facilities.slice(-3), additions);
+  assert.doesNotThrow(() => validateMarketCatalogue("dk", candidate, true));
+
+  snapshot.facilities[0].sections[0].id = "dk-changed-section";
+  await assert.rejects(refreshNordicCatalogue(snapshot, { reviewedSeed }), /require a reseed/u);
+});
+
 test("market guides have unique canonicals and only published pages have hreflang and sitemap entries", async () => {
   const directory = await mkdtemp(join(tmpdir(), "swim-market-pages-"));
   const dist = pathToFileURL(directory + "/");

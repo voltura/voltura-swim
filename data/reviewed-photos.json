@@ -9264,5 +9264,29 @@
       "caption": "Vattenrutschbana",
       "cover": true
     }
+  ],
+  "dk-solbjerg-svoemmehal": [
+    {
+      "url": "https://xn--svm-1na.solbjerg-if.dk/media/3235/billede_boernehold.jpg?anchor=center&mode=crop&width=500&height=325&rnd=134115710200000000",
+      "source": "https://xn--svm-1na.solbjerg-if.dk/",
+      "publisher": "Solbjerg IF Svømning",
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://solbjerg-if.dk/media/3857/img_4981.jpg?width=500&height=374.75198412698415",
+      "source": "https://solbjerg-if.dk/alt-det-andet/faciliteter/solbjerghallen/",
+      "publisher": "Solbjerg IF",
+      "caption": "Entré"
+    }
+  ],
+  "dk-gammelbro-camping-badeland": [
+    {
+      "url": "https://gammelbro.dk/wp-content/uploads/2022/01/pool-hero.jpg",
+      "source": "https://gammelbro.dk/oplevelser/badeland/",
+      "publisher": "Gammelbro Camping",
+      "caption": "Simbassäng",
+      "cover": true
+    }
   ]
 }

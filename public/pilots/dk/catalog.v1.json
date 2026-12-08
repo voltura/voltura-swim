@@ -31599,6 +31599,337 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dk-gammelbro-camping-badeland",
+      "name": "Gammelbro Camping Badeland",
+      "operator": "Gammelbro Camping",
+      "municipality": "Haderslev",
+      "municipalityCode": "510",
+      "directory": "https://gammelbro.dk/oplevelser/badeland/",
+      "sections": [
+        {
+          "id": "dk-gammelbro-camping-badeland",
+          "name": "Gammelbro Camping Badeland",
+          "environment": "indoor",
+          "address": "Gammelbrovej 62, 6100 Haderslev",
+          "website": "https://gammelbro.dk/oplevelser/badeland/",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "25 m bassin",
+              "length": 25,
+              "kind": "lap",
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://gammelbro.dk/oplevelser/badeland/",
+                "checkedAt": "2026-12-08T11:01:21.916Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://gammelbro.dk/oplevelser/badeland/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://gammelbro.dk/oplevelser/badeland/",
+              "checkedAt": "2026-12-08T11:01:21.916Z"
+            },
+            "poolMeasurements": {
+              "url": "https://gammelbro.dk/oplevelser/badeland/",
+              "checkedAt": "2026-12-08T11:01:21.916Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Offentlig adgang i svømmehallens sæson uden for højsæsonen. Se aktuelle datoer hos campingpladsen."
+            ],
+            "links": [
+              {
+                "title": "Se åbningstider og adgang",
+                "url": "https://gammelbro.dk/oplevelser/badeland/"
+              },
+              {
+                "title": "Åbningstider",
+                "url": "https://gammelbro.dk/om-os/aabningstider/"
+              },
+              {
+                "title": "Sæsonkalender",
+                "url": "https://gammelbro.dk/praktisk/saesonkalender/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Adgang",
+              "url": "https://gammelbro.dk/oplevelser/badeland/",
+              "checkedAt": "2026-12-08T11:01:21.916Z",
+              "prices": [
+                "Ikke campinggæster: 60 DKK",
+                "Morgensvømning: 15 DKK"
+              ],
+              "terms": [
+                "Offentlig adgang i svømmehallens sæson uden for højsæsonen. Se aktuelle datoer hos campingpladsen."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://gammelbro.dk/wp-content/uploads/2022/01/pool-hero.jpg",
+              "source": "https://gammelbro.dk/oplevelser/badeland/",
+              "publisher": "Gammelbro Camping",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-naeshoejskolens-svoemmehal",
+      "name": "Næshøjskolens Svømmehal",
+      "operator": "Harlev Idræts Klub",
+      "municipality": "Aarhus",
+      "municipalityCode": "751",
+      "directory": "https://harlev-ik.dk/forside/svomning/",
+      "sections": [
+        {
+          "id": "dk-naeshoejskolens-svoemmehal",
+          "name": "Næshøjskolens Svømmehal",
+          "environment": "indoor",
+          "address": "Gl. Stillingvej 424, 8462 Harlev J",
+          "website": "https://harlev-ik.dk/forside/svomning/",
+          "hours": [
+            {
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [],
+                [
+                  {
+                    "start": 720,
+                    "end": 840
+                  }
+                ],
+                []
+              ],
+              "source": {
+                "url": "https://harlev-ik.dk/forside/svomning/",
+                "checkedAt": "2026-12-08T11:01:21.916Z"
+              },
+              "notes": []
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://harlev-ik.dk/forside/svomning/",
+              "checkedAt": "2026-12-08T11:01:21.916Z"
+            },
+            "facts": {
+              "url": "https://harlev-ik.dk/forside/svomning/",
+              "checkedAt": "2026-12-08T11:01:21.916Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Benyt indgang 14. Betaling med MobilePay eller aftalte kontanter."
+            ],
+            "links": [
+              {
+                "title": "Se åbningstider og adgang",
+                "url": "https://harlev-ik.dk/forside/svomning/"
+              },
+              {
+                "title": "Næshøjskolen",
+                "url": "https://naeshoejskolen.aarhus.dk/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Adgang",
+              "url": "https://harlev-ik.dk/forside/svomning/",
+              "checkedAt": "2026-12-08T11:01:21.916Z",
+              "prices": [
+                "Børn: 25 DKK",
+                "Over 16 år: 35 DKK"
+              ],
+              "terms": [
+                "Benyt indgang 14. Betaling med MobilePay eller aftalte kontanter."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-solbjerg-svoemmehal",
+      "name": "Solbjerg Svømmehal",
+      "operator": "Solbjerg IF Svømning",
+      "municipality": "Aarhus",
+      "municipalityCode": "751",
+      "directory": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+      "sections": [
+        {
+          "id": "dk-solbjerg-svoemmehal",
+          "name": "Solbjerg Svømmehal",
+          "environment": "indoor",
+          "address": "Kærgårdsvej 4, 8355 Solbjerg",
+          "website": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+          "hours": [
+            {
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 630,
+                    "end": 720
+                  }
+                ],
+                []
+              ],
+              "source": {
+                "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+                "checkedAt": "2026-12-08T11:01:21.916Z"
+              },
+              "notes": []
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+              "checkedAt": "2026-12-08T11:01:21.916Z"
+            },
+            "facts": {
+              "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+              "checkedAt": "2026-12-08T11:01:21.916Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Åben svømmehal lørdag. Motionssvømning og familiesvømning kan desuden bookes pr. gang."
+            ],
+            "links": [
+              {
+                "title": "Se åbningstider og adgang",
+                "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/"
+              },
+              {
+                "title": "Pay and Play",
+                "url": "https://xn--svm-1na.solbjerg-if.dk/pay-and-play/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Adgang",
+              "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+              "checkedAt": "2026-12-08T11:01:21.916Z",
+              "prices": [
+                "Enkeltbillet: 30 DKK",
+                "Familiebillet: 60 DKK"
+              ],
+              "terms": [
+                "Åben svømmehal lørdag. Motionssvømning og familiesvømning kan desuden bookes pr. gang."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://xn--svm-1na.solbjerg-if.dk/media/3235/billede_boernehold.jpg?anchor=center&mode=crop&width=500&height=325&rnd=134115710200000000",
+              "source": "https://xn--svm-1na.solbjerg-if.dk/",
+              "publisher": "Solbjerg IF Svømning",
+              "caption": "Simbassäng",
+              "cover": true
+            },
+            {
+              "url": "https://solbjerg-if.dk/media/3857/img_4981.jpg?width=500&height=374.75198412698415",
+              "source": "https://solbjerg-if.dk/alt-det-andet/faciliteter/solbjerghallen/",
+              "publisher": "Solbjerg IF",
+              "caption": "Entré",
+              "cover": false
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [
@@ -32214,12 +32545,13 @@
       "municipalityCode": "510",
       "status": "in review",
       "sources": [
+        "https://gammelbro.dk/oplevelser/badeland/",
         "https://sandersvig.dk/camping-med-badeland/",
         "https://svomning.dk/haller/",
         "https://vojenshallerne.dk/svommehal/",
         "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-08"
     },
     {
       "municipalityCode": "530",
@@ -32477,15 +32809,17 @@
       "status": "in review",
       "sources": [
         "https://bmi-egelund.dk/svomning/abningstider/",
+        "https://harlev-ik.dk/forside/svomning/",
         "https://svomning.dk/haller/",
         "https://tstsvomning.klub-modul.dk/cms/TeamEnrollmentAlt.aspx?TeamNameID=1420",
         "https://vigirbyenpuls.dk/svoemmehaller/aarhus-svoemmestadion/",
         "https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/",
         "https://vigirbyenpuls.dk/svoemmehaller/gellerupbadet/",
         "https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad/",
-        "https://www.lystrupsvoemning.dk/offentlig-svoemning/"
+        "https://www.lystrupsvoemning.dk/offentlig-svoemning/",
+        "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-08"
     },
     {
       "municipalityCode": "756",

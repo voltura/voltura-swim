@@ -33,6 +33,23 @@ const newerSource = (review, active) => {
   return Number.isFinite(reviewedAt) && (!Number.isFinite(activeAt) || activeAt < reviewedAt);
 };
 
+function addReviewedVenues(candidate, seed) {
+  const active = new Map(candidate.facilities.map(facility => [facility.id, facility]));
+  const additions = seed.facilities.filter(facility => !active.has(facility.id));
+  if (!additions.length) return false;
+  const reviewedExisting = seed.facilities.filter(facility => active.has(facility.id));
+  if (reviewedExisting.length !== active.size || reviewedExisting.some(reviewed => {
+    const facility = active.get(reviewed.id);
+    return reviewed.municipalityCode !== facility.municipalityCode ||
+      reviewed.sections.length !== facility.sections.length ||
+      facility.sections.some(section => !reviewed.sections.some(entry => entry.id === section.id));
+  })) throw new Error("Changes to existing Nordic venue identities or sections require a reseed");
+  validateMarketCatalogue(candidate.market, seed, true);
+  candidate.facilities.push(...additions);
+  candidate.coverage = seed.coverage;
+  return true;
+}
+
 function applyReviewedSections(candidate, seed) {
   const sections = new Map(seed.facilities.flatMap(facility => facility.sections.map(section => [section.id, section])));
   let changed = false;
@@ -70,7 +87,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   const checkedAt = now.toISOString();
   if (reviewedSeed) {
     validateMarketCatalogue(snapshot.market, reviewedSeed);
-    if (applyReviewedSections(candidate, reviewedSeed)) candidate.generatedAt = checkedAt;
+    const added = addReviewedVenues(candidate, reviewedSeed);
+    if (applyReviewedSections(candidate, reviewedSeed) || added) candidate.generatedAt = checkedAt;
   }
   let bergenPage;
   const sharedPages = new Map();
