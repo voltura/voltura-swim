@@ -42014,6 +42014,90 @@
               "publisher": "Helsinki",
               "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/04/toolo2-iso-allas-1958x745px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/Toolo-allasalue-1200x800px.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/12/Toolo-allasalue2-1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Simbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2026/11/Allasalue-Toolo-kylmavesiallas-1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Kallbassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Toolo-allashissi-1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Bassänglift",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Toolo_5_-200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Toolo_6_-200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Toolo_7_-200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Toolo_9_-200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Toolo_4_1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Liten bassäng",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/09/Ryhmaliikunta_VirtuaaliVesi_hydrohex_Toolo_1200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Vattengympa",
+              "cover": false
+            },
+            {
+              "url": "https://www.urheiluhallit.fi/wp-content/uploads/2023/07/Allasalue-Toolo_8_-200x800px-768x512.jpg",
+              "source": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "publisher": "Urheiluhallit",
+              "caption": "Relaxavdelning",
+              "cover": false
             }
           ]
         }
