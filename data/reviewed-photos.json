@@ -9477,5 +9477,15 @@
       "caption": "Jarlslaug vid Reykjaströnd",
       "cover": true
     }
+  ],
+  "trampoolin-rosenlundsbadet": [
+    {
+      "url": "https://trampoolin.com/wp-content/uploads/2022/10/1920x1280-trampoolin-simskola-626.jpg",
+      "preview": "https://trampoolin.com/wp-content/uploads/2022/10/1920x1280-trampoolin-simskola-626-600x400.jpg.webp",
+      "source": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/",
+      "publisher": "Trampoolin",
+      "caption": "Babysim hos Trampoolin",
+      "cover": true
+    }
   ]
 }
