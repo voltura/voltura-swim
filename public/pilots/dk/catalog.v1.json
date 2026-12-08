@@ -21516,7 +21516,81 @@
             11.3857419
           ],
           "website": "https://www.xn--rdbysvmmehal-vjbf.dk/",
-          "hours": [],
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 540
+                  },
+                  {
+                    "start": 960,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 480
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 540
+                  },
+                  {
+                    "start": 555,
+                    "end": 660,
+                    "note": "Voksensvømning",
+                    "restricted": true
+                  },
+                  {
+                    "start": 960,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 480
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 540
+                  },
+                  {
+                    "start": 960,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 540
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 720
+                  }
+                ]
+              ],
+              "notes": [
+                "Opkald fra bassinet 15 minutter før sluttidspunkt ved offentlig åbning."
+              ],
+              "source": {
+                "url": "https://www.xn--rdbysvmmehal-vjbf.dk/index.php/abningstider-opening-hours",
+                "checkedAt": "2026-12-08T11:16:11.841Z"
+              }
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -21550,8 +21624,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.xn--rdbysvmmehal-vjbf.dk/",
-              "checkedAt": ""
+              "url": "https://www.xn--rdbysvmmehal-vjbf.dk/index.php/abningstider-opening-hours",
+              "checkedAt": "2026-12-08T11:16:11.841Z"
             },
             "facts": {
               "url": "https://svomning.dk/haller/haller_info.php?id=83&tilf=111",
@@ -21571,10 +21645,19 @@
             "links": [
               {
                 "title": "Se åbningstider og adgang",
-                "url": "https://www.xn--rdbysvmmehal-vjbf.dk/"
+                "url": "https://www.xn--rdbysvmmehal-vjbf.dk/index.php/abningstider-opening-hours"
               }
             ]
-          }
+          },
+          "photos": [
+            {
+              "url": "https://www.xn--rdbysvmmehal-vjbf.dk/images/Modulindhold/Imagemodul/2026.08.31_Topbilled_1320x424px.jpg",
+              "source": "https://www.xn--rdbysvmmehal-vjbf.dk/",
+              "publisher": "Rødby Svømmehal",
+              "caption": "Simbassäng",
+              "cover": true
+            }
+          ]
         }
       ]
     },
