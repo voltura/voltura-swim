@@ -9468,5 +9468,14 @@
       "publisher": "Icelandia",
       "caption": "Lagun med utsikt mot dalen"
     }
+  ],
+  "is-grettislaug-reykjastrond": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--X5x96P1D--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/PhotoCollection/632aec695e27b5000be2daef/kfvm5tv1qoynhx4rnkpq",
+      "source": "https://www.northiceland.is/en/experiences/bathing-wellness/geothermal-baths",
+      "publisher": "Visit North Iceland",
+      "caption": "Jarlslaug vid Reykjaströnd",
+      "cover": true
+    }
   ]
 }

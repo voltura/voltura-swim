@@ -75,7 +75,7 @@ No gaps in this release.
 
 ## Iceland
 
-The Hreyfing Spa and Reykjaböð photo galleries are on `main` and await the next Iceland catalogue release. The Hjalteyri photo supplied from the municipality’s lodging page shows Bakkakot Cabins, so the shore hot pot remains an image gap.
+The photos for Hreyfing Spa, Reykjaböð and Grettislaug og Jarlslaug á Reykjaströnd are on `main` and await the next Iceland catalogue release. The Hjalteyri photo supplied from the municipality’s lodging page shows Bakkakot Cabins, so the shore hot pot remains an image gap.
 
 [Published catalogue 20261208T114538634Z](<https://voltura.se/swim/data/is/releases/20261208T114538634Z/catalog.v1.json>)
 
