@@ -1,3 +1,4 @@
+import { countyForMunicipality } from "./geography.ts";
 import { municipalityCode } from "./geography.ts";
 import { distance, type Point } from "./location.ts";
 import type { Facility } from "./model.ts";
@@ -22,7 +23,7 @@ export function summarizeCoverage(facilities: readonly Facility[], ratings: Pool
     if (point) for (const section of facility.sections) {
       if (section.location && (!spaOnly || section.spaSource)) nearest = Math.min(nearest, distance(point, section.location));
     }
-    for (const code of [municipality.slice(0, 2), municipality]) {
+    for (const code of [countyForMunicipality(municipality), municipality]) {
       const area = totals.get(code) ?? { count: 0, rated: 0, totalRating: 0, nearest: Infinity };
       area.count++;
       area.nearest = Math.min(area.nearest, nearest);

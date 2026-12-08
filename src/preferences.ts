@@ -1,5 +1,7 @@
 import type { Language, Message } from "./i18n";
 
+export const settingsPreferenceKey = "voltura-swim-settings";
+
 export const languageFlags: Record<Language, string> = {
   da: "dk", de: "de", en: "gb", es: "es", fr: "fr", is: "is", it: "it", ja: "jp",
   nl: "nl", nb: "no", pl: "pl", fi: "fi", "pt-BR": "br", "pt-PT": "pt", sv: "se", "zh-TW": "tw",

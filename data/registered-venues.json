@@ -40416,6 +40416,7 @@
     "operator": "Djurönäset",
     "municipalityCode": "0120",
     "url": "https://www.djuronaset.com/spa/dagspa/",
+    "factsUrl": "https://www.djuronaset.com/spa/",
     "requiredText": "25-meters inomhuspool",
     "environment": "mixed",
     "address": "Seregårdsvägen 1",
@@ -40432,7 +40433,8 @@
       },
       {
         "name": "Infinitypool",
-        "kind": "leisure"
+        "kind": "leisure",
+        "temperature": [37, 37]
       }
     ],
     "amenities": [
@@ -40441,10 +40443,18 @@
     ],
     "visit": {
       "notes": [
-        "Dagspa bokas separat utan övernattning.",
+        "Dagspa bokas utan övernattning. Lediga pass visas när du väljer datum i bokningen.",
         "Normalt 16-årsgräns. Barn är välkomna på utvalda tider under lov. Infinitypoolen har 4-årsgräns."
       ],
       "links": [
+        {
+          "title": "Spa, bassänger och bastu",
+          "url": "https://www.djuronaset.com/spa/"
+        },
+        {
+          "title": "Dagspa och pass",
+          "url": "https://www.djuronaset.com/spa/dagspa/"
+        },
         {
           "title": "Spa med barn",
           "url": "https://www.djuronaset.com/spa/spa-med-barn/"
@@ -47101,7 +47111,7 @@
     "operator": "Jacy’z Hotel & Resort",
     "municipalityCode": "1480",
     "format": "factsOnly",
-    "url": "https://booking.jacyzhotel.com/en/extras/6284b530-e785-4dab-a132-881302f71faa",
+    "url": "https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa",
     "hoursUrl": "https://jacyzhotel.com/pachanga/",
     "factsUrl": "https://jacyzhotel.com/pachanga/",
     "requiredText": "BOKA DAGSPA",
@@ -47130,17 +47140,27 @@
     "booking": [
       {
         "title": "Dagspa och entré",
-        "url": "https://booking.jacyzhotel.com/en/extras/6284b530-e785-4dab-a132-881302f71faa"
+        "url": "https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa"
+      },
+      {
+        "title": "Alla upplevelser utan övernattning",
+        "url": "https://booking.jacyzhotel.com/sv/extras"
       }
     ],
     "visit": {
       "notes": [
-        "Pool Club & Spa kan bokas över dagen. Kontrollera om utomhuspoolen ingår i ditt pass."
+        "Dagspa bokas utan övernattning. Välj ett datum och en session i bokningen för att se lediga tider.",
+        "Dagspa inkluderar den uppvärmda utomhuspoolen på PAM’s när den inte är abonnerad.",
+        "Pachanga har 18-årsgräns. I målsmans sällskap gäller 13 år kl. 08–15 och 16 år kl. 15–22.30. PAM’s har egna åldersvillkor."
       ],
       "links": [
         {
           "title": "Pooler och besöksinformation",
           "url": "https://jacyzhotel.com/pachanga/"
+        },
+        {
+          "title": "PAM’s utomhuspool och abonnerade tider",
+          "url": "https://jacyzhotel.com/pams-pool-deck-lounge/"
         }
       ]
     },

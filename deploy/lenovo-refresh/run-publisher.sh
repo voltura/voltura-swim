@@ -6,11 +6,23 @@ export PATH="$runtime/node/bin:/usr/bin:/bin"
 export PLAYWRIGHT_BROWSERS_PATH=/var/lib/voltura-swim-publisher/chromium
 export SWIM_TRANSLATOR_CACHE=/var/lib/voltura-swim-publisher/models
 : "${STATE_DIRECTORY:?Set STATE_DIRECTORY to the publication storage directory}"
-exec 9>"$STATE_DIRECTORY/publisher.lock"
+market=${SWIM_MARKET:-se}
+case "$market" in se|ax|no|fi|dk|is) ;; *) echo "Unknown Swim market" >&2; exit 1 ;; esac
+export SWIM_MARKET="$market"
+state="$STATE_DIRECTORY"
+if [[ "$market" != se ]]; then
+  state="$state/$market"
+  mkdir -p -- "$state"
+fi
+exec 9>"$state/publisher.lock"
 flock -n 9 || { echo "A publication or rollback is already running"; exit 1; }
-ledger="$STATE_DIRECTORY/publication.json"
+ledger="$state/publication.json"
 mode=${1:-refresh}
-case "$mode" in refresh|rollback) ;; *) echo "Expected refresh or rollback" >&2; exit 1;; esac
+case "$mode" in
+  refresh|rollback) ;;
+  reseed) [[ "$market" != se ]] || { echo "Reseed is for Nordic catalogues" >&2; exit 1; } ;;
+  *) echo "Expected refresh, rollback, or reseed" >&2; exit 1 ;;
+esac
 snapshot=$(node --input-type=module - "$ledger" "$mode" <<'JS'
 import { readFile } from "node:fs/promises";
 let ledger = {};
@@ -25,12 +37,15 @@ console.log(record?.release ?? "");
 JS
 )
 seed=${SWIM_SEED_DIRECTORY:-"$PWD/public/data"}
-if [[ -n "$snapshot" ]]; then seed="$STATE_DIRECTORY/snapshots/$snapshot"; fi
-workspace=$(mktemp -d "$STATE_DIRECTORY/run.XXXXXXXX")
+if [[ "$market" != se ]]; then seed="$PWD/public/pilots/$market"; fi
+if [[ -n "$snapshot" && "$mode" != reseed ]]; then seed="$state/snapshots/$snapshot"; fi
+workspace=$(mktemp -d "$state/run.XXXXXXXX")
 trap 'result=$?; rm -rf -- "$workspace"; echo "Publisher exit=$result"; if [[ -s "$ledger" ]]; then node --input-type=module -e '\''import fs from "node:fs"; console.log("Last confirmed publication:", JSON.parse(fs.readFileSync(process.argv[1])).active?.publishedAt ?? "none")'\'' "$ledger"; fi' EXIT
 candidate="$workspace/candidate"
 if [[ "$mode" == rollback ]]; then
   cp -R -- "$seed" "$candidate"
+elif [[ "$market" != se ]]; then
+  node scripts/prepare-nordic-catalogue.mjs "$seed/catalog.v1.json" "$candidate"
 else
   if ! "$runtime/python/bin/python" deploy/lenovo-refresh/build-candidate.py "$candidate" "$seed" "$PWD/public/data/catalog.v1.json"; then
     echo "Catalogue build failed; retrying in 15s"

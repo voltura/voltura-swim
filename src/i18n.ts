@@ -1,9 +1,20 @@
-import { placesThemeNames } from "./appearance";
-import { preferenceTranslations } from "./preference-translations";
-import { favoriteTranslations, geographyTranslations, openingFilterTranslations, placesThemeTranslations, plannerTranslations, reportTranslations, translations } from "./translations";
+import { placesThemeNames } from "./appearance.ts";
+import { preferenceTranslations } from "./preference-translations.ts";
+import { marketTranslations } from "./market-translations.ts";
+import { favoriteTranslations, geographyTranslations, openingFilterTranslations, placesThemeTranslations, plannerTranslations, reportTranslations, translations } from "./translations.ts";
 
 export const english = {
   heading: "Find a place to swim", intro: "Swimming pools in Sweden",
+  chooseMarket: "Choose a country or region", changeMarket: "Change country or region. Current catalogue: {market}",
+  useLocation: "Use my location", findingLocation: "Finding your location…",
+  marketLocationUnavailable: "Location is unavailable. Choose a catalogue below.",
+  marketSuggestionFailed: "Couldn’t suggest a catalogue. Choose one below.",
+  suggestedMarket: "Suggested", marketSuggested: "{market} is suggested. Select it below to continue.",
+  pilotCatalogue: "Pilot catalogue. Coverage review is in progress.", pilotReportsUnavailable: "Reports are unavailable in the pilot catalogue.",
+  region: "Region", browseRegions: "Browse by region", allRegions: "All regions", searchRegions: "Search regions",
+  noPoolsInRegion: "No pools are listed for this region yet.",
+  coverageReviewed: "Reviewed", coverageNoEligiblePool: "Reviewed · no eligible pool found",
+  coverageInReview: "Review in progress", coverageUnreviewed: "Not reviewed", coverageSources: "Sources checked",
   search: "Search by name, address or district", clearSearch: "Clear search", openNow: "Open now", filters: "Filters",
   openingFilter: "Open", bothOpenAndClosed: "Both open & closed", openingWithin: "Opening within {duration}",
   openingFilterHint: "Time windows include pools already open.",
@@ -145,13 +156,29 @@ export function resolveLanguage(preference: string, browser: readonly string[]):
   return "en";
 }
 
-const swedishRatings: Partial<Record<Message, string>> = {
-  popular: "Popularitet", ratePool: "Betygsätt badet", rateStars: "Ge {stars} av 5 stjärnor",
-  ratingSummary: "{average}/5 · Röster: {count}", ratingNone: "Inga betyg ännu", ratingRemove: "Ta bort mitt betyg",
-  ratingSaved: "Betyget sparades", ratingRemoved: "Betyget togs bort",
-  ratingFailed: "Det gick inte att spara ditt betyg. Försök igen.",
-  ratingsUnavailable: "Betygen är tillfälligt otillgängliga.",
-};
+const ratingKeys = ["ratePool", "rateStars", "ratingSummary", "ratingNone", "ratingRemove", "ratingSaved",
+  "ratingRemoved", "ratingFailed", "ratingsUnavailable"] as const;
+const ratingCopy = {
+  da: "Bedøm dette bad|Giv {stars} ud af 5 stjerner|{average}/5 · Stemmer: {count}|Ingen bedømmelser endnu|Fjern min bedømmelse|Bedømmelsen er gemt|Bedømmelsen er fjernet|Din bedømmelse kunne ikke gemmes. Prøv igen.|Bedømmelser er midlertidigt utilgængelige.",
+  de: "Dieses Bad bewerten|{stars} von 5 Sternen vergeben|{average}/5 · Stimmen: {count}|Noch keine Bewertungen|Meine Bewertung entfernen|Bewertung gespeichert|Bewertung entfernt|Deine Bewertung konnte nicht gespeichert werden. Versuche es erneut.|Bewertungen sind vorübergehend nicht verfügbar.",
+  es: "Valora este lugar|Da {stars} de 5 estrellas|{average}/5 · Votos: {count}|Todavía no hay valoraciones|Eliminar mi valoración|Valoración guardada|Valoración eliminada|No se pudo guardar tu valoración. Inténtalo de nuevo.|Las valoraciones no están disponibles temporalmente.",
+  fi: "Arvostele uimapaikka|Anna {stars} tähteä viidestä|{average}/5 · Ääniä: {count}|Ei vielä arvosteluja|Poista arvosteluni|Arvostelu tallennettu|Arvostelu poistettu|Arvosteluasi ei voitu tallentaa. Yritä uudelleen.|Arvostelut eivät ole tilapäisesti saatavilla.",
+  fr: "Noter ce lieu|Donner {stars} étoiles sur 5|{average}/5 · Votes : {count}|Aucune note pour le moment|Supprimer ma note|Note enregistrée|Note supprimée|Impossible d’enregistrer votre note. Réessayez.|Les notes sont temporairement indisponibles.",
+  is: "Gefa sundstaðnum einkunn|Gefa {stars} af 5 stjörnum|{average}/5 · Atkvæði: {count}|Engar einkunnir enn|Fjarlægja einkunnina mína|Einkunn vistuð|Einkunn fjarlægð|Ekki tókst að vista einkunnina. Reyndu aftur.|Einkunnir eru tímabundið ótiltækar.",
+  it: "Valuta questo luogo|Assegna {stars} stelle su 5|{average}/5 · Voti: {count}|Nessuna valutazione finora|Rimuovi la mia valutazione|Valutazione salvata|Valutazione rimossa|Impossibile salvare la tua valutazione. Riprova.|Le valutazioni sono temporaneamente non disponibili.",
+  ja: "この施設を評価|5つ星のうち{stars}を付ける|{average}/5 · 投票数：{count}|まだ評価はありません|自分の評価を削除|評価を保存しました|評価を削除しました|評価を保存できませんでした。もう一度お試しください。|現在、評価は一時的に利用できません。",
+  nb: "Vurder dette badet|Gi {stars} av 5 stjerner|{average}/5 · Stemmer: {count}|Ingen vurderinger ennå|Fjern vurderingen min|Vurderingen er lagret|Vurderingen er fjernet|Vurderingen kunne ikke lagres. Prøv igjen.|Vurderinger er midlertidig utilgjengelige.",
+  nl: "Beoordeel dit zwembad|Geef {stars} van de 5 sterren|{average}/5 · Stemmen: {count}|Nog geen beoordelingen|Mijn beoordeling verwijderen|Beoordeling opgeslagen|Beoordeling verwijderd|Je beoordeling kon niet worden opgeslagen. Probeer het opnieuw.|Beoordelingen zijn tijdelijk niet beschikbaar.",
+  pl: "Oceń to miejsce|Przyznaj {stars} z 5 gwiazdek|{average}/5 · Głosy: {count}|Nie ma jeszcze ocen|Usuń moją ocenę|Ocena zapisana|Ocena usunięta|Nie udało się zapisać oceny. Spróbuj ponownie.|Oceny są tymczasowo niedostępne.",
+  "pt-BR": "Avaliar este local|Dar {stars} de 5 estrelas|{average}/5 · Votos: {count}|Ainda não há avaliações|Remover minha avaliação|Avaliação salva|Avaliação removida|Não foi possível salvar sua avaliação. Tente novamente.|As avaliações estão temporariamente indisponíveis.",
+  "pt-PT": "Avaliar este local|Dar {stars} de 5 estrelas|{average}/5 · Votos: {count}|Ainda não há avaliações|Remover a minha avaliação|Avaliação guardada|Avaliação removida|Não foi possível guardar a sua avaliação. Tente novamente.|As avaliações estão temporariamente indisponíveis.",
+  sv: "Betygsätt badet|Ge {stars} av 5 stjärnor|{average}/5 · Röster: {count}|Inga betyg ännu|Ta bort mitt betyg|Betyget sparades|Betyget togs bort|Det gick inte att spara ditt betyg. Försök igen.|Betygen är tillfälligt otillgängliga.",
+  "zh-TW": "為這個場所評分|給予 {stars} 顆星（滿分 5 顆）|{average}/5 · 票數：{count}|尚無評分|移除我的評分|已儲存評分|已移除評分|無法儲存評分，請再試一次。|目前暫時無法使用評分。",
+} satisfies Record<Exclude<Language, "en">, string>;
+const ratingTranslations = Object.fromEntries(Object.entries(ratingCopy).map(([locale, copy]) => {
+  const labels = copy.split("|");
+  return [locale, Object.fromEntries(ratingKeys.map((key, index) => [key, labels[index]]))];
+}));
 
 const clearSearchLabels: Record<Language, string> = {
   da: "Ryd søgning", de: "Suche leeren", en: english.clearSearch, es: "Borrar búsqueda", fr: "Effacer la recherche",
@@ -209,7 +236,7 @@ export function translate(locale: Language, message: Message, values: Record<str
   }
   if (locale !== "en" && message === "nearestOpen") return `${translate(locale, "nearest")} + ${translate(locale, "availability")}`;
   const text = locale === "en" ? english[message] : directoryExtraTranslations[locale][message] ??
-    (locale === "sv" ? swedishRatings[message] : undefined) ??
+    ratingTranslations[locale][message] ?? marketTranslations[locale][message] ??
     openingFilterTranslations[locale][message] ?? reportTranslations[locale][message] ?? favoriteTranslations[locale][message] ??
     geographyTranslations[locale][message] ?? placesThemeTranslations[locale][message] ?? preferenceTranslations[locale][message] ??
     plannerTranslations[locale][message] ?? translations[locale][message] ?? english[message];

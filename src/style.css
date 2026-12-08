@@ -919,3 +919,34 @@ dialog::backdrop { background:#0a1e2bb0; }
 @media (max-width:350px) {
   .planner .field-selects { grid-template-columns:1fr; }
 }
+.market-switch {
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  color: var(--ink);
+  font-size: .875rem;
+  padding: .4rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.market-chooser {
+  max-width: 42rem;
+}
+.market-place img.market-flag {
+  width: 32px;
+  height: 24px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.market-switch .market-flag {
+  width: 20px;
+  height: 15px;
+  border-radius: 2px;
+}
+@media (max-width: 430px) {
+  .market-switch span { display: none; }
+}
+.market-suggestion {
+  font-size: .875rem;
+  font-weight: normal;
+}

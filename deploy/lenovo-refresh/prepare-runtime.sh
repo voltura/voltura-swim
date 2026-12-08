@@ -43,6 +43,10 @@ npm --version
 cp -- "$source_dir"/package{,-lock}.json app/
 cp -R -- "$source_dir"/{scripts,src,data} app/
 install -D -m 0644 "$source_dir/public/data/catalog.v1.json" app/public/data/catalog.v1.json
+for market in ax no fi dk is; do
+  seed="public/pilots/$market/catalog.v1.json"
+  install -D -m 0644 "$source_dir/$seed" "app/$seed"
+done
 install -d app/deploy/lenovo-refresh
 cp -- "$source_dir"/deploy/lenovo-refresh/*.{mjs,py,sh} app/deploy/lenovo-refresh/
 cd app

@@ -1,6 +1,8 @@
 import type { Facility, HolidayRule, Hours, Interval, Section, Source } from "./model";
 
-export const zone = "Europe/Stockholm";
+import { marketInfo } from "./markets.ts";
+
+export const zone = marketInfo.zone;
 export const staleMs = 3 * 60 * 60 * 1000;
 export const swimDurations = [30, 45, 60] as const;
 export const planDateCount = 32;

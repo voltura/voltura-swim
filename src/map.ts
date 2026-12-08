@@ -1,3 +1,4 @@
+import { marketInfo } from "./markets";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { revealMapSurface } from "./map-scroll";
@@ -295,7 +296,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     requestLocation: (complete: (found: boolean) => void) => void; primarySectionId?: string;
     clusterLabel?: (count: number) => string }) {
   const { primarySectionId } = controls;
-  const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false, zoomControl: false }).setView([59.33, 18.02], 11);
+  const map = L.map(container, { scrollWheelZoom: false, zoomAnimation: false, zoomControl: false }).setView([...marketInfo.centre], 11);
   L.control.zoom({ zoomInTitle: controls.zoom.in, zoomOutTitle: controls.zoom.out }).addTo(map);
   const attributionPrefix = map.attributionControl.options.prefix;
   if (typeof attributionPrefix === "string") {

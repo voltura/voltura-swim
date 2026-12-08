@@ -6659,7 +6659,12 @@ test("all 16 locales cover every UI key and preserve replacement fields", () => 
   assert.equal(translate("sv", "plannedEntry"), "Planerad inpassering");
   for (const locale of Object.keys(languages).filter(locale => locale !== "en")) {
     for (const key of ["facilityAmenities", "noPoolListing", "editFilters", "trySwimTime", "widenSearchRadius",
-      "reviewUnconfirmedHours", "officialHours", "swimPlan", "timeToSwim", "swimmingSession", "swimPlanUnavailable"]) {
+      "reviewUnconfirmedHours", "officialHours", "swimPlan", "timeToSwim", "swimmingSession", "swimPlanUnavailable",
+      "chooseMarket", "changeMarket", "useLocation", "findingLocation", "marketLocationUnavailable", "marketSuggestionFailed",
+      "suggestedMarket", "marketSuggested", "pilotCatalogue", "pilotReportsUnavailable", "browseRegions", "allRegions",
+      "searchRegions", "noPoolsInRegion", "coverageReviewed", "coverageNoEligiblePool", "coverageInReview", "coverageUnreviewed",
+      "coverageSources", "ratePool", "rateStars", "ratingSummary", "ratingNone", "ratingRemove",
+      "ratingSaved", "ratingRemoved", "ratingFailed", "ratingsUnavailable"]) {
       assert.notEqual(translate(locale, key), english[key], `${locale}: ${key}`);
     }
   }

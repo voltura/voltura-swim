@@ -1,12 +1,16 @@
+import { activeMarket, publishedMarkets } from "./markets.ts";
 import { isCatalogue } from "./catalogue-schema.mjs";
 import { base } from "./html";
 import { cachedRelease, saveRelease } from "./release-cache";
 import type { Language } from "./i18n";
 import { backfillReviewedSpas } from "./model";
 
-const root = import.meta.env.DEV ? base + "data/" : "https://voltura.se/swim/data/";
+const pilot = activeMarket !== "se" && !publishedMarkets.includes(activeMarket);
+const local = import.meta.env.DEV || pilot;
+const root = activeMarket !== "se" && local ? base + "pilots/" + activeMarket + "/" : import.meta.env.DEV ? base + "data/" :
+  "https://voltura.se/swim/data/" + (activeMarket === "se" ? "" : activeMarket + "/");
 const current = root + "current.v1.json";
-const cacheName = "voltura-swim-live-v1:" + base;
+const cacheName = "voltura-swim-live-v1:" + base + (activeMarket === "se" ? "" : activeMarket + "/");
 type Pointer = { version: 1; release: string; publishedAt: string; generatedAt: string };
 const releaseUrl = (id: string) => import.meta.env.DEV ? root : root + "releases/" + id + "/";
 const get = (url: string) => fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(12000) });
@@ -26,7 +30,8 @@ async function active() {
 async function parseCatalogue(response: Response, p?: Pointer) {
   if (!response.ok) throw new Error("Unavailable catalogue");
   const data: unknown = await response.json();
-  if (!isCatalogue(data) || p && data.generatedAt !== p.generatedAt) throw new Error("Invalid release catalogue");
+  if (!isCatalogue(data) || activeMarket !== "se" && (!("market" in data) || data.market !== activeMarket ||
+    data.facilities.some(facility => !facility.id.startsWith(activeMarket + "-"))) || p && data.generatedAt !== p.generatedAt) throw new Error("Invalid release catalogue");
   backfillReviewedSpas(data.facilities);
   return { data, release: p?.release ?? data.generatedAt };
 }
@@ -34,11 +39,12 @@ export async function offlineCatalogue() {
   const storage = await cache();
   const saved = storage && await cachedRelease(storage, root, parseCatalogue).catch(() => undefined);
   if (saved) return { ...saved.data, release: saved.id };
+  if (activeMarket !== "se") return;
   const legacy = await caches.match(base + "data/catalog.v1.json");
   if (legacy) return { ...await parseCatalogue(legacy), release: "" };
 }
 export async function liveCatalogue(previous: string) {
-  if (import.meta.env.DEV) return parseCatalogue(await get(root + "catalog.v1.json"));
+  if (local) return parseCatalogue(await get(root + "catalog.v1.json"));
   let p = await active();
   for (let attempt = 0; attempt < 2; attempt++) {
     if (previous && p.release <= previous) return;
@@ -57,6 +63,7 @@ export async function liveCatalogue(previous: string) {
   }
 }
 export async function sourceDictionary(release: string, locale: Language, changed: () => void) {
+  if (activeMarket !== "se" && local) return;
   const url = releaseUrl(release) + "source-text/" + locale + ".v1.json";
   const storage = await cache();
   const saved = import.meta.env.DEV ? undefined : await storage?.match(url).catch(() => undefined);

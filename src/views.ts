@@ -1,3 +1,4 @@
+import { activeMarket, publishedMarkets } from "./markets";
 import { addDays, availability, fresh, hoursFor, hoursInPeriod, localClock, minutesUntilLocalTime, noticeApplies, planDateCount, publicHoursFor, sameHoursProgramme, swimProgrammeKey, time, upcomingHolidays, visitDisruption, weekday, zone, type SharedSwimPlan } from "./availability";
 import { findFacilities, initialFilters, type DirectoryResult } from "./directory";
 import { areaPath, escape as e, facilityPath, href, pagePath } from "./html";
@@ -32,6 +33,7 @@ function ratingLabel(rating: PoolRating, { t, locale }: ViewContext) {
 }
 
 function poolRating(state: RatingState, ctx: ViewContext) {
+  if (activeMarket !== "se" && (import.meta.env?.DEV || !publishedMarkets.includes(activeMarket))) return "";
   const { t, online } = ctx;
   const disabled = !online || state.pending ? ' aria-disabled="true"' : "";
   const label = t("ratePool");
@@ -469,7 +471,8 @@ function sources(facility: Facility, ctx: ViewContext) {
   const found = new Map<string, Source>();
   if (facility.classes) found.set(facility.classes.source.url, facility.classes.source);
   for (const section of facility.sections) for (const source of [
-    ...Object.values(section.sources), ...section.admission ?? [], ...section.pools.map(pool => pool.temperatureMinimumSource),
+    ...Object.values(section.sources), ...section.admission ?? [],
+    ...section.pools.flatMap(pool => [pool.lanesSource, pool.temperatureMinimumSource]),
     section.spaSource ? { url: section.spaSource, checkedAt: "" } : undefined,
   ]) {
     if (source && (!found.has(source.url) || (found.get(source.url)?.checkedAt ?? "") < source.checkedAt)) found.set(source.url, source);

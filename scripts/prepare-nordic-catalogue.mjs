@@ -1,0 +1,115 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { validateMarketCatalogue } from "./market-catalogue.mjs";
+import { godby, godbyExceptions, parseGodby } from "./godby-pool.mjs";
+import { mariebad, mariebadExceptions, parseMariebad } from "./mariebad.mjs";
+import { parseOsloPool } from "./oslo-pool.mjs";
+import { parseCopenhagenPool } from "./copenhagen-pool.mjs";
+import { parseOdensePool } from "./odense-pool.mjs";
+import { aarhusHoursUrl, bergenHoursUrl, isBergenPool, parseAarhusPool, parseBergenPool,
+  parseStavangerPool, stavangerHoursUrl } from "./nordic-public-hours.mjs";
+import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHoursUrl, ouluDirectoryUrl, ouluPoolUrl,
+  parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
+  reykjavikHoursUrl } from "./finnish-icelandic-pool-hours.mjs";
+import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
+
+async function sourceHtml(url) {
+  const response = await fetchSourceResponse(url, { signal: AbortSignal.timeout(15000), headers: { accept: "text/html" } });
+  if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
+  return readSourceResponse(response, "html");
+}
+
+// These public pools share the regular timetable. KAI, Ørestad, and the outdoor pools have separate formats.
+const copenhagenPools = new Set([
+  "dk-bellahoej-svoemmestadion", "dk-emdrup-bad", "dk-frankrigsgade", "dk-hilleroedgade",
+  "dk-sundby-bad", "dk-valby", "dk-vesterbro", "dk-oebro-hallen", "dk-tingbjerg",
+]);
+
+export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn } = {}) {
+  validateMarketCatalogue(snapshot.market, snapshot);
+  const candidate = structuredClone(snapshot);
+  const checkedAt = now.toISOString();
+  let bergenPage;
+  const sharedPages = new Map();
+  const sharedDownload = url => {
+    if (!sharedPages.has(url)) sharedPages.set(url, download(url));
+    return sharedPages.get(url);
+  };
+  for (const facility of candidate.facilities) {
+    const section = facility.sections[0];
+    const finnishCity = snapshot.market === "fi" && finnishCityPoolUrl(facility.id);
+    const oulu = snapshot.market === "fi" && ouluPoolUrl(facility.id);
+    const reykjavik = snapshot.market === "is" && isReykjavikPool(facility.id);
+    const kopavogur = snapshot.market === "is" && kopavogurHoursUrl(facility.id);
+    const hafnarfjordur = snapshot.market === "is" && hafnarfjordurPoolUrl(facility.id);
+    const bergen = snapshot.market === "no" && isBergenPool(facility.id) && section.website === bergenHoursUrl;
+    const stavanger = snapshot.market === "no" && stavangerHoursUrl(facility.id);
+    const aarhus = snapshot.market === "dk" && aarhusHoursUrl(facility.id);
+    const oslo = snapshot.market === "no" && /^https:\/\/www\.oslo\.kommune\.no\/natur-kultur-og-fritid\/svommehaller-i-oslo\/[a-z0-9-]+\/$/u.test(section.website);
+    const copenhagen = snapshot.market === "dk" && copenhagenPools.has(facility.id)
+      && /^https:\/\/svoemkbh\.kk\.dk\/(?:swimming-facilities\/swimming-centres|svoemmeanlaeg\/svoemmehaller)\/[a-z-]+$/u.test(section.website);
+    const odense = snapshot.market === "dk" && facility.municipalityCode === "461"
+      && /^https:\/\/odense-idraetspark\.dk\/aabningstider-og-info\/svoemmehallen-(?:bolbro|hoejme|klosterbakken|universitetet)$/u.test(section.website);
+    const mariehamn = facility.id === "ax-mariebad" && section.website === mariebad;
+    const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
+    const shared = reykjavik ? reykjavikHoursUrl : "";
+    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !copenhagen && !odense && !mariehamn && !finstrom) continue;
+    const url = shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+    const supplementaryUrl = oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
+    const source = { url, checkedAt };
+    try {
+      if (oulu) {
+        const [html, directory] = await Promise.all([download(url), download(supplementaryUrl)]);
+        const { hours, exceptions } = parseOuluPool(html, source, directory);
+        Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
+      } else if (shared || finnishCity || kopavogur || hafnarfjordur) {
+        const html = await (shared ? sharedDownload(url) : download(url));
+        const parse = reykjavik ? parseReykjavikPool : finnishCity ? parseFinnishCityPool
+          : hafnarfjordur ? parseHafnarfjordurPool : parseKopavogurPool;
+        const { hours, exceptions } = parse(html, source, facility.id);
+        Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
+      } else if (bergen || stavanger || aarhus) {
+        const html = await (bergen ? bergenPage ??= download(url) : download(url));
+        const { hours, exceptions } = bergen ? parseBergenPool(html, source, facility.id)
+          : aarhus ? parseAarhusPool(html, source, facility.id)
+          : { hours: parseStavangerPool(html, source, facility.id), exceptions: [] };
+        Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
+      } else if (mariehamn) {
+        const [regular, holidays] = await Promise.all([download(mariebad), download(mariebadExceptions)]);
+        const { hours, exceptions, notices } = parseMariebad(regular, holidays, checkedAt);
+        Object.assign(section, { hours, exceptions, notices, sources: { ...section.sources, hours: source, status: source } });
+      } else if (finstrom) {
+        const [regular, holidays] = await Promise.all([download(godby), download(godbyExceptions)]);
+        const { sources, ...schedule } = parseGodby(regular, holidays, checkedAt);
+        Object.assign(section, schedule, { sources: { ...section.sources, ...sources } });
+      } else if (copenhagen || odense) {
+        const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(await download(url), source);
+        Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
+      } else {
+        const hours = parseOsloPool(await download(url), source);
+        const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now);
+        if (!hours.some(window => window.validFrom <= today && today <= window.validTo)) throw new Error("No Oslo timetable covers today");
+        Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
+      }
+      candidate.generatedAt = checkedAt;
+    } catch (error) {
+      report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
+    }
+  }
+  validateMarketCatalogue(candidate.market, candidate);
+  return candidate;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [input, output] = process.argv.slice(2);
+  if (!input || !output) throw new Error("Usage: node scripts/prepare-nordic-catalogue.mjs <catalogue.json> <new-candidate-directory>");
+  const candidate = await refreshNordicCatalogue(JSON.parse(await readFile(input, "utf8")));
+  const index = { version: 1, generatedAt: candidate.generatedAt, ids: candidate.facilities.map(({ id }) => id).sort() };
+  const directory = resolve(output);
+  await mkdir(directory);
+  await Promise.all([
+    writeFile(resolve(directory, "catalog.v1.json"), JSON.stringify(candidate) + "\n", { flag: "wx" }),
+    writeFile(resolve(directory, "facility-ids.v1.json"), JSON.stringify(index) + "\n", { flag: "wx" }),
+  ]);
+}

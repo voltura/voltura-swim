@@ -237,12 +237,14 @@ function handleSwimRatings(): void
             return;
         }
         $time = time();
-        $known = swimRatingFacility($vote['facility'], static function (string $path): ?array {
+        $readIndex = static function (string $path, string $marketPath = ''): ?array {
             $limit = $path === 'current.v1.json' ? 2048 : 262144;
-            $body = @file_get_contents(__DIR__ . '/data/' . $path, false, null, 0, $limit + 1);
+            $body = @file_get_contents(__DIR__ . '/data/' . $marketPath . $path, false, null, 0, $limit + 1);
             $json = is_string($body) && strlen($body) <= $limit ? json_decode($body, true, 6) : null;
             return is_array($json) ? $json : null;
-        });
+        };
+        $marketPath = preg_match('/^(ax|no|fi|dk|is)-/', $vote['facility'], $market) ? $market[1] . '/' : '';
+        $known = swimRatingFacility($vote['facility'], static fn(string $path): ?array => $readIndex($path, $marketPath));
         if ($known === null) {
             http_response_code(503);
             return;

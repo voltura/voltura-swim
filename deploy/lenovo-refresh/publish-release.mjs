@@ -6,6 +6,7 @@ import { join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import ssh2 from "ssh2";
+import { isInternationalVenueId, validateMarketCatalogue } from "../../scripts/market-catalogue.mjs";
 import { isCatalogSnapshot } from "../../scripts/catalog-snapshot.mjs";
 import { publishCardThumbnails } from "./card-thumbnails.mjs";
 
@@ -110,10 +111,13 @@ export async function verifyHttps(url, name, bytes, request = fetch, wait = slee
   }
 }
 
-export async function inspectRelease(directory) {
+export async function inspectRelease(directory, market = "se", staging = false) {
   const catalogue = JSON.parse(await readFile(join(directory, required[0])));
   const index = JSON.parse(await readFile(join(directory, required[1])));
-  if (!isCatalogSnapshot(catalogue) || index.version !== 1 || index.generatedAt !== catalogue.generatedAt
+  if (market !== "se") validateMarketCatalogue(market, catalogue, !staging);
+  if (market === "se" && (!isCatalogSnapshot(catalogue) || catalogue.market && catalogue.market !== "se" ||
+      catalogue.facilities.some(({ id }) => isInternationalVenueId(id)))) throw new Error("Invalid Swedish catalogue");
+  if (index.version !== 1 || index.generatedAt !== catalogue.generatedAt
     || !Array.isArray(index.ids) || index.ids.length !== catalogue.facilities.length
     || !catalogue.facilities.map(f => f.id).sort().every((id, i) => index.ids[i] === id && /^[a-z0-9][a-z0-9-]{0,99}$/u.test(id))) {
     throw new Error("Catalogue and facility index do not match");
@@ -181,17 +185,39 @@ async function openFileSession(options, signal) {
   } catch (error) { close(); throw error; }
 }
 
-async function connect(staging) {
+async function serviceCredentials() {
   const credentials = process.env.CREDENTIALS_DIRECTORY;
-  const pin = (await readFile(join(credentials, "host.sha256"), "utf8")).trim();
+  return {
+    pin: (await readFile(join(credentials, "host.sha256"), "utf8")).trim(),
+    password: await readFile(join(credentials, "sftp-password"), "utf8"),
+  };
+}
+
+export async function connectPublisher(staging, market, credentials) {
+  const { pin, password } = credentials ?? await serviceCredentials();
+  if (!/^(se|ax|no|fi|dk|is)$/u.test(market)) throw new Error("Unknown Swim market");
   if (!/^[a-f0-9]{64}$/u.test(pin)) throw new Error("Invalid SFTP host fingerprint");
   const options = { host: "ssh.voltura.se", username: "voltura.se", hostHash: "sha256", hostVerifier: hash => hash === pin,
-    password: await readFile(join(credentials, "sftp-password"), "utf8"), readyTimeout: 20000, keepaliveInterval: 10000 };
+    password, readyTimeout: 20000, keepaliveInterval: 10000 };
   const { call, close } = await openFileSession(options);
   try {
-    const relative = staging ? "swim/staging/data" : "swim/data";
-    const root = posix.join(await call("realpath", "."), relative);
+    const dataPath = staging ? "swim/staging/data" : "swim/data";
+    const dataRoot = posix.join(await call("realpath", "."), dataPath);
+    if (await call("realpath", dataRoot) !== dataRoot || !(await call("lstat", dataRoot)).isDirectory()) {
+      throw new Error("Unexpected Swim data directory");
+    }
+    const relative = market === "se" ? dataPath : dataPath + "/" + market;
+    const root = market === "se" ? dataRoot : posix.join(dataRoot, market);
+    const ensureMarketDirectory = async path => {
+      try { await call("lstat", path); }
+      catch (error) {
+        if (error.code !== 2) throw error;
+        await call("mkdir", path);
+      }
+    };
+    if (market !== "se") await ensureMarketDirectory(root);
     if (await call("realpath", root) !== root || !(await call("lstat", root)).isDirectory()) throw new Error("Unexpected Swim data directory");
+    if (market !== "se") await ensureMarketDirectory(posix.join(root, "releases"));
     const path = name => posix.join(root, name);
     const url = "https://voltura.se/" + relative + "/";
     const fileOperations = call => ({
@@ -223,6 +249,7 @@ async function connect(staging) {
       ...fileOperations(call),
       close,
       staging,
+      market,
       url,
       async openThumbnails(signal) {
         // Keep image transfers and catalogue uploads on independent transports.
@@ -348,7 +375,7 @@ async function confirmPending(remote, ledger, journal) {
 export async function publish(remote, state, candidate, thumbnailOptions) {
   const ledger = join(state, "publication.json");
   const journal = JSON.parse(await optional(ledger) ?? '{"history":[]}');
-  const { generatedAt, files, catalogue } = await inspectRelease(candidate);
+  const { generatedAt, files, catalogue } = await inspectRelease(candidate, remote.market, remote.staging);
   if (journal.pending) {
     console.log("Checking previously unconfirmed activation:", journal.pending.release);
     await confirmPending(remote, ledger, journal);
@@ -366,7 +393,7 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
     && !journal.history.some(record => record.release === journal.lastId)
     && await localDirectory(join(state, "snapshots", journal.lastId))) {
     const snapshot = join(state, "snapshots", journal.lastId);
-    const { files } = await inspectRelease(snapshot);
+    const { files } = await inspectRelease(snapshot, remote.market, remote.staging);
     const folder = "releases/" + journal.lastId;
     if (await remote.exists(folder)) {
       await remote.dir(folder);
@@ -469,5 +496,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const thumbnails = process.argv[3] === "refresh"
     ? { python, deadlineMs: python && Number.isSafeInteger(deadlineMs) ? deadlineMs : 0 }
     : undefined;
-  await publishWithRetry(() => connect(process.env.SWIM_STAGING === "1"), process.env.STATE_DIRECTORY, process.argv[2], thumbnails);
+  const market = process.env.SWIM_MARKET ?? "se";
+  if (!/^(se|ax|no|fi|dk|is)$/u.test(market)) throw new Error("Unknown Swim market");
+  const state = process.env.STATE_DIRECTORY;
+  if (!state) throw new Error("STATE_DIRECTORY is required");
+  const staging = process.env.SWIM_STAGING === "1";
+  if (market !== "se") await inspectRelease(process.argv[2], market, staging);
+  const directory = market === "se" ? state : join(state, market);
+  await mkdir(directory, { recursive: true });
+  await publishWithRetry(() => connectPublisher(staging, market), directory, process.argv[2],
+    market === "se" ? thumbnails : undefined);
 }

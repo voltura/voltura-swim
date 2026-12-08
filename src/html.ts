@@ -1,3 +1,4 @@
+import { activeMarket, base, marketLanguage, marketRoute } from "./markets.ts";
 import { swimDurations, type SharedSwimPlan } from "./availability.ts";
 
 export function escape(value: unknown) {
@@ -18,18 +19,28 @@ export function href(value: string) {
   return escape(httpsUrl(value));
 }
 
-export const base = import.meta.env?.BASE_URL ?? "/";
+export { base };
 export const swedishPagePath = (path = "") => "sv/" + path;
-export const isSwedishPage = (pathname = globalThis.location?.pathname ?? base) => pathname.slice(base.length).startsWith(swedishPagePath());
+export const isSwedishPage = (pathname = globalThis.location?.pathname ?? base) => marketLanguage(marketRoute(pathname).path, marketRoute(pathname).market) === "sv";
 export function routedPath(pathname = location.pathname) {
-  const path = pathname.slice(base.length);
-  return isSwedishPage(pathname) ? path.slice(swedishPagePath().length) : path;
+  const { market, path } = marketRoute(pathname);
+  const language = marketLanguage(path, market);
+  return language ? path.slice(language.length + 1) : path;
 }
-export const pagePath = (path = "", swedish = isSwedishPage()) => base + (swedish ? swedishPagePath(path) : path);
-export const facilityPagePath = (id: string) => "bad/" + encodeURIComponent(id) + "/";
+export function pagePath(path = "", languageOverride?: boolean | string) {
+  const { market, explicit, path: current } = marketRoute(globalThis.location?.pathname ?? base);
+  const language = languageOverride === undefined ? marketLanguage(current, market) :
+    typeof languageOverride === "string" ? languageOverride === "en" ? undefined : languageOverride : languageOverride ? "sv" : undefined;
+  const prefix = market !== "se" || explicit && !path ? market + "/" : "";
+  return base + prefix + (language ? language + "/" : "") + path;
+}
+export const facilityPagePath = (id: string) => "bad/" + encodeURIComponent(activeMarket !== "se" && id.startsWith(activeMarket + "-") ? id.slice(activeMarket.length + 1) : id) + "/";
 export const facilityPath = (id: string) => pagePath(facilityPagePath(id));
 export const poolMapPath = "map/";
-export const countyPagePath = (county = "") => county ? `counties/${county}/` : "counties/";
+export const countyPagePath = (county = "") => {
+  const route = marketRoute(globalThis.location?.pathname ?? base).market === "se" ? "counties/" : "regions/";
+  return county ? route + county + "/" : route;
+};
 export const filteredResultsHash = "#matching-results-heading";
 export const browseAreaParam = "browseArea";
 export function areaPath(id: string, area?: string, when?: SharedSwimPlan) {
@@ -60,5 +71,5 @@ export function plannedVisit(params = new URLSearchParams(location.search)): Sha
 }
 export function facilityId(pathname = location.pathname) {
   const match = routedPath(pathname).match(/^bad\/([a-z0-9-]+)\/?$/u);
-  return match?.[1];
+  return match && (marketRoute(pathname).market === "se" ? match[1] : marketRoute(pathname).market + "-" + match[1]) || undefined;
 }

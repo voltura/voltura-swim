@@ -87,7 +87,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
     && Array.isArray(data.facilities) && data.facilities.length >= minimumFacilities
     && new Set(data.facilities.map(facility => facility?.id)).size === data.facilities.length
     && data.facilities.every(facility => id(facility?.id) && text(facility.name) && text(facility.municipality)
-      && text(facility.operator) && optional(facility.hotel, text) && optional(facility.municipalityCode, text)
+      && text(facility.operator) && optional(facility.aliases, aliases => list(aliases, text)) && optional(facility.hotel, text) && optional(facility.municipalityCode, text)
       && optional(facility.babysim, value => source(value) && optional(value.validTo, date))
       && Array.isArray(facility.sections) && facility.sections.length > 0 && facility.sections.every(isSection)
       && optional(facility.classes, classes => source(classes?.source) && date(classes.date)

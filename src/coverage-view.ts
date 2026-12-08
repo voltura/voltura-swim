@@ -1,29 +1,31 @@
+import { activeMarket } from "./markets.ts";
 import { localClock } from "./availability";
-import { counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
+import { countyForMunicipality, counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
 import { imageCredits, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
 import { countyMap } from "./county-map";
 import { coverageRow } from "./coverage-list";
 import { areaAverage, sortCoverageAreas, summarizeCoverage, type CoverageSort } from "./coverage-sort";
 import { icon } from "./icons";
 import { base, browseAreaParam, countyPagePath, escape as e, filteredResultsHash, ordinalOptions, pagePath, poolMapPath, routedPath } from "./html";
-import type { Language } from "./i18n";
+import { translate, type Language } from "./i18n";
 import { formatDistance } from "./preferences";
 import type { Point } from "./location";
 import type { PoolRatings } from "./ratings";
-import type { Catalog, Section } from "./model";
+import type { Catalog, Coverage, Section } from "./model";
 import { municipalityMap } from "./municipality-map";
+import { featuredNordicCities } from "./nordic-cities";
 import { spaCounties, spaCountyForPath, spaCountyIndexPath, spaFacilities, spaPagePath } from "./spa-guides";
 import { stockholmGuideText } from "./stockholm-50m-translations";
 import { isLongCourse, stockholmCountyCode, stockholmLongCourseDisclosure, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
 import { backToTopButton, coverageLocationButton, type ViewContext } from "./views";
 
-const countyRoute = /^counties(?:\/(\d{2}))?\/?$/u;
+const countyRoute = /^(?:counties|regions)(?:\/([0-9]{1,3}))?\/?$/u;
 const coverageSortKey = "voltura-swim-coverage-sort";
 
 export function guideDirectoryScope(): { county?: string; municipality?: string; spa?: boolean; length?: number; includeSection?: (section: Section) => boolean } | undefined {
   const path = routedPath();
-  if (path === stockholmLongCoursePath) return { county: stockholmCountyCode, length: 50, includeSection: isLongCourse };
-  const spaCounty = spaCountyForPath(path);
+  if (activeMarket === "se" && path === stockholmLongCoursePath) return { county: stockholmCountyCode, length: 50, includeSection: isLongCourse };
+  const spaCounty = activeMarket === "se" ? spaCountyForPath(path) : undefined;
   if (spaCounty !== undefined) return { county: spaCounty, spa: true };
   const municipality = municipalityForPath(path);
   if (municipality) return { municipality: municipality.code };
@@ -31,10 +33,10 @@ export function guideDirectoryScope(): { county?: string; municipality?: string;
 
 export function coveragePage(params = new URLSearchParams(location.search)) {
   const path = routedPath();
-  if (path === stockholmLongCoursePath) return "stockholm-50m";
+  if (activeMarket === "se" && path === stockholmLongCoursePath) return "stockholm-50m";
   if (municipalityForPath(path)) return "municipality";
-  if (path === spaCountyIndexPath) return "spa-counties";
-  if (spaCountyForPath(path) !== undefined) return "spa";
+  if (activeMarket === "se" && path === spaCountyIndexPath) return "spa-counties";
+  if (activeMarket === "se" && spaCountyForPath(path) !== undefined) return "spa";
   if (countyRoute.test(path)) return "counties";
   const page = params.get("browse");
   return page === "counties" || page === "statistics" ? page : undefined;
@@ -45,7 +47,7 @@ export function readDirectoryArea(params = new URLSearchParams(location.search))
   if (route) return { county: counties.find(({ code }) => code === route[1])?.code ?? "", municipality: "" };
   const municipality = municipalities.find(item => item.code === params.get("municipality"))?.code ?? "";
   const county = counties.find(item => item.code === params.get("county"))?.code ?? "";
-  return { county: municipality ? municipality.slice(0, 2) : county, municipality };
+  return { county: municipality ? countyForMunicipality(municipality) : county, municipality };
 }
 
 export function readCoverageSort(params = new URLSearchParams(location.search)): CoverageSort {
@@ -78,17 +80,34 @@ function longCourseLink(locale: Language) {
 }
 
 function coverageHeading(title: string, code?: string, intro = "") {
-  const arm = code ? `<img src="${base}arms/${code}.png" width="48" height="54" alt="">` : "";
+  const arm = activeMarket === "se" && code ? `<img src="${base}arms/${code}.png" width="48" height="54" alt="">` : "";
   return `<div class="title"><h1 id="directory-heading" tabindex="-1"${arm ? ' class="area-title"' : ""}>${arm}<span>${e(title)}</span></h1>${intro}</div>`;
 }
 
-function municipalityDirectory(municipality: NonNullable<ReturnType<typeof municipalityForPath>>, { t, locale }: ViewContext) {
+function coverageStatus(status: Coverage["status"] | undefined, locale: Language) {
+  if (status === "coverage verified") return translate(locale, "coverageReviewed");
+  if (status === "reviewed with no eligible pool") return translate(locale, "coverageNoEligiblePool");
+  if (status === "in review") return translate(locale, "coverageInReview");
+  return translate(locale, "coverageUnreviewed");
+}
+
+function municipalityReview(coverage: Coverage | undefined, locale: Language) {
+  const sources = coverage?.sources ?? [];
+  const label = translate(locale, "coverageSources");
+  return `<p class="coverage-explainer">${e(coverageStatus(coverage?.status, locale))}</p>
+    ${sources.length ? `<details class="coverage-explainer"><summary>${label}</summary><ul>${sources.map(url =>
+      `<li><a href="${e(url)}" target="_blank" rel="noopener">${e(new URL(url).hostname)}</a></li>`).join("")}</ul></details>` : ""}`;
+}
+
+function municipalityDirectory(municipality: NonNullable<ReturnType<typeof municipalityForPath>>, { t, locale }: ViewContext, catalog?: Catalog) {
   const { code, name } = municipality;
-  const county = code.slice(0, 2);
+  const county = countyForMunicipality(code);
+  const featuredCity = featuredNordicCities(activeMarket).some(city => city.code === code);
   return `<nav class="coverage-nav" aria-label="${e(t("location"))}"><a class="back" href="${coveragePath("counties", county)}">${icon("back", 18)}${e(countyName(county))}</a></nav>
     ${coverageHeading(municipalityGuideTitle(locale, name), code)}
+    ${activeMarket !== "se" && !featuredCity && catalog ? municipalityReview(catalog.coverage?.find(entry => entry.municipalityCode === code), locale) : ""}
     <p class="coverage-explainer"><a href="${e(directoryPath(county, code) + filteredResultsHash)}">${e(t("allPoolsInCounty", { county: name }))}</a></p>
-    ${county === stockholmCountyCode ? longCourseLink(locale) : ""}`;
+    ${activeMarket === "se" && county === stockholmCountyCode ? longCourseLink(locale) : ""}`;
 }
 
 export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>, catalog: Catalog | undefined,
@@ -106,7 +125,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
       ${stockholmLongCourseDisclosure("more" in words ? words.more : t("showMore"), note)}`;
   }
   const municipality = page === "municipality" ? municipalityForPath(routedPath()) : undefined;
-  if (municipality) return municipalityDirectory(municipality, context);
+  if (municipality) return municipalityDirectory(municipality, context, catalog);
   if (page === "spa") {
     const county = spaCountyForPath(routedPath()) ?? "";
     const words = spaGuideText(locale, county);
@@ -143,9 +162,9 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     ${page === "statistics" || region ? `<a href="${e(countyPath("", map))}">${e(t("browseCounties"))}</a>` : ""}
     ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
   const header = links + coverageHeading(title, region?.code);
-  const armsCredits = `<p class="coverage-credits"><a href="${base}arms/credits.html">${e(imageCredits(locale))} · Wikimedia Commons</a></p>`;
+  const armsCredits = activeMarket === "se" ? `<p class="coverage-credits"><a href="${base}arms/credits.html">${e(imageCredits(locale))} · Wikimedia Commons</a></p>` : "";
   let viewSwitch = "";
-  if (countyDirectory) {
+  if (countyDirectory && activeMarket === "se") {
     viewSwitch = `<nav class="tabs county-switch" aria-label="${e(title)}">
       <a class="button" href="${e(countyPath(region?.code))}"${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(t("list"))}</a>
       <a class="button" href="${e(countyPath(region?.code, true))}"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
@@ -171,7 +190,10 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
       const distance = point && Number.isFinite(km) ? formatDistance(km, locale, units) : "";
       const rating = average === undefined ? "" : `<span class="coverage-rating" title="${e(t("popular"))}">${icon("star", 15)}${ratingNumber.format(average)}/5</span>`;
       const distanceLabel = distance ? `<span class="distance" title="${e(t("nearest"))}">${e(distance)}</span>` : "";
-      return coverageRow(base, code, name, url(code), countLabel(count), rating + distanceLabel);
+      const finding = catalog.coverage?.find(entry => entry.municipalityCode === code);
+      const review = activeMarket !== "se" && municipalities.some(item => item.code === code) ?
+        `<small>${e(coverageStatus(finding?.status, locale))}</small>` : "";
+      return coverageRow(base, code, name, url(code), countLabel(count), rating + distanceLabel + review, activeMarket === "se");
     }).join("")}</ul>
     ${scrollButtons ? `${backToTopButton(t("backToTop"), "floating")}
       <div class="more-results coverage-actions">${backToTopButton(t("backToTop"), "conditional")}</div>` : ""}
@@ -214,14 +236,20 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
     }
     return header + sortableRows(regions, code => pagePath(spaPagePath(code)));
   }
-  if (!region) return `${header}${sortableRows(counties, countyPath)}`;
-  if (!totals.has(region.code)) return `${header}${viewSwitch}<p class="coverage-explainer">${e(t("noPoolsListed"))}</p>${armsCredits}`;
-  const inCounty = municipalities.filter(({ code }) => code.startsWith(region.code) && totals.has(code));
-  const spaGuide = spaCounties(catalog.facilities).some(county => county.code === region.code);
+  if (!region) {
+    const complete = catalog.coverage?.filter(item => item.status !== "in review").length ?? 0;
+    const summary = activeMarket === "se" ? "" : `<p class="coverage-explainer">${locale === "sv"
+      ? `${number.format(complete)} av ${number.format(municipalities.length)} kommuner färdiggranskade.`
+      : `${number.format(complete)} of ${number.format(municipalities.length)} municipalities have completed coverage reviews.`}</p>`;
+    return header + summary + sortableRows(counties, countyPath);
+  }
+  if (activeMarket === "se" && !totals.has(region.code)) return `${header}${viewSwitch}<p class="coverage-explainer">${e(t("noPoolsListed"))}</p>${armsCredits}`;
+  const inCounty = municipalities.filter(({ code }) => countyForMunicipality(code) === region.code && (activeMarket !== "se" || totals.has(code)));
+  const spaGuide = activeMarket === "se" && spaCounties(catalog.facilities).some(county => county.code === region.code);
   const introduction = `${header}<p class="coverage-explainer"><a href="${e(directoryPath(region.code, undefined, map))}">${e(t("allPoolsInCounty", { county: region.name }))}</a></p>
-    ${region.code === stockholmCountyCode ? longCourseLink(locale) : ""}
+    ${activeMarket === "se" && region.code === stockholmCountyCode ? longCourseLink(locale) : ""}
     ${spaGuide ? `<p class="coverage-explainer"><a href="${pagePath(spaPagePath(region.code)) + (map ? "?view=map" : "")}">${e(spaGuideText(locale, region.code).title)}</a></p>` : ""}`;
-  if (map) {
+  if (map && activeMarket === "se") {
     const entries = sortCoverageAreas(inCounty, totals, "name").map(item => ({ ...item, countLabel: countLabel(totals.get(item.code)!.count) }));
     return introduction + viewSwitch + municipalityMap(region.code, title, entries, code => pagePath(municipalityPagePath(code)) + "?view=map",
       t("municipalitiesListed")) + armsCredits;
