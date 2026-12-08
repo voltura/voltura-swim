@@ -1,19 +1,17 @@
 # Facility image and thumbnail gaps
 
-Live catalogue snapshot for 8 December 2026 at 12:17:15 (Stockholm).
+Live catalogue snapshot for 8 December 2026 at 12:32:04 (Stockholm).
 
 A facility appears here when its published record lacks a gallery photo or its selected card cover has no hosted thumbnail entry. A card can still fall back to the original photo. This report uses the app’s cover-selection rules, published thumbnail indexes and catalogue source links.
 
 | Catalogue | Venues | With a photo and hosted thumbnail | Missing a photo and thumbnail | Photo available, thumbnail missing | Published release |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Åland | 7 | 7 | 0 | 0 | [20261208T111654505Z](<https://voltura.se/swim/data/ax/releases/20261208T111654505Z/catalog.v1.json>) |
-| Denmark | 266 | 256 | 10 | 0 | [20261208T111533612Z](<https://voltura.se/swim/data/dk/releases/20261208T111533612Z/catalog.v1.json>) |
-| Finland | 366 | 327 | 37 | 2 | [20261208T111630183Z](<https://voltura.se/swim/data/fi/releases/20261208T111630183Z/catalog.v1.json>) |
+| Denmark | 266 | 263 | 3 | 0 | [20261208T113122628Z](<https://voltura.se/swim/data/dk/releases/20261208T113122628Z/catalog.v1.json>) |
+| Finland | 366 | 329 | 37 | 0 | [20261208T113107427Z](<https://voltura.se/swim/data/fi/releases/20261208T113107427Z/catalog.v1.json>) |
 | Iceland | 149 | 141 | 8 | 0 | [20261208T111642946Z](<https://voltura.se/swim/data/is/releases/20261208T111642946Z/catalog.v1.json>) |
 | Norway | 216 | 191 | 25 | 0 | [20261208T111601389Z](<https://voltura.se/swim/data/no/releases/20261208T111601389Z/catalog.v1.json>) |
 | Sweden | 806 | 800 | 6 | 0 | [20261208T111123514Z](<https://voltura.se/swim/data/releases/20261208T111123514Z/catalog.v1.json>) |
-
-Facility photos for Gudenåcenteret, Solrød Svømmehal, Rødby Svømmehal, Lem Svømmebad, Kalundborg Svømmehal, Islevbadet and Hvidovre Friluftsbad are on `main` and await the next catalogue release. The publisher fix for the two Kotka thumbnails was verified on Lenovo and awaits installation.
 
 ## Åland
 
@@ -23,24 +21,17 @@ No gaps in this release.
 
 ## Denmark
 
-[Published catalogue 20261208T111533612Z](<https://voltura.se/swim/data/dk/releases/20261208T111533612Z/catalog.v1.json>)
+[Published catalogue 20261208T113122628Z](<https://voltura.se/swim/data/dk/releases/20261208T113122628Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
 | Hornslet Svømmehal | Syddjurs | Missing image and thumbnail | [Facility website or listing](<https://hornsletif.dk/svoemning/svoemning-offentlig-adgang/>) · [Catalogue source](<https://svomning.dk/haller/>) |
-| Hvidovre Friluftsbad | Hvidovre | Missing image and thumbnail | [Facility website or listing](<https://friluftsbadet.hvidovre.dk/>) |
-| Islevbadet | Rødovre | Missing image and thumbnail | [Facility website or listing](<https://islevbadets-motionister.dk/about/>) · [Catalogue source](<https://svomning.dk/haller/>) |
-| Kalundborg Svømmehal | Kalundborg | Missing image and thumbnail | [Facility website or listing](<https://www.kalundborg.dk/service-and-selvbetjening/kultur-and-fritid/kalundborg-svoemmhal>) · [Catalogue source](<https://svomning.dk/haller/haller_info.php?id=67&tilf=111>) |
 | Kjellerup Svømmehal | Silkeborg | Missing image and thumbnail | [Facility website or listing](<https://kjellerupsvommeklub.dk/motionssvoemning>) · [Catalogue source](<https://svomning.dk/haller/>) |
-| Lem Svømmebad | Ringkøbing-Skjern | Missing image and thumbnail | [Facility website or listing](<https://lemboldklub.dk/svoemning/>) · [Catalogue source](<https://www.xn--lemsvmmebad-kgb.dk/svommebad.html>) |
 | Næshøjskolens Svømmehal | Aarhus | Missing image and thumbnail | [Facility website or listing](<https://harlev-ik.dk/forside/svomning/>) |
-| Rødby Svømmehal | Lolland | Missing image and thumbnail | [Facility website or listing](<https://www.xn--rdbysvmmehal-vjbf.dk/>) · [Catalogue source](<https://svomning.dk/haller/haller_info.php?id=83&tilf=111>) |
-| Solrød Svømmehal | Solrød | Missing image and thumbnail | [Facility website or listing](<https://solrod.dk/fritidsliv/solroed-svoemmehal>) · [Catalogue source](<https://solrod.dk/fritidsliv/solroed-svoemmehal/priser>) |
-| Svømmehallen i Gudenåcenteret | Hedensted | Missing image and thumbnail | [Facility website or listing](<https://gudenaacenteret.dk/>) · [Catalogue source](<https://svomning.dk/haller/haller_info.php?id=213&tilf=111>) |
 
 ## Finland
 
-[Published catalogue 20261208T111630183Z](<https://voltura.se/swim/data/fi/releases/20261208T111630183Z/catalog.v1.json>)
+[Published catalogue 20261208T113107427Z](<https://voltura.se/swim/data/fi/releases/20261208T113107427Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
@@ -81,8 +72,6 @@ No gaps in this release.
 | Vetolan sauna | Alavus | Missing image and thumbnail | [Facility website or listing](<https://www.alavus.fi/fi/vapaa-aika/liikunta/talviliikunta/avantouinti.html>) |
 | Viola-kodin uima-allas | Tampere | Missing image and thumbnail | [Facility website or listing](<https://api.lipas.fi/v1/sports-places/525517>) · [Catalogue source](<https://api.lipas.fi/v1/sports-places/?typeCodes=3120>) |
 | Virkistysuimala Virkku | Kauhajoki | Missing image and thumbnail | [Facility website or listing](<https://api.lipas.fi/v1/sports-places/505782>) · [Catalogue source](<https://api.lipas.fi/v1/sports-place-types/3110>) |
-| Karhulan uimahalli | Kotka | Photo available. Hosted thumbnail missing | [Facility website or listing](<https://api.lipas.fi/v1/sports-places/505837>) · [Catalogue source](<https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/>) |
-| Kotkan uimala Katariina | Kotka | Photo available. Hosted thumbnail missing | [Facility website or listing](<https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/kotkan-uimala-katariina/>) · [Catalogue source](<https://api.lipas.fi/v1/sports-places/505859>) |
 
 ## Iceland
 
