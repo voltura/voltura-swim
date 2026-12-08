@@ -98,7 +98,7 @@ export async function publishMarketPages({ dist, template, base, site, revision,
         }
       }
       await page("map/", `${t("map")} · ${municipalityGuideTitle(locale, marketName)}`, `<p>${home}</p>` + venues);
-      await page("regions/", `${t("browseRegions")} · ${marketName}`, `<p>${home}</p>` + regions);
+      await page("regions/", `${t("browseRegions")} · ${marketName}`, `<p>${home}</p>` + guide + regions);
       for (const [region, name] of geo.regions) {
         const municipalities = geo.municipalities.filter(([, , code]) => code === region);
         await page(`regions/${region}/`, municipalityGuideTitle(locale, name), `<p>${regionsHome}</p>` +

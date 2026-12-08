@@ -317,7 +317,6 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .coverage-list a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; min-height:48px; padding:8px 14px; font-weight:650; }
 .coverage-place { display:flex; align-items:center; gap:10px; min-width:0; overflow-wrap:anywhere; }
 .coverage-place img { width:30px; height:32px; object-fit:contain; flex:none; }
-.coverage-credits { margin:12px 0 0; font-size:.8rem; }
 .coverage-count { color:var(--subtle); text-align:end; font-size:.875rem; font-weight:500; max-inline-size:clamp(7rem,40vw,14rem); }
 .coverage-explainer { color:var(--subtle); margin:0 0 16px; max-width:66ch; }
 .spa-intro { display:flex; align-items:center; gap:4px; max-width:66ch; }
@@ -832,11 +831,18 @@ dialog::backdrop { background:#0a1e2bb0; }
   .directory-picker-choices { max-height:min(37dvh, 24rem); }
 }
 .settings-fields details { border-top:1px solid var(--line); }
-.settings-fields :is(.settings-action-label, .privacy-link) { display:inline-flex; align-items:center; gap:8px; }
+.settings-fields :is(.settings-action-label, .info-link) { display:inline-flex; align-items:center; gap:8px; }
 .settings-action-label { vertical-align:middle; }
-.settings-fields :is(.button, .settings-action-label, .privacy-link) > svg { flex:none; }
+.settings-fields :is(.button, .settings-action-label, .info-link) > svg { flex:none; }
 .settings-fields p, .directions-options p { margin:6px 0; line-height:1.4; }
-.privacy-link { justify-self:start; text-decoration:underline; text-underline-offset:.18em; }
+.info-link { justify-self:start; text-decoration:underline; text-underline-offset:.18em; }
+.arms-credits { display:grid; gap:10px; max-width:760px; }
+.arms-credits details { border:1px solid var(--edge); border-radius:9px; background:var(--surface); padding:0 12px; }
+.arms-credits summary { padding:10px 0; cursor:pointer; font-weight:650; }
+.arms-credits h3 { margin:8px 0 0; font-size:1rem; }
+.arms-credits ul { margin:6px 0 12px; padding-inline-start:20px; }
+.arms-credits li { margin-block:6px; overflow-wrap:anywhere; }
+.arms-credits :target { background:var(--tint); scroll-margin-top:var(--sticky-header-clearance, 0px); }
 .privacy-copy { display:grid; gap:14px; line-height:1.5; }
 .privacy-copy h3 { margin-bottom:3px; font-size:1rem; }
 .directions-options h3 { margin:5px 0; }
@@ -938,7 +944,13 @@ dialog::backdrop { background:#0a1e2bb0; }
   max-width: 42rem;
 }
 #suggest-market[aria-disabled="true"] { cursor:progress; opacity:.65; }
-.market-chooser .coverage-list { margin-block-start:10px; }
+.market-chooser-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.market-chooser-controls .county-switch { margin:0; }
+.market-chooser :is(.coverage-list, .market-map) { margin-block-start:10px; }
+.market-map .county-color-4 { --county-fill:#e7a9c1; }
+.market-map .county-color-5 { --county-fill:#9bb9e7; }
+.market-map .county-link text { font-size:23px; }
+.market-map-pin { fill:var(--surface); stroke:var(--ink); stroke-width:2; }
 #market-status:not(:empty) { margin-block-start:10px; }
 [data-location-status] {
   display:flex;
@@ -971,8 +983,4 @@ img.market-flag { object-fit:cover; }
 }
 @media (max-width: 430px) {
   .market-switch span { display: none; }
-}
-.market-suggestion {
-  font-size: .875rem;
-  font-weight: normal;
 }

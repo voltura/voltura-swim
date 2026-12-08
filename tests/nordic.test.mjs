@@ -262,13 +262,15 @@ test("official municipality codes have unique parents and Åland stands apart fr
   assert.equal(geographyForMarket("dk", new Date("2026-12-31T23:00Z")).municipalities.find(([code]) => code === "101")[2], "086");
 });
 
-test("country location suggestions cover all catalogues and decline uncertain or offshore fixes", async () => {
+test("country suggestions allow coastal fixes and decline ambiguous borders and offshore fixes", async () => {
   for (const [market, latitude, longitude] of [["ax", 60.1087, 19.9444], ["se", 59.33, 18.06], ["no", 59.91, 10.75],
     ["fi", 60.17, 24.94], ["dk", 55.68, 12.57], ["is", 64.15, -21.94]]) {
     assert.equal(await suggestMarket({ latitude, longitude, accuracy: 10 }), market);
   }
   assert.equal(await suggestMarket({ latitude: 59.1, longitude: 20.0, accuracy: 10 }), undefined);
-  assert.equal(await suggestMarket({ latitude: 60.1087, longitude: 19.9444, accuracy: 12000 }), undefined);
+  assert.equal(suggestMarket({ latitude: 59.3293, longitude: 18.0686, accuracy: 50_000 }), "se");
+  assert.equal(suggestMarket({ latitude: 60.1087, longitude: 19.9444, accuracy: 12_000 }), "ax");
+  assert.equal(suggestMarket({ latitude: 59.3293, longitude: 18.0686, accuracy: 1_000_000 }), undefined);
   assert.equal(await suggestMarket({ latitude: 65.84, longitude: 24.14, accuracy: 3000 }), undefined);
 });
 

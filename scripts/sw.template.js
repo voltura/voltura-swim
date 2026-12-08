@@ -85,7 +85,6 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(base)) return;
-  if (url.pathname === base + "arms/credits.html") return;
   const navigation = event.request.mode === "navigate";
   if (navigation) {
     // Visit dates and area selections are interpreted by the client and share one static document.

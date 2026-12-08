@@ -75,8 +75,8 @@ export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, re
 }
 
 export function refineLocation(geo: Pick<Geolocation, "watchPosition" | "clearWatch">, initial: LocationFix,
-  improved: (fix: LocationFix) => void) {
-  if (initial.accuracy <= targetAccuracy || typeof geo.watchPosition !== "function") return;
+  improved: (fix: LocationFix) => void, finished?: () => void) {
+  if (initial.accuracy <= targetAccuracy || typeof geo.watchPosition !== "function") { finished?.(); return; }
   let active = true;
   let watch: number | undefined;
   let best = initial;
@@ -86,6 +86,7 @@ export function refineLocation(geo: Pick<Geolocation, "watchPosition" | "clearWa
     active = false;
     globalThis.clearTimeout(timer);
     if (watch !== undefined) geo.clearWatch(watch);
+    finished?.();
   }
   try {
     const id = geo.watchPosition(position => {

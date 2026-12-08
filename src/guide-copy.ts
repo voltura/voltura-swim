@@ -237,3 +237,22 @@ export function spaGuideText(locale: Language, county = "", market = activeMarke
 }
 
 export const imageCredits = (locale: Language) => copy[locale].imageCredits;
+
+export const armsAndSeals = {
+  en: "Coats of arms and town seals",
+  da: "Våbenskjolde og bysegl",
+  de: "Wappen und Stadtsiegel",
+  es: "Escudos y sellos municipales",
+  fi: "Vaakunat ja kaupunkisinetit",
+  fr: "Armoiries et sceaux municipaux",
+  is: "Skjaldarmerki og bæjarinnsigli",
+  it: "Stemmi e sigilli comunali",
+  ja: "紋章と都市の印章",
+  nb: "Kommunevåpen, fylkesvåpen og bysegl",
+  nl: "Wapens en stadszegels",
+  pl: "Herby i pieczęcie miejskie",
+  "pt-BR": "Brasões e selos municipais",
+  "pt-PT": "Brasões e selos municipais",
+  sv: "Vapensköldar och stadssigill",
+  "zh-TW": "紋章與城市印璽",
+} satisfies Record<Language, string>;

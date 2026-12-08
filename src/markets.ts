@@ -20,6 +20,9 @@ export const availableMarkets: Market[] = import.meta.env?.DEV || import.meta.en
   ? Object.keys(markets) as Market[] : ["se", ...publishedMarkets];
 export const marketHome = (market: Market) => base + market + "/";
 export const marketChooser = () => base + "?choose=1";
+export function saveMarketPreference(market: Market) {
+  try { localStorage.setItem(marketPreferenceKey, market); } catch {}
+}
 export function preferredMarket() {
   try {
     const value = localStorage.getItem(marketPreferenceKey) ?? "";

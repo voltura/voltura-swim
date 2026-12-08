@@ -1,2 +1,3 @@
 deploy/lenovo-refresh/* text eol=lf
 deploy/collector-release/* text eol=lf
+media/*.pdf binary

@@ -14,14 +14,24 @@ async function hostedJson(url, cacheDirective, request) {
     redirect: "error",
     headers: { Origin: origin },
   };
-  let response = await request(url, { ...options, signal: AbortSignal.timeout(20000) });
-  for (let attempt = 0; response.status === 429 && attempt < 3; attempt++) {
-    const retry = response.headers.get("retry-after");
-    const requestedDelay = retry && /^\d+$/u.test(retry) ? Number(retry) * 1000 : Date.parse(retry) - Date.now();
-    if (requestedDelay > 60000) break;
-    await response.body?.cancel();
-    await sleep(Math.max(2000 * 2 ** attempt, requestedDelay || 0));
-    response = await request(url, { ...options, signal: AbortSignal.timeout(20000) });
+  let response;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    let wait = 2000 * 2 ** attempt;
+    try {
+      response = await request(url, { ...options, signal: AbortSignal.timeout(20000) });
+      if (attempt === 3 || ![429, 502, 503, 504].includes(response.status)) break;
+      const retry = response.headers.get("retry-after");
+      const requestedDelay = retry && /^\d+$/u.test(retry) ? Number(retry) * 1000 : Date.parse(retry) - Date.now();
+      if (requestedDelay > 60000) break;
+      wait = Math.max(wait, requestedDelay || 0);
+      await response.body?.cancel();
+    } catch (error) {
+      if (attempt === 3 || (error.message !== "fetch failed" && error.name !== "TimeoutError")) {
+        const detail = error.cause?.code ?? error.cause?.message ?? error.name;
+        throw new Error(`${url}: ${error.message} (${detail})`, { cause: error });
+      }
+    }
+    await sleep(wait);
   }
   if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
   const type = response.headers.get("content-type") ?? "";

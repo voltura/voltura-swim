@@ -1,0 +1,4670 @@
+{
+  "counties": [
+    {
+      "id": "arm-10",
+      "name": "Blekinge län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Blekinge_vapen.svg",
+        "Blekinge vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-20",
+      "name": "Dalarnas län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Dalarna_vapen.svg",
+        "Dalarna vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-09",
+      "name": "Gotlands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Gotland_vapen.svg",
+        "Gotland vapen.svg"
+      ],
+      "credit": "Marmelad and Leonid 2",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-21",
+      "name": "Gävleborgs län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:G%C3%A4vleborg_l%C3%A4n_vapen.svg",
+        "Gävleborg län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-13",
+      "name": "Hallands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Halland_vapen.svg",
+        "Halland vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-23",
+      "name": "Jämtlands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:J%C3%A4mtland_l%C3%A4n_vapen.svg",
+        "Jämtland län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-06",
+      "name": "Jönköpings län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:J%C3%B6nk%C3%B6ping_l%C3%A4n_vapen.svg",
+        "Jönköping län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-08",
+      "name": "Kalmar län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kalmar_l%C3%A4n_vapen.svg",
+        "Kalmar län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-07",
+      "name": "Kronobergs län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kronoberg_vapen.svg",
+        "Kronoberg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-25",
+      "name": "Norrbottens län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Norrbotten_l%C3%A4n_vapen.svg",
+        "Norrbotten län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-12",
+      "name": "Skåne län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sk%C3%A5ne_l%C3%A4n_vapen.svg",
+        "Skåne län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-01",
+      "name": "Stockholms län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Stockholm_l%C3%A4n_vapen.svg",
+        "Stockholm län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-04",
+      "name": "Södermanlands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:S%C3%B6dermanland_vapen.svg",
+        "Södermanland vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-03",
+      "name": "Uppsala län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Uppland_vapen.svg",
+        "Uppland vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-17",
+      "name": "Värmlands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4rmland_vapen.svg",
+        "Värmland vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-24",
+      "name": "Västerbottens län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4sterbotten_l%C3%A4n_vapen.svg",
+        "Västerbotten län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-22",
+      "name": "Västernorrlands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4sternorrland_l%C3%A4n_vapen.svg",
+        "Västernorrland län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-19",
+      "name": "Västmanlands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4stmanland_vapen.svg",
+        "Västmanland vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-14",
+      "name": "Västra Götalands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4stra_G%C3%B6taland_vapen.svg",
+        "Västra Götaland vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-18",
+      "name": "Örebro län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96rebro_l%C3%A4n_vapen.svg",
+        "Örebro län vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-05",
+      "name": "Östergötlands län",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96sterg%C3%B6tland_vapen.svg",
+        "Östergötland vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    }
+  ],
+  "municipalities": [
+    {
+      "id": "arm-1440",
+      "name": "Ale",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ale_kommunvapen_-_Riksarkivet_Sverige.png",
+        "Ale kommunvapen - Riksarkivet Sverige.png"
+      ],
+      "credit": "Vladimir Sagerlund / Riksarkivet Sverige",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-1489",
+      "name": "Alingsås",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Alings%C3%A5s_vapen.svg",
+        "Alingsås vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0764",
+      "name": "Alvesta",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Alvesta_vapen.svg",
+        "Alvesta vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0604",
+      "name": "Aneby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Aneby_vapen.svg",
+        "Aneby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1984",
+      "name": "Arboga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Arboga_vapen.svg",
+        "Arboga vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2506",
+      "name": "Arjeplog",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Arjeplog_vapen.svg",
+        "Arjeplog vapen.svg"
+      ],
+      "credit": "Himasaram",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-2505",
+      "name": "Arvidsjaur",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Arvidsjaur_vapen.svg",
+        "Arvidsjaur vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1784",
+      "name": "Arvika",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Arvika_vapen.svg",
+        "Arvika vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1882",
+      "name": "Askersund",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Askersund_vapen.svg",
+        "Askersund vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2084",
+      "name": "Avesta",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Avesta_vapen.svg",
+        "Avesta vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1460",
+      "name": "Bengtsfors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Bengtsfors_vapen.svg",
+        "Bengtsfors vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2326",
+      "name": "Berg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Berg_vapen.svg",
+        "Berg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2403",
+      "name": "Bjurholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Bjurholm_vapen.svg",
+        "Bjurholm vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1260",
+      "name": "Bjuv",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Bjuv_vapen.svg",
+        "Bjuv vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2582",
+      "name": "Boden",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Boden_vapen.svg",
+        "Boden vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1443",
+      "name": "Bollebygd",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Bollebygd_vapen.svg",
+        "Bollebygd vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2183",
+      "name": "Bollnäs",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Bolln%C3%A4s_vapen.svg",
+        "Bollnäs vapen.svg"
+      ],
+      "credit": "Marmelad and Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0885",
+      "name": "Borgholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Borgholm_vapen.svg",
+        "Borgholm vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2081",
+      "name": "Borlänge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Borl%C3%A4nge_vapen.svg",
+        "Borlänge vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1490",
+      "name": "Borås",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Bor%C3%A5s_kommunvapen_-_Riksarkivet_Sverige-vector.svg",
+        "Borås kommunvapen - Riksarkivet Sverige-vector.svg"
+      ],
+      "credit": "Vladimir Sagerlund / Riksarkivet Sverige · Xauxa",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-0127",
+      "name": "Botkyrka",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Botkyrka_vapen.svg",
+        "Botkyrka vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0560",
+      "name": "Boxholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Boxholm_vapen.svg",
+        "Boxholm vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1272",
+      "name": "Bromölla",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Brom%C3%B6lla_vapen.svg",
+        "Bromölla vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2305",
+      "name": "Bräcke",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Br%C3%A4cke_vapen.svg",
+        "Bräcke vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1231",
+      "name": "Burlöv",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Burl%C3%B6v_vapen.svg",
+        "Burlöv vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1278",
+      "name": "Båstad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:B%C3%A5stad_vapen.svg",
+        "Båstad vapen.svg"
+      ],
+      "credit": "EnDumEn",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-1438",
+      "name": "Dals-Ed",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Dals-Ed_vapen.svg",
+        "Dals-Ed vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0162",
+      "name": "Danderyd",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Danderyd_vapen.svg",
+        "Danderyd vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1862",
+      "name": "Degerfors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Degerfors_vapen.svg",
+        "Degerfors vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2425",
+      "name": "Dorotea",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Dorotea_vapen.svg",
+        "Dorotea vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1730",
+      "name": "Eda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Eda_vapen.svg",
+        "Eda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0125",
+      "name": "Ekerö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Eker%C3%B6_vapen.svg",
+        "Ekerö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0686",
+      "name": "Eksjö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Eksj%C3%B6_vapen.svg",
+        "Eksjö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0862",
+      "name": "Emmaboda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Emmaboda_vapen.svg",
+        "Emmaboda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0381",
+      "name": "Enköping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Enk%C3%B6ping_vapen.svg",
+        "Enköping vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0484",
+      "name": "Eskilstuna",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Eskilstuna_vapen.svg",
+        "Eskilstuna vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1285",
+      "name": "Eslöv",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Esl%C3%B6v_vapen.svg",
+        "Eslöv vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1445",
+      "name": "Essunga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Essunga_vapen.svg",
+        "Essunga vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1982",
+      "name": "Fagersta",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Fagersta_vapen.svg",
+        "Fagersta vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1382",
+      "name": "Falkenberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Falkenberg_kommunvapen_-_Riksarkivet_Sverige-vector.svg",
+        "Falkenberg kommunvapen - Riksarkivet Sverige-vector.svg"
+      ],
+      "credit": "Vladimir A. Sagerlund / Riksarkivet Sverige · Xauxa",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-1499",
+      "name": "Falköping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Falk%C3%B6ping_vapen.svg",
+        "Falköping vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2080",
+      "name": "Falun",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Falun_vapen.svg",
+        "Falun vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1782",
+      "name": "Filipstad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Filipstad_vapen.svg",
+        "Filipstad vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0562",
+      "name": "Finspång",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Finsp%C3%A5ng_vapen.svg",
+        "Finspång vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0482",
+      "name": "Flen",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Flen_vapen.svg",
+        "Flen vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1763",
+      "name": "Forshaga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Forshaga_vapen.svg",
+        "Forshaga vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1439",
+      "name": "Färgelanda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:F%C3%A4rgelanda_vapen.svg",
+        "Färgelanda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2026",
+      "name": "Gagnef",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Gagnef_vapen.svg",
+        "Gagnef vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0662",
+      "name": "Gislaved",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Gislaved_vapen.svg",
+        "Gislaved vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0461",
+      "name": "Gnesta",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Gnesta_vapen.svg",
+        "Gnesta vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0617",
+      "name": "Gnosjö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Gnosj%C3%B6_vapen.svg",
+        "Gnosjö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0980",
+      "name": "Gotland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Gotland_kommunvapen.svg",
+        "Gotland kommunvapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1764",
+      "name": "Grums",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Grums_vapen.svg",
+        "Grums vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1444",
+      "name": "Grästorp",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Gr%C3%A4storp_vapen.svg",
+        "Grästorp vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1447",
+      "name": "Gullspång",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Gullsp%C3%A5ng_vapen2.svg",
+        "Gullspång vapen2.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2523",
+      "name": "Gällivare",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:G%C3%A4llivare_kommunvapen.svg",
+        "Gällivare kommunvapen.svg"
+      ],
+      "credit": "Försjän",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/4.0",
+        "CC BY-SA 4.0"
+      ]
+    },
+    {
+      "id": "arm-2180",
+      "name": "Gävle",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:G%C3%A4vle_vapen.svg",
+        "Gävle vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1480",
+      "name": "Göteborg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:G%C3%B6teborg_vapen.svg",
+        "Göteborg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1471",
+      "name": "Götene",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:G%C3%B6tene_vapen.svg",
+        "Götene vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0643",
+      "name": "Habo",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Habo_vapen.svg",
+        "Habo vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1783",
+      "name": "Hagfors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hagfors_vapen.svg",
+        "Hagfors vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1861",
+      "name": "Hallsberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hallsberg_vapen.svg",
+        "Hallsberg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1961",
+      "name": "Hallstahammar",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hallstahammar_vapen.svg",
+        "Hallstahammar vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1380",
+      "name": "Halmstad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Halmstad_vapen.svg",
+        "Halmstad vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1761",
+      "name": "Hammarö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hammar%C3%B6_vapen.svg",
+        "Hammarö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0136",
+      "name": "Haninge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Haninge_vapen.svg",
+        "Haninge vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2583",
+      "name": "Haparanda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Haparanda_vapen.svg",
+        "Haparanda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0331",
+      "name": "Heby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Heby_vapen.svg",
+        "Heby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2083",
+      "name": "Hedemora",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hedemora_vapen.svg",
+        "Hedemora vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1283",
+      "name": "Helsingborg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Helsingborg_vapen.svg",
+        "Helsingborg vapen.svg"
+      ],
+      "credit": "Lokal_Profil & Jesper Olsson",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1466",
+      "name": "Herrljunga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Herrljunga_vapen.svg",
+        "Herrljunga vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1497",
+      "name": "Hjo",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hjo_vapen.svg",
+        "Hjo vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2104",
+      "name": "Hofors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hofors_vapen.svg",
+        "Hofors vapen.svg"
+      ],
+      "credit": "Hofors",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-0126",
+      "name": "Huddinge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Huddinge_kommunvapen_Ell_2013.svg",
+        "Huddinge kommunvapen Ell 2013.svg"
+      ],
+      "credit": "Holger.Ellgaard · Larske",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-2184",
+      "name": "Hudiksvall",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hudiksvall_vapen.svg",
+        "Hudiksvall vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0860",
+      "name": "Hultsfred",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hultsfred_vapen.svg",
+        "Hultsfred vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1315",
+      "name": "Hylte",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hylte_vapen.svg",
+        "Hylte vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0305",
+      "name": "Håbo",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%A5bo_vapen.svg",
+        "Håbo vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1863",
+      "name": "Hällefors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%A4llefors_vapen.svg",
+        "Hällefors vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2361",
+      "name": "Härjedalen",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%A4rjedalen_vapen.svg",
+        "Härjedalen vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2280",
+      "name": "Härnösand",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%A4rn%C3%B6sand_vapen.svg",
+        "Härnösand vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1401",
+      "name": "Härryda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%A4rryda_vapen.svg",
+        "Härryda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1293",
+      "name": "Hässleholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%A4ssleholm_vapen.svg",
+        "Hässleholm vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1284",
+      "name": "Höganäs",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%B6gan%C3%A4s_vapen.svg",
+        "Höganäs vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0821",
+      "name": "Högsby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%B6gsby_vapen.svg",
+        "Högsby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1266",
+      "name": "Hörby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%B6rby_vapen.svg",
+        "Hörby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1267",
+      "name": "Höör",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:H%C3%B6%C3%B6r_vapen.svg",
+        "Höör vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2510",
+      "name": "Jokkmokk",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Jokkmokk_vapen.svg",
+        "Jokkmokk vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0123",
+      "name": "Järfälla",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:J%C3%A4rf%C3%A4lla_vapen.svg",
+        "Järfälla vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0680",
+      "name": "Jönköping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:J%C3%B6nk%C3%B6ping_vapen.svg",
+        "Jönköping vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2514",
+      "name": "Kalix",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kalix_vapen.svg",
+        "Kalix vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0880",
+      "name": "Kalmar",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kalmar_vapen.svg",
+        "Kalmar vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1446",
+      "name": "Karlsborg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Karlsborg_vapen.svg",
+        "Karlsborg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1082",
+      "name": "Karlshamn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Karlshamn_vapen.svg",
+        "Karlshamn vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1883",
+      "name": "Karlskoga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Karlskoga_vapen.svg",
+        "Karlskoga vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1080",
+      "name": "Karlskrona",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Karlskrona_vapen.svg",
+        "Karlskrona vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1780",
+      "name": "Karlstad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Karlstad_vapen.svg",
+        "Karlstad vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0483",
+      "name": "Katrineholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Katrineholm_vapen.svg",
+        "Katrineholm vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1715",
+      "name": "Kil",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kil_municipal_arms.svg",
+        "Kil municipal arms.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0513",
+      "name": "Kinda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kinda_vapen.svg",
+        "Kinda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2584",
+      "name": "Kiruna",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kiruna_vapen.svg",
+        "Kiruna vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1276",
+      "name": "Klippan",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Klippan_vapen.svg",
+        "Klippan vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-0330",
+      "name": "Knivsta",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Knivsta_vapen.svg",
+        "Knivsta vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2282",
+      "name": "Kramfors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kramfors_vapen.svg",
+        "Kramfors vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1290",
+      "name": "Kristianstad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kristianstad_kommunvapen_-_Riksarkivet_Sverige.png",
+        "Kristianstad kommunvapen - Riksarkivet Sverige.png"
+      ],
+      "credit": "Vladimir Sagerlund / Riksarkivet Sverige",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-1781",
+      "name": "Kristinehamn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kristinehamn-vapen.svg",
+        "Kristinehamn-vapen.svg"
+      ],
+      "credit": "EnDumEn",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-2309",
+      "name": "Krokom",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Krokom_vapen.svg",
+        "Krokom vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1881",
+      "name": "Kumla",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kumla_vapen.svg",
+        "Kumla vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1384",
+      "name": "Kungsbacka",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kungsbacka_vapen.svg",
+        "Kungsbacka vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1960",
+      "name": "Kungsör",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kungs%C3%B6r_vapen.svg",
+        "Kungsör vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1482",
+      "name": "Kungälv",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kung%C3%A4lv_vapen.svg",
+        "Kungälv vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1261",
+      "name": "Kävlinge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:K%C3%A4vlinge_vapen.svg",
+        "Kävlinge vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1983",
+      "name": "Köping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:K%C3%B6pings_vapen.svg",
+        "Köpings vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-1381",
+      "name": "Laholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Laholm_vapen.svg",
+        "Laholm vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1282",
+      "name": "Landskrona",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Landskrona_vapen.svg",
+        "Landskrona vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1860",
+      "name": "Laxå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lax%C3%A5_vapen.svg",
+        "Laxå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1814",
+      "name": "Lekeberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lekeberg_vapen.svg",
+        "Lekeberg vapen.svg"
+      ],
+      "credit": "EnDumEn",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-2029",
+      "name": "Leksand",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Leksand_vapen.svg",
+        "Leksand vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1441",
+      "name": "Lerum",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lerum_vapen.svg",
+        "Lerum vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0761",
+      "name": "Lessebo",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lessebo_vapen.svg",
+        "Lessebo vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0186",
+      "name": "Lidingö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Liding%C3%B6_vapen.svg",
+        "Lidingö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1494",
+      "name": "Lidköping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lidk%C3%B6ping_vapen.svg",
+        "Lidköping vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1462",
+      "name": "Lilla Edet",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lilla_Edet_vapen.svg",
+        "Lilla Edet vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1885",
+      "name": "Lindesberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lindesberg_vapen.svg",
+        "Lindesberg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0580",
+      "name": "Linköping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Link%C3%B6ping_vapen.svg",
+        "Linköping vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0781",
+      "name": "Ljungby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ljungby_vapen.svg",
+        "Ljungby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2161",
+      "name": "Ljusdal",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ljusdal_vapen.svg",
+        "Ljusdal vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1864",
+      "name": "Ljusnarsberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ljusnarsberg_vapen.svg",
+        "Ljusnarsberg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1262",
+      "name": "Lomma",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lomma_vapen.svg",
+        "Lomma vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2085",
+      "name": "Ludvika",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ludvika_vapen.svg",
+        "Ludvika vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2580",
+      "name": "Luleå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lule%C3%A5_vapen.svg",
+        "Luleå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1281",
+      "name": "Lund",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lund_vapen.svg",
+        "Lund vapen.svg"
+      ],
+      "credit": "Jsdo1980",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-2481",
+      "name": "Lycksele",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lycksele_vapen.svg",
+        "Lycksele vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1484",
+      "name": "Lysekil",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lysekil_vapen.svg",
+        "Lysekil vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1280",
+      "name": "Malmö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Malm%C3%B6_vapen.svg",
+        "Malmö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2023",
+      "name": "Malung-Sälen",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Malung_vapen.svg",
+        "Malung vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2418",
+      "name": "Malå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Mal%C3%A5_vapen.svg",
+        "Malå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1493",
+      "name": "Mariestad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Mariestad_vapen.svg",
+        "Mariestad vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1463",
+      "name": "Mark",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Mark_vapen.svg",
+        "Mark vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0767",
+      "name": "Markaryd",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Markaryd_vapen.svg",
+        "Markaryd vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1461",
+      "name": "Mellerud",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Mellerud_vapen.svg",
+        "Mellerud vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0586",
+      "name": "Mjölby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Mj%C3%B6lby_vapen.svg",
+        "Mjölby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2062",
+      "name": "Mora",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Mora_kommunvapen_-_Riksarkivet_Sverige.png",
+        "Mora kommunvapen - Riksarkivet Sverige.png"
+      ],
+      "credit": "Vladimir Sagerlund / Riksarkivet Sverige",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-0583",
+      "name": "Motala",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Motala_vapen.svg",
+        "Motala vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0642",
+      "name": "Mullsjö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Mullsj%C3%B6_vapen.svg",
+        "Mullsjö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1430",
+      "name": "Munkedal",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Munkedal_vapen.svg",
+        "Munkedal vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1762",
+      "name": "Munkfors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Munkfors_vapen.svg",
+        "Munkfors vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1481",
+      "name": "Mölndal",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:M%C3%B6lndal_vapen,_2016.svg",
+        "Mölndal vapen, 2016.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0861",
+      "name": "Mönsterås",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:M%C3%B6nster%C3%A5s_vapen.svg",
+        "Mönsterås vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0840",
+      "name": "Mörbylånga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:M%C3%B6rbyl%C3%A5nga_vapen.svg",
+        "Mörbylånga vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0182",
+      "name": "Nacka",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nacka_vapen.svg",
+        "Nacka vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1884",
+      "name": "Nora",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nora_vapen.svg",
+        "Nora vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1962",
+      "name": "Norberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Norberg_vapen.svg",
+        "Norberg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2132",
+      "name": "Nordanstig",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nordanstig_vapen.svg",
+        "Nordanstig vapen.svg"
+      ],
+      "credit": "Marmelad and Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2401",
+      "name": "Nordmaling",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nordmaling_vapen.svg",
+        "Nordmaling vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0581",
+      "name": "Norrköping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Norrk%C3%B6ping_vapen.svg",
+        "Norrköping vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0188",
+      "name": "Norrtälje",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Norrt%C3%A4ljes_vapen.svg",
+        "Norrtäljes vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-2417",
+      "name": "Norsjö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Norsj%C3%B6_vapen.svg",
+        "Norsjö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0881",
+      "name": "Nybro",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nybro_vapen.svg",
+        "Nybro vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0140",
+      "name": "Nykvarn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nykvarn_vapen.svg",
+        "Nykvarn vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0480",
+      "name": "Nyköping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nyk%C3%B6ping_vapen.svg",
+        "Nyköping vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0192",
+      "name": "Nynäshamn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nyn%C3%A4shamn_vapen.svg",
+        "Nynäshamn vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0682",
+      "name": "Nässjö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:N%C3%A4ssj%C3%B6_vapen.svg",
+        "Nässjö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2101",
+      "name": "Ockelbo",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ockelbo_vapen.svg",
+        "Ockelbo vapen.svg"
+      ],
+      "credit": "Marmelad and Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1060",
+      "name": "Olofström",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Olofstr%C3%B6m_vapen.svg",
+        "Olofström vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2034",
+      "name": "Orsa",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Orsa_vapen2.svg",
+        "Orsa vapen2.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1421",
+      "name": "Orust",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Orust_vapen.svg",
+        "Orust vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1273",
+      "name": "Osby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Osby_vapen.svg",
+        "Osby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0882",
+      "name": "Oskarshamn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Oskarshamn_vapen.svg",
+        "Oskarshamn vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2121",
+      "name": "Ovanåker",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ovan%C3%A5ker_vapen.svg",
+        "Ovanåker vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0481",
+      "name": "Oxelösund",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Oxel%C3%B6sund_vapen.svg",
+        "Oxelösund vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2521",
+      "name": "Pajala",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Pajala_vapen.svg",
+        "Pajala vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1402",
+      "name": "Partille",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Partille_vapen.svg",
+        "Partille vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1275",
+      "name": "Perstorp",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Perstorp_vapen.svg",
+        "Perstorp vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2581",
+      "name": "Piteå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Pite%C3%A5_vapen.svg",
+        "Piteå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2303",
+      "name": "Ragunda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ragunda_vapen.svg",
+        "Ragunda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2409",
+      "name": "Robertsfors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Robertsfors_vapen.svg",
+        "Robertsfors vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1081",
+      "name": "Ronneby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ronneby_vapen.svg",
+        "Ronneby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2031",
+      "name": "Rättvik",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:R%C3%A4ttvik_vapen.svg",
+        "Rättvik vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1981",
+      "name": "Sala",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sala_vapen.svg",
+        "Sala vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0128",
+      "name": "Salem",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Salem_vapen.svg",
+        "Salem vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2181",
+      "name": "Sandviken",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sandviken_vapen.svg",
+        "Sandviken vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0191",
+      "name": "Sigtuna",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sigtuna_vapen.svg",
+        "Sigtuna vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1291",
+      "name": "Simrishamn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Simrishamn_vapen.svg",
+        "Simrishamn vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1265",
+      "name": "Sjöbo",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sj%C3%B6bo_vapen.svg",
+        "Sjöbo vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1495",
+      "name": "Skara",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Skara_vapen.svg",
+        "Skara vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2482",
+      "name": "Skellefteå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Skellefte%C3%A5_vapen.svg",
+        "Skellefteå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1904",
+      "name": "Skinnskatteberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Skinnskatteberg_vapen.svg",
+        "Skinnskatteberg vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1264",
+      "name": "Skurup",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Skurup_vapen.svg",
+        "Skurup vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1496",
+      "name": "Skövde",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Skoevde_vapen.svg",
+        "Skoevde vapen.svg"
+      ],
+      "credit": "Haquino, Lokal_Profil, Ollemarkeagle, ChristianBier, Yorick and Care",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2061",
+      "name": "Smedjebacken",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Smedjebacken_vapen.svg",
+        "Smedjebacken vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2283",
+      "name": "Sollefteå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sollefte%C3%A5_vapen.svg",
+        "Sollefteå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0163",
+      "name": "Sollentuna",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sollentuna_vapen.svg",
+        "Sollentuna vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0184",
+      "name": "Solna",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Solna_vapen.svg",
+        "Solna vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2422",
+      "name": "Sorsele",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sorsele_vapen.svg",
+        "Sorsele vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1427",
+      "name": "Sotenäs",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Soten%C3%A4s_vapen.svg",
+        "Sotenäs vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1230",
+      "name": "Staffanstorp",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Staffanstorp_vapen.svg",
+        "Staffanstorp vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1415",
+      "name": "Stenungsund",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Stenungsund_vapen.svg",
+        "Stenungsund vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0180",
+      "name": "Stockholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Stockholm_vapen.svg",
+        "Stockholm vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1760",
+      "name": "Storfors",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Storfors_vapen.svg",
+        "Storfors vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2421",
+      "name": "Storuman",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Storuman_vapen.svg",
+        "Storuman vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0486",
+      "name": "Strängnäs",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Str%C3%A4ngn%C3%A4s_vapen.svg",
+        "Strängnäs vapen.svg"
+      ],
+      "credit": "Marmelad and Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1486",
+      "name": "Strömstad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Str%C3%B6mstad_vapen.svg",
+        "Strömstad vapen.svg"
+      ],
+      "credit": "EnDumEn",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-2313",
+      "name": "Strömsund",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Str%C3%B6msund_vapen.svg",
+        "Strömsund vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0183",
+      "name": "Sundbyberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sundbyberg_vapen.svg",
+        "Sundbyberg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2281",
+      "name": "Sundsvall",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sundsvall_vapen.svg",
+        "Sundsvall vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1766",
+      "name": "Sunne",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sunne_vapen.svg",
+        "Sunne vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1907",
+      "name": "Surahammar",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Surahammar_vapen.svg",
+        "Surahammar vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1214",
+      "name": "Svalöv",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sval%C3%B6v_vapen.svg",
+        "Svalöv vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1263",
+      "name": "Svedala",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Svedala_vapen.svg",
+        "Svedala vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1465",
+      "name": "Svenljunga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Svenljunga_vapen.svg",
+        "Svenljunga vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1785",
+      "name": "Säffle",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:S%C3%A4ffle_vapen.svg",
+        "Säffle vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2082",
+      "name": "Säter",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:S%C3%A4ter_City_Arms.svg",
+        "Säter City Arms.svg"
+      ],
+      "credit": "Jan Ainali",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-0684",
+      "name": "Sävsjö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:S%C3%A4vsj%C3%B6_vapen.svg",
+        "Sävsjö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2182",
+      "name": "Söderhamn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:S%C3%B6derhamn_vapen.svg",
+        "Söderhamn vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0582",
+      "name": "Söderköping",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:S%C3%B6derk%C3%B6ping_vapen.svg",
+        "Söderköping vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0181",
+      "name": "Södertälje",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:S%C3%B6dert%C3%A4lje_vapen.svg",
+        "Södertälje vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1083",
+      "name": "Sölvesborg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:S%C3%B6lvesborg_vapen2.svg",
+        "Sölvesborg vapen2.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1435",
+      "name": "Tanum",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tanum_vapen.svg",
+        "Tanum vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1472",
+      "name": "Tibro",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tibro_vapen.svg",
+        "Tibro vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1498",
+      "name": "Tidaholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tidaholm_vapen.svg",
+        "Tidaholm vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0360",
+      "name": "Tierp",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tierp_vapen.svg",
+        "Tierp vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2262",
+      "name": "Timrå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Timr%C3%A5_vapen.svg",
+        "Timrå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0763",
+      "name": "Tingsryd",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tingsryd_vapen.svg",
+        "Tingsryd vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1419",
+      "name": "Tjörn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tj%C3%B6rn_vapen.svg",
+        "Tjörn vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1270",
+      "name": "Tomelilla",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tomelilla_vapen.svg",
+        "Tomelilla vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1737",
+      "name": "Torsby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Torsby_vapen.svg",
+        "Torsby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0834",
+      "name": "Torsås",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tors%C3%A5s_vapen.svg",
+        "Torsås vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1452",
+      "name": "Tranemo",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tranemo_vapen.svg",
+        "Tranemo vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0687",
+      "name": "Tranås",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tran%C3%A5s_vapen.svg",
+        "Tranås vapen.svg"
+      ],
+      "credit": "Marmelad and Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1287",
+      "name": "Trelleborg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Trelleborg_vapen.svg",
+        "Trelleborg vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1488",
+      "name": "Trollhättan",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Trollh%C3%A4ttan_kommunvapen_-_Riksarkivet_Sverige.png",
+        "Trollhättan kommunvapen - Riksarkivet Sverige.png"
+      ],
+      "credit": "Vladimir Sagerlund / Riksarkivet Sverige",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-0488",
+      "name": "Trosa",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Trosa_vapen.svg",
+        "Trosa vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0138",
+      "name": "Tyresö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tyres%C3%B6_vapen.svg",
+        "Tyresö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0160",
+      "name": "Täby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:T%C3%A4by_municipal_arms.svg",
+        "Täby municipal arms.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1473",
+      "name": "Töreboda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:T%C3%B6reboda_vapen.svg",
+        "Töreboda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1485",
+      "name": "Uddevalla",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Uddevalla_vapen.svg",
+        "Uddevalla vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1491",
+      "name": "Ulricehamn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ulricehamn_vapen.svg",
+        "Ulricehamn vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2480",
+      "name": "Umeå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ume%C3%A5_vapen.svg",
+        "Umeå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0114",
+      "name": "Upplands Väsby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Upplands_V%C3%A4sby_vapen.svg",
+        "Upplands Väsby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0139",
+      "name": "Upplands-Bro",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Upplands-Bro_City_Arms.svg",
+        "Upplands-Bro City Arms.svg"
+      ],
+      "credit": "Liftarn",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-0380",
+      "name": "Uppsala",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Uppsala_vapen.svg",
+        "Uppsala vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0760",
+      "name": "Uppvidinge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Uppvidinge_vapen.svg",
+        "Uppvidinge vapen.svg"
+      ],
+      "credit": "Vargklo",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-0584",
+      "name": "Vadstena",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vadstena_vapen.svg",
+        "Vadstena vapen.svg"
+      ],
+      "credit": "Liftarn",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-0665",
+      "name": "Vaggeryd",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vaggeryd_vapen.svg",
+        "Vaggeryd vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0563",
+      "name": "Valdemarsvik",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Valdemarsvik_vapen.svg",
+        "Valdemarsvik vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0115",
+      "name": "Vallentuna",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vallentuna_vapen.svg",
+        "Vallentuna vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2021",
+      "name": "Vansbro",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vansbro_vapen.svg",
+        "Vansbro vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1470",
+      "name": "Vara",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vara_vapen.svg",
+        "Vara vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1383",
+      "name": "Varberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Varberg_vapen.svg",
+        "Varberg vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0187",
+      "name": "Vaxholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vaxholm_vapen.svg",
+        "Vaxholm vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1233",
+      "name": "Vellinge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vellinge_vapen.svg",
+        "Vellinge vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0685",
+      "name": "Vetlanda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vetlanda_vapen.svg",
+        "Vetlanda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2462",
+      "name": "Vilhelmina",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vilhelmina_vapen.svg",
+        "Vilhelmina vapen.svg"
+      ],
+      "credit": "SleepySv",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-0884",
+      "name": "Vimmerby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vimmerby_vapen.svg",
+        "Vimmerby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2404",
+      "name": "Vindeln",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vindeln_vapen.svg",
+        "Vindeln vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0428",
+      "name": "Vingåker",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ving%C3%A5ker_vapen.svg",
+        "Vingåker vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1442",
+      "name": "Vårgårda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A5rg%C3%A5rda_vapen.svg",
+        "Vårgårda vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1487",
+      "name": "Vänersborg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4nersborg-vapen.svg",
+        "Vänersborg-vapen.svg"
+      ],
+      "credit": "EnDumEn",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "CC BY-SA 3.0"
+      ]
+    },
+    {
+      "id": "arm-2460",
+      "name": "Vännäs",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4nn%C3%A4s_vapen.svg",
+        "Vännäs vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0120",
+      "name": "Värmdö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4rmd%C3%B6_vapen.svg",
+        "Värmdö vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0683",
+      "name": "Värnamo",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4rnamo_vapen.svg",
+        "Värnamo vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0883",
+      "name": "Västervik",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4stervik_vapen.svg",
+        "Västervik vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1980",
+      "name": "Västerås",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4ster%C3%A5s_vapen.svg",
+        "Västerås vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0780",
+      "name": "Växjö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A4xj%C3%B6_vapen.svg",
+        "Växjö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0512",
+      "name": "Ydre",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ydre_vapen.svg",
+        "Ydre vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1286",
+      "name": "Ystad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ystad_vapen.svg",
+        "Ystad vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1492",
+      "name": "Åmål",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%85m%C3%A5l_vapen.svg",
+        "Åmål vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2260",
+      "name": "Ånge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%85nge_vapen.svg",
+        "Ånge vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2321",
+      "name": "Åre",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%85re_vapen.svg",
+        "Åre vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1765",
+      "name": "Årjäng",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%85rj%C3%A4ng_vapen.svg",
+        "Årjäng vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2463",
+      "name": "Åsele",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%85sele_vapen.svg",
+        "Åsele vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1277",
+      "name": "Åstorp",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%85storp_vapen.svg",
+        "Åstorp vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0561",
+      "name": "Åtvidaberg",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%85tvidaberg_vapen.svg",
+        "Åtvidaberg vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0765",
+      "name": "Älmhult",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%84lmhult_vapen.svg",
+        "Älmhult vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2039",
+      "name": "Älvdalen",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%84lvdalen_vapen.svg",
+        "Älvdalen vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0319",
+      "name": "Älvkarleby",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%84lvkarleby_vapen.svg",
+        "Älvkarleby vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2560",
+      "name": "Älvsbyn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%84lvsbyn_vapen.svg",
+        "Älvsbyn vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1292",
+      "name": "Ängelholm",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%84ngelholm_vapen.svg",
+        "Ängelholm vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1407",
+      "name": "Öckerö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96cker%C3%B6_vapen.svg",
+        "Öckerö vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0509",
+      "name": "Ödeshög",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96desh%C3%B6g_vapen.svg",
+        "Ödeshög vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1880",
+      "name": "Örebro",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96rebro_vapen.svg",
+        "Örebro vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1257",
+      "name": "Örkelljunga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96rkelljunga_vapen.svg",
+        "Örkelljunga vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2284",
+      "name": "Örnsköldsvik",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96rnsk%C3%B6ldsvik_vapen.svg",
+        "Örnsköldsvik vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2380",
+      "name": "Östersund",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96stersund_vapen.svg",
+        "Östersund vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0117",
+      "name": "Österåker",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96ster%C3%A5ker_vapen.svg",
+        "Österåker vapen.svg"
+      ],
+      "credit": "Marmelad",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-0382",
+      "name": "Östhammar",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96sthammar_vapen.svg",
+        "Östhammar vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-1256",
+      "name": "Östra Göinge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96stra_G%C3%B6inge_vapen.svg",
+        "Östra Göinge vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2513",
+      "name": "Överkalix",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96verkalix_vapen.svg",
+        "Överkalix vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    },
+    {
+      "id": "arm-2518",
+      "name": "Övertorneå",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%96vertorne%C3%A5_vapen.svg",
+        "Övertorneå vapen.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/2.5",
+        "CC BY-SA 2.5"
+      ]
+    }
+  ],
+  "nordic": [
+    {
+      "id": "arm-ax-21",
+      "name": "Åland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_%C3%85land_3.svg",
+        "Coat of arms of Åland 3.svg"
+      ],
+      "credit": "Ålands landskapsregering",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-01",
+      "name": "Uusimaa / Nyland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Uusimaa.vaakuna.svg",
+        "Uusimaa.vaakuna.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-02",
+      "name": "Varsinais-Suomi / Egentliga Finland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Varsinais-Suomen.vaakuna.svg",
+        "Varsinais-Suomen.vaakuna.svg"
+      ],
+      "credit": "Hapo",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-04",
+      "name": "Satakunta",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Satakunta.vaakuna.svg",
+        "Satakunta.vaakuna.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-05",
+      "name": "Kanta-Häme / Egentliga Tavastland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kanta-H%C3%A4me.vaakuna.svg",
+        "Kanta-Häme.vaakuna.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-06",
+      "name": "Pirkanmaa / Birkaland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Pirkanmaa.vaakuna.svg",
+        "Pirkanmaa.vaakuna.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-07",
+      "name": "Päijät-Häme / Päijänne-Tavastland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:P%C3%A4ij%C3%A4t-H%C3%A4me.vaakuna.svg",
+        "Päijät-Häme.vaakuna.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-08",
+      "name": "Kymenlaakso / Kymmenedalen",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kymenlaakson_maakunnan_vaakuna.svg",
+        "Kymenlaakson maakunnan vaakuna.svg"
+      ],
+      "credit": "Lokal_Profil · Gustav von Numers",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-09",
+      "name": "Etelä-Karjala / Södra Karelen",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Etel%C3%A4-Karjala.vaakuna.svg",
+        "Etelä-Karjala.vaakuna.svg"
+      ],
+      "credit": "Regional Council of South Karelia",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-10",
+      "name": "Etelä-Savo / Södra Savolax",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Etel%C3%A4-Savo.vaakuna.svg",
+        "Etelä-Savo.vaakuna.svg"
+      ],
+      "credit": "Jarkko Piiroinen",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-11",
+      "name": "Pohjois-Savo / Norra Savolax",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Pohjois-Savo.vaakuna.svg",
+        "Pohjois-Savo.vaakuna.svg"
+      ],
+      "credit": "Jarkko Piiroinen",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-12",
+      "name": "Pohjois-Karjala / Norra Karelen",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Pohjois-Karjala.vaakuna.svg",
+        "Pohjois-Karjala.vaakuna.svg"
+      ],
+      "credit": "Regional Council of North Karelia",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-13",
+      "name": "Keski-Suomi / Mellersta Finland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Keski-Suomi_Coat_of_Arms.svg",
+        "Keski-Suomi Coat of Arms.svg"
+      ],
+      "credit": "Lokal_Profil",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-14",
+      "name": "Etelä-Pohjanmaa / Södra Österbotten",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Etel%C3%A4-Pohjanmaan_maakunnan_vaakuna.svg",
+        "Etelä-Pohjanmaan maakunnan vaakuna.svg"
+      ],
+      "credit": "User:Tomia",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-15",
+      "name": "Pohjanmaa / Österbotten",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Pohjanmaan_maakunnan_vaakuna.svg",
+        "Pohjanmaan maakunnan vaakuna.svg"
+      ],
+      "credit": "Lokal_Profil · Juhani Vepsäläinen",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-16",
+      "name": "Keski-Pohjanmaa / Mellersta Österbotten",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Keski-Pohjanmaa.vaakuna.svg",
+        "Keski-Pohjanmaa.vaakuna.svg"
+      ],
+      "credit": "Care · Gustaf von Numers",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-17",
+      "name": "Pohjois-Pohjanmaa / Norra Österbotten",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Pohjois-Pohjanmaan_vaakuna.svg",
+        "Pohjois-Pohjanmaan vaakuna.svg"
+      ],
+      "credit": "User:Tomia",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-18",
+      "name": "Kainuu / Kajanaland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kainuu.vaakuna.svg",
+        "Kainuu.vaakuna.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-fi-19",
+      "name": "Lappi / Lappland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lapin_maakunnan_vaakuna.svg",
+        "Lapin maakunnan vaakuna.svg"
+      ],
+      "credit": "Lapland Regional Council",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-03",
+      "name": "Oslo – Oslove",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Oslo.svg",
+        "Coat of arms of Oslo.svg"
+      ],
+      "credit": "Oslo kommune · Ssolbergj",
+      "licence": [
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "CC BY-SA 4.0"
+      ]
+    },
+    {
+      "id": "arm-no-11",
+      "name": "Rogaland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Rogaland_v%C3%A5pen.svg",
+        "Rogaland våpen.svg"
+      ],
+      "credit": "Hallvard Trætteberg, SKvalen",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-15",
+      "name": "Møre og Romsdal",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:M%C3%B8re_og_Romsdal_v%C3%A5pen.svg",
+        "Møre og Romsdal våpen.svg"
+      ],
+      "credit": "Knowledgeisfree",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-18",
+      "name": "Nordland - Nordlánnda",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Nordland_v%C3%A5pen.svg",
+        "Nordland våpen.svg"
+      ],
+      "credit": "SKvalen",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-31",
+      "name": "Østfold",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%98stfold_v%C3%A5pen.svg",
+        "Østfold våpen.svg"
+      ],
+      "credit": "Hallvard Trætteberg, SKvalen",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-32",
+      "name": "Akershus",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Akershus_v%C3%A5pen.svg",
+        "Akershus våpen.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-33",
+      "name": "Buskerud",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Buskerud_v%C3%A5pen.svg",
+        "Buskerud våpen.svg"
+      ],
+      "credit": "Hallvard Trætteberg, SKvalen",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-34",
+      "name": "Innlandet",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Innlandet_v%C3%A5pen.svg",
+        "Innlandet våpen.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-39",
+      "name": "Vestfold",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vestfold_v%C3%A5pen_2024.svg",
+        "Vestfold våpen 2024.svg"
+      ],
+      "credit": "Vestfold og Telemark fylkeskommune",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-40",
+      "name": "Telemark",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Telemark_v%C3%A5pen_2024.svg",
+        "Telemark våpen 2024.svg"
+      ],
+      "credit": "Telemark fylkeskommune",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-42",
+      "name": "Agder",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Agder_v%C3%A5pen.svg",
+        "Agder våpen.svg"
+      ],
+      "credit": "Agder fylkeskommune",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-46",
+      "name": "Vestland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Vestland_v%C3%A5pen.svg",
+        "Vestland våpen.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-50",
+      "name": "Trøndelag - Trööndelage",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tr%C3%B8ndelag_v%C3%A5pen.svg",
+        "Trøndelag våpen.svg"
+      ],
+      "credit": "Spider",
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-55",
+      "name": "Troms - Romsa - Tromssa",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Troms_v%C3%A5pen.svg",
+        "Troms våpen.svg"
+      ],
+      "publicDomain": true
+    },
+    {
+      "id": "arm-no-56",
+      "name": "Finnmark - Finnmárku - Finmarkku",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Finnmark_v%C3%A5pen.svg",
+        "Finnmark våpen.svg"
+      ],
+      "publicDomain": true
+    }
+  ],
+  "municipal": [
+    {
+      "id": "arm-ax-town-035",
+      "name": "Brändö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Br%C3%A4nd%C3%B6.vaakuna.svg",
+        "Brändö.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-043",
+      "name": "Eckerö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Ecker%C3%B6.vaakuna.svg",
+        "Eckerö.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-060",
+      "name": "Finström",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Finstr%C3%B6m.vaakuna.svg",
+        "Finström.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-062",
+      "name": "Föglö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:F%C3%B6gl%C3%B6.vaakuna.svg",
+        "Föglö.vaakuna.svg"
+      ],
+      "credit": "Hippophaë · Matts Dreijer · A. W. Rancken",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-065",
+      "name": "Geta",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Geta.vaakuna.svg",
+        "Geta.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-076",
+      "name": "Hammarland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Hammarland.vaakuna.svg",
+        "Hammarland.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-170",
+      "name": "Jomala",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Jomala.vaakuna.svg",
+        "Jomala.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-295",
+      "name": "Kumlinge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kumlinge.vaakuna.svg",
+        "Kumlinge.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-318",
+      "name": "Kökar",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:K%C3%B6kar.vaakuna.svg",
+        "Kökar.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-417",
+      "name": "Lemland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lemland.vaakuna.svg",
+        "Lemland.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-438",
+      "name": "Lumparland",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lumparland.vaakuna.svg",
+        "Lumparland.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-478",
+      "name": "Mariehamn",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Maarianhamina.vaakuna.svg",
+        "Maarianhamina.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-736",
+      "name": "Saltvik",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Saltvik.vaakuna.svg",
+        "Saltvik.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-766",
+      "name": "Sottunga",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sottunga.vaakuna.svg",
+        "Sottunga.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-771",
+      "name": "Sund",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Sund.vaakuna.svg",
+        "Sund.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-ax-town-941",
+      "name": "Vårdö",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:V%C3%A5rd%C3%B6.vaakuna.svg",
+        "Vårdö.vaakuna.svg"
+      ],
+      "credit": "Hippophaë",
+      "publicDomain": true,
+      "market": "ax"
+    },
+    {
+      "id": "arm-fi-town-091",
+      "name": "Helsinki",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Helsinki.vaakuna.svg",
+        "Helsinki.vaakuna.svg"
+      ],
+      "publicDomain": true,
+      "market": "fi"
+    },
+    {
+      "id": "arm-fi-town-403",
+      "name": "Lappajärvi",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Lappaj%C3%A4rvi.vaakuna.svg",
+        "Lappajärvi.vaakuna.svg"
+      ],
+      "credit": "Tomia · Ahti Hammar",
+      "publicDomain": true,
+      "market": "fi"
+    },
+    {
+      "id": "arm-fi-town-598",
+      "name": "Pietarsaari / Jakobstad",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Pietarsaari.vaakuna.svg",
+        "Pietarsaari.vaakuna.svg"
+      ],
+      "publicDomain": true,
+      "market": "fi"
+    },
+    {
+      "id": "arm-fi-town-837",
+      "name": "Tampere",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Tampere.vaakuna.svg",
+        "Tampere.vaakuna.svg"
+      ],
+      "publicDomain": true,
+      "market": "fi"
+    },
+    {
+      "id": "arm-fi-town-853",
+      "name": "Turku",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Turku.vaakuna.svg",
+        "Turku.vaakuna.svg"
+      ],
+      "publicDomain": true,
+      "market": "fi"
+    },
+    {
+      "id": "arm-dk-town-101",
+      "name": "København",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_segl_1296.jpg",
+        "København segl 1296.jpg"
+      ],
+      "credit": "Julius Magnus Petersen",
+      "publicDomain": true,
+      "market": "dk"
+    },
+    {
+      "id": "arm-dk-town-217",
+      "name": "Helsingør",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Helsing%C3%B8rs_v%C3%A5ben_1584.png",
+        "Helsingørs våben 1584.png"
+      ],
+      "credit": "Anders Thiset",
+      "publicDomain": true,
+      "market": "dk"
+    },
+    {
+      "id": "arm-dk-town-259",
+      "name": "Køge",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:K%C3%B8ges_v%C3%A5ben_1421.png",
+        "Køges våben 1421.png"
+      ],
+      "credit": "Anders Thiset",
+      "publicDomain": true,
+      "market": "dk"
+    },
+    {
+      "id": "arm-dk-town-370",
+      "name": "Næstved",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:N%C3%A6stveds_v%C3%A5ben_1421.png",
+        "Næstveds våben 1421.png"
+      ],
+      "credit": "Anders Thiset",
+      "publicDomain": true,
+      "market": "dk"
+    },
+    {
+      "id": "arm-dk-town-440",
+      "name": "Kerteminde",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Kertemindes_v%C3%A5ben_1535.png",
+        "Kertemindes våben 1535.png"
+      ],
+      "credit": "Anders Thiset",
+      "publicDomain": true,
+      "market": "dk"
+    },
+    {
+      "id": "arm-dk-town-751",
+      "name": "Aarhus",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:%C3%85rhus_v%C3%A5ben_1423.png",
+        "Århus våben 1423.png"
+      ],
+      "credit": "Anders Thiset",
+      "publicDomain": true,
+      "market": "dk"
+    },
+    {
+      "id": "arm-is-town-0000",
+      "name": "Reykjavík",
+      "source": [
+        "https://reykjavik.is/en/administration-governance-departments-department-services-and-innovation-instructions/leidbeiningar-hero-text",
+        "1815–1957"
+      ],
+      "credit": "Hans von Frisach",
+      "extraSources": [
+        [
+          "https://reykjavik.is/sites/default/files/merki_reykjavikur_gamla_2.jpg",
+          "Reykjavíkurborg"
+        ]
+      ],
+      "market": "is"
+    }
+  ]
+}

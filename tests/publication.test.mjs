@@ -58,6 +58,17 @@ test("Pages requires the hosted market, venue index, and cache headers to match 
   };
   assert.deepEqual(await verifyHostedMarket("ax", catalogue, { staging: true, request: request() }),
     { release, count: catalogue.facilities.length });
+  let first = true;
+  const hosted = request();
+  const intermittent = async (url, options) => {
+    if (first) {
+      first = false;
+      throw new TypeError("fetch failed", { cause: { code: "ECONNRESET" } });
+    }
+    return hosted(url, options);
+  };
+  assert.deepEqual(await verifyHostedMarket("ax", catalogue, { staging: true, request: intermittent }),
+    { release, count: catalogue.facilities.length });
   const badIndex = { ...index, ids: index.ids.slice(1) };
   await assert.rejects(verifyHostedMarket("ax", catalogue, { staging: true,
     request: request({ [base + "releases/" + release + "/facility-ids.v1.json"]: badIndex }) }), /index disagree/u);

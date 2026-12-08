@@ -1,15 +1,14 @@
 import "./style.css";
-import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketInfo, marketLanguage, marketPreferenceKey, marketRoute, markets, preferredMarket } from "./markets";
-import { locateMarket, marketChooserView, updateMarketSuggestion, type MarketSuggestion } from "./market-chooser";
+import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketHome, marketInfo, marketLanguage, marketRoute, markets, preferredMarket, saveMarketPreference } from "./markets";
+import { locateMarket, marketChooserView, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
 import { catalogueIntro } from "./market-translations";
-import { featuredNordicCities } from "./nordic-cities";
 import { addDays, localClock, planDateCount, swimDurations, time } from "./availability";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
 import appleMapsIcon from "./assets/apple-maps.svg";
 import googleMapsIcon from "./assets/google-maps.svg";
 import { firstVisibleCard, observeCardWindow } from "./card-window";
 import { updateCountyMapTooltips } from "./county-map";
-import { coveragePage, coveragePath, coverageSortOptions, coverageView, guideDirectoryScope, listedAreasParam, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
+import { coveragePage, coveragePath, coverageSortOptions, coverageView, featuredCityNavigation, guideDirectoryScope, listedAreasParam, readCoverageSort, readDirectoryArea, saveCoverageSort } from "./coverage-view";
 import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, radiusOptions, type Filters, type Sort } from "./directory";
 import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
@@ -29,7 +28,7 @@ import { operatorLogo } from "./operator-branding";
 import { formatLengths, installGuidance, isAppleMobile, languageFlags, settingsPreferenceKey, type DistanceUnits } from "./preferences";
 import { installPointerLight } from "./pointer-light";
 import { stockholmGuideText } from "./stockholm-50m-translations";
-import { longCourseOfficialLinks, stockholmCountyCode, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
+import { longCourseOfficialLinks, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
 import { spaCountyForPath, spaFacilities, spaPagePath, spaRegionIndexPath } from "./spa-guides";
 import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
@@ -97,7 +96,7 @@ let view: "list" | "map" = isPoolMap(location.pathname) || isGuideMap() || mapPr
 let guideOperator = "";
 let detailTab = savedDetailTab();
 let settings = restoreSettings();
-let marketSuggestion: MarketSuggestion = "idle";
+let marketLocationStatus: MarketLocationStatus = "idle";
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
 let favoritesCollapsed = restoreFavoritesCollapsed();
@@ -139,7 +138,7 @@ let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let returnListPosition: ExpandedListState | undefined;
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
-let modal: "settings" | "language" | "directory-picker" | "privacy" | "settings-privacy" | "photo" | "directions" | "update" | "report" | "filter-help" | "spa-visit-info" | "" = "";
+let modal: "settings" | "language" | "directory-picker" | "privacy" | "settings-privacy" | "settings-credits" | "photo" | "directions" | "update" | "report" | "filter-help" | "spa-visit-info" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
@@ -437,9 +436,6 @@ function shell(content: string) {
   const local = routedPath();
   const alternate = marketLanguage(marketRoute(location.pathname).path, activeMarket) ? "en" : marketInfo.language;
   const translatedUrl = pagePath(local, alternate) + location.search + location.hash;
-  const guideArm = municipalityForPath(local)?.code ?? (local === stockholmLongCoursePath ? stockholmCountyCode : spaCountyForPath(local));
-  const armCredit = !chooser && activeMarket === "se" && (guideArm || selectedFacility || !local || local === poolMapPath)
-    ? `<a href="${base}arms/credits.html${guideArm ? "#arm-" + guideArm : ""}">${e(imageCredits(locale))}</a>` : "";
   const translatedLink = !chooser && hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${alternate}" lang="${alternate}"${alternate === "en" ? ' data-english-page' : ""}>${e(languages[alternate])}</a>` : "";
   const languageLabel = t("language");
   const languageTooltip = locale === "en" ? languageLabel : `${translate("en", "language")} · ${languageLabel}`;
@@ -455,8 +451,8 @@ function shell(content: string) {
     </div>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div>${chooser ? "" : `<a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>`}${translatedLink}${armCredit}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a>${chooser ? "" : `<button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>`}${privacyLink()}</div>
-    ${chooser ? "" : `<p id="catalogue-age">${e(catalogueAge())}</p>`}
+  <footer class="footer"><div>${chooser ? "" : `<a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>`}${translatedLink}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a>${chooser ? "" : `<button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>`}${privacyLink()}</div>
+    ${chooser || isArmsCreditsPage() ? "" : `<p id="catalogue-age">${e(catalogueAge())}</p>`}
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
 }
@@ -621,13 +617,11 @@ function guideResultsView() {
 function catalogueView(activeView = view, sampleCard?: string) {
   const example = sampleCard !== undefined;
   const hasDaySpas = activeMarket === "se" || Boolean(catalogue && spaFacilities(catalogue.facilities).length);
-  const cityLinks = featuredNordicCities(activeMarket)
-    .map(city => `<a href="${pagePath(city.path)}">${e(city.name)}</a>`);
   return `<div class="directory">
     <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${e(catalogueIntro(locale, activeMarket))}</p>
     <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a>
       ${hasDaySpas ? ` <span aria-hidden="true">·</span> <a href="${pagePath(spaPagePath())}">${e(spaGuideText(locale).title)}</a>` : ""}</p>
-    ${cityLinks.length ? `<nav class="coverage-note" aria-label="${tHtml("location")}">${cityLinks.join(' <span aria-hidden="true">·</span> ')}</nav>` : ""}</div>
+    ${featuredCityNavigation(t("location"))}</div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <div class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${example ? "" : e(filters.query)}">
       <button type="button" class="icon-button search-clear" data-action="clear-search" aria-label="${tHtml("clearSearch")}"${example || !filters.query ? " hidden" : ""}>${icon("close", 19)}</button>
@@ -724,10 +718,17 @@ function nearestCoverageArea() {
 }
 
 function render({ restoreSearchFocus = true } = {}) {
+  if (isArmsCreditsPage()) {
+    const title = imageCredits(locale);
+    document.title = `${title} · Voltura Swim`;
+    root.innerHTML = shell(`<div class="title"><h1>${e(title)}</h1></div><div id="arms-credits"></div>`);
+    loadArmsCredits(root.querySelector<HTMLElement>("#arms-credits")!, location.hash.slice(1));
+    return;
+  }
   if (isMarketChooser()) {
     document.title = `${t("chooseMarket")} · Voltura Swim`;
     root.innerHTML = shell(marketChooserView(locale));
-    updateMarketSuggestion(root, locale, marketSuggestion);
+    updateMarketLocationStatus(root, locale, marketLocationStatus);
     scheduleScrollUpdate();
     return;
   }
@@ -1726,9 +1727,10 @@ function showReportForm(correction?: Facility, reportMunicipality?: string) {
 }
 
 function requestDialogClose() {
-  if (modal === "settings-privacy") {
+  if (modal === "settings-privacy" || modal === "settings-credits") {
+    const action = modal === "settings-privacy" ? "privacy" : "arms-credits";
     showSettings();
-    dialog.querySelector<HTMLButtonElement>('[data-action="privacy"]')?.focus();
+    dialog.querySelector<HTMLButtonElement>(`[data-action="${action}"]`)?.focus();
     return;
   }
   const form = dialog.querySelector<HTMLFormElement>("#pool-report");
@@ -1941,11 +1943,35 @@ function showSettings(showInstall = false) {
     </div>${installation}
     ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${icon("route")}${e(replayTourLabel[locale])}</button>` : ""}
     ${appUpdates ? `<button class="button" data-action="check-update">${icon("refresh")}${tHtml("checkUpdates")}</button>` : ""}
-    ${privacyLink(true)}</div>`);
+    ${privacyLink(true)}
+    <button type="button" class="text-button info-link" data-action="arms-credits" aria-haspopup="dialog">${icon("photo", 18)}${e(imageCredits(locale))}</button>
+    </div>`);
 }
 
 function privacyLink(inSettings = false) {
-  return `<button type="button" class="text-button privacy-link" data-action="privacy" aria-haspopup="dialog">${inSettings ? icon("shield", 18) : ""}${e(privacyNotice[locale].title)}</button>`;
+  return `<button type="button" class="text-button info-link" data-action="privacy" aria-haspopup="dialog">${inSettings ? icon("shield", 18) : ""}${e(privacyNotice[locale].title)}</button>`;
+}
+
+function isArmsCreditsPage() {
+  return location.pathname === base + "arms/credits.html";
+}
+
+function showArmsCredits() {
+  modalContent("settings-credits", imageCredits(locale), '<div id="settings-arms-credits"></div>', t("back"));
+  dialog.querySelector<HTMLElement>('[data-action="close"]')?.focus({ preventScroll: true });
+  loadArmsCredits(dialog.querySelector<HTMLElement>("#settings-arms-credits")!);
+}
+
+function loadArmsCredits(target: HTMLElement, anchor = "") {
+  const language = locale;
+  target.innerHTML = `<p role="status">${tHtml("loading")}</p>`;
+  void import("./arms-credits").then(({ armsCredits }) => {
+    if (!target.isConnected) return;
+    target.innerHTML = armsCredits(language, anchor);
+    if (anchor) target.querySelector("#" + CSS.escape(anchor))?.scrollIntoView();
+  }).catch(() => {
+    target.innerHTML = `<p role="status">${e(translate(language, "failed"))}</p>`;
+  });
 }
 
 function showPrivacy() {
@@ -2458,9 +2484,19 @@ document.addEventListener("pointerdown", event => {
 document.addEventListener("click", event => {
   const target = event.target as Element;
   const sameTab = !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+  const chooserView = target.closest<HTMLAnchorElement>("a[data-chooser-view]");
+  if (chooserView && sameTab && !event.defaultPrevented) {
+    event.preventDefault();
+    if (chooserView.href !== location.href) {
+      history.pushState(history.state, "", chooserView.href);
+      render({ restoreSearchFocus: false });
+      root.querySelector<HTMLElement>('a[data-chooser-view][aria-current="page"]')?.focus({ preventScroll: true });
+    }
+    return;
+  }
   const market = target.closest<HTMLElement>("a[data-market]")?.dataset.market;
   if (market && isMarket(market) && sameTab) {
-    try { localStorage.setItem(marketPreferenceKey, market); } catch {}
+    saveMarketPreference(market);
   }
   const link = target.closest('a:is([href*="view=map"], [href*="/map/"]):not([data-nav], [download], [target]:not([target="_self"]))');
   if (link && sameTab && !event.defaultPrevented) {
@@ -2681,12 +2717,20 @@ document.addEventListener("click", event => {
   if (action === "suggest-correction" && venue) showReportForm(venue);
   if (action === "settings" || action === "install") showSettings(action === "install");
   if (action === "language") showLanguagePicker(clicked);
-  if (action === "suggest-market" && marketSuggestion !== "locating") {
-    marketSuggestion = "locating";
-    updateMarketSuggestion(root, locale, marketSuggestion);
+  if (action === "suggest-market" && marketLocationStatus !== "locating") {
+    marketLocationStatus = "locating";
+    updateMarketLocationStatus(root, locale, marketLocationStatus);
     void locateMarket().then(state => {
-      marketSuggestion = state;
-      updateMarketSuggestion(root, locale, marketSuggestion);
+      if (isMarket(state)) {
+        marketLocationStatus = "idle";
+        if (isMarketChooser()) {
+          saveMarketPreference(state);
+          location.assign(marketHome(state));
+        }
+        return;
+      }
+      marketLocationStatus = state;
+      updateMarketLocationStatus(root, locale, marketLocationStatus);
     });
   }
   if (action === "toggle-color-mode") {
@@ -2722,6 +2766,7 @@ document.addEventListener("click", event => {
     else if (language) changeLanguage(language);
   }
   if (action === "privacy") showPrivacy();
+  if (action === "arms-credits") showArmsCredits();
   if (action === "replay-tour") void openWelcomeTour(true);
   if (action === "close") requestDialogClose();
   if (action === "check-update") void checkUpdates();
@@ -2989,7 +3034,7 @@ async function loadSourceCopy() {
 }
 
 async function loadCatalogue(showBusy = true) {
-  if (isMarketChooser() || fetchingCatalogue) return;
+  if (isMarketChooser() || isArmsCreditsPage() || fetchingCatalogue) return;
   fetchingCatalogue = true;
   clearTimeout(retryTimer);
   // The county map can be used while the catalogue loads. Keep its active link focused.

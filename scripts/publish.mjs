@@ -57,6 +57,9 @@ const { revision, locations } = await publishSearchPages({ dist, template, base,
 await publishMarketPages({ dist, template, base, site, revision, catalogues: marketCatalogues, locations, production: site === canonical });
 const fallback = template.replace("</head>", '<meta name="robots" content="noindex">\n  </head>');
 await writeFile(new URL("404.html", dist), withAppRevision(fallback, revision));
+const creditsPage = fallback.replace("<title>Voltura Swim</title>", "<title>Image credits · Voltura Swim</title>")
+  .replaceAll(site + '/"', site + '/arms/credits.html"');
+await writeFile(new URL("arms/credits.html", dist), withAppRevision(creditsPage, revision));
 await writeFile(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locations.map(url => `  <url><loc>${html(url)}</loc></url>`).join("\n")}

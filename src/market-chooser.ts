@@ -1,49 +1,72 @@
 import { escape as e } from "./html.ts";
 import { icon } from "./icons.ts";
 import { translate, type Language } from "./i18n.ts";
+import { acquireLocation, refineLocation, type LocationFix } from "./location.ts";
 import { updateLocationStatus } from "./location-status.ts";
-import { availableMarkets, localizedMarketName, marketFlag, marketHome, markets, type Market } from "./markets.ts";
+import { marketMap } from "./market-map";
+import { availableMarkets, localizedMarketName, marketChooser, marketFlag, marketHome, markets, type Market } from "./markets.ts";
 
-export type MarketSuggestion = "idle" | "locating" | "unavailable" | "failed" | Market;
+export type MarketLocationStatus = "idle" | "locating" | "unavailable" | "failed";
 
 export function marketChooserView(locale: Language) {
+  const map = new URLSearchParams(location.search).get("view") === "map";
   return `<div class="market-chooser">
     <div class="title"><h1 id="market-heading">${e(translate(locale, "chooseMarket"))}</h1></div>
-    <button class="button" type="button" id="suggest-market" data-action="suggest-market"
-      ${availableMarkets.length < 2 ? "hidden" : ""}>${icon("nearby", 17)}${e(translate(locale, "useLocation"))}</button>
+    <div class="market-chooser-controls">
+      <nav class="tabs county-switch" aria-labelledby="market-heading">
+        <a class="button" href="${marketChooser()}" data-chooser-view${map ? "" : ' aria-current="page"'}>${icon("list", 20)}${e(translate(locale, "list"))}</a>
+        <a class="button" href="${marketChooser()}&amp;view=map" data-chooser-view${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(translate(locale, "map"))}</a>
+      </nav>
+      <button class="button" type="button" id="suggest-market" data-action="suggest-market"
+        ${availableMarkets.length < 2 ? "hidden" : ""}>${icon("nearby", 17)}${e(translate(locale, "useLocation"))}</button>
+    </div>
     <div id="market-status" role="status" aria-atomic="true"></div>
-    <ul class="coverage-list" role="list">${availableMarkets.map(market => {
+    ${map ? marketMap(locale) : `<ul class="coverage-list" role="list">${availableMarkets.map(market => {
       const { native, language } = markets[market];
       const name = localizedMarketName(market, locale);
       const localName = name === native ? "" : ` · <span lang="${language}">${e(native)}</span>`;
-      return `<li><a href="${marketHome(market)}" data-market="${market}"><span class="coverage-place market-place">${marketFlag(market)}<span>${e(name)}${localName}</span></span><span class="market-suggestion" hidden>${e(translate(locale, "suggestedMarket"))}</span></a></li>`;
-    }).join("")}</ul>
+      return `<li><a href="${marketHome(market)}" data-market="${market}"><span class="coverage-place market-place">${marketFlag(market)}<span>${e(name)}${localName}</span></span></a></li>`;
+    }).join("")}</ul>`}
   </div>`;
 }
 
-export function updateMarketSuggestion(root: HTMLElement, locale: Language, state: MarketSuggestion) {
+export function updateMarketLocationStatus(root: HTMLElement, locale: Language, state: MarketLocationStatus) {
   const status = root.querySelector<HTMLElement>("#market-status");
   if (!status) return;
   root.querySelector("#suggest-market")?.setAttribute("aria-disabled", String(state === "locating"));
-  for (const badge of root.querySelectorAll<HTMLElement>(".market-suggestion")) {
-    badge.hidden = badge.closest("a")?.dataset.market !== state;
-  }
   const tone = state === "unavailable" || state === "failed" ? "warning" : state === "locating" ? "info" : undefined;
   const message = state === "idle" ? "" : state === "locating" ? translate(locale, "findingLocation")
-    : state === "unavailable" ? translate(locale, "marketLocationUnavailable")
-    : state === "failed" ? translate(locale, "marketSuggestionFailed")
-    : translate(locale, "marketSuggested", { market: localizedMarketName(state, locale) });
+    : state === "unavailable" ? translate(locale, "marketLocationUnavailable") : translate(locale, "marketSuggestionFailed");
   updateLocationStatus(status, message, tone);
 }
 
-export async function locateMarket(): Promise<MarketSuggestion> {
-  if (!navigator.geolocation) return "unavailable";
+export async function locateMarket(): Promise<Market | "failed" | "unavailable"> {
+  const geo = navigator.geolocation;
+  if (!geo) return "unavailable";
+  let permission: PermissionStatus | undefined;
+  void navigator.permissions?.query({ name: "geolocation" }).then(value => { permission = value; }, () => {});
   try {
-    const position = await new Promise<GeolocationPosition>((resolve, reject) =>
-      navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 8000, maximumAge: 0 }));
-    const { suggestMarket } = await import("./market-location.ts");
-    const market = await suggestMarket(position.coords);
-    return market && availableMarkets.includes(market) ? market : "failed";
+    const [fix, { suggestMarket }] = await Promise.all([
+      new Promise<LocationFix | undefined>(resolve => acquireLocation(geo, resolve, () => resolve(undefined), () => permission?.state)),
+      import("./market-location.ts"),
+    ]);
+    if (!fix) return "unavailable";
+    const identify = ({ point: [latitude, longitude], accuracy }: LocationFix) =>
+      suggestMarket({ latitude, longitude, accuracy });
+    const market = identify(fix);
+    if (market) return availableMarkets.includes(market) ? market : "failed";
+    return await new Promise(resolve => {
+      let stop: (() => void) | undefined;
+      let found = false;
+      stop = refineLocation(geo, fix, improved => {
+        const suggestion = identify(improved);
+        if (!suggestion) return;
+        found = true;
+        resolve(availableMarkets.includes(suggestion) ? suggestion : "failed");
+        stop?.();
+      }, () => resolve("failed"));
+      if (found) stop?.();
+    });
   } catch {
     return "failed";
   }
