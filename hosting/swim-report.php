@@ -36,6 +36,10 @@ function reportPayload(string $body): ?array
     if ($type !== 'missing' && $type !== 'correction') {
         return null;
     }
+    $market = $input['market'] ?? 'se';
+    if (!in_array($market, ['se', 'ax', 'no', 'fi', 'dk', 'is'], true)) {
+        return null;
+    }
     $name = reportText($input, 'name', 120);
     $municipality = reportText($input, 'municipality', 90);
     // URL encoding can expand a 500-character input before it reaches PHP.
@@ -55,12 +59,18 @@ function reportPayload(string $body): ?array
         }
     }
     $report = compact('name', 'municipality', 'website', 'details');
+    if ($market !== 'se') {
+        $report['market'] = $market;
+    }
     return $correction ? $report + ['type' => $type] : $report;
 }
 
 function sendPoolReport(array $report): bool
 {
     $message = "Pool: {$report['name']}\nMunicipality: {$report['municipality']}";
+    if (isset($report['market'])) {
+        $message .= "\nCatalogue: " . strtoupper($report['market']);
+    }
     if ($report['website'] !== '') {
         $message .= "\nOfficial website: {$report['website']}";
     }

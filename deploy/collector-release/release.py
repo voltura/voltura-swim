@@ -44,7 +44,9 @@ def role(path):
     if (path in {".node-version", ".npmrc", "package.json", "package-lock.json"}
             or path.startswith("deploy/lenovo-refresh/")):
         return "protected"
-    if path in {SEED, SCHEMA, PHOTOS, "src/availability.ts", "src/model.ts", "src/catalogue-schema.d.mts"}:
+    if path in {SEED, SCHEMA, PHOTOS, "src/availability.ts", "src/model.ts", "src/markets.ts", "src/catalogue-schema.d.mts"}:
+        return "collector"
+    if re.fullmatch(r"public/pilots/(ax|no|fi|dk|is)/catalog\.v1\.json", path):
         return "collector"
     if re.fullmatch(r"data/[a-z0-9-]+\.json", path):
         return "collector"
@@ -125,7 +127,9 @@ def prepare(folder, baseline, previous, revision, base_tree, target):
         data = checked_blob(revision, path, digest, previous)
         if path.endswith(".json"):
             json.loads(data)
-        (app / path).write_bytes(data)
+        file = app / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(data)
         if path.endswith((".mjs", ".ts")) and base_tree.get(path) != target[path]:
             subprocess.run([baseline / "node/bin/node", "--check", app / path], check=True, timeout=20)
     # Check the seed against the schema it will ship with, with no writes or network.

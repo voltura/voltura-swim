@@ -1,0 +1,375 @@
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import test from "node:test";
+import { parseCopenhagenPool } from "../scripts/copenhagen-pool.mjs";
+import { parseGodby } from "../scripts/godby-pool.mjs";
+import { hoursFor } from "../src/availability.ts";
+import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
+import { publishMarketPages } from "../scripts/market-pages.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { parseMariebad } from "../scripts/mariebad.mjs";
+import { parseOsloPool } from "../scripts/oslo-pool.mjs";
+import { parseOdensePool } from "../scripts/odense-pool.mjs";
+import { bergenHoursUrl, parseAarhusPool, parseBergenPool, parseStavangerPool } from "../scripts/nordic-public-hours.mjs";
+import { parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
+  reykjavikHoursUrl } from "../scripts/finnish-icelandic-pool-hours.mjs";
+import { geographyForMarket } from "../src/market-geography.ts";
+import { suggestMarket } from "../src/market-location.ts";
+import { marketLanguage, marketRoute } from "../src/markets.ts";
+
+const pilot = async code => JSON.parse(await readFile(new URL(`../public/pilots/${code}/catalog.v1.json`, import.meta.url), "utf8"));
+
+test("market guides have unique canonicals and only published pages have hreflang and sitemap entries", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "swim-market-pages-"));
+  const dist = pathToFileURL(directory + "/");
+  const site = "https://swim.voltura.se";
+  const locations = [];
+  const template = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const ax = await pilot("ax");
+  const is = await pilot("is");
+  try {
+    await publishMarketPages({ dist, template, base: "/", site, revision: "test", locations, production: true,
+      catalogues: [{ market: "ax", snapshot: ax, pilot: false }, { market: "is", snapshot: is, pilot: true }] });
+    const read = path => readFile(new URL(path + "index.html", dist), "utf8");
+    const en = "ax/municipalities/478/";
+    const sv = "ax/sv/municipalities/478/";
+    for (const path of [en, sv]) {
+      const page = await read(path);
+      assert(page.includes(`rel="canonical" href="${site}/${path}"`));
+      assert(page.includes(`hreflang="en" href="${site}/${en}"`));
+      assert(page.includes(`hreflang="sv" href="${site}/${sv}"`));
+      assert(page.includes(`hreflang="x-default" href="${site}/${en}"`));
+      assert(page.includes("Mariebad"));
+      assert(locations.includes(`${site}/${path}`));
+    }
+    const preview = await read("is/municipalities/0000/");
+    assert(preview.includes('name="robots" content="noindex"'));
+    assert(!preview.includes('rel="alternate"'));
+    assert(locations.every(url => !url.startsWith(site + "/is/")));
+    assert.equal(new Set(locations).size, locations.length);
+    assert((await read("")).includes('name="google-site-verification"'));
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("Espoo distinguishes the ticket gate, pool exit and unconfirmed holiday dates", () => {
+  const html = `<main><p>Kassan aukioloajat:<br>– ma-pe 7.00-20.00<br>– la-su 9.00-19.00<br>
+    Jouluaatto: 24.12.2026 - 6.00-11.00<br>Joulupäivä: 25.12.2026 suljettu</p>
+    <p>Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen.</p></main>`;
+  const source = { url: "https://example.test/leppavaaran-uimahalli", checkedAt: "2026-12-07T17:00:00Z" };
+  const { hours: [swim, entry], exceptions } = parseFinnishCityPool(html, source, "fi-leppavaaran-uimahalli");
+  const section = { exceptions, holidays: [] };
+  assert.deepEqual(hoursFor(section, swim, "2026-12-24"), [{ start: 360, end: 700 }]);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-24"), [{ start: 360, end: 660 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-25"), []);
+  assert.equal(hoursFor(section, swim, "2027-01-01"), null);
+});
+
+test("Oulu applies dated Christmas hours and withholds contradictory weekday hours", () => {
+  const html = `<div><h3>Aukioloajat:</h3><table>
+    ${["ma", "ti", "ke", "to", "pe", "la", "su"].map(day =>
+      `<tr><td>${day}</td><td>klo 6.15 - 22.00</td><td>${day === "su" ? "suljettu" : ""}</td></tr>`).join("")}</table>
+    <p>ti-pe 22. - 25.12.2026 suljettu<br>la 26.12. ja su 27.12. avoinna klo 8.00 - 15.15<br>
+    to 31.12.2026 avoinna klo 6.15 - 15.00<br>pe 1.1.2027 suljettu</p>
+    <p>Palvelupiste suljetaan ja sisäänpääsy päättyy tuntia ennen hallin sulkeutumista. Uinti- ja kuntoiluaika päättyy 30 minuuttia ennen hallin sulkemista.</p></div>`;
+  const source = { url: "https://example.test/oulu", checkedAt: "2026-12-07T17:00:00Z" };
+  const { hours: [swim, entry], exceptions } = parseOuluPool(html, source);
+  const section = { exceptions, holidays: [] };
+  assert.equal(hoursFor(section, swim, "2026-12-13"), null);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-22"), []);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-27"), [{ start: 480, end: 885 }]);
+  assert.deepEqual(hoursFor(section, entry, "2026-12-27"), [{ start: 480, end: 855 }]);
+  assert.equal(hoursFor(section, swim, "2027-01-06"), null);
+  const directory = `<div class="service-hours-item"><div>lauantai-sunnuntai 6.15–22.00</div></div>
+    <div class="service-hours-item"><span class="service-hours-item-title"><span>6.1.2027</span>
+    <span>loppiainen</span></span><div>7.00–15.30</div></div>`;
+  const verified = parseOuluPool(html, source, directory);
+  const verifiedSection = { exceptions: verified.exceptions, holidays: [] };
+  assert.deepEqual(hoursFor(verifiedSection, swim, "2026-12-13"), [{ start: 375, end: 1290 }]);
+  assert.deepEqual(hoursFor(verifiedSection, entry, "2027-01-06"), [{ start: 420, end: 870 }]);
+});
+
+test("Hafnarfjörður reads each pool's holiday table independently of its regular week", () => {
+  const html = `<main><ul>${[["Mánudaga - föstudaga", "06:30 – 21:00"], ["Laugardag - sunnudag", "Lokað"]]
+    .map(([days, time]) => `<li><span class="days">${days}</span><span class="time">${time}</span></li>`).join("")}</ul>
+    <table><tr><th>Frídagar</th><th>Opnunartímar</th></tr>
+    ${["Þorláksmessa", "Aðfangadagur jóla", "Jóladagur", "Annar í jólum", "Gamlársdagur", "Nýársdagur"]
+    .map((day, i) => `<tr><td>${day}</td><td>${i % 3 === 2 ? "Lokað" : "06:30–11.00"}</td></tr>`).join("")}</table></main>`;
+  const source = { url: "https://example.test/pool", checkedAt: "2026-12-07T17:00:00Z" };
+  const { hours: [swim], exceptions } = parseHafnarfjordurPool(html, source, "is-sundholl-hafnarfjardar");
+  const section = { exceptions, holidays: [] };
+  assert.deepEqual(hoursFor(section, swim, "2026-12-19"), []);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-26"), [{ start: 390, end: 660 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-25"), []);
+  assert.throws(() => parseHafnarfjordurPool(html.replace("Jóladagur", "Páskadagur"), source, "is-sundholl-hafnarfjardar"),
+    /Missing Hafnarfjörður holiday/);
+});
+
+test("Reykjavík matches independent holiday columns and refuses missing holiday evidence", () => {
+  const columns = ["Árbæjarl.", "Breiðholtsl.", "Dalslaug", "Grafarvogsl.", "Klébergslaug", "Laugardalsl.", "Sundhöll", "Vesturbæjarl."];
+  const row = cells => "<tr>" + cells.map(cell => `<td>${cell}</td>`).join("") + "</tr>";
+  const html = `<div role="main"><h2>Afgreiðslutímar á almennum frídögum 2026</h2>
+    <table>${row(["", ...columns])}
+    ${["Mán.", "Þri.", "Mið.", "Fim.", "Fös.", "Lau.", "Sun."].map(d => row([d, ...columns.map(() => "06:30–22:00")])).join("")}</table>
+    <table>${row(["Frídagur", ...columns.slice().reverse()])}
+    ${["23. desember", "24. desember", "25. desember", "26. desember", "31. desember", "1. janúar"].map(d =>
+      row([d + " - frídagur 2027", ...columns.map((_, i) => i === 1 ? "Lokað" : "08:00–13:00")])).join("")}</table></div>`;
+  const source = { url: reykjavikHoursUrl, checkedAt: "2026-12-07T17:00:00Z" };
+  const { hours, exceptions } = parseReykjavikPool(html, source, "is-sundholl-reykjavikur");
+  assert.deepEqual(hoursFor({ exceptions, holidays: [] }, hours[0], "2026-12-25"), []);
+  assert.throws(() => parseReykjavikPool(html.replace("25. desember", "27. desember"), source, "is-sundholl-reykjavikur"),
+    /Missing exact Reykjavík holiday/);
+});
+
+test("Kópavogur marks Christmas Day unconfirmed when the pool's table omits it", () => {
+  const html = `<main><p>Vetrartími (1. október til 30. apríl)<br>Mánudaga til föstudaga kl. 06:30 til 22:00<br>
+    Laugar- og sunnudaga kl. 08:00 til 18:00</p><table><tr><th>Dagsetning</th><th>Opnunartími</th></tr>
+    ${["Þorláksmessa","Aðfangadagur","Annar í jólum","Gamlársdagur","Nýársdagur"].map(n => `<tr><td>${n}</td><td>08:00–12:00</td></tr>`).join("")}
+    </table></main>`;
+  const { hours, exceptions } = parseKopavogurPool(html, { url: "https://example.test", checkedAt: "2026-12-07T17:00:00Z" });
+  assert.equal(hoursFor({ exceptions, holidays: [] }, hours[0], "2026-12-25"), null);
+});
+
+test("Bergen publishes separate Ortun hours and keeps the previous check when a venue disappears", async () => {
+  const now = new Date("2026-12-07T17:00:00Z");
+  const source = { url: bergenHoursUrl, checkedAt: now.toISOString() };
+  const html = `<div class="accordion__item"><h2>Ortun svømmehall</h2>
+    <p>Treningsbasseng - temperatur: 27 grader</p>
+    <p>Onsdag: Klokken 18.00–21.30<br>Lørdag: Klokken 09.00–14.30<br>Søndag: Klokken 10.00–14.30</p>
+    <p>Opplæringsbasseng - temperatur: over 30 grader</p>
+    <p>Mandag: Klokken 14.30–17.30<br>Lørdag: Klokken 09.00–14.30<br>Søndag: Klokken 10.00–14.30</p></div>`;
+  const { hours } = parseBergenPool(html, source, "no-ortun");
+  assert.equal(hours[0].poolLength, 25);
+  assert.deepEqual(hours[0].week[0], []);
+  assert.deepEqual(hours[1].week[0], [{ start: 870, end: 1050 }]);
+  const snapshot = await pilot("no");
+  const facility = snapshot.facilities.find(item => item.id === "no-ortun");
+  const messages = [];
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities: [facility] }, {
+    now, download: async () => "<h2>Another pool</h2>", report: message => messages.push(message),
+  });
+  assert.deepEqual(result.facilities[0], facility);
+  assert.match(messages[0], /Ortun.*Missing named Bergen pool/);
+});
+
+test("Stavanger distinguishes pool exit and last admission and rejects a stale calendar", () => {
+  const days = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
+  const rows = days.map((day, i) => `<dt>${day}</dt>${i
+    ? '<dd class="openinghours__hours--closed">Stengt</dd>' : '<dd>16.00 – 21.00</dd>'}`).join("");
+  const html = `<main><div class="openinghours"><h2>Åpningstider</h2>
+    ${[50, 51, 52].map((week, i) => `<dl id="openinghours-week-${week}" class="openinghours__list ${i ? "" : "active"}">${rows}</dl>`).join("")}
+    <p class="openinghours__after">Billettsalget stenger en time før stengetid!</p>
+    <p>Alle må ut 30 minutter før hallen stenger.</p></div></main>`;
+  const source = { url: "https://example.test/hetlandshallen", checkedAt: "2026-12-07T17:00:00Z" };
+  const [swim, entry] = parseStavangerPool(html, source);
+  assert.deepEqual(swim.week[0], [{ start: 960, end: 1230 }]);
+  assert.deepEqual(entry.week[0], [{ start: 960, end: 1200 }]);
+  assert.throws(() => parseStavangerPool(html, { ...source, checkedAt: "2026-12-14T17:00:00Z" }), /out of date/);
+});
+
+test("Aarhus preserves the adult-only switch and applies exact holiday closures", () => {
+  const html = `<main><p>Billetsalget lukker 45 min. før lukketid. Vi kalder dig op af bassinerne 20 min.</p>
+    <h3>Åbningstider</h3><p>Mandag kl. 06.00-12.00<br>Tirsdag LUKKET<br>Onsdag kl. 06.00-12.00 + 15.00-18.00<br>
+    Torsdag kl. 15.00-18.00<br>Fredag kl. 06.00-12.00 + 15.00-18.00<br>
+    Lørdag kl. 10.00-15.00 + voksensvømning 15-18<br>Søndag kl. 10.00-15.00</p>
+    <h3>Juleåbningstider</h3><ul><li>21.-23. december kl. 10.00-15.00</li><li>24., 25. og 26. december LUKKET</li>
+    <li>27.-30. december kl. 10.00-15.00</li><li>31. december LUKKET</li><li>1. januar LUKKET</li></ul></main>`;
+  const source = { url: "https://example.test/gellerupbadet", checkedAt: "2026-12-07T17:00:00Z" };
+  const { hours, exceptions } = parseAarhusPool(html, source, "dk-gellerupbadet");
+  assert.deepEqual(hours[1].week[5], [{ start: 600, end: 900 }, {
+    start: 900, end: 1035, restricted: true, note: "Voksensvømning",
+  }]);
+  assert.deepEqual(hoursFor({ exceptions, holidays: [] }, hours[0], "2026-12-24"), []);
+});
+
+test("Denmark includes fallback-verified venues and preserves access and image safeguards", async () => {
+  const snapshot = await pilot("dk");
+  const section = id => snapshot.facilities.find(facility => facility.id === id).sections[0];
+  const vorbasse = section("dk-vorbasse-svoemmehal");
+  assert.equal(vorbasse.website, "https://vorbasse.dk/sport-fritid/fritidscenter/svoemmehal.html");
+  assert.equal(section("dk-islevbadet").memberSwimming, true);
+  assert.equal(section("dk-jyllinge-svoemmehal").closure.ongoing, true);
+  assert.doesNotThrow(() => validateMarketCatalogue("dk", snapshot));
+  vorbasse.photos = [{ url: "http://example.test/venue.jpg", source: vorbasse.website, caption: "Pool" }];
+  assert.throws(() => validateMarketCatalogue("dk", snapshot), /Invalid Swim catalogue/u);
+  vorbasse.photos[0].url = "https://example.test/venue.jpg";
+  vorbasse.photos[0].preview = "http://example.test/thumbnail.jpg";
+  assert.throws(() => validateMarketCatalogue("dk", snapshot), /Invalid Swim catalogue/u);
+});
+
+test("Copenhagen swim hours preserve split shifts and distinguish Tingbjerg's public weekends", () => {
+  const copenhagen = "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/";
+  const source = { url: copenhagen + "tingbjerg", checkedAt: "2026-12-06T23:10:00Z" };
+  const page = (rows) => `<main><table><tr><th></th><th>Åbningstider</th></tr>${rows}</table></main>`;
+  const weekend = "<tr><td>Lørdag - Søndag</td><td>12:00 - 16:00</td></tr>";
+  const [hours] = parseCopenhagenPool(page(weekend), source);
+  assert.equal(hours.validFrom, "2026-12-07");
+  assert.equal(hours.validTo, "2026-12-13");
+  assert.deepEqual(hours.week[4], []);
+  assert.deepEqual(hours.week[6], [{ start: 720, end: 960 }]);
+  const solstice = { ...source, url: copenhagen + "bellahoej-svoemmestadion" };
+  assert.throws(() => parseCopenhagenPool(page(weekend), solstice), /Incomplete/u);
+  const weekdays = "<tr><td>Mandag - Fredag</td><td>06:00 - 09:00<br>13:00 - 15:30</td></tr>";
+  assert.deepEqual(parseCopenhagenPool(page(weekdays + weekend), solstice)[0].week[0],
+    [{ start: 360, end: 540 }, { start: 780, end: 930 }]);
+});
+
+test("Odense swim calendars preserve closures and date each visible week across the year boundary", () => {
+  const days = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
+  const panel = (dates, active = "") => `<div class="item ${active}"><ul class="opening-hours">${dates.map((day, index) =>
+    `<li class="open-hours-day">${days[index]} <small>(${day})</small><span class="pull-right">${index ? "06:30 - 19:30" : "Lukket"}</span></li>`).join("")}</ul></div>`;
+  const weeks = panel(["28/12", "29/12", "30/12", "31/12", "01/01", "02/01", "03/01"], "active") +
+    panel(["04/01", "05/01", "06/01", "07/01", "08/01", "09/01", "10/01"]);
+  const html = `<div id="openinghour"><div id="week-carousel"><div class="carousel-inner">${weeks}</div></div></div>`;
+  const source = { url: "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-bolbro", checkedAt: "2026-12-31T12:00:00Z" };
+  const [first, second] = parseOdensePool(html, source);
+  assert.equal(first.validFrom, "2026-12-28");
+  assert.equal(first.validTo, "2027-01-03");
+  assert.equal(second.validFrom, "2027-01-04");
+  assert.deepEqual(first.week[0], []);
+  assert.deepEqual(first.week[1], [{ start: 390, end: 1170 }]);
+  assert.throws(() => parseOdensePool(html.replace("01/01", "02/01"), source), /Unexpected date/u);
+});
+
+test("market routes preserve Swedish paths and keep language inside each route", () => {
+  assert.deepEqual(marketRoute("/sv/bad/eriksdalsbadet/"), { market: "se", explicit: false, path: "sv/bad/eriksdalsbadet/" });
+  assert.deepEqual(marketRoute("/ax/sv/bad/mariebad/"), { market: "ax", explicit: true, path: "sv/bad/mariebad/" });
+  assert.equal(marketLanguage("sv/bad/yrjonkatu/", "fi"), "sv");
+  assert.equal(marketLanguage("map/", "is"), undefined);
+});
+
+test("official municipality codes have unique parents and Åland stands apart from mainland Finland", () => {
+  for (const [market, count] of [["no", 357], ["ax", 16], ["fi", 292], ["dk", 98], ["is", 61]]) {
+    const { regions, municipalities } = geographyForMarket(market);
+    const parents = new Set(regions.map(([code]) => code));
+    assert.equal(new Set(municipalities.map(([code]) => code)).size, count);
+    assert.ok(municipalities.every(([, , code]) => parents.has(code)), market);
+  }
+  assert.ok(geographyForMarket("ax").municipalities.some(([code, name]) => code === "478" && name === "Mariehamn"));
+  assert.ok(!geographyForMarket("fi").municipalities.some(([code]) => code === "478"));
+  assert.equal(geographyForMarket("dk", new Date("2026-12-31T22:59Z")).municipalities.find(([code]) => code === "101")[2], "084");
+  assert.equal(geographyForMarket("dk", new Date("2026-12-31T23:00Z")).municipalities.find(([code]) => code === "101")[2], "086");
+});
+
+test("country location suggestions cover all catalogues and decline uncertain or offshore fixes", async () => {
+  for (const [market, latitude, longitude] of [["ax", 60.1087, 19.9444], ["se", 59.33, 18.06], ["no", 59.91, 10.75],
+    ["fi", 60.17, 24.94], ["dk", 55.68, 12.57], ["is", 64.15, -21.94]]) {
+    assert.equal(await suggestMarket({ latitude, longitude, accuracy: 10 }), market);
+  }
+  assert.equal(await suggestMarket({ latitude: 59.1, longitude: 20.0, accuracy: 10 }), undefined);
+  assert.equal(await suggestMarket({ latitude: 60.1087, longitude: 19.9444, accuracy: 12000 }), undefined);
+  assert.equal(await suggestMarket({ latitude: 65.84, longitude: 24.14, accuracy: 3000 }), undefined);
+});
+
+test("unreviewed pilots cannot be published, and failed refreshes keep original timestamps", async () => {
+  const snapshot = await pilot("ax");
+  assert.throws(() => validateMarketCatalogue("no", snapshot), /Invalid Swim catalogue/u);
+  const unreviewed = { ...snapshot, coverage: snapshot.coverage.filter(entry => entry.municipalityCode !== "478") };
+  assert.throws(() => validateMarketCatalogue("ax", unreviewed, true), /coverage review/u);
+  const reported = [];
+  const result = await refreshNordicCatalogue(snapshot, { download: () => { throw new Error("HTTP 503"); }, report: message => reported.push(message) });
+  assert.deepEqual(result, snapshot);
+  assert.match(reported[0], /Mariebad.*mariehamn\.ax.*HTTP 503/u);
+});
+
+test("the national launch review covers the recorded inventory and permits timetable refreshes", async () => {
+  for (const market of ["ax", "dk", "fi", "is", "no"]) {
+    const snapshot = await pilot(market);
+    validateMarketCatalogue(market, snapshot, true);
+  }
+  const snapshot = await pilot("no");
+  snapshot.generatedAt = "2026-12-09T08:00:00.000Z";
+  snapshot.facilities.reverse();
+  const facility = snapshot.facilities.find(entry => entry.id === "no-badeparken-i-langesund");
+  facility.sections[0].sources.hours.checkedAt = snapshot.generatedAt;
+  validateMarketCatalogue("no", snapshot, true);
+
+  const section = facility.sections[0];
+  const checkedAt = section.sources.facts.checkedAt;
+  section.sources.facts.checkedAt = "";
+  assert.throws(() => validateMarketCatalogue("no", snapshot, true), /Missing dated source/u);
+  section.sources.facts.checkedAt = checkedAt;
+
+  facility.municipalityCode = "0301";
+  validateMarketCatalogue("no", snapshot);
+  assert.throws(() => validateMarketCatalogue("no", snapshot, true), /national review/u);
+});
+
+test("Mariebad separates last admission, timed exceptions and advance-ticket sessions", () => {
+  const days = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+  const regular = `<main><h1>Badhuset Mariebad</h1>
+    <p>Kassan stänger 1 timme före Mariebad stänger, och bassängerna 30 minuter innan stängning.
+    För morgonsimningen kl. 6.30-8.30 krävs förköpta biljetter.</p>
+    ${days.map((day, i) => `<div class="office-hours__item"><span class="office-hours__item-label">${day}:</span>
+      <span class="office-hours__item-slots">${i === 2 ? "06:30-08:30, " : ""}10:00-21:00</span></div>`).join("")}</main>`;
+  const holidays = `<main><h1>Avvikande öppettider för Mariebad</h1><table><tbody>
+    ${[20, 21, 22, 23, 24, 25].map(day => `<tr><td>${day}.12.26</td><td>Helgtid</td><td>${day === 24 ? "Stängt" : "10.00-18.00"}</td></tr>`).join("")}
+    </tbody></table></main>`;
+  const result = parseMariebad(regular, holidays, "2026-12-07T08:00:00Z");
+  assert.deepEqual(result.hours[0].week[0], [{ start: 600, end: 1230 }]);
+  assert.deepEqual(result.hours[1].week[0], [{ start: 600, end: 1200 }]);
+  assert.equal(result.hours[0].week[2][0].restricted, true);
+  assert.deepEqual(result.exceptions.find(item => item.kind === "swim" && item.from === "2026-12-24").intervals, []);
+});
+
+test("Oslo public swim windows end after ticket sales and expire at the end of each published week", () => {
+  const days = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
+  const html = `<main><section><h2 class="io-openinghours__title">Åpningstid—billettsalg</h2>
+    ${["07.12.2026–13.12.2026", "14.12.2026–20.12.2026", "21.12.2026–27.12.2026"].map(range => `<div role="tabpanel">
+      <div class="io-openinghours__datespan">${range}</div>
+      ${days.map(day => `<div class="io-openinghours__day"><span class="io-openinghours__day_title">${day}</span>
+        ${day === "Søndag" ? "Stengt" : '<time data-ods-dat-from="2026-12-07T07:30:00Z" data-ods-dat-to="2026-12-07T18:30:00Z"></time>'}
+        </div>`).join("")}</div>`).join("")}
+    <p>Bassenget stenger 30 minutter etter billettsalget.</p></section></main>`;
+  const hours = parseOsloPool(html, { url: "https://example.test/", checkedAt: "2026-12-07T08:00:00Z" });
+  assert.equal(hours.length, 6);
+  assert.equal(hours[1].validTo, "2026-12-13");
+  assert.deepEqual(hours[0].week[0], [{ start: 510, end: 1170 }]);
+  assert.deepEqual(hours[1].week[0], [{ start: 510, end: 1200 }]);
+  assert.deepEqual(hours[1].week[6], []);
+});
+
+
+test("the Åland audit covers each municipality and preserves access scope", async () => {
+  const snapshot = await pilot("ax");
+  assert.deepEqual(snapshot.coverage.map(({ municipalityCode }) => municipalityCode).sort(),
+    geographyForMarket("ax").municipalities.map(([code]) => code).sort());
+  assert.equal(snapshot.coverage.find(({ municipalityCode }) => municipalityCode === "043").status, "coverage verified");
+  assert.equal(snapshot.coverage.find(({ municipalityCode }) => municipalityCode === "478").status, "coverage verified");
+  validateMarketCatalogue("ax", snapshot, true);
+  for (const id of ["folkhalsans-allaktivitetshus", "havsvidden-poolhus", "hotell-adlon", "hotell-savoy", "karingsund-resort"]) {
+    const section = snapshot.facilities.find(facility => facility.id === "ax-" + id).sections[0];
+    assert.equal(section.reservationOnly, true);
+    if (id === "havsvidden-poolhus") {
+      assert.deepEqual(section.hours.map(({ kind }) => kind), ["entry"]);
+      assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-11"), [{ start: 900, end: 1200 }]);
+    } else {
+      assert.deepEqual(section.hours, []);
+    }
+    assert.ok(section.booking.length > 0);
+  }
+  assert.ok(snapshot.facilities.every(facility => facility.sections.some(section => section.location)));
+});
+
+test("Godby's lap-swim hours use holiday exceptions and decline an unverified summer edition", () => {
+  const html = `<h2>MÅNDAG, ONSDAG, TORSDAG 9.00 – 21.00</h2>
+    <h2>TISDAG, FREDAG 6.00 – 21.00</h2><h2>LÖRDAG, SÖNDAG 10.00 – 15.30</h2>`;
+  const notices = `<div><h1>Avvikande öppettider</h1>
+    <p>SIMHALLEN &amp; KASSAN stänger alltid 30 minuter före anläggningen</p>
+    <p>ÖPPETTIDER VINTERTID (1.9 – 24.5) Vardagar 09:00 – 21:30 Helg 10:00 – 16:00</p>
+    <p>Långfredagen STÄNGT Påskafton 10.00-16.00 Påskdagen 10.00-16.00 Annandag påsk 10.00-16.00
+    Valborgsmässoafton 09.00-17.00 Första maj STÄNGT Kristi himmelsfärd 10.00-16.00</p>
+    <p>JUL/NYÅR</p><p>23/12 09:00 – 16:00 24/12 – 27/12 STÄNGT 31/12 – 1/1 STÄNGT 6/1 10:00 – 16:00</p></div>`;
+  const result = parseGodby(html, notices, "2026-12-07T08:00:00Z");
+  const [hours] = result.hours;
+  assert.deepEqual(hoursFor(result, hours, "2026-12-08"), [{ start: 360, end: 1260 }]);
+  assert.deepEqual(hoursFor(result, hours, "2026-12-23"), [{ start: 540, end: 930 }]);
+  assert.deepEqual(hoursFor(result, hours, "2026-12-27"), []);
+  assert.deepEqual(hoursFor(result, hours, "2027-03-26"), []);
+  assert.equal(hoursFor(result, hours, "2027-05-25"), null);
+  assert.throws(() => parseGodby(html, notices, "2027-05-25T08:00:00Z"), /summer opening hours/u);
+});

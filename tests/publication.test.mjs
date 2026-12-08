@@ -3,8 +3,61 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { expired, nextRelease, publish, publishWithRetry, sftpRequest, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
+import { expired, inspectRelease, nextRelease, publish, publishWithRetry, sftpRequest, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
+import { verifyHostedMarket } from "../scripts/check-nordic-publication.mjs";
 import { facilityThumbnails } from "../src/photos.ts";
+
+test("an Åland candidate is isolated from Sweden and staging keeps the production review gate", async t => {
+  const directory = await mkdtemp(join(tmpdir(), "swim-aland-publication-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const snapshot = JSON.parse(await readFile(new URL("../public/pilots/ax/catalog.v1.json", import.meta.url), "utf8"));
+  const writeCandidate = async catalogue => {
+    await writeFile(join(directory, "catalog.v1.json"), JSON.stringify(catalogue));
+    await writeFile(join(directory, "facility-ids.v1.json"), JSON.stringify({
+      version: 1, generatedAt: catalogue.generatedAt, ids: catalogue.facilities.map(({ id }) => id).sort(),
+    }));
+  };
+  const preview = { ...snapshot, coverage: snapshot.coverage.map(entry => entry.municipalityCode === "478"
+    ? { ...entry, status: "in review" } : entry) };
+  await writeCandidate(preview);
+  assert.equal((await inspectRelease(directory, "ax", true)).catalogue.market, "ax");
+  await assert.rejects(inspectRelease(directory, "ax"), /Finish the municipality coverage review/);
+  await assert.rejects(inspectRelease(directory), /Invalid Swedish catalogue/);
+  await assert.rejects(inspectRelease(directory, "fi", true), /Invalid Swim catalogue for fi/);
+});
+
+test("Pages requires the hosted market, venue index, and cache headers to match its catalogue", async () => {
+  const catalogue = JSON.parse(await readFile(new URL("../public/pilots/ax/catalog.v1.json", import.meta.url), "utf8"));
+  const { generatedAt } = catalogue;
+  const release = "20261208T050000000Z";
+  const pointer = { version: 1, release, generatedAt, publishedAt: generatedAt };
+  const index = { version: 1, generatedAt, ids: catalogue.facilities.map(({ id }) => id).sort() };
+  const base = "https://voltura.se/swim/staging/data/ax/";
+  const request = (files = {}, headers = {}) => async (url, options) => {
+    assert.equal(options.headers.Origin, "https://swim.voltura.se");
+    const data = {
+      [base + "current.v1.json"]: pointer,
+      [base + "releases/" + release + "/catalog.v1.json"]: catalogue,
+      [base + "releases/" + release + "/facility-ids.v1.json"]: index,
+      ...files,
+    };
+    assert.ok(url in data, url);
+    return Response.json(data[url], {
+      headers: { "access-control-allow-origin": options.headers.Origin,
+        "cache-control": url.endsWith("/current.v1.json") ? "no-cache, max-age=0" : "public, max-age=31536000, immutable",
+        ...headers },
+    });
+  };
+  assert.deepEqual(await verifyHostedMarket("ax", catalogue, { staging: true, request: request() }),
+    { release, count: catalogue.facilities.length });
+  const badIndex = { ...index, ids: index.ids.slice(1) };
+  await assert.rejects(verifyHostedMarket("ax", catalogue, { staging: true,
+    request: request({ [base + "releases/" + release + "/facility-ids.v1.json"]: badIndex }) }), /index disagree/u);
+  const expected = { ...catalogue, facilities: catalogue.facilities.slice(1) };
+  await assert.rejects(verifyHostedMarket("ax", expected, { staging: true, request: request() }), /inventory differs/u);
+  await assert.rejects(verifyHostedMarket("ax", catalogue, { staging: true,
+    request: request({}, { "content-type": "text/html" }) }), /unexpected content type/u);
+});
 
 test("a newly uploaded dictionary waits, retries a delayed 404, and still requires matching bytes", async () => {
   const headers = { "access-control-allow-origin": "https://swim.voltura.se", "cache-control": "public, immutable" };

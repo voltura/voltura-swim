@@ -1,0 +1,18 @@
+{
+  "dk": {
+    "reviewedAt": "2026-12-08",
+    "inventorySha256": "cfe03d05efc9330b36703b485e66f693b2aa33f1119143f4b8f2c4fcf1e285d3"
+  },
+  "fi": {
+    "reviewedAt": "2026-12-08",
+    "inventorySha256": "a62fb156de78e71a6ecb91af96e063e08f93e6c7296882d66b383cca02664572"
+  },
+  "is": {
+    "reviewedAt": "2026-12-08",
+    "inventorySha256": "35c679b0bf0cdf05e6862a75917378b546db3a4bb00df166677d03f5ea73aace"
+  },
+  "no": {
+    "reviewedAt": "2026-12-08",
+    "inventorySha256": "30a8ecbbc3a1171fc2bafd4b21791aa8150215e10090ae3fa214ae22bff8e5ef"
+  }
+}

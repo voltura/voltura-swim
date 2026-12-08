@@ -1,3 +1,4 @@
+import { countyForMunicipality, municipalityAlias } from "./geography.ts";
 import { availability, fresh, localClock, minutesUntilLocalTime, plannedSwimWindows, swimProgrammeKey, type SharedSwimPlan } from "./availability";
 import { countyName, municipalityCode } from "./geography";
 import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Section } from "./model";
@@ -33,7 +34,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   const result = facilities.flatMap(facility => {
     if (facility.id === filters.exclude || filters.operator && facility.operator !== filters.operator) return [];
     const code = municipalityCode(facility);
-    if (filters.county && !code.startsWith(filters.county) || filters.municipality && code !== filters.municipality) return [];
+    if (filters.county && countyForMunicipality(code) !== filters.county || filters.municipality && code !== filters.municipality) return [];
     const candidateSections = filters.spa ? facility.sections.filter(section => section.spaSource) : facility.sections;
     if (!candidateSections.length || amenities.some(key => facilityAmenity(facility, key, visitTime.date, candidateSections).available !== true)) return [];
     const matchingPools = (section: Section) => section.pools.filter(pool => !pool.restricted && (!filters.length || swimmingLength(pool) === filters.length)
@@ -65,7 +66,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     });
     if (!sections.length) return [];
     if (terms.length) {
-      const searchable = foldSearchText([facility.name, facility.municipality, countyName(code.slice(0, 2)), facility.operator, facility.hotel,
+      const searchable = foldSearchText([facility.name, ...(facility.aliases ?? []), facility.municipality, municipalityAlias(code), countyName(countyForMunicipality(code)), facility.operator, facility.hotel,
         ...sections.flatMap(section => [section.name, section.spaName, section.address, section.district])].join(" "));
       if (!terms.every(term => searchable.includes(term))) return [];
     }

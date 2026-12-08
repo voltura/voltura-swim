@@ -45,3 +45,8 @@ jobs:
           fi
           npx playwright install --with-deps --only-shell chromium
           npm run test:browser
+      - name: Build the complete Nordic release
+        if: ${{ hashFiles('data/nordic-launch-reviews.json') != '' }}
+        run: npm run build
+        env:
+          VITE_SWIM_PUBLISHED_MARKETS: ax,dk,fi,is,no

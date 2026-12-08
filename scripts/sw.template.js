@@ -98,7 +98,7 @@ self.addEventListener("fetch", event => {
       try {
         const response = await fetch(event.request, { signal });
         if (response.status === 404) {
-          if (/^(?:sv\/)?bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
+          if (/^(?:(?:ax|no|fi|dk|is)\/)?(?:(?:sv|nb|fi|da|is)\/)?bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
           return response;
         }
         if (!response.ok) return await fallback() ?? response;

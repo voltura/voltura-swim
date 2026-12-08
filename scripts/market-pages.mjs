@@ -1,0 +1,102 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { municipalityGuideTitle } from "../src/guide-copy.ts";
+import { geographyForMarket } from "../src/market-geography.ts";
+import { escape as e, href } from "../src/html.ts";
+import { languages, translate } from "../src/i18n.ts";
+import { localizedMarketName, marketFlag, markets } from "../src/markets.ts";
+import { publicLapLengths } from "../src/model.ts";
+import { featuredNordicCities } from "../src/nordic-cities.ts";
+import { withAppRevision } from "./search-pages.mjs";
+
+export async function publishMarketPages({ dist, template, base, site, revision, catalogues, locations, production }) {
+  const link = (path, name) => `<a href="${e(base + path)}">${e(name)}</a>`;
+  const list = entries => `<ul>${entries.map(entry => `<li>${entry}</li>`).join("")}</ul>`;
+  const publish = async ({ path, locale = "en", title, description = title, body, alternates, canonicalPath = path, index = true }) => {
+    const url = site + "/" + canonicalPath;
+    const fullTitle = e(`${title} · Voltura Swim`);
+    const markup = template
+      .replace('<html lang="en"', `<html lang="${locale}"`)
+      .replace("<title>Voltura Swim</title>", () => `<title>${fullTitle}</title>`)
+      .replace('property="og:title" content="Voltura Swim"', () => `property="og:title" content="${fullTitle}"`)
+      .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu, (_match, prefix) => prefix + e(description))
+      .replaceAll(site + '/"', e(url) + '"')
+      .replace("</head>", () => `${index ? "" : '<meta name="robots" content="noindex">'}
+        ${production && !path ? '<meta name="google-site-verification" content="IgaWcUJSeCeBDPc2B6g16qNweuWu149sjShGiNw_Cks">' : ""}
+        ${Object.entries(index ? alternates ?? {} : {}).map(([lang, other]) => `<link rel="alternate" hreflang="${lang}" href="${e(site + "/" + other)}">`).join("")}
+      </head>`)
+      .replace('<div id="app"></div>', () => `<div id="app"><main class="page" data-published-page><div class="title"><h1>${e(title)}</h1></div>${body}</main></div>`);
+    const directory = new URL(path, dist);
+    await mkdir(directory, { recursive: true });
+    await writeFile(new URL("index.html", directory), withAppRevision(markup, revision));
+    if (index && !locations.includes(url)) locations.push(url);
+  };
+
+  const published = catalogues.filter(({ pilot }) => !pilot);
+  if (!published.length) {
+    await publish({ path: "se/", title: "Swimming pools in Sweden", body: list([link("counties/", "Counties and municipalities")]),
+      canonicalPath: "", index: false });
+  }
+  await publish({ path: "se/sv/", locale: "sv", title: "Simhallar och bassängbad i Sverige", body: list([link("sv/", "Sverige")]),
+    canonicalPath: "sv/", index: false });
+  const chooser = ["se", ...published.map(({ market }) => market)].map(market =>
+    `<li><a href="${e(base + market + "/")}"><span class="coverage-place market-place">${marketFlag(market, base)}
+    <span>${e(markets[market].name)}</span></span></a></li>`).join("");
+  if (published.length) {
+    await publish({ path: "", title: "Choose a country or region", body: `<ul class="coverage-list" role="list">${chooser}</ul>` });
+  }
+  for (const { market, snapshot, pilot } of catalogues) {
+    const info = markets[market];
+    const geo = geographyForMarket(market);
+    const marketLanguages = market === "fi" ? ["en", "fi", "sv"] : ["en", info.language];
+    const byMunicipality = Map.groupBy(snapshot.facilities, facility => facility.municipalityCode);
+    const cities = featuredNordicCities(market);
+    for (const locale of marketLanguages) {
+      const prefix = lang => market + "/" + (lang === "en" ? "" : lang + "/");
+      const t = (message, values) => translate(locale, message, values);
+      const page = (relative, title, body, index = !pilot, description = title) => {
+        const alternates = Object.fromEntries(marketLanguages.map(lang => [lang, prefix(lang) + relative]));
+        const languageLinks = marketLanguages.filter(lang => lang !== locale).map(lang =>
+          `<a lang="${lang}" hreflang="${lang}" href="${e(base + alternates[lang])}">${e(languages[lang])}</a>`).join(" · ");
+        return publish({ path: prefix(locale) + relative, locale, title, description, body: body + `<p>${languageLinks}</p>`, index,
+          alternates: { ...alternates, "x-default": alternates.en } });
+      };
+      const venueUrl = facility => prefix(locale) + "bad/" + facility.id.slice(market.length + 1) + "/";
+      const venues = list(snapshot.facilities.map(facility => link(venueUrl(facility), facility.name)));
+      const marketName = localizedMarketName(market, locale);
+      const home = link(prefix(locale), marketName);
+      const regionsHome = link(prefix(locale) + "regions/", t("browseRegions"));
+      const regions = list(geo.regions.map(([code, name]) => link(prefix(locale) + "regions/" + code + "/", name)));
+      const cityLinks = cities.filter(city => byMunicipality.has(city.code))
+        .map(city => link(prefix(locale) + city.path, municipalityGuideTitle(locale, city.name)));
+      const guide = cityLinks.length ? list(cityLinks) : "";
+      await page("", municipalityGuideTitle(locale, marketName), guide + regions + venues);
+      await page("map/", `${t("map")} · ${municipalityGuideTitle(locale, marketName)}`, `<p>${home}</p>` + venues);
+      await page("regions/", `${t("browseRegions")} · ${marketName}`, `<p>${home}</p>` + regions);
+      for (const [region, name] of geo.regions) {
+        const municipalities = geo.municipalities.filter(([, , code]) => code === region);
+        await page(`regions/${region}/`, municipalityGuideTitle(locale, name), `<p>${regionsHome}</p>` +
+          list(municipalities.map(([code, label]) => link(prefix(locale) + `municipalities/${code}/`, label))),
+        !pilot && municipalities.some(([code]) => byMunicipality.has(code)));
+      }
+      for (const [code, name] of geo.municipalities) {
+        const facilities = byMunicipality.get(code) ?? [];
+        const path = `municipalities/${code}/`;
+        const map = link(prefix(locale) + path + "?view=map", t("map"));
+        await page(path, municipalityGuideTitle(locale, name), `<p>${home} · ${map}</p>` +
+          list(facilities.map(facility => {
+            const lengths = publicLapLengths(facility).map(length => `${new Intl.NumberFormat(locale).format(length)} m`);
+            return link(venueUrl(facility), facility.name) + (lengths.length ? ` · ${e(lengths.join(", "))}` : "");
+          })), !pilot && facilities.length > 0);
+      }
+      for (const facility of snapshot.facilities) {
+        const { address, website } = facility.sections[0];
+        const city = link(prefix(locale) + `municipalities/${facility.municipalityCode}/`, facility.municipality);
+        const lengths = publicLapLengths(facility).map(length => `${new Intl.NumberFormat(locale).format(length)} m`);
+        await page(venueUrl(facility).slice(prefix(locale).length), facility.name, `<p>${e(address ?? facility.municipality)}</p>
+          ${lengths.length ? `<p>${e(t("length"))} · ${e(lengths.join(", "))}</p>` : ""}
+          ${website && href(website) !== "#" ? `<p><a href="${href(website)}">${e(facility.operator || facility.name)}</a></p>` : ""}
+          <p>${city} · ${home}</p>`, !pilot, `${facility.name} · ${municipalityGuideTitle(locale, facility.municipality)}`);
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { placesThemes } from "./appearance";
+import { placesThemes } from "./appearance.ts";
 import type { Language, Message } from "./i18n";
 
 const openingFilterCopy: Record<Exclude<Language, "en">, string> = {

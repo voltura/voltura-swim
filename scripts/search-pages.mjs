@@ -61,7 +61,7 @@ export function withAppRevision(document, revision) {
   return document.replace("</head>", `<meta name="voltura-swim-revision" content="${revision}">\n  </head>`);
 }
 
-export async function publishSearchPages({ dist, template, base, site, catalogue, production, createRevision }) {
+export async function publishSearchPages({ dist, template, base, site, catalogue, production, international = false, createRevision }) {
   const facilities = [...catalogue.facilities].sort(byName);
   const byMunicipality = Map.groupBy(facilities, municipalityCode);
   const byCounty = Map.groupBy(facilities, facility => municipalityCode(facility).slice(0, 2));
@@ -80,8 +80,9 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     const alternate = swedish ? "en" : "sv";
     const format = new Intl.NumberFormat(language);
     const lengths = values => values.map(value => `${format.format(value)} m`).join(" · ");
-    const absolute = (path, lang = language) => site + "/" + relativePath(path, lang);
-    const pathFor = path => base + relativePath(path, language);
+    const relative = (path, lang) => international && !path && lang === "en" ? "se/" : relativePath(path, lang);
+    const absolute = (path, lang = language) => site + "/" + relative(path, lang);
+    const pathFor = path => base + relative(path, language);
     const link = (path, label) => `<a href="${html(pathFor(path))}">${html(label)}</a>`;
     const municipalityLink = ({ code, name }) => link(municipalityPagePath(code), municipalityGuideTitle(language, name));
     const spaLink = (county = "") => link(spaPagePath(county), spaGuideText(language, county).title);
@@ -96,10 +97,10 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       const pageTitle = html(`${title} · Voltura Swim`);
       const alternateLinks = languages.map(lang =>
         `<link rel="alternate" hreflang="${lang}" href="${html(absolute(path, lang))}">`);
-      if (production && !path && !swedish) {
+      if (production && !international && !path && !swedish) {
         alternateLinks.push('<meta name="google-site-verification" content="IgaWcUJSeCeBDPc2B6g16qNweuWu149sjShGiNw_Cks">');
       }
-      const languageLink = `<p><a lang="${alternate}" hreflang="${alternate}" href="${html(base + relativePath(path, alternate))}">${words.alternate}</a></p>`;
+      const languageLink = `<p><a lang="${alternate}" hreflang="${alternate}" href="${html(base + relative(path, alternate))}">${words.alternate}</a></p>`;
       const document = template
         .replace('<html lang="en"', `<html lang="${language}"`)
         .replace("<title>Voltura Swim</title>", () => `<title>${pageTitle}</title>`)
@@ -112,7 +113,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
           ${navigation}<div class="title"><h1>${html(heading)}</h1>${intro ? `<p>${html(intro)}</p>` : ""}</div>${body}${languageLink}
         </main></div>`)
         .replace("Enable JavaScript for live opening hours, filters and directions.", words.noScript);
-      const directory = new URL(relativePath(path, language), dist);
+      const directory = new URL(relative(path, language), dist);
       await mkdir(directory, { recursive: true });
       if (!path && !swedish) revision = createRevision(document);
       await writeFile(new URL("index.html", directory), withAppRevision(document, revision));

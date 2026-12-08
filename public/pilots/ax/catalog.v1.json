@@ -1,0 +1,1834 @@
+{
+  "version": 1,
+  "market": "ax",
+  "generatedAt": "2026-12-07T19:25:53.371Z",
+  "directories": [
+    {
+      "url": "https://visitaland.com/upplev/barn/bada-pa-aland/",
+      "checkedAt": "2026-12-07T14:42:13.411Z"
+    },
+    {
+      "url": "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210",
+      "checkedAt": "2026-12-07T14:42:13.411Z"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "ax-mariebad",
+      "name": "Mariebad",
+      "municipality": "Mariehamn",
+      "municipalityCode": "478",
+      "operator": "Mariehamns stad",
+      "directory": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+      "sections": [
+        {
+          "id": "ax-mariebad",
+          "name": "Mariebad",
+          "environment": "indoor",
+          "address": "Österleden 68, 22100 Mariehamn",
+          "website": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+          "hours": [
+            {
+              "label": "Motionssim",
+              "kind": "swim",
+              "source": {
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+                "checkedAt": "2026-12-07T19:03:18.556Z"
+              },
+              "validTo": "2027-12-31",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 510,
+                    "restricted": true,
+                    "note": "Förköpt biljett krävs"
+                  },
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 510,
+                    "restricted": true,
+                    "note": "Förköpt biljett krävs"
+                  },
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1050
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 930
+                  }
+                ]
+              ],
+              "notes": []
+            },
+            {
+              "label": "Kassa och insläpp",
+              "kind": "entry",
+              "source": {
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+                "checkedAt": "2026-12-07T19:03:18.556Z"
+              },
+              "validTo": "2027-12-31",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1020
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 900
+                  }
+                ]
+              ],
+              "notes": []
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-06",
+              "to": "2026-12-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-06",
+              "to": "2026-12-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2027-03-25",
+              "to": "2027-03-25",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ]
+            },
+            {
+              "from": "2027-03-25",
+              "to": "2027-03-25",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1020
+                }
+              ]
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-27",
+              "to": "2027-03-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ]
+            },
+            {
+              "from": "2027-03-27",
+              "to": "2027-03-27",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1020
+                }
+              ]
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2027-04-30",
+              "to": "2027-04-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ]
+            },
+            {
+              "from": "2027-04-30",
+              "to": "2027-04-30",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1020
+                }
+              ]
+            },
+            {
+              "from": "2027-05-01",
+              "to": "2027-05-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-01",
+              "to": "2027-05-01",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2027-06-09",
+              "to": "2027-06-09",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-06-09",
+              "to": "2027-06-09",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-06-25",
+              "to": "2027-06-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-06-25",
+              "to": "2027-06-25",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-06-26",
+              "to": "2027-06-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-06-26",
+              "to": "2027-06-26",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-06",
+              "to": "2027-12-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-12-06",
+              "to": "2027-12-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2027-12-24",
+              "to": "2027-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-24",
+              "to": "2027-12-24",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-25",
+              "to": "2027-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-25",
+              "to": "2027-12-25",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-26",
+              "to": "2027-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-26",
+              "to": "2027-12-26",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-31",
+              "to": "2027-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-12-31",
+              "to": "2027-12-31",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 900
+                }
+              ]
+            }
+          ],
+          "notices": [
+            {
+              "text": "Äventyrsdelen, inklusive barnbassängen och bubbelpoolen, är stängd för reparation. Motionsbassängen och terapibassängen är öppna enligt ordinarie schema.",
+              "url": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+              "ongoing": true,
+              "unavailableAmenities": [
+                "hotTub"
+              ]
+            }
+          ],
+          "pools": [
+            {
+              "name": "Motionsbassäng",
+              "kind": "lap",
+              "length": 25,
+              "lanes": 8,
+              "temperatureApproximate": 27,
+              "temperatureSource": {
+                "url": "https://www.mariehamn.ax/sites/default/files/attachments/guidedocument/folder-mariebad_web.pdf#page=2",
+                "checkedAt": "2026-12-07T00:00:00.000Z"
+              },
+              "lanesSource": {
+                "url": "https://www.mariehamn.ax/sites/default/files/attachments/guidedocument/folder-mariebad_web.pdf#page=2",
+                "checkedAt": "2026-12-07T00:00:00.000Z"
+              }
+            },
+            {
+              "name": "Terapibassäng",
+              "kind": "teaching"
+            }
+          ],
+          "booking": [
+            {
+              "title": "Biljettbutik",
+              "url": "https://kulturfritid.mariehamn.ax/ticketshop"
+            }
+          ],
+          "schedules": [],
+          "amenities": {
+            "classes": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/rekreationsbad-och-bassanger",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/rekreationsbad-och-bassanger",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/cafe-och-restaurang",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=24",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/relaxavdelning",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            }
+          },
+          "sources": {
+            "hours": {
+              "url": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+              "checkedAt": "2026-12-07T19:03:18.556Z"
+            },
+            "facts": {
+              "url": "https://www.mariehamn.ax/sites/default/files/attachments/guidedocument/folder-mariebad_web.pdf#page=2",
+              "checkedAt": "2026-12-07T00:00:00.000Z"
+            },
+            "status": {
+              "url": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+              "checkedAt": "2026-12-07T19:03:18.556Z"
+            },
+            "details": {
+              "url": "https://goo.gl/maps/2PgqF6PmLnZKGUQXA",
+              "checkedAt": "2026-12-07T12:09:28.305Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.mariehamn.ax/sites/default/files/attachments/guidedocument/folder-mariebad_web.pdf#page=2",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "accessibility": {
+              "url": "https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=24",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            }
+          },
+          "contact": {
+            "source": "https://www.mariehamn.ax/sites/default/files/attachments/guidedocument/folder-mariebad_web.pdf#page=2",
+            "phone": "+35818531650",
+            "email": "mariebad@mariehamn.ax"
+          },
+          "location": [
+            60.1087257,
+            19.9443918
+          ],
+          "visit": {
+            "notes": [
+              "Inträde utan vuxen i sällskap från 10 år. Medföljande vuxen ska vara minst 20 år.",
+              "Morgonsim från 16 år med förköpt biljett. Motionsbassängen bevakas inte kontinuerligt.",
+              "Relaxavdelningen kan bokas separat och nås med hiss. Kontrollera aktuell bassängtillgång vid bokning.",
+              "Äventyrsbadets vatten håller 30 °C enligt stadens badhusguide. Äventyrsdelen är stängd under reparationsarbetet.",
+              "Relaxavdelningens bubbelpool ingår i separat bokning. Äventyrsbadets bubbelpool är stängd för reparation."
+            ],
+            "links": [
+              {
+                "title": "Avvikande öppettider",
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/avvikande-oppettider-mariebad"
+              },
+              {
+                "title": "Trivselregler",
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/trivselregler"
+              },
+              {
+                "title": "Tillgänglighetsrapport",
+                "url": "https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=24"
+              },
+              {
+                "title": "Privat relax",
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/relaxavdelning"
+              },
+              {
+                "url": "https://www.mariehamn.ax/sites/default/files/attachments/guidedocument/folder-mariebad_web.pdf#page=2",
+                "title": "Badets bassänger"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/avgifter-och-biljetter",
+              "checkedAt": "2026-12-07T14:42:13.411Z",
+              "title": "Enkelbiljett",
+              "scope": "Badhuset, upp till tre timmar",
+              "prices": [
+                "Vuxna 10,30 €",
+                "Barn och unga 4–19 år, studerande och pensionärer 6,15 €",
+                "Vuxna vardagar före kl. 15, september–maj 6,15 €"
+              ],
+              "terms": [
+                "Barn under 4 år går in gratis med en betalande vuxen från 20 år. Visa studieintyg och ID för studeranderabatt."
+              ]
+            }
+          ],
+          "spaSource": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/relaxavdelning",
+          "spaName": "Mariebads relaxavdelning",
+          "photos": [
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mariebad_Mariehamn_%28Kenny_McFly%29.jpg/960px-Mariebad_Mariehamn_%28Kenny_McFly%29.jpg",
+              "source": "https://commons.wikimedia.org/wiki/File:Mariebad_Mariehamn_(Kenny_McFly).jpg",
+              "caption": "Mariebad",
+              "publisher": "Kenny McFly · CC BY-SA 3.0",
+              "cover": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ax-alands-idrottscenter",
+      "name": "Ålands Idrottscenter",
+      "municipality": "Finström",
+      "municipalityCode": "060",
+      "operator": "Ålands Idrottscenter",
+      "directory": "https://www.idrottscenter.com/simhall/",
+      "sections": [
+        {
+          "id": "ax-alands-idrottscenter",
+          "name": "Ålands Idrottscenter",
+          "environment": "indoor",
+          "address": "Bärvägen 5, 22410 Godby",
+          "website": "https://www.idrottscenter.com/simhall/",
+          "hours": [
+            {
+              "label": "Motionssim",
+              "kind": "swim",
+              "source": {
+                "url": "https://www.idrottscenter.com/simhall/",
+                "checkedAt": "2026-12-07T19:03:18.556Z"
+              },
+              "validFrom": "2026-09-01",
+              "validTo": "2027-05-24",
+              "week": [
+                [
+                  {
+                    "start": 540,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 930
+                  }
+                ]
+              ],
+              "notes": []
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-01",
+              "to": "2027-05-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-27",
+              "to": "2027-03-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-04-30",
+              "to": "2027-04-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 990
+                }
+              ]
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Motionsbassäng",
+              "kind": "lap",
+              "length": 25,
+              "lanes": 8,
+              "lanesSource": {
+                "url": "https://www.idrottscenter.com/simhall/",
+                "checkedAt": "2026-12-07T12:09:28.305Z"
+              },
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.idrottscenter.com/simhall/",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            {
+              "name": "Terapibassäng",
+              "kind": "teaching",
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.idrottscenter.com/simhall/",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            {
+              "name": "Barnbassäng",
+              "kind": "leisure",
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.idrottscenter.com/simhall/",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.idrottscenter.com/simhall/",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": true,
+              "source": {
+                "url": "https://www.idrottscenter.com/",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "classes": {
+              "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.idrottscenter.com/simhall/",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.idrottscenter.com/",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "contact": {
+            "phone": "+3581841555",
+            "email": "info@idrottscenter.com",
+            "source": "https://www.idrottscenter.com/kontakt/"
+          },
+          "visit": {
+            "notes": [
+              "En hinderbana brukar uppta bana 1–3. Kontrollera bokningsläget inför besöket.",
+              "Barn under 10 år och besökare som inte kan simma ska ha en simkunnig vuxen (20+) med sig.",
+              "Anpassad parkering, dörröppnare och bokningsbart omklädningsrum. Motionsbassängen och terapibassängen har ramper med räcken."
+            ],
+            "links": [
+              {
+                "title": "Simbassängens tider och banor",
+                "url": "https://www.idrottscenter.com/simhall/"
+              },
+              {
+                "title": "Avvikande öppettider",
+                "url": "https://www.idrottscenter.com/"
+              },
+              {
+                "title": "Prislista",
+                "url": "https://www.idrottscenter.com/priser/"
+              }
+            ]
+          },
+          "sources": {
+            "hours": {
+              "url": "https://www.idrottscenter.com/simhall/",
+              "checkedAt": "2026-12-07T19:03:18.556Z"
+            },
+            "facts": {
+              "url": "https://www.idrottscenter.com/simhall/",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "details": {
+              "url": "https://api.lipas.fi/v1/sports-places/505793",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "status": {
+              "url": "https://www.idrottscenter.com/",
+              "checkedAt": "2026-12-07T19:03:18.556Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.idrottscenter.com/simhall/",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "accessibility": {
+              "url": "https://www.idrottscenter.com/simhall/",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            }
+          },
+          "location": [
+            60.224562,
+            19.979174
+          ],
+          "admission": [
+            {
+              "url": "https://www.idrottscenter.com/wp-content/uploads/2026/02/17c65e76-2417-41bb-bf66-f53ebda5293a-0003-724x1024.png",
+              "checkedAt": "2026-12-07T14:42:13.411Z",
+              "title": "Engångsentré 2026",
+              "scope": "Simhall",
+              "prices": [
+                "Vuxna 10,50 €",
+                "Barn från 4 år och studerande 5,20 €",
+                "Pensionärer 6,20 €",
+                "Morgonsim för vuxna 7,30 €"
+              ],
+              "terms": [
+                "Assistenter går in gratis."
+              ]
+            }
+          ]
+        }
+      ],
+      "aliases": [
+        "Godby simhall",
+        "Godbyn uimahalli"
+      ]
+    },
+    {
+      "id": "ax-folkhalsans-allaktivitetshus",
+      "name": "Folkhälsans Allaktivitetshus",
+      "municipality": "Mariehamn",
+      "municipalityCode": "478",
+      "operator": "Folkhälsan på Åland",
+      "directory": "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+      "sections": [
+        {
+          "id": "ax-folkhalsans-allaktivitetshus",
+          "name": "Folkhälsans Allaktivitetshus",
+          "environment": "indoor",
+          "address": "Skeppargatan 11, 22100 Mariehamn",
+          "website": "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+          "contact": {
+            "phone": "+35818527050",
+            "email": "aland@folkhalsan.ax",
+            "source": "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn"
+          },
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Terapibassäng",
+              "kind": "teaching",
+              "length": 13.5,
+              "temperature": [
+                31,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Boka terapibassängen",
+              "url": "https://folkhalsan.timeworks.fi/shop/sv"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Terapibassängen kan förbokas av privatpersoner. Simkurser, baby- och familjesim ordnas separat.",
+              "Receptionen är öppen vardagar 10–14. Bassängbesök gäller bokad tid."
+            ],
+            "links": [
+              {
+                "title": "Bassängavdelningen",
+                "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn"
+              },
+              {
+                "title": "Exempel på simkurs",
+                "url": "https://www.folkhalsan.fi/kurser/intensivsimkurs-jul-nyborjare-"
+              }
+            ]
+          },
+          "sources": {
+            "hours": {
+              "url": "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "details": {
+              "url": "https://www.google.com/maps/search/Skeppargatan+11+Folkhalsan+Mariehamn",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            }
+          },
+          "reservationOnly": true,
+          "location": [
+            60.102972,
+            19.938691
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ax-havsvidden-poolhus",
+      "name": "Havsviddens poolhus",
+      "municipality": "Geta",
+      "municipalityCode": "065",
+      "operator": "Havsvidden",
+      "directory": "https://www.havsvidden.com/sv/information",
+      "sections": [
+        {
+          "id": "ax-havsvidden-poolhus",
+          "name": "Havsviddens poolhus",
+          "environment": "indoor",
+          "address": "Havsviddsvägen 90, 22340 Geta",
+          "website": "https://www.havsvidden.com/sv/information",
+          "contact": {
+            "phone": "+3581849408",
+            "email": "info@havsvidden.com",
+            "source": "https://www.havsvidden.com/sv/information"
+          },
+          "hours": [
+            {
+              "label": "Poolhusets lågsäsongstider · förbokning",
+              "kind": "entry",
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 900,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 660
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-20",
+              "notes": [],
+              "source": {
+                "url": "https://www.havsvidden.com/en/information",
+                "checkedAt": "2026-12-07T19:03:18.556Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Inomhuspool",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.havsvidden.com/sv/aktiviteter",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.havsvidden.com/sv/aktiviteter",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Förfrågan om badpaket",
+              "url": "https://www.havsvidden.com/sv/information"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Badpaket för besökare som inte bor på hotellet erbjuds under lågsäsong. Kontakta Havsvidden för pris och ledig tid.",
+              "Poolhuset är reserverat för hotellgäster under högsäsong. Poolhuset är normalt vinterstängt från jul till påsk.",
+              "Nyårspaketet 2026 inkluderar pool och bastu för paketgäster med övernattning.",
+              "Den vedeldade badtunnan bokas separat tillsammans med rökbastun."
+            ],
+            "links": [
+              {
+                "title": "Poolhusets faciliteter",
+                "url": "https://www.havsvidden.com/sv/aktiviteter"
+              },
+              {
+                "url": "https://www.havsvidden.com/en/information",
+                "title": "Öppettider och badpaket för dagsgäster"
+              },
+              {
+                "title": "Nyårspaket med övernattning",
+                "url": "https://www.eckerolinjen.se/en/new-years-package-at-havsvidden"
+              }
+            ]
+          },
+          "sources": {
+            "hours": {
+              "url": "https://www.havsvidden.com/en/information",
+              "checkedAt": "2026-12-07T19:03:18.556Z"
+            },
+            "facts": {
+              "url": "https://www.havsvidden.com/sv/aktiviteter",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "details": {
+              "url": "https://www.goingelectric.de/stromtankstellen/Finnland/Geta/Havsvidden-Resort-Konferens-Havsviddsvaegen-90/27945/",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            }
+          },
+          "reservationOnly": true,
+          "location": [
+            60.421036,
+            19.915083
+          ],
+          "spaSource": "https://www.havsvidden.com/sv/information",
+          "spaName": "Havsviddens poolhus"
+        }
+      ]
+    },
+    {
+      "id": "ax-hotell-adlon",
+      "name": "Hotell Adlon – bastu och pool",
+      "municipality": "Mariehamn",
+      "municipalityCode": "478",
+      "operator": "Ålandhotels",
+      "directory": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+      "sections": [
+        {
+          "id": "ax-hotell-adlon",
+          "name": "Hotell Adlon – bastu och pool",
+          "environment": "indoor",
+          "address": "Hamngatan 11, 22100 Mariehamn",
+          "website": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+          "contact": {
+            "phone": "+3581812345",
+            "email": "info@pizza.ax",
+            "source": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool"
+          },
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Inomhuspool",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Boka bastu och pool",
+              "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Bastu och pool kan förbokas även som ett sällskap på 1–2 personer.",
+              "Dagsbesök bokas i förväg. Hotellets publicerade gästtider gäller boende gäster."
+            ],
+            "links": [
+              {
+                "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+                "title": "Boka bastu och pool"
+              }
+            ]
+          },
+          "sources": {
+            "hours": {
+              "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "details": {
+              "url": "https://www.openstreetmap.org/way/165234932",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            }
+          },
+          "reservationOnly": true,
+          "location": [
+            60.094952,
+            19.928206
+          ],
+          "admission": [
+            {
+              "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+              "checkedAt": "2026-12-07T14:42:13.411Z",
+              "title": "Bokad bastu och pool",
+              "scope": "Förbokning",
+              "prices": [
+                "10 € per person och timme",
+                "Öppningsavgift 20 € för en timme för 1–2 personer"
+              ],
+              "terms": [
+                "Kontakta hotellet för aktuell tillgänglighet."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ax-hotell-savoy",
+      "name": "Hotell Savoy – bastu och pool",
+      "municipality": "Mariehamn",
+      "municipalityCode": "478",
+      "operator": "Ålandhotels",
+      "directory": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+      "sections": [
+        {
+          "id": "ax-hotell-savoy",
+          "name": "Hotell Savoy – bastu och pool",
+          "environment": "indoor",
+          "address": "Nygatan 12, 22100 Mariehamn",
+          "website": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+          "contact": {
+            "phone": "+3581815555",
+            "email": "info@alandhotels.fi",
+            "source": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool"
+          },
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Inomhuspool",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+                "checkedAt": "2026-12-07T14:42:13.411Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Boka bastu och pool",
+              "url": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Bastu och pool bokas via Ålandhotels. Poolen är bara tillgänglig när hotellet är bemannat.",
+              "Hotellet anger att receptionen är obemannad 29 november 2026–18 mars 2027."
+            ],
+            "links": [
+              {
+                "title": "Receptionens bemanning",
+                "url": "https://www.alandhotels.fi/sv/hotell-savoy"
+              }
+            ]
+          },
+          "sources": {
+            "hours": {
+              "url": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+              "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "status": {
+              "url": "https://www.alandhotels.fi/sv/hotell-savoy",
+              "checkedAt": "2026-12-07T19:03:18.556Z"
+            },
+            "details": {
+              "url": "https://www.coordinatesfinder.com/coordinates/91985-hotel-savoy-mariehamn",
+              "checkedAt": "2026-12-07T14:44:23.842Z"
+            }
+          },
+          "reservationOnly": true,
+          "admission": [
+            {
+              "url": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+              "checkedAt": "2026-12-07T14:42:13.411Z",
+              "title": "Bokad bastu och pool",
+              "scope": "Förbokning",
+              "prices": [
+                "10 € per person och timme"
+              ],
+              "terms": [
+                "Endast när hotellet är bemannat."
+              ]
+            }
+          ],
+          "closure": {
+            "from": "2026-11-29",
+            "to": "2027-03-18",
+            "text": "Poolavdelningen är stängd när hotellet är obemannat.",
+            "url": "https://www.alandhotels.fi/sv/hotell-savoy"
+          },
+          "location": [
+            60.100107,
+            19.938554
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ax-karingsund-resort",
+      "name": "Käringsund Resort – utepooler",
+      "municipality": "Eckerö",
+      "municipalityCode": "043",
+      "operator": "Käringsund Resort & Conference",
+      "directory": "https://book.karingsund.ax/se/extras/8983f487-399b-4535-ba51-bac95c97668e",
+      "sections": [
+        {
+          "id": "ax-karingsund-resort",
+          "name": "Käringsund Resort – utepooler",
+          "environment": "outdoor",
+          "address": "Käringsundsvägen 194, 22270 Eckerö",
+          "location": [
+            60.238538,
+            19.541601
+          ],
+          "website": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+          "contact": {
+            "phone": "+3581838000",
+            "email": "info@karingsund.ax",
+            "source": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax"
+          },
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "closure": {
+            "from": "2026-09-07",
+            "to": "2026-12-31",
+            "text": "Utepoolerna är stängda för säsongen. Pooldatum för 2027 är ännu inte publicerade.",
+            "url": "https://www.karingsund.ax/oppettider"
+          },
+          "notices": [],
+          "pools": [
+            {
+              "name": "Stora utomhuspoolen",
+              "kind": "leisure"
+            },
+            {
+              "name": "Barnpool",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.karingsund.ax/en/food-drink",
+                "checkedAt": "2026-12-07T14:44:23.842Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Boka Käringsund över dagen",
+              "url": "https://book.karingsund.ax/se/extras/8983f487-399b-4535-ba51-bac95c97668e"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Dagpaketet inkluderar poolerna när de är öppna, samt lunch och aktivitetsarmband.",
+              "Poolerna är väderberoende. Barnpoolen kan ha kortare säsong än den stora poolen.",
+              "Strandbastu och vedeldade badtunnor bokas separat."
+            ],
+            "links": [
+              {
+                "title": "Säsongens öppettider",
+                "url": "https://www.karingsund.ax/oppettider"
+              },
+              {
+                "url": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+                "title": "Boka strandbastu och badtunna"
+              }
+            ]
+          },
+          "sources": {
+            "hours": {
+              "url": "https://www.karingsund.ax/oppettider",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+              "checkedAt": "2026-12-07T14:44:23.842Z"
+            },
+            "status": {
+              "url": "https://www.karingsund.ax/oppettider",
+              "checkedAt": "2026-12-07T14:44:23.842Z"
+            },
+            "details": {
+              "url": "https://destination.eckerolinjen.se/sv/karingsund-resort-conference",
+              "checkedAt": "2026-12-07T14:44:23.842Z"
+            }
+          },
+          "reservationOnly": true
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "municipalityCode": "035",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.brando.ax/sport-och-fritid/",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "043",
+      "status": "coverage verified",
+      "sources": [
+        "https://www.eckero.ax/naring-och-kultur/idrottsanlaggningar",
+        "https://book.karingsund.ax/se/extras/8983f487-399b-4535-ba51-bac95c97668e",
+        "https://www.karingsund.ax/oppettider",
+        "https://www.eckerohotell.ax/node/395",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "060",
+      "status": "coverage verified",
+      "sources": [
+        "https://www.finstrom.ax/kultur-fritid/fritid/alands-idrottscenter",
+        "https://www.idrottscenter.com/simhall/",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "062",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.foglo.ax/fritid-och-kultur/fritid",
+        "https://alandsradio.ax/nyheter/carlsro-pa-foglo-har-ny-agare",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "065",
+      "status": "coverage verified",
+      "sources": [
+        "https://www.geta.ax/kommunverksamhet/kultur-och-fritid",
+        "https://www.havsvidden.com/sv/information",
+        "https://www.havsvidden.com/sv/aktiviteter",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "076",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.hammarland.ax/kultur-fritid/idrottsanlaggningar",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "170",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.jomala.ax/fritid-och-idrott/idrott-och-motion",
+        "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "295",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.kumlinge.ax/kultur-fritid",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "318",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.kokar.ax/kost-logi",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "417",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.lemland.ax/bibliotek-kultur-fritid/idrott-och-fritid",
+        "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "438",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.lumparland.ax/kultur-fritid-och-naringsliv/fritidsverksamhet",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "478",
+      "status": "coverage verified",
+      "sources": [
+        "https://www.mariehamn.ax/idrott-och-fritid",
+        "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+        "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+        "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+        "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+        "https://cikada.fi/#pool",
+        "https://www.hotellarkipelag.ax/en/hotel-rooms",
+        "https://www.parkalandia.com/sv/rum/dubbelrum",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210",
+        "https://visitaland.com/upplev/koppla-av/bada-och-ma-bra/",
+        "https://www.parkalandia.com/sv/hotellet/information",
+        "https://www.hotellarkipelag.ax/hotellrum"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "736",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.saltvik.ax/fritid-kultur/fritid",
+        "https://www.silverskar.ax/sites/default/files/media/document/Klobben_webb.pdf#page=47",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "766",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.sottunga.ax/kultur-fritid",
+        "https://www.sottunga.ax/turism",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "771",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.sund.ax/kultur-och-fritid/fritid",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "941",
+      "status": "reviewed with no eligible pool",
+      "sources": [
+        "https://www.vardo.ax/",
+        "https://www.vardo.ax/sites/default/files/attachments/page/skargardsguiden_2024_fardigt_material_0.pdf#page=1",
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+      ],
+      "reviewedAt": "2026-12-07"
+    }
+  ]
+}

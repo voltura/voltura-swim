@@ -1,0 +1,330 @@
+import { load } from "cheerio";
+
+const normalized = value => value.replace(/\s+/gu, " ").trim();
+const dateIn = (source, timeZone) => new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
+const asDate = (d, m, y) => y + "-" + m.padStart(2, "0") + "-" + d.padStart(2, "0");
+
+function interval(value) {
+  const match = /^(\d{1,2})[.:]([0-5]\d)\s*[-–]\s*(\d{1,2})[.:]([0-5]\d)$/u.exec(normalized(value));
+  if (!match) throw new Error("Unrecognised public swim interval: " + value);
+  const [, sh, sm, eh, em] = match;
+  const start = +sh * 60 + +sm;
+  const end = +eh * 60 + +em;
+  if (start >= end || end > 1440) throw new Error("Invalid public swim interval");
+  return { start, end };
+}
+
+const regularHours = (label, kind, week, validFrom, validTo, source) =>
+  ({ label, kind, week, validFrom, validTo, source, notes: [] });
+
+const finWeekdays = ["ma", "ti", "ke", "to", "pe", "la", "su"];
+const finTime = "\\d{1,2}[.:][0-5]\\d\\s*[-–]\\s*\\d{1,2}[.:][0-5]\\d";
+const finWeekLine = new RegExp("^–\\s+([a-z, –-]+?)\\s+(" + finTime + "|suljettu)$", "u");
+const finDateLine = /^(.*?)\s*(\d{1,2})\.(\d{1,2})\.(20\d{2})(?:\s*[-–]\s*(\d{1,2})\.(\d{1,2})\.(20\d{2})(?=\s+suljettu))?\s*(?:[-–]\s*)?(.+)$/u;
+const finHolidayDays = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"];
+const espooPools = new Set(["espoonlahden", "keski-espoon", "leppavaaran", "matinkylan"]);
+const vantaaPools = new Set(["hakunilan", "korson", "martinlaakson", "myyrmaen", "tikkurilan"]);
+const finPoolSlug = id => /^fi-([a-z-]+)-uimahalli$/u.exec(id)?.[1];
+
+export function finnishCityPoolUrl(id) {
+  const slug = finPoolSlug(id);
+  if (espooPools.has(slug)) return "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/" + slug + "-uimahalli";
+  if (vantaaPools.has(slug)) return "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/" + slug + "-uimahalli";
+}
+
+export function parseFinnishCityPool(html, source, id) {
+  const $ = load(html);
+  $("br").replaceWith("\n");
+  const espoo = espooPools.has(finPoolSlug(id));
+  const centralEspoo = id === "fi-keski-espoon-uimahalli";
+  const prefix = espoo ? /^Kassan aukioloajat:/u : /^(?:Aukiolo|Voimassa toistaiseksi):/u;
+  const paragraphs = $("main p");
+  const candidate = paragraphs.filter((_, n) => prefix.test(normalized($(n).text())));
+  const page = normalized($("main").text());
+  const cutoff = espoo ? 40 : 30;
+  if (candidate.length !== 1 ||
+      espoo && !centralEspoo && !page.includes("Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen") ||
+      !espoo && !/uintiaika päättyy klo 20\.30/u.test(page)) {
+    throw new Error("Missing public cash-desk hours or pool exit rule");
+  }
+  const today = dateIn(source, "Europe/Helsinki");
+  const until = "2027-01-07";
+  if (today < "2026-12-07" || today > until) throw new Error("Finnish city timetable needs review for the next edition");
+  const week = Array(7).fill(null);
+  const dated = new Map();
+  const lines = candidate.text().split("\n").map(normalized).filter(Boolean).slice(1);
+  for (const line of lines) {
+    const regular = finWeekLine.exec(line);
+    if (regular) {
+      const [, days, slot] = regular;
+      for (const group of days.split(",").map(value => value.trim())) {
+        const [first, last = first] = group.split(/\s*[-–]\s*/u).map(day => finWeekdays.indexOf(day));
+        if (first < 0 || last < first || week.slice(first, last + 1).some(value => value !== null)) throw new Error("Unexpected Finnish weekday group");
+        week.fill(slot === "suljettu" ? [] : [interval(slot)], first, last + 1);
+      }
+      continue;
+    }
+    const match = finDateLine.exec(line);
+    if (!match) throw new Error("Finnish public timetable changed: " + line);
+    const [, label, d, m, y, d2, m2, y2, value] = match;
+    const from = asDate(d, m, y);
+    const to = d2 ? asDate(d2, m2, y2) : from;
+    if (from > until || to < today) continue;
+    if (!/^(?:Joulu|Tapaninpäivä|Uudenvuoden|Loppiai|Uintikilpailut|Allasosasto|Uimahalli on kilpailukäytössä|Aikajakso)/u.test(label)) {
+      throw new Error("Unknown Finnish schedule exception: " + label);
+    }
+    let slots = [];
+    let earlierEntry;
+    if (value !== "suljettu") {
+      const range = new RegExp("^(" + finTime + ")(?: (.+))?$", "u").exec(value);
+      if (!range) throw new Error("Unrecognised Finnish exception hours");
+      const [, span, remark] = range;
+      slots = [interval(span)];
+      if (remark) {
+        if (id !== "fi-tikkurilan-uimahalli") throw new Error("Unrecognised Finnish exception note");
+        if (remark === "Kassa avataan klo 12.30") earlierEntry = 750;
+        else if (remark !== "Kassa sulkeutuu klo 14, uintiaika päättyy klo 14.30 ja hallista poistuttava klo 15.00") {
+          throw new Error("Unrecognised Tikkurila competition note");
+        }
+      }
+    }
+    const fromTime = Date.parse(from);
+    const toTime = Date.parse(to);
+    if (!Number.isFinite(fromTime) || !Number.isFinite(toTime) || fromTime > toTime) throw new Error("Invalid Finnish schedule date");
+    for (let time = fromTime; time <= toTime; time += 86400000) {
+      const day = new Date(time).toISOString().slice(0, 10);
+      dated.set(day, { slots, earlierEntry });
+    }
+  }
+  if (week.includes(null)) throw new Error("Incomplete Finnish weekday timetable");
+  const open = (slots, offset) => slots.map(({ start, end }) => ({ start, end: end + offset }));
+  const womenOnlySlot = centralEspoo && /Naisten uintivuoro.*sunnuntaisin klo 9-10\.30/u.test(page);
+  if (centralEspoo && !womenOnlySlot) throw new Error("Keski-Espoo women-only session needs review");
+  const applyWomenOnly = (slots, index) => womenOnlySlot && index === 6
+    ? [{ start: 540, end: 630, restricted: true, note: "Naisten uintivuoro" }, ...slots] : slots;
+  const swimOffset = centralEspoo ? 0 : cutoff;
+  const definitions = [
+    [centralEspoo ? "Yleisöuinti kassan aukioloaikana" : "Yleisöuinti", "swim", swimOffset],
+    ["Kassan aukiolo", "entry", 0],
+  ];
+  const hours = definitions.map(([label, kind, offset]) =>
+    regularHours(label, kind, week.map((slots, index) => applyWomenOnly(open(slots, offset), index)), today, until, source));
+  const days = new Set([...finHolidayDays.filter(day => day >= today), ...dated.keys()]);
+  const exceptions = definitions.flatMap(([, kind, offset]) => [...days].sort().map(day => {
+    const record = dated.get(day);
+    if (!record) return { from: day, to: day, kind, unconfirmed: true };
+    const intervals = open(record.slots, offset);
+    if (kind === "entry" && record.earlierEntry !== undefined) intervals[0].start = record.earlierEntry;
+    return { from: day, to: day, kind, intervals };
+  }));
+  return { hours, exceptions };
+}
+
+
+export const reykjavikHoursUrl = "https://reykjavik.is/sundlaugar/afgreidslutimi";
+const reykjavikColumns = {
+  "is-arbaejarlaug": ["Árbæjarl.", "Árbæjarlaug"],
+  "is-breidholtslaug": ["Breiðholtsl."],
+  "is-dalslaug": ["Dalslaug"],
+  "is-grafarvogslaug": ["Grafarvogsl."],
+  "is-klebergslaug": ["Klébergslaug", "Klébergsl."],
+  "is-laugardalslaug": ["Laugardalsl."],
+  "is-sundholl-reykjavikur": ["Sundhöll"],
+  "is-vesturbaejarlaug": ["Vesturbæjarl."],
+};
+export const isReykjavikPool = id => Object.hasOwn(reykjavikColumns, id);
+const icelandWeekend = ["Mán.", "Þri.", "Mið.", "Fim.", "Fös.", "Lau.", "Sun."];
+const reykjavikHolidays = [
+  ["23. desember", "2026-12-23"],
+  ["24. desember", "2026-12-24"],
+  ["25. desember", "2026-12-25"],
+  ["26. desember", "2026-12-26"],
+  ["31. desember", "2026-12-31"],
+  ["1. janúar", "2027-01-01"],
+];
+
+function readTables($) {
+  $("br").replaceWith(" ");
+  return $("main table, [role='main'] table").toArray().map(table => $(table).find("tr").toArray().map(row =>
+    $(row).children("td, th").toArray().map(cell => normalized($(cell).text()))));
+}
+const icelandInterval = value => value === "Lokað" ? [] : [interval(value)];
+
+export function parseReykjavikPool(html, source, id) {
+  const $ = load(html);
+  const prose = normalized($("main, [role='main']").text());
+  const today = dateIn(source, "Atlantic/Reykjavik");
+  const until = "2027-01-06";
+  if (!prose.includes("Afgreiðslutímar á almennum frídögum 2026") || today < "2026-12-07" || today > until) {
+    throw new Error("Missing reviewed Reykjavík holiday edition");
+  }
+  const tables = readTables($);
+  const weekly = tables.filter(table => table[1]?.[0] === "Mán.");
+  const holiday = tables.filter(table => table[0]?.[0] === "Frídagur");
+  if (weekly.length !== 1 || holiday.length !== 1 || weekly[0].length !== 8) throw new Error("Unexpected Reykjavík timetable layout");
+  const aliases = reykjavikColumns[id] ?? [];
+  const normalColumn = weekly[0][0].findIndex(name => aliases.includes(name));
+  const holidayColumn = holiday[0][0].findIndex(name => aliases.includes(name));
+  if (normalColumn <= 0 || holidayColumn <= 0 || weekly[0][0].length !== 9 || holiday[0][0].length !== 9) {
+    throw new Error("Missing named Reykjavík pool");
+  }
+  const week = weekly[0].slice(1).map((row, i) => {
+    if (row.length !== 9 || row[0] !== icelandWeekend[i]) throw new Error("Unexpected Reykjavík weekday");
+    return icelandInterval(row[normalColumn]);
+  });
+  const exceptions = reykjavikHolidays.map(([label, day]) => {
+    const rows = holiday[0].filter(row => row[0]?.startsWith(label + " -"));
+    if (rows.length !== 1 || rows[0].length !== 9 || day === "2027-01-01" && !rows[0][0].endsWith("2027")) {
+      throw new Error("Missing exact Reykjavík holiday: " + label);
+    }
+    return { from: day, to: day, kind: "swim", intervals: icelandInterval(rows[0][holidayColumn]) };
+  });
+  return { hours: [regularHours("Almennur opnunartími", "swim", week, today, until, source)], exceptions };
+}
+
+const kopavogurPools = { "is-sundlaug-kopavogs": "kopavogslaug", "is-salalaug": "salalaug" };
+export function kopavogurHoursUrl(id) {
+  return Object.hasOwn(kopavogurPools, id)
+    ? "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/" + kopavogurPools[id] : undefined;
+}
+
+export function parseKopavogurPool(html, source) {
+  const $ = load(html);
+  const today = dateIn(source, "Atlantic/Reykjavik");
+  const until = "2027-01-06";
+  const winter = $("main p").toArray().map(node => normalized($(node).text())).filter(line => line.startsWith("Vetrartími"));
+  const slots = winter[0]?.match(/^Vetrartími \(1\. október til 30\. apríl\)\s*Mánudaga til föstudaga kl\. (\d{2}:\d{2}) til (\d{2}:\d{2})\s*Laugar- og sunnudaga kl\. (\d{2}:\d{2}) til (\d{2}:\d{2})$/u);
+  if (winter.length !== 1 || !slots || today < "2026-12-07" || today > until) throw new Error("Missing reviewed Kópavogur winter timetable");
+  const tables = readTables($).filter(table => table[0]?.[0] === "Dagsetning" && table[0]?.[1] === "Opnunartími");
+  if (tables.length !== 1) throw new Error("Missing Kópavogur holiday table");
+  const [work, weekend] = [interval(slots[1] + "-" + slots[2]), interval(slots[3] + "-" + slots[4])];
+  const holidays = ["Þorláksmessa","Aðfangadagur","Jóladagur","Annar í jólum","Gamlársdagur","Nýársdagur"];
+  const exceptions = reykjavikHolidays.map(([, day], index) => {
+    const rows = tables[0].filter(row => row[0]?.toLowerCase() === holidays[index].toLowerCase());
+    if (rows.length !== 1) {
+      if (!rows.length && index === 2) return { from: day, to: day, kind: "swim", unconfirmed: true };
+      throw new Error("Missing Kópavogur holiday decision");
+    }
+    return { from: day, to: day, kind: "swim", intervals: icelandInterval(rows[0][1]) };
+  });
+  return { hours: [regularHours("Vetraropnun", "swim", [work, work, work, work, work, weekend, weekend].map(i => [i]), today, until, source)], exceptions };
+}
+
+const hafnarfjordurPools = {
+  "is-asvallalaug": "asvallalaug",
+  "is-sudurbaejarlaug": "sudurbaejarlaug",
+  "is-sundholl-hafnarfjardar": "sundholl-hafnarfjardar",
+};
+export const hafnarfjordurPoolUrl = id => Object.hasOwn(hafnarfjordurPools, id) ?
+  "https://hafnarfjordur.is/sundlaug/" + hafnarfjordurPools[id] + "/" : undefined;
+
+export function parseHafnarfjordurPool(html, source, id) {
+  const $ = load(html);
+  const today = dateIn(source, "Atlantic/Reykjavik");
+  const until = "2027-01-06";
+  const weekly = $("main .days").toArray().map(node =>
+    [normalized($(node).text()).replace(/\s*[-–]\s*/gu, "–"), normalized($(node).siblings(".time").text())])
+    .filter(([label, value]) => label && value);
+  const groups = id === "is-sundholl-hafnarfjardar"
+    ? [["Mánudaga–föstudaga", 5], ["Laugardag–sunnudag", 2]]
+    : [["Mánudaga–fimmtudaga", 4], ["Föstudaga", 1], ["Laugardaga", 1], ["Sunnudaga", 1]];
+  if (today < "2026-12-07" || today > until || weekly.length !== groups.length) {
+    throw new Error("Missing reviewed Hafnarfjörður weekly timetable");
+  }
+  const week = groups.flatMap(([label, days], index) => {
+    if (weekly[index][0] !== label) throw new Error("Unexpected Hafnarfjörður weekday: " + label);
+    return Array(days).fill(icelandInterval(weekly[index][1]));
+  });
+  const tables = readTables($).filter(table => table[0]?.[0] === "Frídagar" && table[0]?.[1] === "Opnunartímar");
+  if (tables.length !== 1) throw new Error("Missing Hafnarfjörður holiday table");
+  const holidays = ["Þorláksmessa", "Aðfangadagur jóla", "Jóladagur", "Annar í jólum", "Gamlársdagur", "Nýársdagur"];
+  const exceptions = reykjavikHolidays.map(([, day], index) => {
+    const rows = tables[0].filter(row => row[0] === holidays[index]);
+    if (rows.length !== 1 || rows[0].length !== 2) throw new Error("Missing Hafnarfjörður holiday: " + holidays[index]);
+    return { from: day, to: day, kind: "swim", intervals: icelandInterval(rows[0][1]) };
+  });
+  return { hours: [regularHours("Almennur opnunartími", "swim", week, today, until, source)], exceptions };
+}
+
+export const ouluHoursUrl = "https://www.ouka.fi/en/swimming-pools";
+const ouluHalls = {
+  "fi-linnanmaan-uimahalli": ["linnanmaan-uimahalli", "bc0c0c2c-5774-48a9-9013-843405ad379a"],
+  "fi-raatin-uimahalli": ["raatin-uimahalli", "b9e640a4-08dc-41da-8543-39077522dc1d"],
+  "fi-haukiputaan-uimahalli-vesi-jatuli": ["uimahalli-vesi-jatuli", "492a455d-b59a-4c1d-8638-8943ae18de71"],
+};
+export const ouluPoolUrl = id => Object.hasOwn(ouluHalls, id) ?
+  "https://www.ouka.fi/uimahallit/" + ouluHalls[id][0] : undefined;
+export const ouluDirectoryUrl = id => Object.hasOwn(ouluHalls, id) ?
+  "https://www.suomi.fi/palvelut/palvelupiste/" + ouluHalls[id].join("-oulun-kaupunki/") : undefined;
+
+export function parseOuluPool(html, source, directoryHtml = "") {
+  const $ = load(html);
+  $("br").replaceWith("\n");
+  const headings = $("h3").filter((_, node) => normalized($(node).text()) === "Aukioloajat:");
+  const table = headings.next("table");
+  const paragraphs = table.nextUntil(":not(p)");
+  const lines = paragraphs.toArray().flatMap(node => $(node).text().split("\n").map(normalized).filter(Boolean));
+  const directory = load(directoryHtml);
+  const serviceHours = directory(".service-hours-item");
+  const regularSunday = serviceHours.children("div").toArray().map(node => normalized(directory(node).text()))
+    .filter(value => value.startsWith("lauantai-sunnuntai "));
+  const epiphany = serviceHours.filter((_, node) =>
+    normalized(directory(node).children(".service-hours-item-title").text()) === "6.1.2027 loppiainen");
+  if (directoryHtml && epiphany.length !== 1) throw new Error("Missing 6 January in the Oulu service directory");
+  const today = dateIn(source, "Europe/Helsinki");
+  const until = "2027-01-06";
+  if (headings.length !== 1 || table.length !== 1 ||
+      !lines.some(line => line.includes("sisäänpääsy päättyy tuntia ennen hallin sulkeutumista.") &&
+        line.includes("kuntoiluaika päättyy 30 minuuttia ennen hallin sulkemista.")) ||
+      today < "2026-12-07" || today > until) throw new Error("Missing Oulu timetable or current holiday edition");
+  const ambiguousDays = [];
+  const week = table.find("tr").toArray().map((row, index) => {
+    const [day, span, note] = $(row).children("td").toArray().map(cell => normalized($(cell).text()));
+    if (day !== finWeekdays[index] || !span?.startsWith("klo ") || note && note !== "suljettu") {
+      throw new Error("Unexpected Oulu weekday row");
+    }
+    const window = interval(span.slice(4));
+    if (note === "suljettu") {
+      const corroborated = index === 6 && regularSunday.length === 1 && interval(regularSunday[0].slice("lauantai-sunnuntai ".length));
+      if (!corroborated || corroborated.start !== window.start || corroborated.end !== window.end) ambiguousDays.push(index);
+    }
+    return window;
+  });
+  if (week.length !== 7) throw new Error("Incomplete Oulu weekday timetable");
+  const dated = new Map();
+  for (const line of lines) {
+    const range = /^[a-z-]+ (\d{1,2})\.\s*[-–]\s*(\d{1,2})\.(\d{1,2})\.(20\d{2}) suljettu$/u.exec(line);
+    if (range) {
+      const [, first, last, month, year] = range;
+      if (+first > +last || +last > 31) throw new Error("Invalid Oulu holiday range");
+      for (let day = +first; day <= +last; day++) dated.set(asDate(String(day), month, year), []);
+      continue;
+    }
+    const action = / (suljettu|avoinna klo (.+))$/u.exec(line);
+    if (!action) continue;
+    for (const date of line.slice(0, action.index).matchAll(/(\d{1,2})\.(\d{1,2})\.(20\d{2})?/gu)) {
+      const [, day, month, year = "2026"] = date;
+      dated.set(asDate(day, month, year), action[2] ? [interval(action[2])] : []);
+    }
+  }
+  if (finHolidayDays.slice(0, -1).some(day => !dated.has(day))) throw new Error("Incomplete Oulu Christmas timetable");
+  if (!dated.has(until) && epiphany.length === 1) {
+    const value = normalized(epiphany.children("div").text());
+    dated.set(until, value === "Suljettu" ? [] : [interval(value)]);
+  }
+  for (let date = new Date(today); date.toISOString().slice(0, 10) <= until; date.setUTCDate(date.getUTCDate() + 1)) {
+    const day = date.toISOString().slice(0, 10);
+    if (!dated.has(day) && (day === until || ambiguousDays.includes((date.getUTCDay() + 6) % 7))) dated.set(day, null);
+  }
+  const kinds = [["Yleisöuinti", "swim", 30], ["Kassan aukiolo", "entry", 60]];
+  const offsetEnd = ({ start, end }, offset) => {
+    if (end - offset <= start) throw new Error("Invalid Oulu admission or swim window");
+    return { start, end: end - offset };
+  };
+  return {
+    hours: kinds.map(([label, kind, offset]) =>
+      regularHours(label, kind, week.map(span => [offsetEnd(span, offset)]), today, until, source)),
+    exceptions: [...dated].filter(([day]) => day >= today).flatMap(([day, spans]) => kinds.map(([, kind, offset]) =>
+      ({ from: day, to: day, kind, ...(spans ? { intervals: spans.map(span => offsetEnd(span, offset)) } : { unconfirmed: true }) }))),
+  };
+}

@@ -818,6 +818,25 @@ test("the language tooltip shows English once for automatic and explicit English
   await checkTooltip("Language · Språk");
 });
 
+test("the header picker applies and persists all 16 interface languages", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const globe = page.locator('.topbar [data-action="language"]');
+  const dialog = page.locator("#dialog");
+  const locales = ["en", "da", "de", "es", "fr", "is", "it", "ja", "nl", "nb", "pl", "fi", "pt-BR", "pt-PT", "sv", "zh-TW"];
+  for (const locale of locales) {
+    await globe.click();
+    assert.deepEqual(await dialog.locator("button[data-language]").evaluateAll(
+      buttons => buttons.map(button => button.dataset.language)), ["auto", ...locales]);
+    await dialog.locator(`[data-language="${locale}"]`).click();
+    await dialog.waitFor({ state: "hidden" });
+    await page.waitForFunction(expected => document.documentElement.lang === expected, locale);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.locator("#directory-heading").waitFor();
+    assert.equal(await page.locator("html").getAttribute("lang"), locale);
+  }
+});
+
 test("ratings and reports handle failed responses and successful retries", async t => {
   const page = await openPage(t);
   const votes = [], reports = [];

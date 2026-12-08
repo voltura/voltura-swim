@@ -121,6 +121,7 @@ export type Facility = {
   directory: string;
   sections: Section[];
   alternative?: string;
+  aliases?: string[];
   upcoming?: boolean;
   babysim?: Source & { validTo?: string };
   classes?: { source: Source; date: string; sessions: { name: string; start: number; end: number }[] };
@@ -128,6 +129,7 @@ export type Facility = {
 export type Coverage = { municipalityCode: string; status: "in review" | "coverage verified" | "reviewed with no eligible pool"; sources: string[]; reviewedAt?: string };
 export type Catalog = {
   version: 1;
+  market?: string;
   generatedAt: string;
   directories: Source[];
   facilities: Facility[];

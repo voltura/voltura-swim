@@ -49,6 +49,7 @@ class CollectorRelease(unittest.TestCase):
         self.next["scripts/import.mjs"] = b"export const version = 2;\n"
         self.next["scripts/example.mjs"] = b"export const pool = 25;\n"
         self.next[updater.PHOTOS] = b"export const photoVersion = 2;\n"
+        self.next["public/pilots/ax/catalog.v1.json"] = (repo / "public/pilots/ax/catalog.v1.json").read_bytes()
         updater.switch(self.store, self.baseline)
         self.responses = patch.object(updater, "read_url", side_effect=self.response)
         self.responses.start()
@@ -76,6 +77,7 @@ class CollectorRelease(unittest.TestCase):
         self.assertEqual(self.next["scripts/import.mjs"], (new / "app/scripts/import.mjs").read_bytes())
         self.assertEqual(self.next[updater.PHOTOS], (new / "app" / updater.PHOTOS).read_bytes())
         self.assertEqual(self.next["data/registered-venues.json"], (new / "app/data/registered-venues.json").read_bytes())
+        self.assertEqual(self.next["public/pilots/ax/catalog.v1.json"], (new / "app/public/pilots/ax/catalog.v1.json").read_bytes())
         self.assertEqual(self.files["scripts/import.mjs"], (old / "app/scripts/import.mjs").read_bytes())
         self.assertEqual(new, self.activate("deploy", self.b))
         with self.assertRaises(ValueError):
