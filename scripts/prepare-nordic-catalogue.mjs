@@ -27,10 +27,51 @@ const copenhagenPools = new Set([
   "dk-sundby-bad", "dk-valby", "dk-vesterbro", "dk-oebro-hallen", "dk-tingbjerg",
 ]);
 
-export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn } = {}) {
+const newerSource = (review, active) => {
+  const reviewedAt = Date.parse(review?.checkedAt ?? "");
+  const activeAt = Date.parse(active?.checkedAt ?? "");
+  return Number.isFinite(reviewedAt) && (!Number.isFinite(activeAt) || activeAt < reviewedAt);
+};
+
+function applyReviewedSections(candidate, seed) {
+  const sections = new Map(seed.facilities.flatMap(facility => facility.sections.map(section => [section.id, section])));
+  let changed = false;
+  for (const facility of candidate.facilities) for (const section of facility.sections) {
+    const reviewed = sections.get(section.id);
+    if (reviewed?.hours?.length && newerSource(reviewed.sources?.hours, section.sources?.hours)) {
+      Object.assign(section, {
+        website: reviewed.website,
+        hours: reviewed.hours,
+        holidays: reviewed.holidays,
+        exceptions: reviewed.exceptions,
+        visit: reviewed.visit ?? section.visit,
+        sources: { ...section.sources, hours: reviewed.sources.hours },
+      });
+      changed = true;
+    }
+    if (reviewed && newerSource(reviewed.sources?.poolMeasurements, section.sources?.poolMeasurements)) {
+      section.pools = reviewed.pools;
+      section.sources = { ...section.sources, poolMeasurements: reviewed.sources.poolMeasurements };
+      changed = true;
+    }
+    for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
+      if (!newerSource(amenity.source, section.amenities?.[key]?.source)) continue;
+      section.amenities = { ...section.amenities, [key]: amenity };
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
+  reviewedSeed } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
+  if (reviewedSeed) {
+    validateMarketCatalogue(snapshot.market, reviewedSeed);
+    if (applyReviewedSections(candidate, reviewedSeed)) candidate.generatedAt = checkedAt;
+  }
   let bergenPage;
   const sharedPages = new Map();
   const sharedDownload = url => {
@@ -106,7 +147,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [input, output] = process.argv.slice(2);
   if (!input || !output) throw new Error("Usage: node scripts/prepare-nordic-catalogue.mjs <catalogue.json> <new-candidate-directory>");
-  const candidate = await refreshNordicCatalogue(JSON.parse(await readFile(input, "utf8")));
+  const snapshot = JSON.parse(await readFile(input, "utf8"));
+  validateMarketCatalogue(snapshot.market, snapshot);
+  const reviewedSeed = JSON.parse(await readFile(new URL(`../public/pilots/${snapshot.market}/catalog.v1.json`, import.meta.url), "utf8"));
+  const candidate = await refreshNordicCatalogue(snapshot, { reviewedSeed });
   const index = { version: 1, generatedAt: candidate.generatedAt, ids: candidate.facilities.map(({ id }) => id).sort() };
   const directory = resolve(output);
   await mkdir(directory);

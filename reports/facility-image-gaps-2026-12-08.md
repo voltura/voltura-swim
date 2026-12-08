@@ -1,35 +1,30 @@
 # Facility image and thumbnail gaps
 
-Live catalogue snapshot for 8 December 2026 at 11:39:46 (Stockholm).
+Live catalogue snapshot for 8 December 2026 at 11:52:42 (Stockholm).
 
 A facility appears here when its published record lacks a gallery photo or its selected card cover has no hosted thumbnail entry. A card can still fall back to the original photo. This report uses the app’s cover-selection rules, published thumbnail indexes and catalogue source links.
 
 | Catalogue | Venues | With a photo and hosted thumbnail | Missing a photo and thumbnail | Photo available, thumbnail missing | Published release |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Åland | 7 | 7 | 0 | 0 | [20261208T103310281Z](<https://voltura.se/swim/data/ax/releases/20261208T103310281Z/catalog.v1.json>) |
-| Denmark | 263 | 248 | 15 | 0 | [20261208T103301610Z](<https://voltura.se/swim/data/dk/releases/20261208T103301610Z/catalog.v1.json>) |
-| Finland | 366 | 327 | 37 | 2 | [20261208T103249319Z](<https://voltura.se/swim/data/fi/releases/20261208T103249319Z/catalog.v1.json>) |
-| Iceland | 149 | 141 | 8 | 0 | [20261208T103319824Z](<https://voltura.se/swim/data/is/releases/20261208T103319824Z/catalog.v1.json>) |
-| Norway | 216 | 191 | 25 | 0 | [20261208T103329383Z](<https://voltura.se/swim/data/no/releases/20261208T103329383Z/catalog.v1.json>) |
-| Sweden | 806 | 800 | 6 | 0 | [20261208T103609385Z](<https://voltura.se/swim/data/releases/20261208T103609385Z/catalog.v1.json>) |
+| Åland | 7 | 7 | 0 | 0 | [20261208T104651897Z](<https://voltura.se/swim/data/ax/releases/20261208T104651897Z/catalog.v1.json>) |
+| Denmark | 263 | 254 | 9 | 0 | [20261208T105209578Z](<https://voltura.se/swim/data/dk/releases/20261208T105209578Z/catalog.v1.json>) |
+| Finland | 366 | 327 | 37 | 2 | [20261208T104657562Z](<https://voltura.se/swim/data/fi/releases/20261208T104657562Z/catalog.v1.json>) |
+| Iceland | 149 | 141 | 8 | 0 | [20261208T104631010Z](<https://voltura.se/swim/data/is/releases/20261208T104631010Z/catalog.v1.json>) |
+| Norway | 216 | 191 | 25 | 0 | [20261208T104627151Z](<https://voltura.se/swim/data/no/releases/20261208T104627151Z/catalog.v1.json>) |
+| Sweden | 806 | 800 | 6 | 0 | [20261208T104054658Z](<https://voltura.se/swim/data/releases/20261208T104054658Z/catalog.v1.json>) |
 
 ## Åland
 
-[Published catalogue 20261208T103310281Z](<https://voltura.se/swim/data/ax/releases/20261208T103310281Z/catalog.v1.json>)
+[Published catalogue 20261208T104651897Z](<https://voltura.se/swim/data/ax/releases/20261208T104651897Z/catalog.v1.json>)
 
 No gaps in this release.
 
 ## Denmark
 
-[Published catalogue 20261208T103301610Z](<https://voltura.se/swim/data/dk/releases/20261208T103301610Z/catalog.v1.json>)
+[Published catalogue 20261208T105209578Z](<https://voltura.se/swim/data/dk/releases/20261208T105209578Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
-| Alhede-Hallernes Svømmehal | Viborg | Missing image and thumbnail | [Facility website or listing](<https://alhede-hallerne.dk/svoemmehal/>) · [Catalogue source](<https://svomning.dk/haller/haller_info.php?id=217&tilf=111>) |
-| Camping og Feriecenter Samsø | Samsø | Missing image and thumbnail | [Facility website or listing](<https://feriecentersamso.dk/aktiviteter/>) · [Catalogue source](<https://feriecentersamso.dk/aktiviteter/gratis-aktiviteter.aspx>) |
-| Glamsbjerg Svømmehal | Assens | Missing image and thumbnail | [Facility website or listing](<https://www.vestfynssvoemmeklub.dk/priser-info/>) · [Catalogue source](<https://glamsdalen.dk/faciliteter/>) |
-| Hedenstedcentret | Hedensted | Missing image and thumbnail | [Facility website or listing](<https://hedenstedcentret.dk/>) · [Catalogue source](<https://svomning.dk/haller/haller_info.php?id=188&tilf=111>) |
-| Hjortespringbadet | Herlev | Missing image and thumbnail | [Facility website or listing](<https://go.herlev.dk/hjortespringbadet/aabningstider-og-priser>) · [Catalogue source](<https://go.herlev.dk/hjortespringbadet/faciliteter>) |
 | Hornslet Svømmehal | Syddjurs | Missing image and thumbnail | [Facility website or listing](<https://hornsletif.dk/svoemning/svoemning-offentlig-adgang/>) · [Catalogue source](<https://svomning.dk/haller/>) |
 | Hvidovre Friluftsbad | Hvidovre | Missing image and thumbnail | [Facility website or listing](<https://friluftsbadet.hvidovre.dk/>) |
 | Islevbadet | Rødovre | Missing image and thumbnail | [Facility website or listing](<https://islevbadets-motionister.dk/about/>) · [Catalogue source](<https://svomning.dk/haller/>) |
@@ -39,11 +34,10 @@ No gaps in this release.
 | Rødby Svømmehal | Lolland | Missing image and thumbnail | [Facility website or listing](<https://www.xn--rdbysvmmehal-vjbf.dk/>) · [Catalogue source](<https://svomning.dk/haller/haller_info.php?id=83&tilf=111>) |
 | Solrød Svømmehal | Solrød | Missing image and thumbnail | [Facility website or listing](<https://solrod.dk/fritidsliv/solroed-svoemmehal>) · [Catalogue source](<https://solrod.dk/fritidsliv/solroed-svoemmehal/priser>) |
 | Svømmehallen i Gudenåcenteret | Hedensted | Missing image and thumbnail | [Facility website or listing](<https://gudenaacenteret.dk/>) · [Catalogue source](<https://svomning.dk/haller/haller_info.php?id=213&tilf=111>) |
-| Tilst Skole Svømmehal | Aarhus | Missing image and thumbnail | [Facility website or listing](<https://tstsvomning.klub-modul.dk/cms/TeamEnrollmentAlt.aspx?TeamNameID=1420>) · [Catalogue source](<https://svomning.dk/haller/>) |
 
 ## Finland
 
-[Published catalogue 20261208T103249319Z](<https://voltura.se/swim/data/fi/releases/20261208T103249319Z/catalog.v1.json>)
+[Published catalogue 20261208T104657562Z](<https://voltura.se/swim/data/fi/releases/20261208T104657562Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
@@ -89,7 +83,7 @@ No gaps in this release.
 
 ## Iceland
 
-[Published catalogue 20261208T103319824Z](<https://voltura.se/swim/data/is/releases/20261208T103319824Z/catalog.v1.json>)
+[Published catalogue 20261208T104631010Z](<https://voltura.se/swim/data/is/releases/20261208T104631010Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
@@ -104,7 +98,7 @@ No gaps in this release.
 
 ## Norway
 
-[Published catalogue 20261208T103329383Z](<https://voltura.se/swim/data/no/releases/20261208T103329383Z/catalog.v1.json>)
+[Published catalogue 20261208T104627151Z](<https://voltura.se/swim/data/no/releases/20261208T104627151Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |
@@ -136,7 +130,7 @@ No gaps in this release.
 
 ## Sweden
 
-[Published catalogue 20261208T103609385Z](<https://voltura.se/swim/data/releases/20261208T103609385Z/catalog.v1.json>)
+[Published catalogue 20261208T104054658Z](<https://voltura.se/swim/data/releases/20261208T104054658Z/catalog.v1.json>)
 
 | Facility | Municipality | Image status | Website or source |
 | --- | --- | --- | --- |

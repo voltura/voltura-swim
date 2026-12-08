@@ -22,6 +22,23 @@ import { marketLanguage, marketRoute } from "../src/markets.ts";
 
 const pilot = async code => JSON.parse(await readFile(new URL(`../public/pilots/${code}/catalog.v1.json`, import.meta.url), "utf8"));
 
+test("Nordic refresh publishes newer reviewed hours without replacing a newer live timetable", async () => {
+  const reviewedSeed = await pilot("dk");
+  reviewedSeed.facilities = reviewedSeed.facilities.filter(facility =>
+    ["dk-alhede-hallernes-svoemmehal", "dk-hedenstedcentret"].includes(facility.id));
+  const snapshot = structuredClone(reviewedSeed);
+  const [alhede, hedensted] = snapshot.facilities.map(facility => facility.sections[0]);
+  alhede.hours = [];
+  alhede.exceptions = [];
+  alhede.sources.hours.checkedAt = "";
+  hedensted.sources.hours.checkedAt = "2026-12-09T10:00:00Z";
+  hedensted.hours[0].week[0] = [{ start: 480, end: 540 }];
+  const candidate = await refreshNordicCatalogue(snapshot, { reviewedSeed, now: new Date("2026-12-09T10:30:00Z") });
+  assert.deepEqual(candidate.facilities[0].sections[0].hours, reviewedSeed.facilities[0].sections[0].hours);
+  assert.deepEqual(candidate.facilities[0].sections[0].exceptions, reviewedSeed.facilities[0].sections[0].exceptions);
+  assert.deepEqual(candidate.facilities[1].sections[0].hours, hedensted.hours);
+});
+
 test("market guides have unique canonicals and only published pages have hreflang and sitemap entries", async () => {
   const directory = await mkdtemp(join(tmpdir(), "swim-market-pages-"));
   const dist = pathToFileURL(directory + "/");
