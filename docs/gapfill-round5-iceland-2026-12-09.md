@@ -349,7 +349,7 @@ fixtures, run locally (`node --test tests/*.test.mjs`, 17/17 pass).
 | Module | Venues | Christmas 2026 |
 |---|---|---|
 | `kirkjubaejarklaustur-pool-hours.mjs` | Kirkjubæjarklaustur | unconfirmed (REPLACES round-4 module) |
-| `jadarsbakki-pool-hours.mjs` | Jaðarsbakki | PUBLISHED: 23 Dec 06:30–18:00, 24 Dec 06:30–12:00, 25 Dec closed, 26 Dec 09:00–19:00, 31 Dec 06:30–12:00, 1 Jan closed |
+| `jadarsbakki-pool-hours.mjs` | Jaðarsbakki | PUBLISHED: 25 Dec closed, 26 Dec 09:00–19:00, 1 Jan closed; 23/24/31 Dec close-only ("opið til 18:00/12:00/12:00") — opening time unpublished, emitted as unconfirmed, never the 06:30 regular open inferred as fact |
 
 ## Re-check list (dated)
 

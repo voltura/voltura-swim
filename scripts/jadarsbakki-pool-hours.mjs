@@ -42,12 +42,12 @@
 //   31 Dec (Thu): open to 12:00 — "Gamlársdagur, 31. desember: Opið
 //     til kl 12:00"
 //   1 Jan (Fri): closed — "Nýársdagur 1. janúar: Lokað"
-// INFERENCE, flagged: the "opið til X" rows state only the closing
-// time; the opening time is taken as that weekday's regular open
-// (06:30) — the list's own format ("opið til 18:00") implies a
-// normal opening with an early close. If the operator's own
-// Christmas notice states a different opening time, this module
-// must be revised, not silently kept.
+// Close-only rows: the "opið til X" rows state only the closing
+// time; the opening time is NOT published, so those dates are
+// emitted as { unconfirmed: true } (same contract as Árborg —
+// never infer the regular open as a published fact). If the
+// operator's own Christmas notice states an opening time, this
+// module must be revised, not silently kept.
 // Facilities: 25 m outdoor pool (5 lanes), 2 hot tubs (west.is says
 // 5 — the operator's English page says 2; operator wins), steam
 // room, water slide, children's pool. Phone 433 1100,
@@ -98,45 +98,29 @@ const CHRISTMAS_LINES = {
   "2027-01-01": "Nýársdagur 1. janúar: Lokað",
 };
 
-// Expected Christmas slots, derived from the asserted lines above
-// (close-only rows open at the regular weekday open 06:30 — see the
-// INFERENCE note in the header). The parser computes the slots from
-// the lines and throws unless they match this map exactly.
+// Expected Christmas slots for the rows that publish a full
+// interval or a closure. Close-only rows (23, 24, 31 Dec) publish
+// no opening time and are emitted as unconfirmed — they are NOT
+// in this map. The parser throws unless a concrete row matches
+// this map exactly.
 const EXPECTED_CHRISTMAS = {
-  "2026-12-23": [{ start: 390, end: 1080 }],
-  "2026-12-24": [{ start: 390, end: 720 }],
   "2026-12-25": [],
   "2026-12-26": [{ start: 540, end: 1140 }],
-  "2026-12-31": [{ start: 390, end: 720 }],
   "2027-01-01": [],
 };
 
 const sameSlots = (a, b) =>
   a.length === b.length && a.every((slot, i) => slot.start === b[i].start && slot.end === b[i].end);
 
-// Weekday index (0 = Monday) of an ISO date, in Atlantic/Reykjavik
-// (dates here are calendar dates; UTC noon is unambiguous).
-function weekdayIndexOf(date) {
-  const day = new Date(`${date}T12:00:00Z`).getUTCDay();
-  return (day + 6) % 7;
-}
-
-// Parse one asserted Christmas line into slots. "Opið til X" states
-// only the close: the open is that weekday's regular open (see header
-// inference note). "Opið HH:MM-HH:MM" is a full interval. "Lokað" is [].
-function parseChristmasLine(line, week, date) {
+// Parse one asserted Christmas line into slots, or null when the
+// line publishes only a closing time ("Opið til X") — the opening
+// time is unpublished, so the caller emits that date as
+// unconfirmed instead of inferring an open. "Opið HH:MM-HH:MM"
+// is a full interval. "Lokað" is [].
+function parseChristmasLine(line) {
   const text = normalized(line);
   if (/lokað$/iu.test(text)) return [];
-  const closeOnly = /opið til (?:kl )?(\d{1,2}(?::\d{2})?)$/iu.exec(text);
-  if (closeOnly) {
-    const closeMinutes = (() => {
-      const parts = closeOnly[1].split(":");
-      return +parts[0] * 60 + (parts[1] ? +parts[1] : 0);
-    })();
-    const open = week[weekdayIndexOf(date)][0].start;
-    if (open >= closeMinutes) throw new Error("Invalid Jaðarsbakki Christmas hours: " + line);
-    return [{ start: open, end: closeMinutes }];
-  }
+  if (/opið til (?:kl )?\d{1,2}(?::\d{2})?$/iu.test(text)) return null;
   const full = /opið (\d{1,2}(?::\d{2})?\s*[-–—]\s*\d{1,2}(?::\d{2})?)$/iu.exec(text);
   if (full) return [interval(full[1])];
   throw new Error("Unrecognised Jaðarsbakki Christmas line: " + line);
@@ -153,16 +137,22 @@ export function parseJadarsbakkiPool(html, source, slug) {
   const parsedLines = REGULAR_LINES.map(line =>
     line.replace("Laugar- og sunnudaga", "Laugardaga og sunnudaga"));
   const week = weekFromLines(parsedLines);
-  const christmas = {};
+  const exceptions = [];
   for (const day of CHRISTMAS_DATES) {
-    christmas[day] = parseChristmasLine(CHRISTMAS_LINES[day], week, day);
-    if (!sameSlots(christmas[day], EXPECTED_CHRISTMAS[day])) {
+    const slots = parseChristmasLine(CHRISTMAS_LINES[day]);
+    if (slots === null) {
+      // Close-only row: closing time published, opening time not.
+      exceptions.push({ from: day, to: day, kind: "swim", unconfirmed: true });
+      continue;
+    }
+    if (!sameSlots(slots, EXPECTED_CHRISTMAS[day])) {
       throw new Error(`Unexpected Jaðarsbakki Christmas hours on ${day}`);
     }
+    exceptions.push({ from: day, to: day, kind: "swim", intervals: slots });
   }
   return {
     hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
-    exceptions: CHRISTMAS_DATES.map(day => ({ from: day, to: day, kind: "swim", intervals: christmas[day] })),
+    exceptions,
   };
 }
 

@@ -32,11 +32,13 @@ test("Jaðarsbakki: week parses weekdays 06:30–22:00, weekends 09:00–19:00",
 test("Jaðarsbakki: Christmas 2026 exceptions published from the 2026 holiday list", () => {
   const { exceptions } = parseJadarsbakkiPool(html, source, "jadarsbakki");
   assert.deepEqual(exceptions, [
-    { from: "2026-12-23", to: "2026-12-23", kind: "swim", intervals: I(390, 1080) },
-    { from: "2026-12-24", to: "2026-12-24", kind: "swim", intervals: I(390, 720) },
+    // Close-only rows ("opið til X") publish no opening time:
+    // unconfirmed, never the regular open inferred as fact.
+    { from: "2026-12-23", to: "2026-12-23", kind: "swim", unconfirmed: true },
+    { from: "2026-12-24", to: "2026-12-24", kind: "swim", unconfirmed: true },
     { from: "2026-12-25", to: "2026-12-25", kind: "swim", intervals: [] },
     { from: "2026-12-26", to: "2026-12-26", kind: "swim", intervals: I(540, 1140) },
-    { from: "2026-12-31", to: "2026-12-31", kind: "swim", intervals: I(390, 720) },
+    { from: "2026-12-31", to: "2026-12-31", kind: "swim", unconfirmed: true },
     { from: "2027-01-01", to: "2027-01-01", kind: "swim", intervals: [] },
   ]);
 });

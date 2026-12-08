@@ -21,7 +21,10 @@
 // Both records are validated (shape + known slugs) by
 // tests/iceland-closures.test.mjs. The catalogue wiring step maps a slug
 // to its catalogue venue id; these slugs are operator slugs, not
-// catalogue ids.
+// catalogue ids. Each record carries a reviewBy date (the end of the
+// reviewed edition, 2027-01-31): a closure with no expiry would go
+// stale silently if the venue reopened, so validation throws once
+// the review date has passed and the record must be re-checked.
 
 export const icelandClosures = [
   {
@@ -36,6 +39,7 @@ export const icelandClosures = [
       { url: "https://www.visitakureyri.is/", note: "Visit Akureyri Summer 2026 brochure: closed for the season" },
     ],
     checkedAt: "2026-12-08",
+    reviewBy: "2027-01-31",
   },
   {
     slug: "reykholtslaug",
@@ -47,12 +51,13 @@ export const icelandClosures = [
       { url: "https://www.blaskogabyggd.is/", note: "Operator page: pool + gym closed for renovation" },
     ],
     checkedAt: "2026-12-08",
+    reviewBy: "2027-01-31",
   },
 ];
 
 export const isIcelandClosure = slug => icelandClosures.some(record => record.slug === slug);
 
-export function validateIcelandClosures(records = icelandClosures) {
+export function validateIcelandClosures(records = icelandClosures, today = new Date().toISOString().slice(0, 10)) {
   if (!Array.isArray(records) || records.length === 0) throw new Error("Iceland closures must be a non-empty array");
   const slugs = new Set();
   for (const record of records) {
@@ -70,6 +75,9 @@ export function validateIcelandClosures(records = icelandClosures) {
     }
     if (record.reopening !== null) throw new Error(`Iceland closure ${record.slug} claims a reopening date — re-verify`);
     if (!/^\d{4}-\d{2}-\d{2}$/u.test(record.checkedAt)) throw new Error(`Iceland closure ${record.slug} has no checkedAt date`);
+    if (!/^\d{4}-\d{2}-\d{2}$/u.test(record.reviewBy ?? "")) throw new Error(`Iceland closure ${record.slug} has no reviewBy date`);
+    if (record.reviewBy < record.checkedAt) throw new Error(`Iceland closure ${record.slug} reviewBy is before checkedAt`);
+    if (today > record.reviewBy) throw new Error(`Iceland closure ${record.slug} is past its reviewBy date — re-check before relying on it`);
   }
   return records;
 }
