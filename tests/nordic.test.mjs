@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import test from "node:test";
-import { parseCopenhagenPool } from "../scripts/copenhagen-pool.mjs";
+import { kaiHoursUrl, kaiPoolId, kaiStatusUrl, parseCopenhagenPool } from "../scripts/copenhagen-pool.mjs";
 import { parseGodby } from "../scripts/godby-pool.mjs";
-import { hoursFor } from "../src/availability.ts";
+import { availability, hoursFor } from "../src/availability.ts";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { publishMarketPages } from "../scripts/market-pages.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
@@ -21,6 +21,27 @@ import { suggestMarket } from "../src/market-location.ts";
 import { marketLanguage, marketRoute } from "../src/markets.ts";
 
 const pilot = async code => JSON.parse(await readFile(new URL(`../public/pilots/${code}/catalog.v1.json`, import.meta.url), "utf8"));
+
+test("KAI refreshes both public swim sections and preserves booking-only wellness", async () => {
+  const seed = await pilot("dk");
+  const facility = seed.facilities.find(item => item.id === kaiPoolId);
+  const now = new Date("2026-12-08T14:30:00Z");
+  const regular = `<main><p>KAI holder åbnet hver dag kl. 06-20.30.</p>
+    <h3>Ændrede åbningstider over julen</h3><ul><li>24.12.2026 kl. 08-12</li><li>01.01.2027 Lukket</li></ul></main>`;
+  const status = `<main><h2>Driftsinfo</h2><div><p>Normal drift</p></div><ul><li>Tirsdage åbner motionsbassinet først kl. 08</li>
+    <li>Onsdage er Dalbassinet og Onsen lukket fra kl. 10 - 14</li></ul></main>`;
+  const download = async url => new Map([[kaiHoursUrl, regular], [kaiStatusUrl, status]]).get(url);
+  assert.equal(availability(facility, now, true).kind, "unconfirmed");
+  const { facilities: [refreshed] } = await refreshNordicCatalogue({ ...seed, facilities: [facility] }, { now, download });
+  const [lap, warm, wellness] = refreshed.sections;
+  assert.equal(availability(refreshed, now, true).kind, "open");
+  assert.equal(lap.hours[0].poolLength, 25);
+  assert.deepEqual(hoursFor(lap, lap.hours[0], "2026-12-08"), [{ start: 480, end: 1230 }]);
+  assert.deepEqual(hoursFor(warm, warm.hours[0], "2026-12-09"), [{ start: 360, end: 600 }, { start: 840, end: 1230 }]);
+  assert.deepEqual(hoursFor(warm, warm.hours[0], "2026-12-24"), [{ start: 480, end: 720 }]);
+  assert.deepEqual(hoursFor(lap, lap.hours[0], "2027-01-01"), []);
+  assert.deepEqual(wellness, facility.sections[2]);
+});
 
 test("Nordic refresh publishes newer reviewed hours without replacing a newer live timetable", async () => {
   const reviewedSeed = await pilot("dk");

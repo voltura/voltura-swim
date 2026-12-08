@@ -51,3 +51,57 @@ export function parseCopenhagenPool(html, source) {
   const validTo = addDays(validFrom, 6);
   return [{ label: "Offentlig svømning", kind: "swim", week, validFrom, validTo, notes: [], source }];
 }
+
+export const kaiPoolId = "dk-kai-vandkulturhuset-papiroeen";
+export const kaiStatusUrl = "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai";
+export const kaiHoursUrl = "https://kai.kk.dk/vand";
+
+export function parseKaiPool(hoursHtml, statusHtml, source, sections) {
+  const $ = load(hoursHtml);
+  const normalized = value => value.replace(/\s+/gu, " ").trim();
+  const schedule = $("main p").toArray().map(node => normalized($(node).text()))
+    .map(line => /^KAI holder åbnet hver dag kl\. (\d{2})(?:\.(\d{2}))?[-–](\d{2})(?:\.(\d{2}))?\.$/u.exec(line)).filter(Boolean);
+  if (schedule.length !== 1) throw new Error("Missing KAI regular public swim timetable");
+  const interval = (sh, sm, eh, em) => {
+    const start = asMinutes(sh, sm ?? 0);
+    const end = asMinutes(eh, em ?? 0);
+    if (Number(sm) >= 60 || Number(em) >= 60 || start >= end || end > 1440) throw new Error("Invalid KAI opening interval");
+    return { start, end };
+  };
+  const regular = interval(...schedule[0].slice(1));
+  const status = load(statusHtml);
+  const operations = status("main h2").filter((_, node) => normalized(status(node).text()) === "Driftsinfo");
+  const activeNotice = normalized(operations.next("div").text());
+  if (operations.length !== 1 || !/^(?:Normal drift|Dampbadet er midlertidigt lukket pga\. tekniske (?:udfordringer|hensyn)\.?)$/u.test(activeNotice)) {
+    throw new Error("KAI operating notice needs review");
+  }
+  const notices = status("main li").toArray().map(node => normalized(status(node).text()));
+  if (!notices.includes("Tirsdage åbner motionsbassinet først kl. 08") ||
+      !notices.includes("Onsdage er Dalbassinet og Onsen lukket fra kl. 10 - 14")) {
+    throw new Error("KAI pool-specific hours need review");
+  }
+  if (!(regular.start < 480 && regular.end > 840)) throw new Error("KAI pool-specific hours exceed regular opening hours");
+  const holidays = $("main h3").filter((_, node) => normalized($(node).text()) === "Ændrede åbningstider over julen");
+  const holidayRows = holidays.next("ul").children("li");
+  if (holidays.length > 1 || holidays.length && !holidayRows.length) throw new Error("Missing KAI holiday hours");
+  const published = new Map();
+  for (const row of holidayRows.toArray()) {
+    const match = /^(\d{2})\.(\d{2})\.(\d{4}) (?:Lukket|kl\. (\d{2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{2})(?:[.:](\d{2}))?)$/u.exec(normalized($(row).text()));
+    if (!match) throw new Error("Unexpected KAI holiday hours");
+    const [, day, month, year, sh, sm, eh, em] = match;
+    const date = `${year}-${month}-${day}`;
+    if (addDays(date, 0) !== date || published.has(date)) throw new Error("Invalid KAI holiday date");
+    published.set(date, { from: date, to: date, kind: "swim", intervals: sh ? [interval(sh, sm, eh, em)] : [] });
+  }
+  return sections.filter(section => !section.reservationOnly).map(section => {
+    const hours = section.hours.map(group => {
+      const week = Array.from({ length: 7 }, () => [regular]);
+      if (group.label === "Motionsbassin") week[1] = [{ ...regular, start: 480 }];
+      if (group.label === "Dalbassin og Onsen") week[2] = [{ ...regular, end: 600 }, { ...regular, start: 840 }];
+      return { ...group, week, source };
+    });
+    const exceptions = section.exceptions.filter(override => override.kind !== "swim" ||
+      override.from !== override.to || override.label || !published.has(override.from));
+    return { section, hours, exceptions: [...exceptions, ...published.values()] };
+  });
+}
