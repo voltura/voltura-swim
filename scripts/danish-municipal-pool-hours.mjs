@@ -28,8 +28,8 @@
 // scripts/prepare-nordic-catalogue.mjs). Do not mix the two paths without a
 // source-precedence rule.
 //
-// Known page facts (see docs/denmark-research-2026-12-09.md and the
-// raw-HTML validation report):
+// Known page facts (see the raw-HTML validation notes in the local
+// workspace, voltura-swim-work/raw-html-validation-2026-12-09):
 // - Sønderborg: Monday is listed on the operator page as closed
 //   ("Lukket pga. foreningsaktiviteter"). The parser treats a Monday
 //   line with hours as a contradiction and throws. From 1 Jan 2027 the

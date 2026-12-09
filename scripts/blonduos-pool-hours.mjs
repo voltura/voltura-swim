@@ -14,8 +14,7 @@
 // assert. The winter lines below are the only published hours.
 //
 // Validation status: validated against the live page's raw HTML
-// 2026-12-09 (see docs/gapfill-round5-iceland-2026-12-09.md for the
-// earlier rendered-text capture). The winter lines below are verbatim
+// 2026-12-09. The winter lines below are verbatim
 // from the raw HTML <p> elements. Operator site imb.is returned
 // HTTP 502 on 2026-12-09; the municipal page is the parse source.
 // Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
