@@ -1,169 +1,183 @@
-// Nordic source resilience — Sweden-compatible fetch / batch behaviour.
+// Shared Nordic source-resilience helpers — Sweden-compatible.
+// Verified against scripts/import.mjs (Sweden) and
+// scripts/prepare-nordic-catalogue.mjs (Nordic) on repo voltura/voltura-swim,
+// main 2026-12-08. See README.md ("Resilience") for the verified findings.
 //
-// Verified against Sweden (repo voltura/voltura-swim, main, 2026-12-08;
-// see ../resilience-sweden-verified.md and README.md):
-//   - src/availability.ts:6  staleMs = 3*60*60*1000. A source is fresh iff
-//     checked within 3h (5 min clock-skew allowance). App-side rule: NO code
-//     change needed here — adapters only have to stamp `checkedAt` on
-//     SUCCESS and never on failure, so fresh() keeps working. Last-good
-//     hours stay in the catalogue but stop counting as fresh after 3h.
-//   - scripts/import.mjs trySource / downloadOfficial: per-source try/catch
-//     (log + continue, never abort the batch), per-venue failure keeps the
-//     prior section verbatim, 16s timeout, up to 3 attempts, retry on
-//     408/429/500/502/503/504 + transient network errors with backoff
-//     honouring Retry-After capped at 15s, max 32 concurrent / 5 per host.
-//   - scripts/catalog-snapshot.mjs assertOpeningHoursCoverage: if ANY source
-//     failed AND freshly-checked venues are < 75% of the previous best
-//     baseline, the new snapshot is NOT written at all.
-//   - scripts/prepare-nordic-catalogue.mjs ALREADY has per-venue try/catch +
-//     last-good retention, but NO retries, NO coverage guard, NO failure
-//     count/summary. Do NOT edit that file in this round. This helper is
-//     the shared piece the new adapters use instead, so the wiring step can
-//     adopt it without touching the existing refresh loop.
+// Rules implemented here (Sweden's, matched exactly where the values are
+// known):
+// - Per-venue isolation: tryNordicSource catches a venue's failure, logs
+//   `venue · source URL · error · ISO time`, records it in the failures map,
+//   and returns undefined so the batch continues. One failed fetch/parse
+//   must never stop the batch.
+// - Last-good retention: refreshNordicBatch returns the prior section
+//   VERBATIM (old checkedAt untouched) when a venue fails. A failed fetch
+//   must never wipe last-good hours to unknown. Only a venue with no prior
+//   data gets `null` (no hours to keep).
+// - checkedAt is stamped on success only, never on failure, so
+//   src/availability.ts fresh() (3 h staleness window, staleMs =
+//   3*60*60*1000) keeps working: after 3 h without a successful re-check
+//   the venue drops out of verified availability and the app shows it as
+//   unconfirmed, while the last-good hours stay in the catalogue.
+// - Retries: fetchNordicSource uses a 16 s timeout per attempt, up to 3
+//   attempts, retrying HTTP 408/429/500/502/503/504 and transient network
+//   errors, with backoff honouring Retry-After, capped at 15 s.
+// - Coverage guard: assertNordicCoverage throws (refuse to publish) when
+//   any source failed AND freshly refreshed venues are below 75% of the
+//   baseline — the last deployed catalogue stays live instead.
+// - Atomic publish is the caller's job (write temp file, then rename), as
+//   in Sweden's import.mjs; this helper only decides whether a run may
+//   publish.
 //
-// Usage: each operator module exports `venuesForRefresh()` —
-//   [{ slug, url, parse, extraUrl? }] — and the refresh loop drives them
-//   through refreshNordicVenues() below.
-
-export const DEFAULT_TIMEOUT_MS = 16000; // Sweden: AbortSignal.timeout(16_000)
-export const MAX_DELAY_MS = 15000; // Sweden: maxSourceRetryDelay
-export const COVERAGE_FRACTION = 0.75; // Sweden: assertOpeningHoursCoverage
-export const STALE_MS = 3 * 60 * 60 * 1000; // src/availability.ts:6 — app-side, reference only
-
-export const RETRYABLE_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
-const TRANSIENT_CODES = new Set([
+// Wired 2026-12-09 for Norway (Joakim approved): prepare-nordic-catalogue.mjs
+// uses fetchNordicSource / tryNordicSource / assertNordicCoverage from here
+// for the norwegianPools registry. The 5 JavaScript-only Norwegian venues
+// are not wired and still need a Playwright browser source validated on
+// Lenovo.
+// Wired 2026-12-09 for Iceland (same pattern): prepare-nordic-catalogue.mjs
+// uses the same helpers for the icelandPools registry
+// (scripts/iceland-pool-hours-registry.mjs, 55 venues). 6 slugs are not
+// wired: siglufjordur + olafsfjordur (Christmas-hours image unread),
+// laugarvatn + laugarvatn-gym (PDF layout unvalidated), sundlaugin-i-grimsey
+// (phone verification outstanding) and borgarnes-outdoor (covered by the
+// borgarnes-indoor entry for the same section).
+const transientErrorCodes = new Set([
   "EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT",
   "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET",
 ]);
+const retryableStatuses = new Set([408, 429, 500, 502, 503, 504]);
+const userAgent = "VolturaSwim/1.0 (+https://swim.voltura.se)";
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const sleep = ms => new Promise(resolve => { setTimeout(resolve, ms); });
 
-// Retry-After header value -> milliseconds, or null when absent/unparseable.
-// Accepts delay-seconds and HTTP-date forms.
-export function retryAfterMs(value) {
-  if (value === null || value === undefined) return null;
-  const text = String(value).trim();
-  if (/^\d+$/u.test(text)) return Number(text) * 1000;
-  const date = Date.parse(text);
+// Retry-After in seconds, or an HTTP-date. Returns milliseconds, or
+// undefined when the header is absent or unparseable.
+function retryAfterMs(value) {
+  if (value === null || value === undefined) return undefined;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds) && seconds >= 0) return seconds * 1000;
+  const date = Date.parse(value);
   if (Number.isFinite(date)) return Math.max(0, date - Date.now());
-  return null;
+  return undefined;
 }
 
-function isTransient(error) {
-  return error?.name === "TimeoutError" || TRANSIENT_CODES.has(error?.cause?.code);
-}
-
-// Per-venue isolation: try `run`, log "venue · error · ISO time" and record
-// the failure, return undefined on failure. The batch MUST continue.
-// `name` is "venue slug · source URL" (built by refreshNordicVenues).
-// `failures` is a Map the caller owns; when omitted nothing is recorded.
-export async function tryNordicSource(name, run, report = console.warn, failures) {
+// Per-venue isolation. `name` is "venue · source URL". On failure the error
+// is logged (venue · URL · error · ISO time), recorded in `failures` when a
+// Map is given, and undefined is returned so the caller can keep the prior
+// section and continue with the next venue. `report` defaults to
+// console.warn, matching prepare-nordic-catalogue.mjs.
+export async function tryNordicSource(name, run, failures, report = console.warn) {
   try {
     return await run();
   } catch (error) {
+    const at = new Date().toISOString();
     const reason = error?.message ?? String(error);
-    failures?.set(name, reason);
-    report(`${name} · ${reason} · ${new Date().toISOString()}`);
+    failures?.set(name, { reason, at });
+    report(`${name} · ${reason} · ${at}`);
     return undefined;
   }
 }
 
-// Sweden's downloadOfficial, standalone: 16s timeout per attempt, up to 3
-// attempts (retries: 2). Retries HTTP 408/429/500/502/503/504 with backoff
-// honouring Retry-After, capped at 15s; retries transient network errors
-// (incl. timeouts) with 500ms * (attempt+1). Anything else throws at once.
-// `fetchImpl` defaults to global fetch; `sleepImpl` defaults to setTimeout
-// (both injectable so tests run fast and offline).
-// Returns the response text (Nordic adapters fetch HTML).
+// Sweden's downloadOfficial rules (scripts/import.mjs ~lines 144-192):
+// 16 s timeout per attempt, up to 3 attempts (retries = 2), retry on HTTP
+// 408/429/500/502/503/504 with backoff honouring Retry-After (2 s base for
+// 429, 500 ms otherwise, × (attempt + 1)), capped at 15 s; transient
+// network errors and timeouts retried with 500 ms × (attempt + 1).
+// Returns the response text on success; throws the last error otherwise.
+// `fetchImpl` and `sleepImpl` are injectable for tests.
 export async function fetchNordicSource(url, {
   fetchImpl = globalThis.fetch,
-  sleepImpl = sleep,
-  timeoutMs = DEFAULT_TIMEOUT_MS,
+  timeoutMs = 16000,
   retries = 2,
-  maxDelayMs = MAX_DELAY_MS,
+  maxRetryDelayMs = 15000,
+  sleepImpl = sleep,
 } = {}) {
-  let lastError;
-  for (let attempt = 0; attempt <= retries; attempt++) {
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
-      const response = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
+      const response = await fetchImpl(url, {
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: { "User-Agent": userAgent },
+      });
       if (response.ok) return await response.text();
       const status = response.status;
+      const backoff = retryAfterMs(response.headers?.get?.("retry-after"))
+        ?? (status === 429 ? 2000 : 500) * (attempt + 1);
+      if (attempt < retries && retryableStatuses.has(status) && backoff <= maxRetryDelayMs) {
+        await sleepImpl(Math.min(backoff, maxRetryDelayMs));
+        continue;
+      }
       const error = new Error(`HTTP ${status} for ${url}`);
       error.status = status;
-      if (!RETRYABLE_STATUSES.has(status) || attempt === retries) throw error;
-      const retryAfter = retryAfterMs(response.headers?.get?.("retry-after"));
-      const backoff = retryAfter ?? (status === 429 ? 2000 : 500) * (attempt + 1);
-      if (backoff > maxDelayMs) throw error;
-      lastError = error;
-      await sleepImpl(backoff);
+      throw error;
     } catch (error) {
-      if (error?.status !== undefined) throw error; // HTTP error already decided above
-      lastError = error;
-      if (!isTransient(error) || attempt === retries) throw error;
-      await sleepImpl(500 * (attempt + 1));
+      if (error.status) throw error;
+      const transient = error.name === "TimeoutError" || transientErrorCodes.has(error.cause?.code);
+      if (attempt < retries && transient) {
+        await sleepImpl(500 * (attempt + 1));
+        continue;
+      }
+      throw error;
     }
   }
-  throw lastError;
+  throw new Error(`Unreachable fetchNordicSource loop for ${url}`);
 }
 
-// Whole-run coverage guard, mirroring catalog-snapshot.mjs:
-// if any source failed AND freshly-checked venues are < 75% of the previous
-// best baseline, refuse to publish (throw — the caller must not write the
-// snapshot; the last deployed catalogue remains live).
+// Whole-run coverage guard, matching scripts/catalog-snapshot.mjs
+// assertOpeningHoursCoverage: if ANY source failed AND freshly refreshed
+// venues are below 75% of the baseline, throw — the new snapshot must not
+// be published and the last deployed catalogue stays live. With no failures
+// the guard passes regardless of the count.
 export function assertNordicCoverage(refreshed, failed, baseline) {
-  if (failed > 0 && refreshed < baseline * COVERAGE_FRACTION) {
-    throw new Error(
-      `Nordic refresh verified opening hours for only ${refreshed} venues. ` +
-      `Previous successful coverage was ${baseline}. The new snapshot was not written.`,
-    );
+  if (!Number.isFinite(baseline) || baseline <= 0) return;
+  if (failed > 0 && refreshed < 0.75 * baseline) {
+    throw new Error(`Nordic refresh coverage guard: ${refreshed} of ${baseline} venues refreshed with ${failed} source failure(s) — refusing to publish`);
   }
 }
 
-// Batch runner: one venue's fetch/parse failure must not stop the batch,
-// and must never wipe last-good hours.
-//
-// `venues`: [{ slug, url, parse(html, source, slug, extraHtml?), extraUrl? }]
-// `prior`: Map (or plain object) slug -> prior section { hours, exceptions,
-//   sources: { hours: { url, checkedAt } } } — kept VERBATIM on failure,
-//   including its old checkedAt, so the 3h freshness rule keeps working.
-// `download`: (url) => html text; defaults to fetchNordicSource.
-// Returns { sections, failures, refreshed, failed } where sections maps
-// slug -> new-or-prior section. Throws via assertNordicCoverage when the
-// 75% guard trips (and `enforceCoverage` is true).
-export async function refreshNordicVenues(venues, {
-  download = url => fetchNordicSource(url),
-  prior = new Map(),
+// One venue's entry for a batch run: `parse` is the venue's adapter
+// function (html, source, id) -> { hours, exceptions }. `prior` is the
+// section from the previous catalogue (or undefined for a new venue).
+// Returns { results, failures }: each result is { id, section, refreshed }.
+// On failure the prior section is returned verbatim — old checkedAt kept —
+// and the batch continues with the next venue. On success the section gets
+// the new hours/exceptions and a fresh checkedAt stamped on the hours
+// source only.
+export async function refreshNordicBatch(entries, {
+  fetchImpl = globalThis.fetch,
+  fetchOptions = {},
   report = console.warn,
+  failures = new Map(),
   now = new Date(),
-  baseline = 0,
-  enforceCoverage = true,
 } = {}) {
-  const priorMap = prior instanceof Map ? prior : new Map(Object.entries(prior));
-  const failures = new Map();
-  const sections = new Map();
-  let refreshed = 0;
-  for (const venue of venues) {
-    const name = `${venue.slug} · ${venue.url}`;
-    const result = await tryNordicSource(name, async () => {
-      const html = await download(venue.url);
-      const extraHtml = venue.extraUrl ? await download(venue.extraUrl) : undefined;
-      // checkedAt is stamped here, on the success path only: it is only
-      // stored in the catalogue when parse() below returns without throwing.
-      const source = { url: venue.url, checkedAt: now.toISOString() };
-      const parsed = await venue.parse(html, source, venue.slug, extraHtml);
-      if (!parsed || !Array.isArray(parsed.hours)) throw new Error(`No hours parsed for ${venue.slug}`);
-      return { ...parsed, sources: { hours: source } };
-    }, report, failures);
-    if (result === undefined) {
-      // Failed fetch/parse: keep the prior section verbatim (last-good hours
-      // + old checkedAt). A venue with no prior data stays absent — never
-      // fabricate an empty section.
-      if (priorMap.has(venue.slug)) sections.set(venue.slug, priorMap.get(venue.slug));
-      continue;
+  const stamp = (now instanceof Date ? now : new Date(now)).toISOString();
+  const results = [];
+  for (const entry of entries) {
+    const name = `${entry.name} · ${entry.url}`;
+    const parsed = await tryNordicSource(name, async () => {
+      const html = await fetchNordicSource(entry.url, { fetchImpl, ...fetchOptions });
+      return entry.parse(html, { url: entry.url, checkedAt: stamp }, entry.id);
+    }, failures, report);
+    if (parsed === undefined) {
+      results.push({ id: entry.id, section: entry.prior ?? null, refreshed: false });
+    } else {
+      results.push({
+        id: entry.id,
+        refreshed: true,
+        section: {
+          ...(entry.prior ?? { id: entry.id }),
+          hours: parsed.hours,
+          exceptions: parsed.exceptions ?? [],
+          sources: { ...entry.prior?.sources, hours: { url: entry.url, checkedAt: stamp } },
+        },
+      });
     }
-    sections.set(venue.slug, result);
-    refreshed++;
   }
-  if (enforceCoverage) assertNordicCoverage(refreshed, failures.size, baseline);
-  return { sections, failures, refreshed, failed: failures.size };
+  return { results, failures };
+}
+
+// One-line failure summary for a run report / step summary, matching
+// Sweden's `::warning title=Partial catalogue refresh::` output.
+export function nordicFailureSummary(failures) {
+  if (!failures?.size) return "Nordic refresh: no source failures.";
+  const lines = [...failures].map(([name, { reason, at }]) => `- ${name}: ${reason} (${at})`);
+  return `Nordic refresh: ${failures.size} source failure(s):\n${lines.join("\n")}`;
 }

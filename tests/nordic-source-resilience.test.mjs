@@ -1,177 +1,145 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  assertNordicCoverage, COVERAGE_FRACTION, fetchNordicSource,
-  refreshNordicVenues, retryAfterMs, tryNordicSource,
+  assertNordicCoverage, fetchNordicSource, nordicFailureSummary,
+  refreshNordicBatch, tryNordicSource,
 } from "../scripts/nordic-source-resilience.mjs";
+import { parseTromsobadetPool, parseJessheimbadetPool } from "../scripts/norwegian-municipal-pool-hours.mjs";
 
-const htmlResponse = (text, { status = 200, retryAfter = null } = {}) => ({
-  ok: status >= 200 && status < 300,
+const tromsoHtml = `<main><h2>Ordinære åpningstider</h2>
+<table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
+<tr><td>Mandag–torsdag</td><td>06:15–21:00</td><td>06:15–22:00</td></tr>
+<tr><td>Fredag</td><td>06:15–21:00</td><td>06:15–21:00</td></tr>
+<tr><td>Lørdag</td><td>09:00–18:00</td><td>09:00–20:00</td></tr>
+<tr><td>Søndag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>
+</tbody></table></main>`;
+const jessheimHtml = `<main><h2>Jessheimbadet</h2><p>Mandag - onsdag 06.00–20.30<br>Torsdag 10.00–21.30<br>Fredag 06.00–20.30<br>Lørdag - søndag 09.00–16.30</p></main>`;
+const stamp = new Date("2026-12-08T17:00:00Z");
+
+// Minimal fetch Response stub: ok/status/headers/text().
+const response = ({ ok = true, status = 200, text = "", retryAfter } = {}) => ({
+  ok,
   status,
-  headers: { get: name => name.toLowerCase() === "retry-after" ? retryAfter : null },
+  headers: { get: name => (name.toLowerCase() === "retry-after" ? retryAfter ?? null : null) },
   text: async () => text,
 });
 
-test("retryAfterMs parses seconds, HTTP dates and garbage", () => {
-  assert.equal(retryAfterMs("2"), 2000);
-  assert.equal(retryAfterMs("0"), 0);
-  assert.equal(retryAfterMs(null), null);
-  assert.equal(retryAfterMs("not a date"), null);
-  const future = retryAfterMs(new Date(Date.now() + 5000).toUTCString());
-  assert.ok(future > 3000 && future <= 5000);
+test("tryNordicSource returns the value on success and undefined plus a log entry on failure", async () => {
+  const failures = new Map();
+  const logs = [];
+  assert.equal(await tryNordicSource("Tromsøbadet · https://example.test/tromso", async () => 42, failures, message => logs.push(message)), 42);
+  assert.equal(failures.size, 0);
+  assert.equal(await tryNordicSource("Jessheimbadet · https://example.test/jessheim", async () => { throw new Error("boom"); }, failures, message => logs.push(message)), undefined);
+  assert.equal(failures.size, 1);
+  assert.equal(failures.get("Jessheimbadet · https://example.test/jessheim").reason, "boom");
+  assert.match(logs[0], /^Jessheimbadet · https:\/\/example\.test\/jessheim · boom · \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u);
 });
 
-test("fetchNordicSource returns text on first success", async () => {
-  let calls = 0;
-  const text = await fetchNordicSource("https://example.is/", {
-    fetchImpl: async () => { calls++; return htmlResponse("<p>ok</p>"); },
-    sleepImpl: async () => {},
-  });
-  assert.equal(text, "<p>ok</p>");
-  assert.equal(calls, 1);
-});
-
-test("fetchNordicSource retries 429 then succeeds", async () => {
+test("fetchNordicSource returns text on the first success and throws the HTTP error when the status is not retryable", async () => {
   const calls = [];
-  const text = await fetchNordicSource("https://example.is/", {
-    fetchImpl: async () => {
-      calls.push(Date.now());
-      return calls.length === 1
-        ? htmlResponse("rate limited", { status: 429, retryAfter: "0" })
-        : htmlResponse("<p>ok</p>");
-    },
-    sleepImpl: async () => {},
-  });
-  assert.equal(text, "<p>ok</p>");
-  assert.equal(calls.length, 2);
+  const fetchImpl = async url => { calls.push(url); return response({ text: tromsoHtml }); };
+  assert.equal(await fetchNordicSource("https://example.test/tromso", { fetchImpl, sleepImpl: async () => {} }), tromsoHtml);
+  assert.deepEqual(calls, ["https://example.test/tromso"]);
+  const failing = async () => response({ ok: false, status: 404 });
+  await assert.rejects(() => fetchNordicSource("https://example.test/missing", { fetchImpl: failing, sleepImpl: async () => {} }), /HTTP 404/u);
 });
 
-test("fetchNordicSource retries a transient network error then succeeds", async () => {
-  let calls = 0;
-  const text = await fetchNordicSource("https://example.is/", {
-    fetchImpl: async () => {
-      calls++;
-      if (calls === 1) { const error = new Error("socket hang up"); error.cause = { code: "ECONNRESET" }; throw error; }
-      return htmlResponse("<p>ok</p>");
-    },
-    sleepImpl: async () => {},
-  });
-  assert.equal(text, "<p>ok</p>");
-  assert.equal(calls, 2);
-});
-
-test("fetchNordicSource does not retry 404 or a non-transient error", async () => {
-  let calls = 0;
-  await assert.rejects(fetchNordicSource("https://example.is/missing", {
-    fetchImpl: async () => { calls++; return htmlResponse("nope", { status: 404 }); },
-    sleepImpl: async () => {},
-  }), /HTTP 404/);
-  assert.equal(calls, 1);
-  calls = 0;
-  await assert.rejects(fetchNordicSource("https://example.is/", {
-    fetchImpl: async () => { calls++; throw new Error("bad url"); },
-    sleepImpl: async () => {},
-  }), /bad url/);
-  assert.equal(calls, 1);
-});
-
-test("fetchNordicSource gives up after 3 attempts on 503", async () => {
-  let calls = 0;
-  await assert.rejects(fetchNordicSource("https://example.is/", {
-    fetchImpl: async () => { calls++; return htmlResponse("down", { status: 503 }); },
-    sleepImpl: async () => {},
-  }), /HTTP 503/);
-  assert.equal(calls, 3);
-});
-
-test("tryNordicSource logs venue, error and time, and returns undefined", async () => {
-  const logs = [];
-  const result = await tryNordicSource("slug · https://example.is/", async () => { throw new Error("boom"); }, message => logs.push(message));
-  assert.equal(result, undefined);
-  assert.equal(logs.length, 1);
-  assert.match(logs[0], /^slug · https:\/\/example\.is\/ · boom · \d{4}-\d{2}-\d{2}T/);
-});
-
-test("assertNordicCoverage refuses to publish below 75% with failures", () => {
-  assert.equal(COVERAGE_FRACTION, 0.75);
-  assert.throws(() => assertNordicCoverage(7, 1, 10), /only 7 venues/);
-  assert.doesNotThrow(() => assertNordicCoverage(8, 1, 10));
-  assert.doesNotThrow(() => assertNordicCoverage(0, 0, 10));
-});
-
-const venue = (slug, parse) => ({ slug, url: `https://example.is/${slug}`, parse });
-const okParse = () => ({ hours: [{ label: "parsed", kind: "swim", week: [], validFrom: "2026-12-08", validTo: "2027-01-31", source: null, notes: [] }], exceptions: [] });
-
-test("refreshNordicVenues: a fetch throw in one venue must not stop the others", async () => {
-  const logs = [];
-  const venues = [
-    venue("a", okParse),
-    venue("b", okParse),
-    venue("c", okParse),
-  ];
-  const result = await refreshNordicVenues(venues, {
-    download: async url => {
-      if (url.endsWith("/b")) throw new Error("HTTP 500 for https://example.is/b");
-      return "<p>ok</p>";
-    },
-    report: message => logs.push(message),
-    now: new Date("2026-12-08T10:00:00Z"),
-    baseline: 2,
-    enforceCoverage: false,
-  });
-  assert.equal(result.refreshed, 2);
-  assert.equal(result.failed, 1);
-  assert.ok(result.sections.has("a") && result.sections.has("c"));
-  assert.ok(!result.sections.has("b"));
-  assert.equal(logs.length, 1);
-  assert.match(logs[0], /b · https:\/\/example\.is\/b · HTTP 500/);
-});
-
-test("refreshNordicVenues: a failed fetch leaves the prior section untouched", async () => {
-  const priorSection = {
-    hours: [{ label: "old", kind: "swim", week: [], validFrom: "2026-12-08", validTo: "2027-01-31", source: null, notes: [] }],
-    exceptions: [],
-    sources: { hours: { url: "https://example.is/a", checkedAt: "2026-12-08T07:00:00Z" } },
+test("fetchNordicSource retries a 429 then succeeds, honouring Retry-After", async () => {
+  const delays = [];
+  let attempts = 0;
+  const fetchImpl = async () => {
+    attempts += 1;
+    if (attempts < 3) return response({ ok: false, status: 429, retryAfter: "2" });
+    return response({ text: jessheimHtml });
   };
-  const result = await refreshNordicVenues([venue("a", okParse)], {
-    download: async () => { throw new Error("timeout"); },
-    prior: new Map([["a", priorSection]]),
-    now: new Date("2026-12-08T10:30:00Z"),
-    baseline: 1,
-    enforceCoverage: false,
+  const text = await fetchNordicSource("https://example.test/jessheim", {
+    fetchImpl,
+    sleepImpl: async ms => { delays.push(ms); },
   });
-  assert.equal(result.refreshed, 0);
-  assert.equal(result.failed, 1);
-  // Verbatim: same object, old checkedAt, NOT the new run time.
-  assert.equal(result.sections.get("a"), priorSection);
-  assert.equal(result.sections.get("a").sources.hours.checkedAt, "2026-12-08T07:00:00Z");
+  assert.equal(text, jessheimHtml);
+  assert.equal(attempts, 3);
+  // Retry-After: 2 s beats the 429 base backoff, capped at 15 s.
+  assert.deepEqual(delays, [2000, 2000]);
 });
 
-test("refreshNordicVenues: a venue with no prior data stays absent on failure", async () => {
-  const result = await refreshNordicVenues([venue("new", okParse)], {
-    download: async () => { throw new Error("HTTP 404"); },
-    now: new Date("2026-12-08T10:00:00Z"),
-    enforceCoverage: false,
-  });
-  assert.equal(result.sections.size, 0);
-  assert.equal(result.failed, 1);
+test("fetchNordicSource retries transient network errors and gives up after three attempts", async () => {
+  let attempts = 0;
+  const fetchImpl = async () => {
+    attempts += 1;
+    const error = new Error("connect ECONNRESET");
+    error.cause = { code: "ECONNRESET" };
+    throw error;
+  };
+  await assert.rejects(() => fetchNordicSource("https://example.test/down", { fetchImpl, sleepImpl: async () => {} }), /ECONNRESET/u);
+  assert.equal(attempts, 3);
+  // A 429 that never recovers also stops after three attempts.
+  let rateAttempts = 0;
+  const rateLimited = async () => {
+    rateAttempts += 1;
+    return response({ ok: false, status: 429 });
+  };
+  await assert.rejects(() => fetchNordicSource("https://example.test/ratelimited", { fetchImpl: rateLimited, sleepImpl: async () => {} }), /HTTP 429/u);
+  assert.equal(rateAttempts, 3);
 });
 
-test("refreshNordicVenues: success stamps checkedAt from the run time", async () => {
-  const result = await refreshNordicVenues([venue("a", okParse)], {
-    download: async () => "<p>ok</p>",
-    now: new Date("2026-12-08T10:00:00Z"),
-    enforceCoverage: false,
-  });
-  assert.equal(result.sections.get("a").sources.hours.checkedAt, "2026-12-08T10:00:00.000Z");
+test("refreshNordicBatch: one venue's fetch failure does not stop the other venues", async () => {
+  const logs = [];
+  const fetchImpl = async url => {
+    if (url.includes("jessheim")) throw new Error("fetch failed");
+    return response({ text: tromsoHtml });
+  };
+  const priorJessheim = {
+    id: "no-jessheimbadet",
+    hours: [{ label: "old", kind: "swim", week: [], validFrom: "2026-12-01", validTo: "2026-12-07", source: { url: "https://example.test/jessheim", checkedAt: "2026-12-01T10:00:00Z" }, notes: [] }],
+    exceptions: [],
+    sources: { hours: { url: "https://example.test/jessheim", checkedAt: "2026-12-01T10:00:00Z" } },
+  };
+  const { results, failures } = await refreshNordicBatch([
+    { id: "no-tromsobadet", name: "Tromsøbadet", url: "https://example.test/tromso", parse: parseTromsobadetPool, prior: undefined },
+    { id: "no-jessheimbadet", name: "Jessheimbadet", url: "https://example.test/jessheim", parse: parseJessheimbadetPool, prior: priorJessheim },
+  ], { fetchImpl, report: message => logs.push(message), now: stamp });
+  assert.equal(results.length, 2);
+  assert.equal(results[0].refreshed, true);
+  assert.equal(results[0].section.hours[0].week[0][0].start, 375);
+  assert.equal(results[0].section.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  // The failed venue keeps its prior section verbatim, old checkedAt untouched.
+  assert.equal(results[1].refreshed, false);
+  assert.equal(results[1].section, priorJessheim);
+  assert.equal(results[1].section.sources.hours.checkedAt, "2026-12-01T10:00:00Z");
+  assert.equal(failures.size, 1);
+  assert.ok(failures.has("Jessheimbadet · https://example.test/jessheim"));
+  assert.equal(logs.length, 1);
+  assert.match(logs[0], /Jessheimbadet · https:\/\/example\.test\/jessheim · fetch failed · /u);
 });
 
-test("refreshNordicVenues: the 75% guard throws and the caller must not publish", async () => {
-  await assert.rejects(refreshNordicVenues(
-    [venue("a", okParse), venue("b", okParse), venue("c", okParse), venue("d", okParse)],
-    {
-      download: async url => { if (url.endsWith("/b") || url.endsWith("/c")) throw new Error("down"); return "<p>ok</p>"; },
-      baseline: 4,
-    },
-  ), /only 2 venues/);
+test("refreshNordicBatch: a parser throw keeps the prior section and a venue with no prior gets null, not invented hours", async () => {
+  const fetchImpl = async () => response({ text: "<main><h2>Tromsøbadet</h2><p>Mandag 06.15–21.00</p></main>" });
+  const prior = {
+    id: "no-tromsobadet",
+    hours: [{ label: "old", kind: "swim", week: [[{ start: 375, end: 1260 }]], validFrom: "2026-12-01", validTo: "2026-12-07", source: { url: "https://example.test/tromso", checkedAt: "2026-12-01T10:00:00Z" }, notes: [] }],
+    exceptions: [],
+    sources: { hours: { url: "https://example.test/tromso", checkedAt: "2026-12-01T10:00:00Z" } },
+  };
+  const { results } = await refreshNordicBatch([
+    { id: "no-tromsobadet", name: "Tromsøbadet", url: "https://example.test/tromso", parse: parseTromsobadetPool, prior },
+    { id: "no-jessheimbadet", name: "Jessheimbadet", url: "https://example.test/jessheim", parse: parseJessheimbadetPool, prior: undefined },
+  ], { fetchImpl, report: () => {}, now: stamp });
+  // Both fixtures are incomplete weeks, so both parsers throw; both priors stand.
+  assert.equal(results[0].section, prior);
+  assert.equal(results[1].section, null);
+  assert.equal(results[1].refreshed, false);
+});
+
+test("assertNordicCoverage refuses to publish below 75% with failures, and passes otherwise", () => {
+  assert.throws(() => assertNordicCoverage(7, 3, 10), /refusing to publish/u);
+  assert.throws(() => assertNordicCoverage(0, 1, 4), /refusing to publish/u);
+  assert.doesNotThrow(() => assertNordicCoverage(8, 2, 10));
+  assert.doesNotThrow(() => assertNordicCoverage(1, 0, 10));
+  assert.doesNotThrow(() => assertNordicCoverage(0, 0, 0));
+});
+
+test("nordicFailureSummary counts failures for the run report", () => {
+  assert.equal(nordicFailureSummary(new Map()), "Nordic refresh: no source failures.");
+  const failures = new Map([["Tromsøbadet · https://example.test/tromso", { reason: "HTTP 500", at: "2026-12-08T17:00:00.000Z" }]]);
+  assert.match(nordicFailureSummary(failures), /Nordic refresh: 1 source failure\(s\):\n- Tromsøbadet · https:\/\/example\.test\/tromso: HTTP 500 \(2026-12-08T17:00:00\.000Z\)/u);
 });
