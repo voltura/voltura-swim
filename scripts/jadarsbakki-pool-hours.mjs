@@ -62,7 +62,8 @@
 // sunnudaga" before parsing (exact-string replacement, documented
 // here — the shared weekday parser does not accept the abbreviated
 // "Laugar-" form). Heading levels / exact table markup NOT verified
-// — validate against raw HTML on the Lenovo before wiring. Not wired
+// — validated against raw HTML on the build VM 2026-12-09; live validation
+// on Lenovo is still outstanding. Wired
 // into scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";

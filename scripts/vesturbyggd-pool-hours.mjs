@@ -38,8 +38,9 @@
 // opening-hours tooltip (the gym, "Þreksalur", has its own tooltip
 // and is not parsed). The summer hours live only in municipal news,
 // NOT on these pages, so there is no summer block to assert — the
-// earlier summer guard is removed. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// earlier summer guard is removed. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

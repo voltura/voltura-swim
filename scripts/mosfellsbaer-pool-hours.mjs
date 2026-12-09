@@ -24,7 +24,9 @@
 // 22:30" — the desk, not the pool), Varmárlaug carries a "Vetraropnun"
 // prefix. Both are stripped before parsing with parseDayValuePairs.
 // The page writes soft hyphens in places (handled by normalized()).
-// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

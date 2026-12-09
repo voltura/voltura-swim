@@ -1,4 +1,4 @@
-// DRAFT — Danish gap-fill pool-hour adapters, ROUND 2 (2026-12-08/09).
+// Danish gap-fill pool-hour adapters, ROUND 2 (2026-12-08/09).
 // Status: Fladså WIRED into scripts/prepare-nordic-catalogue.mjs via
 // scripts/danish-pool-hours-registry.mjs; Sorø (provisional id, no
 // catalogue entry) and the Aarhus next edition (existing Aarhus branch)
@@ -11,11 +11,12 @@
 // gap-fill file (../denmark/scripts/danish-gapfill-pool-hours.mjs):
 // exactly one timetable block, a complete 7-day week (or an explicitly
 // reviewed closed-day rule), dated exceptions only from the page, and a
-// dated edition window. Their HTML selectors are DRAFT, derived from
-// rendered page text / page images fetched 2026-12-08/09, not from raw
-// HTML. Each parser must be run against live HTML via
-// scripts/source-response.mjs / Playwright on Lenovo before the wiring
-// change is merged. A changed page must throw, never publish wrong hours.
+// dated edition window. Their HTML selectors were corrected 2026-12-09
+// against live raw HTML fetched on the build VM (Fladså was fixed in
+// that round — see ../raw-html-validation-2026-12-09/denmark.md). Each
+// parser must still be run against live HTML on Lenovo before relying on
+// the wired venue in production. A changed page must throw, never publish
+// wrong hours.
 //
 // Edition window (unless a parser states otherwise): 2026-12-08 →
 // 2027-01-31. Re-review before 2027-01-31.

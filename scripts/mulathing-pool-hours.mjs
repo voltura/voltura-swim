@@ -36,8 +36,10 @@
 //
 // Validation status: selectors from rendered text captured 2026-12-08.
 // Heading levels are NOT verified — the parser anchors on heading TEXT at
-// any level. Validate against raw HTML on the Lenovo before wiring.
-// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// any level. Live validation on Lenovo is still outstanding.
+// Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

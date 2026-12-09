@@ -1,6 +1,9 @@
 // Registry + refresh entry points for the Finnish batch-2 adapters.
-// DRAFT 2026-12-08/09: NOT wired into scripts/prepare-nordic-catalogue.mjs.
-// This is the shape the wiring step is expected to call: one venue at a time,
+// Status 2026-12-09: this batch-2 runner is NOT the wiring surface — the
+// wired venues from scripts/finnish-pool-hours-st.mjs and
+// scripts/finnish-pool-hours-uw.mjs are wired via
+// scripts/finnish-pool-hours-registry.mjs. This module remains a standalone
+// runner: one venue at a time,
 // fetch + parse isolated by tryNordicSource, last-good section retained
 // verbatim on failure (with its old checkedAt — checkedAt is stamped on
 // success only, so src/availability.ts fresh() keeps working), and the whole

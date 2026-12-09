@@ -77,7 +77,7 @@ contacts and amenities go via the reviewed seed
 (`public/pilots/<market>/catalog.v1.json`) in a follow-up, after the
 schema decisions are confirmed. The PR descriptions of #3/#6/#7/#8
 still say "research only — no code, no wiring" — that is stale now;
-update the PR #7 description when merging.
+the PR #7 description is updated as part of this wording fix (2026-12-09).
 
 ## 0a. Your setup and how publication flows
 

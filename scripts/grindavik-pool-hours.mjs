@@ -22,7 +22,9 @@
 // íþróttamannvirkja", nominative-plural day names with a colon
 // ("Mánudagar: 14:00–21:00"). The basketball game-day 17:00–19:00
 // note is a special exception, not regular hours, and is not parsed.
-// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

@@ -39,7 +39,8 @@
 // 480 3041, kristbjorg@blaskogabyggd.is. Christmas 2026 unpublished.
 //
 // Validation status: raw-HTML validated 2026-12-09 (real PDF text).
-// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Not wired (2026-12-09): see scripts/iceland-pool-hours-registry.mjs
+// for the unwired list. No merge.
 
 import {
   buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,

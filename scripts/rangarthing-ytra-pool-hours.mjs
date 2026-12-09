@@ -30,8 +30,9 @@
 // the edition window.
 //
 // Validation status: raw-HTML validated 2026-12-09 (curl fetch, real
-// page shapes in test fixtures). Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// page shapes in test fixtures). Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

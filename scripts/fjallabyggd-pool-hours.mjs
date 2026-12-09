@@ -53,8 +53,8 @@
 // Summer blocks are asserted parseable only (guard, from sundlaugar.is)
 // — summer is outside the edition window.
 //
-// Validation status: raw-HTML validated 2026-12-09. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: raw-HTML validated 2026-12-09. Not wired (2026-12-09): see scripts/iceland-pool-hours-registry.mjs
+// for the unwired list. No merge.
 
 import { load } from "cheerio";
 import {

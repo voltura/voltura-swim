@@ -1,6 +1,8 @@
 // Round-4 Finnish gap-fill pool adapters (2026-12-08/09).
-// DRAFT: NOT wired into scripts/prepare-nordic-catalogue.mjs and NOT verified
-// against live raw HTML on the Lenovo publisher. Strict, fail-closed: an
+// Status 2026-12-09: 3 venues in this file are WIRED via scripts/finnish-pool-hours-registry.mjs
+// (SaniFani, Kinnula, Rautalampi); the rest in this file are NOT wired —
+// see the registry for the wired list. Live raw-HTML validation on Lenovo
+// is still outstanding. Strict, fail-closed: an
 // exact exit rule, exactly 7 weekdays covered, dated exceptions only from an
 // allow-list, a dated edition window. A changed page must throw, never
 // publish wrong hours. See ../README.md for per-venue status.

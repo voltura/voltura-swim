@@ -42,7 +42,9 @@
 // Validation status: raw-HTML validated 2026-12-09 (curl fetch; the
 // <label>/section.accordion shape was found then — the heading anchor
 // from rendered text was wrong, the timetable values were exact).
-// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

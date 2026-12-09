@@ -46,8 +46,9 @@
 // texts). Extractor note: the wiring step must extract both documents'
 // text (same extractor the Lenovo publisher already uses for PDF
 // sources, if any) and pass both here; validate the extracted texts
-// against the fixtures before wiring. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// against the fixtures before wiring. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import {
   buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,

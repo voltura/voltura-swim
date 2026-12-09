@@ -21,8 +21,9 @@
 // 2026-12-09. Winter and summer hours are single <p> blocks (season
 // label + both day-groups, <br>-separated in the markup, one pageLines
 // line each) — parsed with parseDayValuePairs after stripping the
-// season prefix. Not wired into scripts/prepare-nordic-catalogue.mjs.
-// No merge.
+// season prefix. Wired 2026-12-09 via scripts/iceland-pool-hours-registry.mjs
+// except Borgarnes-outdoor (covered by the indoor entry, same section).
+// Live validation on Lenovo is still outstanding.
 
 import { load } from "cheerio";
 import {

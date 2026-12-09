@@ -52,8 +52,9 @@
 //
 // Validation status: raw-HTML validated 2026-12-09 (curl fetch; the
 // nested div.item shape was found then — the flat sibling-walk
-// assumption from rendered text was wrong). Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// assumption from rendered text was wrong). Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

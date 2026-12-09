@@ -37,8 +37,9 @@
 // prefix + weekday + weekend in a single line), not the separate lines
 // captured from rendered text in round 2 — the parsers below match the
 // raw HTML, and still assert the full combined lines verbatim, so any
-// changed hour throws instead of publishing stale hours. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// changed hour throws instead of publishing stale hours. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

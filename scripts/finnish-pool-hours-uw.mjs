@@ -1,12 +1,17 @@
-// DRAFT — Finnish batch-2 pool-hour adapters: Vaasa, Ylivieska, Ylöjärvi,
+// Finnish batch-2 pool-hour adapters: Vaasa, Ylivieska, Ylöjärvi,
 // Valkeakoski, Kouvola (Inkeroinen, Kuusankoski, Valkeala + Valkeala
 // rantasauna) (batches U–Ö and K–M, 2026-12-08/09).
-// Status: NOT wired into scripts/prepare-nordic-catalogue.mjs and NOT verified
-// against live raw HTML on the Lenovo publisher. Strict, fail-closed: an exact
-// exit rule, exactly 7 weekdays covered, dated exceptions only from an
-// allow-list, a dated edition window. Selectors are DRAFT placeholders derived
-// from rendered text fetched 2026-12-08, not from raw HTML. A changed page
-// must throw, never publish wrong hours. See README.md for per-venue status.
+// Status 2026-12-09: Vaasa, Ylivieska, Ylöjärvi, Valkeakoski and Kouvola
+// are WIRED into scripts/prepare-nordic-catalogue.mjs via
+// scripts/finnish-pool-hours-registry.mjs (batch-2 registry); Valkeala
+// rantasauna is NOT wired (kind "sauna", no catalogue section id). Strict,
+// fail-closed: an exact exit rule, exactly 7 weekdays covered, dated
+// exceptions only from an allow-list, a dated edition window. Selectors were
+// corrected 2026-12-09 against live raw HTML fetched on the build VM where
+// the validation report says PASS (see
+// ../raw-html-validation-2026-12-09/finland.md); live validation on Lenovo
+// is still outstanding. A changed page must throw, never publish wrong hours.
+// See README.md for per-venue status.
 //
 // Edition window: 2026-12-08 → 2027-01-31 (Ylivieska ends 2027-01-10, see its
 // parser). Re-review before the window ends.

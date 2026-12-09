@@ -36,8 +36,9 @@
 // Summer block is asserted parseable only (guard) — summer is outside
 // the edition window.
 //
-// Validation status: raw-HTML validated 2026-12-09. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: raw-HTML validated 2026-12-09. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

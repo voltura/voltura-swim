@@ -63,7 +63,9 @@
 // Validation status: raw-HTML validated 2026-12-09 (curl fetch of all
 // four pages; the combined-table shape, the 3-column Christmas tables,
 // the Glerárlaug footnote and the Grímsey one-line hours were found
-// then). Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// then). Wired 2026-12-09 via scripts/iceland-pool-hours-registry.mjs
+// except Grímsey (winter hours need phone verification) — see that registry.
+// Live validation on Lenovo is still outstanding.
 
 import { load } from "cheerio";
 import {

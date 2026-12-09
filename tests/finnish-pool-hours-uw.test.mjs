@@ -13,7 +13,9 @@ const source = { url: "https://example.test/fi", checkedAt: "2026-12-08T17:00:00
 const findException = (exceptions, day, kind) => exceptions.find(item => item.from === day && item.kind === kind);
 
 // Fixtures reproduce ONLY the lines captured from the live pages 2026-12-08
-// (rendered text). Selectors are DRAFT until Lenovo validates raw HTML.
+// (rendered text). The parsers were corrected 2026-12-09 against live raw HTML
+// (see ../raw-html-validation-2026-12-09/finland.md); live validation on Lenovo
+// is still outstanding.
 const vaasaHtml = `<main>
 <p>Uimahalli on talvikaudella (syyskuu-toukokuu) avoinna viikon jokaisena päivänä.</p>
 <p>Uintiaika on kolme tuntia. Huom! Uinti- ja kuntosaliaika loppuu puoli tuntia ennen uimahallin sulkemisaikaa.</p>

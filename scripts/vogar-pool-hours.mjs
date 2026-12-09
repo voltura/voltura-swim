@@ -18,8 +18,9 @@
 // "Sundlaug kl. ..." time is the pool's), the weekend block lists
 // pool+gym together. The parser asserts both blocks verbatim and
 // extracts the pool's own times. The "*" footnote (leave the pool
-// 15 min before close) does not change the hours. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// 15 min before close) does not change the hours. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

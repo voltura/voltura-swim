@@ -1,5 +1,8 @@
 // Finnish municipal pool-hour adapters (Lahti, Kuopio, Pori, Tampere, Jyväskylä).
-// Status 2026-12-09: NOT wired into scripts/prepare-nordic-catalogue.mjs.
+// Status 2026-12-09: WIRED into scripts/prepare-nordic-catalogue.mjs via
+// scripts/finnish-pool-hours-registry.mjs (all 14 venues in this file).
+// Live-HTML validation on the Lenovo publisher is still outstanding
+// before relying on the wired venues in production.
 // Selectors VALIDATED against live raw HTML 2026-12-09 (curl; see
 // ../raw-html-validation-2026-12-09/finland.md). Each city publishes its
 // hours in its own shape — there is no shared timetable block. A changed

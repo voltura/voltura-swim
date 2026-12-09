@@ -27,8 +27,9 @@
 // "Innisundlaug: ...") with the weekend written in the operator's
 // abbreviated form "Laugar – og sunnudaga" (= Laugardaga og sunnudaga),
 // normalised before parsing. The summer-only pools publish only their
-// summer line (plus Varmaland's winter-closure line). Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// summer line (plus Varmaland's winter-closure line). Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

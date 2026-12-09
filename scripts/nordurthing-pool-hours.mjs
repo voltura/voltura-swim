@@ -31,8 +31,9 @@
 // 2026:" on its own page. Raufarhöfn's hours are one combined line on
 // the institutions page ("Sundlaug Raufarhafnar ..."), which lists
 // open days only — Tue/Thu/Sun are closed by omission (see below).
-// Both are parsed with parseDayValuePairs. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// Both are parsed with parseDayValuePairs. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

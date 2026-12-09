@@ -32,8 +32,9 @@
 // heading — they live in a sidebar box (div.box#box_tiny_125, h2
 // "Opnunartími" inside .boxTitle, hours <p> inside .boxText), so the
 // parser anchors on that box, not on heading siblings. The holiday
-// table is in the main content. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// table is in the main content. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

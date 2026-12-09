@@ -1,4 +1,4 @@
-// DRAFT — Danish gap-fill pool-hour adapters (2nd batch, 2026-12-08/09).
+// Danish gap-fill pool-hour adapters (2nd batch, 2026-12-08/09) — 10 of 13 venues WIRED 2026-12-09 (see Status below).
 // Status: 10 of 13 venues WIRED into scripts/prepare-nordic-catalogue.mjs
 // via scripts/danish-pool-hours-registry.mjs (Ørestad is date-gated to
 // 14 Dec 2026; Hasle Vandland and Borup have no catalogue entry). Live
@@ -9,11 +9,12 @@
 // scripts/nordic-public-hours.mjs (parseAarhusPool): exactly one
 // timetable block, a complete 7-day week (or an explicitly reviewed
 // closed-day rule), dated exceptions only from the page, and a dated
-// edition window. Their HTML selectors are DRAFT, derived from rendered
-// page text fetched 2026-12-08/09, not from raw HTML. Each parser must
-// be run against live HTML via scripts/source-response.mjs / Playwright
-// on Lenovo before the wiring change is merged. A changed page must
-// throw, never publish wrong hours.
+// edition window. Their HTML selectors were corrected 2026-12-09 against
+// live raw HTML fetched on the build VM (see
+// ../raw-html-validation-2026-12-09/denmark.md: 24/25 parsers PASS). Each
+// parser must still be run against live HTML on Lenovo before relying on
+// the wired venues in production. A changed page must throw, never
+// publish wrong hours.
 //
 // Edition window (unless a parser states otherwise): 2026-12-08 →
 // 2027-01-31. Re-review before 2027-01-31.

@@ -1,5 +1,13 @@
 # Lenovo deployment guide — Denmark data-quality PR
 
+> **SUPERSEDED — do not follow this guide.** The Denmark adapters described
+> below as draft / not wired are now wired into the live Nordic refresh as
+> part of the consolidated Norway branch (PR #7). The up-to-date deployment
+> guide for all four wired countries is
+> [`docs/lenovo-norway-deployment.md`](lenovo-norway-deployment.md). This
+> file is kept only as a record of the pre-wiring state.
+
+
 > Read this on the Lenovo publisher machine. Every command below is copied
 > from the repo as found at commit `41bc0b69` (2026-12-08). Steps marked
 > **[CHECK ON MACHINE]** are not stated in the repo — verify them on the

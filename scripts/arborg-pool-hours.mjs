@@ -64,7 +64,9 @@
 // after its heading (not a sibling <ul>), one holiday row
 // ("Uppstigningardagur 14. maí: ...") has NO comma after the name,
 // and the Stokkseyri summer block is one glued line — all matched
-// below. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// below. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

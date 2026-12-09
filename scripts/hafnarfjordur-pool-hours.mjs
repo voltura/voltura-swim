@@ -46,8 +46,9 @@
 // Lokað"). The holiday tables match the captured rows; Ásvallalaug's
 // table misspells "Annar í páskum" as "Anna í páskum" (operator typo,
 // normalised in parseHolidayTable). Suðurbæjarlaug writes Gamlársdagur
-// as "06:30-13.00" (dot separator — interval() accepts it). Not wired
-// into scripts/prepare-nordic-catalogue.mjs. No merge.
+// as "06:30-13.00" (dot separator — interval() accepts it). Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

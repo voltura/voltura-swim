@@ -1,4 +1,4 @@
-// DRAFT — Norwegian municipal pool-hour adapters (round 5, 2026-12-08/09)
+// Norwegian municipal pool-hour adapters (round 5, 2026-12-08/09) — WIRED 2026-12-09 (see Status below).
 // Round 1–4 venues (see round-4 file header) plus round-5 changes:
 // - Risenga + Holmen (Asker) NEW, Christmas exceptions only (weeks 52–53,
 //   21 Dec 2026–1 Jan 2027) from the official "Avvikende åpningstider
@@ -23,11 +23,13 @@
 // timetable block, a complete 7-day week (except days the operator page is
 // reviewed as omitting because the hall is closed there — a missing line for
 // those days is treated as closed, a line with hours throws), dated
-// exceptions only from an allow-list, and a dated edition window. Their HTML
-// selectors are DRAFT placeholders derived from rendered text fetched
-// 2026-12-08/09, not from raw HTML. Each parser must be run against live
-// HTML via scripts/source-response.mjs / Playwright on Lenovo before merging
-// the wiring change. A changed page must throw, never publish wrong hours.
+// exceptions only from an allow-list, and a dated edition window. The
+// 24 plain-fetch parsers were validated 2026-12-09 against live raw HTML
+// fetched on the build VM; the 5 JavaScript-only venues are wired via the
+// Playwright browser source and still need rendered-DOM validation on
+// Lenovo. Each parser must still be run against live HTML on Lenovo before
+// relying on the wired venues in production. A changed page must throw,
+// never publish wrong hours.
 //
 // Resilience (Sweden-verified, see scripts/nordic-source-resilience.mjs):
 // parsers are pure — they return new hours or throw, and never mutate their

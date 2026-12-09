@@ -32,9 +32,9 @@
 // Validation status: asserted-lines / asserted-table pattern (see shared
 // module) — the exact captured table rows must all be present verbatim
 // in the fetched page, else the parse throws. Heading levels / exact
-// table markup NOT verified — validate against raw HTML on the Lenovo
-// before wiring. Not wired into scripts/prepare-nordic-catalogue.mjs.
-// No merge.
+// table markup NOT verified — live validation on Lenovo is still
+// outstanding. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs
+// via scripts/iceland-pool-hours-registry.mjs.
 
 import { load } from "cheerio";
 import {

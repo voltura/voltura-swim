@@ -1,13 +1,15 @@
 // Shared strict-parsing helpers for the Finnish batch-2 municipal pool adapters.
-// DRAFT 2026-12-08/09: NOT wired into scripts/prepare-nordic-catalogue.mjs and
-// NOT verified against live raw HTML on the Lenovo publisher.
+// Shared helpers used by the wired Finnish parsers (see
+// scripts/finnish-pool-hours-registry.mjs). NOT verified against live raw
+// HTML on the Lenovo publisher.
 // The helpers below follow the strict, fail-closed contract of
 // scripts/finnish-municipal-pool-hours.mjs (PR #3): an exact exit rule, exactly
 // 7 weekdays covered, dated exceptions only from an allow-list, and a dated
-// edition window. Their HTML selectors are DRAFT placeholders derived from
-// rendered text fetched 2026-12-08, not from raw HTML. Each parser must be run
-// against live HTML via scripts/source-response.mjs / Playwright on Lenovo
-// before merging the wiring change. A changed page must throw, never publish
+// edition window. Selectors in the parsers using these helpers were
+// corrected 2026-12-09 against live raw HTML fetched on the build VM where
+// the validation report says PASS. Each parser must be run against live HTML
+// via scripts/source-response.mjs / Playwright on Lenovo before relying on
+// the wired venues in production. A changed page must throw, never publish
 // wrong hours.
 //
 // Edition window: 2026-12-08 → 2027-01-31 (Ylivieska ends 2027-01-10, see its

@@ -18,8 +18,9 @@
 // vellíðunar" table cell as one colon-less line, "Virkir dagar
 // 06:00-21:00 Helgar 10:00-18:00", parsed with parseDayValuePairs
 // (colon-less pairs, see the shared module). The same line also
-// appears under "Íþróttamiðstöðin Árbær" on the same page. Not wired
-// into scripts/prepare-nordic-catalogue.mjs. No merge.
+// appears under "Íþróttamiðstöðin Árbær" on the same page. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
+// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
+// still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
 import {

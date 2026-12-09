@@ -37,8 +37,8 @@
 // and asserts the dated-notice fragment verbatim (date guard + hours
 // fragment, both as substrings of the normalised text — the notice is
 // one paragraph split across lines in extraction). Validate against
-// raw HTML on the Lenovo before wiring; the wiring step must fetch
-// the NEWS page, not the Dec 2023 PDF. Not wired into
+// raw HTML on the Lenovo before relying on it in production; the refresh
+// fetches the NEWS page, not the Dec 2023 PDF. Wired into
 // scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import {
