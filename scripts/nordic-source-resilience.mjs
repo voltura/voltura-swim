@@ -33,6 +33,13 @@
 // for the norwegianPools registry. The 5 JavaScript-only Norwegian venues
 // are not wired and still need a Playwright browser source validated on
 // Lenovo.
+// Wired 2026-12-09 for Iceland (same pattern): prepare-nordic-catalogue.mjs
+// uses the same helpers for the icelandPools registry
+// (scripts/iceland-pool-hours-registry.mjs, 55 venues). 6 slugs are not
+// wired: siglufjordur + olafsfjordur (Christmas-hours image unread),
+// laugarvatn + laugarvatn-gym (PDF layout unvalidated), sundlaugin-i-grimsey
+// (phone verification outstanding) and borgarnes-outdoor (covered by the
+// borgarnes-indoor entry for the same section).
 const transientErrorCodes = new Set([
   "EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT",
   "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET",
