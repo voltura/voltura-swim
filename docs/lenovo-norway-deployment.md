@@ -83,7 +83,7 @@ runs on the rendered DOM. **Rendered-DOM validation: 4 of the 5 are
 now confirmed** — Jessheimbadet, Orklandbadet, Ringeriksbadet and
 Høyangerbadet were rendered in headless Chromium on the build VM on
 2026-12-09 and each parsed to its reviewed week (see the saved DOMs
-in `tests/fixtures/vm-dom/`). **Nes svømmehall is still unvalidated**:
+in `tests/fixtures/js-venues/`). **Nes svømmehall is still unvalidated**:
 its site refuses the build VM entirely, so Lenovo live validation is
 still required for it (see step 2a). A browser failure on Lenovo fails
 the venue closed and keeps last-good hours — it does not publish

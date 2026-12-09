@@ -394,7 +394,7 @@ export function parseTromsobadetPool(html, source, id) {
 // 06:00–20:30 (doors to 21:00), Thu 10:00–21:30, Sat–Sun 09:00–16:30.
 // Christmas: 24–26 Dec closed, 27–31 Dec 09:00–17:00, 1 Jan closed.
 // Rendered-DOM validation 2026-12-09 (VM Chromium, saved DOM in
-// tests/fixtures/vm-dom/jessheimbadet.vm-dom.html): the timetable is a
+// tests/fixtures/js-venues/jessheimbadet.html): the timetable is a
 // TABLE ("Standard åpningstider | Bassengene Stenger | Dørene stenger") —
 // the page has no <main> and no weekday <p>, so the paragraph parser
 // threw. Column 1 is the pool hours; column 2 is when the pools close
@@ -945,7 +945,7 @@ export function parseNesPool(html, source, id) {
 // Christmas: 23/12 09–17, 24+25 closed, 26–30/12 09–17, 31/12+1/1 closed
 // (21–22 Dec are regular days).
 // Rendered-DOM validation 2026-12-09 (VM Chromium, saved DOM in
-// tests/fixtures/vm-dom/orklandbadet-apningstider.vm-dom.html): the
+// tests/fixtures/js-venues/orklandbadet.html): the
 // ordinary week is NOT on the front page (Christmas hours only) but on
 // the /apningstider sub-page, so the registry URL points there. The
 // sub-page is a Wix page with four weekday-bearing blocks (pool, café,
@@ -1032,7 +1032,7 @@ export function parseOrklandbadetPool(html, source, id) {
 // 10:00–17:00. Christmas: closed 14–20 Dec, 21/12 06–21, 22/12 08:30–21,
 // 23/12 07–15, 24–26 closed, 27–30/12 10–17, 31/12–1/1 closed.
 // Rendered-DOM validation 2026-12-09 (VM Chromium, saved DOM in
-// tests/fixtures/vm-dom/ringeriksbadet.vm-dom.html): the timetable <p>
+// tests/fixtures/js-venues/ringeriksbadet.html): the timetable <p>
 // sits OUTSIDE <main> (day in <strong>, times as text, <br>-separated),
 // so the parser reads scope "body". The page also carries a notice
 // paragraph — therapy pool closed Thursdays 12:00–14:00 "frem til og med
@@ -1257,7 +1257,7 @@ export function parseKrakstadPool(html, source, id) {
 // Tue–Fri 17:00–21:00, Sat 10:30–16:30, Sun 12:00–18:00, Mon closed.
 // Christmas closures published: 24, 25, 26, 31 Dec closed.
 // Rendered-DOM validation 2026-12-09 (VM Chromium, saved DOM in
-// tests/fixtures/vm-dom/hoyangerbadet-opningstider.vm-dom.html): the
+// tests/fixtures/js-venues/hoyangerbadet.html): the
 // landing page carries NO pool hours — they live on the /opningstider/
 // sub-page, so the registry URL points there. The sub-page is in
 // NYNORSK, mixing Bokmål "Mandag" with "Tysdag", "Laurdag", "Sundag"

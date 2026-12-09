@@ -31,12 +31,13 @@ const source = { url: "https://example.test/no", checkedAt: "2026-12-08T17:00:00
 // Raw-HTML validation status per venue is in norway.md in that directory:
 // 24/29 parsers PASS against live raw HTML. The four JS venues below
 // (Jessheimbadet, Orklandbadet, Ringeriksbadet, Høyangerbadet) are now
-// validated against live RENDERED DOM (VM Chromium 2026-12-09; saved
-// DOMs in tests/fixtures/vm-dom/, parsed by the tests at the end of
-// this file) — their fixtures mirror the real rendered shapes. Nes
-// svømmehall is still UNVERIFIED: the site refuses the build VM
-// entirely, so its fixture stays in the old placeholder form until
-// Lenovo live validation.
+// validated against live RENDERED DOM (VM Chromium 2026-12-09; minimal
+// timetable extracts in tests/fixtures/js-venues/, parsed by the tests
+// at the end of this file) — their fixtures mirror the real rendered
+// shapes. Full DOM dumps are never committed: a live page's scripts can
+// carry the operator's API keys. Nes svømmehall is still UNVERIFIED:
+// the site refuses the build VM entirely, so its fixture stays in the
+// old placeholder form until Lenovo live validation.
 const tromsoHtml = `<main><h2>Ordinære åpningstider</h2>
 <table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
 <tr><td>Mandag–torsdag</td><td>06:15–21:00</td><td>06:15–22:00</td></tr>
@@ -992,18 +993,22 @@ test("Asker Christmas parsers throw on a changed line, a missing day, a wrong la
 });
 
 // --- Rendered-DOM validation (VM Chromium 2026-12-09) ----------------------
-// These four fixtures are the SAVED rendered DOMs from the live pages
-// (tests/fixtures/vm-dom/), captured with the local-forward-proxy
+// These four fixtures are MINIMAL extracts of the live rendered pages
+// (tests/fixtures/js-venues/), captured with the local-forward-proxy
 // Playwright harness (see ~/workspace/voltura-swim-work/vm-playwright-fix.md).
-// Each parser must parse its live rendered page to exactly the reviewed
-// week — no invented hours, no shape guessing. Nes svømmehall has no
-// fixture: the site refuses the build VM entirely, so it stays
-// Lenovo-only (see scripts/norwegian-browser-source.mjs).
-const vmDom = file => readFileSync(new URL(`./fixtures/vm-dom/${file}`, import.meta.url), "utf8");
+// Each fixture holds only the timetable fragment its parser reads — no
+// <head>, no scripts, no third-party keys or tracking. Full rendered DOM
+// dumps must never be committed: a live page's own scripts can carry the
+// operator's public API keys (GitHub secret scanning flagged one in the
+// Ringeriksbadet DOM on 2026-12-09). Each parser must parse its fixture
+// to exactly the reviewed week — no invented hours, no shape guessing.
+// Nes svømmehall has no fixture: the site refuses the build VM entirely,
+// so it stays Lenovo-only (see scripts/norwegian-browser-source.mjs).
+const jsFixture = file => readFileSync(new URL(`./fixtures/js-venues/${file}`, import.meta.url), "utf8");
 const vmSource = { url: "https://example.test/no", checkedAt: "2026-12-09T12:00:00Z" };
 
-test("Jessheimbadet parser parses the saved live rendered DOM to the reviewed week", () => {
-  const { hours: [swim], exceptions } = parseJessheimbadetPool(vmDom("jessheimbadet.vm-dom.html"), vmSource, "no-jessheimbadet");
+test("Jessheimbadet parser parses the live rendered timetable fragment to the reviewed week", () => {
+  const { hours: [swim], exceptions } = parseJessheimbadetPool(jsFixture("jessheimbadet.html"), vmSource, "no-jessheimbadet");
   assert.deepEqual(swim.week[0], [{ start: 360, end: 1230 }]);
   assert.deepEqual(swim.week[3], [{ start: 600, end: 1290 }]);
   assert.deepEqual(swim.week[6], [{ start: 540, end: 990 }]);
@@ -1017,8 +1022,8 @@ test("Jessheimbadet parser throws if the café table is picked or the special-ho
   assert.throws(() => parseJessheimbadetPool(changedSpecial, source, "no-jessheimbadet"), /special hours differ/u);
 });
 
-test("Orklandbadet parser parses the saved live rendered /apningstider DOM to the reviewed week", () => {
-  const { hours: [swim], exceptions } = parseOrklandbadetPool(vmDom("orklandbadet-apningstider.vm-dom.html"), vmSource, "no-orklandbadet");
+test("Orklandbadet parser parses the live rendered /apningstider fragment to the reviewed week", () => {
+  const { hours: [swim], exceptions } = parseOrklandbadetPool(jsFixture("orklandbadet.html"), vmSource, "no-orklandbadet");
   assert.deepEqual(swim.week[0], [{ start: 660, end: 1200 }]);
   assert.deepEqual(swim.week[1], [
     { start: 390, end: 480, note: "Morgensvømming" },
@@ -1035,8 +1040,8 @@ test("Orklandbadet parser throws if the pool block's hours change", () => {
   assert.throws(() => parseOrklandbadetPool(noMorning, source, "no-orklandbadet"), /morning-swim line not found/u);
 });
 
-test("Ringeriksbadet parser parses the saved live rendered DOM to the reviewed week", () => {
-  const { hours: [swim], exceptions } = parseRingeriksbadetPool(vmDom("ringeriksbadet.vm-dom.html"), vmSource, "no-ringeriksbadet");
+test("Ringeriksbadet parser parses the live rendered timetable fragment to the reviewed week", () => {
+  const { hours: [swim], exceptions } = parseRingeriksbadetPool(jsFixture("ringeriksbadet.html"), vmSource, "no-ringeriksbadet");
   assert.deepEqual(swim.week[0], [{ start: 360, end: 1260 }]);
   assert.deepEqual(swim.week[1], [{ start: 510, end: 1260 }]);
   assert.deepEqual(swim.week[2], [{ start: 420, end: 1260 }]);
@@ -1054,8 +1059,8 @@ test("Ringeriksbadet parser throws if the therapy-pool notice is re-issued with 
   assert.throws(() => parseRingeriksbadetPool(changedHour, source, "no-ringeriksbadet"), /hours differ from the reviewed week/u);
 });
 
-test("Høyangerbadet parser parses the saved live rendered /opningstider/ DOM to the reviewed week", () => {
-  const { hours: [swim], exceptions } = parseHoyangerbadetPool(vmDom("hoyangerbadet-opningstider.vm-dom.html"), vmSource, "no-hoyangerbadet");
+test("Høyangerbadet parser parses the live rendered /opningstider/ fragment to the reviewed week", () => {
+  const { hours: [swim], exceptions } = parseHoyangerbadetPool(jsFixture("hoyangerbadet.html"), vmSource, "no-hoyangerbadet");
   assert.deepEqual(swim.week[0], []);
   assert.deepEqual(swim.week[1], [{ start: 1020, end: 1260 }]);
   assert.deepEqual(swim.week[5], [{ start: 630, end: 990 }]);

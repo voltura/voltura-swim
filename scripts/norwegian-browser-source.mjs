@@ -26,7 +26,7 @@
 // VALIDATION STATUS (2026-12-09): rendered-DOM validation on the build
 // VM (local forward proxy + Playwright Chromium, see
 // tests/norwegian-municipal-pool-hours.test.mjs fixtures in
-// tests/fixtures/vm-dom/) confirmed 4 of the 5 venues parse their live
+// tests/fixtures/js-venues/) confirmed 4 of the 5 venues parse their live
 // rendered pages to their reviewed weeks: Jessheimbadet (table),
 // Orklandbadet (/apningstider sub-page), Ringeriksbadet and
 // Høyangerbadet (/opningstider/ sub-page, Nynorsk). Nes svømmehall is
