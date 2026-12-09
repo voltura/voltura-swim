@@ -192,7 +192,8 @@ of the Sweden-verified rules (full detail + file/line refs:
   in the catalogue, they are just no longer trusted as fresh.
 - Per-venue try/catch + last-good retention; retries (16 s timeout, up to
   3 attempts, retry on 408/429/500/502/503/504 + transient network errors,
-  Retry-After capped 15 s); 75% coverage guard (`assertNordicCoverage`).
+  Retry-After capped 15 s). (The 75% coverage guard was removed
+  2026-12-09 — no percentage threshold may block publication.)
 - Nordic refresh lacks retries/coverage guard — the resilience module is
   built per country, not wired yet. **Do NOT edit
   `scripts/prepare-nordic-catalogue.mjs` in this round** (wiring/merge

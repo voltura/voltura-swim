@@ -35,9 +35,8 @@
 // scripts/finnish-icelandic-pool-hours.mjs, which runs first in
 // prepare-nordic-catalogue.mjs — the Iceland branch never runs for them,
 // so they refresh exactly as before. They are still listed here so the
-// registry is the complete record of validated venues; the coverage
-// guard's baseline counts them, which only makes the guard slightly
-// conservative (it trips if fewer than 75% of 55 refresh).
+// registry is the complete record of validated venues; the 3
+// Hafnarfjörður entries refresh via the pre-existing handler, not here.
 //
 // Laugaskarð caveat: its main source is a PDF. fetchNordicSource returns
 // the raw response text, so until a PDF->text extraction step is added

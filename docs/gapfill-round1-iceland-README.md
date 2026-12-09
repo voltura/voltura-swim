@@ -131,10 +131,10 @@ see `../resilience-sweden-verified.md` for file/line refs).
     superseded by the verified 16s), up to 3 attempts, retry on
     408/429/500/502/503/504 + transient network errors, backoff honouring
     `Retry-After` capped at 15s.
-  - `assertNordicCoverage(refreshed, failed, baseline)` — the 75% guard:
-    if any source failed AND freshly-checked venues are < 75% of the
-    previous best baseline, refuse to publish (throw — the caller must
-    not write the snapshot; the last deployed catalogue remains live).
+  - The 75% guard (removed 2026-12-09): this round documented a guard
+    that refused to publish when freshly-checked venues were < 75% of
+    the previous best baseline. It no longer exists — no percentage
+    threshold may block publication.
   - `refreshNordicVenues(venues, { download, prior, report, now, baseline, enforceCoverage })`
     — batch runner: one venue's fetch/parse failure never stops the
     batch; a failed fetch keeps the prior section VERBATIM (last-good
@@ -150,8 +150,9 @@ see `../resilience-sweden-verified.md` for file/line refs).
 - Tests in `tests/nordic-source-resilience.test.mjs` cover the three
   required cases: a fetch throw in one venue does not stop the others;
   a failed fetch leaves the prior section untouched (old `checkedAt`
-  kept); 429 then success on retry. Plus 404 no-retry, 503 give-up after
-  3 attempts, and the coverage guard (pass and throw).
+  kept); 429 then success on retry. Plus 404 no-retry and 503 give-up after
+  3 attempts. (The coverage-guard tests were deleted with the guard,
+  2026-12-09.)
 
 ## Tests
 

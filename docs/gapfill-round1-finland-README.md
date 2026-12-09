@@ -183,16 +183,18 @@ Full detail: `../resilience-sweden-verified.md`. Applied in
   UND_ERR_CONNECT_TIMEOUT, UND_ERR_SOCKET, TimeoutError) retried the same way.
   Default timeout is Sweden's 16_000 ms (prepare-nordic uses 15_000 ms for
   its single attempt — the difference is documented, not silently harmonised).
-- **75% coverage guard** (`assertNordicCoverage`, Sweden
-  `assertOpeningHoursCoverage`): if ANY source failed and freshly-checked
-  venues are < 75% of the previous best baseline, the run throws and the new
-  snapshot is NOT written — the last deployed catalogue stays live.
+- **75% coverage guard** (Nordic version removed 2026-12-09; Sweden's
+  `assertOpeningHoursCoverage` is untouched): if ANY source failed and
+  freshly-checked venues were < 75% of the previous best baseline, the
+  run threw and the new snapshot was NOT written — the last deployed
+  catalogue stayed live. That rule no longer applies to Nordic data:
+  no percentage threshold may block publication.
 - **Gaps in `scripts/prepare-nordic-catalogue.mjs` (NOT edited here):**
   it already has per-venue try/catch + last-good retention, but NO retries
   (single attempt, 15 s timeout), NO coverage guard, NO failure count/summary.
   Proposed patch for the wiring step: call `fetchNordicSource` instead of its
-  single-attempt download, call `assertNordicCoverage` with the refreshed
-  count / failure count / previous baseline before publishing, and log the
+  single-attempt download, publish whatever refreshed (no coverage check —
+  the guard was removed 2026-12-09), and log the
   failure summary. The shared-page single point of failure also stands:
   a shared page (e.g. Kouvola's exceptions page, Reykjavík's shared page)
   failing takes out every venue that depends on it — the wiring step should

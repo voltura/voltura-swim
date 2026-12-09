@@ -68,17 +68,21 @@ test("Runner refreshes the Lyngby status from a stubbed download", async () => {
   assert.equal(updated.get("dk-lyngby-svoemmehal").sources.status.url, "https://lyngbyidraetsby.ltk.dk/svoemmehal/aabningstider-i-lyngby-svoemmehal");
 });
 
-test("Runner keeps the prior section on a venue failure and the coverage guard refuses to publish", async () => {
+test("Runner keeps the prior section on a venue failure and still returns", async () => {
   const download = async () => { throw new Error("HTTP 500 for https://lyngbyidraetsby.ltk.dk/svoemmehal/aabningstider-i-lyngby-svoemmehal"); };
   const prior = new Map([
     ["dk-lyngby-svoemmehal", { status: { id: "dk-lyngby-svoemmehal", state: "closed" } }],
   ]);
-  await assert.rejects(() => refreshDanishGapfillRound5Status({
+  // No percentage threshold: the only venue failing still returns a
+  // result (nothing refreshed, prior kept), it does not throw.
+  const { updated, merged, failures } = await refreshDanishGapfillRound5Status({
     download,
     prior,
     now: new Date("2026-12-09T18:00:00Z"),
     report: () => {},
-    baseline: 1,
-  }), /Nordic refresh verified opening hours for only 0 venues/u);
-  assert.equal(prior.get("dk-lyngby-svoemmehal").status.state, "closed");
+  });
+  assert.equal(updated.size, 0);
+  assert.equal(failures.size, 1);
+  assert.equal(merged.get("dk-lyngby-svoemmehal"), prior.get("dk-lyngby-svoemmehal"));
+  assert.equal(merged.get("dk-lyngby-svoemmehal").status.state, "closed");
 });

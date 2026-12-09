@@ -610,8 +610,7 @@ test("Norwegian refresh keeps last-good hours when one venue fails and publishes
   assert.equal(facilities.length, 4);
   const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
   const messages = [];
-  // Moldebadet's fetch fails; the other three must still refresh (3 of 4
-  // keeps the 75% coverage guard green).
+  // Moldebadet's fetch fails; the other three must still refresh.
   const fetchImpl = async url => {
     if (url.includes("moldebadet")) throw new Error("fetch failed");
     return norwegianFetch(norwegianPages)(url);
@@ -635,24 +634,51 @@ test("Norwegian refresh keeps last-good hours when one venue fails and publishes
   assert.match(messages[0], /Moldebadet.*fetch failed/u);
 });
 
-test("Norwegian coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+test("Norwegian refresh publishes a low-coverage run: the refreshed venue updates, failed venues keep last-good hours", async () => {
   const snapshot = await pilot("no");
   const facilities = snapshot.facilities.filter(facility =>
     ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-risenga-svommehall"].includes(facility.id));
   assert.equal(facilities.length, 4);
-  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
-    now: norwegianNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
-  }), /Nordic refresh coverage guard/u);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  // Only Tromsøbadet's fetch succeeds (1 of 4 refreshed): there is no
+  // coverage threshold in the live refresh, so the run still returns a
+  // candidate — the refreshed venue updates, the failed venues keep
+  // their prior sections verbatim with their old checkedAt.
+  const fetchImpl = async url => {
+    if (url.includes("tromsobadet")) return norwegianFetch(norwegianPages)(url);
+    throw new Error("fetch failed");
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl, report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.equal(byId.get("no-tromsobadet").hours[0].week[0][0].start, 375);
+  assert.equal(byId.get("no-tromsobadet").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  for (const id of ["no-moldebadet", "no-kippermoen-idrettssenter", "no-risenga-svommehall"]) {
+    assert.deepEqual(byId.get(id), prior.get(id));
+    assert.equal(byId.get(id).sources.hours.checkedAt, prior.get(id).sources.hours.checkedAt);
+  }
 });
 
 // --- Norwegian browser source (Playwright fallback for the 5 JS venues) ---
-// The rendered fixture below is a SYNTHETIC rendered-DOM shape: one
-// weekday line per day, in the shape parseNorwegianWeek reads. It is not
-// a captured page — no rendered DOM for these venues has been validated
-// yet (Chromium cannot reach them from this VM). It proves the wiring:
-// plain shell -> browser render -> strict parser -> published hours.
+// The rendered fixture below mirrors the REAL rendered-DOM shape of
+// Jessheimbadet (table, no <main> — see
+// tests/norwegian-municipal-pool-hours.test.mjs, which also parses the
+// full saved live rendered DOM). It proves the wiring: plain shell ->
+// browser render -> strict parser -> published hours.
 const norwegianJessheimShell = `<main><h1>Åpningstider</h1><div id="app"></div></main>`;
-const norwegianJessheimRendered = `<main><h1>Jessheimbadet</h1><p>Mandag 06.00–20.30<br>Tirsdag 06.00–20.30<br>Onsdag 06.00–20.30<br>Torsdag 10.00–21.30<br>Fredag 06.00–20.30<br>Lørdag 09.00–16.30<br>Søndag 09.00–16.30</p></main>`;
+const norwegianJessheimRendered = `<table><tr><th>Standard åpningstider</th><th>Bassengene Stenger</th><th>Dørene stenger</th></tr>
+<tr><td>Mandag</td><td>06:00 - 20:30</td><td>06:00 - 21:00</td></tr>
+<tr><td>Tirsdag</td><td>06:00 - 20:30</td><td>06:00 - 21:00</td></tr>
+<tr><td>Onsdag</td><td>06:00 - 20:30</td><td>06:00 - 21:00</td></tr>
+<tr><td>Torsdag</td><td>10:00 - 21:30</td><td>10:00 - 22:00</td></tr>
+<tr><td>Fredag</td><td>06:00 - 20:30</td><td>06:00 - 21:00</td></tr>
+<tr><td>Lørdag</td><td>09:00 - 16:30</td><td>09:00 - 17:00</td></tr>
+<tr><td>Søndag</td><td>09:00 - 16:30</td><td>09:00 - 17:00</td></tr></table>
+<table><tr><th>Spesielle åpningstider</th></tr>
+<tr><td>Jul! Fra: 24. desember 2026 Til: 26. desember 2026</td><td>STENGT</td></tr>
+<tr><td>Romjul Fra: 27. desember 2026 Til: 31. desember 2026</td><td>09:00 - 17:00</td></tr>
+<tr><td>Nyttår 1. januar 2027</td><td>STENGT</td></tr></table>`;
 
 test("Norwegian browser source renders only the five verified pages", async () => {
   let reads = 0;
@@ -721,14 +747,23 @@ test("Norwegian refresh never launches the browser for an expired edition", asyn
   const facilities = snapshot.facilities.filter(facility =>
     ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-jessheimbadet"].includes(facility.id));
   assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
   const pages = { ...norwegianPages, "https://www.jessheimbadet.no/apningstider/": norwegianJessheimShell };
   let browserCalls = 0;
-  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+  // Every venue's edition has expired, so all four fail closed — but
+  // there is no coverage guard any more, so the run still returns a
+  // candidate with every section kept verbatim, and the browser is
+  // never launched for the expired edition.
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
     now: new Date("2027-02-01T17:00:00Z"), fetchImpl: norwegianFetch(pages),
     norwegianBrowser: async () => { browserCalls += 1; return norwegianJessheimRendered; },
     report: () => {},
-  }), /Nordic refresh coverage guard/u);
+  });
   assert.equal(browserCalls, 0);
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  for (const id of ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-jessheimbadet"]) {
+    assert.deepEqual(byId.get(id), prior.get(id));
+  }
 });
 
 // --- Icelandic wiring (prepare-nordic-catalogue.mjs + icelandPools) ------
@@ -949,8 +984,7 @@ test("Icelandic refresh keeps last-good hours when one venue fails and others st
   assert.equal(facilities.length, 4);
   const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
   const messages = [];
-  // Glerárlaug's fetch fails; the other three must still refresh (3 of 4
-  // keeps the 75% coverage guard green).
+  // Glerárlaug's fetch fails; the other three must still refresh.
   const fetchImpl = async url => {
     if (url.includes("glerarlaug")) throw new Error("fetch failed");
     return icelandFetch(icelandPages)(url);
@@ -970,7 +1004,7 @@ test("Icelandic refresh keeps last-good hours when one venue fails and others st
 
 test("Icelandic extraUrl venue refreshes only when both fetches succeed", async () => {
   const snapshot = await pilot("is");
-  // Four venues so one failure keeps the 75% coverage guard green.
+  // Four venues, one of them failing.
   const ids = ["is-sundlaug-akureyrar", "is-glerarlaug", "is-sundlaugin-hrisey", "is-sundlaugin-laugaskardi"];
   const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
   assert.equal(facilities.length, 4);
@@ -998,14 +1032,29 @@ test("Icelandic extraUrl venue refreshes only when both fetches succeed", async 
   assert.equal(section.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
 });
 
-test("Icelandic coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+test("Icelandic refresh publishes a low-coverage run: the refreshed venue updates, failed venues keep last-good hours", async () => {
   const snapshot = await pilot("is");
   const facilities = snapshot.facilities.filter(facility =>
     ["is-sundlaug-akureyrar", "is-glerarlaug", "is-sundlaugin-hrisey", "is-sundlaugin-laugaskardi"].includes(facility.id));
   assert.equal(facilities.length, 4);
-  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
-    now: icelandNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
-  }), /Nordic refresh coverage guard/u);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  // Only Akureyri's fetch succeeds (1 of 4 refreshed): no coverage
+  // threshold in the live refresh, so the run still returns a candidate.
+  const akureyriUrl = icelandEntry("sundlaug-akureyrar").url;
+  const fetchImpl = async url => {
+    if (url === akureyriUrl) return icelandFetch(icelandPages)(url);
+    throw new Error("fetch failed");
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: icelandNow, fetchImpl, report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(byId.get("is-sundlaug-akureyrar").hours[0].week[0], [{ start: 405, end: 1260 }]);
+  assert.equal(byId.get("is-sundlaug-akureyrar").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  for (const id of ["is-glerarlaug", "is-sundlaugin-hrisey", "is-sundlaugin-laugaskardi"]) {
+    assert.deepEqual(byId.get(id), prior.get(id));
+    assert.equal(byId.get(id).sources.hours.checkedAt, prior.get(id).sources.hours.checkedAt);
+  }
 });
 
 // --- Danish wiring (prepare-nordic-catalogue.mjs + danishPools) ----------
@@ -1101,8 +1150,7 @@ test("Danish refresh keeps last-good hours when one venue fails and others still
   assert.equal(facilities.length, 4);
   const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
   const messages = [];
-  // Durup's fetch fails; the other three must still refresh (3 of 4
-  // keeps the 75% coverage guard green).
+  // Durup's fetch fails; the other three must still refresh.
   const fetchImpl = async url => {
     if (url.includes("durup")) throw new Error("fetch failed");
     return danishFetch(danishPages)(url);
@@ -1120,14 +1168,28 @@ test("Danish refresh keeps last-good hours when one venue fails and others still
   assert.match(messages[0], /Durup Svømmehal.*fetch failed/u);
 });
 
-test("Danish coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+test("Danish refresh publishes a low-coverage run: the refreshed venue updates, failed venues keep last-good hours", async () => {
   const snapshot = await pilot("dk");
   const facilities = snapshot.facilities.filter(facility =>
     ["dk-humlehoej-svoemmehal", "dk-durup-svoemmehal", "dk-vandhuset-hjoerring", "dk-viborg-svoemmehal"].includes(facility.id));
   assert.equal(facilities.length, 4);
-  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
-    now: danishNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
-  }), /Nordic refresh coverage guard/u);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  // Only Sønderborg's fetch succeeds (1 of 4 refreshed): no coverage
+  // threshold in the live refresh, so the run still returns a candidate.
+  const fetchImpl = async url => {
+    if (url.includes("sonderborg.dk")) return danishFetch(danishPages)(url);
+    throw new Error("fetch failed");
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: danishNow, fetchImpl, report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.equal(byId.get("dk-humlehoej-svoemmehal").hours.length, 2);
+  assert.equal(byId.get("dk-humlehoej-svoemmehal").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  for (const id of ["dk-durup-svoemmehal", "dk-vandhuset-hjoerring", "dk-viborg-svoemmehal"]) {
+    assert.deepEqual(byId.get(id), prior.get(id));
+    assert.equal(byId.get(id).sources.hours.checkedAt, prior.get(id).sources.hours.checkedAt);
+  }
 });
 
 // --- Finnish wiring (prepare-nordic-catalogue.mjs + finnishPools) --------
@@ -1315,8 +1377,7 @@ test("Finnish refresh keeps last-good hours when one venue fails and others stil
   assert.equal(facilities.length, 4);
   const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
   const messages = [];
-  // Lahti's fetch fails; the other three must still refresh (3 of 4
-  // keeps the 75% coverage guard green).
+  // Lahti's fetch fails; the other three must still refresh.
   const fetchImpl = async url => {
     if (url.includes("lahti.fi")) throw new Error("fetch failed");
     return finnishFetch(finnishPages)(url);
@@ -1336,7 +1397,7 @@ test("Finnish refresh keeps last-good hours when one venue fails and others stil
 
 test("Finnish extraUrl venue refreshes only when both fetches succeed", async () => {
   const snapshot = await pilot("fi");
-  // Four venues so one failure keeps the 75% coverage guard green.
+  // Four venues, one of them failing.
   const ids = ["fi-inkeroisten-uimahalli", "fi-salon-uimahalli", "fi-lahden-uimahalli", "fi-tuusulan-uimahalli"];
   const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
   assert.equal(facilities.length, 4);
@@ -1366,12 +1427,26 @@ test("Finnish extraUrl venue refreshes only when both fetches succeed", async ()
   assert.equal(failedById.get("fi-salon-uimahalli").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
 });
 
-test("Finnish coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+test("Finnish refresh publishes a low-coverage run: the refreshed venue updates, failed venues keep last-good hours", async () => {
   const snapshot = await pilot("fi");
   const facilities = snapshot.facilities.filter(facility =>
     ["fi-lahden-uimahalli", "fi-tuusulan-uimahalli", "fi-inkeroisten-uimahalli", "fi-kuusankosken-uimahalli"].includes(facility.id));
   assert.equal(facilities.length, 4);
-  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
-    now: finnishNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
-  }), /Nordic refresh coverage guard/u);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  // Only Lahti's fetch succeeds (1 of 4 refreshed): no coverage
+  // threshold in the live refresh, so the run still returns a candidate.
+  const fetchImpl = async url => {
+    if (url.includes("lahti.fi")) return finnishFetch(finnishPages)(url);
+    throw new Error("fetch failed");
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl, report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(byId.get("fi-lahden-uimahalli").hours[0].week[0], [{ start: 810, end: 1230 }]);
+  assert.equal(byId.get("fi-lahden-uimahalli").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  for (const id of ["fi-tuusulan-uimahalli", "fi-inkeroisten-uimahalli", "fi-kuusankosken-uimahalli"]) {
+    assert.deepEqual(byId.get(id), prior.get(id));
+    assert.equal(byId.get(id).sources.hours.checkedAt, prior.get(id).sources.hours.checkedAt);
+  }
 });

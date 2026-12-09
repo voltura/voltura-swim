@@ -35,8 +35,9 @@
 // tryNordicSource (./nordic-source-resilience.mjs):
 // one venue's fetch/parse failure is logged and the batch continues,
 // the prior section is kept verbatim with its old checkedAt, and
-// assertNordicCoverage refuses to publish when failures exist and
-// fresh coverage is < 75% of baseline. checkedAt is stamped on success
+// there is no percentage threshold: the runner returns whatever
+// refreshed, failed venues keep their prior sections. checkedAt
+// is stamped on success
 // only, never on failure — the app's 3-hour freshness rule
 // (src/availability.ts:6 staleMs) depends on that.
 //
@@ -79,7 +80,7 @@
 //   only (info@oplevskansen.dk). No adapter (centre hours ≠ pool
 //   hours).
 import { load } from "cheerio";
-import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
+import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 const editionStart = "2026-12-09";
 const editionUntil = "2027-01-31";
@@ -170,7 +171,6 @@ export async function refreshDanishGapfillRound5Status({
   prior = new Map(),
   now = new Date(),
   report = console.warn,
-  baseline,
 } = {}) {
   const failures = new Map();
   const updated = new Map();
@@ -186,8 +186,6 @@ export async function refreshDanishGapfillRound5Status({
       updated.set(venue.id, { ...value, sources: { status: { url: venue.urls[0], checkedAt } } });
     }
   }
-  const base = baseline ?? [...prior.values()].filter(section => section.status).length;
-  assertNordicCoverage(updated.size, failures.size, base);
   const merged = new Map(prior);
   for (const [id, section] of updated) merged.set(id, section);
   return { updated, merged, failures, refreshed: updated.size };

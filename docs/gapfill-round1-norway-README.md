@@ -216,9 +216,10 @@ Verified against Sweden on repo `voltura/voltura-swim`, main 2026-12-08
 - **Coverage guard.** Sweden's `assertOpeningHoursCoverage`
   (catalog-snapshot.mjs) refuses to publish the snapshot when any source
   failed AND freshly checked venues are below 75% of the baseline — the
-  last deployed catalogue stays live. `assertNordicCoverage(refreshed,
-  failed, baseline)` in the resilience helper is the same rule. Tested
-  at the boundary (7/10 with failures throws, 8/10 passes).
+  last deployed catalogue stays live. The Nordic equivalent in the
+  resilience helper was the same rule, tested at the boundary (7/10
+  with failures threw, 8/10 passed); it was removed 2026-12-09 and no
+  percentage threshold may block publication of Nordic data.
 - **What prepare-nordic-catalogue.mjs already has / lacks.**
   It already has per-venue try/catch + last-good retention (failure is
   logged as `facility · url · diagnostic` and the loop continues). It does
@@ -227,8 +228,8 @@ Verified against Sweden on repo `voltura/voltura-swim`, main 2026-12-08
   this round** (wiring/merge waits for Joakim + Lenovo validation).
   Proposed patch note for that file (not applied): wrap its `download()`
   calls in `fetchNordicSource`, collect failures in a Map via
-  `tryNordicSource`, call `assertNordicCoverage` before returning the
-  candidate, and emit `nordicFailureSummary` (Sweden's
+  `tryNordicSource`, publish whatever refreshed (no coverage check —
+  the guard was removed 2026-12-09), and emit `nordicFailureSummary` (Sweden's
   `::warning title=Partial catalogue refresh::` equivalent). Also note
   the shared-page single point of failure: `sharedDownload` (Reykjavík)
   and `bergenPage ??= download(url)` cache one promise — if that one

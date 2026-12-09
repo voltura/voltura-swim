@@ -19,7 +19,7 @@ import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-brow
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
-import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
+import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 async function sourceHtml(url) {
   const response = await fetchSourceResponse(url, { signal: AbortSignal.timeout(15000), headers: { accept: "text/html" } });
@@ -97,43 +97,25 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const added = addReviewedVenues(candidate, reviewedSeed);
     if (applyReviewedSections(candidate, reviewedSeed) || added) candidate.generatedAt = checkedAt;
   }
-  // Norwegian wired venues (norwegianPools): refreshed vs failed counts for
-  // the 75% coverage guard below. Baseline is the wired venues present in
-  // this run; 0 outside Norway, so the guard is a no-op for other markets.
-  const norwegianBaseline = snapshot.market === "no"
-    ? candidate.facilities.filter(facility => norwegianPools.some(entry => entry.id === facility.id)).length : 0;
-  let norwegianRefreshed = 0;
-  let norwegianFailed = 0;
+  // Norwegian wired venues (norwegianPools): per-venue failure records
+  // for tryNordicSource. There is NO coverage threshold in the live
+  // refresh: a run publishes whatever refreshed, and a failed venue
+  // keeps its prior section verbatim (see the per-venue branches) —
+  // even a 15% refresh is 15% more than main has today, and the next
+  // run keeps the 5% the previous pull already refreshed.
   const norwegianFailures = new Map();
-  // Icelandic wired venues (icelandPools): same 75% coverage guard as
-  // Norway. Baseline is the wired venues present in this run; 0 outside
-  // Iceland, so the guard is a no-op for other markets. The 3
-  // Hafnarfjörður venues in the registry refresh via the pre-existing
-  // hafnarfjordur handler (see the Iceland branch), so they count in
-  // the baseline but not in the refreshed/failed tallies below — the
-  // guard is slightly conservative for Iceland, never looser.
-  const icelandBaseline = snapshot.market === "is"
-    ? candidate.facilities.filter(facility => icelandPools.some(entry => entry.id === facility.id)).length : 0;
-  let icelandRefreshed = 0;
-  let icelandFailed = 0;
+  // Icelandic wired venues (icelandPools): same per-venue isolation as
+  // Norway, no coverage threshold. The 3 Hafnarfjörður venues in the
+  // registry refresh via the pre-existing hafnarfjordur handler (see
+  // the Iceland branch), so they never reach the registry branch below.
   const icelandFailures = new Map();
-  // Danish wired venues (danishPools): same 75% coverage guard as
-  // Norway/Iceland. Baseline is the wired venues present in this run; 0
-  // outside Denmark, so the guard is a no-op for other markets.
-  const danishBaseline = snapshot.market === "dk"
-    ? candidate.facilities.filter(facility => danishPools.some(entry => entry.id === facility.id)).length : 0;
-  let danishRefreshed = 0;
-  let danishFailed = 0;
+  // Danish wired venues (danishPools): same per-venue isolation as
+  // Norway/Iceland, no coverage threshold.
   const danishFailures = new Map();
-  // Finnish wired venues (finnishPools): same 75% coverage guard as
-  // Norway/Iceland/Denmark. Baseline is the wired venues present in this
-  // run; 0 outside Finland, so the guard is a no-op for other markets.
-  // The pre-existing Finnish-city and Oulu branches run first for their
-  // venues and are not in the registry, so no venue is refreshed twice.
-  const finnishBaseline = snapshot.market === "fi"
-    ? candidate.facilities.filter(facility => finnishPools.some(entry => entry.id === facility.id)).length : 0;
-  let finnishRefreshed = 0;
-  let finnishFailed = 0;
+  // Finnish wired venues (finnishPools): same per-venue isolation as
+  // Norway/Iceland/Denmark, no coverage threshold. The pre-existing
+  // Finnish-city and Oulu branches run first for their venues and are
+  // not in the registry, so no venue is refreshed twice.
   const finnishFailures = new Map();
   let bergenPage;
   const sharedPages = new Map();
@@ -225,14 +207,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           }
         }, norwegianFailures, report);
         if (parsed === undefined) {
-          norwegianFailed += 1;
           norwegianRefreshFailed = true;
         } else if (parsed.hours.length === 0) {
           Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
-          norwegianRefreshed += 1;
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
-          norwegianRefreshed += 1;
         }
       } else if (iceland) {
         // Wired Icelandic pools: resilient fetch (16 s timeout, retries
@@ -252,14 +231,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           return iceland.parse(html, source, facility.id, extraHtml);
         }, icelandFailures, report);
         if (parsed === undefined) {
-          icelandFailed += 1;
           icelandRefreshFailed = true;
         } else if (parsed.hours.length === 0) {
           Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
-          icelandRefreshed += 1;
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
-          icelandRefreshed += 1;
         }
       } else if (danish) {
         // Wired Danish pools: resilient fetch (16 s timeout, retries
@@ -277,14 +253,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           return danish.parse(html, source, facility.id);
         }, danishFailures, report);
         if (parsed === undefined) {
-          danishFailed += 1;
           danishRefreshFailed = true;
         } else if (parsed.hours.length === 0) {
           Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
-          danishRefreshed += 1;
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
-          danishRefreshed += 1;
         }
       } else if (finnish) {
         // Wired Finnish pools: resilient fetch (16 s timeout, retries
@@ -306,14 +279,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           return finnish.parse(html, source, facility.id, extraHtml);
         }, finnishFailures, report);
         if (parsed === undefined) {
-          finnishFailed += 1;
           finnishRefreshFailed = true;
         } else if (parsed.hours.length === 0) {
           Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
-          finnishRefreshed += 1;
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
-          finnishRefreshed += 1;
         }
       } else if (mariehamn) {
         const [regular, holidays] = await Promise.all([download(mariebad), download(mariebadExceptions)]);
@@ -339,14 +309,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
     }
   }
-  // Sweden-compatible coverage guard for the wired Norwegian, Icelandic,
-  // Danish and Finnish venues: if any failed and fewer than 75% refreshed,
-  // refuse to publish — the last deployed catalogue stays live instead of
-  // a mostly-stale one.
-  assertNordicCoverage(norwegianRefreshed, norwegianFailed, norwegianBaseline);
-  assertNordicCoverage(icelandRefreshed, icelandFailed, icelandBaseline);
-  assertNordicCoverage(danishRefreshed, danishFailed, danishBaseline);
-  assertNordicCoverage(finnishRefreshed, finnishFailed, finnishBaseline);
+  // No coverage threshold: publish whatever refreshed. A failed venue
+  // kept its prior section verbatim above, so a partial run still
+  // improves the catalogue — blocking the whole publish would protect
+  // nothing. (The 75% guard was deleted 2026-12-09; no percentage
+  // check anywhere in this branch may stop data reaching the site.)
   if (applyReviewedPhotos(candidate.facilities)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;

@@ -24,8 +24,9 @@
 // tryNordicSource (scripts/nordic-source-resilience.mjs): one venue's
 // fetch/parse failure is logged and the batch continues, the prior
 // section is kept verbatim with its old checkedAt, and
-// assertNordicCoverage refuses to publish when failures exist and
-// fresh coverage is < 75% of baseline. checkedAt is stamped on success
+// there is no percentage threshold: the runner returns whatever
+// refreshed, failed venues keep their prior sections. checkedAt
+// is stamped on success
 // only, never on failure — the app's 3-hour freshness rule
 // (src/availability.ts:6 staleMs) depends on that.
 //
@@ -44,7 +45,7 @@
 // - Fredericia 25 m pool depth: 2.1 m vs 1.8 m (ficness subsite);
 //   diving pool depth: 4.1 m vs "from 4.5 m" (ficness).
 import { load } from "cheerio";
-import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
+import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 const editionStart = "2026-12-08";
 const editionUntil = "2027-01-31";
@@ -1047,11 +1048,8 @@ export function parseMariboPool(html, source, id) {
 // fetch/parse failure is logged (venue · URL · error · ISO time),
 // recorded in `failures`, and the batch continues; `merged` is the
 // prior sections with successful refreshes overlaid — a failed venue
-// keeps its prior section verbatim with its old checkedAt. When any
-// failure occurred, assertNordicCoverage refuses the whole result if
-// fresh coverage is < 75% of baseline. `baseline` defaults to the
-// number of prior sections that have hours; pass the previous best
-// coverage explicitly when the caller knows it.
+// keeps its prior section verbatim with its old checkedAt. There is no
+// percentage threshold: the runner returns whatever refreshed.
 export const gapfillVenues = [
   { id: "dk-durup-svoemmehal", url: "https://durup-hallen.dk/svommehal", parse: parseDurupPool },
   { id: "dk-erritsoe-idraetscenter", url: "https://eic.dk/svoemmehal-aabningstider/", parse: parseErritsoePool },
@@ -1074,7 +1072,6 @@ export async function refreshDanishGapfillPools({
   prior = new Map(),
   now = new Date(),
   report = console.warn,
-  baseline,
 } = {}) {
   const failures = new Map();
   const updated = new Map();
@@ -1088,8 +1085,6 @@ export async function refreshDanishGapfillPools({
       updated.set(venue.id, { ...value, sources: { hours: { url: venue.url, checkedAt } } });
     }
   }
-  const base = baseline ?? [...prior.values()].filter(section => section.hours?.length).length;
-  assertNordicCoverage(updated.size, failures.size, base);
   const merged = new Map(prior);
   for (const [id, section] of updated) merged.set(id, section);
   return { updated, merged, failures, refreshed: updated.size };

@@ -23,23 +23,26 @@
 //   venue name and a Norwegian weekday name before the document is
 //   returned. The browser closes in `finally`.
 //
-// VALIDATION STATUS (2026-12-09): the module is written and unit-tested
-// with injected readers, but NO rendered DOM has been validated on this
-// VM: headless Chromium cannot reach these hosts from here
-// (net::ERR_TUNNEL_CONNECTION_FAILED through the VM egress proxy, while
-// curl returns HTTP 200 for the same URLs). The five venues are wired
-// with this fallback, but Lenovo live validation is required before
-// relying on them in production: run the refresh on Lenovo and confirm
-// each venue's rendered page parses to its reviewed week.
+// VALIDATION STATUS (2026-12-09): rendered-DOM validation on the build
+// VM (local forward proxy + Playwright Chromium, see
+// tests/norwegian-municipal-pool-hours.test.mjs fixtures in
+// tests/fixtures/vm-dom/) confirmed 4 of the 5 venues parse their live
+// rendered pages to their reviewed weeks: Jessheimbadet (table),
+// Orklandbadet (/apningstider sub-page), Ringeriksbadet and
+// Høyangerbadet (/opningstider/ sub-page, Nynorsk). Nes svømmehall is
+// still unvalidated — the site refuses the build VM entirely
+// (ERR_EMPTY_RESPONSE / empty reply after TLS handshake, bot protection
+// or egress-IP rejection), so Lenovo live validation is still required
+// for it before relying on it in production.
 
 // Verified public pages, with the venue name the rendered body must
 // contain. Nothing else is ever rendered by this module.
 const norwegianBrowserPages = new Map([
   ["https://www.jessheimbadet.no/apningstider/", "Jessheimbadet"],
   ["https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/", "Nes svømmehall"],
-  ["https://www.orklandbadet.no/", "Orklandbadet"],
+  ["https://www.orklandbadet.no/apningstider", "Orklandbadet"],
   ["https://ringeriksbadet.no/", "Ringeriksbadet"],
-  ["https://www.hoyanger.kommune.no/hoyangerbadet/", "Høyangerbadet"],
+  ["https://www.hoyanger.kommune.no/hoyangerbadet/opningstider/", "Høyangerbadet"],
 ]);
 
 export const norwegianBrowserUrls = [...norwegianBrowserPages.keys()];

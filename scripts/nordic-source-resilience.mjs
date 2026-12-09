@@ -21,15 +21,16 @@
 // - Retries: fetchNordicSource uses a 16 s timeout per attempt, up to 3
 //   attempts, retrying HTTP 408/429/500/502/503/504 and transient network
 //   errors, with backoff honouring Retry-After, capped at 15 s.
-// - Coverage guard: assertNordicCoverage throws (refuse to publish) when
-//   any source failed AND freshly refreshed venues are below 75% of the
-//   baseline — the last deployed catalogue stays live instead.
+// - No coverage threshold: nothing in this module refuses a publish
+//   on a percentage. A run publishes whatever refreshed; a failed
+//   venue keeps its prior section verbatim (above). Even a partial
+//   refresh is more than the last deployed catalogue had.
 // - Atomic publish is the caller's job (write temp file, then rename), as
 //   in Sweden's import.mjs; this helper only decides whether a run may
 //   publish.
 //
 // Wired 2026-12-09 for Norway (Joakim approved): prepare-nordic-catalogue.mjs
-// uses fetchNordicSource / tryNordicSource / assertNordicCoverage from here
+// uses fetchNordicSource / tryNordicSource from here
 // for the norwegianPools registry. The 5 JavaScript-only Norwegian venues
 // are wired with a Playwright browser source
 // (scripts/norwegian-browser-source.mjs): plain fetch stays the default
@@ -75,7 +76,7 @@ export function isFreshNordicHours(source, now = new Date()) {
 }
 
 // Failures recorded by the Finland-shape tryNordicSource, keyed by source
-// URL, for the coverage guard and the run summary. Reset between runs / tests.
+// URL, for the run summary. Reset between runs / tests.
 export const nordicSourceFailures = new Map();
 export function resetNordicSourceFailures() {
   nordicSourceFailures.clear();
@@ -196,18 +197,6 @@ export async function fetchNordicSource(url, {
     }
   }
   throw new Error(`Unreachable fetchNordicSource loop for ${url}`);
-}
-
-// Whole-run coverage guard, matching scripts/catalog-snapshot.mjs
-// assertOpeningHoursCoverage: if ANY source failed AND freshly refreshed
-// venues are below 75% of the baseline, throw — the new snapshot must not
-// be published and the last deployed catalogue stays live. With no failures
-// the guard passes regardless of the count.
-export function assertNordicCoverage(refreshed, failed, baseline) {
-  if (!Number.isFinite(baseline) || baseline <= 0) return;
-  if (failed > 0 && refreshed < 0.75 * baseline) {
-    throw new Error(`Nordic refresh coverage guard: Nordic refresh verified opening hours for only ${refreshed} venues (baseline ${baseline}) with ${failed} source failure(s) — refusing to publish; the new snapshot was not written.`);
-  }
 }
 
 // One venue's entry for a batch run: `parse` is the venue's adapter

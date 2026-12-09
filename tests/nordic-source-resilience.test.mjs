@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  assertNordicCoverage, fetchNordicSource, nordicFailureSummary,
+  fetchNordicSource, nordicFailureSummary,
   refreshNordicBatch, tryNordicSource,
   nordicStaleMs, isFreshNordicHours,
   nordicSourceFailures, resetNordicSourceFailures, nordicFailureCount,
@@ -133,14 +133,6 @@ test("refreshNordicBatch: a parser throw keeps the prior section and a venue wit
   assert.equal(results[1].refreshed, false);
 });
 
-test("assertNordicCoverage refuses to publish below 75% with failures, and passes otherwise", () => {
-  assert.throws(() => assertNordicCoverage(7, 3, 10), /refusing to publish/u);
-  assert.throws(() => assertNordicCoverage(0, 1, 4), /refusing to publish/u);
-  assert.doesNotThrow(() => assertNordicCoverage(8, 2, 10));
-  assert.doesNotThrow(() => assertNordicCoverage(1, 0, 10));
-  assert.doesNotThrow(() => assertNordicCoverage(0, 0, 0));
-});
-
 test("nordicFailureSummary counts failures for the run report", () => {
   assert.equal(nordicFailureSummary(new Map()), "Nordic refresh: no source failures.");
   const failures = new Map([["Tromsøbadet · https://example.test/tromso", { reason: "HTTP 500", at: "2026-12-08T17:00:00.000Z" }]]);
@@ -215,12 +207,6 @@ test("isFreshNordicHours trusts checkedAt within 3h with a 5 min skew allowance,
   assert.equal(isFreshNordicHours({}, now), false);
   assert.equal(isFreshNordicHours(null, now), false);
   assert.equal(nordicStaleMs, 3 * 60 * 60 * 1000);
-});
-
-test("assertNordicCoverage Finland wording: only N venues and the snapshot not written", () => {
-  assert.throws(() => assertNordicCoverage(7, 1, 10), /only 7 venues/u);
-  assert.throws(() => assertNordicCoverage(0, 2, 10), /not written/u);
-  assert.doesNotThrow(() => assertNordicCoverage(75, 3, 100));
 });
 
 // Fixture: the Valkeakoski page lines captured 2026-12-08 (same text as the

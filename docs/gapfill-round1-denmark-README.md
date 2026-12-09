@@ -78,11 +78,11 @@ wiring**. `checkedAt` is stamped on success only, never on failure.
   (Sweden's timeout/retry rules; default 16 s, matching Sweden — the
   Nordic refresh currently uses 15 s), `tryNordicSource` (per-venue
   try/catch, logs `venue · source URL · error · ISO time`, records
-  failures, returns `undefined` on failure), `assertNordicCoverage`
-  (75% guard). `refreshDanishGapfillPools()` in the adapter file runs
+  failures, returns `undefined` on failure). `refreshDanishGapfillPools()` in the adapter file runs
   every venue through these: one venue's failure is logged and the
   batch continues, the prior section is kept verbatim with its old
-  `checkedAt`, and the guard refuses a bad run.
+  `checkedAt`. (The 75% guard was removed 2026-12-09 — no percentage
+  threshold may block publication.)
 - **Tests prove it:** a fetch-throw in one venue does not stop the
   other venue; a failed fetch leaves the prior section untouched
   (old `checkedAt` kept); a 429 is retried and then succeeds (real

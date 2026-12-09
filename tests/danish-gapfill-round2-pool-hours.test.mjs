@@ -204,10 +204,15 @@ test("Runner: a failed fetch leaves the prior section untouched with its old che
   assert.equal(merged.get("dk-fladsaa-svoemmehal").sources.hours.checkedAt, "2026-12-08T18:00:00.000Z");
 });
 
-test("Runner: the 75% coverage guard refuses a bad run", async () => {
+test("Runner: a bad run still returns — refreshed venues update, failed venues keep last-good hours", async () => {
   const download = async () => { throw new Error("HTTP 500"); };
-  await assert.rejects(() => refreshDanishGapfillRound2Pools({
+  // No percentage threshold: every venue failing still returns a
+  // result (nothing refreshed, failures recorded), it does not throw.
+  const { updated, merged, failures } = await refreshDanishGapfillRound2Pools({
     venues: twoVenues, download, now: new Date("2026-12-08T18:00:00Z"),
-    report: () => {}, baseline: 2,
-  }), /only 0 venues/u);
+    report: () => {},
+  });
+  assert.equal(updated.size, 0);
+  assert.equal(merged.size, 0);
+  assert.equal(failures.size, 2);
 });

@@ -60,9 +60,12 @@ How the wiring works (same pattern in all four countries):
   unified across the four branches (they had drifted into three
   incompatible `tryNordicSource` shapes; the unified module accepts
   all three call shapes and both fetch-option spellings).
-- A 75% coverage guard per country (`assertNordicCoverage`): if any
-  venue failed and fewer than 75% of the wired venues refreshed, the
-  run refuses to publish and the last deployed catalogue stays live.
+- No coverage threshold anywhere in the Nordic refresh: a run
+  publishes whatever refreshed. A failed venue keeps its prior
+  section verbatim (above), so even a partial run improves the
+  catalogue — blocking a whole publish would protect nothing. The
+  75% guard (`assertNordicCoverage`) was deleted 2026-12-09; no
+  percentage check in this branch may stop data reaching the site.
 
 **Merging this branch changes live refresh.** Unlike the earlier
 research-only PRs, these 142 venues will be fetched and parsed on
@@ -76,10 +79,14 @@ Høyangerbadet (`no-hoyangerbadet`) — are wired with a Playwright
 browser source, `scripts/norwegian-browser-source.mjs`. Plain fetch
 stays the default; the browser renders the page only when the plain
 HTML carries no timetable, and the venue's existing strict parser
-runs on the rendered DOM. **Rendered-DOM validation on Lenovo is
-still outstanding for all five** (see step 2): no rendered page has
-been confirmed anywhere yet. A browser failure on Lenovo fails the
-venue closed and keeps last-good hours — it does not publish
+runs on the rendered DOM. **Rendered-DOM validation: 4 of the 5 are
+now confirmed** — Jessheimbadet, Orklandbadet, Ringeriksbadet and
+Høyangerbadet were rendered in headless Chromium on the build VM on
+2026-12-09 and each parsed to its reviewed week (see the saved DOMs
+in `tests/fixtures/vm-dom/`). **Nes svømmehall is still unvalidated**:
+its site refuses the build VM entirely, so Lenovo live validation is
+still required for it (see step 2a). A browser failure on Lenovo fails
+the venue closed and keeps last-good hours — it does not publish
 anything unverified.
 
 No catalogue seed file is changed in this branch. Pool facts,
@@ -208,9 +215,10 @@ the seed and confirm:
   closed (see step 2 — do not rely on it).
 - No venue count dropped: `facility-ids.v1.json` still lists the
   same ids as the seed.
-- The run did not throw the 75% coverage guard. If it did, read
-  the failure lines in the output, fix the failing venues, and
-  re-run — do not publish a mostly-stale candidate.
+- Any failed venues kept their prior sections verbatim (see the
+  failure lines in the output) — that is expected, not a reason to
+  hold the publish; fix the failing venues and they refresh on the
+  next run.
 
 **[CHECK ON MACHINE]** — the exact staging workspace / staging
 pointer path is not stated in the repo;
@@ -223,8 +231,10 @@ candidate build above and do not publish from it.
 
 This is the step the PR cannot do for you. Most parsers were written
 from rendered text and then corrected against raw HTML fetched on the
-build machine — but that machine is not Lenovo, and the JS venues were
-never rendered anywhere. On Lenovo, run each parser against live HTML
+build machine — but that machine is not Lenovo. The 4 JS venues in
+step 2a were rendered and validated on the build VM on 2026-12-09;
+Nes was not (its site refuses that machine), so it still needs this
+step on Lenovo. On Lenovo, run each parser against live HTML
 fetched through the repo's own source path
 (`scripts/source-response.mjs` / Playwright), not plain `fetch` — many
 operator pages return 403/429/SSL errors to plain fetch and only load
@@ -236,9 +246,11 @@ For each venue, render its page in headless Chromium on Lenovo
 (using the publisher's Chromium), then run its parser from
 `scripts/norwegian-municipal-pool-hours.mjs` on the rendered HTML.
 Confirm it returns hours (not a throw) and that the hours match the
-live page you see in a browser. The reviewed weeks to check against
-(researched 2026-12-08, **not** live-confirmed — the live page wins
-if it differs, and then the parser must be fixed, not loosened):
+live page you see in a browser. Four of the five were already
+confirmed this way on the build VM on 2026-12-09 (see section 0) —
+Nes is the one that still needs this step. The reviewed weeks to
+check against (researched 2026-12-08 — the live page wins if it
+differs, and then the parser must be fixed, not loosened):
 
 - **Jessheimbadet** (`https://www.jessheimbadet.no/apningstider/`,
   `parseJessheimbadetPool`, id `no-jessheimbadet`): Mon–Wed & Fri
@@ -247,7 +259,7 @@ if it differs, and then the parser must be fixed, not loosened):
 - **Nes** (`https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/`,
   `parseNesPool`, id `no-nes-svommehall`): Mon/Wed 06:00–21:00,
   Tue/Thu 09:00–21:00, Fri 06:00–19:00, Sat–Sun 09:00–17:00.
-- **Orklandbadet** (`https://www.orklandbadet.no/`,
+- **Orklandbadet** (`https://www.orklandbadet.no/apningstider`,
   `parseOrklandbadetPool`, id `no-orklandbadet`): Mon–Fri
   11:00–20:00, Tue/Thu morning swim 06:30–08:00, Sat–Sun
   09:00–17:00.
@@ -256,11 +268,11 @@ if it differs, and then the parser must be fixed, not loosened):
   06:00–21:00, Tue 08:30–21:00, Wed 07:00–21:00, Thu
   12:00–21:00, Fri 06:00–20:00, Sat–Sun 10:00–17:00. Christmas:
   closed 14–20 Dec.
-- **Høyangerbadet** (`https://www.hoyanger.kommune.no/hoyangerbadet/`,
+- **Høyangerbadet** (`https://www.hoyanger.kommune.no/hoyangerbadet/opningstider/`,
   `parseHoyangerbadetPool`, id `no-hoyangerbadet`): Tue–Fri
   17:00–21:00, Sat 10:30–16:30, Sun 12:00–18:00, Mon closed.
-  Christmas closures published: 24, 25, 26, 31 Dec closed. 1 Jan is
-  NOT published — do not invent it.
+  Christmas closures published: 24, 25, 26, 31 Dec closed, plus
+  1 Jan (listed on the sub-page's fixed closed-dates line).
 
 If the rendered page shape differs from what the parser expects, fix
 the parser's selector — do not loosen the strict throws. The strict
@@ -294,11 +306,12 @@ changed, fix the parser — do not loosen the throws.
 ### 2c. Still unwired — do not expect these in the refresh
 
 These were deliberately left out of the registries; the refresh will
-keep their last-good hours and they do not count toward the 75%
-coverage guard:
+keep their last-good hours (there is no coverage threshold in the
+live refresh, so unwired venues simply never refresh):
 
 - Norway: Oslo/Grottebadet/Austevollbadet/Polarbadet (JS, no parsers
-  in this branch), plus the 5 above if their render is unconfirmed.
+  in this branch), plus Nes if its render is unconfirmed (the other
+  four JS venues are validated — see section 0).
 - Iceland: Siglufjörður, Ólafsfjörður (Christmas-hours image unread),
   Laugarvatn + gym (PDF layout unvalidated), Grímsey (winter hours
   need a phone check), Borgarnes-outdoor (covered by the indoor entry).

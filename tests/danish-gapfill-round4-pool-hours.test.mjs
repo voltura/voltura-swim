@@ -94,7 +94,7 @@ test("Runner refreshes both statuses from stubbed downloads", async () => {
   assert.equal(updated.get("dk-hvide-sande-svoemmehal").sources.status.url, "https://hvidesandehallen.dk/haw-paa-land/");
 });
 
-test("Runner keeps prior sections on a venue failure and the coverage guard refuses to publish", async () => {
+test("Runner keeps prior sections on a venue failure and still returns the refreshed venue", async () => {
   const byUrl = new Map([
     ["https://hvidesandehallen.dk/haw-paa-land/", hvideSandeHtml],
   ]);
@@ -105,12 +105,18 @@ test("Runner keeps prior sections on a venue failure and the coverage guard refu
   const prior = new Map([
     ["dk-sjoerring-svoemmehal", { status: { id: "dk-sjoerring-svoemmehal", state: "watch" } }],
   ]);
-  await assert.rejects(() => refreshDanishGapfillRound4Status({
+  // No percentage threshold: Hvide Sande refreshes (1 of 2) and
+  // Sjørring keeps its prior section — the runner returns instead of
+  // throwing.
+  const { updated, merged, failures } = await refreshDanishGapfillRound4Status({
     download,
     prior,
     now: new Date("2026-12-08T18:00:00Z"),
     report: () => {},
-    baseline: 2,
-  }), /Nordic refresh verified opening hours for only 1 venues/u);
-  assert.equal(prior.get("dk-sjoerring-svoemmehal").status.state, "watch");
+  });
+  assert.equal(updated.size, 1);
+  assert.equal(updated.get("dk-hvide-sande-svoemmehal").status.state, "pre-opening");
+  assert.equal(failures.size, 1);
+  assert.equal(merged.get("dk-sjoerring-svoemmehal"), prior.get("dk-sjoerring-svoemmehal"));
+  assert.equal(merged.get("dk-sjoerring-svoemmehal").status.state, "watch");
 });

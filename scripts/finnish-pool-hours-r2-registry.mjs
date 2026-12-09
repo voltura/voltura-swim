@@ -70,9 +70,9 @@ export async function refreshFinnishRound2Pool({ id, prior, checkedAt, fetchText
 // Refresh a batch, one venue at a time (prepare-nordic-catalogue.mjs is
 // sequential per facility). One venue's failure never stops the batch.
 // Returns { results, refreshed, failed } where results maps id → the fresh
-// section or the retained prior section. Callers apply assertNordicCoverage
-// with the refreshed count, the failure count and the previous baseline
-// before publishing.
+// section or the retained prior section. There is no percentage
+// threshold: callers publish whatever refreshed; failed venues keep
+// their prior sections.
 export async function refreshFinnishRound2({ ids = finnishRound2PoolIds, priorsById = new Map(), checkedAt, fetchText = fetchNordicSource }) {
   const results = new Map();
   let refreshed = 0;

@@ -91,7 +91,7 @@ test("Runner refreshes both statuses from stubbed downloads", async () => {
   assert.equal(merged.size, 2);
 });
 
-test("Runner keeps prior sections on a venue failure and the coverage guard refuses to publish", async () => {
+test("Runner keeps prior sections on a venue failure and still returns the refreshed venue", async () => {
   const byUrl = new Map([
     ["https://eic.dk/svoemmehal-2/", erritsoeMainHtml],
     ["https://eic.dk/svoemmehal-generelt/", erritsoeGenereltHtml],
@@ -103,12 +103,17 @@ test("Runner keeps prior sections on a venue failure and the coverage guard refu
   const prior = new Map([
     ["dk-helsingoer-svoemmearena", { status: { id: "dk-helsingoer-svoemmearena", state: "closed" } }],
   ]);
-  await assert.rejects(() => refreshDanishGapfillRound3Status({
+  // No percentage threshold: Erritsø refreshes (1 of 2) and Helsingør
+  // keeps its prior section — the runner returns instead of throwing.
+  const { updated, merged, failures } = await refreshDanishGapfillRound3Status({
     download,
     prior,
     now: new Date("2026-12-08T18:00:00Z"),
     report: () => {},
-    baseline: 2,
-  }), /Nordic refresh verified opening hours for only 1 venues/u);
-  assert.equal(prior.get("dk-helsingoer-svoemmearena").status.state, "closed");
+  });
+  assert.equal(updated.size, 1);
+  assert.equal(updated.get("dk-erritsoe-idraetscenter").status.state, "conflict");
+  assert.equal(failures.size, 1);
+  assert.equal(merged.get("dk-helsingoer-svoemmearena"), prior.get("dk-helsingoer-svoemmearena"));
+  assert.equal(merged.get("dk-helsingoer-svoemmearena").status.state, "closed");
 });
