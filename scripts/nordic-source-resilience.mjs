@@ -28,11 +28,11 @@
 //   in Sweden's import.mjs; this helper only decides whether a run may
 //   publish.
 //
-// This file does NOT edit prepare-nordic-catalogue.mjs (wiring/merge waits
-// for Joakim + Lenovo validation). It is the shared helper the new Nordic
-// adapters use, and the proposed patch note for prepare-nordic-catalogue.mjs
-// is: wrap its download() calls in fetchNordicSource, collect failures in a
-// map, and call assertNordicCoverage before returning the candidate.
+// Wired 2026-12-09 for Norway (Joakim approved): prepare-nordic-catalogue.mjs
+// uses fetchNordicSource / tryNordicSource / assertNordicCoverage from here
+// for the norwegianPools registry. The 5 JavaScript-only Norwegian venues
+// are not wired and still need a Playwright browser source validated on
+// Lenovo.
 const transientErrorCodes = new Set([
   "EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT",
   "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET",

@@ -9,8 +9,11 @@
 //   not in a direct text fetch, so no strict selector can be written from
 //   captured HTML. Ticket-sales rule (45 min vs 1 hour) conflicts between
 //   official Asker pages — not validated, not published.
-// Status 2026-12-08/09: NOT wired into scripts/prepare-nordic-catalogue.mjs
-// NOT verified against live HTML on the Lenovo publisher.
+// Status 2026-12-09: the 24 parsers validated against live raw HTML are
+// WIRED into scripts/prepare-nordic-catalogue.mjs via the norwegianPools
+// registry below. The 5 JavaScript-only venues are not wired (see the
+// registry). Live-HTML validation on the Lenovo publisher is still
+// outstanding for the wired venues before relying on them in production.
 // The parsers below follow the strict, fail-closed contract of
 // scripts/nordic-public-hours.mjs (parseBergenPool / parseStavangerPool /
 // parseAarhusPool) and scripts/danish-municipal-pool-hours.mjs: exactly one
@@ -2125,3 +2128,41 @@ export function parseRisengaPool(html, source, id) {
 export function parseHolmenPool(html, source, id) {
   return parseAskerChristmasPool(html, source, id);
 }
+
+// Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
+// these venues. Every entry was validated against live raw HTML on
+// 2026-12-09 (see norway.md in the validation notes). The 5
+// JavaScript-only venues are NOT listed: their hours are not in the raw
+// HTML, so plain fetch cannot refresh them — Jessheimbadet
+// (no-jessheimbadet), Nes (no-nes-svommehall), Orklandbadet
+// (no-orklandbadet), Ringeriksbadet (no-ringeriksbadet) and Høyangerbadet
+// (no-hoyangerbadet). They need a Playwright browser source validated on
+// Lenovo before they can be added here. Kippermoen, Risenga and Holmen
+// return exceptions only (hours: []) — the wiring keeps the venue's
+// ordinary hours and publishes only their dated exceptions.
+export const norwegianPools = [
+  { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
+  { id: "no-moldebadet", url: moldebadetPoolUrl, parse: parseMoldebadetPool },
+  { id: "no-bakkenteigen-svommehall", url: bakkenteigenPoolUrl, parse: parseBakkenteigenPool },
+  { id: "no-langevag-rode-kors-basseng", url: langevagPoolUrl, parse: parseLangevagPool },
+  { id: "no-leknes-svommehall", url: lofotenArenaPoolUrl, parse: parseLofotenArenaPool },
+  { id: "no-osbadet", url: osbadetPoolUrl, parse: parseOsbadetPool },
+  { id: "no-voldabadet", url: voldabadetPoolUrl, parse: parseVoldabadetPool },
+  { id: "no-langhusbadet", url: langhusbadetPoolUrl, parse: parseLanghusbadetPool },
+  { id: "no-sofiemyrhallen", url: sofiemyrPoolUrl, parse: parseSofiemyrPool },
+  { id: "no-krakstad-svommehall", url: krakstadPoolUrl, parse: parseKrakstadPool },
+  { id: "no-vennesla-svommehall", url: venneslaPoolUrl, parse: parseVenneslaPool },
+  { id: "no-pirbadet", url: pirbadetPoolUrl, parse: parsePirbadetPool },
+  { id: "no-lustrabadet", url: lustrabadetPoolUrl, parse: parseLustrabadetPool },
+  { id: "no-oasen-svomme-og-miljosenter", url: oasenPoolUrl, parse: parseOasenPool },
+  { id: "no-horten-svommehall", url: hortenPoolUrl, parse: parseHortenPool },
+  { id: "no-frolandia-bad", url: frolandiaPoolUrl, parse: parseFrolandiaPool },
+  { id: "no-hjeltefjorden-arena-svommehall", url: hjeltefjordenPoolUrl, parse: parseHjeltefjordenPool },
+  { id: "no-straume-terapibad", url: straumePoolUrl, parse: parseStraumePool },
+  { id: "no-agotnes", url: agotnesPoolUrl, parse: parseAgotnesPool },
+  { id: "no-raholt-bad", url: raaholtPoolUrl, parse: parseRaaholtPool },
+  { id: "no-hitrahallen-svommebasseng", url: hitrahallenPoolUrl, parse: parseHitrahallenPool },
+  { id: "no-kippermoen-idrettssenter", url: kippermoenPoolUrl, parse: parseKippermoenPool },
+  { id: "no-risenga-svommehall", url: risengaPoolUrl, parse: parseRisengaPool },
+  { id: "no-holmen-svommehall", url: holmenPoolUrl, parse: parseHolmenPool },
+];

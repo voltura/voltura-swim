@@ -14,6 +14,7 @@ import { parseMariebad } from "../scripts/mariebad.mjs";
 import { parseOsloPool } from "../scripts/oslo-pool.mjs";
 import { parseOdensePool } from "../scripts/odense-pool.mjs";
 import { bergenHoursUrl, parseAarhusPool, parseBergenPool, parseStavangerPool } from "../scripts/nordic-public-hours.mjs";
+import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
 import { parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
   reykjavikHoursUrl } from "../scripts/finnish-icelandic-pool-hours.mjs";
 import { geographyForMarket } from "../src/market-geography.ts";
@@ -473,4 +474,160 @@ test("Godby's lap-swim hours use holiday exceptions and decline an unverified su
   assert.deepEqual(hoursFor(result, hours, "2027-03-26"), []);
   assert.equal(hoursFor(result, hours, "2027-05-25"), null);
   assert.throws(() => parseGodby(html, notices, "2027-05-25T08:00:00Z"), /summer opening hours/u);
+});
+
+// --- Norwegian wiring (prepare-nordic-catalogue.mjs + norwegianPools) ------
+// Fixtures below are the real raw-HTML shapes from
+// tests/norwegian-municipal-pool-hours.test.mjs (validated against live
+// pages 2026-12-08/09), trimmed to the blocks the parsers read.
+const norwegianTromsoHtml = `<main><h2>Ordinære åpningstider</h2>
+<table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
+<tr><td>Mandag–torsdag</td><td>06:15–21:00</td><td>06:15–22:00</td></tr>
+<tr><td>Fredag</td><td>06:15–21:00</td><td>06:15–21:00</td></tr>
+<tr><td>Lørdag</td><td>09:00–18:00</td><td>09:00–20:00</td></tr>
+<tr><td>Søndag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>
+</tbody></table></main>`;
+const norwegianMoldeHtml = `<main><h1>Åpningstider Moldebadet</h1>
+<section><h3><strong>Ordinære åpningstider:</strong></h3>
+<p><strong>Mandag:</strong> kl. 14.00–20.00<br><strong>Tirsdag–fredag:</strong> kl. 11.00–20.00<br><strong>Lørdag–søndag:</strong> kl. 11.00–17.00</p></section>
+<section><h2>Ferie og røde dager</h2>
+<p>Morgensvømming hver tirsdag og torsdag kl. 06.30 - 09.00 (ingen svømming i skoleferier).</p></section></main>`;
+const norwegianKippermoenHtml = `<main><h1>Våre åpningstider i julen</h1>
+<h2>Åpningstider Kippermoen idrettssenter:</h2>
+<ul>
+<li>23. desember: 10:00 – 16:00 (Basseng 11:00 – 15:00)</li>
+<li>Julaften: Stengt</li>
+<li>25. og 26. desember: Stengt</li>
+<li>Søndag 27. desember: 10:00 – 18:00 (Basseng 12:00 – 17:00)</li>
+<li>Mandag 28. desember: 10:00 – 18:00 (Basseng 12:00 – 17:00)</li>
+<li>Tirsdag 29. desember: 10:00 – 18:00 (Basseng 12:00 – 17:00)</li>
+<li>Onsdag 30. desember: 10:00 – 18:00 (Basseng 12:00 – 17:00)</li>
+<li>Nyttårsaften: Stengt</li>
+<li>1. januar: Stengt</li>
+<li>2. januar: Vanlige åpningstider</li>
+<li>3. januar: Vanlige åpningstider</li>
+<li>4. januar: Stengt for planleggingsdager</li>
+<li>5. januar: Stengt for planleggingsdager</li>
+</ul></main>`;
+const norwegianAskerHtml = `<main><h1>Avvikende åpningstider Askerbadene</h1>
+<h2>Skolens juleferie, uke 52-53</h2>
+<h3>Risenga svømmehall</h3>
+<ul>
+<li>21. des kl. 09:00-17:30</li>
+<li>22. des kl. 09:00-17:30</li>
+<li>23. des kl. 09:00-17:30 (Lille julaften)</li>
+<li>24. des Stengt (Julaften)</li>
+<li>25. des Stengt (1. juledag)</li>
+<li>26. des kl. 09:00-17:30 (2. juledag)</li>
+<li>27. des kl. 09:00-17:30</li>
+<li>28. des kl. 09:00-17:30</li>
+<li>29. des kl. 09:00-17:30</li>
+<li>30. des kl. 09:00-17:30</li>
+<li>31. des kl. 09:00-15:30 (Nyttårsaften)</li>
+<li>01. jan Stengt (1. nyttårsdag)</li>
+</ul>
+<h3>Holmen svømmehall</h3>
+<ul>
+<li>21. des kl. 06:00-20:45</li>
+<li>22. des kl. 06:00-20:45</li>
+<li>23. des kl. 06:00-17:45 (Lille julaften)</li>
+<li>24. des Stengt (Julaften)</li>
+<li>25. des Stengt (1. juledag)</li>
+<li>26. des Stengt (2. juledag)</li>
+<li>27. des kl. 09:00-17:45</li>
+<li>28. des kl. 09:00-17:45</li>
+<li>29. des kl. 09:00-17:45</li>
+<li>30. des kl. 09:00-17:45</li>
+<li>31. des kl. 09:00-15:45 (Nyttårsaften)</li>
+<li>01. jan Stengt (1. nyttårsdag)</li>
+</ul></main>`;
+
+// Minimal fetch stub for fetchNordicSource: pages maps URL -> HTML; any
+// other URL throws a plain (non-transient) fetch error, so no retries.
+const norwegianFetch = pages => async url => {
+  if (!Object.hasOwn(pages, url)) throw new Error(`fetch failed for ${url}`);
+  return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
+};
+const norwegianPages = {
+  "https://www.tromsobadet.no/apningstider": norwegianTromsoHtml,
+  "https://www.moldebadet.no/apningstider/": norwegianMoldeHtml,
+  "https://www.vefsn.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-01-vare-apningstider-i-julen": norwegianKippermoenHtml,
+  "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/avvikende-apningstider-askerbadene/": norwegianAskerHtml,
+};
+const norwegianNow = new Date("2026-12-08T17:00:00Z");
+
+test("Norwegian wiring registry covers exactly the 24 validated venues and excludes the JavaScript-only five", async () => {
+  const snapshot = await pilot("no");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  assert.equal(norwegianPools.length, 24);
+  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 24);
+  for (const entry of norwegianPools) {
+    assert.ok(ids.has(entry.id), entry.id);
+    assert.equal(typeof entry.url, "function");
+    assert.equal(typeof entry.parse, "function");
+    assert.match(entry.url(entry.id), /^https:\/\//u);
+    assert.equal(entry.url("no-not-a-pool"), undefined);
+  }
+  for (const id of ["no-jessheimbadet", "no-nes-svommehall", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet"]) {
+    assert.ok(!norwegianPools.some(entry => entry.id === id), id);
+    assert.ok(ids.has(id), `${id} exists in the catalogue but stays unwired`);
+  }
+});
+
+test("Norwegian refresh publishes the Tromsø and Moldebadet weeks and stamps the check", async () => {
+  const snapshot = await pilot("no");
+  const facilities = snapshot.facilities.filter(facility => ["no-tromsobadet", "no-moldebadet"].includes(facility.id));
+  assert.equal(facilities.length, 2);
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl: norwegianFetch(norwegianPages), report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  const tromso = byId.get("no-tromsobadet");
+  const molde = byId.get("no-moldebadet");
+  assert.equal(tromso.hours[0].week[0][0].start, 375);
+  assert.equal(tromso.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  assert.equal(molde.hours[0].week[0][0].start, 840);
+  assert.equal(molde.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Norwegian refresh keeps last-good hours when one venue fails and publishes exceptions-only venues", async () => {
+  const snapshot = await pilot("no");
+  const ids = ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-risenga-svommehall"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const messages = [];
+  // Moldebadet's fetch fails; the other three must still refresh (3 of 4
+  // keeps the 75% coverage guard green).
+  const fetchImpl = async url => {
+    if (url.includes("moldebadet")) throw new Error("fetch failed");
+    return norwegianFetch(norwegianPages)(url);
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl, report: message => messages.push(message),
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.equal(byId.get("no-tromsobadet").hours[0].week[0][0].start, 375);
+  assert.deepEqual(byId.get("no-moldebadet"), prior.get("no-moldebadet"));
+  assert.equal(byId.get("no-moldebadet").sources.hours.checkedAt, prior.get("no-moldebadet").sources.hours.checkedAt);
+  // Exceptions-only venues keep their ordinary hours and gain the dated
+  // Christmas exceptions, with the check stamped.
+  for (const id of ["no-kippermoen-idrettssenter", "no-risenga-svommehall"]) {
+    const section = byId.get(id);
+    assert.deepEqual(section.hours, prior.get(id).hours);
+    assert.ok(section.exceptions.some(entry => entry.from === "2026-12-24" && entry.intervals.length === 0), id);
+    assert.equal(section.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  }
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Moldebadet.*fetch failed/u);
+});
+
+test("Norwegian coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+  const snapshot = await pilot("no");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-risenga-svommehall"].includes(facility.id));
+  assert.equal(facilities.length, 4);
+  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
+  }), /Nordic refresh coverage guard/u);
 });
