@@ -1,0 +1,95 @@
+// Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
+// these Danish venues. One entry per venue: { id, url, parse } where `id`
+// is the catalogue facility id in public/pilots/dk/catalog.v1.json, `url`
+// is the source page, and `parse` is (html, source, id) ->
+// { hours, exceptions } (the Norway/Iceland contract). Parsers come from
+// scripts/danish-municipal-pool-hours.mjs (4), scripts/danish-gapfill-
+// pool-hours.mjs (10 of its 13) and scripts/danish-gapfill-round2-
+// pool-hours.mjs (Fladså only). The gapfill batch runners
+// (refreshDanishGapfillPools etc.) are NOT this wiring — they are
+// standalone runners on the shared resilience helpers; this registry is
+// the prepare-nordic-catalogue wiring surface.
+//
+// Every id below was verified by venue NAME against
+// public/pilots/dk/catalog.v1.json (266 facilities, checked 2026-12-09).
+// Selectors were rewritten 2026-12-09 against live raw HTML fetched from
+// this VM — see ../raw-html-validation-2026-12-09/denmark.md: 24/25
+// parsers PASS by live execution. A live run against real HTML on the
+// Lenovo publisher is still outstanding before relying on these in
+// production (the PR's own rule); a changed page throws, never publishes
+// wrong hours.
+//
+// NOT wired (10):
+// - dk-oerestad-svoemmehal (Ørestad): date-gated — the parser throws
+//   until the 14 Dec 2026 public opening by design. Re-wire on/after
+//   14 Dec 2026.
+// - dk-soro-svoemmehal (Sorø): PROVISIONAL id, no catalogue entry exists
+//   yet — the gapfill module itself says it must not be wired until the
+//   venue is added. Do not invent a catalogue entry.
+// - dk-aarhus-svoemmestadion (Aarhus next edition): already covered by
+//   the pre-existing Aarhus branch in prepare-nordic-catalogue.mjs
+//   (parseAarhusPool, validTo 2027-01-03). Do not double-wire; the
+//   round-2 edition replaces it only when that edition expires.
+// - dk-hvide-sande-svoemmehal (Hvide Sande): UNVERIFIED — only a
+//   103-byte 403 page was ever saved; needs a Lenovo browser fetch,
+//   and a re-check after the planned 27 Dec 2026 opening.
+// - dk-erritsoe-idraetscenter temp conflict: status-only parser
+//   (returns { status }, no hours) for the SAME facility as the wired
+//   Erritsø hours parser — wire hours only. The 27.5 vs 26.5 °C temp
+//   conflict stands unresolved; no single temp may be published.
+// - dk-helsingoer-svoemmearena (Helsingør): status-only parser
+//   (returns { status }, no hours) AND an ISO-8859-1 source with no
+//   header charset — fetchNordicSource's plain response.text() would
+//   mojibake the Danish characters and the parser would throw. Needs
+//   a charset-aware fetch path plus a status -> exceptions mapping.
+// - dk-sjoerring-svoemmehal (Sjørring): no catalogue id, watch-only
+//   parser that never publishes hours (Thursday free-swim time is
+//   unpublished anywhere).
+// - dk-lyngby-svoemmehal (Lyngby): status-only parser (returns
+//   { status }, no hours) — hall closes 14 Dec 2026 for roof
+//   renovation, expected reopening 1 Sep 2027. Needs a status ->
+//   closure-exceptions mapping decision before wiring.
+// - dk-hasle-vandland (Hasle Vandland) and dk-borup-varmtvandsbassin
+//   (Borup): UNMAPPED — no catalogue facility exists for either venue
+//   (checked by name 2026-12-09; Borupgaard Spa and Haslev Svømmehal
+//   are different venues). They cannot be wired until seed entries
+//   are created; do not guess ids.
+//
+// Fladså caveat: its hours are transcribed from poster IMAGES on the
+// operator front page, not from page text — the parser pins both poster
+// URLs (regular + Christmas) and throws if either poster disappears or
+// changes, so a changed poster is a re-review signal, never silently
+// stale hours.
+//
+// KCS / Strib / Hasle caveat: their hosts (simply.com) served a JS
+// proof-of-work challenge to curl, but a plain Node fetch returned the
+// real pages and all three parsers PASS live execution against them.
+// If the WAF challenges fetchNordicSource again, the venue fails closed
+// and keeps its last-good hours like any other fetch failure.
+//
+// Spa venues (Alsik, Kurbad Limfjorden) return spa-pool hours labelled
+// as such ("Alsik Spa Pool", "Kurbad Limfjorden", kind "swim"); the
+// catalogue sections for both are currently empty, so the labels are
+// preserved verbatim and spa bathing is not presented as lap swimming.
+import { parseEsbjergPool, parseHjoerringPool, parseSonderborgPool, parseViborgPool } from "./danish-municipal-pool-hours.mjs";
+import { parseAlsikPool, parseDurupPool, parseErritsoePool, parseFredericiaPool, parseHaderslevPool,
+  parseKcsBadeland, parseKurbadLimfjorden, parseMariboPool, parseStribPool, parseTangsoePool } from "./danish-gapfill-pool-hours.mjs";
+import { parseFladsaaPool } from "./danish-gapfill-round2-pool-hours.mjs";
+
+export const danishPools = [
+  { id: "dk-humlehoej-svoemmehal", url: "https://sonderborg.dk/kultur/svoemmehal/", parse: parseSonderborgPool },
+  { id: "dk-svoemmestadion-danmark", url: "https://svdk.dk/aabningstider-svdk/", parse: parseEsbjergPool },
+  { id: "dk-vandhuset-hjoerring", url: "https://hjoerringhallerne.hjoerring.dk/vandhuset/aabningstider-and-priser", parse: parseHjoerringPool },
+  { id: "dk-viborg-svoemmehal", url: "https://viborgsvoemmehal.viborg.dk/aabningstider-for-svoemmehallen-og-varmtvandsbassin/", parse: parseViborgPool },
+  { id: "dk-durup-svoemmehal", url: "https://durup-hallen.dk/svommehal", parse: parseDurupPool },
+  { id: "dk-erritsoe-idraetscenter", url: "https://eic.dk/svoemmehal-aabningstider/", parse: parseErritsoePool },
+  { id: "dk-fredericia-idraetscenter", url: "https://www.fic.dk/da/aabningstider", parse: parseFredericiaPool },
+  { id: "dk-kurbad-limfjorden", url: "https://kurbadlimfjorden.dk/abningstider/", parse: parseKurbadLimfjorden },
+  { id: "dk-skive-badeland", url: "https://kcskive.dk/badeland/", parse: parseKcsBadeland },
+  { id: "dk-tangsoe-idraetscenter-svoemmehal", url: "https://tangsoecentret.dk/aabningstider/", parse: parseTangsoePool },
+  { id: "dk-strib-svoemme-og-motionscenter", url: "https://lsok.dk/lsok-sport-kultur/organisation/aabningstider/", parse: parseStribPool },
+  { id: "dk-alsik", url: "https://alsik.dk/alsik-spa/aabningstider/", parse: parseAlsikPool },
+  { id: "dk-haderslev-svoemmehal", url: "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal", parse: parseHaderslevPool },
+  { id: "dk-maribo-svoemmehal", url: "https://maribohallerne.dk/svoemmehallen/", parse: parseMariboPool },
+  { id: "dk-fladsaa-svoemmehal", url: "https://fladsaahallen.dk/", parse: parseFladsaaPool },
+];

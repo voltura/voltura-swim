@@ -16,6 +16,7 @@ import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./sou
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
+import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { assertNordicCoverage, fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 async function sourceHtml(url) {
@@ -113,6 +114,14 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   let icelandRefreshed = 0;
   let icelandFailed = 0;
   const icelandFailures = new Map();
+  // Danish wired venues (danishPools): same 75% coverage guard as
+  // Norway/Iceland. Baseline is the wired venues present in this run; 0
+  // outside Denmark, so the guard is a no-op for other markets.
+  const danishBaseline = snapshot.market === "dk"
+    ? candidate.facilities.filter(facility => danishPools.some(entry => entry.id === facility.id)).length : 0;
+  let danishRefreshed = 0;
+  let danishFailed = 0;
+  const danishFailures = new Map();
   let bergenPage;
   const sharedPages = new Map();
   const sharedDownload = url => {
@@ -139,13 +148,15 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
     const norwegian = snapshot.market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
+    const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const shared = reykjavik ? reykjavikHoursUrl : "";
-    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !norwegian && !iceland) continue;
-    const url = norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !norwegian && !iceland && !danish) continue;
+    const url = norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
     let norwegianRefreshFailed = false;
     let icelandRefreshFailed = false;
+    let danishRefreshFailed = false;
     try {
       if (kai) {
         const [regular, status] = await Promise.all([download(url), download(supplementaryUrl)]);
@@ -217,6 +228,31 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
           icelandRefreshed += 1;
         }
+      } else if (danish) {
+        // Wired Danish pools: resilient fetch (16 s timeout, retries
+        // honouring Retry-After) with per-venue isolation. A failed fetch
+        // or a throwing parser logs, counts as failed, and keeps the prior
+        // section verbatim — it never stops the batch or wipes last-good
+        // hours. Exceptions-only results (hours []) keep the venue's
+        // ordinary hours and publish only their dated exceptions, as in
+        // Norway/Iceland. Sønderborg returns two windows (Wednesday
+        // gains morning swim 1 Jan 2027); they are assigned wholesale.
+        // The pre-existing Aarhus / Copenhagen / Odense branches above
+        // run first for their venues, so no venue is refreshed twice.
+        const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          const html = await fetchNordicSource(url, { fetchImpl });
+          return danish.parse(html, source, facility.id);
+        }, danishFailures, report);
+        if (parsed === undefined) {
+          danishFailed += 1;
+          danishRefreshFailed = true;
+        } else if (parsed.hours.length === 0) {
+          Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+          danishRefreshed += 1;
+        } else {
+          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+          danishRefreshed += 1;
+        }
       } else if (mariehamn) {
         const [regular, holidays] = await Promise.all([download(mariebad), download(mariebadExceptions)]);
         const { hours, exceptions, notices } = parseMariebad(regular, holidays, checkedAt);
@@ -234,18 +270,20 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (!hours.some(window => window.validFrom <= today && today <= window.validTo)) throw new Error("No Oslo timetable covers today");
         Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
       }
-      // A failed Norwegian or Icelandic refresh must not stamp the
-      // candidate as changed: the venue kept its prior section verbatim.
-      if (!norwegianRefreshFailed && !icelandRefreshFailed) candidate.generatedAt = checkedAt;
+      // A failed Norwegian, Icelandic or Danish refresh must not stamp
+      // the candidate as changed: the venue kept its prior section verbatim.
+      if (!norwegianRefreshFailed && !icelandRefreshFailed && !danishRefreshFailed) candidate.generatedAt = checkedAt;
     } catch (error) {
       report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
     }
   }
-  // Sweden-compatible coverage guard for the wired Norwegian and Icelandic
-  // venues: if any failed and fewer than 75% refreshed, refuse to publish
-  // — the last deployed catalogue stays live instead of a mostly-stale one.
+  // Sweden-compatible coverage guard for the wired Norwegian, Icelandic
+  // and Danish venues: if any failed and fewer than 75% refreshed, refuse
+  // to publish — the last deployed catalogue stays live instead of a
+  // mostly-stale one.
   assertNordicCoverage(norwegianRefreshed, norwegianFailed, norwegianBaseline);
   assertNordicCoverage(icelandRefreshed, icelandFailed, icelandBaseline);
+  assertNordicCoverage(danishRefreshed, danishFailed, danishBaseline);
   if (applyReviewedPhotos(candidate.facilities)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;

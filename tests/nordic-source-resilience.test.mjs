@@ -143,3 +143,33 @@ test("nordicFailureSummary counts failures for the run report", () => {
   const failures = new Map([["Tromsøbadet · https://example.test/tromso", { reason: "HTTP 500", at: "2026-12-08T17:00:00.000Z" }]]);
   assert.match(nordicFailureSummary(failures), /Nordic refresh: 1 source failure\(s\):\n- Tromsøbadet · https:\/\/example\.test\/tromso: HTTP 500 \(2026-12-08T17:00:00\.000Z\)/u);
 });
+
+test("tryNordicSource also accepts the Danish options-object shape { report, failures }", async () => {
+  const reports = [];
+  const failures = new Map();
+  assert.equal(await tryNordicSource("venue · https://example.test/a", async () => "ok", { report: msg => reports.push(msg), failures }), "ok");
+  assert.equal(reports.length, 0);
+  assert.equal(failures.size, 0);
+  assert.equal(await tryNordicSource("venue · https://example.test/b", async () => { throw new Error("boom"); }, { report: msg => reports.push(msg), failures }), undefined);
+  assert.equal(reports.length, 1);
+  assert.match(reports[0], /venue · https:\/\/example\.test\/b · boom · \d{4}-\d{2}-\d{2}T/u);
+  assert.equal(failures.get("venue · https://example.test/b").reason, "boom");
+});
+
+test("fetchNordicSource accepts the Danish option spellings sleep and maxDelayMs", async () => {
+  const delays = [];
+  let attempts = 0;
+  const fetchImpl = async () => {
+    attempts += 1;
+    if (attempts < 2) return response({ ok: false, status: 429, retryAfter: "2" });
+    return response({ text: jessheimHtml });
+  };
+  const text = await fetchNordicSource("https://example.test/jessheim", {
+    fetchImpl,
+    maxDelayMs: 15000,
+    sleep: async ms => { delays.push(ms); },
+  });
+  assert.equal(text, jessheimHtml);
+  assert.equal(attempts, 2);
+  assert.deepEqual(delays, [2000]);
+});

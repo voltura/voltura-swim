@@ -16,6 +16,7 @@ import { parseOdensePool } from "../scripts/odense-pool.mjs";
 import { bergenHoursUrl, parseAarhusPool, parseBergenPool, parseStavangerPool } from "../scripts/nordic-public-hours.mjs";
 import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
 import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
+import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
 import { parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
   reykjavikHoursUrl } from "../scripts/finnish-icelandic-pool-hours.mjs";
 import { geographyForMarket } from "../src/market-geography.ts";
@@ -907,5 +908,127 @@ test("Icelandic coverage guard refuses to publish when fewer than 75% of wired v
   assert.equal(facilities.length, 4);
   await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
     now: icelandNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
+  }), /Nordic refresh coverage guard/u);
+});
+
+// --- Danish wiring (prepare-nordic-catalogue.mjs + danishPools) ----------
+// Fixtures below are copied verbatim from
+// tests/danish-municipal-pool-hours.test.mjs and
+// tests/danish-gapfill-pool-hours.test.mjs (real raw-HTML shapes,
+// validated against live pages 2026-12-09). Nothing is invented.
+const danishSonderborgHtml = `<div><h3>Aktuelt</h3><p><strong>Åbningstider i juleferien:</strong></p><p>Humlehøj Svømmehal holder offentligt åbent mandag til onsdag i uge 52 kl. 08.00–17.00.</p><p>Herefter holder svømmehallen lukket fra og med 24. december 2026 til og med 1. januar 2027.</p><p>Normal åbningstid genoptages fra lørdag den 2. januar 2027. Fra d. 1. januar 2027 vil der fremover være morgensvømning for offentligheden mandage, onsdage og fredage kl. 06.00 - 07.45.</p><p>Søndag d. 24.01.2027 afholdes der svømmestævne i Humlehøj svømmehal, hvorfor der er lukket for offentlig svømning.</p><h3>Åbningstider for offentligheden</h3><div><p><strong>Mandag</strong></p><ul><li>Lukket pga. foreningsaktiviteter</li></ul><p><strong>Tirsdag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 14.00 – 20.00: Åbent for alle (i tidsrummet 17.00 – 20.00 er kun 2 svømmebaner åbne)</li></ul><p><strong>Onsdag</strong></p><ul><li>Kl. 14.00 – 16.30: Åbent for alle</li></ul><p><strong>Torsdag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 14.00 – 21.30: Åbent for alle (i tidsrummet 17.00 – 20.00 er kun 2 svømmebaner åbne)</li></ul><p><strong>Fredag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 11.00 – 16.00: Åbent for alle</li></ul><p><strong>Lørdag</strong></p><ul><li>Kl. 08.30 – 16.30: Åbent for alle</li></ul><p><strong>Søndag</strong></p><ul><li>Kl. 09.00 – 13.00: Åbent for alle</li></ul><p>Sidste indgang 1 time før lukketid. Opkald af vandet 15 min. før lukketid. Omklædningsrum skal forlades 15 min. efter sidste opkald.</p></div></div>`;
+const danishDurupHtml = `<div><h1>DURUP IDRÆTS- &amp; SVØMMEHAL</h1><h2>Faciliteter</h2><p>Sportsbassin på 25 x 12,5 meter, med 6 baner</p><p>Lille bassin med vanddybde på 0,80 meter vandtemperatur 30 grader (lørdag 33-34° undtagen december måned)</p><div><h2><span>Åbningstider</span></h2></div><div><p><span>Mandag 18:30 - 20:00</span></p><p><span>Tirsdag 05:30 - 07:30</span></p><p><span>Onsdag 09:30 - 11:00 + 18:30 - 20:00</span></p><p><span>Torsdag 05:30 - 07:30</span></p><p><span>Lørdag 12:30 - 15:00</span></p><p><span>Søndag 12:30 - 15:00</span></p></div><div><p><span><span>Bemærk:</span> Der kan være ændrede åbningstider i forbindelse med skoleferier og helligdage.</span></p></div><div><p>Enkelt billetter</p><p>Voksen: 35,-</p></div><h2>Priser</h2><p>Enkelt billetter, Voksen: 35,-</p></div>`;
+const danishHjoerringHtml = `<div><h1>Åbningstider &amp; priser | Vandhuset Hjørring</h1><div class="section"><div class="section-header"><h2><span>Almindelige Åbningstider</span></h2></div><div class="section-body"><table><tbody><tr><td>Mandag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Tirsdag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Onsdag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Torsdag</td><td>kl. 06.00 - 20.00</td></tr><tr><td>Torsdag</td><td>kl. 20.00 - 22.00 Voksenaften* (adgangskrav min. 16 år)</td></tr><tr><td>Fredag</td><td>kl. 06.00 - 18.00</td></tr><tr><td>Lørdag</td><td>kl. 07.00 - 16.00</td></tr><tr><td>Søn- og helligdage</td><td>kl. 10.00 - 16.00</td></tr></tbody></table><div><strong><em>Morgensvømning mandag til torsdag kl. 06:00 - 08:00</em></strong></div><div><strong><em>Fredag kl. 06:00 - 10:00</em></strong></div><div><strong><em>Lørdag kl. 07:00 - 09:00</em></strong></div></div></div></div>`;
+const danishViborgHtml = `<main><h1>Viborg Svømmehal</h1><p>I Viborg Svømmehal har vi, som udgangspunkt, åbent alle årets dage, bortset fra den 24. 25. og 31. december samt den 1. januar.</p><table><tr><th>Ugedag</th><th>Åbningstider Svømmehallen (Husk at der bliver kaldt op af vandet 15 min. før lukketid)</th><th>Åbningstider Saunahytte og udendørs wellnessområde</th></tr><tr><td>Mandag</td><td>Kl. 10.00-20.00</td><td>Kl. 10.00-19.00</td></tr><tr><td>Tirsdag</td><td>Kl. 06.00-21.00 (OBS. Stillesvømning kl. 18.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Onsdag</td><td>Kl. 06.00-21.00 (H2Onsdag kl. 17.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Torsdag</td><td>Kl. 06.00-21.00 (OBS. Stillesvømning kl. 18.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Fredag</td><td>Kl. 10.00-18.00</td><td>Kl. 10.00-17.00</td></tr><tr><td>Lørdag, søndag, helligdag og skoleferie</td><td>kl. 09.00-17.00</td><td>kl. 09.00-16.00</td></tr></table><table><tr><td>Mandag</td><td>10-20</td></tr><tr><td>Tirsdag</td><td>06-21</td></tr><tr><td>Onsdag</td><td>06-20</td></tr><tr><td>Torsdag</td><td>06-21</td></tr><tr><td>Fredag</td><td>10-18</td></tr><tr><td>Lørdag</td><td>09-17</td></tr><tr><td>Søndag</td><td>09-17</td></tr></table></main>`;
+
+// Minimal fetch stub for fetchNordicSource: pages maps URL -> HTML; any
+// other URL throws a plain (non-transient) fetch error, so no retries.
+const danishFetch = pages => async url => {
+  if (!Object.hasOwn(pages, url)) throw new Error(`fetch failed for ${url}`);
+  return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
+};
+const danishPages = {
+  "https://sonderborg.dk/kultur/svoemmehal/": danishSonderborgHtml,
+  "https://durup-hallen.dk/svommehal": danishDurupHtml,
+  "https://hjoerringhallerne.hjoerring.dk/vandhuset/aabningstider-and-priser": danishHjoerringHtml,
+  "https://viborgsvoemmehal.viborg.dk/aabningstider-for-svoemmehallen-og-varmtvandsbassin/": danishViborgHtml,
+};
+const danishNow = new Date("2026-12-08T17:00:00Z");
+
+test("Danish wiring registry covers exactly the 15 validated venues", async () => {
+  const snapshot = await pilot("dk");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  assert.equal(danishPools.length, 15);
+  assert.equal(new Set(danishPools.map(entry => entry.id)).size, 15);
+  for (const entry of danishPools) {
+    assert.ok(ids.has(entry.id), entry.id);
+    assert.equal(typeof entry.url, "string");
+    assert.match(entry.url, /^https:\/\//u);
+    assert.equal(typeof entry.parse, "function");
+  }
+});
+
+test("Danish wiring excludes the unwired venues", () => {
+  // Date-gated (Ørestad opens 14 Dec 2026), provisional id (Sorø),
+  // unverified 403-only (Hvide Sande), status-only parsers with no hours
+  // (Helsingør, Lyngby), no catalogue id (Sjørring), unmapped — no
+  // catalogue facility (Hasle Vandland, Borup).
+  for (const id of ["dk-oerestad-svoemmehal", "dk-soro-svoemmehal", "dk-hvide-sande-svoemmehal",
+    "dk-helsingoer-svoemmearena", "dk-lyngby-svoemmehal", "dk-sjoerring-svoemmehal",
+    "dk-hasle-vandland", "dk-borup-varmtvandsbassin"]) {
+    assert.ok(!danishPools.some(entry => entry.id === id), id);
+  }
+  // Erritsø is wired once, by its hours parser only — the temp-conflict
+  // status parser for the same facility is not a second entry.
+  assert.equal(danishPools.filter(entry => entry.id === "dk-erritsoe-idraetscenter").length, 1);
+});
+
+test("Danish wiring does not double-wire venues an existing prepare branch already handles", () => {
+  // Aarhus stays on the pre-existing Aarhus branch (nordic-public-hours);
+  // the round-2 next-edition parser must not run alongside it.
+  assert.ok(!danishPools.some(entry => entry.id === "dk-aarhus-svoemmestadion"));
+  for (const id of ["dk-kai-vandkulturhuset-papiroeen", "dk-bellahoej-svoemmestadion", "dk-emdrup-bad",
+    "dk-frankrigsgade", "dk-hilleroedgade", "dk-sundby-bad", "dk-valby", "dk-vesterbro",
+    "dk-oebro-hallen", "dk-tingbjerg", "dk-bolbro-svoemmehal", "dk-hoejme-svoemmehal",
+    "dk-klosterbakken-svoemmehal", "dk-universitetet-svoemmehal"]) {
+    assert.ok(!danishPools.some(entry => entry.id === id), id);
+  }
+});
+
+test("Danish refresh publishes the Sønderborg two-window week and the Durup week and stamps the check", async () => {
+  const snapshot = await pilot("dk");
+  const facilities = snapshot.facilities.filter(facility => ["dk-humlehoej-svoemmehal", "dk-durup-svoemmehal"].includes(facility.id));
+  assert.equal(facilities.length, 2);
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: danishNow, fetchImpl: danishFetch(danishPages), report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  const sonderborg = byId.get("dk-humlehoej-svoemmehal");
+  assert.equal(sonderborg.hours.length, 2);
+  assert.deepEqual(sonderborg.hours[0].week[1], [{ start: 360, end: 465 }, { start: 840, end: 1200 }]);
+  assert.deepEqual(sonderborg.hours[0].week[2], [{ start: 840, end: 990 }]);
+  assert.deepEqual(sonderborg.hours[1].week[2], [{ start: 360, end: 465 }, { start: 840, end: 990 }]);
+  assert.equal(sonderborg.exceptions.length, 13);
+  assert.equal(sonderborg.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  const durup = byId.get("dk-durup-svoemmehal");
+  assert.deepEqual(durup.hours[0].week[0], [{ start: 1110, end: 1200 }]);
+  assert.deepEqual(durup.hours[0].week[2], [{ start: 570, end: 660 }, { start: 1110, end: 1200 }]);
+  assert.deepEqual(durup.hours[0].week[4], []);
+  assert.equal(durup.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Danish refresh keeps last-good hours when one venue fails and others still refresh", async () => {
+  const snapshot = await pilot("dk");
+  const ids = ["dk-humlehoej-svoemmehal", "dk-durup-svoemmehal", "dk-vandhuset-hjoerring", "dk-viborg-svoemmehal"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const messages = [];
+  // Durup's fetch fails; the other three must still refresh (3 of 4
+  // keeps the 75% coverage guard green).
+  const fetchImpl = async url => {
+    if (url.includes("durup")) throw new Error("fetch failed");
+    return danishFetch(danishPages)(url);
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: danishNow, fetchImpl, report: message => messages.push(message),
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.equal(byId.get("dk-humlehoej-svoemmehal").hours.length, 2);
+  assert.deepEqual(byId.get("dk-vandhuset-hjoerring").hours[0].week[0], [{ start: 360, end: 1260 }]);
+  assert.deepEqual(byId.get("dk-viborg-svoemmehal").hours[0].week[0], [{ start: 600, end: 1200 }]);
+  assert.deepEqual(byId.get("dk-durup-svoemmehal"), prior.get("dk-durup-svoemmehal"));
+  assert.equal(byId.get("dk-durup-svoemmehal").sources.hours.checkedAt, prior.get("dk-durup-svoemmehal").sources.hours.checkedAt);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Durup Svømmehal.*fetch failed/u);
+});
+
+test("Danish coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+  const snapshot = await pilot("dk");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["dk-humlehoej-svoemmehal", "dk-durup-svoemmehal", "dk-vandhuset-hjoerring", "dk-viborg-svoemmehal"].includes(facility.id));
+  assert.equal(facilities.length, 4);
+  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: danishNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
   }), /Nordic refresh coverage guard/u);
 });

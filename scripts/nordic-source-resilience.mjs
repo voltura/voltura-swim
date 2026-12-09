@@ -40,6 +40,15 @@
 // laugarvatn + laugarvatn-gym (PDF layout unvalidated), sundlaugin-i-grimsey
 // (phone verification outstanding) and borgarnes-outdoor (covered by the
 // borgarnes-indoor entry for the same section).
+// Unified 2026-12-09 for Denmark: the Denmark branch had evolved this module
+// independently with a different tryNordicSource call shape
+// (options object { report, failures } instead of positional
+// (failures, report)), a `sleep` / `maxDelayMs` option spelling in
+// fetchNordicSource, and failures recorded as plain reason strings.
+// This module now accepts both call shapes, both option spellings, and
+// records failures as { reason, at } (the form nordicFailureSummary
+// expects). The Danish gapfill runners call it with the options object;
+// the Norway/Iceland wiring calls it positionally.
 const transientErrorCodes = new Set([
   "EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT",
   "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET",
@@ -65,7 +74,17 @@ function retryAfterMs(value) {
 // Map is given, and undefined is returned so the caller can keep the prior
 // section and continue with the next venue. `report` defaults to
 // console.warn, matching prepare-nordic-catalogue.mjs.
-export async function tryNordicSource(name, run, failures, report = console.warn) {
+// Two call shapes are accepted (the branches evolved them independently):
+// positional tryNordicSource(name, run, failuresMap, report) as used by the
+// Norway/Iceland wiring, and options-object
+// tryNordicSource(name, run, { report, failures }) as used by the Danish
+// gapfill runners. Failures are always recorded as { reason, at }.
+export async function tryNordicSource(name, run, failuresOrOptions, report = console.warn) {
+  let failures = failuresOrOptions;
+  if (failuresOrOptions && !(failuresOrOptions instanceof Map)) {
+    failures = failuresOrOptions.failures;
+    report = failuresOrOptions.report ?? report;
+  }
   try {
     return await run();
   } catch (error) {
@@ -83,14 +102,20 @@ export async function tryNordicSource(name, run, failures, report = console.warn
 // 429, 500 ms otherwise, × (attempt + 1)), capped at 15 s; transient
 // network errors and timeouts retried with 500 ms × (attempt + 1).
 // Returns the response text on success; throws the last error otherwise.
-// `fetchImpl` and `sleepImpl` are injectable for tests.
+// `fetchImpl` and `sleepImpl` are injectable for tests. The Denmark branch
+// spelled the sleep option `sleep` and the cap `maxDelayMs`; both spellings
+// are accepted.
 export async function fetchNordicSource(url, {
   fetchImpl = globalThis.fetch,
   timeoutMs = 16000,
   retries = 2,
   maxRetryDelayMs = 15000,
-  sleepImpl = sleep,
+  maxDelayMs,
+  sleepImpl,
+  sleep: sleepOption,
 } = {}) {
+  const capMs = maxDelayMs ?? maxRetryDelayMs;
+  const sleeper = sleepImpl ?? sleepOption ?? sleep;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
       const response = await fetchImpl(url, {
@@ -101,8 +126,8 @@ export async function fetchNordicSource(url, {
       const status = response.status;
       const backoff = retryAfterMs(response.headers?.get?.("retry-after"))
         ?? (status === 429 ? 2000 : 500) * (attempt + 1);
-      if (attempt < retries && retryableStatuses.has(status) && backoff <= maxRetryDelayMs) {
-        await sleepImpl(Math.min(backoff, maxRetryDelayMs));
+      if (attempt < retries && retryableStatuses.has(status) && backoff <= capMs) {
+        await sleeper(Math.min(backoff, capMs));
         continue;
       }
       const error = new Error(`HTTP ${status} for ${url}`);
@@ -112,7 +137,7 @@ export async function fetchNordicSource(url, {
       if (error.status) throw error;
       const transient = error.name === "TimeoutError" || transientErrorCodes.has(error.cause?.code);
       if (attempt < retries && transient) {
-        await sleepImpl(500 * (attempt + 1));
+        await sleeper(500 * (attempt + 1));
         continue;
       }
       throw error;
@@ -129,7 +154,7 @@ export async function fetchNordicSource(url, {
 export function assertNordicCoverage(refreshed, failed, baseline) {
   if (!Number.isFinite(baseline) || baseline <= 0) return;
   if (failed > 0 && refreshed < 0.75 * baseline) {
-    throw new Error(`Nordic refresh coverage guard: ${refreshed} of ${baseline} venues refreshed with ${failed} source failure(s) — refusing to publish`);
+    throw new Error(`Nordic refresh coverage guard: Nordic refresh verified opening hours for only ${refreshed} venues (baseline ${baseline}) with ${failed} source failure(s) — refusing to publish`);
   }
 }
 
