@@ -147,9 +147,19 @@ export function parseFladsaaPool(html, source, id) {
   const $ = load(html);
   const text = pageText($);
   if (!text.includes("Fladså")) throw new Error("Missing Fladså Hallen page");
-  if (!html.includes(fladsaaRegularPoster)) throw new Error("Fladså hours poster changed: the regular-hours poster image is gone");
+  // The poster <img src>s are relative ("/uf/...") on the live page
+  // (raw HTML fetched 2026-12-09); resolve them against the page URL
+  // before pinning, so a relative src still matches the pinned URL.
+  const posterUrls = new Set($("img").toArray().map(node => {
+    try {
+      return new URL($(node).attr("src") ?? "", "https://fladsaahallen.dk/").href;
+    } catch {
+      return "";
+    }
+  }));
+  if (!posterUrls.has(fladsaaRegularPoster)) throw new Error("Fladså hours poster changed: the regular-hours poster image is gone");
   const today = dateIn(source, "Europe/Copenhagen");
-  const christmasPoster = html.includes(fladsaaChristmasPoster);
+  const christmasPoster = posterUrls.has(fladsaaChristmasPoster);
   if (!christmasPoster && today >= "2026-12-21" && today <= "2027-01-03") {
     throw new Error("Fladså Christmas poster missing during the Christmas period");
   }

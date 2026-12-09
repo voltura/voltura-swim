@@ -81,6 +81,18 @@ test("Fladså parser throws if the regular-hours poster is replaced, and if the 
   assert.throws(() => parseFladsaaPool(fladsaaNoChristmasHtml, christmasSource, "dk-fladsaa-svoemmehal"), /Christmas poster missing/u);
 });
 
+// The live Fladså page serves the poster <img src>s as relative
+// paths (raw HTML fetched 2026-12-09); the parser resolves them
+// against the page URL before pinning.
+test("Fladså parser accepts the relative poster paths from the live page", () => {
+  const relativeHtml = fladsaaHtml
+    .replaceAll("https://fladsaahallen.dk/uf/110000_119999/111949/64ca6b2c27041c07258946fa661216f6.png", "/uf/110000_119999/111949/64ca6b2c27041c07258946fa661216f6.png")
+    .replaceAll("https://fladsaahallen.dk/uf/110000_119999/111949/daeee7a91a2d2d360198703c00ae8062.png", "/uf/110000_119999/111949/daeee7a91a2d2d360198703c00ae8062.png");
+  const { hours: [swim], exceptions } = parseFladsaaPool(relativeHtml, source, "dk-fladsaa-svoemmehal");
+  assert.deepEqual(swim.week[0], [{ start: 390, end: 480 }, { start: 690, end: 750 }]);
+  assert.equal(exceptions.length, 14);
+});
+
 test("Fladså parser returns no Christmas exceptions outside the Christmas window when the poster is gone", () => {
   const { exceptions } = parseFladsaaPool(fladsaaNoChristmasHtml, preChristmasSource, "dk-fladsaa-svoemmehal");
   assert.deepEqual(exceptions, []);

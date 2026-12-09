@@ -83,14 +83,50 @@ function mergeSlots(slots) {
   return merged;
 }
 
+// Main text of the page: <main> when present, otherwise the whole body
+// (WordPress/Umbraco/Drupal pages vary; the content checks below are
+// what make this strict, not the container).
+function pageText($) {
+  const main = normalized($("main").text());
+  return main || normalized($("body").text());
+}
+
+// The single heading element (h1–h4) whose normalized text is exactly
+// `text`. Throws unless it exists exactly once.
+function exactlyOneHeading($, text) {
+  const heads = $("body h1, body h2, body h3, body h4").filter((_, node) => normalized($(node).text()) === text);
+  if (heads.length !== 1) throw new Error(`Danish timetable changed: heading "${text}" not found exactly once`);
+  return heads[0];
+}
+
+// Elements of `tags` in document order after `anchorNode`, stopping at
+// the next heading (h1–h4). Real operator pages nest the timetable one
+// <div> deeper than its heading, so sibling traversal (`nextUntil` /
+// `nextAll("table")`) misses it; document order does not.
+function elementsAfterHeading($, anchorNode, tags) {
+  const all = $("body *").toArray();
+  const at = all.indexOf(anchorNode);
+  if (at < 0) throw new Error("Danish timetable changed: heading not found in document");
+  const found = [];
+  for (const node of all.slice(at + 1)) {
+    const tag = node.tagName.toLowerCase();
+    if (/^h[1-4]$/u.test(tag)) break;
+    if (tags.includes(tag)) found.push(node);
+  }
+  return found;
+}
+
 // First <table> after a heading element (h1–h4) whose normalized text
 // is exactly `heading`. Throws unless exactly one such heading exists
-// and a table follows it. Images/paragraphs between heading and table
-// are tolerated; a missing or moved table throws.
+// and a table follows it. The table may sit inside a following <div>
+// (Drupal/Elementor nesting), not as a direct sibling — so both the
+// siblings and their descendants are searched. Images/paragraphs
+// between heading and table are tolerated; a missing or moved table
+// throws.
 function firstTableAfterHeading($, heading) {
-  const headings = $("main h1, main h2, main h3, main h4").filter((_, node) => normalized($(node).text()) === heading);
+  const headings = $("body h1, body h2, body h3, body h4").filter((_, node) => normalized($(node).text()) === heading);
   if (headings.length !== 1) throw new Error(`Danish timetable changed: heading "${heading}" not found exactly once`);
-  const table = $(headings[0]).nextAll("table").first();
+  const table = $(headings[0]).nextAll().find("table").add($(headings[0]).nextAll("table")).first();
   if (!table.length) throw new Error(`Danish timetable changed: no table after "${heading}"`);
   return table;
 }
@@ -133,15 +169,31 @@ export function parseDurupPool(html, source, id) {
   if (id !== "dk-durup-svoemmehal") throw new Error("Not a Durup pool");
   const $ = load(html);
   $("br").replaceWith("\n");
-  if (!normalized($("main").text()).toLowerCase().includes("durup")) throw new Error("Missing Durup timetable page");
-  const heading = $("main h1, main h2, main h3, main h4").filter((_, node) => normalized($(node).text()) === "Åbningstider");
-  if (heading.length !== 1) throw new Error("Danish timetable changed: Durup Åbningstider heading not found exactly once");
-  const section = $(heading[0]).nextUntil("h1, h2, h3, h4").filter("p").toArray()
-    .flatMap(node => $(node).text().split("\n")).map(normalized).filter(Boolean);
-  const lines = section.filter(line => line !== "Bemærk: Der kan være ændrede åbningstider i forbindelse med skoleferier og helligdage.");
-  if (!section.some(line => line.startsWith("Bemærk: Der kan være ændrede åbningstider"))) {
-    throw new Error("Durup school-holiday note needs review");
+  if (!pageText($).toLowerCase().includes("durup")) throw new Error("Missing Durup timetable page");
+  const heading = exactlyOneHeading($, "Åbningstider");
+  // The hours <p>s sit in sibling Preview_row <div>s, not next to the
+  // heading, and price <p>s follow the school-holiday note before the
+  // next heading — so the walk stops at the note, and any weekday line
+  // after it throws instead of being silently ignored.
+  const paras = elementsAfterHeading($, heading, ["p"]);
+  const lines = [];
+  let noteSeen = false;
+  for (const node of paras) {
+    for (const raw of $(node).text().split("\n").map(normalized).filter(Boolean)) {
+      if (raw === "Bemærk: Der kan være ændrede åbningstider i forbindelse med skoleferier og helligdage.") {
+        noteSeen = true;
+        continue;
+      }
+      if (noteSeen) {
+        if (dkWeekdays.some(day => raw.toLowerCase().startsWith(day))) {
+          throw new Error("Durup timetable changed: hours line after the school-holiday note");
+        }
+        continue;
+      }
+      lines.push(raw);
+    }
   }
+  if (!noteSeen) throw new Error("Durup school-holiday note needs review");
   const week = Array(7).fill(null);
   for (const raw of lines) {
     const match = /^([\p{L}]+(?:\s*[-–]\s*[\p{L}]+)?)\s*[:\-–]?\s*(.+)$/u.exec(raw);
@@ -184,31 +236,36 @@ export function parseErritsoePool(html, source, id) {
   assertEdition(source);
   if (id !== "dk-erritsoe-idraetscenter") throw new Error("Not an Erritsø pool");
   const $ = load(html);
-  const text = normalized($("main").text());
-  const anchor = "Åbningstider OFF. SVØMNING";
-  const anchorAt = text.indexOf(anchor);
-  if (anchorAt < 0 || !text.toLowerCase().includes("erritsø")) throw new Error("Missing Erritsø timetable page");
-  const region = text.slice(anchorAt + anchor.length);
-  const tokenPattern = /(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)|(\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})(\s*\(ikke for børn under 15 år\))?/giu;
-  const tokens = [...region.matchAll(tokenPattern)];
-  const leftover = tokens.reduce((acc, [all]) => acc.replace(all, " "), region);
-  if (!/^\s*$/u.test(leftover)) throw new Error("Erritsø timetable changed: unexpected text on the hours page");
+  $("br").replaceWith("\n");
+  if (!pageText($).toLowerCase().includes("erritsø")) throw new Error("Missing Erritsø timetable page");
+  const heading = exactlyOneHeading($, "Åbningstider OFF. SVØMNING");
+  // The timetable is one <p> per day in the Elementor text-editor
+  // widget after the heading (<strong>DAY</strong> + time line(s)).
+  // The old token scan over the whole page text broke on the JSON-LD
+  // block and footer, so the parse is scoped to this widget — a
+  // document-order walk would also pick up footer <p>s, which sit
+  // before the next heading.
+  const widget = $(heading).closest(".elementor-widget").nextAll(".elementor-widget-text-editor").first();
+  if (!widget.length) throw new Error("Erritsø timetable changed: hours widget not found");
+  const paras = widget.find("p").toArray();
   const week = Array(7).fill(null);
-  let current = -1;
   let intervalCount = 0;
-  for (const [, day, time, restriction] of tokens) {
-    if (day) {
-      current = dkWeekdays.indexOf(day.toLowerCase());
-      if (week[current] !== null) throw new Error("Duplicate Erritsø weekday");
-      week[current] = [];
-    } else {
-      if (current < 0) throw new Error("Erritsø timetable changed: hours before any weekday");
+  for (const node of paras) {
+    const lines = $(node).text().split("\n").map(normalized).filter(Boolean);
+    const dayIndex = dkWeekdays.indexOf(lines[0]?.toLowerCase() ?? "");
+    if (dayIndex < 0) throw new Error(`Erritsø timetable changed: ${lines[0] ?? ""}`);
+    if (week[dayIndex] !== null) throw new Error("Duplicate Erritsø weekday");
+    week[dayIndex] = [];
+    for (const raw of lines.slice(1)) {
+      const match = /^(\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})(\s*\(ikke for børn under 15 år\))?$/u.exec(raw);
+      if (!match) throw new Error(`Erritsø timetable changed: ${raw}`);
       intervalCount += 1;
-      week[current].push({
-        ...interval(time),
-        ...(restriction ? { restricted: true, note: "Ingen børn under 15 år" } : {}),
+      week[dayIndex].push({
+        ...interval(match[1]),
+        ...(match[2] ? { restricted: true, note: "Ingen børn under 15 år" } : {}),
       });
     }
+    if (!week[dayIndex].length) throw new Error(`Erritsø timetable changed: no hours for ${dkWeekdays[dayIndex]}`);
   }
   // Monday and Saturday are not listed: missing = closed, hours = throw.
   // This check runs before the interval count so a Monday line with
@@ -248,7 +305,8 @@ export function parseFredericiaPool(html, source, id) {
   assertEdition(source);
   if (id !== "dk-fredericia-idraetscenter") throw new Error("Not a Fredericia pool");
   const $ = load(html);
-  const mainText = normalized($("main").text());
+  $("br").replaceWith("\n");
+  const mainText = pageText($);
   if (!mainText.includes("Fredericia Idrætscenter")) throw new Error("Missing Fredericia timetable page");
   const footnote = "*Torsdag aften i svømmehallen er med 50 meter baner, og der er kun adgang for voksne, +15 år.";
   if (!mainText.includes(footnote)) throw new Error("Fredericia Thursday 50 m / 15+ rule needs review");
@@ -444,15 +502,17 @@ export function parseKcsBadeland(html, source, id) {
 export const tangsoePoolUrl = id => id === "dk-tangsoe-idraetscenter-svoemmehal" ? "https://tangsoecentret.dk/aabningstider/" : undefined;
 
 function parseTangsoeSection($, heading) {
-  const heads = $("main h1, main h2, main h3, main h4").filter((_, node) => normalized($(node).text()) === heading);
-  if (heads.length !== 1) throw new Error(`Danish timetable changed: Tangsø heading "${heading}" not found exactly once`);
-  const text = $(heads[0]).nextUntil("h1, h2, h3, h4").toArray().map(node => $(node).text()).join(" ");
-  const segments = normalized(text).split(/\s*,\s*/u);
-  if (segments.length !== 7) throw new Error(`Tangsø timetable changed: expected 7 days under "${heading}"`);
+  const head = exactlyOneHeading($, heading);
+  const paras = elementsAfterHeading($, head, ["p"]);
+  if (paras.length !== 1) throw new Error(`Tangsø timetable changed: expected one paragraph under "${heading}"`);
+  // The section body is a single <p> with <br>-separated "Day: hours"
+  // lines (commas were never the separator on the live page).
+  const lines = $(paras[0]).text().split("\n").map(normalized).filter(Boolean);
+  if (lines.length !== 7) throw new Error(`Tangsø timetable changed: expected 7 days under "${heading}"`);
   const week = Array(7).fill(null);
-  segments.forEach((segment, index) => {
-    const match = /^(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag):\s*(lukket|\d{1,2}\.\d{2}-\d{1,2}\.\d{2})$/iu.exec(segment);
-    if (!match) throw new Error(`Unexpected Tangsø hours: ${segment}`);
+  lines.forEach((line, index) => {
+    const match = /^(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag):\s*(lukket|\d{1,2}\.\d{2}-\d{1,2}\.\d{2})$/iu.exec(line);
+    if (!match) throw new Error(`Unexpected Tangsø hours: ${line}`);
     if (dkWeekdays.indexOf(match[1].toLowerCase()) !== index) throw new Error(`Tangsø timetable changed: expected ${dkWeekdays[index]} in position ${index}`);
     week[index] = /^lukket$/iu.test(match[2]) ? [] : [interval(match[2])];
   });
@@ -463,10 +523,11 @@ export function parseTangsoePool(html, source, id) {
   assertEdition(source);
   if (id !== "dk-tangsoe-idraetscenter-svoemmehal") throw new Error("Not a Tangsø pool");
   const $ = load(html);
-  if (!normalized($("main").text()).includes("Tangsø Idrætscenter")) throw new Error("Missing Tangsø timetable page");
+  $("br").replaceWith("\n");
+  if (!pageText($).includes("Tangsø Idrætscenter")) throw new Error("Missing Tangsø timetable page");
   const swimWeek = parseTangsoeSection($, "Offentlig svømning");
   const wellnessWeek = parseTangsoeSection($, "Wellness(min. 16 år)");
-  const babyHeads = $("main h1, main h2, main h3, main h4").filter((_, node) => normalized($(node).text()) === "Offentlig Babysvømning");
+  const babyHeads = $("body h1, body h2, body h3, body h4").filter((_, node) => normalized($(node).text()) === "Offentlig Babysvømning");
   if (babyHeads.length !== 1) throw new Error("Tangsø baby-swim section needs review");
   return {
     hours: [
@@ -504,23 +565,23 @@ export const stribPoolUrl = id => id === "dk-strib-svoemme-og-motionscenter" ? "
 
 const stribFootnote = "08.30-10.00 4 baner til rådighed i det store bassin. Lille bassin lejet ud fra 09.00-10.00";
 
-// Section text for one Strib swim heading: the leaf elements after the
-// heading leaf (exact text match — the "Banesvømning for alle..."
-// intro line is a different leaf and must not count as the heading)
-// up to the next swim heading leaf. Flat-text searching cannot do
-// this: "Banesvømning" also appears inside its own intro line.
-function stribSection($, heading, headings) {
-  const leaves = $("main *").filter((_, node) => $(node).children().length === 0).toArray()
-    .map(node => normalized($(node).text())).filter(Boolean);
-  const at = leaves.indexOf(heading);
-  if (at < 0 || leaves.indexOf(heading, at + 1) >= 0) {
-    throw new Error(`Strib timetable changed: heading "${heading}" not found exactly once`);
-  }
-  let end = leaves.length;
-  for (let index = at + 1; index < leaves.length; index += 1) {
-    if (headings.includes(leaves[index])) { end = index; break; }
-  }
-  return leaves.slice(at + 1, end).join(" ");
+// Section <p> for one Strib swim heading: the swim sections live in
+// the "Åbningstider for Lillebælt Svømmehal" blurb description as one
+// <p> per section, headed by its first <b> ("Morgensvømning",
+// "Banesvømning", ...). The nav menu also links "Babysvømning", so
+// the search is scoped to the blurb, not the whole page. Returns the
+// section text with the heading line removed.
+function stribSection($, heading) {
+  const blurbs = $(".et_pb_blurb_description").filter((_, node) => $(node).text().includes("Morgensvømning"));
+  if (blurbs.length !== 1) throw new Error("Strib timetable changed: swim-hours blurb not found exactly once");
+  const paras = $(blurbs[0]).find("p").toArray().filter(node => {
+    const firstBold = $(node).children("b").first();
+    return firstBold.length > 0 && normalized(firstBold.text()) === heading;
+  });
+  if (paras.length !== 1) throw new Error(`Strib timetable changed: heading "${heading}" not found exactly once`);
+  const lines = $(paras[0]).text().split("\n").map(normalized).filter(Boolean);
+  if (lines[0] !== heading) throw new Error(`Strib timetable changed: unexpected section intro for "${heading}"`);
+  return lines.slice(1).join(" ");
 }
 
 // Parse one Strib swim section: weekday-anchored "kl. HH.MM – HH.MM"
@@ -562,13 +623,14 @@ export function parseStribPool(html, source, id) {
   assertEdition(source);
   if (id !== "dk-strib-svoemme-og-motionscenter") throw new Error("Not a Strib pool");
   const $ = load(html);
-  const text = normalized($("main").text());
+  $("br").replaceWith("\n");
+  const text = pageText($);
   if (!text.includes("Lillebælt")) throw new Error("Missing Strib timetable page");
   if (!text.includes(stribFootnote)) throw new Error("Strib lane footnote needs review");
   const headings = ["Morgensvømning", "Banesvømning", "Leg for alle", "Pensionistsvømning", "Babysvømning"];
   const sections = {};
   for (const heading of headings) {
-    sections[heading] = stribSection($, heading, headings);
+    sections[heading] = stribSection($, heading);
   }
   const morning = parseStribSection(sections["Morgensvømning"], "", [
     [[300, 450]], [[300, 450]], [[300, 450]], [[300, 540]], [[300, 450]], [], [],
@@ -787,7 +849,7 @@ export function parseHasleVandland(html, source, id) {
   assertEdition(source, editionStart, "2027-09-01");
   if (id !== "dk-hasle-vandland") throw new Error("Not a Hasle Vandland pool");
   const $ = load(html);
-  const mainText = normalized($("main").text());
+  const mainText = pageText($);
   if (!mainText.includes("Hasle")) throw new Error("Missing Hasle Vandland page");
   const match = /Åben:\s*(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})\s+1\. juni - 1\. september/u.exec(mainText);
   if (!match) throw new Error("Hasle Vandland season hours not found");
@@ -823,7 +885,10 @@ export function parseBorupPool(html, source, id) {
   assertEdition(source);
   if (id !== "dk-borup-varmtvandsbassin") throw new Error("Not a Borup pool");
   const $ = load(html);
-  const mainText = normalized($("main").text());
+  $("br").replaceWith("\n");
+  // No <main> on the live page (raw HTML fetched 2026-12-09): fall
+  // back to the body, as the other gap-fill parsers do.
+  const mainText = pageText($);
   if (!mainText.includes("Borup Varmtvandssal")) throw new Error("Missing Borup timetable page");
   if (!mainText.includes("Lukkedage: Uge 8, helligdage, hele juli, uge 42 og juleferien 24. dec. til og med 1. jan.")) {
     throw new Error("Borup closure list needs review");
@@ -838,7 +903,7 @@ export function parseBorupPool(html, source, id) {
   ]) {
     if (!mainText.includes(footnote)) throw new Error(`Borup footnote needs review: ${footnote.slice(0, 20)}`);
   }
-  const table = $("main table").filter((_, node) => /mandage\s+\d{2}\.\d{2}-\d{2}\.\d{2}/iu.test(normalized($(node).text())));
+  const table = $("body table").filter((_, node) => /mandage\s+\d{2}\.\d{2}-\d{2}\.\d{2}/iu.test(normalized($(node).text())));
   if (table.length !== 1) throw new Error("Borup hours table not found exactly once");
   const cells = $(table).find("td, th").toArray().map(node => normalized($(node).text()));
   if (cells.length !== 6) throw new Error("Borup timetable changed: expected 6 time cells");
@@ -908,7 +973,9 @@ export function parseMariboPool(html, source, id) {
   if (id !== "dk-maribo-svoemmehal") throw new Error("Not a Maribo pool");
   const $ = load(html);
   $("br").replaceWith("\n");
-  const mainText = normalized($("main").text());
+  // No <main> on the live page (raw HTML fetched 2026-12-09): fall
+  // back to the body, as the other gap-fill parsers do.
+  const mainText = pageText($);
   if (!mainText.includes("Maribo")) throw new Error("Missing Maribo timetable page");
   for (const footnote of [
     "* Der må ikke springes fra vipper og al leg skal foregå i det lille bassin",
@@ -919,7 +986,7 @@ export function parseMariboPool(html, source, id) {
   }
   if (!mainText.includes("Billetsalget lukker 30 minutter før der kaldes op.")) throw new Error("Maribo ticket rule needs review");
   if (!mainText.includes("Der kaldes op af bassinet – sauna slukker 15 minutter før lukketid")) throw new Error("Maribo call-out rule needs review");
-  const table = $("main table").filter((_, node) => normalized($(node).text()).includes("Åbningstid i svømmehallen"));
+  const table = $("body table").filter((_, node) => normalized($(node).text()).includes("Åbningstid i svømmehallen"));
   if (table.length !== 1) throw new Error("Maribo hours table not found exactly once");
   const rows = $(table).find("tr").toArray();
   if (rows.length !== 8) throw new Error("Maribo timetable changed: expected a header row + 7 weekday rows");
