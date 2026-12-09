@@ -1,6 +1,7 @@
 // DRAFT — Danish municipal pool-hour adapters (Sønderborg, Esbjerg, Hjørring, Viborg)
-// Status 2026-12-09: NOT wired into scripts/prepare-nordic-catalogue.mjs and
-// NOT verified against live HTML on the Lenovo publisher.
+// Status 2026-12-09: WIRED into scripts/prepare-nordic-catalogue.mjs via
+// scripts/danish-pool-hours-registry.mjs (all 4 venues). Live-HTML
+// validation on the Lenovo publisher is still outstanding.
 // Selectors were rewritten 2026-12-09 against live raw HTML fetched from
 // this VM (curl, Chrome UA) — see ../raw-html-validation-2026-12-09/denmark.md:
 // Sønderborg (Divi day-heading <p> + <ul>), Esbjerg (Elementor price lists),
@@ -8,7 +9,8 @@
 // operator page now publishes the full week), Viborg (detailed swim-hall
 // table + summary-table cross-check). Each parser must still be run against
 // live HTML on Lenovo before merging the wiring change. A changed page must
-// throw, never publish wrong hours.
+// throw, never publish wrong hours. (Wired 2026-12-09; the Lenovo live run
+// is still outstanding before relying on the wired venues in production.)
 //
 // The parsers below follow the strict, fail-closed contract of
 // scripts/copenhagen-pool.mjs, scripts/odense-pool.mjs and

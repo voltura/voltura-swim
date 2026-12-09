@@ -1,7 +1,9 @@
 // DRAFT — Danish gap-fill pool-hour adapters (2nd batch, 2026-12-08/09).
-// Status: NOT wired into scripts/prepare-nordic-catalogue.mjs and NOT
-// verified against live raw HTML on the Lenovo publisher. The parsers
-// below follow the strict, fail-closed contract of
+// Status: 10 of 13 venues WIRED into scripts/prepare-nordic-catalogue.mjs
+// via scripts/danish-pool-hours-registry.mjs (Ørestad is date-gated to
+// 14 Dec 2026; Hasle Vandland and Borup have no catalogue entry). Live
+// raw-HTML validation on the Lenovo publisher is still outstanding.
+// The parsers below follow the strict, fail-closed contract of
 // scripts/danish-municipal-pool-hours.mjs (Sønderborg/Esbjerg/Hjørring/
 // Viborg), scripts/copenhagen-pool.mjs, scripts/odense-pool.mjs and
 // scripts/nordic-public-hours.mjs (parseAarhusPool): exactly one
