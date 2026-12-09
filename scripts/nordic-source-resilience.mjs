@@ -31,8 +31,11 @@
 // Wired 2026-12-09 for Norway (Joakim approved): prepare-nordic-catalogue.mjs
 // uses fetchNordicSource / tryNordicSource / assertNordicCoverage from here
 // for the norwegianPools registry. The 5 JavaScript-only Norwegian venues
-// are not wired and still need a Playwright browser source validated on
-// Lenovo.
+// are wired with a Playwright browser source
+// (scripts/norwegian-browser-source.mjs): plain fetch stays the default
+// and the browser renders the page only when the plain HTML carries no
+// timetable. Rendered-DOM validation on Lenovo is still outstanding for
+// those five — on this VM Chromium cannot reach their hosts.
 // Wired 2026-12-09 for Iceland (same pattern): prepare-nordic-catalogue.mjs
 // uses the same helpers for the icelandPools registry
 // (scripts/iceland-pool-hours-registry.mjs, 55 venues). 6 slugs are not

@@ -15,6 +15,7 @@ import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHou
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
+import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
@@ -86,7 +87,8 @@ function applyReviewedSections(candidate, seed) {
 }
 
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
-  reviewedSeed, fetchImpl = globalThis.fetch } = {}) {
+  reviewedSeed, fetchImpl = globalThis.fetch,
+  norwegianBrowser = norwegianBrowserSource } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -200,9 +202,27 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // last-good hours. Exceptions-only parsers (Kippermoen, Risenga,
         // Holmen: hours []) keep the venue's ordinary hours and publish
         // only their dated exceptions.
+        //
+        // Browser-flagged venues (the 5 JavaScript-only pools,
+        // `browser: true` in the registry) publish their hours only
+        // after JavaScript runs, so a plain fetch returns a shell with
+        // no timetable and the parse above throws. On such a failure
+        // the page is rendered once in headless Chromium and the same
+        // strict parser runs on the rendered DOM — changed hours throw
+        // there too, so the venue still fails closed. Edition-expiry
+        // errors never fall back: the next edition needs a review, not
+        // a re-render. A browser failure throws into the same
+        // per-venue isolation as any other failure.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          const html = await fetchNordicSource(url, { fetchImpl });
-          return norwegian.parse(html, source, facility.id);
+          try {
+            const html = await fetchNordicSource(url, { fetchImpl });
+            return norwegian.parse(html, source, facility.id);
+          } catch (error) {
+            if (!norwegian.browser || !isBrowserFallbackError(error)) throw error;
+            const rendered = await norwegianBrowser(url, "text", "GET");
+            if (rendered === undefined) throw error;
+            return norwegian.parse(rendered, source, facility.id);
+          }
         }, norwegianFailures, report);
         if (parsed === undefined) {
           norwegianFailed += 1;

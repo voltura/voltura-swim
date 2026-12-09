@@ -9,11 +9,14 @@
 //   not in a direct text fetch, so no strict selector can be written from
 //   captured HTML. Ticket-sales rule (45 min vs 1 hour) conflicts between
 //   official Asker pages — not validated, not published.
-// Status 2026-12-09: the 24 parsers validated against live raw HTML are
-// WIRED into scripts/prepare-nordic-catalogue.mjs via the norwegianPools
-// registry below. The 5 JavaScript-only venues are not wired (see the
-// registry). Live-HTML validation on the Lenovo publisher is still
-// outstanding for the wired venues before relying on them in production.
+// Status 2026-12-09: the 24 plain-fetch parsers validated against live
+// raw HTML are WIRED into scripts/prepare-nordic-catalogue.mjs via the
+// norwegianPools registry below. The 5 JavaScript-only venues are wired
+// too, with a Playwright browser source
+// (scripts/norwegian-browser-source.mjs): plain fetch stays the default,
+// the browser renders the page only when the plain HTML carries no
+// timetable. Rendered-DOM validation on Lenovo is still outstanding for
+// those five before relying on them in production.
 // The parsers below follow the strict, fail-closed contract of
 // scripts/nordic-public-hours.mjs (parseBergenPool / parseStavangerPool /
 // parseAarhusPool) and scripts/danish-municipal-pool-hours.mjs: exactly one
@@ -2130,18 +2133,26 @@ export function parseHolmenPool(html, source, id) {
 }
 
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
-// these venues. Every entry was validated against live raw HTML on
-// 2026-12-09 (see norway.md in the validation notes). The 5
-// JavaScript-only venues are NOT listed: their hours are not in the raw
-// HTML, so plain fetch cannot refresh them — Jessheimbadet
-// (no-jessheimbadet), Nes (no-nes-svommehall), Orklandbadet
-// (no-orklandbadet), Ringeriksbadet (no-ringeriksbadet) and Høyangerbadet
-// (no-hoyangerbadet). They need a Playwright browser source validated on
-// Lenovo before they can be added here. Kippermoen, Risenga and Holmen
+// these venues. The 24 plain-fetch venues were validated against live raw
+// HTML on 2026-12-09 (see norway.md in the validation notes). The 5
+// JavaScript-only venues are wired WITH a Playwright browser source
+// (scripts/norwegian-browser-source.mjs, `browser: true`): their hours
+// are not in the raw HTML, so a plain fetch returns a shell and the
+// wiring renders the page in headless Chromium and parses the rendered
+// DOM with the same strict parser. Rendered-DOM validation on Lenovo is
+// still outstanding for those five — on this VM Chromium cannot reach
+// their hosts (net::ERR_TUNNEL_CONNECTION_FAILED, curl returns 200),
+// so a browser failure fails the venue closed and keeps last-good hours
+// until Lenovo confirms the render. Kippermoen, Risenga and Holmen
 // return exceptions only (hours: []) — the wiring keeps the venue's
 // ordinary hours and publishes only their dated exceptions.
 export const norwegianPools = [
   { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
+  { id: "no-jessheimbadet", url: jessheimbadetPoolUrl, parse: parseJessheimbadetPool, browser: true },
+  { id: "no-nes-svommehall", url: nesPoolUrl, parse: parseNesPool, browser: true },
+  { id: "no-orklandbadet", url: orklandbadetPoolUrl, parse: parseOrklandbadetPool, browser: true },
+  { id: "no-ringeriksbadet", url: ringeriksbadetPoolUrl, parse: parseRingeriksbadetPool, browser: true },
+  { id: "no-hoyangerbadet", url: hoyangerbadetPoolUrl, parse: parseHoyangerbadetPool, browser: true },
   { id: "no-moldebadet", url: moldebadetPoolUrl, parse: parseMoldebadetPool },
   { id: "no-bakkenteigen-svommehall", url: bakkenteigenPoolUrl, parse: parseBakkenteigenPool },
   { id: "no-langevag-rode-kors-basseng", url: langevagPoolUrl, parse: parseLangevagPool },

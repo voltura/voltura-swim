@@ -14,6 +14,7 @@ import { parseMariebad } from "../scripts/mariebad.mjs";
 import { parseOsloPool } from "../scripts/oslo-pool.mjs";
 import { parseOdensePool } from "../scripts/odense-pool.mjs";
 import { bergenHoursUrl, parseAarhusPool, parseBergenPool, parseStavangerPool } from "../scripts/nordic-public-hours.mjs";
+import { isBrowserFallbackError, norwegianBrowserSource, norwegianBrowserUrls } from "../scripts/norwegian-browser-source.mjs";
 import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
 import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
@@ -559,11 +560,11 @@ const norwegianPages = {
 };
 const norwegianNow = new Date("2026-12-08T17:00:00Z");
 
-test("Norwegian wiring registry covers exactly the 24 validated venues and excludes the JavaScript-only five", async () => {
+test("Norwegian wiring registry covers exactly the 29 wired venues, five of them browser-only", async () => {
   const snapshot = await pilot("no");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(norwegianPools.length, 24);
-  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 24);
+  assert.equal(norwegianPools.length, 29);
+  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 29);
   for (const entry of norwegianPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "function");
@@ -571,10 +572,19 @@ test("Norwegian wiring registry covers exactly the 24 validated venues and exclu
     assert.match(entry.url(entry.id), /^https:\/\//u);
     assert.equal(entry.url("no-not-a-pool"), undefined);
   }
+  // The five JavaScript-only venues are wired with the Playwright
+  // browser source; the other 24 refresh by plain fetch only.
   for (const id of ["no-jessheimbadet", "no-nes-svommehall", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet"]) {
-    assert.ok(!norwegianPools.some(entry => entry.id === id), id);
-    assert.ok(ids.has(id), `${id} exists in the catalogue but stays unwired`);
+    const entry = norwegianPools.find(item => item.id === id);
+    assert.ok(entry, id);
+    assert.equal(entry.browser, true);
+    assert.ok(norwegianBrowserUrls.includes(entry.url(id)), entry.url(id));
   }
+  for (const entry of norwegianPools.filter(item => !item.browser)) {
+    assert.equal(entry.browser, undefined);
+  }
+  assert.equal(norwegianPools.filter(entry => entry.browser).length, 5);
+  assert.equal(norwegianBrowserUrls.length, 5);
 });
 
 test("Norwegian refresh publishes the Tromsø and Moldebadet weeks and stamps the check", async () => {
@@ -633,6 +643,92 @@ test("Norwegian coverage guard refuses to publish when fewer than 75% of wired v
   await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
     now: norwegianNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
   }), /Nordic refresh coverage guard/u);
+});
+
+// --- Norwegian browser source (Playwright fallback for the 5 JS venues) ---
+// The rendered fixture below is a SYNTHETIC rendered-DOM shape: one
+// weekday line per day, in the shape parseNorwegianWeek reads. It is not
+// a captured page — no rendered DOM for these venues has been validated
+// yet (Chromium cannot reach them from this VM). It proves the wiring:
+// plain shell -> browser render -> strict parser -> published hours.
+const norwegianJessheimShell = `<main><h1>Åpningstider</h1><div id="app"></div></main>`;
+const norwegianJessheimRendered = `<main><h1>Jessheimbadet</h1><p>Mandag 06.00–20.30<br>Tirsdag 06.00–20.30<br>Onsdag 06.00–20.30<br>Torsdag 10.00–21.30<br>Fredag 06.00–20.30<br>Lørdag 09.00–16.30<br>Søndag 09.00–16.30</p></main>`;
+
+test("Norwegian browser source renders only the five verified pages", async () => {
+  let reads = 0;
+  const read = async url => { reads += 1; return `rendered ${url}`; };
+  for (const url of norwegianBrowserUrls) {
+    assert.equal(await norwegianBrowserSource(url, "text", "GET", read), `rendered ${url}`);
+  }
+  assert.equal(reads, 5);
+  assert.equal(await norwegianBrowserSource("https://www.jessheimbadet.no/", "text", "GET", read), undefined);
+  assert.equal(await norwegianBrowserSource(norwegianBrowserUrls[0], "json", "GET", read), undefined);
+  assert.equal(await norwegianBrowserSource(norwegianBrowserUrls[0], "text", "POST", read), undefined);
+  assert.equal(reads, 5);
+});
+
+test("Norwegian browser fallback refuses edition expiry and allows other failures", () => {
+  assert.equal(isBrowserFallbackError(new Error("Norwegian municipal timetable needs review for the next edition (checked 2027-02-01, edition 2026-12-08–2027-01-31)")), false);
+  assert.equal(isBrowserFallbackError(new Error("Missing Jessheimbadet timetable page")), true);
+  assert.equal(isBrowserFallbackError(new Error("fetch failed")), true);
+  assert.equal(isBrowserFallbackError(new Error("HTTP 500 for https://www.jessheimbadet.no/apningstider/")), true);
+});
+
+test("Norwegian refresh renders Jessheimbadet in the browser when plain HTML is a JS shell", async () => {
+  const snapshot = await pilot("no");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["no-tromsobadet", "no-moldebadet", "no-jessheimbadet"].includes(facility.id));
+  assert.equal(facilities.length, 3);
+  const pages = { ...norwegianPages, "https://www.jessheimbadet.no/apningstider/": norwegianJessheimShell };
+  const browserCalls = [];
+  const browser = async url => { browserCalls.push(url); return norwegianJessheimRendered; };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl: norwegianFetch(pages), norwegianBrowser: browser, report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(browserCalls, ["https://www.jessheimbadet.no/apningstider/"]);
+  const jessheim = byId.get("no-jessheimbadet");
+  assert.equal(jessheim.hours[0].week[0][0].start, 360);
+  assert.equal(jessheim.hours[0].week[3][0].start, 600);
+  assert.equal(jessheim.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  assert.equal(byId.get("no-tromsobadet").hours[0].week[0][0].start, 375);
+});
+
+test("Norwegian refresh keeps last-good hours when the browser render fails", async () => {
+  const snapshot = await pilot("no");
+  const ids = ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-jessheimbadet"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const pages = { ...norwegianPages, "https://www.jessheimbadet.no/apningstider/": norwegianJessheimShell };
+  const messages = [];
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl: norwegianFetch(pages),
+    norwegianBrowser: async () => { throw new Error("net::ERR_TUNNEL_CONNECTION_FAILED"); },
+    report: message => messages.push(message),
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(byId.get("no-jessheimbadet"), prior.get("no-jessheimbadet"));
+  assert.equal(byId.get("no-jessheimbadet").sources.hours.checkedAt, prior.get("no-jessheimbadet").sources.hours.checkedAt);
+  assert.equal(byId.get("no-tromsobadet").hours[0].week[0][0].start, 375);
+  assert.equal(byId.get("no-moldebadet").hours[0].week[0][0].start, 840);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Jessheim.*ERR_TUNNEL_CONNECTION_FAILED/u);
+});
+
+test("Norwegian refresh never launches the browser for an expired edition", async () => {
+  const snapshot = await pilot("no");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-jessheimbadet"].includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const pages = { ...norwegianPages, "https://www.jessheimbadet.no/apningstider/": norwegianJessheimShell };
+  let browserCalls = 0;
+  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: new Date("2027-02-01T17:00:00Z"), fetchImpl: norwegianFetch(pages),
+    norwegianBrowser: async () => { browserCalls += 1; return norwegianJessheimRendered; },
+    report: () => {},
+  }), /Nordic refresh coverage guard/u);
+  assert.equal(browserCalls, 0);
 });
 
 // --- Icelandic wiring (prepare-nordic-catalogue.mjs + icelandPools) ------
