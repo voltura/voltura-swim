@@ -6,7 +6,13 @@ import {
 } from "../scripts/nordic-source-resilience.mjs";
 import { parseTromsobadetPool, parseJessheimbadetPool } from "../scripts/norwegian-municipal-pool-hours.mjs";
 
-const tromsoHtml = `<main><h2>Tromsøbadet</h2><p>Mandag - fredag 06.15–21.00<br>Lørdag - søndag 09.00–18.00</p></main>`;
+const tromsoHtml = `<main><h2>Ordinære åpningstider</h2>
+<table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
+<tr><td>Mandag–torsdag</td><td>06:15–21:00</td><td>06:15–22:00</td></tr>
+<tr><td>Fredag</td><td>06:15–21:00</td><td>06:15–21:00</td></tr>
+<tr><td>Lørdag</td><td>09:00–18:00</td><td>09:00–20:00</td></tr>
+<tr><td>Søndag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>
+</tbody></table></main>`;
 const jessheimHtml = `<main><h2>Jessheimbadet</h2><p>Mandag - onsdag 06.00–20.30<br>Torsdag 10.00–21.30<br>Fredag 06.00–20.30<br>Lørdag - søndag 09.00–16.30</p></main>`;
 const stamp = new Date("2026-12-08T17:00:00Z");
 
