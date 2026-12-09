@@ -14,6 +14,10 @@ import { parseMariebad } from "../scripts/mariebad.mjs";
 import { parseOsloPool } from "../scripts/oslo-pool.mjs";
 import { parseOdensePool } from "../scripts/odense-pool.mjs";
 import { bergenHoursUrl, parseAarhusPool, parseBergenPool, parseStavangerPool } from "../scripts/nordic-public-hours.mjs";
+import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
+import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
+import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
+import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
   reykjavikHoursUrl } from "../scripts/finnish-icelandic-pool-hours.mjs";
 import { geographyForMarket } from "../src/market-geography.ts";
@@ -473,4 +477,805 @@ test("Godby's lap-swim hours use holiday exceptions and decline an unverified su
   assert.deepEqual(hoursFor(result, hours, "2027-03-26"), []);
   assert.equal(hoursFor(result, hours, "2027-05-25"), null);
   assert.throws(() => parseGodby(html, notices, "2027-05-25T08:00:00Z"), /summer opening hours/u);
+});
+
+// --- Norwegian wiring (prepare-nordic-catalogue.mjs + norwegianPools) ------
+// Fixtures below are the real raw-HTML shapes from
+// tests/norwegian-municipal-pool-hours.test.mjs (validated against live
+// pages 2026-12-08/09), trimmed to the blocks the parsers read.
+const norwegianTromsoHtml = `<main><h2>Ordinære åpningstider</h2>
+<table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
+<tr><td>Mandag–torsdag</td><td>06:15–21:00</td><td>06:15–22:00</td></tr>
+<tr><td>Fredag</td><td>06:15–21:00</td><td>06:15–21:00</td></tr>
+<tr><td>Lørdag</td><td>09:00–18:00</td><td>09:00–20:00</td></tr>
+<tr><td>Søndag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>
+</tbody></table></main>`;
+const norwegianMoldeHtml = `<main><h1>Åpningstider Moldebadet</h1>
+<section><h3><strong>Ordinære åpningstider:</strong></h3>
+<p><strong>Mandag:</strong> kl. 14.00–20.00<br><strong>Tirsdag–fredag:</strong> kl. 11.00–20.00<br><strong>Lørdag–søndag:</strong> kl. 11.00–17.00</p></section>
+<section><h2>Ferie og røde dager</h2>
+<p>Morgensvømming hver tirsdag og torsdag kl. 06.30 - 09.00 (ingen svømming i skoleferier).</p></section></main>`;
+const norwegianKippermoenHtml = `<main><h1>Våre åpningstider i julen</h1>
+<h2>Åpningstider Kippermoen idrettssenter:</h2>
+<ul>
+<li>23. desember: 10:00 – 16:00 (Basseng 11:00 – 15:00)</li>
+<li>Julaften: Stengt</li>
+<li>25. og 26. desember: Stengt</li>
+<li>Søndag 27. desember: 10:00 – 18:00 (Basseng 12:00 – 17:00)</li>
+<li>Mandag 28. desember: 10:00 – 18:00 (Basseng 12:00 – 17:00)</li>
+<li>Tirsdag 29. desember: 10:00 – 18:00 (Basseng 12:00 – 17:00)</li>
+<li>Onsdag 30. desember: 10:00 – 18:00 (Basseng 12:00 – 17:00)</li>
+<li>Nyttårsaften: Stengt</li>
+<li>1. januar: Stengt</li>
+<li>2. januar: Vanlige åpningstider</li>
+<li>3. januar: Vanlige åpningstider</li>
+<li>4. januar: Stengt for planleggingsdager</li>
+<li>5. januar: Stengt for planleggingsdager</li>
+</ul></main>`;
+const norwegianAskerHtml = `<main><h1>Avvikende åpningstider Askerbadene</h1>
+<h2>Skolens juleferie, uke 52-53</h2>
+<h3>Risenga svømmehall</h3>
+<ul>
+<li>21. des kl. 09:00-17:30</li>
+<li>22. des kl. 09:00-17:30</li>
+<li>23. des kl. 09:00-17:30 (Lille julaften)</li>
+<li>24. des Stengt (Julaften)</li>
+<li>25. des Stengt (1. juledag)</li>
+<li>26. des kl. 09:00-17:30 (2. juledag)</li>
+<li>27. des kl. 09:00-17:30</li>
+<li>28. des kl. 09:00-17:30</li>
+<li>29. des kl. 09:00-17:30</li>
+<li>30. des kl. 09:00-17:30</li>
+<li>31. des kl. 09:00-15:30 (Nyttårsaften)</li>
+<li>01. jan Stengt (1. nyttårsdag)</li>
+</ul>
+<h3>Holmen svømmehall</h3>
+<ul>
+<li>21. des kl. 06:00-20:45</li>
+<li>22. des kl. 06:00-20:45</li>
+<li>23. des kl. 06:00-17:45 (Lille julaften)</li>
+<li>24. des Stengt (Julaften)</li>
+<li>25. des Stengt (1. juledag)</li>
+<li>26. des Stengt (2. juledag)</li>
+<li>27. des kl. 09:00-17:45</li>
+<li>28. des kl. 09:00-17:45</li>
+<li>29. des kl. 09:00-17:45</li>
+<li>30. des kl. 09:00-17:45</li>
+<li>31. des kl. 09:00-15:45 (Nyttårsaften)</li>
+<li>01. jan Stengt (1. nyttårsdag)</li>
+</ul></main>`;
+
+// Minimal fetch stub for fetchNordicSource: pages maps URL -> HTML; any
+// other URL throws a plain (non-transient) fetch error, so no retries.
+const norwegianFetch = pages => async url => {
+  if (!Object.hasOwn(pages, url)) throw new Error(`fetch failed for ${url}`);
+  return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
+};
+const norwegianPages = {
+  "https://www.tromsobadet.no/apningstider": norwegianTromsoHtml,
+  "https://www.moldebadet.no/apningstider/": norwegianMoldeHtml,
+  "https://www.vefsn.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-01-vare-apningstider-i-julen": norwegianKippermoenHtml,
+  "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/avvikende-apningstider-askerbadene/": norwegianAskerHtml,
+};
+const norwegianNow = new Date("2026-12-08T17:00:00Z");
+
+test("Norwegian wiring registry covers exactly the 24 validated venues and excludes the JavaScript-only five", async () => {
+  const snapshot = await pilot("no");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  assert.equal(norwegianPools.length, 24);
+  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 24);
+  for (const entry of norwegianPools) {
+    assert.ok(ids.has(entry.id), entry.id);
+    assert.equal(typeof entry.url, "function");
+    assert.equal(typeof entry.parse, "function");
+    assert.match(entry.url(entry.id), /^https:\/\//u);
+    assert.equal(entry.url("no-not-a-pool"), undefined);
+  }
+  for (const id of ["no-jessheimbadet", "no-nes-svommehall", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet"]) {
+    assert.ok(!norwegianPools.some(entry => entry.id === id), id);
+    assert.ok(ids.has(id), `${id} exists in the catalogue but stays unwired`);
+  }
+});
+
+test("Norwegian refresh publishes the Tromsø and Moldebadet weeks and stamps the check", async () => {
+  const snapshot = await pilot("no");
+  const facilities = snapshot.facilities.filter(facility => ["no-tromsobadet", "no-moldebadet"].includes(facility.id));
+  assert.equal(facilities.length, 2);
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl: norwegianFetch(norwegianPages), report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  const tromso = byId.get("no-tromsobadet");
+  const molde = byId.get("no-moldebadet");
+  assert.equal(tromso.hours[0].week[0][0].start, 375);
+  assert.equal(tromso.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  assert.equal(molde.hours[0].week[0][0].start, 840);
+  assert.equal(molde.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Norwegian refresh keeps last-good hours when one venue fails and publishes exceptions-only venues", async () => {
+  const snapshot = await pilot("no");
+  const ids = ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-risenga-svommehall"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const messages = [];
+  // Moldebadet's fetch fails; the other three must still refresh (3 of 4
+  // keeps the 75% coverage guard green).
+  const fetchImpl = async url => {
+    if (url.includes("moldebadet")) throw new Error("fetch failed");
+    return norwegianFetch(norwegianPages)(url);
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl, report: message => messages.push(message),
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.equal(byId.get("no-tromsobadet").hours[0].week[0][0].start, 375);
+  assert.deepEqual(byId.get("no-moldebadet"), prior.get("no-moldebadet"));
+  assert.equal(byId.get("no-moldebadet").sources.hours.checkedAt, prior.get("no-moldebadet").sources.hours.checkedAt);
+  // Exceptions-only venues keep their ordinary hours and gain the dated
+  // Christmas exceptions, with the check stamped.
+  for (const id of ["no-kippermoen-idrettssenter", "no-risenga-svommehall"]) {
+    const section = byId.get(id);
+    assert.deepEqual(section.hours, prior.get(id).hours);
+    assert.ok(section.exceptions.some(entry => entry.from === "2026-12-24" && entry.intervals.length === 0), id);
+    assert.equal(section.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  }
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Moldebadet.*fetch failed/u);
+});
+
+test("Norwegian coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+  const snapshot = await pilot("no");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-risenga-svommehall"].includes(facility.id));
+  assert.equal(facilities.length, 4);
+  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: norwegianNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
+  }), /Nordic refresh coverage guard/u);
+});
+
+// --- Icelandic wiring (prepare-nordic-catalogue.mjs + icelandPools) ------
+// Fixtures below are the real raw-HTML shapes from
+// tests/akureyri-pool-hours.test.mjs and
+// tests/laugaskard-pool-hours.test.mjs (validated against live pages
+// 2026-12-08/09), copied verbatim.
+const icelandCombinedTable = (winterLabel, winter, summerLabel, summer) => `<table>
+<tr><th>${winterLabel}</th><th></th></tr>
+${winter.map(([day, time]) => `<tr><td>${day}</td><td>${time}</td></tr>`).join("")}
+<tr><th>${summerLabel}</th><th></th></tr>
+${summer.map(([day, time]) => `<tr><td>${day}</td><td>${time}</td></tr>`).join("")}
+</table>`;
+
+const icelandChristmasTable = rows => `<table>
+<tr><th>Afgreiðslutími um jól og áramót / Holiday opening hours</th><th></th><th></th></tr>
+${rows.map(([is, en, time]) => `<tr><td>${is}</td><td>${en}</td><td>${time}</td></tr>`).join("")}
+</table>`;
+
+const icelandMainChristmas = icelandChristmasTable([
+  ["23. des. Þorláksmessa", "23rd December", "6:45 - 18:00"],
+  ["24. des. Aðfangadagur jóla", "24th December", "6:45 - 12:00"],
+  ["25. des. Jóladagur", "25th December", "LOKAÐ"],
+  ["26. des. Annar í jólum", "26th December", "11:00 - 19:00"],
+  ["31. des. Gamlársdagur", "31st December", "6:45 - 12:00"],
+  ["1. jan. Nýársdagur", "1st January 2027", "LOKAÐ"],
+]);
+
+const icelandAkureyriPage = `<main>
+<h1>Sundlaug Akureyrar</h1>
+<h2>Aðgengi fyrir alla</h2>
+<h2>Opnunartímar</h2>
+${icelandCombinedTable("Vetraropnun 29. ágúst til 30. maí", [
+  ["Mánudaga – föstudaga:", "06:45 – 21:00"],
+  ["Laugardaga:", "09:00 – 19:00"],
+  ["Sunnudaga:", "09:00 – 19:00"],
+], "Sumaropnun 31. maí til 28. ágúst", [
+  ["Mánudaga – föstudaga:", "06:45 – 21:00"],
+  ["Laugardaga:", "08:00 – 21:00"],
+  ["Sunnudaga:", "08:00 – 19:30"],
+])}
+${icelandMainChristmas}
+</main>`;
+
+const icelandGlerarlaugPage = `<main>
+<h1>Glerárlaug</h1>
+<h2>Aðgengi fyrir öll</h2>
+<h2>Opnunartímar</h2>
+${icelandCombinedTable("Vetraropnun 24. ágúst til 2. júní", [
+  ["Mán. – föstudaga:", "6:45 – 8:00 og 16:00* – 21:00"],
+  ["Laugardaga", "09:00 – 14:30"],
+  ["Sunnudaga", "09:00 – 14:30"],
+], "Sumaropnun 3. júní til 23. ágúst", [
+  ["Mán. – föstudaga:", "06:45 – 21:00"],
+  ["Laugardaga:", "09:00 – 14:30"],
+  ["Sunnudaga:", "09:00 – 14:30"],
+])}
+<p>*Aðeins opið á útisvæði 16:00-18:00</p>
+${icelandChristmasTable([
+  ["23. des. Þorláksmessa", "23rd December", "6:45 - 13:00"],
+  ["24. des. Aðfangadagur jóla", "24th December", "6:45 - 12:00"],
+  ["25. des. Jóladagur", "25th December", "LOKAÐ"],
+  ["26. des. Annar í jólum", "26th December", "LOKAÐ"],
+  ["28. desember", "28th December", "6:45 - 21:00"],
+  ["29. desember", "29th December", "6:45 - 21:00"],
+  ["30. desember", "30th December", "6:45 - 21:00"],
+  ["31. des. Gamlársdagur", "31st December", "6:45 - 12:00"],
+  ["1. jan. Nýársdagur", "1st January 2027", "LOKAÐ"],
+])}
+</main>`;
+
+const icelandHriseyPage = `<main>
+<h1>Sundlaugin í Hrísey</h1>
+<h2>Aðgengismál</h2>
+<h2>Opnunartímar</h2>
+${icelandCombinedTable("Vetraropnun 17. ágúst til 5. júní", [
+  ["Mán. – fimmtudaga:", "15:00 - 19:00"],
+  ["Föstudaga", "15:00 - 18:00"],
+  ["Lau. - sunnudaga", "13:00 - 16:00"],
+], "Sumaropnun 6. júní til 16. ágúst", [
+  ["Mán. – föstudaga:", "10:30 – 19:00"],
+  ["Lau. - sunnudaga", "10:30 – 17:00"],
+])}
+${icelandChristmasTable([
+  ["23. des. Þorláksmessa", "23rd December", "LOKAÐ"],
+  ["24. des. Aðfangadagur jóla", "24th December", "LOKAÐ"],
+  ["25. des. Jóladagur", "25th December", "LOKAÐ"],
+  ["26. des. Annar í jólum", "26th December", "LOKAÐ"],
+  ["31. des. Gamlársdagur", "31st December", "LOKAÐ"],
+  ["1. jan. Nýársdagur", "1st January 2027", "LOKAÐ"],
+])}
+</main>`;
+const icelandLaugaskardPdf = `Sundlaugin Laugaskarði opnunartímar
+
+
+Vetraropnun, 15. september – 14. maí
+
+Mánudaga – föstudaga kl. 06:45 – 20:30
+Laugardaga – sunnudaga kl. 10:00-17
+
+
+
+Tillaga að breytingu:
+
+Mánudaga – föstudaga kl. 06:30 – 21:00
+Laugardaga – sunnudaga kl. 09:00 – 17:30
+
+
+
+Miðað við þessa breytingu þá rúmast þessir tímar innan núverandi fjölda stöðugilda sem eru 6,3.
+
+Vaktaplanið rúllar nokkuð vel á 4 vikna fresti - þó þarf stundum að hliðra til því fjöldi daga pr.
+mánuð er ekki alltaf sá sami.
+
+
+
+Vaktir miðað við breyttan opnunartíma
+
+Virkir dagar frá kl 06:30 - 21:00    starfsmaður á mv er frá kl 06:00 - 14:15
+
+                                     Starfsm á sv er        frá kl 14:00 - 22:00
+
+Helgar      frá kl 09:00 - 18:00     2 starfsmenn frá kl 08:00 - 19:00 (í dag er vaktin 09:00-19:00)
+
+ (3 starfsmenn um helgar)            1 starfsmaður frá kl 10:00 - 19:00`;
+const icelandLaugaskardXlsx = `Sundlaugin Laugaskarði.
+Opnunartíminn hjá okkur er eftirfarandi        vetur 15/9 - 14/5
+mánud - föstud                                 6:45 - 20:30
+laugard - sunnud og flesta rauða daga          10:00 - 17:30
+
+Ef grannt er skoðað eru flestar sundlaugar á suðurlandi með lengri opnunartíma yf
+                            mánud - föstudag    - kl 21:00
+                            laugard - sunnud    - kl 18:00
+
+Mín tillaga er sú að lengja opnun í Laugaskarði yfir veturinn
+                            mánud - föstud     frá kl 06:30 - 21:00
+                             laugard - sunnud frá kl 10:00 - 18:00
+           sumar 15/5 - 14/9
+           6:45 - 21:30
+           9:00 - 19:00
+
+unartíma
+
+
+
+
+lenging opnunar um 45 mín
+lenging opnunar um 30 mín`;
+
+// Minimal fetch stub for fetchNordicSource: pages maps URL -> text; any
+// other URL throws a plain (non-transient) fetch error, so no retries.
+const icelandFetch = pages => async url => {
+  if (!Object.hasOwn(pages, url)) throw new Error(`fetch failed for ${url}`);
+  return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
+};
+const icelandEntry = slug => icelandPools.find(entry => entry.slug === slug);
+const icelandPages = {
+  [icelandEntry("sundlaug-akureyrar").url]: icelandAkureyriPage,
+  [icelandEntry("glerarlaug").url]: icelandGlerarlaugPage,
+  [icelandEntry("sundlaugin-i-hrisey").url]: icelandHriseyPage,
+  [icelandEntry("laugaskard").url]: icelandLaugaskardPdf,
+  [icelandEntry("laugaskard").extraUrl]: icelandLaugaskardXlsx,
+};
+const icelandNow = new Date("2026-12-08T17:00:00Z");
+
+test("Icelandic wiring registry covers exactly the 55 validated venues", async () => {
+  const snapshot = await pilot("is");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  assert.equal(icelandPools.length, 55);
+  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 55);
+  for (const entry of icelandPools) {
+    assert.ok(ids.has(entry.id), entry.id);
+    assert.equal(typeof entry.url, "string");
+    assert.match(entry.url, /^https:\/\//u);
+    assert.equal(typeof entry.parse, "function");
+    assert.equal(typeof entry.slug, "string");
+  }
+  // Only the Garðabær pools and Laugaskarð carry an extraUrl.
+  assert.deepEqual(
+    icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
+    ["alftaneslaug", "asgardslaug", "laugaskard"],
+  );
+});
+
+test("Icelandic wiring excludes the five unwired slugs", () => {
+  for (const slug of ["siglufjordur", "olafsfjordur", "laugarvatn", "laugarvatn-gym", "sundlaugin-i-grimsey"]) {
+    assert.ok(!icelandPools.some(entry => entry.slug === slug), slug);
+  }
+  for (const id of ["is-sundlaug-siglufjardar", "is-sundlaug-olafsfjardar", "is-sundlaugin-laugarvatni", "is-sundlaugin-i-grimsey"]) {
+    assert.ok(!icelandPools.some(entry => entry.id === id), id);
+  }
+});
+
+test("Icelandic wiring covers both Borgarnes pools with the indoor entry only", () => {
+  assert.ok(!icelandPools.some(entry => entry.slug === "borgarnes-outdoor"));
+  const indoor = icelandPools.find(entry => entry.slug === "borgarnes-indoor");
+  assert.equal(indoor.id, "is-sundlaugin-borgarnesi");
+});
+
+test("Icelandic refresh publishes the Akureyri week and stamps the check", async () => {
+  const snapshot = await pilot("is");
+  const facilities = snapshot.facilities.filter(facility => facility.id === "is-sundlaug-akureyrar");
+  assert.equal(facilities.length, 1);
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: icelandNow, fetchImpl: icelandFetch(icelandPages), report: () => {},
+  });
+  const [section] = result.facilities[0].sections;
+  assert.deepEqual(section.hours[0].week[0], [{ start: 405, end: 1260 }]);
+  assert.deepEqual(section.hours[0].week[5], [{ start: 540, end: 1140 }]);
+  assert.equal(section.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  assert.deepEqual(hoursFor({ exceptions: section.exceptions, holidays: [] }, section.hours[0], "2026-12-25"), []);
+});
+
+test("Icelandic refresh keeps last-good hours when one venue fails and others still refresh", async () => {
+  const snapshot = await pilot("is");
+  const ids = ["is-sundlaug-akureyrar", "is-glerarlaug", "is-sundlaugin-hrisey", "is-sundlaugin-laugaskardi"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const messages = [];
+  // Glerárlaug's fetch fails; the other three must still refresh (3 of 4
+  // keeps the 75% coverage guard green).
+  const fetchImpl = async url => {
+    if (url.includes("glerarlaug")) throw new Error("fetch failed");
+    return icelandFetch(icelandPages)(url);
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: icelandNow, fetchImpl, report: message => messages.push(message),
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(byId.get("is-sundlaug-akureyrar").hours[0].week[0], [{ start: 405, end: 1260 }]);
+  assert.deepEqual(byId.get("is-sundlaugin-hrisey").hours[0].week[0], [{ start: 900, end: 1140 }]);
+  assert.deepEqual(byId.get("is-sundlaugin-laugaskardi").hours[0].week[0], [{ start: 405, end: 1230 }]);
+  assert.deepEqual(byId.get("is-glerarlaug"), prior.get("is-glerarlaug"));
+  assert.equal(byId.get("is-glerarlaug").sources.hours.checkedAt, prior.get("is-glerarlaug").sources.hours.checkedAt);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Glerárlaug.*fetch failed/u);
+});
+
+test("Icelandic extraUrl venue refreshes only when both fetches succeed", async () => {
+  const snapshot = await pilot("is");
+  // Four venues so one failure keeps the 75% coverage guard green.
+  const ids = ["is-sundlaug-akureyrar", "is-glerarlaug", "is-sundlaugin-hrisey", "is-sundlaugin-laugaskardi"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = structuredClone(facilities.find(facility => facility.id === "is-sundlaugin-laugaskardi").sections[0]);
+  // The xlsx fetch fails: the PDF alone must not publish.
+  const withoutXlsx = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: icelandNow,
+    fetchImpl: async url => {
+      if (url.includes("Opnunartími Sundlaugar.xlsx")) throw new Error("fetch failed");
+      return icelandFetch(icelandPages)(url);
+    },
+    report: () => {},
+  });
+  const withoutById = new Map(withoutXlsx.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(withoutById.get("is-sundlaugin-laugaskardi"), prior);
+  assert.equal(withoutById.get("is-sundlaug-akureyrar").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  // Both fetches succeed: the week publishes (weekend close 17:30 from
+  // the xlsx, corroborating the PDF's truncated weekend line).
+  const withBoth = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: icelandNow, fetchImpl: icelandFetch(icelandPages), report: () => {},
+  });
+  const [section] = withBoth.facilities.find(facility => facility.id === "is-sundlaugin-laugaskardi").sections;
+  assert.deepEqual(section.hours[0].week[0], [{ start: 405, end: 1230 }]);
+  assert.deepEqual(section.hours[0].week[5], [{ start: 600, end: 1050 }]);
+  assert.equal(section.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Icelandic coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+  const snapshot = await pilot("is");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["is-sundlaug-akureyrar", "is-glerarlaug", "is-sundlaugin-hrisey", "is-sundlaugin-laugaskardi"].includes(facility.id));
+  assert.equal(facilities.length, 4);
+  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: icelandNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
+  }), /Nordic refresh coverage guard/u);
+});
+
+// --- Danish wiring (prepare-nordic-catalogue.mjs + danishPools) ----------
+// Fixtures below are copied verbatim from
+// tests/danish-municipal-pool-hours.test.mjs and
+// tests/danish-gapfill-pool-hours.test.mjs (real raw-HTML shapes,
+// validated against live pages 2026-12-09). Nothing is invented.
+const danishSonderborgHtml = `<div><h3>Aktuelt</h3><p><strong>Åbningstider i juleferien:</strong></p><p>Humlehøj Svømmehal holder offentligt åbent mandag til onsdag i uge 52 kl. 08.00–17.00.</p><p>Herefter holder svømmehallen lukket fra og med 24. december 2026 til og med 1. januar 2027.</p><p>Normal åbningstid genoptages fra lørdag den 2. januar 2027. Fra d. 1. januar 2027 vil der fremover være morgensvømning for offentligheden mandage, onsdage og fredage kl. 06.00 - 07.45.</p><p>Søndag d. 24.01.2027 afholdes der svømmestævne i Humlehøj svømmehal, hvorfor der er lukket for offentlig svømning.</p><h3>Åbningstider for offentligheden</h3><div><p><strong>Mandag</strong></p><ul><li>Lukket pga. foreningsaktiviteter</li></ul><p><strong>Tirsdag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 14.00 – 20.00: Åbent for alle (i tidsrummet 17.00 – 20.00 er kun 2 svømmebaner åbne)</li></ul><p><strong>Onsdag</strong></p><ul><li>Kl. 14.00 – 16.30: Åbent for alle</li></ul><p><strong>Torsdag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 14.00 – 21.30: Åbent for alle (i tidsrummet 17.00 – 20.00 er kun 2 svømmebaner åbne)</li></ul><p><strong>Fredag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 11.00 – 16.00: Åbent for alle</li></ul><p><strong>Lørdag</strong></p><ul><li>Kl. 08.30 – 16.30: Åbent for alle</li></ul><p><strong>Søndag</strong></p><ul><li>Kl. 09.00 – 13.00: Åbent for alle</li></ul><p>Sidste indgang 1 time før lukketid. Opkald af vandet 15 min. før lukketid. Omklædningsrum skal forlades 15 min. efter sidste opkald.</p></div></div>`;
+const danishDurupHtml = `<div><h1>DURUP IDRÆTS- &amp; SVØMMEHAL</h1><h2>Faciliteter</h2><p>Sportsbassin på 25 x 12,5 meter, med 6 baner</p><p>Lille bassin med vanddybde på 0,80 meter vandtemperatur 30 grader (lørdag 33-34° undtagen december måned)</p><div><h2><span>Åbningstider</span></h2></div><div><p><span>Mandag 18:30 - 20:00</span></p><p><span>Tirsdag 05:30 - 07:30</span></p><p><span>Onsdag 09:30 - 11:00 + 18:30 - 20:00</span></p><p><span>Torsdag 05:30 - 07:30</span></p><p><span>Lørdag 12:30 - 15:00</span></p><p><span>Søndag 12:30 - 15:00</span></p></div><div><p><span><span>Bemærk:</span> Der kan være ændrede åbningstider i forbindelse med skoleferier og helligdage.</span></p></div><div><p>Enkelt billetter</p><p>Voksen: 35,-</p></div><h2>Priser</h2><p>Enkelt billetter, Voksen: 35,-</p></div>`;
+const danishHjoerringHtml = `<div><h1>Åbningstider &amp; priser | Vandhuset Hjørring</h1><div class="section"><div class="section-header"><h2><span>Almindelige Åbningstider</span></h2></div><div class="section-body"><table><tbody><tr><td>Mandag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Tirsdag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Onsdag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Torsdag</td><td>kl. 06.00 - 20.00</td></tr><tr><td>Torsdag</td><td>kl. 20.00 - 22.00 Voksenaften* (adgangskrav min. 16 år)</td></tr><tr><td>Fredag</td><td>kl. 06.00 - 18.00</td></tr><tr><td>Lørdag</td><td>kl. 07.00 - 16.00</td></tr><tr><td>Søn- og helligdage</td><td>kl. 10.00 - 16.00</td></tr></tbody></table><div><strong><em>Morgensvømning mandag til torsdag kl. 06:00 - 08:00</em></strong></div><div><strong><em>Fredag kl. 06:00 - 10:00</em></strong></div><div><strong><em>Lørdag kl. 07:00 - 09:00</em></strong></div></div></div></div>`;
+const danishViborgHtml = `<main><h1>Viborg Svømmehal</h1><p>I Viborg Svømmehal har vi, som udgangspunkt, åbent alle årets dage, bortset fra den 24. 25. og 31. december samt den 1. januar.</p><table><tr><th>Ugedag</th><th>Åbningstider Svømmehallen (Husk at der bliver kaldt op af vandet 15 min. før lukketid)</th><th>Åbningstider Saunahytte og udendørs wellnessområde</th></tr><tr><td>Mandag</td><td>Kl. 10.00-20.00</td><td>Kl. 10.00-19.00</td></tr><tr><td>Tirsdag</td><td>Kl. 06.00-21.00 (OBS. Stillesvømning kl. 18.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Onsdag</td><td>Kl. 06.00-21.00 (H2Onsdag kl. 17.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Torsdag</td><td>Kl. 06.00-21.00 (OBS. Stillesvømning kl. 18.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Fredag</td><td>Kl. 10.00-18.00</td><td>Kl. 10.00-17.00</td></tr><tr><td>Lørdag, søndag, helligdag og skoleferie</td><td>kl. 09.00-17.00</td><td>kl. 09.00-16.00</td></tr></table><table><tr><td>Mandag</td><td>10-20</td></tr><tr><td>Tirsdag</td><td>06-21</td></tr><tr><td>Onsdag</td><td>06-20</td></tr><tr><td>Torsdag</td><td>06-21</td></tr><tr><td>Fredag</td><td>10-18</td></tr><tr><td>Lørdag</td><td>09-17</td></tr><tr><td>Søndag</td><td>09-17</td></tr></table></main>`;
+
+// Minimal fetch stub for fetchNordicSource: pages maps URL -> HTML; any
+// other URL throws a plain (non-transient) fetch error, so no retries.
+const danishFetch = pages => async url => {
+  if (!Object.hasOwn(pages, url)) throw new Error(`fetch failed for ${url}`);
+  return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
+};
+const danishPages = {
+  "https://sonderborg.dk/kultur/svoemmehal/": danishSonderborgHtml,
+  "https://durup-hallen.dk/svommehal": danishDurupHtml,
+  "https://hjoerringhallerne.hjoerring.dk/vandhuset/aabningstider-and-priser": danishHjoerringHtml,
+  "https://viborgsvoemmehal.viborg.dk/aabningstider-for-svoemmehallen-og-varmtvandsbassin/": danishViborgHtml,
+};
+const danishNow = new Date("2026-12-08T17:00:00Z");
+
+test("Danish wiring registry covers exactly the 15 validated venues", async () => {
+  const snapshot = await pilot("dk");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  assert.equal(danishPools.length, 15);
+  assert.equal(new Set(danishPools.map(entry => entry.id)).size, 15);
+  for (const entry of danishPools) {
+    assert.ok(ids.has(entry.id), entry.id);
+    assert.equal(typeof entry.url, "string");
+    assert.match(entry.url, /^https:\/\//u);
+    assert.equal(typeof entry.parse, "function");
+  }
+});
+
+test("Danish wiring excludes the unwired venues", () => {
+  // Date-gated (Ørestad opens 14 Dec 2026), provisional id (Sorø),
+  // unverified 403-only (Hvide Sande), status-only parsers with no hours
+  // (Helsingør, Lyngby), no catalogue id (Sjørring), unmapped — no
+  // catalogue facility (Hasle Vandland, Borup).
+  for (const id of ["dk-oerestad-svoemmehal", "dk-soro-svoemmehal", "dk-hvide-sande-svoemmehal",
+    "dk-helsingoer-svoemmearena", "dk-lyngby-svoemmehal", "dk-sjoerring-svoemmehal",
+    "dk-hasle-vandland", "dk-borup-varmtvandsbassin"]) {
+    assert.ok(!danishPools.some(entry => entry.id === id), id);
+  }
+  // Erritsø is wired once, by its hours parser only — the temp-conflict
+  // status parser for the same facility is not a second entry.
+  assert.equal(danishPools.filter(entry => entry.id === "dk-erritsoe-idraetscenter").length, 1);
+});
+
+test("Danish wiring does not double-wire venues an existing prepare branch already handles", () => {
+  // Aarhus stays on the pre-existing Aarhus branch (nordic-public-hours);
+  // the round-2 next-edition parser must not run alongside it.
+  assert.ok(!danishPools.some(entry => entry.id === "dk-aarhus-svoemmestadion"));
+  for (const id of ["dk-kai-vandkulturhuset-papiroeen", "dk-bellahoej-svoemmestadion", "dk-emdrup-bad",
+    "dk-frankrigsgade", "dk-hilleroedgade", "dk-sundby-bad", "dk-valby", "dk-vesterbro",
+    "dk-oebro-hallen", "dk-tingbjerg", "dk-bolbro-svoemmehal", "dk-hoejme-svoemmehal",
+    "dk-klosterbakken-svoemmehal", "dk-universitetet-svoemmehal"]) {
+    assert.ok(!danishPools.some(entry => entry.id === id), id);
+  }
+});
+
+test("Danish refresh publishes the Sønderborg two-window week and the Durup week and stamps the check", async () => {
+  const snapshot = await pilot("dk");
+  const facilities = snapshot.facilities.filter(facility => ["dk-humlehoej-svoemmehal", "dk-durup-svoemmehal"].includes(facility.id));
+  assert.equal(facilities.length, 2);
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: danishNow, fetchImpl: danishFetch(danishPages), report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  const sonderborg = byId.get("dk-humlehoej-svoemmehal");
+  assert.equal(sonderborg.hours.length, 2);
+  assert.deepEqual(sonderborg.hours[0].week[1], [{ start: 360, end: 465 }, { start: 840, end: 1200 }]);
+  assert.deepEqual(sonderborg.hours[0].week[2], [{ start: 840, end: 990 }]);
+  assert.deepEqual(sonderborg.hours[1].week[2], [{ start: 360, end: 465 }, { start: 840, end: 990 }]);
+  assert.equal(sonderborg.exceptions.length, 13);
+  assert.equal(sonderborg.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  const durup = byId.get("dk-durup-svoemmehal");
+  assert.deepEqual(durup.hours[0].week[0], [{ start: 1110, end: 1200 }]);
+  assert.deepEqual(durup.hours[0].week[2], [{ start: 570, end: 660 }, { start: 1110, end: 1200 }]);
+  assert.deepEqual(durup.hours[0].week[4], []);
+  assert.equal(durup.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Danish refresh keeps last-good hours when one venue fails and others still refresh", async () => {
+  const snapshot = await pilot("dk");
+  const ids = ["dk-humlehoej-svoemmehal", "dk-durup-svoemmehal", "dk-vandhuset-hjoerring", "dk-viborg-svoemmehal"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const messages = [];
+  // Durup's fetch fails; the other three must still refresh (3 of 4
+  // keeps the 75% coverage guard green).
+  const fetchImpl = async url => {
+    if (url.includes("durup")) throw new Error("fetch failed");
+    return danishFetch(danishPages)(url);
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: danishNow, fetchImpl, report: message => messages.push(message),
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.equal(byId.get("dk-humlehoej-svoemmehal").hours.length, 2);
+  assert.deepEqual(byId.get("dk-vandhuset-hjoerring").hours[0].week[0], [{ start: 360, end: 1260 }]);
+  assert.deepEqual(byId.get("dk-viborg-svoemmehal").hours[0].week[0], [{ start: 600, end: 1200 }]);
+  assert.deepEqual(byId.get("dk-durup-svoemmehal"), prior.get("dk-durup-svoemmehal"));
+  assert.equal(byId.get("dk-durup-svoemmehal").sources.hours.checkedAt, prior.get("dk-durup-svoemmehal").sources.hours.checkedAt);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Durup Svømmehal.*fetch failed/u);
+});
+
+test("Danish coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+  const snapshot = await pilot("dk");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["dk-humlehoej-svoemmehal", "dk-durup-svoemmehal", "dk-vandhuset-hjoerring", "dk-viborg-svoemmehal"].includes(facility.id));
+  assert.equal(facilities.length, 4);
+  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: danishNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
+  }), /Nordic refresh coverage guard/u);
+});
+
+// --- Finnish wiring (prepare-nordic-catalogue.mjs + finnishPools) --------
+// Fixtures below are the real raw-HTML shapes from
+// tests/finnish-municipal-pool-hours.test.mjs (Lahti),
+// tests/finnish-pool-hours-st.test.mjs (Tuusula) and
+// tests/finnish-pool-hours-uw.test.mjs (Kouvola hall + shared exceptions
+// table), copied verbatim — validated against live pages 2026-12-08/09.
+const finnishLahtiHtml = `<main>
+<p>Uintiaika päättyy puoli tuntia kassan sulkemisen jälkeen. Hallista poistuttava 1 h kassan sulkemisen jälkeen.</p>
+<h2>Sisäänpääsyajat</h2><ul>
+<li>ma klo 13.30-20</li><li>ti klo 6-20</li><li>ke klo 13-20</li>
+<li>to-pe klo 6-20</li><li>la-su klo 11-17</li></ul>
+<h2>Poikkeusaukioloajat</h2><ul>
+<li>6.12. suljettu</li><li>23.12. kassa suljetaan klo 16</li>
+<li>24.12. suljettu</li><li>25.12. suljettu</li>
+<li>31.12. kassa suljetaan klo 16</li><li>1.1. suljettu</li><li>6.1. suljettu</li>
+<li>25.3. kassa suljetaan klo 16</li><li>26.3. suljettu</li>
+<li>30.4. kassat suljetaan klo 16</li><li>1.5. suljettu</li><li>6.5. suljettu</li>
+<li>9.1. suljettu ( Lahden uimaseuran uintikisat)</li></ul></main>`;
+
+const finnishTuusulaHtml = `<main><h2>Yhteystiedot ja aukioloajat</h2><h3>Aukioloajat:</h3><ul>
+<li>maanantai kello 6.00−21.00</li><li>tiistai kello 6.00−21.00</li>
+<li>keskiviikko kello 11.00−21.00</li><li>torstai kello 6.00−21.00</li>
+<li>perjantai kello 6.00−21.00</li><li>lauantai kello 11.00−18.00</li>
+<li>sunnuntai kello 11.00−18.00</li></ul>
+<h3>Joulun ajan aukioloajat:</h3><ul>
+<li>Ke 23.12 klo 11.00-18.00</li><li>To 24.12 suljettu</li><li>Pe 25.12 suljettu</li>
+<li>La 26.12 klo 11.00-18.00</li><li>To 31.12 klo 06.00-18.00</li>
+<li>Pe 1.1 suljettu</li><li>Ke 6.1 klo 11.00-18.00</li></ul>
+<p>Arkipyhinä noudatamme sunnuntain aukioloaikoja. Kahvio on avoinna uimahallin kanssa samaan aikaan.</p>
+<p><strong>Lipunmyynti loppuu tunti ennen sulkemisaikaa.</strong> Uintiaika päättyy 20 minuuttia ennen sulkemisaikaa.</p></main>`;
+
+const finnishKouvolaExceptionsHtml = `<main>
+<p>Tilavarausyksikkö on suljettu 21.-27.12.2026</p>
+<h2>Inkeroisten uimahalli</h2><table>
+<tr><th>Päivä</th><th>Avoinna/suljettu</th></tr>
+<tr><td>6.12.2026</td><td>suljettu</td></tr><tr><td>23.12.2026</td><td>klo 6-16</td></tr>
+<tr><td>24.12.2026</td><td>suljettu</td></tr><tr><td>25.12.2026</td><td>suljettu</td></tr>
+<tr><td>26.12.2026</td><td>klo 10-17</td></tr><tr><td>31.12.2026</td><td>klo 6-16</td></tr>
+<tr><td>1.1.2027</td><td>suljettu</td></tr><tr><td>6.1.2027</td><td>klo 10-17</td></tr></table>
+<h2>Kuusankosken uimahalli</h2><table>
+<tr><th>Päivä</th><th>Avoinna/suljettu</th></tr>
+<tr><td>6.12.2026</td><td>suljettu</td></tr><tr><td>23.12.2026</td><td>klo 6-16</td></tr>
+<tr><td>24.12.2026</td><td>suljettu</td></tr><tr><td>25.12.2026</td><td>suljettu</td></tr>
+<tr><td>26.12.2026</td><td>klo 11-18</td></tr><tr><td>31.12.2026</td><td>klo 6-16</td></tr>
+<tr><td>1.1.2027</td><td>suljettu</td></tr><tr><td>6.1.2027</td><td>klo 11-18</td></tr></table>
+<h2>Valkealan uimahalli ja rantasauna</h2><table>
+<tr><th>Päivä</th><th>Uimahalli</th><th>Rantasauna</th></tr>
+<tr><td>6.12.2026</td><td>suljettu</td><td>suljettu</td></tr>
+<tr><td>23.12.2026</td><td>klo 6-16</td><td>klo 11-15.30</td></tr>
+<tr><td>24.12.2026</td><td>suljettu</td><td>suljettu</td></tr>
+<tr><td>25.12.2026</td><td>suljettu</td><td>suljettu</td></tr>
+<tr><td>26.12.2026</td><td>klo 11-18</td><td>klo 13-17.30 (18-20.30)</td></tr>
+<tr><td>31.12.2026</td><td>klo 8-16</td><td>klo 11-15.30</td></tr>
+<tr><td>1.1.2027</td><td>suljettu</td><td>suljettu</td></tr>
+<tr><td>6.1.2027</td><td>klo 11-18</td><td>klo 13-17.30</td></tr></table>
+<p>La–su klo 18.00 alkaen saunaa lämmittävät Likolammen talviuimarit, jolloin käynti tapahtuu P-paikan puoleisesta ovesta.</p>
+<h2>Kuusankosken Urheilutalo</h2>
+<h3>Vuosittain toistuvat käyttöaikarajoitukset</h3>
+<p>Koulujen liikuntasalit ovat suljettu koulujen loma-aikoina (talviloma vk 9, kesäloma, syysloma vk 43, joululoma)</p>
+<p><strong>uudenvuodenpäivä</strong>: kaikki tilat suljettu</p>
+<p><strong>loppiainen:</strong> sunnuntaiaukioloajat</p>
+<p><strong>pitkäperjantai</strong>: kaikki tilat suljettu</p>
+<p><strong>lauantai</strong>: sunnuntaiaukioloajat</p>
+<p><strong>pääsiäissunnuntai</strong>: sunnuntaiaukioloajat</p>
+<p><strong>toinen pääsiäispäivä:</strong> kaikki tilat suljettu</p>
+<p><strong>vapunaatto:</strong> kaikki tilat suljetaan viimeistään klo 16</p>
+<p><strong>vapunpäivä:</strong> kaikki tilat suljettu</p>
+<p><strong>helatorstai:</strong> sunnuntaiaukioloajat</p>
+<p><strong>juhannuksen aatonaatto:</strong> kaikki tilat suljetaan viimeistään klo 16</p>
+<p><strong>juhannus (pe-su):</strong> kaikki tilat suljettu</p>
+<p><strong>pyhäinpäivä:</strong> sunnuntaiaukioloajat</p>
+<p><strong>itsenäisyyspäivä:</strong> kaikki tilat suljettu</p>
+<p><strong>jouluaatonaatto:</strong> kaikki tilat suljetaan viimeistään klo 16</p>
+<p><strong>jouluaatto ja joulupäivä:</strong> kaikki tilat suljettu</p>
+<p><strong>tapaninpäivä:</strong> sunnuntaiaukioloajat</p>
+<p><strong>uudenvuodenaatto:</strong> kaikki tilat suljetaan viimeistään klo 16</p>
+<p>Päivitetty 27.11.2026</p></main>`;
+
+const finnishKouvolaHall = week => `<main><h2>Aukioloajat</h2>
+${week.map(line => `<p>${line}</p>`).join("")}
+<p><a>Poikkeavat aukioloajat liikuntatilojen käyttöaikarajoitukset -sivulla</a></p>
+<ul><li>Kassa menee kiinni tuntia ennen ja uintiaika päättyy 30 min ennen uimahallin sulkeutumista.</li>
+<li>Uintiaika pukeutumisineen on 1,5 tuntia.</li></ul></main>`;
+const finnishInkeroinenHallHtml = finnishKouvolaHall(["ma 13.00 – 21.00", "ti 6.00 – 21.00", "ke 6.00 – 21.00", "to 6.00 – 21.00", "pe 13.00 – 21.00", "la 10.00 – 17.00", "su 10.00 – 17.00"]);
+const finnishKuusankoskiHallHtml = finnishKouvolaHall(["ma 6.00 – 21.00", "ti 13.00 – 21.00", "ke 6.00 – 21.00", "to 6.00 – 21.00", "pe 14.00 – 21.00", "la 10.00 – 18.00", "su 11.00 – 18.00"]);
+
+const finnishSaloHtml = `<main><h2>Poikkeavat aukioloajat</h2><ul>
+<li>6.12. suljettu, itsenäisyyspäivä</li>
+<li>18.12. Uimahalli suljetaan klo 17, kassa klo 16. Joulusauna klo 19-22 (liput ennakkoon uimahallin kassalta 1.12 alkaen).</li>
+<li>23.12. klo 12-18</li><li>24.-26.12. suljettu, joulu</li>
+<li>31.12. avoinna klo 6-14</li><li>1.1.2027 suljettu, uusivuosi</li>
+<li>6.1.2027 suljettu loppiainen</li></ul>
+<p>Kassa suljetaan aina tuntia ennen sulkemisaikaa.</p>
+<h2>Aukioloajat</h2><p>Uimahallin kassa suljetaan tuntia ennen hallin sulkemisaikaa.</p><ul>
+<li>Ma, ti, to ja pe 6.00-21.00</li><li>Ke 12.00-20.00</li><li>La ja su 11.00-18.00</li>
+<li>Kuntosalilla ja altailla harjoitteluaika päättyy puoli tuntia ennen hallin sulkemista. Harjoitteluaika on 2,5 tuntia.</li></ul>
+<h2>Uimahallin esteettömyystiedot</h2>
+<ul><li>Ma klo 07.00-07.30</li><li>Ke klo 15.00-15.30</li><li>To klo 08.00-08.30</li></ul>
+<p>Tiedote 2.12.2026: Salon uimahallin peseytymistilojen suihkuvesista on löytynyt legionellabakteereja</p></main>`;
+
+const finnishFetch = pages => async url => {
+  if (!Object.hasOwn(pages, url)) throw new Error(`fetch failed for ${url}`);
+  return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
+};
+const finnishPages = {
+  "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/": finnishLahtiHtml,
+  "https://tuusula.fi/etusivu/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/uimahallin-yhteystiedot-ja-aukioloajat/": finnishTuusulaHtml,
+  "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/inkeroisten-uimahalli/": finnishInkeroinenHallHtml,
+  "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/kuusankosken-uimahalli/": finnishKuusankoskiHallHtml,
+  "https://www.kouvola.fi/liikuntatilojen-kayttoaikarajoitukset/": finnishKouvolaExceptionsHtml,
+  "https://salo.fi/vapaa-aika-ja-matkailu/liikunta/sisaliikuntapaikat/uimahalli/": finnishSaloHtml,
+};
+const finnishNow = new Date("2026-12-08T17:00:00Z");
+
+test("Finnish wiring registry covers exactly the 43 validated venues", async () => {
+  const snapshot = await pilot("fi");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  assert.equal(finnishPools.length, 43);
+  assert.equal(new Set(finnishPools.map(entry => entry.id)).size, 43);
+  for (const entry of finnishPools) {
+    assert.ok(ids.has(entry.id), entry.id);
+    assert.equal(typeof entry.url, "string");
+    assert.match(entry.url, /^https:\/\//u);
+    assert.equal(typeof entry.parse, "function");
+    if (entry.extraUrl) assert.match(entry.extraUrl, /^https:\/\//u);
+  }
+  // Exactly the five two-page venues share a second source page.
+  assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
+    "fi-aanekosken-uimahalli-vesivelho", "fi-inkeroisten-uimahalli", "fi-kuusankosken-uimahalli",
+    "fi-suolahden-uimahalli", "fi-valkealatalon-uimahalli",
+  ]);
+});
+
+test("Finnish wiring excludes the unvalidated, JS-only and record-shaped venues", async () => {
+  // Katariina + Karhula: kotka.fi unvalidated from this VM. Kitee: JS
+  // shell, needs a content-checked browser source. Luumäki: left unwired
+  // per the wiring brief. Kuhmo + Ikaalinen: round-5 parsers return dated
+  // records over plain text, not { hours, exceptions } over HTML.
+  const snapshot = await pilot("fi");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  for (const id of ["fi-kotkan-uimala-katariina", "fi-karhulan-uimahalli", "fi-kiteen-uimahalli-vespeli",
+    "fi-luumaen-palvelukeskuksen-allasosasto", "fi-kuhmon-uimahalli", "fi-ikaalisten-kylpyla"]) {
+    assert.ok(!finnishPools.some(entry => entry.id === id), id);
+    assert.ok(ids.has(id), `${id} exists in the catalogue but stays unwired`);
+  }
+});
+
+test("Finnish wiring does not double-wire venues an existing prepare branch already handles", () => {
+  // Espoo + Vantaa city pools (finnishCity) and the three Oulu halls stay
+  // on the pre-existing branches in prepare-nordic-catalogue.mjs.
+  for (const id of ["fi-espoonlahden-uimahalli", "fi-keski-espoon-uimahalli", "fi-leppavaaran-uimahalli",
+    "fi-matinkylan-uimahalli", "fi-hakunilan-uimahalli", "fi-korson-uimahalli", "fi-martinlaakson-uimahalli",
+    "fi-myyrmaen-uimahalli", "fi-tikkurilan-uimahalli", "fi-linnanmaan-uimahalli", "fi-raatin-uimahalli",
+    "fi-haukiputaan-uimahalli-vesi-jatuli"]) {
+    assert.ok(!finnishPools.some(entry => entry.id === id), id);
+  }
+});
+
+test("Finnish refresh publishes the Lahti and Tuusula weeks and stamps the check", async () => {
+  const snapshot = await pilot("fi");
+  const facilities = snapshot.facilities.filter(facility => ["fi-lahden-uimahalli", "fi-tuusulan-uimahalli"].includes(facility.id));
+  assert.equal(facilities.length, 2);
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl: finnishFetch(finnishPages), report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  const lahti = byId.get("fi-lahden-uimahalli");
+  assert.deepEqual(lahti.hours[0].week[0], [{ start: 810, end: 1230 }]);
+  assert.deepEqual(lahti.hours[0].week[1], [{ start: 360, end: 1230 }]);
+  assert.deepEqual(lahti.exceptions.find(entry => entry.from === "2026-12-23" && entry.kind === "swim").intervals, [{ start: 780, end: 990 }]);
+  assert.equal(lahti.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  const tuusula = byId.get("fi-tuusulan-uimahalli");
+  assert.deepEqual(tuusula.hours[0].week[0], [{ start: 360, end: 1240 }]);
+  assert.deepEqual(tuusula.hours[0].week[2], [{ start: 660, end: 1240 }]);
+  assert.deepEqual(tuusula.exceptions.find(entry => entry.from === "2026-12-24" && entry.kind === "swim").intervals, []);
+  assert.equal(tuusula.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Finnish refresh keeps last-good hours when one venue fails and others still refresh", async () => {
+  const snapshot = await pilot("fi");
+  const ids = ["fi-lahden-uimahalli", "fi-tuusulan-uimahalli", "fi-inkeroisten-uimahalli", "fi-kuusankosken-uimahalli"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const messages = [];
+  // Lahti's fetch fails; the other three must still refresh (3 of 4
+  // keeps the 75% coverage guard green).
+  const fetchImpl = async url => {
+    if (url.includes("lahti.fi")) throw new Error("fetch failed");
+    return finnishFetch(finnishPages)(url);
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl, report: message => messages.push(message),
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(byId.get("fi-lahden-uimahalli"), prior.get("fi-lahden-uimahalli"));
+  assert.equal(byId.get("fi-lahden-uimahalli").sources.hours.checkedAt, prior.get("fi-lahden-uimahalli").sources.hours.checkedAt);
+  assert.deepEqual(byId.get("fi-tuusulan-uimahalli").hours[0].week[0], [{ start: 360, end: 1240 }]);
+  assert.deepEqual(byId.get("fi-inkeroisten-uimahalli").hours[0].week[0], [{ start: 780, end: 1230 }]);
+  assert.deepEqual(byId.get("fi-kuusankosken-uimahalli").hours[0].week[1], [{ start: 780, end: 1230 }]);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Lahden uimahalli.*fetch failed/u);
+});
+
+test("Finnish extraUrl venue refreshes only when both fetches succeed", async () => {
+  const snapshot = await pilot("fi");
+  // Four venues so one failure keeps the 75% coverage guard green.
+  const ids = ["fi-inkeroisten-uimahalli", "fi-salon-uimahalli", "fi-lahden-uimahalli", "fi-tuusulan-uimahalli"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl: finnishFetch(finnishPages), report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  // The shared Kouvola exceptions table supplies the 23.12 swim hours —
+  // proof the second page was fetched and passed through.
+  assert.deepEqual(byId.get("fi-inkeroisten-uimahalli").hours[0].week[0], [{ start: 780, end: 1230 }]);
+  assert.deepEqual(byId.get("fi-inkeroisten-uimahalli").exceptions.find(entry => entry.from === "2026-12-23" && entry.kind === "swim").intervals, [{ start: 360, end: 930 }]);
+  assert.equal(byId.get("fi-inkeroisten-uimahalli").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  // The exceptions page failing fails the venue: last-good hours stay
+  // verbatim while the single-page venues still refresh.
+  const failingFetch = async url => {
+    if (url === "https://www.kouvola.fi/liikuntatilojen-kayttoaikarajoitukset/") throw new Error("fetch failed");
+    return finnishFetch(finnishPages)(url);
+  };
+  const failed = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl: failingFetch, report: () => {},
+  });
+  const failedById = new Map(failed.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(failedById.get("fi-inkeroisten-uimahalli"), prior.get("fi-inkeroisten-uimahalli"));
+  assert.deepEqual(failedById.get("fi-tuusulan-uimahalli").hours[0].week[0], [{ start: 360, end: 1240 }]);
+  assert.deepEqual(failedById.get("fi-lahden-uimahalli").hours[0].week[0], [{ start: 810, end: 1230 }]);
+  assert.equal(failedById.get("fi-salon-uimahalli").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Finnish coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+  const snapshot = await pilot("fi");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["fi-lahden-uimahalli", "fi-tuusulan-uimahalli", "fi-inkeroisten-uimahalli", "fi-kuusankosken-uimahalli"].includes(facility.id));
+  assert.equal(facilities.length, 4);
+  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
+  }), /Nordic refresh coverage guard/u);
 });
