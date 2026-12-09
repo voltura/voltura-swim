@@ -78,9 +78,11 @@ export function parseTuusulaPool(html, source, id) {
 
 // --- Salo: salo.fi …/uimahalli/
 // Weekday groups ("Ma, ti, to ja pe 6.00-21.00"); swim ends 30 min before
-// close, kassa 1 h before. FLAG: legionella was found in shower water (city
-// notice 2.12.2026); the 2026-12-08 crawl shows no closure notice, but the
-// parser throws if the word legionella appears — re-check status on Lenovo.
+// close, kassa 1 h before. Legionella: the city notice of 2.12.2026 says
+// legionella was found in the SHOWER water; the pool stays OPEN for
+// healthy users, no closure, no illness. The parser therefore throws only
+// if "legionella" appears NEAR a closure word ("suljettu"/"suljetaan"/
+// "kiinni") — the notice title alone must not block publication.
 export function saloPoolUrl(id) {
   return id === "fi-salon-uimahalli"
     ? "https://salo.fi/vapaa-aika-ja-matkailu/liikunta/sisaliikuntapaikat/uimahalli/"
@@ -91,13 +93,22 @@ export function parseSaloPool(html, source, id) {
   assertEdition(source);
   const lines = mainLines(html);
   // Whole-page guard (not just <main>): a legionella notice can sit in a
-  // site-wide alert banner outside the main content.
-  if (/legionella/iu.test(html)) throw new Error("Salo legionella notice requires review");
+  // site-wide alert banner outside the main content. Throw only on a
+  // legionella CLOSURE, not on the 2.12.2026 shower-water notice itself.
+  if (/(legionella.{0,200}(suljettu|suljetaan|kiinni)|(suljettu|suljetaan|kiinni).{0,200}legionella)/iu.test(html)) {
+    throw new Error("Salo legionella closure requires review");
+  }
   requireText(lines, "Kassa suljetaan aina tuntia ennen sulkemisaikaa.", "Salo ticket cutoff");
   requireText(lines, "Harjoitteluaika päättyy puoli tuntia ennen hallin sulkemista.", "Salo swim exit rule");
   const weekPattern = /^((?:ma|ti|ke|to|pe|la|su)(?:\s*,\s*(?:ma|ti|ke|to|pe|la|su))*(?:\s+ja\s+(?:ma|ti|ke|to|pe|la|su))?)\s+(.+)$/u;
   const week = Array(7).fill(null);
-  for (const line of lines) {
+  // Scope the week scan to the block under "Aukioloajat": water-gym lines
+  // ("Ma klo 07.00-07.30") later on the page would otherwise cause
+  // duplicate-weekday throws.
+  const weekHead = lines.findIndex(line => line === "Aukioloajat");
+  const weekTail = lines.findIndex((line, index) => index > weekHead && line === "Uimahallin esteettömyystiedot");
+  if (weekHead < 0 || weekTail < 0) throw new Error("Salo hours block changed");
+  for (const line of lines.slice(weekHead + 1, weekTail)) {
     const match = weekPattern.exec(line.toLowerCase());
     if (!match) continue;
     const slots = [parseInterval(match[2])];
@@ -311,6 +322,8 @@ export function parseSuonenjokiPool(html, source, id) {
   const swimDated = new Map();
   const entryDated = new Map();
   for (const line of lines.slice(head + 1, tail)) {
+    // New section heading inside the news list — not a news item.
+    if (line.toLowerCase() === "tulevat poikkeusaukioloajat") continue;
     const found = suonenjokiNews.find(item => item.pattern.test(line.toLowerCase()));
     if (!found) throw new Error(`Suonenjoki news changed: ${line}`);
     if (found.none) continue;

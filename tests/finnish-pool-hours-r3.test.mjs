@@ -15,42 +15,61 @@ import { finnishRound3PoolIds } from "../scripts/finnish-pool-hours-r3-registry.
 const source = { url: "https://example.test/fi", checkedAt: "2026-12-08T17:00:00Z" };
 const findException = (exceptions, day, kind) => exceptions.find(item => item.from === day && item.kind === kind);
 
-// Fixtures reproduce ONLY the lines captured from the live pages 2026-12-08
-// (rendered text) or, where flagged in the parser comments, the 2026-12-08
-// research notes. Selectors are DRAFT until Lenovo validates raw HTML.
+// Fixtures reproduce the lines captured from the live raw HTML 2026-12-09
+// (see ~/workspace/voltura-swim-work/raw-html-validation-2026-12-09/).
 const raumaHtml = `<main>
-<p>Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.</p>
-<p>Lipunmyynti päättyy tuntia ennen sulkemisaikaa.</p>
-<ul><li>Ma 6–21</li><li>Ti 6–21</li><li>Ke 10–21</li><li>To 6–21</li><li>Pe 8–21</li><li>La 10–18</li><li>Su 10–18</li></ul>
-<p>23.12. klo 10-16</p><p>24.-26.12. suljettu</p><p>31.12. klo 8-16</p>
-<p>1.1. suljettu</p><p>6.1. klo 10-18</p><p>8.1. klo 8-14</p></main>`;
+<p>Aukioloajat</p>
+<ul><li>Maanantai kello 6–21</li><li>Tiistai kello 6–21</li><li>Keskiviikko kello 10–21</li><li>Torstai kello 6–21</li><li>Perjantai kello 8–21</li><li>Lauantai kello 10–18</li><li>Sunnuntai kello 10–18</li></ul>
+<p>Poikkeavat aukioloajat:</p>
+<p>Keskiviikko 23.12.26 auki kello 10-16</p><p>Torstai 24.12.26 suljettu</p><p>Perjantai 25.12.26 suljettu</p><p>Lauantai 26.12.26 suljettu</p><p>Torstai 31.12.26 auki kello 8-16</p>
+<p>Perjantai 1.1.27 suljettu</p><p>Keskiviikko 6.1.27 auki kello 10-18</p><p>Perjantai 8.1. auki kello 8.00-14.00</p>
+<p>Perjantai 26.3.27 auki kello 10-18</p><p>Maanantai 29.3.27 auki kello 10-18</p><p>Perjantai 30.4.27 auki kello 8-16</p>
+<p>Lauantai 1.5. suljettu</p><p>Torstai 6.5.27 auki kello 10-18</p><p>Torstai 24.6.27 suljettu</p>
+<p>Perjantai 25.6.27 suljettu</p><p>Lauantai 26.6. suljettu</p><p>Sunnuntai 27.6. suljettu</p>
+<p>Uimahallin kassa menee kiinni tunti ennen sulkemisaikaa ja uintiaika päättyy puoli tuntia ennen sulkemisaikaa.</p></main>`;
 
 const virkkuHtml = `<main>
-<p>Allasosasto suljetaan 30 minuuttia ennen sulkemisaikaa.</p>
-<p>Lipunmyynti päättyy tuntia ennen sulkemisaikaa.</p>
-<ul><li>Ma, ti, to 13–20</li><li>Ke 7–9 ja 13–20</li><li>Pe 7–9 ja 13–18</li><li>La 12–18</li><li>Su suljettu</li></ul>
-<p>Käyttövesiputkiston saneeraustyön vuoksi kaikki Virkun tilat ovat suljettuina 17.12.–18.12.</p></main>`;
+<p>Virkun kaikki tilat suljettu to 17.12.-pe 18.12. käyttövesiputkiston saneeraustyön vuoksi!</p>
+<p>Uimalan aukioloajat 28.9.2026 – 30.4.2027</p>
+<ul><li>Maanantai, tiistai ja torstai klo 13.00-20.00</li><li>Keskiviikko klo 7.00-9.00, klo 13.00-20.00</li><li>Perjantai klo 7.00-9.00, klo 13.00-18.00</li><li>Lauantai klo 12.00-18.00</li><li>Sunnuntai SULJETTU</li></ul>
+<p>Allastilat suljetaan 30 minuuttia ennen ja pesutiloista tulee poistua 15 minuuttia ennen sulkemisaikaa.</p>
+<p>Palvelupisteen ja kahvion aukioloajat 28.9.2026 – 30.4.2027</p>
+<p>Uimalan lipunmyynti suljetaan tuntia ennen uimalan sulkemisaikaa.</p></main>`;
 
 const teuvaHtml = `<main>
-<p>Ma: Suljettu; Ti–Pe: klo 13–15 Eläk./aik./sop.as. uintivuoro, klo 15–20 Yleinen uintiaika; La: klo 11–17 Yleinen uintiaika; Su: Suljettu.</p>
-<p>Allastilat suljetaan 30 min ennen sulkemisaikaa.</p>
-<h2>Joulukuu ja tammikuun alun poikkeavat aukioloajat</h2></main>`;
+<details><summary>Joulukuu ja tammikuun alun poikkeavat aukioloajat:</summary><figure><img src="https://teuva.fi/wp-content/uploads/2026/11/Uimahalli-joulukuu-tammikuun-alku-840x594.png" alt=""></figure><p><strong>Maanantai</strong><br>Suljettu<br><br><strong>Tiistai</strong><br>klo 13–15 Eläk./aik./sop.as. uintivuoro<br>klo 15–20 Yleinen uintiaika<br><br><strong>Keskiviikko</strong><br>klo 13–15 Eläk./aik./sop.as. uintivuoro<br>klo 15–20 Yleinen uintiaika<br><br><strong>Torstai</strong><br>klo 13–15 Eläk./aik./sop.as. uintivuoro<br>klo 15–20 Yleinen uintiaika<br><br><strong>Perjantai</strong><br>klo 13–15 Eläk./aik./sop.as. uintivuoro<br>klo 15–20 Yleinen uintiaika<br><br><strong>Lauantai</strong><br>klo 11–17 Yleinen uintiaika<br><br><strong>Sunnuntai</strong><br>Suljettu<br><br><strong>Huom! </strong>Allastilat suljetaan 30 min ennen sulkemisaikaa.</p></details></main>`;
 
 const raaheHtml = `<main>
 <h2>Poikkeusaukioloajat kaudella 2026</h2>
-<p>5.12. klo 10–16, 6.12. suljettu, 23.12. klo 7.45–16, 24.–26.12. suljettu, 31.12. klo 7.45–16, 1.1. suljettu, 5.1. loppiaisaatto klo 7.45–16, 6.1. suljettu</p>
-<p>Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.</p>
-<p>Lipunmyynti päättyy tuntia ennen sulkemisaikaa.</p>
-<ul><li>Ma 6.15–21</li><li>Ti 7.45–21</li><li>Ke 6.15–21</li><li>To 7.45–20</li><li>Pe 7.45–20</li><li>La 10–18</li><li>Su 10–16</li></ul></main>`;
+<p>1.1. uudenvuodenpäivä SULJETTU</p>
+<p>5.1. loppiaisaatto klo 7.45-16.00</p>
+<p>6.1. loppiainen SULJETTU</p>
+<p>5.12. itsenäisyyspäivän aatto klo 10.00-16.00</p>
+<p>6.12. itsenäisyyspäivä SULJETTU</p>
+<p>23.12. jouluaatonaatto klo 7.45-16.00</p>
+<p>24.-26.12. joulu SULJETTU</p>
+<p>31.12. uudenvuodenaatto klo 7.45-16.00</p>
+<p>Lipunmyynti suljetaan tuntia aikaisemmin.</p>
+<p>Allasosasto suljetaan puoli tuntia aikaisemmin.</p>
+<ul><li>ma klo 6.15-21.00</li><li>ti klo 7.45-21.00</li><li>ke klo 6.15-21.00</li><li>to klo 7.45-20.00</li><li>pe klo 7.45-20.00</li><li>la klo 10.00-18.00</li><li>su klo 10.00-16.00</li></ul></main>`;
 
 const kunnonpaikkaHtml = `<main>
-<p>On public holidays, the spa follows Sunday opening hours.</p>
-<ul><li>Ma, ti, ke, to 7–20.30</li><li>Pe 7–21.30</li><li>La 8–20.30</li><li>Su 8–19.30</li></ul>
-<p>23.12. klo 7-20.30</p><p>24.12. klo 8-17.30</p><p>25.12. klo 8-19.30</p><p>26.12. klo 8-19.30</p></main>`;
+<p>Joulun aukioloajat 23.–26.12.2026</p>
+<table>
+<tr><td>ma–to</td><td>7:00–20:30</td></tr>
+<tr><td>pe</td><td>7:00–21:30</td></tr>
+<tr><td>la</td><td>8:00–20:30</td></tr>
+<tr><td>su</td><td>8:00–19:30</td></tr></table>
+<p>Ke 23.12. klo 7:00–20:30</p><p>To 24.12. klo 8:00–17:30</p><p>Pe 25.12. klo 8:00–19:30</p><p>La 26.12. klo 8:00–19:30</p>
+<table class="footer-table">
+<tr><td>ma–to</td><td>7:00–20:30</td></tr>
+<tr><td>pe</td><td>7:00–21:30</td></tr>
+<tr><td>la</td><td>8:00–20:30</td></tr>
+<tr><td>su</td><td>8:00–19:30</td></tr></table></main>`;
 
 const vesiVelhoHtml = `<main>
 <p>Kassa 0400 115 345 (ma, ke-pe klo 14-20.30, ti klo 7-20.30, la-su 12.00-17.30)</p>
-<ul><li>Poikkeusaukioloaikoja: su 6.12. itsenäisyyspäivänä suljettu, joulun aikaan ke-pe 23.-25.12. suljettu, uutena vuotena to 31.12. ja pe 1.1. suljettu, loppiaisena 6.1. suljettu.</li></ul>
+<ul><li><b>Poikkeusaukiloloaikoja</b>: su 6.12. itsenäisyyspäivänä suljettu, joulun aikaan ke-pe 23.-25.12. suljettu, uutena vuotena to 31.12. ja pe 1.1. suljettu, loppiaisena 6.1. suljettu.</li></ul>
 <h2>VesiVelhon aukioloajat 17.8.2026 alkaen</h2>
 <table><tr><th>PÄIVÄ</th><th>UIMAHALLI</th><th>KASSAPALVELUT, LIPUNMYYNTI</th></tr>
 <tr><td>Maanantai</td><td>14.00 - 21.00</td><td>14.00 - 20.30</td></tr>
@@ -81,7 +100,7 @@ const suolahtiHtml = `<main>
 <p>Uintiaika loppuu 30 min ennen sulkemisaikaa. Uinti- ja pukeutumisaika on yhteensä 1,5 h.</p></main>`;
 
 const aanekoskiNewsHtml = `<main>
-<h2>Uimahallien aukiolo joulun ja uuden vuoden aikaan</h2>
+<h2>Uimahallien aukiolo joulunja uuden vuoden aikaan</h2>
 <p>2.12.2026</p>
 <ul><li>Ke 23.12. - pe 25.12.2026 Suljettu</li>
 <li>La 26.12. klo 12-18</li>
@@ -137,11 +156,11 @@ test("Rauma applies -30 min swim / -60 min entry and the 6.1 and 8.1 short days"
 });
 
 test("Rauma throws when the exit-rule guard changes", () => {
-  assert.throws(() => parseRaumaPool(raumaHtml.replace("30 minuuttia ennen", "20 minuuttia ennen"), source, "fi-rauman-uimahalli"), /Rauma swim exit rule/);
-  assert.throws(() => parseRaumaPool(raumaHtml.replace("Ti 6–21", "Ma 6–21"), source, "fi-rauman-uimahalli"), /Duplicate Rauma hours weekday/);
+  assert.throws(() => parseRaumaPool(raumaHtml.replace("puoli tuntia ennen sulkemisaikaa", "puoli tuntia ennen sulkemista"), source, "fi-rauman-uimahalli"), /Rauma exit rule/);
+  assert.throws(() => parseRaumaPool(raumaHtml.replace("Tiistai kello 6–21", "Maanantai kello 6–21"), source, "fi-rauman-uimahalli"), /Duplicate Rauma weekday/);
 });
 
-test("Virkku keeps the two-slot Wed/Fri week and closes 17–18.12", () => {
+test("Virkku keeps the two-slot Wed/Fri week, closes 17–18.12 and leaves Christmas unconfirmed (no schedule on the page)", () => {
   const { hours: [swim, entry], exceptions } = parseVirkkuPool(virkkuHtml, source, "fi-virkistysuimala-virkku");
   assert.deepEqual(swim.week[0], [{ start: 780, end: 1170 }]);
   assert.deepEqual(swim.week[2], [{ start: 420, end: 510 }, { start: 780, end: 1170 }]);
@@ -154,6 +173,8 @@ test("Virkku keeps the two-slot Wed/Fri week and closes 17–18.12", () => {
   assert.deepEqual(findException(exceptions, "2026-12-17", "swim").intervals, []);
   assert.deepEqual(findException(exceptions, "2026-12-18", "entry").intervals, []);
   assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
+  assert.equal(findException(exceptions, "2026-12-31", "swim").unconfirmed, true);
+  assert.equal(findException(exceptions, "2027-01-05", "swim"), undefined);
   assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
 });
 
@@ -206,7 +227,7 @@ test("Raahe uses the venue page's 5.1 hours, not the central page's", () => {
   assert.equal(exceptions.some(item => item.from === "2026-12-06"), false);
 });
 
-test("Kunnonpaikka applies Sunday hours on 1.1 and 6.1 by the stated rule", () => {
+test("Kunnonpaikka publishes explicit 23–26.12 hours and leaves 1.1/6.1 unconfirmed (no holiday rule on the page)", () => {
   const { hours: [swim], exceptions } = parseKunnonpaikkaPool(kunnonpaikkaHtml, source, "fi-kylpylahotelli-kunnonpaikka");
   assert.deepEqual(swim.week[0], [{ start: 420, end: 1230 }]);
   assert.deepEqual(swim.week[4], [{ start: 420, end: 1290 }]);
@@ -216,8 +237,8 @@ test("Kunnonpaikka applies Sunday hours on 1.1 and 6.1 by the stated rule", () =
   assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, [{ start: 480, end: 1050 }]);
   assert.deepEqual(findException(exceptions, "2026-12-25", "swim").intervals, [{ start: 480, end: 1170 }]);
   assert.deepEqual(findException(exceptions, "2026-12-26", "swim").intervals, [{ start: 480, end: 1170 }]);
-  assert.deepEqual(findException(exceptions, "2027-01-01", "swim").intervals, [{ start: 480, end: 1170 }]);
-  assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, [{ start: 480, end: 1170 }]);
+  assert.equal(findException(exceptions, "2027-01-01", "swim").unconfirmed, true);
+  assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
   assert.equal(findException(exceptions, "2026-12-31", "swim").unconfirmed, true);
 });
 

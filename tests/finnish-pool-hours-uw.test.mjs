@@ -67,6 +67,7 @@ const vaasaHtml = `<main>
 <li>Uimahalli suljetaan klo 18 (altaat, kuntosali klo 17.30 ja kassa klo 16.45).</li></ul>
 <p><strong>To 6.5.</strong></p><ul><li>Suljettu (Helatorstai).</li></ul>
 <p><strong>Su 23.5.</strong></p><ul><li>Toukokuun uinnit</li></ul>
+<p>Ratojen varaustilanne+</p><p>Uimaratojen reaaliaikaisen varaustilanteen voit tarkistaa Timmi-varausjärjestelmästä.</p>
 <h2>Vaasan uimahalli</h2>
 <p>Puhelin</p><p>Sähköposti</p><p>Osoite</p><p>Hietalahdenkatu 8, 65100 Vaasa</p>
 <p>Aukioloajat</p><p>ma, ke ja pe klo 6.30–21</p><p>ti ja to klo 8–21</p><p>la–su klo 10–18</p>
@@ -99,7 +100,7 @@ const ylivieskaHtml = `<main>
 <tr><td>6.1.</td><td>suljettu</td></tr><tr><td>7.1.</td><td>14:00-21:00</td></tr>
 <tr><td>8.1.</td><td>14:00-20:00</td></tr><tr><td>9.1.</td><td>12:00-18:00</td></tr>
 <tr><td>10.1.</td><td>12:00-16:00</td></tr></table>
-<p><strong>Aukioloajat koulujen loma-aikoina</strong></p><p><strong>(viikot 10 &amp; 43)</strong></p>
+<p><strong>Aukioloajat koulujen loma-aikoina</strong><br><strong>(viikot 10 &amp; 43)</strong></p>
 <table>
 <tr><td>Maanantai</td><td>12:00-21:00</td></tr><tr><td>Tiistai</td><td>12:00-21:00</td></tr>
 <tr><td>Keskiviikko</td><td>12:00-21:00</td></tr><tr><td>Torstai</td><td>12:00-21:00</td></tr>

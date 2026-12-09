@@ -131,7 +131,7 @@ export function parseVaasaPool(html, source, id) {
       continue;
     }
     if (!current) throw new Error(`Vaasa exceptions changed: ${line}`);
-    if (/^(puhelin|sähköposti|osoite|vaasan uimahalli|aukioloajat|hietalahdenkatu)/iu.test(line)) break;
+    if (/^(puhelin|sähköposti|osoite|vaasan uimahalli|aukioloajat|hietalahdenkatu|ratojen varaustilanne)/iu.test(line)) break;
     current.body.push(line);
   }
   if (blocks.length !== 21) throw new Error("Vaasa exceptions block changed");
@@ -217,7 +217,10 @@ export function parseYlivieskaPool(html, source, id) {
     doorWeek[row] = parseCell(value);
   }
   if (!weekIsFull(doorWeek)) throw new Error("Incomplete Ylivieska weekday timetable");
-  const holidayRows = tableAfterHeading(html, "Aukioloajat koulujen loma-aikoina", "Ylivieska school-holiday hours");
+  // The live heading carries the parenthetical on the next line
+  // ("(viikot 10 & 43)"); <br> concatenates it with no space, so the
+  // exact heading text is "...loma-aikoina(viikot 10 & 43)".
+  const holidayRows = tableAfterHeading(html, "Aukioloajat koulujen loma-aikoina(viikot 10 & 43)", "Ylivieska school-holiday hours");
   const holidayExpected = [
     ["Maanantai", "12:00-21:00"], ["Tiistai", "12:00-21:00"], ["Keskiviikko", "12:00-21:00"],
     ["Torstai", "12:00-21:00"], ["Perjantai", "12:00-20:00"], ["Lauantai", "12:00-18:00"], ["Sunnuntai", "12:00-16:00"],

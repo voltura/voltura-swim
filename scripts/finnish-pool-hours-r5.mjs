@@ -56,10 +56,14 @@ function isoDate(year, month, day) {
 // a missing day, a reordered day, an unexpected time, a different week header.
 export function parseKuhmoR5(text, venueId = 'fi-kuhmon-uimahalli') {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
-  if (lines[0] !== 'Aukioloajat 21.-27.12.') {
-    throw new Error(`Kuhmo: unexpected week header ${JSON.stringify(lines[0])}`);
+  // The page carries several week blocks (7.-13.12., 14.-20.12., 21.-27.12.);
+  // the Christmas week is the 21.-27.12. block. mainLines starts with
+  // "Uimahalli", so the header is found, not assumed to be first.
+  const head = lines.findIndex((l) => l === 'Aukioloajat 21.-27.12.');
+  if (head < 0) {
+    throw new Error('Kuhmo: week header 21.-27.12. not found');
   }
-  const dayLines = lines.slice(1);
+  const dayLines = lines.slice(head + 1, head + 8);
   if (dayLines.length !== 7) {
     throw new Error(`Kuhmo: expected 7 day lines, got ${dayLines.length}`);
   }
@@ -145,64 +149,57 @@ export function parseKarhulaR5(kotkaText, hyvinvointiaText, venueId = 'fi-karhul
 }
 
 // ------------------------------------------------------------- Ikaalinen
-// Week page (ikaalinenspa.fi/aukioloajat-ja-hinnasto) must contain:
-//   Vesitropiikkimme palvelee vuoden jokaisena päivänä!
-//   the week table Mon-Sat 8:00-21:00, Sun 8:00-19:00
+// Week page (ikaalinenspa.fi/aukioloajat-ja-hinnasto) must contain the
+// week table as consecutive day/hours line pairs (Mon-Sat 8:00-21:00,
+// Sun 8:00-19:00) and:
 //   Altaista tulee poistua 30 min ja saunatiloista 15 min ennen sulkemisaikaa.
-//   Sisäänpääsy kylpylään tuntia ennen sulkemista.
-// Christmas programme page (joulu-kylpylassa) must contain:
-//   Vesitropiikki 24.12 8:00–20:00, 25.12 8:00–21:00, 26.12 8:00–21:00
+// Christmas programme page (joulu-kylpylassa) gives the hours per day
+// heading ("Jouluaatto 24.12." / "Joulupäivä 25.12." / "tapaninpäivä
+// 26.12."), followed by a "Vesitropiikki" row and its hours.
 // Programme/week times are HALL hours; the emitted close is the SWIM close
 // (hall −30: 24.12 19:30, otherwise 20:30), matching the round-2/round-4
 // parsers. Entry (−60) is not represented in this record shape.
-// Emits 7 dated records. 24/25/26.12 come from the programme rows.
-// 23.12, 31.12, 1.1, 6.1 are DERIVED (derived: true): the operator states
-// the spa serves every day of the year, the week table gives the hours,
-// and no exception is published for those dates. The 24.12 exception
-// proves exceptions do happen, so these four MUST be re-checked for a
-// published exception before wiring; drop them if unsure.
+// Emits exactly 3 dated records (24/25/26.12 from the programme rows).
+// The "open every day of the year" claim is NOT on either live page (only
+// "Virkisty ja rentoudu kylpylässä viikon jokaisena päivänä!"), so NO
+// records are derived for 23.12, 31.12, 1.1 or 6.1 — those dates are
+// unconfirmed, not open.
 export function parseIkaalinenR5(weekText, programmeText, venueId = 'fi-ikaalisten-kylpyla') {
-  if (!weekText.includes('Vesitropiikkimme palvelee vuoden jokaisena päivänä!')) {
-    throw new Error('Ikaalinen: "open every day of the year" claim changed or missing');
-  }
+  const weekLines = weekText.split('\n').map((l) => l.trim()).filter(Boolean);
   const weekRows = [
     ['Ma / Mon', '8:00-21:00'], ['Ti / Tue', '8:00-21:00'], ['Ke / Wed', '8:00-21:00'],
     ['To / Thu', '8:00-21:00'], ['Pe / Fri', '8:00-21:00'], ['La / Sat', '8:00-21:00'],
     ['Su / Sun', '8:00-19:00'],
   ];
   for (const [day, hours] of weekRows) {
-    if (!weekText.includes(`| ${day} | ${hours} |`)) {
+    const idx = weekLines.findIndex((l) => l === day);
+    if (idx < 0 || weekLines[idx + 1] !== hours) {
       throw new Error(`Ikaalinen: week row ${day} ${hours} changed or missing`);
     }
   }
   if (!weekText.includes('Altaista tulee poistua 30 min ja saunatiloista 15 min ennen sulkemisaikaa.')) {
     throw new Error('Ikaalinen: pool-exit rule changed or missing');
   }
-  const prog = programmeText.replace(/\s+/g, ' ');
+  const progLines = programmeText.split('\n').map((l) => l.trim()).filter(Boolean);
   const progRows = [
-    ['2026-12-24', '8:00–20:00'], ['2026-12-25', '8:00–21:00'], ['2026-12-26', '8:00–21:00'],
+    ['2026-12-24', 'Jouluaatto 24.12.', '8:00-20:00'],
+    ['2026-12-25', 'Joulupäivä 25.12.', '8:00-21:00'],
+    ['2026-12-26', 'tapaninpäivä 26.12.', '8:00-21:00'],
   ];
-  for (const [date, hours] of progRows) {
-    const d = date.slice(5).split('-').reverse().join('.');
-    if (!prog.includes(`Vesitropiikki ${d} ${hours}`) && !prog.includes(`${d} ${hours}`)) {
-      throw new Error(`Ikaalinen: programme row ${d} ${hours} changed or missing`);
+  const records = [];
+  for (const [date, heading, hours] of progRows) {
+    const head = progLines.findIndex((l) => l === heading);
+    if (head < 0) throw new Error(`Ikaalinen: programme heading ${heading} not found`);
+    const row = progLines.findIndex((l, i) => i > head && l === 'Vesitropiikki');
+    if (row < 0 || progLines[row + 1] !== hours) {
+      throw new Error(`Ikaalinen: programme row ${heading} ${hours} changed or missing`);
     }
+    const hallClose = toMinutes(hours.split('-')[1]);
+    records.push({
+      venueId, date, status: 'open',
+      open: '08:00', close: fmt(hallClose - 30),
+      source: `ikaalinenspa.fi Christmas programme: Vesitropiikki ${heading.replace(/\.$/, '')} ${hours}`,
+    });
   }
-  const normal = { open: '08:00', close: '20:30' };  // swim close = hall 21:00 -30
-  return [
-    { venueId, date: '2026-12-23', status: 'open', ...normal, derived: true,
-      source: 'ikaalinenspa.fi: open every day of the year + Wed week hours 8:00-21:00; no published exception' },
-    { venueId, date: '2026-12-24', status: 'open', open: '08:00', close: '19:30',
-      source: 'ikaalinenspa.fi Christmas programme: Vesitropiikki 24.12 8:00–20:00' },
-    { venueId, date: '2026-12-25', status: 'open', ...normal,
-      source: 'ikaalinenspa.fi Christmas programme: Vesitropiikki 25.12 8:00–21:00' },
-    { venueId, date: '2026-12-26', status: 'open', ...normal,
-      source: 'ikaalinenspa.fi Christmas programme: Vesitropiikki 26.12 8:00–21:00' },
-    { venueId, date: '2026-12-31', status: 'open', ...normal, derived: true,
-      source: 'ikaalinenspa.fi: open every day of the year + Thu week hours 8:00-21:00; no published exception' },
-    { venueId, date: '2027-01-01', status: 'open', ...normal, derived: true,
-      source: 'ikaalinenspa.fi: open every day of the year + Fri week hours 8:00-21:00; no published exception' },
-    { venueId, date: '2027-01-06', status: 'open', ...normal, derived: true,
-      source: 'ikaalinenspa.fi: open every day of the year + Wed week hours 8:00-21:00; no published exception' },
-  ];
+  return records;
 }

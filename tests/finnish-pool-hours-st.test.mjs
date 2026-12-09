@@ -35,7 +35,10 @@ const saloHtml = `<main><h2>Poikkeavat aukioloajat</h2><ul>
 <p>Kassa suljetaan aina tuntia ennen sulkemisaikaa.</p>
 <h2>Aukioloajat</h2><p>Uimahallin kassa suljetaan tuntia ennen hallin sulkemisaikaa.</p><ul>
 <li>Ma, ti, to ja pe 6.00-21.00</li><li>Ke 12.00-20.00</li><li>La ja su 11.00-18.00</li>
-<li>Kuntosalilla ja altailla harjoitteluaika päättyy puoli tuntia ennen hallin sulkemista. Harjoitteluaika on 2,5 tuntia.</li></ul></main>`;
+<li>Kuntosalilla ja altailla harjoitteluaika päättyy puoli tuntia ennen hallin sulkemista. Harjoitteluaika on 2,5 tuntia.</li></ul>
+<h2>Uimahallin esteettömyystiedot</h2>
+<ul><li>Ma klo 07.00-07.30</li><li>Ke klo 15.00-15.30</li><li>To klo 08.00-08.30</li></ul>
+<p>Tiedote 2.12.2026: Salon uimahallin peseytymistilojen suihkuvesista on löytynyt legionellabakteereja</p></main>`;
 
 const siuntioBlock = `<h3>Palveluajat</h3><h4>Aukioloajat</h4><p>Ma–su 7.00–21.00</p>
 <h4>Poikkeavat aukioloajat</h4>
@@ -65,6 +68,7 @@ const suonenjokiHtml = `<main><h2>Aukioloajat</h2><p><strong>Uimahalli avoinna</
 <p><strong>LOPPIAINEN</strong> 6.1.2027 Uimahalli ja kahvio auki klo 12-19</p>
 <p>KANSALAISOPISTON RYHMÄLIIKUNTATUNNIT JOULUTAUOLLA <strong>30.11.2026</strong> – 6.1.2027</p>
 <p>LIIKUNTAPALVELUIDEN RYHMÄLIIKUNTATUNNIT JOULUTAUOLLA <strong>21.12.2026</strong> – 10.1.2027</p>
+<p>Tulevat poikkeusaukioloajat</p>
 <h3>Poikkeavat allasvaraukset:</h3>
 <p><strong>Lasten opetusallas varattu tonttu-uimakoululle:</strong></p><ul>
 <li><strong>Ke 2.12</strong>. klo 16:15 – 17:45</li><li><strong>Ma 7.12.</strong> klo 16:15 – 17:45</li>
@@ -149,8 +153,11 @@ test("Salo parser applies the -30 min swim / -60 min entry offsets, the 18.12 ea
   assert.deepEqual(findException(exceptions, "2027-01-06", "entry").intervals, []);
 });
 
-test("Salo parser throws on a legionella notice and on an extra exception line", () => {
-  assert.throws(() => parseSaloPool(saloHtml + "<p>Legionellaa todettu suihkuvedessä.</p>", source, "fi-salon-uimahalli"), /legionella/u);
+test("Salo parser throws on a legionella CLOSURE, not on the shower-water notice", () => {
+  assert.throws(() => parseSaloPool(saloHtml + "<p>Legionellaa todettu suihkuvedessä, uimahalli suljettu toistaiseksi.</p>", source, "fi-salon-uimahalli"), /legionella/u);
+  // The 2.12.2026 shower-water notice is already in the fixture: pool stays
+  // open, so the parser must NOT throw on it.
+  assert.doesNotThrow(() => parseSaloPool(saloHtml, source, "fi-salon-uimahalli"));
   const changed = saloHtml.replace("24.-26.12. suljettu, joulu</li>", "24.-26.12. suljettu, joulu</li><li>27.12. klo 12-18</li>");
   assert.throws(() => parseSaloPool(changed, source, "fi-salon-uimahalli"), /Salo exceptions block changed/u);
 });

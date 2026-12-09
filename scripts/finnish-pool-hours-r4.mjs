@@ -15,9 +15,9 @@
 // round-3 file (same content, 2026-12-08) so this directory is
 // self-contained; do not merge two copies into scripts/.
 import {
-  editionStart, editionUntil, finHolidayDays,
-  normalized, asDate, assertEdition, parseInterval,
-  parseDayGroup, hoursEntry, mainLines, requireText, checkWeekday,
+  editionStart, editionUntil, finHolidayDays, finWeekdaysLong,
+  asDate, assertEdition, parseInterval,
+  hoursEntry, mainLines, requireText, checkWeekday,
   exceptionListForKind, applyOffset,
 } from "./finnish-pool-hours-shared.mjs";
 
@@ -41,12 +41,13 @@ function requireJoined(lines, pattern, what) {
 // Public holidays (Vappu, Helatorstai, Independence Day, Epiphany) 10–18
 // with no morning swim — in-window that is only 6.1, which the Christmas
 // list also gives as 10–18, so the two sources agree. The Christmas list
-// (front page, checked 2026-12-08) is the source for 23.12–6.1; 2–5.1 and
-// 7–10.1 run the normal week. 11–17.1 is pool-only at the SAME hours, so no
-// dated record is needed for it. Full closure 18.1–1.2.2027: dated records
-// cover 18–31.1 (the edition window ends 31.1; 1.2 is outside it — note it).
-// No demolition decision is published anywhere official; the operator is
-// publishing hours through Feb 2027, so nothing about demolition is encoded.
+// (front page, checked 2026-12-09) is the source for 23.12–6.1; 2–5.1 and
+// 7–10.1 run the normal week. 11–17.1 is pool-only: same hours EXCEPT no
+// morning swim (so Wed 13.1 loses it) and Saturday 16.1 is 10–18, not
+// 10–20. Full closure 18.1–1.2.2027: dated records cover 18–31.1 (the
+// edition window ends 31.1; 1.2 is outside it — note it). No demolition
+// decision is published anywhere official; the operator is publishing
+// hours through Feb 2027, so nothing about demolition is encoded.
 export function saniFaniPoolUrl(id) {
   return id === "fi-kylpyla-sanifani"
     ? "https://sanifani.fi/"
@@ -58,15 +59,16 @@ export function parseSaniFaniPool(html, source, id) {
   const lines = mainLines(html);
   requireText(lines, "Sisäänpääsy allasosastolle päättyy 1 tunti ennen sulkemisaikaa.", "SaniFani entry cutoff");
   requireText(lines, "Uintiaika päättyy 15 minuuttia ennen sulkemisaikaa.", "SaniFani swim exit rule");
-  requireJoined(lines, /ke\s+23\.12\.2026\s+klo\s+14-20,\s*ei aamu-uintia/iu, "SaniFani 23.12");
+  requireJoined(lines, /arkipyhinä\s+vappu, helatorstai, itsenäisyyspäivä, loppiainen\s+klo 10\.00[–—−-]18\.00\s+ei aamu-uinteja/iu, "SaniFani public-holiday rule");
+  requireJoined(lines, /ke\s+23\.12\.2026\s+klo\s+14-20,?\s*ei aamu-uintia/iu, "SaniFani 23.12");
   requireJoined(lines, /to\s+24\.12\.2026\s+klo\s+10-14/iu, "SaniFani 24.12");
-  requireJoined(lines, /25\.-31\.12\.2026\s+klo\s+10-20,\s*ei aamu-uintia/iu, "SaniFani 25-31.12");
-  requireJoined(lines, /pe\s+1\.1\.2027,\s*klo\s+10-18/iu, "SaniFani 1.1");
-  requireJoined(lines, /loppiainen\s+ke\s+6\.1\.2027,\s*klo\s+10-18,\s*ei aamu-uintia/iu, "SaniFani 6.1");
-  requireJoined(lines, /11\.-17\.1\.2027\s+vain uimahalli avoinna/iu, "SaniFani 11-17.1 pool-only");
+  requireJoined(lines, /25\.-31\.12\.2026\s+klo\s+10-20,?\s*ei aamu-uintia/iu, "SaniFani 25-31.12");
+  requireJoined(lines, /pe\s+1\.1\.2027,?\s*klo\s+10-18/iu, "SaniFani 1.1");
+  requireJoined(lines, /loppiainen\s+ke\s+6\.1\.2027,?\s*klo\s+10-18,?\s*ei aamu-uintia/iu, "SaniFani 6.1");
+  requireJoined(lines, /11\.-17\.1\.2027\s+vain uimahalli avoinna\s+ma-pe klo 14-20\s+la-su klo 10-18\s+ei aamu-uintia/iu, "SaniFani 11-17.1 pool-only");
   requireJoined(lines, /18\.1\.-1\.2\.2027\s+kylpylä-uimahallin täyssulku/iu, "SaniFani 18.1-1.2 closure");
   const joined = lines.join(" ");
-  const weekMatch = /ma\s*[–—−-]\s*pe\s+14-20,\s*la\s+10-20,\s*su\s+10-18/iu.exec(joined);
+  const weekMatch = /ma\s*[–—−-]\s*pe\s+14-20,?\s*la\s+10-20,?\s*su\s+10-18/iu.exec(joined);
   if (!weekMatch) throw new Error("SaniFani week not found");
   const morningMatch = /aamu-uinti\s+ke\s+7-9/iu.exec(joined);
   if (!morningMatch) throw new Error("SaniFani Wednesday morning swim not found");
@@ -82,6 +84,8 @@ export function parseSaniFaniPool(html, source, id) {
   checkWeekday("to", "2026-12-31");
   checkWeekday("pe", "2027-01-01");
   checkWeekday("ke", "2027-01-06");
+  checkWeekday("ke", "2027-01-13");
+  checkWeekday("la", "2027-01-16");
   checkWeekday("su", "2027-01-31");
   const swimDated = new Map();
   swimDated.set("2026-12-23", [{ start: 840, end: 1185 }]);
@@ -89,6 +93,8 @@ export function parseSaniFaniPool(html, source, id) {
   for (let day = 25; day <= 31; day += 1) swimDated.set(asDate(day, 12, 2026), [{ start: 600, end: 1185 }]);
   swimDated.set("2027-01-01", [{ start: 600, end: 1065 }]);
   swimDated.set("2027-01-06", [{ start: 600, end: 1065 }]);
+  swimDated.set("2027-01-13", [{ start: 840, end: 1185 }]);
+  swimDated.set("2027-01-16", [{ start: 600, end: 1065 }]);
   for (let day = 18; day <= 31; day += 1) swimDated.set(asDate(day, 1, 2027), []);
   const entryDated = new Map();
   entryDated.set("2026-12-23", [{ start: 840, end: 1140 }]);
@@ -96,6 +102,8 @@ export function parseSaniFaniPool(html, source, id) {
   for (let day = 25; day <= 31; day += 1) entryDated.set(asDate(day, 12, 2026), [{ start: 600, end: 1140 }]);
   entryDated.set("2027-01-01", [{ start: 600, end: 1020 }]);
   entryDated.set("2027-01-06", [{ start: 600, end: 1020 }]);
+  entryDated.set("2027-01-13", [{ start: 840, end: 1140 }]);
+  entryDated.set("2027-01-16", [{ start: 600, end: 1020 }]);
   for (let day = 18; day <= 31; day += 1) entryDated.set(asDate(day, 1, 2027), []);
   const exceptions = [
     ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
@@ -217,19 +225,19 @@ export function parseRautalampiR4Pool(html, source, id) {
   requireText(lines, "joulutauolla 23.12.2026-3.1.2027", "Rautalampi Christmas break");
   requireText(lines, "vesijuoksu", "Rautalampi Tuesday fitness swim");
   requireText(lines, "kansalaisopisto", "Rautalampi Thursday water gym");
-  requireText(lines, "Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.", "Rautalampi swim exit rule");
+  requireText(lines, "Huom. uimahallin allasosasto suljetaan 30 min ennen sulkemisaikaa ja uimahallilta on poistuttava sulkeutumisaikaan mennessä.", "Rautalampi swim exit rule");
+  requireText(lines, "Poikkeusaukioloista ilmoitetaan erikseen. Juhlapyhinä uimahalli on suljettu.", "Rautalampi public-holiday closure");
+  // Live week lines are UPPERCASE long names with session descriptions
+  // ("MAANANTAI klo 17-20.30 yleinen vuoro"); only the FIRST interval on a
+  // line is the session start — Tuesday's public swim (17.30-20) and
+  // Thursday's college-only session are corrected below.
   const hall = Array(7).fill(null);
   for (const line of lines) {
-    const match = /^((?:ma|ti|ke|to|pe|la|su)(?:\s*[–—−-]\s*(?:ma|ti|ke|to|pe|la|su))?(?:\s*,\s*(?:ma|ti|ke|to|pe|la|su)(?:\s*[–—−-]\s*(?:ma|ti|ke|to|pe|la|su))?)*)\s+(.+)$/iu.exec(line);
+    const match = /^(maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai)\s+klo\s+(\d{1,2}(?:[.:]\d{2})?\s*[–—−-]\s*\d{1,2}(?:[.:]\d{2})?)/iu.exec(line);
     if (!match) continue;
-    const rest = normalized(match[2]).replace(/\*/gu, "");
-    let slots;
-    if (/^suljettu$/iu.test(rest)) slots = [];
-    else slots = rest.split(/\s+ja\s+/iu).map(part => parseInterval(part));
-    for (const index of parseDayGroup(match[1])) {
-      if (hall[index] !== null) throw new Error("Duplicate Rautalampi hours weekday");
-      hall[index] = slots;
-    }
+    const index = finWeekdaysLong.indexOf(match[1].toLowerCase());
+    if (hall[index] !== null) throw new Error("Duplicate Rautalampi hours weekday");
+    hall[index] = [parseInterval(match[2])];
   }
   hall[5] = hall[5] ?? [];
   hall[6] = hall[6] ?? [];

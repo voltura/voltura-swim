@@ -22,7 +22,7 @@ export const finHolidayDays = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-1
 export const finWeekdaysShort = ["ma", "ti", "ke", "to", "pe", "la", "su"];
 export const finWeekdaysLong = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai", "sunnuntai"];
 
-export const normalized = value => value.replace(/\s+/gu, " ").trim();
+export const normalized = value => value.replace(/\u00ad/gu, "").replace(/\s+/gu, " ").trim();
 export const dateIn = (source, timeZone = "Europe/Helsinki") =>
   new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
 export const asDate = (d, m, y) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -69,6 +69,8 @@ export function mainLines(html) {
 
 // Rows of the single table whose first row's first cell satisfies `predicate`.
 // Returns rows as arrays of normalised cell texts, header row included.
+// Cell <br> elements become spaces first: cheerio text() would otherwise
+// concatenate the parts ("20hyppytunti", Sysmä live 2026-12-09).
 export function findTable(html, predicate, what) {
   const $ = load(html);
   const matches = $("table").toArray().filter(table => {
@@ -76,19 +78,39 @@ export function findTable(html, predicate, what) {
     return first.length === 1 && predicate(normalized(first.text()));
   });
   if (matches.length !== 1) throw new Error(`Finnish timetable changed: ${what} table not found`);
+  $(matches[0]).find("br").replaceWith(" ");
+  return $(matches[0]).find("tr").toArray()
+    .map(tr => $(tr).find("th, td").toArray().map(td => normalized($(td).text())));
+}
+
+// Rows of the FIRST table (document order) whose first cell matches
+// `predicate`. Use only where the page repeats the same table (Kunnonpaikka
+// duplicates its spa week table in the footer, same hours); the caller
+// must still validate the rows it reads, so a changed table throws.
+export function findFirstTable(html, predicate, what) {
+  const $ = load(html);
+  const matches = $("table").toArray().filter(table => {
+    const first = $(table).find("tr").first().find("th, td").first();
+    return first.length === 1 && predicate(normalized(first.text()));
+  });
+  if (matches.length === 0) throw new Error(`Finnish timetable changed: ${what} table not found`);
+  $(matches[0]).find("br").replaceWith(" ");
   return $(matches[0]).find("tr").toArray()
     .map(tr => $(tr).find("th, td").toArray().map(td => normalized($(td).text())));
 }
 
 // Rows of the first table following the heading whose text is `heading`.
 // The heading is expected to be an h1–h6 element or a <p> (municipal pages
-// use both); that selector is DRAFT until Lenovo validates the raw HTML.
+// use both). The table may sit inside a <figure> after the heading
+// (Ylivieska, Kouvola live 2026-12-09), so following siblings' descendants
+// count too. Cell <br> elements become spaces (see findTable).
 export function tableAfterHeading(html, heading, what) {
   const $ = load(html);
   const heads = $("h1, h2, h3, h4, h5, h6, p").filter((_, el) => normalized($(el).text()).toLowerCase() === heading.toLowerCase());
   if (heads.length !== 1) throw new Error(`Finnish timetable changed: ${what} heading not found`);
-  const table = heads.first().nextAll("table").first();
+  const table = heads.first().nextAll("table").first().add(heads.first().nextAll().find("table").first()).first();
   if (table.length !== 1) throw new Error(`Finnish timetable changed: ${what} table not found`);
+  table.find("br").replaceWith(" ");
   return table.find("tr").toArray()
     .map(tr => $(tr).find("th, td").toArray().map(td => normalized($(td).text())));
 }

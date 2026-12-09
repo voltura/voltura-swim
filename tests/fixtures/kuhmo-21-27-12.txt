@@ -1,3 +1,19 @@
+Uimahalli
+Aukioloajat 7.-13.12.
+ma – suljettu
+ti – klo 13.30-20.00
+ke – klo 13.30-20.00
+to – klo 13.30-20.00
+pe – klo 13.30-20.00
+la – klo 10.00-16.00
+su – suljettu
+Aukioloajat 14.-20.12.
+ma – klo 13.30-20.00 (tonttu-uinti klo 16.30-19.30)
+ti – klo 13.00-20.00
+ke – klo 13.00-20.00
+to – klo 13.00-20.00
+pe – suljettu (henkilökunnan koulutus)
+la – klo 5-11 (tunnelmallinen joulu-uinti)
 Aukioloajat 21.-27.12.
 ma – klo 13.00-20.00
 ti – klo 13.00-20.00

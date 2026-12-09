@@ -11,20 +11,25 @@ import { finnishRound4PoolIds } from "../scripts/finnish-pool-hours-r4-registry.
 const source = { url: "https://example.test/fi", checkedAt: "2026-12-08T17:00:00Z" };
 const findException = (exceptions, day, kind) => exceptions.find(item => item.from === day && item.kind === kind);
 
-// Fixtures reproduce ONLY the lines captured from the live pages 2026-12-08
-// (rendered text) or, where flagged in the parser comments, the 2026-12-08
-// research notes. Selectors are DRAFT until Lenovo validates raw HTML.
+// Fixtures reproduce the lines captured from the live raw HTML 2026-12-09
+// (see ~/workspace/voltura-swim-work/raw-html-validation-2026-12-09/).
 const saniFaniHtml = `<main>
-<p>Ma-Pe 14-20, La 10-20, Su 10-18, Aamu-uinti Ke 7-9</p>
-<p>Arkipyhinä Vappu, Helatorstai, Itsenäisyyspäivä, Loppiainen klo 10.00–18.00, ei aamu-uinteja</p>
+<p>Ma-Pe 14-20</p>
+<p>La 10-20</p>
+<p>Su 10-18</p>
+<p>Aamu-uinti Ke 7-9</p>
+<p>Arkipyhinä</p>
+<p>Vappu, Helatorstai, Itsenäisyyspäivä, Loppiainen</p>
+<p>klo 10.00–18.00</p>
+<p>ei aamu-uinteja</p>
 <p>Joulun ajan ja alkuvuoden aukioloajat:</p>
 <p>Ke 23.12.2026</p><p>klo 14-20, ei aamu-uintia</p>
 <p>To 24.12.2026</p><p>klo 10-14</p>
 <p>25.-31.12.2026</p><p>klo 10-20, ei aamu-uintia</p>
-<p>Pe 1.1.2027, klo 10-18</p>
-<p>2.- 5.1.2027, ma-pe klo 14-20, la klo 10-20, su klo 10-18</p>
-<p>Loppiainen ke 6.1.2027, klo 10-18, ei aamu-uintia</p>
-<p>7.-10.1.2027, to-pe klo 14-20, la klo 10-20, su klo 10-18</p>
+<p>Pe 1.1.2027</p><p>klo 10-18</p>
+<p>2.- 5.1.2027</p><p>ma-pe klo 14-20</p><p>la klo 10-20</p><p>su klo 10-18</p>
+<p>Loppiainen ke 6.1.2027</p><p>klo 10-18</p><p>ei aamu-uintia</p>
+<p>7.-10.1.2027</p><p>to-pe klo 14-20</p><p>la klo 10-20</p><p>su klo 10-18</p>
 <p>11.-17.1.2027 VAIN UIMAHALLI AVOINNA</p>
 <p>ma-pe klo 14-20</p><p>la-su klo 10-18</p><p>ei aamu-uintia</p>
 <p>18.1.-1.2.2027 KYLPYLÄ-UIMAHALLIN TÄYSSULKU</p>
@@ -45,11 +50,14 @@ const kinnulaHtml = `<main>
 
 const rautalampiHtml = `<main>
 <img src="https://www.rautalampi.fi/wp-content/uploads/2026/08/Uimahallin-aukioloajat-26-27-730x1031.jpg">
+<p>Poikkeusaukioloista ilmoitetaan erikseen. Juhlapyhinä uimahalli on suljettu.</p>
 <p>Uimahalli on joulutauolla 23.12.2026-3.1.2027, jolloin uimahalli on kiinni.</p>
-<p>Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.</p>
-<ul><li>Ma 17–20.30</li><li>Ti 16–20</li><li>Ke 17–20.30</li><li>To 16–18.25</li><li>Pe 17–20.30</li><li>La suljettu</li><li>Su suljettu</li></ul>
-<p>Tiistaisin eläkeläiset klo 16–17.30 ja vesijuoksu ja kuntouinti klo 17.30–20.</p>
-<p>Torstaisin kansalaisopiston vesijumppa klo 16–18.25.</p></main>`;
+<p>MAANANTAI klo 17-20.30 yleinen vuoro</p>
+<p>TIISTAI klo 16-17.30 eläkeläiset ja klo 17.30-20 vesijuoksu ja kuntouinti</p>
+<p>KESKIVIIKKO klo 17-20.30 yleinen vuoro</p>
+<p>TORSTAI klo 16-18.25 kansalaisopiston vesijumpat</p>
+<p>PERJANTAI klo 17-20.30 yleinen vuoro</p>
+<p>Huom. uimahallin allasosasto suljetaan 30 min ennen sulkemisaikaa ja uimahallilta on poistuttava sulkeutumisaikaan mennessä.</p></main>`;
 
 test("URL helpers map the three round-4 venues", () => {
   assert.equal(saniFaniPoolUrl("fi-kylpyla-sanifani"), "https://sanifani.fi/");
@@ -84,6 +92,11 @@ test("SaniFani applies -15 min swim / -60 min entry and the Christmas list", () 
   assert.deepEqual(findException(exceptions, "2027-01-01", "swim").intervals, [{ start: 600, end: 1065 }]);
   assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, [{ start: 600, end: 1065 }]);
   assert.deepEqual(findException(exceptions, "2027-01-06", "entry").intervals, [{ start: 600, end: 1020 }]);
+  // 11–17.1 pool-only: no morning swim (Wed 13.1) and Saturday 16.1 is 10–18.
+  assert.deepEqual(findException(exceptions, "2027-01-13", "swim").intervals, [{ start: 840, end: 1185 }]);
+  assert.deepEqual(findException(exceptions, "2027-01-13", "entry").intervals, [{ start: 840, end: 1140 }]);
+  assert.deepEqual(findException(exceptions, "2027-01-16", "swim").intervals, [{ start: 600, end: 1065 }]);
+  assert.deepEqual(findException(exceptions, "2027-01-16", "entry").intervals, [{ start: 600, end: 1020 }]);
   // Full closure 18.1–1.2: dated records cover 18–31.1 (window ends 31.1).
   for (const day of ["2027-01-18", "2027-01-25", "2027-01-31"]) {
     assert.deepEqual(findException(exceptions, day, "swim").intervals, [], day);
@@ -93,7 +106,7 @@ test("SaniFani applies -15 min swim / -60 min entry and the Christmas list", () 
   // 2–5.1 run the normal week: no dated records.
   assert.equal(exceptions.some(item => item.from === "2027-01-02"), false);
   assert.equal(exceptions.some(item => item.from === "2027-01-05"), false);
-  assert.equal(exceptions.length, 50);
+  assert.equal(exceptions.length, 54);
 });
 
 test("SaniFani throws when the Christmas list changes", () => {

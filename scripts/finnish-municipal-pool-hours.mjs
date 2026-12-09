@@ -1,14 +1,9 @@
-// DRAFT — Finnish municipal pool-hour adapters (Lahti, Kuopio, Pori, Tampere, Jyväskylä)
-// Status 2026-12-08/09: NOT wired into scripts/prepare-nordic-catalogue.mjs and
-// NOT verified against live HTML on the Lenovo publisher.
-// The parsers below follow the strict, fail-closed contract of
-// scripts/finnish-icelandic-pool-hours.mjs (parseFinnishCityPool / parseOuluPool):
-// exactly one timetable block, an exact exit rule, exactly 7 weekdays covered,
-// dated exceptions only from an allow-list, and a dated edition window.
-// Their HTML selectors are DRAFT placeholders derived from rendered text
-// fetched 2026-12-08, not from raw HTML. Each parser must be run against live
-// HTML via scripts/source-response.mjs / Playwright on Lenovo before merging
-// the wiring change. A changed page must throw, never publish wrong hours.
+// Finnish municipal pool-hour adapters (Lahti, Kuopio, Pori, Tampere, Jyväskylä).
+// Status 2026-12-09: NOT wired into scripts/prepare-nordic-catalogue.mjs.
+// Selectors VALIDATED against live raw HTML 2026-12-09 (curl; see
+// ../raw-html-validation-2026-12-09/finland.md). Each city publishes its
+// hours in its own shape — there is no shared timetable block. A changed
+// page must throw, never publish wrong hours.
 //
 // Edition window: 2026-12-08 → 2027-01-31. Re-review before 2027-01-31.
 // Existing Espoo/Vantaa/Oulu adapters expire 2027-01-06/07 — this file does
@@ -24,93 +19,99 @@ import { load } from "cheerio";
 const editionStart = "2026-12-08";
 const editionUntil = "2027-01-31";
 const finHolidayDays = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"];
-const finWeekdays = ["ma", "ti", "ke", "to", "pe", "la", "su"];
-const normalized = value => value.replace(/\s+/gu, " ").trim();
+const finWeekdaysShort = ["ma", "ti", "ke", "to", "pe", "la", "su"];
+const finWeekdaysLong = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai", "sunnuntai"];
+const normalized = value => value.replace(/\u00ad/gu, "").replace(/\s+/gu, " ").trim();
 const dateIn = (source, timeZone) => new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
-const asDate = (d, m, y) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+const asDate = (d, m, y) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
 function assertEdition(source) {
   const today = dateIn(source, "Europe/Helsinki");
   if (today < editionStart || today > editionUntil) throw new Error("Finnish municipal timetable needs review for the next edition");
 }
+
+// Clock: "6", "6.00", "6:00", "06.30" → minutes since midnight.
+function parseClock(value) {
+  const match = /^(\d{1,2})(?:[.:]([0-5]\d))?$/u.exec(normalized(value));
+  if (!match) throw new Error(`Unrecognised Finnish clock time: ${value}`);
+  const minutes = +match[1] * 60 + +(match[2] ?? 0);
+  if (minutes > 1440) throw new Error(`Invalid Finnish clock time: ${value}`);
+  return minutes;
+}
+const dash = String.raw`\s*[–—−-]\s*`;
 function interval(value) {
-  const match = /^(\d{1,2})[.:]([0-5]\d)\s*[-–]\s*(\d{1,2})[.:]([0-5]\d)$/u.exec(normalized(value));
+  const match = new RegExp(`^(.+?)${dash}(.+)$`, "u").exec(normalized(value));
   if (!match) throw new Error(`Unrecognised public swim interval: ${value}`);
-  const [, sh, sm, eh, em] = match;
-  const start = +sh * 60 + +sm;
-  const end = +eh * 60 + +em;
+  const start = parseClock(match[1]);
+  const end = parseClock(match[2]);
   if (start >= end || end > 1440) throw new Error("Invalid public swim interval");
   return { start, end };
 }
 const regularHours = (label, kind, week, validFrom, validTo, source) => ({ label, kind, week, validFrom, validTo, source, notes: [] });
-const finTime = "\\d{1,2}[.:][0-5]\\d\\s*[-–]\\s*\\d{1,2}[.:][0-5]\\d";
-const finWeekLine = new RegExp(`^–\\s+([a-z, –-]+?)\\s+(${finTime}|suljettu)$`, "u");
-const finDateLine = /^(.*?)\s*(\d{1,2})\.(\d{1,2})\.(20\d{2})(?:\s*[-–]\s*(\d{1,2})\.(\d{1,2})\.(20\d{2})(?=\s+suljettu))?\s*(?:[-–]\s*)?(.+)$/u;
+const weekdayOf = iso => (new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7;
 
-// Shared week/exception parser. `exitRule` is the exact published swim-exit
-// string that must appear on the page; `swimOffset`/`entryOffset` are minutes
-// added to the published (cash-desk / hall) interval to get swim / entry hours.
-function parseFinnishWeek(html, source, { exitRule, swimOffset, entryOffset, exceptionLabels }) {
-  assertEdition(source);
+// Lines of the page's main content. Block elements are separated so a list
+// item or paragraph is one line. WordPress soft hyphens (U+00AD) are
+// stripped: they split words in the live text ("Uin­tiai­ka") and would
+// otherwise break every exact guard sentence (Ilomantsi, Tampere live).
+function linesOf(html) {
   const $ = load(html);
   $("br").replaceWith("\n");
-  const page = normalized($("main").text());
-  if (!page.toLowerCase().includes(exitRule.toLowerCase())) throw new Error("Missing public swim exit rule");
-  const paragraphs = $("main p");
-  const candidate = paragraphs.filter((_, n) => finWeekLine.test(normalized($(n).text().split("\n")[0] ?? "")) || normalized($(n).text()).includes("– ma"));
-  // DRAFT: the timetable-block selector is not yet verified against live HTML.
-  // If no paragraph matches the week-line shape, fail closed instead of guessing.
-  if (candidate.length !== 1) throw new Error("Finnish municipal timetable changed: timetable block not found");
-  const week = Array(7).fill(null);
-  const dated = new Map();
-  const lines = candidate.text().split("\n").map(normalized).filter(Boolean);
-  for (const line of lines) {
-    const regular = finWeekLine.exec(line);
-    if (regular) {
-      const [, days, slot] = regular;
-      for (const group of days.split(",").map(value => value.trim())) {
-        const [first, last = first] = group.split(/\s*[-–]\s*/u).map(day => finWeekdays.indexOf(day));
-        if (first < 0 || last < first || week.slice(first, last + 1).some(value => value !== null)) throw new Error("Unexpected Finnish weekday group");
-        week.fill(slot === "suljettu" ? [] : [interval(slot)], first, last + 1);
-      }
-      continue;
-    }
-    const match = finDateLine.exec(line);
-    if (!match) throw new Error(`Finnish public timetable changed: ${line}`);
-    const [, label, d, m, y, d2, m2, y2, value] = match;
-    const from = asDate(d, m, y);
-    const to = d2 ? asDate(d2, m2, y2) : from;
-    if (from > editionUntil || to < editionStart) continue;
-    if (!exceptionLabels.test(label)) throw new Error(`Unknown Finnish schedule exception: ${label}`);
-    let slots = [];
-    if (value !== "suljettu") {
-      const range = new RegExp(`^(${finTime})(?: (.+))?$`, "u").exec(value);
-      if (!range) throw new Error("Unrecognised Finnish exception hours");
-      slots = [interval(range[1])];
-    }
-    const fromTime = Date.parse(from);
-    const toTime = Date.parse(to);
-    if (!Number.isFinite(fromTime) || !Number.isFinite(toTime) || fromTime > toTime) throw new Error("Invalid Finnish schedule date");
-    for (let time = fromTime; time <= toTime; time += 86400000) dated.set(new Date(time).toISOString().slice(0, 10), { slots });
-  }
-  if (week.includes(null)) throw new Error("Incomplete Finnish weekday timetable");
-  const open = (slots, offset) => slots.map(({ start, end }) => ({ start, end: end + offset }));
-  const hours = [
-    regularHours("Yleisöuinti", "swim", week.map(slots => open(slots, swimOffset)), editionStart, editionUntil, source),
-    regularHours("Kassan aukiolo", "entry", week.map(slots => open(slots, entryOffset)), editionStart, editionUntil, source),
-  ];
-  const days = new Set([...finHolidayDays.filter(day => day >= editionStart), ...dated.keys()]);
-  const exceptions = [["swim", swimOffset], ["entry", entryOffset]].flatMap(([kind, offset]) => [...days].sort().map(day => {
-    const record = dated.get(day);
-    if (!record) return { from: day, to: day, kind, unconfirmed: true };
-    return { from: day, to: day, kind, intervals: open(record.slots, offset) };
-  }));
-  return { hours, exceptions };
+  $("li, p, h1, h2, h3, h4, h5, h6, tr, div").each((_, el) => { $(el).append("\n"); });
+  const root = $("main").length ? $("main") : $("body");
+  return root.text().split("\n").map(line => normalized(line).replace(/^[-–]\s+/u, "")).filter(Boolean);
 }
 
-// --- Lahti: lahti.fi …/<slug>-uimahalli/ — cash-desk times; swim ends 30 min after cash-desk close.
-// Slugs: lahden, kivimaan, nastolan, saksalan. Verified live 2026-12-08:
-// Lahden 25 m, Kivimaa 25 m/6 lanes, Nastola 25 m/6 lanes, Saksala 25 m/5 lanes.
+function requireText(lines, sentence, what) {
+  const wanted = sentence.toLowerCase();
+  if (!lines.some(line => line.toLowerCase().includes(wanted))) throw new Error(`Finnish timetable changed: ${what}`);
+}
+
+function exceptionListForKind(dated, holidayDays, validFrom, validTo, kind) {
+  const days = new Set(holidayDays.filter(day => day >= validFrom && day <= validTo));
+  for (const day of dated.keys()) if (day >= validFrom && day <= validTo) days.add(day);
+  return [...days].sort().map(day => {
+    if (!dated.has(day)) return { from: day, to: day, kind, unconfirmed: true };
+    const record = dated.get(day);
+    if (record === "unconfirmed") return { from: day, to: day, kind, unconfirmed: true };
+    return { from: day, to: day, kind, intervals: record };
+  });
+}
+
+const weekIsFull = week => week.every(slots => slots !== null);
+const applyOffset = (slots, offset) => slots.map(({ start, end }) => ({ start, end: end + offset }));
+
+// Short weekday group: "ma", "ma-ke", "ti – to", "la-su", "ma, ke, pe" → indices.
+function parseShortGroup(value) {
+  const days = [];
+  const compact = value.toLowerCase().replace(/\s*([–—−-])\s*/gu, "$1");
+  for (const token of compact.split(/[\s,]+/u).filter(Boolean)) {
+    if (token === "ja") continue;
+    const range = token.split(/[–—−-]/u);
+    if (range.length === 2) {
+      const first = finWeekdaysShort.indexOf(range[0]);
+      const last = finWeekdaysShort.indexOf(range[1]);
+      if (first < 0 || last < first) throw new Error(`Unrecognised Finnish weekday group: ${value}`);
+      for (let index = first; index <= last; index += 1) days.push(index);
+      continue;
+    }
+    const index = finWeekdaysShort.indexOf(token);
+    if (index < 0) throw new Error(`Unrecognised Finnish weekday group: ${value}`);
+    days.push(index);
+  }
+  if (!days.length || new Set(days).size !== days.length) throw new Error(`Unrecognised Finnish weekday group: ${value}`);
+  return days;
+}
+
+// --- Lahti: lahti.fi …/<slug>-uimahalli/ — "Sisäänpääsyajat" are the
+// cash-desk (entry) hours; swim ends 30 min after cash-desk close.
+// Slugs: lahden, kivimaan, nastolan, saksalan. Verified live 2026-12-09.
+// Exceptions live under "Poikkeusaukioloajat": "6.12. suljettu",
+// "23.12. kassa suljetaan klo 16" (entry closes 16:00, swim ends 16:30),
+// "9.1. suljettu ( Lahden uimaseuran uintikisat)" (Lahden only).
+// 26.12 is listed closed at Nastola/Saksala but NOT at Lahden/Kivimaa,
+// where it runs normal Saturday hours — the parser reads each venue's own
+// list, so no venue inherits another's exception.
 export function lahtiPoolUrl(id) {
   const slugs = { "fi-lahden-uimahalli": "lahden", "fi-kivimaan-uimahalli": "kivimaan", "fi-nastolan-uimahalli": "nastolan", "fi-saksalan-uimahalli": "saksalan" };
   const slug = slugs[id];
@@ -118,32 +119,200 @@ export function lahtiPoolUrl(id) {
 }
 export function parseLahtiPool(html, source, id) {
   if (!lahtiPoolUrl(id)) throw new Error(`Not a Lahti pool: ${id}`);
-  return parseFinnishWeek(html, source, {
-    exitRule: "uintiaika päättyy 30 minuuttia kassan sulkemisen jälkeen",
-    swimOffset: 30, entryOffset: 0,
-    exceptionLabels: /^(?:Joulu|Tapaninpäivä|Uudenvuoden|Loppiainen|Uintikilpailut)/u,
-  });
+  assertEdition(source);
+  const lines = linesOf(html);
+  requireText(lines, "uintiaika päättyy puoli tuntia kassan sulkemisen jälkeen", "Lahti swim exit rule");
+  const head = lines.findIndex(line => line.toLowerCase() === "sisäänpääsyajat");
+  if (head < 0) throw new Error("Lahti entry hours not found");
+  const tail = lines.findIndex((line, index) => index > head && line.toLowerCase() === "poikkeusaukioloajat");
+  if (tail < 0) throw new Error("Lahti exceptions not found");
+  const weekPattern = /^((?:ma|ti|ke|to|pe|la|su)(?:\s*[–—−-]\s*(?:ma|ti|ke|to|pe|la|su))?(?:\s*,\s*(?:ma|ti|ke|to|pe|la|su)(?:\s*[–—−-]\s*(?:ma|ti|ke|to|pe|la|su))?)*)\s+klo\s+(\d{1,2}(?:[.:]\d{2})?\s*[–—−-]\s*\d{1,2}(?:[.:]\d{2})?)\.?$/u;
+  const entryWeek = Array(7).fill(null);
+  for (const line of lines.slice(head + 1, tail)) {
+    const match = weekPattern.exec(line.toLowerCase());
+    if (!match) {
+      if (/^(ma|ti|ke|to|pe|la|su)\b/u.test(line.toLowerCase())) throw new Error(`Lahti weekday timetable changed: ${line}`);
+      continue;
+    }
+    const slots = [interval(match[2])];
+    for (const index of parseShortGroup(match[1])) {
+      if (entryWeek[index] !== null) throw new Error("Duplicate Lahti weekday");
+      entryWeek[index] = slots;
+    }
+  }
+  if (!weekIsFull(entryWeek)) throw new Error("Incomplete Lahti weekday timetable");
+  const swimWeek = entryWeek.map(slots => applyOffset(slots, 30));
+  // Exceptions: contiguous dated lines after the heading. Out-of-window
+  // lines (25.3, 26.3, 30.4, 1.5, 6.5, 17.5) must still match a known
+  // shape, so a new exception in the list throws instead of being missed.
+  const closedPattern = /^(\d{1,2})\.(\d{1,2})\.?\s+suljettu(?:\s*\(.*\))?$/u;
+  const kassaPattern = /^(\d{1,2})\.(\d{1,2})\.?\s+kassat?\s+suljetaan klo (\d{1,2})(?:\.00)?$/u;
+  const opensPattern = /^(\d{1,2})\.(\d{1,2})\.?\s+halli aukeaa klo (\d{1,2})(?:\s*\(.*\))?$/u;
+  const dated = new Map();
+  const entryDated = new Map();
+  for (const line of lines.slice(tail + 1)) {
+    let match = closedPattern.exec(line);
+    if (match) {
+      const iso = asDate(match[1], match[2], +match[2] === 12 ? 2026 : 2027);
+      if (iso < editionStart || iso > editionUntil) continue;
+      if (dated.has(iso)) throw new Error(`Duplicate Lahti exception: ${iso}`);
+      dated.set(iso, []);
+      entryDated.set(iso, []);
+      continue;
+    }
+    match = kassaPattern.exec(line);
+    if (match) {
+      const iso = asDate(match[1], match[2], +match[2] === 12 ? 2026 : 2027);
+      if (iso < editionStart || iso > editionUntil) continue;
+      if (dated.has(iso)) throw new Error(`Duplicate Lahti exception: ${iso}`);
+      const index = weekdayOf(iso);
+      entryDated.set(iso, [{ start: entryWeek[index][0].start, end: +match[3] * 60 }]);
+      dated.set(iso, [{ start: entryWeek[index][0].start, end: +match[3] * 60 + 30 }]);
+      continue;
+    }
+    match = opensPattern.exec(line);
+    if (match) continue; // Late opening, out of window (17.5) — shape-checked only.
+    break;
+  }
+  // The list must be intact: every in-window exception the live page
+  // publishes for this venue, no more, no fewer.
+  const expected = {
+    "fi-lahden-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-06", "2027-01-09"],
+    "fi-kivimaan-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-06"],
+    "fi-nastolan-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
+    "fi-saksalan-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
+  }[id];
+  if (JSON.stringify([...dated.keys()].sort()) !== JSON.stringify(expected)) {
+    throw new Error(`Lahti exceptions changed for ${id}: ${[...dated.keys()].sort().join(",")}`);
+  }
+  return {
+    hours: [
+      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
+      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, editionUntil, source),
+    ],
+    exceptions: [
+      ...exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim"),
+      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
+    ],
+  };
 }
 
-// --- Kuopio: kuopio.fi/kohteet/<slug>-uimahalli/ — hall times; swim ends 30 min before close, entry 60 min before.
-// Slugs: kuntolaakson, lippumaen. Kuntolaakso 50 m/10 lanes; Lippumäki 25 m/5 lanes.
-// Lippumäki closes for renovation in week 3/2027, reopening by 1 July 2027 —
-// record that as a closure, not just hours ending, when wiring this adapter.
+// --- Kuopio: kuopio.fi/kohteet/<slug>-uimahalli/
+// Kuntolaakso prints hall/kassa/swim-end times in prose:
+// "Avoinna ma – pe klo 6.00 – 21.00. (Kassa palvelee klo 6.00 – 20.00,
+// uinti- ja kuntosaliaika klo 20.30 asti, hallista poistuttava klo 21.00
+// mennessä)". Lippumäki prints group lines:
+// "MA, KE, PE klo 8–22 (kassa auki klo 8–21)" and the rule
+// "Uintiaika jatkuu 30 min kassan sulkemisen jälkeen" — swim ends 30 min
+// after kassa close, entry is the kassa hours.
+// Dated exceptions are prose lines with explicit kassa/swim-end times.
+// Lippumäki closes for renovation in week 3/2027 (Mon 12.1.2027), reopening
+// by 1 July 2027 — recorded as dated closures through the edition window.
 export function kuopioPoolUrl(id) {
   const slugs = { "fi-kuntolaakson-uimahalli": "kuntolaakson", "fi-lippumaen-uimahalli": "lippumaen" };
   const slug = slugs[id];
   return slug ? `https://www.kuopio.fi/kohteet/${slug}-uimahalli/` : undefined;
 }
+function kuopioException(joined, pattern, what) {
+  const match = pattern.exec(joined);
+  if (!match) throw new Error(`Kuopio exception changed: ${what}`);
+  return match;
+}
 export function parseKuopioPool(html, source, id) {
   if (!kuopioPoolUrl(id)) throw new Error(`Not a Kuopio pool: ${id}`);
-  return parseFinnishWeek(html, source, {
-    exitRule: "uintiaika päättyy 30 minuuttia ennen hallin sulkemista",
-    swimOffset: -30, entryOffset: -60,
-    exceptionLabels: /^(?:Joulu|Tapaninpäivä|Uudenvuoden|Loppiainen|Uintikilpailut)/u,
-  });
+  assertEdition(source);
+  const lines = linesOf(html);
+  const joined = lines.join(" ");
+  const swimWeek = Array(7).fill(null);
+  const entryWeek = Array(7).fill(null);
+  if (id === "fi-kuntolaakson-uimahalli") {
+    const prose = /avoinna\s+(ma|ti|ke|to|pe|la|su)\s*[–—−-]\s*(ma|ti|ke|to|pe|la|su)\s+klo\s+(\d{1,2}[.:]\d{2})\s*[–—−-]\s*(\d{1,2}[.:]\d{2})\.\s*\(kassa palvelee klo\s+(\d{1,2}[.:]\d{2})\s*[–—−-]\s*(\d{1,2}[.:]\d{2}),\s*uinti- ja kuntosaliaika klo\s+(\d{1,2}[.:]\d{2})\s*asti,\s*hallista poistuttava klo\s+(\d{1,2}[.:]\d{2})\s*mennessä\)/giu;
+    let found = 0;
+    for (const match of joined.matchAll(prose)) {
+      found += 1;
+      const [, first, last, hallStart, hallEnd, kassaStart, kassaEnd, swimEnd, exit] = match;
+      if (parseClock(kassaEnd) + 30 !== parseClock(swimEnd)) throw new Error("Kuntolaakso swim end drifted from kassa close");
+      if (parseClock(hallEnd) !== parseClock(exit)) throw new Error("Kuntolaakso hall exit drifted");
+      const firstIndex = finWeekdaysShort.indexOf(first.toLowerCase());
+      const lastIndex = finWeekdaysShort.indexOf(last.toLowerCase());
+      for (let index = firstIndex; index <= lastIndex; index += 1) {
+        if (swimWeek[index] !== null) throw new Error("Duplicate Kuntolaakso weekday");
+        swimWeek[index] = [{ start: parseClock(hallStart), end: parseClock(swimEnd) }];
+        entryWeek[index] = [{ start: parseClock(kassaStart), end: parseClock(kassaEnd) }];
+      }
+    }
+    if (found !== 2) throw new Error("Kuntolaakso week not found");
+  } else {
+    requireText(lines, "uintiaika jatkuu 30 min kassan sulkemisen jälkeen", "Lippumäki swim rule");
+    const group = /^((?:ma|ti|ke|to|pe|la|su)(?:\s*,\s*(?:ma|ti|ke|to|pe|la|su))*)\s+klo\s+(\d{1,2})\s*[–—−-]\s*(\d{1,2})\s*\(kassa auki klo\s+(\d{1,2})\s*[–—−-]\s*(\d{1,2})\)$/u;
+    for (const line of lines) {
+      const match = group.exec(line.toLowerCase());
+      if (!match) continue;
+      const [, days, hallStart, hallEnd, kassaStart, kassaEnd] = match;
+      if (+hallStart !== +kassaStart) throw new Error("Lippumäki hall open drifted from kassa open");
+      const exit = days.split(",").some(day => ["la", "su"].includes(day.trim())) ? 21 * 60 : 22 * 60;
+      if (+hallEnd * 60 !== exit) throw new Error("Lippumäki hall exit drifted");
+      for (const index of parseShortGroup(days)) {
+        if (swimWeek[index] !== null) throw new Error("Duplicate Lippumäki weekday");
+        swimWeek[index] = [{ start: +kassaStart * 60, end: +kassaEnd * 60 + 30 }];
+        entryWeek[index] = [{ start: +kassaStart * 60, end: +kassaEnd * 60 }];
+      }
+    }
+  }
+  if (!weekIsFull(swimWeek) || !weekIsFull(entryWeek)) throw new Error("Incomplete Kuopio weekday timetable");
+  // Dated exceptions, parsed from the joined page text (mainLines splits
+  // some of these prose lines mid-sentence).
+  const openPattern = (day, month, year, label) => new RegExp(
+    `(?:ma|ti|ke|to|pe|la|su)\\s+${day}\\.${month}\\.${year},?\\s+${label}[^\\.]*?avoinna klo\\s+(\\d{1,2}[.:]\\d{2})[–—−-](\\d{1,2}[.:]\\d{2})\\.\\s*kassa(?:\\s+ja kuntosali)? palvelee klo\\s+(\\d{1,2}[.:]\\d{2})[–—−-](\\d{1,2}[.:]\\d{2}),\\s*uinti(?:- ja kuntosali)?aika klo\\s+(\\d{1,2}[.:]\\d{2})\\s*asti,\\s*hallista poistuttava klo\\s+(\\d{1,2}[.:]\\d{2})\\s*mennessä\\.`, "iu");
+  const closedPattern = (day, month, year, label) => new RegExp(
+    `(?:ma|ti|ke|to|pe|la|su)\\s+${day}\\.${month}\\.${year},?\\s+${label}[^\\.]*?:\\s*suljettu\\.`, "iu");
+  const rangeClosedPattern = new RegExp(
+    `(?:ma|ti|ke|to|pe|la|su)\\s+24\\.12\\.[–—−-]\\s*(?:ma|ti|ke|to|pe|la|su)\\s+25\\.12\\.2026,\\s*jouluaatto ja joulupäivä:\\s*suljettu\\.`, "iu");
+  const swimDated = new Map();
+  const entryDated = new Map();
+  const addOpen = (iso, match) => {
+    const [, hallStart, hallEnd, kassaStart, kassaEnd, swimEnd, exit] = match;
+    if (parseClock(kassaEnd) + 30 !== parseClock(swimEnd)) throw new Error(`Kuopio exception swim end drifted: ${iso}`);
+    if (parseClock(hallEnd) !== parseClock(exit)) throw new Error(`Kuopio exception hall exit drifted: ${iso}`);
+    swimDated.set(iso, [{ start: parseClock(hallStart), end: parseClock(swimEnd) }]);
+    entryDated.set(iso, [{ start: parseClock(kassaStart), end: parseClock(kassaEnd) }]);
+  };
+  const addClosed = iso => { swimDated.set(iso, []); entryDated.set(iso, []); };
+  // 23.12 / 26.12 / 31.12 / 6.1 open with explicit times; 24-25.12 closed;
+  // 1.1 closed. Weekday + label wording differs slightly per venue, so the
+  // label part is matched loosely and the times strictly.
+  addOpen("2026-12-23", kuopioException(joined, openPattern("23", "12", "2026", "jouluaaton aatto"), "23.12"));
+  if (!rangeClosedPattern.test(joined)) throw new Error("Kuopio exception changed: 24-25.12");
+  addClosed("2026-12-24");
+  addClosed("2026-12-25");
+  addOpen("2026-12-26", kuopioException(joined, openPattern("26", "12", "2026", "tapaninpäivä"), "26.12"));
+  addOpen("2026-12-31", kuopioException(joined, openPattern("31", "12", "2026", "uudenvuoden aatto"), "31.12"));
+  kuopioException(joined, closedPattern("1", "1", "2027", "uudenvuodenpäivä"), "1.1");
+  addClosed("2027-01-01");
+  addOpen("2027-01-06", kuopioException(joined, openPattern("6", "1", "2027", "loppiainen"), "6.1"));
+  if (id === "fi-lippumaen-uimahalli") {
+    requireText(lines, "uimahalli suljetaan remontin ajaksi viikolla 3 (2027)", "Lippumäki renovation closure");
+    for (let day = 12; day <= 31; day += 1) addClosed(asDate(day, 1, 2027));
+  }
+  return {
+    hours: [
+      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
+      regularHours("Kassa", "entry", entryWeek, editionStart, editionUntil, source),
+    ],
+    exceptions: [
+      ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
+      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
+    ],
+  };
 }
 
-// --- Pori: pori.fi/…/uimahallit-ja-rannat/<slug>-uimahalli/ — hall times; swim max 2 h, ends 30 min before close.
+// --- Pori: pori.fi/…/uimahallit-ja-rannat/<slug>-uimahalli/
+// Week lines "ma-ke klo 6.00-20.30" / "ma suljettu" /
+// "la klo 13.00-18.00, kuntosali klo 11.00-17.30" (first interval wins).
+// Swim ends 30 min before close, ticket sales 60 min before. The page
+// publishes NO dated exceptions in its raw HTML (the "Poikkeavat
+// aukioloajat" heading has no content) — holiday days are unconfirmed, and
+// any exception line appearing there throws instead of being missed.
 // Slugs: keskustan, meri-porin. Central 50 m/8 lanes; Meri-Pori 25 m/6 lanes, Mon closed.
 export function poriPoolUrl(id) {
   const slugs = { "fi-porin-keskustan-uimahalli": "keskustan", "fi-meri-porin-uimahalli": "meri-porin" };
@@ -152,17 +321,62 @@ export function poriPoolUrl(id) {
 }
 export function parsePoriPool(html, source, id) {
   if (!poriPoolUrl(id)) throw new Error(`Not a Pori pool: ${id}`);
-  return parseFinnishWeek(html, source, {
-    exitRule: "uintiaika päättyy 30 minuuttia ennen hallin sulkemista",
-    swimOffset: -30, entryOffset: -60,
-    exceptionLabels: /^(?:Joulu|Tapaninpäivä|Uudenvuoden|Loppiainen|Uintikilpailut)/u,
-  });
+  assertEdition(source);
+  const lines = linesOf(html);
+  requireText(lines, "uintiaika päättyy puoli tuntia ennen sulkemisaikaa", "Pori swim exit rule");
+  requireText(lines, "lipunmyynti sulkeutuu tuntia ennen sulkemisaikaa", "Pori entry cutoff");
+  const head = lines.findIndex(line => line.toLowerCase() === "aukioloajat");
+  if (head < 0) throw new Error("Pori hours not found");
+  const weekPattern = /^((?:ma|ti|ke|to|pe|la|su)(?:\s*[–—−-]\s*(?:ma|ti|ke|to|pe|la|su))?(?:\s*,\s*(?:ma|ti|ke|to|pe|la|su)(?:\s*[–—−-]\s*(?:ma|ti|ke|to|pe|la|su))?)*)\s+(?:klo\s+(\d{1,2}(?:[.:]\d{2})?\s*[–—−-]\s*\d{1,2}(?:[.:]\d{2})?)|suljettu)/u;
+  const week = Array(7).fill(null);
+  for (const line of lines.slice(head + 1)) {
+    const match = weekPattern.exec(line.toLowerCase());
+    if (!match) {
+      if (weekIsFull(week)) break;
+      continue;
+    }
+    const slots = match[2] ? [interval(match[2])] : [];
+    for (const index of parseShortGroup(match[1])) {
+      if (week[index] !== null) throw new Error("Duplicate Pori weekday");
+      week[index] = slots;
+    }
+    if (weekIsFull(week)) break;
+  }
+  if (!weekIsFull(week)) throw new Error("Incomplete Pori weekday timetable");
+  const excHead = lines.findIndex(line => line.toLowerCase() === "poikkeavat aukioloajat");
+  if (excHead < 0) throw new Error("Pori exceptions heading not found");
+  const excTail = lines.findIndex((line, index) => index > excHead && line.toLowerCase() === "yhteystiedot");
+  if (excTail < 0) throw new Error("Pori exceptions block changed");
+  if (lines.slice(excHead + 1, excTail).length !== 0) {
+    throw new Error(`Pori exception needs review: ${lines.slice(excHead + 1, excTail).join(" ")}`);
+  }
+  return {
+    hours: [
+      regularHours("Yleisöuinti", "swim", week.map(slots => applyOffset(slots, -30)), editionStart, editionUntil, source),
+      regularHours("Lipunmyynti", "entry", week.map(slots => applyOffset(slots, -60)), editionStart, editionUntil, source),
+    ],
+    exceptions: [
+      ...exceptionListForKind(new Map(), finHolidayDays, editionStart, editionUntil, "swim"),
+      ...exceptionListForKind(new Map(), finHolidayDays, editionStart, editionUntil, "entry"),
+    ],
+  };
 }
 
 // --- Tampere: tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/<slug>
-// Entry ends 1 h 15 min before close; pools close 30 min before.
+// Week "Maanantai: 6.00-21.00" — the first seven consecutive Mon–Sun lines
+// (the heading above them differs per venue, and Tesoma has none at all;
+// later blocks are the gym's — never read them). Entry ends 1 h 15 min before
+// close; pools close 30 min before. Exceptions live in the FIRST
+// "Poikkeusaukioloajat" block: "jouluaatto 24.12.2026 suljettu" or the
+// bare "23.12.2026 6.00–18.00". Each venue's list differs (Uintikeskus
+// 1.1 is OPEN 10–18, the other three close it; Uintikeskus has no 26.12
+// line, so it stays unconfirmed there). Hervanta additionally publishes a
+// dated week override "Aukiolot 14.12. - 31.12.2026:" — Monday differs
+// (13–21 instead of 13–17) and Saturday differs (10–18 instead of
+// 12–18), encoded as dated records for 14/21/28.12 (Mon) and 19.12 (Sat).
+// 26.12 is a Saturday in the override range but is closed by the
+// exception list below, which wins.
 // Slugs: tampereen-uintikeskus, pyynikin-uimahalli, hervannan-uimahalli, tesoman-uimahalli.
-// City-wide temps (27 °C / 30 °C children / 7 °C cold) are NOT hours — they belong in the reviewed seed.
 export function tamperePoolUrl(id) {
   const slugs = {
     "fi-tampereen-uintikeskus": "tampereen-uintikeskus", "fi-pyynikin-uimahalli": "pyynikin-uimahalli",
@@ -173,17 +387,104 @@ export function tamperePoolUrl(id) {
 }
 export function parseTamperePool(html, source, id) {
   if (!tamperePoolUrl(id)) throw new Error(`Not a Tampere pool: ${id}`);
-  return parseFinnishWeek(html, source, {
-    exitRule: "uintiaika päättyy 30 minuuttia ennen hallin sulkemista",
-    swimOffset: -30, entryOffset: -75,
-    exceptionLabels: /^(?:Joulu|Tapaninpäivä|Uudenvuoden|Loppiainen|Uintikilpailut)/u,
-  });
+  assertEdition(source);
+  const lines = linesOf(html);
+  requireText(lines, "sisäänpääsy loppuu", "Tampere entry rule");
+  requireText(lines, "1 tunti 15 minuuttia", "Tampere entry cutoff");
+  requireText(lines, "30 minuuttia ennen", "Tampere swim exit rule");
+  // The week block's heading differs per venue ("Aukiolot:", "Aukioloajat
+  // 22.6. alkaen:", a dated "Aukiolot 7.12. - 13.12.2026:" at Hervanta, no
+  // heading at all at Tesoma) — find the first week line and read the
+  // seven consecutive Mon–Sun lines from there.
+  const weekPattern = /^(maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai):\s+(\d{1,2}[.:]\d{2}\s*[–—−-]\s*\d{1,2}[.:]\d{2})$/u;
+  const head = lines.findIndex(line => weekPattern.test(line.toLowerCase()));
+  if (head < 0) throw new Error("Tampere hours not found");
+  const week = Array(7).fill(null);
+  for (const line of lines.slice(head, head + 7)) {
+    const match = weekPattern.exec(line.toLowerCase());
+    if (!match) throw new Error(`Tampere weekday timetable changed: ${line}`);
+    const index = finWeekdaysLong.indexOf(match[1]);
+    if (week[index] !== null) throw new Error("Duplicate Tampere weekday");
+    week[index] = [interval(match[2])];
+  }
+  if (!weekIsFull(week)) throw new Error("Incomplete Tampere weekday timetable");
+  const swimWeek = week.map(slots => applyOffset(slots, -30));
+  const entryWeek = week.map(slots => [{ start: slots[0].start, end: slots[0].end - 75 }]);
+  const swimDated = new Map();
+  const entryDated = new Map();
+  // Hervanta dated week override, 14.12–31.12.2026 (Mondays + Saturday 19.12).
+  if (id === "fi-hervannan-uimahalli") {
+    const overrideHead = lines.findIndex(line => line.toLowerCase() === "aukiolot 14.12. - 31.12.2026:");
+    if (overrideHead < 0) throw new Error("Hervanta Christmas week override not found");
+    const overrideWeek = Array(7).fill(null);
+    for (const line of lines.slice(overrideHead + 1, overrideHead + 8)) {
+      const match = weekPattern.exec(line.toLowerCase());
+      if (!match) throw new Error(`Hervanta override timetable changed: ${line}`);
+      overrideWeek[finWeekdaysLong.indexOf(match[1])] = [interval(match[2])];
+    }
+    if (!weekIsFull(overrideWeek)) throw new Error("Incomplete Hervanta override timetable");
+    for (const day of ["2026-12-14", "2026-12-19", "2026-12-21", "2026-12-28"]) {
+      const index = weekdayOf(day);
+      if (JSON.stringify(overrideWeek[index]) === JSON.stringify(week[index])) continue;
+      swimDated.set(day, applyOffset(overrideWeek[index], -30));
+      entryDated.set(day, [{ start: overrideWeek[index][0].start, end: overrideWeek[index][0].end - 75 }]);
+    }
+    if (swimDated.size !== 4) throw new Error("Hervanta override changed: expected Mondays and Saturday 19.12 to differ");
+  }
+  const excHead = lines.findIndex(line => line.toLowerCase() === "poikkeusaukioloajat");
+  if (excHead < 0) throw new Error("Tampere exceptions not found");
+  const labelled = /^(jouluaatto|joulupäivä|tapaninpäivä|uudenvuodenaatto|uudenvuodenpäivä|loppiainen|itsenäisyyspäivä|pyhäinpäivä)\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(suljettu|\d{1,2}[.:]\d{2}\s*[–—−-]\s*\d{1,2}[.:]\d{2})$/u;
+  const bare = /^(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}[.:]\d{2}\s*[–—−-]\s*\d{1,2}[.:]\d{2})$/u;
+  for (const line of lines.slice(excHead + 1)) {
+    if (line.toLowerCase() === "avaa" || line.toLowerCase() === "sulje") continue;
+    let match = labelled.exec(line.toLowerCase());
+    if (!match) match = bare.exec(line.toLowerCase());
+    if (!match) break;
+    const parts = match.length === 6
+      ? { d: match[2], m: match[3], y: match[4], value: match[5] }
+      : { d: match[1], m: match[2], y: match[3], value: match[4] };
+    const iso = asDate(parts.d, parts.m, parts.y);
+    if (iso < editionStart || iso > editionUntil) continue;
+    if (swimDated.has(iso) && !["2026-12-14", "2026-12-21", "2026-12-28"].includes(iso)) throw new Error(`Duplicate Tampere exception: ${iso}`);
+    if (parts.value === "suljettu") {
+      swimDated.set(iso, []);
+      entryDated.set(iso, []);
+    } else {
+      const hall = [interval(parts.value)];
+      swimDated.set(iso, applyOffset(hall, -30));
+      entryDated.set(iso, [{ start: hall[0].start, end: hall[0].end - 75 }]);
+    }
+  }
+  const expected = {
+    "fi-tampereen-uintikeskus": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-06"],
+    "fi-pyynikin-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
+    "fi-hervannan-uimahalli": ["2026-12-14", "2026-12-19", "2026-12-21", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026-12-31", "2027-01-01", "2027-01-06"],
+    "fi-tesoman-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
+  }[id];
+  if (JSON.stringify([...swimDated.keys()].sort()) !== JSON.stringify(expected)) {
+    throw new Error(`Tampere exceptions changed for ${id}: ${[...swimDated.keys()].sort().join(",")}`);
+  }
+  return {
+    hours: [
+      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
+      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, editionUntil, source),
+    ],
+    exceptions: [
+      ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
+      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
+    ],
+  };
 }
 
 // --- Jyväskylä: jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/<slug>
-// Entry closes 1 h 30 min before close; pools close 30 min before.
-// Slugs: aaltoalvari, wellamo. Wellamo is CLOSED 6.1, AaltoAlvari is OPEN 6.1 —
-// do not share a single exception table between them.
+// Week "maanantai klo 6–21" (long names; AaltoAlvari Wednesday carries a
+// gym suffix after the interval). Entry closes 1 h 30 min before close;
+// pools close 30 min before. Exceptions are dated prose lines shared by
+// both halls at the top of each page — including the 18.12 staff-training
+// closure and the 6.1 split (AaltoAlvari open 10–18.30, Wellamo closed).
+// The "Ma-su 28.12.2026-3.1.2027 Wibit" lines describe the Wibit track,
+// not hall hours, and are deliberately ignored.
+// Slugs: aaltoalvari, wellamo.
 export function jyvaskylaPoolUrl(id) {
   const slugs = { "fi-aaltoalvari": "aaltoalvari", "fi-wellamo": "wellamo" };
   const slug = slugs[id];
@@ -191,9 +492,65 @@ export function jyvaskylaPoolUrl(id) {
 }
 export function parseJyvaskylaPool(html, source, id) {
   if (!jyvaskylaPoolUrl(id)) throw new Error(`Not a Jyväskylä pool: ${id}`);
-  return parseFinnishWeek(html, source, {
-    exitRule: "uintiaika päättyy 30 minuuttia ennen hallin sulkemista",
-    swimOffset: -30, entryOffset: -90,
-    exceptionLabels: /^(?:Joulu|Tapaninpäivä|Uudenvuoden|Loppiainen|Uintikilpailut)/u,
-  });
+  assertEdition(source);
+  const lines = linesOf(html);
+  requireText(lines, "1 tunti 30 minuuttia ennen sulkemis", "Jyväskylä entry cutoff");
+  requireText(lines, "30 minuuttia ennen sulkemisaikaa", "Jyväskylä swim exit rule");
+  const joined = lines.join(" ");
+  const head = lines.findIndex(line => line.toLowerCase() === "aukioloajat");
+  if (head < 0) throw new Error("Jyväskylä hours not found");
+  const weekPattern = /^(maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai)\s+klo\s+(\d{1,2}(?:[.:]\d{2})?\s*[–—−-]\s*\d{1,2}(?:[.:]\d{2})?)(?:,.*)?$/u;
+  const week = Array(7).fill(null);
+  for (const line of lines.slice(head + 1, head + 8)) {
+    const match = weekPattern.exec(line.toLowerCase());
+    if (!match) throw new Error(`Jyväskylä weekday timetable changed: ${line}`);
+    const index = finWeekdaysLong.indexOf(match[1]);
+    if (week[index] !== null) throw new Error("Duplicate Jyväskylä weekday");
+    week[index] = [interval(match[2])];
+  }
+  if (!weekIsFull(week)) throw new Error("Incomplete Jyväskylä weekday timetable");
+  const swimWeek = week.map(slots => applyOffset(slots, -30));
+  const entryWeek = week.map(slots => [{ start: slots[0].start, end: slots[0].end - 90 }]);
+  const need = (pattern, what) => {
+    if (!pattern.test(joined)) throw new Error(`Jyväskylä exception changed: ${what}`);
+  };
+  need(/su\s+6\.12\.\s+itsenäisyyspäivänä uimahallit aaltoalvari ja wellamo suljettu\./iu, "6.12");
+  need(/pe\s+18\.12\.\s+uimahallit (aaltoalvari ja wellamo|wellamo ja aaltoalvari) suljettu, henkilökunnan koulutuspäivä\./iu, "18.12");
+  need(/ke\s+23\.12\.\s+joulun aatonaatto\s+6\.00[–—−-]14\.30 aaltoalvari ja wellamo\. kassapalvelut suljetaan klo 13\.00\./iu, "23.12");
+  need(/to\s+24\.12\.\s+jouluaatto, aaltoalvari ja wellamo suljettu\./iu, "24.12");
+  need(/pe\s+25\.12\.\s+joulupäivä, aaltoalvari ja wellamo suljettu\./iu, "25.12");
+  need(/la\s+26\.12\.\s+tapaninpäivä \(toinen joulupäivä\), aaltoalvari ja wellamo suljettu\./iu, "26.12");
+  need(/to\s+31\.12\.\s+uudenvuodenaatto klo\s+6\.00[–—−-]14\.30, aaltoalvari ja wellamo\. kassapalvelut suljetaan klo 13\.00\./iu, "31.12");
+  need(/pe\s+1\.1\.2027\s+uudenvuodenpäivä, aaltoalvari ja wellamo suljettu\./iu, "1.1");
+  need(/ke\s+6\.1\.2027\s+loppiainen aaltoalvari klo\s+10[–—−-]18\.30 ja wellamo suljettu\. kassapalvelut suljetaan klo 17\.00\./iu, "6.1");
+  const swimDated = new Map();
+  const entryDated = new Map();
+  const early = day => {
+    swimDated.set(day, [{ start: 360, end: 840 }]);
+    entryDated.set(day, [{ start: 360, end: 780 }]);
+  };
+  const closed = day => { swimDated.set(day, []); entryDated.set(day, []); };
+  early("2026-12-23");
+  closed("2026-12-18");
+  closed("2026-12-24");
+  closed("2026-12-25");
+  closed("2026-12-26");
+  early("2026-12-31");
+  closed("2027-01-01");
+  if (id === "fi-aaltoalvari") {
+    swimDated.set("2027-01-06", [{ start: 600, end: 1080 }]);
+    entryDated.set("2027-01-06", [{ start: 600, end: 1020 }]);
+  } else {
+    closed("2027-01-06");
+  }
+  return {
+    hours: [
+      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
+      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, editionUntil, source),
+    ],
+    exceptions: [
+      ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
+      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
+    ],
+  };
 }

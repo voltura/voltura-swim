@@ -37,11 +37,11 @@ test('Kuhmo: 21-27.12 block parses to 7 dated records', () => {
 
 test('Kuhmo: a changed week header throws', () => {
   const bad = read('kuhmo-21-27-12.txt').replace('21.-27.12.', '28.12.-3.1.');
-  assert.throws(() => parseKuhmoR5(bad), /unexpected week header/);
+  assert.throws(() => parseKuhmoR5(bad), /week header 21\.-27\.12\. not found/);
 });
 
 test('Kuhmo: a missing day line throws', () => {
-  const bad = read('kuhmo-21-27-12.txt').replace('su – suljettu\n', '');
+  const bad = read('kuhmo-21-27-12.txt').replace('la – suljettu (tapaninpäivä)\nsu – suljettu\n', 'la – suljettu (tapaninpäivä)\n');
   assert.throws(() => parseKuhmoR5(bad), /expected 7 day lines/);
 });
 
@@ -85,29 +85,25 @@ test('Karhula: changed week line throws', () => {
 });
 
 // --------------------------------------------------------------- Ikaalinen
-test('Ikaalinen: programme rows + 4 derived normal-hours records', () => {
+test('Ikaalinen: programme rows only — no derived records (the "open every day" claim is not on the live pages)', () => {
   const recs = parseIkaalinenR5(read('ikaalinen-week.txt'), read('ikaalinen-christmas.txt'));
-  assert.equal(recs.length, 7);
+  assert.equal(recs.length, 3);
   assert.equal(byDate(recs, '2026-12-24').close, '19:30');
   assert.equal(byDate(recs, '2026-12-24').derived, undefined);
   assert.equal(byDate(recs, '2026-12-25').close, '20:30');
   assert.equal(byDate(recs, '2026-12-26').close, '20:30');
   for (const d of ['2026-12-23', '2026-12-31', '2027-01-01', '2027-01-06']) {
-    const r = byDate(recs, d);
-    assert.equal(r.status, 'open');
-    assert.equal(r.open, '08:00');
-    assert.equal(r.close, '20:30');
-    assert.equal(r.derived, true, `${d} must be flagged derived`);
+    assert.equal(byDate(recs, d), undefined, `${d} must not be emitted`);
   }
 });
 
-test('Ikaalinen: missing "open every day" claim throws', () => {
-  const bad = read('ikaalinen-week.txt').replace('Vesitropiikkimme palvelee vuoden jokaisena päivänä!', '');
-  assert.throws(() => parseIkaalinenR5(bad, read('ikaalinen-christmas.txt')), /open every day/);
+test('Ikaalinen: changed week row throws', () => {
+  const bad = read('ikaalinen-week.txt').replace('Su / Sun\n8:00-19:00', 'Su / Sun\n8:00-18:00');
+  assert.throws(() => parseIkaalinenR5(bad, read('ikaalinen-christmas.txt')), /week row/);
 });
 
 test('Ikaalinen: changed programme row throws', () => {
-  const bad = read('ikaalinen-christmas.txt').replace('24.12 8:00–20:00', '24.12 8:00–18:00');
+  const bad = read('ikaalinen-christmas.txt').replace('8:00-20:00', '8:00-18:00');
   assert.throws(() => parseIkaalinenR5(read('ikaalinen-week.txt'), bad), /programme row/);
 });
 
