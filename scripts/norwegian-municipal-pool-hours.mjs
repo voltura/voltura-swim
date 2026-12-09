@@ -64,7 +64,7 @@
 import { load } from "cheerio";
 
 const noWeekdays = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
-const dayNamePattern = "(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag(?:er)?|søndag)";
+const dayNamePattern = "(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag(?:er)?|søndag(?:er)?)";
 const dayPartPattern = new RegExp(`^((${dayNamePattern})(?:\\s*(?:,|og|[-–])\\s*${dayNamePattern})*)\\s*,?\\s*[:\\-–]?\\s*(.+)$`, "iu");
 const normalized = value => value.replace(/\s+/gu, " ").trim();
 const dateIn = (source, timeZone) => new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
@@ -114,9 +114,25 @@ function parseSlot(raw, labels) {
 
 function dayIndexes(part) {
   const names = [...part.toLowerCase().matchAll(new RegExp(dayNamePattern, "gu"))]
-    .map(([word]) => noWeekdays.indexOf(word.replace(/^(lørdag)er$/u, "$1")));
+    .map(([word]) => noWeekdays.indexOf(word.replace(/^(lørdag|søndag)er$/u, "$1")));
   if (!names.length || names.some(index => index < 0)) throw new Error(`Unknown Norwegian weekday: ${part}`);
   const isRange = /[-–]/u.test(part) && names.length === 2 && !/,/u.test(part) && !/\bog\b/u.test(part);
+  if (!isRange) return names;
+  const [first, last] = names;
+  if (last < first) throw new Error(`Norwegian weekday range runs backwards: ${part}`);
+  return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+}
+
+// Nynorsk weekday names, as used on the Osbadet, Voldabadet and Lustrabadet
+// pages ("Måndag, tysdag og torsdag", "LAURDAG", "Tysdag"). Same contract
+// as dayIndexes: a list or a "–" range, anything else throws.
+const nynorskDays = { "måndag": 0, "tysdag": 1, "onsdag": 2, "torsdag": 3, "fredag": 4, "laurdag": 5, "søndag": 6 };
+const nynorskDayPattern = "(?:måndag|tysdag|onsdag|torsdag|fredag|laurdag|søndag)";
+function nynorskDayIndexes(part) {
+  const cleaned = part.toLowerCase().replace(/[:.]$/u, "");
+  const names = [...cleaned.matchAll(new RegExp(nynorskDayPattern, "gu"))].map(([word]) => nynorskDays[word]);
+  if (!names.length || names.some(index => index === undefined)) throw new Error(`Unknown Norwegian weekday: ${part}`);
+  const isRange = /[-–]/u.test(cleaned) && names.length === 2 && !/,/u.test(cleaned) && !/\bog\b/u.test(cleaned);
   if (!isRange) return names;
   const [first, last] = names;
   if (last < first) throw new Error(`Norwegian weekday range runs backwards: ${part}`);
@@ -128,12 +144,16 @@ function dayIndexes(part) {
 // "Lørdag - søndag 09.00-18.00", "Mandag Lukket"). Exactly one timetable
 // block, no duplicates, no leftover text. Returns the week with `null` for
 // any day not listed on the page — callers decide what a missing day means.
-function parseNorwegianWeekPartial(html, source, { anchor, venueId, id, labels = {}, edition, blockHeading }) {
+function parseNorwegianWeekPartial(html, source, { anchor, venueId, id, labels = {}, edition, blockHeading, scope = "main" }) {
   assertEdition(source, edition[0], edition[1]);
   if (id !== venueId) throw new Error(`Not a ${anchor} pool`);
   const $ = load(html);
   $("br").replaceWith("\n");
-  const page = normalized($("main").text());
+  // Most pages carry a <main>; a few (Hitrahallen's WordPress theme) do not,
+  // so those parsers pass scope: "body". The reviewed-week comparison below
+  // still guards the result — a wrong block throws instead of publishing.
+  const root = scope === "body" ? $("body") : $("main");
+  const page = normalized(root.text());
   if (!page.toLowerCase().includes(anchor.toLowerCase())) throw new Error(`Missing ${anchor} timetable page`);
   // `blockHeading` selects the timetable block by its preceding heading, for
   // pages that carry several weekday-bearing blocks (Pirbadet pool/café/
@@ -141,7 +161,7 @@ function parseNorwegianWeekPartial(html, source, { anchor, venueId, id, labels =
   // candidate paragraph must exist, as before.
   let blockText;
   if (blockHeading) {
-    const headings = $("main h1, main h2, main h3, main h4, main h5, main h6").toArray()
+    const headings = root.find("h1, h2, h3, h4, h5, h6").toArray()
       .filter(node => normalized($(node).text()).toLowerCase().includes(blockHeading.toLowerCase()));
     if (headings.length !== 1) throw new Error(`Norwegian municipal timetable changed: heading "${blockHeading}" not found`);
     const lines = [];
@@ -153,7 +173,7 @@ function parseNorwegianWeekPartial(html, source, { anchor, venueId, id, labels =
     if (!lines.length) throw new Error(`Norwegian municipal timetable changed: no timetable under heading "${blockHeading}"`);
     blockText = lines.join("\n");
   } else {
-    const paragraphs = $("main p").toArray().map(node => $(node).text());
+    const paragraphs = root.find("p").toArray().map(node => $(node).text());
     const candidates = paragraphs.filter(text => noWeekdays.some(day => text.toLowerCase().includes(day)));
     if (candidates.length !== 1) throw new Error("Norwegian municipal timetable changed: timetable block not found");
     blockText = candidates[0];
@@ -220,19 +240,31 @@ function parseClockRange(raw) {
 }
 
 // Table timetables (Horten, Frolandia, Råholt): find the heading, then the
-// first <table> after it, and return its rows as arrays of normalised cell
-// texts (header row included). Exactly one matching heading and one table;
-// anything else throws. Callers validate the rows against their reviewed
-// shape — a changed table must throw, never publish wrong hours.
+// first <table> after it in document order, and return its rows as arrays of
+// normalised cell texts (header row included). The table is not always a
+// sibling of the heading — Horten and Frolandia wrap it in a <div> — so the
+// scan walks <main> in document order and stops at the next heading.
+// Exactly one matching heading and one table; anything else throws. Callers
+// validate the rows against their reviewed shape — a changed table must
+// throw, never publish wrong hours.
 function tableRowsAfterHeading(html, headingText) {
   const $ = load(html);
   const headings = $("main h1, main h2, main h3, main h4, main h5, main h6").toArray()
     .filter(node => normalized($(node).text()).toLowerCase().includes(headingText.toLowerCase()));
   if (headings.length !== 1) throw new Error(`Norwegian table timetable changed: heading "${headingText}" not found`);
-  let node = $(headings[0]).next();
-  while (node.length && !node.is("table")) node = node.next();
-  if (!node.length) throw new Error(`Norwegian table timetable changed: no table under heading "${headingText}"`);
-  return $(node).find("tr").toArray().map(row =>
+  const elements = $("main *").toArray();
+  const headingIndex = elements.indexOf(headings[0]);
+  let table = null;
+  for (let i = headingIndex + 1; i < elements.length; i += 1) {
+    const node = elements[i];
+    if (/^h[1-6]$/iu.test(node.tagName ?? "")) break;
+    if (node.tagName === "table") {
+      table = node;
+      break;
+    }
+  }
+  if (!table) throw new Error(`Norwegian table timetable changed: no table under heading "${headingText}"`);
+  return $(table).find("tr").toArray().map(row =>
     $(row).find("th, td").toArray().map(cell => normalized($(cell).text())));
 }
 
@@ -256,10 +288,69 @@ function tableByHeader(html, header) {
 // Mon–Fri 06:15–21:00, Sat–Sun 09:00–18:00. Last entry 1 h before closing.
 // Normally closed 17 May, 24, 25 Dec (17 May is outside this edition window).
 export const tromsobadetPoolUrl = id => id === "no-tromsobadet" ? "https://www.tromsobadet.no/apningstider" : undefined;
+// Raw-HTML validation 2026-12-09: the hours are a TABLE under "Ordinære
+// åpningstider" (Dag | Tromsøbadet | Puls treningssenter), not paragraphs —
+// the paragraph parser threw on the live page. The pool column is published;
+// the Puls gym column is a cross-check only. NOTE: the page's own JSON-LD
+// special hours say 21–23 Dec 10:00–20:00, 26–30 Dec 10:00–20:00, 31 Dec
+// 09:00–15:00, 1 Jan 09:00–18:00, 2–3 Jan 10:00–20:00 — the exceptions below
+// still close only 24–25 Dec (the round-1 reading). Do NOT extend the
+// exceptions from the JSON-LD without a review decision; the table parser
+// publishes ordinary hours for the other Christmas days until then.
+// DECISION (raw-HTML validation 2026-12-09, recorded in norway.md):
+// exceptions stay 24–25 Dec only. The visible page text supports them —
+// "Tromsøbadet er normalt stengt 17. mai, 24. desember og 25. desember" —
+// and the project rule (Pirbadet) is visible text wins over structured
+// data, which is never consulted on its own. The JSON-LD special hours
+// (21–23 Dec 10:00–20:00, 26–30 Dec 10:00–20:00, 31 Dec 09:00–15:00,
+// 1 Jan 09:00–18:00, 2–3 Jan 10:00–20:00) are dated for this Christmas,
+// so they may be current — if they are, ordinary hours published for
+// those days are wrong. Joakim to decide, with a visible-source
+// cross-check; do not seed either side from the JSON-LD alone.
+const tromsobadetReviewedWeek = [
+  [{ start: 375, end: 1260 }],
+  [{ start: 375, end: 1260 }],
+  [{ start: 375, end: 1260 }],
+  [{ start: 375, end: 1260 }],
+  [{ start: 375, end: 1260 }],
+  [{ start: 540, end: 1080 }],
+  [{ start: 540, end: 1080 }],
+];
+const tromsobadetReviewedGym = [
+  [{ start: 375, end: 1320 }],
+  [{ start: 375, end: 1320 }],
+  [{ start: 375, end: 1320 }],
+  [{ start: 375, end: 1320 }],
+  [{ start: 375, end: 1260 }],
+  [{ start: 540, end: 1200 }],
+  [{ start: 540, end: 1260 }],
+];
 export function parseTromsobadetPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2027-01-31";
-  const week = parseNorwegianWeek(html, source, { anchor: "Tromsøbadet", venueId: "no-tromsobadet", id, edition: [from, until] });
+  assertEdition(source, from, until);
+  if (id !== "no-tromsobadet") throw new Error("Not a Tromsøbadet pool");
+  const rows = tableByHeader(html, ["Dag", "Tromsøbadet", "Puls treningssenter"]);
+  if (rows.length !== 5) throw new Error("Tromsøbadet timetable changed: expected 4 timetable rows");
+  const week = Array(7).fill(null);
+  const gym = Array(7).fill(null);
+  for (const [dayCell, poolCell, gymCell] of rows.slice(1)) {
+    const days = dayIndexes(dayCell);
+    const pool = parseClockRange(poolCell);
+    const gymSlot = parseClockRange(gymCell);
+    for (const index of days) {
+      if (week[index] !== null) throw new Error("Duplicate Tromsøbadet weekday");
+      week[index] = [pool];
+      gym[index] = [gymSlot];
+    }
+  }
+  if (week.includes(null)) throw new Error("Tromsøbadet timetable is incomplete");
+  if (JSON.stringify(week) !== JSON.stringify(tromsobadetReviewedWeek)) {
+    throw new Error("Tromsøbadet timetable changed: hours differ from the reviewed week");
+  }
+  if (JSON.stringify(gym) !== JSON.stringify(tromsobadetReviewedGym)) {
+    throw new Error("Tromsøbadet timetable changed: gym hours differ from the reviewed cross-check");
+  }
   const entryWeek = week.map(slots => slots
     .map(({ start, end }) => ({ start, end: end - 60 })).filter(slot => slot.start < slot.end));
   const exceptions = ["2026-12-24", "2026-12-25"]
@@ -304,7 +395,14 @@ export const moldebadetPoolUrl = id => id === "no-moldebadet" ? "https://www.mol
 export function parseMoldebadetPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2027-01-31";
-  const week = parseNorwegianWeek(html, source, { anchor: "Moldebadet", venueId: "no-moldebadet", id, edition: [from, until] });
+  // Raw-HTML validation 2026-12-09: the ordinary hours live in ONE <p> under
+  // the "Ordinære åpningstider:" heading (day names in <strong>, lines split
+  // by <br>); the page carries several other weekday-bearing paragraphs
+  // (holiday variants, morning swim), so the heading selects the block.
+  const week = parseNorwegianWeek(html, source, {
+    anchor: "Moldebadet", venueId: "no-moldebadet", id, edition: [from, until],
+    blockHeading: "Ordinære åpningstider",
+  });
   const christmas = {
     "2026-12-23": [{ start: 660, end: 1020 }],
     "2026-12-24": [], "2026-12-25": [],
@@ -325,14 +423,61 @@ export function parseMoldebadetPool(html, source, id) {
 // 2026-12-08 21:56 UTC — resolves the chunk-5 contradiction: Mon + Wed
 // 07:00–08:30 and 15:30–17:00, Fri 07:00–08:15; Tue/Thu/Sat/Sun closed).
 // Christmas: last swim day 14 Dec, back 4 Jan.
+// Raw-HTML validation 2026-12-09: the hours live in the #aapningstider tab
+// pane, as <p><strong>Day:</strong><br>times</p> pairs — day and time on
+// separate <br> lines, and the page has no <main> — so the shared paragraph
+// parser threw. The pane also carries the Christmas sentence the exceptions
+// below rest on ("Siste åpningsdag … 14. desember. Velkommen tilbake
+// 4. januar!"); the parser requires that exact sentence, so a changed
+// Christmas closure throws instead of publishing stale exceptions.
+const bakkenteigenReviewedWeek = [
+  [{ start: 420, end: 510 }, { start: 930, end: 1020 }],
+  [],
+  [{ start: 420, end: 510 }, { start: 930, end: 1020 }],
+  [],
+  [{ start: 420, end: 495 }],
+  [],
+  [],
+];
 export const bakkenteigenPoolUrl = id => id === "no-bakkenteigen-svommehall" ? "https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold" : undefined;
 export function parseBakkenteigenPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2027-01-31";
-  const week = parseNorwegianWeek(html, source, {
-    anchor: "Bakkenteigen", venueId: "no-bakkenteigen-svommehall", id,
-    edition: [from, until], closedIfMissing: [1, 3, 5, 6],
-  });
+  assertEdition(source, from, until);
+  if (id !== "no-bakkenteigen-svommehall") throw new Error("Not a Bakkenteigen pool");
+  const $ = load(html);
+  $("br").replaceWith("\n");
+  const pane = $("#aapningstider");
+  if (!pane.length) throw new Error("Bakkenteigen timetable changed: hours tab not found");
+  const paneText = normalized(pane.text());
+  if (!paneText.toLowerCase().includes("åpningstider i svømmehallen")) throw new Error("Missing Bakkenteigen timetable page");
+  if (!paneText.includes("Siste åpningsdag for svømming før juleferien er 14. desember. Velkommen tilbake 4. januar!")) {
+    throw new Error("Bakkenteigen timetable changed: Christmas closure sentence not found");
+  }
+  if (!paneText.includes("Ordinære åpningstider:")) throw new Error("Bakkenteigen timetable changed: ordinary-hours heading not found");
+  const week = [[], [], [], [], [], [], []];
+  let seen = 0;
+  for (const node of pane.find("p").toArray()) {
+    const lines = $(node).text().split("\n").map(normalized).filter(Boolean);
+    if (lines.length !== 2) continue;
+    const [dayLine, timeLine] = lines;
+    const dayMatch = new RegExp(`^(${dayNamePattern}(?:\\s*(?:,|og|[-–])\\s*${dayNamePattern})*):?$`, "iu").exec(dayLine);
+    if (!dayMatch) continue;
+    seen += 1;
+    const days = dayIndexes(dayMatch[1]);
+    const slots = timeLine.split(/\s+og\s+/u).map(range => parseClockRange(range));
+    for (let i = 1; i < slots.length; i += 1) {
+      if (slots[i].start < slots[i - 1].end) throw new Error("Overlapping Bakkenteigen swim hours");
+    }
+    for (const index of days) {
+      if (week[index].length) throw new Error("Duplicate Bakkenteigen weekday");
+      week[index] = slots;
+    }
+  }
+  if (seen !== 2) throw new Error("Bakkenteigen timetable changed: expected two hours paragraphs");
+  if (JSON.stringify(week) !== JSON.stringify(bakkenteigenReviewedWeek)) {
+    throw new Error("Bakkenteigen timetable changed: hours differ from the reviewed week");
+  }
   return {
     hours: [timetable("Publikumsbading", "swim", week, from, until, source)],
     exceptions: dateRange("2026-12-15", "2027-01-03").map(day => closedDay(day)),
@@ -347,21 +492,67 @@ export function parseBakkenteigenPool(html, source, id) {
 // 18:00–20:00 family, 20:00–21:00 adults; Fri 09:00–10:30 pensioners.
 // Mon/Wed/Sat/Sun closed. Christmas hours unpublished — edition ends
 // 2026-12-20.
-const langevagLabels = {
-  familiebading: { note: "Familiebading" },
-  voksne: { note: "Voksne", restricted: true },
-  morgensvømming: { note: "Morgensvømming" },
-  "småbarnsbading": { note: "Småbarnsbading 0–4 år", restricted: true },
-  pensjonistbading: { note: "Pensjonistbading", restricted: true },
+// Raw-HTML validation 2026-12-09: the hours are three small TABLES, one per
+// weekday, with the weekday in the table <caption> ("Tirsdager",
+// "Torsdager", "Fredager") and rows [time, label]. A fourth table is the
+// price list. Live labels differ from the round-1 reading ("Kun voksne",
+// "Morgenbading", "Småbarnsbading (0-4 år)") and are mapped to the reviewed
+// session vocabulary below. No table means closed that day.
+const langevagLiveLabels = {
+  "familiebading": { note: "Familiebading" },
+  "kun voksne": { note: "Voksne", restricted: true },
+  "morgenbading": { note: "Morgensvømming" },
+  "småbarnsbading (0-4 år)": { note: "Småbarnsbading 0–4 år", restricted: true },
+  "pensjonistbading": { note: "Pensjonistbading", restricted: true },
 };
+const langevagCaptionDays = { "tirsdager": 1, "torsdager": 3, "fredager": 4 };
+const langevagReviewedWeek = [
+  [],
+  [{ start: 600, end: 720, note: "Familiebading" }, { start: 1140, end: 1200, note: "Familiebading" }, { start: 1200, end: 1260, restricted: true, note: "Voksne" }],
+  [],
+  [{ start: 360, end: 450, note: "Morgensvømming" }, { start: 1020, end: 1080, restricted: true, note: "Småbarnsbading 0–4 år" }, { start: 1080, end: 1200, note: "Familiebading" }, { start: 1200, end: 1260, restricted: true, note: "Voksne" }],
+  [{ start: 540, end: 630, restricted: true, note: "Pensjonistbading" }],
+  [],
+  [],
+];
 export const langevagPoolUrl = id => id === "no-langevag-rode-kors-basseng" ? "https://www.rodekors.no/lokalforeninger/more-og-romsdal/langevag/" : undefined;
 export function parseLangevagPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2026-12-20";
-  const week = parseNorwegianWeek(html, source, {
-    anchor: "Langevåg", venueId: "no-langevag-rode-kors-basseng", id,
-    edition: [from, until], closedIfMissing: [0, 2, 5, 6], labels: langevagLabels,
-  });
+  assertEdition(source, from, until);
+  if (id !== "no-langevag-rode-kors-basseng") throw new Error("Not a Langevåg pool");
+  const $ = load(html);
+  if (!normalized($("main").text()).toLowerCase().includes("langevåg")) throw new Error("Missing Langevåg timetable page");
+  const captions = $("main table").toArray().map(table => normalized($(table).find("caption").text()).toLowerCase());
+  const wanted = Object.keys(langevagCaptionDays).sort();
+  const found = captions.filter(caption => Object.hasOwn(langevagCaptionDays, caption)).sort();
+  if (JSON.stringify(found) !== JSON.stringify(wanted)) {
+    throw new Error("Langevåg timetable changed: expected one hours table per weekday (Tirsdager, Torsdager, Fredager)");
+  }
+  if (JSON.stringify([...captions].sort()) !== JSON.stringify([...wanted, "priser"].sort())) {
+    throw new Error("Langevåg timetable changed: unexpected table on the page");
+  }
+  const week = [[], [], [], [], [], [], []];
+  for (const table of $("main table").toArray()) {
+    const caption = normalized($(table).find("caption").text()).toLowerCase();
+    const index = langevagCaptionDays[caption];
+    if (index === undefined) continue;
+    for (const row of $(table).find("tr").toArray()) {
+      const cells = $(row).find("td").toArray().map(cell => normalized($(cell).text()));
+      if (cells.length !== 2) throw new Error("Langevåg timetable changed: expected [time, label] rows");
+      const [timeCell, labelCell] = cells;
+      const spec = langevagLiveLabels[labelCell.toLowerCase()];
+      if (!spec) throw new Error(`Unreviewed Langevåg swim session label: ${labelCell}`);
+      const { start, end } = parseClockRange(timeCell);
+      week[index].push({ start, end, ...(spec.restricted ? { restricted: true } : {}), ...(spec.note ? { note: spec.note } : {}) });
+    }
+    for (let i = 1; i < week[index].length; i += 1) {
+      if (week[index][i].start < week[index][i - 1].end) throw new Error("Overlapping Langevåg swim hours");
+    }
+  }
+  if (JSON.stringify(week) !== JSON.stringify(langevagReviewedWeek)) {
+    throw new Error("Langevåg timetable changed: hours differ from the reviewed week");
+  }
   return { hours: [timetable("Publikumsbading", "swim", week, from, until, source)], exceptions: [] };
 }
 
@@ -375,20 +566,96 @@ export function parseLangevagPool(html, source, id) {
 // 11:00–17:00 family swim. Wed 19:00–20:00 water aerobics runs inside the
 // swimmers-only slot and is not a separate interval. Christmas hours
 // unpublished — edition ends 2026-12-20.
-const lofotenLabels = {
-  familiebading: { note: "Familiebading" },
-  "kun svømmere": { note: "Kun svømmere", restricted: true },
-  pensjonistbading: { note: "Pensjonistbading", restricted: true },
-  morgensvømming: { note: "Morgensvømming" },
+// Raw-HTML validation 2026-12-09: the hours are a <ul> under the heading
+// "Åpningstider Lofoten Arena" (Squarespace). Each <li> starts with a
+// <strong> weekday part, then one or more "HH:MM-HH:MM Label." segments
+// separated by ". " — the shared paragraph parser threw (several candidate
+// paragraphs, two segments per line). A day may appear twice (the Tuesday
+// pensioners line adds to the Mon–Fri line), so slots accumulate per day.
+// Live labels differ from the round-1 reading ("Familiesvømming",
+// "Kun for svømmere", "Honnør-/pensjonistsvømming") and are mapped to the
+// reviewed session vocabulary below. "Vannaerobic" is NOT a separate
+// interval: it runs inside the 19:00–21:00 swimmers-only slot, so the
+// parser asserts containment and drops it.
+const lofotenLiveLabels = {
+  "familiesvømming": { note: "Familiebading" },
+  "kun for svømmere": { note: "Kun svømmere", restricted: true },
+  "honnør-/pensjonistsvømming": { note: "Pensjonistbading", restricted: true },
+  "morgensvømming": { note: "Morgensvømming" },
 };
+const lofotenReviewedWeek = [
+  [{ start: 960, end: 1140, note: "Familiebading" }, { start: 1140, end: 1260, restricted: true, note: "Kun svømmere" }],
+  [{ start: 840, end: 930, restricted: true, note: "Pensjonistbading" }, { start: 960, end: 1140, note: "Familiebading" }, { start: 1140, end: 1260, restricted: true, note: "Kun svømmere" }],
+  [{ start: 390, end: 480, note: "Morgensvømming" }, { start: 960, end: 1140, note: "Familiebading" }, { start: 1140, end: 1260, restricted: true, note: "Kun svømmere" }],
+  [{ start: 960, end: 1140, note: "Familiebading" }, { start: 1140, end: 1260, restricted: true, note: "Kun svømmere" }],
+  [{ start: 390, end: 480, note: "Morgensvømming" }, { start: 960, end: 1140, note: "Familiebading" }, { start: 1140, end: 1260, restricted: true, note: "Kun svømmere" }],
+  [{ start: 600, end: 1020, note: "Familiebading" }],
+  [{ start: 660, end: 1020, note: "Familiebading" }],
+];
 export const lofotenArenaPoolUrl = id => id === "no-leknes-svommehall" ? "https://www.lofotenarena.com/apningstider" : undefined;
 export function parseLofotenArenaPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2026-12-20";
-  const week = parseNorwegianWeek(html, source, {
-    anchor: "Lofoten Arena", venueId: "no-leknes-svommehall", id,
-    edition: [from, until], labels: lofotenLabels,
-  });
+  assertEdition(source, from, until);
+  if (id !== "no-leknes-svommehall") throw new Error("Not a Lofoten Arena pool");
+  const $ = load(html);
+  $("br").replaceWith("\n");
+  if (!normalized($("main").text()).toLowerCase().includes("lofoten arena")) throw new Error("Missing Lofoten Arena timetable page");
+  const headings = $("main h1, main h2, main h3, main h4, main h5, main h6").toArray()
+    .filter(node => normalized($(node).text()).toLowerCase().includes("åpningstider lofoten arena"));
+  if (headings.length !== 1) throw new Error("Lofoten Arena timetable changed: heading not found");
+  let list = null;
+  let node = $(headings[0]).next();
+  while (node.length && !/^h[1-6]$/iu.test(node[0].tagName ?? "")) {
+    if (node.is("ul")) {
+      if (list) throw new Error("Lofoten Arena timetable changed: expected exactly one hours list");
+      list = node;
+    }
+    node = node.next();
+  }
+  if (!list) throw new Error("Lofoten Arena timetable changed: no hours list under the heading");
+  const items = list.find("li").toArray().map(li => $(li).text());
+  if (items.length !== 6) throw new Error("Lofoten Arena timetable changed: expected 6 timetable lines");
+  const week = [[], [], [], [], [], [], []];
+  for (const item of items) {
+    const lines = item.split("\n").map(normalized).filter(Boolean);
+    if (!lines.length) throw new Error("Lofoten Arena timetable changed: empty timetable line");
+    const days = dayIndexes(lines[0]);
+    for (const raw of lines.slice(1)) {
+      for (const segment of raw.split(/\.\s+/u).map(normalized).filter(Boolean)) {
+        const text = segment.replace(/\.$/u, "");
+        const match = /^(\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2})\s+(.+)$/u.exec(text);
+        if (!match) throw new Error(`Lofoten Arena timetable changed: ${segment}`);
+        const [, range, label] = match;
+        if (label.toLowerCase() === "vannaerobic") {
+          // Water aerobics runs inside the swimmers-only slot; it must be
+          // contained in an already-parsed slot for every listed day.
+          const { start, end } = parseClockRange(range);
+          for (const index of days) {
+            if (!week[index].some(slot => slot.start <= start && slot.end >= end)) {
+              throw new Error("Lofoten Arena timetable changed: Vannaerobic outside the swimmers-only slot");
+            }
+          }
+          continue;
+        }
+        const spec = lofotenLiveLabels[label.toLowerCase()];
+        if (!spec) throw new Error(`Unreviewed Lofoten Arena swim session label: ${label}`);
+        const { start, end } = parseClockRange(range);
+        for (const index of days) {
+          week[index].push({ start, end, ...(spec.restricted ? { restricted: true } : {}), ...(spec.note ? { note: spec.note } : {}) });
+        }
+      }
+    }
+  }
+  for (const slots of week) {
+    slots.sort((a, b) => a.start - b.start);
+    for (let i = 1; i < slots.length; i += 1) {
+      if (slots[i].start < slots[i - 1].end) throw new Error("Overlapping Lofoten Arena swim hours");
+    }
+  }
+  if (JSON.stringify(week) !== JSON.stringify(lofotenReviewedWeek)) {
+    throw new Error("Lofoten Arena timetable changed: hours differ from the reviewed week");
+  }
   return { hours: [timetable("Publikumsbading", "swim", week, from, until, source)], exceptions: [] };
 }
 
@@ -396,12 +663,77 @@ export function parseLofotenArenaPool(html, source, id) {
 // Hours verified 2026-12-08 (osbadet.no/opningstider): Mon/Tue/Thu
 // 08:30–21:00, Wed 06:30–21:00, Fri 08:30–20:00, Sat–Sun 10:00–17:00.
 // Holiday hours differ and were not captured — edition ends 2026-12-20.
+// Raw-HTML validation 2026-12-09: the hours are a Wix repeater — each
+// <div role="listitem"> holds a day <p> and a time <p> — not paragraphs, so
+// the paragraph parser threw. The page carries TWO repeaters with the same
+// times: the ordinary one (days split Sat/Sun) and a holiday one (a single
+// "Helg" row, which is not a parseable day). The parser tries every repeater
+// group on the page and requires exactly one to parse into a complete week
+// matching the reviewed week below; anything else throws.
+const osbadetReviewedWeek = [
+  [{ start: 510, end: 1260 }],
+  [{ start: 510, end: 1260 }],
+  [{ start: 390, end: 1260 }],
+  [{ start: 510, end: 1260 }],
+  [{ start: 510, end: 1200 }],
+  [{ start: 600, end: 1020 }],
+  [{ start: 600, end: 1020 }],
+];
 export const osbadetPoolUrl = id => id === "no-osbadet" ? "https://www.osbadet.no/opningstider" : undefined;
 export function parseOsbadetPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2026-12-20";
-  const week = parseNorwegianWeek(html, source, { anchor: "Osbadet", venueId: "no-osbadet", id, edition: [from, until] });
-  return { hours: [timetable("Publikumsbading", "swim", week, from, until, source)], exceptions: [] };
+  assertEdition(source, from, until);
+  if (id !== "no-osbadet") throw new Error("Not an Osbadet pool");
+  const $ = load(html);
+  if (!normalized($("main").text()).toLowerCase().includes("osbadet")) throw new Error("Missing Osbadet timetable page");
+  const items = $("main div[role=\"listitem\"]").toArray();
+  if (!items.length) throw new Error("Osbadet timetable changed: no hours repeater found");
+  const groups = new Map();
+  for (const item of items) {
+    const key = $(item).parent()[0];
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  const parsedWeeks = [];
+  for (const group of groups.values()) {
+    try {
+      const week = Array(7).fill(null);
+      for (const item of group) {
+        const texts = $(item).find("p").toArray().map(p => normalized($(p).text()));
+        if (texts.length !== 2) {
+          // The repeater ends with a note item ("Alle må opp av bassenget
+          // 15 min før stengetid …") that has no times; anything else that
+          // is not a day/time row still throws. (The note's empty
+          // paragraphs hold zero-width spaces, so match on the two
+          // sentences rather than the exact joined text.)
+          const note = texts.join(" ");
+          if (!note.includes("Alle må opp av bassenget 15 min før stengetid")
+            || !note.includes("Vekeplan i mobilversjon er best \"vannrett\"")) {
+            throw new Error(`Osbadet timetable changed: unexpected repeater row ${note}`);
+          }
+          continue;
+        }
+        const [dayCell, timeCell] = texts;
+        const days = nynorskDayIndexes(dayCell);
+        const slot = parseClockRange(timeCell);
+        for (const index of days) {
+          if (week[index] !== null) throw new Error("Duplicate Osbadet weekday");
+          week[index] = [slot];
+        }
+      }
+      if (week.includes(null)) throw new Error("Osbadet timetable is incomplete");
+      parsedWeeks.push(week);
+    } catch {
+      // A repeater that is not a complete ordinary week (the holiday one
+      // with its "Helg" row) is skipped, not published.
+    }
+  }
+  if (parsedWeeks.length !== 1) throw new Error("Osbadet timetable changed: expected exactly one complete hours repeater");
+  if (JSON.stringify(parsedWeeks[0]) !== JSON.stringify(osbadetReviewedWeek)) {
+    throw new Error("Osbadet timetable changed: hours differ from the reviewed week");
+  }
+  return { hours: [timetable("Publikumsbading", "swim", parsedWeeks[0], from, until, source)], exceptions: [] };
 }
 
 // --- Voldabadet (Volda) ------------------------------------------------------
@@ -413,18 +745,85 @@ export function parseOsbadetPool(html, source, id) {
 // Closure rumours are unconfirmed — the parser publishes the official hours
 // and throws on any change. Edition ends 2027-01-03 (end of the captured
 // Christmas schedule).
-const voldabadetLabels = {
-  damer: { note: "Damer 18+", restricted: true },
-  herrer: { note: "Herrer 18+", restricted: true },
-};
+// Raw-HTML validation 2026-12-09: the hours are ONE <p> under the "Opningstider
+// 2026" heading, with Nynorsk day names in <strong> on their own <br> lines
+// ("MÅNDAG" / "STENGT. ⛔", "TYSDAG:" / "06.30 – 08.00: Morgonsymjing …")
+// and "Roleg"/"Action" sub-segments inside the "Publikumstid" slot. The
+// shared paragraph parser needs day + time on one line, so this dedicated
+// parser walks the <br> lines: a day-only line sets the current day, a
+// time line adds a slot, "STENGT." closes the day. Roleg/Action segments
+// must sit inside the day's Publikumstid slot and are dropped, not
+// published as separate slots. "Morgonsymjing" and "Publikumstid" publish
+// as plain slots, matching the reviewed week.
+const voldabadetReviewedWeek = [
+  [],
+  [{ start: 390, end: 480 }, { start: 1020, end: 1230 }],
+  [{ start: 930, end: 1050 }, { start: 1200, end: 1290, restricted: true, note: "Damer 18+" }],
+  [{ start: 390, end: 480 }, { start: 1230, end: 1305, restricted: true, note: "Herrer 18+" }],
+  [{ start: 960, end: 1200 }],
+  [{ start: 660, end: 900 }],
+  [{ start: 660, end: 1020 }],
+];
 export const voldabadetPoolUrl = id => id === "no-voldabadet" ? "https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx" : undefined;
 export function parseVoldabadetPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2027-01-03";
-  const week = parseNorwegianWeek(html, source, {
-    anchor: "Voldabadet", venueId: "no-voldabadet", id,
-    edition: [from, until], closedIfMissing: [0], labels: voldabadetLabels,
-  });
+  assertEdition(source, from, until);
+  if (id !== "no-voldabadet") throw new Error("Not a Voldabadet pool");
+  const $ = load(html);
+  $("br").replaceWith("\n");
+  if (!normalized($("body").text()).toLowerCase().includes("voldabadet")) throw new Error("Missing Voldabadet timetable page");
+  const paragraphs = $("main p").toArray()
+    .map(node => $(node).text())
+    .filter(text => /måndag/iu.test(text) && /tysdag/iu.test(text));
+  if (paragraphs.length !== 1) throw new Error("Voldabadet timetable changed: hours paragraph not found");
+  const week = Array(7).fill(null);
+  let current = null;
+  for (const raw of paragraphs[0].split("\n").map(normalized).filter(Boolean)) {
+    const dayMatch = new RegExp(`^(${nynorskDayPattern}):?$`, "iu").exec(raw);
+    if (dayMatch) {
+      current = nynorskDayIndexes(dayMatch[1])[0];
+      if (week[current] !== null) throw new Error("Duplicate Voldabadet weekday");
+      week[current] = [];
+      continue;
+    }
+    if (/^stengt\.?/iu.test(raw)) {
+      if (current === null) throw new Error("Voldabadet timetable changed: closed line before any weekday");
+      continue;
+    }
+    const slotMatch = /^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*:\s*(.+)$/u.exec(raw);
+    if (!slotMatch) throw new Error(`Voldabadet timetable changed: ${raw}`);
+    if (current === null) throw new Error("Voldabadet timetable changed: session line before any weekday");
+    const [, range, label] = slotMatch;
+    const { start, end } = parseClockRange(range);
+    const labelText = normalized(label).toLowerCase();
+    if (labelText === "roleg" || labelText === "action") {
+      if (!week[current].some(slot => slot.start <= start && slot.end >= end)) {
+        throw new Error("Voldabadet timetable changed: Roleg/Action outside the public swim slot");
+      }
+      continue;
+    }
+    if (labelText.startsWith("morgonsymjing") || labelText.startsWith("publikumstid")) {
+      week[current].push({ start, end });
+    } else if (labelText.startsWith("damesymjing")) {
+      if (labelText !== "damesymjing (kun for kvinner over 18 år)") throw new Error(`Unreviewed Voldabadet swim session label: ${label}`);
+      week[current].push({ start, end, restricted: true, note: "Damer 18+" });
+    } else if (labelText.startsWith("karasymjing")) {
+      if (labelText !== "karasymjing (kun for menn over 18 år)") throw new Error(`Unreviewed Voldabadet swim session label: ${label}`);
+      week[current].push({ start, end, restricted: true, note: "Herrer 18+" });
+    } else {
+      throw new Error(`Unreviewed Voldabadet swim session label: ${label}`);
+    }
+  }
+  if (week.includes(null)) throw new Error("Voldabadet timetable is incomplete");
+  for (const slots of week) {
+    for (let i = 1; i < slots.length; i += 1) {
+      if (slots[i].start < slots[i - 1].end) throw new Error("Overlapping Voldabadet swim hours");
+    }
+  }
+  if (JSON.stringify(week) !== JSON.stringify(voldabadetReviewedWeek)) {
+    throw new Error("Voldabadet timetable changed: hours differ from the reviewed week");
+  }
   const christmas = {
     "2026-12-22": [{ start: 480, end: 600 }, { start: 840, end: 1080 }],
     "2026-12-23": [{ start: 540, end: 780 }],
@@ -721,14 +1120,45 @@ export function parseHoyangerbadetPool(html, source, id) {
 // Hours verified 2026-12-08 (vennesla.kommune.no/.../svommehall/): Tue/Wed/Fri
 // 15:00–20:30, Thu 06:00–07:45 + 15:00–20:30, Sat–Sun 11:00–17:30, Mon
 // closed. Christmas hours unpublished — edition ends 2026-12-20.
-export const venneslaPoolUrl = id => id === "no-vennesla-svommehall" ? "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/" : undefined;
+// Raw-HTML validation 2026-12-09: the parent page carries NO hours — the
+// timetable is a table (Dag | Klokkeslett) on the "Åpningstider og priser"
+// sub-page, so the parser URL points there. "Stengt" is a closed day;
+// "06:00–07:45 og 15:00–20:30" splits into two slots.
+const venneslaReviewedWeek = [
+  [],
+  [{ start: 900, end: 1230 }],
+  [{ start: 900, end: 1230 }],
+  [{ start: 360, end: 465 }, { start: 900, end: 1230 }],
+  [{ start: 900, end: 1230 }],
+  [{ start: 660, end: 1050 }],
+  [{ start: 660, end: 1050 }],
+];
+export const venneslaPoolUrl = id => id === "no-vennesla-svommehall" ? "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/apningstider-og-priser/" : undefined;
 export function parseVenneslaPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2026-12-20";
-  const week = parseNorwegianWeek(html, source, {
-    anchor: "Vennesla", venueId: "no-vennesla-svommehall", id,
-    edition: [from, until], closedIfMissing: [0],
-  });
+  assertEdition(source, from, until);
+  if (id !== "no-vennesla-svommehall") throw new Error("Not a Vennesla pool");
+  const rows = tableByHeader(html, ["Dag", "Klokkeslett"]);
+  if (rows.length !== 8) throw new Error("Vennesla timetable changed: expected 7 timetable rows");
+  const week = Array(7).fill(null);
+  for (const [dayCell, timeCell] of rows.slice(1)) {
+    const index = noWeekdays.indexOf(dayCell.toLowerCase());
+    if (index < 0) throw new Error(`Unknown Vennesla weekday: ${dayCell}`);
+    if (week[index] !== null) throw new Error("Duplicate Vennesla weekday");
+    if (/^stengt$/iu.test(timeCell)) {
+      week[index] = [];
+      continue;
+    }
+    week[index] = timeCell.split(/\s+og\s+/u).map(range => parseClockRange(range));
+    for (let i = 1; i < week[index].length; i += 1) {
+      if (week[index][i].start < week[index][i - 1].end) throw new Error("Overlapping Vennesla swim hours");
+    }
+  }
+  if (week.includes(null)) throw new Error("Vennesla timetable is incomplete");
+  if (JSON.stringify(week) !== JSON.stringify(venneslaReviewedWeek)) {
+    throw new Error("Vennesla timetable changed: hours differ from the reviewed week");
+  }
   return { hours: [timetable("Publikumsbading", "swim", week, from, until, source)], exceptions: [] };
 }
 
@@ -821,8 +1251,16 @@ export function parsePirbadetPool(html, source, id) {
 // The 25 Dec "Bade-disco" family event listed by Sognasamla (round 2 §17)
 // is NOT seeded: the official page says closed 23–25 Dec. The Sognasamla
 // page returned HTTP 403 when re-checked in round 3.
-export const lustrabadetPoolUrl = id => id === "no-lustrabadet" ? "https://www.lustrabadet.no/opningstider" : undefined;
-const lustrabadetLabels = { "(morgonsvømming)": { note: "Morgensvømming" } };
+// Raw-HTML validation 2026-12-09: the ordinary hours are pairs of <p>s
+// under the exact heading "Opningstider" (Squarespace): a day <p>
+// ("Måndag og torsdag") then one or two time <p>s ("15:00 - 20:30",
+// "06:30 - 08:30 (morgonsymjing)" + "12:00 - 20:30"). Day and time are
+// never on one line, so the shared paragraph parser threw. The heading
+// match is exact: the page also has "Spesielle opningstider 2026", whose
+// December list was spot-checked against the Christmas map below
+// (21–22 Dec 10:00–18:00, 23–25 Dec closed, 28–30 Dec 10:00–18:00,
+// 31 Dec 10:00–17:00 — matches; 26–27 Dec stay ordinary by inference).
+const lustrabadetLabels = { "(morgonsymjing)": { note: "Morgensvømming" } };
 const lustrabadetReviewedWeek = [
   [{ start: 900, end: 1230 }],
   [{ start: 600, end: 1230 }],
@@ -832,13 +1270,44 @@ const lustrabadetReviewedWeek = [
   [{ start: 600, end: 1020 }],
   [{ start: 600, end: 1020 }],
 ];
+export const lustrabadetPoolUrl = id => id === "no-lustrabadet" ? "https://www.lustrabadet.no/opningstider" : undefined;
 export function parseLustrabadetPool(html, source, id) {
   const from = "2026-12-08";
   const until = "2027-01-31";
-  const week = parseNorwegianWeek(html, source, {
-    anchor: "Lustrabadet", venueId: "no-lustrabadet", id, edition: [from, until],
-    labels: lustrabadetLabels,
-  });
+  assertEdition(source, from, until);
+  if (id !== "no-lustrabadet") throw new Error("Not a Lustrabadet pool");
+  const $ = load(html);
+  if (!normalized($("body").text()).toLowerCase().includes("lustrabadet")) throw new Error("Missing Lustrabadet timetable page");
+  const headings = $("main h1, main h2, main h3, main h4, main h5, main h6").toArray()
+    .filter(node => normalized($(node).text()) === "Opningstider");
+  if (headings.length !== 1) throw new Error("Lustrabadet timetable changed: heading \"Opningstider\" not found");
+  const paragraphs = [];
+  let node = $(headings[0]).next();
+  while (node.length && !/^h[1-6]$/iu.test(node[0].tagName ?? "")) {
+    if (node.is("p")) paragraphs.push(normalized($(node).text()));
+    node = node.next();
+  }
+  const week = Array(7).fill(null);
+  let current = null;
+  for (const raw of paragraphs) {
+    const dayMatch = new RegExp(`^(${nynorskDayPattern}(?:\\s*(?:,|og|[-–])\\s*${nynorskDayPattern})*)$`, "iu").exec(raw);
+    if (dayMatch) {
+      const days = nynorskDayIndexes(dayMatch[1]);
+      if (days.some(index => week[index] !== null)) throw new Error("Duplicate Lustrabadet weekday");
+      current = days;
+      for (const index of days) week[index] = [];
+      continue;
+    }
+    if (current === null) throw new Error(`Lustrabadet timetable changed: ${raw}`);
+    const slot = parseSlot(raw, lustrabadetLabels);
+    for (const index of current) week[index].push(slot);
+  }
+  if (week.includes(null)) throw new Error("Lustrabadet timetable is incomplete");
+  for (const slots of week) {
+    for (let i = 1; i < slots.length; i += 1) {
+      if (slots[i].start < slots[i - 1].end) throw new Error("Overlapping Lustrabadet swim hours");
+    }
+  }
   if (JSON.stringify(week) !== JSON.stringify(lustrabadetReviewedWeek)) {
     throw new Error("Lustrabadet timetable changed: hours differ from the reviewed week");
   }
@@ -1083,6 +1552,30 @@ export function parseFrolandiaPool(html, source, id) {
   if (rows.length !== 9) throw new Error("Frolandia timetable changed: expected 8 timetable rows");
   const week = Array(7).fill(null);
   for (const [dayCell, morningCell, eveningCell] of rows.slice(1)) {
+    // Sub-row first: on the live page it REPEATS the weekday in the day
+    // cell ("Tirsdag | ** Voksensvømming | 17:00 - 20:00"), so the marker
+    // is the "** Voksensvømming" morning cell, not an empty day cell.
+    if (normalized(morningCell) === "** Voksensvømming") {
+      const part = frolandiaCell(eveningCell);
+      if (!part || part.kind) throw new Error("Frolandia timetable changed: sub-row session not a plain interval");
+      const daySlots = week.flat().filter(Boolean);
+      const split = daySlots.find(slot => slot.__split);
+      if (!split) throw new Error("Frolandia timetable changed: sub-row without a split evening");
+      if (part.slot.start < split.start || part.slot.end !== split.end) {
+        throw new Error("Frolandia timetable changed: sub-row outside the split evening");
+      }
+      const index = week.findIndex(slots => slots?.some(slot => slot.__split));
+      week[index] = week[index].map(slot => {
+        if (!slot.__split) return slot;
+        const { __split, ...rest } = slot;
+        return rest;
+      });
+      const publicSlot = { start: split.start, end: part.slot.start };
+      const restrictedSlot = { ...part.slot, restricted: true, note: "KUN voksensvømming" };
+      week[index] = [...week[index].filter(slot => slot.start !== split.start), publicSlot, restrictedSlot]
+        .sort((a, b) => a.start - b.start);
+      continue;
+    }
     if (dayCell) {
       const index = noWeekdays.indexOf(dayCell.toLowerCase());
       if (index < 0) throw new Error(`Unknown Frolandia weekday: ${dayCell}`);
@@ -1104,26 +1597,7 @@ export function parseFrolandiaPool(html, source, id) {
         }
       }
     } else {
-      // Sub-row: the Tuesday adults-only part ("** Voksensvømming", 17:00–20:00).
-      if (normalized(morningCell) !== "** Voksensvømming") throw new Error(`Frolandia timetable changed: unexpected sub-row ${morningCell}`);
-      const part = frolandiaCell(eveningCell);
-      if (!part || part.kind) throw new Error("Frolandia timetable changed: sub-row session not a plain interval");
-      const daySlots = week.flat().filter(Boolean);
-      const split = daySlots.find(slot => slot.__split);
-      if (!split) throw new Error("Frolandia timetable changed: sub-row without a split evening");
-      if (part.slot.start < split.start || part.slot.end !== split.end) {
-        throw new Error("Frolandia timetable changed: sub-row outside the split evening");
-      }
-      const index = week.findIndex(slots => slots?.some(slot => slot.__split));
-      week[index] = week[index].map(slot => {
-        if (!slot.__split) return slot;
-        const { __split, ...rest } = slot;
-        return rest;
-      });
-      const publicSlot = { start: split.start, end: part.slot.start };
-      const restrictedSlot = { ...part.slot, restricted: true, note: "KUN voksensvømming" };
-      week[index] = [...week[index].filter(slot => slot.start !== split.start), publicSlot, restrictedSlot]
-        .sort((a, b) => a.start - b.start);
+      throw new Error(`Frolandia timetable changed: unexpected sub-row ${morningCell}`);
     }
   }
   for (let index = 0; index < 7; index += 1) {
@@ -1350,9 +1824,11 @@ export function parseHitrahallenPool(html, source, id) {
   const until = "2026-12-23";
   const expanded = hitrahallenAbbreviations.reduce(
     (text, [pattern, replacement]) => text.replace(pattern, replacement), html);
+  // Raw-HTML validation 2026-12-09: the page has no <main> (WordPress
+  // tagdiv theme), so the week parser reads <body> instead.
   const week = parseNorwegianWeek(expanded, source, {
     anchor: "Hitrahallen", venueId: "no-hitrahallen-svommebasseng", id, edition: [from, until],
-    blockHeading: "SVØMMEHALL",
+    blockHeading: "SVØMMEHALL", scope: "body",
   });
   if (JSON.stringify(week) !== JSON.stringify(hitrahallenReviewedWeek)) {
     throw new Error("Hitrahallen timetable changed: hours differ from the reviewed week");
@@ -1421,8 +1897,10 @@ export function parseKippermoenPool(html, source, id) {
   const lines = [];
   let node = $(headings[0]).next();
   while (node.length && !/^h[1-6]$/iu.test(node[0].tagName ?? "")) {
+    // Only the <ul> list is the Christmas list. A trailing note paragraph
+    // ("Qvales mestringshus har siste åpningsdag …") follows the list on the
+    // live page and must not be parsed as a timetable line.
     if (node.is("ul, ol")) node.find("li").each((_, li) => lines.push(normalized($(li).text())));
-    if (node.is("p")) lines.push(normalized($(node).text()));
     node = node.next();
   }
   if (!lines.length) throw new Error("Kippermoen timetable changed: no Christmas list found");

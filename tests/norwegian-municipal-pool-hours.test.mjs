@@ -20,20 +20,98 @@ import {
 } from "../scripts/norwegian-municipal-pool-hours.mjs";
 
 const source = { url: "https://example.test/no", checkedAt: "2026-12-08T17:00:00Z" };
-// Every fixture below holds ONLY what the research captured 2026-12-08/09
-// (rendered text from the official operator/municipal pages, reshaped into
-// the <main><p> day-line form the parsers accept). Nothing is invented:
-// a day, slot or label that was not captured does not appear here, and the
-// parsers must throw on a live page that differs. HTML selectors are DRAFT
-// placeholders — they need Lenovo raw-HTML validation before wiring.
-const tromsoHtml = `<main><h2>Tromsøbadet</h2><p>Mandag - fredag 06.15–21.00<br>Lørdag - søndag 09.00–18.00</p></main>`;
+// Every fixture below mirrors the REAL raw-HTML shape of the official page,
+// as fetched 2026-12-08/09 and validated against live HTML
+// (~/workspace/voltura-swim-work/raw-html-validation-2026-12-09/norway/).
+// Nothing is invented: a day, slot or label that was not captured does not
+// appear here, and the parsers must throw on a live page that differs.
+// Fixtures are trimmed to the block each parser reads, keeping the exact
+// tags, headings and attributes the selectors depend on.
+// Raw-HTML validation status per venue is in norway.md in that directory:
+// 24/29 parsers PASS against live raw HTML; Jessheimbadet, Nes,
+// Orklandbadet, Ringeriksbadet and Høyangerbadet are still UNVERIFIED
+// (no hours in the raw HTML — JS-rendered), so their fixtures stay in the
+// old placeholder form until a rendered-DOM fetch validates them.
+const tromsoHtml = `<main><h2>Ordinære åpningstider</h2>
+<table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
+<tr><td>Mandag–torsdag</td><td>06:15–21:00</td><td>06:15–22:00</td></tr>
+<tr><td>Fredag</td><td>06:15–21:00</td><td>06:15–21:00</td></tr>
+<tr><td>Lørdag</td><td>09:00–18:00</td><td>09:00–20:00</td></tr>
+<tr><td>Søndag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>
+</tbody></table></main>`;
 const jessheimHtml = `<main><h2>Jessheimbadet</h2><p>Mandag - onsdag 06.00–20.30<br>Torsdag 10.00–21.30<br>Fredag 06.00–20.30<br>Lørdag - søndag 09.00–16.30</p></main>`;
-const moldeHtml = `<main><h2>Moldebadet</h2><p>Mandag 14.00–20.00<br>Tirsdag - fredag 11.00–20.00<br>Lørdag - søndag 11.00–17.00</p></main>`;
-const bakkenteigenHtml = `<main><h2>Bakkenteigen svømmehall</h2><p>Mandag 07.00–08.30 og 15.30–17.00<br>Onsdag 07.00–08.30 og 15.30–17.00<br>Fredag 07.00–08.15</p></main>`;
-const langevagHtml = `<main><h2>Langevåg Røde Kors-basseng</h2><p>Tirsdag 10.00–12.00 familiebading og 19.00–20.00 familiebading og 20.00–21.00 voksne<br>Torsdag 06.00–07.30 morgensvømming og 17.00–18.00 småbarnsbading og 18.00–20.00 familiebading og 20.00–21.00 voksne<br>Fredag 09.00–10.30 pensjonistbading</p></main>`;
-const lofotenHtml = `<main><h2>Lofoten Arena</h2><p>Mandag 16.00–19.00 familiebading og 19.00–21.00 kun svømmere<br>Tirsdag 14.00–15.30 pensjonistbading og 16.00–19.00 familiebading og 19.00–21.00 kun svømmere<br>Onsdag 06.30–08.00 morgensvømming og 16.00–19.00 familiebading og 19.00–21.00 kun svømmere<br>Torsdag 16.00–19.00 familiebading og 19.00–21.00 kun svømmere<br>Fredag 06.30–08.00 morgensvømming og 16.00–19.00 familiebading og 19.00–21.00 kun svømmere<br>Lørdag 10.00–17.00 familiebading<br>Søndag 11.00–17.00 familiebading</p></main>`;
-const osbadetHtml = `<main><h2>Osbadet</h2><p>Mandag, tirsdag og torsdag 08.30–21.00<br>Onsdag 06.30–21.00<br>Fredag 08.30–20.00<br>Lørdag - søndag 10.00–17.00</p></main>`;
-const voldabadetHtml = `<main><h2>Voldabadet</h2><p>Tirsdag 06.30–08.00 og 17.00–20.30<br>Onsdag 15.30–17.30 og 20.00–21.30 damer<br>Torsdag 06.30–08.00 og 20.30–21.45 herrer<br>Fredag 16.00–20.00<br>Lørdag 11.00–15.00<br>Søndag 11.00–17.00</p></main>`;
+// Moldebadet fixture: the ordinary hours are ONE <p> under the
+// "Ordinære åpningstider:" heading (day names in <strong>, <br> lines).
+// The morning-swim paragraph after the next heading is kept as a decoy:
+// the parser must select the block by heading, not by any weekday line.
+const moldeHtml = `<main><h1>Åpningstider Moldebadet</h1>
+<section><h3><strong>Ordinære åpningstider:</strong></h3>
+<p><strong>Mandag:</strong> kl. 14.00–20.00<br><strong>Tirsdag–fredag:</strong> kl. 11.00–20.00<br><strong>Lørdag–søndag:</strong> kl. 11.00–17.00</p></section>
+<section><h2>Ferie og røde dager</h2>
+<p>Morgensvømming hver tirsdag og torsdag kl. 06.30 - 09.00 (ingen svømming i skoleferier).</p></section></main>`;
+// Bakkenteigen fixture: the hours live in the #aapningstider tab pane as
+// <p><strong>Day:</strong><br>times</p> pairs, with the Christmas sentence
+// the exceptions rest on. The page has no <main>.
+const bakkenteigenHtml = `<div id="aapningstider">
+<h4>Åpningstider i svømmehallen</h4>
+<p>Siste åpningsdag for svømming før juleferien er 14. desember. Velkommen tilbake 4. januar!</p>
+<p><strong>Ordinære åpningstider:</strong></p>
+<p><strong>Mandag og onsdag: </strong><br>07.00 - 08.30 og 15.30 - 17.00</p>
+<p><strong>Fredag: </strong><br>07.00 - 08.15</p>
+</div>`;
+// Langevåg fixture: three small tables, one per weekday, weekday in the
+// <caption>, rows [time, label]; plus the price table the parser requires.
+const langevagHtml = `<main><h2>Langevåg Røde Kors-basseng</h2>
+<table><caption><h3>Tirsdager</h3></caption><tbody>
+<tr><td>10.00 - 12.00</td><td>Familiebading</td></tr>
+<tr><td>19.00 - 20.00</td><td>Familiebading</td></tr>
+<tr><td>20.00 - 21.00</td><td>Kun voksne</td></tr>
+</tbody></table>
+<table><caption><h3>Torsdager</h3></caption><tbody>
+<tr><td>06.00 - 07.30</td><td>Morgenbading</td></tr>
+<tr><td>17.00 - 18.00</td><td>Småbarnsbading (0-4 år)</td></tr>
+<tr><td>18.00 - 20.00</td><td>Familiebading</td></tr>
+<tr><td>20.00 - 21.00</td><td>Kun voksne</td></tr>
+</tbody></table>
+<table><caption><h3>Fredager</h3></caption><tbody>
+<tr><td>09.00 - 10.30</td><td>Pensjonistbading</td></tr>
+</tbody></table>
+<table><caption><h3>Priser</h3></caption><tbody>
+<tr><td>Barn/Pensjonist</td><td>kr 65</td></tr>
+<tr><td>Voksen</td><td>kr 90</td></tr>
+<tr><td>Familie</td><td>kr 250</td></tr>
+</tbody></table></main>`;
+// Lofoten Arena fixture: a <ul> under "Åpningstider Lofoten Arena"; each
+// <li> is a day line plus 1–2 "HH:MM-HH:MM Label." segments. Tuesday
+// appears twice (once in the Mon–Fri line, once on its own).
+const lofotenHtml = `<main><h2>Lofoten Arena</h2>
+<h3>Åpningstider Lofoten Arena</h3>
+<ul>
+<li><p><strong>Mandag-fredag<br></strong>16:00-19:00 Familiesvømming.<br>19:00-21:00 Kun for svømmere.<br></p></li>
+<li><p><strong>Tirsdag</strong><br>14:00–15:30 Honnør-/pensjonistsvømming<br></p></li>
+<li><p><strong>Onsdag</strong><br>06:30-08:00 Morgensvømming.<br>19:00-20:00 Vannaerobic.<br></p></li>
+<li><p><strong>Fredag</strong><br>06:30-08:00 Morgensvømming.<br></p></li>
+<li><p><strong>Lørdager</strong><br>10:00-17:00 Familiesvømming.<br></p></li>
+<li><p><strong>Søndager</strong><br>11:00 - 17:00 Familiesvømming.<br></p></li>
+</ul></main>`;
+// Osbadet fixture: a Wix repeater — each <div role="listitem"> holds a day
+// <p> and a time <p> — plus the trailing note item whose paragraphs hold
+// zero-width spaces. Nynorsk day names, as on the live page.
+const osbadetHtml = `<main><h2>Osbadet</h2>
+<div>
+<div role="listitem"><p>Måndag, tysdag og torsdag</p><p>08:30 - 21:00</p></div>
+<div role="listitem"><p>Onsdag</p><p>06:30 - 21:00</p></div>
+<div role="listitem"><p>Fredag</p><p>08:30 - 20:00</p></div>
+<div role="listitem"><p>Laurdag</p><p>10:00 - 17:00</p></div>
+<div role="listitem"><p>Søndag</p><p>10:00 - 17:00</p></div>
+<div role="listitem"><p>Alle må opp av bassenget 15 min før stengetid</p><p>​</p><p>(Vekeplan i mobilversjon er best "vannrett")</p><p>​</p></div>
+</div></main>`;
+// Voldabadet fixture: ONE <p> under "Opningstider 2026", Nynorsk UPPERCASE
+// day names in <strong> on their own <br> lines, "Roleg"/"Action"
+// sub-segments inside the Publikumstid slots.
+const voldabadetHtml = `<main><h2>Voldabadet</h2>
+<h2>Opningstider 2026</h2>
+<p><br><strong>MÅNDAG</strong><br><strong>STENGT. </strong>⛔<br><strong>TYSDAG:</strong><br>06.30 – 08.00: Morgonsymjing (symjing i hovudbasseng - 3 baner)<br>17.00 – 20.30: Publikumstid <br>17.00 – 18.30: Roleg <br>18.30 – 20.30: Action <br><strong>ONSDAG:</strong><br>15.30 – 17.30: Publikumstid <br>20.00 – 21.30: Damesymjing (kun for kvinner over 18 år)<br><strong>TORSDAG:</strong><br>06.30 – 08.00: Morgonsymjing (symjing i hovudbasseng - 3 baner)<br>20.30 – 21.45: Karasymjing (kun for menn over 18 år)<br><strong>FREDAG:</strong><br>16.00 – 20.00: Publikumstid<br>16.00 - 18.00: Roleg<br>18.00 – 20.00: Action<br><strong>LAURDAG:</strong><br>11.00 – 15.00: Publikumstid<br>11.00 – 13.00: Roleg<br>13.00 – 15.00: Action<br><strong>SØNDAG</strong><br>11.00 – 17.00: Publikumstid<br>11.00 – 13.00: Roleg<br>13.00 -17.00: Action </p></main>`;
 const nesHtml = `<main><h2>Nes svømmehall</h2><p>Mandag og onsdag 06.00–21.00<br>Tirsdag og torsdag 09.00–21.00<br>Fredag 06.00–19.00<br>Lørdag - søndag 09.00–17.00</p></main>`;
 const orklandHtml = `<main><h2>Orklandbadet</h2><p>Mandag, onsdag og fredag 11.00–20.00<br>Tirsdag og torsdag 06.30–08.00 morgensvømming og 11.00–20.00<br>Lørdag - søndag 09.00–17.00</p></main>`;
 const ringerikeHtml = `<main><h2>Ringeriksbadet</h2><p>Mandag 06.00–21.00<br>Tirsdag 08.30–21.00<br>Onsdag 07.00–21.00<br>Torsdag 12.00–21.00<br>Fredag 06.00–20.00<br>Lørdag - søndag 10.00–17.00</p></main>`;
@@ -86,7 +164,20 @@ const krakstadHtml = `<main>
 <p>Åpningstidene følger normalt skoleåret.</p>
 </main>`;
 const hoyangerHtml = `<main><h2>Høyangerbadet</h2><p>Tirsdag - fredag 17.00–21.00<br>Lørdag 10.30–16.30<br>Søndag 12.00–18.00</p></main>`;
-const venneslaHtml = `<main><h2>Vennesla svømmehall</h2><p>Tirsdag, onsdag og fredag 15.00–20.30<br>Torsdag 06.00–07.45 og 15.00–20.30<br>Lørdag - søndag 11.00–17.30</p></main>`;
+// Vennesla fixture: the parent page carries NO hours — they are a table
+// (Dag | Klokkeslett) on the "Åpningstider og priser" sub-page, which the
+// URL helper now points to. "Stengt" Monday, Thursday split in two.
+const venneslaHtml = `<main><h2>Vennesla svømmehall</h2>
+<table><caption>Ordinære åpningstider</caption>
+<tr><th>Dag</th><th>Klokkeslett</th></tr>
+<tr><td>Mandag</td><td>Stengt</td></tr>
+<tr><td>Tirsdag</td><td>15:00–20:30</td></tr>
+<tr><td>Onsdag</td><td>15:00–20:30</td></tr>
+<tr><td>Torsdag</td><td>06:00–07:45 og 15:00–20:30</td></tr>
+<tr><td>Fredag</td><td>15:00–20:30</td></tr>
+<tr><td>Lørdag</td><td>11:00–17:30</td></tr>
+<tr><td>Søndag</td><td>11:00–17:30</td></tr>
+</table></main>`;
 // Pirbadet fixture, resolved 2026-12-08 (round-2 research §1): the visible
 // text wins over the stale structured-data block — Sat/Sun 09:00–19:00, not
 // 10:00. The contradictory JSON-LD is kept deliberately to prove the parser
@@ -223,7 +314,22 @@ const raaholtHtml = `<main>
 // morning slot labelled "(morgonsvømming)". Christmas (round 3, resolved):
 // 21–22 Dec 10–18, 23–25 closed, 26–27 ordinary Sat/Sun 10–17, 28–30 Dec
 // 10–18, 31 Dec 10–17. 1 Jan is NOT published.
-const lustrabadetHtml = `<main><h2>Lustrabadet</h2><p>Mandag og torsdag, 15.00–20.30<br>Tirsdag, 10.00–20.30<br>Onsdag og fredag 06.30–08.30 (morgonsvømming) og 12.00–20.30<br>Lørdag og søndag 10.00–17.00</p></main>`;
+// Lustrabadet fixture: day/time <p> pairs under the exact heading
+// "Opningstider" (Nynorsk); the "(morgonsymjing)" label is kept verbatim.
+// The following heading stops the paragraph walk, as on the live page.
+const lustrabadetHtml = `<main><h2>Lustrabadet</h2>
+<h2>Opningstider</h2>
+<p>Måndag og torsdag</p>
+<p>15:00 - 20:30</p>
+<p>Tysdag</p>
+<p>10:00 - 20:30</p>
+<p>Onsdag og fredag</p>
+<p>06:30 - 08:30 (morgonsymjing)</p>
+<p>12:00 - 20:30</p>
+<p>Laurdag og søndag</p>
+<p>10:00 - 17:00</p>
+<h2>Viktig Informasjon</h2>
+<p>Alle må ut av bassenget ved stengetid.</p></main>`;
 // Hitrahallen fixture: the SVØMMEHALL block of the official hours page, as
 // captured 2026-12-08 (abbreviated weekday ranges; the bowling / activity
 // hall / gym / solarium blocks are kept to prove the heading scoping).
@@ -310,7 +416,7 @@ test("Norwegian URL helpers map the twenty-seven reviewed venues", () => {
   assert.equal(ringeriksbadetPoolUrl("no-ringeriksbadet"), "https://ringeriksbadet.no/");
   assert.equal(langhusbadetPoolUrl("no-langhusbadet"), "https://www.nordrefollo.kommune.no/langhusbad");
   assert.equal(hoyangerbadetPoolUrl("no-hoyangerbadet"), "https://www.hoyanger.kommune.no/hoyangerbadet/");
-  assert.equal(venneslaPoolUrl("no-vennesla-svommehall"), "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/");
+  assert.equal(venneslaPoolUrl("no-vennesla-svommehall"), "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/apningstider-og-priser/");
   assert.equal(pirbadetPoolUrl("no-pirbadet"), "https://www.pirbadet.no/apningstider/");
   assert.equal(lustrabadetPoolUrl("no-lustrabadet"), "https://www.lustrabadet.no/opningstider");
   assert.equal(oasenPoolUrl("no-oasen-svomme-og-miljosenter"), "https://billett.oasennamsos.no/");
@@ -378,10 +484,14 @@ test("Bakkenteigen parser treats the four unlisted days as closed and applies th
 });
 
 test("Bakkenteigen parser throws if hours appear on a day reviewed as closed", () => {
-  const tuesdayHours = bakkenteigenHtml.replace("<p>Mandag", "<p>Tirsdag 07.00–08.30<br>Mandag");
-  assert.throws(() => parseBakkenteigenPool(tuesdayHours, source, "no-bakkenteigen-svommehall"), /closed in the reviewed timetable/u);
-  const tuesdayClosed = bakkenteigenHtml.replace("<p>Mandag", "<p>Tirsdag Lukket<br>Mandag");
-  assert.deepEqual(parseBakkenteigenPool(tuesdayClosed, source, "no-bakkenteigen-svommehall").hours[0].week[1], []);
+  // Friday's hours moved onto Tuesday: the pane still has two paragraphs,
+  // but the week no longer matches the reviewed one.
+  const tuesdayHours = bakkenteigenHtml.replace("<strong>Fredag: </strong>", "<strong>Tirsdag: </strong>");
+  assert.throws(() => parseBakkenteigenPool(tuesdayHours, source, "no-bakkenteigen-svommehall"), /hours differ from the reviewed week/u);
+  // A "Lukket" line in the pane is not a shape this parser knows: it must
+  // throw rather than publish Tuesday as closed on a guess.
+  const tuesdayClosed = bakkenteigenHtml.replace("<strong>Fredag: </strong>", "<strong>Tirsdag:</strong><br>Lukket</p><p><strong>Fredag: </strong>");
+  assert.throws(() => parseBakkenteigenPool(tuesdayClosed, source, "no-bakkenteigen-svommehall"), /Unrecognised Norwegian time interval/u);
 });
 
 test("Langevåg parser keeps the session labels and marks the restricted sessions", () => {
@@ -713,7 +823,7 @@ test("Lustrabadet parser publishes the resolved Christmas week: 26–27 Dec ordi
 });
 
 test("Lustrabadet parser throws when the week changes", () => {
-  const changed = lustrabadetHtml.replace("Tirsdag, 10.00–20.30", "Tirsdag, 10.00–20.00");
+  const changed = lustrabadetHtml.replace("10:00 - 20:30", "10:00 - 20:00");
   assert.throws(() => parseLustrabadetPool(changed, source, "no-lustrabadet"), /Lustrabadet timetable changed: hours differ/u);
 });
 
@@ -766,18 +876,18 @@ test("Kippermoen parser throws on a changed line and on a wrong weekday", () => 
 });
 
 test("Norwegian parsers fail closed on a changed page, a missing day, an unknown label, and an expired edition", () => {
-  assert.throws(() => parseTromsobadetPool("<main><p>Mandag 06.15–21.00</p></main>", source, "no-tromsobadet"), /Missing Tromsøbadet timetable page/u);
+  assert.throws(() => parseTromsobadetPool("<main><p>Mandag 06.15–21.00</p></main>", source, "no-tromsobadet"), /expected exactly one table with header Dag \| Tromsøbadet \| Puls treningssenter/u);
   assert.throws(() => parseJessheimbadetPool(jessheimHtml, source, "no-tromsobadet"), /Not a Jessheimbadet pool/u);
   const missingDay = jessheimHtml.replace("<br>Fredag 06.00–20.30", "");
   assert.throws(() => parseJessheimbadetPool(missingDay, source, "no-jessheimbadet"), /incomplete/u);
-  const duplicateDay = tromsoHtml.replace("Lørdag - søndag 09.00–18.00", "Lørdag 09.00–18.00<br>Lørdag 10.00–18.00<br>Søndag 09.00–18.00");
-  assert.throws(() => parseTromsobadetPool(duplicateDay, source, "no-tromsobadet"), /Duplicate Norwegian weekday/u);
-  const unknownLabel = langevagHtml.replace("pensjonistbading", "seniorbading");
-  assert.throws(() => parseLangevagPool(unknownLabel, source, "no-langevag-rode-kors-basseng"), /Unreviewed Norwegian swim session label: seniorbading/u);
+  const duplicateDay = tromsoHtml.replace("<tr><td>Søndag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>", "<tr><td>Lørdag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>");
+  assert.throws(() => parseTromsobadetPool(duplicateDay, source, "no-tromsobadet"), /Duplicate Tromsøbadet weekday/u);
+  const unknownLabel = langevagHtml.replace("Pensjonistbading", "seniorbading");
+  assert.throws(() => parseLangevagPool(unknownLabel, source, "no-langevag-rode-kors-basseng"), /Unreviewed Langevåg swim session label: seniorbading/u);
   const late = { ...source, checkedAt: "2026-12-21T10:00:00Z" };
   assert.throws(() => parseOsbadetPool(osbadetHtml, late, "no-osbadet"), /needs review for the next edition/u);
-  const overlapping = tromsoHtml.replace("Lørdag - søndag 09.00–18.00", "Lørdag 09.00–18.00 og 17.00–19.00<br>Søndag 09.00–18.00");
-  assert.throws(() => parseTromsobadetPool(overlapping, source, "no-tromsobadet"), /Overlapping Norwegian swim hours/u);
+  const overlapping = jessheimHtml.replace("<br>Fredag 06.00–20.30", "<br>Fredag 06.00–20.30 og 19.00–21.00");
+  assert.throws(() => parseJessheimbadetPool(overlapping, source, "no-jessheimbadet"), /Overlapping Norwegian swim hours/u);
 });
 
 test("Risenga parser publishes Christmas exceptions only, no week", () => {
