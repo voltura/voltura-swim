@@ -3,8 +3,11 @@ import test from "node:test";
 import {
   assertNordicCoverage, fetchNordicSource, nordicFailureSummary,
   refreshNordicBatch, tryNordicSource,
+  nordicStaleMs, isFreshNordicHours,
+  nordicSourceFailures, resetNordicSourceFailures, nordicFailureCount,
 } from "../scripts/nordic-source-resilience.mjs";
 import { parseTromsobadetPool, parseJessheimbadetPool } from "../scripts/norwegian-municipal-pool-hours.mjs";
+import { refreshFinnishBatch2Pool, refreshFinnishBatch2 } from "../scripts/finnish-pool-hours-2.mjs";
 
 const tromsoHtml = `<main><h2>Ordinære åpningstider</h2>
 <table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
@@ -172,4 +175,114 @@ test("fetchNordicSource accepts the Danish option spellings sleep and maxDelayMs
   assert.equal(text, jessheimHtml);
   assert.equal(attempts, 2);
   assert.deepEqual(delays, [2000]);
+});
+
+// Finland-shape tests (ported from the Finland branch): the Finnish batch
+// runners call tryNordicSource(name, url, run, report) and count failures
+// through the module-level nordicSourceFailures map.
+test("tryNordicSource Finland shape passes success through and on failure logs with the Source refresh prefix, records by URL and returns undefined", async () => {
+  resetNordicSourceFailures();
+  assert.equal(await tryNordicSource("Test Venue", "https://example.test/x", async () => 42), 42);
+  const reports = [];
+  assert.equal(await tryNordicSource("Test Venue", "https://example.test/x", async () => {
+    throw new Error("boom");
+  }, message => reports.push(message)), undefined);
+  assert.equal(reports.length, 1);
+  assert.match(reports[0], /^Source refresh: Test Venue · https:\/\/example\.test\/x · boom · \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u);
+  assert.equal(nordicSourceFailures.get("https://example.test/x"), "boom");
+  assert.equal(nordicFailureCount(), 1);
+  resetNordicSourceFailures();
+});
+
+test("fetchNordicSource retries 429 with a zero Retry-After (no delay) then succeeds", async () => {
+  const delays = [];
+  const responses = [response({ ok: false, status: 429, retryAfter: "0" }), response({ text: "<p>ok</p>" })];
+  const body = await fetchNordicSource("https://example.test/429", {
+    fetchImpl: async () => responses.shift(),
+    sleepImpl: async ms => { delays.push(ms); },
+  });
+  assert.equal(body, "<p>ok</p>");
+  assert.deepEqual(delays, [0]);
+});
+
+test("isFreshNordicHours trusts checkedAt within 3h with a 5 min skew allowance, and nothing else", () => {
+  const now = new Date("2026-12-08T12:00:00Z");
+  assert.equal(isFreshNordicHours({ checkedAt: "2026-12-08T11:00:00Z" }, now), true);
+  assert.equal(isFreshNordicHours({ checkedAt: "2026-12-08T09:00:00Z" }, now), true);
+  assert.equal(isFreshNordicHours({ checkedAt: "2026-12-08T08:59:59Z" }, now), false);
+  assert.equal(isFreshNordicHours({ checkedAt: "2026-12-08T12:04:00Z" }, now), true);
+  assert.equal(isFreshNordicHours({ checkedAt: "2026-12-08T12:06:00Z" }, now), false);
+  assert.equal(isFreshNordicHours({}, now), false);
+  assert.equal(isFreshNordicHours(null, now), false);
+  assert.equal(nordicStaleMs, 3 * 60 * 60 * 1000);
+});
+
+test("assertNordicCoverage Finland wording: only N venues and the snapshot not written", () => {
+  assert.throws(() => assertNordicCoverage(7, 1, 10), /only 7 venues/u);
+  assert.throws(() => assertNordicCoverage(0, 2, 10), /not written/u);
+  assert.doesNotThrow(() => assertNordicCoverage(75, 3, 100));
+});
+
+// Fixture: the Valkeakoski page lines captured 2026-12-08 (same text as the
+// U–Ö parser test). Used here as the one venue whose fetch succeeds while
+// its batch neighbour fails.
+const valkeakoskiHtml = `<main>
+<p>Uimahallissa tehdään huoltotöitä joka kuukauden 1. maanantai. Uimahalli on suljettuna huoltopäivinä klo 8-12 välisen ajan.</p>
+<p>Avoinna elokuun toisesta maanantaista – 15.6. saakka. Kesäkuun viikonloput suljettu.</p><ul>
+<li>ma, ke, pe klo 8 – 20.30 Yleisövuoro</li><li>ti, to klo 6 – 20.30 Yleisövuoro</li>
+<li>la klo 12 – 17 Yleisövuoro</li><li>su klo 9 – 17 Yleisövuoro.</li></ul>
+<p>Lippukassa suljetaan 1 h ennen yleisövuoron päättymistä. Altailta on poistuttava 15 min ennen vuoron päättymistä.</p>
+<p>Uimahalli on suljettu uudenvuodenpäivänä, loppiaisena, pitkäperjantaina, I ja II pääsiäispäivinä, vapunpäivänä, äitienpäivänä, helatorstaina, pyhäinpäivänä, itsenäisyyspäivänä, jouluaattona, joulupäivänä ja tapaninpäivänä sekä kesäkuun lauantait ja sunnuntait. Vappuaaton, jouluaatonaaton sekä uudenvuodenaaton ollessa arkena halli suljetaan klo 18. Viikonloppuisin ja muiden pyhäpäivien aattoina halli on avoinna normaalien aikataulujen mukaisesti.</p></main>`;
+
+test("a venue whose fetch throws keeps its prior section verbatim with the old checkedAt (Finnish batch)", async () => {
+  resetNordicSourceFailures();
+  const prior = {
+    hours: [{ kind: "swim", week: [[{ start: 360, end: 1230 }]] }],
+    exceptions: [],
+    source: { url: "https://www.tuusula.fi/uimahalli", checkedAt: "2026-12-08T10:00:00Z" },
+  };
+  const result = await refreshFinnishBatch2Pool({
+    id: "fi-tuusulan-uimahalli",
+    prior,
+    checkedAt: "2026-12-08T12:00:00Z",
+    fetchText: async () => { throw new Error("connection refused"); },
+  });
+  assert.equal(result, prior);
+  assert.equal(result.source.checkedAt, "2026-12-08T10:00:00Z");
+  assert.equal(nordicFailureCount(), 1);
+  resetNordicSourceFailures();
+});
+
+test("one venue's fetch failure does not stop the Finnish batch, and the good venue is refreshed with the new checkedAt", async () => {
+  resetNordicSourceFailures();
+  const tuusulaPrior = {
+    hours: [{ kind: "swim", week: [[{ start: 360, end: 1230 }]] }],
+    exceptions: [],
+    source: { url: "https://www.tuusula.fi/uimahalli", checkedAt: "2026-12-08T10:00:00Z" },
+  };
+  const valkeakoskiPrior = {
+    hours: [{ kind: "swim", week: [[{ start: 0, end: 1 }]] }],
+    exceptions: [],
+    source: { url: "https://www.valkeakoski.fi/uimahalli", checkedAt: "2026-12-08T10:00:00Z" },
+  };
+  const { results, refreshed, failed } = await refreshFinnishBatch2({
+    ids: ["fi-tuusulan-uimahalli", "fi-valkeakosken-uimahalli"],
+    priorsById: new Map([
+      ["fi-tuusulan-uimahalli", tuusulaPrior],
+      ["fi-valkeakosken-uimahalli", valkeakoskiPrior],
+    ]),
+    checkedAt: "2026-12-08T12:00:00Z",
+    fetchText: async url => {
+      if (url.includes("tuusula")) throw new Error("connection refused");
+      return valkeakoskiHtml;
+    },
+  });
+  assert.equal(results.get("fi-tuusulan-uimahalli"), tuusulaPrior);
+  const fresh = results.get("fi-valkeakosken-uimahalli");
+  assert.notEqual(fresh, valkeakoskiPrior);
+  assert.equal(fresh.source.checkedAt, "2026-12-08T12:00:00Z");
+  assert.deepEqual(fresh.hours[0].week[1], [{ start: 360, end: 1215 }]);
+  assert.equal(refreshed, 1);
+  assert.equal(failed, 1);
+  resetNordicSourceFailures();
 });

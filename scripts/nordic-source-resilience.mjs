@@ -49,6 +49,37 @@
 // records failures as { reason, at } (the form nordicFailureSummary
 // expects). The Danish gapfill runners call it with the options object;
 // the Norway/Iceland wiring calls it positionally.
+// Unified 2026-12-09 for Finland: the Finland branch had evolved this module
+// independently a third way — tryNordicSource(name, url, run, report) with
+// the URL as its own argument, failures recorded in a module-level map
+// (nordicSourceFailures, keyed by URL, plain reason strings) counted by
+// nordicFailureCount(), the log line prefixed "Source refresh: ", plus the
+// freshness helpers nordicStaleMs / isFreshNordicHours. This module now
+// accepts that shape too, keeps the module-level failure map and the
+// freshness helpers, and the Finnish batch runners
+// (scripts/finnish-pool-hours-2.mjs, finnish-pool-hours-r2/r3/r4-registry.mjs)
+// keep calling it exactly as before.
+export const nordicStaleMs = 3 * 60 * 60 * 1000;
+const nordicSkewMs = 5 * 60 * 1000;
+
+// App-side freshness rule (src/availability.ts:183-188): a source counts as
+// fresh while its checkedAt is at most 3h old (with a 5 min clock-skew
+// allowance). Adapters must never stamp checkedAt on a failed run.
+export function isFreshNordicHours(source, now = new Date()) {
+  if (!source?.checkedAt) return false;
+  const age = now.getTime() - Date.parse(source.checkedAt);
+  return age >= -nordicSkewMs && age <= nordicStaleMs;
+}
+
+// Failures recorded by the Finland-shape tryNordicSource, keyed by source
+// URL, for the coverage guard and the run summary. Reset between runs / tests.
+export const nordicSourceFailures = new Map();
+export function resetNordicSourceFailures() {
+  nordicSourceFailures.clear();
+}
+export function nordicFailureCount() {
+  return nordicSourceFailures.size;
+}
 const transientErrorCodes = new Set([
   "EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT",
   "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET",
@@ -74,16 +105,34 @@ function retryAfterMs(value) {
 // Map is given, and undefined is returned so the caller can keep the prior
 // section and continue with the next venue. `report` defaults to
 // console.warn, matching prepare-nordic-catalogue.mjs.
-// Two call shapes are accepted (the branches evolved them independently):
+// Three call shapes are accepted (the branches evolved them independently):
 // positional tryNordicSource(name, run, failuresMap, report) as used by the
-// Norway/Iceland wiring, and options-object
+// Norway/Iceland wiring, options-object
 // tryNordicSource(name, run, { report, failures }) as used by the Danish
-// gapfill runners. Failures are always recorded as { reason, at }.
-export async function tryNordicSource(name, run, failuresOrOptions, report = console.warn) {
-  let failures = failuresOrOptions;
-  if (failuresOrOptions && !(failuresOrOptions instanceof Map)) {
-    failures = failuresOrOptions.failures;
-    report = failuresOrOptions.report ?? report;
+// gapfill runners, and tryNordicSource(name, url, run, report) as used by
+// the Finnish batch runners. Failures are recorded as { reason, at } for the
+// first two shapes; the Finland shape additionally records the plain reason
+// string in the module-level nordicSourceFailures map (keyed by URL) and
+// logs with the "Source refresh: " prefix, as the Finnish runners expect.
+export async function tryNordicSource(name, runOrUrl, failuresOrRun, report = console.warn) {
+  if (typeof runOrUrl === "string" && typeof failuresOrRun === "function") {
+    const url = runOrUrl;
+    const run = failuresOrRun;
+    try {
+      return await run();
+    } catch (error) {
+      const at = new Date().toISOString();
+      const reason = error?.message ?? String(error);
+      nordicSourceFailures.set(url, reason);
+      report(`Source refresh: ${name} · ${url} · ${reason} · ${at}`);
+      return undefined;
+    }
+  }
+  const run = runOrUrl;
+  let failures = failuresOrRun;
+  if (failuresOrRun && !(failuresOrRun instanceof Map)) {
+    failures = failuresOrRun.failures;
+    report = failuresOrRun.report ?? report;
   }
   try {
     return await run();
@@ -154,7 +203,7 @@ export async function fetchNordicSource(url, {
 export function assertNordicCoverage(refreshed, failed, baseline) {
   if (!Number.isFinite(baseline) || baseline <= 0) return;
   if (failed > 0 && refreshed < 0.75 * baseline) {
-    throw new Error(`Nordic refresh coverage guard: Nordic refresh verified opening hours for only ${refreshed} venues (baseline ${baseline}) with ${failed} source failure(s) — refusing to publish`);
+    throw new Error(`Nordic refresh coverage guard: Nordic refresh verified opening hours for only ${refreshed} venues (baseline ${baseline}) with ${failed} source failure(s) — refusing to publish; the new snapshot was not written.`);
   }
 }
 

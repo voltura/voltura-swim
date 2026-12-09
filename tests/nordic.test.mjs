@@ -17,6 +17,7 @@ import { bergenHoursUrl, parseAarhusPool, parseBergenPool, parseStavangerPool } 
 import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
 import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
+import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
   reykjavikHoursUrl } from "../scripts/finnish-icelandic-pool-hours.mjs";
 import { geographyForMarket } from "../src/market-geography.ts";
@@ -1030,5 +1031,251 @@ test("Danish coverage guard refuses to publish when fewer than 75% of wired venu
   assert.equal(facilities.length, 4);
   await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
     now: danishNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
+  }), /Nordic refresh coverage guard/u);
+});
+
+// --- Finnish wiring (prepare-nordic-catalogue.mjs + finnishPools) --------
+// Fixtures below are the real raw-HTML shapes from
+// tests/finnish-municipal-pool-hours.test.mjs (Lahti),
+// tests/finnish-pool-hours-st.test.mjs (Tuusula) and
+// tests/finnish-pool-hours-uw.test.mjs (Kouvola hall + shared exceptions
+// table), copied verbatim — validated against live pages 2026-12-08/09.
+const finnishLahtiHtml = `<main>
+<p>Uintiaika päättyy puoli tuntia kassan sulkemisen jälkeen. Hallista poistuttava 1 h kassan sulkemisen jälkeen.</p>
+<h2>Sisäänpääsyajat</h2><ul>
+<li>ma klo 13.30-20</li><li>ti klo 6-20</li><li>ke klo 13-20</li>
+<li>to-pe klo 6-20</li><li>la-su klo 11-17</li></ul>
+<h2>Poikkeusaukioloajat</h2><ul>
+<li>6.12. suljettu</li><li>23.12. kassa suljetaan klo 16</li>
+<li>24.12. suljettu</li><li>25.12. suljettu</li>
+<li>31.12. kassa suljetaan klo 16</li><li>1.1. suljettu</li><li>6.1. suljettu</li>
+<li>25.3. kassa suljetaan klo 16</li><li>26.3. suljettu</li>
+<li>30.4. kassat suljetaan klo 16</li><li>1.5. suljettu</li><li>6.5. suljettu</li>
+<li>9.1. suljettu ( Lahden uimaseuran uintikisat)</li></ul></main>`;
+
+const finnishTuusulaHtml = `<main><h2>Yhteystiedot ja aukioloajat</h2><h3>Aukioloajat:</h3><ul>
+<li>maanantai kello 6.00−21.00</li><li>tiistai kello 6.00−21.00</li>
+<li>keskiviikko kello 11.00−21.00</li><li>torstai kello 6.00−21.00</li>
+<li>perjantai kello 6.00−21.00</li><li>lauantai kello 11.00−18.00</li>
+<li>sunnuntai kello 11.00−18.00</li></ul>
+<h3>Joulun ajan aukioloajat:</h3><ul>
+<li>Ke 23.12 klo 11.00-18.00</li><li>To 24.12 suljettu</li><li>Pe 25.12 suljettu</li>
+<li>La 26.12 klo 11.00-18.00</li><li>To 31.12 klo 06.00-18.00</li>
+<li>Pe 1.1 suljettu</li><li>Ke 6.1 klo 11.00-18.00</li></ul>
+<p>Arkipyhinä noudatamme sunnuntain aukioloaikoja. Kahvio on avoinna uimahallin kanssa samaan aikaan.</p>
+<p><strong>Lipunmyynti loppuu tunti ennen sulkemisaikaa.</strong> Uintiaika päättyy 20 minuuttia ennen sulkemisaikaa.</p></main>`;
+
+const finnishKouvolaExceptionsHtml = `<main>
+<p>Tilavarausyksikkö on suljettu 21.-27.12.2026</p>
+<h2>Inkeroisten uimahalli</h2><table>
+<tr><th>Päivä</th><th>Avoinna/suljettu</th></tr>
+<tr><td>6.12.2026</td><td>suljettu</td></tr><tr><td>23.12.2026</td><td>klo 6-16</td></tr>
+<tr><td>24.12.2026</td><td>suljettu</td></tr><tr><td>25.12.2026</td><td>suljettu</td></tr>
+<tr><td>26.12.2026</td><td>klo 10-17</td></tr><tr><td>31.12.2026</td><td>klo 6-16</td></tr>
+<tr><td>1.1.2027</td><td>suljettu</td></tr><tr><td>6.1.2027</td><td>klo 10-17</td></tr></table>
+<h2>Kuusankosken uimahalli</h2><table>
+<tr><th>Päivä</th><th>Avoinna/suljettu</th></tr>
+<tr><td>6.12.2026</td><td>suljettu</td></tr><tr><td>23.12.2026</td><td>klo 6-16</td></tr>
+<tr><td>24.12.2026</td><td>suljettu</td></tr><tr><td>25.12.2026</td><td>suljettu</td></tr>
+<tr><td>26.12.2026</td><td>klo 11-18</td></tr><tr><td>31.12.2026</td><td>klo 6-16</td></tr>
+<tr><td>1.1.2027</td><td>suljettu</td></tr><tr><td>6.1.2027</td><td>klo 11-18</td></tr></table>
+<h2>Valkealan uimahalli ja rantasauna</h2><table>
+<tr><th>Päivä</th><th>Uimahalli</th><th>Rantasauna</th></tr>
+<tr><td>6.12.2026</td><td>suljettu</td><td>suljettu</td></tr>
+<tr><td>23.12.2026</td><td>klo 6-16</td><td>klo 11-15.30</td></tr>
+<tr><td>24.12.2026</td><td>suljettu</td><td>suljettu</td></tr>
+<tr><td>25.12.2026</td><td>suljettu</td><td>suljettu</td></tr>
+<tr><td>26.12.2026</td><td>klo 11-18</td><td>klo 13-17.30 (18-20.30)</td></tr>
+<tr><td>31.12.2026</td><td>klo 8-16</td><td>klo 11-15.30</td></tr>
+<tr><td>1.1.2027</td><td>suljettu</td><td>suljettu</td></tr>
+<tr><td>6.1.2027</td><td>klo 11-18</td><td>klo 13-17.30</td></tr></table>
+<p>La–su klo 18.00 alkaen saunaa lämmittävät Likolammen talviuimarit, jolloin käynti tapahtuu P-paikan puoleisesta ovesta.</p>
+<h2>Kuusankosken Urheilutalo</h2>
+<h3>Vuosittain toistuvat käyttöaikarajoitukset</h3>
+<p>Koulujen liikuntasalit ovat suljettu koulujen loma-aikoina (talviloma vk 9, kesäloma, syysloma vk 43, joululoma)</p>
+<p><strong>uudenvuodenpäivä</strong>: kaikki tilat suljettu</p>
+<p><strong>loppiainen:</strong> sunnuntaiaukioloajat</p>
+<p><strong>pitkäperjantai</strong>: kaikki tilat suljettu</p>
+<p><strong>lauantai</strong>: sunnuntaiaukioloajat</p>
+<p><strong>pääsiäissunnuntai</strong>: sunnuntaiaukioloajat</p>
+<p><strong>toinen pääsiäispäivä:</strong> kaikki tilat suljettu</p>
+<p><strong>vapunaatto:</strong> kaikki tilat suljetaan viimeistään klo 16</p>
+<p><strong>vapunpäivä:</strong> kaikki tilat suljettu</p>
+<p><strong>helatorstai:</strong> sunnuntaiaukioloajat</p>
+<p><strong>juhannuksen aatonaatto:</strong> kaikki tilat suljetaan viimeistään klo 16</p>
+<p><strong>juhannus (pe-su):</strong> kaikki tilat suljettu</p>
+<p><strong>pyhäinpäivä:</strong> sunnuntaiaukioloajat</p>
+<p><strong>itsenäisyyspäivä:</strong> kaikki tilat suljettu</p>
+<p><strong>jouluaatonaatto:</strong> kaikki tilat suljetaan viimeistään klo 16</p>
+<p><strong>jouluaatto ja joulupäivä:</strong> kaikki tilat suljettu</p>
+<p><strong>tapaninpäivä:</strong> sunnuntaiaukioloajat</p>
+<p><strong>uudenvuodenaatto:</strong> kaikki tilat suljetaan viimeistään klo 16</p>
+<p>Päivitetty 27.11.2026</p></main>`;
+
+const finnishKouvolaHall = week => `<main><h2>Aukioloajat</h2>
+${week.map(line => `<p>${line}</p>`).join("")}
+<p><a>Poikkeavat aukioloajat liikuntatilojen käyttöaikarajoitukset -sivulla</a></p>
+<ul><li>Kassa menee kiinni tuntia ennen ja uintiaika päättyy 30 min ennen uimahallin sulkeutumista.</li>
+<li>Uintiaika pukeutumisineen on 1,5 tuntia.</li></ul></main>`;
+const finnishInkeroinenHallHtml = finnishKouvolaHall(["ma 13.00 – 21.00", "ti 6.00 – 21.00", "ke 6.00 – 21.00", "to 6.00 – 21.00", "pe 13.00 – 21.00", "la 10.00 – 17.00", "su 10.00 – 17.00"]);
+const finnishKuusankoskiHallHtml = finnishKouvolaHall(["ma 6.00 – 21.00", "ti 13.00 – 21.00", "ke 6.00 – 21.00", "to 6.00 – 21.00", "pe 14.00 – 21.00", "la 10.00 – 18.00", "su 11.00 – 18.00"]);
+
+const finnishSaloHtml = `<main><h2>Poikkeavat aukioloajat</h2><ul>
+<li>6.12. suljettu, itsenäisyyspäivä</li>
+<li>18.12. Uimahalli suljetaan klo 17, kassa klo 16. Joulusauna klo 19-22 (liput ennakkoon uimahallin kassalta 1.12 alkaen).</li>
+<li>23.12. klo 12-18</li><li>24.-26.12. suljettu, joulu</li>
+<li>31.12. avoinna klo 6-14</li><li>1.1.2027 suljettu, uusivuosi</li>
+<li>6.1.2027 suljettu loppiainen</li></ul>
+<p>Kassa suljetaan aina tuntia ennen sulkemisaikaa.</p>
+<h2>Aukioloajat</h2><p>Uimahallin kassa suljetaan tuntia ennen hallin sulkemisaikaa.</p><ul>
+<li>Ma, ti, to ja pe 6.00-21.00</li><li>Ke 12.00-20.00</li><li>La ja su 11.00-18.00</li>
+<li>Kuntosalilla ja altailla harjoitteluaika päättyy puoli tuntia ennen hallin sulkemista. Harjoitteluaika on 2,5 tuntia.</li></ul>
+<h2>Uimahallin esteettömyystiedot</h2>
+<ul><li>Ma klo 07.00-07.30</li><li>Ke klo 15.00-15.30</li><li>To klo 08.00-08.30</li></ul>
+<p>Tiedote 2.12.2026: Salon uimahallin peseytymistilojen suihkuvesista on löytynyt legionellabakteereja</p></main>`;
+
+const finnishFetch = pages => async url => {
+  if (!Object.hasOwn(pages, url)) throw new Error(`fetch failed for ${url}`);
+  return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
+};
+const finnishPages = {
+  "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/": finnishLahtiHtml,
+  "https://tuusula.fi/etusivu/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/uimahallin-yhteystiedot-ja-aukioloajat/": finnishTuusulaHtml,
+  "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/inkeroisten-uimahalli/": finnishInkeroinenHallHtml,
+  "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/kuusankosken-uimahalli/": finnishKuusankoskiHallHtml,
+  "https://www.kouvola.fi/liikuntatilojen-kayttoaikarajoitukset/": finnishKouvolaExceptionsHtml,
+  "https://salo.fi/vapaa-aika-ja-matkailu/liikunta/sisaliikuntapaikat/uimahalli/": finnishSaloHtml,
+};
+const finnishNow = new Date("2026-12-08T17:00:00Z");
+
+test("Finnish wiring registry covers exactly the 43 validated venues", async () => {
+  const snapshot = await pilot("fi");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  assert.equal(finnishPools.length, 43);
+  assert.equal(new Set(finnishPools.map(entry => entry.id)).size, 43);
+  for (const entry of finnishPools) {
+    assert.ok(ids.has(entry.id), entry.id);
+    assert.equal(typeof entry.url, "string");
+    assert.match(entry.url, /^https:\/\//u);
+    assert.equal(typeof entry.parse, "function");
+    if (entry.extraUrl) assert.match(entry.extraUrl, /^https:\/\//u);
+  }
+  // Exactly the five two-page venues share a second source page.
+  assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
+    "fi-aanekosken-uimahalli-vesivelho", "fi-inkeroisten-uimahalli", "fi-kuusankosken-uimahalli",
+    "fi-suolahden-uimahalli", "fi-valkealatalon-uimahalli",
+  ]);
+});
+
+test("Finnish wiring excludes the unvalidated, JS-only and record-shaped venues", async () => {
+  // Katariina + Karhula: kotka.fi unvalidated from this VM. Kitee: JS
+  // shell, needs a content-checked browser source. Luumäki: left unwired
+  // per the wiring brief. Kuhmo + Ikaalinen: round-5 parsers return dated
+  // records over plain text, not { hours, exceptions } over HTML.
+  const snapshot = await pilot("fi");
+  const ids = new Set(snapshot.facilities.map(facility => facility.id));
+  for (const id of ["fi-kotkan-uimala-katariina", "fi-karhulan-uimahalli", "fi-kiteen-uimahalli-vespeli",
+    "fi-luumaen-palvelukeskuksen-allasosasto", "fi-kuhmon-uimahalli", "fi-ikaalisten-kylpyla"]) {
+    assert.ok(!finnishPools.some(entry => entry.id === id), id);
+    assert.ok(ids.has(id), `${id} exists in the catalogue but stays unwired`);
+  }
+});
+
+test("Finnish wiring does not double-wire venues an existing prepare branch already handles", () => {
+  // Espoo + Vantaa city pools (finnishCity) and the three Oulu halls stay
+  // on the pre-existing branches in prepare-nordic-catalogue.mjs.
+  for (const id of ["fi-espoonlahden-uimahalli", "fi-keski-espoon-uimahalli", "fi-leppavaaran-uimahalli",
+    "fi-matinkylan-uimahalli", "fi-hakunilan-uimahalli", "fi-korson-uimahalli", "fi-martinlaakson-uimahalli",
+    "fi-myyrmaen-uimahalli", "fi-tikkurilan-uimahalli", "fi-linnanmaan-uimahalli", "fi-raatin-uimahalli",
+    "fi-haukiputaan-uimahalli-vesi-jatuli"]) {
+    assert.ok(!finnishPools.some(entry => entry.id === id), id);
+  }
+});
+
+test("Finnish refresh publishes the Lahti and Tuusula weeks and stamps the check", async () => {
+  const snapshot = await pilot("fi");
+  const facilities = snapshot.facilities.filter(facility => ["fi-lahden-uimahalli", "fi-tuusulan-uimahalli"].includes(facility.id));
+  assert.equal(facilities.length, 2);
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl: finnishFetch(finnishPages), report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  const lahti = byId.get("fi-lahden-uimahalli");
+  assert.deepEqual(lahti.hours[0].week[0], [{ start: 810, end: 1230 }]);
+  assert.deepEqual(lahti.hours[0].week[1], [{ start: 360, end: 1230 }]);
+  assert.deepEqual(lahti.exceptions.find(entry => entry.from === "2026-12-23" && entry.kind === "swim").intervals, [{ start: 780, end: 990 }]);
+  assert.equal(lahti.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  const tuusula = byId.get("fi-tuusulan-uimahalli");
+  assert.deepEqual(tuusula.hours[0].week[0], [{ start: 360, end: 1240 }]);
+  assert.deepEqual(tuusula.hours[0].week[2], [{ start: 660, end: 1240 }]);
+  assert.deepEqual(tuusula.exceptions.find(entry => entry.from === "2026-12-24" && entry.kind === "swim").intervals, []);
+  assert.equal(tuusula.sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Finnish refresh keeps last-good hours when one venue fails and others still refresh", async () => {
+  const snapshot = await pilot("fi");
+  const ids = ["fi-lahden-uimahalli", "fi-tuusulan-uimahalli", "fi-inkeroisten-uimahalli", "fi-kuusankosken-uimahalli"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const messages = [];
+  // Lahti's fetch fails; the other three must still refresh (3 of 4
+  // keeps the 75% coverage guard green).
+  const fetchImpl = async url => {
+    if (url.includes("lahti.fi")) throw new Error("fetch failed");
+    return finnishFetch(finnishPages)(url);
+  };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl, report: message => messages.push(message),
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(byId.get("fi-lahden-uimahalli"), prior.get("fi-lahden-uimahalli"));
+  assert.equal(byId.get("fi-lahden-uimahalli").sources.hours.checkedAt, prior.get("fi-lahden-uimahalli").sources.hours.checkedAt);
+  assert.deepEqual(byId.get("fi-tuusulan-uimahalli").hours[0].week[0], [{ start: 360, end: 1240 }]);
+  assert.deepEqual(byId.get("fi-inkeroisten-uimahalli").hours[0].week[0], [{ start: 780, end: 1230 }]);
+  assert.deepEqual(byId.get("fi-kuusankosken-uimahalli").hours[0].week[1], [{ start: 780, end: 1230 }]);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Lahden uimahalli.*fetch failed/u);
+});
+
+test("Finnish extraUrl venue refreshes only when both fetches succeed", async () => {
+  const snapshot = await pilot("fi");
+  // Four venues so one failure keeps the 75% coverage guard green.
+  const ids = ["fi-inkeroisten-uimahalli", "fi-salon-uimahalli", "fi-lahden-uimahalli", "fi-tuusulan-uimahalli"];
+  const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
+  assert.equal(facilities.length, 4);
+  const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl: finnishFetch(finnishPages), report: () => {},
+  });
+  const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
+  // The shared Kouvola exceptions table supplies the 23.12 swim hours —
+  // proof the second page was fetched and passed through.
+  assert.deepEqual(byId.get("fi-inkeroisten-uimahalli").hours[0].week[0], [{ start: 780, end: 1230 }]);
+  assert.deepEqual(byId.get("fi-inkeroisten-uimahalli").exceptions.find(entry => entry.from === "2026-12-23" && entry.kind === "swim").intervals, [{ start: 360, end: 930 }]);
+  assert.equal(byId.get("fi-inkeroisten-uimahalli").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+  // The exceptions page failing fails the venue: last-good hours stay
+  // verbatim while the single-page venues still refresh.
+  const failingFetch = async url => {
+    if (url === "https://www.kouvola.fi/liikuntatilojen-kayttoaikarajoitukset/") throw new Error("fetch failed");
+    return finnishFetch(finnishPages)(url);
+  };
+  const failed = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl: failingFetch, report: () => {},
+  });
+  const failedById = new Map(failed.facilities.map(facility => [facility.id, facility.sections[0]]));
+  assert.deepEqual(failedById.get("fi-inkeroisten-uimahalli"), prior.get("fi-inkeroisten-uimahalli"));
+  assert.deepEqual(failedById.get("fi-tuusulan-uimahalli").hours[0].week[0], [{ start: 360, end: 1240 }]);
+  assert.deepEqual(failedById.get("fi-lahden-uimahalli").hours[0].week[0], [{ start: 810, end: 1230 }]);
+  assert.equal(failedById.get("fi-salon-uimahalli").sources.hours.checkedAt, "2026-12-08T17:00:00.000Z");
+});
+
+test("Finnish coverage guard refuses to publish when fewer than 75% of wired venues refresh", async () => {
+  const snapshot = await pilot("fi");
+  const facilities = snapshot.facilities.filter(facility =>
+    ["fi-lahden-uimahalli", "fi-tuusulan-uimahalli", "fi-inkeroisten-uimahalli", "fi-kuusankosken-uimahalli"].includes(facility.id));
+  assert.equal(facilities.length, 4);
+  await assert.rejects(refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: finnishNow, fetchImpl: async () => { throw new Error("fetch failed"); }, report: () => {},
   }), /Nordic refresh coverage guard/u);
 });
